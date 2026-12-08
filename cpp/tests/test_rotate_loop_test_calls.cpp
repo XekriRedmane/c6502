@@ -23,7 +23,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_contin
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -38,7 +38,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_contin
       "    Compare(Reg(X) Imm(6))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -60,7 +60,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_entry_
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -74,7 +74,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_entry_
       "    Compare(Reg(X) Imm(6))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -97,7 +97,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_entry_
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -112,7 +112,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_entry_
       "    Compare(Reg(X) Imm(6))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -135,7 +135,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_entry_
       "    Dec(Data(\"i\" 0))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -148,7 +148,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_entry_
       "    Mov(Data(\"i\" 0) Reg(A) false)\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -169,9 +169,9 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_exit_e
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".out\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -183,9 +183,9 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_exit_e
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".out\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -207,7 +207,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_known_
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -219,7 +219,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_known_
       "    Compare(Reg(X) Imm(6))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -280,7 +280,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_long_b
       "    Mov(Reg(A) Data(\"t\" 39) false)\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -332,7 +332,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_long_b
       "    Mov(Reg(A) Data(\"t\" 39) false)\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -353,7 +353,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_loop_a
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -366,7 +366,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_loop_a
       "    Compare(Reg(X) Imm(6))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -391,7 +391,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_test_t
       "    Inc(Data(\"i\" 0))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -408,7 +408,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_test_t
       "    Compare(Reg(A) Imm(4))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -433,7 +433,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_test_t
       "    Mov(Data(\"i\" 0) Reg(X) false)\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -450,7 +450,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_test_t
       "    Compare(Reg(A) Imm(255))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -472,7 +472,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_unknow
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -486,7 +486,7 @@ TEST_CASE("rotate_loop_test: test_rotate_loop_test.py::TestRotation::test_unknow
       "    Compare(Reg(X) Imm(6))\n"
       "    Branch(NE \".f@rot@0\")\n"
       "    Label(\".exit\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

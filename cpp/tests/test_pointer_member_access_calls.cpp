@@ -19,7 +19,7 @@ TEST_CASE("pointer_self_store_drop: test_pointer_member_access.py::TestPointerSe
       "    Mov(Data(\"W\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__u\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -30,7 +30,7 @@ TEST_CASE("pointer_self_store_drop: test_pointer_member_access.py::TestPointerSe
       "    Mov(Data(\"W\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__u\" 0) false)\n"
       "    Mov(IndirectZp(244 13) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -50,7 +50,7 @@ TEST_CASE("pointer_self_store_drop: test_pointer_member_access.py::TestPointerSe
       "    Inc(Data(\"__local_f__u\" 0))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZp(244 8) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -60,7 +60,7 @@ TEST_CASE("pointer_self_store_drop: test_pointer_member_access.py::TestPointerSe
       "    Mov(Reg(A) Data(\"__local_f__t\" 0) false)\n"
       "    Inc(Data(\"__local_f__u\" 0))\n"
       "    Mov(IndirectZp(244 8) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

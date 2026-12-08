@@ -6,7 +6,7 @@ DPTR	EQU	$24
 return_int_struct:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 8 local bytes
+   ; prologue: 0 arg bytes, 8 local bytes
    SEC
    LDA   SSP
    SBC   #$0A
@@ -70,29 +70,26 @@ return_int_struct:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$01
+   PHA
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$02
+   TAX
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$03
-   LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
+   TAY
+   PLA
 
    ; epilogue
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
    CLC
    LDA   FP
-   ADC   #$0C
+   ADC   #$0A
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -105,6 +102,11 @@ return_int_struct:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 return_two_int_struct:

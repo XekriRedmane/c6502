@@ -21,7 +21,7 @@ std::string sub1(const std::string& m) {
          " false) ";
 }
 
-const std::string kRet = "Return(false false false)";
+const std::string kRet = "Return(false false false false)";
 
 // `sp--` on a 2-byte pointer, as carry_inc leaves it, followed by
 // `after`.
@@ -38,7 +38,7 @@ TEST_CASE("dec_peephole folds a one-byte subtract of 1") {
   }
   SUBCASE("when C is written again before it is read") {
     const std::string tail =
-        "Mov(ZP(130 0) Reg(A) false) ClearCarry Add(Imm(1) Reg(A)) Return(true false false)";
+        "Mov(ZP(130 0) Reg(A) false) ClearCarry Add(Imm(1) Reg(A)) Return(true false false false)";
     CHECK(run(sub1("ZP(128 0)") + tail) == expect("Dec(ZP(128 0)) " + tail));
   }
 }
@@ -65,7 +65,7 @@ TEST_CASE("dec_peephole tests the low byte of a 2-byte decrement first") {
   SUBCASE("kept when A is read") {
     // A holds the new low byte after the SBC form, and the old one after
     // the DEC form.
-    const std::string text = two_byte("Return(true false false)");
+    const std::string text = two_byte("Return(true false false false)");
     CHECK(run(text) == expect(text));
   }
   SUBCASE("kept after a store of the low byte") {

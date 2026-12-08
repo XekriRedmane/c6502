@@ -75,7 +75,7 @@ bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
       if (reg == R::kX) {
         return !ret->save_x;
       }
-      return true;
+      return !ret->save_y;
     }
     if (const auto* ret = as<ir::Return>(instr)) {
       if (reg == R::kA) {
@@ -84,7 +84,7 @@ bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
       if (reg == R::kX) {
         return !ret->save_x;
       }
-      return true;
+      return !ret->save_y;
     }
     if (const auto* jump = as<ir::Jump>(instr)) {
       if (contains(jump->reg_args, reg_name(reg))) {

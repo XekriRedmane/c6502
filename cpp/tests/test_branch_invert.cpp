@@ -18,7 +18,7 @@ std::string run(const std::string& instrs) {
 
 TEST_CASE("branch_invert drops a branch past a branch on the opposite condition") {
   const std::string tail = R"(Label(".l") Mov(Imm(0) Reg(A) false) Label(".t")
-                              Return(false false false))";
+                              Return(false false false false))";
   CHECK(run(R"(Mov(ZP(128 0) Reg(A) false) Branch(PL ".l") Branch(MI ".t") )" + tail) ==
         expect(R"(Mov(ZP(128 0) Reg(A) false) Branch(MI ".t") )" + tail));
   SUBCASE("kept when the conditions aren't opposite") {

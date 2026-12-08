@@ -750,7 +750,27 @@ const c99::Type_data_type* Translator::type_of_val(const tac::Type_val& val) con
 // to free A. Keeping the `TXA` out of the optimized path keeps the
 // peepholes that follow X (`via_a_store_fold`, `x_save_slot_load`) from
 // seeing two values in X.
+//
+// The third byte of a 3-byte struct or union comes back in Y, which a
+// store to the soft stack (`LDY #off; STA (FP),Y`) overwrites, so Y and X
+// are stored first while A waits on the hardware stack. `dead_pha_pla`
+// drops the `PHA` / `PLA` when the stores of Y and X leave A alone.
 Instrs Translator::capture_reg_return(const ir::Type_operand& dst_op, int reg_bytes) const {
+  if (reg_bytes == 3) {
+    Instrs out{ir::Push{.src = reg_a()}};
+    if (bare_exit) {
+      out.push_back(ir::Mov{.src = reg_y(), .dst = byte_at(dst_op, 2)});
+      out.push_back(ir::Mov{.src = reg_x(), .dst = byte_at(dst_op, 1)});
+    } else {
+      out.push_back(ir::Mov{.src = reg_y(), .dst = reg_a()});
+      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 2)});
+      out.push_back(ir::Mov{.src = reg_x(), .dst = reg_a()});
+      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)});
+    }
+    out.push_back(ir::Pop{.dst = reg_a()});
+    out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)});
+    return out;
+  }
   Instrs out{ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)}};
   if (reg_bytes >= 2) {
     if (bare_exit) {
@@ -777,8 +797,9 @@ int Translator::reg_return_bytes(const c99::Type_data_type* ret_type, int size) 
 // Returns the number of bytes a return of type `ret_type` passes in the
 // 6502's registers: 1 (the low byte in A) for a 1-byte integer, and 2
 // (low in A, high in X) for `int`, `unsigned int`, and a pointer. A
-// struct or union of 1 or 2 bytes comes back the same way, its first
-// byte in A. A wider type, void, and anything else come back in HARGS.
+// struct or union of 1 to 3 bytes comes back the same way, its first
+// byte in A, its second in X, and its third in Y. A wider type, void,
+// and anything else come back in HARGS.
 // A pointer comes back as an `unsigned int` does. The rule against a
 // positional `register` parameter that's a pointer is about passing
 // arguments, and the caller stores the result in memory anyway, as a
@@ -796,19 +817,20 @@ int Translator::return_reg_bytes(const c99::Type_data_type& ret_type) const {
 
 // Returns the compound `Ret`, whose frame sizes `replace_pseudoregisters`
 // fills in later, or under `-O` (`bare_exit`) a bare `Return` that
-// prologue synthesis picks up after register allocation. `save_a` and
-// `save_x` say which return bytes are in A and X, so the epilogue keeps
-// them across the frame teardown, and `save_c` marks a return in the
-// carry flag.
-ir::Type_instruction Translator::exit(bool save_a, bool save_x, bool save_c) const {
+// prologue synthesis picks up after register allocation. `save_a`,
+// `save_x`, and `save_y` mark the return bytes in A, X, and Y, so
+// the epilogue keeps them across the frame teardown, and `save_c` marks
+// a return in the carry flag.
+ir::Type_instruction Translator::exit(bool save_a, bool save_x, bool save_c, bool save_y) const {
   if (bare_exit) {
-    return ir::Return{.save_a = save_a, .save_x = save_x, .save_c = save_c};
+    return ir::Return{.save_a = save_a, .save_x = save_x, .save_c = save_c, .save_y = save_y};
   }
   return ir::Ret{.arg_bytes = 0,
                  .local_bytes = 0,
                  .save_a = save_a,
                  .save_x = save_x,
-                 .save_c = save_c};
+                 .save_c = save_c,
+                 .save_y = save_y};
 }
 
 // Byte `k` of the object `name`, for an indexed access with a constant
@@ -890,7 +912,7 @@ ir::Type_instruction Translator::result_exit(int size) const {
   }
   const int reg_bytes = reg_return_bytes(fn_return_type(current_fn_name), size);
   if (reg_bytes != 0) {
-    return exit(true, reg_bytes >= 2);
+    return exit(true, reg_bytes >= 2, false, reg_bytes == 3);
   }
   return exit(false, false);
 }
@@ -1505,9 +1527,10 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
 // Stages the return value, then exits. By the declared return type, a
 // 1-byte integer comes back in A, an `int`, an `unsigned int`, a
 // pointer, or a 2-byte struct or union in A (low) and X (high), a
-// 1-byte struct or union in A, a 4-byte value at HARGS+8..11, and an
-// 8-byte one at HARGS+16..23. The epilogue keeps A and X across the
-// frame teardown (`save_a`, `save_x`). A wider value is left in HARGS,
+// 1-byte struct or union in A, a 3-byte one in A, X, and Y, a 4-byte
+// value at HARGS+8..11, and an 8-byte one at HARGS+16..23. The epilogue
+// keeps the registers across the frame teardown (`save_a`, `save_x`,
+// `save_y`). A wider value is left in HARGS,
 // which the SSP and FP arithmetic doesn't touch. The FP arithmetic
 // helpers write their results to the same slots, so `return a OP b;` on
 // floating operands leaves the result in place. HARGS is caller-saved,
@@ -1546,6 +1569,21 @@ Instrs Translator::translate_ret(const std::optional<tac::Type_val>& val) {
   // pointer function) and the caller's capture agree. The type checker
   // has converted the value to the return type, so its width matches.
   const int reg_bytes = reg_return_bytes(fn_return_type(current_fn_name), size);
+  if (reg_bytes == 3) {
+    // A load of a byte from the soft stack is `LDY #off; LDA (FP),Y`, so
+    // the first byte waits on the hardware stack while X and then Y are
+    // loaded, as a call's A argument does beside a Y argument.
+    // `dead_pha_pla` drops the `PHA` / `PLA` when the loads of X and Y
+    // become `LDX` / `LDY`.
+    return {ir::Mov{.src = byte_at(src_op, 0), .dst = reg_a()},
+            ir::Push{.src = reg_a()},
+            ir::Mov{.src = byte_at(src_op, 1), .dst = reg_a()},
+            ir::Mov{.src = reg_a(), .dst = reg_x()},
+            ir::Mov{.src = byte_at(src_op, 2), .dst = reg_a()},
+            ir::Mov{.src = reg_a(), .dst = reg_y()},
+            ir::Pop{.dst = reg_a()},
+            exit(true, true, false, true)};
+  }
   if (reg_bytes != 0) {
     Instrs seq;
     if (reg_bytes >= 2) {

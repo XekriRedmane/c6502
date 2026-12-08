@@ -22,7 +22,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_exit_before_store_with_live
       "    Jump(\".loop_start\" [])\n"
       "    Label(\".loop_break\")\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -36,7 +36,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_exit_before_store_with_live
       "    Jump(\".loop_start\" [])\n"
       "    Label(\".loop_break\")\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -58,7 +58,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_imm_store_inside_loop_hoist
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -71,7 +71,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_imm_store_inside_loop_hoist
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -93,7 +93,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_imm_store_with_call_in_loop
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -106,7 +106,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_imm_store_with_call_in_loop
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -127,7 +127,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_imm_store_with_other_write_
       "    Mov(Data(\"other\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"slot\" 0) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -139,7 +139,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_imm_store_with_other_write_
       "    Mov(Data(\"other\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"slot\" 0) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -160,7 +160,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_mem_to_mem_pair_hoisted (ca
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -172,7 +172,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_mem_to_mem_pair_hoisted (ca
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -192,7 +192,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_mem_to_mem_pair_refused_whe
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Inc(Data(\"ptr\" 0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -203,7 +203,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_mem_to_mem_pair_refused_whe
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Inc(Data(\"ptr\" 0))\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -225,7 +225,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_read_before_store_blocks (c
       "    Mov(Imm(0) Data(\"p\" 0) false)\n"
       "    Jump(\".loop_start\" [])\n"
       "    Label(\".loop_break\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -238,7 +238,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_read_before_store_blocks (c
       "    Mov(Imm(0) Data(\"p\" 0) false)\n"
       "    Jump(\".loop_start\" [])\n"
       "    Label(\".loop_break\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -260,7 +260,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_side_entry_label_disables_h
       "    Label(\".side_entry\")\n"
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -273,7 +273,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_side_entry_label_disables_h
       "    Label(\".side_entry\")\n"
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -292,7 +292,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_volatile_mov_refuses_hoist 
       "    Mov(Data(\"ptr\" 0) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -302,7 +302,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_volatile_mov_refuses_hoist 
       "    Mov(Data(\"ptr\" 0) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -321,7 +321,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_zp_target_also_hoists (call
       "    Mov(Imm(7) ZP(144 0) false)\n"
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -331,7 +331,7 @@ TEST_CASE("licm: test_asm_licm.py::TestAsmLicm::test_zp_target_also_hoists (call
       "    Label(\".loop_start\")\n"
       "    Mov(Data(\"counter\" 0) Reg(A) false)\n"
       "    Branch(NE \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

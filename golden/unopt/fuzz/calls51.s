@@ -1054,7 +1054,7 @@ tail_v:
 f2:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 144 local bytes
+   ; prologue: 0 arg bytes, 144 local bytes
    SEC
    LDA   SSP
    SBC   #$92
@@ -1975,29 +1975,26 @@ f2:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
-   LDY   #$93
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$72
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$73
+   PHA
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$74
+   TAX
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
+   TAY
+   PLA
 
    ; epilogue
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
    CLC
    LDA   FP
-   ADC   #$94
+   ADC   #$92
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -2010,6 +2007,11 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 f1:

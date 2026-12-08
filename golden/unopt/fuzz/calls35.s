@@ -1656,7 +1656,7 @@ f3:
 f2:
    SUBROUTINE
 
-   ; prologue: 4 arg bytes, 227 local bytes
+   ; prologue: 2 arg bytes, 227 local bytes
    SEC
    LDA   SSP
    SBC   #$E5
@@ -1953,11 +1953,11 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$E8
+   LDY   #$E6
    LDA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDY   #$E9
+   LDY   #$E7
    LDA   (FP),Y
    LDY   #$3E
    STA   (FP),Y
@@ -2914,29 +2914,26 @@ f2:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
-   LDY   #$E6
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$CE
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$CF
+   PHA
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$D0
+   TAX
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
+   TAY
+   PLA
 
    ; epilogue
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
    CLC
    LDA   FP
-   ADC   #$E9
+   ADC   #$E7
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -2949,6 +2946,11 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 f1:

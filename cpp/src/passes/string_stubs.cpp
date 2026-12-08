@@ -143,8 +143,10 @@ asm_ast::Program apply_string_stubs(asm_ast::Program prog, const SectionInfos& s
     count += 1;
     std::vector<ir::Type_instruction> body{g.call};
     if (!ends) {
-      // A, X, the carry, and N and Z all hold the callee's results here.
-      body.push_back(ir::Return{.save_a = true, .save_x = true, .save_c = true});
+      // A, X, Y, the carry, and N and Z all hold the callee's results
+      // here.
+      body.push_back(
+          ir::Return{.save_a = true, .save_x = true, .save_c = true, .save_y = true});
     }
     const std::size_t owner = g.sites.front().fn;
     after[owner].push_back(

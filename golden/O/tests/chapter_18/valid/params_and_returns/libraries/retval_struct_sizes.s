@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_fun3__0	EQU	$80
 __local_fun10__1	EQU	$81
 __local_fun11__1	EQU	$81
 __local_fun12__1	EQU	$81
@@ -18,7 +17,6 @@ __local_fun21__1	EQU	$81
 __local_fun22__1	EQU	$81
 __local_fun23__1	EQU	$81
 __local_fun24__1	EQU	$81
-__local_fun3__1	EQU	$81
 __local_fun4__1	EQU	$81
 __local_fun5__1	EQU	$81
 __local_fun6__1	EQU	$81
@@ -65,7 +63,7 @@ __local_fun9__2	EQU	$82
 ; def fun22 params=__zpabi_fun22__0_0,__zpabi_fun22__0_1 locals=__local_fun22__0,__local_fun22__1,__local_fun22__2 indirect=false in_cycle=false param_regs=A,X
 ; def fun23 params=__zpabi_fun23__0_0,__zpabi_fun23__0_1 locals=__local_fun23__0,__local_fun23__1,__local_fun23__2 indirect=false in_cycle=false param_regs=A,X
 ; def fun24 params=__zpabi_fun24__0_0,__zpabi_fun24__0_1 locals=__local_fun24__0,__local_fun24__1,__local_fun24__2 indirect=false in_cycle=false param_regs=A,X
-; def fun3 params=__zpabi_fun3__0_0,__zpabi_fun3__0_1 locals=__local_fun3__0,__local_fun3__1 indirect=false in_cycle=false param_regs=A,X
+; def fun3 params= locals= indirect=false in_cycle=false
 ; def fun4 params=__zpabi_fun4__0_0,__zpabi_fun4__0_1 locals=__local_fun4__0,__local_fun4__1,__local_fun4__2 indirect=false in_cycle=false param_regs=A,X
 ; def fun5 params=__zpabi_fun5__0_0,__zpabi_fun5__0_1 locals=__local_fun5__0,__local_fun5__1,__local_fun5__2 indirect=false in_cycle=false param_regs=A,X
 ; def fun6 params=__zpabi_fun6__0_0,__zpabi_fun6__0_1 locals=__local_fun6__0,__local_fun6__1,__local_fun6__2 indirect=false in_cycle=false param_regs=A,X
@@ -115,17 +113,9 @@ fun2:
 fun3:
    SUBROUTINE
 
-   STA   __local_fun3__0
-   STX   __local_fun3__1
    LDA   globvar_3
-   LDY   #$00
-   STA   (__local_fun3__0),Y
-   LDA   globvar_3+1
-   INY
-   STA   (__local_fun3__0),Y
-   LDA   globvar_3+2
-   INY
-   STA   (__local_fun3__0),Y
+   LDX   globvar_3+1
+   LDY   globvar_3+2
    RTS
 
 fun4:

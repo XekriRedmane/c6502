@@ -20,7 +20,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Inc(Reg(Y))\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -32,7 +32,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Inc(Reg(Y))\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -52,7 +52,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Call(\"g\" [] [] None)\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -63,7 +63,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Call(\"g\" [] [] None)\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -83,7 +83,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Inc(Data(\"t\" 0))\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -94,7 +94,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Inc(Data(\"t\" 0))\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -114,7 +114,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Mov(ZP(132 0) Reg(A) false)\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -125,7 +125,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Mov(ZP(132 0) Reg(A) false)\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -146,11 +146,11 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Jump(\".next\" [])\n"
       "    Label(\".found\")\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "    Label(\".next\")\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -162,11 +162,11 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Jump(\".next\" [])\n"
       "    Label(\".found\")\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "    Label(\".next\")\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -186,7 +186,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Inc(Reg(X))\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -197,7 +197,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestCounterToInde
       "    Inc(Reg(X))\n"
       "    Dec(Reg(Y))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -219,7 +219,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestPointerByte::
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Dec(ZP(133 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -232,7 +232,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestPointerByte::
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -254,7 +254,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestPointerByte::
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Dec(Data(\"__local_f__p\" 1))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -267,7 +267,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestPointerByte::
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Dec(Data(\"__local_f__p\" 1))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -289,7 +289,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestPointerByte::
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -302,7 +302,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestPointerByte::
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -323,7 +323,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInitFromARegi
       "    Inc(Data(\"t\" 0))\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -334,7 +334,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInitFromARegi
       "    Inc(Data(\"t\" 0))\n"
       "    Dec(Reg(Y))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -356,7 +356,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInitFromARegi
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
       "    Mov(Reg(Y) Data(\"u\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -369,7 +369,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInitFromARegi
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
       "    Mov(Reg(Y) Data(\"u\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -392,7 +392,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestOutOfLineBloc
       "    Label(\".join\")\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".split\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Jump(\".join\" [])\n"
@@ -409,7 +409,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestOutOfLineBloc
       "    Label(\".join\")\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".split\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Jump(\".join\" [])\n"
@@ -436,7 +436,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestOutOfLineBloc
       "    Label(\".join\")\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".split\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Jump(\".join\" [])\n"
@@ -454,7 +454,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestOutOfLineBloc
       "    Label(\".join\")\n"
       "    Dec(ZP(132 0))\n"
       "    Branch(NE \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".split\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Jump(\".join\" [])\n"
@@ -480,7 +480,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInnerLoopOfAn
       "    Branch(NE \".inner\")\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".outer\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -494,7 +494,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInnerLoopOfAn
       "    Branch(NE \".inner\")\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".outer\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -518,7 +518,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInnerLoopOfAn
       "    Branch(NE \".inner\")\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".outer\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -533,7 +533,7 @@ TEST_CASE("counter_to_index_reg: test_counter_to_index_reg.py::TestInnerLoopOfAn
       "    Branch(NE \".inner\")\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \".outer\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

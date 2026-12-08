@@ -23,8 +23,8 @@ string mov(const string& src, const string& dst, bool is_volatile = false) {
 const string kA = "Reg(A)";
 const string kX = "Reg(X)";
 const string kY = "Reg(Y)";
-const string kRts = "Return(false false false) ";
-const string kRtsA = "Return(true false false) ";
+const string kRts = "Return(false false false false) ";
+const string kRtsA = "Return(true false false false) ";
 const string kSec = "SetCarry ";
 const string kClc = "ClearCarry ";
 string sbc(int k) { return "Sub(Imm(" + std::to_string(k) + ") Reg(A)) "; }

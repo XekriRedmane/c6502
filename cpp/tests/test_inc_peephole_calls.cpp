@@ -273,7 +273,7 @@ TEST_CASE("inc_peephole: test_inc_peephole.py::TestIncLabelNumbering::test_new_l
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -284,7 +284,7 @@ TEST_CASE("inc_peephole: test_inc_peephole.py::TestIncLabelNumbering::test_new_l
       "    Branch(NE \".inc_done@1\")\n"
       "    Inc(ZP(129 0))\n"
       "    Label(\".inc_done@1\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

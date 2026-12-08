@@ -30,7 +30,7 @@ std::string switch_of(const std::vector<std::string>& bodies) {
     cases += "Label(\".c" + v + "\") " + bodies[k] + " ";
   }
   return chain + R"(Jump(".def" []) )" + cases +
-         R"(Label(".def") Call("huh" [] [] None) Label(".brk") Return(false false false))";
+         R"(Label(".def") Call("huh" [] [] None) Label(".brk") Return(false false false false))";
 }
 
 std::string call_case(int k) {
@@ -65,7 +65,7 @@ TEST_CASE("jump_tables names the functions of cases that only call one, and retu
     Label(".def")
     Call("huh" [] [] None)
     Label(".brk")
-    Return(false false false)
+    Return(false false false false)
   )"));
 }
 
@@ -97,7 +97,7 @@ TEST_CASE("jump_tables pops the pushed address at the start of a case only the t
     Label(".def")
     Call("huh" [] [] None)
     Label(".brk")
-    Return(false false false)
+    Return(false false false false)
   )"));
 }
 
@@ -108,7 +108,7 @@ TEST_CASE("jump_tables keeps the stubs when the pops would cost more than they s
   for (int k = 0; k < 9; ++k) {
     bodies.push_back(k < 2 ? call_case(k)
                            : "Mov(Imm(" + std::to_string(k) +
-                                 R"() Data("m" 0) false) Return(false false false))");
+                                 R"() Data("m" 0) false) Return(false false false false))");
   }
   const std::string out = run(bodies);
   CHECK(out.find("JumpTable") != std::string::npos);
@@ -208,23 +208,23 @@ TEST_CASE("jump_table_returns ends a case with RTS, or with a JMP to its last ca
     JumpTable(".jtab@0" "Y" 0 ["f0" "f1" "f2" "f3" ".c4" ".c5" ".c6" ".c7" ".c8"] ".brk")
     Label(".c4")
     Mov(Imm(4) Data("m" 0) false)
-    Return(false false false)
+    Return(false false false false)
     Label(".c5")
     Mov(Imm(5) Data("m" 0) false)
-    Return(false false false)
+    Return(false false false false)
     Label(".c6")
     Mov(Imm(6) Data("m" 0) false)
-    Return(false false false)
+    Return(false false false false)
     Label(".c7")
     Mov(Imm(7) Data("m" 0) false)
-    Return(false false false)
+    Return(false false false false)
     Label(".c8")
     Mov(Imm(5) Reg(A) false)
     Jump("g" ["A"])
     Label(".def")
     Call("huh" [] [] None)
     Label(".brk")
-    Return(false false false)
+    Return(false false false false)
   )"));
 }
 
@@ -282,9 +282,9 @@ TEST_CASE("jump_table_returns puts an RTS where a case falls into the switch's e
   text += R"(Jump(".def" []) )" + cases +
           R"(Label(".def") Call("huh" [] [] None) Jump(".brk" [])
              Label(".c8") Mov(Imm(8) Data("m" 0) false)
-             Label(".brk") Return(false false false))";
+             Label(".brk") Return(false false false false))";
   CHECK(run_kept(text).find(
-            "Label(\".c8\")\nMov(Imm(8) Data(\"m\" 0) false)\nReturn(false false false)\n"
+            "Label(\".c8\")\nMov(Imm(8) Data(\"m\" 0) false)\nReturn(false false false false)\n"
             "Label(\".brk\")") != std::string::npos);
 }
 
@@ -310,10 +310,10 @@ TEST_CASE("jump_table_returns keeps the address in a promised function only with
   for (int k = 0; k < 9; ++k) {
     bodies.push_back(k < 4 ? call_case(k) : store_case(k));
   }
-  const std::string ends = R"(Label(".brk") Return(false false false))";
+  const std::string ends = R"(Label(".brk") Return(false false false false))";
   std::string reads_x = switch_of(bodies);
   reads_x.replace(reads_x.find(ends), ends.size(),
-                  R"(Label(".brk") Mov(Reg(X) Data("m" 0) false) Return(false false false))");
+                  R"(Label(".brk") Mov(Reg(X) Data("m" 0) false) Return(false false false false))");
   for (const auto& [text, kept] :
        std::vector<std::pair<std::string, bool>>{{switch_of(bodies), true}, {reads_x, false}}) {
     INFO(text);

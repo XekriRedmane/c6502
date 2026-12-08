@@ -14,7 +14,7 @@ const std::string kS = R"(Data("S" 0))";
 const std::string kLdaS = "Mov(" + kS + " Reg(A) false) ";
 const std::string kSbcS = "Sub(" + kS + " Reg(A)) ";
 const std::string kAdcS = "Add(" + kS + " Reg(A)) ";
-const std::string kRet = "Return(true false false) ";
+const std::string kRet = "Return(true false false false) ";
 
 std::string run(const std::string& text) {
   return instructions(c6502::passes::apply_carry_known(program(text)));
@@ -64,10 +64,10 @@ TEST_CASE("carry_known drops an add of 0 that leaves A and C as they were") {
     // `P = &LOCS[0]` after the low byte's `ADC #0` was folded.
     CHECK(run(R"(Mov(ImmLabelLow("LOCS" 0) Reg(A) false) ClearCarry
                  Mov(Reg(A) Data("P" 0) false) Mov(ImmLabelHigh("LOCS" 0) Reg(A) false)
-                 Add(Imm(0) Reg(A)) Mov(Reg(A) Data("P" 1) false) Return(false false false))") ==
+                 Add(Imm(0) Reg(A)) Mov(Reg(A) Data("P" 1) false) Return(false false false false))") ==
           expect(R"(Mov(ImmLabelLow("LOCS" 0) Reg(A) false) Mov(Reg(A) Data("P" 0) false)
                     Mov(ImmLabelHigh("LOCS" 0) Reg(A) false) Mov(Reg(A) Data("P" 1) false)
-                    Return(false false false))"));
+                    Return(false false false false))"));
   }
   SUBCASE("a subtract of 0 with C set") {
     CHECK(run("SetCarry " + kLdaS + R"(Sub(Imm(0) Reg(A)) Branch(EQ ".z") Label(".z") )" +

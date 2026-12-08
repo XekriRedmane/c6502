@@ -10,7 +10,7 @@ using c6502::asm_text::expect;
 using c6502::asm_text::instructions;
 using c6502::asm_text::program;
 
-const std::string kRet = " Return(false false false)";
+const std::string kRet = " Return(false false false false)";
 
 std::string run(const std::string& instrs) {
   return instructions(c6502::passes::apply_label_offset_fold(program(instrs)));
@@ -41,10 +41,10 @@ TEST_CASE("label_offset_fold adds a constant to a label at link time") {
     CHECK(run(R"(Mov(ImmLabelLow("LOCS" 0) Reg(A) false) ClearCarry Add(Imm(7) Reg(A))
                  Mov(Reg(A) Data("t" 0) false) Mov(ImmLabelHigh("LOCS" 0) Reg(A) false)
                  Add(Imm(0) Reg(A)) Mov(Reg(A) Reg(X) false) Mov(Data("t" 0) Reg(A) false)
-                 Return(true false false))") ==
+                 Return(true false false false))") ==
           expect(R"(Mov(ImmLabelLow("LOCS" 7) Reg(A) false) Mov(Reg(A) Data("t" 0) false)
                     Mov(ImmLabelHigh("LOCS" 7) Reg(A) false) Mov(Reg(A) Reg(X) false)
-                    Mov(Data("t" 0) Reg(A) false) Return(true false false))"));
+                    Mov(Data("t" 0) Reg(A) false) Return(true false false false))"));
   }
 }
 

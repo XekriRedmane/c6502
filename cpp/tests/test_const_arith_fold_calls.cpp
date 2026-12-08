@@ -20,7 +20,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
       "    Mov(Data(\"m\" 1) Reg(A) false)\n"
       "    Add(Data(\"n\" 0) Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -31,7 +31,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
       "    Mov(Data(\"m\" 1) Reg(A) false)\n"
       "    Add(Data(\"n\" 0) Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -52,7 +52,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
       "    Branch(VC \".t\")\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -64,7 +64,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
       "    Branch(VC \".t\")\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -83,7 +83,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    SetCarry\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -93,7 +93,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    SetCarry\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -112,7 +112,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(21) Reg(A))\n"
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -120,7 +120,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "  Function(\"f\" false [] [\n"
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Add(Imm(22) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -139,7 +139,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(21) Reg(A))\n"
       "    SetCarry\n"
       "    Sub(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -147,7 +147,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "  Function(\"f\" false [] [\n"
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Add(Imm(20) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -165,7 +165,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    And(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -174,7 +174,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -194,7 +194,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    ClearCarry\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -203,7 +203,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    ClearCarry\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -224,7 +224,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -236,7 +236,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -345,7 +345,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    SetCarry\n"
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -355,7 +355,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    SetCarry\n"
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -374,7 +374,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -382,7 +382,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "  Function(\"f\" false [] [\n"
       "    Mov(ImmLabelHigh(\"t\" 384) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -491,7 +491,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(1) Reg(A))\n"
       "    Branch(CS \".t\")\n"
       "    Label(\".t\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -503,7 +503,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(1) Reg(A))\n"
       "    Branch(CS \".t\")\n"
       "    Label(\".t\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -522,7 +522,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -531,7 +531,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    RotateLeft(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -550,7 +550,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    SetCarry\n"
       "    Sub(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -559,7 +559,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -578,7 +578,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Sub(Imm(21) Reg(A))\n"
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -586,7 +586,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "  Function(\"f\" false [] [\n"
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Sub(Imm(20) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -607,7 +607,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(1) Reg(A))\n"
       "    Branch(CS \".t\")\n"
       "    Label(\".t\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -619,7 +619,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(1) Reg(A))\n"
       "    Branch(CS \".t\")\n"
       "    Label(\".t\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -638,7 +638,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(21) Reg(A))\n"
       "    SetCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -648,7 +648,7 @@ TEST_CASE("const_arith_fold: test_const_arith_fold.py::TestConstArithFold::test_
       "    Add(Imm(21) Reg(A))\n"
       "    SetCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

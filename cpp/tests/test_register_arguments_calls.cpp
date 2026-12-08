@@ -19,9 +19,9 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestSwapLoads::test_flags
       "    Mov(Data(\"a\" 0) Reg(X) false)\n"
       "    Mov(Data(\"b\" 0) Reg(A) false)\n"
       "    Branch(EQ \".z\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "    Label(\".z\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -32,9 +32,9 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestSwapLoads::test_flags
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"b\" 0) Reg(A) false)\n"
       "    Branch(EQ \".z\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "    Label(\".z\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -53,7 +53,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestSwapLoads::test_swaps
       "    Mov(Reg(X) Data(\"b\" 0) false)\n"
       "    Mov(Data(\"a\" 0) Reg(X) false)\n"
       "    Mov(Data(\"b\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -63,7 +63,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestSwapLoads::test_swaps
       "    Mov(Reg(X) Data(\"b\" 0) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Data(\"a\" 0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -82,7 +82,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "    Mov(Reg(A) Data(\"B1\" 0) false)\n"
       "    Mov(Data(\"C2\" 0) Reg(X) false)\n"
       "    Mov(Data(\"C1\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -92,7 +92,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "    Mov(Reg(A) Data(\"B1\" 0) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"C1\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -109,7 +109,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Data(\"__local_f__d\" 0) false)\n"
       "    Mov(Data(\"__local_f__d\" 0) Reg(Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -117,7 +117,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Data(\"__local_f__d\" 0) false)\n"
       "    Mov(Reg(A) Reg(Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -137,7 +137,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"t\" 0 X) false)\n"
       "    Mov(Data(\"__local_f__i\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -148,7 +148,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"t\" 0 X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -166,7 +166,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "    Mov(Data(\"v\" 0) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"w\" 0) false)\n"
       "    Mov(Data(\"v\" 0) Reg(X) true)\n"
-      "    Return(false true false)\n"
+      "    Return(false true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -175,7 +175,7 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestTransferForLoad::test
       "    Mov(Data(\"v\" 0) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"w\" 0) false)\n"
       "    Mov(Data(\"v\" 0) Reg(X) true)\n"
-      "    Return(false true false)\n"
+      "    Return(false true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -195,9 +195,9 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestRepeatedTransfer::tes
       "    Label(\".in\")\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(PL \".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -208,9 +208,9 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestRepeatedTransfer::tes
       "    Label(\".in\")\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(PL \".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -229,9 +229,9 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestRepeatedTransfer::tes
       "    Branch(EQ \".two\")\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(PL \".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -240,9 +240,9 @@ TEST_CASE("redundant_load: test_register_arguments.py::TestRepeatedTransfer::tes
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(EQ \".two\")\n"
       "    Branch(PL \".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".two\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -263,7 +263,7 @@ TEST_CASE("dec_register_peephole: test_register_arguments.py::TestDecTransferBac
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Branch(NE \".top\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -275,7 +275,7 @@ TEST_CASE("dec_register_peephole: test_register_arguments.py::TestDecTransferBac
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Branch(NE \".top\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -296,7 +296,7 @@ TEST_CASE("dec_register_peephole: test_register_arguments.py::TestDecTransferBac
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Branch(NE \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -305,7 +305,7 @@ TEST_CASE("dec_register_peephole: test_register_arguments.py::TestDecTransferBac
       "    Label(\".top\")\n"
       "    Dec(Reg(Y))\n"
       "    Branch(NE \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -327,7 +327,7 @@ TEST_CASE("dec_register_peephole: test_register_arguments.py::TestDecTransferBac
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Branch(NE \".top\")\n"
       "    Branch(CC \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -340,7 +340,7 @@ TEST_CASE("dec_register_peephole: test_register_arguments.py::TestDecTransferBac
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Branch(NE \".top\")\n"
       "    Branch(CC \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -407,7 +407,7 @@ TEST_CASE("x_save_slot_load: test_register_arguments.py::TestXSaveSlot::test_stx
       "    Mov(Reg(X) ZP(128 0) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -416,7 +416,7 @@ TEST_CASE("x_save_slot_load: test_register_arguments.py::TestXSaveSlot::test_stx
       "    Mov(Reg(X) ZP(128 0) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }

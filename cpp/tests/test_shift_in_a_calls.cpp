@@ -20,7 +20,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_constant_store_sta
       "    Mov(Imm(0) ZP(129 0) false)\n"
       "    RotateLeft(ZP(129 0))\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -32,7 +32,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_constant_store_sta
       "    Mov(Imm(0) ZP(129 0) false)\n"
       "    RotateLeft(ZP(129 0))\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -50,7 +50,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_increment_in_a (ca
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Inc(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -59,7 +59,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_increment_in_a (ca
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -77,7 +77,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_increment_in_a (ca
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Dec(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -86,7 +86,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_increment_in_a (ca
       "    SetCarry\n"
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -104,7 +104,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 1
       "    Mov(Reg(A) ZP(128 0) true)\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -113,7 +113,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 1
       "    Mov(Reg(A) ZP(128 0) true)\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -131,7 +131,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 2
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ArithmeticShiftLeft(ZP(129 0))\n"
       "    Mov(ZP(129 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -140,7 +140,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 2
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ArithmeticShiftLeft(ZP(129 0))\n"
       "    Mov(ZP(129 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -159,7 +159,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 3
       "    Inc(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Add(ZP(129 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -169,7 +169,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 3
       "    Inc(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Add(ZP(129 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -186,7 +186,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 4
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Inc(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -194,7 +194,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_left_alone (call 4
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Inc(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -213,7 +213,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_no_reload_with_a_d
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(ZP(128 0) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -223,7 +223,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_no_reload_with_a_d
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(ZP(128 0) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -241,7 +241,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_no_reload_with_a_l
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -250,7 +250,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_no_reload_with_a_l
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -270,7 +270,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_several_shifts_and
       "    RotateRight(ZP(128 0))\n"
       "    RotateLeft(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -280,7 +280,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_several_shifts_and
       "    RotateRight(Reg(A))\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -298,7 +298,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_store_shift_reload
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -306,7 +306,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_store_shift_reload
       "  Function(\"f\" true [] [\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -324,7 +324,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_volatile_reload_is
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) true)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -333,7 +333,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_volatile_reload_is
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) true)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -355,7 +355,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_widened_byte_shift
       "    RotateLeft(ZP(129 0))\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
       "    RotateLeft(ZP(129 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -368,7 +368,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInA::test_widened_byte_shift
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    RotateLeft(ZP(129 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -386,7 +386,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_a_read_after (
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -395,7 +395,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_a_read_after (
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -413,7 +413,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_another_byte_l
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -422,7 +422,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_another_byte_l
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -440,14 +440,14 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_one_shift (cal
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    ArithmeticShiftLeft(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -467,7 +467,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_three_shifts_l
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -478,7 +478,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_three_shifts_l
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -497,7 +497,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_two_shifts (ca
       "    LogicalShiftRight(Reg(A))\n"
       "    RotateRight(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -505,7 +505,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_two_shifts (ca
       "  Function(\"f\" true [] [\n"
       "    LogicalShiftRight(ZP(128 0))\n"
       "    RotateRight(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -523,7 +523,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_volatile_left_
       "    Mov(ZP(128 0) Reg(A) true)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) true)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -532,7 +532,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftInPlace::test_volatile_left_
       "    Mov(ZP(128 0) Reg(A) true)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) true)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -554,7 +554,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_constant_count
       "    Dec(Reg(X))\n"
       "    Branch(NE \".l\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -567,7 +567,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_constant_count
       "    Dec(Reg(X))\n"
       "    Branch(NE \".l\")\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -591,7 +591,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_kept_when_loop
       "    Branch(NE \".l\")\n"
       "    Label(\".d\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Jump(\".l\" [])\n"
       "  ])\n"
       "])\n"
@@ -607,7 +607,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_kept_when_loop
       "    Branch(NE \".l\")\n"
       "    Label(\".d\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Jump(\".l\" [])\n"
       "  ])\n"
       "])\n");
@@ -634,7 +634,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_kept_when_setu
       "    Branch(NE \".l\")\n"
       "    Label(\".d\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -651,7 +651,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_kept_when_setu
       "    Branch(NE \".l\")\n"
       "    Label(\".d\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -675,7 +675,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_variable_count
       "    Branch(NE \".l\")\n"
       "    Label(\".d\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -690,7 +690,7 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_variable_count
       "    Branch(NE \".l\")\n"
       "    Label(\".d\")\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

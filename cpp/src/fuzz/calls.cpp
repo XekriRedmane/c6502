@@ -61,8 +61,9 @@ struct Param {
 
 // The structs and unions a function may return, with the type of each
 // member. The first four are 1 or 2 bytes and come back in A (and X),
-// and the last two are wider and come back through the hidden sret
-// pointer. Only the union's first member is written, and both are read.
+// `struct s4` is 3 bytes and comes back in A, X, and Y, and `struct s5`
+// is wider and comes back through the hidden sret pointer. Only the
+// union's first member is written, and both are read.
 struct Aggregate {
   std::string type;
   std::vector<Param> members;
@@ -359,8 +360,9 @@ GeneratedProgram make_program(Int seed) {
 
   // `preserves_x` and `preserves_y` come from a stream of their own as
   // well. X is left out for a 2-byte result, whose high byte comes back
-  // in X, and both are left out for a function with an inline string,
-  // which can't save a register.
+  // in X, both are left out for `struct s4`, whose 3 bytes come back in
+  // A, X, and Y, and for a function with an inline string, which can't
+  // save a register.
   py_random::Random xyrng(seed * 86028121 + 31);
   std::vector<std::string> promises(n);
   for (int i = 0; i < n; ++i) {
@@ -368,6 +370,7 @@ GeneratedProgram make_program(Int seed) {
     const std::string& ret = sigs[i].ret;
     const bool x_ok = aggregate_of(ret) == nullptr && (ret == "bool" || size.at(ret) != 2);
     const double pick = xyrng.random();
+    if (ret == "struct s4") continue;
     if (!x_ok || pick < 0.4) {
       promises[i] = "[[c6502::preserves_y]] ";
     } else if (pick < 0.7) {

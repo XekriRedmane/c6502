@@ -25,7 +25,7 @@ ir::Program fixed_point(std::string_view instrs) {
 
 TEST_CASE("peephole_fixedpoint converges") {
   SUBCASE("an empty function is unchanged") {
-    const ir::Program prog = program("Return(false false false)");
+    const ir::Program prog = program("Return(false false false false)");
     CHECK(passes::peephole_fixedpoint(prog, passes::AsmContext{}) == prog);
   }
   SUBCASE("a program with nothing to rewrite is unchanged") {
@@ -33,14 +33,14 @@ TEST_CASE("peephole_fixedpoint converges") {
     // so `asm_dead_store` keeps it live across the function's exit.
     const ir::Program prog = program(
         R"(Mov(ZP(128 0) Reg(A) false) Mov(Reg(A) Data("sink" 0) false)
-           Return(false false false))");
+           Return(false false false false))");
     CHECK(passes::peephole_fixedpoint(prog, passes::AsmContext{}) == prog);
   }
   SUBCASE("a one-byte add of 1 becomes INC") {
     CHECK(instructions(fixed_point(
               "Mov(ZP(144 0) Reg(A) false) ClearCarry Add(Imm(1) Reg(A)) "
-              "Mov(Reg(A) ZP(144 0) false) Return(false false false)")) ==
-          expect("Inc(ZP(144 0)) Return(false false false)"));
+              "Mov(Reg(A) ZP(144 0) false) Return(false false false false)")) ==
+          expect("Inc(ZP(144 0)) Return(false false false false)"));
   }
   SUBCASE("an INC and the load it makes redundant go in one sweep") {
     // Once `inc_peephole` makes the chain on $90 one INC, A still holds
@@ -52,9 +52,9 @@ TEST_CASE("peephole_fixedpoint converges") {
                  Mov(ZP(144 0) Reg(A) false) ClearCarry Add(Imm(1) Reg(A))
                  Mov(Reg(A) ZP(144 0) false)
                  Mov(ZP(128 0) Reg(A) false) Mov(Reg(A) Data("sink" 0) false)
-                 Return(false false false))")) ==
+                 Return(false false false false))")) ==
           expect(R"(Mov(ZP(128 0) Reg(A) false) Inc(ZP(144 0))
-                    Mov(Reg(A) Data("sink" 0) false) Return(false false false))"));
+                    Mov(Reg(A) Data("sink" 0) false) Return(false false false false))"));
   }
 }
 
@@ -70,7 +70,7 @@ TEST_CASE("peephole_fixedpoint stops at the cap") {
          return p;
        }}};
   try {
-    passes::run_to_fixed_point(program("Return(false false false)"), sweep);
+    passes::run_to_fixed_point(program("Return(false false false false)"), sweep);
     FAIL("the fixed point converged");
   } catch (const c6502::InternalError& e) {
     CHECK(std::string(e.what()).find("didn't converge") != std::string::npos);

@@ -18,7 +18,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_reads_a
       "    Push(Reg(A))\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -28,7 +28,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_reads_a
       "    Push(Reg(A))\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -47,7 +47,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_with_br
       "    Push(Reg(A))\n"
       "    Branch(EQ \".elsewhere\")\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -57,7 +57,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_with_br
       "    Push(Reg(A))\n"
       "    Branch(EQ \".elsewhere\")\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -76,7 +76,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_with_ca
       "    Push(Reg(A))\n"
       "    Call(\"some_helper\" [] [] None)\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -86,7 +86,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_with_ca
       "    Push(Reg(A))\n"
       "    Call(\"some_helper\" [] [] None)\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -105,7 +105,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_with_la
       "    Push(Reg(A))\n"
       "    Label(\".midbody\")\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -115,7 +115,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_with_la
       "    Push(Reg(A))\n"
       "    Label(\".midbody\")\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -134,7 +134,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_writes_
       "    Push(Reg(A))\n"
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -144,7 +144,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_body_writes_
       "    Push(Reg(A))\n"
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -164,7 +164,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_drops_pair_a
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -173,7 +173,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_drops_pair_a
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -193,7 +193,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_drops_pair_a
       "    Mov(Data(\"zpabi_p0\" 0) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -202,7 +202,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_drops_pair_a
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Data(\"zpabi_p0\" 0) Reg(Y) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -222,7 +222,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_flag_live_af
       "    Mov(Data(\"x\" 0) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Branch(EQ \".somewhere\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -233,7 +233,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_flag_live_af
       "    Mov(Data(\"x\" 0) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Branch(EQ \".somewhere\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -253,7 +253,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_nested_push_
       "    Push(Reg(A))\n"
       "    Pop(Reg(A))\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -262,7 +262,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_nested_push_
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Push(Reg(A))\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -280,14 +280,14 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_nested_push_
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Push(Reg(A))\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -312,7 +312,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_repeated_pai
       "    Mov(Data(\"b\" 0) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -324,7 +324,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestDeadPhaPla::test_repeated_pai
       "    Mov(Imm(2) Reg(A) false)\n"
       "    Mov(Data(\"b\" 0) Reg(Y) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -345,7 +345,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -357,7 +357,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -378,7 +378,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -390,7 +390,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -411,7 +411,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -423,7 +423,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -444,7 +444,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(A) Data(\"__local_f__c\" 0) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -456,7 +456,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_left_alone (call
       "    Mov(Reg(A) Data(\"__local_f__c\" 0) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -477,7 +477,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_reloads (call 1)
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -487,7 +487,7 @@ TEST_CASE("dead_pha_pla: test_dead_pha_pla.py::TestReload::test_reloads (call 1)
       "    Mov(Reg(A) Reg(Y) false)\n"
       "    Mov(Data(\"__local_f__c\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

@@ -21,7 +21,7 @@ TEST_CASE("tac_to_asm: test_tac_to_asm.py::TestTranslateProgram::test_full_tree 
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(42) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }

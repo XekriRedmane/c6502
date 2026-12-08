@@ -15,7 +15,7 @@ std::string run(const std::string& instrs) {
   return instructions(c6502::passes::apply_via_a_store_fold(program(instrs)));
 }
 
-const std::string kRet = "Return(false false false) ";
+const std::string kRet = "Return(false false false false) ";
 const std::string kM = R"(Data("m" 0))";
 
 }  // namespace

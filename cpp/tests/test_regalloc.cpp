@@ -136,7 +136,7 @@ TEST_CASE("coalescing: the check by bytes allows a byte that is dead") {
     Mov(Pseudo("p" 1) Reg(A) false)
     Mov(Pseudo("s" 0) Pseudo("p" 0) false)
     Mov(Pseudo("p" 0) Reg(A) false)
-    Return(true false false))"),
+    Return(true false false false))"),
                                         g);
   CHECK(r.resolve("s") == "p");
   CHECK(r.offset_of("s") == 0);
@@ -149,7 +149,7 @@ TEST_CASE("coalescing: the check by bytes rejects a byte that is live") {
     Mov(Pseudo("p" 0) Reg(A) false)
     Mov(Pseudo("s" 0) Pseudo("p" 0) false)
     Mov(Pseudo("p" 0) Reg(A) false)
-    Return(true false false))"),
+    Return(true false false false))"),
                                         g);
   CHECK(r.resolve("s") == "s");
 }
@@ -163,7 +163,7 @@ TEST_CASE("coalescing: the check by bytes allows a copy of a live byte") {
     Mov(Pseudo("p" 1) Reg(A) false)
     Mov(Pseudo("s" 0) Reg(A) false)
     Mov(Pseudo("p" 0) Reg(A) false)
-    Return(true false false))"),
+    Return(true false false false))"),
                                         g);
   CHECK(r.resolve("s") == "p");
 }
@@ -178,7 +178,7 @@ TEST_CASE("coalescing: the check by bytes rejects a later write") {
     Mov(Pseudo("p" 1) Reg(A) false)
     Mov(Pseudo("s" 0) Reg(A) false)
     Mov(Pseudo("p" 0) Reg(A) false)
-    Return(true false false))"),
+    Return(true false false false))"),
                                         g);
   CHECK(r.resolve("s") == "s");
 }
@@ -265,7 +265,7 @@ TEST_CASE("coalescing: an interfering carry byte isn't merged") {
   const auto r = passes::coalesce_moves(
       function(carry_byte(R"(Pseudo("t" 1))", R"(Pseudo("s" 0))") +
                R"(Mov(Pseudo("t" 1) Reg(A) false) Mov(Pseudo("s" 0) Reg(A) false)
-                  Return(false false false))"),
+                  Return(false false false false))"),
       g);
   CHECK(r.resolve("s") == "s");
 }
@@ -412,7 +412,7 @@ TEST_CASE("liveness: a Phi's source is live out of its predecessor") {
     Label(".f@0") Mov(Imm(0) Pseudo("h0" 0) false) Label(".loop")
     Phi(Pseudo("h1" 0) [AsmPhiArg(".f@0" Pseudo("h0" 0)) AsmPhiArg(".loop" Pseudo("h2" 0))])
     Mov(Pseudo("h1" 0) Reg(A) false) Add(Imm(0) Reg(A)) Mov(Reg(A) Pseudo("h2" 0) false)
-    Branch(NE ".loop") Return(false false false))");
+    Branch(NE ".loop") Return(false false false false))");
   const auto live = passes::compute_liveness(fn);
   CHECK(tagged::encode<tagged::LivenessC>(passes::liveness_record(live)) ==
         R"({"object": "passes.optimization_asm.liveness.Liveness", "fields": {"blocks": [{"tuple": [0, 0, [], [2]]}, {"tuple": [1, 0, [4], []]}, {"tuple": [2, 2, [0], [3]]}, {"tuple": [3, 6, [2, 3], [3, 4]]}, {"tuple": [4, 1, [3], [1]]}], "block_order": [2, 3, 4], "live_in": {"dict": [[0, {"set": []}], [1, {"set": []}], [2, {"set": []}], [3, {"set": []}], [4, {"set": []}]]}, "live_out": {"dict": [[0, {"set": []}], [1, {"set": []}], [2, {"set": ["h0"]}], [3, {"set": ["h2"]}], [4, {"set": []}]]}}})");
@@ -436,13 +436,13 @@ TEST_CASE("interference: the SSA forms of the Python tests") {
       // Two locals whose lifetimes are disjoint share a byte.
       {R"(Label(".main@asm_ssa_block@0") Mov(Imm(1) Pseudo("%a.b0.v1" 0) false)
           Mov(Pseudo("%a.b0.v1" 0) Reg(A) false) Mov(Imm(2) Pseudo("%b.b0.v1" 0) false)
-          Mov(Pseudo("%b.b0.v1" 0) Reg(A) false) Return(true false false))",
+          Mov(Pseudo("%b.b0.v1" 0) Reg(A) false) Return(true false false false))",
        R"({"object": "passes.optimization.interference.InterferenceGraph", "fields": {"nodes": {"dict": [["%a.b0.v1", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%a.b0.v1", "width": 1, "lives_across_call": false}}], ["%b.b0.v1", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%b.b0.v1", "width": 1, "lives_across_call": false}}]]}, "adj": {"dict": []}}})",
        R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["%b.b0.v1", 128], ["%a.b0.v1", 128]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})"},
       // Two that overlap get different bytes.
       {R"(Label(".main@asm_ssa_block@0") Mov(Imm(1) Pseudo("%a.b0.v1" 0) false)
           Mov(Imm(2) Pseudo("%b.b0.v1" 0) false)
-          Compare(Pseudo("%a.b0.v1" 0) Pseudo("%b.b0.v1" 0)) Return(true false false))",
+          Compare(Pseudo("%a.b0.v1" 0) Pseudo("%b.b0.v1" 0)) Return(true false false false))",
        R"({"object": "passes.optimization.interference.InterferenceGraph", "fields": {"nodes": {"dict": [["%a.b0.v1", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%a.b0.v1", "width": 1, "lives_across_call": false}}], ["%b.b0.v1", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%b.b0.v1", "width": 1, "lives_across_call": false}}]]}, "adj": {"dict": [["%a.b0.v1", {"set": ["%b.b0.v1"]}], ["%b.b0.v1", {"set": ["%a.b0.v1"]}]]}}})",
        R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["%b.b0.v1", 128], ["%a.b0.v1", 129]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})"},
       // Two pointers live at once get blocks of 2 bytes that don't
@@ -450,7 +450,7 @@ TEST_CASE("interference: the SSA forms of the Python tests") {
       {R"(Label(".main@asm_ssa_block@0") LoadAddress(Pseudo("%x" 0) Pseudo("%p" 0))
           LoadAddress(Pseudo("%y" 0) Pseudo("%q" 0)) Mov(Pseudo("%p" 0) Reg(A) false)
           Mov(Pseudo("%q" 0) Reg(A) false) Mov(Pseudo("%p" 1) Reg(A) false)
-          Mov(Pseudo("%q" 1) Reg(A) false) Return(false false false))",
+          Mov(Pseudo("%q" 1) Reg(A) false) Return(false false false false))",
        R"({"object": "passes.optimization.interference.InterferenceGraph", "fields": {"nodes": {"dict": [["%p", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%p", "width": 2, "lives_across_call": false}}], ["%q", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%q", "width": 2, "lives_across_call": false}}]]}, "adj": {"dict": [["%p", {"set": ["%q"]}], ["%q", {"set": ["%p"]}]]}}})",
        R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["%q", 128], ["%p", 130]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})"},
       // A byte live across a LoadAddress avoids both bytes of the
@@ -458,7 +458,7 @@ TEST_CASE("interference: the SSA forms of the Python tests") {
       {R"(Label(".main@asm_ssa_block@0") Mov(Imm(42) Pseudo("%v.b0.v1" 0) false)
           LoadAddress(Pseudo("%x" 0) Pseudo("%p" 0)) Mov(Pseudo("%v.b0.v1" 0) Reg(A) false)
           Mov(Pseudo("%p" 0) Reg(A) false) Mov(Pseudo("%p" 1) Reg(A) false)
-          Return(false false false))",
+          Return(false false false false))",
        R"({"object": "passes.optimization.interference.InterferenceGraph", "fields": {"nodes": {"dict": [["%p", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%p", "width": 2, "lives_across_call": false}}], ["%v.b0.v1", {"object": "passes.optimization.interference.InterferenceNode", "fields": {"name": "%v.b0.v1", "width": 1, "lives_across_call": false}}]]}, "adj": {"dict": [["%p", {"set": ["%v.b0.v1"]}], ["%v.b0.v1", {"set": ["%p"]}]]}}})",
        R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["%p", 128], ["%v.b0.v1", 130]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})"},
   };
@@ -479,7 +479,7 @@ TEST_CASE("interference: a BCD chain's destination byte interferes with later so
     DecimalArith(false [Pseudo("x0" 0) Pseudo("x1" 0)] [Pseudo("y0" 0) Pseudo("y1" 0)]
                  [Pseudo("d0" 0) Pseudo("d1" 0)])
     Mov(Pseudo("d0" 0) Reg(A) false) Mov(Pseudo("d1" 0) Reg(X) false)
-    Return(true true false))");
+    Return(true true false false))");
   const auto live = passes::compute_liveness(fn);
   const auto g = passes::build_interference(fn, live);
   CHECK(graph_json(g) ==
@@ -530,7 +530,7 @@ TEST_CASE("regalloc: a value that fits nowhere is spilled") {
   const std::set<asdl::Int> blocked{0x81};
   const auto c = color(R"(Mov(Imm(1) Pseudo("a" 0) false) Mov(Imm(2) Pseudo("b" 0) false)
                           Mov(Imm(3) Pseudo("c" 0) false) Compare(Pseudo("a" 0) Pseudo("b" 0))
-                          Compare(Pseudo("c" 0) Imm(0)) Return(false false false))",
+                          Compare(Pseudo("c" 0) Imm(0)) Return(false false false false))",
                        nullptr, passes::Range{.start = 0x80, .stop = 0x83}, &blocked);
   CHECK(coloring_json(c) ==
         R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["c", 128], ["b", 130]]}, "spilled": {"set": ["a"]}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})");
@@ -539,7 +539,7 @@ TEST_CASE("regalloc: a value that fits nowhere is spilled") {
 TEST_CASE("regalloc: a register local that can't be pinned is an error") {
   const OrderedMap<std::string, std::string> pins{{"P", "Y"}};
   try {
-    color(R"(Mov(Imm(3) Pseudo("P" 0) false) Add(Pseudo("P" 0) Reg(A)) Return(true false false))",
+    color(R"(Mov(Imm(3) Pseudo("P" 0) false) Add(Pseudo("P" 0) Reg(A)) Return(true false false false))",
           &pins);
     FAIL("no error");
   } catch (const CompileError& e) {
@@ -554,7 +554,7 @@ TEST_CASE("regalloc: a register local that can't be pinned is an error") {
 TEST_CASE("regalloc: a register local is pinned to Y") {
   const OrderedMap<std::string, std::string> pins{{"P", "Y"}};
   const auto c = color(R"(Mov(Imm(0) Pseudo("P.b0.v1" 0) false) Inc(Pseudo("P.b0.v1" 0))
-                          Compare(Pseudo("P.b0.v1" 0) Imm(5)) Return(false false false))",
+                          Compare(Pseudo("P.b0.v1" 0) Imm(5)) Return(false false false false))",
                        &pins);
   CHECK(coloring_json(c) ==
         R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": []}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": [["P.b0.v1", "Y"]]}}})");
@@ -564,7 +564,7 @@ constexpr const char* kCarryLoop = R"(
   Label(".f@0") Mov(Imm(0) Pseudo("h0" 0) false) Label(".loop")
   Phi(Pseudo("h1" 0) [AsmPhiArg(".f@0" Pseudo("h0" 0)) AsmPhiArg(".loop" Pseudo("h2" 0))])
   Mov(Pseudo("h1" 0) Reg(A) false) Add(Imm(0) Reg(A)) Mov(Reg(A) Pseudo("h2" 0) false)
-  Branch(NE ".loop") Return(false false false))";
+  Branch(NE ".loop") Return(false false false false))";
 
 TEST_CASE("regalloc: both carry bytes go in X, or neither") {
   const auto fn = function(kCarryLoop);
@@ -585,7 +585,7 @@ TEST_CASE("regalloc: a value stays in Y across a call that preserves Y") {
   const char* body = R"(Mov(Imm(0) Pseudo("i" 0) false) Mov(Pseudo("i" 0) Reg(A) false)
     Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false) Call("rom" [] %s None)
     Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
-    Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false))";
+    Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false false))";
   const auto with = [&](const char* preserves) {
     std::string text = body;
     text.replace(text.find("%s"), 2, preserves);
@@ -600,7 +600,7 @@ TEST_CASE("regalloc: a value stays in Y across a call that preserves Y") {
 
 TEST_CASE("regalloc: a value stays in a caller-saved byte across a helper's call") {
   const auto fn = function(R"(Mov(Imm(5) Pseudo("v" 0) false) Call("mul8" [] [] None)
-    Mov(Pseudo("v" 0) Reg(A) false) Return(true false false))");
+    Mov(Pseudo("v" 0) Reg(A) false) Return(true false false false))");
   const auto live = passes::compute_liveness(fn);
   // With `mul8` not marked pool-safe, `v` takes the first callee-saved
   // byte, $C0.
@@ -623,7 +623,7 @@ TEST_CASE("regalloc: a helper's name that the program uses for a function isn't 
   CHECK_FALSE(all.contains("mul64"));
   CHECK_FALSE(all.contains("icall"));
   asm_ast::Program prog;
-  prog.top_level.emplace_back(function(R"(Return(false false false))"));
+  prog.top_level.emplace_back(function(R"(Return(false false false false))"));
   std::get<asm_ast::Function>(prog.top_level[0]).name = "mul8";
   passes::SymbolTable symbols;
   symbols.insert_or_assign(
@@ -643,7 +643,7 @@ TEST_CASE("regalloc: a read of a frame slot loads Y") {
     Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false)
     Mov(Pseudo("p" 0) Reg(A) false) Mov(Reg(A) Pseudo("u" 0) false)
     Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
-    Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false))");
+    Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false false))");
   const auto live = passes::compute_liveness(fn);
   const auto g = passes::build_interference(fn, live);
   const auto elig = passes::scan_function(fn);
@@ -668,7 +668,7 @@ TEST_CASE("regalloc: a spilled value's access loads Y") {
     Mov(Imm(1) Pseudo("a" 0) false) Mov(Imm(2) Pseudo("b" 0) false)
     Mov(Imm(3) Pseudo("c" 0) false) Compare(Pseudo("a" 0) Pseudo("b" 0))
     Compare(Pseudo("c" 0) Imm(0)) Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
-    Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false))");
+    Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false false))");
   const auto live = passes::compute_liveness(fn);
   const auto g = passes::build_interference(fn, live);
   const auto elig = passes::scan_function(fn);
@@ -695,7 +695,7 @@ args {"args": [{"object": "passes.optimization.interference.InterferenceGraph", 
 context {"layout":[0,2,4,32,36],"user_zp_globals":[],"user_zp_bytes":[]}
 input
 Function("f" true [] [
-  Return(true false false)
+  Return(true false false false)
 ])
 output-json
 null

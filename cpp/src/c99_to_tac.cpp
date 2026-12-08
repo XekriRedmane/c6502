@@ -2082,7 +2082,7 @@ bool Translator::returns_carry_struct(std::string_view fn_name) const {
 
 // Returns whether a function `fn_name` (null for a call through a
 // pointer) that returns `ret` returns it through a hidden sret pointer.
-// A struct or union of 1 or 2 bytes comes back in A (and X) instead,
+// A struct or union of 1 to 3 bytes comes back in A, X, and Y instead,
 // and so does a `return_bool_in_carry` struct, with its flag in the
 // carry.
 bool Translator::returns_through_sret(const Type& ret, const std::string* fn_name) const {

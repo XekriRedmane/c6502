@@ -26,12 +26,12 @@ TEST_CASE("bcd_in_place adds into an indexed byte in place") {
     Mov(IndexedData("cnt" 0 X) Reg(A) false) Mov(Reg(A) Data("__local_f__0" 0) false)
     DecimalArith(false [Data("__local_f__0" 0)] [Imm(1)] [Data("__local_f__0" 0)])
     Mov(Data("__local_f__0" 0) Reg(A) false) Mov(Reg(A) IndexedData("cnt" 0 X) false)
-    Mov(IndexedData("cnt" 0 X) Reg(A) false) Branch(EQ ".z") Return(false false false)
-    Label(".z") Return(false false false))");
+    Mov(IndexedData("cnt" 0 X) Reg(A) false) Branch(EQ ".z") Return(false false false false)
+    Label(".z") Return(false false false false))");
   const auto want = function(R"(
     DecimalArith(false [IndexedData("cnt" 0 X)] [Imm(1)] [IndexedData("cnt" 0 X)])
-    Mov(IndexedData("cnt" 0 X) Reg(A) false) Branch(EQ ".z") Return(false false false)
-    Label(".z") Return(false false false))");
+    Mov(IndexedData("cnt" 0 X) Reg(A) false) Branch(EQ ".z") Return(false false false false)
+    Label(".z") Return(false false false false))");
   CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(want));
 }
 
@@ -40,11 +40,11 @@ TEST_CASE("bcd_in_place moves the store of a checked add above the carry's captu
     DecimalArith(false [IndexedData("cnt" 0 X)] [Imm(1)] [Data("__local_f__1" 0)])
     Mov(Imm(0) Reg(A) false) RotateLeft(Reg(A)) Mov(Reg(A) ZP(144 0) false)
     Mov(Data("__local_f__1" 0) Reg(A) false) Mov(Reg(A) IndexedData("cnt" 0 X) false)
-    Mov(ZP(144 0) Reg(A) false) Return(true false false))");
+    Mov(ZP(144 0) Reg(A) false) Return(true false false false))");
   const auto want = function(R"(
     DecimalArith(false [IndexedData("cnt" 0 X)] [Imm(1)] [IndexedData("cnt" 0 X)])
     Mov(Imm(0) Reg(A) false) RotateLeft(Reg(A)) Mov(Reg(A) ZP(144 0) false)
-    Mov(ZP(144 0) Reg(A) false) Return(true false false))");
+    Mov(ZP(144 0) Reg(A) false) Return(true false false false))");
   // The slot's address keeps it apart from the byte at $90.
   const SymbolAddrs slots{{"__local_f__1", 0x91}};
   CHECK(dump(apply_bcd_in_place(in, kCtx, slots)) == dump(want));
@@ -54,10 +54,10 @@ TEST_CASE("bcd_in_place keeps a branch on the carry after the chain") {
   const auto in = function(R"(
     DecimalArith(false [Data("m" 0)] [Imm(1)] [Data("__local_f__1" 0)])
     Mov(Data("__local_f__1" 0) Reg(A) false) Mov(Reg(A) IndexedData("cnt" 0 X) false)
-    Branch(CC ".e") Call("g" [] [] None) Label(".e") Return(false false false))");
+    Branch(CC ".e") Call("g" [] [] None) Label(".e") Return(false false false false))");
   const auto want = function(R"(
     DecimalArith(false [Data("m" 0)] [Imm(1)] [IndexedData("cnt" 0 X)])
-    Branch(CC ".e") Call("g" [] [] None) Label(".e") Return(false false false))");
+    Branch(CC ".e") Call("g" [] [] None) Label(".e") Return(false false false false))");
   CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(want));
 }
 
@@ -68,28 +68,28 @@ TEST_CASE("bcd_in_place leaves the slots it can't fold") {
     const auto in = function(R"(
       DecimalArith(false [Data("m" 0)] [Imm(1)] [Data("__local_f__1" 0)])
       Mov(Data("__local_f__1" 0) Reg(A) false) Mov(Reg(A) IndexedData("cnt" 0 X) false)
-      Branch(EQ ".e") Call("g" [] [] None) Label(".e") Return(false false false))");
+      Branch(EQ ".e") Call("g" [] [] None) Label(".e") Return(false false false false))");
     CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
   }
   SUBCASE("the loaded slot is read again") {
     const auto in = function(R"(
       Mov(IndexedData("cnt" 0 X) Reg(A) false) Mov(Reg(A) Data("__local_f__0" 0) false)
       DecimalArith(false [Data("__local_f__0" 0)] [Imm(1)] [Data("m" 0)])
-      Mov(Data("__local_f__0" 0) Reg(A) false) Return(true false false))");
+      Mov(Data("__local_f__0" 0) Reg(A) false) Return(true false false false))");
     CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
   }
   SUBCASE("an index in Y beside a soft-stack operand, whose LDY #off changes Y") {
     const auto in = function(R"(
       Mov(IndexedData("cnt" 0 Y) Reg(A) false) Mov(Reg(A) Data("__local_f__0" 0) false)
       DecimalArith(false [Data("__local_f__0" 0)] [Frame(3)] [Data("m" 0)])
-      Return(false false false))");
+      Return(false false false false))");
     CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
   }
   SUBCASE("the code between the chain and the store changes the index") {
     const auto in = function(R"(
       DecimalArith(false [Data("m" 0)] [Imm(1)] [Data("__local_f__1" 0)])
       Mov(Data("n" 0) Reg(X) false) Mov(Data("__local_f__1" 0) Reg(A) false)
-      Mov(Reg(A) IndexedData("cnt" 0 X) false) Return(false false false))");
+      Mov(Reg(A) IndexedData("cnt" 0 X) false) Return(false false false false))");
     CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
   }
 }

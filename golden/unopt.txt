@@ -4349,7 +4349,7 @@ end
 job tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions_client.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions_client.c: error: function 'main': its locals need 450 bytes on the soft stack, but a frame holds at most 253 (local_bytes 450 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "tests/chapter_18/valid/params_and_returns/libraries/return_calling_conventions_client.c: error: function 'main': its locals need 448 bytes on the soft stack, but a frame holds at most 253 (local_bytes 448 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes.c", "-S", "-o", "out.s"]
@@ -4359,7 +4359,7 @@ end
 job tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 884 bytes on the soft stack, but a frame holds at most 253 (local_bytes 884 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "tests/chapter_18/valid/params_and_returns/libraries/retval_struct_sizes_client.c: error: function 'main': its locals need 882 bytes on the soft stack, but a frame holds at most 253 (local_bytes 882 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c
 run ["c6502", "tests/chapter_18/valid/params_and_returns/return_big_struct_on_page_boundary.c", "-S", "-o", "out.s"]

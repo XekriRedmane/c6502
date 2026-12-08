@@ -17,7 +17,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(Imm(99) Reg(A) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -25,7 +25,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(99) Reg(A) false)\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -43,7 +43,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -52,7 +52,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -71,7 +71,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(NE \"L\")\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -80,7 +80,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Branch(NE \"L\")\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -99,10 +99,10 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(NE \"L\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\"L\")\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -112,10 +112,10 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(NE \"L\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\"L\")\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -133,7 +133,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Call(\"foo\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -141,7 +141,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Call(\"foo\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -158,14 +158,14 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"x\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"x\" 0) Reg(Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -182,7 +182,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -190,7 +190,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -207,7 +207,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Frame(4) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -215,7 +215,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Frame(4) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -232,14 +232,14 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(5) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(5) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -256,7 +256,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Indirect(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -264,7 +264,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(Indirect(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -281,7 +281,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -289,7 +289,7 @@ TEST_CASE("direct_index_load: test_direct_index_load.py::TestDirectIndexLoadUnit
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

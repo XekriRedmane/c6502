@@ -18,7 +18,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestStepInA::test_folds (ca
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -27,7 +27,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestStepInA::test_folds (ca
       "    Mov(IndexedData(\"floor_ceil\" 0 X) Reg(Y) false)\n"
       "    Inc(Reg(Y))\n"
       "    Compare(Reg(Y) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -46,7 +46,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestStepInA::test_folds (ca
       "    SetCarry\n"
       "    Sub(Imm(1) Reg(A))\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -55,7 +55,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestStepInA::test_folds (ca
       "    Mov(IndexedData(\"floor_ceil\" 0 X) Reg(Y) false)\n"
       "    Dec(Reg(Y))\n"
       "    Compare(Reg(Y) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -76,7 +76,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestStepInA::test_v_read_af
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Branch(VS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -88,7 +88,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestStepInA::test_v_read_af
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Branch(VS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -109,9 +109,9 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestInc::test_5_atom_inc_pa
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Branch(EQ \".skip\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".skip\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -121,9 +121,9 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestInc::test_5_atom_inc_pa
       "    Inc(Reg(Y))\n"
       "    Compare(Reg(Y) Data(\"beam_y\" 0))\n"
       "    Branch(EQ \".skip\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".skip\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -143,7 +143,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestInc::test_dec_form_fold
       "    Dec(Data(\"__local_f__0\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -152,7 +152,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestInc::test_dec_form_fold
       "    Mov(IndexedData(\"tbl\" 0 X) Reg(Y) false)\n"
       "    Dec(Reg(Y))\n"
       "    Compare(Reg(Y) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -173,7 +173,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Mov(Reg(A) Data(\"sink\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -185,7 +185,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Mov(Reg(A) Data(\"sink\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -205,7 +205,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Inc(Data(\"__local_f__0\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Indirect(0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -216,7 +216,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Inc(Data(\"__local_f__0\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Indirect(0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -236,7 +236,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Inc(Data(\"__local_f__0\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -247,7 +247,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Inc(Data(\"__local_f__0\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -268,7 +268,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Data(\"sink\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -280,7 +280,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Mov(Data(\"__local_f__0\" 0) Data(\"sink\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -302,7 +302,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Mov(IndexedData(\"tbl2\" 0 Y) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -315,7 +315,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestSkips::test_skips_when_
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"beam_y\" 0))\n"
       "    Mov(IndexedData(\"tbl2\" 0 Y) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -337,7 +337,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestTmpLiveness::test_bit_t
       "    Compare(Reg(A) Imm(9))\n"
       "    Mov(Imm(0) Reg(Y) false)\n"
       "    BitTest(Data(\"flags\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -348,7 +348,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestTmpLiveness::test_bit_t
       "    Compare(Reg(Y) Imm(9))\n"
       "    Mov(Imm(0) Reg(Y) false)\n"
       "    BitTest(Data(\"flags\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -371,7 +371,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestTmpLiveness::test_skips
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(9))\n"
       "    Branch(NE \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -385,7 +385,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestTmpLiveness::test_skips
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(9))\n"
       "    Branch(NE \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -405,7 +405,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestTmpLiveness::test_skips
       "    Inc(Data(\"top\" 0))\n"
       "    Mov(Data(\"top\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(9))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -416,7 +416,7 @@ TEST_CASE("index_inc_cmp_y: test_index_inc_cmp_y.py::TestTmpLiveness::test_skips
       "    Inc(Data(\"top\" 0))\n"
       "    Mov(Data(\"top\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(9))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

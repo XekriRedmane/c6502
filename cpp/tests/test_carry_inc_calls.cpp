@@ -18,7 +18,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_a_read_after_unc
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -28,7 +28,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_a_read_after_unc
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -52,7 +52,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_add_run_becomes_
       "    Mov(ZP(131 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(131 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -65,7 +65,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_add_run_becomes_
       "    Branch(NE \".carry_inc@0\")\n"
       "    Inc(ZP(131 0))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -86,7 +86,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_carry_read_after
       "    Mov(ZP(130 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(131 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -98,7 +98,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_carry_read_after
       "    Mov(ZP(130 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(131 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -116,7 +116,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_different_destin
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -125,7 +125,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_different_destin
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -143,7 +143,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_frame_operand_un
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Frame(3) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -152,7 +152,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_frame_operand_un
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Frame(3) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -174,7 +174,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_in_place_add_bec
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -187,7 +187,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_in_place_add_bec
       "    Branch(CC \".carry_inc@0\")\n"
       "    Inc(ZP(129 0))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -205,7 +205,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_in_place_subtrac
       "    Mov(Data(\"g\" 1) Reg(A) false)\n"
       "    Sub(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"g\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -214,7 +214,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_in_place_subtrac
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(Data(\"g\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -233,7 +233,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_label_numbering_
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -243,7 +243,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_label_numbering_
       "    Branch(CC \".carry_inc@5\")\n"
       "    Inc(ZP(129 0))\n"
       "    Label(\".carry_inc@5\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -261,13 +261,13 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_labels_distinct_
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" true [] [\n"
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -276,13 +276,13 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_labels_distinct_
       "    Branch(CC \".carry_inc@0\")\n"
       "    Inc(ZP(129 0))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" true [] [\n"
       "    Branch(CC \".carry_inc@1\")\n"
       "    Inc(ZP(129 0))\n"
       "    Label(\".carry_inc@1\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -301,9 +301,9 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_register_keeps_t
       "    Sub(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(CC \".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -314,9 +314,9 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_register_keeps_t
       "    Dec(Reg(X))\n"
       "    Label(\".carry_inc@0\")\n"
       "    Branch(CC \".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -335,9 +335,9 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_register_keeps_t
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(CC \".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -349,9 +349,9 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_register_keeps_t
       "    ClearCarry\n"
       "    Label(\".carry_inc@0\")\n"
       "    Branch(CC \".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -372,7 +372,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_subtract_run_rew
       "    Mov(ZP(130 0) Reg(A) false)\n"
       "    Sub(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -384,7 +384,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_subtract_run_rew
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(ZP(130 0))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -402,7 +402,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_volatile_unchang
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) true)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -411,7 +411,7 @@ TEST_CASE("carry_inc: test_carry_inc.py::TestCarryIncUnit::test_volatile_unchang
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) ZP(129 0) true)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -466,7 +466,7 @@ TEST_CASE("coalesce_moves: test_carry_inc.py::TestCarryByteCoalescing::test_inte
       "  Mov(Reg(A) Pseudo(\"s\" 0) false)\n"
       "  Mov(Pseudo(\"t\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"s\" 0) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.coalescing.CoalesceResult\", \"fields\": {\"representative\": {\"dict\": []}, \"byte_offset\": {\"dict\": []}}}\n");

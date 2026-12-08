@@ -76,7 +76,7 @@ TEST_CASE("translate_function: test_tac_to_asm.py::TestTranslateShortCircuitAtom
         "  Mov(Imm(0) Pseudo(\"%0\" 0) false)\n"
         "  Label(\".and_end@1\")\n"
         "  Mov(Pseudo(\"%0\" 0) Reg(A) false)\n"
-        "  Ret(0 0 true false [] false)\n"
+        "  Ret(0 0 true false [] false false)\n"
         "])\n"
       });
 }
@@ -299,7 +299,7 @@ TEST_CASE("translate_function: test_tac_to_asm.py::TestTranslateFunction::test_f
         "  Add(Imm(1) Reg(A))\n"
         "  Mov(Reg(A) Pseudo(\"%0\" 0) false)\n"
         "  Mov(Pseudo(\"%0\" 0) Reg(A) false)\n"
-        "  Ret(0 0 true false [] false)\n"
+        "  Ret(0 0 true false [] false false)\n"
         "])\n"
       });
 }

@@ -423,14 +423,14 @@ bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::si
         continue;
       }
       if (const auto* ret = as<ir::Return>(ins)) {
-        if (r == 'X' && ret->save_x) {
+        if (r == 'X' ? ret->save_x : ret->save_y) {
           return false;
         }
         path_done = true;
         continue;
       }
       if (const auto* ret = as<ir::Ret>(ins)) {
-        if (r == 'X' && ret->save_x) {
+        if (r == 'X' ? ret->save_x : ret->save_y) {
           return false;
         }
         path_done = true;

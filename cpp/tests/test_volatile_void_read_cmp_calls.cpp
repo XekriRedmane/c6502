@@ -16,7 +16,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "  Function(\"f\" true [] [\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -24,7 +24,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(A) Indirect(0))\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -43,7 +43,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -53,7 +53,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -72,7 +72,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    And(Imm(128) Reg(A))\n"
       "    Branch(EQ \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -82,7 +82,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    And(Imm(128) Reg(A))\n"
       "    Branch(EQ \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -100,7 +100,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    ClearCarry\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Compare(Reg(A) Imm(5))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -109,7 +109,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    ClearCarry\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Compare(Reg(A) Imm(5))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -127,7 +127,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    ClearCarry\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -136,7 +136,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    ClearCarry\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -154,7 +154,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    ClearCarry\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Or(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -163,7 +163,7 @@ TEST_CASE("volatile_void_read_cmp: test_volatile_void_read_cmp.py::TestVolatileV
       "    ClearCarry\n"
       "    Mov(Indirect(0) Reg(A) true)\n"
       "    Or(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

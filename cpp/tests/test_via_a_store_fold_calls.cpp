@@ -16,14 +16,14 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestFold::test_txa_sta_da
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -40,14 +40,14 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestFold::test_tya_sta_zp
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(133 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(Y) ZP(133 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -64,7 +64,7 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestSkips::test_skips_ind
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Indirect(0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -72,7 +72,7 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestSkips::test_skips_ind
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Indirect(0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -89,7 +89,7 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestSkips::test_skips_vol
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -97,7 +97,7 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestSkips::test_skips_vol
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -140,7 +140,7 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestSkips::test_skips_whe
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Branch(NE \".skip\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -149,7 +149,7 @@ TEST_CASE("via_a_store_fold: test_via_a_store_fold.py::TestSkips::test_skips_whe
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Branch(NE \".skip\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -170,7 +170,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Branch(EQ \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -182,7 +182,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Branch(EQ \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -204,7 +204,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Compare(Reg(A) Imm(10))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -217,7 +217,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Compare(Reg(A) Imm(10))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -237,7 +237,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Mov(Reg(A) Data(\"__local_f__d\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(10))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -246,7 +246,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Mov(Data(\"OPERANDS\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"__local_f__d\" 0) false)\n"
       "    Compare(Reg(A) Imm(10))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -267,7 +267,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(10))\n"
       "    Mov(Reg(X) Data(\"__local_f__d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -277,7 +277,7 @@ TEST_CASE("copy_through_index: test_via_a_store_fold.py::TestCopyThroughIndex::t
       "    Mov(Reg(Y) Data(\"__local_f__d\" 0) false)\n"
       "    Compare(Reg(A) Imm(10))\n"
       "    Mov(Reg(X) Data(\"__local_f__d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

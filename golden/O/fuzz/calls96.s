@@ -34,39 +34,37 @@ __zpabi_f4__p1_0	EQU	$91
 __zpabi_f4__p1_1	EQU	$92
 __local_main__0	EQU	$93
 __local_main__1	EQU	$94
-__local_main__2	EQU	$95
-__local_main__3	EQU	$96
-__local_main__4	EQU	$97
-__local_main__8	EQU	$9B
-__local_main__m	EQU	$9C
-__local_f0__compound_literal_2	EQU	$9F
-__local_f0__compound_literal_0	EQU	$A1
-__local_f0__0	EQU	$A2
-__local_f0__1	EQU	$A3
-__local_f0__2	EQU	$A4
-__local_f0__3	EQU	$A5
-__local_f0__4	EQU	$A6
-__local_f0__7	EQU	$A9
-__local_f0__8	EQU	$AA
-__local_f0__9	EQU	$AB
-__local_f0__10	EQU	$AC
-__local_f0__11	EQU	$AD
-__local_f0__12	EQU	$AE
-__local_f0__box2	EQU	$AF
-__local_f2__0	EQU	$B2
-__local_f2__1	EQU	$B3
-__local_f2__2	EQU	$B4
-__local_f2__3	EQU	$B5
-__local_f2__p2_1	EQU	$B6
-__local_f2__p2_0	EQU	$B7
-__local_f2__4	EQU	$B8
+__local_main__m_0	EQU	$95
+__local_main__m_1	EQU	$96
+__local_main__m_2	EQU	$97
+__local_main__5	EQU	$9B
+__local_f0__compound_literal_2	EQU	$9C
+__local_f0__compound_literal_1	EQU	$9D
+__local_f0__compound_literal_0	EQU	$9E
+__local_f0__0	EQU	$9F
+__local_f0__1	EQU	$A0
+__local_f0__2	EQU	$A1
+__local_f0__3	EQU	$A2
+__local_f0__4	EQU	$A3
+__local_f0__7	EQU	$A6
+__local_f0__8	EQU	$A7
+__local_f0__9	EQU	$A8
+__local_f0__10	EQU	$A9
+__local_f0__box2	EQU	$AA
+__local_f2__0	EQU	$AD
+__local_f2__1	EQU	$AE
+__local_f2__2	EQU	$AF
+__local_f2__3	EQU	$B0
+__local_f2__p2_1	EQU	$B1
+__local_f2__p2_0	EQU	$B2
+__local_f2__4	EQU	$B3
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p0_4,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__12,__local_f0__box2,__local_f0__14,__local_f0__15 indirect=false in_cycle=false param_regs=A,X,,,,,,,S,S
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p0_4,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__box2,__local_f0__12,__local_f0__13 indirect=false in_cycle=false param_regs=,,,,,,S,S
 ; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__pc,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3,__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__p2_1,__local_f2__p2_0,__local_f2__4,__local_f2__5 indirect=false in_cycle=false param_regs=S,S,,,,,,,A,X,C,,,,, carry=true
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p3,__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__py locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,,A,,,X,,, carry=true
 ; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__pc,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals= indirect=false in_cycle=false param_regs=A,,,C,S,S
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__m_0,__local_main__m_1,__local_main__m_2,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; call f0 -> f2
 ; call f0 -> f4
 ; call f2 -> f4
@@ -222,8 +220,6 @@ f2:
 f0:
    SUBROUTINE
 
-   STA   __local_f0__11
-   STX   __local_f0__12
    LDA   g0
    AND   #$07
    STA   HARGS+8
@@ -256,13 +252,13 @@ f0:
 .shift_done@2:
    CLC
    ADC   __zpabi_f0__py
-   STA   __zpabi_f2__p1_0
+   STA   __local_f0__compound_literal_1
    TYA
    ADC   #$00
    STA   __local_f0__compound_literal_2
    LDA   __local_f0__compound_literal_0
    CLC
-   ADC   __zpabi_f2__p1_0
+   ADC   __local_f0__compound_literal_1
    STA   __local_f0__4
    TYA
    ADC   __local_f0__compound_literal_2
@@ -317,7 +313,7 @@ f0:
    LDA   #$FF
 .sx_done@4:
    STA   __local_f0__compound_literal_0
-   STA   __zpabi_f2__p1_0
+   STA   __local_f0__compound_literal_1
    AND   #$03
    STA   __local_f0__compound_literal_2
    LDA   g0
@@ -331,8 +327,8 @@ f0:
    ADC   __local_f0__compound_literal_0
    STA   __local_f0__compound_literal_0
    LDA   g0+3
-   ADC   __zpabi_f2__p1_0
-   STA   __zpabi_f2__p1_0
+   ADC   __local_f0__compound_literal_1
+   STA   __local_f0__compound_literal_1
    LDA   g0+4
    ADC   __local_f0__compound_literal_2
    LDX   __local_f0__1
@@ -340,6 +336,8 @@ f0:
    LDX   __local_f0__0
    STX   g0+1
    LDX   __local_f0__compound_literal_0
+   STX   g0+2
+   LDX   __local_f0__compound_literal_1
    JSR   f0@run1
    LDA   __local_f0__10
    STA   __local_f0__box2
@@ -357,10 +355,12 @@ f0:
    LDA   g1
    SEC
    SBC   __zpabi_f0__p0_0
-   STA   __zpabi_f2__p1_0
+   STA   __local_f0__compound_literal_1
    TYA
    SBC   __zpabi_f0__p0_1
    AND   #$01
+   LDX   __local_f0__compound_literal_1
+   STX   __zpabi_f2__p1_0
    EOR   #$01
    SEC
    SBC   #$01
@@ -413,7 +413,7 @@ f0:
    STA   __local_f0__compound_literal_0
    LDA   g0+3
    ADC   __local_f0__3
-   STA   __zpabi_f2__p1_0
+   STA   __local_f0__compound_literal_1
    LDA   g0+4
    ADC   __local_f0__2
    LDX   __local_f0__1
@@ -421,6 +421,8 @@ f0:
    LDX   __local_f0__0
    STX   g0+1
    LDX   __local_f0__compound_literal_0
+   STX   g0+2
+   LDX   __local_f0__compound_literal_1
    JSR   f0@run1
    LDA   __local_f0__2
    CMP   g0+4
@@ -481,22 +483,18 @@ f0:
    BNE   .shift_loop@9
 .shift_done@10:
    AND   g1
-   LDY   #$01
-   STA   (__local_f0__11),Y
-   LDA   __local_f0__compound_literal_0
-   DEY
-   STA   (__local_f0__11),Y
+   STA   __local_f0__compound_literal_1
    LDA   #$00
-   LDY   #$02
-   STA   (__local_f0__11),Y
+   STA   __local_f0__compound_literal_2
    JSR   inline_str_ret
+   LDA   __local_f0__compound_literal_0
+   LDX   __local_f0__compound_literal_1
+   LDY   __local_f0__compound_literal_2
    RTS
 
 f0@run1:
    SUBROUTINE
 
-   STX   g0+2
-   LDX   __zpabi_f2__p1_0
    STX   g0+3
    AND   #$03
    STA   g0+4
@@ -533,16 +531,12 @@ main:
    STA   __zpabi_f0__p0_4
    LDA   #$03
    STA   __zpabi_f0__py
-   LDX   #>__local_main__m
-   LDA   #<__local_main__m
    JSR   f0
    DC.B  $C1, $FF, $00
-   LDA   __local_main__m
-   STA   __local_main__4
-   LDA   __local_main__m+1
-   STA   __local_main__3
-   LDA   __local_main__m+2
-   STA   __local_main__2
+   STY   __local_main__m_2
+   STX   __local_main__m_1
+   STA   __local_main__m_0
+   TYA
    BMI   .sx_neg@11
    LDA   #$00
    BEQ   .sx_done@12
@@ -551,12 +545,12 @@ main:
 .sx_done@12:
    STA   __local_main__1
    STA   __local_main__0
-   LDA   __local_main__4
+   LDA   __local_main__m_0
    CLC
-   ADC   __local_main__3
-   STA   __local_main__8
+   ADC   __local_main__m_1
+   STA   __local_main__5
    LDA   #$00
-   ADC   __local_main__2
+   ADC   __local_main__m_2
    TAY
    LDA   #$00
    ADC   __local_main__1
@@ -566,28 +560,28 @@ main:
    PHA
    LDA   g0
    EOR   g1
-   EOR   __local_main__8
-   STA   __local_main__3
+   EOR   __local_main__5
+   STA   __local_main__m_1
    TYA
    EOR   g0+1
-   STA   __local_main__2
+   STA   __local_main__m_0
    TXA
    EOR   g0+2
    STA   HARGS+2
    PLA
    EOR   g0+3
    STA   HARGS+3
-   LDA   __local_main__3
+   LDA   __local_main__m_1
    STA   HARGS
-   LDA   __local_main__2
+   LDA   __local_main__m_0
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
    JSR   asr32
-   LDA   __local_main__3
+   LDA   __local_main__m_1
    EOR   HARGS+5
    TAY
-   LDA   __local_main__2
+   LDA   __local_main__m_0
    EOR   HARGS+6
    TAX
    TYA

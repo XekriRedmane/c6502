@@ -15,7 +15,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
-[[c6502::preserves_y]] struct s4 f5(unsigned char py) {
+struct s4 f5(unsigned char py) {
     long l0 = ((((g1) < (g1))) * (((g0) != (g1))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (0);

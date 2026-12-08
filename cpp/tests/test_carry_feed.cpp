@@ -18,7 +18,7 @@ const std::string kT = R"(Data("__local_f__t" 0))";
 const std::string kLo = R"(Data("__local_f__lo" 0))";
 const std::string kHi = R"(Data("__local_f__hi" 0))";
 const std::string kA = "Reg(A)";
-const std::string kRet = "Return(false false false)";
+const std::string kRet = "Return(false false false false)";
 const std::string kRol = "RotateLeft(Reg(A)) ";
 const std::string kEor1 = "Xor(Reg(A) Imm(1) Reg(A)) ";
 const std::string kClc = "ClearCarry ";
@@ -169,7 +169,7 @@ std::string three_term_rewritten(const std::string& lo) {
 
 const std::string kTop = R"(Label(".top") )";
 const std::string kBack = R"(Dec(Reg(X)) Branch(PL ".top") )";
-const std::string kRetA = R"(Mov(Reg(Y) Reg(A) false) Return(true false false))";
+const std::string kRetA = R"(Mov(Reg(Y) Reg(A) false) Return(true false false false))";
 
 }  // namespace
 

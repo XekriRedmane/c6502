@@ -33,7 +33,7 @@ string and_(const string& src) { return "And(" + src + " Reg(A)) "; }
 string or_(const string& src) { return "Or(" + src + " Reg(A)) "; }
 const string kClc = "ClearCarry ";
 const string kSec = "SetCarry ";
-const string kRtsA = "Return(true false false) ";
+const string kRtsA = "Return(true false false false) ";
 
 }  // namespace
 
@@ -250,7 +250,7 @@ TEST_CASE("adc_commute reads mem at a join that every way stores to the temporar
   // `slot + (drive == 2 ? 8 : 0)`, with each arm's result stored to t.
   const string t = data("__local_f__t");
   const string head = lda(data("drive")) + "Compare(Reg(A) Imm(2)) Branch(NE \".e\") ";
-  const string tail = sta(data("out")) + "Return(false false false) ";
+  const string tail = sta(data("out")) + "Return(false false false false) ";
   SUBCASE("an immediate on each way becomes a load of A") {
     CHECK(run(head + "Mov(Imm(8) " + t + " false) Jump(\".j\" []) Label(\".e\") Mov(Imm(0) " +
               t + " false) Label(\".j\") " + lda(data("slot")) + kClc + adc(t) + tail) ==

@@ -135,7 +135,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"O\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(Data(\"T\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -146,7 +146,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"O\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(Data(\"T\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -424,7 +424,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"sector\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(Data(\"__local_f__T\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -433,7 +433,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"sector\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(Data(\"SECTORS_PER_TRACK\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -481,7 +481,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    SetCarry\n"
       "    Sub(Data(\"T\" 0) Reg(A))\n"
       "    Mov(Data(\"T\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -493,7 +493,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    SetCarry\n"
       "    Sub(Data(\"T\" 0) Reg(A))\n"
       "    Mov(Data(\"T\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -646,7 +646,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"O\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"T\" 0))\n"
       "    BitTest(Data(\"T\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -657,7 +657,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"O\" 0) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"T\" 0))\n"
       "    BitTest(Data(\"T\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -676,7 +676,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(Data(\"key\" 1) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(132 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -684,7 +684,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "  Function(\"f\" false [] [\n"
       "    Mov(Data(\"key\" 1) Reg(A) false)\n"
       "    Compare(Reg(A) IndirectZpY(144))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -704,7 +704,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Imm(40) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(ZP(132 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -713,7 +713,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Imm(40) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(IndirectZpY(144) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -733,7 +733,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Frame(3) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(ZP(132 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -744,7 +744,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Frame(3) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(ZP(132 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -764,7 +764,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"key\" 1) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(132 0))\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -775,7 +775,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Data(\"key\" 1) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(132 0))\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -797,7 +797,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Imm(3) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -808,7 +808,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Imm(3) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -827,7 +827,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(132 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -837,7 +837,7 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(132 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

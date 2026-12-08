@@ -50,11 +50,11 @@ TEST_CASE("dead_label_drop keeps only the labels something names") {
   const auto in = function(R"(
     Label(".dead") Branch(EQ ".b") Label(".b") Jump(".j" []) Label(".j")
     Phi(Data("x" 0) [AsmPhiArg(".p" Imm(0))]) Label(".p")
-    Return(false false false))");
+    Return(false false false false))");
   const auto want = function(R"(
     Branch(EQ ".b") Label(".b") Jump(".j" []) Label(".j")
     Phi(Data("x" 0) [AsmPhiArg(".p" Imm(0))]) Label(".p")
-    Return(false false false))");
+    Return(false false false false))");
   CHECK(dump(apply_dead_label_drop(in)) == dump(want));
 }
 
@@ -63,10 +63,10 @@ TEST_CASE("unreachable_drop removes the code after a terminator") {
   // pass repeats until the chain is gone.
   const auto in = function(R"(
     Jump(".a" []) Mov(Imm(1) Reg(A) false) Label(".x") Mov(Imm(2) Reg(A) false)
-    Label(".a") Return(false false false) Jump(".b" []) Label(".b")
-    Return(false false false))");
+    Label(".a") Return(false false false false) Jump(".b" []) Label(".b")
+    Return(false false false false))");
   const auto want = function(R"(
-    Jump(".a" []) Label(".a") Return(false false false))");
+    Jump(".a" []) Label(".a") Return(false false false false))");
   CHECK(dump(apply_unreachable_drop(in)) == dump(want));
 }
 
@@ -90,32 +90,32 @@ TEST_CASE("branch_to_next_drop drops branches and jumps to the next label") {
   SUBCASE("the label goes with its only branch") {
     const auto in = function(R"(
       Mov(Data("x" 1) Reg(A) false) Branch(PL ".d") Label(".d")
-      Return(false false false))");
+      Return(false false false false))");
     const auto want = function(R"(
-      Mov(Data("x" 1) Reg(A) false) Return(false false false))");
+      Mov(Data("x" 1) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_branch_to_next_drop(in)) == dump(want));
   }
   SUBCASE("a label something else names stays") {
     const auto in = function(R"(
-      Jump(".d" []) Branch(PL ".d") Label(".d") Return(false false false))");
+      Jump(".d" []) Branch(PL ".d") Label(".d") Return(false false false false))");
     const auto want = function(R"(
-      Jump(".d" []) Label(".d") Return(false false false))");
+      Jump(".d" []) Label(".d") Return(false false false false))");
     CHECK(dump(apply_branch_to_next_drop(in)) == dump(want));
   }
   SUBCASE("a second branch on the same condition is never taken") {
     const auto in = function(R"(
-      Branch(NE ".a") Branch(NE ".b") Return(false false false)
-      Label(".a") Label(".b") Return(false false false))");
+      Branch(NE ".a") Branch(NE ".b") Return(false false false false)
+      Label(".a") Label(".b") Return(false false false false))");
     const auto want = function(R"(
-      Branch(NE ".a") Return(false false false)
-      Label(".a") Label(".b") Return(false false false))");
+      Branch(NE ".a") Return(false false false false)
+      Label(".a") Label(".b") Return(false false false false))");
     CHECK(dump(apply_branch_to_next_drop(in)) == dump(want));
   }
   SUBCASE("a jump past a run of labels") {
     const auto in = function(R"(
-      Jump(".b" []) Label(".a") Label(".b") Return(false false false))");
+      Jump(".b" []) Label(".a") Label(".b") Return(false false false false))");
     const auto want = function(R"(
-      Label(".a") Label(".b") Return(false false false))");
+      Label(".a") Label(".b") Return(false false false false))");
     CHECK(dump(apply_branch_to_next_drop(in)) == dump(want));
   }
 }
@@ -123,15 +123,15 @@ TEST_CASE("branch_to_next_drop drops branches and jumps to the next label") {
 TEST_CASE("branch_through_jump retargets through a trampoline") {
   SUBCASE("the trampoline goes when nothing falls into it") {
     const auto in = function(R"(
-      Label(".top") Inc(Reg(X)) Branch(NE ".t") Return(false false false)
+      Label(".top") Inc(Reg(X)) Branch(NE ".t") Return(false false false false)
       Label(".t") Jump(".top" []))");
     const auto want = function(R"(
-      Label(".top") Inc(Reg(X)) Branch(NE ".top") Return(false false false))");
+      Label(".top") Inc(Reg(X)) Branch(NE ".top") Return(false false false false))");
     CHECK(dump(apply_branch_through_jump(in)) == dump(want));
   }
   SUBCASE("a cycle is left alone") {
     const auto in = function(R"(
-      Branch(EQ ".a") Return(false false false)
+      Branch(EQ ".a") Return(false false false false)
       Label(".a") Jump(".b" []) Label(".b") Jump(".a" []))");
     CHECK(dump(apply_branch_through_jump(in)) == dump(in));
   }
@@ -141,17 +141,17 @@ TEST_CASE("branch_thread follows a branch on the same flag") {
   SUBCASE("the opposite condition goes past, with a new label") {
     const auto in = function(R"(
       Branch(CS ".c") Compare(Reg(X) Imm(1)) Dec(Reg(X)) Label(".c")
-      Branch(CC ".out") Inc(Data("iob" 4)) Label(".out") Return(false false false))");
+      Branch(CC ".out") Inc(Data("iob" 4)) Label(".out") Return(false false false false))");
     const auto want = function(R"(
       Branch(CS ".thread@0") Compare(Reg(X) Imm(1)) Dec(Reg(X)) Label(".c")
       Branch(CC ".out") Label(".thread@0") Inc(Data("iob" 4)) Label(".out")
-      Return(false false false))");
+      Return(false false false false))");
     CHECK(dump(apply_branch_thread(in)) == dump(want));
   }
   SUBCASE("the label number follows the largest in the program") {
     const auto in = function(R"(
-      Label(".thread@7") Branch(EQ ".c") Return(false false false) Label(".c")
-      Branch(NE ".x") Return(false false false) Label(".x") Return(false false false))");
+      Label(".thread@7") Branch(EQ ".c") Return(false false false false) Label(".c")
+      Branch(NE ".x") Return(false false false false) Label(".x") Return(false false false false))");
     const auto out = apply_branch_thread(in);
     CHECK(dump(out).find(".thread@8") != std::string::npos);
   }
@@ -160,53 +160,53 @@ TEST_CASE("branch_thread follows a branch on the same flag") {
 TEST_CASE("branch_value_thread tests a byte once") {
   const auto in = function(R"(
     Mov(Data("b" 1) Reg(A) false) Branch(NE ".L") Mov(Data("b" 0) Reg(A) false)
-    Compare(Reg(A) Imm(2)) Branch(NE ".L") Return(false false false) Label(".L")
+    Compare(Reg(A) Imm(2)) Branch(NE ".L") Return(false false false false) Label(".L")
     Mov(Data("b" 1) Reg(A) false) Branch(NE ".M") Mov(Data("b" 0) Reg(A) false)
     Compare(Reg(A) Imm(4)) Branch(NE ".M") Mov(Imm(1) Reg(A) false)
-    Return(true false false) Label(".M") Mov(Imm(0) Reg(A) false)
-    Return(true false false))");
+    Return(true false false false) Label(".M") Mov(Imm(0) Reg(A) false)
+    Return(true false false false))");
   const auto want = function(R"(
     Mov(Data("b" 1) Reg(A) false) Branch(NE ".M") Mov(Data("b" 0) Reg(A) false)
-    Compare(Reg(A) Imm(2)) Branch(NE ".vthread@0") Return(false false false)
+    Compare(Reg(A) Imm(2)) Branch(NE ".vthread@0") Return(false false false false)
     Label(".L") Mov(Data("b" 1) Reg(A) false) Branch(NE ".M")
     Mov(Data("b" 0) Reg(A) false) Label(".vthread@0") Compare(Reg(A) Imm(4))
-    Branch(NE ".M") Mov(Imm(1) Reg(A) false) Return(true false false) Label(".M")
-    Mov(Imm(0) Reg(A) false) Return(true false false))");
+    Branch(NE ".M") Mov(Imm(1) Reg(A) false) Return(true false false false) Label(".M")
+    Mov(Imm(0) Reg(A) false) Return(true false false false))");
   CHECK(dump(apply_branch_value_thread(in, kCtx)) == dump(want));
   SUBCASE("a store forgets what the branch decided") {
     const auto in2 = function(R"(
       Mov(Data("b" 1) Reg(A) false) Branch(NE ".L") Mov(Reg(A) Data("b" 1) false)
       Jump(".L" []) Label(".L") Mov(Data("b" 1) Reg(A) false) Branch(NE ".M")
-      Return(false false false) Label(".M") Return(false false false))");
+      Return(false false false false) Label(".M") Return(false false false false))");
     const auto want2 = function(R"(
       Mov(Data("b" 1) Reg(A) false) Branch(NE ".M") Mov(Reg(A) Data("b" 1) false)
       Jump(".L" []) Label(".L") Mov(Data("b" 1) Reg(A) false) Branch(NE ".M")
-      Return(false false false) Label(".M") Return(false false false))");
+      Return(false false false false) Label(".M") Return(false false false false))");
     CHECK(dump(apply_branch_value_thread(in2, kCtx)) == dump(want2));
   }
 }
 
 TEST_CASE("tail_call makes a call and a return a jump") {
   const auto in = function(R"(
-    Call("g" ["A"] [] None) Return(true false false) Jump(".r" []) Label(".r")
-    Return(false false false) Call("h" [] [] None) Ret(0 2 false false [] false))");
+    Call("g" ["A"] [] None) Return(true false false false) Jump(".r" []) Label(".r")
+    Return(false false false false) Call("h" [] [] None) Ret(0 2 false false [] false false))");
   const auto want = function(R"(
-    Jump("g" ["A"]) Return(false false false) Label(".r")
-    Return(false false false) Call("h" [] [] None) Ret(0 2 false false [] false))");
+    Jump("g" ["A"]) Return(false false false false) Label(".r")
+    Return(false false false false) Call("h" [] [] None) Ret(0 2 false false [] false false))");
   CHECK(dump(apply_tail_call(in)) == dump(want));
 }
 
 TEST_CASE("tail_merge branches to one copy of a return tail") {
   const auto in = function(R"(
     Compare(Reg(A) Imm(1)) Branch(CS ".L") Mov(Imm(0) Reg(X) false)
-    Mov(Reg(X) Reg(A) false) Return(true true false) Label(".L")
+    Mov(Reg(X) Reg(A) false) Return(true true false false) Label(".L")
     Compare(Reg(A) Imm(2)) Branch(CS ".N") Mov(Imm(1) Reg(A) false)
-    Return(true true false) Label(".N") Mov(Imm(0) Reg(X) false)
-    Mov(Reg(X) Reg(A) false) Return(true true false))");
+    Return(true true false false) Label(".N") Mov(Imm(0) Reg(X) false)
+    Mov(Reg(X) Reg(A) false) Return(true true false false))");
   const auto want = function(R"(
     Compare(Reg(A) Imm(1)) Branch(CC ".N") Label(".L") Compare(Reg(A) Imm(2))
-    Branch(CS ".N") Mov(Imm(1) Reg(A) false) Return(true true false) Label(".N")
-    Mov(Imm(0) Reg(X) false) Mov(Reg(X) Reg(A) false) Return(true true false))");
+    Branch(CS ".N") Mov(Imm(1) Reg(A) false) Return(true true false false) Label(".N")
+    Mov(Imm(0) Reg(X) false) Mov(Reg(X) Reg(A) false) Return(true true false false))");
   CHECK(dump(apply_tail_merge(in)) == dump(want));
 }
 
@@ -215,13 +215,13 @@ TEST_CASE("cross_jump shares the instructions before two jumps") {
     Branch(NE ".x4") ArithmeticShiftLeft(Data("n" 0)) RotateLeft(Data("n" 1))
     Jump(".end" []) Label(".x4") ArithmeticShiftLeft(Data("n" 0))
     RotateLeft(Data("n" 1)) ArithmeticShiftLeft(Data("n" 0)) RotateLeft(Data("n" 1))
-    Jump(".end" []) Label(".end") Return(false false false))");
+    Jump(".end" []) Label(".end") Return(false false false false))");
   // The first copy sits right after the branch over it, so it goes with
   // its jump, and the branch, inverted, goes to the second.
   const auto want = function(R"(
     Branch(EQ ".xjump@0") Label(".x4") ArithmeticShiftLeft(Data("n" 0))
     RotateLeft(Data("n" 1)) Label(".xjump@0") ArithmeticShiftLeft(Data("n" 0))
-    RotateLeft(Data("n" 1)) Jump(".end" []) Label(".end") Return(false false false))");
+    RotateLeft(Data("n" 1)) Jump(".end" []) Label(".end") Return(false false false false))");
   CHECK(dump(apply_cross_jump(in)) == dump(want));
 }
 
@@ -230,12 +230,12 @@ TEST_CASE("join_sink moves the store each arm of an if chain ends with to the jo
     Branch(MI ".a") Branch(CS ".b") Label(".a") Mov(Imm(255) Data("s" 0) false)
     Jump(".end2" []) Label(".b") Branch(EQ ".c") Mov(Imm(1) Data("s" 0) false)
     Jump(".end1" []) Label(".c") Mov(Imm(0) Data("s" 0) false) Label(".end1") Label(".end2")
-    Call("step" [] [] None) Return(false false false))");
+    Call("step" [] [] None) Return(false false false false))");
   const auto want = function(R"(
     Branch(MI ".a") Branch(CS ".b") Label(".a") Mov(Imm(255) Reg(A) false)
     Jump(".end2" []) Label(".b") Branch(EQ ".c") Mov(Imm(1) Reg(A) false)
     Jump(".end1" []) Label(".c") Mov(Imm(0) Reg(A) false) Label(".end1") Label(".end2")
-    Mov(Reg(A) Data("s" 0) false) Call("step" [] [] None) Return(false false false))");
+    Mov(Reg(A) Data("s" 0) false) Call("step" [] [] None) Return(false false false false))");
   CHECK(dump(apply_join_sink(in)) == dump(want));
 }
 
@@ -244,11 +244,11 @@ TEST_CASE("join_sink sends the ways in without the store past it") {
     Mov(Reg(A) Data("s" 0) false) Branch(EQ ".end") Branch(MI ".x")
     Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x") Mov(Reg(X) Data("s" 0) false)
     Jump(".end" []) Mov(Reg(A) Data("s" 0) false) Label(".end")
-    Return(false false false))");
+    Return(false false false false))");
   const auto want = function(R"(
     Mov(Reg(A) Data("s" 0) false) Branch(EQ ".sink@0") Branch(MI ".x") Jump(".end" [])
     Label(".x") Mov(Reg(X) Data("s" 0) false) Jump(".sink@0" []) Label(".end")
-    Mov(Reg(A) Data("s" 0) false) Label(".sink@0") Return(false false false))");
+    Mov(Reg(A) Data("s" 0) false) Label(".sink@0") Return(false false false false))");
   CHECK(dump(apply_join_sink(in)) == dump(want));
 }
 
@@ -257,7 +257,7 @@ TEST_CASE("join_sink leaves a join it can't move a copy into") {
     const auto in = function(R"(
       Branch(EQ ".x") Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x")
       Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Call("f" [] [] None) Label(".end")
-      Return(false false false))");
+      Return(false false false false))");
     CHECK(dump(apply_join_sink(in)) == dump(in));
   }
   SUBCASE("the join is the function's start") {
@@ -271,7 +271,7 @@ TEST_CASE("join_sink leaves a join it can't move a copy into") {
     const auto in = function(R"(
       Mov(ImmLabelLow(".end" 0) Data("p" 0) false) Branch(EQ ".x")
       Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x")
-      Mov(Reg(A) Data("s" 0) false) Label(".end") Return(false false false))");
+      Mov(Reg(A) Data("s" 0) false) Label(".end") Return(false false false false))");
     CHECK(dump(apply_join_sink(in)) == dump(in));
   }
 }
@@ -292,36 +292,36 @@ TEST_CASE("branch_hoist moves the setup both ways start with above the branch") 
 TEST_CASE("branch_hoist stops at an instruction that changes the branch's flag") {
   SUBCASE("a CLC before a branch on C") {
     const auto in = function(R"(
-      Branch(CS ".e") Mov(Data("a" 0) Reg(A) false) ClearCarry Return(false false false)
+      Branch(CS ".e") Mov(Data("a" 0) Reg(A) false) ClearCarry Return(false false false false)
       Label(".e") Mov(Data("a" 0) Reg(A) false) ClearCarry Call("f" [] [] None)
-      Return(false false false))");
+      Return(false false false false))");
     const auto want = function(R"(
-      Mov(Data("a" 0) Reg(A) false) Branch(CS ".e") ClearCarry Return(false false false)
-      Label(".e") ClearCarry Call("f" [] [] None) Return(false false false))");
+      Mov(Data("a" 0) Reg(A) false) Branch(CS ".e") ClearCarry Return(false false false false)
+      Label(".e") ClearCarry Call("f" [] [] None) Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(want));
   }
   SUBCASE("an INC of A, which is CLC; ADC #1, before a branch on C") {
     const auto in = function(R"(
-      Branch(CC ".e") Inc(Reg(A)) Return(false false false)
-      Label(".e") Inc(Reg(A)) Call("f" [] [] None) Return(false false false))");
+      Branch(CC ".e") Inc(Reg(A)) Return(false false false false)
+      Label(".e") Inc(Reg(A)) Call("f" [] [] None) Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
   SUBCASE("a load before a branch on Z, after a store") {
     const auto in = function(R"(
       Branch(EQ ".e") Mov(Reg(A) Data("s" 0) false) Mov(Data("t" 0) Reg(A) false)
-      Return(false false false) Label(".e") Mov(Reg(A) Data("s" 0) false)
-      Mov(Data("t" 0) Reg(A) false) Call("f" [] [] None) Return(false false false))");
+      Return(false false false false) Label(".e") Mov(Reg(A) Data("s" 0) false)
+      Mov(Data("t" 0) Reg(A) false) Call("f" [] [] None) Return(false false false false))");
     const auto want = function(R"(
       Mov(Reg(A) Data("s" 0) false) Branch(EQ ".e") Mov(Data("t" 0) Reg(A) false)
-      Return(false false false) Label(".e") Mov(Data("t" 0) Reg(A) false)
-      Call("f" [] [] None) Return(false false false))");
+      Return(false false false false) Label(".e") Mov(Data("t" 0) Reg(A) false)
+      Call("f" [] [] None) Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(want));
   }
   SUBCASE("a store through a pointer, whose LDY #off sets N and Z") {
     const auto in = function(R"(
-      Branch(NE ".e") Mov(Reg(A) Indirect(2) false) Return(false false false)
+      Branch(NE ".e") Mov(Reg(A) Indirect(2) false) Return(false false false false)
       Label(".e") Mov(Reg(A) Indirect(2) false) Call("f" [] [] None)
-      Return(false false false))");
+      Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
 }
@@ -330,19 +330,19 @@ TEST_CASE("branch_hoist leaves a way that something else enters") {
   SUBCASE("the instruction before the target falls into it") {
     const auto in = function(R"(
       Branch(CC ".e") Mov(Reg(A) Data("s" 0) false) Label(".e")
-      Mov(Reg(A) Data("s" 0) false) Return(false false false))");
+      Mov(Reg(A) Data("s" 0) false) Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
   SUBCASE("a jump also goes to the target") {
     const auto in = function(R"(
-      Branch(CC ".e") Mov(Reg(A) Data("s" 0) false) Return(false false false)
+      Branch(CC ".e") Mov(Reg(A) Data("s" 0) false) Return(false false false false)
       Label(".e") Mov(Reg(A) Data("s" 0) false) Jump(".e" []))");
     CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
   SUBCASE("the fall-through starts with a label") {
     const auto in = function(R"(
       Branch(CC ".e") Label(".f") Mov(Reg(A) Data("s" 0) false) Jump(".f" [])
-      Label(".e") Mov(Reg(A) Data("s" 0) false) Return(false false false))");
+      Label(".e") Mov(Reg(A) Data("s" 0) false) Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
   SUBCASE("the branch ends a loop's test at its top") {
@@ -353,7 +353,7 @@ TEST_CASE("branch_hoist leaves a way that something else enters") {
       Mov(Imm(1) Reg(X) false) Label(".top") Compare(Reg(X) Imm(16)) Branch(CS ".out")
       Mov(Imm(0) Reg(A) false) Mov(Reg(A) IndexedData("p" 0 X) false) Inc(Reg(X))
       Jump(".top" []) Label(".out") Mov(Imm(0) Reg(A) false) Mov(Reg(A) Data("s" 0) false)
-      Return(false false false))");
+      Return(false false false false))");
     CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
 }
@@ -365,9 +365,9 @@ TEST_CASE("jump_tables dispatches a long compare chain through a table") {
     const std::string n = std::to_string(k);
     body += "Compare(Reg(A) Imm(" + n + ")) Branch(EQ \".c" + n + "\") ";
     cases += "Label(\".c" + n + "\") Mov(Imm(" + n +
-             R"() Reg(A) false) Mov(Reg(A) Data("out" 0) false) Return(false false false) )";
+             R"() Reg(A) false) Mov(Reg(A) Data("out" 0) false) Return(false false false false) )";
   }
-  body += R"(Jump(".def" []) )" + cases + R"(Label(".def") Return(false false false))";
+  body += R"(Jump(".def" []) )" + cases + R"(Label(".def") Return(false false false false))";
   const auto out = apply_jump_tables(function(body));
   const auto& instrs = std::get<ir::Function>(out.top_level[0]).instructions;
   // The bounds check takes the place of the chain, and the table starts
@@ -388,7 +388,7 @@ TEST_CASE("jump_tables dispatches a long compare chain through a table") {
     for (int k = 1; k <= 6; ++k) {
       short_body += "Compare(Reg(A) Imm(" + std::to_string(k) + ")) Branch(EQ \".def\") ";
     }
-    short_body += R"(Label(".def") Return(false false false))";
+    short_body += R"(Label(".def") Return(false false false false))";
     const auto in = function(short_body);
     CHECK(dump(apply_jump_tables(in)) == dump(in));
   }
@@ -399,7 +399,7 @@ TEST_CASE("expand_long_branches expands a branch out of reach") {
   for (int k = 0; k < 50; ++k) {
     body += R"(Mov(Imm(1) Data("x" 0) false) )";
   }
-  body += R"(Label(".far") Return(false false false))";
+  body += R"(Label(".far") Return(false false false false))";
   const auto out = expand_long_branches(function(body));
   const auto& instrs = std::get<ir::Function>(out.top_level[0]).instructions;
   CHECK(instrs[0] == ir::Type_instruction{ir::Branch{.cond = ir::NE{}, .target = ".lb_skip@0"}});
@@ -416,7 +416,7 @@ TEST_CASE("expand_long_branches sends a branch out of reach to a JMP to its targ
   for (int k = 0; k < 50; ++k) {
     body += R"(Mov(Imm(1) Data("x" 0) false) )";
   }
-  body += R"(Label(".far") Return(false false false))";
+  body += R"(Label(".far") Return(false false false false))";
   const auto out = expand_long_branches(function(body));
   const auto& instrs = std::get<ir::Function>(out.top_level[0]).instructions;
   CHECK(instrs[0] == ir::Type_instruction{ir::Branch{.cond = ir::CC{}, .target = ".lb_skip@0"}});
@@ -439,54 +439,54 @@ TEST_CASE("reach_layout moves code that only jumps reach out of a branch's way")
   SUBCASE("a run between a branch and its target goes to the end") {
     // `BEQ .far` has a displacement of 154 with the 151 bytes of `.body`
     // in the way, and 3 without them.
-    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
-      Label(".body") )" + stores(30) + R"(Return(false false false)
-      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false))");
-    const auto want = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
-      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false)
-      Label(".body") )" + stores(30) + R"(Return(false false false))");
+    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false false)
+      Label(".body") )" + stores(30) + R"(Return(false false false false)
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false false))");
+    const auto want = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false false)
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false false)
+      Label(".body") )" + stores(30) + R"(Return(false false false false))");
     CHECK(dump(apply_reach_layout(in)) == dump(want));
     CHECK(dump(expand_long_branches(want)) == dump(want));
   }
   SUBCASE("the jump to the code after a moved run goes") {
     const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Jump(".next" [])
-      Label(".body") )" + stores(30) + R"(Return(false false false)
-      Label(".next") Mov(Imm(2) Data("x" 0) false) Label(".far") Return(false false false))");
+      Label(".body") )" + stores(30) + R"(Return(false false false false)
+      Label(".next") Mov(Imm(2) Data("x" 0) false) Label(".far") Return(false false false false))");
     const auto want = function(R"(Branch(EQ ".far") Branch(NE ".body")
-      Label(".next") Mov(Imm(2) Data("x" 0) false) Label(".far") Return(false false false)
-      Label(".body") )" + stores(30) + R"(Return(false false false))");
+      Label(".next") Mov(Imm(2) Data("x" 0) false) Label(".far") Return(false false false false)
+      Label(".body") )" + stores(30) + R"(Return(false false false false))");
     CHECK(dump(apply_reach_layout(in)) == dump(want));
   }
   SUBCASE("the run at a branch's target comes in after the branch") {
     // The 151 bytes that `BNE` skips can't move, since the branch falls
     // into them, so `.far` comes in after the branch, which becomes a
     // `BEQ` to the code it fell into.
-    const auto in = function(R"(Branch(NE ".far") )" + stores(30) + R"(Return(false false false)
-      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false))");
+    const auto in = function(R"(Branch(NE ".far") )" + stores(30) + R"(Return(false false false false)
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false false))");
     const auto want = function(R"(Branch(EQ ".f@reach@0")
-      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false)
-      Label(".f@reach@0") )" + stores(30) + R"(Return(false false false))");
+      Label(".far") Mov(Imm(2) Data("x" 0) false) Return(false false false false)
+      Label(".f@reach@0") )" + stores(30) + R"(Return(false false false false))");
     CHECK(dump(apply_reach_layout(in)) == dump(want));
   }
   SUBCASE("a tail-call stub at the target stays") {
     // `apply_short_jumps` sends the expanded branch's `JMP` to
     // `internal_error` and drops the stub, so leaving the stub in place
     // costs as much as pulling it in.
-    const auto in = function(R"(Branch(CS ".default") )" + stores(30) + R"(Return(false false false)
+    const auto in = function(R"(Branch(CS ".default") )" + stores(30) + R"(Return(false false false false)
       Label(".default") Jump("internal_error" []))");
     CHECK(dump(apply_reach_layout(in)) == dump(in));
   }
   SUBCASE("code that falls into the target stays") {
-    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false)
-      Label(".body") )" + stores(30) + R"(Label(".far") Return(false false false))");
+    const auto in = function(R"(Branch(EQ ".far") Branch(NE ".body") Return(false false false false)
+      Label(".body") )" + stores(30) + R"(Label(".far") Return(false false false false))");
     CHECK(dump(apply_reach_layout(in)) == dump(in));
   }
   SUBCASE("a run whose own branch the move puts out of reach stays") {
     // Moved to the end, `.body` would bring `BEQ .far` within reach and
     // put its `BNE .top` out of reach.
-    const auto in = function(R"(Label(".top") Branch(EQ ".far") Return(false false false)
-      Label(".body") )" + stores(24) + R"(Branch(NE ".top") Return(false false false)
-      Label(".mid") )" + stores(2) + R"(Label(".far") Return(false false false))");
+    const auto in = function(R"(Label(".top") Branch(EQ ".far") Return(false false false false)
+      Label(".body") )" + stores(24) + R"(Branch(NE ".top") Return(false false false false)
+      Label(".mid") )" + stores(2) + R"(Label(".far") Return(false false false false))");
     CHECK(dump(apply_reach_layout(in)) == dump(in));
   }
 }
@@ -498,13 +498,13 @@ TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump(".default" []) Label(".s")
     JumpTable(".jtab@0" "Y" 0 [".a" ".default"] None) Label(".a") Mov(Imm(0) Reg(A) false)
     Jump(".end" []) Mov(Imm(1) Reg(A) false) Label(".end")
-    Mov(Data("w" 0) Reg(A) false) Return(false false false)
+    Mov(Data("w" 0) Reg(A) false) Return(false false false false)
     Label(".default") Jump("internal_error" []))");
   const auto want = function(R"(
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump("internal_error" []) Label(".s")
     JumpTable(".jtab@0" "Y" 0 [".a" "internal_error"] None) Label(".a")
     Mov(Imm(0) Reg(A) false) Branch(EQ ".end") Mov(Imm(1) Reg(A) false) Label(".end")
-    Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+    Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(want));
 }
 
@@ -516,7 +516,7 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
     Branch(EQ ".t")
     Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false) Mov(Imm(0) Reg(Y) false)
     Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-    Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+    Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(in));
 }
 
@@ -534,15 +534,15 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that outline_runs makes the
   const auto in = top_level(R"(Function("f" true [] [Mov(Imm(133) Reg(Y) false))" + copies + R"(
       Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
       Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false)])
-    Function("g" true [] [)" + copies + R"( Return(false false false)]))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false)])
+    Function("g" true [] [)" + copies + R"( Return(false false false false)]))");
   const auto want = top_level(R"(
     Function("f" true [] [Mov(Imm(133) Reg(Y) false) Call("f@run0" [] [] None)
       Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
       Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false)])
-    Function("f@run0" false [] [)" + copies + R"( Return(false false false)])
-    Function("g" true [] [Call("f@run0" [] [] None) Return(false false false)]))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false)])
+    Function("f@run0" false [] [)" + copies + R"( Return(false false false false)])
+    Function("g" true [] [Call("f@run0" [] [] None) Return(false false false false)]))");
   CHECK(dump(apply_outline_runs(apply_short_jumps(in), nullptr, {}, nullptr)) == dump(want));
 }
 
@@ -555,7 +555,7 @@ TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into"
     Mov(Imm(129) Reg(Y) false) Mov(Imm(0) Reg(A) false) Branch(CS ".m")
     Mov(Reg(A) Data("x" 0) false) Label(".m") Mov(Imm(129) Reg(Y) false)
     Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end")
-    Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+    Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(in));
   SUBCASE("ways with different values of Y leave the LDY in place") {
     // One way carries Y = 1 and the other Y = 2, so the `LDY #$01` stays
@@ -563,11 +563,11 @@ TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into"
     const auto differ = function(R"(
       Mov(Imm(1) Reg(Y) false) Branch(CS ".m") Mov(Imm(2) Reg(Y) false) Label(".m")
       Mov(Imm(1) Reg(Y) false) Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     const auto want = function(R"(
       Mov(Imm(1) Reg(Y) false) Branch(CS ".m") Mov(Imm(2) Reg(Y) false) Label(".m")
       Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(differ)) == dump(want));
   }
   SUBCASE("flags that already hold what the LDY would set") {
@@ -577,12 +577,12 @@ TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into"
       Mov(Imm(0) Reg(Y) false) Branch(CS ".m") Mov(Imm(1) Reg(A) false) Label(".m")
       Mov(Imm(0) Reg(X) false) Mov(Imm(0) Reg(Y) false) Jump(".end" [])
       Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     const auto want = function(R"(
       Mov(Imm(0) Reg(Y) false) Branch(CS ".m") Mov(Imm(1) Reg(A) false) Label(".m")
       Mov(Imm(0) Reg(X) false) Mov(Imm(0) Reg(Y) false) Branch(EQ ".end")
       Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(agree)) == dump(want));
   }
 }
@@ -592,43 +592,43 @@ TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
     const auto in = function(R"(
       Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
       Jump(".end" []) Label(".t") Mov(Imm(0) Data("x" 0) false) Jump(".end" [])
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     const auto want = function(R"(
       Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
       Branch(NE ".end") Label(".t") Mov(Imm(0) Data("x" 0) false) Branch(EQ ".end")
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(in)) == dump(want));
   }
   SUBCASE("C from a CLC reaches the JMP past loads and a label only it falls into") {
     const auto in = function(R"(
       Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
       Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     const auto want = function(R"(
       Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
       Branch(CC ".end") Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(in)) == dump(want));
   }
   SUBCASE("the paths into a label meet, and a call forgets the flags") {
     const auto meet = function(R"(
       Branch(EQ ".m") Mov(Imm(1) Reg(A) false) Label(".m") Jump(".end" [])
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(meet)) == dump(meet));
     const auto call = function(R"(
       Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" [])
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(call)) == dump(call));
   }
   SUBCASE("an LDY #k counts when Y is known to hold another value") {
     const auto in = function(R"(
       Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
       Mov(Imm(1) Reg(Y) false) Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false)
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     const auto want = function(R"(
       Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
       Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Label(".t") Mov(Imm(1) Reg(A) false)
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
     CHECK(dump(apply_short_jumps(in)) == dump(want));
   }
 }
@@ -641,8 +641,8 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
   const NameSet promised = {"f"};
   const auto in = function(R"(
     Mov(Data("x" 0) Reg(A) false) Branch(EQ ".a") Mov(Imm(1) Reg(X) false)
-    Mov(Reg(X) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false)
-    Label(".end") Mov(Data("w" 0) Reg(A) false) Return(true false false))");
+    Mov(Reg(X) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false false)
+    Label(".end") Mov(Data("w" 0) Reg(A) false) Return(true false false false))");
   const auto out = apply_short_jumps(in, promised);
   CHECK(dump(out) == dump(in));
   CHECK_NOTHROW(check_nz_returns(out, promised));
@@ -650,8 +650,8 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
   SUBCASE("a JMP with N and Z from A still becomes a branch") {
     const auto from_a = function(R"(
       Mov(Data("x" 0) Reg(A) false) Branch(EQ ".a") Mov(Imm(1) Reg(A) false)
-      Mov(Reg(A) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false)
-      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(true false false))");
+      Mov(Reg(A) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false false)
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(true false false false))");
     const auto branched = apply_short_jumps(from_a, promised);
     CHECK(dump(branched) != dump(from_a));
     CHECK_NOTHROW(check_nz_returns(branched, promised));
@@ -659,7 +659,7 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
   SUBCASE("the N and Z a promised callee leaves aren't taken as known") {
     const auto call = function(R"(
       Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" []) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(true false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(true false false false))");
     CHECK(dump(apply_short_jumps(call, NameSet{"f", "g"})) == dump(call));
   }
   SUBCASE("code that the check doesn't reach stays unreached") {
@@ -670,7 +670,7 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
     const auto dead = function(R"(
       Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("y" 0) false) Jump(".end" [])
       Label(".dead") Branch(NE ".dead") Jump("g" []) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(true false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(true false false false))");
     const auto out = apply_short_jumps(dead, promised);
     CHECK(dump(out) == dump(dead));
     CHECK_NOTHROW(check_nz_returns(out, promised));
@@ -699,18 +699,18 @@ TEST_CASE("outline_runs calls a run that two functions repeat") {
     Mov(Data("ops" 3) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_1" 0) false)
     Call("cs" [] [] None))";
   const auto in = top_level(R"(Function("g" true [] [)" + setup +
-                          R"( Mov(Reg(A) Data("r" 0) false) Return(false false false)])
+                          R"( Mov(Reg(A) Data("r" 0) false) Return(false false false false)])
     Function("h" true [] [)" + setup +
-                          R"( Mov(Reg(A) Data("s" 0) false) Return(false false false)]))");
+                          R"( Mov(Reg(A) Data("s" 0) false) Return(false false false false)]))");
   const auto want = top_level(R"(
     Function("g" true [] [Call("g@run0" [] [] None) Mov(Reg(A) Data("r" 0) false)
-      Return(false false false)])
+      Return(false false false false)])
     Function("g@run0" false [] [
       Mov(Data("ops" 2) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_0" 0) false)
       Mov(Data("ops" 3) Reg(A) false) Mov(Reg(A) Data("__zpabi_cs__b_1" 0) false)
       Jump("cs" [])])
     Function("h" true [] [Call("g@run0" [] [] None) Mov(Reg(A) Data("s" 0) false)
-      Return(false false false)]))");
+      Return(false false false false)]))");
   std::vector<NewFunction> made;
   CHECK(dump(apply_outline_runs(in, nullptr, {}, &made)) == dump(want));
   CHECK(made == std::vector<NewFunction>{{"g@run0", "g"}});
@@ -720,10 +720,10 @@ TEST_CASE("slot_coalescing gives a copy of a parameter the parameter's slot") {
   const auto in = function(R"(
     Mov(Data("__zpabi_m__a_0" 0) Reg(A) false) Mov(Reg(A) Data("__local_m__a_0" 0) false)
     ArithmeticShiftLeft(Data("__local_m__a_0" 0)) Mov(Data("__local_m__a_0" 0) Reg(A) false)
-    Return(true false false))", "m");
+    Return(true false false false))", "m");
   const auto want = function(R"(
     Mov(Data("__zpabi_m__a_0" 0) Reg(A) false) ArithmeticShiftLeft(Data("__zpabi_m__a_0" 0))
-    Mov(Data("__zpabi_m__a_0" 0) Reg(A) false) Return(true false false))", "m");
+    Mov(Data("__zpabi_m__a_0" 0) Reg(A) false) Return(true false false false))", "m");
   const AbiLayouts abi = {{"m", ZpLayout{.slot_symbols = {"__zpabi_m__a_0"}}}};
   const SymbolAddrs slots = {{"__zpabi_m__a_0", 0x80}, {"__local_m__a_0", 0x81}};
   auto [out, written] = apply_slot_coalescing(in, abi, {}, slots);
@@ -742,21 +742,21 @@ TEST_CASE("ret_slot_coalescing keeps a copy of F@ret in F@ret") {
   const auto in = top_level(R"(
     StaticVariable("g@ret" false [ZeroInit(2)])
     Function("g" true [] [Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("g@ret" 0) false)
-      Mov(Reg(A) Data("g@ret" 1) false) Return(false false false)])
+      Mov(Reg(A) Data("g@ret" 1) false) Return(false false false false)])
     Function("f" true [] [Call("g" [] [] None) Mov(Data("g@ret" 0) Reg(A) false)
       Mov(Reg(A) Data("__local_f__p_0" 0) false) Mov(Data("g@ret" 1) Reg(A) false)
       Mov(Reg(A) Data("__local_f__p_1" 0) false) Inc(Data("__local_f__p_0" 0))
       Mov(Data("__local_f__p_0" 0) Reg(A) false) Mov(Data("__local_f__p_1" 0) Reg(X) false)
-      Return(true true false)]))");
+      Return(true true false false)]))");
   const auto want = top_level(R"(
     StaticVariable("g@ret" false [ZeroInit(2)])
     Function("g" true [] [Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("g@ret" 0) false)
-      Mov(Reg(A) Data("g@ret" 1) false) Return(false false false)])
+      Mov(Reg(A) Data("g@ret" 1) false) Return(false false false false)])
     Function("f" true [] [Call("g" [] [] None) Mov(Data("g@ret" 0) Reg(A) false)
       Mov(Reg(A) Data("g@ret" 0) false) Mov(Data("g@ret" 1) Reg(A) false)
       Mov(Reg(A) Data("g@ret" 1) false) Inc(Data("g@ret" 0))
       Mov(Data("g@ret" 0) Reg(A) false) Mov(Data("g@ret" 1) Reg(X) false)
-      Return(true true false)]))");
+      Return(true true false false)]))");
   const SymbolAddrs slots = {{"__local_f__p_0", 0x90}, {"__local_f__p_1", 0x91}};
   const SymbolAddrs zp = {{"g@ret", 0x40}};
   CHECK(dump(apply_ret_slot_coalescing(in, slots, zp, NameSet{"f"})) == dump(want));
@@ -767,12 +767,12 @@ TEST_CASE("copy_through_index copies a byte through X while A is parked") {
   const auto in = function(R"(
     Mov(Reg(A) Data("__local_f__t" 0) false) Mov(Data("m" 0) Reg(A) false)
     Mov(Reg(A) Data("d" 0) false) Mov(Data("__local_f__t" 0) Reg(A) false)
-    Compare(Reg(A) Imm(3)) Branch(EQ ".x") Return(false false false) Label(".x")
-    Return(false false false))");
+    Compare(Reg(A) Imm(3)) Branch(EQ ".x") Return(false false false false) Label(".x")
+    Return(false false false false))");
   const auto want = function(R"(
     Mov(Data("m" 0) Reg(X) false) Mov(Reg(X) Data("d" 0) false)
-    Compare(Reg(A) Imm(3)) Branch(EQ ".x") Return(false false false) Label(".x")
-    Return(false false false))");
+    Compare(Reg(A) Imm(3)) Branch(EQ ".x") Return(false false false false) Label(".x")
+    Return(false false false false))");
   CHECK(dump(apply_copy_through_index(in, kCtx)) == dump(want));
 }
 

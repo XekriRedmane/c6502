@@ -17,7 +17,7 @@ std::string run(std::string_view instrs) {
 
 const std::string kM0 = R"(Data("P" 0))";
 const std::string kLdaM0 = R"(Mov(Data("P" 0) Reg(A) false) )";
-const std::string kRet = "Return(false false false) ";
+const std::string kRet = "Return(false false false false) ";
 const std::string kBody = R"(Mov(Imm(0) Data("V" 0) false) )";
 // The two-byte chain, `INC P; BNE .d; INC P+1; .d:`.
 const std::string kChain2 =
@@ -53,7 +53,7 @@ TEST_CASE("inc_low_byte_test leaves other shapes alone") {
   SUBCASE("A read where the branch would go") {
     // The moved branch would skip the load.
     unchanged(kChain2 + kLdaM0 + R"(Branch(NE ".t") )" + kBody +
-              R"(Label(".t") Return(true false false))");
+              R"(Label(".t") Return(true false false false))");
   }
   SUBCASE("the label reached from elsewhere") {
     unchanged(R"(Branch(NE ".d") )" + kChain2 + kLdaM0 + R"(Branch(NE ".t") )" + kBody +

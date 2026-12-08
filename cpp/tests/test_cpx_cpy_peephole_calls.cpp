@@ -16,14 +16,14 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyBasic::test_txa_cmp_data
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Data(\"g\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(X) Data(\"g\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -40,14 +40,14 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyBasic::test_txa_cmp_imm_
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(40))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(X) Imm(40))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -64,14 +64,14 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyBasic::test_txa_cmp_zp_f
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(131 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(X) ZP(131 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -88,14 +88,14 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyBasic::test_tya_cmp_imm_
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(16))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(Y) Imm(16))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -112,7 +112,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyRightOperand::test_frame
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Frame(3))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -120,7 +120,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyRightOperand::test_frame
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Frame(3))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -137,7 +137,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyRightOperand::test_indir
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Indirect(0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -145,7 +145,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyRightOperand::test_indir
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Indirect(0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -162,7 +162,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyRightOperand::test_stack
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Stack(0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -170,7 +170,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyRightOperand::test_stack
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Stack(0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -187,7 +187,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyLiveness::test_save_a_re
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -195,7 +195,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyLiveness::test_save_a_re
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -213,7 +213,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyLiveness::test_subsequen
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Mov(Imm(42) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -221,7 +221,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyLiveness::test_subsequen
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(X) Imm(0))\n"
       "    Mov(Imm(42) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -239,7 +239,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyLiveness::test_subsequen
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -248,7 +248,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyLiveness::test_subsequen
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -266,10 +266,10 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyCfg::test_branch_target_
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\"L\")\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -278,10 +278,10 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyCfg::test_branch_target_
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\"L\")\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -299,10 +299,10 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyCfg::test_branch_with_cl
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Compare(Reg(A) ZP(131 0))\n"
       "    Branch(NE \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\"L\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -310,10 +310,10 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyCfg::test_branch_with_cl
       "  Function(\"f\" true [] [\n"
       "    Compare(Reg(X) ZP(131 0))\n"
       "    Branch(NE \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\"L\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -333,7 +333,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_folds_e
       "    Compare(Reg(X) Data(\"__local_f__0\" 0))\n"
       "    Branch(CS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -342,7 +342,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_folds_e
       "    Compare(Reg(X) Data(\"WNDWDTH\" 0))\n"
       "    Branch(CS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -363,7 +363,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_kept_wh
       "    Branch(CS \".l\")\n"
       "    Mov(Reg(A) Data(\"q\" 0) false)\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -375,7 +375,7 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_kept_wh
       "    Branch(CS \".l\")\n"
       "    Mov(Reg(A) Data(\"q\" 0) false)\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

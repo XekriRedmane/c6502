@@ -20,9 +20,9 @@ std::string switch_of(int first, int step = 1, int count = 9) {
     const std::string v = std::to_string(k);
     chain += "Compare(Reg(A) Imm(" + v + ")) Branch(EQ \".c" + v + "\") ";
     cases += "Label(\".c" + v + "\") Mov(Imm(" + v + R"() Data("n" 0) false) )" +
-             "Return(false false false) ";
+             "Return(false false false false) ";
   }
-  return chain + R"(Jump(".def" []) )" + cases + R"(Label(".def") Return(false false false))";
+  return chain + R"(Jump(".def" []) )" + cases + R"(Label(".def") Return(false false false false))";
 }
 
 std::string run(int first, int step = 1, int count = 9) {

@@ -18,7 +18,7 @@ std::string run(const std::string& instrs) {
 
 const std::string kCmp80 = "Compare(Reg(A) ZP(128 0)) ";
 const std::string kCmp81 = "Compare(Reg(A) ZP(129 0)) ";
-const std::string kRet = "Return(false false false) ";
+const std::string kRet = "Return(false false false false) ";
 const std::string kLda = "Mov(ZP(128 0) Reg(A) false) ";
 const std::string kZero = "Compare(Reg(A) Imm(0)) ";
 

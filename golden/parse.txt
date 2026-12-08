@@ -7943,7 +7943,7 @@ end
 job golden/fuzz/calls0.c
 run ["c6502", "golden/fuzz/calls0.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 cd4025b656fbf2b9550835eb5078b825f6c092d954b5dd76c0e6363a12553494 56691
+file out.txt sha256 ffafc0540917bccfb8df8b70951f168771e9387ad92a54e9759621e9a1b17171 56667
 end
 job golden/fuzz/calls1.c
 run ["c6502", "golden/fuzz/calls1.c", "--parse", "-o", "out.txt"]
@@ -8018,7 +8018,7 @@ end
 job golden/fuzz/calls15.c
 run ["c6502", "golden/fuzz/calls15.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4fafaa920f2608dbc115e1318f27f8adc0f3577dc1c414e0983b9dadc7ab02f8 39786
+file out.txt sha256 25d07dbdb6defbe492d50110fbad1a0a3e0151257af21c96e7c0d15ca4634b75 39762
 end
 job golden/fuzz/calls16.c
 run ["c6502", "golden/fuzz/calls16.c", "--parse", "-o", "out.txt"]
@@ -8063,7 +8063,7 @@ end
 job golden/fuzz/calls24.c
 run ["c6502", "golden/fuzz/calls24.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 e5ff79f0ecb215da4f5c922236a851593cc94c1a6a0adb87f2de268a51c3b7be 64951
+file out.txt sha256 3aa9c921b8f4359849d6c16e057b7354d3956dc0dc16dc4f6f2d651c4dbf350c 64927
 end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "--parse", "-o", "out.txt"]
@@ -8243,7 +8243,7 @@ end
 job golden/fuzz/calls60.c
 run ["c6502", "golden/fuzz/calls60.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 62a4ad40b60c254be893839471b31f49e56dbb603f01b38e5c127c4868df999e 52451
+file out.txt sha256 96deb5bcc88bd0a5b99cbc5118d1649006869623acaa424c7c2d27cee4ec4f98 52427
 end
 job golden/fuzz/calls61.c
 run ["c6502", "golden/fuzz/calls61.c", "--parse", "-o", "out.txt"]
@@ -8258,7 +8258,7 @@ end
 job golden/fuzz/calls63.c
 run ["c6502", "golden/fuzz/calls63.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 2cf08b2738f61fd6eba06b533dda61b7fa2709766f4e04a1facf4408aef6f40a 78175
+file out.txt sha256 9aec814ce8ed2baffdca23f8e126e95bebd670314f9c9085c937d81eb799a993 78151
 end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "--parse", "-o", "out.txt"]

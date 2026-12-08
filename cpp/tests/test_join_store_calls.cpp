@@ -27,7 +27,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_a_read_later (cal
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
       "    Mov(Reg(A) Data(\"n\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -46,7 +46,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_a_read_later (cal
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
       "    Mov(Reg(A) Data(\"n\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -73,7 +73,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_arms_store_to_m (
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -89,7 +89,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_arms_store_to_m (
       "    Mov(Imm(0) Data(\"m\" 1) false)\n"
       "    Label(\".end\")\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -116,7 +116,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_branch_into_join 
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -134,7 +134,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_branch_into_join 
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -162,7 +162,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_call_after_arm_st
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -181,7 +181,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_call_after_arm_st
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -209,7 +209,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_join_reads_m_firs
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -228,7 +228,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_join_reads_m_firs
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -256,7 +256,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_t_read_later (cal
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -275,7 +275,7 @@ TEST_CASE("join_store: test_join_store.py::TestJoinStore::test_t_read_later (cal
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"m\" 1) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Data(\"m\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

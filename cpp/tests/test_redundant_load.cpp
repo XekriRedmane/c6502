@@ -17,12 +17,12 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Mov(IndexedData(\"tab\" 0 X) Reg(Y) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
@@ -49,7 +49,7 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Branch(CC \".carry_inc@0\")\n"
       "    Inc(Reg(X))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"tab\" true [StringInit(\"\\x03\\x00\\x00\\x07\\x00\\x00\\x00\\x00\" 8)])\n"
       "  StaticVariable(\"g\" true [ZeroInit(1)])\n"
@@ -60,12 +60,12 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Mov(IndexedData(\"tab\" 0 X) Reg(Y) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
@@ -92,7 +92,7 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Branch(CC \".carry_inc@0\")\n"
       "    Inc(Reg(X))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"tab\" true [StringInit(\"\\x03\\x00\\x00\\x07\\x00\\x00\\x00\\x00\" 8)])\n"
       "  StaticVariable(\"g\" true [ZeroInit(1)])\n"
@@ -113,12 +113,12 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Branch(NE \".if_end@0\")\n"
       "    Label(\".f@asm_ssa_block@1\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -154,7 +154,7 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Inc(Reg(X))\n"
       "    Label(\".carry_inc@0\")\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"tab\" true [StringInit(\"\\x03\\x00\\x00\\x07\\x00\\x00\\x00\\x00\" 8)])\n"
       "  StaticVariable(\"g\" true [ZeroInit(1)])\n"
@@ -168,12 +168,12 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Branch(NE \".if_end@0\")\n"
       "    Label(\".f@asm_ssa_block@1\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -206,7 +206,7 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_simulated_table_c
       "    Branch(CC \".carry_inc@0\")\n"
       "    Inc(Reg(X))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"tab\" true [StringInit(\"\\x03\\x00\\x00\\x07\\x00\\x00\\x00\\x00\" 8)])\n"
       "  StaticVariable(\"g\" true [ZeroInit(1)])\n"
@@ -225,12 +225,12 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_table_chase_acros
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -240,12 +240,12 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_table_chase_acros
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -261,7 +261,7 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_x_and_y_indexed_l
       "    Mov(Imm(3) Reg(Y) false)\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -270,7 +270,7 @@ TEST_CASE("redundant_load: TestIndexRegisterOfIndexedData.test_x_and_y_indexed_l
       "    Mov(Imm(3) Reg(Y) false)\n"
       "    Mov(IndexedData(\"tab\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -293,7 +293,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_group_survives_a_join_only_when
       "    Mov(Reg(A) Data(\"__local_f__p0\" 0) false)\n"
       "    Mov(IndexedData(\"B@hi\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -312,7 +312,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_group_survives_a_join_only_when
       "    Mov(Reg(A) Data(\"__local_f__p0\" 0) false)\n"
       "    Mov(IndexedData(\"B@hi\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -338,7 +338,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_group_survives_a_join_only_when
       "    Mov(Reg(A) Data(\"__local_f__p0\" 0) false)\n"
       "    Mov(IndexedData(\"B@hi\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -356,7 +356,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_group_survives_a_join_only_when
       "    Mov(IndexedData(\"T@lo\" 0 X) Reg(A) false)\n"
       "    Mov(IndexedData(\"B@hi\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -384,7 +384,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_index_change_ends_the_group") {
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -405,7 +405,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_index_change_ends_the_group") {
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -432,7 +432,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_second_row_keeps_low_byte") {
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -451,7 +451,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_second_row_keeps_low_byte") {
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -475,7 +475,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_write_of_the_byte_ends_the_grou
       "    Mov(Reg(A) Data(\"__local_f__p0\" 0) false)\n"
       "    Mov(IndexedData(\"B@hi\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -492,7 +492,7 @@ TEST_CASE("redundant_load: TestMemoryGroups.test_write_of_the_byte_ends_the_grou
       "    Mov(Reg(A) Data(\"__local_f__p0\" 0) false)\n"
       "    Mov(IndexedData(\"B@hi\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"T@lo\" false [])\n"
       "  StaticVariable(\"A@hi\" false [])\n"
@@ -512,7 +512,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_lda_redirects_to_txa_w
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -522,7 +522,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_lda_redirects_to_txa_w
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -539,7 +539,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_lda_redirects_to_tya_w
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -549,7 +549,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_lda_redirects_to_tya_w
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -565,14 +565,14 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_no_redirect_when_only_
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -589,7 +589,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_no_redirect_when_x_clo
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -599,7 +599,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_no_redirect_when_x_clo
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -615,7 +615,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_volatile_lda_not_redir
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) true)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -624,7 +624,7 @@ TEST_CASE("redundant_load: TestRedirectLdaToTransfer.test_volatile_lda_not_redir
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) true)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -640,7 +640,7 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_data_store_invalidates
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -648,7 +648,7 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_data_store_invalidates
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -664,7 +664,7 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_data_store_to_differen
       "    Mov(Data(\"k\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"h\" 0) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -673,7 +673,7 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_data_store_to_differen
       "    Mov(Data(\"k\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"h\" 0) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -688,14 +688,14 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_zp_tracking_survives_d
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -713,7 +713,7 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_zp_tracking_survives_i
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(ZP(129 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"\" 9000 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -722,7 +722,7 @@ TEST_CASE("redundant_load: TestRedundantLoadAliasing.test_zp_tracking_survives_i
       "    Mov(ZP(129 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"\" 8360 X) false)\n"
       "    Mov(Reg(A) IndexedData(\"\" 9000 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -736,14 +736,14 @@ TEST_CASE("redundant_load: TestRedundantLoadBasic.test_distinct_immediates_both_
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(5) Reg(A) false)\n"
       "    Mov(Imm(6) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(5) Reg(A) false)\n"
       "    Mov(Imm(6) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -758,14 +758,14 @@ TEST_CASE("redundant_load: TestRedundantLoadBasic.test_immediate_repeat_load_dro
       "    Mov(Imm(5) Reg(A) false)\n"
       "    Mov(Imm(5) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(5) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -781,7 +781,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBasic.test_zp_aliased_store_invalida
       "    Mov(Imm(99) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -789,7 +789,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBasic.test_zp_aliased_store_invalida
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Imm(99) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -805,7 +805,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBasic.test_zp_repeat_load_dropped") 
       "    Mov(Reg(A) ZP(192 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(193 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -813,7 +813,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBasic.test_zp_repeat_load_dropped") 
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(192 0) false)\n"
       "    Mov(Reg(A) ZP(193 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -828,7 +828,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_call_invalidate
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Call(\"helper\" [] [] None)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -836,7 +836,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_call_invalidate
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Call(\"helper\" [] [] None)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -851,7 +851,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_jump_resets_sta
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -859,7 +859,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_jump_resets_sta
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -874,14 +874,14 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_label_with_only
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Label(\"L\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -900,7 +900,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_multi_pred_agre
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -911,7 +911,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_multi_pred_agre
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -931,7 +931,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_multi_pred_disa
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -944,7 +944,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_multi_pred_disa
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -963,7 +963,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_unique_pred_bra
       "    Label(\"L\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Label(\"END\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -974,7 +974,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_unique_pred_bra
       "    Jump(\"END\" [])\n"
       "    Label(\"L\")\n"
       "    Label(\"END\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -990,7 +990,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_unique_pred_jum
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -998,7 +998,7 @@ TEST_CASE("redundant_load: TestRedundantLoadBlockBoundaries.test_unique_pred_jum
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1018,7 +1018,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_diamond_merge_clobbered
       "    Mov(Reg(A) Data(\"__zpabi_f__slot\" 0) false)\n"
       "    Label(\"merge\")\n"
       "    Mov(Data(\"__zpabi_f__slot\" 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1031,7 +1031,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_diamond_merge_clobbered
       "    Mov(Reg(A) Data(\"__zpabi_f__slot\" 0) false)\n"
       "    Label(\"merge\")\n"
       "    Mov(Data(\"__zpabi_f__slot\" 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1052,7 +1052,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_diamond_merge_drops_red
       "    Mov(Imm(255) Reg(A) false)\n"
       "    Label(\"merge\")\n"
       "    Mov(Data(\"__zpabi_f__slot\" 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1065,7 +1065,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_diamond_merge_drops_red
       "    Branch(CS \"merge\")\n"
       "    Mov(Imm(255) Reg(A) false)\n"
       "    Label(\"merge\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1083,7 +1083,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_loop_back_edge_preserve
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \"loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1093,7 +1093,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_loop_back_edge_preserve
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(0))\n"
       "    Branch(NE \"loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1110,7 +1110,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_loop_body_clobbers_x_ke
       "    Mov(Data(\"__zpabi_f__slot\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \"loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1120,7 +1120,7 @@ TEST_CASE("redundant_load: TestRedundantLoadCfgJoin.test_loop_body_clobbers_x_ke
       "    Mov(Data(\"__zpabi_f__slot\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(NE \"loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1136,7 +1136,7 @@ TEST_CASE("redundant_load: TestRedundantLoadFlags.test_branch_after_lda_sta_lda_
       "    Mov(Reg(A) ZP(192 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1144,7 +1144,7 @@ TEST_CASE("redundant_load: TestRedundantLoadFlags.test_branch_after_lda_sta_lda_
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(192 0) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1161,7 +1161,7 @@ TEST_CASE("redundant_load: TestRedundantLoadFlags.test_branch_after_load_of_unre
       "    Mov(ZP(193 0) Reg(X) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1171,7 +1171,7 @@ TEST_CASE("redundant_load: TestRedundantLoadFlags.test_branch_after_load_of_unre
       "    Mov(ZP(193 0) Reg(X) false)\n"
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1188,7 +1188,7 @@ TEST_CASE("redundant_load: TestRedundantLoadFlags.test_intervening_flag_setter_a
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(ZP(129 0) Reg(X) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1197,7 +1197,7 @@ TEST_CASE("redundant_load: TestRedundantLoadFlags.test_intervening_flag_setter_a
       "    Mov(Reg(A) ZP(129 0) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1213,9 +1213,9 @@ TEST_CASE("redundant_load: TestRedundantLoadLdySetup.test_load_before_branch_kep
       "    Mov(Reg(A) Frame(5) false)\n"
       "    Mov(Frame(4) Reg(A) false)\n"
       "    Branch(MI \".neg\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".neg\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1224,9 +1224,9 @@ TEST_CASE("redundant_load: TestRedundantLoadLdySetup.test_load_before_branch_kep
       "    Mov(Reg(A) Frame(5) false)\n"
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(MI \".neg\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".neg\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1241,7 +1241,7 @@ TEST_CASE("redundant_load: TestRedundantLoadLdySetup.test_y_forgotten_after_fram
       "    Mov(Data(\"M\" 0) Reg(Y) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Mov(Data(\"M\" 0) Reg(Y) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1249,7 +1249,7 @@ TEST_CASE("redundant_load: TestRedundantLoadLdySetup.test_y_forgotten_after_fram
       "    Mov(Data(\"M\" 0) Reg(Y) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Mov(Data(\"M\" 0) Reg(Y) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1270,7 +1270,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_residual_sx_diamond_tx
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Label(\".if_end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1282,7 +1282,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_residual_sx_diamond_tx
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Label(\".if_end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1298,7 +1298,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_tax_droppable_symmetri
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(X) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1306,7 +1306,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_tax_droppable_symmetri
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(X) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1322,7 +1322,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_after_lda_tax_drop
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1330,7 +1330,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_after_lda_tax_drop
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1346,7 +1346,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_dropped_via_zrefle
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1354,7 +1354,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_dropped_via_zrefle
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1371,7 +1371,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_dropped_z_survives
       "    ClearCarry\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1380,7 +1380,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_dropped_z_survives
       "    Mov(Reg(A) Reg(X) false)\n"
       "    ClearCarry\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1401,7 +1401,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_join_disagrees_kee
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Label(\"JOIN\")\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1415,7 +1415,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_join_disagrees_kee
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Label(\"JOIN\")\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1429,14 +1429,14 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_kept_when_dst_mirr
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1454,7 +1454,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_kept_when_interven
       "    Add(Imm(2) Reg(A))\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1465,7 +1465,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegToReg.test_txa_kept_when_interven
       "    Add(Imm(2) Reg(A))\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1481,7 +1481,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_arithmetic_inv
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1490,7 +1490,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_arithmetic_inv
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1505,7 +1505,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_pop_invalidate
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1513,7 +1513,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_pop_invalidate
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Pop(Reg(A))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1528,14 +1528,14 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_tax_propagates
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(ZP(128 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1549,13 +1549,13 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_volatile_mem_t
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"KBD\" 0) Data(\"k\" 0) true)\n"
       "    Mov(Data(\"k\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"KBD\" 0) Data(\"k\" 0) true)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1574,7 +1574,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_volatile_mem_t
       "    Mov(Data(\"KBD\" 0) Reg(A) false)\n"
       "    Mov(Reg(X) Data(\"k\" 0) false)\n"
       "    Mov(Reg(Y) Data(\"k\" 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1586,7 +1586,7 @@ TEST_CASE("redundant_load: TestRedundantLoadRegisterClobbers.test_volatile_mem_t
       "    Mov(Data(\"KBD\" 0) Reg(A) false)\n"
       "    Mov(Reg(X) Data(\"k\" 0) false)\n"
       "    Mov(Reg(Y) Data(\"k\" 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1602,7 +1602,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_cmp_clears_z_reflects
       "    Compare(Reg(A) ZP(129 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1611,7 +1611,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_cmp_clears_z_reflects
       "    Compare(Reg(A) ZP(129 0))\n"
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1626,7 +1626,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_inc_m_drops_following
       "    Inc(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1634,7 +1634,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_inc_m_drops_following
       "    Inc(ZP(128 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1651,7 +1651,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_inc_unrelated_keeps_l
       "    Inc(ZP(144 0))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1660,7 +1660,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_inc_unrelated_keeps_l
       "    Inc(ZP(144 0))\n"
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1678,7 +1678,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_sbc_sta_lda_branch_dr
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1688,7 +1688,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_sbc_sta_lda_branch_dr
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1706,7 +1706,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_shift_of_memory_ends_
       "    LogicalShiftRight(Data(\"p\" 0))\n"
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1717,7 +1717,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_shift_of_memory_ends_
       "    LogicalShiftRight(Data(\"p\" 0))\n"
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1734,7 +1734,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_sta_chain_z_reflects_
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1743,7 +1743,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_sta_chain_z_reflects_
       "    Mov(Reg(A) ZP(129 0) false)\n"
       "    Mov(Reg(A) ZP(130 0) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1760,7 +1760,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_store_ends_reflection
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1770,7 +1770,7 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_store_ends_reflection
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1786,14 +1786,14 @@ TEST_CASE("redundant_load: TestRedundantLoadZReflects.test_store_of_the_value_he
       "    Mov(Reg(A) Data(\"m\" 0) false)\n"
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"m\" 0) Reg(A) false)\n"
       "    Branch(EQ \"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1839,7 +1839,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 1)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -1894,7 +1894,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 1)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -1941,7 +1941,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 1)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -1995,7 +1995,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 1)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -2301,7 +2301,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 2)") {
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Ret(0 91 false false [] false)\n"
+      "    Ret(0 91 false false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 86 [])\n"
@@ -2611,7 +2611,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 2)") {
       "    Mov(Reg(A) Frame(86) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(85) Reg(A) false)\n"
-      "    Ret(0 86 true true [] false)\n"
+      "    Ret(0 86 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -2906,7 +2906,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 2)") {
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Ret(0 91 false false [] false)\n"
+      "    Ret(0 91 false false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 86 [])\n"
@@ -3216,7 +3216,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 2)") {
       "    Mov(Reg(A) Frame(86) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(85) Reg(A) false)\n"
-      "    Ret(0 86 true true [] false)\n"
+      "    Ret(0 86 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3266,7 +3266,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 3)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -3319,7 +3319,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 3)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3366,7 +3366,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 3)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -3419,7 +3419,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 3)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3473,7 +3473,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 4)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -3531,7 +3531,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 4)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3578,7 +3578,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 4)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -3635,7 +3635,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 4)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3719,7 +3719,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 5)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_preheader@0\")\n"
@@ -3797,7 +3797,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 5)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3866,7 +3866,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 5)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_preheader@0\")\n"
@@ -3940,7 +3940,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 5)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -3994,7 +3994,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 6)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -4044,7 +4044,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 6)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -4091,7 +4091,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 6)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -4141,7 +4141,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 6)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -4458,7 +4458,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 7)") {
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Ret(0 91 false false [] false)\n"
+      "    Ret(0 91 false false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 86 [])\n"
@@ -4786,7 +4786,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 7)") {
       "    Mov(Frame(86) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(85) Reg(A) false)\n"
-      "    Ret(0 86 true true [] false)\n"
+      "    Ret(0 86 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -5082,7 +5082,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 7)") {
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Ret(0 91 false false [] false)\n"
+      "    Ret(0 91 false false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 86 [])\n"
@@ -5394,7 +5394,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 7)") {
       "    Mov(Reg(A) Frame(86) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(85) Reg(A) false)\n"
-      "    Ret(0 86 true true [] false)\n"
+      "    Ret(0 86 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -5696,7 +5696,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 8)") {
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Ret(0 91 false false [] false)\n"
+      "    Ret(0 91 false false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 86 [])\n"
@@ -6006,7 +6006,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 8)") {
       "    Mov(Reg(A) Frame(86) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(85) Reg(A) false)\n"
-      "    Ret(0 86 true true [] false)\n"
+      "    Ret(0 86 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -6301,7 +6301,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 8)") {
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Ret(0 91 false false [] false)\n"
+      "    Ret(0 91 false false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 86 [])\n"
@@ -6611,7 +6611,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 8)") {
       "    Mov(Reg(A) Frame(86) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(85) Reg(A) false)\n"
-      "    Ret(0 86 true true [] false)\n"
+      "    Ret(0 86 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -6661,7 +6661,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 9)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -6713,7 +6713,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 9)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -6760,7 +6760,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 9)") {
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
       "    Label(\".if_end@3\")\n"
       "    Label(\".if_end@2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(X) false)\n"
@@ -6812,7 +6812,7 @@ TEST_CASE("redundant_load: TestRowsOfTwoTablesSim.test_runs (call 9)") {
       "    Add(Data(\"bg\" 144) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"map\" false [ZeroInit(448)])\n"
       "  StaticVariable(\"bg\" false [ZeroInit(448)])\n"
@@ -6835,7 +6835,7 @@ TEST_CASE("redundant_load: TestStoreConstViaIndex.test_not_without_a_reload") {
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Mov(Imm(255) Data(\"SHIFT\" 0) false)\n"
       "    Mov(Data(\"h\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -6843,7 +6843,7 @@ TEST_CASE("redundant_load: TestStoreConstViaIndex.test_not_without_a_reload") {
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Mov(Imm(255) Data(\"SHIFT\" 0) false)\n"
       "    Mov(Data(\"h\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6859,7 +6859,7 @@ TEST_CASE("redundant_load: TestStoreConstViaIndex.test_reload_dropped") {
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Mov(Imm(255) Data(\"SHIFT\" 0) false)\n"
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -6868,7 +6868,7 @@ TEST_CASE("redundant_load: TestStoreConstViaIndex.test_reload_dropped") {
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Mov(Imm(255) Reg(Y) false)\n"
       "    Mov(Reg(Y) Data(\"SHIFT\" 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6882,14 +6882,14 @@ TEST_CASE("redundant_load: TestStoreFromA.test_kept_for_another_value") {
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(1) Data(\"S\" 0) false)\n"
       "    Mov(Imm(2) Data(\"S\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(1) Data(\"S\" 0) false)\n"
       "    Mov(Imm(2) Data(\"S\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6906,7 +6906,7 @@ TEST_CASE("redundant_load: TestStoreFromA.test_kept_when_the_flags_are_read") {
       "    Mov(Imm(0) Data(\"S\" 1) false)\n"
       "    Branch(EQ \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -6916,7 +6916,7 @@ TEST_CASE("redundant_load: TestStoreFromA.test_kept_when_the_flags_are_read") {
       "    Mov(Imm(0) Data(\"S\" 1) false)\n"
       "    Branch(EQ \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6931,7 +6931,7 @@ TEST_CASE("redundant_load: TestStoreFromA.test_second_immediate_store") {
       "    Mov(Imm(255) Data(\"S\" 0) false)\n"
       "    Mov(Imm(255) Data(\"S\" 1) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -6939,7 +6939,7 @@ TEST_CASE("redundant_load: TestStoreFromA.test_second_immediate_store") {
       "    Mov(Imm(255) Data(\"S\" 0) false)\n"
       "    Mov(Reg(A) Data(\"S\" 1) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6957,7 +6957,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_address_as_immediate_kep
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__local_f__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -6970,7 +6970,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_address_as_immediate_kep
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__local_f__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -6990,7 +6990,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_address_taken_slot_kept"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__local_f__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7003,7 +7003,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_address_taken_slot_kept"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__local_f__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7022,7 +7022,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_global_kept") {
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"g\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7034,7 +7034,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_global_kept") {
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"g\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7053,7 +7053,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_internal_static_reload_d
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"s\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7064,7 +7064,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_internal_static_reload_d
       "    Mov(Imm(9) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7083,7 +7083,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_own_slot_reload_dropped"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__local_f__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7094,7 +7094,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_own_slot_reload_dropped"
       "    Mov(Imm(9) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7113,7 +7113,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_of_function_defined
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__zpabi_h__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7125,7 +7125,7 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_of_function_defined
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__zpabi_h__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7147,10 +7147,10 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_with_underscores_in
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Data(\"__local_f__x__c\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"f__x\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7161,10 +7161,10 @@ TEST_CASE("redundant_load: TestStoreThroughPointer.test_slot_with_underscores_in
       "    Mov(Imm(9) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Reg(X) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"f__x\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [])\n"
       "  StaticVariable(\"g\" true [])\n"
@@ -7185,7 +7185,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_a_is_read_after") {
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Push(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7197,7 +7197,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_a_is_read_after") {
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Push(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7216,7 +7216,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_the_first_store_writes_m
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7227,7 +7227,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_the_first_store_writes_m
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7246,7 +7246,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_the_second_store_writes_
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"lo\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7258,7 +7258,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_the_second_store_writes_
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"lo\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7278,7 +7278,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_next_block_sees_the_swap") {
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Imm(0) Data(\"i\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7290,7 +7290,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_next_block_sees_the_swap") {
       "    Mov(Reg(A) Data(\"p0\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Imm(0) Data(\"i\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7309,7 +7309,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_swapped") {
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7320,7 +7320,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_swapped") {
       "    Mov(Data(\"lo\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"p0\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7339,7 +7339,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_swapped_for_bytes_of_one_indexed_a
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"z\" 1 X) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7350,7 +7350,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_swapped_for_bytes_of_one_indexed_a
       "    Mov(Data(\"__local_f__lo\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"z\" 0 X) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7371,7 +7371,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_swapped_with_several_stores_in_eac
       "    Mov(Reg(A) Data(\"p1\" 0) false)\n"
       "    Mov(Reg(A) Data(\"p3\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7384,7 +7384,7 @@ TEST_CASE("redundant_load: TestSwapPairs.test_swapped_with_several_stores_in_eac
       "    Mov(Reg(A) Data(\"p0\" 0) false)\n"
       "    Mov(Reg(A) Data(\"p2\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7403,7 +7403,7 @@ TEST_CASE("redundant_load: TestSwapPairsThroughPointer.test_kept") {
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"t\" false [])\n"
       "])\n",
@@ -7416,7 +7416,7 @@ TEST_CASE("redundant_load: TestSwapPairsThroughPointer.test_kept") {
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"t\" false [])\n"
       "])\n");
@@ -7436,7 +7436,7 @@ TEST_CASE("redundant_load: TestSwapPairsThroughPointer.test_swapped_when_the_sto
       "    Mov(Imm(7) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(144) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"t\" false [])\n"
       "])\n",
@@ -7448,7 +7448,7 @@ TEST_CASE("redundant_load: TestSwapPairsThroughPointer.test_swapped_when_the_sto
       "    Mov(IndexedData(\"t\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__q\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"t\" false [])\n"
       "])\n");
@@ -7463,13 +7463,13 @@ TEST_CASE("redundant_load: TestTransferBack.test_tax_txa") {
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7487,7 +7487,7 @@ TEST_CASE("redundant_load: TestZTracksA.test_load_dropped_when_z_set_from_a") {
       "    Branch(EQ \"L\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7497,7 +7497,7 @@ TEST_CASE("redundant_load: TestZTracksA.test_load_dropped_when_z_set_from_a") {
       "    Branch(EQ \"L\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7515,7 +7515,7 @@ TEST_CASE("redundant_load: TestZTracksA.test_load_kept_after_call") {
       "    Branch(EQ \"L\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7526,7 +7526,7 @@ TEST_CASE("redundant_load: TestZTracksA.test_load_kept_after_call") {
       "    Branch(EQ \"L\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7546,7 +7546,7 @@ TEST_CASE("redundant_load: TestZTracksA.test_load_kept_after_frame_store") {
       "    Branch(EQ \"L\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -7558,7 +7558,7 @@ TEST_CASE("redundant_load: TestZTracksA.test_load_kept_after_frame_store") {
       "    Branch(EQ \"L\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\"L\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

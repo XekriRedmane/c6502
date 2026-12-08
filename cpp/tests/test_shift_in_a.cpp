@@ -19,8 +19,8 @@ void check_kept(std::string_view instrs) { CHECK(run(instrs) == expect(instrs));
 // M is ZP $80 and N is ZP $81.
 constexpr const char* kStaM = "Mov(Reg(A) ZP(128 0) false)";
 constexpr const char* kLdaM = "Mov(ZP(128 0) Reg(A) false)";
-constexpr const char* kRts = "Return(false false false)";
-constexpr const char* kRtsA = "Return(true false false)";
+constexpr const char* kRts = "Return(false false false false)";
+constexpr const char* kRtsA = "Return(true false false false)";
 
 std::string seq(std::initializer_list<std::string_view> parts) {
   std::string out;

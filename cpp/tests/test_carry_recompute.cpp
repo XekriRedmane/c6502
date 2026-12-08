@@ -16,7 +16,7 @@ const std::string kHead =
 const std::string kRecompute = R"(Mov(Data("S" 0) Reg(A) false) ArithmeticShiftLeft(Reg(A)) )";
 const std::string kTail =
     R"(Mov(Data("S" 1) Reg(A) false) RotateLeft(Reg(A)) Mov(Reg(A) Data("H" 0) false)
-       Return(false false false))";
+       Return(false false false false))";
 
 // Returns `LDA S; ASL; STA L; <between>; LDA S; ASL; LDA S+1; ROL; STA
 // H`.
@@ -51,7 +51,7 @@ TEST_CASE("carry_recompute_drop keeps the shift") {
   SUBCASE("A is read") {
     // The shifted value is stored, so the shift has to stay.
     const std::string text = kHead + kRecompute +
-                             R"(Mov(Reg(A) Data("H" 0) false) Return(false false false))";
+                             R"(Mov(Reg(A) Data("H" 0) false) Return(false false false false))";
     CHECK(run(text) == expect(text));
   }
 }

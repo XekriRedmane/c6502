@@ -49,6 +49,12 @@ bool references_y(const ir::Type_instruction& instr) {
   if (const auto* jump = as<ir::Jump>(instr); jump != nullptr && has_reg_arg(jump->reg_args, "Y")) {
     return true;
   }
+  if (const auto* ret = as<ir::Ret>(instr); ret != nullptr && ret->save_y) {
+    return true;
+  }
+  if (const auto* ret = as<ir::Return>(instr); ret != nullptr && ret->save_y) {
+    return true;
+  }
   bool found = false;
   for_each_operand<false>(instr, [&](const ir::Type_operand& op) {
     if (is_reg_y(op)) {

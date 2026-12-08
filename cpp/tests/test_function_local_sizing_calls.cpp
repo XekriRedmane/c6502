@@ -248,7 +248,7 @@ TEST_CASE("tac_to_asm: test_function_local_sizing.py::TestComputeLocalBytesEndTo
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(6) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -266,11 +266,11 @@ TEST_CASE("asm_optimizer: test_function_local_sizing.py::TestComputeLocalBytesEn
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(6) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"main\\\" true [] [\\n    Label(\\\".main@asm_ssa_block@0\\\")\\n    Mov(Imm(0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Imm(6) Reg(A) false)\\n    Return(true true false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"main\", {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"main\\\" true [] [\\n    Label(\\\".main@asm_ssa_block@0\\\")\\n    Mov(Imm(0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Imm(6) Reg(A) false)\\n    Return(true true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"main\", {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]]}]}\n");
 }
 
 TEST_CASE("compute_local_bytes: test_function_local_sizing.py::TestComputeLocalBytesEndToEnd::test_simple_function_byte_count_matches_coloring (call 13)") {
@@ -287,7 +287,7 @@ TEST_CASE("compute_local_bytes: test_function_local_sizing.py::TestComputeLocalB
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(6) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"

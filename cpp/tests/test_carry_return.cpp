@@ -15,7 +15,7 @@ using c6502::passes::SymbolAddrs;
 
 std::string lda(int k) { return "Mov(Imm(" + std::to_string(k) + ") Reg(A) false) "; }
 std::string cmp(int k) { return "Compare(Reg(A) Imm(" + std::to_string(k) + ")) "; }
-const std::string kRetC = "Return(false false true) ";
+const std::string kRetC = "Return(false false true false) ";
 
 std::string tails(const std::string& text) {
   return instructions(c6502::passes::apply_carry_return_tails(program(text)));
@@ -38,8 +38,8 @@ TEST_CASE("carry_const_fold folds a compare of a known constant") {
     CHECK(const_fold(lda(0) + cmp(1) + kRetC) == expect("ClearCarry " + kRetC));
   }
   SUBCASE("with A live, only the compare folds, from the 1 A holds") {
-    CHECK(const_fold(lda(1) + cmp(1) + "Return(true false true)") ==
-          expect(lda(1) + "SetCarry Return(true false true)"));
+    CHECK(const_fold(lda(1) + cmp(1) + "Return(true false true false)") ==
+          expect(lda(1) + "SetCarry Return(true false true false)"));
   }
   SUBCASE("from a register") {
     // `return false;` after `LDY #0`, as `CPY #1` once the 0 is loaded
@@ -68,7 +68,7 @@ TEST_CASE("carry_return_tails copies the tail through a jump and a fall-through"
 
 TEST_CASE("carry_branch_fold branches on the captured carry") {
   const std::string capture = R"(Call("g" [] [] None) )" + lda(0) + "RotateLeft(Reg(A)) ";
-  const std::string tail = R"(ClearCarry Label("L") Return(false false false))";
+  const std::string tail = R"(ClearCarry Label("L") Return(false false false false))";
   SUBCASE("BNE becomes BCS") {
     CHECK(branch_fold(capture + R"(Branch(NE "L") )" + tail) ==
           expect(R"(Call("g" [] [] None) Branch(CS "L") )" + tail));
@@ -83,7 +83,7 @@ TEST_CASE("carry_branch_fold branches on the captured carry") {
     const std::string text = capture +
                              R"(Branch(NE "L") Mov(Data("d" 0) Reg(A) false)
                                 Add(Imm(1) Reg(A)) Mov(Reg(A) Data("d" 0) false)
-                                Label("L") Return(false false false))";
+                                Label("L") Return(false false false false))";
     CHECK(branch_fold(text) == expect(text));
   }
   SUBCASE("a capture turned back into C goes") {
@@ -101,14 +101,14 @@ TEST_CASE("carry_branch_fold on a capture that is stored and loaded for the test
            "RotateLeft(Reg(A)) Mov(Reg(A) " + flag + " false) Mov(" + v +
            " Reg(A) false) Mov(Reg(A) " + out + " false) " + between + " Mov(" + flag +
            R"( Reg(A) false) Branch(NE "T") )" + after_branch + " " + lda(1) +
-           R"(Return(true false false) Label("T") )" + lda(2) + "Return(true false false)";
+           R"(Return(true false false false) Label("T") )" + lda(2) + "Return(true false false false)";
   };
   SUBCASE("branches on C after the other work") {
     CHECK(branch_fold(shape("", ""), &slots) ==
           expect(R"(Call("g" [] [] None) Mov(Reg(A) )" + v + " false) Mov(" + v +
                  " Reg(A) false) Mov(Reg(A) " + out + R"( false) Branch(CS "T") )" + lda(1) +
-                 R"(Return(true false false) Label("T") )" + lda(2) +
-                 "Return(true false false)"));
+                 R"(Return(true false false false) Label("T") )" + lda(2) +
+                 "Return(true false false false)"));
   }
   SUBCASE("kept when C changes in between") {
     const std::string text = shape("ClearCarry", "");

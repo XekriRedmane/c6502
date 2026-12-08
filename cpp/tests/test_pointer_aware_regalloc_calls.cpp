@@ -16,7 +16,7 @@ TEST_CASE("to_ssa: test_pointer_aware_regalloc.py::TestInterferenceMultiByteNode
       "  LoadAddress(Pseudo(\"%x\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output\n"
       "Function(\"main\" true [] [\n"
@@ -24,7 +24,7 @@ TEST_CASE("to_ssa: test_pointer_aware_regalloc.py::TestInterferenceMultiByteNode
       "  LoadAddress(Pseudo(\"%x\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n");
 }
 
@@ -41,7 +41,7 @@ TEST_CASE("compute_liveness: test_pointer_aware_regalloc.py::TestInterferenceMul
       "  LoadAddress(Pseudo(\"%x\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.liveness.Liveness\", \"fields\": {\"blocks\": [{\"tuple\": [0, 0, [], [2]]}, {\"tuple\": [1, 0, [2], []]}, {\"tuple\": [2, 5, [0], [1]]}], \"block_order\": [2], \"live_in\": {\"dict\": [[0, {\"set\": [\"%x\"]}], [1, {\"set\": []}], [2, {\"set\": [\"%x\"]}]]}, \"live_out\": {\"dict\": [[0, {\"set\": [\"%x\"]}], [1, {\"set\": []}], [2, {\"set\": []}]]}}}\n");
@@ -60,7 +60,7 @@ TEST_CASE("build_interference: test_pointer_aware_regalloc.py::TestInterferenceM
       "  LoadAddress(Pseudo(\"%x\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization.interference.InterferenceGraph\", \"fields\": {\"nodes\": {\"dict\": [[\"%p\", {\"object\": \"passes.optimization.interference.InterferenceNode\", \"fields\": {\"name\": \"%p\", \"width\": 2, \"lives_across_call\": false}}]]}, \"adj\": {\"dict\": []}}}\n");
@@ -80,7 +80,7 @@ TEST_CASE("to_ssa: test_pointer_aware_regalloc.py::TestInterferenceMultiByteNode
       "  Mov(Pseudo(\"%v\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output\n"
       "Function(\"main\" true [] [\n"
@@ -90,7 +90,7 @@ TEST_CASE("to_ssa: test_pointer_aware_regalloc.py::TestInterferenceMultiByteNode
       "  Mov(Pseudo(\"%v.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n");
 }
 
@@ -109,7 +109,7 @@ TEST_CASE("compute_liveness: test_pointer_aware_regalloc.py::TestInterferenceMul
       "  Mov(Pseudo(\"%v.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.liveness.Liveness\", \"fields\": {\"blocks\": [{\"tuple\": [0, 0, [], [2]]}, {\"tuple\": [1, 0, [2], []]}, {\"tuple\": [2, 7, [0], [1]]}], \"block_order\": [2], \"live_in\": {\"dict\": [[0, {\"set\": [\"%x\"]}], [1, {\"set\": []}], [2, {\"set\": [\"%x\"]}]]}, \"live_out\": {\"dict\": [[0, {\"set\": [\"%x\"]}], [1, {\"set\": []}], [2, {\"set\": []}]]}}}\n");
@@ -130,7 +130,7 @@ TEST_CASE("build_interference: test_pointer_aware_regalloc.py::TestInterferenceM
       "  Mov(Pseudo(\"%v.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization.interference.InterferenceGraph\", \"fields\": {\"nodes\": {\"dict\": [[\"%p\", {\"object\": \"passes.optimization.interference.InterferenceNode\", \"fields\": {\"name\": \"%p\", \"width\": 2, \"lives_across_call\": false}}], [\"%v.b0.v1\", {\"object\": \"passes.optimization.interference.InterferenceNode\", \"fields\": {\"name\": \"%v.b0.v1\", \"width\": 1, \"lives_across_call\": false}}]]}, \"adj\": {\"dict\": [[\"%p\", {\"set\": [\"%v.b0.v1\"]}], [\"%v.b0.v1\", {\"set\": [\"%p\"]}]]}}}\n");
@@ -151,7 +151,7 @@ TEST_CASE("color_graph: test_pointer_aware_regalloc.py::TestInterferenceMultiByt
       "  Mov(Pseudo(\"%v.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"%p\", 128], [\"%v.b0.v1\", 130]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}\n");
@@ -172,7 +172,7 @@ TEST_CASE("to_ssa: test_pointer_aware_regalloc.py::TestInterferenceMultiByteNode
       "  Mov(Pseudo(\"%q\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"%q\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output\n"
       "Function(\"main\" true [] [\n"
@@ -183,7 +183,7 @@ TEST_CASE("to_ssa: test_pointer_aware_regalloc.py::TestInterferenceMultiByteNode
       "  Mov(Pseudo(\"%q\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"%q\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n");
 }
 
@@ -203,7 +203,7 @@ TEST_CASE("compute_liveness: test_pointer_aware_regalloc.py::TestInterferenceMul
       "  Mov(Pseudo(\"%q\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"%q\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.liveness.Liveness\", \"fields\": {\"blocks\": [{\"tuple\": [0, 0, [], [2]]}, {\"tuple\": [1, 0, [2], []]}, {\"tuple\": [2, 8, [0], [1]]}], \"block_order\": [2], \"live_in\": {\"dict\": [[0, {\"set\": [\"%x\", \"%y\"]}], [1, {\"set\": []}], [2, {\"set\": [\"%x\", \"%y\"]}]]}, \"live_out\": {\"dict\": [[0, {\"set\": [\"%x\", \"%y\"]}], [1, {\"set\": []}], [2, {\"set\": []}]]}}}\n");
@@ -225,7 +225,7 @@ TEST_CASE("build_interference: test_pointer_aware_regalloc.py::TestInterferenceM
       "  Mov(Pseudo(\"%q\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"%q\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization.interference.InterferenceGraph\", \"fields\": {\"nodes\": {\"dict\": [[\"%p\", {\"object\": \"passes.optimization.interference.InterferenceNode\", \"fields\": {\"name\": \"%p\", \"width\": 2, \"lives_across_call\": false}}], [\"%q\", {\"object\": \"passes.optimization.interference.InterferenceNode\", \"fields\": {\"name\": \"%q\", \"width\": 2, \"lives_across_call\": false}}]]}, \"adj\": {\"dict\": [[\"%p\", {\"set\": [\"%q\"]}], [\"%q\", {\"set\": [\"%p\"]}]]}}}\n");
@@ -247,7 +247,7 @@ TEST_CASE("color_graph: test_pointer_aware_regalloc.py::TestInterferenceMultiByt
       "  Mov(Pseudo(\"%q\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"%q\" 1) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"%q\", 128], [\"%p\", 130]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}\n");

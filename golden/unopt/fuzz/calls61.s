@@ -1311,7 +1311,7 @@ f4:
 f3:
    SUBROUTINE
 
-   ; prologue: 7 arg bytes, 107 local bytes
+   ; prologue: 5 arg bytes, 107 local bytes
    SEC
    LDA   SSP
    SBC   #$6D
@@ -1404,12 +1404,12 @@ f3:
 .sx_done@28:
    INY
    STA   (FP),Y
-   LDY   #$71
+   LDY   #$6F
    CMP   (FP),Y
    BNE   .thread@0
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$70
+   LDY   #$6E
    CMP   (FP),Y
    BEQ   .cmp_true@29
 .thread@0:
@@ -1429,7 +1429,7 @@ f3:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$72
+   LDY   #$70
    LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
@@ -1494,11 +1494,11 @@ f3:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$73
+   LDY   #$71
    LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDY   #$74
+   LDY   #$72
    LDA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
@@ -1610,7 +1610,7 @@ f3:
    BNE   .lb_skip@0
    JMP   .loop@1_break
 .lb_skip@0:
-   LDY   #$70
+   LDY   #$6E
    LDA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
@@ -1975,29 +1975,26 @@ f3:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
-   LDY   #$6E
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$5F
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$60
+   PHA
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$61
+   TAX
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
+   TAY
+   PLA
 
    ; epilogue
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
    CLC
    LDA   FP
-   ADC   #$74
+   ADC   #$72
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -2010,6 +2007,11 @@ f3:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 f2:

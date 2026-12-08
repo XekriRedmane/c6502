@@ -59,6 +59,6 @@ Program([
     Branch(MI ".lb_skip@0")
     Jump(".loop@0_start" [])
     Label(".lb_skip@0")
-    Return(false false false)
+    Return(false false false false)
   ])
 ])

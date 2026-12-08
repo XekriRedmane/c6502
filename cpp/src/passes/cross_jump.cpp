@@ -46,13 +46,14 @@ struct Destination {
   std::string name;
   std::vector<std::string> reg_args;
   // For a `Return`, the registers and the carry it leaves live, as the
-  // bits A = 4, X = 2, and C = 1, and -1 for a jump.
+  // bits Y = 8, A = 4, X = 2, and C = 1, and -1 for a jump.
   int ret = -1;
   bool operator==(const Destination&) const = default;
 };
 
 Destination return_destination(const ir::Return& r) {
-  return Destination{.ret = (r.save_a ? 4 : 0) | (r.save_x ? 2 : 0) | (r.save_c ? 1 : 0)};
+  return Destination{.ret = (r.save_y ? 8 : 0) | (r.save_a ? 4 : 0) | (r.save_x ? 2 : 0) |
+                            (r.save_c ? 1 : 0)};
 }
 
 // Returns the size in bytes of `instrs[from, to)`, or none when one of

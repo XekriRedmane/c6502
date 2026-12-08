@@ -171,7 +171,7 @@ TEST_CASE("round_trip_load_drop: test_round_trip_load.py::TestFlagsFromA::test_d
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -180,7 +180,7 @@ TEST_CASE("round_trip_load_drop: test_round_trip_load.py::TestFlagsFromA::test_d
       "    Call(\"g\" [] [] None)\n"
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -200,7 +200,7 @@ TEST_CASE("round_trip_load_drop: test_round_trip_load.py::TestFlagsFromA::test_o
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
       "    Branch(NE \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -211,7 +211,7 @@ TEST_CASE("round_trip_load_drop: test_round_trip_load.py::TestFlagsFromA::test_o
       "    Or(Imm(0) Reg(A))\n"
       "    Branch(NE \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

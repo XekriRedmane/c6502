@@ -283,8 +283,8 @@ Instrs capture_return(const Translator& t, const ir::Type_operand& dst_op, int d
 // The capture of the return value is the same for both, and is the
 // other side of `translate_ret`: a 1-byte value from A, an `int`, an
 // `unsigned int`, a pointer, or a 2-byte struct or union from A (low)
-// and X (high), a 4-byte value from HARGS+8..11, and an 8-byte one from
-// HARGS+16..23.
+// and X (high), a 3-byte struct or union from A, X, and Y, a 4-byte
+// value from HARGS+8..11, and an 8-byte one from HARGS+16..23.
 Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   const std::string& name = call.name;
   // SEI, CLI, PHP, and PLP leave A, X, and Y alone, but every pass takes

@@ -6440,7 +6440,7 @@ TEST_CASE("tac_to_asm: test_c99_to_tac.py::TestArrayFrameLayout::test_arrays_of_
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6491,7 +6491,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -6534,7 +6534,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 26 true true [] false)\n"
+      "    Ret(0 26 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6633,7 +6633,7 @@ TEST_CASE("tac_to_asm: test_c99_to_tac.py::TestArrayFrameLayout::test_arrays_of_
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6684,7 +6684,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -6727,7 +6727,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 46 true true [] false)\n"
+      "    Ret(0 46 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6818,7 +6818,7 @@ TEST_CASE("tac_to_asm: test_c99_to_tac.py::TestArrayFrameLayout::test_char_array
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6851,7 +6851,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -6876,7 +6876,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 15 true true [] false)\n"
+      "    Ret(0 15 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -6975,7 +6975,7 @@ TEST_CASE("tac_to_asm: test_c99_to_tac.py::TestArrayFrameLayout::test_int_array_
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -7026,7 +7026,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 0 true true [] false)\n"
+      "    Ret(0 0 true true [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -7069,7 +7069,7 @@ TEST_CASE("replace_pseudoregisters: test_c99_to_tac.py::TestArrayFrameLayout::te
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Ret(0 16 true true [] false)\n"
+      "    Ret(0 16 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }

@@ -156,6 +156,7 @@ out::Type_static_init static_init(const in::Type_static_init& it) {
 
 out::Reg reg_a() { return out::Reg{.reg = out::A{}}; }
 out::Reg reg_x() { return out::Reg{.reg = out::X{}}; }
+out::Reg reg_y() { return out::Reg{.reg = out::Y{}}; }
 out::Data data(const char* name, asdl::Int offset) {
   return out::Data{.name = name, .offset = offset};
 }
@@ -325,6 +326,10 @@ void ret(const in::Ret& r, Instrs& outs) {
   } else if (r.save_a) {
     outs.push_back(out::Push{.src = reg_a()});
   }
+  if (r.save_y) {
+    outs.push_back(out::Mov{.src = reg_y(), .dst = reg_a()});
+    outs.push_back(out::Push{.src = reg_a()});
+  }
   // A carry-flag return (`return_bool_in_carry`) has its value in C,
   // which the teardown's `CLC; ADC` overwrites, so the status register
   // waits on the hardware stack around it.
@@ -341,6 +346,10 @@ void ret(const in::Ret& r, Instrs& outs) {
   restore_fp_from_slot(r.local_bytes, outs);
   if (r.save_c) {
     outs.push_back(out::PullStatus{});
+  }
+  if (r.save_y) {
+    outs.push_back(out::Pop{.dst = reg_a()});
+    outs.push_back(out::Mov{.src = reg_a(), .dst = reg_y()});
   }
   if (r.save_x) {
     outs.push_back(out::Pop{.dst = reg_a()});

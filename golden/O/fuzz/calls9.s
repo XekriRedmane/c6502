@@ -378,7 +378,7 @@ f3:
 f2:
    SUBROUTINE
 
-   ; prologue: 12 arg bytes, 0 local bytes
+   ; prologue: 10 arg bytes, 0 local bytes
    SEC
    LDA   SSP
    SBC   #$02
@@ -417,7 +417,7 @@ f2:
 .sx_neg@5:
    STA   $81
    STA   $80
-   LDY   #$05
+   INY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -426,7 +426,7 @@ f2:
    LDY   #$00
    LDA   (DPTR),Y
    STA   $83
-   LDY   #$05
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -439,7 +439,7 @@ f2:
    ORA   $81
    ORA   $80
    BNE   .or_true@11
-   LDY   #$0B
+   LDY   #$09
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -453,7 +453,7 @@ f2:
    LDA   $82
    ADC   #$00
    STA   $80
-   LDY   #$05
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -462,7 +462,7 @@ f2:
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$05
+   LDY   #$03
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -483,7 +483,7 @@ f2:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$0D
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
@@ -492,42 +492,33 @@ f2:
    STA   (SSP),Y
    JSR   rec
    STA   $80
-   LDY   #$0D
+   LDY   #$0B
    LDA   (FP),Y
    CLC
    ADC   $80
-   STA   $82
-   LDY   #$0B
-   LDA   (FP),Y
-   STA   $81
-   INY
-   LDA   (FP),Y
    STA   $80
-   LDY   #$03
+   LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
+   TAX
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDA   $82
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   $81
-   INY
-   STA   (DPTR),Y
+   TAY
    LDA   $80
-   INY
-   STA   (DPTR),Y
 
    ; epilogue
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
    CLC
    LDA   FP
-   ADC   #$0E
+   ADC   #$0C
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   DEY
+   LDY   #$01
    LDA   (FP),Y
    TAX
    INY
@@ -535,6 +526,11 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 f1:

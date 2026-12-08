@@ -22,7 +22,7 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaDiamond.test_diamond_in
       "  Jump(\"L3\" [])\n"
       "  Label(\"L3\")\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
@@ -37,7 +37,7 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaDiamond.test_diamond_in
       "  Label(\"L3\")\n"
       "  Phi(Pseudo(\"%x.b0.v4\" 0) [AsmPhiArg(\".main@asm_ssa_block@1\" Pseudo(\"%x.b0.v2\" 0)) AsmPhiArg(\"L1\" Pseudo(\"%x.b0.v3\" 0))])\n"
       "  Mov(Pseudo(\"%x.b0.v4\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -50,14 +50,14 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaExclusions.test_address
       "  Mov(Imm(170) Pseudo(\"%p\" 0) false)\n"
       "  LoadAddress(Pseudo(\"%p\" 0) Pseudo(\"%addr\" 0))\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
       "  Mov(Imm(170) Pseudo(\"%p\" 0) false)\n"
       "  LoadAddress(Pseudo(\"%p\" 0) Pseudo(\"%addr\" 0))\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -69,13 +69,13 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaExclusions.test_inc_tar
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(0) Pseudo(\"%x\" 0) false)\n"
       "  Inc(Pseudo(\"%x\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
       "  Mov(Imm(0) Pseudo(\"%x\" 0) false)\n"
       "  Inc(Pseudo(\"%x\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -91,7 +91,7 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaLoop.test_loop_header_g
       "  Mov(Imm(1) Pseudo(\"%i\" 0) false)\n"
       "  Branch(EQ \"L\")\n"
       "  Mov(Pseudo(\"%i\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
@@ -103,7 +103,7 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaLoop.test_loop_header_g
       "  Branch(EQ \"L\")\n"
       "  Label(\".main@asm_ssa_block@1\")\n"
       "  Mov(Pseudo(\"%i.b0.v3\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -115,13 +115,13 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaSingleBlock.test_multi_
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(18) Pseudo(\"%y\" 0) false)\n"
       "  Mov(Imm(52) Pseudo(\"%y\" 1) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
       "  Mov(Imm(18) Pseudo(\"%y.b0.v1\" 0) false)\n"
       "  Mov(Imm(52) Pseudo(\"%y.b1.v1\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -133,13 +133,13 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaSingleBlock.test_single
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(1) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
       "  Mov(Imm(1) Pseudo(\"%x.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%x.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -153,7 +153,7 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaSingleBlock.test_two_de
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
       "  Mov(Imm(2) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
@@ -161,7 +161,7 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaSingleBlock.test_two_de
       "  Mov(Pseudo(\"%x.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Imm(2) Pseudo(\"%x.b0.v2\" 0) false)\n"
       "  Mov(Pseudo(\"%x.b0.v2\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -185,7 +185,7 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaParallelCopyOrdering.te
       "  Label(\"L_merge\")\n"
       "  Phi(Pseudo(\"%a.b0.v2\" 0) [AsmPhiArg(\"L_pre\" Pseudo(\"%b.b0.v2\" 0))])\n"
       "  Phi(Pseudo(\"%b.b0.v2\" 0) [AsmPhiArg(\"L_pre\" Pseudo(\"%a.b0.v2\" 0))])\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\"L_pre\")\n"
@@ -194,7 +194,7 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaParallelCopyOrdering.te
       "  Mov(Pseudo(\".main@asm_cycle_tmp@1\" 0) Pseudo(\"%b.b0.v2\" 0) false)\n"
       "  Jump(\"L_merge\" [])\n"
       "  Label(\"L_merge\")\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -218,7 +218,7 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaParallelCopyOrdering.te
       "  Label(\"L_merge\")\n"
       "  Phi(Pseudo(\"%b.b0.v1\" 0) [AsmPhiArg(\"L_pre\" Pseudo(\"%a.b0.v1\" 0))])\n"
       "  Phi(Pseudo(\"%c.b0.v1\" 0) [AsmPhiArg(\"L_pre\" Pseudo(\"%b.b0.v1\" 0))])\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\"L_pre\")\n"
@@ -226,7 +226,7 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaParallelCopyOrdering.te
       "  Mov(Pseudo(\"%a.b0.v1\" 0) Pseudo(\"%b.b0.v1\" 0) false)\n"
       "  Jump(\"L_merge\" [])\n"
       "  Label(\"L_merge\")\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -266,7 +266,7 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaSimple.test_phi_lowers_
       "  Label(\"L3\")\n"
       "  Phi(Pseudo(\"%x.b0.v4\" 0) [AsmPhiArg(\".main@asm_ssa_block@1\" Pseudo(\"%x.b0.v2\" 0)) AsmPhiArg(\"L1\" Pseudo(\"%x.b0.v3\" 0))])\n"
       "  Mov(Pseudo(\"%x.b0.v4\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
@@ -282,7 +282,7 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaSimple.test_phi_lowers_
       "  Jump(\"L3\" [])\n"
       "  Label(\"L3\")\n"
       "  Mov(Pseudo(\"%x.b0.v4\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -295,13 +295,13 @@ TEST_CASE("from_ssa: test_asm_ssa_destruction.TestFromSsaSimple.test_round_trip_
       "  Label(\".main@asm_ssa_block@0\")\n"
       "  Mov(Imm(1) Pseudo(\"%x.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%x.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_block@0\")\n"
       "  Mov(Imm(1) Pseudo(\"%x.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%x.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -314,13 +314,13 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_ad
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  LoadAddress(Pseudo(\"%x\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  LoadAddress(Pseudo(\"%x\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -333,13 +333,13 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_ad
       "  LoadAddress(Pseudo(\"%at\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%at\" 0) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  LoadAddress(Pseudo(\"%at\" 0) Pseudo(\"%p\" 0))\n"
       "  Mov(Pseudo(\"%at\" 0) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -353,14 +353,14 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_by
       "  Mov(Imm(52) Pseudo(\"%v\" 1) false)\n"
       "  Mov(Pseudo(\"%v\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%v\" 1) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(18) Pseudo(\"%v\" 0) false)\n"
       "  Mov(Imm(52) Pseudo(\"%v\" 1) false)\n"
       "  Mov(Imm(18) Reg(A) false)\n"
       "  Mov(Imm(52) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -372,12 +372,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_do
       "Function(\"main\" true [] [\n"
       "  Mov(Data(\"g\" 0) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Data(\"g\" 0) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -389,12 +389,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_do
       "Function(\"main\" true [] [\n"
       "  Mov(Frame(2) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Frame(2) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -406,12 +406,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_do
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Pseudo(\"%y\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Pseudo(\"%y\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -423,12 +423,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_do
       "Function(\"main\" true [] [\n"
       "  Mov(Stack(1) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Stack(1) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -440,12 +440,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_do
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%y\" 0) Pseudo(\"%x\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%y\" 0) Pseudo(\"%x\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -467,7 +467,7 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_dp
       "  Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Branch(EQ \".else\")\n"
@@ -482,7 +482,7 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_dp
       "  Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 1) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -494,12 +494,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_lo
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%target\" 0) false)\n"
       "  LoadAddress(Pseudo(\"%target\" 0) Pseudo(\"%p\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%target\" 0) false)\n"
       "  LoadAddress(Pseudo(\"%target\" 0) Pseudo(\"%p\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -510,11 +510,11 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_no
       "{\"args\": [], \"kwargs\": {}}",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%x\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%x\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -527,13 +527,13 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_ph
       "  Label(\"L\")\n"
       "  Phi(Pseudo(\"%dst\" 0) [AsmPhiArg(\"L\" Pseudo(\"%s\" 0))])\n"
       "  Mov(Pseudo(\"%dst\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\"L\")\n"
       "  Phi(Pseudo(\"%dst\" 0) [AsmPhiArg(\"L\" Pseudo(\"%s\" 0))])\n"
       "  Mov(Pseudo(\"%dst\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -545,12 +545,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_pr
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Imm(5) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -562,12 +562,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_pr
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(3) Pseudo(\"%x\" 0) false)\n"
       "  Add(Pseudo(\"%x\" 0) Reg(A))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(3) Pseudo(\"%x\" 0) false)\n"
       "  Add(Imm(3) Reg(A))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -580,13 +580,13 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_pr
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Imm(10) Pseudo(\"%y\" 0) false)\n"
       "  Compare(Pseudo(\"%x\" 0) Pseudo(\"%y\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Imm(10) Pseudo(\"%y\" 0) false)\n"
       "  Compare(Imm(5) Imm(10))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -599,13 +599,13 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_pr
       "  Mov(Imm(9) Pseudo(\"%src\" 0) false)\n"
       "  Label(\"L\")\n"
       "  Phi(Pseudo(\"%dst\" 0) [AsmPhiArg(\"L\" Pseudo(\"%src\" 0))])\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(9) Pseudo(\"%src\" 0) false)\n"
       "  Label(\"L\")\n"
       "  Phi(Pseudo(\"%dst\" 0) [AsmPhiArg(\"L\" Imm(9))])\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -617,12 +617,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_pr
       "Function(\"main\" true [] [\n"
       "  Mov(Pseudo(\"%src\" 0) Pseudo(\"%a\" 0) false)\n"
       "  Mov(Pseudo(\"%a\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Pseudo(\"%src\" 0) Pseudo(\"%a\" 0) false)\n"
       "  Mov(Pseudo(\"%src\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -635,13 +635,13 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_re
       "  Mov(Imm(7) Pseudo(\"%a\" 0) false)\n"
       "  Mov(Pseudo(\"%a\" 0) Pseudo(\"%b\" 0) false)\n"
       "  Mov(Pseudo(\"%b\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(7) Pseudo(\"%a\" 0) false)\n"
       "  Mov(Imm(7) Pseudo(\"%b\" 0) false)\n"
       "  Mov(Imm(7) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -653,12 +653,12 @@ TEST_CASE("copy_propagate: test_asm_copy_propagation.TestCopyPropagation.test_st
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"g\" 0) false)\n"
       "  Mov(Pseudo(\"g\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"g\" 0) false)\n"
       "  Mov(Pseudo(\"g\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -673,7 +673,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Add(Imm(1) Reg(A))\n"
       "  Mov(Reg(A) Data(\"OUT\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
@@ -681,7 +681,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Add(Imm(1) Reg(A))\n"
       "  Mov(Reg(A) Data(\"OUT\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -695,14 +695,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  LoadAddress(Pseudo(\"%p\" 0) Pseudo(\"%addr\" 0))\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -716,14 +716,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Data(\"HARGS\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Data(\"HARGS\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -737,14 +737,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Imm(0) Data(\"HARGS\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Imm(0) Data(\"HARGS\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -758,14 +758,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Call(\"some_helper\" [] [] None)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Call(\"some_helper\" [] [] None)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -778,13 +778,13 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Imm(66) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(66) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -799,7 +799,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Branch(EQ \"some_label\")\n"
       "  Label(\"some_label\")\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
@@ -807,7 +807,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Branch(EQ \"some_label\")\n"
       "  Label(\"some_label\")\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -821,14 +821,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Label(\"L\")\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Label(\"L\")\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -841,12 +841,12 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Data(\"__zpabi_f__p_0\" 0) false)\n"
       "  Call(\"f\" [] [] None)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Data(\"__zpabi_f__p_0\" 0) false)\n"
       "  Call(\"f\" [] [] None)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -859,13 +859,13 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Imm(3) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Data(\"g\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Imm(3) Reg(A) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Data(\"g\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -880,7 +880,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
@@ -888,7 +888,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -899,11 +899,11 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "{\"args\": [], \"kwargs\": {}}",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(0) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(0) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -917,14 +917,14 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  AllocateStack(1)\n"
       "  Mov(Pseudo(\"%p\" 0) Stack(1) false)\n"
       "  Call(\"f\" [] [] None)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  AllocateStack(1)\n"
       "  Mov(Pseudo(\"%p\" 0) Stack(1) false)\n"
       "  Call(\"f\" [] [] None)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -937,13 +937,13 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Pseudo(\"%q\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Pseudo(\"%q\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -956,11 +956,11 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Stack(1) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Stack(1) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -973,11 +973,11 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"%p\" 0) false)\n"
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -990,13 +990,13 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Pseudo(\"g\" 0) false)\n"
       "  Mov(Pseudo(\"g\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Reg(A) Pseudo(\"g\" 0) false)\n"
       "  Mov(Pseudo(\"g\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -1017,7 +1017,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "  Mov(Pseudo(\"%t.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Pseudo(\"@x\" 0) Reg(A) false)\n"
@@ -1027,7 +1027,7 @@ TEST_CASE("backward_copy_propagate: test_asm_backward_copy_propagation.TestBackw
       "  Mov(Pseudo(\"@x\" 1) Reg(A) false)\n"
       "  Add(Pseudo(\"@y\" 1) Reg(A))\n"
       "  Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -1040,12 +1040,12 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_byte_granular_dead_high_
       "  Mov(Imm(18) Pseudo(\"%y\" 0) false)\n"
       "  Mov(Imm(52) Pseudo(\"%y\" 1) false)\n"
       "  Mov(Pseudo(\"%y\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(18) Pseudo(\"%y\" 0) false)\n"
       "  Mov(Pseudo(\"%y\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1057,10 +1057,10 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_cascading_dead_chain (1)
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(1) Pseudo(\"%a\" 0) false)\n"
       "  Mov(Pseudo(\"%a\" 0) Pseudo(\"%b\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1071,10 +1071,10 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_drops_mov_with_unused_ps
       "{\"args\": [], \"kwargs\": {}}",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(1) Pseudo(\"%dead\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1086,11 +1086,11 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_drops_phi_with_unused_ds
       "Function(\"main\" true [] [\n"
       "  Label(\"L\")\n"
       "  Phi(Pseudo(\"%dead\" 0) [AsmPhiArg(\"L\" Pseudo(\"%src\" 0))])\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\"L\")\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1101,11 +1101,11 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_keeps_mov_to_register (1
       "{\"args\": [], \"kwargs\": {}}",
       "Function(\"main\" true [] [\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1117,12 +1117,12 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_keeps_mov_with_live_pseu
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(1) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(1) Pseudo(\"%x\" 0) false)\n"
       "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1133,11 +1133,11 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_loadaddress_preserved_ev
       "{\"args\": [], \"kwargs\": {}}",
       "Function(\"main\" true [] [\n"
       "  LoadAddress(Pseudo(\"%target\" 0) Pseudo(\"%dead\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  LoadAddress(Pseudo(\"%target\" 0) Pseudo(\"%dead\" 0))\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1148,11 +1148,11 @@ TEST_CASE("byte_dce: test_asm_byte_dce.TestByteDce.test_static_write_preserved_e
       "{\"args\": [], \"kwargs\": {\"statics\": {\"set\": [\"g\"]}}}",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"g\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Mov(Imm(5) Pseudo(\"g\" 0) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1178,11 +1178,11 @@ TEST_CASE("absorb_zero_load: test_or_zero_absorb.TestAbsorbZeroLoad.test_absorbs
       "Function(\"f\" true [] [\n"
       "  Mov(Imm(0) Reg(A) false)\n"
       "  Or(Pseudo(\"%t\" 0) Reg(A))\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Mov(Pseudo(\"%t\" 0) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -1256,13 +1256,13 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_byte_result_in_a (1)") {
       "Function(\"f\" true [] [\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1275,13 +1275,13 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_byte_result_in_a (
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1294,13 +1294,13 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_byte_resu
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1313,13 +1313,13 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_byte_result_in_a (4)") {
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1332,13 +1332,13 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_byte_result_in_a
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1351,13 +1351,13 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_byte_result_in_a (6)") {
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [ZP(128 0)])\n"
       "  Mov(ZP(128 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [ZP(128 0)])\n"
       "  Mov(ZP(128 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1370,13 +1370,13 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_byte_result_in_a (7)") {
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Data(\"__local_f__0\" 0)])\n"
       "  Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"a\" 0)] [Pseudo(\"b\" 0)] [Data(\"__local_f__0\" 0)])\n"
       "  Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -1417,7 +1417,7 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around_t
       "  Mov(Pseudo(\"%21.1\" 1) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1454,7 +1454,7 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around_t
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1498,7 +1498,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_flag_only_
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1535,7 +1535,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_flag_only_
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1579,7 +1579,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_f
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1616,7 +1616,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_f
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1660,7 +1660,7 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1696,7 +1696,7 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1739,7 +1739,7 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_decimal_flag_onl
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1775,7 +1775,7 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_decimal_flag_onl
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1818,7 +1818,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_flag_only_
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1854,7 +1854,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_flag_only_
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1897,7 +1897,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_f
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -1933,7 +1933,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_decimal_f
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -1976,7 +1976,7 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -2012,7 +2012,7 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Pseudo(\"%21.1.b1.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Pseudo(\"%21.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -2051,7 +2051,7 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Data(\"t\" 2) ZP(128 0) false)\n"
       "  Mov(Data(\"t\" 3) Reg(X) false)\n"
       "  Mov(ZP(128 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -2084,7 +2084,7 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Data(\"t\" 2) ZP(128 0) false)\n"
       "  Mov(Data(\"t\" 3) Reg(X) false)\n"
       "  Mov(ZP(128 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -2123,7 +2123,7 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Data(\"t\" 2) Data(\"__local_main__0\" 0) false)\n"
       "  Mov(Data(\"t\" 3) Reg(X) false)\n"
       "  Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "Function(\"main\" true [] [\n"
       "  Label(\".main@asm_ssa_preheader@0\")\n"
@@ -2156,7 +2156,7 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_decimal_flag_only_around
       "  Mov(Data(\"t\" 2) Data(\"__local_main__0\" 0) false)\n"
       "  Mov(Data(\"t\" 3) Reg(X) false)\n"
       "  Mov(Data(\"__local_main__0\" 0) Reg(A) false)\n"
-      "  Return(true true false)\n"
+      "  Return(true true false false)\n"
       "])\n",
       "");
 }
@@ -2170,7 +2170,7 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (1)") {
       "  Mov(Pseudo(\"@0.x.reg\" 0) Pseudo(\"%3.1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1\" 1) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"%3.1\" 0) Pseudo(\"%3.1\" 1)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
@@ -2178,7 +2178,7 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (1)") {
       "  Mov(Pseudo(\"@0.x.reg.b0.v1\" 0) Pseudo(\"%3.1.b0.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"%3.1.b0.v1\" 0) Pseudo(\"%3.1.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2193,7 +2193,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_member_in_place (2
       "  Mov(Pseudo(\"@0.x.reg.b0.v1\" 0) Pseudo(\"%3.1.b0.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"%3.1.b0.v1\" 0) Pseudo(\"%3.1.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
@@ -2201,7 +2201,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_member_in_place (2
       "  Mov(Pseudo(\"@0.x.reg.b0.v1\" 0) Pseudo(\"%3.1.b0.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2216,7 +2216,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_member_in
       "  Mov(Pseudo(\"@0.x.reg.b0.v1\" 0) Pseudo(\"%3.1.b0.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
@@ -2224,7 +2224,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_member_in
       "  Mov(Pseudo(\"@0.x.reg.b0.v1\" 0) Pseudo(\"%3.1.b0.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2239,13 +2239,13 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_member_in_place (4)") {
       "  Mov(Pseudo(\"@0.x.reg.b0.v1\" 0) Pseudo(\"%3.1.b0.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%3.1.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2258,13 +2258,13 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_member_in_place 
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2277,13 +2277,13 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_member_in_place (6
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2296,13 +2296,13 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_member_in
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2315,13 +2315,13 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_member_in_place (8)") {
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.x.reg.b0.v1\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Pseudo(\"@0.x.reg.b0.v1\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2334,13 +2334,13 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (9)") {
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) ZP(128 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [ZP(128 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) ZP(128 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [ZP(128 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2353,14 +2353,14 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (10)") {
       "  Mov(Reg(A) Pseudo(\"@1.x.reg\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg\" 1) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg\" 0) Pseudo(\"@1.x.reg\" 1)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2374,14 +2374,14 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_member_in_place (1
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2395,14 +2395,14 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_member_in
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2416,14 +2416,14 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_member_in_place (13)") {
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2437,14 +2437,14 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_member_in_place 
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@1.x.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@1.x.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"@1.x.reg.b0.v1\" 0) Pseudo(\"@1.x.reg.b1.v1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2458,14 +2458,14 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (15)") {
       "  Mov(Reg(A) ZP(129 0) false)\n"
       "  Mov(Reg(X) ZP(128 0) false)\n"
       "  DecimalArith(false [ZP(129 0) ZP(128 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) ZP(129 0) false)\n"
       "  Mov(Reg(X) ZP(128 0) false)\n"
       "  DecimalArith(false [ZP(129 0) ZP(128 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2478,13 +2478,13 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (16)") {
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Data(\"__local_add__x\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"__local_add__x\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.x\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Data(\"__local_add__x\" 0) false)\n"
       "  DecimalArith(false [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"__local_add__x\" 0) Imm(0)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2498,14 +2498,14 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_member_in_place (17)") {
       "  Mov(Reg(A) Data(\"__local_add2__x_0\" 0) false)\n"
       "  Mov(Reg(X) Data(\"__local_add2__x_1\" 0) false)\n"
       "  DecimalArith(false [Data(\"__local_add2__x_0\" 0) Data(\"__local_add2__x_1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add2\" true [\"@1.x\"] [\n"
       "  Label(\".add2@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Data(\"__local_add2__x_0\" 0) false)\n"
       "  Mov(Reg(X) Data(\"__local_add2__x_1\" 0) false)\n"
       "  DecimalArith(false [Data(\"__local_add2__x_0\" 0) Data(\"__local_add2__x_1\" 0)] [Data(\"p\" 1) Data(\"p\" 2)] [Data(\"p\" 1) Data(\"p\" 2)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2522,7 +2522,7 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_score (1)") {
       "  Mov(Imm(0) Pseudo(\"%0.1\" 2) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1\" 3) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"%0.1\" 0) Pseudo(\"%0.1\" 1) Pseudo(\"%0.1\" 2) Pseudo(\"%0.1\" 3)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
@@ -2533,7 +2533,7 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_score (1)") {
       "  Mov(Imm(0) Pseudo(\"%0.1.b2.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1.b3.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2551,7 +2551,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_score (2)") {
       "  Mov(Imm(0) Pseudo(\"%0.1.b2.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1.b3.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
@@ -2562,7 +2562,7 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_score (2)") {
       "  Mov(Imm(0) Pseudo(\"%0.1.b2.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1.b3.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2580,7 +2580,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_score (3)
       "  Mov(Imm(0) Pseudo(\"%0.1.b2.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1.b3.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
@@ -2591,7 +2591,7 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_score (3)
       "  Mov(Imm(0) Pseudo(\"%0.1.b2.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1.b3.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2609,14 +2609,14 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_score (4)") {
       "  Mov(Imm(0) Pseudo(\"%0.1.b2.v1\" 0) false)\n"
       "  Mov(Imm(0) Pseudo(\"%0.1.b3.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2630,14 +2630,14 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_score (5)") {
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2651,14 +2651,14 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_score (6)") {
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2672,14 +2672,14 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_score (7)
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2693,14 +2693,14 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_score (8)") {
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Pseudo(\"@0.points.reg.b0.v1\" 0) false)\n"
       "  Mov(Reg(X) Pseudo(\"@0.points.reg.b1.v1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Pseudo(\"@0.points.reg.b0.v1\" 0) Pseudo(\"@0.points.reg.b1.v1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2714,14 +2714,14 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_score (9)") {
       "  Mov(Reg(A) ZP(129 0) false)\n"
       "  Mov(Reg(X) ZP(128 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [ZP(129 0) ZP(128 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) ZP(129 0) false)\n"
       "  Mov(Reg(X) ZP(128 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [ZP(129 0) ZP(128 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2735,14 +2735,14 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_score (10)") {
       "  Mov(Reg(A) Data(\"__local_add__points_0\" 0) false)\n"
       "  Mov(Reg(X) Data(\"__local_add__points_1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Data(\"__local_add__points_0\" 0) Data(\"__local_add__points_1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"add\" true [\"@0.points\"] [\n"
       "  Label(\".add@asm_ssa_block@0\")\n"
       "  Mov(Reg(A) Data(\"__local_add__points_0\" 0) false)\n"
       "  Mov(Reg(X) Data(\"__local_add__points_1\" 0) false)\n"
       "  DecimalArith(false [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)] [Data(\"__local_add__points_0\" 0) Data(\"__local_add__points_1\" 0) Imm(0) Imm(0)] [Pseudo(\"score\" 0) Pseudo(\"score\" 1) Pseudo(\"score\" 2) Pseudo(\"score\" 3)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2753,12 +2753,12 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_subtract_a_constant (1)") 
       "{\"args\": [], \"kwargs\": {\"statics\": {\"set\": [\"dec\", \"w\"]}}}",
       "Function(\"dec\" true [] [\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2770,12 +2770,12 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_subtract_a_constan
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2787,12 +2787,12 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_subtract_
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2804,12 +2804,12 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_subtract_a_constant (4)"
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2821,12 +2821,12 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_subtract_a_const
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2838,12 +2838,12 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_subtract_a_constant (6)"
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"dec\" true [] [\n"
       "  Label(\".dec@asm_ssa_block@0\")\n"
       "  DecimalArith(true [Pseudo(\"w\" 0) Pseudo(\"w\" 1)] [Imm(1) Imm(0)] [Pseudo(\"w\" 0) Pseudo(\"w\" 1)])\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -2856,14 +2856,14 @@ TEST_CASE("to_ssa: test_bcd_builtins.TestCodegen.test_unused_top_bytes_go (1)") 
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1\" 0) Pseudo(\"%0.1\" 1) Pseudo(\"%0.1\" 2) Pseudo(\"%0.1\" 3)])\n"
       "  Mov(Pseudo(\"%0.1\" 0) Pseudo(\"%1.1\" 0) false)\n"
       "  Mov(Pseudo(\"%1.1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%1.1.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%1.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2877,14 +2877,14 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_unused_top_bytes_g
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%1.1.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%1.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%1.1.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2898,14 +2898,14 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_unused_to
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%1.1.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%1.1.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2919,13 +2919,13 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_unused_top_bytes_go (4)"
       "  DecimalArith(false [Pseudo(\"s\" 0) Pseudo(\"s\" 1) Pseudo(\"s\" 2) Pseudo(\"s\" 3)] [Imm(37) Imm(0) Imm(0) Imm(0)] [Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%0.1.b1.v1\" 0) Pseudo(\"%0.1.b2.v1\" 0) Pseudo(\"%0.1.b3.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Pseudo(\"%1.1.b0.v1\" 0) false)\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2938,13 +2938,13 @@ TEST_CASE("absorb_zero_load: test_bcd_builtins.TestCodegen.test_unused_top_bytes
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2957,13 +2957,13 @@ TEST_CASE("copy_propagate: test_bcd_builtins.TestCodegen.test_unused_top_bytes_g
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2976,13 +2976,13 @@ TEST_CASE("backward_copy_propagate: test_bcd_builtins.TestCodegen.test_unused_to
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -2995,13 +2995,13 @@ TEST_CASE("byte_dce: test_bcd_builtins.TestCodegen.test_unused_top_bytes_go (8)"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Pseudo(\"%0.1.b0.v1\" 0)])\n"
       "  Mov(Pseudo(\"%0.1.b0.v1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -3014,13 +3014,13 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_unused_top_bytes_go (9)"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [ZP(128 0)])\n"
       "  Mov(ZP(128 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [ZP(128 0)])\n"
       "  Mov(ZP(128 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -3033,13 +3033,13 @@ TEST_CASE("from_ssa: test_bcd_builtins.TestCodegen.test_unused_top_bytes_go (10)
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Data(\"__local_low__0\" 0)])\n"
       "  Mov(Data(\"__local_low__0\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "Function(\"low\" true [] [\n"
       "  Label(\".low@asm_ssa_block@0\")\n"
       "  DecimalArith(false [Pseudo(\"s\" 0)] [Imm(37)] [Data(\"__local_low__0\" 0)])\n"
       "  Mov(Data(\"__local_low__0\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
       "");
 }
@@ -3064,7 +3064,7 @@ TEST_CASE("from_ssa: a taken edge's block goes in front of a merge nothing falls
       "AsmPhiArg(\".p\" Pseudo(\"v.b0.v2\" 0))])\n"
       "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" false [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
@@ -3082,7 +3082,7 @@ TEST_CASE("from_ssa: a taken edge's block goes in front of a merge nothing falls
       "  Label(\".m\")\n"
       "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -3107,7 +3107,7 @@ TEST_CASE("from_ssa: a taken edge's block goes after its branch, which is invert
       "AsmPhiArg(\".p\" Pseudo(\"v.b0.v2\" 0))])\n"
       "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" false [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
@@ -3124,7 +3124,7 @@ TEST_CASE("from_ssa: a taken edge's block goes after its branch, which is invert
       "  Label(\".m\")\n"
       "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -3151,7 +3151,7 @@ TEST_CASE("from_ssa: both edges of a branch to the label after it get the move")
       "  Phi(Pseudo(\"v.b0.v3\" 0) [AsmPhiArg(\".p\" Pseudo(\"v.b0.v1\" 0)) AsmPhiArg(\".p\" Pseudo(\"v.b0.v1\" 0)) AsmPhiArg(\".other\" Pseudo(\"v.b0.v2\" 0))])\n"
       "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "  Label(\".other\")\n"
       "  Mov(Imm(2) Pseudo(\"v.b0.v2\" 0) false)\n"
       "  Jump(\".m\" [])\n"
@@ -3171,7 +3171,7 @@ TEST_CASE("from_ssa: both edges of a branch to the label after it get the move")
       "  Label(\".m\")\n"
       "  Mov(Pseudo(\"v.b0.v3\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "  Label(\".other\")\n"
       "  Mov(Imm(2) Pseudo(\"v.b0.v2\" 0) false)\n"
       "  Mov(Pseudo(\"v.b0.v2\" 0) Pseudo(\"v.b0.v3\" 0) false)\n"

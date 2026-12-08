@@ -35,7 +35,7 @@ constexpr const char* kFunction =
     "  Mov(Reg(A) Data(\"OUT\" 2) false)\n"
     "  Mov(Pseudo(\"q\" 1) Reg(A) false)\n"
     "  Mov(Reg(A) Data(\"OUT\" 3) false)\n"
-    "  Return(false false false)\n"
+    "  Return(false false false false)\n"
     "])";
 
 InterferenceGraph graph_of(int width) {
@@ -82,7 +82,7 @@ TEST_CASE("coalesce_moves: 1-byte copies of one location stay apart") {
       "  Mov(Reg(A) Pseudo(\"r\" 0) false)\n"
       "  Mov(Pseudo(\"r\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"OUT\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])");
   InterferenceGraph g;
   for (const char* n : {"p", "q", "r"}) {

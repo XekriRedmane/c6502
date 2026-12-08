@@ -17,7 +17,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithBasic::test_dead_ad
       "    Add(Imm(0) Reg(A))\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -25,7 +25,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithBasic::test_dead_ad
       "  Function(\"f\" true [] [\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -43,7 +43,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithBasic::test_dead_ld
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -51,7 +51,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithBasic::test_dead_ld
       "  Function(\"f\" true [] [\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -69,7 +69,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithBasic::test_dead_tx
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -77,7 +77,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithBasic::test_dead_tx
       "  Function(\"f\" true [] [\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -96,7 +96,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithIteration::test_pai
       "    Add(Imm(0) Reg(A))\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -104,7 +104,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithIteration::test_pai
       "  Function(\"f\" true [] [\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -122,7 +122,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -130,7 +130,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "  Function(\"f\" true [] [\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -148,7 +148,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -157,7 +157,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "    Mov(Frame(3) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -175,7 +175,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "    Mov(Indirect(0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -184,7 +184,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "    Mov(Indirect(0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -202,7 +202,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -210,7 +210,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithOperandShape::test_
       "  Function(\"f\" true [] [\n"
       "    Jump(\"L\" [])\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -231,7 +231,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_adc_
       "    Branch(EQ \"L\")\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -241,7 +241,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_adc_
       "    Branch(EQ \"L\")\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -260,7 +260,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_adc_
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Branch(CS \"L\")\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -269,7 +269,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_adc_
       "    Add(Imm(0) Reg(A))\n"
       "    Branch(CS \"L\")\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -286,14 +286,14 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_call
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(16) Reg(A) false)\n"
       "    Call(\"some_void_fn\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Call(\"some_void_fn\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -310,7 +310,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_call
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(16) Reg(A) false)\n"
       "    Call(\"snd_delay_down\" [\"A\" \"X\"] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -318,7 +318,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_call
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(16) Reg(A) false)\n"
       "    Call(\"snd_delay_down\" [\"A\" \"X\"] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -334,14 +334,14 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_save
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -358,7 +358,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_subs
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -366,7 +366,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_subs
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -384,7 +384,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_subs
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Branch(NE \"L\")\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -393,7 +393,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_subs
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Branch(NE \"L\")\n"
       "    Label(\"L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -411,7 +411,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_subs
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Imm(42) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -419,7 +419,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithLiveness::test_subs
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(42) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(144 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -465,7 +465,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -479,7 +479,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -501,7 +501,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -514,7 +514,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -536,7 +536,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -548,7 +548,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -570,7 +570,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -583,7 +583,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -604,7 +604,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"other\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -615,7 +615,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"other\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -636,7 +636,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    And(Imm(15) Reg(A))\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -648,7 +648,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    And(Imm(15) Reg(A))\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -672,7 +672,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -687,7 +687,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -709,7 +709,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -721,7 +721,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"kill\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -742,7 +742,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"other\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -753,7 +753,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadAArithRedundantFlag::test
       "    Mov(Data(\"other\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"dst\" 0) false)\n"
       "    Label(\".L\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -770,14 +770,14 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadIndexLoad::test_dropped (
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(Y) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -794,7 +794,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadIndexLoad::test_kept_when
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(Y) false)\n"
       "    Mov(Reg(Y) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -802,7 +802,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadIndexLoad::test_kept_when
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(0) Reg(Y) false)\n"
       "    Mov(Reg(Y) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -820,7 +820,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadPointerLoad::test_low_byt
       "    Mov(IndirectZp(250 0) Reg(A) false)\n"
       "    Mov(IndirectZp(250 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"X1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -828,7 +828,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadPointerLoad::test_low_byt
       "  Function(\"f\" true [] [\n"
       "    Mov(IndirectZp(250 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"X1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -846,7 +846,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadPointerLoad::test_stays_w
       "    Mov(IndirectZp(250 0) Reg(A) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(250) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -855,7 +855,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadPointerLoad::test_stays_w
       "    Mov(IndirectZp(250 0) Reg(A) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(250) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -873,7 +873,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadPointerLoad::test_volatil
       "    Mov(IndirectZp(250 0) Reg(A) true)\n"
       "    Mov(IndirectZp(250 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"X1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -882,7 +882,7 @@ TEST_CASE("dead_a_arith: test_dead_a_arith.py::TestDeadPointerLoad::test_volatil
       "    Mov(IndirectZp(250 0) Reg(A) true)\n"
       "    Mov(IndirectZp(250 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"X1\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

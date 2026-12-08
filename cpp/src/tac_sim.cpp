@@ -879,7 +879,7 @@ std::optional<Int> Simulator::finish_call(const std::string& name, const Return&
   const Int value = *ret.value;
   const auto* attrs = std::get_if<passes::FunAttr>(&sym.attrs);
   if (is_aggregate(ret_type) && (attrs == nullptr || !attrs->carry_return)) {
-    // A struct or union of 1 or 2 bytes comes back whole in A (and X).
+    // A struct or union of 1 to 3 bytes comes back whole in A, X, and Y.
     return value;
   }
   if (is_aggregate(ret_type)) {
@@ -1392,7 +1392,7 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       const auto& r = std::get<ir::Ret>(ins);
       if (!r.val) return Return{std::nullopt, 0};
       if (is_aggregate_var(*r.val)) {
-        // A Ret carries an aggregate only for a struct or union of 1 or 2
+        // A Ret carries an aggregate only for a struct or union of 1 to 3
         // bytes or a `return_bool_in_carry` struct, since the others go
         // through the sret pointer. Its bytes travel as one little-endian
         // integer.

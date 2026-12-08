@@ -17,7 +17,7 @@ const std::string kT0 = R"(Data("__local_f__t0" 0))";
 const std::string kT1 = R"(Data("__local_f__t1" 0))";
 const std::string kR0 = R"(Data("r" 0))";
 const std::string kR1 = R"(Data("r" 1))";
-const std::string kRet = " Return(false false false)";
+const std::string kRet = " Return(false false false false)";
 
 std::string mov(const std::string& src, const std::string& dst) {
   return "Mov(" + src + " " + dst + " false) ";

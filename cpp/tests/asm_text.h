@@ -56,7 +56,7 @@ inline std::string expect(std::string_view instrs) {
 }
 
 // Returns the program whose top-level items' dumps are `items`, such as
-// `Function("f" true [] [Return(false false false)])`.
+// `Function("f" true [] [Return(false false false false)])`.
 inline asm_ast::Program top_level(std::string_view items) {
   return asdl::load<asm_ast::Program>("Program([" + std::string(items) + "])");
 }

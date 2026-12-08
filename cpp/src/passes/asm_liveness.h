@@ -55,8 +55,10 @@ bool x_dead_at(Instrs instrs, std::size_t idx);
 bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
 // Returns whether the value of Y at `instrs[idx]` is dead, as
-// `x_dead_at` does for X. Every `Ret` / `Return` ends the path, since
-// the soft-stack epilogue scratches Y for its `(FP),Y` reload.
+// `x_dead_at` does for X. A `Ret` / `Return` with `save_y` reads Y (the
+// third byte of a 3-byte struct return), and one without it ends the
+// path, since the soft-stack epilogue scratches Y for its `(FP),Y`
+// reload.
 bool y_dead_at(Instrs instrs, std::size_t idx);
 bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 

@@ -26,7 +26,7 @@ int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d
     l0 += ssum("\x7F\x05x", (unsigned char)(g0)) ^ sfwd((unsigned char)((!p3)), "\x7F\x05x");
     return ((l0) > (((unsigned _BitInt(55))(ry))));
 }
-[[c6502::preserves_y]] struct s4 f4(int * pp, unsigned int p0, register unsigned char p1, signed char p2, bool pc [[c6502::in_carry]]) {
+struct s4 f4(int * pp, unsigned int p0, register unsigned char p1, signed char p2, bool pc [[c6502::in_carry]]) {
     long l0 = 32767;
     unsigned char l1 = ((((g1) - (g0))) <= (((g0) == (l0))));
     unsigned char l2 = g1;

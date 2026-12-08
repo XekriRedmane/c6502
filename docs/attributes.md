@@ -677,9 +677,9 @@ uint8_t rom_sum(const char *s [[c6502::inline_arg(text)]],
 
 - **The return value.** `inline_str_ret`, and the pushes of the
   self-contained form, run before the function puts its result in A,
-  X, `HARGS`, or the carry, so they disturb no result. A struct of more
-  than 2 bytes comes back through the hidden pointer, which arrives in
-  A and X or in its slots as usual.
+  X, Y, `HARGS`, or the carry, so they disturb no result. A struct of
+  more than 3 bytes comes back through the hidden pointer, which
+  arrives in A and X or in its slots as usual.
 - **`return_bool_in_carry`, and the N and Z flags** that `-O` promises
   at the return of a function returning a byte. Both are set by the
   instructions after `inline_str_ret` or the pushes, so a function can
@@ -1290,7 +1290,9 @@ undefined behavior, so declare only what the routine's code shows.
 `<apple2/monitor_io.h>` declares what the ROM listings show for each
 Monitor routine. A function that returns an `int`, a pointer, or any
 other 2-byte value can't be `preserves_x`, because the high byte of
-its result comes back in X.
+its result comes back in X, and one that returns a 3-byte struct or
+union can't be `preserves_y` either, because the third byte comes
+back in Y.
 
 #### On a function you define
 
@@ -1894,7 +1896,7 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `in_carry` on a function that can't use `zp_abi` with `-O`, such as a recursive one or one whose address is taken | Only `zp_abi` passes an argument in a flag. |
 | A pointer declared `register` without `in_*` | A `register` parameter by position takes A, then X, for numbers; name the registers for a pointer. |
 | A `zp_abi` routine with `address` that returns more than 2 bytes | Those come back in `HARGS`, where the routine doesn't put them. A pointer comes back in A and X, as a 2-byte integer does. |
-| A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
+| A `zp_abi` routine with `address` that returns a struct or union of more than 3 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
 | Taking the address of a `zp_abi` routine with `address` | A call through a pointer passes its arguments on the soft stack. |
 | `preserves_x` on a function that returns an `int`, an `unsigned int`, a pointer, or a 2-byte `_BitInt` | The high byte of the result comes back in X. |
 | `preserves_x` or `preserves_y` on a function you define that has an `inline_arg(text)` parameter and changes the register, under `-O` | The save would go on the hardware stack above the return address that the function finds its string through. |
@@ -1902,7 +1904,8 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `return_bool_in_carry` on some declarations of a function but not all | A caller compiled without it would read A instead of the carry flag. |
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
-| `preserves_x` on a routine that returns a struct or union of 2 bytes | Its second byte comes back in X. |
+| `preserves_x` on a routine that returns a struct or union of 2 or 3 bytes | Its second byte comes back in X. |
+| `preserves_y` on a routine that returns a struct or union of 3 bytes | Its third byte comes back in Y. |
 | `inline_arg` with an argument other than `text` and `self_contained` | `text` places a string literal after the `JSR`, and `self_contained` requires the self-contained form. |
 | `inline_string` | The attribute is spelled `inline_arg(text)`. |
 | `inline_arg(text)` on a `register` parameter, beside `in_*` or `zeropage(addr)`, on a function, or on an object | It names a parameter whose argument follows the `JSR`, which is neither a register nor a byte in zero page. |

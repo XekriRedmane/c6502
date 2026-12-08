@@ -15,8 +15,8 @@ using c6502::asm_text::program;
 
 const std::string kM = R"(Data("m" 0))";
 const std::string kLdaM = "Mov(" + kM + " Reg(A) false) ";
-const std::string kRet = "Return(false false false)";
-const std::string kRetA = "Return(true false false)";
+const std::string kRet = "Return(false false false false)";
+const std::string kRetA = "Return(true false false false)";
 
 std::string imm(int k) { return "Imm(" + std::to_string(k) + ")"; }
 std::string lda(int k) { return "Mov(" + imm(k) + " Reg(A) false) "; }

@@ -16,7 +16,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.py::TestStaticV
       "  StaticVariable(\"g\" true [IntInit(5)])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Pseudo(\"g\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -25,7 +25,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.py::TestStaticV
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 0 [])\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -43,7 +43,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.py::TestStaticV
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"t\" 0) false)\n"
       "    Mov(Pseudo(\"g\" 0) Pseudo(\"t\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -53,7 +53,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.py::TestStaticV
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(1) Frame(1) false)\n"
       "    Mov(Data(\"g\" 0) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }

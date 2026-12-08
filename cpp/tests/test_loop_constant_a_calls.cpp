@@ -22,7 +22,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_a_l
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -36,7 +36,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_a_l
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -59,7 +59,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_a_r
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -73,7 +73,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_a_r
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -96,7 +96,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_a_r
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -110,7 +110,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_a_r
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -133,7 +133,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_cal
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -147,7 +147,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_cal
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -169,7 +169,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_cle
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -181,7 +181,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_cle
       "    Dec(Reg(Y))\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -202,7 +202,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_cou
       "    Mov(Reg(A) IndexedData(\"v\" 0 X) false)\n"
       "    Inc(Reg(X))\n"
       "    Branch(NE \".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -214,7 +214,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_cou
       "    Mov(Reg(A) IndexedData(\"v\" 0 X) false)\n"
       "    Inc(Reg(X))\n"
       "    Branch(NE \".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -238,7 +238,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_ent
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -253,7 +253,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_ent
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -276,7 +276,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_fla
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -290,7 +290,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_fla
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -306,28 +306,28 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_hea
       "Program([\n"
       "  Function(\"f\" false [] [\n"
       "    Mov(Imm(20) Reg(Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".clear\")\n"
       "    Dec(Reg(Y))\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" false [] [\n"
       "    Mov(Imm(20) Reg(Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".clear\")\n"
       "    Dec(Reg(Y))\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -350,7 +350,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_inc
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -364,7 +364,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_inc
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -388,7 +388,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_oth
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -403,7 +403,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_oth
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -427,7 +427,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_two
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -442,7 +442,7 @@ TEST_CASE("loop_constant_a: test_loop_constant_a.py::TestLoopConstantA::test_two
       "    Mov(Reg(A) IndexedData(\"v\" 0 Y) false)\n"
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(NE \".clear\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

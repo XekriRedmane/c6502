@@ -22,7 +22,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Label(\".active\")\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -36,7 +36,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Label(\".active\")\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -58,7 +58,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -71,7 +71,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -97,7 +97,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Inc(Data(\"__local_f__i\" 0))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -113,7 +113,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Inc(Reg(X))\n"
       "    Jump(\".top\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -136,7 +136,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(Reg(A) Data(\"__local_f__scratch\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -150,7 +150,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(Reg(A) Data(\"__local_f__scratch\" 0) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -172,7 +172,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Compare(Reg(A) Data(\"__local_f__b\" 0))\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -185,7 +185,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Compare(Reg(A) Data(\"__local_f__b\" 0))\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -207,7 +207,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Label(\".loop_continue\")\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -220,7 +220,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Dec(Reg(X))\n"
       "    Label(\".loop_continue\")\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -243,7 +243,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndirectZpY(16) Reg(A) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -257,7 +257,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndirectZpY(16) Reg(A) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -280,7 +280,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -294,7 +294,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -317,7 +317,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Call(\"helper\" [] [] None)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -333,7 +333,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(Data(\"__local_f__b\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -353,7 +353,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    RotateLeft(Data(\"__local_f__hi\" 0))\n"
       "    Inc(Data(\"__local_f__hi\" 0))\n"
       "    Mov(Data(\"__local_f__hi\" 0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -364,7 +364,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    RotateLeft(Data(\"__local_f__hi\" 0))\n"
       "    Inc(Data(\"__local_f__hi\" 0))\n"
       "    Mov(Data(\"__local_f__hi\" 0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -386,7 +386,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Dec(Data(\"z\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -399,7 +399,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestLoopCounterToX::tes
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Dec(Data(\"z\" 0))\n"
       "    Branch(PL \".loop_start\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -425,7 +425,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -442,7 +442,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -468,7 +468,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -485,7 +485,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -510,7 +510,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Branch(PL \".top\")\n"
       "    Mov(Data(\"__local_f__s\" 0) Reg(A) false)\n"
       "    Mov(Data(\"s\" 1) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -526,7 +526,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Branch(PL \".top\")\n"
       "    Mov(Data(\"__local_f__s\" 0) Reg(A) false)\n"
       "    Mov(Data(\"s\" 1) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -551,7 +551,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s2\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -567,7 +567,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s2\" 0) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -589,7 +589,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -601,7 +601,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -623,7 +623,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -636,7 +636,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -663,7 +663,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -681,7 +681,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -707,7 +707,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -724,7 +724,7 @@ TEST_CASE("loop_counter_to_x: test_loop_counter_to_x.py::TestPivotRangeBounds::t
       "    Mov(Reg(A) Data(\"__local_f__s\" 0) false)\n"
       "    Dec(Data(\"__local_f__b\" 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

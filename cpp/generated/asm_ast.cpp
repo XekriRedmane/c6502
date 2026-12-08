@@ -2025,6 +2025,8 @@ void write(::c6502::asdl::Writer& w, const Ret& v) {
   w.end_seq(false, v.callee_saved_addrs.empty());
   w.space();
   w.write_bool(v.save_c);
+  w.space();
+  w.write_bool(v.save_y);
   w.close();
 }
 
@@ -2040,8 +2042,9 @@ static Ret read_body_Ret(::c6502::asdl::Reader& r) {
     f4.push_back(r.read_int());
   }
   bool f5 = r.read_bool();
+  bool f6 = r.read_bool();
   r.close();
-  return Ret{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4), std::move(f5)};
+  return Ret{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4), std::move(f5), std::move(f6)};
 }
 
 void repr(std::string& out, const Ret& v) {
@@ -2067,6 +2070,8 @@ void repr(std::string& out, const Ret& v) {
   out += "]";
   out += ", save_c=";
   out += v.save_c ? "True" : "False";
+  out += ", save_y=";
+  out += v.save_y ? "True" : "False";
   out += ")";
 }
 
@@ -2107,6 +2112,10 @@ void pretty(std::string& out, const Ret& v, int depth) {
   out += "save_c=";
   out += v.save_c ? "True" : "False";
   out += ',';
+  newline(out, depth + 1);
+  out += "save_y=";
+  out += v.save_y ? "True" : "False";
+  out += ',';
   newline(out, depth);
   out += ')';
 }
@@ -2124,6 +2133,8 @@ void write(::c6502::asdl::Writer& w, const Return& v) {
   w.write_bool(v.save_x);
   w.space();
   w.write_bool(v.save_c);
+  w.space();
+  w.write_bool(v.save_y);
   w.close();
 }
 
@@ -2132,8 +2143,9 @@ static Return read_body_Return(::c6502::asdl::Reader& r) {
   bool f0 = r.read_bool();
   bool f1 = r.read_bool();
   bool f2 = r.read_bool();
+  bool f3 = r.read_bool();
   r.close();
-  return Return{std::move(f0), std::move(f1), std::move(f2)};
+  return Return{std::move(f0), std::move(f1), std::move(f2), std::move(f3)};
 }
 
 void repr(std::string& out, const Return& v) {
@@ -2144,6 +2156,8 @@ void repr(std::string& out, const Return& v) {
   out += v.save_x ? "True" : "False";
   out += ", save_c=";
   out += v.save_c ? "True" : "False";
+  out += ", save_y=";
+  out += v.save_y ? "True" : "False";
   out += ")";
 }
 
@@ -2160,6 +2174,10 @@ void pretty(std::string& out, const Return& v, int depth) {
   newline(out, depth + 1);
   out += "save_c=";
   out += v.save_c ? "True" : "False";
+  out += ',';
+  newline(out, depth + 1);
+  out += "save_y=";
+  out += v.save_y ? "True" : "False";
   out += ',';
   newline(out, depth);
   out += ')';

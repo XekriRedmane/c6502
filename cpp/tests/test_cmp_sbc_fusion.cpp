@@ -17,8 +17,8 @@ std::string run(const std::string& instrs) {
 const std::string kLoad = R"(Mov(Data("M" 0) Reg(A) false) )";
 const std::string kCmpN = R"(Compare(Reg(A) Data("N" 0)) )";
 const std::string kSbcN = R"(Sub(Data("N" 0) Reg(A)) )";
-const std::string kRts = "Return(false false false) ";
-const std::string kRtsA = "Return(true false false) ";
+const std::string kRts = "Return(false false false false) ";
+const std::string kRtsA = "Return(true false false false) ";
 
 // The shape of six with a `BCC .skip`, `RTS` with A after the SBC, and
 // `target_tail` after `.skip`.

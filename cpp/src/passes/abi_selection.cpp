@@ -938,7 +938,7 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
     }
     if (returns_through_sret(fn_decl, types)) {
       fail("zp_abi function `" + name +
-           "` has a fixed address but returns a struct or union of more than 2 bytes; that "
+           "` has a fixed address but returns a struct or union of more than 3 bytes; that "
            "comes back through a hidden pointer to the caller's storage, which the code at that "
            "address doesn't read");
     }

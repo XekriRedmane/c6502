@@ -22,7 +22,7 @@ const std::string kHead =
 const std::string kTest = R"(Mov(Imm(0) Reg(A) false) Compare(Reg(A) Data("n" 0))
                              Branch(CC ".l") )";
 const std::string kReload = "Mov(Imm(5) Reg(A) false) ";
-const std::string kRet = "Return(false false false) ";
+const std::string kRet = "Return(false false false false) ";
 
 }  // namespace
 
@@ -40,7 +40,7 @@ TEST_CASE("sub1_test_zero keeps the compare when its outputs are read") {
     unchanged(kHead + kTest + R"(Mov(Reg(A) Data("out" 0) false) Label(".l") )" + kRet);
   }
   SUBCASE("A read at the target") {
-    unchanged(kHead + kTest + kRet + R"(Label(".l") Return(true false false))");
+    unchanged(kHead + kTest + kRet + R"(Label(".l") Return(true false false false))");
   }
   SUBCASE("Z read at the target") {
     // Z comes from the `CMP` in the original and from the `TAX` after
@@ -51,7 +51,7 @@ TEST_CASE("sub1_test_zero keeps the compare when its outputs are read") {
   SUBCASE("C read on the fall-through") {
     // C is set exactly when n == 0 after the `CMP`, and exactly when
     // n != 0 after the `SBC`, so a later `ADC` would add another carry.
-    unchanged(kHead + kTest + kReload + "Add(Imm(0) Reg(A)) Return(true false false) " +
+    unchanged(kHead + kTest + kReload + "Add(Imm(0) Reg(A)) Return(true false false false) " +
               R"(Label(".l") )" + kRet);
   }
 }

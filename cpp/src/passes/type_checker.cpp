@@ -331,9 +331,15 @@ void check_preserves(const std::string& name, const Type& ftype, const NameSet& 
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
          "`, whose value member is 2 bytes, and the high byte of that comes back in X");
   }
-  if (has_x && register_aggregate_bytes(ret, types) == 2) {
+  const int aggregate = register_aggregate_bytes(ret, types);
+  if (has_x && aggregate >= 2) {
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
-         "`, a 2-byte struct or union whose second byte comes back in X");
+         "`, a " + std::to_string(aggregate) +
+         "-byte struct or union whose second byte comes back in X");
+  }
+  if (preserves.count("Y") != 0 && aggregate == 3) {
+    fail("function " + pyrepr::string(name) + " has `preserves_y` but returns `" + c_type(ret) +
+         "`, a 3-byte struct or union whose third byte comes back in Y");
   }
 }
 
@@ -379,7 +385,7 @@ int register_aggregate_bytes(const Type& ret_type, const TypeTable* types) {
     return 0;
   }
   const Int size = sizeof_type(ret, types);
-  return size >= 1 && size <= 2 ? static_cast<int>(size) : 0;
+  return size >= 1 && size <= 3 ? static_cast<int>(size) : 0;
 }
 
 bool returns_through_sret(const Type& fun_type, bool carry_return, const TypeTable* types) {

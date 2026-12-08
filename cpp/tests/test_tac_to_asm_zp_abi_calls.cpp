@@ -29,7 +29,7 @@ TEST_CASE("tac_to_asm: test_tac_to_asm_zp_abi.py::TestZpAbiCallSite::test_soft_s
       "    Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "    Ret(0 0 false false [] false)\n"
+      "    Ret(0 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -58,7 +58,7 @@ TEST_CASE("tac_to_asm: test_tac_to_asm_zp_abi.py::TestZpAbiCallSite::test_zp_lay
       "    Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "    Ret(0 0 false false [] false)\n"
+      "    Ret(0 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -89,7 +89,7 @@ TEST_CASE("tac_to_asm: test_tac_to_asm_zp_abi.py::TestZpAbiCallSite::test_zp_lay
       "    Mov(Reg(A) Data(\"HARGS\" 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"HARGS\" 1) false)\n"
-      "    Ret(0 0 false false [] false)\n"
+      "    Ret(0 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }

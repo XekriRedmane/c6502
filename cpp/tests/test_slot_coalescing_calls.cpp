@@ -22,14 +22,14 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_co
       "    Mov(Reg(A) Data(\"__local_f__l\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Data(\"__local_f__l\" 0) Reg(X) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".split\")\n"
       "    Mov(Reg(A) Data(\"__local_f__l\" 0) false)\n"
       "    Jump(\".join\" [])\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Branch(PL \\\".split\\\")\\n    SetCarry\\n    Mov(Imm(0) Reg(A) false)\\n    Sub(Data(\\\"__zpabi_f__p\\\" 0) Reg(A))\\n    Mov(Reg(A) Data(\\\"__zpabi_f__p\\\" 0) false)\\n    Label(\\\".join\\\")\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(X) false)\\n    Return(true false false)\\n    Label(\\\".split\\\")\\n    Jump(\\\".join\\\" [])\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", [\"__zpabi_f__p\"]]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Branch(PL \\\".split\\\")\\n    SetCarry\\n    Mov(Imm(0) Reg(A) false)\\n    Sub(Data(\\\"__zpabi_f__p\\\" 0) Reg(A))\\n    Mov(Reg(A) Data(\\\"__zpabi_f__p\\\" 0) false)\\n    Label(\\\".join\\\")\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(X) false)\\n    Return(true false false false)\\n    Label(\\\".split\\\")\\n    Jump(\\\".join\\\" [])\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", [\"__zpabi_f__p\"]]]}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_local_takes_the_parameter_slot (call 1)") {
@@ -46,11 +46,11 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_lo
       "    Mov(Reg(A) Data(\"__local_f__l\" 0) false)\n"
       "    ArithmeticShiftLeft(Data(\"__local_f__l\" 0))\n"
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    ArithmeticShiftLeft(Data(\\\"__zpabi_f__p\\\" 0))\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", [\"__zpabi_f__p\"]]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    ArithmeticShiftLeft(Data(\\\"__zpabi_f__p\\\" 0))\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", [\"__zpabi_f__p\"]]]}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_local_used_as_a_pointer_left_alone (call 1)") {
@@ -67,11 +67,11 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_lo
       "    Mov(Reg(A) Data(\"__local_f__l\" 0) false)\n"
       "    Mov(Imm(0) Reg(Y) false)\n"
       "    Mov(IndirectZpY(129) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Mov(Imm(0) Reg(Y) false)\\n    Mov(IndirectZpY(129) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Mov(Imm(0) Reg(Y) false)\\n    Mov(IndirectZpY(129) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_parameter_read_after_the_local_changes (call 1)") {
@@ -90,11 +90,11 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_pa
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__zpabi_f__p\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Inc(Data(\\\"__local_f__l\\\" 0))\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    ClearCarry\\n    Add(Data(\\\"__zpabi_f__p\\\" 0) Reg(A))\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Inc(Data(\\\"__local_f__l\\\" 0))\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    ClearCarry\\n    Add(Data(\\\"__zpabi_f__p\\\" 0) Reg(A))\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_shared_slot_left_alone (call 1)") {
@@ -111,11 +111,11 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_sh
       "    Mov(Reg(A) Data(\"__local_f__l\" 0) false)\n"
       "    ArithmeticShiftLeft(Data(\"__local_f__l\" 0))\n"
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    ArithmeticShiftLeft(Data(\\\"__local_f__l\\\" 0))\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    ArithmeticShiftLeft(Data(\\\"__local_f__l\\\" 0))\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_unrelated_local_left_alone (call 1)") {
@@ -132,11 +132,11 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_un
       "    Mov(Reg(A) Data(\"__local_f__m\" 0) false)\n"
       "    Inc(Data(\"__local_f__m\" 0))\n"
       "    Mov(Data(\"__local_f__m\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Imm(3) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__m\\\" 0) false)\\n    Inc(Data(\\\"__local_f__m\\\" 0))\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Imm(3) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__m\\\" 0) false)\\n    Inc(Data(\\\"__local_f__m\\\" 0))\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_volatile_local_left_alone (call 1)") {
@@ -153,11 +153,11 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestSlotCoalescing::test_vo
       "    Mov(Reg(A) Data(\"__local_f__l\" 0) true)\n"
       "    Dec(Data(\"__local_f__l\" 0))\n"
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) true)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) true)\\n    Dec(Data(\\\"__local_f__l\\\" 0))\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) true)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__zpabi_f__p\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) true)\\n    Dec(Data(\\\"__local_f__l\\\" 0))\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) true)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_local_computed_in_the_callee_slot (call 1)") {
@@ -177,17 +177,17 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_local_
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__zpabi_g__q\" 0) false)\n"
       "    Call(\"g\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"h\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    ClearCarry\\n    Add(Imm(1) Reg(A))\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Mov(Data(\\\"__zpabi_g__q\\\" 0) Reg(A) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Return(false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    ClearCarry\\n    Add(Imm(1) Reg(A))\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Mov(Data(\\\"__zpabi_g__q\\\" 0) Reg(A) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_not_live_across_a_call (call 1)") {
@@ -206,17 +206,17 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_not_li
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__zpabi_g__q\" 0) false)\n"
       "    Call(\"g\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"h\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Call(\\\"h\\\" [] [] None)\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Return(false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Call(\\\"h\\\" [] [] None)\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_not_live_across_another_callees_argument (call 1)") {
@@ -237,17 +237,17 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_not_li
       "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__zpabi_g__q\" 0) false)\n"
       "    Call(\"g\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"h\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Mov(Imm(5) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_h__r\\\" 0) false)\\n    Call(\\\"h\\\" [] [] None)\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Return(false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Mov(Imm(5) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_h__r\\\" 0) false)\\n    Call(\\\"h\\\" [] [] None)\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
 
 TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_tail_call_reads_the_slot (call 1)") {
@@ -267,12 +267,12 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_tail_c
       "    Jump(\"g\" [])\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"h\" false [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Mov(Data(\\\"__zpabi_g__q\\\" 0) Reg(A) false)\\n    Jump(\\\"g\\\" [])\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Mov(Data(\\\"__zpabi_g__q\\\" 0) Reg(A) false)\\n    Jump(\\\"g\\\" [])\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }

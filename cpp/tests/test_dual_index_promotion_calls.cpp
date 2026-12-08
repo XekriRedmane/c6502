@@ -32,7 +32,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Sub(Data(\"temp\" 0) Reg(A))\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -55,7 +55,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Sub(Data(\"temp\" 0) Reg(A))\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 Y) false)\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -78,7 +78,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Call(\"g\" [] [] None)\n"
       "    Mov(Data(\"__local_f__1\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -92,7 +92,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Call(\"g\" [] [] None)\n"
       "    Mov(Data(\"__local_f__1\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -114,7 +114,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Inc(IndexedData(\"entity\" 0 X))\n"
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -127,7 +127,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Inc(IndexedData(\"entity\" 0 X))\n"
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -147,7 +147,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -158,7 +158,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -180,7 +180,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"__local_f__1\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -192,7 +192,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"rescue\" 0 X) Reg(A) false)\n"
       "    Mov(IndexedData(\"entity\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -212,7 +212,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -223,7 +223,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -246,7 +246,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Reg(A) Data(\"__local_f__1\" 0) false)\n"
       "    Mov(Data(\"__local_f__1\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -260,7 +260,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Reg(A) Data(\"__local_f__1\" 0) false)\n"
       "    Mov(Data(\"__local_f__1\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -283,7 +283,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -297,7 +297,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"entity\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -320,7 +320,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Label(\".end\")\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -334,7 +334,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Label(\".end\")\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -363,7 +363,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"w\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"o2\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -382,7 +382,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Reg(A) Data(\"o\" 0) false)\n"
       "    Mov(IndexedData(\"w\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"o2\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -406,7 +406,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"w\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -421,7 +421,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"w\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"v\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -445,7 +445,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"other_arr\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"__zpabi_f_p0\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -459,7 +459,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"OTHER2\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"other_arr\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"entity\" 0 Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -485,7 +485,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"o2\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -502,7 +502,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"o2\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -525,7 +525,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndexedData(\"t\" 0 X) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"w\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -538,7 +538,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(Data(\"k\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"t\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"w\" 0 Y) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -562,7 +562,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"w\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -577,7 +577,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"w\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -601,7 +601,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndirectZpY(128) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"w\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -616,7 +616,7 @@ TEST_CASE("dual_index_promotion: test_dual_index_promotion.py::TestDualIndexProm
       "    Mov(IndirectZpY(128) Reg(A) false)\n"
       "    Mov(Data(\"d\" 0) Reg(X) false)\n"
       "    Mov(Reg(A) IndexedData(\"w\" 0 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

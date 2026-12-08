@@ -15,11 +15,11 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Pseudo(\"x\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(192 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 1, \"callee_saved_addrs\": [192]}}]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(192 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 1, \"callee_saved_addrs\": [192]}}]]}]}\n");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::TestPrivatePoolCalleeSaveExclusion::test_partial_overlap_excludes_only_private (call 1)") {
@@ -34,11 +34,11 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::
       "  Function(\"f\" true [] [\n"
       "    Mov(Pseudo(\"x\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"y\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(192 0) Reg(A) false)\\n    Mov(ZP(193 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 1, \"callee_saved_addrs\": [193]}}]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(192 0) Reg(A) false)\\n    Mov(ZP(193 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 1, \"callee_saved_addrs\": [193]}}]]}]}\n");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::TestPrivatePoolCalleeSaveExclusion::test_private_pool_excludes_callee_save (call 1)") {
@@ -52,11 +52,11 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Pseudo(\"x\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(192 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(192 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}\n");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::TestPrivatePoolCalleeSaveExclusion::test_private_pool_outside_callee_range_no_op (call 1)") {
@@ -70,9 +70,9 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_private_pool_callee_save.py::
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Pseudo(\"x\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output-json\n"
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(132 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}\n");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(ZP(132 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}\n");
 }

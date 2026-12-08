@@ -17,7 +17,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Dec(ZP(198 0))\n"
       "    Mov(ZP(199 0) Reg(A) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -26,7 +26,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Dec(ZP(198 0))\n"
       "    Mov(ZP(199 0) Reg(A) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -43,7 +43,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "  Function(\"f\" true [] [\n"
       "    Dec(ZP(198 0))\n"
       "    Mov(ZP(198 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -51,7 +51,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "  Function(\"f\" true [] [\n"
       "    Dec(ZP(198 0))\n"
       "    Mov(ZP(198 0) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -68,7 +68,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(7) ZP(198 0) false)\n"
       "    Mov(ZP(198 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -76,7 +76,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(7) ZP(198 0) false)\n"
       "    Mov(ZP(198 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -98,7 +98,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(ZP(198 0) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -110,7 +110,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Dec(ZP(198 0))\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -130,7 +130,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Branch(NE \".end\")\n"
       "    Label(\".end\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -140,7 +140,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Branch(NE \".end\")\n"
       "    Label(\".end\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -161,7 +161,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -172,7 +172,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Dec(Reg(X))\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -193,7 +193,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Branch(NE \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -204,7 +204,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Inc(Reg(X))\n"
       "    Branch(NE \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -225,7 +225,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(Reg(Y) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -236,7 +236,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Dec(Reg(Y))\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -256,7 +256,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Branch(NE \".end\")\n"
       "    Label(\".end\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -266,7 +266,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Branch(NE \".end\")\n"
       "    Label(\".end\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -288,7 +288,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(ZP(198 0) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -301,7 +301,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(ZP(198 0) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -322,7 +322,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(ZP(198 0) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -334,7 +334,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(ZP(198 0) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -354,7 +354,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Dec(ZP(198 0))\n"
       "    Mov(ZP(198 0) Reg(A) false)\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -364,7 +364,7 @@ TEST_CASE("redundant_load_after_rmw: test_redundant_load_after_rmw.py::TestRedun
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Dec(ZP(198 0))\n"
       "    Branch(PL \".top\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

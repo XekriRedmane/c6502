@@ -27,7 +27,7 @@ TEST_CASE("redundant_store: TestDptrStagePattern.test_dptr_double_stage_collapse
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(IndirectY Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -42,7 +42,7 @@ TEST_CASE("redundant_store: TestDptrStagePattern.test_dptr_double_stage_collapse
       "    Inc(Reg(Y))\n"
       "    Mov(IndirectY Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -58,7 +58,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBasic.test_different_dst_keeps_bot
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -67,7 +67,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBasic.test_different_dst_keeps_bot
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -83,7 +83,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBasic.test_different_src_keeps_bot
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -92,7 +92,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBasic.test_different_src_keeps_bot
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -108,14 +108,14 @@ TEST_CASE("redundant_store: TestRedundantStoreBasic.test_immediate_repeat_pair_d
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -132,7 +132,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBoundaries.test_branch_in_middle_r
       "    Branch(NE \".somewhere\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -142,7 +142,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBoundaries.test_branch_in_middle_r
       "    Branch(NE \".somewhere\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -159,7 +159,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBoundaries.test_call_resets_state"
       "    Call(\"foo\" [] [] None)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -169,7 +169,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBoundaries.test_call_resets_state"
       "    Call(\"foo\" [] [] None)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -186,7 +186,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBoundaries.test_label_resets_state
       "    Label(\".mid\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -196,7 +196,7 @@ TEST_CASE("redundant_store: TestRedundantStoreBoundaries.test_label_resets_state
       "    Label(\".mid\")\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -267,7 +267,7 @@ TEST_CASE("redundant_store: TestRedundantStoreHardwareStack.test_push_pop_does_n
       "    Pop(Reg(A))\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -276,7 +276,7 @@ TEST_CASE("redundant_store: TestRedundantStoreHardwareStack.test_push_pop_does_n
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Push(Reg(A))\n"
       "    Pop(Reg(A))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -293,7 +293,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_disjoint_zp_stor
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -301,7 +301,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_disjoint_zp_stor
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -318,7 +318,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_indexed_data_dis
       "    Mov(Reg(A) IndexedData(\"\" 8360 X) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -326,7 +326,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_indexed_data_dis
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(Reg(A) IndexedData(\"\" 8360 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -343,7 +343,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_indexed_data_ove
       "    Mov(Reg(A) IndexedData(\"\" 32 X) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -353,7 +353,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_indexed_data_ove
       "    Mov(Reg(A) IndexedData(\"\" 32 X) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -371,7 +371,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_write_to_dst_inv
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -382,7 +382,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_write_to_dst_inv
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -400,7 +400,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_write_to_src_inv
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -411,7 +411,7 @@ TEST_CASE("redundant_store: TestRedundantStoreInvalidation.test_write_to_src_inv
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -430,7 +430,7 @@ TEST_CASE("redundant_store: TestRedundantStoreKeepsLiveLoad.test_load_kept_when_
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    SetCarry\n"
       "    Sub(ZP(130 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -441,7 +441,7 @@ TEST_CASE("redundant_store: TestRedundantStoreKeepsLiveLoad.test_load_kept_when_
       "    Mov(Data(\"v3\" 0) Reg(A) false)\n"
       "    SetCarry\n"
       "    Sub(ZP(130 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

@@ -24,7 +24,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestBne::test_three_byt
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -39,7 +39,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestBne::test_three_byt
       "    Mov(Data(\"P\" 0) Reg(A) false)\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -62,7 +62,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestBne::test_two_bytes
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -74,7 +74,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestBne::test_two_bytes
       "    Mov(Data(\"P\" 0) Reg(A) false)\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -97,7 +97,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestBeq::test_two_bytes
       "    Branch(EQ \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -111,7 +111,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestBeq::test_two_bytes
       "    Label(\".inc_test@0\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -134,7 +134,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_a_read_
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -148,7 +148,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_a_read_
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -171,7 +171,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_branch_
       "    Branch(MI \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -185,7 +185,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_branch_
       "    Branch(MI \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -209,7 +209,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_label_r
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -224,7 +224,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_label_r
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -247,7 +247,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_test_of
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -261,7 +261,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_test_of
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -284,7 +284,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_volatil
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -298,7 +298,7 @@ TEST_CASE("inc_low_byte_test: test_inc_low_byte_test.py::TestSkips::test_volatil
       "    Branch(NE \".t\")\n"
       "    Mov(Imm(0) Data(\"V\" 0) false)\n"
       "    Label(\".t\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

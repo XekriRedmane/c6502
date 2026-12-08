@@ -266,12 +266,14 @@ struct Ret {
   bool save_x = false;
   std::vector<::c6502::asdl::Int> callee_saved_addrs;
   bool save_c = false;
+  bool save_y = false;
   bool operator==(const Ret& other) const;
 };
 struct Return {
   bool save_a = false;
   bool save_x = false;
   bool save_c = false;
+  bool save_y = false;
   bool operator==(const Return& other) const;
 };
 struct FunctionPrologue {
@@ -701,12 +703,14 @@ inline bool Ret::operator==(const Ret& other) const {
       && save_a == other.save_a
       && save_x == other.save_x
       && callee_saved_addrs == other.callee_saved_addrs
-      && save_c == other.save_c;
+      && save_c == other.save_c
+      && save_y == other.save_y;
 }
 inline bool Return::operator==(const Return& other) const {
   return save_a == other.save_a
       && save_x == other.save_x
-      && save_c == other.save_c;
+      && save_c == other.save_c
+      && save_y == other.save_y;
 }
 inline bool FunctionPrologue::operator==(const FunctionPrologue& other) const {
   return arg_bytes == other.arg_bytes

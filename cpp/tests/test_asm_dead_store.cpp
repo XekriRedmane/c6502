@@ -23,7 +23,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__entity_row\" 0) false)\n"
       "    Mov(Data(\"__local_fn__entity_row\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -38,7 +38,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__entity_row\" 0) false)\n"
       "    Mov(Data(\"__local_fn__entity_row\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -56,7 +56,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_other__0\" 0) false)\n"
       "    Mov(Data(\"__local_other__0\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -67,7 +67,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_other__0\" 0) false)\n"
       "    Mov(Data(\"__local_other__0\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -82,7 +82,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__zpabi_callee__p0\" 0) false)\n"
       "    Call(\"callee\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -90,7 +90,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__zpabi_callee__p0\" 0) false)\n"
       "    Call(\"callee\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -108,7 +108,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__0\" 0) false)\n"
       "    Mov(Data(\"__local_fn__0\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -118,7 +118,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__0\" 0) false)\n"
       "    Mov(Data(\"__local_fn__0\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -136,7 +136,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__sprite_x\" 0) false)\n"
       "    Mov(Data(\"__local_fn__sprite_x\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -146,7 +146,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__sprite_x\" 0) false)\n"
       "    Mov(Data(\"__local_fn__sprite_x\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -164,7 +164,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_icall
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__0\" 0) false)\n"
       "    Mov(Data(\"__local_fn__0\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -175,7 +175,7 @@ TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_icall
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_fn__0\" 0) false)\n"
       "    Mov(Data(\"__local_fn__0\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -198,7 +198,7 @@ TEST_CASE("asm_dead_store: TestLoadAddressNotOpaque.test_dptr_stage_then_loadadd
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -212,7 +212,7 @@ TEST_CASE("asm_dead_store: TestLoadAddressNotOpaque.test_dptr_stage_then_loadadd
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(Imm(153) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -227,14 +227,14 @@ TEST_CASE("asm_dead_store: TestLoadAddressNotOpaque.test_loadaddress_data_src_do
       "    Mov(Imm(171) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    LoadAddress(Data(\"enemy_col\" 0) Data(\"b0\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(171) Reg(A) false)\n"
       "    LoadAddress(Data(\"enemy_col\" 0) Data(\"b0\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -249,7 +249,7 @@ TEST_CASE("asm_dead_store: TestLoadAddressNotOpaque.test_loadaddress_frame_src_r
       "    Mov(Imm(171) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"FP\" 0) false)\n"
       "    LoadAddress(Frame(2) Data(\"b0\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -257,7 +257,7 @@ TEST_CASE("asm_dead_store: TestLoadAddressNotOpaque.test_loadaddress_frame_src_r
       "    Mov(Imm(171) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"FP\" 0) false)\n"
       "    LoadAddress(Frame(2) Data(\"b0\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -272,14 +272,14 @@ TEST_CASE("asm_dead_store: TestLoadAddressNotOpaque.test_loadaddress_writes_kill
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"b0\" 0) false)\n"
       "    LoadAddress(Data(\"enemy_col\" 0) Data(\"b0\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(66) Reg(A) false)\n"
       "    LoadAddress(Data(\"enemy_col\" 0) Data(\"b0\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -303,7 +303,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 1)") {
       "    Mov(Reg(A) Frame(4) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
-      "    Ret(0 4 true true [] false)\n"
+      "    Ret(0 4 true true [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 7 [])\n"
@@ -329,7 +329,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 1)") {
       "    Mov(Imm(0) Frame(7) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(6) Reg(A) false)\n"
-      "    Ret(0 7 true true [] false)\n"
+      "    Ret(0 7 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -348,7 +348,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 1)") {
       "    Mov(Reg(A) Frame(4) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
-      "    Ret(0 4 true true [] false)\n"
+      "    Ret(0 4 true true [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 7 [])\n"
@@ -374,7 +374,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 1)") {
       "    Mov(Imm(0) Frame(7) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(6) Reg(A) false)\n"
-      "    Ret(0 7 true true [] false)\n"
+      "    Ret(0 7 true true [] false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -390,7 +390,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 2)") {
       "  Function(\"last\" false [] [\n"
       "    Mov(ImmLabelHigh(\"table\" 7) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"table\" 7) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -399,7 +399,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 2)") {
       "  Function(\"last\" false [] [\n"
       "    Mov(ImmLabelHigh(\"table\" 7) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"table\" 7) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -422,7 +422,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 3)") {
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_last__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -439,7 +439,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 3)") {
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -455,7 +455,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 3)") {
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_last__0\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -469,7 +469,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 3)") {
       "    Mov(Reg(X) Reg(A) false)\n"
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -486,7 +486,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 4)") {
       "    Mov(ImmLabelLow(\"table\" 7) Reg(A) false)\n"
       "    Mov(ImmLabelHigh(\"table\" 7) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"table\" 7) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Data(\"pick\" 0) Reg(A) false)\n"
@@ -498,7 +498,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 4)") {
       "    Mov(Reg(X) ZP(129 0) false)\n"
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -508,7 +508,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 4)") {
       "    Mov(ImmLabelLow(\"table\" 7) Reg(A) false)\n"
       "    Mov(ImmLabelHigh(\"table\" 7) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"table\" 7) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Data(\"pick\" 0) Reg(A) false)\n"
@@ -520,7 +520,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_runs (call 4)") {
       "    Mov(Reg(X) ZP(129 0) false)\n"
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"table\" true [StringInit(\"\\x0a\\x14\\x1e(2<FP\" 8)])\n"
       "  StaticVariable(\"pick\" false [AddressInit(\"last\" 0)])\n"
@@ -538,7 +538,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_stores_of_the_poin
       "    Mov(Reg(X) ZP(129 0) false)\n"
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -546,7 +546,7 @@ TEST_CASE("asm_dead_store: TestPointerInNumberedZeroPage.test_stores_of_the_poin
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    Mov(Reg(X) ZP(129 0) false)\n"
       "    Mov(IndirectZp(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -562,7 +562,7 @@ TEST_CASE("asm_dead_store: TestPrivateSlotNotReadThroughPointer.test_global_stor
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(IndirectZpY(144) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -570,7 +570,7 @@ TEST_CASE("asm_dead_store: TestPrivateSlotNotReadThroughPointer.test_global_stor
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(IndirectZpY(144) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -584,14 +584,14 @@ TEST_CASE("asm_dead_store: TestPrivateSlotNotReadThroughPointer.test_pointer_byt
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
       "    Mov(IndirectZpY(132) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
       "    Mov(IndirectZpY(132) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -605,13 +605,13 @@ TEST_CASE("asm_dead_store: TestPrivateSlotNotReadThroughPointer.test_store_dead_
       "  Function(\"f\" true [] [\n"
       "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
       "    Mov(IndirectZpY(144) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndirectZpY(144) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -646,7 +646,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 1
       "    Mov(Reg(A) Data(\"__local_sum__s\" 0) false)\n"
       "    Jump(\".loop@0_continue\" [])\n"
       "    Label(\".loop@0_break\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"wrap\" true [] [\n"
       "    Label(\".wrap@asm_ssa_block@0\")\n"
@@ -662,13 +662,13 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 1
       "    Mov(ImmLabelHigh(\"__local_wrap__a\" 0) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"__local_wrap__a\" 0) Reg(A) false)\n"
       "    Call(\"sum\" [\"A\" \"X\"] [] None)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
       "    Call(\"wrap\" [] [] None)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -694,7 +694,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 1
       "    Mov(Reg(A) Data(\"__local_sum__s\" 0) false)\n"
       "    Jump(\".loop@0_continue\" [])\n"
       "    Label(\".loop@0_break\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"wrap\" true [] [\n"
       "    Label(\".wrap@asm_ssa_block@0\")\n"
@@ -710,13 +710,13 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 1
       "    Mov(ImmLabelHigh(\"__local_wrap__a\" 0) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"__local_wrap__a\" 0) Reg(A) false)\n"
       "    Call(\"sum\" [\"A\" \"X\"] [] None)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
       "    Call(\"wrap\" [] [] None)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -741,7 +741,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 2
       "    Compare(Reg(Y) Imm(255))\n"
       "    Branch(NE \".sum@rot@0\")\n"
       "    Label(\".loop@0_break\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -759,7 +759,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 2
       "    Compare(Reg(Y) Imm(255))\n"
       "    Branch(NE \".sum@rot@0\")\n"
       "    Label(\".loop@0_break\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -827,7 +827,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 3
       "    Mov(Reg(A) Stack(3) false)\n"
       "    Call(\"sum\" [] [] None)\n"
       "    Mov(Reg(A) Frame(22) false)\n"
-      "    Ret(0 22 true false [] false)\n"
+      "    Ret(0 22 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -888,7 +888,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 3
       "    Mov(Reg(A) Stack(3) false)\n"
       "    Call(\"sum\" [] [] None)\n"
       "    Mov(Reg(A) Frame(22) false)\n"
-      "    Ret(0 22 true false [] false)\n"
+      "    Ret(0 22 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -912,7 +912,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 4
       "    Dec(Reg(Y))\n"
       "    Compare(Reg(Y) Imm(255))\n"
       "    Branch(NE \".sum@rot@0\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -929,7 +929,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 4
       "    Dec(Reg(Y))\n"
       "    Compare(Reg(Y) Imm(255))\n"
       "    Branch(NE \".sum@rot@0\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -953,7 +953,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 5
       "    Add(IndirectZpY(137) Reg(A))\n"
       "    Jump(\".loop@0_continue\" [])\n"
       "    Label(\".loop@0_break\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"wrap\" true [] [\n"
       "    Mov(Imm(4) Reg(A) false)\n"
@@ -970,7 +970,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 5
       "  Function(\"main\" true [] [\n"
       "    Call(\"wrap\" [] [] None)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -987,7 +987,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 5
       "    Add(IndirectZpY(137) Reg(A))\n"
       "    Jump(\".loop@0_continue\" [])\n"
       "    Label(\".loop@0_break\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"wrap\" true [] [\n"
       "    Mov(Imm(4) Reg(A) false)\n"
@@ -1004,7 +1004,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 5
       "  Function(\"main\" true [] [\n"
       "    Call(\"wrap\" [] [] None)\n"
       "    Mov(Imm(0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1062,7 +1062,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 6
       "    Jump(\".loop@0_continue\" [])\n"
       "    Label(\".loop@0_break\")\n"
       "    Mov(Frame(2) Reg(A) false)\n"
-      "    Ret(3 16 true false [] false)\n"
+      "    Ret(3 16 true false [] false false)\n"
       "  ])\n"
       "  Function(\"wrap\" true [] [\n"
       "    FunctionPrologue(0 22 [])\n"
@@ -1122,7 +1122,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 6
       "    Mov(Reg(A) Stack(3) false)\n"
       "    Call(\"sum\" [] [] None)\n"
       "    Mov(Reg(A) Frame(22) false)\n"
-      "    Ret(0 22 true false [] false)\n"
+      "    Ret(0 22 true false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 3 [])\n"
@@ -1132,7 +1132,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 6
       "    Mov(Imm(0) Frame(3) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(2) Reg(A) false)\n"
-      "    Ret(0 3 true true [] false)\n"
+      "    Ret(0 3 true true [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1183,7 +1183,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 6
       "    Jump(\".loop@0_continue\" [])\n"
       "    Label(\".loop@0_break\")\n"
       "    Mov(Frame(2) Reg(A) false)\n"
-      "    Ret(3 16 true false [] false)\n"
+      "    Ret(3 16 true false [] false false)\n"
       "  ])\n"
       "  Function(\"wrap\" true [] [\n"
       "    FunctionPrologue(0 22 [])\n"
@@ -1243,7 +1243,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 6
       "    Mov(Reg(A) Stack(3) false)\n"
       "    Call(\"sum\" [] [] None)\n"
       "    Mov(Reg(A) Frame(22) false)\n"
-      "    Ret(0 22 true false [] false)\n"
+      "    Ret(0 22 true false [] false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 3 [])\n"
@@ -1253,7 +1253,7 @@ TEST_CASE("asm_dead_store: TestTailCallKeepsAddressTakenLocals.test_runs (call 6
       "    Mov(Imm(0) Frame(3) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Frame(2) Reg(A) false)\n"
-      "    Ret(0 3 true true [] false)\n"
+      "    Ret(0 3 true true [] false false)\n"
       "  ])\n"
       "])\n");
 }

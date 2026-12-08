@@ -208,3 +208,15 @@ TEST_CASE("value_range: an unsigned test of a signed byte") {
       "  Label(\"out\")\n");
   CHECK(guarded(high, "t") == Iv{-128, 127});
 }
+
+// `max(19U, (unsigned int)s)`, from YARPGen's seed 300. A negative `s`
+// extends to a value above 19 in `uw`, so the test `uw >= 19` doesn't
+// bound `s` from below.
+TEST_CASE("value_range: a test of a sign extend into an unsigned type doesn't bound its source") {
+  const auto fn = fn_of(
+      "  SignExtend(Var(\"s\") Var(\"uw\"))\n"
+      "  JumpIfCmp(LessThan Var(\"uw\") Constant(ConstUInt(19)) \"out\")\n"
+      "  SignExtend(Var(\"s\") Var(\"t\"))\n"
+      "  Label(\"out\")\n");
+  CHECK(guarded(fn, "t") == Iv{-128, 127});
+}

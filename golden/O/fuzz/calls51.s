@@ -17,9 +17,9 @@ __local_ssum__3	EQU	$87
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false carry=true
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3 locals= indirect=false in_cycle=false param_regs=A,X,,,,
+; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3 locals= indirect=false in_cycle=false param_regs=A,X,,,, preserves=Y
 ; def f2 params= locals= indirect=true in_cycle=false
-; def f3 params= locals= indirect=false in_cycle=false
+; def f3 params= locals= indirect=false in_cycle=false preserves=X,Y
 ; def main params= locals= indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
@@ -114,6 +114,10 @@ ssum:
 f3:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 8 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -134,8 +138,6 @@ f3:
    STA   FP+1
 
    LDA   #$00
-
-   ; epilogue
    PHA
    CLC
    LDA   FP
@@ -153,6 +155,12 @@ f3:
    TXA
    STA   FP
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   PLA
+   TAX
+   LDA   DPTR
    RTS
 
 f2:
@@ -257,13 +265,10 @@ f2:
    STA   $80
    JSR   sfwd
    DC.B  $41, $00
-   STA   $81
-   STX   $80
-   LDA   $C0
-   EOR   $81
+   EOR   $C0
    STA   $C0
-   LDA   $C1
-   EOR   $80
+   TXA
+   EOR   $C1
    STA   $88
    BMI   .sx_neg@3
    LDA   #$00
@@ -350,16 +355,13 @@ f2:
    LDA   $85
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDA   g1
    BNE   .or_true@8
    LDA   $C3
    ORA   $C2
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
@@ -549,9 +551,7 @@ f0:
    STA   __zpabi_f1__p1_3
    LDA   $88
    JSR   f1
-   STA   $84
-   LDA   $C0
-   EOR   $84
+   EOR   $C0
    STA   $C2
    CLC
    ADC   g0

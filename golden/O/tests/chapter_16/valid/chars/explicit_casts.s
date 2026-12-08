@@ -449,7 +449,6 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$7F
    JSR   char_to_int
    STA   __local_main__1
    TXA
@@ -462,7 +461,6 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDA   #$7F
    JSR   char_to_ulong
    LDA   HARGS+11
    BNE   .jcmp_skip@11
@@ -486,7 +484,6 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDA   #$F6
    JSR   schar_to_long
    LDA   HARGS+11
    CMP   #$FF
@@ -505,7 +502,6 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
-   LDA   #$F6
    JSR   schar_to_uint
    LDA   HARGS+11
    CMP   #$FF
@@ -524,7 +520,6 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDA   #$F6
    JSR   schar_to_double
    LDA   HARGS+23
    CMP   #$C0
@@ -562,7 +557,6 @@ main:
    LDA   #$08
    RTS
 .if_end@7:
-   LDA   #$FA
    JSR   uchar_to_long
    LDA   HARGS+11
    BNE   .jcmp_skip@16
@@ -578,7 +572,6 @@ main:
    LDA   #$09
    RTS
 .if_end@8:
-   LDA   #$FA
    JSR   uchar_to_uint
    STA   __local_main__1
    TXA
@@ -591,7 +584,6 @@ main:
    LDA   #$0A
    RTS
 .if_end@9:
-   LDA   #$FA
    JSR   uchar_to_ulong
    LDA   HARGS+11
    BNE   .jcmp_skip@18
@@ -607,7 +599,6 @@ main:
    LDA   #$0B
    RTS
 .if_end@10:
-   LDA   #$FA
    JSR   uchar_to_double
    LDA   HARGS+23
    CMP   #$40
@@ -641,7 +632,6 @@ main:
    LDA   #$0D
    RTS
 .if_end@12:
-   LDA   #$FA
    JSR   uchar_to_char
    CMP   #$FA
    BEQ   .if_end@13
@@ -720,7 +710,6 @@ main:
    RTS
 .if_end@19:
    LDX   #$29
-   LDA   #$C8
    JSR   uint_to_uchar
    CMP   #$C8
    BEQ   .if_end@20
@@ -728,7 +717,6 @@ main:
    LDA   #$15
    RTS
 .if_end@20:
-   LDA   #$C8
    STA   __zpabi_long_to_uchar__l_0
    LDA   #$29
    STA   __zpabi_long_to_uchar__l_1
@@ -743,7 +731,6 @@ main:
    LDA   #$16
    RTS
 .if_end@21:
-   LDA   #$C8
    STA   __zpabi_ulong_to_uchar__ul_0
    LDA   #$00
    STA   __zpabi_ulong_to_uchar__ul_1
@@ -785,7 +772,7 @@ main:
    LDA   #$19
    RTS
 .if_end@25:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

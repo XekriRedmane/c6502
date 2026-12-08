@@ -46,7 +46,9 @@
 // function with a soft-stack frame is left alone, and so is a run
 // inside a loop of at most 64 bytes, where the call's 12 cycles a pass
 // would be a large share of the loop's time. In Zork's interpreter that
-// rule costs 2 bytes.
+// rule costs 2 bytes. A `[[c6502::keep]]` loop of any size is left alone
+// too, since the linker keeps its bytes in one page and a run moved out
+// of it would run elsewhere (passes/keep_loops.h).
 //
 // A run of `s` bytes at `n` places takes `s + 1 + 3n` bytes in place of
 // `n * s`, and the pass makes the change only when that's smaller,
@@ -82,6 +84,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/keep_loops.h"
 #include "rtlib/helpers.h"
 #include "sim/assembler.h"
 
@@ -224,8 +227,9 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
     ids[fi].assign(instrs.size(), -1);
     sizes[fi].assign(instrs.size(), 0);
     const auto loops = loop_spans(instrs);
+    const std::vector<bool> kept = keep_loops::inside(instrs);
     for (std::size_t k = 0; k < instrs.size(); ++k) {
-      if (std::any_of(loops.begin(), loops.end(), [&](const auto& span) {
+      if (kept[k] || std::any_of(loops.begin(), loops.end(), [&](const auto& span) {
             return span.first <= k && k <= span.second;
           })) {
         continue;

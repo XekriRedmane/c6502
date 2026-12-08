@@ -33,7 +33,7 @@ target:
    LDA   #$01
    RTS
 .if_else@1:
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 

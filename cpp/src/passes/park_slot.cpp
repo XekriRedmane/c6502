@@ -17,7 +17,8 @@
 // The pair has to leave the stack as it found it on every path, so the
 // pass takes only a pair in straight-line code, with no label, branch,
 // jump, or return between the two, and with any `PHA` and `PLA` between
-// them in pairs of their own. A call between them is fine, since the callee
+// them in pairs of their own, a `PHP` and `PLP` counting as a `PHA` and
+// a `PLA`. A call between them is fine, since the callee
 // returns with the stack as its `JSR` left it, apart from the runtime
 // helpers that read their caller's return address just above their own
 // (`rtlib::reads_return_address`), which a byte pushed since the caller
@@ -34,6 +35,7 @@
 #include <utility>
 #include <vector>
 
+#include "builtin_functions.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
@@ -104,6 +106,10 @@ std::size_t paired_load(Instrs instrs, std::size_t s, const ir::Data& slot,
     }
     if (const auto* call = as<ir::Call>(ins)) {
       if (rtlib::reads_return_address(call->name)) {
+        return s;
+      }
+      depth += builtin_functions::status_stack_change(call->name);
+      if (depth < 0) {
         return s;
       }
       continue;

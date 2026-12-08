@@ -333,9 +333,7 @@ f14:
    STA   g2
    LDA   __zpabi_f14__p17_0
    AND   ga6
-   STA   __local_f14__l19
-   LDA   g2
-   EOR   __local_f14__l19
+   EOR   g2
    STA   z5
    LDA   @9.s22
    LDX   @9.s22+1

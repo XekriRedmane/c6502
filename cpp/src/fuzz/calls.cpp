@@ -312,6 +312,11 @@ GeneratedProgram make_program(Int seed) {
     return s;
   };
   py_random::Random wrng(seed * 15485863 + 41);
+  // Some calls run between `__c6502_php(); __c6502_sei();` and
+  // `__c6502_plp();`, so that the callee's return address sits on a
+  // pushed status register and the caller's values live across the
+  // builtins. Those choices come from a stream of their own.
+  py_random::Random prng(seed * 32452843 + 47);
   std::set<int> with_string;
   std::set<int> walks;
   std::set<int> requires_self;
@@ -331,18 +336,60 @@ GeneratedProgram make_program(Int seed) {
       with_string.insert(i);
     }
   }
+  // Some functions take a `bool` parameter `pc` in the carry flag. A
+  // stream of its own picks those functions, the place of `pc` among
+  // their parameters, and the arguments passed for it.
+  py_random::Random cprng(seed * 86028121 + 53);
+  Generator cgen(cprng, types);
+  std::set<int> with_carry;
+  for (int i = 0; i < n; ++i) {
+    if (reg_ok(i) && !pointer_called(i) && cprng.random() < 0.3) {
+      std::vector<Param>& params = sigs[i].params;
+      const auto at = static_cast<std::ptrdiff_t>(cprng.randint(0, static_cast<Int>(params.size())));
+      params.insert(params.begin() + at, Param{"bool", "pc"});
+      with_carry.insert(i);
+    }
+  }
+  auto carry_arg = [&](const std::vector<std::string>& vars) -> std::string {
+    const double r = cprng.random();
+    if (r < 0.25) return "true";
+    if (r < 0.5) return "false";
+    return "(" + cgen.expr(vars, 1) + ") > " + decimal(cprng.randint(0, 100));
+  };
+
+  // `preserves_x` and `preserves_y` come from a stream of their own as
+  // well. X is left out for a 2-byte result, whose high byte comes back
+  // in X, and both are left out for a function with an inline string,
+  // which can't save a register.
+  py_random::Random xyrng(seed * 86028121 + 31);
+  std::vector<std::string> promises(n);
+  for (int i = 0; i < n; ++i) {
+    if (with_string.count(i) != 0 || xyrng.random() >= 0.3) continue;
+    const std::string& ret = sigs[i].ret;
+    const bool x_ok = aggregate_of(ret) == nullptr && (ret == "bool" || size.at(ret) != 2);
+    const double pick = xyrng.random();
+    if (!x_ok || pick < 0.4) {
+      promises[i] = "[[c6502::preserves_y]] ";
+    } else if (pick < 0.7) {
+      promises[i] = "[[c6502::preserves_x]] ";
+    } else {
+      promises[i] = "[[c6502::preserves_x, c6502::preserves_y]] ";
+    }
+  }
+
   // The `[[c6502::inline_arg]]` value parameters come from a stream of
   // their own too. A function that -O gives zp_abi, that isn't called
-  // through a pointer, and that takes no string may mark one of its
-  // integer parameters, some with `self_contained`. Most calls pass a
-  // constant for it, which follows the JSR, and the others an
-  // expression, which the call writes into the parameter's slot.
+  // through a pointer, and that takes neither a string nor a carry may
+  // mark one of its integer parameters, some with `self_contained`.
+  // Most calls pass a constant for it, which follows the JSR, and the
+  // others an expression, which the call writes into the parameter's
+  // slot. Such a function may also take `preserves_x` or `preserves_y`.
   py_random::Random vrng(seed * 86028121 + 59);
   std::map<int, std::string> value_param;
   std::set<int> value_self;
   for (int i = 0; i < n; ++i) {
     if (!reg_ok(i) || pointer_called(i) || with_string.count(i) != 0 ||
-        vrng.random() >= 0.3) {
+        with_carry.count(i) != 0 || vrng.random() >= 0.3) {
       continue;
     }
     std::vector<std::string> names;
@@ -372,6 +419,10 @@ GeneratedProgram make_program(Int seed) {
                                                     : " [[c6502::inline_arg(text)]]"));
         continue;
       }
+      if (p.name == "pc") {
+        decl.push_back("bool pc [[c6502::in_carry]]");
+        continue;
+      }
       std::string q;
       if (reg_ok(i) && p.type != kPointer && p.name != "py" && reg_bytes + size.at(p.type) <= 2 &&
           rng.random() < 0.4) {
@@ -389,7 +440,9 @@ GeneratedProgram make_program(Int seed) {
     std::vector<std::string> body;
     std::vector<std::string> vars;
     for (const Param& p : params) {
-      if (p.type != kPointer && p.type != kString && p.name != "py") vars.push_back(p.name);
+      if (p.type != kPointer && p.type != kString && p.name != "py" && p.name != "pc") {
+        vars.push_back(p.name);
+      }
     }
     vars.insert(vars.end(), globals.begin(), globals.end());
     const int n_locals = static_cast<int>(rng.randint(1, 4));
@@ -408,6 +461,9 @@ GeneratedProgram make_program(Int seed) {
     }
     if (with_py.count(i) != 0) {
       body.push_back("    l0 += py + (" + ygen.expr(vars, 1) + ");");
+    }
+    if (with_carry.count(i) != 0) {
+      body.push_back("    l0 += pc ? (" + cgen.expr(vars, 1) + ") : " + decimal(cprng.randint(0, 9)) + ";");
     }
     // A function that doesn't read its string still moves its return
     // address past it.
@@ -435,6 +491,7 @@ GeneratedProgram make_program(Int seed) {
         args.push_back(p.type == kPointer  ? "&" + box
                        : p.type == kString ? literal()
                        : p.name == "py"    ? ygen.expr(vars, 1)
+                       : p.name == "pc"    ? carry_arg(vars)
                                            : gen.expr(vars, 1));
         if (is_value(j, p) && vrng.random() < 0.7) {
           const int bytes = size.at(p.type);
@@ -450,6 +507,8 @@ GeneratedProgram make_program(Int seed) {
         call = "fp(" + join(args, ", ") + ")";
       }
       const std::string dst = rng.choice(locals_of(vars));
+      const bool masked = prng.random() < 0.15;
+      if (masked) body.push_back("    __c6502_php(); __c6502_sei();");
       if (const Aggregate* agg = aggregate_of(sigs[j].ret)) {
         // The draw from `rng` is the one a scalar call makes here, so the
         // rest of the program is the same as with a scalar return.
@@ -471,6 +530,7 @@ GeneratedProgram make_program(Int seed) {
         body.push_back("    " + dst + " ^= " + call + ";");
       }
       if (needs_box) body.push_back("    " + dst + " += " + box + ";");
+      if (masked) body.push_back("    __c6502_plp();");
       if (!globals.empty() && rng.random() < 0.5) {
         body.push_back("    " + rng.choice(globals) + " += " + dst + ";");
       }
@@ -505,7 +565,8 @@ GeneratedProgram make_program(Int seed) {
     } else {
       body.push_back("    return " + value + ";");
     }
-    const std::string attr = marked.count(i) != 0 ? "[[c6502::return_bool_in_carry]] " : "";
+    const std::string attr =
+        (marked.count(i) != 0 ? "[[c6502::return_bool_in_carry]] " : "") + promises[i];
     const std::string params_text = decl.empty() ? "void" : join(decl, ", ");
     const std::string linkage = internal.count(i) != 0 ? "static " : "";
     lines.push_back(attr + linkage + sigs[i].ret + " f" + std::to_string(i) + "(" + params_text +
@@ -524,6 +585,8 @@ GeneratedProgram make_program(Int seed) {
       margs.push_back(literal());
     } else if (p.name == "py") {
       margs.push_back(decimal(yrng.randint(0, 300)));
+    } else if (p.name == "pc") {
+      margs.push_back(cprng.random() < 0.5 ? "true" : "false");
     } else {
       margs.push_back(decimal(rng.randint(0, 300)));
     }

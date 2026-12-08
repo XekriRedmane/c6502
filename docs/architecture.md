@@ -77,7 +77,8 @@ flowchart TD
     or Data operand, frames laid out`"]:::noopt
     peep["`**the peephole fixed point**
     cpp/src/passes/peephole_fixedpoint.cpp`"]:::noopt
-    lb["`**expand_long_branches,**
+    lb["`**register_promises,**
+    **expand_long_branches,**
     **then place_zp_globals**`"]:::noopt
     opt["`**optimized_tac, optimized_front,**
     **and optimized_region**

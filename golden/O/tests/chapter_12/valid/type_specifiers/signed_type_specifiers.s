@@ -42,7 +42,7 @@ main:
 .if_end@1:
    LDA   #$00
    STA   __local_main__counter
-   LDX   #$00
+   TAX
    LDA   #$0A
    STA   __local_main__index
    LDY   #$00

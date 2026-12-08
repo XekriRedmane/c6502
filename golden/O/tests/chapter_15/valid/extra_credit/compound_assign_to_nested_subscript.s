@@ -308,7 +308,6 @@ main:
    TXA
    RTS
 .if_end@6:
-   LDA   #$00
    STA   __local_main__18
    LDY   #$00
    STY   __local_main__17

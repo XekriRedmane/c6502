@@ -34,6 +34,7 @@ operand `x` and `T` the destination's type.
 - `a % b`: `r(a)` for a nonnegative `a` below a positive constant `b`,
   or from 0 to the smaller of `hi` and `b - 1`, or `[0, hi]` of `a` for
   a divisor known to be nonnegative.
+- `a == b` and the other compares, `!a`: from 0 to 1.
 - `Phi`: the smallest range that holds every argument's.
 
 The walk back through definitions stops at a depth of 12, and at a Var
@@ -286,6 +287,9 @@ struct Walk {
         return fits(m(std::get<ir::Truncate>(ins).src), t);
       case ir::Kind_instruction::Unary: {
         const auto& u = std::get<ir::Unary>(ins);
+        if (std::holds_alternative<ir::LogicalNot>(u.op)) {
+          return fits(Interval{0, 1}, t);
+        }
         if (!std::holds_alternative<ir::Negate>(u.op)) {
           return std::nullopt;
         }
@@ -427,6 +431,13 @@ struct Walk {
         }
         return std::nullopt;
       }
+      case BK::Equal:
+      case BK::NotEqual:
+      case BK::LessThan:
+      case BK::LessOrEqual:
+      case BK::GreaterThan:
+      case BK::GreaterOrEqual:
+        return fits(Interval{0, 1}, t);
       default:
         return std::nullopt;
     }

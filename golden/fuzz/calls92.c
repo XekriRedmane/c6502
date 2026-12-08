@@ -24,7 +24,7 @@ static int f3(const char *ps [[c6502::inline_arg(text, self_contained)]], unsign
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return g0;
 }
-static int f2(_BitInt(40) p0, register int p1, unsigned char p2) {
+[[c6502::preserves_y]] static int f2(_BitInt(40) p0, register int p1, unsigned char p2) {
     signed char l0 = g1;
     signed char l1 = ((((g1) == (p0))) | (g0));
     unsigned int l2 = ((((100) || (l0))) ^ (((l1) && (p2))));
@@ -41,8 +41,12 @@ signed char f1(int p0, unsigned char py) {
     long l2 = ((((7) != (p0))) != (((g1) ^ (1))));
     signed char l3 = g2;
     l0 += py + (g2);
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l1 += (f3("\xC1\xFF", l1, (-g1), ((l3) && (g2)))) + it;
+    __c6502_plp();
+    __c6502_php(); __c6502_sei();
     l3 ^= f2((~g1), ((l3) > (2)), ((l1) ^ (g2)));
+    __c6502_plp();
     g1 += l3;
     return (-l0);
 }

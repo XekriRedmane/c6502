@@ -210,7 +210,6 @@ f7:
    LDX   ga5+1
    JMP   .cond_end@1
 .cond_else@0:
-   LDA   #$00
    AND   gs6+1
    TAX
 .cond_end@1:

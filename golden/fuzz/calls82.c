@@ -17,7 +17,7 @@ struct s4 f3(int * pp) {
     r.b = (int)((((((*pp)) <= (l2))) % ((((int)((*pp)))) | 1)));
     return r;
 }
-bool f2(_BitInt(60) p0, unsigned char p1) {
+[[c6502::preserves_x, c6502::preserves_y]] bool f2(_BitInt(60) p0, unsigned char p1) {
     unsigned int l0 = p1;
     unsigned long l1 = ((p1) != (((p1) < (l0))));
     long l2 = ((((1000) >> ((g1) & 7))) << (((-l1)) & 7));
@@ -29,12 +29,14 @@ bool f2(_BitInt(60) p0, unsigned char p1) {
     l0 += rec(3, (int)(g0));
     return ((((p0) == (p1))) - ((-l1)));
 }
-bool f1(void) {
+[[c6502::preserves_y]] bool f1(void) {
     unsigned long l0 = ((signed char)(255));
     unsigned _BitInt(26) l1 = g0;
     unsigned char l2 = ((((g0) && (l0))) == (((3) + (l1))));
     unsigned char l3 = ((((1) | (l0))) << ((((7) + (l0))) & 7));
+    __c6502_php(); __c6502_sei();
     if (f2(((g0) + (l0)), ((unsigned char)(7)))) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     g0 += l0;
     int box3 = (int)(l0);
     struct s4 t1 = f3(&box3);
@@ -43,7 +45,7 @@ bool f1(void) {
     l3 += rec(3, (int)(((g0) >= (g1))));
     return ((((l1) - (g0))) | (((l0) == (7))));
 }
-[[c6502::return_bool_in_carry]] bool f0(_BitInt(60) p0, unsigned char p1, unsigned int p2, unsigned char py) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] bool f0(_BitInt(60) p0, unsigned char p1, unsigned int p2, unsigned char py) {
     unsigned long l0 = ((((p2) > (p1))) == (((p1) != (p2))));
     unsigned long l1 = ((unsigned _BitInt(26))(((p2) % ((p0) | 1))));
     signed char l2 = ((((unsigned _BitInt(26))(g1))) ^ (((2) * (g1))));

@@ -44,6 +44,11 @@ doesn't show.
   `branch_value_thread` no longer sent the loop's entry past the test,
   and every entry ran a `CMP` and a branch (`draw_sprite` in
   examples/lode_runner/sprites.c).
+- `branch_known_a` runs after `apply_tests_after_nz_calls`, so that
+  the branch after a call of a promised function reads the callee's N
+  and Z, and after `join_sink`. Run before `join_sink`, it rewrote a
+  load on one way into a join (`TAX` for `LDX #0`), and `join_sink`
+  then found the ways' tails different and didn't sink them.
 
 ## Invariants that no check enforces
 
@@ -62,8 +67,17 @@ doesn't show.
   that clobbers A, Y, the flags, and memory. Nothing may come between
   its `SED` and `CLD`.
 - Every pass that walks the call graph takes its edges from
-  call_edges.h (`graph_calls`), so a call that abandons its caller is
-  left out everywhere alike.
+  call_edges.h (`graph_call`, `graph_calls`), so a call that abandons
+  its caller, and a call of a status builtin, are left out everywhere
+  alike.
+- A `Call` of a status builtin (`__c6502_sei`, `__c6502_cli`,
+  `__c6502_php`, `__c6502_plp`) is one instruction, which `asm_to_asm2`
+  writes in its place. A pass that counts the bytes on the hardware
+  stack counts `__c6502_php` as a push and `__c6502_plp` as a pull
+  (`builtin_functions::status_stack_change`), as `park_slot` and
+  `kept_case` in jump_table.cpp do. A pass that turns a call into a
+  `JMP` leaves these calls alone, since the instruction has no
+  `RTS` to return through.
 - Every pass that keeps a value in X or Y across a call asks
   `asm_liveness.call_preserves`.
 - A pass that follows what Y holds counts an operand lowered with an
@@ -80,10 +94,12 @@ doesn't show.
   `(zp),Y` shift, so `expand_soft_stack_shifts` spells out a shift of
   a `Frame` or `Stack` byte through A before those peepholes run.
 - The generated code never reads a flag that an earlier operation set,
-  except the carry of `return_bool_in_carry` and, under `-O`, N and Z
-  after a call of a function in `AsmContext::nz_returns`
-  (nz_return.h). `apply_nz_returns` makes the callee set those at its
-  return, and `apply_tests_after_nz_calls` drops the caller's test.
+  except the carry of `return_bool_in_carry`, the carry of an
+  `in_carry` argument, the carry out of a checked BCD chain, and,
+  under `-O`, N and Z after a call of a function in
+  `AsmContext::nz_returns` (nz_return.h). `apply_nz_returns` makes the
+  callee set N and Z at its return, and `apply_tests_after_nz_calls`
+  drops the caller's test.
   Both run after the last peephole fixed point and after the passes
   that insert code after a call, so no flag is read across a call or
   a return while those earlier passes run. `inc_peephole`,
@@ -100,6 +116,15 @@ doesn't show.
   the next instruction, which no run takes, leaves the check's states
   as they were. `shared_tails` and `outline_runs` move code whole, and
   `JSR` and `RTS` keep the flags.
+- The caller sets an `in_carry` argument's carry before the `Call` or
+  tail `Jump`, which reads it (`asm_liveness.passes_carry`), and the
+  callee reads the carry as its body starts. Such a function always
+  has zp_abi, so `prologue_synthesis` never puts a `FunctionPrologue`,
+  whose arithmetic would change the carry, before that read. The
+  `DecimalArith` of a `__c6502_bcd_ckd_add` or `__c6502_bcd_ckd_sub`
+  leaves the carry for the `LDA #0; ROL A` after it, so a pass that
+  drops or shortens a `DecimalArith` first asks `c_dead_at` after it,
+  as `byte_dce` does.
 - A `(zp),Y` base is never named by another function's slot, since
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps

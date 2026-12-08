@@ -65,7 +65,8 @@ module C99 {
     -- POSITIONALLY downstream (the first such byte goes in A, the
     -- second in X), and the register letters, low byte first, for one
     -- whose `[[c6502::in_y]]` / `in_ay` / ... names them ("Y",
-    -- "AY"). The list length always matches `params`. A `register`
+    -- "AY"), or "C" for a `bool` that `[[c6502::in_carry]]` passes in
+    -- the carry flag. The list length always matches `params`. A `register`
     -- param must be a non-pointer type of at most 2 bytes, no two
     -- params may share a register, and the function must be
     -- zp_abi-eligible.

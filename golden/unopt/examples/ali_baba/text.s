@@ -1539,7 +1539,7 @@ display_message:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LOCATIONS
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LOCATIONS

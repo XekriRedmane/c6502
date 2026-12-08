@@ -11,7 +11,7 @@ static struct s2 f3(signed char p0, long p1) {
     int l0 = ((((g0) ^ (p1))) || (((p0) && (g0))));
     return (struct s2){(unsigned char)(((p0) || (((g0) < (g1))))), (signed char)(l0)};
 }
-static signed char f2(int p0, unsigned char p1, int * pp) {
+[[c6502::preserves_x]] static signed char f2(int p0, unsigned char p1, int * pp) {
     int l0 = p1;
     int l1 = ((p1) * (g0));
     *pp += (int)(((g0) < (g0)));
@@ -28,7 +28,7 @@ int f1(signed char p0) {
     for (int it = 0; it < 3; it++) { struct s2 t1 = fp((!l0), ((l0) >= (g0))); l1 += ((long)t1.a + (long)t1.b) + it; }
     return ((g0) / ((((g1) < (p0))) | 1));
 }
-struct s5 f0(int p0, signed char p1, unsigned char p2, long p3 [[c6502::inline_arg(self_contained)]]) {
+[[c6502::preserves_y]] struct s5 f0(int p0, signed char p1, unsigned char p2, long p3 [[c6502::inline_arg(self_contained)]]) {
     unsigned int l0 = ((((2) != (g1))) < (((32767) << ((g1) & 7))));
     struct s5 r;
     r.a = (long)(((int)(((p0) % ((g0) | 1)))));

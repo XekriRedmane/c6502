@@ -48,7 +48,7 @@ __local_rec__3	EQU	$9D
 __local_rec__4	EQU	$9E
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__p0 indirect=false in_cycle=false param_regs=A,,,,,X,,
+; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__p0 indirect=false in_cycle=false param_regs=A,,,,,X,, preserves=X
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3,__zpabi_f1__p3_0,__zpabi_f1__p3_1 locals=__local_f1__0,__local_f1__1,__local_f1__r,__local_f1__2,__local_f1__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__mbox,__local_main__13 indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
@@ -337,6 +337,10 @@ f1:
 f0:
    SUBROUTINE
 
+   TAY
+   TXA
+   PHA
+   TYA
    STA   __local_f0__p0
    ORA   #$00
    BMI   .sx_neg@1
@@ -420,6 +424,10 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
+   TAY
+   PLA
+   TAX
+   TYA
    RTS
 
 main:

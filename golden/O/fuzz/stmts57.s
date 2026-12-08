@@ -441,7 +441,7 @@ main:
    STA   __local_main__l22_5
    STA   __local_main__l22_6
    STA   __local_main__l22_7
-   LDX   #$00
+   TAX
 .loop@0_continue:
    TXA
    CLC

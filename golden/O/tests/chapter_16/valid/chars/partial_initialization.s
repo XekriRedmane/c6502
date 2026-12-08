@@ -59,7 +59,6 @@ main:
    RTS
 .if_end@18:
    SEC
-   LDA   #$00
    SBC   static1
    STA   __local_main__auto2_1
    LDY   #$61
@@ -100,7 +99,7 @@ main:
    LDA   #$06
    RTS
 .if_end@35:
-   LDX   #$00
+   TAX
    RTS
 
 static1:

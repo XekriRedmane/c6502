@@ -49,7 +49,7 @@ static bool f2(int p0, unsigned char p1, unsigned char py) {
     l1 += rec(3, (int)(1000));
     return ((l0) - (32767));
 }
-struct s5 f1(int * pp, signed char p0, unsigned _BitInt(48) p1, unsigned char py) {
+[[c6502::preserves_y]] struct s5 f1(int * pp, signed char p0, unsigned _BitInt(48) p1, unsigned char py) {
     unsigned _BitInt(48) l0 = p1;
     long l1 = (-g0);
     *pp += (int)(((l0) == (l0)));

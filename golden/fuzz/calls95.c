@@ -19,7 +19,7 @@ unsigned _BitInt(17) f2(const char *ps [[c6502::inline_arg(text)]], int * pp, in
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return (((((*pp)) != (l1))) + (p1));
 }
-unsigned int f1(void) {
+[[c6502::preserves_y]] unsigned int f1(void) {
     unsigned long l0 = ((((g1) % ((7) | 1))) || (g0));
     unsigned _BitInt(17) l1 = ((l0) | (((l0) >> ((g0) & 7))));
     int box2 = (int)(l0);
@@ -27,15 +27,17 @@ unsigned int f1(void) {
     l1 += box2;
     return ((((3) ^ (g1))) && (g1));
 }
-unsigned int f0(void) {
+[[c6502::preserves_y]] unsigned int f0(void) {
     unsigned char l0 = g0;
     unsigned int l1 = g0;
     long l2 = ((((l0) - (l0))) | (((g0) | (l0))));
     long l3 = g1;
     int box3 = (int)(l0);
     unsigned long (*fp)(int, unsigned _BitInt(17), long, int, int *) = f3;
+    __c6502_php(); __c6502_sei();
     l0 ^= fp(((long)(g0)), ((l2) >= (g0)), 3, l0, &box3);
     l0 += box3;
+    __c6502_plp();
     int box2 = (int)(l0);
     l3 ^= f2("", &box2, ((l1) >> ((g1) & 7)), l3);
     l3 += box2;

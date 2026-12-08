@@ -479,13 +479,15 @@ target:
    STA   __zpabi_inner_loop1__f_0
    LDA   #$00
    STA   __zpabi_inner_loop1__f_1
-   LDX   #$00
+   TAX
    LDA   __local_target__a_0
    JSR   inner_loop1
    STX   __local_target__0
    ORA   __local_target__0
    BNE   .if_end@83
-   JMP   inner_loop1@tail0
+   TAX
+   LDA   #$01
+   RTS
 .loop@0_break:
    LDA   __zpabi_inner_loop1__b_0
    STA   __zpabi_validate__b_0
@@ -505,13 +507,13 @@ target:
    STA   __zpabi_validate__f_0
    LDA   #$00
    STA   __zpabi_validate__f_1
-   LDX   #$00
+   TAX
    LDA   __local_target__a_0
    JSR   validate
    STX   __local_target__0
    ORA   __local_target__0
    BNE   .if_end@86
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@86:
@@ -552,13 +554,13 @@ target:
    STA   __zpabi_inner_loop2__f_0
    LDA   #$00
    STA   __zpabi_inner_loop2__f_1
-   LDX   #$00
+   TAX
    LDA   __local_target__a_0
    JSR   inner_loop2
    STX   __local_target__0
    ORA   __local_target__0
    BNE   .if_end@84
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@84:
@@ -595,13 +597,13 @@ target:
    STA   __zpabi_inner_loop3__f_0
    LDA   #$00
    STA   __zpabi_inner_loop3__f_1
-   LDX   #$00
+   TAX
    LDA   __local_target__a_0
    JSR   inner_loop3
    STX   __local_target__0
    ORA   __local_target__0
    BNE   .if_end@85
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@85:
@@ -639,7 +641,7 @@ target:
    STA   __zpabi_inner_loop4__f_0
    LDA   #$00
    STA   __zpabi_inner_loop4__f_1
-   LDX   #$00
+   TAX
    LDA   __local_target__a_0
    JSR   inner_loop4
    LDA   #$0D

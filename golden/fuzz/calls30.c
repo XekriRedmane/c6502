@@ -28,7 +28,7 @@ static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3
     l1 ^= f4(g1, l2, 100, ((p2) % ((p3) | 1)), ((signed char)(32767)), "HELLO");
     return p2;
 }
-static signed char f2(register signed char p0, unsigned char p1 [[c6502::inline_arg(self_contained)]], long p2, unsigned char py) {
+[[c6502::preserves_y]] static signed char f2(register signed char p0, unsigned char p1 [[c6502::inline_arg(self_contained)]], long p2, unsigned char py) {
     int l0 = 7;
     signed char l1 = (((~p0)) | (((p0) == (g1))));
     l0 += py + (((32767) | (p1)));
@@ -46,7 +46,7 @@ struct s2 f1(long p0, unsigned int p1, unsigned long p2 [[c6502::inline_arg]], i
     r.b = (signed char)(((((1) >= (p1))) - (l2)));
     return r;
 }
-signed char f0(register signed char p0, long p1, register unsigned char p2, int * pp) {
+[[c6502::preserves_x]] signed char f0(register signed char p0, long p1, register unsigned char p2, int * pp) {
     unsigned char l0 = ((((2) > (p1))) > (((p1) | (2))));
     long l1 = ((((32767) ^ (p0))) / ((((g0) + (p2))) | 1));
     unsigned int l2 = l1;

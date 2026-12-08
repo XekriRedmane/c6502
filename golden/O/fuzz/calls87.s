@@ -607,13 +607,10 @@ f0:
    LDA   $85
    STA   DPTR+1
    JSR   icall
-   STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
+   EOR   $C1
    STA   $83
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $82
    BMI   .sx_neg@19
    LDA   #$00

@@ -8,9 +8,6 @@ __zpabi_ge_nested__b_0	EQU	$82
 __zpabi_ge_nested__b_1	EQU	$83
 __zpabi_gt__b_0	EQU	$84
 __zpabi_gt__b_1	EQU	$85
-__local_ge__a_1	EQU	$86
-__local_ge_nested__a_1	EQU	$86
-__local_gt__a_1	EQU	$86
 __local_lt__a_1	EQU	$86
 __zpabi_gt_nested__b_0	EQU	$86
 __zpabi_le__b_0	EQU	$86
@@ -24,7 +21,6 @@ __local_main__4	EQU	$8E
 __local_main__6	EQU	$90
 __local_main__arr	EQU	$91
 __local_main__nested_arr	EQU	$A5
-__local_gt_nested__a_1	EQU	$F5
 __local_le__a_1	EQU	$F5
 __local_le__a_0	EQU	$F6
 
@@ -48,7 +44,6 @@ __local_le__a_0	EQU	$F6
 ; share member=lt:__zpabi_lt__b_0,__zpabi_lt__b_1 holder=main live=main:lt writer=main
 ; item gt section=.text local=false zero=false into=gt@tail0
 ; item gt@tail0 section=.text local=true zero=false
-; item gt@run1 section=.text local=true zero=false
 ; item lt section=.text local=false zero=false
 ; item ge section=.text local=false zero=false
 ; item le section=.text local=false zero=false
@@ -66,28 +61,17 @@ gt:
    SBC   __zpabi_gt__b_0
    TXA
    SBC   __zpabi_gt__b_1
-   LDA   #$00
-   ROL
-   STA   __local_gt__a_1
-   LDA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
-   JSR   gt@run1
-   LDA   __local_gt__a_1
 
 gt@tail0:
    SUBROUTINE
 
+   LDA   #$00
+   ROL
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   RTS
-
-gt@run1:
-   SUBROUTINE
-
-   STA   HARGS+10
+   LDY   #$00
+   STY   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -101,15 +85,6 @@ lt:
    SBC   __local_lt__a_0
    LDA   __zpabi_lt__b_1
    SBC   __local_lt__a_1
-   LDA   #$00
-   ROL
-   STA   __local_lt__a_1
-   LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
-   JSR   gt@run1
-   LDA   __local_lt__a_1
    JMP   gt@tail0
 
 ge:
@@ -118,15 +93,6 @@ ge:
    CMP   __zpabi_ge__b_0
    TXA
    SBC   __zpabi_ge__b_1
-   LDA   #$00
-   ROL
-   STA   __local_ge__a_1
-   LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   JSR   gt@run1
-   LDA   __local_ge__a_1
    JMP   gt@tail0
 
 le:
@@ -138,15 +104,6 @@ le:
    CMP   __local_le__a_0
    LDA   __zpabi_le__b_1
    SBC   __local_le__a_1
-   LDA   #$00
-   ROL
-   STA   __local_le__a_1
-   LDA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
-   JSR   gt@run1
-   LDA   __local_le__a_1
    JMP   gt@tail0
 
 gt_nested:
@@ -156,15 +113,6 @@ gt_nested:
    SBC   __zpabi_gt_nested__b_0
    TXA
    SBC   __zpabi_gt_nested__b_1
-   LDA   #$00
-   ROL
-   STA   __local_gt_nested__a_1
-   LDA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
-   JSR   gt@run1
-   LDA   __local_gt_nested__a_1
    JMP   gt@tail0
 
 ge_nested:
@@ -173,15 +121,6 @@ ge_nested:
    CMP   __zpabi_ge_nested__b_0
    TXA
    SBC   __zpabi_ge_nested__b_1
-   LDA   #$00
-   ROL
-   STA   __local_ge_nested__a_1
-   LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
-   JSR   gt@run1
-   LDA   __local_ge_nested__a_1
    JMP   gt@tail0
 
 main:
@@ -223,7 +162,7 @@ main:
    JSR   lt
    JSR   main@run0
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -232,7 +171,7 @@ main:
    JSR   ge
    JSR   main@run0
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -262,7 +201,7 @@ main:
    JSR   gt
    JSR   main@run0
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:
@@ -275,11 +214,11 @@ main:
 .carry_inc@3:
    LDA   __local_main__6
    CMP   __zpabi_gt__b_1
-   BNE   .jcmp_skip@12
+   BNE   .jcmp_skip@0
    LDA   __local_main__4
    CMP   __zpabi_gt__b_0
    BEQ   .if_end@5
-.jcmp_skip@12:
+.jcmp_skip@0:
    LDX   #$00
    LDA   #$06
    RTS
@@ -308,7 +247,7 @@ main:
    JSR   ge
    JSR   main@run0
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@7:
@@ -348,7 +287,7 @@ main:
    JSR   gt_nested
    JSR   main@run0
    BNE   .if_end@9
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@9:
@@ -361,11 +300,11 @@ main:
 .carry_inc@6:
    LDA   __zpabi_ge_nested__b_1
    CMP   __local_main__6
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@1
    LDA   __zpabi_ge_nested__b_0
    CMP   __local_main__0
    BEQ   .if_end@10
-.jcmp_skip@13:
+.jcmp_skip@1:
    LDX   #$00
    LDA   #$0B
    RTS

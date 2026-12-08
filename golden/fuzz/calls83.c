@@ -13,7 +13,7 @@ unsigned long f5(_BitInt(57) p0, unsigned long p1, _BitInt(57) p2, int * pp) {
     l0 += rec(3, (int)(((g0) / ((l0) | 1))));
     return ((p1) * (l0));
 }
-static _BitInt(57) f4(unsigned _BitInt(7) p0, int p1) {
+[[c6502::preserves_x]] static _BitInt(57) f4(unsigned _BitInt(7) p0, int p1) {
     signed char l0 = (-((g0) * (p1)));
     unsigned char l1 = ((((g0) / ((g1) | 1))) >= (((unsigned _BitInt(7))(l0))));
     unsigned char l2 = ((((p1) == (p1))) == (((100) == (g0))));
@@ -55,8 +55,10 @@ static bool f1(int p0, unsigned long p1, long p2) {
     signed char l1 = ((((p2) >= (p2))) != (((g0) || (g1))));
     long l2 = ((l0) <= (((g1) / ((p0) | 1))));
     int box5 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l0 ^= f5((~l2), l2, (-1000), &box5);
     l0 += box5;
+    __c6502_plp();
     g0 += l0;
     int box2 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f2(((p1) << ((3) & 7)), ((l0) <= (l0)), ((3) < (l2)), &box2, ((l0) << ((1000) & 7)))) + it;
@@ -65,17 +67,18 @@ static bool f1(int p0, unsigned long p1, long p2) {
     l1 += rec(3, (int)(((p2) || (l2))));
     return ((((g0) * (l1))) > (((p0) >= (p0))));
 }
-static union u2 f0(int * pp, long p0) {
+static union u2 f0(int * pp, bool pc [[c6502::in_carry]], long p0) {
     unsigned _BitInt(7) l0 = ((((g1) >= (p0))) / ((((unsigned long)(g1))) | 1));
     int l1 = ((((g1) || (g0))) && (((l0) + (1000))));
     _BitInt(57) l2 = ((l0) == (((p0) / ((l1) | 1))));
     _BitInt(57) l3 = 7;
     *pp += (int)(l2);
+    l0 += pc ? (((l1) || (p0))) : 0;
     return (union u2){(int)(((unsigned int)(g0)))};
 }
 int main(void) {
     int mbox = 5;
-    union u2 m = f0(&mbox, 257);
+    union u2 m = f0(&mbox, false, 257);
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));

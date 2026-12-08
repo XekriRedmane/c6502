@@ -68,36 +68,24 @@ check:
    BNE   .jcmp_skip@0
    LDA   #$00
    STA   __local_check__fail_0
+   STA   __local_check__fail_1
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDA   #$01
    STA   __local_check__fail_0
-   LDA   #$00
+   LDY   #$00
+   STY   __local_check__fail_1
 .if_end@0:
-   STA   __local_check__fail_1
-   LDA   __zpabi_check__v3_0
-   CMP   __zpabi_check__v3_0
-   LDA   __zpabi_check__v3_1
-   SBC   __zpabi_check__v3_1
-   LDA   #$00
-   ROL
-   STA   __local_check__0
-   LDA   #$07
-   CMP   __local_check__0
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
+   LDA   #$01
    AND   __local_check__v1
    CMP   #$01
    BEQ   .if_end@1
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@1:
-   CPY   #$2F
+   LDA   __local_check__v1
+   CMP   #$2F
    BEQ   .if_end@2
    LDA   __local_check__fail_0
    ORA   #$04

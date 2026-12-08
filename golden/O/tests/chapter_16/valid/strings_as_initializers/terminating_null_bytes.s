@@ -87,7 +87,7 @@ test_flat_static_with_null_byte@tail1:
    SUBROUTINE
 
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 test_flat_static_with_null_byte@tail0:
@@ -168,7 +168,7 @@ test_nested_auto_with_null_byte:
 .and_false@22:
    LDA   #$00
 .vthread@0:
-   LDX   #$00
+   TAX
    RTS
 
 test_flat_static_without_null_byte:
@@ -355,7 +355,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@64
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@64:
@@ -363,7 +363,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@65
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@65:
@@ -371,7 +371,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@66
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@66:
@@ -379,7 +379,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@67
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@67:
@@ -387,7 +387,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@68
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@68:
@@ -395,7 +395,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@69
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@69:
@@ -403,7 +403,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@70
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@70:
@@ -411,7 +411,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@71
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@71:

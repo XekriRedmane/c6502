@@ -174,3 +174,51 @@ TEST_CASE("adc_commute reads X when X holds the byte added") {
     CHECK(run(text) == expect(text));
   }
 }
+
+TEST_CASE("adc_commute reads mem in an EOR") {
+  const string eor_t = "Xor(Reg(A) " + zp(0x80) + " Reg(A)) ";
+  CHECK(run(sta(zp(0x80)) + lda(data("M")) + eor_t + sta(data("r"))) ==
+        expect(sta(zp(0x80)) + "Xor(Reg(A) " + data("M") + " Reg(A)) " + sta(data("r"))));
+}
+
+TEST_CASE("adc_commute reads mem when A comes from X between") {
+  // `LDA M; STA t; TXA; CLC; ADC t` adds M to X, so `ADC M` does too.
+  const string txa = "Mov(Reg(X) Reg(A) false) ";
+  CHECK(run(lda(data("M")) + sta(zp(0x80)) + txa + kClc + adc(zp(0x80)) + sta(data("r"))) ==
+        expect(lda(data("M")) + sta(zp(0x80)) + txa + kClc + adc(data("M")) + sta(data("r"))));
+  SUBCASE("but not when M is the temporary") {
+    const string text =
+        lda(zp(0x80)) + sta(zp(0x80)) + txa + kClc + adc(zp(0x80)) + sta(data("r"));
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("adc_commute reads mem at a join that every way stores to the temporary") {
+  // `slot + (drive == 2 ? 8 : 0)`, with each arm's result stored to t.
+  const string t = data("__local_f__t");
+  const string head = lda(data("drive")) + "Compare(Reg(A) Imm(2)) Branch(NE \".e\") ";
+  const string tail = sta(data("out")) + "Return(false false false) ";
+  SUBCASE("an immediate on each way becomes a load of A") {
+    CHECK(run(head + "Mov(Imm(8) " + t + " false) Jump(\".j\" []) Label(\".e\") Mov(Imm(0) " +
+              t + " false) Label(\".j\") " + lda(data("slot")) + kClc + adc(t) + tail) ==
+          expect(head + lda("Imm(8)") + sta(t) + "Jump(\".j\" []) Label(\".e\") " +
+                 lda("Imm(0)") + sta(t) + "Label(\".j\") " + kClc + adc(data("slot")) + tail));
+  }
+  SUBCASE("A stored on a branch to the join") {
+    CHECK(run(lda(data("d")) + sta(t) + "Branch(EQ \".j\") " + lda(data("e")) + sta(t) +
+              "Label(\".j\") " + lda(data("slot")) + kClc + adc(t) + tail) ==
+          expect(lda(data("d")) + sta(t) + "Branch(EQ \".j\") " + lda(data("e")) + sta(t) +
+                 "Label(\".j\") " + kClc + adc(data("slot")) + tail));
+  }
+  SUBCASE("but not an immediate stored before a branch, whose flags the load would change") {
+    const string text = lda(data("d")) + "Mov(Imm(8) " + t + " false) Branch(EQ \".j\") " +
+                        lda(data("e")) + sta(t) + "Label(\".j\") " + lda(data("slot")) + kClc +
+                        adc(t) + tail;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("but not when one way doesn't store to the temporary") {
+    const string text = lda(data("d")) + sta(t) + "Branch(EQ \".j\") " + lda(data("e")) +
+                        "Label(\".j\") " + lda(data("slot")) + kClc + adc(t) + tail;
+    CHECK(run(text) == expect(text));
+  }
+}

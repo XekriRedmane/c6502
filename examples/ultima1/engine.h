@@ -268,10 +268,10 @@ extern const uint8_t PLACE_X[84];
 
 /* Prints c at the cursor and moves the cursor right. c is a glyph;
  * the layout codes aren't interpreted. */
-void char_out(uint8_t c);
+[[c6502::preserves_x]] void char_out(uint8_t c);
 /* Prints c & $7F, interpreting '|', '~', and '}' (see Text). $7F
  * prints nothing. */
-void putch(uint8_t c);
+[[c6502::preserves_x]] void putch(uint8_t c);
 /* Prints the low four bits of d as a hex digit. */
 void print_digit(uint8_t d);
 /* Prints a as two hex digits. */
@@ -288,7 +288,7 @@ void cursor_col1(void);
 void newline_alt(void);
 /* Starts a new line at column 0, scrolling the window with
  * text_scroll() when the cursor passes its bottom row. */
-void newline(void);
+[[c6502::preserves_x, c6502::preserves_y]] void newline(void);
 /* Moves the cursor to column 0 of its row. */
 void cr(void);
 /* Shrinks the window by one column or row on each side and puts the
@@ -356,9 +356,9 @@ uint8_t get_command(uint8_t key);
 /* Charges a turn. Subtracts food_cost, in BCD hundredths of a food,
  * from food_frac, and adds moves, in BCD hundredths of a move, to
  * move_cnt. player.food falls by one when food_frac borrows, unless
- * player.food is already 0. tick_snd() also queues SFX_THUD, the step's thump. */
-void tick(uint8_t food_cost, uint8_t moves);
-void tick_snd(uint8_t food_cost, uint8_t moves);
+ * player.food is already 0. When thump is set, tick() first queues
+ * SFX_THUD, the step's thump. */
+void tick(uint8_t food_cost, uint8_t moves, bool thump [[c6502::in_carry]]);
 /* Adds one whole move to move_cnt, by adding 1 to move_cnt[1] and
  * carrying into the bytes above it. */
 void move_cnt_inc(void);

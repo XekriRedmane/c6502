@@ -40,8 +40,7 @@ __local_test_arrow__7	EQU	$95
 ; call main -> test_arrow
 ; call main -> test_dot
 ; call test_arrow -> calloc
-; item test_dot section=.text local=false zero=false into=test_dot@tail0
-; item test_dot@tail0 section=.text local=true zero=false
+; item test_dot section=.text local=false zero=false
 ; item test_arrow section=.text local=false zero=false
 ; item test_arrow@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -151,10 +150,6 @@ test_dot:
    TXA
    RTS
 .if_end@8:
-
-test_dot@tail0:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -296,7 +291,9 @@ test_arrow:
    TXA
    RTS
 .if_end@12:
-   JMP   test_dot@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_arrow@run0:
    SUBROUTINE
@@ -318,13 +315,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@13
-   JMP   test_dot@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@13:
    JSR   test_arrow
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@14
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@14:

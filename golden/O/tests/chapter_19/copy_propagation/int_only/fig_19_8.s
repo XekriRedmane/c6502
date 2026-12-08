@@ -37,7 +37,7 @@ callee:
    STA   called_counter
    LDA   #$00
    STA   called_counter+1
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@2:
@@ -55,7 +55,7 @@ callee:
    STA   called_counter
    LDA   #$00
    STA   called_counter+1
-   LDX   #$00
+   TAX
    RTS
 .if_end@5:
    LDA   #$FF
@@ -79,7 +79,7 @@ target:
    STX   __local_target__0
    ORA   __local_target__0
    BNE   .target@rot@0
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 

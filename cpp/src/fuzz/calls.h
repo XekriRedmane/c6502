@@ -34,10 +34,13 @@
 //     a stub. Half the functions walk their string to its NUL in the
 //     shape of the self-contained form (passes/inline_string_form.h),
 //     and half of those require that form with `self_contained`;
+//   * `[[c6502::preserves_x]]`, `preserves_y`, or both on functions
+//     without an inline string, X only where the result has no byte in
+//     X, so that callers keep values in the registers across the calls;
 //   * `[[c6502::inline_arg]]` value parameters, one on some of the
-//     functions that will get zp_abi and take no string, whose
-//     constant arguments follow the call's JSR and whose other
-//     arguments go in the parameter's slot.
+//     functions that will get zp_abi and take neither a string nor a
+//     carry, whose constant arguments follow the call's JSR and whose
+//     other arguments go in the parameter's slot.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

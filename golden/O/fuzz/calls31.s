@@ -28,7 +28,7 @@ __local_f0__p2	EQU	$8C
 __local_f0__0	EQU	$8D
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__p3 locals=__local_f0__p2,__local_f0__0 indirect=false in_cycle=false param_regs=A,,,,,Y, carry=true
+; def f0 params=__zpabi_f0__pc,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__p3 locals=__local_f0__p2,__local_f0__0 indirect=false in_cycle=false param_regs=C,A,,,,,Y, carry=true
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2 locals=__local_f2__0 indirect=false in_cycle=false param_regs=,,,,,,Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
@@ -155,6 +155,7 @@ main:
    LDA   #$9D
    STA   __zpabi_f0__p3
    LDY   #$D9
+   CLC
    JSR   f0
    LDA   #$00
    ROL

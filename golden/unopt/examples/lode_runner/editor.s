@@ -2903,7 +2903,7 @@ editor_clear_high_scores:
    JSR   bad_data_disk
    JSR   start_level_editor
 .if_end@17:
-   LDA   #<HI_SCORES
+   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    LDA   #>HI_SCORES
@@ -3715,7 +3715,7 @@ cursor_cell:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_MAP

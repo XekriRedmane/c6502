@@ -68,6 +68,15 @@ void TypeChecker::check_inline_string_decl(const ir::Type_function_decl& fd,
     }
     last_value = i;
   }
+  for (std::size_t i = 0; last_value && i < fd.param_registers.size(); ++i) {
+    if (fd.param_registers[i] == "C") {
+      fail("function " + quoted(fd.name) + " has `[[c6502::inline_arg]]` on " +
+           param_label(fd, *last_value) + " and `[[c6502::in_carry]]` on " +
+           param_label(fd, i) +
+           ", but the entry that copies the bytes after the JSR into the parameters "
+           "changes the carry before the function reads it");
+    }
+  }
   std::optional<std::size_t> index;
   for (std::size_t i = 0; i < fd.param_registers.size(); ++i) {
     if (!inline_string::is_marker(fd.param_registers[i])) {

@@ -187,70 +187,52 @@ check:
    CMP   __zpabi_check__v4
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   __local_check__v3
-   CMP   __local_check__0
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@4
-   EOR   #$80
-.cmp_novf@4:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
    STA   __local_check__2
    LDA   __zpabi_check__v1_1
-   BMI   .sx_neg@5
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@6:
+.sx_done@5:
    STA   __local_check__1
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_end@8
+   BNE   .cmp_end@7
    CMP   __local_check__1
-   BNE   .cmp_end@8
+   BNE   .cmp_end@7
    CMP   __zpabi_check__v1_1
-   BNE   .cmp_end@8
+   BNE   .cmp_end@7
    LDA   #$07
    CMP   __zpabi_check__v1_0
-   BEQ   .cmp_true@7
+   BEQ   .cmp_true@6
    LDA   #$00
-   BEQ   .cmp_end@8
-.cmp_true@7:
+   BEQ   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@8:
+.cmp_end@7:
    CLC
    ADC   #$01
    STA   __local_check__1
+   LDA   __local_check__v3
+   CMP   __local_check__2
    LDA   #$00
-   ADC   #$00
-   STA   __local_check__0
-   LDA   __local_check__2
+   ROL
    AND   __local_check__1
-   STA   __local_check__1
-   LDA   #$00
-   AND   __local_check__0
-   BNE   .jcmp_skip@10
-   LDA   __local_check__1
    CMP   #$01
    BEQ   .if_end@7
-.jcmp_skip@10:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@7:
    LDA   __zpabi_check__v1_1
    CMP   #$60
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@9
    LDA   __zpabi_check__v1_0
    CMP   #$E0
    BEQ   .if_end@8
-.jcmp_skip@11:
+.jcmp_skip@9:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

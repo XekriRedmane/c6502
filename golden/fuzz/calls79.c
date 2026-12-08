@@ -16,7 +16,7 @@ static unsigned long f3(long p0, register signed char p1, unsigned char py, cons
     l0 += py + (((g0) < (1)));
     return ((g1) ^ (l0));
 }
-static struct s3 f2(unsigned char p0, unsigned int p1) {
+[[c6502::preserves_y]] static struct s3 f2(unsigned char p0, unsigned int p1) {
     signed char l0 = p0;
     signed char l1 = ((int)(((g0) << ((l0) & 7))));
     l0 ^= f3(((g0) % ((l1) | 1)), 3, ((l0) << ((0) & 7)), "A");

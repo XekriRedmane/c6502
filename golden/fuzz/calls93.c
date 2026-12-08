@@ -25,7 +25,7 @@ signed char f5(int * pp) {
     l0 += rec(3, (int)(((g0) * (l2))));
     return ((g1) | (((l0) & (255))));
 }
-int f4(unsigned char p0, register unsigned int p1, unsigned char py) {
+[[c6502::preserves_y]] int f4(unsigned char p0, register unsigned int p1, unsigned char py) {
     unsigned long l0 = ((g1) != (((p1) * (g1))));
     unsigned int l1 = g2;
     signed char l2 = ((p1) >> ((((p1) ^ (g0))) & 7));
@@ -56,7 +56,7 @@ unsigned long f2(unsigned char p0) {
     g2 += l0;
     return ((((p0) ^ (p0))) >= ((~1000)));
 }
-[[c6502::return_bool_in_carry]] bool f1(signed char p0, unsigned long p1, signed char p2) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x, c6502::preserves_y]] bool f1(signed char p0, unsigned long p1, signed char p2) {
     long l0 = ((((g2) > (100))) & (p2));
     unsigned int l1 = ((g1) < (p2));
     long l2 = g0;

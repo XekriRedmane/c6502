@@ -34,8 +34,8 @@ NameSet determine_eligibility(const tac::Program& prog, const Abi& abi, const Ca
     for (const auto& instr : fn->instructions) {
       if (isa<tac::IndirectCall>(instr)) {
         has_indirect.insert(fn->name);
-      } else if (const auto* call = as<tac::FunctionCall>(instr)) {
-        if (callgraph.count(call->name) != 0 || abandons_caller(instr)) {
+      } else if (const auto* call = graph_call(instr)) {
+        if (callgraph.count(call->name) != 0) {
           continue;
         }
         const ParamLayout* layout = abi.find(call->name);

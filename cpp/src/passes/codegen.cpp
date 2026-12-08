@@ -6,6 +6,7 @@
 #include "asm_emit.h"
 #include "passes/asm_to_asm2.h"
 #include "passes/ir_check.h"
+#include "passes/keep_loops.h"
 #include "passes/slot_sharing.h"
 
 namespace c6502::passes {
@@ -73,14 +74,17 @@ OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
 
 EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const RegionArgs& region,
                           const EmitArgs& args) {
+  const auto anchors = keep_loops::anchored(prog);
   OptimizedProgram r = optimized_program(std::move(prog), ctx, region, args.zp, args.footprints);
   EmitResult out;
   out.new_functions = r.new_functions;
   std::vector<ZpObjectMeta> zp_records = std::move(r.zp_records);
   out.asm_prog = std::move(r.prog);
+  keep_loops::check_anchors(anchors, out.asm_prog, "the -O pipeline");
   const OrderedSymbolAddrs emit_slot_symbols = prune_unused_locals(out.asm_prog, args.slot_symbols);
   out.asm2_prog = lower_to_asm2(out.asm_prog);
   LinkMetadata meta = args.meta.value_or(LinkMetadata{});
+  meta.keeps = keep_loops::mark(out.asm2_prog);
   for (auto& def : meta.defs) {
     for (const auto& [fn, slots] : r.coalesced_params) {
       if (fn != def.name) {
@@ -134,16 +138,20 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
 
 EmitResult unoptimized_text(asm_ast::Program prog, const AsmContext& ctx,
                             const SymbolAddrs& zp_addrs, const EmitArgs& args) {
+  const auto anchors = keep_loops::anchored(prog);
   asm_ast::Program unplaced = unoptimized_region(std::move(prog), ctx, zp_addrs);
   EmitResult out;
   out.asm_prog = apply_stack_resets(place_zp_globals(unplaced, args.zp, args.footprints),
                                     args.stack_resets, /*soft_stack=*/true);
   ir_check::check_asm(out.asm_prog, "the pipeline");
+  keep_loops::check_anchors(anchors, out.asm_prog, "the pipeline");
   out.asm2_prog = lower_to_asm2(out.asm_prog);
+  std::vector<KeepMeta> keeps = keep_loops::mark(out.asm2_prog);
   asm_emit::EmitOptions options;
   options.zp_slot_symbols = args.equs;
   if (args.meta) {
     LinkMetadata meta = *args.meta;
+    meta.keeps = std::move(keeps);
     meta.items = section_items(out.asm_prog, args.sections);
     meta.zp_objects = link_records(unplaced, args.zp);
     meta.hargs_need = hargs_need(out.asm_prog, args.footprints);

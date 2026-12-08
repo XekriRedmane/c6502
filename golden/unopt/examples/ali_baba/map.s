@@ -3571,7 +3571,7 @@ load_scene_from_disk:
    LDA   RWTS_IOB_PTR+1
    INY
    STA   (FP),Y
-   LDA   #<SCENE_TEXT_DATA
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>SCENE_TEXT_DATA
@@ -3951,7 +3951,7 @@ scene_loop:
    JMP   .loop@7_break
 .if_end@33:
    JSR   display_status_bar
-   LDA   #<SCENE_TEXT_DATA
+   LDA   #$00
    LDY   #$0C
    STA   (FP),Y
    LDA   #>SCENE_TEXT_DATA

@@ -34,13 +34,16 @@ inline constexpr std::string_view kEntrySuffix = "@in";
 // in their order and each one's low byte first. `reg_args` holds the
 // registers its other parameters arrive in, which the entry keeps.
 // `takes_text` is set when it also has an `inline_arg(text)` parameter,
-// whose string follows the value bytes, and `self_required` when a
-// value parameter is `inline_arg(self_contained)`.
+// whose string follows the value bytes, `self_required` when a
+// value parameter is `inline_arg(self_contained)`, and `keeps_y` when
+// the function has `preserves_y`, which the self-contained entry keeps
+// by saving Y as it saves a parameter that arrives in Y.
 struct Callee {
   std::vector<std::string> slots;
   std::vector<std::string> reg_args;
   bool takes_text = false;
   bool self_required = false;
+  bool keeps_y = false;
   bool operator==(const Callee&) const = default;
 };
 using Callees = OrderedMap<std::string, Callee>;
@@ -51,8 +54,9 @@ using Entries = std::vector<std::pair<std::string, bool>>;
 
 // The bytes of the two forms of an entry for `n` value bytes, before
 // the `JMP` that `apply_fall_through_order` drops. `saves` counts the
-// parameters that arrive in A or Y, which the self-contained form
-// keeps in HARGS while Y indexes the bytes. The helper form also takes
+// registers that the self-contained form keeps in HARGS while Y
+// indexes the bytes, A for a parameter in A and Y for a parameter in
+// Y or a `preserves_y`. The helper form also takes
 // `inline_args` (rtlib/helpers.h), `kHelperBytes`, once in a program.
 long helper_entry_bytes(long n);
 long self_entry_bytes(long n, long saves);

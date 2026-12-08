@@ -1061,11 +1061,11 @@ check_combat_eligibility:
    BPL   .if_end@32
    LDA   #$01
    STA   under_level
+.check_combat_eligibility@rts@0:
    RTS
 .if_end@32:
    LDA   STEPS_TAKEN
-   BEQ   .if_end@33
-   RTS
+   BNE   .check_combat_eligibility@rts@0
 .if_end@33:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
@@ -1077,22 +1077,19 @@ check_combat_eligibility:
    STA   __local_check_combat_eligibility__0
    TXA
    CMP   __local_check_combat_eligibility__0
-   BCC   .if_end@34
-   RTS
+   BCS   .check_combat_eligibility@rts@0
 .if_end@34:
    LDY   #$03
    LDA   (ENTITY_PTR),Y
    JSR   check_adjacent_threats
    LDA   ADJACENT_THREAT
-   BEQ   .if_end@35
-   RTS
+   BNE   .check_combat_eligibility@rts@0
 .if_end@35:
    LDY   #$03
    LDA   (ENTITY_PTR),Y
    JSR   check_encounter
    CMP   #$02
-   BNE   .if_end@36
-   RTS
+   BEQ   .check_combat_eligibility@rts@0
 .if_end@36:
    LDA   #$01
    STA   safe_to_rest
@@ -1122,7 +1119,7 @@ configure_input:
    LDX   MOVE_POINTS
    JMP   .cond_end@40
 .cond_else@39:
-   LDX   #$00
+   TAX
 .cond_end@40:
    STX   GAME_INPUT_OPTIONS
    TXA
@@ -1497,7 +1494,6 @@ setup_data_iob:
    STA   (RWTS_IOB_PTR),Y
    INY
    STA   (RWTS_IOB_PTR),Y
-   LDA   #<SCENE_TEXT_DATA
    LDY   #$08
    STA   (RWTS_IOB_PTR),Y
    LDA   #>SCENE_TEXT_DATA
@@ -1628,7 +1624,6 @@ transfer_game_data:
    CLC
    ADC   SAVE_TRACK_BASE,X
    JSR   verify_game_disk@run0
-   LDA   #<LOCATIONS
    LDY   #$08
    STA   (RWTS_IOB_PTR),Y
    LDA   #>LOCATIONS

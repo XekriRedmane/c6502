@@ -111,8 +111,7 @@ __local_test_exp_result_member__s2	EQU	$B5
 ; item accept_params section=.text local=false zero=false into=accept_params@tail1
 ; item accept_params@tail1 section=.text local=true zero=false
 ; item test_auto section=.text local=false zero=false into=test_auto@tail0
-; item test_auto@tail0 section=.text local=true zero=false into=test_auto@tail0@tail2
-; item test_auto@tail0@tail2 section=.text local=true zero=false
+; item test_auto@tail0 section=.text local=true zero=false
 ; item test_auto@run5 section=.text local=true zero=false
 ; item test_auto@run4 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
@@ -490,12 +489,10 @@ test_auto@tail0:
    SUBROUTINE
 
    BNE   .if_end@26
-   JMP   accept_params@tail1
+   TAX
+   TXA
+   RTS
 .if_end@26:
-
-test_auto@tail0@tail2:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -1170,7 +1167,6 @@ test_exp_result_member:
    TXA
    RTS
 .if_end@45:
-   LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$0F
    STA   __zpabi_calloc__size_0
@@ -1195,7 +1191,9 @@ test_exp_result_member:
    TXA
    RTS
 .if_end@46:
-   JMP   test_auto@tail0@tail2
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 main:
    SUBROUTINE
@@ -1204,13 +1202,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@47
-   JMP   test_auto@tail0@tail2
+   TAX
+   LDA   #$01
+   RTS
 .if_end@47:
    JSR   test_static
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@48
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@48:
@@ -1218,7 +1218,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@49
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@49:

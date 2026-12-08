@@ -349,7 +349,6 @@ main:
    ORA   HARGS+22
    ORA   HARGS+23
    BNE   .main@jthread@0
-   LDA   #$00
    STA   __zpabi_copysign__x_0
    STA   __zpabi_copysign__x_1
    STA   __zpabi_copysign__x_2
@@ -400,6 +399,6 @@ main:
    LDA   #$08
    RTS
 .if_end@9:
-   LDX   #$00
+   TAX
    TXA
    RTS

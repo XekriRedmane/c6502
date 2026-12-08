@@ -245,7 +245,6 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .tail@0
-   LDA   #$00
    STA   __local_main__x
    STA   __local_main__x+1
    LDX   #>__local_main__x
@@ -259,7 +258,7 @@ main:
    LDA   __local_main__1
    RTS
 .if_end@8:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

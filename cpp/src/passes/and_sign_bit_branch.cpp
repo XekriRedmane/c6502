@@ -119,6 +119,56 @@ ir::Type_instruction flipped(const ir::Type_instruction& br, ir::Type_condition 
                     .target = b.target};
 }
 
+bool is_plain_memory(const ir::Type_operand& op) {
+  return isa<ir::Data, ir::ZP>(op);
+}
+
+// Returns the operand of `instr` when it is an `LSR` or `ROR` of plain
+// memory, which leaves A alone and puts the operand's bit 0 in C.
+const ir::Type_operand* right_shift_of_memory(const ir::Type_instruction& instr) {
+  const ir::Type_operand* dst = nullptr;
+  if (const auto* s = as<ir::LogicalShiftRight>(instr)) {
+    dst = &s->dst;
+  } else if (const auto* r = as<ir::RotateRight>(instr)) {
+    dst = &r->dst;
+  }
+  return dst != nullptr && is_plain_memory(*dst) ? dst : nullptr;
+}
+
+// Returns the index of the branch of `LDA M; AND #$01; <shifts>; ORA
+// #$00; BEQ/BNE` at `i`, where the shifts are `LSR` and `ROR` of plain
+// memory that end with the first one of M. The branch tests the bit
+// that `x & 1` saves before `x >>= 1`. The shift of M puts the same bit
+// in C, and the `ORA` after it leaves C, so `<shifts>; BCC/BCS` does
+// the same when A, N, and Z are dead after the branch.
+std::optional<std::size_t> saved_bit_branch(Instrs instrs, std::size_t i) {
+  const auto* load = as<ir::Mov>(instrs[i]);
+  if (load == nullptr || load->is_volatile || !is_reg_a(load->dst) ||
+      !is_plain_memory(load->src) || i + 1 >= instrs.size() || !is_and_imm(instrs[i + 1], 0x01)) {
+    return std::nullopt;
+  }
+  std::size_t k = i + 2;
+  while (k < instrs.size()) {
+    const ir::Type_operand* shifted = right_shift_of_memory(instrs[k]);
+    if (shifted == nullptr) {
+      return std::nullopt;
+    }
+    ++k;
+    if (*shifted == load->src) {
+      break;
+    }
+  }
+  if (k + 1 >= instrs.size()) {
+    return std::nullopt;
+  }
+  const auto* test = as<ir::Or>(instrs[k]);
+  if (test == nullptr || !is_reg_a(test->dst) ||
+      !(test->src == ir::Type_operand{ir::Imm{.value = 0}}) || !is_eq_ne_branch(instrs[k + 1])) {
+    return std::nullopt;
+  }
+  return k + 1;
+}
+
 void rewrite_function(ir::Function& fn) {
   const Instrs instrs = fn.instructions;
   const std::size_t n = instrs.size();
@@ -173,6 +223,16 @@ void rewrite_function(ir::Function& fn) {
         i += 3;
         continue;
       }
+    }
+    if (const auto branch = saved_bit_branch(instrs, i);
+        branch && a_dead_both_ways(instrs, labels, *branch) &&
+        flags_dead_both_ways(instrs, labels, *branch)) {
+      for (std::size_t k = i + 2; k + 1 < *branch; ++k) {
+        out.push_back(instrs[k]);
+      }
+      out.push_back(flipped(instrs[*branch], ir::CC{}, ir::CS{}));
+      i = *branch + 1;
+      continue;
     }
     if (i + 1 < n && is_and_imm(instrs[i], 0x01) && is_eq_ne_branch(instrs[i + 1]) &&
         all_dead_both_ways(instrs, labels, i + 1)) {

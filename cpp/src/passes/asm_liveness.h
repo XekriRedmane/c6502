@@ -99,6 +99,11 @@ bool sets_up_y(const asm_ast::Type_instruction& instr);
 // there. N, Z, and V aren't, and A isn't unless `save_a` is set.
 bool returns_carry(const asm_ast::Type_instruction& instr);
 
+// Returns whether `instr` is a `Call` or `Jump` whose `reg_args` hold
+// "C", which passes an `in_carry` argument in the carry flag. C is live
+// there.
+bool passes_carry(const asm_ast::Type_instruction& instr);
+
 // Returns whether the N/Z flags at `instrs[idx]` are dead: no `Branch`
 // on N or Z reads them before an instruction that sets them. The walk
 // goes through labels, since the flags reach a label by fall-through,

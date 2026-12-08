@@ -48,7 +48,7 @@ long f1(unsigned long p0, unsigned char py) {
     g0 += l3;
     return ((l1) | (p0));
 }
-union u2 f0(signed char p0, unsigned _BitInt(38) p1, _BitInt(5) p2, unsigned _BitInt(38) p3) {
+[[c6502::preserves_y]] union u2 f0(signed char p0, unsigned _BitInt(38) p1, _BitInt(5) p2, unsigned _BitInt(38) p3) {
     unsigned int l0 = ((((p0) * (p1))) && (((g0) || (32767))));
     unsigned _BitInt(38) l1 = p0;
     _BitInt(5) l2 = ((((l1) && (32767))) + (((p1) * (l0))));

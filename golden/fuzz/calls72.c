@@ -10,7 +10,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
-static unsigned char f2(unsigned long p0, signed char p1, _BitInt(57) p2, long p3, unsigned char py) {
+[[c6502::preserves_x, c6502::preserves_y]] static unsigned char f2(unsigned long p0, signed char p1, _BitInt(57) p2, long p3, unsigned char py) {
     unsigned long l0 = ((((100) | (g2))) <= (p0));
     unsigned char l1 = (!p0);
     l0 += py + (3);

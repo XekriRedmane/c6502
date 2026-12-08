@@ -30,9 +30,10 @@
       with the other helpers, so it's in the section .text.page1.over,
       which u1system.ld places in the region over, where the program
       can't run.
-    - SYS_INIT masks interrupts (SEI) before it resets the 6502 stack,
-      and C can't mask them. ProDOS starts a system program with
-      interrupts as it left them.
+    - SYS_INIT masks interrupts (SEI) and stores the interpreter's
+      version bytes before it resets the 6502 stack. sys_init masks
+      them and stores the bytes after, since __c6502_reset_stack() has
+      to be the first statement of its function.
     - SYS_INIT, SYS_BANNER, SYS_INSTALL, and SYS_STARTUP fall into each
       other. sys_init calls the other three in turn.
     - The startup pathname's buffer and the byte after it are
@@ -205,6 +206,7 @@ static void sys_install(void)
 [[noreturn]] void sys_init(void)
 {
     __c6502_reset_stack();
+    __c6502_sei();
     GP_IVERSION = 0x00;
     GP_IBAKVER = 0x01;
     MON_COUT(0x15);    /* Ctrl-U turns the 80-column firmware off */

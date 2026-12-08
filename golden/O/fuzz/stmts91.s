@@ -360,7 +360,6 @@ f6:
 .lb_skip@1:
    JMP   .switch@1_break
 .case@2:
-   LDA   #$01
    STA   __local_f6__i14
 .f6@rot@0:
    INC   __zpabi_f6__p7_0
@@ -581,7 +580,6 @@ f24:
    JSR   mix
    JMP   .loop@10_continue
 .if_else@2:
-   LDA   #$00
    STA   __local_f24__l28+1
    LDA   __local_f24__l28
    AND   #$07

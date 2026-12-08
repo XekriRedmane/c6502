@@ -434,9 +434,7 @@ f21:
    LDA   __local_f21__w27
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    STA   __zpabi_f6__p7_0
    LDA   #$00

@@ -1,0 +1,255 @@
+// C functions declared `[[c6502::preserves_x]]` or `preserves_y`
+// (docs/attributes.md), called from a stand-in routine that loads X and
+// Y, calls each function, and stores what X and Y hold after it. Each
+// function keeps its promise by proof or by a save, in each pipeline,
+// and a caller in another unit keeps a value in X across its calls.
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "compile_case.h"
+#include "doctest.h"
+#include "sim_case.h"
+#include "sim_helpers.h"
+
+namespace c6502::suite {
+namespace {
+
+constexpr std::int64_t kProbe = 0xD000;
+constexpr std::int64_t kOut = 0x3100;
+constexpr std::uint8_t kX = 0x5A;
+constexpr std::uint8_t kY = 0xA5;
+
+const std::string kProbeDecl = "[[c6502::address(0xD000)]] void probe(void);\n";
+
+std::uint8_t lo(std::int64_t v) { return static_cast<std::uint8_t>(v & 0xFF); }
+std::uint8_t hi(std::int64_t v) { return static_cast<std::uint8_t>((v >> 8) & 0xFF); }
+
+// For each function in turn, LDX #kX ; LDY #kY ; JSR f ; STX out ;
+// STY out+1, with out at kOut + 2 * its index, and then RTS.
+Bytes probe(const sim::Simulation& s, const std::vector<std::string>& fns) {
+  Bytes out;
+  for (std::size_t i = 0; i < fns.size(); ++i) {
+    const std::int64_t f = s.symbol(fns[i]);
+    const std::int64_t at = kOut + 2 * static_cast<std::int64_t>(i);
+    const Bytes call = {0xA2, kX,    0xA0,   kY,     0x20, lo(f),      hi(f),
+                        0x8E, lo(at), hi(at), 0x8C, lo(at + 1), hi(at + 1)};
+    out.insert(out.end(), call.begin(), call.end());
+  }
+  out.push_back(0x60);
+  return out;
+}
+
+// Runs `main`, which calls the probe.
+sim::SimResult run_probe(const std::string& src, bool optimize,
+                         const std::vector<std::string>& fns) {
+  SimOptions options;
+  options.optimize = optimize;
+  options.inline_calls = false;
+  auto s = build_sim(kProbeDecl + src, options);
+  poke(s.cpu.memory, kProbe, probe(s, fns));
+  auto result = s.run(5'000'000);
+  REQUIRE_FALSE(result.timed_out);
+  return result;
+}
+
+std::vector<std::string> body(const std::string& src, bool optimize, const std::string& fn) {
+  Options options;
+  options.optimize = optimize;
+  options.inline_calls = false;
+  return function_body(codegen(kProbeDecl + src, options), fn);
+}
+
+bool has(const std::vector<std::string>& lines, const std::string& prefix) {
+  for (const auto& l : lines) {
+    if (l.rfind(prefix, 0) == 0) return true;
+  }
+  return false;
+}
+
+TEST_CASE("register_promises: a function that never writes X keeps it with no save") {
+  const std::string src = R"c(unsigned char g;
+[[c6502::preserves_x]] void bump(void) { g += 3; }
+int main(void) { probe(); return g; }
+)c";
+  const auto lines = body(src, true, "bump");
+  CHECK_FALSE(has(lines, "PHA"));
+  CHECK_FALSE(has(lines, "TXA"));
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"bump"});
+    CHECK(r.memory[kOut] == kX);
+    CHECK(r.return_int() == 3);
+  }
+}
+
+TEST_CASE("register_promises: a function that writes X and Y saves and restores them") {
+  // The loop indexes `t`, and the frame of the unoptimized code is torn
+  // down through X and Y.
+  const std::string src = R"c(unsigned char t[8];
+unsigned char k = 10;
+[[c6502::preserves_x, c6502::preserves_y]] void fill(void) {
+    for (unsigned char i = 0; i != 8; i++) t[i] = (unsigned char)(t[i] + i + k);
+}
+int main(void) { probe(); return t[7]; }
+)c";
+  CHECK(has(body(src, true, "fill"), "PHA"));
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"fill"});
+    CHECK(r.memory[kOut] == kX);
+    CHECK(r.memory[kOut + 1] == kY);
+    CHECK(r.return_int() == 17);
+  }
+}
+
+TEST_CASE("register_promises: a function that returns a byte and its flags keeps X") {
+  // Under -O, a zp_abi function that returns a byte sets N and Z from it
+  // at its return, which it does with TAY when it gives X back.
+  const std::string src = R"c(unsigned char buf[4] = {7, 0, 9, 0};
+unsigned char k;
+[[c6502::zp_abi, c6502::preserves_x]] unsigned char next(void) { return buf[k++]; }
+int main(void) {
+    unsigned char n = 0;
+    probe();
+    while (k != 4) {
+        if (next()) n++;
+    }
+    return n;
+}
+)c";
+  // One that gives both X and Y back sets N and Z with `ORA #0`, or
+  // with the `LDA` that ends its restore.
+  const std::string both = replace_all(src, "c6502::preserves_x]]",
+                                       "c6502::preserves_x, c6502::preserves_y]]");
+  for (const auto& text : {src, both}) {
+    CHECK(search("; def next .*nz=true", codegen(kProbeDecl + text, true)));
+    // The probe takes the 7, and the loop finds the 9.
+    for (bool optimize : {false, true}) {
+      INFO("optimize=" << optimize);
+      const auto r = run_probe(text, optimize, {"next"});
+      CHECK(r.memory[kOut] == kX);
+      if (text == both) {
+        CHECK(r.memory[kOut + 1] == kY);
+      }
+      CHECK(r.return_int() == 1);
+    }
+  }
+}
+
+TEST_CASE("register_promises: a tail call keeps the promise only to a function that makes it") {
+  // `outer` ends by calling `inner`, which gives X back too, so the call
+  // stays a tail call. `other` ends by calling `plain`, which writes X,
+  // so the call becomes a JSR followed by the restore. `third` ends by
+  // calling `quiet`, which makes no promise but never writes X, so the
+  // call stays a tail call, and so does the call in `fourth`, whose RTS
+  // a branch reaches as well.
+  const std::string src = R"c(unsigned char t[4];
+unsigned char k = 2;
+unsigned char g;
+[[c6502::preserves_x]] void inner(void) { t[k] = 5; }
+void plain(void) { t[k] = 6; }
+void quiet(void) { t[0] = 7; }
+[[c6502::preserves_x]] void outer(void) { g++; inner(); }
+[[c6502::preserves_x]] void other(void) { g++; plain(); }
+[[c6502::preserves_x]] void third(void) { g++; quiet(); }
+[[c6502::preserves_x]] void fourth(void) {
+    g++;
+    if (k == 2) quiet();
+}
+int main(void) { probe(); return g; }
+)c";
+  // The JMP may fall through into `inner`, which follows `outer`.
+  const auto outer = body(src, true, "outer");
+  CHECK_FALSE(has(outer, "JSR inner"));
+  CHECK_FALSE(has(outer, "PHA"));
+  const auto other = body(src, true, "other");
+  CHECK(has(other, "JSR plain"));
+  CHECK_FALSE(has(other, "JMP plain"));
+  for (const char* fn : {"third", "fourth"}) {
+    INFO(fn);
+    const auto lines = body(src, true, fn);
+    CHECK_FALSE(has(lines, "JSR quiet"));
+    CHECK_FALSE(has(lines, "PHA"));
+  }
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"outer", "other", "third", "fourth"});
+    for (int i = 0; i != 4; ++i) {
+      CHECK(r.memory[kOut + 2 * i] == kX);
+    }
+    CHECK(r.return_int() == 4);
+  }
+}
+
+// A caller in another unit keeps its loop counter in X across calls of
+// `put`, which the defining unit makes give X back.
+const std::string kLib = R"c(unsigned char seen[8];
+unsigned char total;
+[[c6502::zp_abi, c6502::preserves_x]] void put(register unsigned char c) {
+    seen[c & 7]++;
+    total += c;
+}
+)c";
+const std::string kMain = R"c([[c6502::zp_abi, c6502::preserves_x]] void put(register unsigned char c);
+extern unsigned char total;
+unsigned char buf[8] = {1, 2, 3, 4, 5, 6, 7, 8};
+int main(void) {
+    for (unsigned char i = 0; i != 8; i++) put(buf[i]);
+    return total;
+}
+)c";
+
+std::string compile_unit(const std::string& src, const std::string& path, bool optimize) {
+  std::vector<std::string> argv{"c6502", "-", "-S", "-o", path};
+  if (optimize) argv.push_back("-O");
+  const auto o = compile_main(argv, src);
+  CHECK_MESSAGE(o.status == 0, o.err());
+  return read_file(path);
+}
+
+TEST_CASE("register_promises: a caller in another unit takes the promise from the declaration") {
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    TempDir tmp;
+    const std::string lib = compile_unit(kLib, tmp.file("lib.asm"), optimize);
+    const std::string main_text = compile_unit(kMain, tmp.file("main.asm"), optimize);
+    if (optimize) {
+      CHECK(search("; def put .*preserves=X", lib));
+      CHECK(search("; ext put .*preserves=X", main_text));
+    }
+    const std::string out = tmp.file("out");
+    CHECK(compile_main({"c6502", tmp.file("lib.asm"), tmp.file("main.asm"), "-o", out}).status ==
+          0);
+    CHECK(build_linked_sim(out).run().return_int() == 36);
+  }
+}
+
+TEST_CASE("register_promises: a function that writes the register can't take an inline string") {
+  // Only under -O, since without it the string arrives as a pointer
+  // and the function never reads its return address.
+  const std::string src = R"c(unsigned char out[16];
+unsigned char n;
+[[c6502::preserves_x, c6502::preserves_y]] void say(const char *s [[c6502::inline_arg(text)]]) {
+    while (*s) out[n++] = *s++;
+}
+)c";
+  // The second takes the self-contained form, which pulls the return
+  // address itself and calls no helper.
+  const std::string self_contained = R"c(void putch(unsigned char c);
+[[c6502::preserves_x]] void print(const char *s [[c6502::inline_arg(text, self_contained)]]) {
+    for (; *s != 0; ++s) putch((unsigned char)*s);
+}
+)c";
+  for (const auto& text : {src, self_contained}) {
+    Options options;
+    options.optimize = true;
+    const Error e = compile_error(Stage::kCodegen, text, options);
+    CHECK(e.type == "RegisterPromiseError");
+    CHECK_MESSAGE(contains(e.message, "hide the return address"), e.message);
+    CHECK_NOTHROW(codegen(text, false));
+  }
+}
+
+}  // namespace
+}  // namespace c6502::suite

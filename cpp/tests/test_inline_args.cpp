@@ -10,6 +10,7 @@
 #include "compile_case.h"
 #include "doctest.h"
 #include "sim_case.h"
+#include "sim_helpers.h"
 
 namespace c6502::suite {
 
@@ -137,6 +138,9 @@ TEST_CASE("inline_args: the rules on a value parameter and its function") {
               "void f(int k) { (void)k; }\n"
               "int main(void) { f(1); return 0; }\n",
               "AbiSelectionError", "`k inline_arg`");
+  check_error("void f(bool c [[c6502::in_carry]], unsigned char k [[c6502::inline_arg]]) {"
+              " (void)c; (void)k; }\n",
+              "TypeCheckError", "changes the carry before the function reads it");
   // `self_contained` changes only the entry, so the declarations may
   // differ in it.
   CHECK(contains(compiled("void f(int k [[c6502::inline_arg]]);\n"
@@ -298,6 +302,66 @@ TEST_CASE("inline_args sim: a unit that defines the function without the attribu
       compile_main({"c6502", tmp.file("c.o"), tmp.file("d.o"), "-o", tmp.file("prog2")});
   CHECK(o2.status != 0);
   CHECK_MESSAGE(contains(o2.err(), "undefined symbol `g@in` (the entry that copies"), o2.err());
+}
+
+TEST_CASE("inline_args sim: an entry keeps the registers its function promises") {
+  // A stand-in routine at kProbe loads X and Y, calls `f@in` with the
+  // bytes of 5 after the JSR, and stores X and Y at kOut. The
+  // self-contained entry indexes the bytes with Y, so it saves Y first
+  // for `preserves_y`, and the helper keeps every register. The second
+  // program's three entries of 4 bytes take the helper form.
+  constexpr std::int64_t kProbe = 0xD000;
+  constexpr std::int64_t kOut = 0x3100;
+  constexpr std::uint8_t kX = 0x5A;
+  constexpr std::uint8_t kY = 0xA5;
+  const std::string head = "[[c6502::address(0xD000)]] void probe(void);\n"
+                           "unsigned char g;\n";
+  const std::string loop = "    for (unsigned char i = 0; i < (unsigned char)v; ++i) "
+                           "g = (unsigned char)(g + i);\n";
+  struct Case {
+    std::string src;
+    Bytes args;
+    std::string first;
+  };
+  const std::vector<Case> cases = {
+      {head +
+           "[[c6502::preserves_x, c6502::preserves_y]] void f(unsigned char v "
+           "[[c6502::inline_arg(self_contained)]]) {\n" +
+           loop + "}\nint main(void) { probe(); f(1); return g; }\n",
+       {0x05},
+       "STY HARGS+1"},
+      {head +
+           "[[c6502::preserves_x, c6502::preserves_y]] void f(unsigned long v "
+           "[[c6502::inline_arg]]) {\n" +
+           loop +
+           "}\n"
+           "void k(unsigned long v [[c6502::inline_arg]]) { g = (unsigned char)(g ^ v); }\n"
+           "void m(unsigned long v [[c6502::inline_arg]]) { g = (unsigned char)(g | v); }\n"
+           "int main(void) { probe(); f(1); k(0); m(0); return g; }\n",
+       {0x05, 0x00, 0x00, 0x00},
+       "JSR inline_args"},
+  };
+  for (const Case& c : cases) {
+    INFO(c.src);
+    CHECK(function_body(compiled(c.src), "f@in").front() == c.first);
+    SimOptions options;
+    options.optimize = true;
+    options.inline_calls = false;
+    auto s = build_sim(c.src, options);
+    const std::int64_t entry = s.symbol("f@in");
+    const auto lo = [](std::int64_t v) { return static_cast<std::uint8_t>(v & 0xFF); };
+    const auto hi = [](std::int64_t v) { return static_cast<std::uint8_t>((v >> 8) & 0xFF); };
+    Bytes probe = {0xA2, kX, 0xA0, kY, 0x20, lo(entry), hi(entry)};
+    probe.insert(probe.end(), c.args.begin(), c.args.end());
+    const Bytes tail = {0x8E, lo(kOut), hi(kOut), 0x8C, lo(kOut + 1), hi(kOut + 1), 0x60};
+    probe.insert(probe.end(), tail.begin(), tail.end());
+    poke(s.cpu.memory, kProbe, probe);
+    const auto r = s.run(5'000'000);
+    REQUIRE_FALSE(r.timed_out);
+    CHECK(r.memory[kOut] == kX);
+    CHECK(r.memory[kOut + 1] == kY);
+    CHECK(r.return_int() == 0 + 1 + 2 + 3 + 4);
+  }
 }
 
 }  // namespace c6502::suite

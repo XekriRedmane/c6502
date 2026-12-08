@@ -36,6 +36,21 @@ functions of a pair are always in the same run of entries, since they
 have the same unit and section, and nothing comes between them in the
 unit's order.
 
+A `[[c6502::keep]]` loop, such as a delay loop, takes the same number
+of cycles wherever it's placed only when none of its branches crosses a
+page, since a taken branch to another page than the instruction after
+it costs one more cycle. The compiler marks the bytes of each such loop
+(passes/keep_loops.h), and the layout puts zero bytes in front of the
+function that holds one, the fewest from 0 to 255, so that the loop's
+bytes and the address after its last instruction share a page. A chain
+of functions that run into one another moves as one. Nothing moves the
+first item of an output section or the first after an assignment,
+since the script fixes its address, so a loop there that crosses a page
+is an error. So is a loop of 256 bytes or more, and a chain whose loops
+can't each lie in a page at once. The padding counts in the section's
+size, and a message about a section that runs past its region or a `.
+= ...` that moves back gives it.
+
 A section that runs past the end of its region, or whose load bytes
 run past the end of its load region, is an error, and so is one whose
 run or load bytes lie outside the 6502's 64K of address space
@@ -236,6 +251,65 @@ class Evaluator {
 std::string file_name(const std::string& path) {
   const std::size_t at = path.find_last_of("/\\");
   return at == std::string::npos ? path : path.substr(at + 1);
+}
+
+// A `keep` loop of a chain of functions that run into one another, with
+// its bytes as offsets from the chain's first byte.
+struct ChainSpan {
+  std::int64_t lo = 0;
+  std::int64_t hi = 0;
+  const KeepSpan* keep = nullptr;
+  const Unit* unit = nullptr;
+};
+
+std::string named(const ChainSpan& s) { return s.keep->what + " (" + s.unit->path + ")"; }
+
+constexpr std::int64_t kPage = 0x100;
+
+const char* const kPageRule =
+    "A `keep` loop has to lie in one page, with the address after its last instruction, so "
+    "that none of its branches takes the extra cycle of crossing a page";
+
+// Returns the number of zero bytes to put in front of a chain of
+// functions that would start at `pc`, so that each of its `keep` loops
+// lies in one page: the fewest, from 0 to 255. `pinned` says the chain
+// starts where the script fixes an address, at the start of output
+// section `section` or after an assignment, and `first` names its first
+// item.
+std::int64_t keep_padding(asdl::Int pc, const std::vector<ChainSpan>& spans, bool pinned,
+                          const std::string& section, const std::string& first) {
+  for (const ChainSpan& s : spans) {
+    if (s.hi - s.lo >= kPage) {
+      layout_error(named(s) + " takes " + pyrepr::integer(s.hi - s.lo) +
+                   " bytes from its first instruction to the end of its last. " + kPageRule +
+                   ", which leaves room for 255 bytes");
+    }
+  }
+  const auto fits = [&](std::int64_t p) {
+    for (const ChainSpan& s : spans) {
+      if (((pc + p + s.lo) >> 8) != ((pc + p + s.hi) >> 8)) return false;
+    }
+    return true;
+  };
+  if (fits(0)) return 0;
+  if (pinned) {
+    for (const ChainSpan& s : spans) {
+      if (((pc + s.lo) >> 8) == ((pc + s.hi) >> 8)) continue;
+      layout_error(named(s) + " runs from " + address_text(pc + s.lo) + " to " +
+                   address_text(pc + s.hi) + ", across a page, and the linker can't move `" +
+                   first + "` from " + address_text(pc) + ", where it starts output section " +
+                   section + " or follows an assignment. " + kPageRule +
+                   ". Put something else in front of it in the script");
+    }
+  }
+  for (std::int64_t p = 1; p < kPage; ++p) {
+    if (fits(p)) return p;
+  }
+  std::string loops;
+  for (std::size_t i = 0; i < spans.size(); ++i) {
+    loops += (i == 0 ? "" : i + 1 == spans.size() ? " and " : ", ") + named(spans[i]);
+  }
+  layout_error(loops + " can't each lie in one page, wherever `" + first + "` goes. " + kPageRule);
 }
 
 }  // namespace
@@ -454,16 +528,49 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     std::vector<Entry> run;
     std::vector<std::pair<const Unit*, elf::SectionPtr>> payloads;
 
+    std::int64_t padding = 0;
     const auto flush = [&]() {
-      for (const auto& [entry, dropped] : fall_through(run, sec.reorder)) {
-        const auto& [unit, it_section] = payloads[entry.payload];
-        const std::int64_t size = it_section->size() - (dropped ? 3 : 0);
-        out.parts.push_back(binutils::ld::Placed{unit->index, it_section, to_i64(pc), size});
-        if ((it_section->flags & elf::SHF_EXECINSTR) != 0) out.executable = true;
-        pc = bounded(pc + size);
+      const std::vector<std::pair<Entry, bool>> ordered = fall_through(run, sec.reorder);
+      // Each chain of functions that run into one another moves as one,
+      // after as many zero bytes as keep its `keep` loops in one page.
+      for (std::size_t i = 0; i < ordered.size();) {
+        std::size_t j = i;
+        while (j + 1 < ordered.size() && (ordered[j].second || ordered[j].first.into)) ++j;
+        std::vector<ChainSpan> spans;
+        std::int64_t offset = 0;
+        for (std::size_t k = i; k <= j; ++k) {
+          const auto& [unit, it_section] = payloads[ordered[k].first.payload];
+          for (const KeepSpan& keep : unit->keeps) {
+            if (keep.section == it_section.get()) {
+              spans.push_back(ChainSpan{offset + keep.lo, offset + keep.hi, &keep, unit});
+            }
+          }
+          offset += it_section->size() - (ordered[k].second ? 3 : 0);
+        }
+        const std::int64_t pad = spans.empty() ? 0
+                                               : keep_padding(pc, spans, i == 0, sec.name,
+                                                              ordered[i].first.name);
+        pc = bounded(pc + pad);
+        padding += pad;
+        for (std::size_t k = i; k <= j; ++k) {
+          const auto& [entry, dropped] = ordered[k];
+          const auto& [unit, it_section] = payloads[entry.payload];
+          const std::int64_t size = it_section->size() - (dropped ? 3 : 0);
+          out.parts.push_back(binutils::ld::Placed{unit->index, it_section, to_i64(pc), size});
+          if ((it_section->flags & elf::SHF_EXECINSTR) != 0) out.executable = true;
+          pc = bounded(pc + size);
+        }
+        i = j + 1;
       }
       run.clear();
       payloads.clear();
+    };
+    // What the messages about the end of the section add when padding
+    // moved it.
+    const auto padded = [&]() {
+      return padding == 0 ? std::string()
+                          : ", with " + pyrepr::integer(padding) +
+                                " bytes of padding that keep `keep` loops in one page";
     };
 
     for (const link_script::Content& c : sec.contents) {
@@ -473,7 +580,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
           const asdl::Int target = ev(a->expr, pc);
           if (target < pc) {
             layout_error("`. = ...` in " + sec.name + " moves the location back from $" +
-                         pyrepr::hex(pc, 4) + " to $" + pyrepr::hex(target, 4));
+                         pyrepr::hex(pc, 4) + " to $" + pyrepr::hex(target, 4) + padded());
           }
           pc = target;
         } else {
@@ -531,7 +638,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
       const link_script::Region& r = script.regions.at(**region);
       if (last > r.end()) {
         layout_error("section " + sec.name + " runs past the end of region " + **region +
-                     " by " + pyrepr::integer(last - r.end()) + " bytes");
+                     " by " + pyrepr::integer(last - r.end()) + " bytes" + padded());
       }
       cursor.insert_or_assign(**region, last);
     }
@@ -544,6 +651,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
       }
     }
     layout.outputs.push_back(std::move(out));
+    layout.padding += padding;
     prev_end = end;
   }
   std::string unplaced;

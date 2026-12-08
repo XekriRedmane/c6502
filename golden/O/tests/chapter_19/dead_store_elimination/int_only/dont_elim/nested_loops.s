@@ -37,7 +37,7 @@ main:
    STA   __zpabi_target__b_1
    STA   __zpabi_target__c_1
    STA   __zpabi_target__d_1
-   LDX   #$00
+   TAX
    LDA   #$05
 
 target:

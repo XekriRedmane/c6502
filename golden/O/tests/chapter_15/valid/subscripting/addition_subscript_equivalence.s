@@ -146,7 +146,7 @@ main:
 .if_end@1:
    LDA   #$00
    STA   __local_main__13
-   LDX   #$00
+   TAX
 .loop@2_start:
    LDA   __local_main__13
    CMP   #$64

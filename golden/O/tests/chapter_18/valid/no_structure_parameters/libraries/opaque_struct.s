@@ -324,7 +324,7 @@ check_struct:
    TXA
    RTS
 .if_end@2:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 

@@ -192,7 +192,7 @@ main:
    STX   __local_main__4
    LDA   #$00
    STA   __local_main__i
-   LDX   #$00
+   TAX
 .loop@1_start:
    LDA   __local_main__i
    CMP   #$04

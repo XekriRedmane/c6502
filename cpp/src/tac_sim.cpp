@@ -136,6 +136,8 @@ const char* binary_name(const ir::Type_binary_operator& op) {
     case K::GreaterOrEqual: return "GreaterOrEqual";
     case K::BcdAdd: return "BcdAdd";
     case K::BcdSubtract: return "BcdSubtract";
+    case K::BcdAddCarry: return "BcdAddCarry";
+    case K::BcdSubtractBorrow: return "BcdSubtractBorrow";
   }
   return "?";
 }
@@ -447,6 +449,8 @@ std::uint64_t eval_binary(const ir::Type_binary_operator& op, std::uint64_t a, s
     // Packed BCD, byte by byte as the 6502's decimal mode computes it.
     case K::BcdAdd: return low64(builtin_functions::bcd_add(Int(a), Int(b), w));
     case K::BcdSubtract: return low64(builtin_functions::bcd_sub(Int(a), Int(b), w));
+    case K::BcdAddCarry: return builtin_functions::bcd_add_carries(Int(a), Int(b), w) ? 1 : 0;
+    case K::BcdSubtractBorrow: return builtin_functions::bcd_sub_borrows(Int(a), Int(b), w) ? 1 : 0;
     case K::Add: return (a + b) & m;
     case K::Subtract: return (a - b) & m;
     case K::Multiply: return (a * b) & m;
@@ -1401,6 +1405,11 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
     }
     case K::FunctionCall: {
       const auto& c = std::get<ir::FunctionCall>(ins);
+      // The interpreter has no status register and takes no interrupts,
+      // so SEI, CLI, PHP, and PLP change nothing it models.
+      if (builtin_functions::is_status_builtin(c.name)) {
+        return std::nullopt;
+      }
       // A function that resets the stacks discards every caller, as
       // its `LDX #$FF; TXS` does on the 6502.
       if (const passes::Symbol* sym = symbols_.find(c.name)) {

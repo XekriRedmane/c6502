@@ -16,7 +16,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
-signed char f3(unsigned long p0, unsigned char p1, int p2, unsigned char py) {
+[[c6502::preserves_x, c6502::preserves_y]] signed char f3(unsigned long p0, unsigned char p1, int p2, unsigned char py) {
     signed char l0 = ((((1) + (g0))) > (((100) & (g1))));
     unsigned int l1 = ((((signed char)(g1))) || (((g1) >> ((l0) & 7))));
     unsigned int l2 = ((int)(((long)(l0))));
@@ -33,7 +33,7 @@ struct s4 f2(void) {
     l2 ^= fp(l1, ((g1) * (g2)), ((g0) & (l0)), ((l2) == (l1)));
     return (struct s4){(unsigned char)(((((unsigned char)(l2))) >= (((g1) || (l1))))), (int)(((((l0) % ((g0) | 1))) + (((l0) != (l0)))))};
 }
-unsigned int f1(unsigned int p0, unsigned long p1) {
+[[c6502::preserves_y]] unsigned int f1(unsigned int p0, unsigned long p1) {
     signed char l0 = ((1) % ((p1) | 1));
     unsigned long l1 = 3;
     unsigned int l2 = ((((p0) | (g2))) ^ (g2));

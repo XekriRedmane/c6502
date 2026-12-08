@@ -33,7 +33,6 @@ __zpabi_check__v4_2	EQU	$9B
 __zpabi_check__v4_3	EQU	$9C
 __local_check__fail_1	EQU	$9E
 __local_check__fail_0	EQU	$9F
-__local_check__0	EQU	$A0
 __local_check__1	EQU	$A1
 __local_check__v5	EQU	$A2
 __local_check__3	EQU	$A4
@@ -118,15 +117,10 @@ check:
    LDA   #$01
 .cmp_end@1:
    EOR   #$01
-   STA   __local_check__fail_0
+   STA   __local_check__fail_1
    LDA   __zpabi_check__v3_0
-   CMP   __local_check__fail_0
-   LDA   #$00
-   SBC   #$00
-   BVC   .jcmp_novf@3
-   EOR   #$80
-.jcmp_novf@3:
-   BPL   .check@ssa_block@2
+   CMP   __local_check__fail_1
+   BCS   .check@ssa_block@2
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@1
@@ -148,11 +142,11 @@ check:
    LDA   #$00
    SBC   #$00
    CMP   #$FF
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   __local_check__1
    CMP   #$01
    BEQ   .if_end@2
-.jcmp_skip@4:
+.jcmp_skip@3:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
@@ -203,13 +197,8 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_check__1
-   LDA   #$00
-   BNE   .jcmp_skip@5
-   LDA   __local_check__1
    CMP   #$01
    BEQ   .if_end@4
-.jcmp_skip@5:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
@@ -286,13 +275,8 @@ check:
    SBC   HARGS+23
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@6
-   LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@8
-.jcmp_skip@6:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

@@ -213,7 +213,7 @@ f8:
    LDA   #$00
    STA   __local_f8__l12
    STA   __local_f8__5
-   LDX   #$00
+   TAX
 .loop@0_continue:
    TXA
    CLC

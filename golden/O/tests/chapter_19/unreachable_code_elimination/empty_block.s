@@ -29,7 +29,7 @@ main:
    STA   __zpabi_target__y_0
    LDA   #$00
    STA   __zpabi_target__y_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   target
    STA   __local_main__1
@@ -46,7 +46,7 @@ main:
    LDA   #$00
    STA   __zpabi_target__y_0
    STA   __zpabi_target__y_1
-   LDX   #$00
+   TAX
    JSR   target
    STA   __local_main__1
    TXA

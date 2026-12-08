@@ -337,6 +337,6 @@ check_arguments:
    LDA   #$08
    RTS
 .if_end@7:
-   LDX   #$00
+   TAX
    TXA
    RTS

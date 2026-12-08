@@ -151,7 +151,7 @@ struct cell cell_probe(uint8_t col, uint8_t row)
 
 void cmd_pass(void)
 {
-    tick_snd(0x01, 0x10);
+    tick(0x01, 0x10, true);
     while (sfx_drain()) {
     }
 }

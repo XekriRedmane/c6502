@@ -42,7 +42,7 @@ main:
    BNE   .or_true@0
 .jcmp_neg@0:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .or_true@0:
    LDA   #$01

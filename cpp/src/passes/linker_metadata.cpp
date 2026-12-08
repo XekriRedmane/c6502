@@ -170,7 +170,7 @@ LinkMetadata merge(const std::vector<LinkMetadata>& metas) {
       }
       const FunctionMeta* def = defs_by_name.find(e.name);
       const auto check = [&](std::size_t param_bytes, const Arrivals& theirs, bool carry,
-                             bool nz) {
+                             bool nz, const std::vector<std::string>& preserves) {
         if (param_bytes == e.params.size() && theirs != arrivals(e)) {
           const auto takes_string = [](const Arrivals& a) {
             return std::any_of(a.begin(), a.end(), [](const auto& byte) {
@@ -190,12 +190,16 @@ LinkMetadata merge(const std::vector<LinkMetadata>& metas) {
         if (nz != e.nz) {
           link_error(nz_conflict(e.name));
         }
+        if (preserves != e.preserves) {
+          link_error(preserves_conflict(e.name));
+        }
       };
       if (existing) {
-        check(existing->params.size(), arrivals(*existing), existing->carry, existing->nz);
+        check(existing->params.size(), arrivals(*existing), existing->carry, existing->nz,
+              existing->preserves);
       }
       if (def != nullptr) {
-        check(def->params.size(), arrivals(*def), def->carry, def->nz);
+        check(def->params.size(), arrivals(*def), def->carry, def->nz, def->preserves);
       }
     }
   }
@@ -248,6 +252,13 @@ std::string inline_string_conflict(std::string_view name) {
          "` takes an `[[c6502::inline_arg(text)]]` parameter in one unit and not in another; a "
          "caller that sees the attribute places the string after its JSR, and one that doesn't "
          "passes a pointer, so every declaration has to agree";
+}
+
+std::string preserves_conflict(std::string_view name) {
+  return "the units disagree on whether `" + std::string(name) +
+         "` has `preserves_x` or `preserves_y`. A caller keeps a value in the register across "
+         "a call when its unit's declaration has the attribute, so the definition's unit has "
+         "to see it too, and every declaration has to give the same ones";
 }
 
 std::string carry_conflict(std::string_view name) {

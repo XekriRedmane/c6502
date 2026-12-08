@@ -305,7 +305,7 @@ main:
    LDA   #$03
    RTS
 .if_end@6:
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   tern_double_result
    LDA   HARGS+23
@@ -331,7 +331,7 @@ main:
    LDA   #$04
    RTS
 .if_end@7:
-   LDX   #$00
+   TAX
    TXA
    JSR   tern_double_result
    LDA   HARGS+23
@@ -363,7 +363,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@9
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@9:
@@ -374,7 +374,6 @@ main:
 main@run0:
    SUBROUTINE
 
-   LDA   #$00
    STA   __zpabi_tern_double_flag__flag_0
    STA   __zpabi_tern_double_flag__flag_1
    STA   __zpabi_tern_double_flag__flag_2

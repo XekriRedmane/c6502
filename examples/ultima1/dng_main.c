@@ -98,7 +98,7 @@ static uint8_t dng_prompt(void)
             cursor_col1();
             char_out(' ');
             mon_turns();
-            tick_snd(0x01, 0x10);
+            tick(0x01, 0x10, true);
             sfx_drain();
             if (fight_flag)
                 break;
@@ -191,7 +191,7 @@ static void move_fwd(void)
 /* Lets a turn pass. */
 static void pass_cmd(void)
 {
-    tick_snd(0x01, 0x10);
+    tick(0x01, 0x10, true);
     sfx_drain();
 }
 

@@ -22,7 +22,7 @@ main:
    STA   __zpabi_target__flag_0
    LDA   #$00
    STA   __zpabi_target__flag_1
-   LDX   #$00
+   TAX
    LDA   #$04
 
 target:
@@ -35,6 +35,6 @@ target:
    LDA   __local_target__a
    RTS
 .if_end@0:
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS

@@ -768,7 +768,6 @@ adjust_pc_count:
    CMP   #>LOCATIONS
    BNE   .jcmp_skip@1
    LDA   __local_adjust_pc_count__loc
-   CMP   #<LOCATIONS
    BEQ   .if_end@26
 .jcmp_skip@1:
    LDY   #$04
@@ -905,8 +904,8 @@ follow_link:
    ORA   #$00
    BNE   .cond_else@51
    LDY   #$00
-   LDX   #$00
-   BEQ   .cond_end@52
+   TAX
+   JMP   .cond_end@52
 .cond_else@51:
    JSR   get_mob_data
    TAY

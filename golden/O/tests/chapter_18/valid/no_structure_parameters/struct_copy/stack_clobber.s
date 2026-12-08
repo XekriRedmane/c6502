@@ -242,7 +242,7 @@ test_load@run2:
 
    LDA   #$00
    STA   __zpabi_validate_static__code_1
-   LDX   #$00
+   TAX
    RTS
 
 test_store:

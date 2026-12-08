@@ -272,6 +272,8 @@ DISK_IO	EQU	$C088
 ; item ANIM_PIXELS section=.rodata local=true zero=false
 ; item SPIN_ORDER section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; keep show_anim_line lo=.keep@0_lo hi=.keep@0_hi nth=2 label=.loop@7_keep2_start
+; keep show_anim_line lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@6_keep1_start
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=
@@ -466,8 +468,7 @@ draw_wipe_block:
    LDA   (__zpabi_draw_wipe_block__c_0),Y
    STA   __local_draw_wipe_block__3
    CMP   #$28
-   BCC   .if_end@4
-   RTS
+   BCS   .draw_wipe_block@rts@0
 .if_end@4:
    LDA   wipe_dir
    BNE   .if_else@6
@@ -481,6 +482,7 @@ draw_wipe_block:
    AND   WIPE_BLOCK_CLOSE_MASK,X
    LDY   __local_draw_wipe_block__3
    STA   (__local_draw_wipe_block__line),Y
+.draw_wipe_block@rts@0:
    RTS
 .if_else@6:
    LDY   __local_draw_wipe_block__3
@@ -576,8 +578,7 @@ iris_wipe_step:
 .loop@1_start:
    LDA   __local_iris_wipe_step__x
    CMP   __local_iris_wipe_step__y
-   BCS   .if_end@8
-   RTS
+   BCC   .iris_wipe_step@rts@0
 .if_end@8:
    JSR   iris_wipe_step@run0
    LDX   row_plus_x+1
@@ -598,6 +599,7 @@ iris_wipe_step:
    LDA   __local_iris_wipe_step__y
    CMP   __local_iris_wipe_step__x
    BNE   .if_end@9
+.iris_wipe_step@rts@0:
    RTS
 .if_end@9:
    LDA   __local_iris_wipe_step__d_1
@@ -787,14 +789,18 @@ show_anim_line:
    BCC   .show_anim_line@rot@2
    LDY   anim_count
    LDX   #$FF
-   BNE   .loop@6_keep_start
-.loop@7_keep_start:
+   BNE   .loop@6_keep1_start
+.keep@0_lo:
+.keep@1_lo:
+.loop@7_keep2_start:
    DEX
-   BNE   .loop@7_keep_start
+   BNE   .loop@7_keep2_start
+.keep@0_hi:
    DEY
-.loop@6_keep_start:
+.loop@6_keep1_start:
    TYA
-   BNE   .loop@7_keep_start
+   BNE   .loop@7_keep2_start
+.keep@1_hi:
    INC   anim_count
    LDA   INPUT_MODE
    CMP   #$CB

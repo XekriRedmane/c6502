@@ -536,9 +536,7 @@ f21:
    ORA   __local_f21__0
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    STA   __local_f21__0
    LDX   #$00
@@ -573,17 +571,11 @@ f21:
 .lnot_true@23:
    LDA   #$01
 .lnot_end@24:
-   STA   __local_f21__0
-   LDA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
-   STA   __zpabi_f8__p10_2
-   STA   __zpabi_f8__p10_3
-   LDA   __local_f21__0
    STA   __zpabi_f8__p10_0
    LDA   #$00
    STA   __zpabi_f8__p10_1
+   STA   __zpabi_f8__p10_2
+   STA   __zpabi_f8__p10_3
    LDA   __local_f21__1
    JSR   f8
    LDA   z4

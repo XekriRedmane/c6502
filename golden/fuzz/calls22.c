@@ -21,7 +21,7 @@ static unsigned char f3(signed char p0, unsigned long p1, unsigned long p2, long
     l0 += py + (((p2) != (p0)));
     return p0;
 }
-union u2 f2(signed char p0, long p1, long p2, unsigned _BitInt(30) p3, int * pp) {
+[[c6502::preserves_y]] union u2 f2(signed char p0, long p1, long p2, unsigned _BitInt(30) p3, int * pp) {
     unsigned int l0 = ((unsigned _BitInt(8))(((p2) | (p2))));
     signed char l1 = l0;
     *pp += (int)(((p1) % ((l1) | 1)));
@@ -34,7 +34,7 @@ union u2 f2(signed char p0, long p1, long p2, unsigned _BitInt(30) p3, int * pp)
     r.a = (int)(((((unsigned _BitInt(8))(p1))) | (((p2) - (l1)))));
     return r;
 }
-signed char f1(int p0, unsigned _BitInt(30) p1) {
+[[c6502::preserves_y]] signed char f1(int p0, unsigned _BitInt(30) p1) {
     unsigned _BitInt(8) l0 = ((int)(((p0) & (p0))));
     unsigned long l1 = g0;
     int box3 = (int)(l0);
@@ -43,7 +43,7 @@ signed char f1(int p0, unsigned _BitInt(30) p1) {
     l0 += box3;
     return ((7) > (p1));
 }
-unsigned char f0(unsigned char p0, unsigned int p1) {
+[[c6502::preserves_x]] unsigned char f0(unsigned char p0, unsigned int p1) {
     unsigned _BitInt(8) l0 = ((p0) ^ (((p0) < (p1))));
     signed char l1 = ((p0) * (((p0) / ((1) | 1))));
     int l2 = g0;

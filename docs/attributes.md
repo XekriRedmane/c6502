@@ -71,8 +71,9 @@ arguments. Those arguments can't contain braces.
 | `zeropage` | an object with static storage | Places the object in zero page at an address the compiler picks. |
 | `zeropage(addr)` | an object with static storage | Places the object in zero page at `addr`. |
 | `address(addr)` | a function, or an `extern` object | Names code or memory that's already at `addr`. |
-| `preserves_x`, `preserves_y` | a function with `address` | Says the routine leaves X (Y) as it found it. |
+| `preserves_x`, `preserves_y` | a function | Says the function returns X (Y) as it found it. |
 | `in_a`, `in_x`, `in_y`, and pairs such as `in_ay` | a parameter | Names the register (or two, low byte first) the parameter arrives in. |
+| `in_carry` | a `bool` parameter | Passes the argument in the carry flag. |
 | `zeropage(addr)` | a parameter that isn't `register` | Passes the argument in zero page at `addr`. |
 | `inline_arg(text)` | a parameter that is a pointer to a const character type | Places the string literal argument in the bytes after the caller's `JSR`. |
 | `inline_arg` | an integer or pointer parameter | Places a constant argument in the bytes after the caller's `JSR`. |
@@ -158,6 +159,68 @@ and is in its zero-page pool otherwise, so a register parameter takes
 no zero-page byte of its own. A pointer always goes in the pool, as
 two adjacent bytes, since the 6502 reads through a pointer only in
 zero page.
+
+### `in_carry`
+
+This goes on a `bool` parameter, after its name, and passes the
+argument in the carry flag, set for `true` and clear for `false`.
+Assembly routines often take a flag this way, since setting or
+clearing the carry takes one byte and loads and stores leave it
+alone. Ultima I's TICK charges a turn and makes the step's sound when
+it's entered with the carry set.
+
+```c
+void tick(uint8_t food_cost, uint8_t moves, bool thump [[c6502::in_carry]]);
+
+void rest(void) { tick(0x05, 0x50, false); }
+
+volatile bool loud;
+void step(void) { tick(0x01, 0x10, loud); }
+```
+
+```
+rest:
+   LDX   #$50
+   LDA   #$05
+   CLC
+   JMP   tick
+
+step:
+   LDA   loud
+   LSR
+   LDX   #$10
+   LDA   #$01
+   JMP   tick
+```
+
+The caller puts a constant argument in the carry with `SEC` or `CLC`
+after it has loaded the other arguments, right before the `JSR`. Any
+other argument is a `bool`, which holds 0 or 1, and the caller shifts
+it into the carry with `LSR` before it loads the others. An argument
+that a subtraction decides can arrive in the carry from that
+subtraction. Ultima I passes `t < 3` as `LDA #3; CLC; SBC t`, whose
+carry is set when `t` is less than 3.
+
+The function reads the flag as it starts, into a local or the
+hardware stack, and a test of the parameter before anything changes
+the carry becomes a `BCC` or `BCS`.
+
+The parameter takes no register, so the function's other parameters
+arrive where they would without it. `tick` takes `food_cost` in A and
+`moves` in X. One parameter of a function can have the attribute, in
+any position.
+
+The attribute gives the function the `zp_abi` convention, as a
+parameter that names a register does. With `-O`, a function that
+can't use it, such as a recursive one or one whose address is taken,
+is an error. Without `-O`, a function the compiler compiles takes
+every argument on the soft stack, this one too, so the attribute
+changes the code only for a routine at a fixed address.
+
+Every declaration of the function has to carry the attribute on the
+same parameter, since a caller that sees a declaration without it
+would put the argument in a register or in zero page. The linker
+checks this across source files too.
 
 ### `zeropage(addr)` on a parameter
 
@@ -621,8 +684,11 @@ uint8_t rom_sum(const char *s [[c6502::inline_arg(text)]],
   at the return of a function returning a byte. Both are set by the
   instructions after `inline_str_ret` or the pushes, so a function can
   have either. `LDA` and `PHA` leave the carry as it was.
-- **`preserves_x` and `preserves_y`** go only on a routine at a fixed
-  address, and mean what they mean for any such routine.
+- **`preserves_x` and `preserves_y`** mean what they mean for any
+  function. Under `-O`, though, a function you define that has an
+  inline string can't change the register it promises, in either
+  form, because the save would go on the hardware stack above the
+  return address that the function finds its string through.
 - **`[[noreturn]]`.** A call of a noreturn function with an inline
   string stays a `JSR` with its string, where a call of any other
   noreturn function can become a `JMP`.
@@ -941,7 +1007,9 @@ last byte, so the bytes are at 1 to 5 past it in `DPTR`. The entry
 pushes the address 5 past it, the last of the bytes, and the function's
 `RTS` adds 1 and goes on at the instruction after them. A parameter
 that arrives in A or Y waits in `HARGS` or `HARGS+1` while the entry
-uses those registers, and one in X stays there.
+uses those registers, and one in X stays there. The entry of a
+function with `preserves_y` keeps Y in `HARGS+1` the same way, and
+no entry changes X. The helper form keeps A, X, and Y.
 
 With `-O`, each source file chooses one form for its entries, the one
 that adds fewer bytes, counting `inline_args`'s 88 bytes once against
@@ -983,7 +1051,9 @@ each call 3 cycles.
   and the other things that keep a function from `zp_abi` are errors.
   A routine at a fixed address can't have the attribute, since the
   entry is made beside a function's definition and such a routine has
-  none.
+  none. A function can't have both the attribute and an `in_carry`
+  parameter, since both forms of the entry change the carry before
+  the function reads it.
 - **Without `-O`**, calls pass every argument on the soft stack, the
   attribute changes nothing, and no entry is made.
 
@@ -996,8 +1066,8 @@ in A. The entry and the helper cost these.
 
 | | Helper form | Self-contained form |
 |---|---|---|
-| The entry, for n bytes | 4 + n bytes | 22 + 5n bytes, and 4 more for each parameter in A or Y |
-| Each call through it | 120 + 40n cycles, and 6 more for each return address that steps into the next page | 38 + 10n cycles, and 6 more for each parameter in A or Y |
+| The entry, for n bytes | 4 + n bytes | 22 + 5n bytes, and 4 more for a parameter in A and for a parameter in Y or a `preserves_y` |
+| Each call through it | 120 + 40n cycles, and 6 more for each return address that steps into the next page | 38 + 10n cycles, and 6 more for a parameter in A and for a parameter in Y or a `preserves_y` |
 | Once in the program | `inline_args`, 88 bytes | nothing |
 
 The stores that the bytes replace take about 5 cycles a byte, so a
@@ -1214,14 +1284,58 @@ test to the bottom, so each pass through the loop takes one branch.
    BNE   .dump_buffer_to_screen@rot@0
 ```
 
-Only a routine with `address` can carry these attributes, because the
-compiler can't check that a function it compiles keeps the promise.
-The compiler trusts the declaration. Calling a routine declared
-`preserves_x` that changes X anyway is undefined behavior, so declare
-only what the routine's code shows. `<apple2/monitor_io.h>` declares
-what the ROM listings show for each Monitor routine. A routine that
-returns an `int` can't be `preserves_x`, because the high byte of
+On a routine with `address`, the compiler trusts the declaration.
+Calling a routine declared `preserves_x` that changes X anyway is
+undefined behavior, so declare only what the routine's code shows.
+`<apple2/monitor_io.h>` declares what the ROM listings show for each
+Monitor routine. A function that returns an `int`, a pointer, or any
+other 2-byte value can't be `preserves_x`, because the high byte of
 its result comes back in X.
+
+#### On a function you define
+
+On a function written in C, the attribute is a promise that the
+compiler keeps. A caller compiled with `-O` then keeps its values in
+the register across the call, as it does for a ROM routine. A caller
+compiled without `-O` relies on the attribute only for a routine with
+`address`, but the function keeps its promise in either case.
+
+The compiler keeps the promise in one of two ways, and takes the
+first that works.
+
+1. When no instruction in the function writes the register, the
+   function needs no extra code. A call counts as a write unless the
+   callee promises the register too, or the callee is defined in the
+   same source file and writes the register nowhere, by the same test.
+   The frame of a function on the soft stack is torn down through X
+   and Y, so a function compiled without `-O` usually fails this test.
+2. Otherwise the function saves the register on the hardware stack on
+   entry and restores it at each return. For X alone the save is
+   `TXA; PHA` (2 bytes, 5 cycles), and the restore is `PLA; TAX`
+   (2 bytes, 6 cycles). When A holds an argument at the entry or the
+   result at a return, the save or restore keeps A in Y meanwhile, as
+   in `TAY; PLA; TAX; TYA`, which adds 2 bytes and 4 cycles. When Y is
+   promised too, or holds the high byte of the result, A waits in
+   `DPTR` instead, which adds 4 bytes and 6 cycles. Y alone is the
+   mirror image, and both registers cost the sum of the two.
+
+A call at the end of the function stays a `JMP` when the callee makes
+the same promise and takes no argument in the register, or when the
+function keeps its promise the first way, since the callee then
+returns the register to the original caller unchanged. Any other call
+at the end becomes a `JSR`, followed by the restore and an `RTS`.
+
+Every unit that declares the function has to give it the same
+attributes. The link fails when the unit that defines the function
+and a unit that calls it disagree, because the caller relies on the
+promise that its own declaration makes.
+
+Under `-O`, a function that returns a byte sets N and Z from it at
+its return, with a `TAX` when the last instruction doesn't already do
+that. A function that promises X does it with `TAY` instead, and a
+function that promises both X and Y does it with `ORA #$00`, which is
+a byte longer. A restore that ends by loading A sets the flags
+already, so the function often needs neither.
 
 ### One-byte enums
 
@@ -1276,8 +1390,9 @@ where C23 §6.8 allows an attribute list.
 The attribute can share the loop's line, as above, or sit on the line
 before it. `unroll` and `save_hardware_stack` take effect only under
 `-O`, and without it the code compiles as if they weren't there. A
-misplaced one is an error either way. `keep` matters only under `-O`
-too, since dead-loop elimination runs only there.
+misplaced one is an error either way. `keep` keeps its loop in one
+page in both pipelines, and keeps it from dead-loop elimination, which
+runs only under `-O`.
 
 A statement attribute anywhere else is an error whose message names
 the place it goes. That covers `unroll` or `keep` before a `while`
@@ -1340,9 +1455,45 @@ void sound_delay1(uint8_t count) {
 
 `keep` makes dead-loop elimination leave the loop alone. The other
 optimizations still apply to it, so the loop may compile to fewer
-instructions than a straightforward translation, and the time it takes
-can change from one version of the compiler to the next. A delay that
-has to be exact belongs in assembly.
+instructions than a straightforward translation.
+
+On the 6502 a taken branch costs one more cycle when its target is in
+another 256-byte page than the instruction after the branch, so a loop
+that crosses a page takes one more cycle each time round than the same
+loop inside one. A `keep` loop therefore lies in one page, in both
+pipelines: every byte from its first instruction through its last,
+and the address after its last, share the high byte of their address.
+No branch from one part of the loop to another then crosses a page, and
+the loop takes the same time wherever the program puts it.
+
+The compiler marks the loop's bytes in the object, and the linker puts
+zero bytes in front of its function when the loop would otherwise
+cross a page, the fewest that move it into one (a delay loop of `DEY`
+and `BNE` takes at most 3). The function's own code isn't changed, and
+the bytes are never run. [linker_scripts.md](linker_scripts.md#loops-kept-in-one-page)
+says where the linker can pad. A loop inside another `keep` loop lies
+in one page too, as does the outer one. The link fails, with a message
+that names the loop by its place among the function's `keep` loops,
+when:
+
+- the loop takes 256 bytes or more;
+- its function is the first item of an output section or the first
+  after an assignment in a linker script, where the script fixes the
+  address, and the loop crosses a page there;
+- two `keep` loops of one function, or of functions that fall into one
+  another, can't each lie in a page at once;
+- the padding runs the section past the end of its region, or past an
+  address a later `. = ...` in the section gives.
+
+Some of a loop's time still depends on things the rule doesn't cover.
+A branch that leaves the loop can cross a page on its way out, which
+costs one cycle once. An indexed read such as `LDA table,X` costs one
+more cycle when the index carries it into the next page, which depends
+on the data. The instructions the compiler chooses for the loop can
+change from one version of the compiler to the next, so a delay that
+has to be exact in cycles still belongs in assembly. Hand-written
+assembly is outside the rule, since the linker knows nothing of its
+loops.
 
 ### `save_hardware_stack`
 
@@ -1737,12 +1888,17 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | Two parameters that name the same register | A register holds one value. |
 | A pair on a 1-byte parameter, or one register on a 2-byte one | Each byte needs its own register. |
 | `in_*` on a struct, a union, or an array | Only an integer or a pointer is passed in registers. |
+| `in_carry` on a parameter that isn't a `bool` | The carry flag holds one bit. |
+| `in_carry` on two parameters of one function | There's one carry flag. |
+| `in_carry` on some declarations of a function but not all, or on different parameters, in one unit or across units | A caller that sees a declaration without it puts the argument in a register or in zero page. |
+| `in_carry` on a function that can't use `zp_abi` with `-O`, such as a recursive one or one whose address is taken | Only `zp_abi` passes an argument in a flag. |
 | A pointer declared `register` without `in_*` | A `register` parameter by position takes A, then X, for numbers; name the registers for a pointer. |
 | A `zp_abi` routine with `address` that returns more than 2 bytes | Those come back in `HARGS`, where the routine doesn't put them. A pointer comes back in A and X, as a 2-byte integer does. |
 | A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |
 | Taking the address of a `zp_abi` routine with `address` | A call through a pointer passes its arguments on the soft stack. |
-| `preserves_x` or `preserves_y` on a function without `address`, or on a function definition | The compiler can't check that code it compiles keeps the promise. |
-| `preserves_x` on a routine that returns an `int` or `unsigned int` | The high byte of the result comes back in X. |
+| `preserves_x` on a function that returns an `int`, an `unsigned int`, a pointer, or a 2-byte `_BitInt` | The high byte of the result comes back in X. |
+| `preserves_x` or `preserves_y` on a function you define that has an `inline_arg(text)` parameter and changes the register, under `-O` | The save would go on the hardware stack above the return address that the function finds its string through. |
+| `preserves_x` or `preserves_y` on the declarations of a function in some source files but not others | A caller relies on the promise its own declaration makes. The linker reports it. |
 | `return_bool_in_carry` on some declarations of a function but not all | A caller compiled without it would read A instead of the carry flag. |
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
@@ -1766,9 +1922,11 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `inline_arg` with no `text` on a parameter after an `inline_arg(text)` parameter | The string goes last after the `JSR`, since only its NUL marks where the bytes end. |
 | `inline_arg` with no `text` on `main` | The startup code calls `main` with a `JSR` that no bytes follow. |
 | `inline_arg` with no `text` on a routine with `address` | The entry that copies the bytes is made beside a function's definition, and the routine has none. |
+| `inline_arg` with no `text` on a function with an `in_carry` parameter | The entry that copies the bytes after the `JSR` changes the carry before the function reads it. |
 | `inline_arg` with no `text` on some declarations of a function but not all, or on different parameters | A caller that sees one declaration calls the entry, and the function that the other declares has none or reads other bytes. |
 | Taking the address of a function with an `inline_arg` parameter, or any other use that keeps it from `zp_abi` with `-O` | The parameters are in zero page, where only `zp_abi` passes them. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |
+| A `keep` loop of 256 bytes or more, one that crosses a page where a linker script fixes its function's address, two `keep` loops that can't each lie in a page at once, or padding that runs a section past its region (link errors) | A `keep` loop has to lie in one page, so that no branch in it takes the extra cycle of crossing one. |
 | `save_hardware_stack` before an `if`, a loop, or a block | It would cover the calls in the statements nested inside. |
 | `save_hardware_stack` on a statement or declaration without a call, or on a call that can't recurse | There's nothing for it to save around. |
 | A statement attribute on a declaration other than one in a block, or before a label | It applies to a statement, and C23 gives the attributes before a label to the label. |

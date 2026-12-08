@@ -36,7 +36,7 @@ main:
    STA   __zpabi_foo__e_1
    STA   __zpabi_foo__f_0
    STA   __zpabi_foo__f_1
-   LDX   #$00
+   TAX
    LDY   zed
 
 foo:

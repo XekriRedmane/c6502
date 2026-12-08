@@ -22,7 +22,7 @@ main:
    STA   __zpabi_foo__y_0
    LDA   #$00
    STA   __zpabi_foo__y_1
-   LDX   #$00
+   TAX
    LDA   #$02
    JSR   foo
    STA   __local_main__1
@@ -33,9 +33,7 @@ main:
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
 .cmp_end@1:
    EOR   #$01
    LDX   #$00

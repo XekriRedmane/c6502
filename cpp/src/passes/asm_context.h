@@ -14,6 +14,8 @@ using NameSet = std::set<std::string, std::less<>>;
 
 using SymbolAddrs = std::map<std::string, asdl::Int, std::less<>>;
 
+using RegisterPromises = std::map<std::string, NameSet, std::less<>>;
+
 // Where the runtime's zero-page block goes. The defaults are the
 // classic layout, SSP at $00, FP at $02, a 32-byte HARGS at $04, and
 // DPTR at $24.
@@ -59,6 +61,10 @@ struct AsmContext {
   // The functions and objects placed with `address(addr)` at $100 or
   // above, with their addresses, or null when there are none.
   std::shared_ptr<const SymbolAddrs> fixed;
+  // The registers ("X", "Y") each function declared `preserves_x` or
+  // `preserves_y` returns unchanged, by name, or null when there are
+  // none (passes/register_promises.h).
+  std::shared_ptr<const RegisterPromises> promises;
 
   bool is_user_zp_global(std::string_view name) const;
   // Returns the address of the user zero-page global `name`, or null.
@@ -70,6 +76,9 @@ struct AsmContext {
   // Returns the address `address(addr)` gives `name` at $100 or above,
   // or null.
   const asdl::Int* fixed_address(std::string_view name) const;
+  // Returns whether `name` is declared to return `reg` ("X" or "Y")
+  // unchanged.
+  bool keeps_register(std::string_view name, std::string_view reg) const;
 
   // Returns a copy of this context with `names` installed as the
   // pointer proof.

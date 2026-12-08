@@ -514,17 +514,13 @@ manhattan_distance:
    TXA
    SEC
    SBC   __local_manhattan_distance__0
-   BCC   .cond_else@2
    BCS   .cond_end@3
-.cond_else@2:
    LDA   __local_manhattan_distance__0
    SEC
    SBC   __local_manhattan_distance__from
 .cond_end@3:
-   STA   __local_manhattan_distance__from
-   LDA   __local_manhattan_distance__pos
    CLC
-   ADC   __local_manhattan_distance__from
+   ADC   __local_manhattan_distance__pos
    RTS
 
 find_nearest_event:
@@ -681,7 +677,6 @@ npc_move_ai:
    BEQ   .if_end@28
    LDA   AI_TARGET_POS
    BNE   .if_end@28
-   LDA   #$00
    RTS
 .if_end@28:
    LDA   #$00

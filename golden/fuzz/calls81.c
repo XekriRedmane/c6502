@@ -25,10 +25,11 @@ struct s5 f5(int p0, int p1, int p2, unsigned char py) {
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((p2) | (p0))) >= (1000));
 }
-struct s2 f3(const char *ps [[c6502::inline_arg(text)]], unsigned char p0, unsigned int p1) {
+struct s2 f3(const char *ps [[c6502::inline_arg(text)]], bool pc [[c6502::in_carry]], unsigned char p0, unsigned int p1) {
     signed char l0 = ((((g0) & (g0))) % ((p0) | 1));
     int l1 = ((((l0) > (7))) || (((signed char)(g0))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (g0) : 2;
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return (struct s2){(unsigned char)((-((int)(g0)))), (signed char)(ry)};
 }

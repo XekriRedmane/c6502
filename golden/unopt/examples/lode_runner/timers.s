@@ -384,7 +384,7 @@ guard_resurrections:
    LDY   #$2B
    LDA   (FP),Y
    STA   GUARD_RESURRECTION_TIMERS,X
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -485,7 +485,7 @@ guard_resurrections:
    LDA   #$08
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -1033,7 +1033,7 @@ kill_guard_in_hole:
    STA   (FP),Y
    STA   GAME_ROWNUM
 .loop@2_continue:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -1396,7 +1396,7 @@ draw_brick:
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -1580,7 +1580,7 @@ fill_hole:
    LDY   #$0A
    LDA   (FP),Y
    STA   GAME_COLNUM
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -1729,7 +1729,7 @@ fill_hole:
    LDA   #$01
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG

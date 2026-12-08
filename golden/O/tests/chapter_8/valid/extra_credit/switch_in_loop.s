@@ -23,7 +23,7 @@ main:
    STA   __local_main__ctr
    LDY   #$00
    STA   __local_main__i
-   LDX   #$00
+   TAX
 .loop@0_start:
    LDA   __local_main__i
    CMP   #$0A
@@ -99,5 +99,5 @@ main:
    RTS
 .and_false@0:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS

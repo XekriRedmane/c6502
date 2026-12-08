@@ -302,11 +302,10 @@ COUT1	EQU	$FDF0
 ; item get_nonstack_var section=.text local=true zero=false
 ; item get_const_word section=.text local=true zero=false
 ; item get_var_content section=.text local=true zero=false
-; item branch section=.text local=false zero=false into=branch_to_offset
-; item branch_to_offset section=.text local=true zero=false
-; item branch@tail1 section=.text local=true zero=false into=return_value
 ; item return_value section=.text local=false zero=false into=store_result
 ; item store_result section=.text local=false zero=false
+; item branch section=.text local=false zero=false into=branch_to_offset
+; item branch_to_offset section=.text local=true zero=false
 ; item inc_var section=.text local=true zero=false into=inc_var@tail0
 ; item inc_var@tail0 section=.text local=true zero=false
 ; item dec_var section=.text local=true zero=false
@@ -509,122 +508,6 @@ get_var_content:
 .if_end@8:
    JMP   get_nonstack_var
 
-branch:
-   SUBROUTINE
-
-   STA   __local_branch__condition
-   JSR   get_next_code_byte
-   STA   __local_branch__offset_1
-   AND   #$80
-   BEQ   .cmp_end@0
-   LDA   #$01
-.cmp_end@0:
-   CMP   __local_branch__condition
-   BEQ   .if_end@13
-   BIT   __local_branch__offset_1
-   BVS   .if_end@14
-   JSR   get_next_code_byte
-.if_end@14:
-   RTS
-.if_end@13:
-   BIT   __local_branch__offset_1
-   BVC   .if_else@16
-   LDA   __local_branch__offset_1
-   AND   #$3F
-   STA   __local_branch__condition
-   LDA   #$00
-   BEQ   .if_end@15
-.if_else@16:
-   LDA   __local_branch__offset_1
-   AND   #$3F
-   STA   __local_branch__hi
-   JSR   get_next_code_byte
-   STA   __local_branch__condition
-   LDA   __local_branch__hi
-   AND   #$20
-   BEQ   .if_end@17
-   LDA   __local_branch__hi
-   ORA   #$C0
-   STA   __local_branch__hi
-.if_end@17:
-   LDA   __local_branch__hi
-.if_end@15:
-   STA   __local_branch__offset_1
-   LDA   __local_branch__condition
-   ORA   __local_branch__offset_1
-   BNE   .if_end@18
-   LDX   #$00
-   TXA
-   JMP   return_value
-.if_end@18:
-   LDA   __local_branch__offset_1
-   BNE   .if_end@19
-   LDA   __local_branch__condition
-   CMP   #$01
-   BNE   .vthread@0
-   JMP   branch@tail1
-.if_end@19:
-   LDA   __local_branch__condition
-.vthread@0:
-   SEC
-   SBC   #$02
-   BCS   .carry_inc@3
-   DEC   __local_branch__offset_1
-.carry_inc@3:
-   LDX   __local_branch__offset_1
-
-branch_to_offset:
-   SUBROUTINE
-
-   STA   __local_branch_to_offset__offset_0
-   STX   __local_branch_to_offset__pages_0
-   TXA
-   BMI   .branch_to_offset@ssa_block@1
-   LDA   #$00
-   BEQ   .if_end@10
-.branch_to_offset@ssa_block@1:
-   LDA   #$01
-.if_end@10:
-   STA   __local_branch_to_offset__pages_1
-   LDA   Z_PC
-   CLC
-   ADC   __local_branch_to_offset__offset_0
-   STA   __local_branch_to_offset__1
-   BCC   .if_end@11
-   INC   __local_branch_to_offset__pages_0
-   BNE   .inc_done@0
-   INC   __local_branch_to_offset__pages_1
-.inc_done@0:
-.if_end@11:
-   LDA   __local_branch_to_offset__pages_0
-   ORA   __local_branch_to_offset__pages_1
-   BNE   .if_end@12
-   LDA   __local_branch_to_offset__1
-   STA   Z_PC
-   RTS
-.if_end@12:
-   LDA   Z_PC+1
-   CLC
-   ADC   __local_branch_to_offset__pages_0
-   STA   __local_branch_to_offset__pages_0
-   LDA   Z_PC+2
-   ADC   __local_branch_to_offset__pages_1
-   LDX   __local_branch_to_offset__1
-   STX   Z_PC
-   LDX   __local_branch_to_offset__pages_0
-   STX   Z_PC+1
-   AND   #$01
-   STA   Z_PC+2
-   LDA   #$00
-   STA   ZCODE_PAGE_VALID
-   RTS
-
-branch@tail1:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
-
 return_value:
    SUBROUTINE
 
@@ -694,6 +577,116 @@ store_result:
    LDA   __local_store_result__0
    JMP   set_nonstack_var
 
+branch:
+   SUBROUTINE
+
+   STA   __local_branch__condition
+   JSR   get_next_code_byte
+   STA   __local_branch__offset_1
+   AND   #$80
+   BEQ   .cmp_end@0
+   LDA   #$01
+.cmp_end@0:
+   CMP   __local_branch__condition
+   BEQ   .if_end@13
+   BIT   __local_branch__offset_1
+   BVS   .if_end@14
+   JSR   get_next_code_byte
+.if_end@14:
+   RTS
+.if_end@13:
+   BIT   __local_branch__offset_1
+   BVC   .if_else@16
+   LDA   __local_branch__offset_1
+   AND   #$3F
+   STA   __local_branch__condition
+   LDA   #$00
+   BEQ   .if_end@15
+.if_else@16:
+   LDA   __local_branch__offset_1
+   AND   #$3F
+   STA   __local_branch__hi
+   JSR   get_next_code_byte
+   STA   __local_branch__condition
+   LDA   __local_branch__hi
+   AND   #$20
+   BEQ   .if_end@17
+   LDA   __local_branch__hi
+   ORA   #$C0
+   STA   __local_branch__hi
+.if_end@17:
+   LDA   __local_branch__hi
+.if_end@15:
+   STA   __local_branch__offset_1
+   ORA   __local_branch__condition
+   BNE   .if_end@18
+   TAX
+   TXA
+   JMP   return_value
+.if_end@18:
+   LDA   __local_branch__offset_1
+   BNE   .if_end@19
+   LDA   __local_branch__condition
+   CMP   #$01
+   BNE   .vthread@0
+   LDX   #$00
+   JMP   return_value
+.if_end@19:
+   LDA   __local_branch__condition
+.vthread@0:
+   SEC
+   SBC   #$02
+   BCS   .carry_inc@3
+   DEC   __local_branch__offset_1
+.carry_inc@3:
+   LDX   __local_branch__offset_1
+
+branch_to_offset:
+   SUBROUTINE
+
+   STA   __local_branch_to_offset__offset_0
+   STX   __local_branch_to_offset__pages_0
+   TXA
+   BMI   .branch_to_offset@ssa_block@1
+   LDA   #$00
+   BEQ   .if_end@10
+.branch_to_offset@ssa_block@1:
+   LDA   #$01
+.if_end@10:
+   STA   __local_branch_to_offset__pages_1
+   LDA   Z_PC
+   CLC
+   ADC   __local_branch_to_offset__offset_0
+   STA   __local_branch_to_offset__1
+   BCC   .if_end@11
+   INC   __local_branch_to_offset__pages_0
+   BNE   .inc_done@0
+   INC   __local_branch_to_offset__pages_1
+.inc_done@0:
+.if_end@11:
+   LDA   __local_branch_to_offset__pages_0
+   ORA   __local_branch_to_offset__pages_1
+   BNE   .if_end@12
+   LDA   __local_branch_to_offset__1
+   STA   Z_PC
+   RTS
+.if_end@12:
+   LDA   Z_PC+1
+   CLC
+   ADC   __local_branch_to_offset__pages_0
+   STA   __local_branch_to_offset__pages_0
+   LDA   Z_PC+2
+   ADC   __local_branch_to_offset__pages_1
+   LDX   __local_branch_to_offset__1
+   STX   Z_PC
+   LDX   __local_branch_to_offset__pages_0
+   STX   Z_PC+1
+   AND   #$01
+   STA   Z_PC+2
+   LDA   #$00
+   STA   ZCODE_PAGE_VALID
+   RTS
+
 inc_var:
    SUBROUTINE
 
@@ -758,7 +751,9 @@ do_0op:
    DC.W  instr_quit-1
    DC.W  new_line-1
 .case@4:
-   JMP   branch@tail1
+   LDX   #$00
+   LDA   #$01
+   JMP   return_value
 .case@5:
    LDX   #$00
    TXA
@@ -882,7 +877,7 @@ do_var:
    LDA   OPERANDS
    ORA   OPERANDS+1
    BNE   .i0_if_end@20
-   LDX   #$00
+   TAX
    TXA
    JMP   store_result
 .i0_if_end@20:
@@ -951,7 +946,7 @@ do_var:
 .i0_loop@2_continue:
    TYA
    BNE   .do_var@rot@0
-   LDX   #$00
+   TAX
    LDA   __local_do_var__1
    JSR   push
    LDA   STACK_COUNT

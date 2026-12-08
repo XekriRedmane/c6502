@@ -35,7 +35,7 @@ main:
    JSR   dle
    LDA   HARGS+16
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:
@@ -58,7 +58,7 @@ main:
    LDA   #$40
    JSR   main@run1
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -80,7 +80,7 @@ main:
    BPL   .main@reroll@3
    JSR   main@run2
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -98,7 +98,7 @@ main:
    BPL   .main@reroll@5
    JSR   main@run2
    BNE   .if_end@3
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@3:
@@ -111,7 +111,7 @@ main:
    ORA   tiny+6
    ORA   tiny+7
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:
@@ -157,7 +157,7 @@ main:
    BPL   .main@reroll@6
    JSR   main@run2
    BNE   .if_end@6
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@6:
@@ -174,7 +174,7 @@ main:
    BPL   .main@reroll@7
    JSR   main@run2
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@7:
@@ -203,7 +203,7 @@ main:
    STA   HARGS+7
    JSR   main@run1
    BNE   .if_end@8
-   LDX   #$00
+   TAX
    LDA   #$09
    RTS
 .if_end@8:
@@ -232,7 +232,7 @@ main:
    STA   HARGS+7
    JSR   main@run1
    BNE   .if_end@9
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@9:

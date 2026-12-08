@@ -33,13 +33,13 @@ main:
 .if_end@1:
    JSR   main@run1
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
    JSR   main@run1
    BNE   .if_end@5
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@5:
@@ -57,7 +57,7 @@ main:
 .if_end@7:
    JSR   main@run1
    BNE   .if_end@10
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@10:
@@ -81,7 +81,7 @@ main:
 .if_end@19:
    JSR   main@run1
    BNE   .if_end@22
-   LDX   #$00
+   TAX
    LDA   #$0C
    RTS
 .if_end@22:
@@ -96,7 +96,7 @@ main:
 .if_end@28:
    JSR   main@run1
    BNE   .if_end@34
-   LDX   #$00
+   TAX
    LDA   #$10
    RTS
 .if_end@34:

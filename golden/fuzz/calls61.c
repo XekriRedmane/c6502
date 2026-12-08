@@ -12,7 +12,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-[[c6502::return_bool_in_carry]] bool f5(long p0, _BitInt(16) p1, register _BitInt(16) p2, unsigned int p3, int * pp, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f5(long p0, _BitInt(16) p1, register _BitInt(16) p2, unsigned int p3 [[c6502::inline_arg]], int * pp, unsigned char py) {
     _BitInt(16) l0 = ((((0) | (100))) / ((((32767) * (p3))) | 1));
     *pp += (int)(((l0) | (l0)));
     l0 += py + ((*pp));
@@ -23,7 +23,7 @@ bool f4(register _BitInt(2) p0, unsigned long p1 [[c6502::inline_arg]]) {
     long l0 = p0;
     int l1 = (~((_BitInt(16))(p1)));
     int box5 = (int)(l0);
-    if (f5(((32767) % ((p0) | 1)), ((l0) - (p1)), l0, ((32767) >> ((l0) & 7)), &box5, ((g0) / ((p1) | 1)))) l0 += 3; else l0 ^= 5;
+    if (f5(((32767) % ((p0) | 1)), ((l0) - (p1)), l0, 12704, &box5, ((g0) / ((p1) | 1)))) l0 += 3; else l0 ^= 5;
     l0 += box5;
     return p1;
 }
@@ -33,16 +33,17 @@ struct s4 f3(_BitInt(16) p0, unsigned char py, const char *ps [[c6502::inline_ar
     unsigned char l2 = ((l1) == (p0));
     l0 += py + (((l1) + (1000)));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
-    for (int it = 0; it < 3; it++) l2 += (f4(p0, 607273)) + it;
+    for (int it = 0; it < 3; it++) l2 += (f4(p0, 11422)) + it;
     l0 += rec(3, (int)(((l2) | (l0))));
     struct s4 r;
     r.a = (unsigned char)(((((long)(g0))) & (((l2) < (g0)))));
     r.b = (int)(((255) + (l1)));
     return r;
 }
-bool f2(int * pp, unsigned long p0 [[c6502::inline_arg]]) {
+bool f2(int * pp, unsigned long p0, bool pc [[c6502::in_carry]]) {
     signed char l0 = ((255) & (((p0) * (g0))));
     *pp += (int)(((255) + (7)));
+    l0 += pc ? (((_BitInt(16))(3))) : 4;
     l0 += rec(3, (int)(((p0) + (100))));
     return ((p0) ^ (((p0) & (0))));
 }
@@ -58,10 +59,10 @@ bool f1(unsigned long p0 [[c6502::inline_arg]], unsigned char py) {
     unsigned long l1 = p1;
     long l2 = ((((p1) == (g0))) << ((((p0) - (p0))) & 7));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
-    if (f4(((g0) << ((255) & 7)), 149832)) l1 += 3; else l1 ^= 5;
+    if (f4(((g0) << ((255) & 7)), ((p1) & (l0)))) l1 += 3; else l1 ^= 5;
     g0 += l1;
     int box5 = (int)(l0);
-    l0 ^= f5(((p1) * (255)), (!1000), ((p0) >= (p0)), ((p0) | (p0)), &box5, ((l1) % ((p2) | 1)));
+    l0 ^= f5(((p1) * (255)), (!1000), ((p0) >= (p0)), 4044, &box5, ((l1) % ((p2) | 1)));
     l0 += box5;
     g0 += l0;
     l1 += rec(3, (int)(255));

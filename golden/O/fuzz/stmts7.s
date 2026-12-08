@@ -215,8 +215,8 @@ f6:
    LDA   #$00
    STA   __local_f6__2
    STA   __local_f6__l12
-   LDX   #$00
-   BEQ   .sink@0
+   TAX
+   JMP   .sink@0
 .f6@rot@3:
    LDA   gs5+2
    BEQ   .if_end@0

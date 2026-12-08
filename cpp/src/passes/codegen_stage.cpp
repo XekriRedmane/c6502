@@ -12,6 +12,7 @@
 #include "passes/ir_check.h"
 #include "passes/optimization/split_tables.h"
 #include "passes/optimized_front.h"
+#include "passes/register_promises.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/slot_sharing.h"
 #include "passes/translate_for_codegen.h"
@@ -41,8 +42,23 @@ OrderedSymbolAddrs zp_equs(const ZpGlobals& zp) {
   return merged_symbol_addrs(std::move(out), pairs_of(zp.fixed));
 }
 
-AsmContext context_of(const ZpGlobals& zp) {
+// Returns the registers that the C function `name` promises to give
+// back, which the link checks every unit agrees on. A routine at a fixed
+// address is left out, since no unit compiles its code.
+std::vector<std::string> linked_promise(const SymbolTable& symbols, const std::string& name) {
+  const Symbol* sym = symbols.find(name);
+  const auto* fun = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;
+  if (fun == nullptr || fun->address) {
+    return {};
+  }
+  return {fun->preserves.begin(), fun->preserves.end()};
+}
+
+AsmContext context_of(const ZpGlobals& zp, const SymbolTable& symbols) {
   AsmContext ctx;
+  if (RegisterPromises promises = register_promises(symbols); !promises.empty()) {
+    ctx.promises = std::make_shared<const RegisterPromises>(std::move(promises));
+  }
   ctx.layout = zp.layout;
   auto user = std::make_shared<UserZpGlobals>();
   user->addrs = map_of(zp.addrs);
@@ -143,7 +159,7 @@ NameSet static_names(const SymbolTable& symbols) {
 // Returns each zp_abi function of `abi` with `[[c6502::inline_arg]]`
 // value parameters, by the markers of its declaration in `prog`.
 inline_args::Callees inline_callees(const Abi& abi, const c99::Program& prog,
-                                    const TypeTable* types) {
+                                    const SymbolTable& symbols, const TypeTable* types) {
   OrderedMap<std::string, const c99::Type_function_decl*> decls;
   for (const auto& d : prog.declaration) {
     if (const auto* fd = std::get_if<c99::FunctionDecl>(&d)) {
@@ -179,6 +195,8 @@ inline_args::Callees inline_callees(const Abi& abi, const c99::Program& prog,
     for (const auto& m : (*fd)->param_registers) {
       callee.self_required = callee.self_required || m == inline_string::kValueSelfMarker;
     }
+    const std::vector<std::string> promise = linked_promise(symbols, name);
+    callee.keeps_y = std::find(promise.begin(), promise.end(), "Y") != promise.end();
     out.insert_or_assign(name, std::move(callee));
   }
   return out;
@@ -198,7 +216,7 @@ AbiLayouts abi_layouts(const Abi& abi) {
 StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_ast::Program& tac,
                             StageTables& tables, bool emit) {
   const ZpGlobals zp = plan(unoptimized_tac, tac, tables, /*promote=*/true);
-  const AsmContext ctx = context_of(zp);
+  const AsmContext ctx = context_of(zp, tables.symbols);
   OptimizedFront front = optimized_front(tac, tables.c99, tables.symbols, tables.types, zp,
                                          tables.statics, ctx);
   const AsmContext region_ctx = ctx.with_nz_returns(front.nz_returns);
@@ -213,7 +231,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
   region.slot_addrs = front.slot_addrs;
   region.sections = section_info(front.prog, tables.symbols);
   region.stack_resets = stack_reset_functions(tables.symbols);
-  region.inline_callees = inline_callees(front.abi, tables.c99, &tables.types);
+  region.inline_callees = inline_callees(front.abi, tables.c99, tables.symbols, &tables.types);
   StageResult out;
   if (emit) {
     const OrderedMap<std::string, std::vector<std::string>> changes =
@@ -225,9 +243,11 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     args.meta->shares = front.shares;
     for (auto& d : args.meta->defs) {
       d.nz = front.nz_returns.contains(d.name);
+      d.preserves = linked_promise(tables.symbols, d.name);
     }
     for (auto& e : args.meta->externs) {
       e.nz = front.nz_returns.contains(e.name);
+      e.preserves = linked_promise(tables.symbols, e.name);
     }
     for (const auto& [name, sym] : tables.symbols) {
       if (const auto s = split_tables::split_of(name, sym)) {
@@ -258,7 +278,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
 StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
                               bool link_metadata, bool emit) {
   const ZpGlobals zp = plan(tac, tac, tables, /*promote=*/false);
-  const AsmContext ctx = context_of(zp);
+  const AsmContext ctx = context_of(zp, tables.symbols);
   const OrderedMap<std::string, ZpLayout> fixed = fixed_address_layouts(tac, tables.c99, &tables.types);
   Abi fixed_abi;
   for (const auto& [name, layout] : fixed) {

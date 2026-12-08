@@ -63,7 +63,7 @@ x:
    RTS
 .and_false@0:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 main:
@@ -85,7 +85,7 @@ main:
    STA   __zpabi_x__d_1
    STA   __zpabi_x__e_1
    STA   __zpabi_x__f_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   x
    STX   __local_main__0

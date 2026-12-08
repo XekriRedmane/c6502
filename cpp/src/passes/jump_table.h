@@ -19,8 +19,10 @@ namespace c6502::passes {
 // and the bytes that `apply_jump_table_returns` will save, are counted.
 // The labels it adds are `.jtab@N`, `.jtdef@N`, and `.jtpop@N`,
 // numbered across the program from one more than the largest already
-// there.
-asm_ast::Program apply_jump_tables(asm_ast::Program prog, const NameSet& promised = {});
+// there. `keeps` names the functions that `apply_jump_table_returns`
+// leaves alone.
+asm_ast::Program apply_jump_tables(asm_ast::Program prog, const NameSet& promised = {},
+                                   const NameSet& keeps = {});
 
 // Lets each case of a table with a `return_to` keep the pushed address
 // instead of popping it, when the rewrite saves bytes, only cases that
@@ -32,7 +34,10 @@ asm_ast::Program apply_jump_tables(asm_ast::Program prog, const NameSet& promise
 // `return_to`. In the functions in `promised`, whose every `RTS` sets N
 // and Z from A (nz_return.h), `apply_nz_returns` may put a `TAX` before
 // each new `RTS`, so a case keeps the address there only when X and the
-// flags are dead at `return_to`.
-asm_ast::Program apply_jump_table_returns(asm_ast::Program prog, const NameSet& promised = {});
+// flags are dead at `return_to`. The functions in `keeps` promise to
+// give a register back (register_promises.h), and are left alone, so
+// that each `RTS` in them is an exit from the function.
+asm_ast::Program apply_jump_table_returns(asm_ast::Program prog, const NameSet& promised = {},
+                                          const NameSet& keeps = {});
 
 }  // namespace c6502::passes

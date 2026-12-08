@@ -44,7 +44,7 @@ TEST_CASE("parse: test_param_registers.py::TestParse::test_rejected (call 1)") {
       "input-json\n"
       "\"void f(register unsigned char a [[c6502::in_z]]);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"`c6502::in_z` doesn't apply to a parameter; a parameter takes `c6502::in_a`, `c6502::in_x`, or `c6502::in_y`, or for a 2-byte parameter a pair such as `c6502::in_ay` (low byte in A, high byte in Y), or `c6502::zeropage(addr)`\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"`c6502::in_z` doesn't apply to a parameter; a parameter takes `c6502::in_a`, `c6502::in_x`, or `c6502::in_y`, or for a 2-byte parameter a pair such as `c6502::in_ay` (low byte in A, high byte in Y), `c6502::in_carry` for a `bool` that arrives in the carry flag, or `c6502::zeropage(addr)`\"}\n");
 }
 
 TEST_CASE("parse: test_param_registers.py::TestParse::test_rejected (call 2)") {
@@ -83,5 +83,5 @@ TEST_CASE("parse: test_param_registers.py::TestParse::test_rejected (call 4)") {
       "input-json\n"
       "\"void f(register unsigned char a [[c6502::in_x, c6502::in_y]]);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a pair such as `c6502::in_ay`, naming the register it arrives in, `c6502::zeropage(addr)`, naming its zero-page address, or `c6502::inline_arg`, for an argument that follows the JSR\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a pair such as `c6502::in_ay`, naming the register it arrives in, `c6502::in_carry`, for a `bool` that arrives in the carry flag, `c6502::zeropage(addr)`, naming its zero-page address, or `c6502::inline_arg`, for an argument that follows the JSR\"}\n");
 }

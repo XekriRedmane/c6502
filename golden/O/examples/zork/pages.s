@@ -254,8 +254,7 @@ set_page_first:
 
    TAY
    CPY   FIRST_Z_PAGE
-   BNE   .if_end@0
-   RTS
+   BEQ   .set_page_first@rts@0
 .if_end@0:
    LDA   FIRST_Z_PAGE
    STA   __local_set_page_first__prev_first
@@ -279,6 +278,7 @@ set_page_first:
    CMP   #$FF
    BNE   .if_else@2
    STX   LAST_Z_PAGE
+.set_page_first@rts@0:
    RTS
 .if_else@2:
    TXA
@@ -388,9 +388,9 @@ get_next_code_byte@run0:
 
    STA   disk_sector+1
    LDA   HIGH_MEM_ADDR
-   CLC
    STA   disk_buffer
    LDA   HIGH_MEM_ADDR+1
+   CLC
    RTS
 
 load_address:

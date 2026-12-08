@@ -31,8 +31,8 @@ __local_f3__4	EQU	$8B
 ; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=S,S carry=true
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f2 params= locals= indirect=false in_cycle=false
-; def f3 params=__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__it_1,__local_f3__it_0,__local_f3__l0_3,__local_f3__l0_2,__local_f3__l0_1,__local_f3__l0_0,__local_f3__2,__local_f3__3,__local_f3__pp,__local_f3__4,__local_f3__5,__local_f3__6 indirect=false in_cycle=false param_regs=A,X nz=true
-; def f4 params= locals= indirect=false in_cycle=false carry=true
+; def f3 params=__zpabi_f3__pc,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__it_1,__local_f3__it_0,__local_f3__l0_3,__local_f3__l0_2,__local_f3__l0_1,__local_f3__l0_0,__local_f3__2,__local_f3__3,__local_f3__pp,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7,__local_f3__8 indirect=false in_cycle=false param_regs=C,A,X
+; def f4 params=__zpabi_f4__pc locals= indirect=false in_cycle=false param_regs=C carry=true
 ; def f5 params= locals=__local_f5__0,__local_f5__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -215,9 +215,7 @@ f5:
    ORA   g0+1
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    CMP   g0
    LDA   #$00
@@ -243,8 +241,11 @@ f3:
 
    STA   __local_f3__pp
    STX   __local_f3__4
+   LDA   #$00
+   ROL
+   STA   __local_f3__l0_2
    LDA   g1
-   BNE   .or_true@3
+   BNE   .or_true@5
    LDA   g0+1
    BMI   .sx_neg@2
    LDA   #$00
@@ -262,16 +263,13 @@ f3:
    SBC   g2+2
    TXA
    SBC   g2+3
-   BCS   .or_true@3
+   BCS   .or_true@5
    LDA   #$00
-   STA   __local_f3__3
-   BEQ   .or_end@4
-.or_true@3:
+   BEQ   .or_end@6
+.or_true@5:
    LDA   #$01
+.or_end@6:
    STA   __local_f3__3
-   LDA   #$00
-.or_end@4:
-   STA   __local_f3__l0_1
    LDA   g2
    CMP   __local_f3__3
    LDA   g2+1
@@ -299,9 +297,18 @@ f3:
    LDA   __local_f3__1
    DEY
    STA   (__local_f3__pp),Y
-   LDA   __local_f3__3
+   LDA   __local_f3__l0_2
+   BEQ   .cond_else@7
+   LDA   __local_f3__2
+   JMP   .cond_end@8
+.cond_else@7:
+   LDA   #$06
+.cond_end@8:
+   CLC
+   ADC   __local_f3__3
    STA   __local_f3__l0_0
    LDA   #$00
+   STA   __local_f3__l0_1
    STA   __local_f3__l0_2
    STA   __local_f3__l0_3
    STA   __local_f3__it_0
@@ -356,8 +363,6 @@ f3:
    CLC
    SBC   __local_f3__3
    LDA   #$00
-   SBC   #$00
-   LDA   #$00
    ROL
    STA   HARGS
    LDY   #$00
@@ -397,17 +402,17 @@ f2:
 
    LDA   g0
    ORA   g0+1
-   BNE   .or_true@5
+   BNE   .or_true@9
    LDA   g1
-   BNE   .or_true@5
+   BNE   .or_true@9
    LDA   #$FF
    STA   $85
-   BNE   .or_end@6
-.or_true@5:
+   BNE   .or_end@10
+.or_true@9:
    LDA   #$FE
    STA   $85
    LDA   #$FF
-.or_end@6:
+.or_end@10:
    STA   $84
    ORA   #$00
    BMI   .sx_neg@6
@@ -436,21 +441,18 @@ f2:
    LDA   #$FF
    ORA   $81
    ORA   $80
-   BNE   .or_true@7
+   BNE   .or_true@11
    LDY   #$0B
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@7
-   LDA   #$00
-   BEQ   .or_end@8
-.or_true@7:
+   BNE   .or_true@11
+   BEQ   .or_end@12
+.or_true@11:
    LDA   #$01
-.or_end@8:
-   STA   $81
-   LDA   $83
+.or_end@12:
    CLC
-   ADC   $81
+   ADC   $83
    STA   $81
    LDA   $82
    ADC   #$00
@@ -579,14 +581,9 @@ f1:
    SBC   $80
    STA   $C0
    JSR   f5
-   STA   $81
-   STX   $80
-   LDA   $C0
-   EOR   $81
+   EOR   $C0
    STA   $C1
-   LDA   #$00
-   EOR   $80
-   STA   $C0
+   STX   $C0
    LDA   g0
    STA   $81
    LDA   g0+1
@@ -595,8 +592,8 @@ f1:
    CLC
    ADC   $C1
    STA   g0
-   LDA   $80
-   ADC   $C0
+   TXA
+   ADC   $80
    STA   g0+1
    LDA   g2
    STA   $81
@@ -606,8 +603,8 @@ f1:
    CLC
    ADC   $C1
    STA   $81
-   LDA   $80
-   ADC   $C0
+   TXA
+   ADC   $80
    STA   $80
    SEC
    LDA   SSP

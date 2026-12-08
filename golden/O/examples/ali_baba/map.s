@@ -772,7 +772,7 @@ setup_scene_display:
    LDA   #$00
    BEQ   .if_end@28
 .setup_scene_display@ssa_block@1:
-   LDX   #$00
+   TAX
    LDA   #$08
    JSR   tune_player
    LDA   #$14
@@ -894,7 +894,7 @@ load_scene_from_disk:
    STA   __local_load_scene_from_disk__iob
    LDA   RWTS_IOB_PTR+1
    STA   __local_load_scene_from_disk__0
-   LDA   #<SCENE_TEXT_DATA
+   LDA   #$00
    LDY   #$08
    STA   (RWTS_IOB_PTR),Y
    LDA   #>SCENE_TEXT_DATA
@@ -966,7 +966,7 @@ scene_loop:
    JMP   .loop@7_break
 .if_end@33:
    JSR   display_status_bar
-   LDA   #<SCENE_TEXT_DATA
+   LDA   #$00
    STA   TEXT_STREAM_PTR
    LDA   #>SCENE_TEXT_DATA
    STA   TEXT_STREAM_PTR+1

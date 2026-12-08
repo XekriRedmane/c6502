@@ -43,12 +43,11 @@ main:
    LDA   __local_main__i_1
    CMP   #$64
    BNE   .jcmp_skip@2
-   LDA   #$64
    STA   __local_main__i_0
    LDA   #$00
    STA   __local_main__i_1
    LDY   #$00
-   LDX   #$00
+   TAX
 .loop@1_continue:
    LDA   __local_main__i_0
    SEC
@@ -73,6 +72,6 @@ main:
    TXA
    RTS
 .if_end@1:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS

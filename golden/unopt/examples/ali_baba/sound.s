@@ -224,7 +224,8 @@ play_high_tone:
    LDA   SPKR
    LDY   #$03
    STA   (FP),Y
-.loop@2_keep_start:
+.keep@0_lo:
+.loop@2_keep1_start:
    LDY   #$01
    LDA   (FP),Y
    SEC
@@ -234,7 +235,8 @@ play_high_tone:
    LDY   #$01
    STA   (FP),Y
    ORA   #$00
-   BNE   .loop@2_keep_start
+   BNE   .loop@2_keep1_start
+.keep@0_hi:
    LDY   #$09
    LDA   (FP),Y
    LDY   #$01
@@ -312,7 +314,8 @@ play_low_tone:
    LDA   SPKR
    LDY   #$03
    STA   (FP),Y
-.loop@5_keep_start:
+.keep@1_lo:
+.loop@5_keep1_start:
    LDA   tone_padding
    LDY   #$04
    STA   (FP),Y
@@ -331,7 +334,8 @@ play_low_tone:
    LDY   #$01
    STA   (FP),Y
    ORA   #$00
-   BNE   .loop@5_keep_start
+   BNE   .loop@5_keep1_start
+.keep@1_hi:
    LDA   tone_padding
    LDY   #$07
    STA   (FP),Y

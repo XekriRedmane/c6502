@@ -640,7 +640,7 @@ get_char_record:
    CMP   #$81
    BCC   .if_end@8
    LDX   #>LOCATIONS
-   LDA   #<LOCATIONS
+   LDA   #$00
    RTS
 .if_end@8:
    LSR
@@ -659,14 +659,11 @@ get_char_record:
    BCC   .carry_inc@0
    INC   __local_get_char_record__1
 .carry_inc@0:
-   LDA   #<LOCATIONS
-   CLC
-   ADC   __local_get_char_record__0
-   TAY
    LDA   #>LOCATIONS
+   CLC
    ADC   __local_get_char_record__1
    TAX
-   TYA
+   LDA   __local_get_char_record__0
    RTS
 
 clamp_char_field:
@@ -833,7 +830,6 @@ random_in_range:
    STA   __local_random_in_range__limit
    ORA   #$00
    BNE   .if_end@16
-   LDA   #$00
    RTS
 .if_end@16:
    CMP   #$82
@@ -948,8 +944,7 @@ compute_checksum:
    CLC
    ADC   __local_compute_checksum__0
    STA   __local_compute_checksum__hi
-   LDA   __local_compute_checksum__lo
-   EOR   __local_compute_checksum__hi
+   EOR   __local_compute_checksum__lo
    STA   __local_compute_checksum__lo
    LDA   __local_compute_checksum__p_1
    CMP   __zpabi_compute_checksum__end_1
@@ -965,12 +960,12 @@ compute_checksum:
 verify_integrity:
    SUBROUTINE
 
-   LDA   #<(DISK_IO_CODE+323)
+   LDA   #$43
    STA   __zpabi_compute_checksum__end_0
-   LDA   #>(DISK_IO_CODE+323)
+   LDA   #>(DISK_IO_CODE+256)
    STA   __zpabi_compute_checksum__end_1
    LDX   #>DISK_IO_CODE
-   LDA   #<DISK_IO_CODE
+   LDA   #$00
    JSR   compute_checksum
    CPX   #$7A
    BNE   .jcmp_skip@13

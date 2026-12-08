@@ -370,7 +370,7 @@ bool is_source_error(std::string_view type) {
       "IdentifierResolutionError", "LabelResolutionError", "LoopLabelingError",
       "UnrollError", "ConstantExpressionError", "TypeCheckError", "RuntimeLayoutError",
       "ZpGlobalError", "AbiSelectionError", "RegallocError", "ZpSlotAllocationError",
-      "ZpLocalAllocationError", "FrameSizeError", "RecursionSaveError",
+      "ZpLocalAllocationError", "FrameSizeError", "RecursionSaveError", "RegisterPromiseError",
       "NotImplementedError"};
   return kTypes.count(type) != 0;
 }

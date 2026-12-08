@@ -23,7 +23,6 @@ __local_check__fail_0	EQU	$92
 __local_check__0	EQU	$93
 __local_check__1	EQU	$94
 __local_check__2	EQU	$95
-__local_check__3	EQU	$96
 __local_check__v0	EQU	$97
 
 ; @zp-link-meta-begin
@@ -155,12 +154,9 @@ check:
    ORA   __zpabi_check__v3_3
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_check__3
-   LDA   #$00
-   BEQ   .and_end@3
+   BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_check__3
 .and_end@3:
    STA   __local_check__2
    LDA   __zpabi_check__v2_0
@@ -181,14 +177,9 @@ check:
    LDA   #$01
 .lnot_end@3:
    STA   __local_check__0
-   LDA   __local_check__3
-   CMP   __local_check__0
    LDA   __local_check__2
-   SBC   #$00
-   BVC   .jcmp_novf@4
-   EOR   #$80
-.jcmp_novf@4:
-   BPL   .if_end@4
+   CMP   __local_check__0
+   BCS   .if_end@4
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
@@ -225,42 +216,42 @@ check:
 .if_end@8:
    LDA   __zpabi_check__v1_1
    CMP   #$FF
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@4
    LDA   __zpabi_check__v1_0
    CMP   #$FF
    BEQ   .if_end@9
-.jcmp_skip@5:
+.jcmp_skip@4:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@9:
    LDA   __zpabi_check__v4_3
    CMP   #$FF
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v4_2
    CMP   #$FF
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v4_1
    CMP   #$FF
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v4_0
    CMP   #$FF
    BEQ   .if_end@10
-.jcmp_skip@6:
+.jcmp_skip@5:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@10:
    LDA   __zpabi_check__v3_3
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v3_2
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v3_1
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v3_0
    CMP   #$06
    BEQ   .if_end@11
-.jcmp_skip@7:
+.jcmp_skip@6:
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

@@ -65,14 +65,20 @@ module ASM2 {
         | Dec(operand dst)
         | Push(operand src)
         | Pop(operand dst)
-        -- PHP / PLP. Only the `Ret` lowering emits them, to keep a
-        -- carry-flag return value across the frame teardown.
+        -- PHP / PLP. The `Ret` lowering emits them, to keep a
+        -- carry-flag return value across the frame teardown, and so
+        -- does the expansion of an asm `Call` of `__c6502_php` or
+        -- `__c6502_plp`.
         -- SED / CLD. Only the expansion of asm `DecimalArith` emits
         -- them, around its ADC or SBC chain.
+        -- SEI / CLI. Only the expansion of an asm `Call` of
+        -- `__c6502_sei` or `__c6502_cli` emits them.
         | SetDecimal
         | ClearDecimal
         | PushStatus
         | PullStatus
+        | SetInterruptDisable
+        | ClearInterruptDisable
         | Xor(operand src1, operand src2, operand dst)
         | And(operand src, operand dst)
         | Or(operand src, operand dst)

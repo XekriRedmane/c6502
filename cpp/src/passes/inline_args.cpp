@@ -334,12 +334,19 @@ std::optional<Plan> plan_call(const std::vector<ir::Type_instruction>& instrs, s
   return plan;
 }
 
+bool saves_a(const Callee& callee) {
+  return std::find(callee.reg_args.begin(), callee.reg_args.end(), "A") !=
+         callee.reg_args.end();
+}
+
+bool saves_y(const Callee& callee) {
+  return callee.keeps_y ||
+         std::find(callee.reg_args.begin(), callee.reg_args.end(), "Y") !=
+             callee.reg_args.end();
+}
+
 long saves_of(const Callee& callee) {
-  long n = 0;
-  for (const auto& r : callee.reg_args) {
-    n += r == "A" || r == "Y" ? 1 : 0;
-  }
-  return n;
+  return (saves_a(callee) ? 1 : 0) + (saves_y(callee) ? 1 : 0);
 }
 
 std::vector<ir::Type_instruction> helper_entry(const Callee& callee) {
@@ -353,10 +360,8 @@ std::vector<ir::Type_instruction> helper_entry(const Callee& callee) {
 }
 
 std::vector<ir::Type_instruction> self_entry(const Callee& callee) {
-  const bool save_a =
-      std::find(callee.reg_args.begin(), callee.reg_args.end(), "A") != callee.reg_args.end();
-  const bool save_y =
-      std::find(callee.reg_args.begin(), callee.reg_args.end(), "Y") != callee.reg_args.end();
+  const bool save_a = saves_a(callee);
+  const bool save_y = saves_y(callee);
   const int n = static_cast<int>(callee.slots.size());
   std::vector<ir::Type_instruction> out;
   if (save_a) {

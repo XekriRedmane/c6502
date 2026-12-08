@@ -62,13 +62,15 @@ TEST_CASE("remat: a byte read through a pointer is read again in place of its sl
 }
 
 TEST_CASE("remat: a byte read through a pointer stays in its slot across what may change it") {
-  // A store to memory other than a slot may reach the byte, a store to
-  // the slot at $40 changes the pointer, and a write of Y moves it, as
+  // A store to memory other than a slot may reach the byte, including a
+  // `ZP` cell at $90 that the pointer may point at, a store to the slot
+  // at $40 changes the pointer, and a write of Y moves it, as
   // does the `LDY #3` that reads a frame byte. The store to the slot then
   // stays for the read after it, and so does the `EOR` of the slot before
   // it, which costs the same as an `EOR` through the pointer.
   for (const std::string between :
        {"    Mov(Reg(A) Data(\"g\" 0) false)\n",
+        "    Mov(Reg(A) ZP(144 0) false)\n",
         "    Mov(Reg(A) Data(\"__local_f__p\" 0) false)\n",
         "    Inc(Reg(Y))\n",
         "    Or(Frame(3) Reg(A))\n",
@@ -146,6 +148,49 @@ int main(void) {
   for (const bool optimize : {false, true}) {
     INFO("optimize=" << optimize);
     CHECK(build_sim(src, optimize).run().return_int() == (30 ^ 15));
+  }
+}
+
+TEST_CASE("remat sim: a byte in zero page written between two reads through a pointer") {
+  // Each pointer points at a zero-page byte that the code then writes
+  // directly, a user object with `[[c6502::zeropage]]` in `f` and `g`,
+  // and a local whose address escapes in `h`, so the second read has to
+  // see the new value. Each returns 0x33 ^ ((0x5A ^ 0x33) & 0x0F).
+  const char* src = R"c(
+#include <stdint.h>
+uint8_t z [[c6502::zeropage]];
+uint8_t pair [[c6502::zeropage]][2];
+uint8_t m = 0x0F;
+uint8_t *p;
+uint8_t *gp;
+uint8_t f(uint8_t c) {
+    uint8_t s = *p;
+    z = c;
+    return s ^ ((*p ^ s) & m);
+}
+uint8_t g(uint8_t *q, uint8_t c) {
+    uint8_t s = *q;
+    *q = c;
+    return s ^ ((*q ^ s) & m);
+}
+void take(uint8_t *q) { gp = q; }
+uint8_t h(uint8_t c) {
+    uint8_t local = 0x33;
+    take(&local);
+    uint8_t s = *gp;
+    local = c;
+    return s ^ ((*gp ^ s) & m);
+}
+int main(void) {
+    z = 0x33;
+    p = &z;
+    pair[0] = 0x33;
+    return f(0x5A) == 0x3A && g(pair, 0x5A) == 0x3A && h(0x5A) == 0x3A;
+}
+)c";
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int() == 1);
   }
 }
 

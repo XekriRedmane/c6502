@@ -109,6 +109,13 @@ Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbo
   AssembledProgram assembled = assemble(program, origin, extra);
   const auto main = assembled.symbols.find("main");
   if (main == assembled.symbols.end()) throw std::invalid_argument("program has no `main` function");
+  // The soft stack grows down from `kSspInit`, so a program that runs
+  // past it would have its own bytes overwritten by the first frame.
+  if (assembled.origin <= kSspInit && assembled.code_end > kSspInit) {
+    throw std::invalid_argument("the program runs from $" + hex4(assembled.origin) + " to $" +
+                                hex4(assembled.code_end - 1) +
+                                ", over the soft stack, which starts at $" + hex4(kSspInit));
+  }
   const std::optional<std::int64_t> init = lookup(assembled.symbols, "__zp_init");
   install_runtime(assembled.image, sim.runtime, main->second, init);
   start(sim, std::move(assembled.image));

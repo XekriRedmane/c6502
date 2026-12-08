@@ -75,8 +75,9 @@ struct WideForm {
   bool (*test)(long long a, long long k);
 };
 
-// `k` as a C constant of `type`. A literal of the most negative value is
-// the negation of one that doesn't fit, so it's written as a difference.
+// Returns `k` as a C constant of `type`. A literal of the most negative
+// value is the negation of one that doesn't fit, so it's written as a
+// difference.
 std::string constant(const char* type, long long k) {
   const std::string value =
       k == -2147483647LL - 1 ? "-2147483647L - 1" : std::to_string(k) + "L";

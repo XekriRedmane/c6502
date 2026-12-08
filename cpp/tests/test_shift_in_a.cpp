@@ -152,8 +152,6 @@ TEST_CASE("shift_in_a moves a loop of one-bit shifts onto A") {
                       kStaM, kRtsA})));
   }
   SUBCASE("the flags are read after the load") {
-    // The load stays for the flags, and the loop still runs on A, with
-    // `STA M` after it.
     CHECK(run(loop(variable, R"(Branch(EQ ".z") Label(".z"))", true)) ==
           expect(seq({kStaM, variable, R"(Label(".l") LogicalShiftRight(Reg(A)) Dec(Reg(X)))",
                       R"(Branch(NE ".l") Label(".d"))", kStaM, kLdaM,

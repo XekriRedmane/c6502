@@ -58,10 +58,10 @@ std::optional<int> imm_byte(const ir::Type_operand& op) {
 
 ir::Type_operand imm_of(int k) { return ir::Imm{.value = k}; }
 
-// The value that `op` puts in a register, when it's a constant byte.
-// A symbol's byte is known only after the last peephole sweep, since the
-// sweep's passes fold the stores of `#<sym` and `#>sym` that they see
-// spelled out.
+// Returns the value that `op` puts in a register, when it's a constant
+// byte or a symbol's byte. A symbol's byte is followed only because this
+// pass runs after the last peephole sweep, whose passes fold the stores
+// of `#<sym` and `#>sym` that they see spelled out.
 std::optional<ir::Type_operand> known_value(const ir::Type_operand& op) {
   if (const std::optional<int> k = imm_byte(op)) {
     return imm_of(*k);

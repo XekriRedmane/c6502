@@ -1394,7 +1394,7 @@ TEST_CASE("short_jumps: a branch over a branch on the opposite condition goes") 
 
 // `f`'s entry `JMP .test` becomes `BEQ` past the test, since A and N
 // and Z hold `i` as the test's load would leave them. In `g` an `STX`
-// comes between the load and the jump, in `h` the byte stored isn't
+// comes between the store and the jump, in `h` the byte stored isn't
 // the one tested, and in `k` the code after the jump isn't the loop's
 // body, so their jumps stay.
 TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {

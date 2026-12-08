@@ -686,12 +686,14 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
     if (!src_range) {
       return;
     }
-    // A conversion that reads the source at its own signedness keeps
-    // every value, so the source's range is the part of `r` its type
-    // holds. Any other conversion keeps each value both types hold and
-    // maps every other value of the source outside that set, so only a
-    // range inside the set bounds the source.
-    if ((src_range->lo < 0) == reads_sign) {
+    // A conversion that reads the source at its own signedness, into a
+    // type that holds every value of the source's, keeps every value,
+    // so the source's range is the part of `r` its type holds. Any other
+    // conversion keeps each value both types hold and maps every other
+    // value of the source outside that set, so only a range inside the
+    // set bounds the source. A sign extend of a `signed char` into an
+    // `unsigned int` takes -84 to 65452, which a test `u >= 19` passes.
+    if ((src_range->lo < 0) == reads_sign && within(*src_range, *own)) {
       const Interval s{std::max(r.lo, src_range->lo), std::min(r.hi, src_range->hi)};
       if (s.lo <= s.hi) {
         self(self, sv->name, s, head, depth + 1);

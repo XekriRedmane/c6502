@@ -47,4 +47,56 @@ int main(int col) { return a + b + col; }
 )c").return_int() & 0xFFFF) == 300);
 }
 
+// Reads and writes through a `const` pointer static that holds a static's
+// address, at offsets past the first page of the object, and a copy
+// through a local pointer to a static plus a constant.
+TEST_CASE("static_const_fold sim: accesses through a pointer to a static") {
+  const auto [a, b] = both_paths(R"c(#include <stdint.h>
+struct block { uint8_t tag; uint16_t length; };
+uint8_t STORE[600];
+static uint8_t *const VARS = &STORE[10];
+static uint8_t *const FAR = &STORE[400];
+char path[40];
+char text[20] = "ABCDEFGHIJKLMNOPQRS";
+uint8_t len = 12;
+uint8_t load(uint8_t *at) { at[1] = 0xCA; at[2] = 0x01; return 0; }
+uint16_t use(char *p) { return (uint16_t)(p[0] + p[11] * 3); }
+int main(void) {
+  const struct block *blk = (const struct block *)VARS;
+  uint16_t r = 0;
+  if (load(VARS) == 0 && blk->length == 458) r += 1;
+  for (uint8_t i = 0; i < 150; i++) FAR[i] = (uint8_t)(i * 3);
+  r += FAR[149] + STORE[401] * 5;
+  char *name = path + 5;
+  for (uint8_t i = 0; i < len; i++) name[i] = text[i];
+  r += use(name);
+  return (int)(r & 0x7FFF);
+}
+)c");
+  CHECK(a == b);
+}
+
+// A pointer static that isn't `const` can change, so reads through it
+// stay indirect. A zero-page base with an offset can't be an absolute
+// base, so its accesses stay indirect too, and both give the same
+// results as without -O.
+TEST_CASE("static_const_fold sim: pointers that don't fold to an address") {
+  const auto [a, b] = both_paths(R"c(#include <stdint.h>
+uint8_t ONE[50];
+uint8_t TWO[50];
+uint8_t ZP [[c6502::zeropage]][20];
+static uint8_t *VAR = &ONE[3];
+static uint8_t *const NEAR = &ZP[2];
+void swap(void) { VAR = &TWO[7]; }
+int main(void) {
+  for (uint8_t i = 0; i < 10; i++) VAR[i] = (uint8_t)(i + 1);
+  swap();
+  for (uint8_t i = 0; i < 10; i++) VAR[i] = (uint8_t)(i * 7);
+  for (uint8_t i = 0; i < 10; i++) NEAR[i] = (uint8_t)(i + 40);
+  return ONE[5] + TWO[9] * 3 + ZP[2] + ZP[11] * 5;
+}
+)c");
+  CHECK(a == b);
+}
+
 }  // namespace c6502::suite

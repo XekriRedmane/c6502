@@ -41,3 +41,45 @@ TEST_CASE("static_const_fold: the constants of an add combine") {
   CHECK_FALSE(suite::contains(text, "#$64"));
   CHECK_FALSE(suite::contains(text, "#$C8"));
 }
+
+// Ultima I's title_redraw reads a member through `GAME_VARS`, a `const`
+// pointer static that holds MAP_BASE's address, and passes the pointer
+// to a call as well. The member is read with absolute operands, and no
+// pointer is built in zero page for `(p),Y`.
+TEST_CASE("static_const_fold: a read through a const pointer static is absolute") {
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "struct block { uint8_t tag; uint16_t length; };\n"
+      "uint8_t STORE[300];\n"
+      "static uint8_t *const VARS = &STORE[10];\n"
+      "uint8_t load(uint8_t *at);\n"
+      "int main(void) {\n"
+      "  const struct block *b = (const struct block *)VARS;\n"
+      "  if (load(VARS) == 0 && b->length == 458) return 1;\n"
+      "  return 0;\n"
+      "}\n",
+      true);
+  CHECK(suite::contains(text, "STORE+11"));
+  CHECK_FALSE(suite::contains(text, "),Y"));
+}
+
+// Ultima I's load_cached copies a name to `ram_path + 5` through a local
+// pointer that it passes to a call afterwards. The copy writes
+// `ram_path+5,X` or `,Y` with the index, where it wrote through the
+// pointer in zero page.
+TEST_CASE("static_const_fold: a pointer to a static plus a constant indexes it absolutely") {
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "char path[40];\n"
+      "char text[20];\n"
+      "uint8_t len;\n"
+      "void use(char *p);\n"
+      "void copy(void) {\n"
+      "  char *name = path + 5;\n"
+      "  for (uint8_t i = 0; i < len; i++) name[i] = text[i];\n"
+      "  use(name);\n"
+      "}\n",
+      true);
+  CHECK(suite::contains(text, "path+5,"));
+  CHECK_FALSE(suite::contains(text, "),Y"));
+}

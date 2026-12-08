@@ -195,9 +195,6 @@ namespace c6502::suite {
 
 namespace {
 
-// A `switch` of constants into one variable, an `if` chain of compares
-// of one byte, and the same chain whose register is read past the
-// store, each run on every value of interest.
 const char* const kLateSource = R"c(
 #include <stdint.h>
 uint8_t choice;
@@ -267,7 +264,6 @@ TEST_CASE("constant select sim: the arms that late_select_constant takes give ea
 }
 
 TEST_CASE("constant select: a switch of constants loads each before its compare") {
-  // No case keeps an arm of its own that jumps to the store.
   const std::string text = codegen(kLateSource, Pipeline::kOptimized);
   for (const std::string& line : function_body(text, "pick")) {
     CHECK_FALSE(line.starts_with("JMP"));
@@ -290,9 +286,8 @@ void check_late(const std::string& input, const std::string& expected,
         c6502::asdl::dump(c6502::asdl::load<ir::Program>(expected)));
 }
 
-// `CMP #80; BEQ .c1; CMP #87; BEQ .c2; LD{reg} #0; JMP .end; .c1: LD{reg}
-// #1; JMP .end; .c2: LD{reg} #2; .end: ST{reg} t`, a `switch` of
-// constants on A, with `after` after the store.
+// Returns a `switch` of constants on A into `reg`, which is stored to
+// `t`, with `after` after the store.
 std::string chain(const std::string& reg, const std::string& after = "") {
   return "Program([\n"
          "  Function(\"f\" false [] [\n"
@@ -314,7 +309,8 @@ std::string chain(const std::string& reg, const std::string& after = "") {
          "])\n";
 }
 
-// The constants of `chain`, each loaded into `reg` before its compare.
+// Returns `chain(reg, after)` as `apply_late_select_constant` leaves it
+// when `reg` is X or Y.
 std::string chain_loaded(const std::string& reg, const std::string& after = "") {
   return "Program([\n"
          "  Function(\"f\" false [] [\n"

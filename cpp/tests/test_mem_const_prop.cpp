@@ -278,10 +278,9 @@ TEST_CASE("mem_const_prop: a known byte read by an Xor becomes an immediate") {
       "])\n");
 }
 
-// The way past `LDA m; SBC #0; BCS` has m = 0, which the high byte of a
-// 16-bit `m < 15` proves, so storing 0 there keeps only the load. The
-// way past `LDA n; CMP #7; BNE` has n = 7, and A holds 7 too, so the
-// `STA n` goes whole.
+// The way past `LDA m+1; SBC #0; BCS` has m+1 = 0, so storing 0 there
+// keeps only the load. The way past `LDA n; CMP #7; BNE` has n = 7, and
+// A holds 7 too, so the `STA n` goes whole.
 TEST_CASE("mem_const_prop: a store of the value a branch proved goes") {
   check_pass_case(
       "mem_const_prop",

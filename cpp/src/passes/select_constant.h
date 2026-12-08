@@ -19,10 +19,10 @@ asm_ast::Program apply_select_constant(asm_ast::Program prog);
 // a branch enters, `Bcc .arm` ... `.arm: LDr #k; JMP .end`, which a
 // `switch` makes of each case, as `LDr #k; Bcc .end`, with the arm
 // gone. Where every way into a join `.end: STA s` loads A with a
-// constant, and A is still read on the ways past the arms, the loads
-// and the store change to X or Y when that lets more arms go. The
-// functions of `promised`, which set N and Z at their returns
-// (nz_return.h), and the functions with a jump table are left alone.
+// constant, the loads and the store change to X or Y when that lets
+// more arms go. The functions of `promised`, which set N and Z at their
+// returns (nz_return.h), and the functions with a jump table are left
+// alone.
 asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised);
 
 }  // namespace c6502::passes

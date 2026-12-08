@@ -222,8 +222,7 @@ bool rewrite_taken(Instructions& instrs) {
     ir::Type_instruction load = instrs[e];
     std::get<ir::Branch>(instrs[b]).target = jump->target;
     instrs.erase(instrs.begin() + static_cast<long>(s), instrs.begin() + static_cast<long>(e) + 2);
-    // A jump over the arm now jumps to the next instruction, and no
-    // pass after this one drops it.
+    // A jump over the arm now jumps to the next instruction.
     if (const auto* over = as<ir::Jump>(instrs[s - 1]);
         over != nullptr && over->reg_args.empty() && label_at(instrs, s, over->target)) {
       instrs.erase(instrs.begin() + static_cast<long>(s) - 1);
@@ -253,7 +252,8 @@ const ir::Mov* constant_into_a(const Instructions& instrs, long i) {
 // value in `reg` in place of A: each way in that loads A with a constant
 // loads `reg`, and the join's `STA m` becomes a store of `reg`. Returns
 // none when a way in doesn't load A with a constant right before it,
-// a branch enters, or `reg` or A is live after the store.
+// a branch enters, fewer than two ways enter, or `reg` or A is live
+// after the store.
 std::optional<Instructions> renamed_join(const Instructions& instrs, const LabelMap& labels,
                                          const redundant_compare::LabelRefs& refs, std::size_t s,
                                          const ir::Type_reg& reg) {
@@ -334,10 +334,10 @@ asm_ast::Program apply_select_constant(asm_ast::Program prog) {
 
 asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised) {
   for (auto& tl : prog.top_level) {
-    // A promised function's N and Z are live at its returns, which
-    // `flags_dead_at` takes for the end of a path. So are the registers
-    // at an `RTS` that `apply_jump_table_returns` makes, which goes on
-    // after the table.
+    // The liveness walks take a return for the end of every path. A
+    // promised function's returns read N and Z, and an `RTS` that
+    // `apply_jump_table_returns` puts in a case goes on at the table's
+    // `return_to`.
     auto* fn = as<ir::Function>(tl);
     if (fn == nullptr || promised.contains(fn->name) ||
         std::any_of(fn->instructions.begin(), fn->instructions.end(),

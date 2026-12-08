@@ -687,8 +687,8 @@ class FunctionRewriter {
   }
 };
 
-// Returns whether the value in `t`, a register or a byte of memory,
-// is read on no path forward from `instrs[idx]`, before or after it.
+// Returns whether the value that X, Y, or the byte `t` holds after
+// `instrs[idx]` is read on no path forward. It returns false for A.
 bool dead_at_or_after(const ir::Function& fn, std::size_t idx, const ir::Type_operand& t,
                       const AsmContext& ctx, const SymbolAddrs* slots) {
   if (const auto* r = as<ir::Reg>(t)) {

@@ -359,9 +359,8 @@ bool is_imm(const ir::Type_operand& op, asdl::Int value) {
 //   LDA m; CMP #k; BNE          m and A are k
 //   LDA m; SBC #0; BCS          m is 0 and A is $FF
 //
-// The last is the high byte of a 16-bit `m < k` with k below 256. The
-// carry comes out clear only when the low byte's compare borrowed and
-// `m - 0` borrowed again, which takes m = 0.
+// `SBC #0` clears the carry only when the carry was clear before it and
+// m is 0.
 void add_branch_facts(const Instructions& instrs, std::size_t i, BlockState& state) {
   const auto& br = std::get<ir::Branch>(instrs[i]);
   if (i < 1) {
@@ -399,9 +398,10 @@ void add_branch_facts(const Instructions& instrs, std::size_t i, BlockState& sta
   }
 }
 
-// Returns what replaces a store of the value its byte already holds: a
-// constant's `LDA #k; STA m` keeps only its load, which sets A and the
-// flags as before, and a `STA m` goes.
+// Returns none when the store at `instr` stays, and otherwise what
+// replaces it. A store of the constant its byte already holds becomes
+// the `LDA #k` of its `LDA #k; STA m`, which sets A and the flags as
+// before. A `STA m` of A holding the byte's value becomes nothing.
 std::optional<std::optional<ir::Type_instruction>> known_store(const ir::Type_instruction& instr,
                                                                const BlockState& state) {
   const auto* mov = as<ir::Mov>(instr);
@@ -433,8 +433,6 @@ void rewrite_function(ir::Function& fn) {
   for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
     ir::Type_instruction instr = std::move(fn.instructions[i]);
     if (isa<ir::Branch>(instr)) {
-      // The way past a branch is reached from the branch alone, so what
-      // held before it holds there too.
       out.push_back(std::move(instr));
       add_branch_facts(out, out.size() - 1, state);
       continue;

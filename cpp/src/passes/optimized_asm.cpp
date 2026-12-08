@@ -131,8 +131,6 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   }
   pass_order::ran("join_sink");
   prog = apply_join_sink(std::move(prog));
-  // After `join_sink`, which sinks the tails that the ways into a join
-  // share and which a rewrite on one way would make differ.
   pass_order::ran("branch_known_a");
   prog = apply_branch_known_a(std::move(prog), promised);
   pass_order::ran("reach_layout");

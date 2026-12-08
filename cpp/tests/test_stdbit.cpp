@@ -313,7 +313,8 @@ TEST_CASE("stdbit: unused declarations leave nothing in the output") {
 TEST_CASE("stdbit: the leading zeros of a byte") {
   // Shift a copy right until it's zero, counting down from 8. The copy
   // and the count are values the loop carries round, in X and Y. A is
-  // 0 when the loop's `BNE` falls through, so it stores the high byte.
+  // 0 when the loop's `BNE` falls through, so `STA r+1` stores the high
+  // byte from A.
   CHECK(f_body("stdc_leading_zeros(c)", "unsigned char c; unsigned r;") ==
         std::vector<std::string>{"LDX c", "LDY #$08", "BNE .stdbit_test@2", ".stdbit_body@1:",
                                  "TXA", "LSR", "TAX", "DEY", ".stdbit_test@2:", "TXA",

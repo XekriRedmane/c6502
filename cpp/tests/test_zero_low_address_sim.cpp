@@ -1,7 +1,7 @@
 // The add of an index to the address of an object at a fixed address
-// whose low byte is 0, which `translate_get_address` gives `Imm(0)` for
-// that byte and `absorb_zero_load` folds into a copy of the index's low
-// byte.
+// whose low byte is 0. `translate_get_address` gives that byte as
+// `Imm(0)`, and `absorb_zero_load` folds the add into a copy of the
+// index's low byte.
 #include <string>
 #include <utility>
 #include <variant>

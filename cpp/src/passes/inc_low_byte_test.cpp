@@ -71,14 +71,15 @@ std::string fresh_label(const Instructions& instrs) {
 }
 
 // Returns the function with the test `LDA x0; ORA x1; ...; BNE/BEQ T`
-// at `label + 1` moved onto the INC chain that starts at `i`, when the
-// test reads each byte that the chain increments once (`++n != 0` of a
-// 16-bit `n`). The value is 0 only when the last `INC` wraps, since
-// every earlier one that doesn't wrap leaves its byte nonzero and skips
-// the rest. So `INC m0; BNE T; INC m1; BNE T` is `!= 0`, and `INC m0;
-// BNE done; INC m1; BEQ T; done:` is `== 0`. A is dead after the test
-// either way. Where the value isn't 0, N comes from the byte the chain
-// stopped at in place of the whole value, so N and Z are dead there.
+// at `label + 1` moved onto the INC chain whose `BNE`s are
+// `chain_branches`, when the test reads each byte of `incremented` once
+// (`++n != 0` of a 16-bit `n`). The value is 0 only when the last `INC`
+// wraps, since every earlier one that doesn't wrap leaves its byte
+// nonzero and skips the rest. So `INC m0; BNE T; INC m1; BNE T` is
+// `!= 0`, and `INC m0; BNE done; INC m1; BEQ T; done:` is `== 0`. A
+// must be dead on both ways out of the test. Where the value isn't 0, N
+// comes from the byte the chain stopped at in place of the whole value,
+// so the flags must be dead there.
 std::optional<Instructions> whole_value_test(const Instructions& instrs,
                                              const std::set<std::size_t>& chain_branches,
                                              std::size_t label,

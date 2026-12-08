@@ -137,11 +137,10 @@ const ir::Type_operand* right_shift_of_memory(const ir::Type_instruction& instr)
 
 // Returns the index of the branch of `LDA M; AND #$01; <shifts>; ORA
 // #$00; BEQ/BNE` at `i`, where the shifts are `LSR` and `ROR` of plain
-// memory that end with the first one of M. That
-// is the bit that `x & 1` saves before `x >>= 1`, tested after the
-// shift. The shift of M puts the same bit in C, and the instructions
-// between leave C, so `<shifts>; BCC/BCS` does the same when A, N, and
-// Z are dead after the branch.
+// memory that end with the first one of M. The branch tests the bit
+// that `x & 1` saves before `x >>= 1`. The shift of M puts the same bit
+// in C, and the `ORA` after it leaves C, so `<shifts>; BCC/BCS` does
+// the same when A, N, and Z are dead after the branch.
 std::optional<std::size_t> saved_bit_branch(Instrs instrs, std::size_t i) {
   const auto* load = as<ir::Mov>(instrs[i]);
   if (load == nullptr || load->is_volatile || !is_reg_a(load->dst) ||

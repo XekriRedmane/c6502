@@ -423,10 +423,9 @@ Instrs Translator::translate_indirect_call(const tac::IndirectCall& call) {
 // compound `LoadAddress` that the emitter writes as `CLC; LDA; ADC`.
 //
 // An object at a fixed address whose low byte is 0, such as a hi-res
-// page at $2000, gets `Imm(0)` for the low byte. The add of an index to
-// the address then starts with `LDA #0; CLC; ADC`, which the asm
-// optimizer folds into a copy of the index's low byte
-// (`absorb_zero_load`), and the zero is shared with other zero stores.
+// page at $2000, gets `Imm(0)` for the low byte, so that
+// `absorb_zero_load` can fold the add of an index into a copy of the
+// index's low byte.
 Instrs Translator::translate_get_address(const tac::GetAddress& instr) {
   const auto* var = as<tac::Var>(instr.operand);
   if (var == nullptr) {

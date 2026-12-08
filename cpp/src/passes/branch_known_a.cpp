@@ -97,9 +97,6 @@ State transfer(const ir::Type_instruction& ins, const State& s, const NameSet& p
       if (is_reg_a(m->src)) {
         return State{.a = s.a, .nz_from_a = true};
       }
-      // `check_nz_returns` takes an `LDX #k` or `LDY #k` to set N and Z
-      // from something other than A, whatever A holds, so a drop that
-      // relied on them being the same would fail that check.
       return kills_a(ins) ? lost : a_kept;
     }
     if (y_setup) {

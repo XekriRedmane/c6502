@@ -422,18 +422,18 @@ TEST_CASE("branch_to_next_drop: test_branch_to_next_drop.py::TestJumpToNextDrop:
       "Program([\n"
       "  Function(\"f\" false [] [\n"
       "    Jump(\".b\" [])\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" false [] [\n"
       "    Jump(\".b\" [])\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -451,7 +451,7 @@ TEST_CASE("branch_to_next_drop: test_branch_to_next_drop.py::TestJumpToNextDrop:
       "    Jump(\".b\" [])\n"
       "    Label(\".a\")\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -459,7 +459,7 @@ TEST_CASE("branch_to_next_drop: test_branch_to_next_drop.py::TestJumpToNextDrop:
       "  Function(\"f\" false [] [\n"
       "    Label(\".a\")\n"
       "    Label(\".b\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -478,7 +478,7 @@ TEST_CASE("branch_to_next_drop: test_branch_to_next_drop.py::TestJumpToNextDrop:
       "    Branch(CC \".top\")\n"
       "    Jump(\".done\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -487,7 +487,7 @@ TEST_CASE("branch_to_next_drop: test_branch_to_next_drop.py::TestJumpToNextDrop:
       "    Label(\".top\")\n"
       "    Branch(CC \".top\")\n"
       "    Label(\".done\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

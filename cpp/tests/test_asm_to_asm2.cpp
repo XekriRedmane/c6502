@@ -371,7 +371,7 @@ TEST_CASE("lower_to_asm2: TestRetExpansion.test_callee_restores_emit_pairs (call
       false,
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Ret(0 2 true false [192 193] false)\n"
+      "    Ret(0 2 true false [192 193] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -410,7 +410,7 @@ TEST_CASE("lower_to_asm2: TestRetExpansion.test_callee_restores_emit_pairs (call
       false,
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Ret(0 2 true false [] false)\n"
+      "    Ret(0 2 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -445,7 +445,7 @@ TEST_CASE("lower_to_asm2: TestRetExpansion.test_save_a_false_skips_push_pop (cal
       false,
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Ret(0 3 false false [] false)\n"
+      "    Ret(0 3 false false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -478,7 +478,7 @@ TEST_CASE("lower_to_asm2: TestRetExpansion.test_with_frame_save_a_true (call 1)"
       false,
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Ret(0 3 true false [] false)\n"
+      "    Ret(0 3 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -513,7 +513,7 @@ TEST_CASE("lower_to_asm2: TestRetExpansion.test_zero_dimensions_just_return (cal
       false,
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"

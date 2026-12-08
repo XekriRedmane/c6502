@@ -316,7 +316,7 @@ tail_v:
 f2:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 6 local bytes, 6 callee-saved bytes
+   ; prologue: 0 arg bytes, 6 local bytes, 6 callee-saved bytes
    SEC
    LDA   SSP
    SBC   #$08
@@ -520,7 +520,7 @@ f2:
    CMP   $80
    LDA   #$00
    ROL
-   STA   $83
+   STA   $82
    LDA   g0
    ORA   #$01
    STA   HARGS+4
@@ -539,9 +539,8 @@ f2:
    STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+12
-   STA   $82
-   LDA   HARGS+13
    STA   $81
+   LDY   HARGS+13
    LDA   $C5
    CMP   $C5
    BNE   .cmp_true@8
@@ -551,29 +550,20 @@ f2:
    LDA   #$01
 .cmp_end@9:
    CLC
-   ADC   $82
-   STA   $80
+   ADC   $81
+   TAX
    BCC   .carry_inc@2
-   INC   $81
+   INY
 .carry_inc@2:
-   LDY   #$09
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDA   $83
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   $80
-   INY
-   STA   (DPTR),Y
-   LDA   $81
-   INY
-   STA   (DPTR),Y
+   LDA   $82
 
    ; epilogue
-   DEY
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY
@@ -593,7 +583,7 @@ f2:
    STA   $C5
    CLC
    LDA   FP
-   ADC   #$0A
+   ADC   #$08
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -606,6 +596,11 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 f1:

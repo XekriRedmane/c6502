@@ -22,7 +22,7 @@ std::string fn(const std::string& name, const std::string& end) {
 
 std::string jump(const std::string& target) { return R"(Jump(")" + target + R"(" []))"; }
 
-const std::string kReturn = "Return(false false false)";
+const std::string kReturn = "Return(false false false false)";
 
 struct Result {
   // The names in the new order, with `-` after each function whose
@@ -88,7 +88,7 @@ TEST_CASE("fall_through_order: a table's last case runs on into the function it 
   // `.after`. The last case is the end of `t`, and running on into `g`
   // leaves the same address on the stack for `g`'s `RTS`.
   const Result r = run(fn("g", kReturn) + R"(Function("t" true [] [
-    JumpTable(".jtab@0" "Y" 0 [".a" ".b"] ".after") Label(".after") Return(false false false)
+    JumpTable(".jtab@0" "Y" 0 [".a" ".b"] ".after") Label(".after") Return(false false false false)
     Label(".a") Jump("h" []) Label(".b") Jump("g" [])]))");
   CHECK(r.order == "t- g ");
   CHECK(r.falls == FallThroughs{{"t", "g"}});
@@ -101,7 +101,7 @@ TEST_CASE("fall_through_order: leaves pairs it can't make") {
   sections["g"] = SectionInfo{.section = ".text.other"};
   const Result r = run(fn("a", jump("g")) + fn("g", kReturn) + fn("b", jump("s")) +
                            fn("s", kReturn) + fn("c", jump("h")) +
-                           R"(Function("e" true [] [Jump(".x" []) Label(".x") Return(false false false)]))",
+                           R"(Function("e" true [] [Jump(".x" []) Label(".x") Return(false false false false)]))",
                        sections, {"s"});
   CHECK(r.order == "a g b s c e ");
   CHECK(r.falls.empty());

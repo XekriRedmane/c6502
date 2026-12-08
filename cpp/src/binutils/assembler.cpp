@@ -701,6 +701,9 @@ class Assembler {
     if (v.select != Byte::kWhole) return true;
     if (const auto value = known_value(v, w)) return *value >= 0 && *value <= 0xFF;
     if (link_outside_zp_.contains(*v.symbol)) return false;
+    // A zero-page object of the metadata with no `EQU` line is an
+    // `extern` one, which the linker places in zero page.
+    if (zp_objects_.contains(*v.symbol)) return v.addend < 0x100;
     return is_runtime_name(*v.symbol) && v.addend < 0x100;
   }
 

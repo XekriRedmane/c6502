@@ -501,12 +501,14 @@ check:
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@18:
-   LDX   #$03
-.check@reroll@0:
-   LDA   v0,X
-   STA   HARGS,X
-   DEX
-   BPL   .check@reroll@0
+   LDA   v0
+   STA   HARGS
+   LDA   v0+1
+   STA   HARGS+1
+   LDA   v2
+   STA   HARGS+2
+   LDA   v2+1
+   STA   HARGS+3
    JSR   udivmod16
    LDA   HARGS+7
    CMP   v0+1

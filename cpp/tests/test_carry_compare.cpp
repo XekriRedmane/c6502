@@ -15,7 +15,7 @@ const std::string kM = R"(Data("m" 0))";
 const std::string kY = R"(Data("y" 0))";
 const std::string kR = R"(Data("r" 0))";
 const std::string kA = "Reg(A)";
-const std::string kRet = "Return(false false false)";
+const std::string kRet = "Return(false false false false)";
 const std::string kClc = "ClearCarry ";
 const std::string kSec = "SetCarry ";
 

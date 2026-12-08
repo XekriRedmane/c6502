@@ -27,7 +27,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_folds (call 
       "    Mov(Data(\"__local_f__t1\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -39,7 +39,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_folds (call 
       "    Mov(Data(\"__local_f__h\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -67,7 +67,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_high_byte_ad
       "    Mov(Data(\"__local_f__h\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -79,7 +79,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_high_byte_ad
       "    Mov(Data(\"__local_f__h\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -108,7 +108,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_kept_when_a_
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
       "    Mov(Data(\"__local_f__t1\" 0) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -128,7 +128,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_kept_when_a_
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
       "    Mov(Data(\"__local_f__t1\" 0) Data(\"g\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -158,7 +158,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_kept_when_c_
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
       "    Branch(CS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -179,7 +179,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_kept_when_c_
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
       "    Branch(CS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -207,7 +207,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_kept_when_th
       "    Mov(Data(\"__local_f__t1\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -226,7 +226,7 @@ TEST_CASE("carry_in_add: test_carry_in_add.py::TestCarryInAdd::test_kept_when_th
       "    Mov(Data(\"__local_f__t1\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"r\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

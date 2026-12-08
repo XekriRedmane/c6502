@@ -397,7 +397,7 @@ c99::Var Translator::materialize_compound_literal(const c99::CompoundLiteral& cl
 // Lowers a call to the function or function pointer `name`, or through
 // the evaluated function pointer `ptr`. The arguments are evaluated in
 // source order, so their temporaries get the lower numbers. A function
-// that returns a struct or union of more than 2 bytes returns it
+// that returns a struct or union of more than 3 bytes returns it
 // through a slot the caller allocates, whose address goes as the hidden
 // first argument, and the call's value is the slot, a struct-typed
 // variable that the consumers (an assignment's Copy, `.`, `->`) treat

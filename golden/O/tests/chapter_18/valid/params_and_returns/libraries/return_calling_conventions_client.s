@@ -48,8 +48,8 @@ __zpabi_pass_and_return_regs__o_i_e_2	EQU	$A2
 __zpabi_pass_and_return_regs__o_i_e_3	EQU	$A3
 __zpabi_pass_and_return_regs__c2_0	EQU	$A4
 __zpabi_pass_and_return_regs__c2_1	EQU	$A5
-__local_main__0	EQU	$0200
-__local_main__2	EQU	$0202
+__local_main__s1_0	EQU	$0200
+__local_main__s1_2	EQU	$0202
 __local_main__int_and_xmm_8	EQU	$0208
 __local_main__int_and_xmm_7	EQU	$0209
 __local_main__int_and_xmm_6	EQU	$020A
@@ -70,23 +70,22 @@ __local_main__one_long_3	EQU	$0218
 __local_main__one_long_2	EQU	$0219
 __local_main__one_long_1	EQU	$021A
 __local_main__one_long_0	EQU	$021B
-__local_main__s1	EQU	$021C
-__local_main__addr_%21	EQU	$021F
-__local_main__s2	EQU	$0229
-__local_main__s3	EQU	$0233
-__local_main__s4	EQU	$023B
-__local_main__addr_%50	EQU	$024B
-__local_main__s5	EQU	$0256
-__local_main__s6	EQU	$0261
-__local_main__addr_%71	EQU	$026A
-__local_main__s7	EQU	$027B
-__local_main__addr_%92	EQU	$028C
+__local_main__addr_%20	EQU	$021C
+__local_main__s2	EQU	$0226
+__local_main__s3	EQU	$0230
+__local_main__s4	EQU	$0238
+__local_main__addr_%49	EQU	$0248
+__local_main__s5	EQU	$0253
+__local_main__s6	EQU	$025E
+__local_main__addr_%70	EQU	$0267
+__local_main__s7	EQU	$0278
+__local_main__addr_%91	EQU	$0289
 
 ; @zp-link-meta-begin
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__int_and_xmm_8,__local_main__int_and_xmm_7,__local_main__int_and_xmm_6,__local_main__int_and_xmm_5,__local_main__int_and_xmm_4,__local_main__int_and_xmm_3,__local_main__int_and_xmm_2,__local_main__int_and_xmm_1,__local_main__int_and_xmm_0,__local_main__two_ints_6,__local_main__two_ints_5,__local_main__two_ints_4,__local_main__two_ints_3,__local_main__two_ints_2,__local_main__two_ints_1,__local_main__two_ints_0,__local_main__one_long_3,__local_main__one_long_2,__local_main__one_long_1,__local_main__one_long_0,__local_main__s1,__local_main__9,__local_main__10,__local_main__addr_%21,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__s2,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__s3,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__s4,__local_main__40,__local_main__41,__local_main__42,__local_main__43,__local_main__44,__local_main__45,__local_main__46,__local_main__47,__local_main__48,__local_main__49,__local_main__50,__local_main__51,__local_main__52,__local_main__53,__local_main__54,__local_main__addr_%50,__local_main__56,__local_main__57,__local_main__58,__local_main__59,__local_main__60,__local_main__61,__local_main__62,__local_main__63,__local_main__64,__local_main__65,__local_main__s5,__local_main__67,__local_main__68,__local_main__69,__local_main__70,__local_main__71,__local_main__72,__local_main__73,__local_main__74,__local_main__75,__local_main__76,__local_main__s6,__local_main__78,__local_main__79,__local_main__80,__local_main__81,__local_main__82,__local_main__83,__local_main__84,__local_main__85,__local_main__addr_%71,__local_main__87,__local_main__88,__local_main__89,__local_main__90,__local_main__91,__local_main__92,__local_main__93,__local_main__94,__local_main__95,__local_main__96,__local_main__97,__local_main__98,__local_main__99,__local_main__100,__local_main__101,__local_main__102,__local_main__s7,__local_main__104,__local_main__105,__local_main__106,__local_main__107,__local_main__108,__local_main__109,__local_main__110,__local_main__111,__local_main__112,__local_main__113,__local_main__114,__local_main__115,__local_main__116,__local_main__117,__local_main__118,__local_main__119,__local_main__addr_%92,__local_main__121,__local_main__122,__local_main__123,__local_main__124,__local_main__125,__local_main__126,__local_main__127,__local_main__128,__local_main__129,__local_main__130,__local_main__131,__local_main__132,__local_main__133,__local_main__134,__local_main__135,__local_main__136 indirect=false in_cycle=false
+; def main params= locals=__local_main__s1_0,__local_main__s1_1,__local_main__s1_2,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__int_and_xmm_8,__local_main__int_and_xmm_7,__local_main__int_and_xmm_6,__local_main__int_and_xmm_5,__local_main__int_and_xmm_4,__local_main__int_and_xmm_3,__local_main__int_and_xmm_2,__local_main__int_and_xmm_1,__local_main__int_and_xmm_0,__local_main__two_ints_6,__local_main__two_ints_5,__local_main__two_ints_4,__local_main__two_ints_3,__local_main__two_ints_2,__local_main__two_ints_1,__local_main__two_ints_0,__local_main__one_long_3,__local_main__one_long_2,__local_main__one_long_1,__local_main__one_long_0,__local_main__addr_%20,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__s2,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__s3,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__s4,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39,__local_main__40,__local_main__41,__local_main__42,__local_main__43,__local_main__44,__local_main__45,__local_main__46,__local_main__47,__local_main__48,__local_main__addr_%49,__local_main__50,__local_main__51,__local_main__52,__local_main__53,__local_main__54,__local_main__55,__local_main__56,__local_main__57,__local_main__58,__local_main__59,__local_main__s5,__local_main__61,__local_main__62,__local_main__63,__local_main__64,__local_main__65,__local_main__66,__local_main__67,__local_main__68,__local_main__69,__local_main__70,__local_main__s6,__local_main__72,__local_main__73,__local_main__74,__local_main__75,__local_main__76,__local_main__77,__local_main__78,__local_main__79,__local_main__addr_%70,__local_main__81,__local_main__82,__local_main__83,__local_main__84,__local_main__85,__local_main__86,__local_main__87,__local_main__88,__local_main__89,__local_main__90,__local_main__91,__local_main__92,__local_main__93,__local_main__94,__local_main__95,__local_main__96,__local_main__s7,__local_main__98,__local_main__99,__local_main__100,__local_main__101,__local_main__102,__local_main__103,__local_main__104,__local_main__105,__local_main__106,__local_main__107,__local_main__108,__local_main__109,__local_main__110,__local_main__111,__local_main__112,__local_main__113,__local_main__addr_%91,__local_main__115,__local_main__116,__local_main__117,__local_main__118,__local_main__119,__local_main__120,__local_main__121,__local_main__122,__local_main__123,__local_main__124,__local_main__125,__local_main__126,__local_main__127,__local_main__128,__local_main__129,__local_main__130 indirect=false in_cycle=false
 ; ext pass_and_return_regs params=__zpabi_pass_and_return_regs__0_0,__zpabi_pass_and_return_regs__0_1,__zpabi_pass_and_return_regs__i_0,__zpabi_pass_and_return_regs__i_1,__zpabi_pass_and_return_regs__d_0,__zpabi_pass_and_return_regs__d_1,__zpabi_pass_and_return_regs__d_2,__zpabi_pass_and_return_regs__d_3,__zpabi_pass_and_return_regs__d_4,__zpabi_pass_and_return_regs__d_5,__zpabi_pass_and_return_regs__d_6,__zpabi_pass_and_return_regs__d_7,__zpabi_pass_and_return_regs__strct_0,__zpabi_pass_and_return_regs__strct_1,__zpabi_pass_and_return_regs__strct_2,__zpabi_pass_and_return_regs__strct_3,__zpabi_pass_and_return_regs__strct_4,__zpabi_pass_and_return_regs__strct_5,__zpabi_pass_and_return_regs__strct_6,__zpabi_pass_and_return_regs__strct_7,__zpabi_pass_and_return_regs__strct_8,__zpabi_pass_and_return_regs__c_0,__zpabi_pass_and_return_regs__c_1,__zpabi_pass_and_return_regs__t_i_0,__zpabi_pass_and_return_regs__t_i_1,__zpabi_pass_and_return_regs__t_i_2,__zpabi_pass_and_return_regs__t_i_3,__zpabi_pass_and_return_regs__t_i_4,__zpabi_pass_and_return_regs__t_i_5,__zpabi_pass_and_return_regs__t_i_6,__zpabi_pass_and_return_regs__l_0,__zpabi_pass_and_return_regs__l_1,__zpabi_pass_and_return_regs__l_2,__zpabi_pass_and_return_regs__l_3,__zpabi_pass_and_return_regs__o_i_e_0,__zpabi_pass_and_return_regs__o_i_e_1,__zpabi_pass_and_return_regs__o_i_e_2,__zpabi_pass_and_return_regs__o_i_e_3,__zpabi_pass_and_return_regs__c2_0,__zpabi_pass_and_return_regs__c2_1 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ; ext return_double_struct params=__zpabi_return_double_struct__0_0,__zpabi_return_double_struct__0_1 param_regs=A,X
-; ext return_int_struct params=__zpabi_return_int_struct__0_0,__zpabi_return_int_struct__0_1 param_regs=A,X
+; ext return_int_struct params=
 ; ext return_mixed params=__zpabi_return_mixed__0_0,__zpabi_return_mixed__0_1 param_regs=A,X
 ; ext return_mixed2 params=__zpabi_return_mixed2__0_0,__zpabi_return_mixed2__0_1 param_regs=A,X
 ; ext return_on_stack params=__zpabi_return_on_stack__0_0,__zpabi_return_on_stack__0_1 param_regs=A,X
@@ -149,57 +148,55 @@ main:
    STA   __local_main__int_and_xmm_7
    LDA   #$40
    STA   __local_main__int_and_xmm_8
-   LDX   #>__local_main__s1
-   LDA   #<__local_main__s1
    JSR   return_int_struct
-   LDA   __local_main__s1+1
+   STA   __local_main__s1_0
+   TXA
    BNE   .main@jthread@0
-   LDA   __local_main__s1
+   LDA   __local_main__s1_0
    CMP   #$01
    BNE   .main@jthread@0
-   LDA   __local_main__s1+2
-   CMP   #$02
+   CPY   #$02
    BEQ   .if_end@2
 .main@jthread@0:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@2:
-   LDX   #>__local_main__addr_%21
-   LDA   #<__local_main__addr_%21
+   LDX   #>__local_main__addr_%20
+   LDA   #<__local_main__addr_%20
    JSR   return_two_int_struct
-   LDA   __local_main__addr_%21
+   LDA   __local_main__addr_%20
    STA   __local_main__s2
-   LDA   __local_main__addr_%21+2
+   LDA   __local_main__addr_%20+2
    STA   __local_main__s2+2
-   LDA   __local_main__addr_%21+3
+   LDA   __local_main__addr_%20+3
    STA   __local_main__s2+3
-   LDA   __local_main__addr_%21+4
+   LDA   __local_main__addr_%20+4
    STA   __local_main__s2+4
-   LDA   __local_main__addr_%21+5
+   LDA   __local_main__addr_%20+5
    STA   __local_main__s2+5
-   LDA   __local_main__addr_%21+6
+   LDA   __local_main__addr_%20+6
    STA   __local_main__s2+6
-   LDA   __local_main__addr_%21+7
+   LDA   __local_main__addr_%20+7
    STA   __local_main__s2+7
-   LDA   __local_main__addr_%21+8
+   LDA   __local_main__addr_%20+8
    STA   __local_main__s2+8
-   LDA   __local_main__addr_%21+9
+   LDA   __local_main__addr_%20+9
    STA   __local_main__s2+9
-   LDA   __local_main__addr_%21+1
+   LDA   __local_main__addr_%20+1
    STA   __local_main__s2+1
    BNE   .main@jthread@1
-   LDA   __local_main__addr_%21
+   LDA   __local_main__addr_%20
    CMP   #$0A
    BNE   .main@jthread@1
    LDA   #<__local_main__s2
    LDY   #>__local_main__s2
-   STY   __local_main__2
+   STY   __local_main__s1_2
    CLC
    ADC   #$02
-   STA   __local_main__0
+   STA   __local_main__s1_0
    BCC   .carry_inc@0
-   INC   __local_main__2
+   INC   __local_main__s1_2
 .carry_inc@0:
    LDA   #<str@0
    STA   __zpabi_strncmp__s2_0
@@ -211,11 +208,11 @@ main:
    STA   __zpabi_strncmp__n_1
    STA   __zpabi_strncmp__n_2
    STA   __zpabi_strncmp__n_3
-   LDX   __local_main__2
-   LDA   __local_main__0
+   LDX   __local_main__s1_2
+   LDA   __local_main__s1_0
    JSR   strncmp
-   STX   __local_main__0
-   ORA   __local_main__0
+   STX   __local_main__s1_0
+   ORA   __local_main__s1_0
    BEQ   .if_end@5
 .main@jthread@1:
    LDX   #$00
@@ -305,66 +302,66 @@ main:
    LDA   #$04
    RTS
 .if_end@9:
-   LDX   #>__local_main__addr_%50
-   LDA   #<__local_main__addr_%50
+   LDX   #>__local_main__addr_%49
+   LDA   #<__local_main__addr_%49
    JSR   return_mixed
-   LDA   __local_main__addr_%50
+   LDA   __local_main__addr_%49
    STA   __local_main__s5
-   LDA   __local_main__addr_%50+1
+   LDA   __local_main__addr_%49+1
    STA   __local_main__s5+1
-   LDA   __local_main__addr_%50+2
+   LDA   __local_main__addr_%49+2
    STA   __local_main__s5+2
-   LDA   __local_main__addr_%50+3
+   LDA   __local_main__addr_%49+3
    STA   __local_main__s5+3
-   LDA   __local_main__addr_%50+4
+   LDA   __local_main__addr_%49+4
    STA   __local_main__s5+4
-   LDA   __local_main__addr_%50+5
+   LDA   __local_main__addr_%49+5
    STA   __local_main__s5+5
-   LDA   __local_main__addr_%50+6
+   LDA   __local_main__addr_%49+6
    STA   __local_main__s5+6
-   LDA   __local_main__addr_%50+8
+   LDA   __local_main__addr_%49+8
    STA   __local_main__s5+8
-   LDA   __local_main__addr_%50+9
+   LDA   __local_main__addr_%49+9
    STA   __local_main__s5+9
-   LDA   __local_main__addr_%50+10
+   LDA   __local_main__addr_%49+10
    STA   __local_main__s5+10
-   LDA   __local_main__addr_%50+7
+   LDA   __local_main__addr_%49+7
    STA   __local_main__s5+7
    CMP   #$40
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50+6
+   LDA   __local_main__addr_%49+6
    CMP   #$24
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50+5
+   LDA   __local_main__addr_%49+5
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50+4
+   LDA   __local_main__addr_%49+4
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50+3
+   LDA   __local_main__addr_%49+3
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50+2
+   LDA   __local_main__addr_%49+2
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50+1
+   LDA   __local_main__addr_%49+1
    BNE   .main@jthread@3
-   LDA   __local_main__addr_%50
+   LDA   __local_main__addr_%49
    BNE   .main@jthread@3
    LDA   #<__local_main__s5
    LDY   #>__local_main__s5
-   STY   __local_main__2
+   STY   __local_main__s1_2
    CLC
    ADC   #$08
-   STA   __local_main__0
+   STA   __local_main__s1_0
    BCC   .carry_inc@1
-   INC   __local_main__2
+   INC   __local_main__s1_2
 .carry_inc@1:
    LDA   #<str@1
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_main__2
-   LDA   __local_main__0
+   LDX   __local_main__s1_2
+   LDA   __local_main__s1_0
    JSR   strcmp
-   STX   __local_main__0
-   ORA   __local_main__0
+   STX   __local_main__s1_0
+   ORA   __local_main__s1_0
    BEQ   .if_end@12
 .main@jthread@3:
    LDX   #$00
@@ -405,78 +402,78 @@ main:
    LDA   #$06
    RTS
 .if_end@15:
-   LDX   #>__local_main__addr_%71
-   LDA   #<__local_main__addr_%71
+   LDX   #>__local_main__addr_%70
+   LDA   #<__local_main__addr_%70
    JSR   return_on_stack
-   LDA   __local_main__addr_%71
+   LDA   __local_main__addr_%70
    STA   __local_main__s7
-   LDA   __local_main__addr_%71+1
+   LDA   __local_main__addr_%70+1
    STA   __local_main__s7+1
-   LDA   __local_main__addr_%71+2
+   LDA   __local_main__addr_%70+2
    STA   __local_main__s7+2
-   LDA   __local_main__addr_%71+3
+   LDA   __local_main__addr_%70+3
    STA   __local_main__s7+3
-   LDA   __local_main__addr_%71+4
+   LDA   __local_main__addr_%70+4
    STA   __local_main__s7+4
-   LDA   __local_main__addr_%71+5
+   LDA   __local_main__addr_%70+5
    STA   __local_main__s7+5
-   LDA   __local_main__addr_%71+6
+   LDA   __local_main__addr_%70+6
    STA   __local_main__s7+6
-   LDA   __local_main__addr_%71+8
+   LDA   __local_main__addr_%70+8
    STA   __local_main__s7+8
-   LDA   __local_main__addr_%71+9
+   LDA   __local_main__addr_%70+9
    STA   __local_main__s7+9
-   LDA   __local_main__addr_%71+10
+   LDA   __local_main__addr_%70+10
    STA   __local_main__s7+10
-   LDA   __local_main__addr_%71+11
+   LDA   __local_main__addr_%70+11
    STA   __local_main__s7+11
-   LDA   __local_main__addr_%71+12
+   LDA   __local_main__addr_%70+12
    STA   __local_main__s7+12
-   LDA   __local_main__addr_%71+13
+   LDA   __local_main__addr_%70+13
    STA   __local_main__s7+13
-   LDA   __local_main__addr_%71+14
+   LDA   __local_main__addr_%70+14
    STA   __local_main__s7+14
-   LDA   __local_main__addr_%71+15
+   LDA   __local_main__addr_%70+15
    STA   __local_main__s7+15
-   LDA   __local_main__addr_%71+16
+   LDA   __local_main__addr_%70+16
    STA   __local_main__s7+16
-   LDA   __local_main__addr_%71+7
+   LDA   __local_main__addr_%70+7
    STA   __local_main__s7+7
    CMP   #$3F
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71+6
+   LDA   __local_main__addr_%70+6
    CMP   #$F4
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71+5
+   LDA   __local_main__addr_%70+5
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71+4
+   LDA   __local_main__addr_%70+4
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71+3
+   LDA   __local_main__addr_%70+3
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71+2
+   LDA   __local_main__addr_%70+2
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71+1
+   LDA   __local_main__addr_%70+1
    BNE   .main@jthread@7
-   LDA   __local_main__addr_%71
+   LDA   __local_main__addr_%70
    BNE   .main@jthread@7
    LDA   #<__local_main__s7
    LDY   #>__local_main__s7
-   STY   __local_main__2
+   STY   __local_main__s1_2
    CLC
    ADC   #$08
-   STA   __local_main__0
+   STA   __local_main__s1_0
    BCC   .carry_inc@2
-   INC   __local_main__2
+   INC   __local_main__s1_2
 .carry_inc@2:
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_main__2
-   LDA   __local_main__0
+   LDX   __local_main__s1_2
+   LDA   __local_main__s1_0
    JSR   strcmp
-   STX   __local_main__0
-   ORA   __local_main__0
+   STX   __local_main__s1_0
+   ORA   __local_main__s1_0
    BNE   .main@jthread@7
    LDA   __local_main__s7+14
    BNE   .main@jthread@7
@@ -565,35 +562,35 @@ main:
    STA   __zpabi_pass_and_return_regs__c2_0
    LDA   #$00
    STA   __zpabi_pass_and_return_regs__c2_1
-   LDX   #>__local_main__addr_%92
-   LDA   #<__local_main__addr_%92
+   LDX   #>__local_main__addr_%91
+   LDA   #<__local_main__addr_%91
    JSR   pass_and_return_regs
-   LDA   __local_main__addr_%92+8
+   LDA   __local_main__addr_%91+8
    STA   __local_main__s7+8
-   LDA   __local_main__addr_%92+9
+   LDA   __local_main__addr_%91+9
    STA   __local_main__s7+9
-   LDA   __local_main__addr_%92+10
+   LDA   __local_main__addr_%91+10
    STA   __local_main__s7+10
-   LDA   __local_main__addr_%92+11
+   LDA   __local_main__addr_%91+11
    STA   __local_main__s7+11
-   LDA   __local_main__addr_%92+12
+   LDA   __local_main__addr_%91+12
    STA   __local_main__s7+12
-   LDA   __local_main__addr_%92+13
+   LDA   __local_main__addr_%91+13
    STA   __local_main__s7+13
-   LDA   __local_main__addr_%92+14
+   LDA   __local_main__addr_%91+14
    STA   __local_main__s7+14
-   LDA   __local_main__addr_%92+15
+   LDA   __local_main__addr_%91+15
    STA   __local_main__s7+15
-   LDA   __local_main__addr_%92+16
+   LDA   __local_main__addr_%91+16
    STA   __local_main__s7+16
-   LDA   __local_main__addr_%92
-   ORA   __local_main__addr_%92+1
-   ORA   __local_main__addr_%92+2
-   ORA   __local_main__addr_%92+3
-   ORA   __local_main__addr_%92+4
-   ORA   __local_main__addr_%92+5
-   ORA   __local_main__addr_%92+6
-   ORA   __local_main__addr_%92+7
+   LDA   __local_main__addr_%91
+   ORA   __local_main__addr_%91+1
+   ORA   __local_main__addr_%91+2
+   ORA   __local_main__addr_%91+3
+   ORA   __local_main__addr_%91+4
+   ORA   __local_main__addr_%91+5
+   ORA   __local_main__addr_%91+6
+   ORA   __local_main__addr_%91+7
    BNE   .main@jthread@10
    LDA   __local_main__s7+8
    BNE   .main@jthread@10

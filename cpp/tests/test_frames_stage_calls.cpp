@@ -67,7 +67,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"hot\" 0) false)\n"
       "    Mov(Imm(2) Pseudo(\"cold\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -75,7 +75,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "    FunctionPrologue(0 2 [192])\n"
       "    Mov(Imm(1) ZP(192 0) false)\n"
       "    Mov(Imm(2) Frame(2) false)\n"
-      "    Ret(0 2 true false [192] false)\n"
+      "    Ret(0 2 true false [192] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -87,14 +87,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Pseudo(\"x\" 1) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 0 [])\n"
       "    Mov(ZP(130 1) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -106,14 +106,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"x\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 0 [])\n"
       "    Mov(Imm(1) ZP(130 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -126,7 +126,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"colored\" 0) false)\n"
       "    Mov(Imm(2) Pseudo(\"uncolored\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -134,7 +134,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(1) ZP(130 0) false)\n"
       "    Mov(Imm(2) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -146,14 +146,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"wide\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 4 [192 193 194 195])\n"
       "    Mov(Imm(1) ZP(192 0) false)\n"
-      "    Ret(0 4 true false [192 193 194 195] false)\n"
+      "    Ret(0 4 true false [192 193 194 195] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -165,14 +165,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"x\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(1) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -184,14 +184,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "Program([\n"
       "  Function(\"main\" true [\"p\"] [\n"
       "    Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [\"p\"] [\n"
       "    FunctionPrologue(1 0 [])\n"
       "    Mov(Frame(3) Reg(A) false)\n"
-      "    Ret(1 0 true false [] false)\n"
+      "    Ret(1 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -203,23 +203,23 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "Program([\n"
       "  Function(\"foo\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"x\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "  Function(\"bar\" true [] [\n"
       "    Mov(Imm(2) Pseudo(\"y\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"foo\" true [] [\n"
       "    FunctionPrologue(0 0 [])\n"
       "    Mov(Imm(1) ZP(130 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "  Function(\"bar\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(2) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -232,7 +232,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"x\" 0) false)\n"
       "    Mov(Imm(2) Pseudo(\"y\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -240,7 +240,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestColoringInt
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(1) ZP(130 0) false)\n"
       "    Mov(Imm(2) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -252,14 +252,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Add(Pseudo(\"t\" 0) Reg(A))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Add(Frame(1) Reg(A))\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -271,14 +271,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Sub(Pseudo(\"t\" 0) Reg(A))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Sub(Frame(1) Reg(A))\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -290,14 +290,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    And(Pseudo(\"t\" 0) Reg(A))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    And(Frame(1) Reg(A))\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -309,14 +309,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Or(Pseudo(\"t\" 0) Reg(A))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Or(Frame(1) Reg(A))\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -328,14 +328,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Xor(Reg(A) Pseudo(\"t\" 0) Reg(A))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Xor(Reg(A) Frame(1) Reg(A))\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -349,7 +349,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "    Mov(Imm(1) Pseudo(\"a\" 0) false)\n"
       "    Mov(Imm(2) Pseudo(\"b\" 0) false)\n"
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -358,7 +358,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "    Mov(Imm(1) Frame(1) false)\n"
       "    Mov(Imm(2) Frame(2) false)\n"
       "    Mov(Frame(1) Reg(A) false)\n"
-      "    Ret(0 2 true false [] false)\n"
+      "    Ret(0 2 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -370,14 +370,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(7) Pseudo(\"t\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(7) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -389,14 +389,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestLocalLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Pseudo(\"x\" 0) Pseudo(\"x\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Frame(1) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -422,14 +422,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestNoPseudosNo
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(42) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 0 [])\n"
       "    Mov(Imm(42) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -441,14 +441,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "Program([\n"
       "  Function(\"main\" true [\"a\"] [\n"
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [\"a\"] [\n"
       "    FunctionPrologue(1 0 [])\n"
       "    Mov(Frame(3) Reg(A) false)\n"
-      "    Ret(1 0 true false [] false)\n"
+      "    Ret(1 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -461,7 +461,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "  Function(\"main\" true [\"a\" \"b\"] [\n"
       "    Mov(Pseudo(\"b\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -469,7 +469,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "    FunctionPrologue(2 0 [])\n"
       "    Mov(Frame(4) Reg(A) false)\n"
       "    Mov(Frame(3) Reg(A) false)\n"
-      "    Ret(2 0 true false [] false)\n"
+      "    Ret(2 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -481,14 +481,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "Program([\n"
       "  Function(\"main\" true [\"a\"] [\n"
       "    Mov(Imm(5) Pseudo(\"a\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [\"a\"] [\n"
       "    FunctionPrologue(1 0 [])\n"
       "    Mov(Imm(5) Frame(3) false)\n"
-      "    Ret(1 0 true false [] false)\n"
+      "    Ret(1 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -500,14 +500,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(5) Pseudo(\"t\" 0) false)\n"
-      "    Ret(0 0 false false [] false)\n"
+      "    Ret(0 0 false false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(5) Frame(1) false)\n"
-      "    Ret(0 1 false false [] false)\n"
+      "    Ret(0 1 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -522,7 +522,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
       "    Mov(Imm(2) Pseudo(\"t2\" 0) false)\n"
       "    Mov(Pseudo(\"b\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -532,7 +532,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "    Mov(Frame(5) Reg(A) false)\n"
       "    Mov(Imm(2) Frame(2) false)\n"
       "    Mov(Frame(6) Reg(A) false)\n"
-      "    Ret(2 2 true false [] false)\n"
+      "    Ret(2 2 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -544,14 +544,14 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestParamLayout
       "Program([\n"
       "  Function(\"main\" true [\"a\" \"b\"] [\n"
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [\"a\" \"b\"] [\n"
       "    FunctionPrologue(2 0 [])\n"
       "    Mov(Frame(3) Reg(A) false)\n"
-      "    Ret(2 0 true false [] false)\n"
+      "    Ret(2 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -566,7 +566,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestPassThrough
       "    Jump(\"end\" [])\n"
       "    Branch(EQ \"end\")\n"
       "    Label(\"end\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -576,7 +576,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestPassThrough
       "    Jump(\"end\" [])\n"
       "    Branch(EQ \"end\")\n"
       "    Label(\"end\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -590,7 +590,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestPassThrough
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Frame(7) Reg(A) false)\n"
       "    Mov(Stack(3) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -599,7 +599,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestPassThrough
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Frame(7) Reg(A) false)\n"
       "    Mov(Stack(3) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -612,7 +612,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestReplaceProg
       "  Function(\"foo\" true [\"a\"] [\n"
       "    Mov(Imm(5) Pseudo(\"t\" 0) false)\n"
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -620,7 +620,7 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestReplaceProg
       "    FunctionPrologue(1 1 [])\n"
       "    Mov(Imm(5) Frame(1) false)\n"
       "    Mov(Frame(4) Reg(A) false)\n"
-      "    Ret(1 1 true false [] false)\n"
+      "    Ret(1 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -632,23 +632,23 @@ TEST_CASE("replace_pseudoregisters: test_replace_pseudoregisters.TestReplaceProg
       "Program([\n"
       "  Function(\"foo\" true [] [\n"
       "    Mov(Imm(1) Pseudo(\"t\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "  Function(\"bar\" true [] [\n"
       "    Mov(Imm(2) Pseudo(\"t\" 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"foo\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(1) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "  Function(\"bar\" true [] [\n"
       "    FunctionPrologue(0 1 [])\n"
       "    Mov(Imm(2) Frame(1) false)\n"
-      "    Ret(0 1 true false [] false)\n"
+      "    Ret(0 1 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -660,14 +660,14 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_ab
       "Program([\n"
       "  Function(\"zp_fn\" true [\"x\"] [\n"
       "    Mov(Pseudo(\"x\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"ss_fn\" true [\"y\"] [\n"
       "    Mov(Pseudo(\"y\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"zp_fn\\\" true [\\\"x\\\"] [\\n    Mov(Data(\\\"__zpabi_zp_fn_p0\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n  Function(\\\"ss_fn\\\" true [\\\"y\\\"] [\\n    Mov(Frame(3) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"zp_fn\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"ss_fn\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 1, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"zp_fn\\\" true [\\\"x\\\"] [\\n    Mov(Data(\\\"__zpabi_zp_fn_p0\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n  Function(\\\"ss_fn\\\" true [\\\"y\\\"] [\\n    Mov(Frame(3) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"zp_fn\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"ss_fn\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 1, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_abi.TestZpAbiParamResolution.test_no_param_layout_uses_frame (call 1)") {
@@ -677,10 +677,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_ab
       "Program([\n"
       "  Function(\"f\" true [\"p\"] [\n"
       "    Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Frame(3) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 1, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Frame(3) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 1, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_abi.TestZpAbiParamResolution.test_zp_layout_local_still_gets_frame (call 1)") {
@@ -691,10 +691,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_ab
       "  Function(\"f\" true [\"p\"] [\n"
       "    Mov(Pseudo(\"p\" 0) Pseudo(\"local\" 0) false)\n"
       "    Mov(Pseudo(\"local\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Frame(1) false)\\n    Mov(Frame(1) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 1, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Frame(1) false)\\n    Mov(Frame(1) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 1, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_abi.TestZpAbiParamResolution.test_zp_layout_multi_byte_param_resolves_byte_by_byte (call 1)") {
@@ -705,10 +705,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_ab
       "  Function(\"f\" true [\"p\"] [\n"
       "    Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"p\" 1) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Reg(A) false)\\n    Mov(Data(\\\"__zpabi_f_p1\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Reg(A) false)\\n    Mov(Data(\\\"__zpabi_f_p1\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_abi.TestZpAbiParamResolution.test_zp_layout_param_resolves_to_zp (call 1)") {
@@ -718,10 +718,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_ab
       "Program([\n"
       "  Function(\"f\" true [\"p\"] [\n"
       "    Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"p\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_abi.TestZpAbiParamResolution.test_zp_layout_two_params_use_consecutive_addrs (call 1)") {
@@ -732,10 +732,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_replace_pseudoregisters_zp_ab
       "  Function(\"f\" true [\"a\" \"b\"] [\n"
       "    Mov(Pseudo(\"a\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"b\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"a\\\" \\\"b\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Reg(A) false)\\n    Mov(Data(\\\"__zpabi_f_p1\\\" 0) Reg(A) false)\\n    Return(true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [\\\"a\\\" \\\"b\\\"] [\\n    Mov(Data(\\\"__zpabi_f_p0\\\" 0) Reg(A) false)\\n    Mov(Data(\\\"__zpabi_f_p1\\\" 0) Reg(A) false)\\n    Return(true false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("local_slot_names: test_address_taken_zp.TestAddressTakenZp.test_address_taken_in_loop_body (call 1)") {
@@ -771,7 +771,7 @@ TEST_CASE("address_taken_assignments: test_address_taken_zp.TestAddressTakenZp.t
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(1))\n"
-      "    Return(false false true)\n"
+      "    Return(false false true false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -786,10 +786,10 @@ TEST_CASE("address_taken_assignments: test_address_taken_zp.TestAddressTakenZp.t
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Label(\".caller@asm_ssa_block@1\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(Pseudo(\"@1.row\" 0) Pseudo(\"target\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -797,7 +797,7 @@ TEST_CASE("address_taken_assignments: test_address_taken_zp.TestAddressTakenZp.t
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"target\" true [ZeroInit(1)])\n"
       "])\n",
@@ -845,7 +845,7 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_address_taken_zp.TestAddressT
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(1))\n"
-      "    Return(false false true)\n"
+      "    Return(false false true false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -860,10 +860,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_address_taken_zp.TestAddressT
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Label(\".caller@asm_ssa_block@1\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(Pseudo(\"@1.row\" 0) Pseudo(\"target\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -871,11 +871,11 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_address_taken_zp.TestAddressT
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"target\" true [ZeroInit(1)])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"finder\\\" true [\\\"@0.out\\\"] [\\n    Label(\\\".finder@asm_ssa_block@0\\\")\\n    Mov(Reg(A) Data(\\\"__local_finder__out\\\" 0) false)\\n    Mov(Reg(X) Data(\\\"__local_finder__0\\\" 0) false)\\n    Mov(Data(\\\"__local_finder__out\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 0) false)\\n    Mov(Data(\\\"__local_finder__0\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 1) false)\\n    Mov(Data(\\\"target\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Indirect(0) false)\\n    Mov(Imm(1) Reg(A) false)\\n    Compare(Reg(A) Imm(1))\\n    Return(false false true)\\n  ])\\n  Function(\\\"caller\\\" true [] [\\n    Label(\\\".caller@asm_ssa_block@0\\\")\\n    LoadAddress(Data(\\\"__local_caller__row\\\" 0) Data(\\\"__local_caller__0\\\" 0))\\n    Mov(Data(\\\"__local_caller__1\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Data(\\\"__local_caller__0\\\" 0) Reg(A) false)\\n    Call(\\\"finder\\\" [\\\"A\\\" \\\"X\\\"] [] None)\\n    Mov(Imm(0) Reg(A) false)\\n    RotateLeft(Reg(A))\\n    Mov(Reg(A) Data(\\\"__local_caller__0\\\" 0) false)\\n    Mov(Data(\\\"__local_caller__0\\\" 0) Reg(A) false)\\n    Branch(NE \\\".if_end@0\\\")\\n    Label(\\\".caller@asm_ssa_block@1\\\")\\n    Return(false false false)\\n    Label(\\\".if_end@0\\\")\\n    Mov(Data(\\\"__local_caller__row\\\" 0) Data(\\\"target\\\" 0) false)\\n    Return(false false false)\\n  ])\\n  Function(\\\"main\\\" true [] [\\n    Label(\\\".main@asm_ssa_block@0\\\")\\n    Call(\\\"caller\\\" [] [] None)\\n    Mov(Imm(0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Imm(0) Reg(A) false)\\n    Return(true true false)\\n  ])\\n  StaticVariable(\\\"target\\\" true [ZeroInit(1)])\\n])\\n\"}, {\"dict\": [[\"finder\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"caller\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"main\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"finder\\\" true [\\\"@0.out\\\"] [\\n    Label(\\\".finder@asm_ssa_block@0\\\")\\n    Mov(Reg(A) Data(\\\"__local_finder__out\\\" 0) false)\\n    Mov(Reg(X) Data(\\\"__local_finder__0\\\" 0) false)\\n    Mov(Data(\\\"__local_finder__out\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 0) false)\\n    Mov(Data(\\\"__local_finder__0\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 1) false)\\n    Mov(Data(\\\"target\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Indirect(0) false)\\n    Mov(Imm(1) Reg(A) false)\\n    Compare(Reg(A) Imm(1))\\n    Return(false false true false)\\n  ])\\n  Function(\\\"caller\\\" true [] [\\n    Label(\\\".caller@asm_ssa_block@0\\\")\\n    LoadAddress(Data(\\\"__local_caller__row\\\" 0) Data(\\\"__local_caller__0\\\" 0))\\n    Mov(Data(\\\"__local_caller__1\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Data(\\\"__local_caller__0\\\" 0) Reg(A) false)\\n    Call(\\\"finder\\\" [\\\"A\\\" \\\"X\\\"] [] None)\\n    Mov(Imm(0) Reg(A) false)\\n    RotateLeft(Reg(A))\\n    Mov(Reg(A) Data(\\\"__local_caller__0\\\" 0) false)\\n    Mov(Data(\\\"__local_caller__0\\\" 0) Reg(A) false)\\n    Branch(NE \\\".if_end@0\\\")\\n    Label(\\\".caller@asm_ssa_block@1\\\")\\n    Return(false false false false)\\n    Label(\\\".if_end@0\\\")\\n    Mov(Data(\\\"__local_caller__row\\\" 0) Data(\\\"target\\\" 0) false)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"main\\\" true [] [\\n    Label(\\\".main@asm_ssa_block@0\\\")\\n    Call(\\\"caller\\\" [] [] None)\\n    Mov(Imm(0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Imm(0) Reg(A) false)\\n    Return(true true false false)\\n  ])\\n  StaticVariable(\\\"target\\\" true [ZeroInit(1)])\\n])\\n\"}, {\"dict\": [[\"finder\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"caller\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"main\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("local_slot_names: test_address_taken_zp.TestAddressTakenZp.test_address_taken_in_loop_body (call 3)") {
@@ -911,7 +911,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(1))\n"
-      "    Return(false false true)\n"
+      "    Return(false false true false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -926,10 +926,10 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Label(\".caller@asm_ssa_block@1\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(Data(\"__local_caller__row\" 0) Data(\"target\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -937,7 +937,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"target\" true [ZeroInit(1)])\n"
       "])\n",
@@ -954,7 +954,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Reg(A) Indirect(0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Compare(Reg(A) Imm(1))\n"
-      "    Return(false false true)\n"
+      "    Return(false false true false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -970,10 +970,10 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Branch(NE \".if_end@0\")\n"
       "    Label(\".caller@asm_ssa_block@1\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".if_end@0\")\n"
       "    Mov(Data(\"__local_caller__row\" 0) Data(\"target\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -981,7 +981,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"target\" true [ZeroInit(1)])\n"
       "])\n");
@@ -1018,7 +1018,7 @@ TEST_CASE("address_taken_assignments: test_address_taken_zp.TestAddressTakenZp.t
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Indirect(0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -1027,7 +1027,7 @@ TEST_CASE("address_taken_assignments: test_address_taken_zp.TestAddressTakenZp.t
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Call(\"writer\" [\"A\" \"X\"] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -1035,7 +1035,7 @@ TEST_CASE("address_taken_assignments: test_address_taken_zp.TestAddressTakenZp.t
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n",
       "{\"dict\": [[\"writer\", {\"dict\": []}], [\"caller\", {\"dict\": [[\"@1.x\", 130]]}], [\"main\", {\"dict\": []}]]}");
@@ -1080,7 +1080,7 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_address_taken_zp.TestAddressT
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Indirect(0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -1089,7 +1089,7 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_address_taken_zp.TestAddressT
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Call(\"writer\" [\"A\" \"X\"] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -1097,10 +1097,10 @@ TEST_CASE("replace_pseudoregisters_bare_exit: test_address_taken_zp.TestAddressT
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"writer\\\" true [\\\"@0.out\\\"] [\\n    Label(\\\".writer@asm_ssa_block@0\\\")\\n    Mov(Reg(A) Data(\\\"__local_writer__out\\\" 0) false)\\n    Mov(Reg(X) Data(\\\"__local_writer__0\\\" 0) false)\\n    Mov(Data(\\\"__local_writer__out\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 0) false)\\n    Mov(Data(\\\"__local_writer__0\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 1) false)\\n    Mov(Imm(66) Reg(A) false)\\n    Mov(Reg(A) Indirect(0) false)\\n    Return(false false false)\\n  ])\\n  Function(\\\"caller\\\" true [] [\\n    Label(\\\".caller@asm_ssa_block@0\\\")\\n    LoadAddress(Data(\\\"__local_caller__x\\\" 0) Data(\\\"__local_caller__0\\\" 0))\\n    Mov(Data(\\\"__local_caller__1\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Data(\\\"__local_caller__0\\\" 0) Reg(A) false)\\n    Call(\\\"writer\\\" [\\\"A\\\" \\\"X\\\"] [] None)\\n    Return(false false false)\\n  ])\\n  Function(\\\"main\\\" true [] [\\n    Label(\\\".main@asm_ssa_block@0\\\")\\n    Call(\\\"caller\\\" [] [] None)\\n    Mov(Imm(0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Imm(0) Reg(A) false)\\n    Return(true true false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"writer\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"caller\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"main\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"writer\\\" true [\\\"@0.out\\\"] [\\n    Label(\\\".writer@asm_ssa_block@0\\\")\\n    Mov(Reg(A) Data(\\\"__local_writer__out\\\" 0) false)\\n    Mov(Reg(X) Data(\\\"__local_writer__0\\\" 0) false)\\n    Mov(Data(\\\"__local_writer__out\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 0) false)\\n    Mov(Data(\\\"__local_writer__0\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"DPTR\\\" 1) false)\\n    Mov(Imm(66) Reg(A) false)\\n    Mov(Reg(A) Indirect(0) false)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"caller\\\" true [] [\\n    Label(\\\".caller@asm_ssa_block@0\\\")\\n    LoadAddress(Data(\\\"__local_caller__x\\\" 0) Data(\\\"__local_caller__0\\\" 0))\\n    Mov(Data(\\\"__local_caller__1\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Data(\\\"__local_caller__0\\\" 0) Reg(A) false)\\n    Call(\\\"writer\\\" [\\\"A\\\" \\\"X\\\"] [] None)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"main\\\" true [] [\\n    Label(\\\".main@asm_ssa_block@0\\\")\\n    Call(\\\"caller\\\" [] [] None)\\n    Mov(Imm(0) Reg(A) false)\\n    Mov(Reg(A) Reg(X) false)\\n    Mov(Imm(0) Reg(A) false)\\n    Return(true true false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"writer\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"caller\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}], [\"main\", {\"object\": \"passes.replace_pseudoregisters.FrameDims\", \"fields\": {\"arg_bytes\": 0, \"local_bytes\": 0, \"callee_saved_addrs\": []}}]]}]}");
 }
 
 TEST_CASE("local_slot_names: test_address_taken_zp.TestAddressTakenZp.test_uchar_address_taken_lands_in_zp (call 3)") {
@@ -1134,7 +1134,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Indirect(0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -1143,7 +1143,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Call(\"writer\" [\"A\" \"X\"] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -1151,7 +1151,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1165,7 +1165,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
       "    Mov(Imm(66) Reg(A) false)\n"
       "    Mov(Reg(A) Indirect(0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"caller\" true [] [\n"
       "    Label(\".caller@asm_ssa_block@0\")\n"
@@ -1175,7 +1175,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"__local_caller__0\" 0) Reg(A) false)\n"
       "    Call(\"writer\" [\"A\" \"X\"] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Label(\".main@asm_ssa_block@0\")\n"
@@ -1183,7 +1183,7 @@ TEST_CASE("lower_data_load_address: test_address_taken_zp.TestAddressTakenZp.tes
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1219,13 +1219,13 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestFrameSrcUnt
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Frame(4) ZP(128 0))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Frame(4) ZP(128 0))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1239,7 +1239,7 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestMixedInstru
       "    Mov(Imm(7) ZP(130 0) false)\n"
       "    LoadAddress(Data(\"target\" 0) ZP(128 0))\n"
       "    Mov(Imm(9) ZP(131 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1248,7 +1248,7 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestMixedInstru
       "    Mov(ImmLabelLow(\"target\" 0) ZP(128 0) false)\n"
       "    Mov(ImmLabelHigh(\"target\" 0) ZP(128 1) false)\n"
       "    Mov(Imm(9) ZP(131 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1260,13 +1260,13 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestNoRewriteId
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(5) ZP(128 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(5) ZP(128 0) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1278,13 +1278,13 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestNonFunction
       "Program([\n"
       "  StaticVariable(\"g\" false [IntInit(5)])\n"
       "  Function(\"main\" true [] [\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  StaticVariable(\"g\" false [IntInit(5)])\n"
       "  Function(\"main\" true [] [\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1296,14 +1296,14 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestSplitDataSr
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Data(\"entity_row_slot\" 0) Data(\"ptr_temp\" 0))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"entity_row_slot\" 0) Data(\"ptr_temp\" 0) false)\n"
       "    Mov(ImmLabelHigh(\"entity_row_slot\" 0) Data(\"ptr_temp\" 1) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1315,14 +1315,14 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestSplitDataSr
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Data(\"target\" 0) Data(\"multi\" 2))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"target\" 0) Data(\"multi\" 2) false)\n"
       "    Mov(ImmLabelHigh(\"target\" 0) Data(\"multi\" 3) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1334,14 +1334,14 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestSplitDataSr
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Data(\"arr\" 3) ZP(128 0))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"arr\" 3) ZP(128 0) false)\n"
       "    Mov(ImmLabelHigh(\"arr\" 3) ZP(128 1) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1353,14 +1353,14 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestSplitDataSr
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Data(\"target\" 0) ZP(128 0))\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"target\" 0) ZP(128 0) false)\n"
       "    Mov(ImmLabelHigh(\"target\" 0) ZP(128 1) false)\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1415,7 +1415,7 @@ constexpr const char* kNoRoomForTaken =
     "Program([\n"
     "  Function(\"f\" true [] [\n"
     "    LoadAddress(Pseudo(\"@1.x\" 0) Pseudo(\"%p\" 0))\n"
-    "    Return(false false false)\n"
+    "    Return(false false false false)\n"
     "  ])\n"
     "])\n";
 
@@ -1446,7 +1446,7 @@ TEST_CASE("address_taken_assignments: two locals that don't fit while Y holds a 
                     "  Function(\"f\" true [] [\n"
                     "    LoadAddress(Pseudo(\"@1.x\" 0) Pseudo(\"%p\" 0))\n"
                     "    LoadAddress(Pseudo(\"@2.y\" 0) Pseudo(\"%p\" 0))\n"
-                    "    Return(false false false)\n"
+                    "    Return(false false false false)\n"
                     "  ])\n"
                     "])\n",
                     "exception: AssertionError: function 'f': the address-taken locals '@1.x', "

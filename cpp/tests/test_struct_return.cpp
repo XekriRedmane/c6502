@@ -1,5 +1,5 @@
 // Tests of a function that returns a struct or union. They check that
-// one of 1 or 2 bytes comes back in A (and X) with no hidden pointer,
+// one of 1 to 3 bytes comes back in A, X, and Y with no hidden pointer,
 // the code of the callee and the caller, what the compiler rejects, and
 // the runs of programs that return structs and unions of each size in
 // both pipelines.
@@ -112,6 +112,74 @@ TEST_CASE("struct_return: structs and unions of 1 and 2 bytes") {
       7 + 10 - 3 + 600 + 1);
 }
 
+TEST_CASE("struct_return: the callee loads a 3-byte struct into A, X, and Y") {
+  const std::string asm_text = codegen(
+      "struct p { unsigned char a, b, c; };\n"
+      "struct p g;\n"
+      "struct p f(void) { return g; }\n"
+      "unsigned char h(void) { struct p r = f(); return r.a + r.b + r.c; }\n",
+      true);
+  CHECK(function_body(asm_text, "f") ==
+        std::vector<std::string>{"LDA g", "LDX g+1", "LDY g+2", "RTS"});
+  const std::vector<std::string> h = function_body(asm_text, "h");
+  CHECK(std::none_of(h.begin(), h.end(),
+                     [](const std::string& line) { return contains(line, "PHA"); }));
+}
+
+TEST_CASE("struct_return: a 3-byte struct has no hidden pointer") {
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    Options o;
+    o.optimize = optimize;
+    const std::string tac =
+        run_source(Stage::kTac,
+                   "struct p { unsigned char a, b, c; };\n"
+                   "struct p f(unsigned char x) { return (struct p){x, x, x}; }\n"
+                   "unsigned char h(void) { return f(3).c; }\n",
+                   o);
+    CHECK_FALSE(contains(tac, ".sret"));
+  }
+}
+
+TEST_CASE("struct_return: preserves_y on a routine returning a 3-byte struct is rejected") {
+  const Error e = compile_error(
+      Stage::kTac,
+      "struct p { unsigned char a, b, c; };\n"
+      "[[c6502::address(0xFD0C), c6502::preserves_y]] struct p rd(void);\n");
+  CHECK(is_a(e.type, "TypeCheckError"));
+  CHECK_MESSAGE(contains(e.message, "comes back in Y"), e.message);
+}
+
+TEST_CASE("struct_return: structs and unions of 3 bytes") {
+  // `deep` recurses, so it keeps the soft stack, whose epilogue keeps Y
+  // across the frame's teardown, and `fp` calls through a pointer.
+  check_runs(
+      "struct c3 { unsigned char a; int b; };\n"
+      "struct t3 { unsigned char x, y, z; };\n"
+      "union u3 { struct t3 s; unsigned char b[3]; };\n"
+      "struct c3 make(unsigned char i) { return (struct c3){i + 1, i * 300}; }\n"
+      "union u3 mix(unsigned char i) {\n"
+      "    union u3 r;\n"
+      "    r.b[0] = i; r.b[1] = i + 1; r.b[2] = i + 2;\n"
+      "    return r;\n"
+      "}\n"
+      "struct c3 deep(unsigned char n) {\n"
+      "    if (n == 0) return make(4);\n"
+      "    struct c3 r = deep(n - 1);\n"
+      "    r.b += n;\n"
+      "    return r;\n"
+      "}\n"
+      "struct c3 (*fp)(unsigned char) = make;\n"
+      "int main(void) {\n"
+      "    struct c3 m = make(2);\n"
+      "    union u3 u = mix(10);\n"
+      "    struct c3 d = deep(3);\n"
+      "    struct c3 p = fp(1);\n"
+      "    return m.a + m.b + u.s.x + u.s.z + d.a + d.b + p.a * 1000 + p.b;\n"
+      "}\n",
+      3 + 600 + 10 + 12 + 5 + 1200 + 6 + 2000 + 300);
+}
+
 TEST_CASE("struct_return: a call through a pointer of a 2-byte struct") {
   check_runs(
       "struct s2 { unsigned char a, b; };\n"
@@ -168,10 +236,10 @@ TEST_CASE("struct_return: each return writes through the hidden pointer itself")
   // The pointer holds the address of the caller's temporary, which the
   // stores can't overlap, so no return copies it into DPTR first.
   const std::string asm_text = codegen(
-      "struct cell { unsigned char code, slot; _Bool open; };\n"
+      "struct cell { unsigned char code, slot, kind; _Bool open; };\n"
       "unsigned char map[64];\n"
       "struct cell at(unsigned char i) {\n"
-      "    struct cell c = {0x60, 0, 0};\n"
+      "    struct cell c = {0x60, 0, 0, 0};\n"
       "    if (i >= 64) return c;\n"
       "    c.code = map[i];\n"
       "    c.open = c.code >= 0x60;\n"
@@ -232,8 +300,10 @@ TEST_CASE("struct_return: wide structs, a recursive caller, and a call through a
       35 + (3 ^ 5) + 42 + 3 + 7 - 3 + 7 + 14);
 }
 
+// `d` makes the struct 4 bytes, so that it comes back through the
+// hidden pointer.
 const std::string kPermute =
-    "struct s { unsigned char a, b, c; };\n"
+    "struct s { unsigned char a, b, c, d; };\n"
     "struct s rot(struct s v) { return (struct s){v.c, v.a, v.b}; }\n";
 
 TEST_CASE("struct_return: s = f(s) writes s while the callee reads its own copy") {
@@ -295,8 +365,10 @@ TEST_CASE("struct_return: a local whose address is taken still gets the temporar
                     [](const std::string& line) { return contains(line, "addr_%"); }));
 }
 
+// `kind` makes the struct 4 bytes, so that it comes back through the
+// hidden pointer.
 const std::string kProbe =
-    "struct cell { unsigned char code, slot; _Bool open; };\n"
+    "struct cell { unsigned char code, slot, kind; _Bool open; };\n"
     "unsigned char map[16];\n"
     "unsigned char px;\n"
     "struct cell at(unsigned char i) {\n"
@@ -321,7 +393,7 @@ TEST_CASE("struct_return: a returned local lives in the caller's storage") {
   }));
   CHECK(std::count_if(probe.begin(), probe.end(), [](const std::string& line) {
           return line.rfind("STA (", 0) == 0;
-        }) == 3);
+        }) == 4);
   check_runs(kProbe +
                  "int main(void) {\n"
                  "    map[3] = 0x50; map[4] = 0x10; px = 3;\n"
@@ -339,7 +411,7 @@ TEST_CASE("struct_return: a returned local that is also the argument") {
   // `r = step(r)`, so each callee writes the result into the storage
   // that its parameter `p` was copied from.
   check_runs(
-      "struct s { unsigned char a, b, c; };\n"
+      "struct s { unsigned char a, b, c, d; };\n"
       "struct s step(struct s p) {\n"
       "    struct s r;\n"
       "    r.a = p.b + p.c;\n"

@@ -180,7 +180,6 @@ COUT1	EQU	$FDF0
 ; item copy_data_from_buff section=.text local=true zero=false
 ; item instr_save section=.text local=false zero=false into=instr_save@tail1
 ; item instr_save@tail1 section=.text local=true zero=false
-; item instr_save@run1 section=.text local=true zero=false
 ; item instr_save@run0 section=.text local=true zero=false
 ; item instr_restore section=.text local=false zero=false into=instr_save@tail0
 ; item instr_save@tail0 section=.text local=true zero=false
@@ -283,7 +282,9 @@ copy_data_from_buff:
 instr_save:
    SUBROUTINE
 
-   JSR   instr_save@run1
+   JSR   please_insert_save_diskette
+   STA   disk_sector
+   STX   disk_sector+1
    LDY   #$00
    LDA   (Z_HEADER_ADDR),Y
    STA   BUFF_AREA
@@ -349,14 +350,6 @@ instr_save@tail1:
    LDA   #$00
    JMP   branch
 
-instr_save@run1:
-   SUBROUTINE
-
-   JSR   please_insert_save_diskette
-   STA   disk_sector
-   STX   disk_sector+1
-   RTS
-
 instr_save@run0:
    SUBROUTINE
 
@@ -371,7 +364,9 @@ instr_save@run0:
 instr_restore:
    SUBROUTINE
 
-   JSR   instr_save@run1
+   JSR   please_insert_save_diskette
+   STA   disk_sector
+   STX   disk_sector+1
    JSR   read_next_sector
    BCC   .instr_restore@reach@0
 .instr_restore@fail:

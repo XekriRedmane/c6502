@@ -315,7 +315,8 @@ class Replacer {
                        .save_a = i.save_a,
                        .save_x = i.save_x,
                        .callee_saved_addrs = callee_saved_addrs_,
-                       .save_c = i.save_c};
+                       .save_c = i.save_c,
+                       .save_y = i.save_y};
       }
       case K::LoadAddress: {
         const auto& i = std::get<ir::LoadAddress>(instr);

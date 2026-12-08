@@ -125,7 +125,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXSaveSlotLoad::test_l
       "    Mov(Data(\"M\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -140,7 +140,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXSaveSlotLoad::test_l
       "    Mov(Data(\"M\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Branch(PL \".loop\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -227,7 +227,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Reg(X) Data(\"p\" 0) false)\n"
       "    Call(\"f\" [] [] None)\n"
       "    Mov(Data(\"p\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -236,7 +236,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Reg(X) Data(\"p\" 0) false)\n"
       "    Call(\"f\" [] [] None)\n"
       "    Mov(Data(\"p\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -256,7 +256,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Data(\"M\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Mov(Data(\"M\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -267,7 +267,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Data(\"M\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Mov(Reg(X) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -285,7 +285,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Reg(X) Data(\"color\" 0) false)\n"
       "    Mov(Data(\"x_pixel\" 0) Reg(X) false)\n"
       "    Mov(Data(\"color\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -294,7 +294,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Reg(X) Data(\"color\" 0) false)\n"
       "    Mov(Data(\"x_pixel\" 0) Reg(X) false)\n"
       "    Mov(Data(\"color\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -317,7 +317,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Reg(X) Data(\"M\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Data(\"M\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -331,7 +331,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Reg(X) Data(\"M\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Data(\"M\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -351,7 +351,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Data(\"p\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Mov(Reg(X) Data(\"p\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -362,7 +362,7 @@ TEST_CASE("x_save_slot_load: test_x_save_slot_load.py::TestXWritesBreakTheSlot::
       "    Mov(Data(\"p\" 0) Reg(X) false)\n"
       "    Dec(Reg(X))\n"
       "    Mov(Reg(X) Data(\"p\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

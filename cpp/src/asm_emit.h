@@ -21,6 +21,10 @@ struct EmitOptions {
   // order, which decides the name `pick_symbol` gives a `(zp),Y`
   // pointer among several at one address. Empty means none.
   OrderedAddrs zp_slot_symbols;
+  // `unlisted_zp_symbols`: the `extern` zero-page objects, each at its
+  // provisional address, which name a `(zp),Y` base as the EQU symbols
+  // do but get no `EQU` line, since the linker places them.
+  OrderedAddrs unlisted_zp_symbols;
   // `link_metadata_lines`: the link metadata block
   // (`zp_link_metadata.format_metadata`), written after the EQU block.
   std::vector<std::string> link_metadata_lines;

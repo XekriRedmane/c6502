@@ -22,8 +22,8 @@
 //   * functions returning `bool`, half of them marked
 //     `[[c6502::return_bool_in_carry]]`, called for their value or as an
 //     `if` condition;
-//   * functions returning a struct or union of 1 or 2 bytes, which comes
-//     back in A (and X), or a wider one, which comes back through a
+//   * functions returning a struct or union of 1 to 3 bytes, which comes
+//     back in A, X, and Y, or a wider one, which comes back through a
 //     hidden sret pointer, built member by member or as a compound
 //     literal, and read whole into a local or one member at a time;
 //   * `[[c6502::inline_arg(text)]]` parameters on the functions that will

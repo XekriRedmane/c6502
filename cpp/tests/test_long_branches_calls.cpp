@@ -76,7 +76,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_iterati
       "    Mov(Imm(58) Stack(1) false)\n"
       "    Mov(Imm(59) Stack(1) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -146,7 +146,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_iterati
       "    Mov(Imm(58) Stack(1) false)\n"
       "    Mov(Imm(59) Stack(1) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -193,7 +193,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_over_lo
       "    Mov(Imm(28) Stack(1) false)\n"
       "    Mov(Imm(29) Stack(1) false)\n"
       "    Branch(NE \".start@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -233,7 +233,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_over_lo
       "    Branch(EQ \".lb_skip@0\")\n"
       "    Jump(\".start@0\" [])\n"
       "    Label(\".lb_skip@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -280,7 +280,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_over_lo
       "    Mov(Imm(28) Stack(1) false)\n"
       "    Mov(Imm(29) Stack(1) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -320,7 +320,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_over_lo
       "    Mov(Imm(28) Stack(1) false)\n"
       "    Mov(Imm(29) Stack(1) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -338,7 +338,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_short_b
       "    Branch(EQ \".end@0\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -347,7 +347,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_short_b
       "    Branch(EQ \".end@0\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -366,7 +366,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_static_
       "    Branch(EQ \".end@0\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -376,7 +376,7 @@ TEST_CASE("long_branches: test_long_branches.py::TestExpandProgram::test_static_
       "    Branch(EQ \".end@0\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end@0\")\n"
-      "    Ret(0 0 true false [] false)\n"
+      "    Ret(0 0 true false [] false false)\n"
       "  ])\n"
       "])\n");
 }

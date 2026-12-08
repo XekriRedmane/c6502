@@ -473,11 +473,15 @@ int ret_size(const ir::Ret& r) {
   // Each callee-saved byte: `LDY #off; LDA (FP),Y; STA $addr`.
   size += static_cast<int>(r.callee_saved_addrs.size()) * 6;
   // The return bytes kept across the teardown: A and X with `PHA; TXA;
-  // PHA` ... `PLA; TAX; PLA`, or A alone with `PHA` ... `PLA`.
+  // PHA` ... `PLA; TAX; PLA`, or A alone with `PHA` ... `PLA`, and Y
+  // after them with `TYA; PHA` ... `PLA; TAY`.
   if (r.save_x) {
     size += 6;
   } else if (r.save_a) {
     size += 2;
+  }
+  if (r.save_y) {
+    size += 4;
   }
   if (r.save_c) {
     size += 2;  // PHP ... PLP around the teardown
@@ -1156,6 +1160,9 @@ void Emitter::ret(const ir::Ret& r, Bytes& out) const {
   } else if (r.save_a) {
     out.push_back(implied("PHA"));
   }
+  if (r.save_y) {
+    out.insert(out.end(), {implied("TYA"), implied("PHA")});
+  }
   if (r.save_c) {
     out.push_back(implied("PHP"));
   }
@@ -1191,6 +1198,9 @@ void Emitter::ret(const ir::Ret& r, Bytes& out) const {
   zp("STA", rt_.fp, out);
   if (r.save_c) {
     out.push_back(implied("PLP"));
+  }
+  if (r.save_y) {
+    out.insert(out.end(), {implied("PLA"), implied("TAY")});
   }
   if (r.save_x) {
     out.insert(out.end(), {implied("PLA"), implied("TAX"), implied("PLA")});

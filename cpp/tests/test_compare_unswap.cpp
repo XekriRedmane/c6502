@@ -32,7 +32,7 @@ const std::string kParkA =
 const std::string kValue =
     "    Mov(Imm(0) Reg(A) false)\n"
     "    RotateLeft(Reg(A))\n"
-    "    Return(true false false)\n";
+    "    Return(true false false false)\n";
 
 }  // namespace
 
@@ -42,7 +42,7 @@ TEST_CASE("compare_unswap: a value parked from A is compared, and its 0 or 1 inv
                           "    Mov(Imm(0) Reg(A) false)\n"
                           "    RotateLeft(Reg(A))\n"
                           "    Xor(Reg(A) Imm(1) Reg(A))\n"
-                          "    Return(true false false)\n"));
+                          "    Return(true false false false)\n"));
 }
 
 TEST_CASE("compare_unswap: a value parked from X is compared with CPX") {
@@ -56,7 +56,7 @@ TEST_CASE("compare_unswap: a value parked from X is compared with CPX") {
                           "    Mov(Imm(0) Reg(A) false)\n"
                           "    RotateLeft(Reg(A))\n"
                           "    Xor(Reg(A) Imm(1) Reg(A))\n"
-                          "    Return(true false false)\n"));
+                          "    Return(true false false false)\n"));
 }
 
 TEST_CASE("compare_unswap: a 16-bit value in A and X is compared byte by byte") {
@@ -75,16 +75,16 @@ TEST_CASE("compare_unswap: a 16-bit value in A and X is compared byte by byte") 
                           "    Mov(Imm(0) Reg(A) false)\n"
                           "    RotateLeft(Reg(A))\n"
                           "    Xor(Reg(A) Imm(1) Reg(A))\n"
-                          "    Return(true false false)\n"));
+                          "    Return(true false false false)\n"));
 }
 
 TEST_CASE("compare_unswap: a branch on the carry is inverted") {
   const std::string tail =
       "    Mov(Imm(1) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".no\")\n"
       "    Mov(Imm(2) Reg(A) false)\n"
-      "    Return(true false false)\n";
+      "    Return(true false false false)\n";
   check_pass_case("compare_unswap", kArgs, kContext,
                   program(kParkA + "    Branch(CS \".no\")\n" + tail),
                   program("    Compare(Reg(A) Imm(10))\n"
@@ -98,26 +98,26 @@ TEST_CASE("compare_unswap: the parking stays where something else needs it") {
                                          "    Mov(Imm(0) Reg(A) false)\n"
                                          "    RotateLeft(Reg(A))\n"
                                          "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-                                         "    Return(true false false)\n");
+                                         "    Return(true false false false)\n");
   check_pass_case("compare_unswap", kArgs, kContext, read_again, read_again);
   // The carry is returned, which `CMP` would leave inverted.
-  const std::string carry = program(kParkA + "    Return(false false true)\n");
+  const std::string carry = program(kParkA + "    Return(false false true false)\n");
   check_pass_case("compare_unswap", kArgs, kContext, carry, carry);
   // A, which holds `10 - x - 1`, is read after the branch.
   const std::string a_live = program(kParkA +
                                      "    Branch(CS \".no\")\n"
                                      "    Label(\".no\")\n"
-                                     "    Return(true false false)\n");
+                                     "    Return(true false false false)\n");
   check_pass_case("compare_unswap", kArgs, kContext, a_live, a_live);
   // A `BVS` reads the V that the `SBC` set.
   const std::string v_live = program(kParkA +
                                      "    Mov(Imm(0) Reg(A) false)\n"
                                      "    RotateLeft(Reg(A))\n"
                                      "    Branch(VS \".v\")\n"
-                                     "    Return(true false false)\n"
+                                     "    Return(true false false false)\n"
                                      "    Label(\".v\")\n"
                                      "    Mov(Imm(2) Reg(A) false)\n"
-                                     "    Return(true false false)\n");
+                                     "    Return(true false false false)\n");
   check_pass_case("compare_unswap", kArgs, kContext, v_live, v_live);
 }
 

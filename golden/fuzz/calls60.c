@@ -49,7 +49,7 @@ signed char f1(bool pc [[c6502::in_carry]], register unsigned char p0) {
     l3 ^= f4(l0);
     return ((((32767) >= (l3))) - (((int)(l2))));
 }
-[[c6502::preserves_y]] struct s4 f0(unsigned char py) {
+struct s4 f0(unsigned char py) {
     signed char l0 = ((((g0) && (g0))) - (g1));
     signed char l1 = 100;
     unsigned long l2 = (!1);

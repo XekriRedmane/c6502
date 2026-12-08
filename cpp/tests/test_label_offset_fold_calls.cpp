@@ -21,7 +21,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Add(ImmLabelHigh(\"LOCS\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"t\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -31,7 +31,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Mov(ImmLabelHigh(\"LOCS\" 303) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"t\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -54,7 +54,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -65,7 +65,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    Mov(ImmLabelHigh(\"LOCS\" 7) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Data(\"t\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -84,7 +84,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    ClearCarry\n"
       "    Add(Imm(9) Reg(A))\n"
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -92,7 +92,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "  Function(\"f\" false [] [\n"
       "    Mov(ImmLabelLow(\"LOCS\" 9) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -114,7 +114,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    Mov(Data(\"u\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"t\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -127,7 +127,7 @@ TEST_CASE("label_offset_fold: test_label_offset_fold.py::TestLabelOffsetFold::te
       "    Mov(Data(\"u\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"t\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

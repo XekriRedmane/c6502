@@ -36,7 +36,7 @@ std::string merge(const std::string& between) {
          "    Mov(Data(\"__local_f__1\" 0) Reg(A) false)\n"
          "    Xor(Reg(A) Data(\"__local_f__0\" 0) Reg(A))\n"
          "    Mov(Reg(A) IndirectZpY(64) false)\n"
-         "    Return(false false false)\n"
+         "    Return(false false false false)\n"
          "  ])\n"
          "])\n";
 }
@@ -56,7 +56,7 @@ TEST_CASE("remat: a byte read through a pointer is read again in place of its sl
                   "    Mov(IndirectZpY(64) Reg(A) false)\n"
                   "    Xor(Reg(A) Data(\"__local_f__0\" 0) Reg(A))\n"
                   "    Mov(Reg(A) IndirectZpY(64) false)\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n"
                   "])\n");
 }

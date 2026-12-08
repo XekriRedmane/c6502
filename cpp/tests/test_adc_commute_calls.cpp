@@ -446,7 +446,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestNoStoreBack::test_folds_without
       "    Mov(Data(\"z\" 0) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(ZP(128 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -455,7 +455,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestNoStoreBack::test_folds_without
       "    Mov(Reg(A) ZP(128 0) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"z\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -475,7 +475,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_const
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -486,7 +486,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_const
       "    Mov(Reg(X) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Imm(17) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -506,7 +506,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -517,7 +517,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -537,7 +537,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -548,7 +548,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -568,7 +568,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -578,7 +578,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Reg(A) Data(\"__local_f__t\" 0) false)\n"
       "    ClearCarry\n"
       "    Add(Imm(17) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -598,7 +598,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -609,7 +609,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_kept_
       "    Mov(Imm(17) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -628,7 +628,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_memor
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -638,7 +638,7 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestRegisterCopyCommute::test_memor
       "    Mov(Reg(X) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"g\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

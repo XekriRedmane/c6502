@@ -1015,7 +1015,7 @@ f4:
 f3:
    SUBROUTINE
 
-   ; prologue: 10 arg bytes, 158 local bytes
+   ; prologue: 8 arg bytes, 158 local bytes
    SEC
    LDA   SSP
    SBC   #$A0
@@ -1205,7 +1205,7 @@ f3:
    DEX
    BNE   .shift_loop@19
 .shift_done@20:
-   LDY   #$A5
+   LDY   #$A3
    LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
@@ -1328,13 +1328,13 @@ f3:
    LDA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
-   LDY   #$A8
+   LDY   #$A6
    LDA   (FP),Y
    SEC
    SBC   (FP),Y
    LDY   #$3C
    STA   (FP),Y
-   LDY   #$A9
+   LDY   #$A7
    LDA   (FP),Y
    SBC   (FP),Y
    LDY   #$3D
@@ -1385,7 +1385,7 @@ f3:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$AA
+   LDY   #$A8
    LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
@@ -1475,7 +1475,7 @@ f3:
    LDA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   LDY   #$A6
+   LDY   #$A4
    LDA   (FP),Y
    BEQ   .cond_else@1
    LDA   g2
@@ -1547,11 +1547,11 @@ f3:
    LDA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   LDY   #$A3
+   LDY   #$A1
    LDA   (FP),Y
    LDY   #$62
    STA   (FP),Y
-   LDY   #$A4
+   LDY   #$A2
    LDA   (FP),Y
    LDY   #$63
    STA   (FP),Y
@@ -1675,12 +1675,12 @@ f3:
    LDA   (FP),Y
    LDY   #$75
    STA   (FP),Y
-   LDY   #$A8
+   LDY   #$A6
    LDA   (FP),Y
    ORA   #$01
    LDY   #$76
    STA   (FP),Y
-   LDY   #$A9
+   LDY   #$A7
    LDA   (FP),Y
    LDY   #$77
    STA   (FP),Y
@@ -1726,7 +1726,7 @@ f3:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$A7
+   LDY   #$A5
    LDA   (FP),Y
    LDY   #$80
    STA   (FP),Y
@@ -1945,29 +1945,26 @@ f3:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
-   LDY   #$A1
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$7B
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$7C
+   PHA
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$7D
+   TAX
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
+   TAY
+   PLA
 
    ; epilogue
+   PHA
+   TXA
+   PHA
+   TYA
+   PHA
    CLC
    LDA   FP
-   ADC   #$AA
+   ADC   #$A8
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -1980,6 +1977,11 @@ f3:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
+   PLA
    RTS
 
 f2:

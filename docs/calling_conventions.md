@@ -35,8 +35,8 @@ Results come back the same way under both conventions.
 |---|---|
 | 1 byte (`char`, `bool`) | A |
 | 2 bytes (`int`, `unsigned int`, a pointer) | low byte in A, high byte in X |
-| a struct or union of 1 or 2 bytes | its first byte in A, its second in X |
-| a struct or union wider than 2 bytes | the caller's memory, through a pointer the caller passes (see "Returning a struct or union") |
+| a struct or union of 1 to 3 bytes | its first byte in A, its second in X, its third in Y |
+| a struct or union wider than 3 bytes | the caller's memory, through a pointer the caller passes (see "Returning a struct or union") |
 | any other type wider than 2 bytes | the zero-page block `HARGS` |
 | `bool` from a `return_bool_in_carry` function | the carry flag |
 | a struct of a value and a `bool` from a `return_bool_in_carry` function | the value in A (and X), the `bool` in the carry flag |
@@ -66,12 +66,12 @@ as `in_a` and the like, unless it keeps the promise itself.
 
 ### Returning a struct or union
 
-A struct or union of 1 or 2 bytes comes back in registers, as an
-integer of its size does, so a function that returns two byte values
-in a struct costs no more than one that returns an `int`. The caller
-stores A and X into its copy of the result and reads the members
-from there, and under `-O` a member can stay in its register, as
-`open` does in `use` below.
+A struct or union of 1 to 3 bytes comes back in registers, its first
+byte in A, its second in X, and its third in Y, so a function that
+returns two byte values in a struct costs no more than one that
+returns an `int`. The caller stores the registers into its copy of
+the result and reads the members from there, and under `-O` a member
+can stay in its register, as `open` does in `use` below.
 
 ```c
 #include <stdint.h>
@@ -111,11 +111,17 @@ use:
 `probe` ends with `TAX` for `open` and `LDA` of `code`, and `use`
 tests `open` straight from X.
 
-A wider struct or union comes back through a pointer. The caller
-passes the address of a temporary of the result's type as a hidden
-first argument, ahead of the declared ones, and the function's
-`return` copies its value through that pointer. The caller then reads
-the members from the temporary. The temporary lives until the end of
+The caller of a function that returns a 3-byte struct stores Y and X
+before A, since a store to the soft stack is `LDY #off; STA (FP),Y`.
+A soft-stack function's epilogue keeps Y on the hardware stack across
+the teardown of its frame, as it keeps A and X. A function that
+returns a 3-byte struct can't be `preserves_y`.
+
+A struct or union of 4 or more bytes comes back through a pointer.
+The caller passes the address of a temporary of the result's type as
+a hidden first argument, ahead of the declared ones, and the
+function's `return` copies its value through that pointer. The caller
+then reads the members from the temporary. The temporary lives until the end of
 the full expression, so `f().m = 1` is rejected.
 
 Under `-O`, `s = f(...)` passes the address of `s` itself when `s` is
@@ -936,6 +942,14 @@ defined in another file when its declaration makes the parameter
 checks, for the whole program, that nothing such a call reaches
 writes those bytes, and stops with an error naming the function that
 does.
+
+Every unit of a program has to be compiled with `-O`, or every one
+without it, because a unit compiled without `-O` passes every call's
+arguments on the soft stack. The linker rejects a program that mixes
+the two, with an error that names a unit of each kind. The check
+doesn't cover an assembly file without link metadata, such as a
+hand-written one, or the `-S` text of a unit compiled without `-O`,
+which has none.
 
 The linker handles only programs whose functions all use zp_abi. It
 rejects a recursive function and one that calls through a pointer,

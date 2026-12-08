@@ -34,8 +34,8 @@ TEST_CASE("self_store_drop drops the STA of LDA M; STA M") {
           expect("Mov(IndirectZpY(128) Reg(A) false)"));
   }
   SUBCASE("a move of a byte to itself") {
-    CHECK(run(R"(Mov(Data("M" 0) Data("M" 0) false) Return(false false false))") ==
-          expect("Return(false false false)"));
+    CHECK(run(R"(Mov(Data("M" 0) Data("M" 0) false) Return(false false false false))") ==
+          expect("Return(false false false false)"));
   }
 }
 

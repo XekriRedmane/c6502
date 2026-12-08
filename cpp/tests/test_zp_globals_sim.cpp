@@ -144,8 +144,9 @@ uint8_t buf[4] = {1, 2, 3, 4};
 int main(void) { src = buf; return sum(4) + big; }
 )c";
 // Defines `count`, which it places at $26 on its own, where unit A
-// puts `src`; and reads and writes A's objects.
-const auto kUnitB = kHeader + R"c(uint8_t count [[c6502::zeropage]] = 2;
+// puts `src`, since `count` comes before the externs; and reads and
+// writes A's objects.
+const auto kUnitB = "unsigned char count [[c6502::zeropage]] = 2;\n" + kHeader + R"c(
 uint8_t sum(uint8_t n) {
     for (uint8_t i = 0; i < n; i++) total += src[i] * count;
     big += total;
@@ -173,6 +174,16 @@ TEST_CASE("zp_globals: a linked program runs") {
   CHECK(link_and_run({kUnitA, kUnitB}) == 25 + 1025);
 }
 
+TEST_CASE("zp_globals: a unit indexes through an extern zero-page pointer in place") {
+  // Under -O, unit B has a provisional address for `src`, which unit A
+  // defines, so it reads `src[i]` with `(src),Y` and copies nothing into
+  // DPTR. The linker gives `src` its address.
+  const std::string text = codegen(kUnitB, true);
+  CHECK(contains(text, "(src),Y"));
+  CHECK_FALSE(contains(text, "DPTR)"));
+  CHECK_FALSE(contains(text, "src\tEQU"));
+}
+
 // Unit A leaves 4 bytes below $80; unit B promotes three busy
 // 2-byte counters, so one goes back in the data segment.
 const std::string kFull = R"c(#include <stdint.h>
@@ -197,6 +208,70 @@ TEST_CASE("zp_globals: promoted object that doesnt fit runs") {
     c += b;
   }
   CHECK(link_and_run({kFull, kCounters}) == ((a + b + c + 3) & 0xFFFF));
+}
+
+// `copy4` copies four zero-page objects that its unit places at
+// consecutive addresses. The linker places objects without a declared
+// address in the order the units first name them, so in the linked
+// program they can be apart, and a loop over `p,X` would read the wrong
+// bytes.
+const std::string kCopy4 = R"c(
+uint8_t buf[4];
+void copy4(void) { buf[0] = p; buf[1] = r; buf[2] = t; buf[3] = u; }
+)c";
+const std::string kCopy4Main = R"c(#include <stdint.h>
+uint8_t q [[c6502::zeropage]] = 1;
+uint8_t s [[c6502::zeropage]] = 2;
+extern uint8_t buf[4];
+void copy4(void);
+int main(void) {
+    copy4();
+    return buf[0] + 3 * buf[1] + 7 * buf[2] + 11 * buf[3] + q + s;
+}
+)c";
+constexpr std::int64_t kCopy4Result = 10 + 3 * 20 + 7 * 30 + 11 * 40 + 1 + 2;
+
+TEST_CASE("zp_globals: a unit copies its own zero-page objects, which the linker moves apart") {
+  // The first unit names `r`, so the linker places `r` before `p`.
+  const std::string main = R"c(#include <stdint.h>
+extern uint8_t r [[c6502::zeropage]];
+)c" + kCopy4Main.substr(kCopy4Main.find('\n') + 1);
+  const std::string own = R"c(#include <stdint.h>
+uint8_t p [[c6502::zeropage]] = 10;
+uint8_t r [[c6502::zeropage]] = 20;
+uint8_t t [[c6502::zeropage]] = 30;
+uint8_t u [[c6502::zeropage]] = 40;
+)c" + kCopy4;
+  CHECK(link_and_run({main, own}) == kCopy4Result);
+}
+
+TEST_CASE("zp_globals: a unit copies extern zero-page objects, which the linker places apart") {
+  const std::string defs = R"c(#include <stdint.h>
+uint8_t p [[c6502::zeropage]] = 10;
+uint8_t q [[c6502::zeropage]] = 1;
+uint8_t r [[c6502::zeropage]] = 20;
+uint8_t s [[c6502::zeropage]] = 2;
+uint8_t t [[c6502::zeropage]] = 30;
+uint8_t u [[c6502::zeropage]] = 40;
+)c" + kCopy4Main.substr(kCopy4Main.find("extern uint8_t buf"));
+  const std::string ext = R"c(#include <stdint.h>
+extern uint8_t p [[c6502::zeropage]];
+extern uint8_t r [[c6502::zeropage]];
+extern uint8_t t [[c6502::zeropage]];
+extern uint8_t u [[c6502::zeropage]];
+)c" + kCopy4;
+  CHECK(link_and_run({defs, ext}) == kCopy4Result);
+}
+
+TEST_CASE("zp_globals: copies of zero-page objects at their declared addresses still loop") {
+  const std::string pinned = R"c(#include <stdint.h>
+uint8_t p [[c6502::zeropage(0x30)]] = 10;
+uint8_t r [[c6502::zeropage(0x31)]] = 20;
+uint8_t t [[c6502::zeropage(0x32)]] = 30;
+uint8_t u [[c6502::zeropage(0x33)]] = 40;
+)c" + kCopy4;
+  CHECK(contains(codegen(pinned, true), " p,X\n"));
+  CHECK(link_and_run({kCopy4Main, pinned}) == kCopy4Result);
 }
 
 }  // namespace linking

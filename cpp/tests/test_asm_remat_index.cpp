@@ -126,7 +126,7 @@ TEST_CASE("remat: a byte parked through Y follows the load into Y, and a write o
       "    Mov(Reg(Y) Data(\"__local_f__0\" 0) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n";
   check_pass_case("remat", kArgs, kContext, through_y,
@@ -135,7 +135,7 @@ TEST_CASE("remat: a byte parked through Y follows the load into Y, and a write o
                   "    Mov(Data(\"g\" 1) Reg(Y) false)\n"
                   "    Mov(Imm(0) Reg(A) false)\n"
                   "    Mov(Data(\"g\" 1) Reg(A) false)\n"
-                  "    Return(true false false)\n"
+                  "    Return(true false false false)\n"
                   "  ])\n"
                   "])\n");
   const std::string y_changed =
@@ -145,7 +145,7 @@ TEST_CASE("remat: a byte parked through Y follows the load into Y, and a write o
       "    Inc(Reg(Y))\n"
       "    Mov(Reg(Y) Data(\"__local_f__0\" 0) false)\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n";
   check_pass_case("remat", kArgs, kContext, y_changed, y_changed);
@@ -163,7 +163,7 @@ TEST_CASE("remat: a zero-page element indexed by Y costs a byte more than a zero
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "    Label(\".l\")\n"
       "    Mov(Data(\"__local_f__0\" 0) Reg(X) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "])\n";
   check_pass_case("remat",

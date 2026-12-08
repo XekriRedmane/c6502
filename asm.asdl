@@ -50,18 +50,18 @@ module ASM {
                 | StringInit(string str, int bytes)
                 | ZeroInit(int bytes)
 
-    -- Ret's `save_a` / `save_x` flags control whether the epilogue
-    -- preserves A / X across the SSP/FP teardown (which clobbers
-    -- both — A as the add accumulator, X as the FP-low scratch).
-    -- A non-pointer return of <=2 bytes rides in registers: the low
-    -- byte in A (`save_a=True`), and for a 2-byte return the high
-    -- byte in X (`save_x=True`). The teardown then brackets itself by
+    -- Ret's `save_a`, `save_x`, and `save_y` flags control whether the
+    -- epilogue preserves A, X, and Y across the SSP/FP teardown, which
+    -- clobbers all three: A as the add accumulator, X as the FP-low
+    -- scratch, and Y as the `(FP),Y` offset. A return in registers has
+    -- its first byte in A (`save_a=True`), its second in X
+    -- (`save_x=True`), and the third byte of a 3-byte struct or union
+    -- in Y (`save_y=True`). The teardown then brackets itself by
     -- pushing the live return bytes to the hardware stack and pulling
-    -- them back into A / X just before RTS. Pointer (2-byte) and
-    -- wider returns leave their result in HARGS (Long / ULong / Float
-    -- at HARGS+8..11, LongLong / ULongLong / Double at HARGS+16..23,
-    -- pointer at HARGS+0..1) — the SSP/FP arithmetic doesn't touch
-    -- HARGS, so both flags are False. The flags have no effect when
+    -- them back just before RTS. Wider returns leave their result in
+    -- HARGS (Long / ULong / Float at HARGS+8..11, LongLong / ULongLong
+    -- / Double at HARGS+16..23), which the SSP/FP arithmetic doesn't
+    -- touch, so the flags are False. The flags have no effect when
     -- arg_bytes + local_bytes == 0 (the collapsed epilogue is just
     -- `RTS`, which clobbers nothing).
     --
@@ -93,7 +93,7 @@ module ASM {
         -- frame-pointer setup / etc.) — those access compiler-
         -- managed memory that has no observer outside the function.
         Mov(operand src, operand dst, bool is_volatile)
-        | Ret(int arg_bytes, int local_bytes, bool save_a, bool save_x, int* callee_saved_addrs, bool save_c)
+        | Ret(int arg_bytes, int local_bytes, bool save_a, bool save_x, int* callee_saved_addrs, bool save_c, bool save_y)
         -- Bare `Return` atom: equivalent to `RTS` with no SSP/FP
         -- teardown. Used by the `--optimize-asm` path between
         -- `tac_to_asm` and the post-regalloc synthesis pass: phase 9
@@ -108,13 +108,12 @@ module ASM {
         -- function-exit boundary without dragging in the frame-
         -- teardown semantics.
         --
-        -- `save_a` / `save_x` mirror `Ret.save_a` / `Ret.save_x` —
-        -- same per-return-value-shape info: `save_a` is True iff the
-        -- return's low byte rides in A, `save_x` iff a 2-byte return's
-        -- high byte rides in X, so the synthesized epilogue (when it
-        -- adds a frame teardown) must preserve them across the SSP/FP
-        -- arithmetic. Both False for void / pointer / wider returns
-        -- whose value lives in HARGS, untouched by SSP/FP arithmetic.
+        -- `save_a`, `save_x`, and `save_y` mirror Ret's flags: each is
+        -- True iff a byte of the return value rides in that register,
+        -- so the synthesized epilogue (when it adds a frame teardown)
+        -- must preserve it across the SSP/FP arithmetic. All False for
+        -- void and for wider returns whose value lives in HARGS,
+        -- untouched by SSP/FP arithmetic.
         -- Carried on the atom (rather than recomputed at synthesis
         -- time) because it's intrinsic to the return-value staging the
         -- body just emitted.
@@ -123,7 +122,7 @@ module ASM {
         -- result is the carry flag. The flag is live at the return
         -- (and A isn't), and a frame teardown has to preserve it
         -- across its `CLC; ADC` (`PHP` ... `PLP`).
-        | Return(bool save_a, bool save_x, bool save_c)
+        | Return(bool save_a, bool save_x, bool save_c, bool save_y)
         | FunctionPrologue(int arg_bytes, int local_bytes, int* callee_saved_addrs)
         | AllocateStack(int bytes)
         | Add(operand src, operand dst)

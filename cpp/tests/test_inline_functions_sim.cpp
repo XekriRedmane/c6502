@@ -189,7 +189,7 @@ TEST_CASE("inline_functions: a function in a section inlines only into its secti
 
 // A pointer argument that is a local's address is costed as the address
 // of an object, so that the callee's reads and writes through it are
-// absolute accesses of the local, as in Ultima I's `cell_rand(&at)`.
+// absolute accesses of the local.
 // Costed through an unknown pointer, the two copies of `place` cost more
 // than the calls.
 const char* const kPlace = R"c(

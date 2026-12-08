@@ -436,10 +436,10 @@ bool reg_reads(const ir::Type_instruction& instr, IndexReg reg) {
     return has_reg_arg(j->reg_args, name);
   }
   if (const auto* r = as<ir::Ret>(instr)) {
-    return reg == IndexReg::kX && r->save_x;
+    return reg == IndexReg::kX ? r->save_x : r->save_y;
   }
   if (const auto* r = as<ir::Return>(instr)) {
-    return reg == IndexReg::kX && r->save_x;
+    return reg == IndexReg::kX ? r->save_x : r->save_y;
   }
   return reg == IndexReg::kX ? reads_x_any(instr) : reads_y_any(instr);
 }

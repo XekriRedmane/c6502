@@ -14,7 +14,7 @@ std::string run(const std::string& instrs) {
   return instructions(c6502::passes::apply_transfer_past_branch(program(instrs)));
 }
 
-const std::string kRet = "Return(false false false) ";
+const std::string kRet = "Return(false false false false) ";
 // A fall-through that reads A, so A is live there.
 const std::string kUseA = "And(Imm(15) Reg(A)) Mov(Reg(A) ZP(130 0) false) " + kRet;
 // A target that writes A before reading it, so A is dead there.

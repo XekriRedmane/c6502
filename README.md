@@ -53,6 +53,21 @@ for call. Those runs use files that aren't in this repository (see
 
   Such a program links when its units are compiled without `-O`, or
   when another assembler takes the `-S` text.
+- The linker can't link units compiled with `-O` together with units
+  compiled without it. Under `-O` a function that qualifies takes its
+  arguments in registers and zero-page bytes, while a unit compiled
+  without `-O` passes every call's arguments on the soft stack, so a
+  call from one kind of unit to the other would pass them in bytes
+  that the callee doesn't read. The link stops with this error, which
+  names a unit of each kind.
+
+  ```
+  c6502: link error: main.o was compiled without -O and add.o with -O, and a program's units have to be compiled the same way. Under -O a function that qualifies for zp_abi takes its arguments in registers and zero-page bytes, and may return a flag, while a unit compiled without -O passes every call's arguments on the soft stack, so a call from one unit to the other would pass its arguments and result in bytes that the other side doesn't read. Compile every unit with -O, or every unit without it
+  ```
+
+  The check doesn't cover an assembly file without link metadata,
+  such as a hand-written one, or the `-S` text of a unit compiled
+  without `-O`, which has none.
 - There's no startup code. Something has to set the soft stack
   pointer `SSP`, call `__zp_init`, and then call `main` (see
   [Zero page](#zero-page) below).

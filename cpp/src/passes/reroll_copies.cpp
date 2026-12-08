@@ -26,10 +26,13 @@
 //
 //   * a `Data` byte, `name+off`, which the loop reads as `name+off,X` or
 //     `name+off,Y`. The bytes of one run are those of one name, or are
-//     user zero-page globals and runtime symbols, whose addresses are
-//     known, so that six objects at consecutive addresses count as one
-//     run. A compiler slot (`__local_*`, `__zpabi_*`) is left out,
-//     since the linker places each slot's symbol on its own.
+//     runtime symbols and zero-page objects declared with an address,
+//     whose addresses are final, so that six objects at consecutive
+//     addresses count as one run. The linker can move apart two
+//     zero-page objects without a declared address, so a run of those
+//     stays within one name. A compiler slot (`__local_*`,
+//     `__zpabi_*`) is left out, since the linker places each slot's
+//     symbol on its own.
 //   * a byte through a pointer, `(p),Y` with `LDY #off` (`IndirectZp`,
 //     or `Indirect` through DPTR), which the loop reads as `(p),Y` with
 //     Y counting. The offsets have to start at 0, where the count ends,
@@ -99,13 +102,18 @@ enum class Space { kNamed, kAbsolute, kPointer };
 // One byte of a copy. `pos` is the offset from `name` for a named byte,
 // the address for an absolute one, and the offset from the pointer for
 // one through a pointer, whose zero-page address is `base` (-1 for
-// DPTR).
+// DPTR). `unit_addr` is the byte's address in the unit's text, if it
+// has one there. The linker can move a zero-page object without a
+// declared address, but every use of its name in the unit moves with
+// it, so `unit_addr` still tells whether the unit's text addresses the
+// byte as zero page and whether the byte is in a pointer base.
 struct Place {
   Space space;
   std::string name;
   Int offset = 0;
   Int pos = 0;
   Int base = 0;
+  std::optional<Int> unit_addr;
 };
 
 std::optional<Place> place_of(const ir::Type_operand& op, const AsmContext& ctx) {
@@ -113,16 +121,20 @@ std::optional<Place> place_of(const ir::Type_operand& op, const AsmContext& ctx)
     if (d->name.starts_with("__local_") || d->name.starts_with("__zpabi_")) {
       return std::nullopt;
     }
-    const Int* addr = ctx.user_zp_address(d->name);
+    const Int* addr = ctx.final_zp_address(d->name);
     if (addr == nullptr) {
       addr = ctx.layout.addr(d->name);
     }
     if (addr != nullptr) {
       return Place{.space = Space::kAbsolute, .name = d->name, .offset = d->offset,
-                   .pos = *addr + d->offset};
+                   .pos = *addr + d->offset, .unit_addr = *addr + d->offset};
+    }
+    std::optional<Int> unit_addr;
+    if (const Int* zp = ctx.user_zp_address(d->name)) {
+      unit_addr = *zp + d->offset;
     }
     return Place{.space = Space::kNamed, .name = d->name, .offset = d->offset,
-                 .pos = d->offset};
+                 .pos = d->offset, .unit_addr = unit_addr};
   }
   if (const auto* p = as<ir::IndirectZp>(op)) {
     return Place{.space = Space::kPointer, .pos = p->offset, .base = p->address};
@@ -205,21 +217,22 @@ bool may_overlap(const Place& a, const Place& b, const AsmContext& ctx) {
 // Returns whether a store to `dst` may write a byte of the pointer that
 // `src` reads through.
 bool writes_pointer(const Place& dst, const Place& src, const AsmContext& ctx) {
-  if (src.space != Space::kPointer || dst.space != Space::kAbsolute) {
+  if (src.space != Space::kPointer || !dst.unit_addr) {
     return false;
   }
   const Int base = src.base >= 0 ? src.base : ctx.layout.dptr;
-  return dst.pos == base || dst.pos == base + 1;
+  return *dst.unit_addr == base || *dst.unit_addr == base + 1;
 }
+
+bool in_zero_page(const Place& p) { return p.unit_addr && *p.unit_addr <= 0xFF; }
 
 // The size of an access to `p` written out, without a pointer's
 // `LDY #off`.
 int plain_size(const Place& p) {
   switch (p.space) {
     case Space::kNamed:
-      return 3;
     case Space::kAbsolute:
-      return p.pos <= 0xFF ? 2 : 3;
+      return in_zero_page(p) ? 2 : 3;
     case Space::kPointer:
       return 2;
   }
@@ -231,7 +244,7 @@ int indexed_size(const Place& p, bool by_x) {
   if (p.space == Space::kPointer) {
     return 2;
   }
-  return by_x && p.space == Space::kAbsolute && p.pos <= 0xFF ? 2 : 3;
+  return by_x && in_zero_page(p) ? 2 : 3;
 }
 
 int straight_size(const std::vector<Copy>& run) {

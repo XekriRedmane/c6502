@@ -123,7 +123,8 @@ void synthesize_function(ir::Function& fn, const FrameDims& dims) {
                             .save_a = ret->save_a,
                             .save_x = ret->save_x,
                             .callee_saved_addrs = dims.callee_saved_addrs,
-                            .save_c = ret->save_c});
+                            .save_c = ret->save_c,
+                            .save_y = ret->save_y});
       continue;
     }
     out.push_back(std::move(instr));

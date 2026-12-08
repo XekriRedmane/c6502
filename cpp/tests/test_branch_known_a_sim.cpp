@@ -21,8 +21,8 @@ std::string run(const std::string& instrs, const passes::NameSet& promised = {})
 const std::string kLdaX = R"(Mov(Data("x" 0) Reg(A) false) )";
 const std::string kLda0 = "Mov(Imm(0) Reg(A) false) ";
 const std::string kStaY = R"(Mov(Reg(A) Data("y" 0) false) )";
-const std::string kRet = "Return(false false false) ";
-const std::string kRetA = "Return(true false false) ";
+const std::string kRet = "Return(false false false false) ";
+const std::string kRetA = "Return(true false false false) ";
 
 TEST_CASE("branch_known_a drops a load of the 0 that Z=1 says A holds") {
   SUBCASE("on the way a BNE falls through") {
@@ -97,7 +97,7 @@ TEST_CASE("branch_known_a stores A where a register loaded with A's value is sto
 TEST_CASE("branch_known_a sets the carry of a CMP #k of a known A whose N and Z are dead") {
   // `return --cnt != 0` in a function that returns in carry, as
   // `sfx_drain` does. With the CMP a CLC, the LDA after the DEC goes.
-  const std::string kRetC = "Return(false false true) ";
+  const std::string kRetC = "Return(false false true false) ";
   const std::string dec = R"(Dec(Data("c" 0)) Mov(Data("c" 0) Reg(A) false) Branch(EQ ".z") )";
   SUBCASE("CLC where A < k, and the load after the DEC dropped") {
     CHECK(run(dec + "SetCarry " + kRetC + R"(Label(".z") Compare(Reg(A) Imm(1)) )" + kRetC) ==

@@ -53,7 +53,7 @@ TEST_CASE("coalesce_moves: test_coalescing.py::TestCoalescingUnit::test_byte_lev
       "  Mov(Pseudo(\"p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"s\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.coalescing.CoalesceResult\", \"fields\": {\"representative\": {\"dict\": [[\"s\", \"p\"]]}, \"byte_offset\": {\"dict\": []}}}\n");
@@ -74,7 +74,7 @@ TEST_CASE("coalesce_moves: test_coalescing.py::TestCoalescingUnit::test_byte_lev
       "  Mov(Pseudo(\"p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"s\" 0) Pseudo(\"p\" 0) false)\n"
       "  Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.coalescing.CoalesceResult\", \"fields\": {\"representative\": {\"dict\": [[\"s\", \"p\"]]}, \"byte_offset\": {\"dict\": []}}}\n");
@@ -96,7 +96,7 @@ TEST_CASE("coalesce_moves: test_coalescing.py::TestCoalescingUnit::test_byte_lev
       "  Mov(Pseudo(\"p\" 1) Reg(A) false)\n"
       "  Mov(Pseudo(\"s\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.coalescing.CoalesceResult\", \"fields\": {\"representative\": {\"dict\": []}, \"byte_offset\": {\"dict\": []}}}\n");
@@ -115,7 +115,7 @@ TEST_CASE("coalesce_moves: test_coalescing.py::TestCoalescingUnit::test_byte_lev
       "  Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
       "  Mov(Pseudo(\"s\" 0) Pseudo(\"p\" 0) false)\n"
       "  Mov(Pseudo(\"p\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n"
       "output-json\n"
       "{\"object\": \"passes.optimization_asm.coalescing.CoalesceResult\", \"fields\": {\"representative\": {\"dict\": []}, \"byte_offset\": {\"dict\": []}}}\n");

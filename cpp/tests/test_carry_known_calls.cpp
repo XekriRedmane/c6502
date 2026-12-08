@@ -19,7 +19,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_dead_and_redun
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -29,7 +29,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_dead_and_redun
       "    ClearCarry\n"
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    Add(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -51,11 +51,11 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_known_set_and_
       "    Branch(CC \".lt\")\n"
       "    SetCarry\n"
       "    Sub(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".lt\")\n"
       "    ClearCarry\n"
       "    Add(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -66,10 +66,10 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_known_set_and_
       "    Sub(Data(\"S\" 0) Reg(A))\n"
       "    Branch(CC \".lt\")\n"
       "    Sub(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "    Label(\".lt\")\n"
       "    Add(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -92,7 +92,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_moves_in_front
       "    Inc(Data(\"track\" 0))\n"
       "    Jump(\".loop\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -106,7 +106,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_moves_in_front
       "    Inc(Data(\"track\" 0))\n"
       "    Jump(\".loop\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -125,7 +125,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_stays_after_a_
       "    Call(\"g\" [] [] None)\n"
       "    SetCarry\n"
       "    Sub(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -134,7 +134,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_stays_after_a_
       "    Call(\"g\" [] [] None)\n"
       "    SetCarry\n"
       "    Sub(Data(\"S\" 0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -157,7 +157,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_stays_when_a_p
       "    Compare(Reg(A) Data(\"S\" 0))\n"
       "    Jump(\".loop\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -171,7 +171,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestCarryKnown::test_stays_when_a_p
       "    Compare(Reg(A) Data(\"S\" 0))\n"
       "    Jump(\".loop\" [])\n"
       "    Label(\".done\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -192,7 +192,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_high_byte_of_an
       "    Mov(ImmLabelHigh(\"LOCS\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"P\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -202,7 +202,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_high_byte_of_an
       "    Mov(Reg(A) Data(\"P\" 0) false)\n"
       "    Mov(ImmLabelHigh(\"LOCS\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"P\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -219,7 +219,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_stays_when_carr
       "  Function(\"f\" false [] [\n"
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -227,7 +227,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_stays_when_carr
       "  Function(\"f\" false [] [\n"
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    Add(Imm(0) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -247,7 +247,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_stays_when_carr
       "    Add(Imm(0) Reg(A))\n"
       "    Branch(VC \".v\")\n"
       "    Label(\".v\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -258,7 +258,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_stays_when_carr
       "    Add(Imm(0) Reg(A))\n"
       "    Branch(VC \".v\")\n"
       "    Label(\".v\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -279,7 +279,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_stays_when_flag
       "    Add(Imm(0) Reg(A))\n"
       "    Branch(EQ \".z\")\n"
       "    Label(\".z\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -291,7 +291,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_stays_when_flag
       "    Add(Imm(0) Reg(A))\n"
       "    Branch(EQ \".z\")\n"
       "    Label(\".z\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -311,7 +311,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_subtract_of_zer
       "    Sub(Imm(0) Reg(A))\n"
       "    Branch(EQ \".z\")\n"
       "    Label(\".z\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -320,7 +320,7 @@ TEST_CASE("carry_known: test_carry_known.py::TestAddOfZero::test_subtract_of_zer
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    Branch(EQ \".z\")\n"
       "    Label(\".z\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

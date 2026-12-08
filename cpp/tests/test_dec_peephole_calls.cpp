@@ -21,7 +21,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_carry_redef
       "    Mov(ZP(130 0) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -31,7 +31,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_carry_redef
       "    Mov(ZP(130 0) Reg(A) false)\n"
       "    ClearCarry\n"
       "    Add(Imm(1) Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -53,7 +53,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_high_byte_s
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Sub(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -66,7 +66,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_high_byte_s
       "    Mov(ZP(129 0) Reg(A) false)\n"
       "    Sub(Imm(0) Reg(A))\n"
       "    Mov(Reg(A) Reg(X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -85,14 +85,14 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_single_byte
       "    SetCarry\n"
       "    Sub(Imm(1) Reg(A))\n"
       "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Dec(ZP(128 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -116,7 +116,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -129,7 +129,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -153,7 +153,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -168,7 +168,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -190,7 +190,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -203,7 +203,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Branch(CS \".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -226,7 +226,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Dec(Data(\"sp\" 1))\n"
       "    Label(\".carry_inc@0\")\n"
       "    Mov(Data(\"v\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -238,7 +238,7 @@ TEST_CASE("dec_peephole: test_dec_peephole.py::TestDecPeephole::test_two_byte_de
       "    Label(\".carry_inc@0\")\n"
       "    Dec(Data(\"sp\" 0))\n"
       "    Mov(Data(\"v\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

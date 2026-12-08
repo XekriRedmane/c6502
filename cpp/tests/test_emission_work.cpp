@@ -13,7 +13,7 @@ TEST_CASE("prune_unused_locals: TestPruneUnusedLocals.test_address_halves_keep_l
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"__local_main__a\" 0) Reg(A) false)\n"
       "    Mov(ImmLabelHigh(\"__local_main__a\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "{\"dict\": [[\"__local_main__a\", 134]]}\n");
@@ -27,7 +27,7 @@ TEST_CASE("prune_unused_locals: TestPruneUnusedLocals.test_unreferenced_local_dr
       false,
       "Program([\n"
       "  Function(\"main\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "{\"dict\": []}\n");

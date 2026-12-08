@@ -34,7 +34,7 @@ const std::string kShiftThenCopy =
 const std::string kNext =
     "    Label(\"L\")\n"
     "    Mov(Data(\"err\" 0) Reg(A) false)\n"
-    "    Return(true false false)\n";
+    "    Return(true false false false)\n";
 
 }  // namespace
 
@@ -69,7 +69,7 @@ TEST_CASE("copy_first: an add of a constant and several stores in each group mov
 }
 
 TEST_CASE("copy_first: A read after the stores keeps the order") {
-  check_unchanged(kShiftThenCopy + "    Return(true false false)\n");
+  check_unchanged(kShiftThenCopy + "    Return(true false false false)\n");
 }
 
 TEST_CASE("copy_first: N or Z read after the stores keeps the order") {

@@ -155,6 +155,22 @@ TEST_CASE("indirect_jumps: a tail call through a zero-page pointer is JMP (ptr) 
   }
 }
 
+TEST_CASE("indirect_jumps: an extern zero-page pointer keeps its copy unless it has an address") {
+  // Another file places an `extern` pointer without an address, so the
+  // unit's provisional address for it may not be the one it ends at.
+  const std::string src = R"c(
+    typedef void (*vfn_t)(void);
+    extern vfn_t vhandler [[c6502::zeropage%s]];
+    void call_v(void) { vhandler(); }
+)c";
+  const std::string unplaced = src.substr(0, src.find("%s")) + src.substr(src.find("%s") + 2);
+  CHECK(function_body(codegen(unplaced, true), "call_v").back() == "JMP (DPTR)");
+  const std::string at_40 =
+      src.substr(0, src.find("%s")) + "(0x40)" + src.substr(src.find("%s") + 2);
+  CHECK(function_body(codegen(at_40, true), "call_v") ==
+        std::vector<std::string>{"JMP (vhandler)"});
+}
+
 TEST_CASE("indirect_jumps: a pointer at a fixed address on $xxFF keeps the copy into DPTR") {
   const std::string src =
       "typedef void (*vfn_t)(void);\n"

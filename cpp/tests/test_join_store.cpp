@@ -29,7 +29,7 @@ std::string diamond(const std::string& join, const std::string& x_dst = kT,
          "Mov(Reg(X) " + x_dst + " false) " + x_tail + x_exit +
          R"(Label(".else") Call("h" [] [] None) )"
          "Mov(Imm(0) " + k_dst + " false) " + R"(Label(".end") )" + join +
-         "Return(false false false)";
+         "Return(false false false false)";
 }
 
 const std::string kJoin = "Mov(Reg(A) " + kLo + " false) Mov(" + kT + " Reg(A) false) Mov(Reg(A) " +

@@ -276,7 +276,9 @@ std::vector<ZpObjectMeta> link_records(const asm_ast::Program& prog, const ZpGlo
   };
   std::vector<std::pair<asdl::Int, std::string>> by_address;
   for (const auto& [name, addr] : zp.addrs) {
-    by_address.emplace_back(addr, name);
+    if (!zp.external.contains(name)) {
+      by_address.emplace_back(addr, name);
+    }
   }
   std::sort(by_address.begin(), by_address.end());
   std::vector<ZpObjectMeta> out;

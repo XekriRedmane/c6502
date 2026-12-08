@@ -17,7 +17,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestTailCallStubs::test_jump_and_ta
       "    Jump(\".default\" [])\n"
       "    JumpTable(\".jtab@0\" \"Y\" 0 [\".default\" \".case\"] None)\n"
       "    Label(\".case\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".default\")\n"
       "    Jump(\"internal_error\" [])\n"
       "  ])\n"
@@ -28,7 +28,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestTailCallStubs::test_jump_and_ta
       "    Jump(\"internal_error\" [])\n"
       "    JumpTable(\".jtab@0\" \"Y\" 0 [\"internal_error\" \".case\"] None)\n"
       "    Label(\".case\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -44,7 +44,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestTailCallStubs::test_stub_reache
       "Program([\n"
       "  Function(\"f\" false [] [\n"
       "    Branch(EQ \".default\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".default\")\n"
       "    Jump(\"internal_error\" [])\n"
       "  ])\n"
@@ -53,7 +53,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestTailCallStubs::test_stub_reache
       "Program([\n"
       "  Function(\"f\" false [] [\n"
       "    Branch(EQ \".default\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".default\")\n"
       "    Jump(\"internal_error\" [])\n"
       "  ])\n"
@@ -101,7 +101,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_non
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -113,7 +113,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_non
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -134,7 +134,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_zer
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -146,7 +146,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_load_of_zer
       "    Label(\".t\")\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -291,7 +291,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -427,7 +427,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -571,7 +571,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -706,7 +706,7 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestConstantJumps::test_out_of_reac
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    Label(\".end\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -724,9 +724,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_jump_beco
       "    Branch(CS \".a\")\n"
       "    Jump(\".b\" [])\n"
       "    Label(\".a\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -734,9 +734,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_jump_beco
       "  Function(\"f\" false [] [\n"
       "    Branch(CC \".b\")\n"
       "    Label(\".a\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -756,9 +756,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_label_bet
       "    Label(\".m\")\n"
       "    Jump(\".b\" [])\n"
       "    Label(\".a\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -769,9 +769,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_label_bet
       "    Label(\".m\")\n"
       "    Jump(\".b\" [])\n"
       "    Label(\".a\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -914,9 +914,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    ClearCarry\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -1050,9 +1050,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    ClearCarry\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1194,9 +1194,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    ClearCarry\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -1328,9 +1328,9 @@ TEST_CASE("short_jumps: test_short_jumps.py::TestJumpAfterBranch::test_out_of_re
       "    ClearCarry\n"
       "    ClearCarry\n"
       "    ClearCarry\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".b\")\n"
-      "    Ret(2 0 false false [] false)\n"
+      "    Ret(2 0 false false [] false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1365,7 +1365,7 @@ TEST_CASE("short_jumps: a branch over a branch on the opposite condition goes") 
       "    Inc(Reg(X))\n"
       "    Label(\".b\")\n"
       "    Label(\".d\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -1387,7 +1387,7 @@ TEST_CASE("short_jumps: a branch over a branch on the opposite condition goes") 
       "    Inc(Reg(X))\n"
       "    Label(\".b\")\n"
       "    Label(\".d\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -1409,7 +1409,7 @@ TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {
       "    Label(\".g_test\")\n"
       "    Mov(Data(\"i\" 0) Reg(A) false)\n"
       "    Branch(NE \".g_body\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"h\" false [] [\n"
       "    Mov(Data(\"cnt\" 0) Reg(A) false)\n"
@@ -1420,7 +1420,7 @@ TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {
       "    Label(\".h_test\")\n"
       "    Mov(Data(\"i\" 0) Reg(A) false)\n"
       "    Branch(NE \".h_body\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"k\" false [] [\n"
       "    Mov(Data(\"cnt\" 0) Reg(A) false)\n"
@@ -1434,7 +1434,7 @@ TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {
       "    Mov(Data(\"i\" 0) Reg(A) false)\n"
       "    Branch(NE \".k_body\")\n"
       "    Branch(MI \".k_other\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n";
   c6502::testing::check_record(
       std::string("c6502-capture 2\n"
@@ -1454,7 +1454,7 @@ TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {
                   "    Mov(Data(\"i\" 0) Reg(A) false)\n"
                   "    Branch(NE \".body\")\n"
                   "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n") +
           g_h_k +
           "])\n"
@@ -1471,7 +1471,7 @@ TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {
           "    Branch(NE \".body\")\n"
           "    Label(\".f@test@0\")\n"
           "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-          "    Return(false false false)\n"
+          "    Return(false false false false)\n"
           "  ])\n" +
           g_h_k + "])\n");
 }

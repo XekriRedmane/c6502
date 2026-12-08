@@ -177,6 +177,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
   for (const auto& name : meta.hardware_resets) {
     lines.push_back("; hardware_reset " + name);
   }
+  if (meta.unoptimized) {
+    lines.emplace_back("; unoptimized");
+  }
   lines.emplace_back("; @zp-link-meta-end");
   return lines;
 }
@@ -541,6 +544,9 @@ void parse_record(std::string_view text, LinkMetadata& out) {
   } else if (kind == "hardware_reset") {
     if (parts.size() != 2) r.malformed();
     out.hardware_resets.push_back(parts[1]);
+  } else if (kind == "unoptimized") {
+    if (parts.size() != 1) r.malformed();
+    out.unoptimized = true;
   } else {
     r.unknown_kind();
   }

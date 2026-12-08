@@ -40,6 +40,15 @@ const asdl::Int* AsmContext::user_zp_address(std::string_view name) const {
   return it == user_zp->addrs.end() ? nullptr : &it->second;
 }
 
+const asdl::Int* AsmContext::final_zp_address(std::string_view name) const {
+  return user_zp->pinned.contains(name) ? user_zp_address(name) : nullptr;
+}
+
+bool AsmContext::always_in_zero_page(std::string_view name) const {
+  return is_user_zp_global(name) && !user_zp->pinned.contains(name) &&
+         !user_zp->promoted.contains(name) && !user_zp->external.contains(name);
+}
+
 bool AsmContext::is_user_zp_byte(asdl::Int addr) const {
   return user_zp->bytes.count(addr) != 0;
 }

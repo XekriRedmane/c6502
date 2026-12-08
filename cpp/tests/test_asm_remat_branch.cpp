@@ -33,7 +33,7 @@ std::string compare16(const std::string& skipped) {
          skipped +
          "    Mov(Imm(1) Data(\"r\" 0) false)\n"
          "    Label(\".end\")\n"
-         "    Return(false false false)\n"
+         "    Return(false false false false)\n"
          "  ])\n"
          "])\n";
 }
@@ -53,7 +53,7 @@ TEST_CASE("remat: a slot read after a branch reads its source, and its store goe
                   "    Label(\".skip\")\n"
                   "    Mov(Imm(1) Data(\"r\" 0) false)\n"
                   "    Label(\".end\")\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n"
                   "])\n");
 }

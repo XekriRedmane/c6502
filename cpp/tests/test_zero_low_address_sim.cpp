@@ -49,7 +49,7 @@ TEST_CASE("absorb_zero_load folds the low byte of an add of 0") {
     // Something may read the carry or V that the add leaves.
     const std::string text =
         R"(Mov(Imm(0) Reg(A) false) ClearCarry Add(Pseudo("x" 0) Reg(A)) )" + kStoreLow +
-        "Return(false false false) ";
+        "Return(false false false false) ";
     CHECK(absorb(text) == expect(text));
   }
   SUBCASE("kept when something other than a move comes before the next add") {

@@ -25,8 +25,8 @@ std::string data(const char* name, int offset = 0) {
 const std::string kS = data("S");
 const std::string kT = data("T");
 const std::string kO = data("O");
-const std::string kRetA = "Return(true false false) ";
-const std::string kRet = "Return(false false false) ";
+const std::string kRetA = "Return(true false false false) ";
+const std::string kRet = "Return(false false false false) ";
 
 }  // namespace
 

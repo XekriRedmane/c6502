@@ -18,7 +18,7 @@ Program([
     ArithmeticShiftLeft(Data("HARGS" 4))
     Dec(Reg(X))
     Branch(NE ".mul8_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("mul16" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -49,7 +49,7 @@ Program([
     RotateLeft(Data("HARGS" 9))
     Dec(Reg(X))
     Branch(NE ".mul16_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("mul32" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -100,7 +100,7 @@ Program([
     RotateLeft(Data("HARGS" 19))
     Dec(Reg(X))
     Branch(NE ".mul32_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("udivmod8" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -120,7 +120,7 @@ Program([
     Label(".udivmod8_skip")
     Dec(Reg(X))
     Branch(NE ".udivmod8_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("sdivmod8" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -163,7 +163,7 @@ Program([
     Mov(Reg(A) Data("HARGS" 0) false)
     Mov(Data("HARGS" 5) Reg(A) false)
     Mov(Reg(A) Data("HARGS" 1) false)
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("udivmod16" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -193,7 +193,7 @@ Program([
     Label(".udivmod16_skip")
     Dec(Reg(X))
     Branch(NE ".udivmod16_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("sdivmod16" true [] [
     Mov(Data("HARGS" 1) Reg(A) false)
@@ -272,7 +272,7 @@ Program([
     Add(Imm(0) Reg(A))
     Mov(Reg(A) Data("HARGS" 3) false)
     Label(".sdivmod16_d_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("udivmod32" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -324,7 +324,7 @@ Program([
     Label(".udivmod32_skip")
     Dec(Reg(X))
     Branch(NE ".udivmod32_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("sdivmod32" true [] [
     Mov(Data("HARGS" 3) Reg(A) false)
@@ -451,7 +451,7 @@ Program([
     Add(Imm(0) Reg(A))
     Mov(Reg(A) Data("HARGS" 7) false)
     Label(".sdivmod32_d_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("asl8" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -463,7 +463,7 @@ Program([
     Branch(NE ".asl8_loop")
     Label(".asl8_done")
     Mov(Reg(A) Data("HARGS" 2) false)
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("asr8" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -476,7 +476,7 @@ Program([
     Branch(NE ".asr8_loop")
     Label(".asr8_done")
     Mov(Reg(A) Data("HARGS" 2) false)
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("lsr8" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -488,7 +488,7 @@ Program([
     Branch(NE ".lsr8_loop")
     Label(".lsr8_done")
     Mov(Reg(A) Data("HARGS" 2) false)
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("asl16" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -503,7 +503,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".asl16_loop")
     Label(".asl16_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("asr16" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -520,7 +520,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".asr16_loop")
     Label(".asr16_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("lsr16" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -535,7 +535,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".lsr16_loop")
     Label(".lsr16_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("asl32" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -556,7 +556,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".asl32_loop")
     Label(".asl32_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("asr32" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -579,7 +579,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".asr32_loop")
     Label(".asr32_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("lsr32" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -600,7 +600,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".lsr32_loop")
     Label(".lsr32_done")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("bin16_to_bcd" true [] [
     Mov(Data("HARGS" 0) Reg(A) false)
@@ -628,7 +628,7 @@ Program([
     Dec(Reg(X))
     Branch(NE ".bin16_to_bcd_loop")
     ClearDecimal
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("icall" true [] [
     JumpIndirect(Data("DPTR" 0))
@@ -643,7 +643,7 @@ Program([
     Add(Imm(0) Reg(A))
     Mov(Reg(A) Reg(X) false)
     Pop(Reg(A))
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("inline_str_ret" true [] [
     StackPointerToX
@@ -667,7 +667,7 @@ Program([
     Mov(Data("DPTR" 1) Reg(A) false)
     Add(Imm(0) Reg(A))
     Mov(Reg(A) IndexedData("" 260 X) false)
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("umul8x8" true [] [
     Mov(Reg(A) Data("HARGS" 1) false)
@@ -683,7 +683,7 @@ Program([
     RotateRight(Data("HARGS" 1))
     Dec(Reg(X))
     Branch(NE ".umul8x8_loop")
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
   Function("inline_args" true [] [
     Push(Reg(A))
@@ -740,6 +740,6 @@ Program([
     Pop(Reg(A))
     Mov(Reg(A) Reg(X) false)
     Pop(Reg(A))
-    Ret(0 0 false false [] false)
+    Ret(0 0 false false [] false false)
   ])
 ])

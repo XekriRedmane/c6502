@@ -22,7 +22,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -34,7 +34,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -58,7 +58,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -73,7 +73,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -97,7 +97,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -112,7 +112,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -133,7 +133,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -145,7 +145,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 0) Reg(A) false)\n"
       "    ArithmeticShiftLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -169,7 +169,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -184,7 +184,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -208,7 +208,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -223,7 +223,7 @@ TEST_CASE("carry_recompute_drop: test_carry_recompute.py::TestCarryRecompute::te
       "    Mov(Data(\"S\" 1) Reg(A) false)\n"
       "    RotateLeft(Reg(A))\n"
       "    Mov(Reg(A) Data(\"H\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

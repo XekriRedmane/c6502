@@ -4276,7 +4276,7 @@ TEST_CASE("allocate_zp_globals: test_zp_globals.TestLink.test_objects_placed_for
       "{\"dict\": [[\"%0\", 2], [\"@2.i\", 41], [\"%1\", 16], [\"@1.n\", 8], [\"%2\", 16], [\"%3\", 16], [\"%4\", 16], [\"src\", 8], [\"%5\", 16], [\"%6\", 16], [\"%7\", 16], [\"count\", 8], [\"%8\", 16], [\"%9\", 16], [\"total\", 18], [\"%10\", 16], [\"%11\", 16], [\"%12\", 16], [\"%13\", 8], [\"%14\", 16], [\"%15\", 2], [\"big\", 2], [\"%16\", 2]]}",
       true,
       -1,
-      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"big\", 144], [\"count\", 38]]}, \"reserved\": {\"set\": [144, 145, 38]}, \"owned\": {\"set\": [\"count\"]}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"big\", 2], [\"count\", 1]]}, \"pinned\": {\"set\": [\"big\"]}, \"external\": {\"dict\": [[\"src\", 2], [\"total\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
+      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"big\", 144], [\"src\", 38], [\"total\", 40], [\"count\", 41]]}, \"reserved\": {\"set\": [144, 145, 38, 39, 40, 41]}, \"owned\": {\"set\": [\"count\"]}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"src\", 2], [\"total\", 1], [\"big\", 2], [\"count\", 1]]}, \"pinned\": {\"set\": [\"big\"]}, \"external\": {\"dict\": [[\"src\", 2], [\"total\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
 }
 
 TEST_CASE("allocate_zp_globals: test_zp_globals.TestLink.test_promoted_object_that_doesnt_fit_goes_back (call 1)") {
@@ -11218,7 +11218,7 @@ TEST_CASE("plan_zero_page: test_zp_globals.TestLink.test_errors (call 1)") {
       "    Ret(Constant(ConstInt(0)))\n"
       "  ])\n"
       "])\n",
-      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": []}, \"reserved\": {\"set\": []}, \"owned\": {\"set\": []}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": []}, \"pinned\": {\"set\": []}, \"external\": {\"dict\": [[\"g\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
+      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"g\", 38]]}, \"reserved\": {\"set\": [38]}, \"owned\": {\"set\": []}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"g\", 1]]}, \"pinned\": {\"set\": []}, \"external\": {\"dict\": [[\"g\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
 }
 
 TEST_CASE("plan_zero_page: test_zp_globals.TestLink.test_linked_program_runs (call 1)") {
@@ -11290,7 +11290,7 @@ TEST_CASE("plan_zero_page: test_zp_globals.TestLink.test_objects_placed_for_the_
       "  ])\n"
       "  StaticVariable(\"count\" true UInt [UCharInit(2)])\n"
       "])\n",
-      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"big\", 144], [\"count\", 38]]}, \"reserved\": {\"set\": [144, 145, 38]}, \"owned\": {\"set\": [\"count\"]}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"big\", 2], [\"count\", 1]]}, \"pinned\": {\"set\": [\"big\"]}, \"external\": {\"dict\": [[\"src\", 2], [\"total\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
+      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"big\", 144], [\"src\", 38], [\"total\", 40], [\"count\", 41]]}, \"reserved\": {\"set\": [144, 145, 38, 39, 40, 41]}, \"owned\": {\"set\": [\"count\"]}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"src\", 2], [\"total\", 1], [\"big\", 2], [\"count\", 1]]}, \"pinned\": {\"set\": [\"big\"]}, \"external\": {\"dict\": [[\"src\", 2], [\"total\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
 }
 
 TEST_CASE("plan_zero_page: test_zp_globals.TestLink.test_promoted_object_that_doesnt_fit_goes_back (call 1)") {
@@ -11443,7 +11443,7 @@ TEST_CASE("plan_zero_page: test_zp_globals.TestPlacement.test_extern_without_add
       "    Ret(Var(\"%0\"))\n"
       "  ])\n"
       "])\n",
-      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": []}, \"reserved\": {\"set\": []}, \"owned\": {\"set\": []}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": []}, \"pinned\": {\"set\": []}, \"external\": {\"dict\": [[\"a\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
+      "{\"object\": \"passes.zp_globals.ZpGlobals\", \"fields\": {\"addrs\": {\"dict\": [[\"a\", 38]]}, \"reserved\": {\"set\": [38]}, \"owned\": {\"set\": []}, \"fixed\": {\"dict\": []}, \"layout\": {\"object\": \"passes.runtime_layout.RuntimeLayout\", \"fields\": {\"ssp\": 0, \"fp\": 2, \"hargs\": 4, \"hargs_size\": 32, \"dptr\": 36}}, \"sizes\": {\"dict\": [[\"a\", 1]]}, \"pinned\": {\"set\": []}, \"external\": {\"dict\": [[\"a\", 1]]}, \"promoted\": {\"dict\": []}, \"param_bytes\": {\"set\": []}}}\n");
 }
 
 TEST_CASE("plan_zero_page: test_zp_globals.TestPlacement.test_placement_errors (call 1)") {

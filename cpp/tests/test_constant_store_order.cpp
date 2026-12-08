@@ -46,11 +46,11 @@ std::string indexed(const std::string& name, const char* index = "X") {
 // with the return taken off again.
 std::string run(const std::vector<std::string>& instrs) {
   return instructions(c6502::passes::apply_constant_store_order(
-      program(join(instrs) + "Return(false false false)")));
+      program(join(instrs) + "Return(false false false false)")));
 }
 
 std::string want(const std::vector<std::string>& instrs) {
-  return expect(join(instrs) + "Return(false false false)");
+  return expect(join(instrs) + "Return(false false false false)");
 }
 
 void check_kept(const std::vector<std::string>& instrs) { CHECK(run(instrs) == want(instrs)); }

@@ -58,7 +58,7 @@ TEST_CASE("cross_jump: test_cross_jump.py::TestCrossJump::test_one_instruction_l
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Jump(\".end\" [])\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -73,7 +73,7 @@ TEST_CASE("cross_jump: test_cross_jump.py::TestCrossJump::test_one_instruction_l
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Jump(\".end\" [])\n"
       "    Label(\".end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -100,7 +100,7 @@ TEST_CASE("cross_jump: test_cross_jump.py::TestCrossJump::test_shared_shift (cal
       "    Jump(\".end2\" [])\n"
       "    Label(\".end\")\n"
       "    Label(\".end2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -116,7 +116,7 @@ TEST_CASE("cross_jump: test_cross_jump.py::TestCrossJump::test_shared_shift (cal
       "    Jump(\".end2\" [])\n"
       "    Label(\".end\")\n"
       "    Label(\".end2\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

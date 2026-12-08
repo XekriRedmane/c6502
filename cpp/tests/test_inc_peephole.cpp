@@ -58,9 +58,9 @@ TEST_CASE("inc_peephole folds an add of 1 into INC chains") {
           expect("Inc(ZP(128 0)) Inc(ZP(129 0))"));
   }
   SUBCASE("A read afterward is loaded from the top byte") {
-    CHECK(run(first_byte(R"(Data("c" 0))") + "Return(true false false)") ==
+    CHECK(run(first_byte(R"(Data("c" 0))") + "Return(true false false false)") ==
           expect(R"(Inc(Data("c" 0)) Mov(Data("c" 0) Reg(A) false)
-                    Return(true false false))"));
+                    Return(true false false false))"));
   }
 }
 
@@ -91,7 +91,7 @@ TEST_CASE("inc_peephole leaves other shapes alone") {
     // and its ADC reads the carry the INC chain wouldn't produce.
     const std::string text = first_byte("ZP(128 0)") +
                              "Mov(ZP(129 0) Reg(A) false) Add(Imm(0) Reg(A)) "
-                             "Mov(Reg(A) Reg(X) false) Return(false false false)";
+                             "Mov(Reg(A) Reg(X) false) Return(false false false false)";
     CHECK(run(text) == expect(text));
   }
 }
@@ -101,16 +101,16 @@ TEST_CASE("inc_peephole numbers its labels past those in the program") {
   // at 0 each run gave one function two `.inc_done@0` labels (fuzz.stmts
   // seed 987).
   const std::string out = run(R"(Label(".inc_done@0") )" + first_byte("ZP(128 0)") +
-                              next_byte("ZP(129 0)") + "Return(false false false)");
+                              next_byte("ZP(129 0)") + "Return(false false false false)");
   CHECK(out == expect(R"(Label(".inc_done@0") Inc(ZP(128 0)) Branch(NE ".inc_done@1")
-                         Inc(ZP(129 0)) Label(".inc_done@1") Return(false false false))"));
+                         Inc(ZP(129 0)) Label(".inc_done@1") Return(false false false false))"));
 }
 
 TEST_CASE("inc_peephole counts only the labels that end in a number") {
   const std::string chain = first_byte("ZP(128 0)") + next_byte("ZP(129 0)");
   const std::string labels = R"(Label(".inc_done@7") Label(".inc_done@") Label(".inc_done@9x") )"
                              R"(Label(".inc_done@12a") Label(".other@40") )";
-  const std::string out = run(labels + chain + "Return(false false false)");
+  const std::string out = run(labels + chain + "Return(false false false false)");
   CHECK(out == expect(labels + R"(Inc(ZP(128 0)) Branch(NE ".inc_done@8")
-                         Inc(ZP(129 0)) Label(".inc_done@8") Return(false false false))"));
+                         Inc(ZP(129 0)) Label(".inc_done@8") Return(false false false false))"));
 }

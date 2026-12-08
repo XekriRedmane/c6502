@@ -17,7 +17,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(ImmLabelLow(\"t\" 0) Data(\"p\" 0) false)\n"
       "    Mov(ImmLabelHigh(\"t\" 0) Data(\"p\" 1) false)\n"
       "    Mov(ImmLabelLow(\"t\" 0) Data(\"q\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -28,7 +28,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(ImmLabelLow(\"t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"p\" 0) false)\n"
       "    Mov(Reg(A) Data(\"q\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -47,7 +47,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(1) Data(\"b\" 0) false)\n"
       "    Mov(Imm(7) Data(\"c\" 0) false)\n"
       "    Mov(Imm(1) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -59,7 +59,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -76,7 +76,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(1) Data(\"a\" 0) false)\n"
       "    Mov(Imm(2) Data(\"b\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -84,7 +84,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "  Function(\"f\" true [] [\n"
       "    Mov(Imm(1) Data(\"a\" 0) false)\n"
       "    Mov(Imm(2) Data(\"b\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -102,7 +102,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"lo\" 0) false)\n"
       "    Mov(Imm(193) Data(\"hi\" 0) false)\n"
       "    Mov(Imm(0) Data(\"valid\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -113,7 +113,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"lo\" 0) false)\n"
       "    Mov(Reg(A) Data(\"valid\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -131,7 +131,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"a\" 0) false)\n"
       "    Mov(Imm(1) Data(\"a\" 0) false)\n"
       "    Mov(Imm(0) Data(\"b\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -140,7 +140,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"a\" 0) false)\n"
       "    Mov(Imm(1) Data(\"a\" 0) false)\n"
       "    Mov(Imm(0) Data(\"b\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -158,7 +158,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"__zpabi_g__p\" 0) false)\n"
       "    Mov(Imm(1) Data(\"__local_h__t\" 0) false)\n"
       "    Mov(Imm(0) Data(\"x\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -167,7 +167,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"__zpabi_g__p\" 0) false)\n"
       "    Mov(Imm(1) Data(\"__local_h__t\" 0) false)\n"
       "    Mov(Imm(0) Data(\"x\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -185,7 +185,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"a\" 0) false)\n"
       "    Mov(Imm(1) Data(\"io\" 0) true)\n"
       "    Mov(Imm(0) Data(\"b\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -194,7 +194,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestConstantStore
       "    Mov(Imm(0) Data(\"a\" 0) false)\n"
       "    Mov(Imm(1) Data(\"io\" 0) true)\n"
       "    Mov(Imm(0) Data(\"b\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -217,7 +217,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -229,7 +229,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(Reg(A) Data(\"d\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -252,7 +252,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -264,7 +264,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -286,7 +286,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Data(\"j\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"ROWS\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -299,7 +299,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Data(\"j\" 0) Reg(X) false)\n"
       "    Mov(IndexedData(\"ROWS\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -320,7 +320,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(IndexedData(\"__local_f__buf\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -332,7 +332,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(IndexedData(\"__local_f__buf\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -355,7 +355,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"GAME_ROWNUM\" 0) false)\n"
       "    Mov(IndexedData(\"COLS\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"GAME_COLNUM\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -367,7 +367,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(IndexedData(\"COLS\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"col\" 0) false)\n"
       "    Mov(Reg(A) Data(\"GAME_COLNUM\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -388,7 +388,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"__zpabi_h__q\" 0) false)\n"
       "    Mov(Data(\"__zpabi_g__p\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -400,7 +400,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"__zpabi_h__q\" 0) false)\n"
       "    Mov(Data(\"__zpabi_g__p\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -421,7 +421,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Data(\"g\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -432,7 +432,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"g\" 0) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -453,7 +453,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(IndexedData(\"ROWS\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -465,7 +465,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(IndexedData(\"ROWS\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -486,7 +486,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"ROWS\" 3) false)\n"
       "    Mov(IndexedData(\"ROWS\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -498,7 +498,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"ROWS\" 3) false)\n"
       "    Mov(IndexedData(\"ROWS\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -519,7 +519,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(Data(\"io\" 0) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -531,7 +531,7 @@ TEST_CASE("constant_store_order: test_constant_store_order.py::TestLoadedValueSt
       "    Mov(Reg(A) Data(\"b\" 0) false)\n"
       "    Mov(Data(\"io\" 0) Reg(A) true)\n"
       "    Mov(Reg(A) Data(\"c\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }

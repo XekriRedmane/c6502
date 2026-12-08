@@ -238,7 +238,8 @@ struct Translator {
   int return_reg_bytes(const c99::Type_data_type& ret_type) const;
   // Returns the function's exit, a bare `Return` under `bare_exit` and
   // the compound `Ret` otherwise.
-  ir::Type_instruction exit(bool save_a, bool save_x, bool save_c = false) const;
+  ir::Type_instruction exit(bool save_a, bool save_x, bool save_c = false,
+                            bool save_y = false) const;
   // Returns byte `k` of the object `name` for an indexed access with a
   // constant index.
   ir::Type_operand named_byte(const std::string& name, asdl::Int k) const;

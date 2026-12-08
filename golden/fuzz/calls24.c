@@ -28,7 +28,7 @@ static bool f3(long p0, unsigned char p1, unsigned char py, const char *ps [[c65
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return ((p1) << ((((g2) >> ((l0) & 7))) & 7));
 }
-[[c6502::preserves_y]] struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2, unsigned char py) {
+struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2, unsigned char py) {
     unsigned int l0 = ((((100) % ((g1) | 1))) >> ((p2) & 7));
     unsigned char l1 = (~3);
     unsigned int l2 = l1;

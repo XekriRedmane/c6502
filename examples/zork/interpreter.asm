@@ -721,7 +721,7 @@ do_0op:
    RTS
 .jtab@0:
    DC.B  $D2, $0A, $D9, $0A, $E4, $10, $DF, $0A
-   DC.B  $F1, $0A, $D1, $31, $6A, $32, $FF, $2B
+   DC.B  $F1, $0A, $D1, $31, $66, $32, $FF, $2B
    DC.B  $E8, $0A, $85, $09, $05, $2C, $ED, $11
 .case@4:
    LDX   #$00
@@ -3778,7 +3778,9 @@ copy_data_from_buff:
    RTS
 instr_save:
    SUBROUTINE
-   JSR   instr_save@run1
+   JSR   please_insert_save_diskette
+   STA   disk_sector
+   STX   disk_sector+1
    LDY   #$00
    LDA   (Z_HEADER_ADDR),Y
    STA   BUFF_AREA
@@ -3840,12 +3842,6 @@ instr_save@tail1:
    JSR   please_reinsert_game_diskette
    LDA   #$00
    JMP   branch
-instr_save@run1:
-   SUBROUTINE
-   JSR   please_insert_save_diskette
-   STA   disk_sector
-   STX   disk_sector+1
-   RTS
 instr_save@run0:
    SUBROUTINE
    LDA   Z_HEADER_ADDR
@@ -3857,7 +3853,9 @@ instr_save@run0:
    RTS
 instr_restore:
    SUBROUTINE
-   JSR   instr_save@run1
+   JSR   please_insert_save_diskette
+   STA   disk_sector
+   STX   disk_sector+1
    JSR   read_next_sector
    BCC   .instr_restore@reach@0
 .instr_restore@fail:

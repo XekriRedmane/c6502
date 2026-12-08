@@ -33,13 +33,34 @@ SymbolAddrs map_of(const OrderedMap<std::string, asdl::Int>& map) {
   return SymbolAddrs(map.begin(), map.end());
 }
 
+// Returns the `EQU` lines of the unit's text. An `extern` object's
+// provisional address stays out (`extern_zp`), so that the name is left
+// for the linker to place, or for an assembler that sees the text alone
+// to report as undefined.
 OrderedSymbolAddrs zp_equs(const ZpGlobals& zp) {
   OrderedSymbolAddrs out = {{"SSP", zp.layout.ssp},
                             {"FP", zp.layout.fp},
                             {"HARGS", zp.layout.hargs},
                             {"DPTR", zp.layout.dptr}};
-  out = merged_symbol_addrs(std::move(out), pairs_of(zp.addrs));
+  OrderedMap<std::string, asdl::Int> placed;
+  for (const auto& [name, addr] : zp.addrs) {
+    if (!zp.external.contains(name)) {
+      placed.insert_or_assign(name, addr);
+    }
+  }
+  out = merged_symbol_addrs(std::move(out), pairs_of(placed));
   return merged_symbol_addrs(std::move(out), pairs_of(zp.fixed));
+}
+
+// Returns the `extern` zero-page objects at their provisional addresses.
+OrderedSymbolAddrs extern_zp(const ZpGlobals& zp) {
+  OrderedSymbolAddrs out;
+  for (const auto& [name, addr] : zp.addrs) {
+    if (zp.external.contains(name)) {
+      out.emplace_back(name, addr);
+    }
+  }
+  return out;
 }
 
 // Returns the registers that the C function `name` promises to give
@@ -63,6 +84,13 @@ AsmContext context_of(const ZpGlobals& zp, const SymbolTable& symbols) {
   auto user = std::make_shared<UserZpGlobals>();
   user->addrs = map_of(zp.addrs);
   user->bytes = zp.reserved;
+  user->pinned = zp.pinned;
+  for (const auto& [name, weight] : zp.promoted) {
+    user->promoted.insert(name);
+  }
+  for (const auto& [name, size] : zp.external) {
+    user->external.insert(name);
+  }
   ctx.user_zp = std::move(user);
   if (!zp.fixed.empty()) {
     ctx.fixed = std::make_shared<const SymbolAddrs>(map_of(zp.fixed));
@@ -261,6 +289,7 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
     args.sections = region.sections;
     args.slot_symbols = pairs_of(front.slot_symbols);
     args.equs = zp_equs(zp);
+    args.extern_zp = extern_zp(zp);
     for (const auto& [fn, names] : preferred_symbols(front.bindings)) {
       args.preferred_symbols[fn] = names;
     }
@@ -316,12 +345,14 @@ StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
         meta.externs.push_back(std::move(ext));
       }
       meta.hargs_size = zp.layout.hargs_size;
+      meta.unoptimized = true;
       args.meta = std::move(meta);
     }
     args.zp = zp;
     args.footprints = tables.footprints;
     args.sections = section_info(asm1, tables.symbols);
     args.equs = equs;
+    args.extern_zp = extern_zp(zp);
     args.stack_resets = stack_reset_functions(tables.symbols);
     out.emitted = unoptimized_text(std::move(asm1), ctx, map_of(zp.addrs), args);
   } else {

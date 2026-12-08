@@ -21,7 +21,7 @@ std::string run(const std::string& instrs) {
 void check_kept(const std::string& instrs) { CHECK(run(instrs) == expect(instrs)); }
 
 const std::string kSta = R"(Mov(Reg(A) Data("__local_f__1" 0) false) )";
-const std::string kRest = R"(Mov(IndexedData("HP" 0 X) Reg(A) false) Return(true false false) )";
+const std::string kRest = R"(Mov(IndexedData("HP" 0 X) Reg(A) false) Return(true false false false) )";
 
 TEST_CASE("store_index_load turns a load of the byte just stored into a transfer") {
   SUBCASE("into X") {
@@ -29,8 +29,8 @@ TEST_CASE("store_index_load turns a load of the byte just stored into a transfer
           expect(kSta + "Mov(Reg(A) Reg(X) false) " + kRest));
   }
   SUBCASE("into Y, from zero page") {
-    CHECK(run("Mov(Reg(A) ZP(128 0) false) Mov(ZP(128 0) Reg(Y) false) Return(true false false)") ==
-          expect("Mov(Reg(A) ZP(128 0) false) Mov(Reg(A) Reg(Y) false) Return(true false false)"));
+    CHECK(run("Mov(Reg(A) ZP(128 0) false) Mov(ZP(128 0) Reg(Y) false) Return(true false false false)") ==
+          expect("Mov(Reg(A) ZP(128 0) false) Mov(Reg(A) Reg(Y) false) Return(true false false false)"));
   }
   SUBCASE("from an element indexed by the register loaded") {
     const std::string sta = R"(Mov(Reg(A) IndexedData("t" 0 X) false) )";

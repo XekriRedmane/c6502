@@ -114,7 +114,7 @@ std::string diamond(const std::string& compare, const std::string& cond,
          "    Mov(Imm(9) Reg(" + reg + ") false)\n"
          "    Label(\".end\")\n"
          "    Mov(Reg(" + reg + ") Data(\"t\" 0) false)\n"
-         "    Return(false false false)\n"
+         "    Return(false false false false)\n"
          "  ])\n"
          "])\n";
 }
@@ -133,7 +133,7 @@ TEST_CASE("select_constant: a load before a branch on the carry goes right befor
                   "    Mov(Imm(9) Reg(X) false)\n"
                   "    Label(\".end\")\n"
                   "    Mov(Reg(X) Data(\"t\" 0) false)\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n"
                   "])\n");
 }
@@ -150,7 +150,7 @@ TEST_CASE("select_constant: a load before a branch on Z goes above the compare")
                   "    Mov(Imm(9) Reg(Y) false)\n"
                   "    Label(\".end\")\n"
                   "    Mov(Reg(Y) Data(\"t\" 0) false)\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n"
                   "])\n");
 }
@@ -185,7 +185,7 @@ TEST_CASE("select_constant: a choice tested at its join is left to branch_value_
       "    Branch(EQ \".zero\")\n"
       "    Mov(Reg(A) Data(\"t\" 0) false)\n"
       "    Label(\".zero\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n";
   check_pass_case("select_constant", kArgs, kContext, tested, tested);
@@ -304,7 +304,7 @@ std::string chain(const std::string& reg, const std::string& after = "") {
          "    Mov(Imm(2) Reg(" + reg + ") false)\n"
          "    Label(\".end\")\n"
          "    Mov(Reg(" + reg + ") Data(\"t\" 0) false)\n" + after +
-         "    Return(false false false)\n"
+         "    Return(false false false false)\n"
          "  ])\n"
          "])\n";
 }
@@ -324,7 +324,7 @@ std::string chain_loaded(const std::string& reg, const std::string& after = "") 
          "    Mov(Imm(2) Reg(" + reg + ") false)\n"
          "    Label(\".end\")\n"
          "    Mov(Reg(" + reg + ") Data(\"t\" 0) false)\n" + after +
-         "    Return(false false false)\n"
+         "    Return(false false false false)\n"
          "  ])\n"
          "])\n";
 }

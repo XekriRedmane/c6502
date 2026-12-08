@@ -28,7 +28,7 @@ constexpr const char* kLoad1 = R"(Mov(Data("__local_f__1" 0) Reg(A) false) )";
 constexpr const char* kCall = R"(Call("g" [] [] None) )";
 constexpr const char* kPush = "Push(Reg(A)) ";
 constexpr const char* kPop = "Pop(Reg(A)) ";
-constexpr const char* kRet = "Return(false false false)";
+constexpr const char* kRet = "Return(false false false false)";
 
 std::string cat(std::initializer_list<std::string_view> parts) {
   std::string out;

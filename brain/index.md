@@ -41,6 +41,7 @@
 - [[codebase/walking-pointer-loops]]
 - [[codebase/worktree-guard]]
 - [[codebase/y-peephole-models]]
+- [[codebase/zero-page-returns]]
 
 ## Plans
 - [[plans/index]]

@@ -22,7 +22,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_folds (call 1)
       "    LogicalShiftRight(Reg(A))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    RotateRight(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -31,7 +31,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_folds (call 1)
       "    ClearCarry\n"
       "    Add(Data(\"s\" 0) Reg(A))\n"
       "    RotateRight(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -55,7 +55,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_kept_when_the_
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    RotateRight(Reg(A))\n"
       "    Mov(Data(\"__local_f__t\" 0) Data(\"g\" 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -70,7 +70,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_kept_when_the_
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    RotateRight(Reg(A))\n"
       "    Mov(Data(\"__local_f__t\" 0) Data(\"g\" 0) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -95,7 +95,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_kept_when_v_is
       "    RotateRight(Reg(A))\n"
       "    Branch(VS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -111,7 +111,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_kept_when_v_is
       "    RotateRight(Reg(A))\n"
       "    Branch(VS \".l\")\n"
       "    Label(\".l\")\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -135,7 +135,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_tya_of_a_zero_
       "    LogicalShiftRight(Reg(A))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    RotateRight(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -145,7 +145,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_tya_of_a_zero_
       "    ClearCarry\n"
       "    Add(Data(\"s\" 0) Reg(A))\n"
       "    RotateRight(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -168,7 +168,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_tya_of_an_unkn
       "    LogicalShiftRight(Reg(A))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    RotateRight(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n"
       "output\n"
@@ -182,7 +182,7 @@ TEST_CASE("carry_halve: test_carry_halve.py::TestCarryHalve::test_tya_of_an_unkn
       "    LogicalShiftRight(Reg(A))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    RotateRight(Reg(A))\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

@@ -13,7 +13,7 @@ using c6502::asm_text::program;
 
 const std::string kT = R"(Data("__local_f__t" 0))";
 const std::string kS = R"(Data("s" 0))";
-const std::string kRet = " Return(true false false)";
+const std::string kRet = " Return(true false false false)";
 
 // Returns `CLC; ADC s; STA t; LDA #0; ADC #0; LSR; LDA t; ROR`, with
 // `zero_load` in place of the `LDA #0`.

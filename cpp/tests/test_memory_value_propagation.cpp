@@ -20,11 +20,11 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_call_that_never_retu
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Call(\"h\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -36,11 +36,11 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_call_that_never_retu
       "    ClearCarry\n"
       "    Add(Data(\"OPS\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Call(\"h\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -59,11 +59,11 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_calling_outsi
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Call(\"h\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -75,11 +75,11 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_calling_outsi
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Call(\"h\" [] [] None)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -98,12 +98,12 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_storing_throu
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -115,12 +115,12 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_storing_throu
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(132) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -139,12 +139,12 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_writing_other
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OTHER\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -156,12 +156,12 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_writing_other
       "    ClearCarry\n"
       "    Add(Data(\"OPS\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OTHER\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -180,12 +180,12 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_writing_the_s
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -197,12 +197,12 @@ TEST_CASE("memory_value_propagation: TestCallSummaries.test_callee_writing_the_s
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OTHER\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  Function(\"g\" false [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -220,7 +220,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_call_in_between_keep
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Call(\"g\" [] [] None)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -231,7 +231,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_call_in_between_keep
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Call(\"g\" [] [] None)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -248,7 +248,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_copy_of_another_func
       "    Mov(Data(\"__zpabi_g__q\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -258,7 +258,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_copy_of_another_func
       "    Mov(Data(\"__zpabi_g__q\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -275,7 +275,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_read_through_copy_of
       "    Mov(Data(\"RET\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -285,7 +285,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_read_through_copy_of
       "    Mov(Data(\"RET\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Mov(IndirectZpY(132) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -303,7 +303,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_store_through_a_poin
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Mov(Reg(A) IndirectZpY(150) false)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -314,7 +314,7 @@ TEST_CASE("memory_value_propagation: TestCopiedPointer.test_store_through_a_poin
       "    Mov(Reg(A) Data(\"__local_f__p\" 1) false)\n"
       "    Mov(Reg(A) IndirectZpY(150) false)\n"
       "    Mov(IndirectZpY(148) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -333,7 +333,7 @@ TEST_CASE("memory_value_propagation: TestCrossBlockRewrite.test_use_after_label_
       "    Label(\".loop_start\")\n"
       "    Mov(ZP(16 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -345,7 +345,7 @@ TEST_CASE("memory_value_propagation: TestCrossBlockRewrite.test_use_after_label_
       "    Label(\".loop_start\")\n"
       "    Mov(ZP(16 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(128) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -373,9 +373,9 @@ TEST_CASE("memory_value_propagation: TestCrossBlockRewrite.test_use_on_loop_exit
       "    Label(\".write_and_exit\")\n"
       "    Mov(ZP(33 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".loop_end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -396,9 +396,9 @@ TEST_CASE("memory_value_propagation: TestCrossBlockRewrite.test_use_on_loop_exit
       "    Label(\".write_and_exit\")\n"
       "    Mov(ZP(33 0) Reg(A) false)\n"
       "    Mov(Reg(A) IndirectZpY(128) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "    Label(\".loop_end\")\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -416,7 +416,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_one_read_rewritten") {
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -427,7 +427,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_one_read_rewritten") {
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -450,7 +450,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_read_that_stays_keeps_
       "    Mov(Imm(5) Reg(X) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -466,7 +466,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_read_that_stays_keeps_
       "    Mov(Imm(5) Reg(X) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -492,7 +492,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_three_reads_left_alone
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -511,7 +511,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_three_reads_left_alone
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -533,7 +533,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_two_reads_rewritten") 
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -548,7 +548,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_two_reads_rewritten") 
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -589,14 +589,14 @@ TEST_CASE("memory_value_propagation: TestInvalidation.test_volatile_source_not_r
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"KBD\" 0) ZP(128 0) true)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(Data(\"KBD\" 0) ZP(128 0) true)\n"
       "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -678,7 +678,7 @@ TEST_CASE("memory_value_propagation: TestMeetAcrossBranches.test_one_predecessor
       "    Mov(Imm(85) Reg(A) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -695,7 +695,7 @@ TEST_CASE("memory_value_propagation: TestMeetAcrossBranches.test_one_predecessor
       "    Mov(Imm(85) Reg(A) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Reg(A) IndirectY false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -713,7 +713,7 @@ TEST_CASE("memory_value_propagation: TestRepeatedInstructionObject.test_second_w
       "    Inc(Reg(X))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -724,7 +724,7 @@ TEST_CASE("memory_value_propagation: TestRepeatedInstructionObject.test_second_w
       "    Inc(Reg(X))\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -769,7 +769,7 @@ TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_copy_of_slot_
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -780,7 +780,7 @@ TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_copy_of_slot_
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -827,7 +827,7 @@ TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_read_of_fixed
       "    ClearCarry\n"
       "    Add(Data(\"__local_f__t\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -838,7 +838,7 @@ TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_read_of_fixed
       "    ClearCarry\n"
       "    Add(Data(\"OPS\" 0) Reg(A))\n"
       "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -860,7 +860,7 @@ TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_web_with_othe
       "    Mov(Reg(A) Data(\"__local_f__t\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -875,7 +875,7 @@ TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_web_with_othe
       "    Mov(Reg(A) Data(\"__local_f__t\" 0) false)\n"
       "    Label(\".join\")\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -891,7 +891,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_alu_setup_kills_
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Add(IndirectZp(144 3) Reg(A))\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -900,7 +900,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_alu_setup_kills_
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Add(IndirectZp(144 3) Reg(A))\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -916,7 +916,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_compare_setup_ki
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Compare(Reg(A) IndirectZp(144 3))\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -925,7 +925,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_compare_setup_ki
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Compare(Reg(A) IndirectZp(144 3))\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -941,7 +941,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_fact_used_withou
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    ClearCarry\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -950,7 +950,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_fact_used_withou
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    ClearCarry\n"
       "    Mov(IndexedData(\"arr\" 0 Y) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -966,7 +966,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_frame_setup_kill
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(Frame(2) Reg(A) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -975,7 +975,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_frame_setup_kill
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(Frame(2) Reg(A) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }
@@ -991,7 +991,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_indirect_zp_setu
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(IndirectZp(144 0) Reg(A) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1000,7 +1000,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_indirect_zp_setu
       "    Mov(Reg(A) ZP(132 0) false)\n"
       "    Mov(IndirectZp(144 0) Reg(A) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n");
 }

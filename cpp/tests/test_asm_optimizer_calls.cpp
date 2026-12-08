@@ -27,9 +27,9 @@ TEST_CASE("optimize_function: tests.test_byte_arith_sim.TestBranchOnTransferFlag
       "  Branch(NE \".shift_loop@0\")\n"
       "  Label(\".shift_done@1\")\n"
       "  Mov(Pseudo(\"%3.1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"sh\\\" true [\\\"@0.v\\\" \\\"@1.n\\\"] [\\n  Label(\\\".sh@asm_ssa_block@0\\\")\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(Reg(X) Reg(X) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Compare(Reg(X) Imm(0))\\n  Branch(EQ \\\".shift_done@1\\\")\\n  Label(\\\".shift_loop@0\\\")\\n  ArithmeticShiftLeft(ZP(128 0))\\n  Dec(Reg(X))\\n  Branch(NE \\\".shift_loop@0\\\")\\n  Label(\\\".shift_done@1\\\")\\n  Mov(ZP(128 0) Reg(A) false)\\n  Return(true false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"@0.v.reg.b0.v1\", 128], [\"%3.1\", 128]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"@1.n.reg.b0.v1\", \"X\"]]}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"sh\\\" true [\\\"@0.v\\\" \\\"@1.n\\\"] [\\n  Label(\\\".sh@asm_ssa_block@0\\\")\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(Reg(X) Reg(X) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Compare(Reg(X) Imm(0))\\n  Branch(EQ \\\".shift_done@1\\\")\\n  Label(\\\".shift_loop@0\\\")\\n  ArithmeticShiftLeft(ZP(128 0))\\n  Dec(Reg(X))\\n  Branch(NE \\\".shift_loop@0\\\")\\n  Label(\\\".shift_done@1\\\")\\n  Mov(ZP(128 0) Reg(A) false)\\n  Return(true false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"@0.v.reg.b0.v1\", 128], [\"%3.1\", 128]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"@1.n.reg.b0.v1\", \"X\"]]}}}]}",
       "");
 }
 
@@ -50,9 +50,9 @@ TEST_CASE("optimize_function: tests.test_byte_arith_sim.TestBranchOnTransferFlag
       "  Branch(NE \".shift_loop@0\")\n"
       "  Label(\".shift_done@1\")\n"
       "  Mov(Pseudo(\"%3.1\" 0) Reg(A) false)\n"
-      "  Return(true false false)\n"
+      "  Return(true false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"sh\\\" true [\\\"@0.v\\\" \\\"@1.n\\\"] [\\n  Label(\\\".sh@asm_ssa_block@0\\\")\\n  Mov(Reg(A) Data(\\\"__local_sh__v\\\" 0) false)\\n  Mov(Reg(X) Reg(X) false)\\n  Mov(Data(\\\"__local_sh__v\\\" 0) Data(\\\"__local_sh__v\\\" 0) false)\\n  Compare(Reg(X) Imm(0))\\n  Branch(EQ \\\".shift_done@1\\\")\\n  Label(\\\".shift_loop@0\\\")\\n  ArithmeticShiftLeft(Data(\\\"__local_sh__v\\\" 0))\\n  Dec(Reg(X))\\n  Branch(NE \\\".shift_loop@0\\\")\\n  Label(\\\".shift_done@1\\\")\\n  Mov(Data(\\\"__local_sh__v\\\" 0) Reg(A) false)\\n  Return(true false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"@0.v.reg.b0.v1\", 132], [\"%3.1\", 132]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"@1.n.reg.b0.v1\", \"X\"]]}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"sh\\\" true [\\\"@0.v\\\" \\\"@1.n\\\"] [\\n  Label(\\\".sh@asm_ssa_block@0\\\")\\n  Mov(Reg(A) Data(\\\"__local_sh__v\\\" 0) false)\\n  Mov(Reg(X) Reg(X) false)\\n  Mov(Data(\\\"__local_sh__v\\\" 0) Data(\\\"__local_sh__v\\\" 0) false)\\n  Compare(Reg(X) Imm(0))\\n  Branch(EQ \\\".shift_done@1\\\")\\n  Label(\\\".shift_loop@0\\\")\\n  ArithmeticShiftLeft(Data(\\\"__local_sh__v\\\" 0))\\n  Dec(Reg(X))\\n  Branch(NE \\\".shift_loop@0\\\")\\n  Label(\\\".shift_done@1\\\")\\n  Mov(Data(\\\"__local_sh__v\\\" 0) Reg(A) false)\\n  Return(true false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"@0.v.reg.b0.v1\", 132], [\"%3.1\", 132]]}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"@1.n.reg.b0.v1\", \"X\"]]}}}]}",
       "");
 }
 
@@ -84,13 +84,13 @@ TEST_CASE("fold_const_statics: tests.test_const_static_fold.TestConstPointer.tes
       "    Mov(IndirectY Reg(A) false)\n"
       "    Mov(Reg(A) Pseudo(\"%2.1\" 0) false)\n"
       "    Mov(Pseudo(\"%2.1\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"ptr\" true [] [\n"
       "    Mov(Pseudo(\"B\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Pseudo(\"B\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
@@ -145,7 +145,7 @@ TEST_CASE("fold_const_statics: tests.test_const_static_fold.TestConstPointer.tes
       "    Mov(Pseudo(\"@1.bad.5\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Pseudo(\"@1.bad.5\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"buf\" true [StringInit(\"\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\" 8)])\n"
       "  StaticVariable(\"B\" false [AddressInit(\"buf\" 3)])\n"
@@ -162,13 +162,13 @@ TEST_CASE("fold_const_statics: tests.test_const_static_fold.TestConstPointer.tes
       "    Mov(IndirectY Reg(A) false)\n"
       "    Mov(Reg(A) Pseudo(\"%2.1\" 0) false)\n"
       "    Mov(Pseudo(\"%2.1\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "  Function(\"ptr\" true [] [\n"
       "    Mov(ImmLabelHigh(\"buf\" 3) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(ImmLabelLow(\"buf\" 3) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(0) Reg(A) false)\n"
@@ -223,7 +223,7 @@ TEST_CASE("fold_const_statics: tests.test_const_static_fold.TestConstPointer.tes
       "    Mov(Pseudo(\"@1.bad.5\" 1) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Pseudo(\"@1.bad.5\" 0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"buf\" true [StringInit(\"\\x01\\x02\\x03\\x04\\x05\\x06\\x07\\x08\" 8)])\n"
       "])\n",
@@ -242,7 +242,7 @@ TEST_CASE("fold_const_statics: tests.test_const_static_fold.TestConstStaticFoldA
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"buf\" false [IntInit(16384)])\n"
       "  StaticVariable(\"ptr_holder\" true [ZeroInit(2)])\n"
@@ -254,7 +254,7 @@ TEST_CASE("fold_const_statics: tests.test_const_static_fold.TestConstStaticFoldA
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Reg(X) false)\n"
       "    Mov(Imm(0) Reg(A) false)\n"
-      "    Return(true true false)\n"
+      "    Return(true true false false)\n"
       "  ])\n"
       "  StaticVariable(\"buf\" false [IntInit(16384)])\n"
       "  StaticVariable(\"ptr_holder\" true [ZeroInit(2)])\n"
@@ -281,13 +281,13 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (1)") {
       "{\"args\": [], \"kwargs\": {}}",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"global_x\" true [IntInit(0)])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"global_x\" true [IntInit(0)])\n"
       "])\n",
@@ -301,7 +301,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (2)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Data(\"b\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"a\" false [IntInit(42)])\n"
       "  StaticVariable(\"b\" false [AddressInit(\"a\" 0)])\n"
@@ -309,7 +309,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (2)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Data(\"b\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"a\" false [IntInit(42)])\n"
       "  StaticVariable(\"b\" false [AddressInit(\"a\" 0)])\n"
@@ -324,7 +324,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (3)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Data(\"kept\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "  StaticVariable(\"dead\" false [IntInit(0)])\n"
@@ -332,7 +332,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (3)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Data(\"kept\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
@@ -346,14 +346,14 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (4)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Pseudo(\"kept\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(Pseudo(\"kept\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
@@ -368,7 +368,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (5)") {
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(168) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"\" 8360 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"interlace_p1_offsets\" false [LongInit(168)])\n"
       "])\n",
@@ -376,7 +376,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (5)") {
       "  Function(\"main\" true [] [\n"
       "    Mov(Imm(168) Reg(A) false)\n"
       "    Mov(Reg(A) IndexedData(\"\" 8360 X) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -389,14 +389,14 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (6)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(IndexedData(\"kept\" 0 X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(IndexedData(\"kept\" 0 X) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
@@ -410,7 +410,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (7)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Data(\"kept\" 0) Pseudo(\"ptr\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "  StaticVariable(\"ptr\" false [IntInit(0)])\n"
@@ -418,7 +418,7 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (7)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    LoadAddress(Data(\"kept\" 0) Pseudo(\"ptr\" 0))\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "  StaticVariable(\"ptr\" false [IntInit(0)])\n"
@@ -432,13 +432,13 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (8)") {
       "{\"args\": [], \"kwargs\": {}}",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"dead\" false [IntInit(0)])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -450,12 +450,12 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (9)") {
       "{\"args\": [], \"kwargs\": {}}",
       "Program([\n"
       "  Function(\"g\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
       "  Function(\"g\" true [] [\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -468,14 +468,14 @@ TEST_CASE("dead_static_elimination: tests.test_dead_static (10)") {
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"kept\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
       "Program([\n"
       "  Function(\"main\" true [] [\n"
       "    Mov(ImmLabelLow(\"kept\" 0) Reg(A) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "  StaticVariable(\"kept\" false [IntInit(0)])\n"
       "])\n",
@@ -633,13 +633,13 @@ TEST_CASE("apply_coloring: f1 synthetic cases (1)") {
       "  Mov(Pseudo(\"%p\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Reg(Y) IndexedData(\"arr\" 0 X) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Mov(Reg(Y) Reg(A) false)\n"
       "  Mov(Reg(A) Reg(X) false)\n"
       "  Mov(Reg(Y) IndexedData(\"arr\" 0 X) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -670,7 +670,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (2)") {
       "  Mov(Reg(A) Data(\"out\" 1) false)\n"
       "  Mov(Pseudo(\"%y.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
@@ -694,7 +694,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (2)") {
       "  Mov(Reg(A) Data(\"out\" 1) false)\n"
       "  Mov(Pseudo(\"%y.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -712,7 +712,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (3)") {
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
       "  Branch(NE \"L1\")\n"
       "  Label(\".f@asm_ssa_block@1\")\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
@@ -723,7 +723,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (3)") {
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
       "  Branch(NE \"L1\")\n"
       "  Label(\".f@asm_ssa_block@1\")\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -744,7 +744,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (4)") {
       "  Label(\"L1\")\n"
       "  Add(Imm(1) Reg(A))\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
@@ -756,7 +756,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (4)") {
       "  Label(\"L1\")\n"
       "  Add(Imm(1) Reg(A))\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -769,13 +769,13 @@ TEST_CASE("apply_coloring: f1 synthetic cases (5)") {
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  Mov(Data(\"in\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
       "  Mov(Data(\"in\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -806,7 +806,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (6)") {
       "  Mov(Reg(A) Data(\"out\" 1) false)\n"
       "  Mov(Pseudo(\"%y.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "Function(\"f\" true [] [\n"
       "  Label(\".f@asm_ssa_block@0\")\n"
@@ -830,7 +830,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (6)") {
       "  Mov(Reg(A) Data(\"out\" 1) false)\n"
       "  Mov(Pseudo(\"%y.b0.v1\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -849,7 +849,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (7)") {
       "  Mov(IndexedData(\"arr\" 1 X) Reg(A) false)\n"
       "  Label(\"L1\")\n"
       "  Mov(IndexedData(\"arr\" 2 X) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       // The run ends at L1, and `arr+2,X` after it reads the X the chain
       // sets, so the chain stays. Python's pass dropped it here and left
@@ -864,7 +864,7 @@ TEST_CASE("apply_coloring: f1 synthetic cases (7)") {
       "  Mov(IndexedData(\"arr\" 1 X) Reg(A) false)\n"
       "  Label(\"L1\")\n"
       "  Mov(IndexedData(\"arr\" 2 X) Reg(A) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "");
 }
@@ -879,10 +879,10 @@ TEST_CASE("asm_optimizer: f1 synthetic cases (1)") {
       "    Mov(Reg(A) Pseudo(\"%a\" 0) false)\n"
       "    Mov(Pseudo(\"%a\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Label(\\\".f@asm_ssa_block@0\\\")\\n    Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n    Return(false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]]}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Label(\\\".f@asm_ssa_block@0\\\")\\n    Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": [[\"f\", {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]]}]}",
       "");
 }
 
@@ -898,7 +898,7 @@ TEST_CASE("compute_address_taken_bytes: f1 synthetic cases (1)") {
       "    LoadAddress(Pseudo(\"@2.loc\" 0) Pseudo(\"%r\" 0))\n"
       "    LoadAddress(Pseudo(\"@2.loc\" 0) Pseudo(\"%s\" 0))\n"
       "    Phi(ZP(128 0) [AsmPhiArg(\"L1\" ZP(129 1)) AsmPhiArg(\"L2\" ZP(131 0))])\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "{\"dict\": [[\"f\", 4]]}",
@@ -917,7 +917,7 @@ TEST_CASE("compute_address_taken_bytes: f1 synthetic cases (2)") {
       "    LoadAddress(Pseudo(\"@2.loc\" 0) Pseudo(\"%r\" 0))\n"
       "    LoadAddress(Pseudo(\"@2.loc\" 0) Pseudo(\"%s\" 0))\n"
       "    Phi(ZP(128 0) [AsmPhiArg(\"L1\" ZP(129 1)) AsmPhiArg(\"L2\" ZP(131 0))])\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "{\"dict\": [[\"f\", 0]]}",
@@ -936,7 +936,7 @@ TEST_CASE("compute_local_bytes: f1 synthetic cases (1)") {
       "    LoadAddress(Pseudo(\"@2.loc\" 0) Pseudo(\"%r\" 0))\n"
       "    LoadAddress(Pseudo(\"@2.loc\" 0) Pseudo(\"%s\" 0))\n"
       "    Phi(ZP(128 0) [AsmPhiArg(\"L1\" ZP(129 1)) AsmPhiArg(\"L2\" ZP(131 0))])\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "{\"dict\": [[\"f\", 3]]}",
@@ -952,7 +952,7 @@ TEST_CASE("dead_static_elimination: f1 synthetic cases (1)") {
       "    Label(\".f@asm_ssa_block@0\")\n"
       "    Mov(Data(\"in\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -960,7 +960,7 @@ TEST_CASE("dead_static_elimination: f1 synthetic cases (1)") {
       "    Label(\".f@asm_ssa_block@0\")\n"
       "    Mov(Data(\"in\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -976,7 +976,7 @@ TEST_CASE("fold_const_statics: f1 synthetic cases (1)") {
       "    Mov(Reg(A) Pseudo(\"%a\" 0) false)\n"
       "    Mov(Pseudo(\"%a\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -985,7 +985,7 @@ TEST_CASE("fold_const_statics: f1 synthetic cases (1)") {
       "    Mov(Reg(A) Pseudo(\"%a\" 0) false)\n"
       "    Mov(Pseudo(\"%a\" 0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "    Return(false false false)\n"
+      "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -1027,7 +1027,7 @@ TEST_CASE("fold_const_statics: f1 synthetic cases (2)") {
       "    Mov(Pseudo(\"@kv\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@kz\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@nosym\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1062,7 +1062,7 @@ TEST_CASE("fold_const_statics: f1 synthetic cases (2)") {
       "    Mov(Pseudo(\"@kv\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@kz\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@nosym\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -1110,7 +1110,7 @@ TEST_CASE("fold_const_statics: f1 synthetic cases (3)") {
       "    Mov(Pseudo(\"@kv\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@kz\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@nosym\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "Program([\n"
@@ -1141,7 +1141,7 @@ TEST_CASE("fold_const_statics: f1 synthetic cases (3)") {
       "    Mov(Pseudo(\"@kv\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@kz\" 0) Reg(A) false)\n"
       "    Mov(Pseudo(\"@nosym\" 0) Reg(A) false)\n"
-      "    Return(true false false)\n"
+      "    Return(true false false false)\n"
       "  ])\n"
       "])\n",
       "");
@@ -1170,14 +1170,14 @@ TEST_CASE("optimize_function: f1 synthetic cases (1)") {
       "  Mov(Reg(A) Data(\"out\" 1) false)\n"
       "  Mov(Pseudo(\"%y\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n "
       " Mov(Reg(A) Pseudo(\\\"%y.b0.v1\\\" 0) false)\\n  Mov(Data(\\\"in\\\" 1) Reg(A) false)\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(D"
       "ata(\\\"in\\\" 2) Reg(A) false)\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Jump(\\\"L2\\\" [])\\n  Label(\\\"L1\\\")\\n  Mov(Data(\\"
       "\"in\\\" 3) Reg(A) false)\\n  Mov(Reg(A) ZP(128 0) false)\\n  Mov(ZP(128 0) ZP(128 0) false)\\n  Label(\\\"L2\\\")\\n  Mov(ZP(128 0) Reg(A) false)\\n  Add(Pseud"
       "o(\\\"%y.b0.v1\\\" 0) Reg(A))\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Mov(ZP(128 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 1) false)\\n  Mov(Pseudo"
-      "(\\\"%y.b0.v1\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.regist"
+      "(\\\"%y.b0.v1\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.regist"
       "er_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": [[\"%x.b0.v3\", 128], [\"%x.b0.v1\", 128], [\"%x.b0.v2\", 128]]}, \"spilled\": {\"set\": [\"%"
       "y.b0.v1\"]}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
       "");
@@ -1195,9 +1195,9 @@ TEST_CASE("optimize_function: f1 synthetic cases (2)") {
       "  Label(\"L1\")\n"
       "  Add(Imm(1) Reg(A))\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Inc(Reg(X))\\n  Dec(Reg(X))\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(Imm(1) Reg(A) false)\\n  Label(\\\"L1\\\")\\n  Add(Imm(1) Reg(A))\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"%n\", \"X\"]]}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Inc(Reg(X))\\n  Dec(Reg(X))\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(Imm(1) Reg(A) false)\\n  Label(\\\"L1\\\")\\n  Add(Imm(1) Reg(A))\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Return(false false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"%n\", \"X\"]]}}}]}",
       "");
 }
 
@@ -1212,9 +1212,9 @@ TEST_CASE("optimize_function: f1 synthetic cases (3)") {
       "  Mov(Pseudo(\"@1.r\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
       "  Branch(NE \"L1\")\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Imm(5) Reg(X) false)\\n  Label(\\\"L1\\\")\\n  Dec(Reg(X))\\n  Mov(Reg(X) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Branch(NE \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"@1.r\", \"X\"]]}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Imm(5) Reg(X) false)\\n  Label(\\\"L1\\\")\\n  Dec(Reg(X))\\n  Mov(Reg(X) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Branch(NE \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Return(false false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": [[\"@1.r\", \"X\"]]}}}]}",
       "");
 }
 
@@ -1227,9 +1227,9 @@ TEST_CASE("optimize_function: f1 synthetic cases (4)") {
       "  Mov(Reg(A) Pseudo(\"%a\" 0) false)\n"
       "  Mov(Pseudo(\"%a\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
-      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 0) false)\\n  Return(false false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": []}, \"pool\": {\"object\": \"passes.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
       "");
 }
 
@@ -1256,7 +1256,7 @@ TEST_CASE("optimize_function: f1 synthetic cases (5)") {
       "  Mov(Reg(A) Data(\"out\" 1) false)\n"
       "  Mov(Pseudo(\"%y\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 2) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Function(\\\"f\\\" true [] [\\n  Label(\\\".f@asm_ssa_block@0\\\")\\n  Mov(Data(\\\"in\\\" 0) Reg(A) false)\\n "
       " Mov(Reg(A) Pseudo(\\\"%y.b0.v1\\\" 0) false)\\n  Mov(Data(\\\"in\\\" 1) Reg(A) false)\\n  Branch(EQ \\\"L1\\\")\\n  Label(\\\".f@asm_ssa_block@1\\\")\\n  Mov(D"
@@ -1264,7 +1264,7 @@ TEST_CASE("optimize_function: f1 synthetic cases (5)") {
       "\\\"L2\\\" [])\\n  Label(\\\"L1\\\")\\n  Mov(Data(\\\"in\\\" 3) Reg(A) false)\\n  Mov(Reg(A) Pseudo(\\\"%x.b0.v2\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v2\\\" 0)"
       " Pseudo(\\\"%x.b0.v3\\\" 0) false)\\n  Label(\\\"L2\\\")\\n  Mov(Pseudo(\\\"%x.b0.v3\\\" 0) Reg(A) false)\\n  Add(Pseudo(\\\"%y.b0.v1\\\" 0) Reg(A))\\n  Mov(Reg"
       "(A) Data(\\\"out\\\" 0) false)\\n  Mov(Pseudo(\\\"%x.b0.v3\\\" 0) Reg(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 1) false)\\n  Mov(Pseudo(\\\"%y.b0.v1\\\" 0) Reg"
-      "(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\""
+      "(A) false)\\n  Mov(Reg(A) Data(\\\"out\\\" 2) false)\\n  Return(false false false false)\\n])\\n\"}, {\"object\": \"passes.optimization.register_allocation.Coloring\""
       ", \"fields\": {\"assignments\": {\"dict\": []}, \"spilled\": {\"set\": [\"%x.b0.v1\", \"%x.b0.v2\", \"%x.b0.v3\", \"%y.b0.v1\"]}, \"pool\": {\"object\": \"passe"
       "s.optimization.pool.Pool\", \"fields\": {\"start\": 128}}, \"hwreg_assignments\": {\"dict\": []}}}]}",
       "");
@@ -1282,7 +1282,7 @@ TEST_CASE("optimize_function: f1 synthetic, a value live across a call that can 
       "  Call(\"f\" [] [] None)\n"
       "  Mov(Pseudo(\"%a\" 0) Reg(A) false)\n"
       "  Mov(Reg(A) Data(\"out\" 0) false)\n"
-      "  Return(false false false)\n"
+      "  Return(false false false false)\n"
       "])\n",
       "exception: AssertionError: function 'f': ['%a.b0.v1'] live across the call to 'f', which can recurse\n",
       "");

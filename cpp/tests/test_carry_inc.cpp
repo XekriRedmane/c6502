@@ -28,7 +28,7 @@ std::string low_byte(const std::string& m) {
          " false) ";
 }
 
-const std::string kRet = "Return(false false false)";
+const std::string kRet = "Return(false false false false)";
 
 }  // namespace
 
@@ -61,7 +61,7 @@ TEST_CASE("carry_inc rewrites carry bytes in place") {
 TEST_CASE("carry_inc keeps C for a register whose carry is read") {
   // do_rwts_on_sector's high byte in X, with the loop's BCC after it.
   const std::string tail =
-      R"(Branch(CC ".done") Return(false false false) Label(".done") Return(false false false))";
+      R"(Branch(CC ".done") Return(false false false false) Label(".done") Return(false false false false))";
   CHECK(run(carry_byte("Reg(X)", "Reg(X)", true) + tail) ==
         expect(R"(Branch(CS ".carry_inc@0") Compare(Reg(X) Imm(1)) Dec(Reg(X))
                   Label(".carry_inc@0") )" +

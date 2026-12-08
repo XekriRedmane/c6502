@@ -257,6 +257,10 @@ void spell_out_ret(const ir::Ret& r, Instructions& out) {
   } else if (r.save_a) {
     out.push_back(ir::Push{.src = a});
   }
+  if (r.save_y) {
+    out.push_back(ir::Mov{.src = reg("Y"), .dst = a});
+    out.push_back(ir::Push{.src = a});
+  }
   if (r.save_c) {
     out.push_back(ir::Mov{.src = ir::Imm{.value = 0}, .dst = a});
     out.push_back(ir::RotateLeft{.dst = a});
@@ -283,6 +287,10 @@ void spell_out_ret(const ir::Ret& r, Instructions& out) {
   if (r.save_c) {
     out.push_back(ir::Pop{.dst = a});
     out.push_back(ir::LogicalShiftRight{.dst = a});
+  }
+  if (r.save_y) {
+    out.push_back(ir::Pop{.dst = a});
+    out.push_back(ir::Mov{.src = a, .dst = reg("Y")});
   }
   if (r.save_x) {
     out.push_back(ir::Pop{.dst = a});
@@ -407,10 +415,12 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
     bool save_a = false;
     bool save_x = false;
     bool save_c = false;
+    bool save_y = false;
     if (const auto* ret = as<ir::Ret>(ins)) {
       save_a = ret->save_a;
       save_x = ret->save_x;
       save_c = ret->save_c;
+      save_y = ret->save_y;
       if (has_frame(*ret)) {
         spell_out_ret(*ret, out);
       }
@@ -419,11 +429,13 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
       save_a = r.save_a;
       save_x = r.save_x;
       save_c = r.save_c;
+      save_y = r.save_y;
     }
-    for (auto& i : restore(rs, Live{.a = save_a, .x = save_x}, promised)) {
+    for (auto& i : restore(rs, Live{.a = save_a, .x = save_x, .y = save_y}, promised)) {
       out.push_back(std::move(i));
     }
-    out.push_back(ir::Return{.save_a = save_a, .save_x = save_x, .save_c = save_c});
+    out.push_back(
+        ir::Return{.save_a = save_a, .save_x = save_x, .save_c = save_c, .save_y = save_y});
   }
   fn.instructions = std::move(out);
 }

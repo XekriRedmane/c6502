@@ -41,7 +41,7 @@ std::string run(const std::string& instrs) {
   return c6502::asm_text::dump(out);
 }
 
-const std::string kRet = "Return(false false false) ";
+const std::string kRet = "Return(false false false false) ";
 const std::string kLdaX = R"(Mov(Data("x" 0) Reg(A) false) )";
 
 std::string branch(const char* cond, const char* target) {
@@ -108,8 +108,8 @@ TEST_CASE("and_sign_bit_branch checks the branch's target and the load") {
     // branch's target.
     const std::string text = R"(Mov(Data("flags" 0) Reg(A) false) And(Imm(128) Reg(A)) )" +
                              branch("EQ", ".t") +
-                             R"(Mov(Imm(7) Reg(A) false) Return(true false false) )" +
-                             R"(Label(".t") Return(true false false))";
+                             R"(Mov(Imm(7) Reg(A) false) Return(true false false false) )" +
+                             R"(Label(".t") Return(true false false false))";
     CHECK(run(text) == expect(text));
   }
   SUBCASE("a load into X") {

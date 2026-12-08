@@ -36,7 +36,7 @@ TEST_CASE("cross_jump: a load skipped by a branch goes, and the branch goes to t
                   "    Mov(Data(\"t\" 0) Reg(A) false)\n"
                   "    Jump(\"roam\" [\"A\"])\n"
                   "    Label(\".e2\")\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n"
                   "])\n",
                   "Program([\n"
@@ -50,7 +50,7 @@ TEST_CASE("cross_jump: a load skipped by a branch goes, and the branch goes to t
                   "    Compare(Reg(A) Imm(5))\n"
                   "    Branch(EQ \".xjump@0\")\n"
                   "    Label(\".e2\")\n"
-                  "    Return(false false false)\n"
+                  "    Return(false false false false)\n"
                   "  ])\n"
                   "])\n");
 }
@@ -64,11 +64,11 @@ TEST_CASE("cross_jump: the first copy goes when only it is skipped") {
                   "  Function(\"f\" false [] [\n"
                   "    Branch(CS \".e1\")\n"
                   "    Mov(Imm(7) Reg(A) false)\n"
-                  "    Return(true false false)\n"
+                  "    Return(true false false false)\n"
                   "    Label(\".e1\")\n"
                   "    Inc(Data(\"n\" 0))\n"
                   "    Mov(Imm(7) Reg(A) false)\n"
-                  "    Return(true false false)\n"
+                  "    Return(true false false false)\n"
                   "  ])\n"
                   "])\n",
                   "Program([\n"
@@ -78,7 +78,7 @@ TEST_CASE("cross_jump: the first copy goes when only it is skipped") {
                   "    Inc(Data(\"n\" 0))\n"
                   "    Label(\".xjump@0\")\n"
                   "    Mov(Imm(7) Reg(A) false)\n"
-                  "    Return(true false false)\n"
+                  "    Return(true false false false)\n"
                   "  ])\n"
                   "])\n");
 }

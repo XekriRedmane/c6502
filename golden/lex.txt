@@ -7943,7 +7943,7 @@ end
 job golden/fuzz/calls0.c
 run ["c6502", "golden/fuzz/calls0.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 659bb3f778ff50c97fe58263cf52adf028ca04c8ad266302719a62539317fc75 17327
+file out.txt sha256 e2ca1cedcceb103525853af87a797ef976aa2139a6b4cbc92c59e235d35d7241 17214
 end
 job golden/fuzz/calls1.c
 run ["c6502", "golden/fuzz/calls1.c", "--lex", "-o", "out.txt"]
@@ -8018,7 +8018,7 @@ end
 job golden/fuzz/calls15.c
 run ["c6502", "golden/fuzz/calls15.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 c7d8334ee56d7d91ed50c19614192d060f243dc0bb3eb175d8378eb1b59cce7a 12686
+file out.txt sha256 5b0234c085560c70f70bf9451d1dbacaa2deae4b149c8389bb64a8a6d6df3b1d 12573
 end
 job golden/fuzz/calls16.c
 run ["c6502", "golden/fuzz/calls16.c", "--lex", "-o", "out.txt"]
@@ -8063,7 +8063,7 @@ end
 job golden/fuzz/calls24.c
 run ["c6502", "golden/fuzz/calls24.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 82686bce12d627e5b72f6b04dfd68938531d6e4b459a0588f7ad79892ca08551 19747
+file out.txt sha256 c7f395328e09e771e49d584d8b7fad88dbe5d0f6055fcfc74d438c37fef0433e 19631
 end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "--lex", "-o", "out.txt"]
@@ -8243,7 +8243,7 @@ end
 job golden/fuzz/calls60.c
 run ["c6502", "golden/fuzz/calls60.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 f2cc351209b3f86a18f7666044e670625782f970466b3a183e3247735068e42d 15397
+file out.txt sha256 f8dd0cf2d05e3301101f18543a56ca2475212e7f0152e15fb74b0da53e45cdee 15284
 end
 job golden/fuzz/calls61.c
 run ["c6502", "golden/fuzz/calls61.c", "--lex", "-o", "out.txt"]
@@ -8258,7 +8258,7 @@ end
 job golden/fuzz/calls63.c
 run ["c6502", "golden/fuzz/calls63.c", "--lex", "-o", "out.txt"]
 status 0
-file out.txt sha256 3f81d3a5c251d133c9b72ca4d03d010e4420c8832cc7a4acbbed8c2fcb606b87 23668
+file out.txt sha256 2133b3ee8b65ad38c83d387c0f05a8e7afd4899b650d3c0d12f6180217042240 23548
 end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "--lex", "-o", "out.txt"]

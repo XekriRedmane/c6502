@@ -37,7 +37,7 @@ std::string mov(const std::string& src, const std::string& dst,
 TEST_CASE("pointer_self_store drops the store of the byte read") {
   const std::string in = mov(through(8), "Reg(A)") + mov("Reg(A)", kT) +
                          R"(Inc(Data("__local_f__u" 0)) )" + mov(kT, "Reg(A)") +
-                         mov("Reg(A)", through(8)) + "Return(false false false)";
+                         mov("Reg(A)", through(8)) + "Return(false false false false)";
   CHECK(run(in).find("Mov(Reg(A) IndirectZp(244 8)") == std::string::npos);
 }
 
@@ -72,12 +72,12 @@ TEST_CASE("pointer_self_store reads a slot's byte through the pointer again") {
   const std::string in = mov(through(13), "Reg(A)") + mov("Reg(A)", kT) +
                          mov(R"(Data("W" 0))", "Reg(A)") +
                          mov("Reg(A)", R"(Data("__local_f__u" 0))") +
-                         mov(kT, "Reg(A)") + "Return(true false false)";
+                         mov(kT, "Reg(A)") + "Return(true false false false)";
   const std::string out = run(in);
   const std::string expected = mov(through(13), "Reg(A)") + mov("Reg(A)", kT) +
                                mov(R"(Data("W" 0))", "Reg(A)") +
                                mov("Reg(A)", R"(Data("__local_f__u" 0))") +
-                               mov(through(13), "Reg(A)") + "Return(true false false)";
+                               mov(through(13), "Reg(A)") + "Return(true false false false)";
   CHECK(out == expect(expected));
 }
 
@@ -91,7 +91,7 @@ TEST_CASE("pointer_self_store ends the fact about a byte at a store to its eleme
                          mov("Imm(9)", "Reg(A)") +
                          mov("Reg(A)", R"(IndexedData("buf" 0 X))") +
                          mov(buf1, "Reg(A)") + mov("Reg(A)", through40) +
-                         "Return(false false false)";
+                         "Return(false false false false)";
   CHECK(instructions(c6502::passes::apply_pointer_self_store_drop(
             program(in), c6502::passes::AsmContext{})) == expect(in));
 }

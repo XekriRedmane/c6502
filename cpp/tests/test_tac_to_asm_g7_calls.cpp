@@ -295,7 +295,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateInstruction::test_ret_d
             "Mov(Reg(A) Data(\"HARGS\" 22) false)\n",
             "Mov(Pseudo(\"%d\" 7) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 23) false)\n",
-            "Ret(0 0 false false [] false)\n"},
+            "Ret(0 0 false false [] false false)\n"},
         }
       });
 }
@@ -308,7 +308,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateInstruction::
       },
       {
         "Mov(Imm(7) Reg(A) false)\n",
-        "Ret(0 0 true false [] false)\n"
+        "Ret(0 0 true false [] false false)\n"
       });
 }
 
@@ -329,7 +329,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateInstruction::test_ret_f
             "Mov(Reg(A) Data(\"HARGS\" 10) false)\n",
             "Mov(Pseudo(\"%f\" 3) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 11) false)\n",
-            "Ret(0 0 false false [] false)\n"},
+            "Ret(0 0 false false [] false false)\n"},
         }
       });
 }
@@ -345,7 +345,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateInstruction::
         "Mov(Reg(A) Data(\"HARGS\" 0) false)\n",
         "Mov(Imm(18) Reg(A) false)\n",
         "Mov(Reg(A) Data(\"HARGS\" 1) false)\n",
-        "Ret(0 0 false false [] false)\n"
+        "Ret(0 0 false false [] false false)\n"
       });
 }
 
@@ -357,7 +357,7 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestTranslateInstruction::
       },
       {
         "Mov(Pseudo(\"%3\" 0) Reg(A) false)\n",
-        "Ret(0 0 true false [] false)\n"
+        "Ret(0 0 true false [] false false)\n"
       });
 }
 
@@ -691,7 +691,7 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateLongLong::test_long_lon
             "Mov(Reg(A) Data(\"HARGS\" 10) false)\n",
             "Mov(Pseudo(\"%0\" 3) Reg(A) false)\n",
             "Mov(Reg(A) Data(\"HARGS\" 11) false)\n",
-            "Ret(0 0 false false [] false)\n"},
+            "Ret(0 0 false false [] false false)\n"},
         }
       });
 }

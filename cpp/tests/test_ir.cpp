@@ -93,7 +93,7 @@ TEST_CASE("the dump format writes one instruction per line") {
       "    Mov(Imm(-5) Reg(A) false)\n"
       "    Mov(IndirectY Data(\"x\" 1) true)\n"
       "    Call(\"g\" [\"A\" \"X\"] [] None)\n"
-      "    Ret(0 2 true false [192 193] false)\n"
+      "    Ret(0 2 true false [192 193] false false)\n"
       "  ])\n"
       "  StaticVariable(\"s\" false [StringInit(\"a\\x0a\\xe9\\u{20ac}\" 6) "
       "DoubleInit(18446744073709551615) ZeroInit(3)])\n"

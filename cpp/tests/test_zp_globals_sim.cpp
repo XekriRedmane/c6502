@@ -211,11 +211,10 @@ TEST_CASE("zp_globals: promoted object that doesnt fit runs") {
 }
 
 // `copy4` copies four zero-page objects that its unit places at
-// consecutive addresses. The linker places the program's objects that
-// have no declared address in the order the units first name them, so
-// an object that an earlier unit names, or one that an earlier unit
-// defines between them, moves them apart, and a loop over `p,X` would
-// read the wrong bytes.
+// consecutive addresses. The linker places objects without a declared
+// address in the order the units first name them, so in the linked
+// program they can be apart, and a loop over `p,X` would read the wrong
+// bytes.
 const std::string kCopy4 = R"c(
 uint8_t buf[4];
 void copy4(void) { buf[0] = p; buf[1] = r; buf[2] = t; buf[3] = u; }
@@ -247,8 +246,6 @@ uint8_t u [[c6502::zeropage]] = 40;
 }
 
 TEST_CASE("zp_globals: a unit copies extern zero-page objects, which the linker places apart") {
-  // The defining unit puts `q` between `p` and `r`, and `s` between `r`
-  // and `t`.
   const std::string defs = R"c(#include <stdint.h>
 uint8_t p [[c6502::zeropage]] = 10;
 uint8_t q [[c6502::zeropage]] = 1;
@@ -267,8 +264,6 @@ extern uint8_t u [[c6502::zeropage]];
 }
 
 TEST_CASE("zp_globals: copies of zero-page objects at their declared addresses still loop") {
-  // The addresses that `zeropage(addr)` declares are the ones the linker
-  // keeps, so the four bytes stay consecutive.
   const std::string pinned = R"c(#include <stdint.h>
 uint8_t p [[c6502::zeropage(0x30)]] = 10;
 uint8_t r [[c6502::zeropage(0x31)]] = 20;

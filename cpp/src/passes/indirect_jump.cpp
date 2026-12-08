@@ -80,10 +80,11 @@ bool next_byte(const Operand& lo, const Operand& hi) {
   return b != nullptr && b->address + b->offset == a.address + a.offset + 1;
 }
 
-// Returns whether `op` is at an address whose low byte isn't $FF in
-// every placement of its object: a raw zero-page byte or an address its
-// declaration gives, checked, or a byte of a zero-page object that lies
-// below $80 wherever it's placed.
+// Returns whether the low byte of `op`'s address isn't $FF in every
+// placement of its object. A raw zero-page byte and an object whose
+// declaration gives its address are checked at that address. A pointer
+// in an object that stays in zero page can't start at $FF, since its
+// high byte would be at $100.
 bool known_clear_of_page_end(const Operand& op, const AsmContext& ctx) {
   std::optional<asdl::Int> addr;
   if (const auto* z = as<ir::ZP>(op)) {
@@ -95,8 +96,6 @@ bool known_clear_of_page_end(const Operand& op, const AsmContext& ctx) {
     } else if (const asdl::Int* zp = ctx.final_zp_address(d.name)) {
       addr = *zp + d.offset;
     } else if (ctx.always_below_0x80(d.name)) {
-      // Both bytes of the pointer are in the object, so neither is at
-      // $FF.
       return true;
     }
   }

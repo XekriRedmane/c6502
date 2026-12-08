@@ -43,8 +43,8 @@ struct UserZpGlobals {
   SymbolAddrs addrs;
   std::set<asdl::Int> bytes;
   // The objects declared with an address, which the linker keeps. The
-  // linker places the others again for the whole program, so their
-  // addresses in `addrs` hold only within the unit's own text.
+  // linker places the others anew for the whole program, so `addrs`
+  // gives their addresses only within the unit's own text.
   NameSet pinned;
   // The objects that `-O` moved into zero page, which the linker can put
   // back in the data segment.
@@ -85,9 +85,9 @@ struct AsmContext {
   // declaration gives one, which is its address in every program, or
   // null.
   const asdl::Int* final_zp_address(std::string_view name) const;
-  // Returns whether `name` is a user zero-page global that lies in
-  // $00-$7F wherever the unit or the linker places it. That is one that
-  // the unit defines without an address, and that `-O` didn't promote.
+  // Returns whether `name` is a user zero-page global that stays in zero
+  // page wherever the unit or the linker places it. That is one that the
+  // unit defines without an address, and that `-O` didn't promote.
   bool always_below_0x80(std::string_view name) const;
   bool is_user_zp_byte(asdl::Int addr) const;
   bool in_pointer_proof(std::string_view name) const;

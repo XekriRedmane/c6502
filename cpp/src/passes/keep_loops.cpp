@@ -3,10 +3,10 @@
 // A taken branch costs one cycle more when its target is in another
 // page than the instruction after it, so a delay loop's time depends on
 // where the linker puts it. The linker keeps each `keep` loop in one
-// page (passes/link_layout.cpp), and needs to know which bytes the loop
-// runs in. The compiler marks them with two labels, `.keep@<n>_lo`
-// before the loop's first instruction and `.keep@<n>_hi` after its last,
-// and a `keep` record of the link metadata names the pair.
+// page (passes/link_layout.cpp), and reads the loop's bytes from two
+// labels that the compiler puts around it, `.keep@<n>_lo` before the
+// loop's first instruction and `.keep@<n>_hi` after its last. A `keep`
+// record of the link metadata names the pair.
 //
 // The labels of a `keep` loop carry `c99_to_tac::kKeepLoopMark` and the
 // loop's place in its function (`.loop@3_keep2_start`), and the asm
@@ -28,12 +28,11 @@
 // loop's start. An entry that lies on a cycle avoiding the other entries
 // starts an inner loop, so it isn't a header, which keeps the inner loop
 // a loop of its own. When every entry lies on such a cycle, every entry
-// is a header. Several anchors of one loop give
-// the union of their loops. The loop's bytes run from the first of its
-// instructions in the function to the last, so code that a pass shares
-// with another place in the function, such as `cross_jump`'s, stays
-// inside, and so does code of the function that the loop's instructions
-// lie around.
+// is a header. Several anchors of one loop give the union of their
+// loops. The loop's bytes run from the first of its instructions in the
+// function to the last, so code that a pass shares with another place in
+// the function, such as `cross_jump`'s, stays inside, and so does code
+// of the function that the loop's instructions lie around.
 //
 // A pass that moves code into another function, `outline_runs` and
 // `shared_tails`, leaves the instructions from the first to the last of

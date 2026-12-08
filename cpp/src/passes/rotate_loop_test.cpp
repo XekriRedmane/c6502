@@ -551,9 +551,6 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
         kept.push_back(std::move(i));
       }
       out = std::move(kept);
-      // The start label of a `keep` loop is how the compiler finds the
-      // loop again, so the body's label, now the loop's head, takes a
-      // name made from it (passes/keep_loops.h).
       if (keep_loops::anchor_loop(target) && !keep_loops::anchor_loop(body_label)) {
         const std::string renamed = target + "@rot@" + std::to_string(counter);
         ++counter;

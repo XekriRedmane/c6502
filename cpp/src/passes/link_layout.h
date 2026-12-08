@@ -30,15 +30,6 @@ inline constexpr std::int64_t kAddressSpace = 0x10000;
 // negative one.
 std::string address_text(asdl::Int n);
 
-// One input file of the link. `path` is its name, for messages and for
-// the script's file patterns, which match it after its last `/` or `\`.
-// `index` is its number in the link, which `Placed::unit` repeats.
-// `items` are its functions and objects in the order of its link
-// metadata. `sections` gives each item's input section, by the item's
-// name, in the items' order, and several items may share a section.
-// `tails` gives, for each function that ends in a `JMP` to a function,
-// that function's name (`tail_jump`). `keeps` gives the bytes of each
-// `[[c6502::keep]]` loop of its functions (`KeepSpan`).
 struct KeepSpan {
   // The section of the function the loop is in, and the loop's first
   // byte and the byte after its last, as offsets in that section.
@@ -49,6 +40,15 @@ struct KeepSpan {
   std::string what;
 };
 
+// One input file of the link. `path` is its name, for messages and for
+// the script's file patterns, which match it after its last `/` or `\`.
+// `index` is its number in the link, which `Placed::unit` repeats.
+// `items` are its functions and objects in the order of its link
+// metadata. `sections` gives each item's input section, by the item's
+// name, in the items' order, and several items may share a section.
+// `tails` gives, for each function that ends in a `JMP` to a function,
+// that function's name (`tail_jump`). `keeps` gives the bytes of each
+// `[[c6502::keep]]` loop of its functions.
 struct Unit {
   std::string path;
   int index = 0;
@@ -72,7 +72,7 @@ struct Entry {
 
 // The output sections, with every input section placed, and the symbols
 // the layout defines, each section's bounds and each of the script's
-// assignments, in order. `padding` is the number of bytes left out in
+// assignments, in order. `padding` is the number of zero bytes put in
 // front of functions to keep their `keep` loops in one page.
 struct Layout {
   std::vector<binutils::ld::OutputSection> outputs;

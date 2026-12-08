@@ -1,7 +1,7 @@
 // Tests of the page rule for `[[c6502::keep]]` loops: finding a loop in
 // the final code (src/passes/keep_loops.*), the padding the layout puts
 // in front of its function (src/passes/link_layout.*), each error, and
-// a delay loop's cycles in the simulator at two placements.
+// a delay loop's cycles in the simulator at every placement in a page.
 #include <algorithm>
 #include <cstdint>
 #include <map>

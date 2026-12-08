@@ -1133,7 +1133,7 @@ the loop takes the same time wherever the program puts it.
 The compiler marks the loop's bytes in the object, and the linker puts
 zero bytes in front of its function when the loop would otherwise
 cross a page, the fewest that move it into one (a delay loop of `DEY`
-and `BNE` takes at most 2). The function's own code isn't changed, and
+and `BNE` takes at most 3). The function's own code isn't changed, and
 the bytes are never run. [linker_scripts.md](linker_scripts.md#loops-kept-in-one-page)
 says where the linker can pad. A loop inside another `keep` loop lies
 in one page too, as does the outer one. The link fails, with a message

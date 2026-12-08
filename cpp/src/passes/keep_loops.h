@@ -17,10 +17,10 @@
 namespace c6502::passes::keep_loops {
 
 // Returns the loop that `label` marks, as the label up to and including
-// `c99_to_tac::kKeepLoopMark` (`.loop@1_keep`), when it's the start or
-// continue label of a `keep` loop, or a label made from one, which lie
-// inside the loop. Returns none for any other label, the loop's break
-// label among them, which lies after the loop.
+// the number after `c99_to_tac::kKeepLoopMark` (`.loop@1_keep2`), when
+// it's the start or continue label of a `keep` loop, or a label made
+// from one, which lie inside the loop. Returns none for any other label,
+// the loop's break label among them, which lies after the loop.
 std::optional<std::string> anchor_loop(std::string_view label);
 
 // An instruction as the search for loops sees it: the label it defines,
@@ -44,8 +44,8 @@ struct Loop {
 };
 
 // Returns the `keep` loops of a function's `nodes`, in the order of
-// their first instructions. A loop whose labels lie on no cycle, such as
-// one the optimizer found runs once, has none.
+// their first instructions. A `keep` loop whose labels lie on no cycle,
+// such as one the optimizer reduced to a single pass, is left out.
 std::vector<Loop> find(const std::vector<Node>& nodes);
 
 // Returns, for each instruction of `instrs`, whether it lies between

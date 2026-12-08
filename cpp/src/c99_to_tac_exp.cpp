@@ -264,9 +264,6 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       const auto& s = std::get<c99::ForStmt>(stmt);
       std::string label = s.label;
       if (s.loop_attribute == "keep") {
-        // `[[c6502::keep]]`: the labels carry `kKeepLoopMark`, which
-        // dead-loop elimination reads, and the loop's place in the
-        // function, which the linker's messages give.
         keep_count += 1;
         const std::string marked = label + std::string(kKeepLoopMark) + std::to_string(keep_count);
         keep_loops.insert_or_assign(label, marked);

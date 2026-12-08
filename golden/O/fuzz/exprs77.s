@@ -217,10 +217,7 @@ check:
    SBC   __local_check__r_2
    LDA   #$7F
    SBC   __local_check__r_3
-   LDA   #$00
-   ROL
-   EOR   #$01
-   BEQ   .if_end@6
+   BCS   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

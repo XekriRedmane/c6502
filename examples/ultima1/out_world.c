@@ -133,10 +133,7 @@ static void move_do(uint8_t x, uint8_t y)
     uint8_t t = player.ready_transport;
     if (t == 0)
         move_cnt_inc();
-    if (t >= 3)
-        tick(FOOD_TBL[t], TIME_TBL[t]);
-    else
-        tick_snd(FOOD_TBL[t], TIME_TBL[t]);
+    tick(FOOD_TBL[t], TIME_TBL[t], t < 3);
 }
 
 /* Refuses a step with message n of STR_BLOCKED. */

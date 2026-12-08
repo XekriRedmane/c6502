@@ -9,6 +9,7 @@
 #include <utility>
 #include <vector>
 
+#include "builtin_functions.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/label_numbers.h"
@@ -389,7 +390,8 @@ bool pops_a(const ir::Type_instruction& ins) {
 // left to its `JSR`.
 const ir::Call* tail_call_at(const Instructions& instrs, std::size_t k) {
   const auto* call = as<ir::Call>(instrs[k]);
-  return call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name)
+  return call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name) &&
+                 !builtin_functions::is_status_builtin(call->name)
              ? call
              : nullptr;
 }
@@ -460,7 +462,10 @@ std::optional<KeptCase> kept_case(const Instructions& instrs, const LabelMap& la
                    ir::FunctionPrologue, ir::AllocateStack, ir::Phi>(ins)) {
       return std::nullopt;
     } else if (const auto* call = as<ir::Call>(ins);
-               call != nullptr && rtlib::reads_return_address(call->name)) {
+               call != nullptr && (rtlib::reads_return_address(call->name) ||
+                                   builtin_functions::status_stack_change(call->name) != 0)) {
+      // A `PLP` here would pull a byte of the pushed address, and a
+      // `PHP` would bury it.
       return std::nullopt;
     } else {
       next(k + 1);

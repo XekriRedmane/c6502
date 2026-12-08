@@ -455,6 +455,8 @@ f0:
    SEC
    SBC   $80
    STA   $C3
+   PHP
+   SEI
    LDA   #$00
    STA   $C2
    STA   $C1
@@ -535,6 +537,7 @@ f0:
    ADC   $81
    CLC
    ADC   $C1
+   STA   $80
    CLC
    ADC   $C2
    STA   $C2
@@ -544,6 +547,7 @@ f0:
 .lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDA   $C2
    BMI   .sx_neg@7
    LDA   #$00

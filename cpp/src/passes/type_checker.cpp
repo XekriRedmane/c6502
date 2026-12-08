@@ -582,6 +582,13 @@ void check_register_object(const Type& t, int max_bytes, std::string_view where)
 }
 
 void check_named_register_param(const Type& t, std::string_view regs, std::string_view where) {
+  if (regs == "C") {
+    if (!asdl::isa<ir::Bool>(strip_quals(t))) {
+      fail(std::string(where) + " has type " + c_type(strip_quals(t)) +
+           ", but `in_carry` passes a `bool` in the carry flag");
+    }
+    return;
+  }
   std::string attr = "in_";
   for (const char c : regs) {
     attr += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));

@@ -196,10 +196,7 @@ check:
    EOR   #$80
 .cmp_novf@4:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   BEQ   .if_end@3
+   BCS   .if_end@3
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0

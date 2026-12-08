@@ -16,10 +16,11 @@ __local_f2__2	EQU	$8A
 __local_f2__3	EQU	$8B
 __local_f2__ps	EQU	$8C
 __local_f2__4	EQU	$8D
+__local_f2__pc	EQU	$8E
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
-; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p0_4,__zpabi_f2__p0_5,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__r,__local_f2__0,__local_f2__l0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__ps,__local_f2__4 indirect=false in_cycle=false param_regs=,,,,,,S,S
+; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p0_4,__zpabi_f2__p0_5,__zpabi_f2__pc,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__r,__local_f2__0,__local_f2__l0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__ps,__local_f2__4,__local_f2__pc indirect=false in_cycle=false param_regs=,,,,,,C,S,S
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f0 -> rec
@@ -187,6 +188,9 @@ rec:
 f2:
    SUBROUTINE
 
+   LDA   #$00
+   ROL
+   STA   __local_f2__pc
    PLA
    STA   __local_f2__ps
    PLA
@@ -243,6 +247,16 @@ f2:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
+   STA   __local_f2__0
+   LDA   __local_f2__pc
+   BEQ   .cond_else@1
+   LDA   #$00
+   BEQ   .cond_end@2
+.cond_else@1:
+   LDA   #$02
+.cond_end@2:
+   CLC
+   ADC   __local_f2__0
    STA   __local_f2__l0
    LDY   #$00
    BEQ   .loop@0_start
@@ -311,15 +325,15 @@ f0:
    BVC   .jcmp_novf@9
    EOR   #$80
 .jcmp_novf@9:
-   BMI   .and_false@3
+   BMI   .and_false@5
    LDY   #$0C
    LDA   (FP),Y
-   BEQ   .and_false@3
+   BEQ   .and_false@5
    LDA   #$01
-   BNE   .and_end@4
-.and_false@3:
+   BNE   .and_end@6
+.and_false@5:
    LDA   #$00
-.and_end@4:
+.and_end@6:
    STA   $8B
    LDA   #$00
    STA   $8A

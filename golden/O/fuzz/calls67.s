@@ -248,6 +248,8 @@ f0:
    STA   __local_f0__box1
    LDA   __local_f0__l0_1
    STA   __local_f0__box1+1
+   PHP
+   SEI
    LDA   #$00
    STA   __local_f0__it_0
    STY   __local_f0__it_1
@@ -314,13 +316,18 @@ f0:
 .lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
+   LDA   __local_f0__box1
+   STA   __local_f0__0
+   LDA   __local_f0__box1+1
+   STA   __local_f0__compound_literal
    LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__box1
+   ADC   __local_f0__0
    STA   __local_f0__0
    LDA   __local_f0__l0_1
-   ADC   __local_f0__box1+1
+   ADC   __local_f0__compound_literal
    STA   __local_f0__compound_literal
+   PLP
    LDA   g0
    CLC
    ADC   __local_f0__0
@@ -333,12 +340,12 @@ f0:
    STA   __local_f0__0
    LDA   __zpabi_f0__p1_1
    STA   __local_f0__compound_literal
-   BMI   .sx_neg@15
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@16:
+.sx_done@18:
    STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_f0__p0_0
@@ -389,12 +396,12 @@ main:
    STA   __local_main__m_0
    STX   __local_main__m_1
    TXA
-   BMI   .sx_neg@17
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@18:
+.sx_done@20:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0

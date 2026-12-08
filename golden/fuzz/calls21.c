@@ -20,8 +20,10 @@ static unsigned long f3(long p0, unsigned int p1, signed char p2) {
     unsigned long (*fp)(long, unsigned int, signed char) = f3;
     l0 ^= fp((*pp), (-p0), p1);
     int box2 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l1 ^= f2(g0, &box2);
     l1 += box2;
+    __c6502_plp();
     g0 += l1;
     return 3;
 }

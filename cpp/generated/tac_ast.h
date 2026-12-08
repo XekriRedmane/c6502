@@ -155,7 +155,9 @@ struct LessOrEqual;
 struct GreaterOrEqual;
 struct BcdAdd;
 struct BcdSubtract;
-using Type_binary_operator = std::variant<Add, Subtract, Multiply, Divide, Modulo, BitwiseAnd, BitwiseOr, BitwiseXor, LeftShift, RightShift, Equal, NotEqual, LessThan, GreaterThan, LessOrEqual, GreaterOrEqual, BcdAdd, BcdSubtract>;
+struct BcdAddCarry;
+struct BcdSubtractBorrow;
+using Type_binary_operator = std::variant<Add, Subtract, Multiply, Divide, Modulo, BitwiseAnd, BitwiseOr, BitwiseXor, LeftShift, RightShift, Equal, NotEqual, LessThan, GreaterThan, LessOrEqual, GreaterOrEqual, BcdAdd, BcdSubtract, BcdAddCarry, BcdSubtractBorrow>;
 struct Add {
   bool operator==(const Add& other) const;
 };
@@ -209,6 +211,12 @@ struct BcdAdd {
 };
 struct BcdSubtract {
   bool operator==(const BcdSubtract& other) const;
+};
+struct BcdAddCarry {
+  bool operator==(const BcdAddCarry& other) const;
+};
+struct BcdSubtractBorrow {
+  bool operator==(const BcdSubtractBorrow& other) const;
 };
 
 // phi_arg
@@ -692,6 +700,8 @@ enum class Kind_binary_operator : std::uint8_t {
   GreaterOrEqual,
   BcdAdd,
   BcdSubtract,
+  BcdAddCarry,
+  BcdSubtractBorrow,
 };
 inline Kind_binary_operator kind(const Type_binary_operator& v) noexcept {
   return static_cast<Kind_binary_operator>(v.index());
@@ -879,6 +889,12 @@ inline bool BcdAdd::operator==(const BcdAdd&) const {
   return true;
 }
 inline bool BcdSubtract::operator==(const BcdSubtract&) const {
+  return true;
+}
+inline bool BcdAddCarry::operator==(const BcdAddCarry&) const {
+  return true;
+}
+inline bool BcdSubtractBorrow::operator==(const BcdSubtractBorrow&) const {
   return true;
 }
 inline bool PhiArg::operator==(const PhiArg& other) const {
@@ -1275,6 +1291,10 @@ void write(::c6502::asdl::Writer& w, const BcdAdd& v);
 BcdAdd read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdAdd>);
 void write(::c6502::asdl::Writer& w, const BcdSubtract& v);
 BcdSubtract read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdSubtract>);
+void write(::c6502::asdl::Writer& w, const BcdAddCarry& v);
+BcdAddCarry read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdAddCarry>);
+void write(::c6502::asdl::Writer& w, const BcdSubtractBorrow& v);
+BcdSubtractBorrow read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdSubtractBorrow>);
 void write(::c6502::asdl::Writer& w, const Type_data_type& v);
 Type_data_type read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_data_type>);
 void write(::c6502::asdl::Writer& w, const Int& v);
@@ -1438,6 +1458,8 @@ void repr(std::string& out, const LessOrEqual& v);
 void repr(std::string& out, const GreaterOrEqual& v);
 void repr(std::string& out, const BcdAdd& v);
 void repr(std::string& out, const BcdSubtract& v);
+void repr(std::string& out, const BcdAddCarry& v);
+void repr(std::string& out, const BcdSubtractBorrow& v);
 void repr(std::string& out, const Type_data_type& v);
 void repr(std::string& out, const Int& v);
 void repr(std::string& out, const Long& v);
@@ -1557,6 +1579,8 @@ void pretty(std::string& out, const LessOrEqual& v, int depth);
 void pretty(std::string& out, const GreaterOrEqual& v, int depth);
 void pretty(std::string& out, const BcdAdd& v, int depth);
 void pretty(std::string& out, const BcdSubtract& v, int depth);
+void pretty(std::string& out, const BcdAddCarry& v, int depth);
+void pretty(std::string& out, const BcdSubtractBorrow& v, int depth);
 void pretty(std::string& out, const Type_data_type& v, int depth);
 void pretty(std::string& out, const Int& v, int depth);
 void pretty(std::string& out, const Long& v, int depth);

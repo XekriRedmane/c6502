@@ -100,16 +100,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 8 arg bytes, 2 local bytes, 2 callee-saved bytes
+   ; prologue: 8 arg bytes, 5 local bytes, 5 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$04
+   SBC   #$07
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$03
+   LDY   #$06
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -124,8 +124,17 @@ f1:
    LDA   $C1
    INY
    STA   (FP),Y
+   LDA   $C2
+   INY
+   STA   (FP),Y
+   LDA   $C3
+   INY
+   STA   (FP),Y
+   LDA   $C4
+   INY
+   STA   (FP),Y
 
-   LDY   #$05
+   LDY   #$08
    LDA   (FP),Y
    CMP   (FP),Y
    INY
@@ -163,10 +172,10 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   $C1
-   LDY   #$05
+   STA   $C4
+   LDY   #$08
    LDA   (FP),Y
-   CMP   $C1
+   CMP   $C4
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -178,8 +187,8 @@ f1:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   $86
-   LDY   #$05
+   STA   $C3
+   LDY   #$08
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+4
@@ -214,7 +223,7 @@ f1:
    LDA   $82
    BNE   .thread@0
    LDA   $83
-   CMP   $86
+   CMP   $C3
    BEQ   .cmp_true@2
 .thread@0:
    LDA   #$00
@@ -222,20 +231,22 @@ f1:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   STA   $C0
+   STA   $C2
    LDA   #<f2
-   STA   $84
+   STA   $C0
    LDA   #>f2
-   STA   $85
-   LDA   $C0
+   STA   $C1
+   PHP
+   SEI
+   LDA   $C2
    CLC
-   SBC   $86
+   SBC   $C3
    LDA   #$00
    ROL
    STA   $83
    LDA   g0
    STA   $82
-   LDY   #$05
+   LDY   #$08
    LDA   (FP),Y
    AND   #$07
    STA   HARGS+4
@@ -245,7 +256,7 @@ f1:
    LDA   (FP),Y
    INY
    LDA   (FP),Y
-   LDY   #$05
+   LDY   #$08
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -284,16 +295,19 @@ f1:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $84
+   LDA   $C0
    STA   DPTR
-   LDA   $85
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
-   EOR   $C1
+   STA   $C0
+   PLP
+   LDA   $C4
+   EOR   $C0
    CLC
    ADC   g0
    STA   g0
-   LDA   $C0
+   LDA   $C2
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
@@ -308,9 +322,18 @@ f1:
    INY
    LDA   (FP),Y
    STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
    CLC
    LDA   FP
-   ADC   #$0C
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00

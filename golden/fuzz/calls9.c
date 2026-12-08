@@ -13,19 +13,21 @@ unsigned int f5(void) {
     register unsigned char ry = (unsigned char)(l0);
     return ry;
 }
-[[c6502::return_bool_in_carry]] bool f4(void) {
+[[c6502::return_bool_in_carry]] bool f4(bool pc [[c6502::in_carry]]) {
     unsigned char l0 = ((g2) / (((-g2)) | 1));
     unsigned long l1 = ((g2) == (((g0) > (1))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((3) * (ry))) : 7;
     return 0;
 }
-signed char f3(int * pp) {
+signed char f3(bool pc [[c6502::in_carry]], int * pp) {
     long l0 = ((g1) || (((g2) <= (g0))));
     unsigned int l1 = ((l0) > (((long)(g2))));
     unsigned char l2 = ((((g1) / ((g1) | 1))) >> ((((unsigned int)(g1))) & 7));
     long l3 = g2;
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)((!l1));
+    l0 += pc ? (l1) : 6;
     for (int it = 0; it < 3; it++) l0 += (f5()) + it;
     g2 += l0;
     return ((((l1) > (ry))) % (((*pp)) | 1));

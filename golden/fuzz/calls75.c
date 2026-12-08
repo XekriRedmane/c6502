@@ -54,17 +54,18 @@ unsigned int f3(void) {
     register unsigned char ry = (unsigned char)(l0);
     return g1;
 }
-unsigned long f0(signed char p0, unsigned long p1, const char *ps [[c6502::inline_string(self_contained)]]) {
+unsigned long f0(bool pc [[c6502::in_carry]], signed char p0, unsigned long p1, const char *ps [[c6502::inline_string(self_contained)]]) {
     long l0 = ((((g2) + (1))) | (((p1) << ((p1) & 7))));
     unsigned long l1 = ((((p0) % ((g0) | 1))) <= (l0));
     signed char l2 = g1;
     long l3 = 1;
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((g1) ^ (l1))) : 8;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((l2) != (g1))) % ((g2) | 1));
 }
 int main(void) {
-    long r = (long)f0(34, 145, "A");
+    long r = (long)f0(false, 34, 145, "A");
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

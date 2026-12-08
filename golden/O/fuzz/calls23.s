@@ -1103,9 +1103,11 @@ f1:
    LDY   #$01
    STA   (DPTR),Y
    LDA   #<f4
-   STA   $82
+   STA   $C0
    LDA   #>f4
-   STA   $83
+   STA   $C1
+   PHP
+   SEI
    LDY   #$09
    LDA   (FP),Y
    CMP   (FP),Y
@@ -1150,9 +1152,9 @@ f1:
    LDA   #$E8
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   $C0
    STA   DPTR
-   LDA   $83
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
    STA   $81
@@ -1162,6 +1164,7 @@ f1:
    EOR   $81
    STA   $C3
    STX   $C2
+   PLP
    LDA   #$00
    STA   $C1
    LDY   #$00

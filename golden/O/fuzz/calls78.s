@@ -20,7 +20,7 @@ __local_f1__r	EQU	$8C
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3,__zpabi_f1__py locals=__local_f1__p1,__local_f1__0,__local_f1__1,__local_f1__r indirect=false in_cycle=false param_regs=,,,,Y,,,,,
+; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1,__zpabi_f1__pc,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3,__zpabi_f1__py locals=__local_f1__p1,__local_f1__0,__local_f1__1,__local_f1__r indirect=false in_cycle=false param_regs=,,,,Y,C,,,,,
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false preserves=X,Y
 ; def main params= locals= indirect=false in_cycle=false
@@ -33,7 +33,7 @@ __local_f1__r	EQU	$8C
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g0 size=2 at=auto def=true init=$AA,$00 weight=17
+; zp g0 size=2 at=auto def=true init=$AA,$00 weight=18
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack
 ; @zp-link-meta-end
@@ -141,16 +141,16 @@ f3:
 f2:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes, 4 callee-saved bytes
+   ; prologue: 0 arg bytes, 6 local bytes, 6 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$08
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$07
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -169,6 +169,12 @@ f2:
    INY
    STA   (FP),Y
    LDA   $C3
+   INY
+   STA   (FP),Y
+   LDA   $C4
+   INY
+   STA   (FP),Y
+   LDA   $C5
    INY
    STA   (FP),Y
 
@@ -195,12 +201,14 @@ f2:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   $C1
-   STA   $C0
+   STA   $C5
+   STA   $C4
    LDA   #<f3
-   STA   $81
+   STA   $C0
    LDA   #>f3
-   STA   $82
+   STA   $C1
+   PHP
+   SEI
    LDA   g0
    STA   $80
    SEC
@@ -219,25 +227,25 @@ f2:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $81
+   LDA   $C0
    STA   DPTR
-   LDA   $82
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
+   STA   $80
    EOR   $C3
-   STA   $87
-   LDA   $C2
-   STA   $86
-   LDA   $C1
-   STA   $85
-   LDA   $C0
-   STA   $84
+   STA   $C3
+   LDA   $C5
+   STA   $C1
+   LDA   $C4
+   STA   $C0
+   PLP
    LDA   g0
    CLC
-   ADC   $87
+   ADC   $C3
    STA   g0
    LDA   g0+1
-   ADC   $86
+   ADC   $C2
    STA   g0+1
    STA   $82
    LDA   g0
@@ -251,17 +259,17 @@ f2:
 .sx_done@7:
    STA   $81
    STA   $80
-   LDA   $87
+   LDA   $C3
    AND   #$07
    TAX
    LDA   $83
-   CMP   $87
+   CMP   $C3
    LDA   $82
-   SBC   $86
+   SBC   $C2
    LDA   $81
-   SBC   $85
+   SBC   $C1
    LDA   $80
-   SBC   $84
+   SBC   $C0
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
@@ -295,9 +303,15 @@ f2:
    INY
    LDA   (FP),Y
    STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$08
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -318,14 +332,14 @@ f1:
    STY   __local_f1__p1
    TYA
    CMP   __local_f1__p1
-   BCS   .or_true@0
+   BCS   .or_true@2
    CMP   #$01
-   BNE   .or_true@0
+   BNE   .or_true@2
    LDA   #$00
-   BEQ   .or_end@1
-.or_true@0:
+   BEQ   .or_end@3
+.or_true@2:
    LDA   #$01
-.or_end@1:
+.or_end@3:
    STA   __local_f1__r
    LDA   __zpabi_f1__p0_0
    AND   #$07
@@ -389,14 +403,14 @@ f0:
 
    LDA   g0
    ORA   g0+1
-   BNE   .or_true@2
+   BNE   .or_true@4
    STA   $8C
-   BEQ   .or_end@3
-.or_true@2:
+   BEQ   .or_end@5
+.or_true@4:
    LDA   #$01
    STA   $8C
    LDA   #$00
-.or_end@3:
+.or_end@5:
    STA   $8B
    LDA   g0
    AND   #$07
@@ -485,6 +499,7 @@ f0:
    STA   __zpabi_f1__p2_1
    STA   __zpabi_f1__p2_2
    STA   __zpabi_f1__p2_3
+   CLC
    JSR   f1
    JSR   f2
    LDX   #$00

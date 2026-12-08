@@ -124,6 +124,14 @@ at its entry, so a call of it from any depth restarts the program at
 `f`. [builtins.md](builtins.md) describes it, under "Restarting at a
 function".
 
+`__c6502_sei()` and `__c6502_cli()` mask and unmask interrupts, and
+`__c6502_php()` and `__c6502_plp()` save the status register on the
+hardware stack and restore it, each as the one instruction of its
+name. The compiler moves no code across them, and requires each
+`__c6502_php()` of a function to be pulled by a `__c6502_plp()` of
+the same function on every path. [builtins.md](builtins.md)
+describes them, under "Interrupts and the status register".
+
 ## `constexpr`
 
 C23's `constexpr` declares an object whose value is fixed when the

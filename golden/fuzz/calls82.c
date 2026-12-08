@@ -34,7 +34,9 @@ struct s4 f3(int * pp) {
     unsigned _BitInt(26) l1 = g0;
     unsigned char l2 = ((((g0) && (l0))) == (((3) + (l1))));
     unsigned char l3 = ((((1) | (l0))) << ((((7) + (l0))) & 7));
+    __c6502_php(); __c6502_sei();
     if (f2(((g0) + (l0)), ((unsigned char)(7)))) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     g0 += l0;
     int box3 = (int)(l0);
     struct s4 t1 = f3(&box3);

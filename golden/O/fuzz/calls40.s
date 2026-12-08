@@ -1167,11 +1167,11 @@ f0:
    ORA   g1+1
    ORA   g1+2
    ORA   g1+3
-   BNE   .or_true@2
-   BEQ   .or_end@3
-.or_true@2:
+   BNE   .or_true@4
+   BEQ   .or_end@5
+.or_true@4:
    LDA   #$01
-.or_end@3:
+.or_end@5:
    STA   $81
    LDA   g0
    STA   $80

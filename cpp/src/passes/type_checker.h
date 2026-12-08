@@ -376,6 +376,12 @@ class TypeChecker {
   Type check_stdbit_call(c99_ast::FunctionCall& exp);
   Type check_bin_to_bcd_call(c99_ast::FunctionCall& exp);
   Type check_bcd_call(c99_ast::FunctionCall& exp);
+  Type check_bcd_ckd_call(c99_ast::FunctionCall& exp);
+  // Checks the packed BCD operands `exp.args[first:]` and converts them
+  // to the result type, which is `target` when given and otherwise the
+  // widest operand type. Returns the result type.
+  Type check_bcd_operands(c99_ast::FunctionCall& exp, std::size_t first,
+                          const std::optional<Type>& target);
   c99_ast::FunType check_callee(c99_ast::IndirectCall& exp);
   bool is_bool_var(const Exp& exp) const;
   bool is_carry_call(const Exp& exp) const;

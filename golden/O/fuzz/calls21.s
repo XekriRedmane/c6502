@@ -535,11 +535,14 @@ f1:
    JSR   icall
    LDA   $C1
    EOR   HARGS+8
+   STA   $80
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
+   PHP
+   SEI
    CLC
    LDA   FP
    ADC   #$03
@@ -579,9 +582,12 @@ f1:
    STA   $81
    LDY   #$03
    LDA   (FP),Y
+   STA   $80
    CLC
    ADC   $81
-   STA   $83
+   STA   $C0
+   PLP
+   LDA   $C0
    BMI   .sx_neg@11
    LDA   #$00
    BEQ   .sx_done@12
@@ -593,7 +599,7 @@ f1:
    STA   $80
    LDA   g0
    CLC
-   ADC   $83
+   ADC   $C0
    STA   g0
    LDA   g0+1
    ADC   $82

@@ -33,8 +33,10 @@ struct s3 f3(unsigned int p0, int * pp) {
     if (f2(&box2)) l0 += 3; else l0 ^= 5;
     l0 += box2;
     int box3 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l2 ^= (f3(((l2) % ((32767) | 1)), &box3)).a;
     l2 += box3;
+    __c6502_plp();
     g1 += l2;
     return ((signed char)(((l0) || (l2))));
 }

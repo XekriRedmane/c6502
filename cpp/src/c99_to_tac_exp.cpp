@@ -741,6 +741,10 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       if (f.name == builtin_functions::kResetStack) {
         return std::nullopt;
       }
+      if (builtin_functions::is_status_builtin(f.name)) {
+        instrs.push_back(tac::FunctionCall{.name = f.name});
+        return std::nullopt;
+      }
       if (builtin_functions::is_builtin(f.name)) {
         return translate_builtin(f, instrs);
       }

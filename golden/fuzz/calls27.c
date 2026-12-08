@@ -18,18 +18,19 @@ signed char f5(unsigned char p0, int p1, unsigned _BitInt(29) p2, int p3, unsign
     g2 += l3;
     return l1;
 }
-[[c6502::preserves_x]] unsigned _BitInt(29) f3(int p0, unsigned long p1) {
+[[c6502::preserves_x]] unsigned _BitInt(29) f3(bool pc [[c6502::in_carry]], int p0, unsigned long p1) {
     unsigned long l0 = ((((p1) <= (g0))) % ((((signed char)(g2))) | 1));
     signed char l1 = ((((p1) != (g2))) != (((g2) * (g0))));
     unsigned long l2 = ((((l0) || (g2))) <= (((g0) & (l0))));
     unsigned _BitInt(29) l3 = g0;
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((1) < (l1))) : 5;
     return ((unsigned char)(7));
 }
 [[c6502::return_bool_in_carry]] bool f2(unsigned char py) {
     int l0 = ((((g2) || (7))) == (g0));
     l0 += py + (((g1) + (g1)));
-    for (int it = 0; it < 3; it++) l0 += (f3(g2, (!g0))) + it;
+    for (int it = 0; it < 3; it++) l0 += (f3(true, g2, (!g0))) + it;
     return ((((unsigned char)(g2))) & (2));
 }
 static unsigned char f1(register unsigned char p0, unsigned _BitInt(33) p1, unsigned _BitInt(33) p2, register signed char p3) {

@@ -93,7 +93,7 @@ static void dispatch(uint8_t cmd)
         break;
     case CMD_PASS:
         /* 0.05 food and 0.50 moves, the price of an idle turn. */
-        tick(0x05, 0x50);
+        tick(0x05, 0x50, false);
         break;
     case CMD_ACCEL:
         sound_toggle();
@@ -159,7 +159,7 @@ static void dispatch(uint8_t cmd)
             }
             uint8_t key = key_or_idle();
             if (key == 0) {
-                tick_snd(0x05, 0x50);
+                tick(0x05, 0x50, true);
                 turn_pass();
                 /* A quiet turn leaves the prompt where it is. */
                 if (MON_CH < 2)

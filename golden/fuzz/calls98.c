@@ -34,12 +34,13 @@ unsigned _BitInt(56) g2 = 72;
     unsigned int l3 = ((l0) >= (l1));
     return ((g0) >= (g0));
 }
-[[c6502::preserves_y]] struct s3 f0(register unsigned int p0, _BitInt(44) p1, signed char p2, unsigned char py) {
+[[c6502::preserves_y]] struct s3 f0(register unsigned int p0, bool pc [[c6502::in_carry]], _BitInt(44) p1, signed char p2, unsigned char py) {
     long l0 = g0;
     unsigned int l1 = g1;
     unsigned long l2 = ((((p0) - (g2))) * (l1));
     int l3 = ((((l2) < (g0))) <= (((unsigned long)(l0))));
     l0 += py + ((-l3));
+    l0 += pc ? (l2) : 7;
     l3 ^= f2("\xC1\xFF", ((3) - (l1)), ((g0) % ((p0) | 1)), ((3) | (l3)), ((g2) >> ((l3) & 7)));
     l0 ^= f1();
     g1 += l0;
@@ -48,7 +49,7 @@ unsigned _BitInt(56) g2 = 72;
     return r;
 }
 int main(void) {
-    struct s3 m = f0(264, 32, 280, 185);
+    struct s3 m = f0(264, true, 32, 280, 185);
     long r = ((long)m.a);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));

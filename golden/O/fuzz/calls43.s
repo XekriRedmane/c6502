@@ -134,16 +134,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 3 local bytes, 1 callee-saved bytes
+   ; prologue: 0 arg bytes, 5 local bytes, 3 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$05
+   SBC   #$07
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$04
+   LDY   #$06
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -154,6 +154,12 @@ f1:
    STA   FP+1
    LDA   $C0
    LDY   #$01
+   STA   (FP),Y
+   LDA   $C1
+   INY
+   STA   (FP),Y
+   LDA   $C2
+   INY
    STA   (FP),Y
 
    LDA   g0
@@ -182,9 +188,10 @@ f1:
    SBC   $80
    AND   #$07
    EOR   #$04
+   STA   $80
    SEC
    SBC   #$04
-   STA   $C0
+   STA   $C2
    INY
    STA   (FP),Y
    ORA   #$00
@@ -197,12 +204,14 @@ f1:
    INY
    STA   (FP),Y
    LDA   #<f2
-   STA   $83
+   STA   $C0
    LDA   #>f2
-   STA   $84
+   STA   $C1
+   PHP
+   SEI
    CLC
    LDA   FP
-   ADC   #$02
+   ADC   #$04
    STA   $81
    LDA   FP+1
    ADC   #$00
@@ -225,27 +234,44 @@ f1:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $83
+   LDA   $C0
    STA   DPTR
-   LDA   $84
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
-   LDA   $C0
-   EOR   HARGS+8
+   LDA   HARGS+8
+   STA   $85
+   LDA   HARGS+9
+   STA   $84
+   LDA   HARGS+10
+   STA   $83
+   LDA   $C2
+   BMI   .sx_neg@5
+   LDA   #$00
+   BEQ   .sx_done@6
+.sx_neg@5:
+   LDA   #$FF
+.sx_done@6:
+   STA   $82
+   LDA   $C2
+   EOR   $85
    AND   #$07
    EOR   #$04
    SEC
    SBC   #$04
    STA   $81
-   LDY   #$02
+   LDY   #$04
    LDA   (FP),Y
    CLC
    ADC   $81
    AND   #$07
    EOR   #$04
+   STA   $80
    SEC
    SBC   #$04
-   STA   $83
+   STA   $C0
+   PLP
+   LDA   $C0
    BMI   .sx_neg@7
    LDA   #$00
    BEQ   .sx_done@8
@@ -256,7 +282,7 @@ f1:
    STA   $81
    STA   $80
    LDA   g1
-   CMP   $83
+   CMP   $C0
    LDA   g1+1
    SBC   $82
    LDA   g1+2
@@ -265,21 +291,27 @@ f1:
    SBC   $80
    LDA   #$00
    ROL
-   ORA   $83
+   ORA   $C0
 
    ; epilogue
    PHA
-   DEY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
    CLC
    LDA   FP
-   ADC   #$05
+   ADC   #$07
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$04
+   LDY   #$06
    LDA   (FP),Y
    TAX
    INY

@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "builtin_functions.h"
 #include "errors.h"
 #include "passes/asm_liveness.h"
 #include "passes/inline_string.h"
@@ -72,10 +73,11 @@ void rewrite_function(ir::Function& fn, const NameSet* promised) {
       // A call followed by an inline string stays a `JSR`, since the
       // callee finds the string through the return address it pushes.
       // So does a call of `inline_str_ret`, which finds its caller's
-      // return address just above its own.
+      // return address just above its own, and a status builtin, which
+      // is an instruction of its own and nothing to jump to.
       if (auto* call = as<ir::Call>(instrs[i]);
           call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name) &&
-          keeps_promise(*call, promised)) {
+          keeps_promise(*call, promised) && !builtin_functions::is_status_builtin(call->name)) {
         out.push_back(ir::Jump{.target = std::move(call->name),
                                .reg_args = std::move(call->reg_args)});
         i += 2;

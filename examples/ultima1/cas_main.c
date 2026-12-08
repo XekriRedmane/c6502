@@ -128,7 +128,7 @@ static uint8_t map_prompt(void)
             cursor_col1();
             font_draw(' ');
             castle_tick();
-            tick_snd(1, 0x10);
+            tick(1, 0x10, true);
             sfx_drain();
             if (idle_msg != 0)
                 break;
@@ -198,7 +198,7 @@ static void move_step(int8_t dx, int8_t dy)
         ZP_PLR_Y = ty;
         plot_glyph(tx, ty, GLYPH_PLAYER);
     }
-    tick_snd(1, 0x10);
+    tick(1, 0x10, true);
     sfx_drain();
     stats_values();
 }
@@ -242,7 +242,7 @@ static void cmd_move(int8_t dx, int8_t dy)
 /* The Pass command, which charges a turn. */
 static void cmd_pass(void)
 {
-    tick_snd(1, 0x10);
+    tick(1, 0x10, true);
     sfx_drain();
 }
 

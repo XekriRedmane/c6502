@@ -34,8 +34,10 @@ unsigned _BitInt(17) f2(const char *ps [[c6502::inline_string]], int * pp, int p
     long l3 = g1;
     int box3 = (int)(l0);
     unsigned long (*fp)(int, unsigned _BitInt(17), long, int, int *) = f3;
+    __c6502_php(); __c6502_sei();
     l0 ^= fp(((long)(g0)), ((l2) >= (g0)), 3, l0, &box3);
     l0 += box3;
+    __c6502_plp();
     int box2 = (int)(l0);
     l3 ^= f2("", &box2, ((l1) >> ((g1) & 7)), l3);
     l3 += box2;

@@ -48,7 +48,7 @@ __local_f4__2	EQU	$B5
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__r_4,__local_f0__r_1,__local_f0__r_0,__local_f0__r_3,__local_f0__r_2,__local_f0__0,__local_f0__l0,__local_f0__ps,__local_f0__1,__local_f0__p0,__local_f0__2,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=,,S,S,A,,,,,, changes=__zpabi_f0__p2_0,__zpabi_f0__p2_1
 ; def f2 params= locals=__local_f2__0,__local_f2__1 indirect=false in_cycle=false carry=true
-; def f3 params=__zpabi_f3__p0 locals=__local_f3__p0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4 indirect=false in_cycle=false param_regs=A
+; def f3 params=__zpabi_f3__pc,__zpabi_f3__p0 locals=__local_f3__p0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4 indirect=false in_cycle=false param_regs=C,A
 ; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals=__local_f4__0,__local_f4__p0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,,,, carry=true preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15 indirect=false in_cycle=false
 ; call f0 -> f3
@@ -204,15 +204,17 @@ f3:
 f2:
    SUBROUTINE
 
+   PHP
+   SEI
    LDA   g0
-   BEQ   .and_false@6
+   BEQ   .and_false@8
    LDA   #$01
    STA   __zpabi_f4__p3_0
-   BNE   .and_end@7
-.and_false@6:
+   BNE   .and_end@9
+.and_false@8:
    LDY   #$00
    STY   __zpabi_f4__p3_0
-.and_end@7:
+.and_end@9:
    LDA   g0
    STA   __zpabi_f4__p1
    LDA   #$07
@@ -222,6 +224,7 @@ f2:
    STA   __zpabi_f4__p3_1
    LDA   #$01
    JSR   f4
+   PLP
    LDA   #$04
    CMP   g0
    BNE   .cmp_true@18
@@ -309,6 +312,7 @@ f0:
    BNE   .shift_loop@29
 .shift_done@30:
    LDA   __local_f0__r_6
+   CLC
    JSR   f3
    EOR   __local_f0__r_3
    CLC
@@ -345,18 +349,18 @@ f0:
    LDA   #$7F
    ADC   __local_f0__0
    ORA   __local_f0__r_5
-   BNE   .or_true@18
+   BNE   .or_true@22
    LDA   __local_f0__p0
-   BNE   .or_true@18
+   BNE   .or_true@22
    STA   __local_f0__r_5
    STA   __local_f0__r_6
-   BEQ   .or_end@19
-.or_true@18:
+   BEQ   .or_end@23
+.or_true@22:
    LDA   #$01
    STA   __local_f0__r_5
    LDY   #$00
    STY   __local_f0__r_6
-.or_end@19:
+.or_end@23:
    LDA   __zpabi_f0__p2_0
    LDY   #$00
    STA   (__zpabi_f0__0_0),Y

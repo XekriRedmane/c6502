@@ -1689,6 +1689,8 @@ f4:
    LDA   (FP),Y
    LDY   #$60
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$C0
    LDA   (FP),Y
    LDY   #$61
@@ -2070,6 +2072,7 @@ f4:
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   PLP
    LDA   g1
    LDY   #$9E
    STA   (FP),Y
@@ -3729,6 +3732,8 @@ f1:
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$4E
    LDA   (FP),Y
    LDY   #$2F
@@ -3810,6 +3815,7 @@ f1:
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
+   PLP
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$3A
@@ -4056,7 +4062,9 @@ f0:
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   CMP   #$00
+   PHP
+   SEI
+   LDA   (FP),Y
    BNE   .cmp_true@115
    DEY
    LDA   (FP),Y
@@ -4272,6 +4280,7 @@ f0:
    LDY   #$16
    STA   (FP),Y
 .if_end@8:
+   PLP
    LDA   g1
    LDY   #$36
    STA   (FP),Y

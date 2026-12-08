@@ -567,13 +567,13 @@ f4:
    LDA   $84
    CLC
    ADC   $83
-   STA   $C5
+   STA   $C3
    LDA   #$00
    ADC   $82
-   STA   $C4
+   STA   $C5
    LDA   #$00
    ADC   $81
-   STA   $C3
+   STA   $C4
    LDA   #$00
    ADC   $80
    STA   $C2
@@ -600,27 +600,25 @@ f4:
 .sx_done@20:
    STA   $82
    STA   $81
-   LDA   $C5
+   LDA   $C3
    CLC
    ADC   $83
-   STA   $C0
-   LDA   $C4
+   STA   $C3
+   LDA   $C5
    ADC   $80
    STA   $80
    LDA   $C3
-   ADC   $82
-   LDA   $C2
-   ADC   $81
-   LDA   $C0
    LDY   #$07
    STA   (FP),Y
    LDA   $80
    INY
    STA   (FP),Y
    LDA   #<f5
-   STA   $87
+   STA   $C0
    LDA   #>f5
-   STA   $88
+   STA   $C1
+   PHP
+   SEI
    LDY   #$16
    LDA   (FP),Y
    LDY   #$1A
@@ -690,28 +688,29 @@ f4:
    LDA   (FP),Y
    LDY   #$0A
    STA   (SSP),Y
-   LDA   $87
+   LDA   $C0
    STA   DPTR
-   LDA   $88
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
    LDY   #$09
    LDA   (FP),Y
-   STA   $82
+   STA   $C2
    INY
    LDA   (FP),Y
-   STA   $80
+   STA   $C1
    LDY   #$07
    LDA   (FP),Y
-   STA   $81
+   STA   $C0
    INY
    LDA   (FP),Y
-   LDA   $82
+   PLP
+   LDA   $C2
    CLC
-   ADC   $80
-   EOR   $C0
+   ADC   $C1
+   EOR   $C3
    CLC
-   ADC   $81
+   ADC   $C0
    CLC
    ADC   g1
    STA   g1
@@ -1142,6 +1141,8 @@ f1:
    STA   $80
    JSR   sfwd
    DC.B  $41, $00
+   PHP
+   SEI
    LDA   g0
    STA   $83
    LDA   g0+1
@@ -1178,6 +1179,7 @@ f1:
    DEY
    STA   (SSP),Y
    JSR   f2
+   PLP
    LDY   #$03
    LDA   (FP),Y
    CMP   g0
@@ -1267,6 +1269,9 @@ f0:
    LDA   g0+1
    AND   __local_f0__r_6
    STA   __local_f0__l0_1
+   PHP
+   SEI
+   LDA   __local_f0__l0_1
    BNE   .cmp_true@42
    LDA   __local_f0__l0_0
    CMP   #$01
@@ -1320,6 +1325,7 @@ f0:
    EOR   #$05
    STA   __local_f0__l0_0
 .if_end@8:
+   PLP
    LDA   g1
    CLC
    ADC   __local_f0__l0_0

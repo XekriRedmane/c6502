@@ -95,7 +95,6 @@ __local_f4__p0_0	EQU	$B5
 ; call main -> f0
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f4@run6 section=.text local=true zero=false
 ; item f4@run2 section=.text local=true zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
@@ -257,7 +256,9 @@ f4:
    JSR   mul8
    LDA   HARGS+2
    EOR   __local_f4__1
-   JSR   f4@run6
+   CLC
+   ADC   g1
+   STA   g1
    LDY   #$00
    LDA   (__zpabi_f4__pp_0),Y
    STA   __local_f4__3
@@ -299,14 +300,6 @@ f4:
    STA   HARGS+8,X
    DEX
    BPL   .f4@reroll@0
-   RTS
-
-f4@run6:
-   SUBROUTINE
-
-   CLC
-   ADC   g1
-   STA   g1
    RTS
 
 f4@run2:
@@ -497,7 +490,9 @@ f2:
    LDA   __local_f2__l3_0
    CLC
    ADC   __local_f2__box4
-   JSR   f4@run6
+   CLC
+   ADC   g1
+   STA   g1
    LDA   __local_f2__5
    CLC
    SBC   __zpabi_f2__p2
@@ -598,6 +593,8 @@ f1:
    CLC
    ADC   __local_f1__5
    STA   __local_f1__10
+   PHP
+   SEI
    LDA   #$00
    STA   __local_f1__it_0
    LDY   #$00
@@ -656,6 +653,9 @@ f1:
    INC   __local_f1__it_1
    JMP   .loop@2_start
 .loop@2_break:
+   PLP
+   PHP
+   SEI
    LDA   g1
    EOR   #$FF
    STA   __local_f1__5
@@ -694,7 +694,12 @@ f1:
    TYA
    JSR   f2
    EOR   __local_f1__11
-   JSR   f4@run6
+   STA   __local_f1__0
+   PLP
+   LDA   g1
+   CLC
+   ADC   __local_f1__0
+   STA   g1
    SEC
    LDA   #$00
    SBC   __local_f1__10
@@ -873,7 +878,9 @@ f0:
    LDX   #$00
    JSR   f5
    EOR   __local_f0__9
-   JSR   f4@run6
+   CLC
+   ADC   g1
+   STA   g1
    LDA   __local_f0__8
    BEQ   .cmp_end@48
    SEC

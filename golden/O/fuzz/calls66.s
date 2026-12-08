@@ -26,7 +26,7 @@ __local_f2__3	EQU	$8E
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3,__zpabi_f1__p1_4,__zpabi_f1__p1_5 locals=__local_f1__0 indirect=false in_cycle=false param_regs=A,X,,,,,, carry=true preserves=X
+; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3,__zpabi_f1__p1_4,__zpabi_f1__p1_5,__zpabi_f1__pc locals=__local_f1__0 indirect=false in_cycle=false param_regs=A,X,,,,,,,C carry=true preserves=X
 ; def f2 params=__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p2_4,__zpabi_f2__p2_5,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__p3_1,__local_f2__p3_0,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=,,,,,,,,A,X, carry=true
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -415,11 +415,11 @@ f0:
    ORA   g0+3
    ORA   g0+4
    ORA   g0+5
-   BEQ   .and_false@5
+   BEQ   .and_false@7
    LDA   #$01
    STA   $8A
    BNE   .vthread@0
-.and_false@5:
+.and_false@7:
    STA   $8A
    LDA   #$01
 .vthread@0:
@@ -470,7 +470,7 @@ f0:
    LDA   #$00
    ROL
    STA   $89
-   BEQ   .if_else@8
+   BEQ   .if_else@10
    LDY   #$15
    LDA   (FP),Y
    CLC
@@ -506,8 +506,8 @@ f0:
    STA   $C9
    LDA   $89
    AND   #$0F
-   JMP   .if_end@7
-.if_else@8:
+   JMP   .if_end@9
+.if_else@10:
    LDY   #$15
    LDA   (FP),Y
    EOR   #$05
@@ -523,7 +523,7 @@ f0:
    STA   $CA
    LDA   #$00
    STA   $C9
-.if_end@7:
+.if_end@9:
    STA   $C8
    LDY   #$15
    LDA   (FP),Y
@@ -533,16 +533,16 @@ f0:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@9
+   BNE   .or_true@11
    LDA   $C0
-   BNE   .or_true@9
+   BNE   .or_true@11
    STA   $90
-   BEQ   .or_end@10
-.or_true@9:
+   BEQ   .or_end@12
+.or_true@11:
    LDA   #$01
    STA   $90
    LDA   #$00
-.or_end@10:
+.or_end@12:
    STA   $8F
    INY
    LDA   (FP),Y
@@ -586,19 +586,20 @@ f0:
    STA   __zpabi_f1__p1_5
    LDX   $8F
    LDA   $90
+   CLC
    JSR   f1
    LDA   #$00
    ROL
    STA   $89
-   BEQ   .if_else@12
+   BEQ   .if_else@14
    LDA   $C0
    CLC
    ADC   #$03
-   JMP   .if_end@11
-.if_else@12:
+   JMP   .if_end@13
+.if_else@14:
    LDA   $C0
    EOR   #$05
-.if_end@11:
+.if_end@13:
    STA   $C1
    LDA   #$00
    STA   $C0
@@ -630,17 +631,17 @@ f0:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .and_false@13
+   BEQ   .and_false@15
    LDA   #$01
    STA   $8A
    LDA   #$00
    STA   $89
-   BEQ   .and_end@14
-.and_false@13:
+   BEQ   .and_end@16
+.and_false@15:
    STA   $8A
    LDY   #$00
    STY   $89
-.and_end@14:
+.and_end@16:
    STA   $C4
    STA   $C3
    LDA   $8A

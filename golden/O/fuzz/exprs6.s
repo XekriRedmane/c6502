@@ -201,10 +201,7 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v5_3
    SBC   #$00
-   LDA   #$00
-   ROL
-   EOR   #$01
-   BEQ   .if_end@6
+   BCS   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

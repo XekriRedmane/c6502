@@ -44,10 +44,10 @@ __local_f5__2	EQU	$8D
 __local_f0__2	EQU	$8E
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1,__zpabi_f0__p2_0,__zpabi_f0__p2_1,__zpabi_f0__p2_2,__zpabi_f0__p2_3,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0,__local_f0__1,__local_f0__2 indirect=false in_cycle=false param_regs=,A,,,,,,S,S carry=true
+; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1,__zpabi_f0__p2_0,__zpabi_f0__p2_1,__zpabi_f0__p2_2,__zpabi_f0__p2_3,__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__pc locals=__local_f0__0,__local_f0__1,__local_f0__2 indirect=false in_cycle=false param_regs=,A,,,,,,S,S,C carry=true
 ; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p3 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__pp,__local_f2__3 indirect=false in_cycle=false param_regs=S,S,A,X,,,,,Y,,,,, carry=true
 ; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1 locals=__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4,__local_f4__5,__local_f4__p0_1,__local_f4__p0_0,__local_f4__6,__local_f4__7 indirect=false in_cycle=false param_regs=A,X carry=true
-; def f5 params=__zpabi_f5__p0 locals=__local_f5__0,__local_f5__1,__local_f5__p0,__local_f5__2 indirect=false in_cycle=false param_regs=A carry=true
+; def f5 params=__zpabi_f5__pc,__zpabi_f5__p0 locals=__local_f5__0,__local_f5__1,__local_f5__p0,__local_f5__2 indirect=false in_cycle=false param_regs=C,A carry=true
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; call f4 -> f5
 ; call main -> f0
@@ -58,7 +58,7 @@ __local_f0__2	EQU	$8E
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=2 at=auto def=true init=$83,$00 weight=8
-; zp g1 size=1 at=auto def=true init=$71 weight=3
+; zp g1 size=1 at=auto def=true init=$71 weight=4
 ; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
 
@@ -124,12 +124,12 @@ f5:
    LSR
    LSR
    LSR
-   BEQ   .and_false@2
+   BEQ   .and_false@4
    LDA   __local_f5__1
-   BNE   .and_false@2
+   BNE   .and_false@4
    SEC
    RTS
-.and_false@2:
+.and_false@4:
    CLC
    RTS
 
@@ -161,6 +161,7 @@ f4:
    ADC   g0+1
    PHA
    LDA   __local_f4__2
+   SEC
    JSR   f5
    LDA   #$00
    ROL
@@ -181,7 +182,7 @@ f4:
    LDA   __local_f4__p0_1
    AND   __local_f4__p0_1
    ORA   __local_f4__1
-   BEQ   .and_false@4
+   BEQ   .and_false@6
    LDA   __local_f4__5
    CMP   #$E9
    LDA   __local_f4__4
@@ -191,7 +192,7 @@ f4:
    LDA   #$00
    SBC   #$00
    BCS   .f4@rts@0
-.and_false@4:
+.and_false@6:
    CLC
 .f4@rts@0:
    RTS
@@ -240,17 +241,17 @@ f0:
 
    LDA   g0
    ORA   g0+1
-   BEQ   .and_false@12
+   BEQ   .and_false@16
    LDA   __zpabi_f0__p2_0
    ORA   __zpabi_f0__p2_1
    ORA   __zpabi_f0__p2_2
    ORA   __zpabi_f0__p2_3
-   BEQ   .and_false@12
+   BEQ   .and_false@16
    LDA   #$00
-   BEQ   .and_end@13
-.and_false@12:
+   BEQ   .and_end@17
+.and_false@16:
    LDA   #$01
-.and_end@13:
+.and_end@17:
    STA   __local_f0__2
    SEC
    LDA   #$00
@@ -290,6 +291,7 @@ main:
    LDA   #$12
    STA   __zpabi_f0__py
    LDA   #$02
+   SEC
    JSR   f0
    DC.B  $41, $00
    LDA   #$00

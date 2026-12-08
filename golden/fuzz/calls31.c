@@ -23,15 +23,16 @@ long f2(long p0, unsigned int p1, unsigned char p2) {
     l0 += ssum("\x7F\x05x", (unsigned char)(g0)) ^ sfwd((unsigned char)(g0), "HELLO");
     return (((*pp)) & (l0));
 }
-bool f0(unsigned char p0, unsigned long p1, unsigned char p2, unsigned char p3) {
+bool f0(bool pc [[c6502::in_carry]], unsigned char p0, unsigned long p1, unsigned char p2, unsigned char p3) {
     long l0 = ((((p0) % ((1000) | 1))) ^ (((p0) > (p3))));
     signed char l1 = p3;
     unsigned char l2 = (!((3) & (g0)));
     unsigned int l3 = ((((p3) >> ((l1) & 7))) >> ((((p1) | (g1))) & 7));
+    l0 += pc ? (((long)(1))) : 5;
     return (~(-p2));
 }
 int main(void) {
-    long r = (long)f0(157, 104, 217, 157);
+    long r = (long)f0(false, 157, 104, 217, 157);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

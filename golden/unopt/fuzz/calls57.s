@@ -659,6 +659,9 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   PHP
+   SEI
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    ORA   #$00
@@ -1149,6 +1152,7 @@ f1:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
+   PLP
    LDA   g1
    LDY   #$67
    STA   (FP),Y
@@ -1665,6 +1669,8 @@ f0:
    LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   PHP
+   SEI
    LDA   #$00
    LDY   #$47
    STA   (FP),Y
@@ -2074,6 +2080,7 @@ f0:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDA   g1
    LDY   #$88
    STA   (FP),Y

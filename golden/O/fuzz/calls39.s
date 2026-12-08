@@ -439,16 +439,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 2 arg bytes, 2 local bytes, 2 callee-saved bytes
+   ; prologue: 2 arg bytes, 3 local bytes, 3 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$04
+   SBC   #$05
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$03
+   LDY   #$04
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -463,8 +463,11 @@ f1:
    LDA   $C1
    INY
    STA   (FP),Y
+   LDA   $C2
+   INY
+   STA   (FP),Y
 
-   LDY   #$05
+   LDY   #$06
    LDA   (FP),Y
    BMI   .sx_neg@4
    LDA   #$00
@@ -484,33 +487,35 @@ f1:
    STA   HARGS+1
    JSR   sdivmod16
    LDA   HARGS+4
-   STA   $C0
-   LDA   HARGS+5
    STA   $C1
-   LDY   #$06
+   LDA   HARGS+5
+   STA   $C2
+   LDY   #$07
    LDA   (FP),Y
    AND   #$07
-   STA   $80
-   LDX   $80
+   STA   $C0
+   LDX   $C0
    BEQ   .shift_done@7
 .shift_loop@6:
-   LDA   $C1
+   LDA   $C2
    ASL
+   ROR   $C2
    ROR   $C1
-   ROR   $C0
    DEX
    BNE   .shift_loop@6
 .shift_done@7:
+   PHP
+   SEI
    LDA   #$FF
    SEC
-   LDY   #$06
+   LDY   #$07
    SBC   (FP),Y
    STA   $87
-   LDA   $C0
-   STA   $85
    LDA   $C1
+   STA   $85
+   LDA   $C2
    STA   $86
-   LDX   $80
+   LDX   $C0
    CPX   #$00
    BEQ   .shift_done@9
 .shift_loop@8:
@@ -563,17 +568,23 @@ f1:
    INY
    STA   (SSP),Y
    JSR   f3
-   BCC   .if_else@6
-   LDA   $C0
+   LDA   #$00
+   ROL
+   STA   $80
+   BEQ   .if_else@6
+   LDA   $C1
    CLC
    ADC   #$03
    JMP   .if_end@5
 .if_else@6:
-   LDA   $C0
+   LDA   $C1
    EOR   #$05
 .if_end@5:
+   STA   $C0
+   PLP
+   LDA   g0
    CLC
-   ADC   g0
+   ADC   $C0
    STA   $80
    AND   #$3F
    STA   g0
@@ -588,9 +599,12 @@ f1:
    INY
    LDA   (FP),Y
    STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$07
    STA   SSP
    LDA   FP+1
    ADC   #$00

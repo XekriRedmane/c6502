@@ -52,6 +52,11 @@ TEST_CASE("param_registers: the ABI's errors") {
         "int main(void) { f(1); return 0; }\n",
         "is 2 bytes, but `in_y` names 1 register"}},
       {"shared register", {kSharedRegister, "both arrive in Y"}},
+      {"shared register of an extern function",
+       {"void f(register unsigned char a [[c6502::in_y]],\n"
+        "       register unsigned char b [[c6502::in_y]]);\n"
+        "int main(void) { f(1, 2); return 0; }\n",
+        "which that requires: function `f`: parameters `@0.a` and `@1.b` both arrive in Y"}},
       {"positional overflow",
        {"void f(register unsigned char a [[c6502::in_a]],\n"
         "       register unsigned int b) {}\n"

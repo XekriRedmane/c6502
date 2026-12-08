@@ -724,6 +724,16 @@ local as it starts. See
 "[`zeropage(addr)` on a parameter](attributes.md#zeropageaddr-on-a-parameter)"
 in attributes.md.
 
+A `bool` parameter can arrive in the carry flag, with
+`[[c6502::in_carry]]` after its name. The caller sets the carry last,
+with `SEC` or `CLC` for a constant after the register loads, or with
+`LDA v; LSR A` before them for a value in memory, since the loads
+leave the carry alone. The function copies the flag into a local as
+it starts, after the parameters that arrive in registers, with
+`LDA #0; ROL A`. The other parameters take A, X, and Y as they would
+without it. See
+"[`in_carry`](attributes.md#in_carry)" in attributes.md.
+
 ### Strings after the JSR
 
 A parameter marked `[[c6502::inline_string]]` takes a string literal,

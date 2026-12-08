@@ -263,16 +263,16 @@ f1:
 
    TYA
    PHA
-   ; prologue: 21 arg bytes, 0 local bytes
+   ; prologue: 21 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$02
+   SBC   #$03
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$01
+   LDY   #$02
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -281,13 +281,19 @@ f1:
    STA   FP
    LDA   SSP+1
    STA   FP+1
+   LDA   $C0
+   LDY   #$01
+   STA   (FP),Y
 
    LDA   g1
    STA   $81
    STA   $80
    SEC
    SBC   $80
-   STA   $88
+   STA   $C0
+   PHP
+   SEI
+   LDA   $C0
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -297,9 +303,9 @@ f1:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDA   $88
+   LDA   $C0
    STA   HARGS
-   LDY   #$0F
+   LDY   #$10
    LDA   (FP),Y
    STA   HARGS+4
    INY
@@ -320,7 +326,7 @@ f1:
    STA   $85
    LDA   HARGS+11
    STA   $84
-   LDY   #$07
+   LDY   #$08
    LDA   (FP),Y
    BMI   .sx_neg@5
    LDA   #$00
@@ -329,18 +335,18 @@ f1:
    LDA   #$FF
 .sx_done@6:
    STA   $80
-   LDY   #$0F
+   LDY   #$10
    LDA   (FP),Y
-   LDY   #$07
+   LDY   #$08
    EOR   (FP),Y
    STA   $83
-   LDY   #$10
+   LDY   #$11
    LDA   (FP),Y
    EOR   $80
    STA   $82
    SEC
    LDA   #$00
-   LDY   #$03
+   LDY   #$04
    SBC   (FP),Y
    STA   $81
    LDA   #$00
@@ -384,26 +390,30 @@ f1:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $88
+   LDA   $C0
    INY
    STA   (SSP),Y
    LDA   #$00
    INY
    STA   (SSP),Y
    JSR   f2
+   PLP
    LDA   g1
    LDX   g1+1
    PHA
    TXA
    PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
    CLC
    LDA   FP
-   ADC   #$17
+   ADC   #$18
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -610,6 +620,8 @@ f0:
    LDA   #$00
    EOR   $80
    STA   $C2
+   PHP
+   SEI
    LDA   #$00
    STA   $C1
    LDY   #$00
@@ -733,6 +745,7 @@ f0:
    STA   $C3
    LDA   $80
    EOR   #$01
+   STA   $80
    SEC
    SBC   #$01
    STA   $C2
@@ -742,6 +755,7 @@ f0:
 .lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDA   g1
    STA   $83
    LDA   g1+1

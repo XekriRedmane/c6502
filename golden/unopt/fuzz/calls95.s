@@ -2000,6 +2000,8 @@ f0:
    LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
+   PHP
+   SEI
    LDA   g0
    INY
    STA   (FP),Y
@@ -2286,6 +2288,8 @@ f0:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
+   PLP
+   LDA   (FP),Y
    LDY   #$5B
    STA   (FP),Y
    LDA   #$00

@@ -30,7 +30,9 @@ bool f0(void) {
     unsigned long l1 = 100;
     unsigned char l2 = ((((1) == (g2))) - (((g2) <= (g1))));
     int l3 = l1;
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) { struct s5 t0 = f1(g0, ((l2) ^ (g2))); l0 += ((long)t0.a + (long)t0.b + (long)t0.c) + it; }
+    __c6502_plp();
     g1 += l0;
     signed char (*fp)(unsigned int, unsigned char, unsigned int, unsigned char, unsigned char) = f2;
     l0 ^= fp(2, l1, ((g0) % ((g2) | 1)), ((l0) == (0)), ((255) >= (l2)));

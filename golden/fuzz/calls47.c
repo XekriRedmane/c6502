@@ -31,20 +31,22 @@ int f3(unsigned int p0, unsigned char p1, unsigned char p2, long p3, unsigned ch
     for (int it = 0; it < 3; it++) l2 += (fp(l3)) + it;
     return ((((1) || (l0))) > (l1));
 }
-static signed char f2(unsigned int p0, unsigned long p1, unsigned char py) {
+static signed char f2(unsigned int p0, unsigned long p1, unsigned char py, bool pc [[c6502::in_carry]]) {
     long l0 = 1;
     unsigned int l1 = ((32767) / ((((long)(l0))) | 1));
     unsigned char l2 = ((((l0) + (32767))) <= (((p0) != (l1))));
     signed char l3 = (~((l2) >> ((l1) & 7)));
     l0 += py + (((3) >= (l2)));
+    l0 += pc ? (((p0) >= (l1))) : 7;
     l0 += ssum("\xC1\xFF", (unsigned char)(((l1) + (3)))) ^ sfwd((unsigned char)(((long)(l0))), "A");
     return ((((l3) || (g0))) - (((1) > (255))));
 }
-static struct s3 f1(void) {
+static struct s3 f1(bool pc [[c6502::in_carry]]) {
     long l0 = ((((g0) == (g0))) + (((0) + (g0))));
     unsigned int l1 = ((((l0) >= (g0))) == (((l0) <= (g0))));
     long l2 = ((((long)(g0))) == (g0));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (3) : 2;
     struct s3 r;
     r.a = (int)(((signed char)(l2)));
     return r;
@@ -56,9 +58,9 @@ static struct s3 f1(void) {
     unsigned long l3 = (((!p2)) != (g0));
     register unsigned char ry = (unsigned char)(l0);
     l0 += ssum("HELLO", (unsigned char)(((7) != (255)))) ^ sfwd((unsigned char)(((p2) << ((l3) & 7))), "\x7F\x05x");
-    struct s3 t0 = f1();
+    struct s3 t0 = f1(false);
     l3 ^= ((long)t0.a);
-    l1 ^= f2(((p1) ^ (p1)), ((p2) * (p1)), ((p1) << ((p2) & 7)));
+    l1 ^= f2(((p1) ^ (p1)), ((p2) * (p1)), ((p1) << ((p2) & 7)), (((ry) - (l2))) > 21);
     return ry;
 }
 int main(void) {

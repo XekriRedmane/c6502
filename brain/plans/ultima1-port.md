@@ -432,6 +432,21 @@ A function with parameters gets a frame when it calls through a
 pointer, so that call can't be a tail call. `asm_dead_store` keeps
 the stores before `JSR icall` that nothing reads.
 
+Open from the round 7 merges (8 Dec 2026, through 2fd37be3), none in
+TODO.md: known_store returns an `optional<optional>` that would read
+better as a named result, and `dead_at_or_after` would be clearer as
+`dead_after`. EXIT_SPILL (3 bytes), the cost of inlining `cell_rand`,
+and `sky_wipe`'s `k` counter (about 11 bytes) were left. SEL_BR
+doesn't reach a switch arm that sets two variables. STORE_KNOWN and
+SEL_BR grew some golden files while shrinking Ultima I. In
+page_loops.cpp, `fusable_accesses` reads the loop's forms from the
+current loop that `enter_counted` or `start_loop` set, which is why
+`fuse_next` has to enter the second loop before the first. Passing
+the forms in would remove that ordering. The `keep` program in
+test_page_loops_sim.cpp doesn't reach the check on the `defined` set,
+because its value leaves through a non-counter Phi that already
+stops the fusion.
+
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
 the parameter sits on its NUL at every return), chosen by -O where it

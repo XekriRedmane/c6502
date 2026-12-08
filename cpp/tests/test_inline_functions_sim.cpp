@@ -158,5 +158,85 @@ TEST_CASE("inline_functions: constant arguments fold in a call's cost") {
   CHECK(search(R"(JSR\s+swap\b)", variables));
 }
 
+// A function placed in a section, as Ultima I's hgr1_line is, is inlined
+// into a caller in the same section. A caller in another section, or in
+// no section, keeps the call, since the copy would put the function's
+// code where its section doesn't place it.
+TEST_CASE("inline_functions: a function in a section inlines only into its section") {
+  const std::string line = R"c(
+    #include <stdint.h>
+    uint8_t HGR[0x2000];
+    uint8_t out;
+    [[c6502::section(".text.high")]] static uint8_t *line_at(uint8_t line) {
+        return HGR + (line & 7) * 0x400 + (line >> 3 & 7) * 0x80 + (line >> 6) * 0x28;
+    }
+  )c";
+  for (const char* section : {"\".text.high\"", "\".text.low\""}) {
+    INFO("section=" << section);
+    const std::string src = line + "[[c6502::section(" + section + R"c()]] void draw(void) {
+        for (uint8_t l = 0; l < 192; l++) out ^= *line_at(l);
+    }
+    )c";
+    const bool same = std::string(section) == "\".text.high\"";
+    CHECK(search(R"(JSR\s+line_at\b)", codegen(src, true)) != same);
+  }
+  CHECK(search(R"(JSR\s+line_at\b)", codegen(line + R"c(
+    void draw(void) {
+        for (uint8_t l = 0; l < 192; l++) out ^= *line_at(l);
+    }
+  )c", true)));
+}
+
+// A pointer argument that is a local's address is costed as the address
+// of an object, so that the callee's reads and writes through it are
+// absolute accesses of the local, as in Ultima I's `cell_rand(&at)`.
+// Costed through an unknown pointer, the two copies of `place` cost more
+// than the calls. Inlined, the program's code is 126 bytes against 158
+// with the calls.
+const char* const kPlace = R"c(
+    #include <stdint.h>
+    struct cell { uint8_t x; uint8_t y; };
+    uint8_t MAP[16][16];
+    uint8_t seed = 77;
+    static uint8_t rnd(void) { seed = (uint8_t)(seed * 5 + 3); return seed; }
+    static void place(struct cell *at, uint8_t v) {
+        at->y = v & 0x0F;
+        at->x = (v >> 4) & 0x0F;
+        at->x ^= at->y;
+        at->y += at->x;
+    }
+    uint8_t find(void) {
+        struct cell at;
+        uint8_t tries = 0;
+        do {
+            place(&at, rnd());
+            if (MAP[at.y & 15][at.x] == 3) break;
+        } while (--tries != 0);
+        return at.x;
+    }
+    uint8_t spawn(uint8_t terrain) {
+        struct cell at;
+        for (uint8_t n = 0; n < 200; n++) {
+            place(&at, rnd());
+            if (MAP[at.y & 15][at.x] != terrain) continue;
+            if (at.x < 5) return at.y;
+        }
+        return 0xFF;
+    }
+)c";
+
+TEST_CASE("inline_functions: a local's address as an argument") {
+  CHECK_FALSE(search(R"(JSR\s+place\b)", codegen(kPlace, true)));
+  const auto [a, b] = both_paths(std::string(kPlace) + R"c(
+    int main(void) {
+        for (uint8_t r = 0; r < 16; r++)
+            for (uint8_t c = 0; c < 16; c++) MAP[r][c] = (uint8_t)((r * 3 + c) & 7);
+        uint8_t x = find();
+        return x + spawn(5) * 16;
+    }
+  )c");
+  CHECK(a == b);
+}
+
 }  // namespace
 }  // namespace c6502::suite

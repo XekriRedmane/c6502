@@ -14,6 +14,7 @@
 - [[codebase/golden-and-frozen-checks]]
 - [[codebase/grammar-changes]]
 - [[codebase/hwreg-pinning]]
+- [[codebase/inliner-cost-model]]
 - [[codebase/long-runs-and-scratch-scripts]]
 - [[codebase/loops-in-final-code]]
 - [[codebase/mermaid-diagrams]]

@@ -163,7 +163,7 @@ end
 job examples/ali_baba/util.c
 run ["c6502", "examples/ali_baba/util.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 5c69a895d7f471320ac6c66fde9b38e51caec144493c329ef51ad9a36d77e090 50843
+file out.txt sha256 5c7d540c14df54d61e61e4e3d63fdd422913238fc22af7ff39f69bf068ee18cd 50288
 end
 job examples/lode_runner/editor.c
 run ["c6502", "examples/lode_runner/editor.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -223,7 +223,7 @@ end
 job examples/lode_runner/wipe.c
 run ["c6502", "examples/lode_runner/wipe.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 6e55f80b72af20bec9fd7edb41a376c99221db31b24f2a2a1190a14ed8c0b3ac 58908
+file out.txt sha256 1f19d60ebc187852f60f2e63c153e5656e36e5667b75cc216a31f48752e126dc 62135
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]

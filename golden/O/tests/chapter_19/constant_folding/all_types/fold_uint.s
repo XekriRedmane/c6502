@@ -43,7 +43,6 @@ __local_main__7	EQU	$87
 ; call main -> target_sub
 ; item target_add section=.text local=false zero=false into=target_add@tail1
 ; item target_add@tail1 section=.text local=true zero=false
-; item target_add@run0 section=.text local=true zero=false
 ; item target_sub section=.text local=false zero=false into=target_sub@tail0
 ; item target_sub@tail0 section=.text local=true zero=false into=target_sub@tail0@tail3
 ; item target_sub@tail0@tail3 section=.text local=true zero=false
@@ -68,8 +67,10 @@ target_add:
    SUBROUTINE
 
    LDA   #$09
-   JSR   target_add@run0
-   STY   HARGS+18
+   STA   HARGS+16
+   LDA   #$00
+   STA   HARGS+17
+   STA   HARGS+18
    STA   HARGS+19
    LDY   #$01
    STY   HARGS+20
@@ -81,15 +82,6 @@ target_add@tail1:
    STY   HARGS+21
    STY   HARGS+22
    STA   HARGS+23
-   RTS
-
-target_add@run0:
-   SUBROUTINE
-
-   STA   HARGS+16
-   LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
    RTS
 
 target_sub:
@@ -150,7 +142,10 @@ target_rem:
    SUBROUTINE
 
    LDA   #$06
-   JSR   target_add@run0
+   STA   HARGS+16
+   LDA   #$00
+   STA   HARGS+17
+   LDY   #$00
    JMP   target_sub@tail0@tail3
 
 target_complement:

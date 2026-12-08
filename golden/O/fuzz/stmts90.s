@@ -372,8 +372,7 @@ f20:
    LDA   __local_f20__1
    STA   z5+1
    LDA   gs7+2
-   CLC
-   ADC   #$80
+   EOR   #$80
    TAY
    LDA   gs7+1
    CLC
@@ -446,8 +445,7 @@ f20:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8

@@ -355,10 +355,9 @@ f4:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f4__0
-   LDA   __local_f4__1
+   EOR   #$FF
    CLC
-   SBC   __local_f4__0
+   ADC   __local_f4__1
    RTS
 
 f3@in:
@@ -404,10 +403,9 @@ f3:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __local_f3__0
-   LDA   __local_f3__1
+   EOR   #$FF
    CLC
-   SBC   __local_f3__0
+   ADC   __local_f3__1
    LDA   #$00
    ROL
    STA   __local_f3__2
@@ -473,8 +471,7 @@ f3:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JMP   mul32
 
@@ -682,8 +679,7 @@ f2:
    STA   $C2
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@0_start:
    LDA   $C1
    CMP   #$03

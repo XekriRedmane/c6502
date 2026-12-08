@@ -609,8 +609,7 @@ test_subtract_from_pointer:
    STA   __local_test_subtract_from_pointer__long_arr
    LDA   #$00
    STA   __local_test_subtract_from_pointer__long_arr+1
-   LDY   #$00
-   STY   __local_test_subtract_from_pointer__long_arr+2
+   STA   __local_test_subtract_from_pointer__long_arr+2
    STA   __local_test_subtract_from_pointer__long_arr+3
    LDY   #$09
    STY   __local_test_subtract_from_pointer__long_arr+4

@@ -372,8 +372,7 @@ test_copy_to_offset:
    STA   __local_test_copy_to_offset__container
    LDA   #$00
    STA   __local_test_copy_to_offset__container+1
-   LDY   #$00
-   STY   __local_test_copy_to_offset__container+2
+   STA   __local_test_copy_to_offset__container+2
    STA   __local_test_copy_to_offset__container+3
    LDA   #$73
    STA   __local_test_copy_to_offset__container+4
@@ -394,6 +393,7 @@ test_copy_to_offset:
    LDA   __local_test_copy_to_offset__1
    STA   DPTR+1
    LDA   y
+   LDY   #$00
    STA   (__local_test_copy_to_offset__0),Y
    JSR   test_store@run1
    LDA   __local_test_copy_to_offset__container

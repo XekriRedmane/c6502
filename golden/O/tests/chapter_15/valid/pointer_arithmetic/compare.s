@@ -11,7 +11,6 @@ __zpabi_gt__b_1	EQU	$85
 __local_lt__a_1	EQU	$86
 __zpabi_gt_nested__b_0	EQU	$86
 __zpabi_le__b_0	EQU	$86
-__local_lt__a_0	EQU	$87
 __zpabi_gt_nested__b_1	EQU	$87
 __zpabi_le__b_1	EQU	$87
 __zpabi_lt__b_0	EQU	$88
@@ -70,19 +69,17 @@ gt@tail0:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
 lt:
    SUBROUTINE
 
-   STA   __local_lt__a_0
    STX   __local_lt__a_1
-   LDA   __zpabi_lt__b_0
+   EOR   #$FF
    CLC
-   SBC   __local_lt__a_0
+   ADC   __zpabi_lt__b_0
    LDA   __zpabi_lt__b_1
    SBC   __local_lt__a_1
    JMP   gt@tail0

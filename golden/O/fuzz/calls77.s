@@ -583,10 +583,9 @@ f0:
    INY
    STA   (FP),Y
    LDA   g0
-   STA   $80
    SEC
-   LDA   #$00
-   SBC   $80
+   EOR   #$FF
+   ADC   #$00
    STA   $86
    LDA   #$00
    SBC   #$00

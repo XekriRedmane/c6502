@@ -255,10 +255,8 @@ check:
    JSR   udivmod64
    LDA   HARGS+16
    ORA   #$7F
-   STA   __local_check__6
-   LDA   #$FF
-   CLC
-   SBC   __local_check__6
+   EOR   #$FF
+   CMP   #$01
    LDA   #$FF
    SBC   HARGS+17
    LDA   #$FF

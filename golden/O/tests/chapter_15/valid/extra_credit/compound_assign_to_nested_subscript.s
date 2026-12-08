@@ -309,8 +309,7 @@ main:
    RTS
 .if_end@6:
    STA   __local_main__18
-   LDY   #$00
-   STY   __local_main__17
+   STA   __local_main__17
 .loop@2_start:
    LDA   __local_main__18
    CMP   #$03
@@ -334,8 +333,7 @@ main:
    STA   __local_main__14
    LDA   #$00
    STA   __local_main__13
-   LDY   #$00
-   STY   __local_main__12
+   STA   __local_main__12
 .loop@3_start:
    LDA   __local_main__13
    CMP   #$02

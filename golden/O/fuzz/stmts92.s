@@ -412,8 +412,7 @@ main:
    TXA
    JSR   f11
    LDA   ga4+8
-   CLC
-   ADC   #$80
+   EOR   #$80
    TAY
    LDA   #$00
    STA   __zpabi_f11__p13_0

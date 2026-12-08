@@ -61,7 +61,7 @@ __local_mix__2	EQU	$AA
 ; call main -> mix
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run4 section=.text local=true zero=false
+; item fin0@run3 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
@@ -69,7 +69,6 @@ __local_mix__2	EQU	$AA
 ; item fin0@run1 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
-; item f14@run3 section=.text local=true zero=false
 ; item f22 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
@@ -94,7 +93,7 @@ fin0:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   JSR   fin0@run4
+   JSR   fin0@run3
    LDA   g1
    STA   __zpabi_mix__v_0
    JSR   mix
@@ -117,7 +116,7 @@ fin0:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   JSR   fin0@run4
+   JSR   fin0@run3
    LDA   z3
    STA   __zpabi_mix__v_0
    JSR   mix
@@ -148,7 +147,7 @@ mix:
    STA   acc+1
    RTS
 
-fin0@run4:
+fin0@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -224,7 +223,7 @@ fin2:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   JSR   fin0@run4
+   JSR   fin0@run3
    LDA   gs6+3
    STA   __zpabi_mix__v_0
    JMP   mix
@@ -376,18 +375,11 @@ f14:
    LDA   #$03
    STA   z3
    LDA   #$01
-   JSR   f14@run3
-   STA   HARGS+11
-   RTS
-
-f14@run3:
-   SUBROUTINE
-
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
+   STA   HARGS+11
    RTS
 
 f22:
@@ -436,7 +428,11 @@ f22:
    LDA   z4+7
    STA   HARGS+7
    LDA   #$07
-   JSR   f14@run3
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
    STY   HARGS+11
    STY   HARGS+12
    STY   HARGS+13
@@ -573,8 +569,7 @@ main:
    STA   ga5
    LDA   #$00
    STA   ga5+1
-   LDY   #$00
-   STY   ga5+2
+   STA   ga5+2
    STA   ga5+3
    JSR   fin0
    JSR   fin1

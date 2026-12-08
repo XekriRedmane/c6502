@@ -145,8 +145,7 @@ f1:
    STA   __local_f1__l0
    LDA   #$00
    STA   __local_f1__it_0
-   LDY   #$00
-   STY   __local_f1__it_1
+   STA   __local_f1__it_1
 .loop@1_start:
    LDA   __local_f1__it_0
    CMP   #$03
@@ -187,7 +186,7 @@ f1:
    SEC
    RTS
 .cmp_end@11:
-   CMP   #$01
+   CLC
    RTS
 
 f0:
@@ -223,8 +222,7 @@ f0:
 .carry_inc@1:
    LDA   #$00
    STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
    CMP   #$03

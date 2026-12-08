@@ -599,8 +599,7 @@ f24:
    BCC   .loop@10_start
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
    RTS
 

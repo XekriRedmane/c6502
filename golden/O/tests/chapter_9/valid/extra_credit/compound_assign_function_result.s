@@ -25,11 +25,10 @@ main:
    SUBROUTINE
 
    JSR   foo
-   STA   __local_main__1
    STX   __local_main__0
-   LDA   #$03
+   EOR   #$FF
    SEC
-   SBC   __local_main__1
+   ADC   #$03
    STA   __local_main__1
    LDA   #$00
    SBC   __local_main__0

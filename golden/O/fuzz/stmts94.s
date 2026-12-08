@@ -406,9 +406,9 @@ main:
 .if_else@2:
    LDA   g4
    STA   __local_main__3
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   __local_main__3
+   ADC   #$00
    STA   __local_main__2
    BCS   .carry_inc@2
    DEC   __local_main__3

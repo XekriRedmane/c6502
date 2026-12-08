@@ -5,7 +5,6 @@ DPTR	EQU	$24
 __local_main__1	EQU	$81
 __local_add_chars__c2	EQU	$82
 __local_add_then_div__0	EQU	$82
-__local_negate__uc	EQU	$82
 __local_add_then_div__b	EQU	$83
 __local_mixed_multiply__s	EQU	$83
 __local_add_then_div__1	EQU	$84
@@ -56,10 +55,9 @@ add_chars:
 negate:
    SUBROUTINE
 
-   STA   __local_negate__uc
    SEC
-   LDA   #$00
-   SBC   __local_negate__uc
+   EOR   #$FF
+   ADC   #$00
    TAY
    LDA   #$00
    SBC   #$00

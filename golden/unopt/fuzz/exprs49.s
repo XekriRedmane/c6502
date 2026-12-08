@@ -233,8 +233,7 @@ check:
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   CLC
-   ADC   #$80
+   EOR   #$80
    INY
    STA   (FP),Y
    LDA   v3

@@ -36,8 +36,7 @@ main:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
+   STA   HARGS+18
    STA   HARGS+19
    LDY   #$05
    LDA   (FP),Y

@@ -138,7 +138,7 @@ f2:
    SEC
    RTS
 .cmp_end@2:
-   CMP   #$01
+   CLC
    RTS
 
 f1:

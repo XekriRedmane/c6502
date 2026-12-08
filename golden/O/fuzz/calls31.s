@@ -140,8 +140,7 @@ f2:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -152,7 +151,7 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   DEY
    LDA   (FP),Y
    TAX
    INY
@@ -306,7 +305,7 @@ f0:
    SEC
    RTS
 .cmp_end@1:
-   CMP   #$01
+   CLC
    RTS
 
 main:

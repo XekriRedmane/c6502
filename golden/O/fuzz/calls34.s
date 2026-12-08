@@ -621,8 +621,7 @@ f0:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8
@@ -734,8 +733,7 @@ f0:
    LDY   HARGS+9
    LDA   #$00
    STA   __local_f0__it_0
-   TAX
-   STX   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@3_start:
    LDA   __local_f0__it_0
    CMP   #$03

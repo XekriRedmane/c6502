@@ -191,7 +191,7 @@ check:
    LDA   #$00
    STA   HARGS+3
    LDA   v0
-   PHA
+   STA   __local_check__3
    STA   HARGS+4
    JSR   asl32
    LDA   HARGS+7
@@ -206,10 +206,9 @@ check:
    SBC   __local_check__0
    LDA   #$00
    ROL
-   STA   __local_check__0
-   PLA
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   __local_check__3
    STA   __local_check__1
    LDA   #$00
    SBC   #$00

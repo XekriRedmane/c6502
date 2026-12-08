@@ -387,7 +387,7 @@ f21:
    STA   gs5+1
    LDA   #$00
    STA   gs5+2
-   STY   gs5+3
+   STA   gs5+3
    STA   gs5+4
 .if_end@3:
    LDA   gs5+2

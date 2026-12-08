@@ -108,13 +108,13 @@ __local_main__1	EQU	$89
 ; item char_to_uint section=.text local=false zero=false
 ; item char_to_long section=.text local=false zero=false into=char_to_long@tail0
 ; item char_to_long@tail0 section=.text local=true zero=false
+; item char_to_long@tail0@run0 section=.text local=true zero=false
 ; item char_to_ulong section=.text local=false zero=false
 ; item char_to_double section=.text local=false zero=false into=char_to_double@tail2
 ; item char_to_double@tail2 section=.text local=true zero=false into=char_to_double@tail1
 ; item char_to_double@tail1 section=.text local=true zero=false
 ; item schar_to_int section=.text local=false zero=false
 ; item schar_to_uint section=.text local=false zero=false
-; item schar_to_uint@run0 section=.text local=true zero=false
 ; item schar_to_long section=.text local=false zero=false
 ; item schar_to_ulong section=.text local=false zero=false
 ; item schar_to_double section=.text local=false zero=false
@@ -195,9 +195,14 @@ char_to_long@tail0:
 
    STA   HARGS+8
    LDA   #$00
+   JSR   char_to_long@tail0@run0
+   RTS
+
+char_to_long@tail0@run0:
+   SUBROUTINE
+
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -254,17 +259,9 @@ schar_to_uint:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   JSR   schar_to_uint@run0
+   JSR   char_to_long@tail0@run0
    LDA   __local_schar_to_uint__s
    STA   HARGS+8
-   RTS
-
-schar_to_uint@run0:
-   SUBROUTINE
-
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
    RTS
 
 schar_to_long:
@@ -278,7 +275,7 @@ schar_to_long:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   JSR   schar_to_uint@run0
+   JSR   char_to_long@tail0@run0
    LDA   __local_schar_to_long__s
    STA   HARGS+8
    RTS
@@ -294,7 +291,7 @@ schar_to_ulong:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   JSR   schar_to_uint@run0
+   JSR   char_to_long@tail0@run0
    LDA   __local_schar_to_ulong__s
    STA   HARGS+8
    RTS

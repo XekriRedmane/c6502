@@ -204,10 +204,9 @@ check:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __local_check__0
    SEC
-   LDA   #$00
-   SBC   __local_check__0
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__1
    JSR   check@run1
    ORA   __local_check__1
@@ -297,10 +296,9 @@ check:
    LDA   __zpabi_check__v4_1
    SBC   #$00
    JSR   check@run0
-   STA   __local_check__0
-   LDA   __zpabi_check__v5_0
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   __zpabi_check__v5_0
    STA   __local_check__1
    LDA   __zpabi_check__v5_1
    SBC   #$00

@@ -6,7 +6,6 @@ g0	EQU	$26
 g1	EQU	$28
 __local_main__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
-__local_f1__1	EQU	$81
 __local_main__1	EQU	$81
 __zpabi_f2__p0_1	EQU	$81
 __local_main__2	EQU	$82
@@ -87,10 +86,9 @@ f1:
    SBC   __local_f1__4
    LDA   #$00
    ROL
-   STA   __local_f1__1
-   LDA   g0
+   EOR   #$FF
    CLC
-   SBC   __local_f1__1
+   ADC   g0
    LDA   #$00
    ROL
    LDX   #$00

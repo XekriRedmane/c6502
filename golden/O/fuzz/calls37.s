@@ -421,8 +421,7 @@ f1:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   __local_f1__2
@@ -462,8 +461,7 @@ f0:
    STA   __local_f0__it_0
    LDA   #$00
    STA   __local_f0__it_1
-   LDY   #$00
-   STY   __local_f0__r_0
+   STA   __local_f0__r_0
 .loop@2_start:
    LDA   __local_f0__it_1
    CMP   #$03
@@ -520,8 +518,7 @@ f0:
    STA   __zpabi_f2__py
    LDA   #$00
    STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@3_start:
    LDA   __local_f0__it_0
    CMP   #$03

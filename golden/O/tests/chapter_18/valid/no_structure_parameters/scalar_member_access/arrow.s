@@ -135,8 +135,7 @@ get_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
+   STA   HARGS+17
    STA   HARGS+18
    LDA   #$A2
    STA   HARGS+19
@@ -1056,14 +1055,12 @@ test_exp_result_member:
    STA   __local_test_exp_result_member__s1+8
    LDA   #$FF
    STA   __local_test_exp_result_member__s1+9
-   DEY
-   STY   __local_test_exp_result_member__s1+10
+   STA   __local_test_exp_result_member__s1+10
    STA   __local_test_exp_result_member__s1+11
    LDA   #$7F
    STA   __local_test_exp_result_member__s1+12
    LDA   #$00
    STA   __local_test_exp_result_member__s1+13
-   INY
    STY   __local_test_exp_result_member__s1+14
    STY   __local_test_exp_result_member__s2
    STY   __local_test_exp_result_member__s2+1

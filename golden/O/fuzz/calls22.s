@@ -354,8 +354,7 @@ f2:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8
@@ -824,8 +823,7 @@ f0:
    STA   $83
    LDA   #$00
    STA   $82
-   LDY   #$00
-   STY   $81
+   STA   $81
    STA   $80
    SEC
    LDA   SSP
@@ -835,7 +833,7 @@ f0:
    SBC   #$00
    STA   SSP+1
    LDA   $84
-   INY
+   LDY   #$01
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -973,8 +971,7 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+12

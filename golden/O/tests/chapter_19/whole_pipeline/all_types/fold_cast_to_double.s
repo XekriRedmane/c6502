@@ -64,8 +64,7 @@ target_from_neg_int:
    STA   HARGS+18
    LDA   #$FF
    STA   HARGS+19
-   LDY   #$FF
-   STY   HARGS+20
+   STA   HARGS+20
    STA   HARGS+21
    LDA   #$DF
    STA   HARGS+22

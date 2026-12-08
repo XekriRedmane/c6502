@@ -110,8 +110,7 @@ f2:
    STA   (DPTR),Y
    LDA   #$00
    STA   HARGS+8
-   DEY
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
 
    ; epilogue
@@ -122,7 +121,6 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY
@@ -183,10 +181,9 @@ f1:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   STA   $80
-   LDA   $81
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $81
    AND   #$07
    EOR   #$04
    STA   $80

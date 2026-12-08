@@ -587,8 +587,7 @@ f0:
    STA   $C3
    STA   $C2
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@0_start:
    LDA   $C1
    CMP   #$03
@@ -602,9 +601,9 @@ f0:
 .lb_skip@1:
    LDA   g1
    STA   $88
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   $88
+   ADC   #$00
    STA   $87
    LDA   $88
    SBC   #$00
@@ -731,8 +730,7 @@ f0:
    STA   g1
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@1_start:
    LDA   $C1
    CMP   #$03

@@ -125,8 +125,7 @@ f3:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12
@@ -407,12 +406,11 @@ f2:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY
@@ -489,10 +487,9 @@ f1:
    SBC   __zpabi_f1__p2_3
    LDA   #$00
    ROL
-   STA   __local_f1__p1
-   LDA   __local_f1__0
+   EOR   #$FF
    SEC
-   SBC   __local_f1__p1
+   ADC   __local_f1__0
    TAX
    LDA   __local_f1__r
    RTS
@@ -757,8 +754,7 @@ main:
    EOR   tcount
    STA   $83
    LDA   #$00
-   LDY   #$00
-   STY   $81
+   STA   $81
    STA   $80
    LDA   $C4
    EOR   $83

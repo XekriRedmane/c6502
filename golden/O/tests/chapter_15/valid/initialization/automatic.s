@@ -393,8 +393,7 @@ test_non_constant:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+11

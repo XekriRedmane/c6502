@@ -226,8 +226,7 @@ f4:
    LDA   #$00
    STA   __local_f4__box5+1
    STA   __local_f4__it_0
-   DEY
-   STY   __local_f4__it_1
+   STA   __local_f4__it_1
 .loop@0_start:
    LDA   __local_f4__it_0
    CMP   #$03
@@ -286,8 +285,7 @@ f4:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDX   #$03
@@ -519,7 +517,7 @@ f1:
    SEC
    RTS
 .cmp_end@27:
-   CMP   #$01
+   CLC
    RTS
 
 f0:

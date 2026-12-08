@@ -1027,12 +1027,10 @@ f1:
    STA   $86
    LDA   #$00
    STA   $85
-   LDY   #$00
-   STY   $84
+   STA   $84
    STA   $83
    LDA   #$64
    STA   $82
-   LDY   #$12
    LDA   (FP),Y
    STA   HARGS
    LDA   $88
@@ -1390,8 +1388,7 @@ f0:
    STA   g1+1
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@0_start:
    LDA   $C1
    CMP   #$03

@@ -360,8 +360,7 @@ f4:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -530,8 +529,7 @@ f3:
    STA   $C3
    STA   $C2
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@1_start:
    LDA   $C1
    CMP   #$03
@@ -836,8 +834,7 @@ f2:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12
@@ -982,10 +979,9 @@ f2:
    ADC   g1
    STA   g1
    LDA   g0
-   STA   $87
    SEC
-   LDA   #$00
-   SBC   $87
+   EOR   #$FF
+   ADC   #$00
    STA   $88
    LDA   #$00
    SBC   #$00

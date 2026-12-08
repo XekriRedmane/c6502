@@ -13,8 +13,7 @@ system_mlib.c      u1system  MLIB_QUIET  MLIB_UNIT
 program u1intro 0x0800
 intro_show.c   u1intro  INTRO_ENTRY
 -              u1intro  INTRO_REPLAY_VEC        # nothing jumps to $0803 or $0806
-intro_show.c   u1intro  HGR_LINE_LO     FLASH_POS
-intro_actors.c u1intro  STRIP_PTRS      STRIP_SEQ
+intro_show.c   u1intro  HGR_LINE_LO     STRIP_SEQ       # INTRO_TABLES holds STRIP_PTRS to STRIP_SEQ
 intro_show.c   u1intro  V_STRIP_X       V_FRAME_CTR
 intro_actors.c u1intro  STRIP_DRAW      SPARKLE
 intro_show.c   u1intro  KEY_CHECK       KEY_LAUNCH

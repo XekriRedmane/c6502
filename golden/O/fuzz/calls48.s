@@ -269,10 +269,9 @@ f3:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f3__r
-   LDA   HARGS+4
+   EOR   #$FF
    SEC
-   SBC   __local_f3__r
+   ADC   HARGS+4
    STA   __local_f3__it_1
    BCS   .carry_inc@2
    DEC   __local_f3__it_0

@@ -302,18 +302,15 @@ main:
    STA   (gp7),Y
    DEY
    LDA   (gp7),Y
-   TAX
+   STA   __local_main__2
    INY
    LDA   (gp7),Y
    STA   __local_main__1
+   DEC   z3
    LDA   z3
+   EOR   #$FF
    SEC
-   SBC   #$01
-   STA   __local_main__0
-   STA   z3
-   TXA
-   SEC
-   SBC   __local_main__0
+   ADC   __local_main__2
    BCS   .carry_inc@2
    DEC   __local_main__1
 .carry_inc@2:

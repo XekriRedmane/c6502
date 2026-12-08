@@ -179,10 +179,9 @@ check:
    SBC   HARGS+11
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   __zpabi_check__v3_0
+   EOR   #$FF
    CLC
-   SBC   __local_check__0
+   ADC   __zpabi_check__v3_0
    LDA   __zpabi_check__v3_1
    SBC   #$00
    LDA   __zpabi_check__v3_2

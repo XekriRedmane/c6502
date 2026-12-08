@@ -389,10 +389,9 @@ f3:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   $80
-   LDA   $82
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $82
    STA   $81
    LDA   #$00
    SBC   #$00
@@ -1226,8 +1225,7 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+8

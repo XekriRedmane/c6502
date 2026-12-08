@@ -487,10 +487,9 @@ f3:
 .cmp_true@14:
    LDA   #$01
 .cmp_end@15:
-   STA   __local_f3__compound_literal
-   LDA   __local_f3__0
+   EOR   #$FF
    SEC
-   SBC   __local_f3__compound_literal
+   ADC   __local_f3__0
    STA   __local_f3__l0
    LDA   __zpabi_f3__p1_0
    ORA   __zpabi_f3__p1_1

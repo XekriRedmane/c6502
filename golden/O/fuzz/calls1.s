@@ -351,8 +351,7 @@ f0:
    SEI
    LDA   #$00
    STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
    CMP   #$03

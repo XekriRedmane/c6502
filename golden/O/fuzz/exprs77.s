@@ -130,8 +130,7 @@ check:
    STA   HARGS
 .and_end@4:
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDX   #$03
 .check@reroll@0:
@@ -178,8 +177,7 @@ check:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDX   #$03

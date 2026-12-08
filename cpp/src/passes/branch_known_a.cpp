@@ -11,6 +11,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/branch_to_next_drop.h"
+#include "passes/redundant_load_after_rmw.h"
 
 namespace c6502::passes {
 
@@ -223,16 +224,51 @@ std::vector<Point> states_of(const Instructions& instrs, const NameSet& promised
 }
 
 // The instruction a rewrite puts in place of the old one, or none when
-// it drops the old one.
+// it drops the old one, and the one it puts in place of the next, if it
+// changes that too.
 struct Rewrite {
   std::optional<ir::Type_instruction> replacement;
+  std::optional<ir::Type_instruction> next;
 };
+
+// Returns `STA m` for `LDX #k; STX m` or `LDY #k; STY m` at `i`, where
+// the register is dead after the store, or none.
+std::optional<ir::Type_instruction> store_through_a(const Instructions& instrs,
+                                                    const LabelMap& labels, std::size_t i) {
+  const auto& reg = std::get<ir::Mov>(instrs[i]).dst;
+  if (i + 1 >= instrs.size()) {
+    return std::nullopt;
+  }
+  const auto* store = as<ir::Mov>(instrs[i + 1]);
+  if (store == nullptr || store->src != reg || !is_plain_memory(store->dst)) {
+    return std::nullopt;
+  }
+  const bool dead = is_reg_x(reg) ? x_dead_at(instrs, labels, i + 2)
+                                  : y_dead_at(instrs, labels, i + 2);
+  if (!dead) {
+    return std::nullopt;
+  }
+  return ir::Mov{.src = ir::Reg{.reg = ir::A{}}, .dst = store->dst,
+                 .is_volatile = store->is_volatile};
+}
 
 // Returns the rewrite of `instrs[i]` in the state `s`, or none. With
 // `flags_may_change`, it may also be a drop or a store that leaves N and
 // Z different, where they are dead.
 std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& labels,
                                   std::size_t i, const State& s, bool flags_may_change) {
+  if (const auto* c = as<ir::Compare>(instrs[i]);
+      c != nullptr && s.a && is_reg_a(c->left)) {
+    // With N and Z dead, `CMP #k` only sets C to A >= k.
+    const std::optional<int> k = imm_byte(c->right);
+    if (k && flags_may_change && flags_dead_at(instrs, labels, i + 1)) {
+      if (*s.a >= *k) {
+        return Rewrite{.replacement = ir::SetCarry{}};
+      }
+      return Rewrite{.replacement = ir::ClearCarry{}};
+    }
+    return std::nullopt;
+  }
   const auto* m = as<ir::Mov>(instrs[i]);
   if (m == nullptr || !s.a) {
     return std::nullopt;
@@ -240,6 +276,14 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
   const std::optional<int> k = imm_byte(m->src);
   if (!k || *k != *s.a) {
     return std::nullopt;
+  }
+  if (is_reg_x(m->dst) || is_reg_y(m->dst)) {
+    // The pair sets N and Z from k, and `STA m` sets neither, so the
+    // flags must already hold k's or be dead.
+    if (auto store = store_through_a(instrs, labels, i);
+        store && (s.nz_from_a || (flags_may_change && flags_dead_at(instrs, labels, i + 1)))) {
+      return Rewrite{.next = std::move(store)};
+    }
   }
   if (is_reg_x(m->dst)) {
     // `TAX` sets N and Z from k, as `LDX #k` does.
@@ -284,6 +328,10 @@ bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_
       if (r->replacement) {
         out.push_back(std::move(*r->replacement));
       }
+      if (r->next) {
+        out.push_back(std::move(*r->next));
+        ++i;
+      }
       continue;
     }
     out.push_back(instrs[i]);
@@ -300,6 +348,9 @@ bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_
       continue;
     }
     if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, *states[i], true)) {
+      if (r->next) {
+        instrs[i + 1] = std::move(*r->next);
+      }
       if (r->replacement) {
         instrs[i] = std::move(*r->replacement);
       } else {
@@ -327,10 +378,13 @@ asm_ast::Program apply_branch_known_a(asm_ast::Program prog, const NameSet& prom
       changed = true;
     }
     if (changed) {
-      // A dropped `LDA #k` can leave a `JMP` to the label after it.
+      // A dropped `LDA #k` can leave a `JMP` to the label after it, and
+      // a `CMP #k` made a `CLC` or `SEC` can leave A dead after the `LDA
+      // m` of `DEC m; LDA m; BEQ`.
       ir::Program one;
       one.top_level.emplace_back(std::move(*fn));
       one = apply_branch_to_next_drop(std::move(one));
+      one = apply_redundant_load_after_rmw(std::move(one));
       *fn = std::move(std::get<ir::Function>(one.top_level[0]));
     }
   }

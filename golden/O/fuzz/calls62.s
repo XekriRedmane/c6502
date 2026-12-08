@@ -227,8 +227,8 @@ f3:
    ROL
    STA   $80
    SEC
-   LDA   #$00
-   SBC   $80
+   EOR   #$FF
+   ADC   #$00
    STA   $C3
    LDA   #$00
    SBC   #$00
@@ -471,8 +471,7 @@ f1:
    STA   $CB
    STA   $CA
    STA   $C9
-   LDY   #$00
-   STY   $C8
+   STA   $C8
 .loop@1_start:
    LDA   $C9
    CMP   #$03
@@ -568,7 +567,7 @@ f1:
    LDA   #$00
    STA   $C2
    STA   $C1
-   STY   $C0
+   STA   $C0
 .i0_loop@0_start:
    LDA   $C1
    CMP   #$03

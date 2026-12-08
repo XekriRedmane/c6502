@@ -383,13 +383,12 @@ f9:
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
-   TAY
+   STA   __local_f9__0
    LDA   __local_f9__p11
    AND   #$03
-   STA   __local_f9__l14
-   TYA
+   EOR   #$FF
    SEC
-   SBC   __local_f9__l14
+   ADC   __local_f9__0
    STA   __local_f9__0
    LDA   #$00
    SBC   #$00

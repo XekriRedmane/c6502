@@ -511,8 +511,7 @@ f2:
    STA   __local_f2__box4
    LDA   #$00
    STA   __local_f2__it_0
-   LDY   #$00
-   STY   __local_f2__it_1
+   STA   __local_f2__it_1
 .loop@0_start:
    LDA   __local_f2__it_0
    CMP   #$03

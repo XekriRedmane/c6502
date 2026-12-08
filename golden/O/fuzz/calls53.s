@@ -228,7 +228,7 @@ f2:
    TAY
    RTS
 .cmp_end@15:
-   CMP   #$01
+   CLC
    PLA
    TAY
    RTS

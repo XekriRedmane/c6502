@@ -232,7 +232,7 @@ f2:
    SEC
    RTS
 .cmp_end@10:
-   CMP   #$01
+   CLC
    RTS
 
 f0:
@@ -377,24 +377,6 @@ f0:
    BMI   .sx_neg@21
    LDA   #$00
    BEQ   .sx_done@22
-.sx_neg@21:
-   LDA   #$FF
-.sx_done@22:
-   STA   __zpabi_f2__p0_2
-   STA   __zpabi_f2__p0_3
-   LDA   #$00
-   STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
-.loop@3_start:
-   LDA   __local_f0__it_0
-   CMP   #$03
-   LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@23
-   EOR   #$80
-.jcmp_novf@23:
-   BMI   .f0@reach@0
 .loop@3_break:
    PLP
    LDA   g0+1
@@ -437,7 +419,23 @@ f0:
    LDA   __local_f0__ps
    PHA
    RTS
-.f0@reach@0:
+.sx_neg@21:
+   LDA   #$FF
+.sx_done@22:
+   STA   __zpabi_f2__p0_2
+   STA   __zpabi_f2__p0_3
+   LDA   #$00
+   STA   __local_f0__it_0
+   STA   __local_f0__it_1
+.loop@3_start:
+   LDA   __local_f0__it_0
+   CMP   #$03
+   LDA   __local_f0__it_1
+   SBC   #$00
+   BVC   .jcmp_novf@23
+   EOR   #$80
+.jcmp_novf@23:
+   BPL   .loop@3_break
    LDA   __local_f0__l1_0
    SEC
    SBC   __local_f0__p0_0

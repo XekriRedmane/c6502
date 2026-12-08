@@ -202,8 +202,7 @@ check:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
    LDA   #$80
    JSR   check@run0

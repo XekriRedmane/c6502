@@ -688,15 +688,14 @@ f10:
    SBC   __local_f10__w18
    LDA   #$00
    ROL
-   TAX
+   STA   __local_f10__1
    LDY   #$00
    LDA   (gp8),Y
    CLC
    ADC   #$FF
-   STA   __local_f10__0
-   TXA
+   EOR   #$FF
    SEC
-   SBC   __local_f10__0
+   ADC   __local_f10__1
    AND   #$07
    BNE   .lb_skip@2
    JMP   .switch@2_break

@@ -278,8 +278,7 @@ f4:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   $81
    STA   HARGS+4
@@ -885,8 +884,7 @@ f2:
    STA   $C4
    LDA   #$00
    STA   $C1
-   DEY
-   STY   $C0
+   STA   $C0
 .loop@0_start:
    LDA   $C1
    CMP   #$03
@@ -1292,8 +1290,7 @@ f1:
    PLP
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@1_start:
    LDA   $C1
    CMP   #$03
@@ -1673,8 +1670,7 @@ f0:
    STA   (FP),Y
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@2_start:
    LDA   $C1
    CMP   #$03

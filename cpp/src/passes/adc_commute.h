@@ -13,8 +13,16 @@ namespace c6502::passes {
 // [CLC|SEC]; ADC temp` that every way into `.L` reaches just after a
 // store to `temp`, and then runs `apply_register_copy_commute` on the
 // result. `mem` may be an immediate, as in `16 + 2 * k`, whose
-// constant is the left operand.
-asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx);
+// constant is the left operand. `STA temp; ...; LDA mem; [CLC|SEC]; SBC
+// temp` becomes `STA temp; ...; EOR #$FF; [CLC|SEC]; ADC mem`, as in
+// `0x7F - x`. Where the code between writes A, so that the first window
+// doesn't match, `LDA src; STA temp; ...; LDA mem; [CLC|SEC]; OP temp`
+// becomes `LDA src; STA temp; ...; LDA src; [CLC|SEC]; OP mem` when
+// `temp` is dead after the operation and `src`, an indexed byte, is
+// unchanged, as in `base + table[i]`. `zp_slot_symbols`, which may be
+// null, is passed to `mem_dead_after`.
+asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx,
+                                   const SymbolAddrs* zp_slot_symbols = nullptr);
 
 // Rewrites `LDA #k; [CLC | SEC]; ADC m` (or `AND m`, `ORA m`) as `TXA;
 // [CLC | SEC]; ADC #k` when X holds the byte `m` (and the same with Y).

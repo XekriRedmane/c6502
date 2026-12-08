@@ -517,9 +517,9 @@ f4:
    CLC
    ADC   g0
    STA   g0
-   LDA   $80
+   EOR   #$FF
    CLC
-   SBC   g0
+   ADC   $80
    LDA   #$00
    ROL
    LDX   #$00
@@ -776,10 +776,9 @@ f3:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    CLC
@@ -1026,9 +1025,9 @@ f1:
    STA   $C6
    LDA   g0
    STA   $80
-   LDA   $C7
+   EOR   #$FF
    CLC
-   SBC   $80
+   ADC   $C7
    LDA   #$00
    ROL
    STA   $C2
@@ -1127,8 +1126,7 @@ f1:
    STA   $C5
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@2_start:
    LDA   $C1
    CMP   #$03

@@ -75,10 +75,9 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__r_1
    SEC
-   LDA   #$00
-   SBC   __local_check__r_1
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__0
    LDA   #$00
    SBC   #$00
@@ -151,11 +150,10 @@ check:
    SBC   __local_check__r_1
    LDA   #$00
    ROL
-   STA   __local_check__2
    LDY   #$00
-   LDA   v3
+   EOR   #$FF
    SEC
-   SBC   __local_check__2
+   ADC   v3
    STA   __local_check__2
    LDA   v3+1
    SBC   #$00
@@ -186,10 +184,10 @@ check:
 .if_end@3:
    LDA   v1
    ORA   v3
-   TAX
+   STA   __local_check__7
    LDA   v1+1
    ORA   v3+1
-   PHA
+   TAX
    LDA   v1
    CLC
    SBC   v1
@@ -197,12 +195,11 @@ check:
    SBC   v1+1
    TYA
    ROL
+   EOR   #$FF
+   SEC
+   ADC   __local_check__7
    STA   __local_check__2
    TXA
-   SEC
-   SBC   __local_check__2
-   STA   __local_check__2
-   PLA
    SBC   #$00
    STA   __local_check__1
    LDA   v3+2

@@ -64,7 +64,7 @@ f4:
    SEC
    RTS
 .cmp_end@0:
-   CMP   #$01
+   CLC
    RTS
 
 f3:
@@ -323,8 +323,7 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    PLA

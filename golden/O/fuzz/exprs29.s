@@ -96,8 +96,7 @@ check:
    STY   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   INY
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12

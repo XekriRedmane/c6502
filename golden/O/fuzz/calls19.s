@@ -428,8 +428,7 @@ f1:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+12
@@ -596,17 +595,16 @@ f0:
    LDA   #$00
    ROL
    STA   $80
-   LDA   $81
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $81
    STA   $C3
    PHP
    SEI
    LDA   #$00
    STA   $C2
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@0_start:
    LDA   $C1
    CMP   #$03
@@ -727,8 +725,7 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+12

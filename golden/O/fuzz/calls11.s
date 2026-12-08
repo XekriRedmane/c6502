@@ -92,9 +92,9 @@ __local_f5__6	EQU	$AB
 ; item f5 section=.text local=true zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
-; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f2@run1 section=.text local=true zero=false
+; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -121,8 +121,7 @@ f5:
    BPL   .f5@reroll@0
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8
@@ -310,7 +309,10 @@ f3:
    STA   HARGS+6
    LDA   __zpabi_f3__p1_3
    STA   HARGS+7
-   JSR   f3@run0
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+8
    STA   __local_f3__5
@@ -381,16 +383,6 @@ f3:
    LDA   __local_f3__1
    RTS
 
-f3@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
-   RTS
-
 f2:
    SUBROUTINE
 
@@ -431,8 +423,9 @@ f2:
    STA   HARGS+5,X
    DEX
    BPL   .f2@reroll@0
-   JSR   f3@run0
-   JSR   sdivmod32
+   LDA   #$00
+   STA   HARGS+1
+   JSR   f2@run0
    LDA   g1
    CMP   __local_f2__1
    LDA   g1+1
@@ -500,9 +493,7 @@ f2:
    LDA   __local_f2__r_2
    STA   HARGS+7
    TYA
-   STA   HARGS+2
-   STA   HARGS+3
-   JSR   sdivmod32
+   JSR   f2@run0
    LDA   HARGS+8
    LDY   #$00
    STA   (__local_f2__3),Y
@@ -525,6 +516,13 @@ f2@run1:
    LDA   g1+3
    SBC   #$00
    RTS
+
+f2@run0:
+   SUBROUTINE
+
+   STA   HARGS+2
+   STA   HARGS+3
+   JMP   sdivmod32
 
 f1:
    SUBROUTINE
@@ -558,8 +556,7 @@ f1:
    LDA   #$00
    STA   __local_f1__box5+1
    STA   __local_f1__it_0
-   LDY   #$00
-   STY   __local_f1__it_1
+   STA   __local_f1__it_1
 .loop@2_start:
    LDA   __local_f1__it_0
    CMP   #$03

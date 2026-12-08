@@ -431,8 +431,7 @@ main:
    STA   __local_main__long_arr
    LDA   #$00
    STA   __local_main__long_arr+1
-   LDY   #$00
-   STY   __local_main__long_arr+2
+   STA   __local_main__long_arr+2
    STA   __local_main__long_arr+3
    LDY   #$66
    STY   __local_main__long_arr+4

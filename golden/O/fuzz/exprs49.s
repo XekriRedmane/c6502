@@ -199,12 +199,10 @@ check:
    ASL
    TYA
    ROL
-   STA   __local_check__0
-   LDA   v5
-   CLC
-   SBC   __local_check__0
+   CMP   v5
    TYA
    ROL
+   EOR   #$01
    STA   __local_check__0
    SEC
    TYA

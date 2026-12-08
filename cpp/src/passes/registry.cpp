@@ -19,6 +19,7 @@
 #include "passes/carry_return.h"
 #include "passes/cmp_sbc_fusion.h"
 #include "passes/cmp_through_tmp_fold.h"
+#include "passes/compare_unswap.h"
 #include "passes/const_arith_fold.h"
 #include "passes/constant_store_order.h"
 #include "passes/counter_to_index_reg.h"
@@ -378,6 +379,13 @@ std::string run_redundant_compare(asm_ast::Program input, const AsmContext& ctx,
   return asdl::dump(apply_redundant_compare(std::move(input), ctx));
 }
 
+std::string run_compare_unswap(asm_ast::Program input, const AsmContext& ctx,
+                               const json::Value&, const json::Value& kwargs) {
+  const auto slots =
+      capture_args::symbol_addrs(capture_args::kwarg(kwargs, "zp_slot_symbols"));
+  return asdl::dump(apply_compare_unswap(std::move(input), ctx, slots ? &*slots : nullptr));
+}
+
 std::string run_cmp_through_tmp_fold(asm_ast::Program input, const AsmContext& ctx,
                                      const json::Value&, const json::Value& kwargs) {
   const auto slots =
@@ -460,6 +468,7 @@ const std::vector<RegisteredPass>& registered_passes() {
       {"carry_return_tails", run_carry_return_tails},
       {"carry_const_fold", run_carry_const_fold},
       {"carry_branch_fold", run_carry_branch_fold},
+      {"compare_unswap", run_compare_unswap},
       {"round_trip_load_drop", run_round_trip_load_drop},
       {"and_sign_bit_branch", run_and_sign_bit_branch},
       {"self_store_drop", run_self_store_drop},

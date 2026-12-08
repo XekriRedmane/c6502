@@ -30,7 +30,6 @@ __local_check__1	EQU	$88
 check@run0:
    SUBROUTINE
 
-   STA   HARGS
    LDA   #$00
    STA   HARGS+1
    LDY   #$00
@@ -117,13 +116,13 @@ check:
    CMP   v3+1
    BNE   .cmp_true@1
    LDA   v5
+   LDX   #$00
    CMP   v3
-   BNE   .cmp_true@1
-   LDA   #$00
    BEQ   .cmp_end@2
 .cmp_true@1:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@2:
+   STX   HARGS
    JSR   check@run0
    STA   HARGS+5
    ASL
@@ -345,6 +344,7 @@ check:
    ASL
    LDA   #$00
    ROL
+   STA   HARGS
    JSR   check@run0
    STY   HARGS+5
    STY   HARGS+6

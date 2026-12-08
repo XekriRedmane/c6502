@@ -754,14 +754,13 @@ check_hostile:
    TXA
    CMP   #$03
    BCC   .i3_and_false@9
+   LDX   #$01
    CMP   #$07
-   BEQ   .i3_and_false@9
-   LDA   #$01
    BNE   .i3_and_end@10
 .i3_and_false@9:
-   LDA   #$00
+   LDX   #$00
 .i3_and_end@10:
-   STA   HOSTILE_Y
+   STX   HOSTILE_Y
    LDA   HOSTILE_APP
    JSR   appearance_to_fontchar
    STA   __local_check_hostile__0
@@ -1688,9 +1687,8 @@ apply_damage:
    LDY   #$04
    LDA   (__local_apply_damage__rec),Y
    CMP   #$15
-   BCS   .apply_damage@ssa_block@6
    LDA   #$04
-   BNE   .if_end@39
+   BCC   .if_end@39
 .apply_damage@ssa_block@6:
    LDY   #$0F
    LDA   (__local_apply_damage__rec),Y

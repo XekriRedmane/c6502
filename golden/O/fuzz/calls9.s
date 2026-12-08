@@ -263,9 +263,8 @@ f3:
    SBC   g2+2
    TXA
    SBC   g2+3
-   BCS   .or_true@5
    LDA   #$00
-   BEQ   .or_end@6
+   BCC   .or_end@6
 .or_true@5:
    LDA   #$01
 .or_end@6:

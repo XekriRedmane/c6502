@@ -652,16 +652,14 @@ main:
    LDY   #$00
    LDA   (gp7),Y
    AND   #$07
+   LDX   #$00
    CMP   #$02
-   BEQ   .case@10
+   BEQ   .loop@11_continue
    CMP   #$04
    BEQ   .case@12
    CMP   #$07
    BEQ   .case@13
    BNE   .default@14
-.case@10:
-   LDX   #$00
-   BEQ   .loop@11_continue
 .main@rot@1:
    DEC   __local_main__l27
    TAX

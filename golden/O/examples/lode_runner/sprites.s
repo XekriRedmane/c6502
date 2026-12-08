@@ -470,9 +470,8 @@ erase_sprite_at_pixel_coords:
    JSR   compute_shifted_sprite
    LDA   __local_erase_sprite_at_pixel_coords__0
    CMP   #$05
-   BCS   .cond_else@2
    LDA   #$02
-   BNE   .cond_end@3
+   BCC   .cond_end@3
 .cond_else@2:
    LDA   #$03
 .cond_end@3:

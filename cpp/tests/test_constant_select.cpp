@@ -4,9 +4,12 @@
 #include <string>
 #include <vector>
 
+#include "asdl/runtime.h"
+#include "asm_ast.h"
 #include "compile_case.h"
 #include "doctest.h"
 #include "pass_case.h"
+#include "passes/select_constant.h"
 #include "sim_case.h"
 
 namespace c6502::suite {
@@ -186,4 +189,172 @@ TEST_CASE("select_constant: a choice tested at its join is left to branch_value_
       "  ])\n"
       "])\n";
   check_pass_case("select_constant", kArgs, kContext, tested, tested);
+}
+
+namespace c6502::suite {
+
+namespace {
+
+// A `switch` of constants into one variable, an `if` chain of compares
+// of one byte, and the same chain whose register is read past the
+// store, each run on every value of interest.
+const char* const kLateSource = R"c(
+#include <stdint.h>
+uint8_t choice;
+uint8_t need;
+uint8_t keep;
+uint8_t step;
+void pick(uint8_t c) {
+    uint8_t v;
+    switch (c) {
+    case 'P': v = 1; break;
+    case 'W': v = 2; break;
+    case 'A': v = 3; break;
+    default: v = 0; break;
+    }
+    choice = v;
+}
+void unlock(uint8_t t) {
+    if (t == 0x6A) need = 1;
+    else if (t == 0x6B) need = 2;
+    else need = 0;
+}
+uint8_t cls(uint8_t t) {
+    uint8_t c;
+    if (t < 0x30) c = 0;
+    else if (t == 0x38 || t == 0x40) c = 2;
+    else c = 1;
+    keep = c;
+    return t;
+}
+void walk(int8_t x, int8_t t) {
+    step = x < 0 || x < t ? 0xFF : x != t;
+}
+int main(void) {
+    uint16_t sum = 0;
+    for (uint8_t k = 0x28; k < 0x70; k++) {
+        pick(k);
+        unlock(k);
+        sum = (uint16_t)(sum * 3 + choice + need * 5 + cls(k) + keep * 7);
+        walk((int8_t)(k - 0x40), 9);
+        sum = (uint16_t)(sum + step);
+    }
+    return sum & 0x7FFF;
+}
+)c";
+
+int late_expected() {
+  std::uint16_t sum = 0;
+  for (int k = 0x28; k < 0x70; ++k) {
+    const int choice = k == 'P' ? 1 : k == 'W' ? 2 : k == 'A' ? 3 : 0;
+    const int need = k == 0x6A ? 1 : k == 0x6B ? 2 : 0;
+    const int keep = k < 0x30 ? 0 : k == 0x38 || k == 0x40 ? 2 : 1;
+    sum = static_cast<std::uint16_t>(sum * 3 + choice + need * 5 + k + keep * 7);
+    const int x = static_cast<std::int8_t>(k - 0x40);
+    const int step = x < 0 || x < 9 ? 0xFF : x != 9;
+    sum = static_cast<std::uint16_t>(sum + step);
+  }
+  return sum & 0x7FFF;
+}
+
+}  // namespace
+
+TEST_CASE("constant select sim: the arms that late_select_constant takes give each constant") {
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(kLateSource, optimize).run().return_int() == late_expected());
+  }
+}
+
+TEST_CASE("constant select: a switch of constants loads each before its compare") {
+  // No case keeps an arm of its own that jumps to the store.
+  const std::string text = codegen(kLateSource, Pipeline::kOptimized);
+  for (const std::string& line : function_body(text, "pick")) {
+    CHECK_FALSE(line.starts_with("JMP"));
+    CHECK_FALSE(line.starts_with("BNE"));
+  }
+}
+
+}  // namespace c6502::suite
+
+namespace {
+
+namespace ir = ::c6502::asm_ast;
+
+// Runs `apply_late_select_constant` on `input`, a program in the dump
+// format, and compares its result with `expected`.
+void check_late(const std::string& input, const std::string& expected,
+                const c6502::passes::NameSet& promised = {}) {
+  const auto prog = c6502::asdl::load<ir::Program>(input);
+  CHECK(c6502::asdl::dump(c6502::passes::apply_late_select_constant(prog, promised)) ==
+        c6502::asdl::dump(c6502::asdl::load<ir::Program>(expected)));
+}
+
+// `CMP #80; BEQ .c1; CMP #87; BEQ .c2; LD{reg} #0; JMP .end; .c1: LD{reg}
+// #1; JMP .end; .c2: LD{reg} #2; .end: ST{reg} t`, a `switch` of
+// constants on A, with `after` after the store.
+std::string chain(const std::string& reg, const std::string& after = "") {
+  return "Program([\n"
+         "  Function(\"f\" false [] [\n"
+         "    Compare(Reg(A) Imm(80))\n"
+         "    Branch(EQ \".c1\")\n"
+         "    Compare(Reg(A) Imm(87))\n"
+         "    Branch(EQ \".c2\")\n"
+         "    Mov(Imm(0) Reg(" + reg + ") false)\n"
+         "    Jump(\".end\" [])\n"
+         "    Label(\".c1\")\n"
+         "    Mov(Imm(1) Reg(" + reg + ") false)\n"
+         "    Jump(\".end\" [])\n"
+         "    Label(\".c2\")\n"
+         "    Mov(Imm(2) Reg(" + reg + ") false)\n"
+         "    Label(\".end\")\n"
+         "    Mov(Reg(" + reg + ") Data(\"t\" 0) false)\n" + after +
+         "    Return(false false false)\n"
+         "  ])\n"
+         "])\n";
+}
+
+// The constants of `chain`, each loaded into `reg` before its compare.
+std::string chain_loaded(const std::string& reg, const std::string& after = "") {
+  return "Program([\n"
+         "  Function(\"f\" false [] [\n"
+         "    Mov(Imm(1) Reg(" + reg + ") false)\n"
+         "    Compare(Reg(A) Imm(80))\n"
+         "    Branch(EQ \".end\")\n"
+         "    Mov(Imm(0) Reg(" + reg + ") false)\n"
+         "    Compare(Reg(A) Imm(87))\n"
+         "    Branch(NE \".end\")\n"
+         "    Label(\".c2\")\n"
+         "    Mov(Imm(2) Reg(" + reg + ") false)\n"
+         "    Label(\".end\")\n"
+         "    Mov(Reg(" + reg + ") Data(\"t\" 0) false)\n" + after +
+         "    Return(false false false)\n"
+         "  ])\n"
+         "])\n";
+}
+
+}  // namespace
+
+TEST_CASE("late_select_constant: a case's arm goes, with its load before the compare") {
+  check_late(chain("X"), chain_loaded("X"));
+}
+
+TEST_CASE("late_select_constant: a join of A that the compares read takes X") {
+  check_late(chain("A"), chain_loaded("X"));
+  // X is read after the store, so the join takes Y.
+  const std::string reads_x = "    Mov(Reg(X) Data(\"u\" 0) false)\n";
+  check_late(chain("A", reads_x), chain_loaded("Y", reads_x));
+}
+
+TEST_CASE("late_select_constant: an arm stays where its rewrite isn't allowed") {
+  // X and Y are both read after the store, and A by the compares.
+  const std::string both = chain("A",
+                                 "    Mov(Reg(X) Data(\"u\" 0) false)\n"
+                                 "    Mov(Reg(Y) Data(\"v\" 0) false)\n");
+  check_late(both, both);
+  // The function sets N and Z at its returns (nz_return.h).
+  check_late(chain("X"), chain("X"), {"f"});
+  // `BEQ` after the store reads the loads' Z.
+  const std::string tested = chain("X", "    Branch(EQ \".z\")\n    Label(\".z\")\n");
+  check_late(tested, tested);
 }

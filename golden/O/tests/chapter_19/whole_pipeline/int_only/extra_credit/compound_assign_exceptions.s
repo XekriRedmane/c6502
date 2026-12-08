@@ -73,9 +73,9 @@ main:
    LDA   __local_main__w
    CMP   #$03
    BEQ   .if_end@1
-   LDA   #$01
+   LDX   #$01
 .xjump@0:
-   STA   HARGS+16
+   STX   HARGS+16
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
@@ -89,9 +89,8 @@ main:
    RTS
 .if_end@1:
    LDA   __local_main__x
+   LDX   #$02
    CMP   #$0A
-   BEQ   .if_end@2
-   LDA   #$02
    BNE   .xjump@0
 .if_end@2:
    LDA   __local_main__y_3
@@ -104,7 +103,7 @@ main:
    CMP   #$FF
    BEQ   .vthread@0
 .jcmp_skip@0:
-   LDA   #$03
+   LDX   #$03
    BNE   .xjump@0
 .vthread@0:
    LDA   __local_main__z_3
@@ -116,7 +115,7 @@ main:
    CMP   #$01
    BEQ   .if_end@4
 .jcmp_skip@1:
-   LDA   #$04
+   LDX   #$04
    BNE   .xjump@0
 .if_end@4:
    LDA   #$00

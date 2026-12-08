@@ -225,14 +225,13 @@ f2:
    ROL
    STA   $80
    LDA   $81
+   LDX   #$00
    CMP   $80
-   BEQ   .cmp_true@1
-   LDA   #$00
-   BEQ   .cmp_end@2
+   BNE   .cmp_end@2
 .cmp_true@1:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@2:
-   STA   $C0
+   STX   $C0
    LDA   (FP),Y
    ASL
    LDA   #$00

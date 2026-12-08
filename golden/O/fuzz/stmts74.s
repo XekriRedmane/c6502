@@ -50,7 +50,6 @@ __local_mix__2	EQU	$8F
 ; item fin0@tail0 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run0@run2 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run1 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
@@ -87,8 +86,10 @@ fin0:
    STA   __zpabi_mix__v_0
    JSR   mix
    LDA   g2
+   STA   __zpabi_mix__v_0
    JSR   fin0@run0
    LDA   g3
+   STA   __zpabi_mix__v_0
    JSR   fin0@run0
    LDA   g4
    STA   __zpabi_mix__v_0
@@ -106,7 +107,9 @@ fin0@tail0:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run0@run2
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
 
 mix:
@@ -132,15 +135,6 @@ mix:
    TYA
    EOR   __zpabi_mix__v_3
    STA   acc+1
-   RTS
-
-fin0@run0@run2:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
    RTS
 
 fin1:
@@ -197,7 +191,10 @@ fin2:
    LDA   gs6+4
    JSR   fin1@run1
    LDA   gs6+5
-   JSR   fin0@run0@run2
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_2
    JMP   fin0@tail0
 
 f8:
@@ -247,13 +244,13 @@ f8:
    DEC   gs6+4
 .carry_inc@0:
    LDA   gs6+5
+   LDX   #$00
    CMP   gs6+5
-   BEQ   .cmp_true@3
-   LDA   #$00
-   BEQ   .cmp_end@4
+   BNE   .cmp_end@4
 .cmp_true@3:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@4:
+   STX   __zpabi_mix__v_0
    JSR   fin0@run0
    LDX   #$00
    LDA   #$80

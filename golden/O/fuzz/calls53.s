@@ -189,14 +189,13 @@ f2:
    CMP   (__local_f2__pp),Y
    BNE   .cmp_true@9
    LDA   #$03
+   LDX   #$00
    CMP   __local_f2__0
-   BNE   .cmp_true@9
-   LDA   #$00
    BEQ   .cmp_end@10
 .cmp_true@9:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@10:
-   STA   __local_f2__1
+   STX   __local_f2__1
    LDA   g1
    AND   #$07
    TAX

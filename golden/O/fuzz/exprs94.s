@@ -39,14 +39,13 @@ check:
    CMP   v2+1
    BNE   .cmp_true@0
    LDA   v0
+   LDX   #$00
    CMP   v2
-   BNE   .cmp_true@0
-   LDA   #$00
    BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@1:
-   STA   __local_check__fail_0
+   STX   __local_check__fail_0
    LDA   v2
    CLC
    SBC   v5

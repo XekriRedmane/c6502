@@ -230,14 +230,13 @@ f5:
    CMP   g1+1
    BNE   .cmp_true@5
    LDA   g0
+   LDX   #$00
    CMP   g1
-   BNE   .cmp_true@5
-   LDA   #$00
    BEQ   .cmp_end@6
 .cmp_true@5:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@6:
-   STA   HARGS+1
+   STX   HARGS+1
    LDA   __local_f5__compound_literal_2
    STA   HARGS
    JSR   mul8

@@ -235,14 +235,13 @@ f2:
    STA   $83
    LDY   #$07
    LDA   (FP),Y
+   LDX   #$00
    CMP   (FP),Y
-   BEQ   .cmp_true@1
-   LDA   #$00
-   BEQ   .cmp_end@2
+   BNE   .cmp_end@2
 .cmp_true@1:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@2:
-   STA   $81
+   STX   $81
    LDA   #$64
    AND   (FP),Y
    STA   $80

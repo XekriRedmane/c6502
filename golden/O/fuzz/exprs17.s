@@ -130,14 +130,13 @@ check:
    CMP   __zpabi_check__v4_1
    BNE   .cmp_true@0
    LDA   __zpabi_check__v2_0
+   LDX   #$00
    CMP   __zpabi_check__v4_0
-   BNE   .cmp_true@0
-   LDA   #$00
    BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@1:
-   STA   __local_check__fail_0
+   STX   __local_check__fail_0
    TYA
    BMI   .sx_neg@3
    LDA   #$00

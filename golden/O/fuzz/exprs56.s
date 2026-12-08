@@ -68,14 +68,13 @@ check:
    ORA   __zpabi_check__v4_1
    BNE   .jcmp_skip@0
    LDA   __local_check__0
+   LDX   #$00
    CMP   #$01
-   BNE   .jcmp_skip@0
-   LDA   #$00
    BEQ   .if_end@0
 .jcmp_skip@0:
-   LDA   #$01
+   LDX   #$01
 .if_end@0:
-   STA   __local_check__fail
+   STX   __local_check__fail
    LDY   #$00
    LDA   __local_check__v0_0
    ORA   __local_check__v0_1

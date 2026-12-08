@@ -69,14 +69,13 @@ check:
    LDA   __zpabi_check__v4_1
    BNE   .jcmp_skip@0
    LDA   __zpabi_check__v4_0
+   LDX   #$00
    CMP   #$06
-   BNE   .jcmp_skip@0
-   LDA   #$00
    BEQ   .if_end@0
 .jcmp_skip@0:
-   LDA   #$01
+   LDX   #$01
 .if_end@0:
-   STA   __local_check__fail
+   STX   __local_check__fail
    LDY   #$00
    LDA   __zpabi_check__v1_1
    AND   __zpabi_check__v3_1

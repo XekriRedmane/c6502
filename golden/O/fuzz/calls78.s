@@ -452,14 +452,13 @@ f1:
    TYA
    CMP   __local_f1__p1
    BCS   .or_true@2
+   LDX   #$00
    CMP   #$01
-   BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
-   LDA   #$01
+   LDX   #$01
 .or_end@3:
-   STA   __local_f1__r
+   STX   __local_f1__r
    LDA   __zpabi_f1__p0_0
    AND   #$07
    TAX

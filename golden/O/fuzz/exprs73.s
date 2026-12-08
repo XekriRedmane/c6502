@@ -225,14 +225,13 @@ check:
    CMP   v1+1
    BNE   .cmp_true@10
    LDA   v3
+   LDX   #$00
    CMP   v1
-   BNE   .cmp_true@10
-   LDA   #$00
    BEQ   .cmp_end@11
 .cmp_true@10:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@11:
-   STA   __local_check__r_2
+   STX   __local_check__r_2
    LDA   v4
    ORA   v4+1
    ORA   v4+2

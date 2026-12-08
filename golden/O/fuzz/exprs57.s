@@ -62,7 +62,6 @@ __local_check__v0	EQU	$AE
 check@run0:
    SUBROUTINE
 
-   STA   HARGS
    LDA   #$00
    STA   HARGS+1
    LDY   #$00
@@ -403,13 +402,13 @@ check:
    CMP   __zpabi_check__v5_1
    BNE   .cmp_true@7
    LDA   __zpabi_check__v5_0
+   LDX   #$00
    CMP   __zpabi_check__v5_0
-   BNE   .cmp_true@7
-   LDA   #$00
    BEQ   .cmp_end@8
 .cmp_true@7:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@8:
+   STX   HARGS
    JSR   check@run0
    STY   HARGS+5
    STY   HARGS+6
@@ -505,6 +504,7 @@ check:
    STA   __local_check__fail_0
 .if_end@12:
    LDA   #$81
+   STA   HARGS
    JSR   check@run0
    STA   HARGS+5
    ASL

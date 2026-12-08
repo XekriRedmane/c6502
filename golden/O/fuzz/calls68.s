@@ -387,14 +387,13 @@ f3:
 
    STA   __local_f3__py
    LDA   g1
+   LDX   #$00
    CMP   g1
-   BEQ   .cmp_true@4
-   LDA   #$00
-   BEQ   .cmp_end@5
+   BNE   .cmp_end@5
 .cmp_true@4:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@5:
-   STA   __local_f3__1
+   STX   __local_f3__1
    LDA   g1
    CMP   g1
    BNE   .cmp_true@6
@@ -452,14 +451,13 @@ f3:
    SBC   #$00
    STA   __local_f3__0
    LDA   #$07
+   LDX   #$00
    CMP   __zpabi_f3__p0
-   BNE   .cmp_true@8
-   LDA   #$00
    BEQ   .cmp_end@9
 .cmp_true@8:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@9:
-   STA   HARGS+4
+   STX   HARGS+4
    LDA   __local_f3__py
    STA   HARGS
    LDA   __local_f3__2

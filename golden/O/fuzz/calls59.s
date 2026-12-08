@@ -335,14 +335,13 @@ f3:
    CMP   g0+1
    BNE   .or_true@1
    LDA   __local_f3__11
+   LDX   #$00
    CMP   g0
-   BNE   .or_true@1
-   LDA   #$00
    BEQ   .or_end@2
 .or_true@1:
-   LDA   #$01
+   LDX   #$01
 .or_end@2:
-   STA   __local_f3__7
+   STX   __local_f3__7
    INY
    LDA   (FP),Y
    STA   DPTR
@@ -925,14 +924,13 @@ f1:
    CMP   $83
    BNE   .cmp_true@19
    LDA   $89
+   LDX   #$00
    CMP   $84
-   BNE   .cmp_true@19
-   LDA   #$00
    BEQ   .cmp_end@20
 .cmp_true@19:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@20:
-   STA   $C0
+   STX   $C0
    LDA   $8A
    BMI   .sx_neg@22
    LDA   #$00
@@ -955,14 +953,13 @@ f1:
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
+   LDX   #$00
    CMP   $8B
-   BNE   .cmp_true@24
-   LDA   #$00
    BEQ   .cmp_end@25
 .cmp_true@24:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@25:
-   STA   $80
+   STX   $80
    LDY   #$0A
    LDA   (FP),Y
    CLC

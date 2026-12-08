@@ -952,9 +952,8 @@ keep_digging:
 .if_end@66:
    CMP   __local_keep_digging__5
    BEQ   .if_end@67
-   TAX
-   DEX
-   LDA   dig_tables,X
+   LDX   __local_keep_digging__state
+   LDA   dig_tables-1,X
    LDX   __local_keep_digging__3
    LDY   __local_keep_digging__2
    JSR   erase_sprite_at_pixel_coords

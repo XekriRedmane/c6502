@@ -198,7 +198,7 @@ end
 job examples/lode_runner/player.c
 run ["c6502", "examples/lode_runner/player.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 b813315d4a4f9bb5d76faec3e46f69e52978525771c228f1559fdd372dae5763 91867
+file out.txt sha256 8123900f2f27564e2e07095f9eb207214905ec0884519235d59889e7732aba75 91591
 end
 job examples/lode_runner/screen.c
 run ["c6502", "examples/lode_runner/screen.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -278,7 +278,7 @@ end
 job examples/zork/zstring.c
 run ["c6502", "examples/zork/zstring.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 263ff76722e77c3a0d4e931381668466d1cf0148159940f90148fb49aa3abe8e 25897
+file out.txt sha256 d66ceeba2c9752959c625fde0cc03ca30c4f1cf31e656932400a6fb980bf7e57 25623
 end
 job tests/chapter_1/invalid_lex/at_sign.c
 run ["c6502", "tests/chapter_1/invalid_lex/at_sign.c", "--tac", "-O", "-o", "out.txt"]

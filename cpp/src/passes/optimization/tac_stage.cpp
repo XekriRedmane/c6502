@@ -19,6 +19,7 @@
 #include "passes/optimization/divmod_hoist.h"
 #include "passes/optimization/fold_producer_jumps.h"
 #include "passes/optimization/framework.h"
+#include "passes/optimization/index_offset.h"
 #include "passes/optimization/induction.h"
 #include "passes/optimization/page_loops.h"
 #include "passes/optimization/inline_functions.h"
@@ -284,6 +285,7 @@ std::vector<StageSignature> signatures() {
       tac_pass("tac_narrow_widened_arith", &run_tac_pass<&apply_narrow_widened_arith>),
       tac_pass("tac_narrow_byte_range", &run_tac_pass<&narrow_byte_range>),
       tac_pass("tac_narrow_byte_bitwise", &run_tac_pass<&narrow_byte_bitwise>),
+      tac_pass("tac_fold_index_offset", &run_tac_pass<&fold_index_offset>),
       tac_pass("tac_phi_offset", &run_tac_pass<&phi_offset>),
       tac_pass("tac_static_indexed_access", &run_tac_pass<&static_indexed_access>),
       tac_pass("tac_recognize_indirect_indexed", &run_tac_pass<&recognize_indirect_indexed>),

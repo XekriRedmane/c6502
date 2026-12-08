@@ -100,26 +100,32 @@ uint8_t cell_here(void)
     return cell_type(ZP_PLR_X, ZP_PLR_Y);
 }
 
-/* Returns the cell code of a random cell of the map, which it stores
- * in *at. */
-static uint8_t cell_rand(struct cell *at)
+/* A cell of the map with its cell code. */
+struct coded_cell {
+    struct cell at;
+    uint8_t code;
+};
+
+/* Returns a random cell of the map with its cell code. The original
+ * draws the row first. */
+static struct coded_cell cell_rand(void)
 {
-    at->y = rnd() & 0x3F;
-    at->x = rnd() & 0x3F;
-    return cell_type(at->x, at->y);
+    uint8_t y = rnd() & 0x3F;
+    uint8_t x = rnd() & 0x3F;
+    return (struct coded_cell){{x, y}, cell_type(x, y)};
 }
 
 struct cell find_land(void)
 {
-    struct cell at;
+    struct coded_cell c;
     uint8_t tries = 0;
     do {
-        uint8_t code = cell_rand(&at);
+        c = cell_rand();
         /* Not water, mountains, or an object. */
-        if (code != 0 && code < 8 && code != 3)
+        if (c.code != 0 && c.code < 8 && c.code != 3)
             break;
     } while (--tries != 0);
-    return at;
+    return c.at;
 }
 
 /* Moves the player to (x, y) and charges the step, whose food and
@@ -253,16 +259,17 @@ static void mon_spawn(void)
     if ((int8_t)top < 0)
         top = 0;
     uint8_t bottom = py + 4 + carry;
-    struct cell at;
+    struct coded_cell c;
     for (;;) {
-        if (cell_rand(&at) != terrain)
+        c = cell_rand();
+        if (c.code != terrain)
             continue;
-        if (at.x < left || at.x >= right || at.y < top || at.y >= bottom)
+        if (c.at.x < left || c.at.x >= right || c.at.y < top || c.at.y >= bottom)
             break;
         if (--spawn_tries == 0)
             return;
     }
-    if (!obj_spawn(code, at.x, at.y))
+    if (!obj_spawn(code, c.at.x, c.at.y))
         return;
     uint8_t hp = ((player.exp >> 8) + TIER_HP[MON_TIER[6 + kind]]) >> 1;
     if (hp >= 5)

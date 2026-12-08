@@ -81,6 +81,7 @@
 #include "passes/inc_low_byte_test.h"
 #include "passes/inc_peephole.h"
 #include "passes/index_inc_cmp_y.h"
+#include "passes/index_swap.h"
 #include "passes/ir_check.h"
 #include "passes/join_store.h"
 #include "passes/label_offset_fold.h"
@@ -151,6 +152,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        }},
       {"copied_y_index",
        [zp_cells, zp_addrs](P p) { return apply_copied_y_index(std::move(p), zp_addrs); }},
+      {"index_swap",
+       [zp_cells, zp_addrs](P p) { return apply_index_swap(std::move(p), zp_addrs); }},
       {"shift_in_a", [](P p) { return apply_shift_in_a(std::move(p)); }},
       {"redundant_load_after_rmw",
        [](P p) { return apply_redundant_load_after_rmw(std::move(p)); }},

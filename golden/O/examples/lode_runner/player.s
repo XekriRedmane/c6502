@@ -880,11 +880,8 @@ keep_digging:
    STA   __local_keep_digging__1
    LDX   __local_keep_digging__1
    LDA   dig_tables+36,X
-   PHA
-   LDY   dig_tables+49,X
-   TYA
-   TAX
-   PLA
+   LDY   __local_keep_digging__1
+   LDX   dig_tables+49,Y
    JSR   append_note
    LDA   __local_keep_digging__6
    BEQ   .if_else@61

@@ -49,6 +49,11 @@ int main(void) {
   CHECK(std::count_if(body.begin(), body.end(), [](const std::string& line) {
           return line.find("food_tbl") != std::string::npos;
         }) == 1);
+  // Once the setup sits above the branch, index_swap indexes with Y and
+  // loads the time straight into X, so A no longer has to be saved.
+  CHECK(std::none_of(body.begin(), body.end(), [](const std::string& line) {
+    return line.find("PHA") != std::string::npos;
+  }));
 }
 
 }  // namespace c6502::suite

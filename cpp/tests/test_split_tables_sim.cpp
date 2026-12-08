@@ -43,7 +43,7 @@ TEST_CASE("split_tables: uint16 table") {
   for (int v : values) total += v;
   check(src, 0x1234 + total + 0x8001 + 0x0304);
   auto body = between(codegen_o(src), "\nget:\n", "RTS");
-  CHECK(contains(body, "T+8,X"));
+  CHECK(contains(body, "T+8,Y"));
   CHECK(!contains(body, "ASL"));
 }
 
@@ -57,7 +57,7 @@ TEST_CASE("split_tables: long table") {
         )c";
   check(src, 11 + 0x1234 + 0xBEEF);
   auto body = between(codegen_o(src), "\nget:\n", "RTS");
-  CHECK(contains(body, "T+200,X"));
+  CHECK(contains(body, "T+200,Y"));
 }
 
 TEST_CASE("split_tables: long table read in a loop") {

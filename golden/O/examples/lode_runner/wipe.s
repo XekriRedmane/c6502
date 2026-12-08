@@ -830,13 +830,9 @@ spinning_game_over:
    LDA   #$00
    STA   __local_spinning_game_over__i
 .spinning_game_over@rot@3:
-   LDX   __local_spinning_game_over__i
-   LDA   SPIN_ORDER,X
-   PHA
-   LDY   SPIN_ORDER+20,X
-   TYA
-   TAX
-   PLA
+   LDY   __local_spinning_game_over__i
+   LDA   SPIN_ORDER,Y
+   LDX   SPIN_ORDER+20,Y
    JSR   show_anim_line
    BCS   .tail@0
    INC   __local_spinning_game_over__i
@@ -849,13 +845,9 @@ spinning_game_over:
    LDA   #$00
    STA   __local_spinning_game_over__i
 .spinning_game_over@rot@4:
-   LDX   __local_spinning_game_over__i
-   LDA   SPIN_ORDER,X
-   PHA
-   LDY   SPIN_ORDER+20,X
-   TYA
-   TAX
-   PLA
+   LDY   __local_spinning_game_over__i
+   LDA   SPIN_ORDER,Y
+   LDX   SPIN_ORDER+20,Y
    JSR   show_anim_line
    BCC   .if_end@21
 .tail@0:

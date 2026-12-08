@@ -62,8 +62,8 @@ struct AsmContext {
   // above, with their addresses, or null when there are none.
   std::shared_ptr<const SymbolAddrs> fixed;
   // The registers ("X", "Y") each function declared `preserves_x` or
-  // `preserves_y` returns unchanged, by name, or null when no function
-  // is (passes/register_promises.h).
+  // `preserves_y` returns unchanged, by name, or null when there are
+  // none (passes/register_promises.h).
   std::shared_ptr<const RegisterPromises> promises;
 
   bool is_user_zp_global(std::string_view name) const;

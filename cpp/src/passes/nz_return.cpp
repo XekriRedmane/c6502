@@ -410,8 +410,6 @@ asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised
       continue;
     }
     const Walk w = walk(*fn, false, callee_ok, noreturn);
-    // A function that gives X back (register_promises.h) sets the flags
-    // with `TAY`, and one that gives both X and Y back with `ORA #0`.
     const bool x = keeps_x.contains(fn->name);
     const bool y = keeps_y.contains(fn->name);
     const ir::Type_instruction set_nz =

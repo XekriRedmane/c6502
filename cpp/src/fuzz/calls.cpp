@@ -332,9 +332,10 @@ GeneratedProgram make_program(Int seed) {
     }
   }
 
-  // So do `preserves_x` and `preserves_y`. X is left out for a 2-byte
-  // result, whose high byte comes back in X, and both are left out for a
-  // function with an inline string, which can't save a register.
+  // `preserves_x` and `preserves_y` come from a stream of their own as
+  // well. X is left out for a 2-byte result, whose high byte comes back
+  // in X, and both are left out for a function with an inline string,
+  // which can't save a register.
   py_random::Random prng(seed * 86028121 + 31);
   std::vector<std::string> promises(n);
   for (int i = 0; i < n; ++i) {

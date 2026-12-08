@@ -43,7 +43,7 @@ OrderedSymbolAddrs zp_equs(const ZpGlobals& zp) {
 
 // Returns the registers that the C function `name` promises to give
 // back, which the link checks every unit agrees on. A routine at a fixed
-// address isn't checked, since its code, not a unit, keeps the promise.
+// address is left out, since no unit compiles its code.
 std::vector<std::string> linked_promise(const SymbolTable& symbols, const std::string& name) {
   const Symbol* sym = symbols.find(name);
   const auto* fun = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;

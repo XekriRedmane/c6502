@@ -24,8 +24,7 @@ void append(Instrs& out, Instrs more) {
 // unchanged, from `[[c6502::preserves_x]]` and `preserves_y`, sorted.
 // Without `-O`, only a routine at a fixed address counts, because the
 // link checks that units agree on a C function's promise only for
-// units compiled with `-O` (passes/register_promises.h keeps it at
-// the definition).
+// units compiled with `-O`.
 std::vector<std::string> preserved_registers(const Translator& t, const std::string& fn_name) {
   if (t.symbols == nullptr) {
     return {};

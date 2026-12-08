@@ -55,8 +55,9 @@ bool has_frame(const ir::Ret& r) { return r.arg_bytes + r.local_bytes != 0; }
 bool writes_itself(const ir::Type_instruction& ins, std::string_view r) {
   const bool x = r == "X";
   if (const auto* ret = as<ir::Ret>(ins)) {
-    // The teardown keeps FP's low byte in X and reloads FP through
-    // `(FP),Y`, and keeps X only for a result's high byte.
+    // The teardown reads the frame through `(FP),Y` and carries FP's low
+    // byte in X, and it gives X back only when X holds a result's high
+    // byte.
     return has_frame(*ret) && (!x || !ret->save_x);
   }
   if (const auto* p = as<ir::FunctionPrologue>(ins)) {

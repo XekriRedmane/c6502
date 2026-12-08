@@ -120,13 +120,13 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_jump_tables(std::move(prog), nz, keeps);
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
-  // jump_table_returns runs after the last pass that reads liveness,
-  // and park_slot reads it.
+  // jump_table_returns runs after the last passes that read liveness,
+  // park_slot and register_promises.
   pass_order::ran("park_slot");
   prog = apply_park_slot(std::move(prog), ctx, args.slot_symbols);
-  // register_promises reads liveness at each exit, and runs before
-  // jump_table_returns, whose case `RTS` would look like an exit, and
-  // before nz_returns, which sets N and Z after the register comes back.
+  // register_promises also runs before jump_table_returns because a
+  // case's `RTS` would look like an exit, and before nz_returns, which
+  // sets N and Z after the register comes back.
   pass_order::ran("register_promises");
   NameSet inline_string_fns;
   for (const auto& [name, layout] : args.abi) {

@@ -118,8 +118,8 @@ int main(void) {
     return n;
 }
 )c";
-  // One that gives both X and Y back sets them with `ORA #0`, or with
-  // the `LDA` that ends its restore.
+  // One that gives both X and Y back sets N and Z with `ORA #0`, or
+  // with the `LDA` that ends its restore.
   const std::string both = replace_all(src, "c6502::preserves_x]]",
                                        "c6502::preserves_x, c6502::preserves_y]]");
   for (const auto& text : {src, both}) {

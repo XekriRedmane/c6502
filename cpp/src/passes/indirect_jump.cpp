@@ -29,8 +29,8 @@ std::optional<std::size_t> dptr_byte(const Operand& op) {
   return static_cast<std::size_t>(d->offset);
 }
 
-// A static object's byte or a zero-page byte, which `JMP (addr)` can
-// read, other than DPTR's.
+// Returns whether `op` is a byte of zero page or of a static object
+// other than DPTR.
 bool is_memory_byte(const Operand& op) {
   if (const auto* d = as<ir::Data>(op)) {
     return d->name != "DPTR";
@@ -55,8 +55,8 @@ std::optional<std::size_t> reg_index(const Operand& op) {
 }
 
 // Returns whether `instr` loads a register from memory or stores a
-// register or a byte of memory into DPTR, which are all that a copy of
-// a pointer into DPTR holds.
+// register or a byte of memory into DPTR, the only instructions that a
+// copy of a pointer into DPTR is made of.
 bool is_staging(const ir::Type_instruction& instr) {
   const auto* mov = as<ir::Mov>(instr);
   if (mov == nullptr || mov->is_volatile) {
@@ -78,10 +78,8 @@ bool next_byte(const Operand& lo, const Operand& hi) {
   return b != nullptr && b->address + b->offset == a.address + a.offset + 1;
 }
 
-// Returns whether the unit itself places `op`, and at an address whose
-// low byte isn't $FF, where `JMP (op)` would read the target's high
-// byte from the start of the page. The assembler that takes the -S
-// text places every other static, and nothing keeps it off $xxFF.
+// Returns whether the unit itself places `op`, at an address whose low
+// byte isn't $FF.
 bool known_clear_of_page_end(const Operand& op, const AsmContext& ctx) {
   std::optional<asdl::Int> addr;
   if (const auto* z = as<ir::ZP>(op)) {
@@ -97,9 +95,10 @@ bool known_clear_of_page_end(const Operand& op, const AsmContext& ctx) {
   return addr && (*addr & 0xFF) != 0xFF;
 }
 
-// Returns the two bytes that the copies in `instrs[from, to)` leave in
-// DPTR, low byte first, when both are memory bytes that a run of the
-// copies reads. The registers start unknown.
+// Returns the low byte of the pointer that the copies in
+// `instrs[from, to)` leave in DPTR, when DPTR's two bytes are copies of
+// two consecutive bytes of memory, else none. A copy from a register
+// that the run hasn't loaded gives none.
 std::optional<Operand> pointer_source(const std::vector<ir::Type_instruction>& instrs,
                                       std::size_t from, std::size_t to) {
   std::array<std::optional<Operand>, 3> regs;

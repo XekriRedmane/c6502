@@ -8,10 +8,10 @@ namespace c6502::passes {
 // Rewrites each tail call through a function pointer, the `Jump` to the
 // runtime's `icall` trampoline that `apply_tail_call` makes of `JSR
 // icall; RTS`, as `JumpIndirect` through DPTR, the `JMP (DPTR)` that
-// `icall` runs. When the instructions after the last label before the
-// jump do nothing but copy two consecutive bytes of zero page, or of
-// an object at a fixed address, into DPTR, the jump goes through those
-// bytes, and the copy is dropped. A callee reached through a pointer
+// `icall` runs. When the run of copies right before the jump leaves in
+// DPTR two consecutive bytes of zero page, or of an object at a fixed
+// address, the jump goes through those bytes, and the copies are
+// dropped. A callee reached through a pointer
 // takes its arguments on the soft stack and reads neither A, X, Y, nor
 // DPTR on entry, so the copy has no other reader.
 //

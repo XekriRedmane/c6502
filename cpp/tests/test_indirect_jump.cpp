@@ -27,7 +27,7 @@ ir::Type_instruction mov(ir::Type_operand src, ir::Type_operand dst) {
 
 ir::Type_instruction icall_jump() { return ir::Jump{.target = "icall", .reg_args = {}}; }
 
-// `LDA src; STA DPTR; LDA src+1; STA DPTR+1`.
+// `LDA lo; STA DPTR; LDA hi; STA DPTR+1`.
 std::vector<ir::Type_instruction> staging(const ir::Type_operand& lo, const ir::Type_operand& hi) {
   return {mov(lo, reg_a()), mov(reg_a(), data("DPTR", 0)), mov(hi, reg_a()),
           mov(reg_a(), data("DPTR", 1))};

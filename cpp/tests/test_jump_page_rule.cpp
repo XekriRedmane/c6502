@@ -36,7 +36,8 @@ bool contains(const std::string& text, const std::string& needle) {
   return text.find(needle) != std::string::npos;
 }
 
-// A unit whose `vec` goes `pad` bytes into .data, after `pad`.
+// Returns a unit whose `vec`, the pointer `main` jumps through, follows
+// `pad` zero bytes at the end of .text.
 std::string vec_unit(int pad) {
   std::string text = "main:\n  SUBROUTINE\n  JMP (vec)\ntarget:\n  SUBROUTINE\n  RTS\n";
   if (pad > 0) {
@@ -60,7 +61,7 @@ std::int64_t vec_at(int pad) {
 }  // namespace
 
 TEST_CASE("jump_page_rule: the linker moves a JMP (addr) operand off $xxFF") {
-  // `pad` starts where `vec` goes with no pad.
+  // `pad` zero bytes in front of `vec` would put it at $xxFF.
   const std::int64_t base = vec_at(0);
   int pad = static_cast<int>((0xFF - base) & 0xFF);
   if (pad == 0) pad = 0x100;

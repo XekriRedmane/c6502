@@ -172,8 +172,8 @@ module ASM {
         -- JumpIndirect(src) is `JMP (src)`, a tail call through the
         -- pointer in the two bytes at `src`, a `Data` or `ZP` operand.
         -- `passes/indirect_jump.h` makes it of a `Jump` to the `icall`
-        -- trampoline, as the region's last step, so no other asm pass
-        -- meets one. The linker keeps `src` off an address whose low
+        -- trampoline, late in the region, and names the passes after it
+        -- that meet one. The linker keeps `src` off an address whose low
         -- byte is $FF, where the NMOS 6502 reads the target's high byte
         -- from the start of the page.
         | JumpIndirect(operand src)

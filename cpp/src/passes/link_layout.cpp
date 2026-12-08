@@ -54,8 +54,9 @@ size, and a message about a section that runs past its region or a `.
 The same padding moves an item that some unit's `JMP (name+k)` reads
 its target from, when `name+k` would have the low byte $FF, since the
 NMOS 6502 reads the target's high byte from the start of that page.
-The fewest zero bytes that meet both rules go in front of the chain.
-An item the script fixes stays where it is, and `ld::relocate` rejects
+The fewest zero bytes that meet both rules go in front of the chain,
+or, when no number of bytes meets both, the fewest that keep the loops
+in their pages. An item the script fixes stays where it is, and `ld::relocate` rejects
 the jump if its pointer lands on $xxFF.
 
 A section that runs past the end of its region, or whose load bytes

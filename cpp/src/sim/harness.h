@@ -99,7 +99,8 @@ class Simulation {
 // `symbols` give (their SSP, FP, HARGS, and DPTR, or the classic ones),
 // with the runtime's helpers and `symbols` as extra symbols, and loads
 // it. `symbols` are those the code generation stage returns. Throws
-// `std::invalid_argument` when the program has no `main`.
+// `std::invalid_argument` when the program has no `main`, or when it
+// covers `kSspInit`, the soft stack's start.
 Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbolAddrs& symbols,
                      std::int64_t origin = kDefaultOrigin);
 

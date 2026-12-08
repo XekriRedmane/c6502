@@ -1663,6 +1663,98 @@ BcdSubtractBorrow read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdSubtractB
   return read_body_BcdSubtractBorrow(r);
 }
 
+void write(::c6502::asdl::Writer& w, const AddCarry&) {
+  w.write_name("AddCarry");
+}
+
+static AddCarry read_body_AddCarry(::c6502::asdl::Reader& r) {
+  (void)r;
+  return AddCarry{};
+}
+
+void repr(std::string& out, const AddCarry&) {
+  out += "AddCarry(";
+  out += ")";
+}
+
+void pretty(std::string& out, const AddCarry&, int) {
+  out += "AddCarry()";
+}
+
+AddCarry read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AddCarry>) {
+  r.expect_name("AddCarry");
+  return read_body_AddCarry(r);
+}
+
+void write(::c6502::asdl::Writer& w, const SubtractBorrow&) {
+  w.write_name("SubtractBorrow");
+}
+
+static SubtractBorrow read_body_SubtractBorrow(::c6502::asdl::Reader& r) {
+  (void)r;
+  return SubtractBorrow{};
+}
+
+void repr(std::string& out, const SubtractBorrow&) {
+  out += "SubtractBorrow(";
+  out += ")";
+}
+
+void pretty(std::string& out, const SubtractBorrow&, int) {
+  out += "SubtractBorrow()";
+}
+
+SubtractBorrow read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SubtractBorrow>) {
+  r.expect_name("SubtractBorrow");
+  return read_body_SubtractBorrow(r);
+}
+
+void write(::c6502::asdl::Writer& w, const AddOverflow&) {
+  w.write_name("AddOverflow");
+}
+
+static AddOverflow read_body_AddOverflow(::c6502::asdl::Reader& r) {
+  (void)r;
+  return AddOverflow{};
+}
+
+void repr(std::string& out, const AddOverflow&) {
+  out += "AddOverflow(";
+  out += ")";
+}
+
+void pretty(std::string& out, const AddOverflow&, int) {
+  out += "AddOverflow()";
+}
+
+AddOverflow read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AddOverflow>) {
+  r.expect_name("AddOverflow");
+  return read_body_AddOverflow(r);
+}
+
+void write(::c6502::asdl::Writer& w, const SubtractOverflow&) {
+  w.write_name("SubtractOverflow");
+}
+
+static SubtractOverflow read_body_SubtractOverflow(::c6502::asdl::Reader& r) {
+  (void)r;
+  return SubtractOverflow{};
+}
+
+void repr(std::string& out, const SubtractOverflow&) {
+  out += "SubtractOverflow(";
+  out += ")";
+}
+
+void pretty(std::string& out, const SubtractOverflow&, int) {
+  out += "SubtractOverflow()";
+}
+
+SubtractOverflow read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SubtractOverflow>) {
+  r.expect_name("SubtractOverflow");
+  return read_body_SubtractOverflow(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Type_binary_operator& v) {
   switch (v.index()) {
     case 0:
@@ -1724,6 +1816,18 @@ void write(::c6502::asdl::Writer& w, const Type_binary_operator& v) {
       return;
     case 19:
       write(w, *std::get_if<19>(&v));
+      return;
+    case 20:
+      write(w, *std::get_if<20>(&v));
+      return;
+    case 21:
+      write(w, *std::get_if<21>(&v));
+      return;
+    case 22:
+      write(w, *std::get_if<22>(&v));
+      return;
+    case 23:
+      write(w, *std::get_if<23>(&v));
       return;
   }
 }
@@ -1790,6 +1894,18 @@ void repr(std::string& out, const Type_binary_operator& v) {
     case 19:
       repr(out, *std::get_if<19>(&v));
       return;
+    case 20:
+      repr(out, *std::get_if<20>(&v));
+      return;
+    case 21:
+      repr(out, *std::get_if<21>(&v));
+      return;
+    case 22:
+      repr(out, *std::get_if<22>(&v));
+      return;
+    case 23:
+      repr(out, *std::get_if<23>(&v));
+      return;
   }
 }
 
@@ -1855,6 +1971,18 @@ void pretty(std::string& out, const Type_binary_operator& v, int depth) {
     case 19:
       pretty(out, *std::get_if<19>(&v), depth);
       return;
+    case 20:
+      pretty(out, *std::get_if<20>(&v), depth);
+      return;
+    case 21:
+      pretty(out, *std::get_if<21>(&v), depth);
+      return;
+    case 22:
+      pretty(out, *std::get_if<22>(&v), depth);
+      return;
+    case 23:
+      pretty(out, *std::get_if<23>(&v), depth);
+      return;
   }
 }
 
@@ -1895,6 +2023,9 @@ Type_binary_operator read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_bina
       if (name == "LessThan") {
         return read_body_LessThan(r);
       }
+      if (name == "AddCarry") {
+        return read_body_AddCarry(r);
+      }
       break;
     case 9:
       if (name == "BitwiseOr") {
@@ -1928,10 +2059,21 @@ Type_binary_operator read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_bina
       if (name == "BcdAddCarry") {
         return read_body_BcdAddCarry(r);
       }
+      if (name == "AddOverflow") {
+        return read_body_AddOverflow(r);
+      }
       break;
     case 14:
       if (name == "GreaterOrEqual") {
         return read_body_GreaterOrEqual(r);
+      }
+      if (name == "SubtractBorrow") {
+        return read_body_SubtractBorrow(r);
+      }
+      break;
+    case 16:
+      if (name == "SubtractOverflow") {
+        return read_body_SubtractOverflow(r);
       }
       break;
     case 17:

@@ -106,9 +106,9 @@ static uint8_t dng_prompt(void)
             cursor_col1();
         }
         if (key != 0) {
-            uint8_t cmd = get_command(key);
-            if (cmd != CMD_NONE)
-                return cmd;
+            struct command c = get_command(key);
+            if (!c.none)
+                return c.cmd;
         }
     }
 }

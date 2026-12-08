@@ -9,6 +9,7 @@
 #include <iostream>
 #include <iterator>
 #include <set>
+#include <sstream>
 #include <stdexcept>
 #include <utility>
 
@@ -29,6 +30,7 @@
 #include "diagnostics.h"
 #include "errors.h"
 #include "lexer.h"
+#include "passes/asm_dump.h"
 #include "passes/codegen_stage.h"
 #include "passes/front_end.h"
 #include "passes/ir_check.h"
@@ -244,6 +246,9 @@ struct Args {
   std::optional<std::string> script;
   std::optional<std::string> origin;
   std::vector<std::string> defsyms;
+  // The function whose asm `--dump-asm` writes after each pass, or
+  // empty.
+  std::string dump_asm;
   std::vector<std::string> pcpp_args;
 };
 
@@ -302,6 +307,10 @@ argparse::Parser compile_parser(const std::string& prog) {
                "ADDR", "_number", [](const std::string& s) { return number(s).has_value(); });
   ap.add_append({"--defsym"}, "defsym", "define NAME as the address VALUE when linking",
                 "NAME=VALUE");
+  ap.add_store({"--dump-asm"}, "dump_asm",
+               "write the asm of FUNCTION to stderr after each asm pass, or that the pass "
+               "changed nothing",
+               "FUNCTION");
   return ap;
 }
 
@@ -325,6 +334,7 @@ Args parse_args(const std::vector<std::string>& argv, int columns) {
   if (const std::string* v = ns.value("script")) args.script = *v;
   if (const std::string* v = ns.value("origin")) args.origin = *v;
   if (const auto* v = ns.list("defsym")) args.defsyms = *v;
+  if (const std::string* v = ns.value("dump_asm")) args.dump_asm = *v;
   return args;
 }
 
@@ -601,9 +611,11 @@ class Compile {
     std::vector<diagnostics::CompileWarning> found;
     std::optional<Raised> error;
     std::string text;
+    std::ostringstream dump;
     try {
       if (args.stage == "codegen") {
         const passes::ir_check::Enabled checks(options_.check_ir);
+        const passes::asm_dump::Scope dumping(args.dump_asm, dump);
         passes::CodegenOptions codegen;
         codegen.optimize = args.optimize;
         codegen.inline_calls = options_.inline_calls;
@@ -621,6 +633,7 @@ class Compile {
     } catch (const CompileError& e) {
       error = raised_of(e);
     }
+    write(Stream::kErr, dump.str());
     write(Stream::kErr, err);
     print_warnings(path, found);
     if (error) throw *error;
@@ -650,11 +663,14 @@ class Compile {
     std::vector<diagnostics::CompileWarning> found;
     std::optional<std::string> text;
     std::optional<Raised> error;
+    std::ostringstream dump;
     try {
+      const passes::asm_dump::Scope dumping(args.dump_asm, dump);
       text = generate(in.data, front, codegen, err, found).emitted.text;
     } catch (const CompileError& e) {
       error = raised_of(e);
     }
+    write(Stream::kErr, dump.str());
     write(Stream::kErr, err);
     print_warnings(in.path, found);
     if (error) throw *error;

@@ -48,6 +48,7 @@
 #include "passes/adc_commute.h"
 #include "passes/and_sign_bit_branch.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_dump.h"
 #include "passes/asm_remat.h"
 #include "passes/branch_hoist.h"
 #include "passes/branch_invert.h"
@@ -240,6 +241,7 @@ asm_ast::Program run_to_fixed_point(asm_ast::Program prog,
     ir::Program new_prog = prog;
     for (const auto& pass : sweep) {
       new_prog = pass.run(std::move(new_prog));
+      asm_dump::after(pass.name, new_prog);
     }
     ir_check::check_asm(new_prog, "a peephole sweep");
     if (new_prog == prog) {

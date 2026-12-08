@@ -879,6 +879,29 @@ FoldResult fold(const ir::Type_instruction& instr, const SymbolTable* symbols) {
         return replaced(
             copy_of(truth_as_dst(ir::ConstInt{.value = out ? 1 : 0}, b.dst, symbols), b.dst));
       }
+      if (k == BK::AddCarry || k == BK::SubtractBorrow || k == BK::AddOverflow ||
+          k == BK::SubtractOverflow) {
+        // The dst is a bool, so the operands' constants give the width.
+        const auto l1 = bit_precise::integer_const_layout(*c1);
+        const auto l2 = bit_precise::integer_const_layout(*c2);
+        if (!l1 || !l2) {
+          return kUnchanged;
+        }
+        const int bits = 8 * std::max(l1->bytes, l2->bytes);
+        bool out = false;
+        if (k == BK::AddCarry || k == BK::SubtractBorrow) {
+          const asdl::Int x = bit_precise::wrap(raw(*c1), bits, false);
+          const asdl::Int y = bit_precise::wrap(raw(*c2), bits, false);
+          out = k == BK::AddCarry ? x + y >= (asdl::Int(1) << bits) : x < y;
+        } else {
+          const asdl::Int x = bit_precise::wrap(raw(*c1), bits, true);
+          const asdl::Int y = bit_precise::wrap(raw(*c2), bits, true);
+          const asdl::Int r = k == BK::AddOverflow ? x + y : x - y;
+          out = bit_precise::wrap(r, bits, true) != r;
+        }
+        return replaced(
+            copy_of(truth_as_dst(ir::ConstInt{.value = out ? 1 : 0}, b.dst, symbols), b.dst));
+      }
       if (k == BK::BcdAdd || k == BK::BcdSubtract) {
         auto res = fold_bcd(b.op, *c1, *c2, b.dst, symbols);
         if (!res) {

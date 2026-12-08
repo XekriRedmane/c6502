@@ -1279,12 +1279,13 @@ std::pair<std::map<int, DivmodPair>, std::set<int>> Translator::plan_divmod_pair
   return {pairs, skip};
 }
 
-// c99_to_tac writes a checked BCD builtin as its carry (or borrow) and
-// then its sum (or difference) of the same operands, and one chain
+// c99_to_tac writes a checked BCD builtin, and a `ckd_add` or `ckd_sub`
+// whose operands fit its result, as its carry, borrow, or overflow and
+// then its sum or difference of the same operands, and one chain
 // computes both when the two are still next to each other and write
 // different variables.
-std::set<int> Translator::plan_bcd_carries(const std::vector<tac::Type_instruction>& instrs,
-                                           const std::set<int>& exclude) {
+std::set<int> Translator::plan_checked_pairs(const std::vector<tac::Type_instruction>& instrs,
+                                             const std::set<int>& exclude) {
   std::set<int> fused;
   for (int i = 0; i + 1 < static_cast<int>(instrs.size()); ++i) {
     const auto* c = as<tac::Binary>(instrs[i]);
@@ -1294,11 +1295,29 @@ std::set<int> Translator::plan_bcd_carries(const std::vector<tac::Type_instructi
       continue;
     }
     if ((isa<tac::BcdAddCarry>(c->op) && isa<tac::BcdAdd>(s->op)) ||
-        (isa<tac::BcdSubtractBorrow>(c->op) && isa<tac::BcdSubtract>(s->op))) {
+        (isa<tac::BcdSubtractBorrow>(c->op) && isa<tac::BcdSubtract>(s->op)) ||
+        (isa<tac::AddCarry, tac::AddOverflow>(c->op) && isa<tac::Add>(s->op)) ||
+        (isa<tac::SubtractBorrow, tac::SubtractOverflow>(c->op) && isa<tac::Subtract>(s->op))) {
       fused.insert(i + 1);
     }
   }
   return fused;
+}
+
+ir::Type_operand Translator::checked_sum_operand(const tac::Type_val& src1,
+                                                 const tac::Type_val& src2,
+                                                 const tac::Type_val& dst) {
+  if (checked_fused_sums.contains(tac_index + 1)) {
+    return translate_val(std::get<tac::Binary>((*tac_list)[tac_index + 1]).dst);
+  }
+  const auto* var = as<tac::Var>(src1) != nullptr ? as<tac::Var>(src1) : as<tac::Var>(src2);
+  if (var == nullptr || symbols == nullptr || symbols->find(var->name) == nullptr) {
+    throw InternalError("a checked sum or difference of two constants");
+  }
+  const std::string name = std::get<tac::Var>(dst).name + ".sum";
+  passes::Symbol sym{.type = symbols->find(var->name)->type, .attrs = passes::LocalAttr{}};
+  symbols->insert_or_assign(name, std::move(sym));
+  return ir::Pseudo{name, 0};
 }
 
 // Returns a divide and a remainder of `src1` by `src2` planned by
@@ -1404,24 +1423,11 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
     }
     case K::BcdAddCarry:
     case K::BcdSubtractBorrow: {
-      // The chain writes into the destination of the sum after it when
-      // `bcd_fused_sums` lowers that sum here, and otherwise into a local
-      // of its own. The carry out of the top byte survives the `CLD`, and
+      // The chain writes to the operand that `checked_sum_operand`
+      // returns. The carry out of the top byte survives the `CLD`, and
       // the capture reads it.
       const bool subtract = k == K::BcdSubtractBorrow;
-      ir::Type_operand sum_op;
-      if (bcd_fused_sums.contains(tac_index + 1)) {
-        sum_op = translate_val(std::get<tac::Binary>((*tac_list)[tac_index + 1]).dst);
-      } else {
-        const auto* var = as<tac::Var>(src1) != nullptr ? as<tac::Var>(src1) : as<tac::Var>(src2);
-        if (var == nullptr || symbols == nullptr || symbols->find(var->name) == nullptr) {
-          throw InternalError("a packed BCD carry of two constants");
-        }
-        const std::string name = std::get<tac::Var>(dst).name + ".bcd";
-        passes::Symbol sym{.type = symbols->find(var->name)->type, .attrs = passes::LocalAttr{}};
-        symbols->insert_or_assign(name, std::move(sym));
-        sum_op = ir::Pseudo{name, 0};
-      }
+      const ir::Type_operand sum_op = checked_sum_operand(src1, src2, dst);
       ir::DecimalArith d{.subtract = subtract};
       for (int b = 0; b < size; ++b) {
         d.left.push_back(byte_at(src1_op, b));
@@ -1430,6 +1436,33 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
       }
       Instrs out{d};
       append(out, carry_to_value({}, subtract));
+      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)});
+      for (int b = 1; b < dst_size; ++b) {
+        out.push_back(ir::Mov{.src = ir::Imm{0}, .dst = byte_at(dst_op, b)});
+      }
+      return out;
+    }
+    case K::AddCarry:
+    case K::SubtractBorrow:
+    case K::AddOverflow:
+    case K::SubtractOverflow: {
+      // The chain writes to the operand that `checked_sum_operand`
+      // returns, and leaves the carry out of its top byte in C and the
+      // signed overflow in V. Only
+      // the capture comes between the chain and the flag it reads, since
+      // `LDA #0` changes neither.
+      const bool subtract = k == K::SubtractBorrow || k == K::SubtractOverflow;
+      Instrs out = translate_add_sub(src1_op, src2_op, checked_sum_operand(src1, src2, dst), size,
+                                     !subtract);
+      if (k == K::AddCarry || k == K::SubtractBorrow) {
+        append(out, carry_to_value({}, subtract));
+      } else {
+        const std::string clear = make_label("ckd_novf");
+        out.push_back(ir::Mov{.src = ir::Imm{0}, .dst = reg_a()});
+        out.push_back(ir::Branch{.cond = ir::VC{}, .target = clear});
+        out.push_back(ir::Mov{.src = ir::Imm{1}, .dst = reg_a()});
+        out.push_back(ir::Label{.name = clear});
+      }
       out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)});
       for (int b = 1; b < dst_size; ++b) {
         out.push_back(ir::Mov{.src = ir::Imm{0}, .dst = byte_at(dst_op, b)});

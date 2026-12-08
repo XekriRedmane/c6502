@@ -754,6 +754,14 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
         instrs.push_back(tac::FunctionCall{.name = f.name});
         return std::nullopt;
       }
+      // Reaching `unreachable()` is undefined behavior (C23 §7.21.1), so
+      // the block ends in a `Ret` with no value, whatever the function
+      // returns.
+      if (f.name == builtin_functions::kUnreachable) {
+        instrs.push_back(tac::FunctionCall{.name = f.name, .noreturn = true});
+        instrs.push_back(tac::Ret{});
+        return std::nullopt;
+      }
       if (builtin_functions::is_builtin(f.name)) {
         return translate_builtin(f, instrs);
       }

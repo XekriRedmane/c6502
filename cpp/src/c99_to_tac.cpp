@@ -129,7 +129,9 @@
 #include "c99_to_tac.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <functional>
+#include <iterator>
 #include <map>
 #include <optional>
 #include <string>
@@ -2566,6 +2568,9 @@ void Translator::translate_var_init(const c99::Type_var_decl& vd, Instrs& instrs
 // argument to, or the folded constant.
 Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) {
   const std::string& name = exp.name;
+  if (builtin_functions::is_ckd_builtin(name)) {
+    return translate_ckd(exp, instrs);
+  }
   if (const auto* stdbit = builtin_functions::find_stdbit_builtin(name)) {
     return translate_stdbit(exp, stdbit->operation, instrs);
   }
@@ -2651,6 +2656,373 @@ Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) 
   }
   instrs.push_back(tac::Store{.src = sum, .dst_ptr = *result_ptr, .is_volatile = result_volatile});
   return *carry;
+}
+
+namespace {
+
+using Range = std::pair<asdl::Int, asdl::Int>;
+
+// Returns the values `exp` can have, from its form where that bounds it
+// more tightly than its type: a constant, a comparison or a logical
+// operator, which is 0 or 1, a cast that keeps every value of its
+// operand, a sum or difference whose bounds its type holds, an `&` with
+// a nonnegative operand, and a `?:`. Otherwise it's the range of the
+// type, or none for a type that isn't an integer.
+std::optional<Range> form_range(const Exp& exp) {
+  const std::optional<Type>& t = data_type_of(exp);
+  if (!t) {
+    return std::nullopt;
+  }
+  const std::optional<Range> own = int_range(strip_quals(*t));
+  if (!own) {
+    return std::nullopt;
+  }
+  const auto inside = [&](const Range& r) -> Range {
+    return own->first <= r.first && r.second <= own->second ? r : *own;
+  };
+  switch (c99::kind(exp)) {
+    case EK::Constant: {
+      const std::optional<asdl::Int> v = const_int_or_none(&exp);
+      return v ? inside(Range{*v, *v}) : *own;
+    }
+    case EK::Cast: {
+      const std::optional<Range> r = form_range(*std::get<c99::Cast>(exp).exp);
+      return r ? inside(*r) : *own;
+    }
+    case EK::Unary:
+      return std::holds_alternative<c99::LogicalNot>(std::get<c99::Unary>(exp).op)
+                 ? inside(Range{0, 1})
+                 : *own;
+    case EK::Conditional: {
+      const auto& c = std::get<c99::Conditional>(exp);
+      const std::optional<Range> a = form_range(*c.true_clause);
+      const std::optional<Range> b = form_range(*c.false_clause);
+      if (!a || !b) {
+        return *own;
+      }
+      return inside(Range{std::min(a->first, b->first), std::max(a->second, b->second)});
+    }
+    case EK::Binary: {
+      using BK = c99::Kind_binary_operator;
+      const auto& b = std::get<c99::Binary>(exp);
+      switch (c99::kind(b.op)) {
+        case BK::Equal:
+        case BK::NotEqual:
+        case BK::LessThan:
+        case BK::LessOrEqual:
+        case BK::GreaterThan:
+        case BK::GreaterOrEqual:
+        case BK::LogicalAnd:
+        case BK::LogicalOr:
+          return inside(Range{0, 1});
+        case BK::Add:
+        case BK::Subtract:
+        case BK::BitwiseAnd: {
+          const std::optional<Range> l = form_range(*b.left);
+          const std::optional<Range> r = form_range(*b.right);
+          if (!l || !r) {
+            return *own;
+          }
+          if (c99::kind(b.op) == BK::Add) {
+            return inside(Range{l->first + r->first, l->second + r->second});
+          }
+          if (c99::kind(b.op) == BK::Subtract) {
+            return inside(Range{l->first - r->second, l->second - r->first});
+          }
+          // x & y is from 0 to x when x is nonnegative, whatever y is.
+          if (l->first >= 0 && r->first >= 0) {
+            return inside(Range{0, std::min(l->second, r->second)});
+          }
+          if (l->first >= 0 || r->first >= 0) {
+            return inside(Range{0, l->first >= 0 ? l->second : r->second});
+          }
+          return *own;
+        }
+        default:
+          return *own;
+      }
+    }
+    default:
+      return *own;
+  }
+}
+
+}  // namespace
+
+// Lowers `__c6502_ckd_add`, `__c6502_ckd_sub`, and `__c6502_ckd_mul`
+// (C23 §7.20), which <stdckdint.h> names `ckd_add`, `ckd_sub`, and
+// `ckd_mul`. Each stores the exact result of its operands at its first
+// argument, wrapped to the type R of `*result`, and is true when R
+// can't hold it. The type checker left the operands in their own types.
+//
+// - Two constants fold here, in both pipelines.
+// - An add or subtract whose operands both lie in R's range, by
+//   `form_range`, converts them to R and puts the `AddCarry`,
+//   `SubtractBorrow`, `AddOverflow`, or `SubtractOverflow` of the two
+//   right before their `Add` or `Subtract`, which tac_to_asm lowers as
+//   one chain and a capture of its flag. For an unsigned R the exact
+//   result fits when the chain doesn't carry or borrow, and for a
+//   signed R when it doesn't overflow.
+// - Otherwise, when one of `int`, `unsigned int`, `long`, `unsigned
+//   long`, `long long`, and `unsigned long long` holds every exact
+//   result, the operation is done in the first of them that does, and
+//   the result is compared with R's limits.
+// - What's left needs more than 64 bits, and `translate_wide_ckd`
+//   lowers it.
+Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
+  const std::string& name = exp.name;
+  const bool add = name == builtin_functions::kCkdAdd;
+  const bool mul = name == builtin_functions::kCkdMul;
+  const Val result_ptr = translate_value(exp.args.at(0), instrs);
+  const Type pointee =
+      *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(exp.args.at(0))))).referenced_type;
+  const bool result_volatile = is_volatile_quals(pointee);
+  const Type r_t = strip_quals(pointee);
+  const Type a_t = strip_quals(need_type(data_type_of(exp.args.at(1))));
+  const Type b_t = strip_quals(need_type(data_type_of(exp.args.at(2))));
+  const Val a = translate_value(exp.args.at(1), instrs);
+  const Val b = translate_value(exp.args.at(2), instrs);
+  const Range r_range = *int_range(r_t);
+  const bool r_signed = r_range.first < 0;
+  const Type bool_t = c99::Bool{};
+  const auto store = [&](const Val& v) {
+    instrs.push_back(tac::Store{.src = v, .dst_ptr = result_ptr, .is_volatile = result_volatile});
+  };
+
+  if (std::holds_alternative<tac::Constant>(a) && std::holds_alternative<tac::Constant>(b)) {
+    const asdl::Int x =
+        reinterpret_int(const_raw_value(a), byte_width_of(a_t), !is_unsigned_integer(a_t));
+    const asdl::Int y =
+        reinterpret_int(const_raw_value(b), byte_width_of(b_t), !is_unsigned_integer(b_t));
+    asdl::Int exact = 0;
+    bool fits = false;
+    if (mul) {
+      const asdl::Int mx = x < 0 ? -x : x;
+      const asdl::Int my = y < 0 ? -y : y;
+      // The magnitudes are under 2^64, so a product of at most 2^64
+      // can't overflow 128 bits, and a larger one fits no R.
+      if (mx == 0 || my <= (asdl::Int(1) << 64) / mx) {
+        exact = x * y;
+        fits = r_range.first <= exact && exact <= r_range.second;
+      } else {
+        exact = asdl::Int(static_cast<std::uint64_t>(x) * static_cast<std::uint64_t>(y));
+      }
+    } else {
+      exact = add ? x + y : x - y;
+      fits = r_range.first <= exact && exact <= r_range.second;
+    }
+    store(tac_const_val(r_t, reinterpret_int(exact, byte_width_of(r_t), r_signed)));
+    return tac_const_val(bool_t, fits ? 0 : 1);
+  }
+
+  const std::optional<Range> ra = form_range(exp.args.at(1));
+  const std::optional<Range> rb = form_range(exp.args.at(2));
+  const auto within_r = [&](const std::optional<Range>& r) {
+    return r && r_range.first <= r->first && r->second <= r_range.second;
+  };
+  const tac::Type_binary_operator arith = mul   ? tac::Type_binary_operator{tac::Multiply{}}
+                                          : add ? tac::Type_binary_operator{tac::Add{}}
+                                                : tac::Type_binary_operator{tac::Subtract{}};
+  if (!mul && within_r(ra) && within_r(rb)) {
+    const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
+    const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
+    tac::Type_binary_operator flag_op = tac::AddCarry{};
+    if (r_signed) {
+      flag_op = add ? tac::Type_binary_operator{tac::AddOverflow{}}
+                    : tac::Type_binary_operator{tac::SubtractOverflow{}};
+    } else if (!add) {
+      flag_op = tac::SubtractBorrow{};
+    }
+    tac::Var flag = temp_var(bool_t);
+    instrs.push_back(tac::Binary{.op = flag_op, .src1 = ar, .src2 = br, .dst = flag});
+    tac::Var sum = temp_var(r_t);
+    instrs.push_back(tac::Binary{.op = arith, .src1 = ar, .src2 = br, .dst = sum});
+    store(sum);
+    return flag;
+  }
+
+  // The range of the exact results.
+  const Range xa = ra ? *ra : *int_range(a_t);
+  const Range xb = rb ? *rb : *int_range(b_t);
+  Range e;
+  if (mul) {
+    const asdl::Int p[] = {xa.first * xb.first, xa.first * xb.second, xa.second * xb.first,
+                           xa.second * xb.second};
+    e = {*std::min_element(std::begin(p), std::end(p)),
+         *std::max_element(std::begin(p), std::end(p))};
+  } else if (add) {
+    e = {xa.first + xb.first, xa.second + xb.second};
+  } else {
+    e = {xa.first - xb.second, xa.second - xb.first};
+  }
+  const Type wide[] = {c99::Int{},  c99::UInt{},     c99::Long{},
+                       c99::ULong{}, c99::LongLong{}, c99::ULongLong{}};
+  for (const Type& w : wide) {
+    const Range wr = *int_range(w);
+    if (e.first < wr.first || wr.second < e.second) {
+      continue;
+    }
+    const Val aw = emit_widen_or_narrow(a, a_t, w, instrs);
+    const Val bw = emit_widen_or_narrow(b, b_t, w, instrs);
+    tac::Var t = temp_var(w);
+    instrs.push_back(tac::Binary{.op = arith, .src1 = aw, .src2 = bw, .dst = t});
+    store(emit_widen_or_narrow(t, w, r_t, instrs));
+    std::optional<Val> over;
+    const auto either = [&](const Val& v) {
+      if (!over) {
+        over = v;
+        return;
+      }
+      tac::Var d = temp_var(bool_t);
+      instrs.push_back(tac::Binary{.op = tac::BitwiseOr{}, .src1 = *over, .src2 = v, .dst = d});
+      over = d;
+    };
+    if (e.first < r_range.first) {
+      tac::Var below = temp_var(bool_t);
+      instrs.push_back(tac::Binary{
+          .op = tac::LessThan{}, .src1 = t, .src2 = tac_const_val(w, r_range.first), .dst = below});
+      either(below);
+    }
+    if (r_range.second < e.second) {
+      tac::Var above = temp_var(bool_t);
+      instrs.push_back(tac::Binary{.op = tac::GreaterThan{},
+                                   .src1 = t,
+                                   .src2 = tac_const_val(w, r_range.second),
+                                   .dst = above});
+      either(above);
+    }
+    return over ? *over : tac_const_val(bool_t, 0);
+  }
+  return translate_wide_ckd(name, a, a_t, b, b_t, r_t, result_ptr, result_volatile, instrs);
+}
+
+// Lowers a `ckd_add`, `ckd_sub`, or `ckd_mul` whose exact result can
+// need more than 64 bits, for `translate_ckd`.
+//
+// An add or subtract is done on the 64-bit two's complement of each
+// operand, which gives S and the carry or borrow out of bit 63. The
+// exact result is S + h * 2^64, where h is the carry less one for each
+// negative operand of an add, or for a subtract, minus the borrow, less
+// one for a negative minuend, and plus one for a negative subtrahend. It
+// fits R when h is 0 and S is at most R's maximum, or when R is signed,
+// h is -1, and S read as signed lies from R's minimum to -1, since the
+// exact result S - 2^64 is then S read as signed.
+//
+// A multiply multiplies the magnitudes, P = |a| * |b| modulo 2^64,
+// which wrapped when |a| isn't 0 and P / |a| isn't |b|. The result is P,
+// or -P when exactly one operand is negative, and it fits when P didn't
+// wrap and is at most R's maximum, or for a negative result, the
+// magnitude of R's minimum.
+Val Translator::translate_wide_ckd(std::string_view name, const Val& a, const Type& a_t,
+                                   const Val& b, const Type& b_t, const Type& r_t,
+                                   const Val& result_ptr, bool result_volatile, Instrs& instrs) {
+  const Type u64 = c99::ULongLong{};
+  const Type s64 = c99::LongLong{};
+  const Type int_t = c99::Int{};
+  const Type bool_t = c99::Bool{};
+  const auto [r_min, r_max] = *int_range(r_t);
+  const auto binary = [&](tac::Type_binary_operator op, const Val& x, const Val& y,
+                          const Type& t) -> Val {
+    tac::Var d = temp_var(t);
+    instrs.push_back(tac::Binary{.op = std::move(op), .src1 = x, .src2 = y, .dst = d});
+    return d;
+  };
+  // Whether `v` of type `t` is negative, or none for an unsigned type.
+  const auto negative = [&](const Val& v, const Type& t) -> std::optional<Val> {
+    if (is_unsigned_integer(t)) {
+      return std::nullopt;
+    }
+    return binary(tac::LessThan{}, v, tac_const_val(t, 0), bool_t);
+  };
+  const auto store = [&](const Val& v) {
+    instrs.push_back(tac::Store{.src = emit_widen_or_narrow(v, u64, r_t, instrs),
+                                .dst_ptr = result_ptr,
+                                .is_volatile = result_volatile});
+  };
+  const std::optional<Val> na = negative(a, a_t);
+  const std::optional<Val> nb = negative(b, b_t);
+  const Val la = emit_widen_or_narrow(a, a_t, u64, instrs);
+  const Val lb = emit_widen_or_narrow(b, b_t, u64, instrs);
+  const Val u_max = tac_const_val(u64, r_max);
+
+  if (name != builtin_functions::kCkdMul) {
+    const bool add = name == builtin_functions::kCkdAdd;
+    const Val carry = binary(add ? tac::Type_binary_operator{tac::AddCarry{}}
+                                 : tac::Type_binary_operator{tac::SubtractBorrow{}},
+                             la, lb, bool_t);
+    const Val s = binary(add ? tac::Type_binary_operator{tac::Add{}}
+                             : tac::Type_binary_operator{tac::Subtract{}},
+                         la, lb, u64);
+    store(s);
+    Val h = emit_widen_or_narrow(carry, bool_t, int_t, instrs);
+    if (!add) {
+      h = binary(tac::Subtract{}, tac_const_val(int_t, 0), h, int_t);
+    }
+    if (na) {
+      h = binary(tac::Subtract{}, h, emit_widen_or_narrow(*na, bool_t, int_t, instrs), int_t);
+    }
+    if (nb) {
+      h = binary(add ? tac::Type_binary_operator{tac::Subtract{}}
+                     : tac::Type_binary_operator{tac::Add{}},
+                 h, emit_widen_or_narrow(*nb, bool_t, int_t, instrs), int_t);
+    }
+    Val fits = binary(tac::BitwiseAnd{}, binary(tac::Equal{}, h, tac_const_val(int_t, 0), bool_t),
+                      binary(tac::LessOrEqual{}, s, u_max, bool_t), bool_t);
+    if (r_min < 0) {
+      const Val ss = emit_widen_or_narrow(s, u64, s64, instrs);
+      const Val in_range =
+          binary(tac::BitwiseAnd{}, binary(tac::LessThan{}, ss, tac_const_val(s64, 0), bool_t),
+                 binary(tac::GreaterOrEqual{}, ss, tac_const_val(s64, r_min), bool_t), bool_t);
+      const Val below = binary(
+          tac::BitwiseAnd{}, binary(tac::Equal{}, h, tac_const_val(int_t, -1), bool_t),
+          in_range, bool_t);
+      fits = binary(tac::BitwiseOr{}, fits, below, bool_t);
+    }
+    return binary(tac::Equal{}, fits, tac_const_val(bool_t, 0), bool_t);
+  }
+
+  // The magnitude of `l`, the 64 bits of a value that `n` says is
+  // negative, is (l ^ m) - m, where m is all ones for a negative value
+  // and 0 otherwise.
+  const auto magnitude = [&](const Val& l, const std::optional<Val>& n) -> Val {
+    if (!n) {
+      return l;
+    }
+    const Val m = binary(tac::Subtract{}, tac_const_val(u64, 0),
+                         emit_widen_or_narrow(*n, bool_t, u64, instrs), u64);
+    return binary(tac::Subtract{}, binary(tac::BitwiseXor{}, l, m, u64), m, u64);
+  };
+  const Val ma = magnitude(la, na);
+  const Val mb = magnitude(lb, nb);
+  const Val p = binary(tac::Multiply{}, ma, mb, u64);
+  // The divisor is |a| + (|a| == 0), which is never 0.
+  const Val a_zero = binary(tac::Equal{}, ma, tac_const_val(u64, 0), bool_t);
+  const Val divisor =
+      binary(tac::Add{}, ma, emit_widen_or_narrow(a_zero, bool_t, u64, instrs), u64);
+  const Val quotient = binary(tac::Divide{}, p, divisor, u64);
+  const Val wrapped =
+      binary(tac::BitwiseAnd{}, binary(tac::NotEqual{}, quotient, mb, bool_t),
+             binary(tac::NotEqual{}, ma, tac_const_val(u64, 0), bool_t), bool_t);
+  std::optional<Val> sign;
+  if (na && nb) {
+    sign = binary(tac::BitwiseXor{}, *na, *nb, bool_t);
+  } else if (na || nb) {
+    sign = na ? *na : *nb;
+  }
+  if (!sign) {
+    store(p);
+    return binary(tac::BitwiseOr{}, wrapped, binary(tac::GreaterThan{}, p, u_max, bool_t),
+                  bool_t);
+  }
+  // The limit is r_max ^ ((r_max ^ -r_min) & m), which is r_max for a
+  // nonnegative result and -r_min for a negative one.
+  const Val m = binary(tac::Subtract{}, tac_const_val(u64, 0),
+                       emit_widen_or_narrow(*sign, bool_t, u64, instrs), u64);
+  store(binary(tac::Subtract{}, binary(tac::BitwiseXor{}, p, m, u64), m, u64));
+  const Val limit =
+      binary(tac::BitwiseXor{}, u_max,
+             binary(tac::BitwiseAnd{}, tac_const_val(u64, r_max ^ -r_min), m, u64), u64);
+  return binary(tac::BitwiseOr{}, wrapped, binary(tac::GreaterThan{}, p, limit, bool_t), bool_t);
 }
 
 // Lowers a <stdbit.h> builtin (C23 §7.18, docs/stdbit.md). The type

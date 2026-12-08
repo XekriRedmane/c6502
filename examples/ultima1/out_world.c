@@ -38,6 +38,8 @@
       because nothing in OUT calls SPAWN_AT_WATER or SPAWN_AT_LAND, and
       only SPAWN_AT_WATER calls FIND_WATER.
 */
+#include <stdckdint.h>
+
 #include "out.h"
 
 /* The food each step costs, in BCD hundredths, by transport. */
@@ -251,11 +253,10 @@ static void mon_spawn(void)
     uint8_t left = px - 10;
     if ((int8_t)left < 0)
         left = 0;
-    uint16_t sum = px + 9 + (px >= 10);
-    uint8_t right = (uint8_t)sum;
-    bool carry = sum > 0xFF;
-    uint8_t top = py - 4 - !carry;
-    carry = py >= 4 + !carry;
+    uint8_t right;
+    bool carry = ckd_add(&right, px, 9 + (px >= 10));
+    uint8_t top;
+    carry = !ckd_sub(&top, py, 4 + !carry);
     if ((int8_t)top < 0)
         top = 0;
     uint8_t bottom = py + 4 + carry;

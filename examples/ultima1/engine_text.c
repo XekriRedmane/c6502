@@ -346,7 +346,7 @@ uint8_t key_alias(uint8_t key)
     }
 }
 
-uint8_t get_command(uint8_t key)
+[[c6502::return_bool_in_carry]] struct command get_command(uint8_t key)
 {
     key = key_alias(key);
     for (int8_t i = 25; i >= 0; i--) {
@@ -355,12 +355,12 @@ uint8_t get_command(uint8_t key)
                 str_nth(dir_str_ptr, (uint8_t)i);
             else
                 str_nth(STR_COMMANDS, (uint8_t)i);
-            return (uint8_t)i;
+            return (struct command){(uint8_t)i, false};
         }
     }
     msg_print("Huh?");
     beep_huh();
-    return CMD_NONE;
+    return (struct command){0, true};
 }
 
 /* ---- The cost of a turn ------------------------------------------------------ */

@@ -15,7 +15,10 @@ that the program restarts at, from any depth of calls, and the last
 four are the 6502's instructions for masking interrupts and for
 saving and restoring the status register. The functions
 of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
-[stdbit.md](stdbit.md) describes them.
+[stdbit.md](stdbit.md) describes them. So are C23's `unreachable()`,
+named `__c6502_unreachable`, and the three functions of
+`<stdckdint.h>`, named `__c6502_ckd_...`, which
+[language.md](language.md) describes.
 
 | Builtin | Computes |
 |---|---|

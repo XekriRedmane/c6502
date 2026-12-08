@@ -72,8 +72,8 @@ for call. Those runs use files that aren't in this repository (see
   pointer `SSP`, call `__zp_init`, and then call `main` (see
   [Zero page](#zero-page) below).
 - There's no standard library. The only headers are `<stdint.h>`,
-  `<stddef.h>`, `<stdbool.h>`, `<stdbit.h>`, `<limits.h>`, and two
-  that declare the Apple II Monitor's routines,
+  `<stddef.h>`, `<stdbool.h>`, `<stdbit.h>`, `<stdckdint.h>`,
+  `<limits.h>`, and two that declare the Apple II Monitor's routines,
   `<apple2/monitor_io.h>` and `<apple2/interactive_monitor.h>`.
 - Floating point has no 6502 code at all, as described above.
   `long double` and hexadecimal floating constants are rejected, and

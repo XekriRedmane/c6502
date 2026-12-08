@@ -104,6 +104,16 @@ TEST_CASE("sim harness: a program with no main isn't loaded") {
   CHECK_THROWS_AS(build_sim("int f(void) { return 1; }\n"), std::invalid_argument);
 }
 
+TEST_CASE("sim harness: a program that runs over the soft stack isn't loaded") {
+  // 32,000 bytes from $0800 end past $7FFF, where the soft stack starts.
+  CHECK_THROWS_WITH_AS(build_sim("const char big[32000] = {1};\nint main(void) { return big[5]; }\n"),
+                       doctest::Contains("over the soft stack, which starts at $7FFF"),
+                       std::invalid_argument);
+  CHECK(build_sim("const char big[20000] = {1};\nint main(void) { return big[0]; }\n")
+            .run()
+            .return_int() == 1);
+}
+
 TEST_CASE("sim harness: a hook's failure ends the run with Python's exception") {
   sim::Simulation s = build_sim(
       "long long d = 0;\nint main(void) { long long n = 5; return (int)(n / d); }\n");

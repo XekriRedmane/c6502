@@ -223,8 +223,6 @@ enum : uint8_t {
     CMD_GET, CMD_HYPERJUMP, CMD_INFORM, CMD_KLIMB, CMD_NOISE, CMD_OPEN,
     CMD_QUIT, CMD_READY, CMD_STEAL, CMD_TRANSACT, CMD_UNLOCK, CMD_VIEW,
     CMD_XIT, CMD_ZTATS,
-    /* get_command()'s result for a key that's no command. */
-    CMD_NONE = 0xFF,
 };
 
 /* The pad character print_num16() and print_num8() print in place of
@@ -349,12 +347,18 @@ void pause_abortable(void);
  * is right ($15), and ';' and Delete are left ($08). Any other key
  * comes back unchanged. */
 uint8_t key_alias(uint8_t key);
+/* What get_command() returns: the command's index, CMD_NORTH through
+ * CMD_ZTATS, and whether the key was no command, which comes back in
+ * the carry as GET_COMMAND's does. */
+struct command {
+    uint8_t cmd;
+    bool none;
+};
 /* Passes key through key_alias(), looks the result up in CMD_KEYS, and
  * echoes the command's name, taken from dir_str_ptr for the four
- * movement commands when dir_str_ptr isn't nullptr. Returns the
- * command's index, CMD_NORTH through CMD_ZTATS, or CMD_NONE after
- * printing "Huh?" and calling beep_huh(). */
-uint8_t get_command(uint8_t key);
+ * movement commands when dir_str_ptr isn't nullptr. For a key that's
+ * no command, it prints "Huh?", calls beep_huh(), and sets none. */
+[[c6502::return_bool_in_carry]] struct command get_command(uint8_t key);
 
 /* ---- The cost of a turn ------------------------------------------------------ */
 

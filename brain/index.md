@@ -6,6 +6,7 @@
 - [[codebase/comment-cleanup]]
 - [[codebase/compile-command]]
 - [[codebase/doctest-pitfalls]]
+- [[codebase/flag-liveness-at-pseudo-instructions]]
 - [[codebase/fuzzers]]
 - [[codebase/game-machines]]
 - [[codebase/generated-files]]

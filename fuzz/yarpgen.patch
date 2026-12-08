@@ -25,6 +25,23 @@ index 8775701..b4700c0 100644
    -DYARPGEN_VERSION_MAJOR="${PROJECT_VERSION_MAJOR}" -DYARPGEN_VERSION_MINOR="${PROJECT_VERSION_MINOR}")
  
  # Static library to avoid building sources multiple times
+diff --git a/src/data.cpp b/src/data.cpp
+index 59bc3cd..c8b86a6 100644
+--- a/src/data.cpp
++++ b/src/data.cpp
+@@ -324,8 +324,11 @@ static std::shared_ptr<Expr> adjustIterExprValue(std::shared_ptr<Expr> expr,
+         else
+             diff = expr_val - value;
+ 
++        // value and expr_val have the promoted type, and with a 16-bit int
++        // their difference can overflow it, so the cap is that type's
++        // maximum.
+         if (diff.hasUB())
+-            diff = int_type->getMax();
++            diff = IntegralType::init(value.getIntTypeID())->getMax();
+ 
+         if ((diff == zero).getValueRef<bool>())
+             break;
 diff --git a/src/enums.h b/src/enums.h
 index a5e4a81..b9032ab 100644
 --- a/src/enums.h

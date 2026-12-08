@@ -1,3 +1,4 @@
+#include <filesystem>
 #include <optional>
 #include <string>
 #include <vector>
@@ -195,4 +196,17 @@ TEST_CASE("fuzz: merge makes one program of YARPGen's three files") {
         "(seed >> 32) ^ (seed >> 48)) & 0x7FFF); }\n");
   CHECK_THROWS_WITH(fuzz::yarpgen::merge(init, func, "int main(void) { }\n"),
                     "driver.c doesn't print the checksum");
+}
+
+// YARPGen's seed 299 adjusts a loop bound of type unsigned short whose
+// difference from its target overflows the promoted type, and the
+// unpatched code capped it at unsigned short's maximum, which YARPGen
+// can't compare with the promoted value.
+TEST_CASE("fuzz: YARPGen makes the program for seed 298") {
+  const std::filesystem::path exe = fuzz::yarpgen::binary(repo_path("."));
+  if (!std::filesystem::exists(exe)) {
+    MESSAGE("skipped: fuzz/build_yarpgen.sh hasn't built YARPGen");
+    return;
+  }
+  CHECK_NOTHROW(fuzz::yarpgen::make_program(298, exe));
 }

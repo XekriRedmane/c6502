@@ -790,9 +790,7 @@ test_static_arrow:
    LDY   #$08
    LDA   (__local_test_static_arrow__0),Y
    CMP   #$78
-   BEQ   .if_end@39
-   JMP   test_auto_dot@tail0@tail1@tail3
-.if_end@39:
+   BNE   .test_static_arrow@jthread@3
    LDY   #$0F
    LDA   (@13.s_ptr),Y
    STA   __local_test_static_arrow__0
@@ -865,9 +863,7 @@ test_static_arrow:
    CMP   #$0A
    BEQ   .if_end@41
 .tail@1:
-   LDX   #$00
-   TXA
-   RTS
+   JMP   test_auto_dot@tail0@tail1@tail3
 .if_end@41:
    JMP   test_auto_arrow@tail2
 
@@ -1720,11 +1716,7 @@ test_array_of_struct_pointers:
    ORA   __local_test_array_of_struct_pointers__2
    ORA   __local_test_array_of_struct_pointers__1
    ORA   __local_test_array_of_struct_pointers__0
-   BEQ   .if_end@93
-   LDX   #$00
-   TXA
-   RTS
-.if_end@93:
+   BNE   .test_array_of_struct_pointers@jthread@3
    STA   __local_test_array_of_struct_pointers__i
    TAX
 .loop@0_start:

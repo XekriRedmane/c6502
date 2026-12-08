@@ -504,6 +504,7 @@ record_hi_score_data_to_disk:
    BNE   .if_end@10
    LDA   kbd_entry_index
    BNE   .if_end@11
+.xjump@1:
    JSR   beep
    JMP   .loop@5_start
 .if_end@11:
@@ -515,10 +516,7 @@ record_hi_score_data_to_disk:
    BNE   .if_end@12
    LDA   kbd_entry_index
    CMP   #$02
-   BNE   .if_end@13
-   JSR   beep
-   JMP   .loop@5_start
-.if_end@13:
+   BEQ   .xjump@1
    INC   GAME_COLNUM
    INC   kbd_entry_index
    JMP   .loop@5_start

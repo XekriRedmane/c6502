@@ -45,11 +45,7 @@ main:
 
    LDA   i
    ORA   i+1
-   BEQ   .if_end@2
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@2:
+   BNE   .jcmp_skip@0
    LDA   #$0A
    STA   __zpabi_update_static_or_global__new_val_0
    LDA   #$00
@@ -64,7 +60,12 @@ main:
    BNE   .jcmp_skip@4
    LDA   i
    CMP   #$0A
-   BNE   .jcmp_skip@4
+   BEQ   .if_end@4
+.jcmp_skip@0:
+   LDX   #$00
+   LDA   #$01
+   RTS
+.if_end@4:
    LDA   #$09
    STA   __zpabi_update_static_or_global__new_val_0
    LDA   #$00

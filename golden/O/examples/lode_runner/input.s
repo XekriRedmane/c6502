@@ -726,17 +726,17 @@ poll_for_key:
    BPL   .if_end@55
    STA   wait_result
    SEC
+.xjump@0:
    RTS
 .if_end@55:
    JSR   check_joystick_or_delay
    BCC   .if_end@58
    LDA   __local_poll_for_key__joystick_ends
-   BNE   .poll_for_key@rts@0
+   BNE   .xjump@0
 .if_end@58:
    DEC   __local_poll_for_key__n
    BNE   .poll_for_key@rot@6
    CLC
-.poll_for_key@rts@0:
    RTS
 
 wait_for_key:

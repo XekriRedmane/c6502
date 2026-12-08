@@ -73,6 +73,7 @@ target:
    LDA   #$9B
    CMP   #$9B
    BNE   .if_end@19
+.xjump@0:
    LDX   #$00
    TXA
    RTS
@@ -100,10 +101,7 @@ target:
    BNE   .if_end@19
    LDA   __local_target__z_0
    CMP   #$9C
-   BNE   .if_end@19
-   LDX   #$00
-   TXA
-   RTS
+   BEQ   .xjump@0
 .if_end@19:
    LDX   #$00
    LDA   #$01

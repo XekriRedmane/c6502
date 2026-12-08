@@ -875,10 +875,7 @@ ai_choose_target:
    JMP   .if_end@40
 .if_else@41:
    CMP   #$04
-   BNE   .if_else@46
-   LDA   #$00
-   BEQ   .if_end@45
-.if_else@46:
+   BEQ   .if_else@39
    JSR   first_group_member
    LDA   #$00
    STA   __local_ai_choose_target__best_strength
@@ -908,7 +905,6 @@ ai_choose_target:
    STA   __local_ai_choose_target__mode
 .cond_end@50:
    LDA   __local_ai_choose_target__mode
-.if_end@45:
 .if_end@40:
 .if_end@36:
    STA   AI_TARGET_POS

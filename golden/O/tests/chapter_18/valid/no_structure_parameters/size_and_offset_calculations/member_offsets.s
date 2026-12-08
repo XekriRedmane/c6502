@@ -356,9 +356,7 @@ test_sixteen_bytes:
 
    LDA   #<@20.s
    AND   #$03
-   BEQ   .if_end@15
-   JMP   test_eightbytes@tail1
-.if_end@15:
+   BNE   .jcmp_skip@13
    LDA   #>@20.s
    CMP   #>@20.s
    BNE   .jcmp_skip@13
@@ -366,9 +364,7 @@ test_sixteen_bytes:
    CMP   #<@20.s
    BEQ   .if_end@16
 .jcmp_skip@13:
-   LDX   #$00
-   TXA
-   RTS
+   JMP   test_eightbytes@tail1
 .if_end@16:
    LDA   #>@20.s
    CMP   #>@20.s
@@ -688,9 +684,7 @@ test_contains_struct_array_array:
 .carry_inc@5:
    LDA   #<__local_test_contains_struct_array_array__arr
    AND   #$03
-   BEQ   .if_end@38
-   JMP   test_eightbytes@tail1
-.if_end@38:
+   BNE   .jcmp_skip@33
    LDA   #>__local_test_contains_struct_array_array__arr
    CMP   #>__local_test_contains_struct_array_array__arr
    BNE   .jcmp_skip@33
@@ -698,9 +692,7 @@ test_contains_struct_array_array:
    CMP   #<__local_test_contains_struct_array_array__arr
    BEQ   .if_end@39
 .jcmp_skip@33:
-   LDX   #$00
-   TXA
-   RTS
+   JMP   test_eightbytes@tail1
 .if_end@39:
    LDA   #<(__local_test_contains_struct_array_array__arr+1)
    SEC

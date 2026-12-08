@@ -256,9 +256,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `pos_to_colrow`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_PAY_FOR=0x9000", "--defsym=anim_tick_and_wait=0x9002", "--defsym=check_hostile=0x9004", "--defsym=delay_with_animation=0x9006", "--defsym=display_message=0x9008", "--defsym=find_entity_at_pos=0x900A", "--defsym=first_group_member=0x900C", "--defsym=load_char_name_ptr=0x900E", "--defsym=modify_current_stats=0x9010", "--defsym=next_group_member=0x9012", "--defsym=num_to_decimal=0x9014", "--defsym=pick_random_member=0x9016", "--defsym=pos_to_colrow=0x9018", "--defsym=print_member_name=0x901A", "--defsym=random_in_range=0x901C", "--defsym=scene_loop=0x901E", "--defsym=scroll_status_line=0x9020", "--defsym=set_cursor_row21=0x9022", "--defsym=setup_char_sprite=0x9024", "-o", "prog_t"]
 status 0
-file prog_t sha256 2b740a5f95d6e5b7bdef14d45ea614a63ef71a35ee3011bf1febb2ca31bbb5e9 27824
+file prog_t sha256 f967e55cd331bed41fd5f0cb2eee6159ac8245b438055732cbf412562126179a 27764
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1ee83a8204680204048dd0bca42882195f365c623a5202cd89df52bed6a9862c 65120
+file unit.o sha256 ea2d7bb6ee6f6378028d3f0cf7d8502862d88c0291487141f0e02d914f4dcb6f 65000
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -269,9 +269,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `find_entity_at_pos`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_ATTACK_TARGET=0x9000", "--defsym=S_MISSES=0x9002", "--defsym=anim_tick_and_wait=0x9004", "--defsym=appearance_to_fontchar=0x9006", "--defsym=classify_entity_type=0x9008", "--defsym=clear_restricted=0x900A", "--defsym=colrow_to_pos=0x900C", "--defsym=commit_move=0x900E", "--defsym=delay_with_animation=0x9010", "--defsym=dispatch_on_mode=0x9012", "--defsym=display_message=0x9014", "--defsym=draw_char_at_pos=0x9016", "--defsym=find_entity_at_pos=0x9018", "--defsym=first_group_member=0x901A", "--defsym=get_entity_fontchar=0x901C", "--defsym=get_mob_data=0x901E", "--defsym=manhattan_distance=0x9020", "--defsym=next_group_member=0x9022", "--defsym=pos_to_colrow=0x9024", "--defsym=print_bottom_centered=0x9026", "--defsym=print_entity_name=0x9028", "--defsym=print_member_name=0x902A", "--defsym=print_mob_name=0x902C", "--defsym=random_in_range=0x902E", "--defsym=render_font_char=0x9030", "--defsym=reorder_char=0x9032", "--defsym=reorder_current_char=0x9034", "--defsym=reset_turn_pos=0x9036", "--defsym=scene_loop=0x9038", "--defsym=scroll_status_line=0x903A", "--defsym=set_blink_target=0x903C", "--defsym=set_char_state=0x903E", "--defsym=set_cursor_row21=0x9040", "--defsym=set_restricted=0x9042", "--defsym=step_prng=0x9044", "--defsym=timed_wait=0x9046", "--defsym=tune_player=0x9048", "--defsym=update_event_list=0x904A", "-o", "prog_t"]
 status 0
-file prog_t sha256 7428bcd9c240a596d686788af7e589e9dc1c4e1389fe1cfca5c376637d2105f6 42068
+file prog_t sha256 eaa8ed475ada998aa8c42a7e6c701f016a9a381974d8ef794d6daaf9f9b04bff 41996
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3ceeab70f2a80f873fff0782e69d9c4546b3dc69a109be0742b79c52c9ef2390 116176
+file unit.o sha256 e8b7f5a5c03323849a481d3bbe9df14f9d0fc427a7c46ba384ca15a98d20e174 115788
 end
 job examples/ali_baba/display.c
 run ["c6502", "examples/ali_baba/display.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -295,9 +295,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `setup_text_pos_col20`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BLINK_ALT_CHAR=0x9000", "--defsym=DEFAULT_CHAR=0x9002", "--defsym=check_at_boundary=0x9004", "--defsym=get_char_record=0x9006", "--defsym=get_mob_data=0x9008", "--defsym=pos_to_colrow=0x900A", "--defsym=print_bottom_centered=0x900C", "--defsym=print_ctrl_n=0x900E", "--defsym=print_string=0x9010", "--defsym=scroll_status_line=0x9012", "--defsym=set_cursor_row21=0x9014", "--defsym=setup_text_pos_col20=0x9016", "--defsym=step_prng=0x9018", "-o", "prog_t"]
 status 0
-file prog_t sha256 bf17e1ec4025e712aa3b6f959d30ffd56183cbf1f4ee3cf701178349aba3722d 27992
+file prog_t sha256 e663905abb9de4c6cc95d6205c632696385769b084fcb1a1b2d17ac4c842ef8e 27956
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 97e1eec4a6c2816235cc9bb1bbe88d22bed6369d8c274c1f5d1f9052cfce17ae 66388
+file unit.o sha256 0c16c6eca122035716d09555f012a188f61638102074c044efad02de5daaa35d 66268
 end
 job examples/ali_baba/events.c
 run ["c6502", "examples/ali_baba/events.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -347,9 +347,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `print_ctrl_ab`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=ANIM_INDEX=0x9000", "--defsym=TURN_ACTIVE=0x9002", "--defsym=anim_check_frame=0x9004", "--defsym=anim_tick_and_wait=0x9006", "--defsym=check_adjacent_threats=0x9008", "--defsym=check_attack_eligible=0x900A", "--defsym=check_encounter=0x900C", "--defsym=cold_restart=0x900E", "--defsym=dec_threshold_wrap=0x9010", "--defsym=disk_read=0x9012", "--defsym=disk_write=0x9014", "--defsym=display_char_stats=0x9016", "--defsym=display_message=0x9018", "--defsym=find_first_pc=0x901A", "--defsym=find_next_pc_wrap=0x901C", "--defsym=find_prev_pc=0x901E", "--defsym=hrcg_cout=0x9020", "--defsym=idle_anim_handler=0x9022", "--defsym=inc_threshold_wrap=0x9024", "--defsym=init_attack_display=0x9026", "--defsym=init_drop_display=0x9028", "--defsym=print_ctrl_ab=0x902A", "--defsym=print_ctrl_n=0x902C", "--defsym=print_string=0x902E", "--defsym=reorder_current_char=0x9030", "--defsym=rwts_dispatch=0x9032", "--defsym=scene_loop=0x9034", "--defsym=set_cursor_row21=0x9036", "--defsym=set_inverse_video=0x9038", "--defsym=settings_display_init=0x903A", "--defsym=step_prng=0x903C", "--defsym=tick_anim_counter=0x903E", "--defsym=tune_player=0x9040", "--defsym=verify_integrity=0x9042", "-o", "prog_t"]
 status 0
-file prog_t sha256 6fd038e4966620ce0c2eac1a0c08022aa2f579d4d4ab0385550d70e6c19c56b2 40520
+file prog_t sha256 98300059754fe5ce5c754bce2e73ee4b59e72554839a10ce1ba3487410873db9 40520
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 8ac5d8cdc7ad7c1e2738c296a709902d23aced84ffd3c2dc89e30139c7e412c7 124868
+file unit.o sha256 8533ff0394faade8554ba605f86ba11b2d5438e2dd315960ce3e26705e8e644a 124856
 end
 job examples/ali_baba/main.c
 run ["c6502", "examples/ali_baba/main.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -412,9 +412,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `toggle_sound`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=adj_drop_dec=0x9000", "--defsym=adj_drop_inc=0x9002", "--defsym=ai_choose_target=0x9004", "--defsym=attack_down=0x9006", "--defsym=attack_left=0x9008", "--defsym=attack_right=0x900A", "--defsym=attack_up=0x900C", "--defsym=auto_heal=0x900E", "--defsym=browse_handler=0x9010", "--defsym=cancel_scenario=0x9012", "--defsym=char_select_here=0x9014", "--defsym=char_select_home=0x9016", "--defsym=char_select_init=0x9018", "--defsym=char_select_next=0x901A", "--defsym=char_select_prev=0x901C", "--defsym=check_can_leave=0x901E", "--defsym=check_encounter=0x9020", "--defsym=check_threats_here=0x9022", "--defsym=colrow_to_pos=0x9024", "--defsym=configure_input=0x9026", "--defsym=continue_game=0x9028", "--defsym=display_shop=0x902A", "--defsym=draw_char_at_pos=0x902C", "--defsym=drop_gold_exec=0x902E", "--defsym=enter_char_select=0x9030", "--defsym=enter_combat_state=0x9032", "--defsym=enter_save_game_slot=0x9034", "--defsym=enter_scenario_disk=0x9036", "--defsym=find_attack_target=0x9038", "--defsym=find_entity_at_pos=0x903A", "--defsym=flush_pending_xp=0x903C", "--defsym=format_scenario_disk=0x903E", "--defsym=get_input_table_ptr=0x9040", "--defsym=handle_encounter=0x9042", "--defsym=handle_event_slot=0x9044", "--defsym=handle_mob_encounter=0x9046", "--defsym=init_char_select=0x9048", "--defsym=init_drop_gold=0x904A", "--defsym=init_world=0x904C", "--defsym=menu_attack_target=0x904E", "--defsym=menu_check_attack=0x9050", "--defsym=menu_drop_dec=0x9052", "--defsym=menu_drop_gold=0x9054", "--defsym=menu_drop_inc=0x9056", "--defsym=menu_game_settings=0x9058", "--defsym=menu_game_settings_enter=0x905A", "--defsym=menu_other_options=0x905C", "--defsym=menu_see_your_lot=0x905E", "--defsym=npc_move_ai=0x9060", "--defsym=pickup_treasure=0x9062", "--defsym=pos_to_colrow=0x9064", "--defsym=random_in_range=0x9066", "--defsym=read_keyboard=0x9068", "--defsym=render_font_char=0x906A", "--defsym=resolve_attack=0x906C", "--defsym=retire_character=0x906E", "--defsym=save_game=0x9070", "--defsym=select_combat_target=0x9072", "--defsym=select_someone_else=0x9074", "--defsym=settings_danger_down=0x9076", "--defsym=settings_danger_up=0x9078", "--defsym=settings_speed_down=0x907A", "--defsym=settings_speed_up=0x907C", "--defsym=setup_input=0x907E", "--defsym=shop_buy_handler=0x9080", "--defsym=show_locked_msg=0x9082", "--defsym=slot_dec_enter=0x9084", "--defsym=slot_dec_reenter=0x9086", "--defsym=slot_inc_enter=0x9088", "--defsym=slot_inc_reenter=0x908A", "--defsym=start_combat=0x908C", "--defsym=start_game_input=0x908E", "--defsym=teardown_input=0x9090", "--defsym=toggle_sound=0x9092", "--defsym=trigger_scene_event=0x9094", "--defsym=tune_player=0x9096", "--defsym=use_scenario_disk=0x9098", "-o", "prog_t"]
 status 0
-file prog_t sha256 7e4046c2d8a1112af580e3fcbbb957846b34b691c260ea606701f6d667d9343e 28232
+file prog_t sha256 339e18c982c56f0325e28f06e145aca2cdbfe842cdfd8b3ee3e8047d8d8af8b6 28168
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b9463c9dc01f68d60e47373cec328ab232a9499d5dcc7df42c6c3988d95a1869 57208
+file unit.o sha256 b054e906c1711620eaf41c8f70e2d36d9c889cbaf2b067c6d25e04a04140d996 57088
 end
 job examples/ali_baba/util.c
 run ["c6502", "examples/ali_baba/util.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -451,9 +451,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `add_and_update_score`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=draw_sprite_at_pixel_coords=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=erase_sprite_at_pixel_coords=0x9006", "--defsym=half_screen_col_for=0x9008", "--defsym=load_sound_data=0x900A", "--defsym=screen_row_for=0x900C", "-o", "prog_t"]
 status 0
-file prog_t sha256 9298c993692758223fe67c3731a811af4f41d3974fd9de38cf73a1cee5343bef 32028
+file prog_t sha256 3bcb7f20f289156d988d0b496d45d29d629e1555ce725b25c0aafccf682af8db 31960
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 675d6d38f6abc2f65b71e1b5b464b37b69cd16b3f2d713ed1f0360b2c3e28521 93388
+file unit.o sha256 e06fa7939aacc29992366ad1951ade6c2de9be70c1d073347dd9980b91f22b01 93208
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -464,9 +464,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `clear_hgr2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=access_hi_score_data_from_disk=0x9000", "--defsym=bcd_to_decimal2=0x9002", "--defsym=beep=0x9004", "--defsym=char_to_sprite_num=0x9006", "--defsym=clear_hgr2=0x9008", "--defsym=long_delay=0x900A", "--defsym=newline=0x900C", "--defsym=put_char=0x900E", "--defsym=put_digit=0x9010", "--defsym=put_string=0x9012", "--defsym=to_decimal3=0x9014", "--defsym=wait_for_key=0x9016", "-o", "prog_t"]
 status 0
-file prog_t sha256 d1e784ae5fe7c0de9b87880395dfc6f287987594a78e27efacdb837b8d4ea642 16504
+file prog_t sha256 cd6d4d085e44fdfe06529a88b3ac277e8a4e8a7f087568133cc039a4c78262ab 16496
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9e745c48a1c0b247ba1fed1711a0ffadac9104580b302f9aabfd37905e4d23aa 33212
+file unit.o sha256 f7f0eeb41dab1fd705343b3fae47c9cad16279f1e1f364b2d04b72c6fd0fc5e0 33140
 end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -477,9 +477,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `put_status_lives`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=clear_hgr2=0x9000", "--defsym=draw_sprite_page1=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=hi_score_screen=0x9006", "--defsym=put_status_lives=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 701ea81e46a8f88b550008d1903d7f272072abd8d15aef7930be245f16c49030 19248
+file prog_t sha256 def7a184bfac76e7cc777abb1fde9bcb02ad427ae95124db48c482118745d3e4 19236
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 18b6bb50e7a6fae4307bb9aee84c7b5dd2df3bae0498758890291fda2e94d391 44108
+file unit.o sha256 c7903db7aaf5f2d31ba51307866241194cc6819b5049b4302ceaaff2e96ae2d1 44076
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -1264,10 +1264,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 f3f53f935e4dba40a56456adeb6e42327a841abd40d217386498d33332d55dff 2420
-file prog_t sha256 c0aa89480b9bab3186a4931aebe69f9e60b63470f9e2d11f93902beff34c59cc 4192
+file prog sha256 638dbfb384df45f7202410deaff44ec5e3d4d4c606f50c5b245e891a06cf0d9f 2452
+file prog_t sha256 59c338ca7b946ec9698411c249fcfc7ab0c967ca2e9d397ec9b48bb481bf29e7 4220
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0779380e5100b64621094a3a5f0753600f4a5ecb1c4992a88cf8f62e16c21266 5408
+file unit.o sha256 bb874233723bf4e76a5dcf65f371421910b8e1c38e8582ad8fd0e5b4fd263f0f 5452
 end
 job tests/chapter_10/valid/static_local_multiple_scopes.c
 run ["c6502", "tests/chapter_10/valid/static_local_multiple_scopes.c", "-c", "-O", "-o", "unit.o"]
@@ -7178,9 +7178,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `l2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2i=0x9002", "--defsym=d2l=0x9004", "--defsym=dadd=0x9006", "--defsym=ddiv=0x9008", "--defsym=dmul=0x900A", "--defsym=dsub=0x900C", "--defsym=l2d=0x900E", "-o", "prog_t"]
 status 0
-file prog_t sha256 8375003a31f28de94ef4fb26d594496e29334fe603216c27aac1e7668750d338 16856
+file prog_t sha256 55c978e189551c1891b74e23dd397d9145cc7d94aec1b57b114c16af9d687ec3 16820
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 06ef02dbc39c3f7ff0a8a399065456494675fc0380d9639979d3e6c5faea7885 58204
+file unit.o sha256 a4ddd87a4a10b324d1fdb19a1208e335bc82714ce67d4ba1f0e0e764e071a555 58108
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c", "-c", "-O", "-o", "unit.o"]
@@ -7191,9 +7191,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `i2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=d2i=0x9000", "--defsym=ddiv=0x9002", "--defsym=dmul=0x9004", "--defsym=i2d=0x9006", "--defsym=l2d=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 edfc855612e32a047f6a7dbf9a578f3b756db499e16707f93aab695d33ccbafb 11088
+file prog_t sha256 1d08b1ebd7dd38ac4ea9529fc23c8c6ec376ac8d4ccd5190c420dea6b18e0ea0 11056
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3eb5293959db3548645c81bcc97b6cc211420e9357213bd5a86f60f710c15ca1 36116
+file unit.o sha256 cfbb214b20dd487e02c06fc47b54c42a69da092e60b856e102c94c70247d6054 36060
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/linked_list.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/linked_list.c", "-c", "-O", "-o", "unit.o"]
@@ -7217,9 +7217,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `u2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2u=0x9002", "--defsym=malloc=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 a4fdade7fd047a283b2ba6c0ecb6f3d965c30093e0c2f941da27d6ab14e656b5 24820
+file prog_t sha256 1252f26b94496581456594f0cdb2e74a201779523e3b4b13a46dda6e22fe7861 24756
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9f0e3cf6e5550aa76b885a537f8d9d6613f80c14cc2470fb68eb44c5c9657b07 98100
+file unit.o sha256 99d795e3aa9098292bd08376216d1e1a88d6e8b97ba13908f635c3e57057060c 98008
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c", "-c", "-O", "-o", "unit.o"]
@@ -7308,9 +7308,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=malloc=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 f00940a030f8d7eb6b02f990fe5dee037e8f7c2272dbbf533a5ffc0b64e41c4c 23700
+file prog_t sha256 b48c9feaf018e1a32ac64ea457dcf1d0cf00d631ada3a6cffd65e7c11309a36c 23636
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 629fa048d3cd1970c300e7ad220ce30051394b524467dc0aa35533f5ce376bcb 52760
+file unit.o sha256 858439b870fbb3a6a3e895645ea51d3c21f3dd30957977d81988e324d815928b 52624
 end
 job tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/sizeof_exps.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/sizeof_exps.c", "-c", "-O", "-o", "unit.o"]
@@ -7503,9 +7503,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 5d69a190cd6d88689250ae17bbe699339ad907b801bcb8b3bbae86d2c85e3c3d 38820
+file prog_t sha256 5fdfe2baff40d451e99130ac7c4dfe5168c4548fe7214f38ddd6648c6ecfa221 38788
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 608dd749672d954e6e66760ff07270a5fefc9e004a4f50222f6d586a8b0a1274 92396
+file unit.o sha256 382ee911a48f79bb7c53c221a2d0bd46b619cf1064c50124b948c49ad4568fb1 92324
 end
 job tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c
 run ["c6502", "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c", "-c", "-O", "-o", "unit.o"]
@@ -8575,10 +8575,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 5a9de06f0ac82da2ecedab5c40093a3082bb0d89d5955e8657220e9cce6c3cea 2412
-file prog_t sha256 f36d7a972e2a686de2ae0243ec56f107fbadc8324e62d1f4e6b60bddf0234b72 4184
+file prog sha256 cb53ebe6611ef078a7b52c4fcb82179e1dc1867de055fba760b16a56b9b11182 2432
+file prog_t sha256 8b7babe2778335cbe9115d12ccfab9702561c391880cd9e4e01e3c038e1d1b4e 4204
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 09b4298f5b32558b7ac7722da65873f77cb30a52217f30f50a7107cc907cffd9 5060
+file unit.o sha256 d299b6ee7e58dc08b528ad3ac41b63909b32f4261a6bd2b461dcdcd95a63ba22 5060
 end
 job tests/chapter_19/copy_propagation/int_only/extra_credit/dont_propagate/switch_fallthrough.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/extra_credit/dont_propagate/switch_fallthrough.c", "-c", "-O", "-o", "unit.o"]
@@ -14355,10 +14355,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a5df65bfd85a8424e496ad667c463d80959006886930add6f400d7415b42bc2e 4572
-file prog_t sha256 13014c1a970b571ab40aeed5652db1becdd40759fc11c76f0f1083f7c6ae259a 6288
+file prog sha256 944b3331256ebe236280beda20f07caf02354ebfe69be2f165563e380667f7b2 4520
+file prog_t sha256 fab8e159f33b7612f27a3bd25c6615a00e50d235bdcd4b35f3cd1ddb4c1652e8 6236
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cc22be2d3436f3cef831024981c3f1eb481201713d6a052d4d8cae1fe1a21e08 13796
+file unit.o sha256 7c88fb04bc82eba0321709eedccee96e89028f282eebba47a45f1e6caff6ced0 13708
 end
 job golden/fuzz/stmts8.c
 run ["c6502", "golden/fuzz/stmts8.c", "-c", "-O", "-o", "unit.o"]
@@ -14576,10 +14576,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 90dd7aa6850c765db7fe63f945964430a64d9a502540b1d9b8500d5579c06902 5552
-file prog_t sha256 90bb665f0102aa11c46df5a37e8a2fcef79daea96255967cd3e1d03555345394 6560
+file prog sha256 49f5c332cea3629af2a275ae8e368c636df46bacf453ffa1bc6fd112bc29d539 5520
+file prog_t sha256 e711cb697ce1136271fb49a3696f5559bc7a731efd336ec275fa2c6bd7a640df 6524
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f3f56eff70e9bc624492272e32aaec55cddd519ff23f4fba66b056ff7a6f12d8 17864
+file unit.o sha256 3304986ddb944b0aa1e7d5fcc6941a9259c0ce2129f76343b6591cb4764960bc 17776
 end
 job golden/fuzz/stmts25.c
 run ["c6502", "golden/fuzz/stmts25.c", "-c", "-O", "-o", "unit.o"]

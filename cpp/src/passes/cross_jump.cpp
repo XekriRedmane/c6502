@@ -10,6 +10,7 @@
 
 #include "passes/asm_liveness.h"
 #include "passes/label_numbers.h"
+#include "passes/long_branches.h"
 #include "sim/assembler.h"
 
 namespace c6502::passes {
@@ -83,6 +84,68 @@ Destination destination(const std::vector<ir::Type_instruction>& instrs,
   return Destination{.here = true, .at = at};
 }
 
+// Returns whether the run of `n` instructions before the jump or return
+// at `instrs[at]` sits right after a branch to the label after it, so
+// that only a run of the branch's fall-through reaches the copy.
+bool skipped(const std::vector<ir::Type_instruction>& instrs, const LabelMap& labels,
+             std::size_t at, std::size_t n) {
+  if (at < n + 1) {
+    return false;
+  }
+  const auto* br = as<ir::Branch>(instrs[at - n - 1]);
+  if (br == nullptr) {
+    return false;
+  }
+  const long found = labels.find(br->target);
+  if (found <= static_cast<long>(at)) {
+    return false;
+  }
+  for (std::size_t k = at + 1; k <= static_cast<std::size_t>(found); ++k) {
+    if (!isa<ir::Label>(instrs[k])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// The most bytes the skip form puts between its branch and the copy the
+// branch goes to. A branch reaches 127 bytes forward and 128 back, and
+// the margin covers what later passes add, such as a `Ret`'s expansion.
+// A branch out of reach becomes `B!cc +3; JMP`, 3 bytes more, which
+// costs more than one instruction and its jump save.
+constexpr long kMaxSkipReach = 100;
+
+// Returns whether the branch at `instrs[from]` reaches `instrs[to]`
+// with the copy `[drop - n, drop]` gone, by the sizes the simulator's
+// assembler gives.
+bool within_reach(const std::vector<ir::Type_instruction>& instrs, std::size_t from,
+                  std::size_t to, std::size_t drop, std::size_t n) {
+  std::optional<long> bytes;
+  if (to > from) {
+    bytes = run_bytes(instrs, from + 1, to);
+    const std::optional<long> dropped = run_bytes(instrs, drop - n, drop + 1);
+    if (bytes && dropped && drop < to) {
+      *bytes -= *dropped;
+    }
+  } else {
+    bytes = run_bytes(instrs, to, from + 1);
+  }
+  return bytes && *bytes <= kMaxSkipReach;
+}
+
+// A pair of copies to share: `keep` and `drop` index the jumps or
+// returns that end them, and `n` counts the instructions before each.
+// When `skip` is set, the copy before `drop` sits right after a branch
+// over it, which then goes to the other copy on the inverted condition,
+// so the copy and its jump both go. Otherwise the copy before `drop`
+// becomes a `JMP` to the other.
+struct Pick {
+  std::size_t keep = 0;
+  std::size_t drop = 0;
+  std::size_t n = 0;
+  bool skip = false;
+};
+
 bool share_one(ir::Function& fn, asdl::Int& counter) {
   std::vector<ir::Type_instruction>& instrs = fn.instructions;
   const LabelMap labels(instrs);
@@ -94,7 +157,7 @@ bool share_one(ir::Function& fn, asdl::Int& counter) {
       jumps.emplace_back(k, return_destination(*ret));
     }
   }
-  std::optional<std::tuple<std::size_t, std::size_t, std::size_t>> best;
+  std::optional<Pick> best;
   for (std::size_t a = 0; a < jumps.size(); ++a) {
     const std::size_t i = jumps[a].first;
     for (std::size_t b = a + 1; b < jumps.size(); ++b) {
@@ -107,22 +170,36 @@ bool share_one(ir::Function& fn, asdl::Int& counter) {
              instrs[i - 1 - n] == instrs[j - 1 - n]) {
         n += 1;
       }
-      if (n >= 2 && jumps[a].second.ret >= 0) {
-        const std::optional<long> bytes = run_bytes(instrs, j - n, j);
-        if (n < kMinReturnRun || !bytes || *bytes + 1 - 3 < kMinReturnSaving) {
-          continue;
-        }
+      if (n == 0) {
+        continue;
       }
-      if (n >= 2 && (!best || n > std::get<2>(*best))) {
-        best = std::make_tuple(i, j, n);
+      // A copy skipped by a branch goes with its jump, which saves bytes
+      // and adds no `JMP`, whatever the run's length.
+      std::optional<Pick> pick;
+      if (skipped(instrs, labels, j, n) && within_reach(instrs, j - n - 1, i - n, j, n)) {
+        pick = Pick{.keep = i, .drop = j, .n = n, .skip = true};
+      } else if (skipped(instrs, labels, i, n) &&
+                 within_reach(instrs, i - n - 1, j - n, i, n)) {
+        pick = Pick{.keep = j, .drop = i, .n = n, .skip = true};
+      } else if (n >= 2) {
+        if (jumps[a].second.ret >= 0) {
+          const std::optional<long> bytes = run_bytes(instrs, j - n, j);
+          if (n < kMinReturnRun || !bytes || *bytes + 1 - 3 < kMinReturnSaving) {
+            continue;
+          }
+        }
+        pick = Pick{.keep = i, .drop = j, .n = n};
+      }
+      if (pick && (!best || std::tie(pick->n, pick->skip) > std::tie(best->n, best->skip))) {
+        best = pick;
       }
     }
   }
   if (!best) {
     return false;
   }
-  const auto [i, j, n] = *best;
-  const std::size_t start = i - n;
+  const auto [keep, drop, n, skip] = *best;
+  const std::size_t start = keep - n;
   std::string name;
   std::optional<std::size_t> new_label;
   if (start > 0 && isa<ir::Label>(instrs[start - 1])) {
@@ -138,11 +215,18 @@ bool share_one(ir::Function& fn, asdl::Int& counter) {
     if (new_label && k == *new_label) {
       out.push_back(ir::Label{.name = name});
     }
-    if (j - n <= k && k < j) {
+    if (skip && k == drop - n - 1) {
+      const auto& br = std::get<ir::Branch>(instrs[k]);
+      out.push_back(ir::Branch{.cond = long_branches::invert(br.cond), .target = name});
       continue;
     }
-    if (k == j) {
-      out.push_back(ir::Jump{.target = name});
+    if (drop - n <= k && k < drop) {
+      continue;
+    }
+    if (k == drop) {
+      if (!skip) {
+        out.push_back(ir::Jump{.target = name});
+      }
       continue;
     }
     out.push_back(std::move(instrs[k]));

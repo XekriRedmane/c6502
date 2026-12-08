@@ -392,10 +392,10 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .if_end@25
+   BEQ   .vthread@1
 .test_auto@jthread@2:
    JMP   accept_params@tail1
-.if_end@25:
+.vthread@1:
    LDA   __local_test_auto__autom_0
    STA   HARGS
    LDA   __local_test_auto__autom_1
@@ -951,11 +951,7 @@ test_static:
    LDY   #$00
    LDA   (__local_test_static__0),Y
    CMP   #$64
-   BEQ   .if_end@37
-   LDX   #$00
-   TXA
-   RTS
-.if_end@37:
+   BNE   .test_static@jthread@3
    LDX   #$07
 .test_static@reroll@9:
    LDA   @15.stat,X
@@ -1105,15 +1101,12 @@ test_exp_result_member:
    LDA   __local_test_exp_result_member__s1+8
    CMP   #$7F
    BEQ   .if_end@41
+.xjump@0:
    JMP   accept_params@tail1
 .if_end@41:
    LDA   __local_test_exp_result_member__s2+8
    CMP   #$62
-   BEQ   .if_end@42
-   LDX   #$00
-   TXA
-   RTS
-.if_end@42:
+   BNE   .xjump@0
    LDA   __local_test_exp_result_member__s2
    STA   __local_test_exp_result_member__7
    LDA   __local_test_exp_result_member__s2+1

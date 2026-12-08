@@ -319,12 +319,12 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .if_end@25
+   BEQ   .vthread@1
 .test_auto@jthread@2:
    LDX   #$00
    TXA
    RTS
-.if_end@25:
+.vthread@1:
    LDA   __local_test_auto__autom_0
    STA   HARGS
    LDA   __local_test_auto__autom_1
@@ -636,11 +636,7 @@ test_static:
    LDY   #$00
    LDA   (__local_test_static__0),Y
    CMP   #$64
-   BEQ   .if_end@37
-   LDX   #$00
-   TXA
-   RTS
-.if_end@37:
+   BNE   .test_static@jthread@2
    LDA   __local_test_static__11
    STA   HARGS
    LDA   __local_test_static__10

@@ -436,17 +436,14 @@ main:
    BEQ   .cond_else@0
    LDA   #$07
    STA   __local_main__i15
+.xjump@0:
    LDA   #$00
    BEQ   .cond_end@1
 .cond_else@0:
    LDA   __local_main__i15
    STA   __local_main__i15
-   BMI   .sx_neg@28
-   LDA   #$00
-   BEQ   .sx_done@29
-.sx_neg@28:
+   BPL   .xjump@0
    LDA   #$FF
-.sx_done@29:
 .cond_end@1:
    STA   HARGS+1
    LDA   __local_main__i15

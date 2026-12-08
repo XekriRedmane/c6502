@@ -1582,16 +1582,15 @@ verify_disk_signature:
    BCC   .loop@21_break
    DEC   __local_verify_disk_signature__tries
    BNE   .loop@21_continue
+.xjump@0:
+   SEC
    RTS
 .loop@21_break:
    LDX   #$00
 .verify_disk_signature@rot@7:
    LDA   SCENE_TEXT_DATA,X
    CMP   DISK_SIGNATURE,X
-   BEQ   .if_end@56
-   SEC
-   RTS
-.if_end@56:
+   BNE   .xjump@0
    INX
    CPX   #$03
    BCC   .verify_disk_signature@rot@7

@@ -523,11 +523,7 @@ structs_and_scalars:
    JSR   strcmp
    STX   __local_structs_and_scalars__0
    ORA   __local_structs_and_scalars__0
-   BEQ   .if_end@30
-   LDX   #$00
-   TXA
-   RTS
-.if_end@30:
+   BNE   .jcmp_skip@0
    LDA   #>__zpabi_structs_and_scalars__mem_0
    STA   __local_structs_and_scalars__2
    LDA   #<__zpabi_structs_and_scalars__mem_0

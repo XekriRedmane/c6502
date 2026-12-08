@@ -7441,12 +7441,8 @@ move_guard:
    LDY   #$22
    STA   (FP),Y
    ORA   #$00
-   BEQ   .if_else@110
-   JSR   guard_take_move
-   JMP   .if_end@109
-.if_else@110:
+   BNE   .if_else@108
    JSR   guard_fall
-.if_end@109:
 .if_end@102:
    JSR   store_guard_data
 

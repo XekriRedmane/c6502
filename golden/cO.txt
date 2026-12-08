@@ -4377,10 +4377,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 8dffe2bf4d50d4fad22aea3329521307a08ec3111aa1a14455067b37c4ae5865 3764
-file prog_t sha256 50dee5dd5162363074543abb98703aa2b9dc16b6613eff9831e0391f2bc4fe56 5536
+file prog sha256 2244303eb1aee02d39b83836a12a6ae818ebd566be2bdb3dda82b2590fc5198a 3764
+file prog_t sha256 0c3a518ec3780a9d2ec118a5def6339483d9b7b5881227a22a765a20d1118038 5536
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7b0ec13df604a444aec7e2b5cb051f47fa083b5adac4d8f0917c9443a4e7ec0e 8724
+file unit.o sha256 120e9c673e16f4153b2b42ead81cbf2ce378d303a1e03fffa5126cb342922b33 8724
 end
 job tests/chapter_16/valid/extra_credit/incr_decr_chars.c
 run ["c6502", "tests/chapter_16/valid/extra_credit/incr_decr_chars.c", "-c", "-O", "-o", "unit.o"]
@@ -17800,10 +17800,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0c50cd9d6d7f6a259e9c0fafc74dc251c1c4cb56b800a0f7f330e34d703fd87c 3880
-file prog_t sha256 ff3e12c449feb0fcd80354ee126324f483a231faf1f2a2ac8d429541707894d5 5652
+file prog sha256 7612983dadb6b2c645446c3989020a8d0fffe492fc7c5c9b29e558600393efbc 3876
+file prog_t sha256 98b5eca143491369e74cfecce3daf194fa609b4644cf04dc300cb2ff0933ef04 5648
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c96b7b41bfb89ee53bc33fc82e8c98fbd0bafd3665cf864d1cca81fdb8d00e56 10280
+file unit.o sha256 ec30a6c9343402e818546ecb9e6f92a724fd6f0cda2a6efae3e1d537e014f847 10264
 end
 job golden/fuzz/exprs73.c
 run ["c6502", "golden/fuzz/exprs73.c", "-c", "-O", "-o", "unit.o"]

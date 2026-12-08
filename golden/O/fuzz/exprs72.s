@@ -132,28 +132,28 @@ check:
    SBC   __local_check__0
    TYA
    ROL
-   LDX   #$00
    EOR   #$FE
    STA   __local_check__15
+   LDX   #$FF
    LDA   #$01
    CLC
    ADC   __local_check__v5
    STA   __local_check__1
-   TXA
+   TYA
    ADC   __local_check__16
    STA   __local_check__0
    SEC
-   TXA
+   TYA
    SBC   __local_check__1
    STA   __local_check__7
-   TXA
+   TYA
    SBC   __local_check__0
    STA   __local_check__6
    BMI   .sx_neg@7
-   TXA
+   TYA
    JMP   .sx_done@8
 .sx_neg@7:
-   LDA   #$FF
+   TXA
 .sx_done@8:
    STA   __local_check__5
    STA   __local_check__4
@@ -165,7 +165,7 @@ check:
    LDA   #$3F
    CMP   __local_check__0
    BNE   .if_end@3
-   LDA   #$FF
+   TXA
    CMP   __local_check__1
    BNE   .if_end@3
    CMP   __local_check__2
@@ -197,7 +197,7 @@ check:
    LDA   __local_check__v0
    CMP   #$80
    BEQ   .cmp_true@12
-   TXA
+   TYA
    JMP   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
@@ -211,7 +211,7 @@ check:
    EOR   #$80
 .cmp_novf@14:
    ASL
-   TXA
+   TYA
    ROL
    STA   __local_check__1
    LDA   __zpabi_check__v1_1
@@ -224,7 +224,7 @@ check:
    LDA   __local_check__2
    CLC
    SBC   #$00
-   TXA
+   TYA
    ROL
    JSR   umul8x8
    ORA   HARGS+1

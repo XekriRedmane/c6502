@@ -249,3 +249,29 @@ TEST_CASE("mem_const_prop: TestMemConstProp.test_substitutes_known_zp_value") {
       "  ])\n"
       "])\n");
 }
+
+// The known byte is either source of `Xor`, and A is the other.
+TEST_CASE("mem_const_prop: a known byte read by an Xor becomes an immediate") {
+  check_pass_case(
+      "mem_const_prop",
+      "{\"args\": [], \"kwargs\": {}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Imm(56) Data(\"x\" 0) false)\n"
+      "    Mov(Data(\"other\" 0) Reg(A) false)\n"
+      "    Xor(Reg(A) Data(\"x\" 0) Reg(A))\n"
+      "    Xor(Data(\"x\" 0) Reg(A) Reg(A))\n"
+      "    Xor(Reg(A) Data(\"other\" 0) Reg(A))\n"
+      "  ])\n"
+      "])\n",
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Imm(56) Data(\"x\" 0) false)\n"
+      "    Mov(Data(\"other\" 0) Reg(A) false)\n"
+      "    Xor(Reg(A) Imm(56) Reg(A))\n"
+      "    Xor(Imm(56) Reg(A) Reg(A))\n"
+      "    Xor(Reg(A) Data(\"other\" 0) Reg(A))\n"
+      "  ])\n"
+      "])\n");
+}

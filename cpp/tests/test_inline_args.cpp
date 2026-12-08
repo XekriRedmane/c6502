@@ -185,7 +185,7 @@ TEST_CASE("inline_args: a static function gets an entry only when its calls save
 
 TEST_CASE("inline_args: the helper form calls inline_args and the self-contained form pulls the address") {
   // Three entries that copy 4 bytes each take 126 bytes in the
-  // self-contained form, and 24 and the helper's 90 in the helper form.
+  // self-contained form, and 24 and the helper's 88 in the helper form.
   const std::string helper = compiled(
       "unsigned char out[4];\n"
       "void f(unsigned long k [[c6502::inline_arg]]) { out[k & 3] = (unsigned char)k; }\n"

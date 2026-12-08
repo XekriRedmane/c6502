@@ -1,5 +1,6 @@
-// Shares a string literal that several calls of a unit pass to the same
-// inline-string parameter (docs/attributes.md, "inline_arg").
+// Shares the bytes after the JSR, a string literal, constant value
+// arguments, or both, that several calls of a unit pass to the same
+// function (docs/attributes.md, "inline_arg").
 //
 // Pattern
 //

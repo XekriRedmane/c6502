@@ -431,8 +431,6 @@ ir::Program apply_inline_values(ir::Program prog, const Callees& callees, Entrie
       }
     }
   }
-  // What each static function's calls save, and the bytes of the unit
-  // in each form.
   OrderedMap<std::string, long> saved;
   for (const Plan& p : plans) {
     const auto& call = std::get<ir::Call>(std::get<ir::Function>(prog.top_level[p.fn]).instructions[p.at]);

@@ -1090,8 +1090,6 @@ Lines Emitter::instruction(const ir::Type_instruction& instr) const {
       return dc_b_lines(bytes);
     }
     case ir::Kind_instruction::InlineValues: {
-      // The constant bytes in runs, and each byte of an address on a
-      // line of its own.
       std::vector<std::string> lines;
       std::vector<int> bytes;
       const auto flush = [&] {

@@ -198,10 +198,11 @@ TEST_CASE("fuzz: merge makes one program of YARPGen's three files") {
                     "driver.c doesn't print the checksum");
 }
 
-// YARPGen's seed 299 adjusts a loop bound of type unsigned short whose
-// difference from its target overflows the promoted type, and the
-// unpatched code capped it at unsigned short's maximum, which YARPGen
-// can't compare with the promoted value.
+// `make_program` runs seed 298 as YARPGen's seed 299, which adjusts a
+// loop bound of type unsigned short whose difference from its target
+// overflows the promoted type, and the unpatched code capped it at
+// unsigned short's maximum, which YARPGen can't compare with the
+// promoted value.
 TEST_CASE("fuzz: YARPGen makes the program for seed 298") {
   const std::filesystem::path exe = fuzz::yarpgen::binary(repo_path("."));
   if (!std::filesystem::exists(exe)) {

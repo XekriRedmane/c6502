@@ -3217,7 +3217,8 @@ check_joystick_or_delay:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@24_keep_start:
+.keep@0_lo:
+.loop@24_keep1_start:
    SEC
    SBC   #$01
    LDY   #$0D
@@ -3225,7 +3226,8 @@ check_joystick_or_delay:
    DEY
    STA   (FP),Y
    ORA   #$00
-   BNE   .loop@24_keep_start
+   BNE   .loop@24_keep1_start
+.keep@0_hi:
    LDY   #$06
    LDA   (FP),Y
    LDY   #$0E

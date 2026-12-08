@@ -194,6 +194,8 @@ DISK_IO	EQU	$C088
 ; item load_sound_data section=.text local=false zero=false
 ; item play_sound section=.text local=false zero=false
 ; item SOUND_DELAY_AMOUNTS section=.rodata local=true zero=false
+; keep sound_delay1 lo=.keep@0_lo hi=.keep@0_hi nth=1 label=.loop@1_keep1_start
+; keep beep lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@3_keep1_start
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=
@@ -263,9 +265,11 @@ sound_delay1:
    TAX
 .loop@0_start:
    LDY   #$B4
-.loop@1_keep_start:
+.keep@0_lo:
+.loop@1_keep1_start:
    DEY
-   BNE   .loop@1_keep_start
+   BNE   .loop@1_keep1_start
+.keep@0_hi:
    DEX
    BNE   .loop@0_start
    RTS
@@ -276,9 +280,11 @@ beep:
    LDX   #$C0
 .beep@rot@0:
    LDY   #$80
-.loop@3_keep_start:
+.keep@1_lo:
+.loop@3_keep1_start:
    DEY
-   BNE   .loop@3_keep_start
+   BNE   .loop@3_keep1_start
+.keep@1_hi:
    LDA   ENABLE_SOUND
    BEQ   .if_end@0
    LDA   SPKR

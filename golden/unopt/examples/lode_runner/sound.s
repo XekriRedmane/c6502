@@ -208,7 +208,8 @@ sound_delay1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@1_keep_start:
+.keep@0_lo:
+.loop@1_keep1_start:
    SEC
    SBC   #$01
    LDY   #$03
@@ -216,7 +217,8 @@ sound_delay1:
    DEY
    STA   (FP),Y
    ORA   #$00
-   BNE   .loop@1_keep_start
+   BNE   .loop@1_keep1_start
+.keep@0_hi:
    LDY   #$07
    LDA   (FP),Y
    SEC
@@ -302,7 +304,8 @@ beep:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@3_keep_start:
+.keep@1_lo:
+.loop@3_keep1_start:
    SEC
    SBC   #$01
    LDY   #$09
@@ -310,7 +313,8 @@ beep:
    DEY
    STA   (FP),Y
    ORA   #$00
-   BNE   .loop@3_keep_start
+   BNE   .loop@3_keep1_start
+.keep@1_hi:
    LDA   ENABLE_SOUND
    BEQ   .if_end@0
    LDA   SPKR

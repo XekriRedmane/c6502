@@ -148,7 +148,7 @@ end
 job examples/ali_baba/sound.c
 run ["c6502", "examples/ali_baba/sound.c", "-I", "examples/ali_baba", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 c510222ac0077b2224bbe79b749de0571a815462a5b3ca71d675970193349a57 37127
+file out.txt sha256 e335a3b4918a677b46d4b2029c91b58814b09c66a119ac09c7d323a0a0d15da1 37137
 end
 job examples/ali_baba/text.c
 run ["c6502", "examples/ali_baba/text.c", "-I", "examples/ali_baba", "--tac", "-o", "out.txt"]
@@ -183,7 +183,7 @@ end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 2167afa79846610ae72f677b86f950486caf1578f64d7e36b14be2c44e8013cc 117584
+file out.txt sha256 27349c0288e6702bdf1074dc4a567418ebdf11731d429c74b2c48b59ffd06071 117589
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "--tac", "-o", "out.txt"]
@@ -208,7 +208,7 @@ end
 job examples/lode_runner/sound.c
 run ["c6502", "examples/lode_runner/sound.c", "-I", "examples/lode_runner", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 e603ea5ec69ca998f5a5426f6b995badcfa5266e8e633e9e1c01bc4414007c40 24617
+file out.txt sha256 26e6c7ab2ff28d242d79e1d36ddf680bcbd27d1b7063efdf2dd7216c419ed885 24627
 end
 job examples/lode_runner/sprites.c
 run ["c6502", "examples/lode_runner/sprites.c", "-I", "examples/lode_runner", "--tac", "-o", "out.txt"]
@@ -223,7 +223,7 @@ end
 job examples/lode_runner/wipe.c
 run ["c6502", "examples/lode_runner/wipe.c", "-I", "examples/lode_runner", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 db8e13af7a7f04ff9c885cd071a093d76c935f5eed5b9d2eb56f9d5fda1673ae 80440
+file out.txt sha256 7b82f59ea9d6aa0544ee750c7139e9d8ccdcb8b108ef00457501f9fcb326503c 80450
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "--tac", "-o", "out.txt"]

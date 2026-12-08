@@ -296,7 +296,8 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   }
   std::vector<link_layout::Unit> units;
   for (std::size_t k = 0; k < objects.size() && k < metas.size(); ++k) {
-    units.push_back(unit(static_cast<int>(k), objects[k].first, objects[k].second, metas[k].items));
+    units.push_back(unit(static_cast<int>(k), objects[k].first, objects[k].second, metas[k].items,
+                         metas[k].keeps));
   }
   if (!own_lines.empty()) {
     std::string text;

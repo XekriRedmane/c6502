@@ -272,6 +272,8 @@ DISK_IO	EQU	$C088
 ; item ANIM_PIXELS section=.rodata local=true zero=false
 ; item SPIN_ORDER section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; keep show_anim_line lo=.keep@0_lo hi=.keep@0_hi nth=2 label=.loop@7_keep2_start
+; keep show_anim_line lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@6_keep1_start
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=
@@ -787,14 +789,18 @@ show_anim_line:
    BCC   .show_anim_line@rot@2
    LDY   anim_count
    LDX   #$FF
-   BNE   .loop@6_keep_start
-.loop@7_keep_start:
+   BNE   .loop@6_keep1_start
+.keep@0_lo:
+.keep@1_lo:
+.loop@7_keep2_start:
    DEX
-   BNE   .loop@7_keep_start
+   BNE   .loop@7_keep2_start
+.keep@0_hi:
    DEY
-.loop@6_keep_start:
+.loop@6_keep1_start:
    TYA
-   BNE   .loop@7_keep_start
+   BNE   .loop@7_keep2_start
+.keep@1_hi:
    INC   anim_count
    LDA   INPUT_MODE
    CMP   #$CB

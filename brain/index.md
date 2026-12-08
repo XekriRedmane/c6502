@@ -14,6 +14,7 @@
 - [[codebase/grammar-changes]]
 - [[codebase/hwreg-pinning]]
 - [[codebase/long-runs-and-scratch-scripts]]
+- [[codebase/loops-in-final-code]]
 - [[codebase/mermaid-diagrams]]
 - [[codebase/msbuild-stale-builds]]
 - [[codebase/msvc-int128-alignment]]

@@ -17,6 +17,7 @@
 // throughout.
 #pragma once
 
+#include <map>
 #include <optional>
 #include <set>
 #include <string>
@@ -180,8 +181,12 @@ struct Translator {
   // The resolved name of the hidden sret parameter while a function
   // that returns a struct is translated.
   std::optional<std::string> sret_param;
-  // The labels of the loops marked `[[c6502::keep]]`.
-  std::set<std::string, std::less<>> keep_loops;
+  // The label of each loop marked `[[c6502::keep]]`, mapped to that label
+  // with `kKeepLoopMark` and the loop's place among the function's `keep`
+  // loops (`.loop@3_keep2`), and the number of them seen so far in the
+  // function being translated.
+  std::map<std::string, std::string, std::less<>> keep_loops;
+  int keep_count = 0;
   // The index of each function's inline-string parameter, by name
   // (passes/inline_string.h).
   OrderedMap<std::string, std::size_t> inline_params;

@@ -15666,12 +15666,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cef453e3b266ef12a0d280d9c20df36081c6f6c156132f96f2e3476a1ef25d59 18968
+file unit.o sha256 ec372a736138a143fba44d5e1ccccd42b63afa566d8bc2fa176583051944ce99 27060
 end
 job golden/fuzz/calls9.c
 run ["c6502", "golden/fuzz/calls9.c", "-c", "-O", "-o", "unit.o"]
@@ -15809,12 +15809,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 913aae56d2da21e0851e637fb0061f635cc14354289fc2faf327e501a3f8686a 18652
+file unit.o sha256 0b6aa970438a3fe0020c428735ded8bcb6ef97fa5ba82b56f89db6a0ffa76fd6 26224
 end
 job golden/fuzz/calls20.c
 run ["c6502", "golden/fuzz/calls20.c", "-c", "-O", "-o", "unit.o"]
@@ -15835,12 +15835,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e23cd1d953cc94dcb9fd231b715c0d76b49c308594e590bc665b9b5087df29c9 24256
+file unit.o sha256 d01fe2dab73150c695a4b3a016c42253f88823866eb09a2e1dc3bb4f336cb0d8 31860
 end
 job golden/fuzz/calls22.c
 run ["c6502", "golden/fuzz/calls22.c", "-c", "-O", "-o", "unit.o"]
@@ -15861,12 +15861,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'f3']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'f3', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'f3']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f2', 'f3', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 480a5ac933bd66c78499ce1c596ab9c3cd3a7fadaa8b2777bc4ff91eb8543b88 39860
+file unit.o sha256 e578422f31355dd9ad1620b3009bc76f79805323d45c93720aafbba01622acb4 45700
 end
 job golden/fuzz/calls24.c
 run ["c6502", "golden/fuzz/calls24.c", "-c", "-O", "-o", "unit.o"]
@@ -15887,12 +15887,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f3', 'f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f3', 'f4', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f3', 'f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'f3', 'f4', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1500a01511882022f830f0f0d31d263ac423a519dc1a26eadb78cbcd1c8b9144 35468
+file unit.o sha256 24f6e961d3d083e366939ad31060cec80be25298dbea172d2fcfd985b28e40bd 42280
 end
 job golden/fuzz/calls26.c
 run ["c6502", "golden/fuzz/calls26.c", "-c", "-O", "-o", "unit.o"]
@@ -15913,12 +15913,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f4', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f4', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 dcc710d57910275bb01a4214bc2aaf12e36ebeb063222cb6a3dcb722efa92d4e 16112
+file unit.o sha256 2eb0ca1477ad0280cb8ccb5894b00c7d3932360a0aae38883a88ca3bb4edb4fc 23928
 end
 job golden/fuzz/calls28.c
 run ["c6502", "golden/fuzz/calls28.c", "-c", "-O", "-o", "unit.o"]
@@ -15964,13 +15964,13 @@ run ["c6502", "golden/fuzz/calls31.c", "-c", "-O", "-o", "unit.o"]
 status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 6c98addbf17b068eb688e4b7d1be8944735a3006890e14b5d051b9b606ed92c0 3912
-file prog_t sha256 99227139791da2e1cb8c80f13229435dd1f5c42d7e9ac264f3c9b29149b63cf6 5492
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 000c2bb219a0e31dfcf2c12f4b72ca9fc09219c6a55eda6265299496699a7225 9148
+file unit.o sha256 e752ed99ec231d976d9b1ad6df3297136c0f0570e851110ae060fa8baa83e172 16508
 end
 job golden/fuzz/calls32.c
 run ["c6502", "golden/fuzz/calls32.c", "-c", "-O", "-o", "unit.o"]
@@ -15978,12 +15978,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3ec8350eb0fd09b6676d0bc376fe8c68ea0d75b58b4a4139fd5cf3306bf41cbc 14212
+file unit.o sha256 699045bdd76c06adb688fdcf222bf121db9c4e78f1beab086c7359724ad621ef 20376
 end
 job golden/fuzz/calls33.c
 run ["c6502", "golden/fuzz/calls33.c", "-c", "-O", "-o", "unit.o"]
@@ -16003,13 +16003,13 @@ run ["c6502", "golden/fuzz/calls34.c", "-c", "-O", "-o", "unit.o"]
 status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 6c63289bec223c644bd0d3620a5742666fb23119681d865819f21259e69d1b0f 11920
-file prog_t sha256 bfd3b5db48258c2664b874b48674926ca04575f15930d757c45a61e52327e47f 12268
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bb86d05a187bf1da42078a764890ebf4e0af368b0892dad83bbf9a0c2cf4269a 32180
+file unit.o sha256 acd178e1aba3814e167b9faf2543311bb56fb8234a10000957c2a65de009885e 38624
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "-c", "-O", "-o", "unit.o"]
@@ -16029,13 +16029,13 @@ run ["c6502", "golden/fuzz/calls36.c", "-c", "-O", "-o", "unit.o"]
 status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 d9f3f6ea48a6ee0d5001d196e9209c165d36467962dca8015008a68942c88dfe 9828
-file prog_t sha256 a2aa5e9f6441403eb13df5ebfb488067270a37c1cac0884ae2d592b36d996f69 10152
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 845cd17b677e4f5fb7bf934faefe0543b191ed4462f7ecb524aef71e69feca82 27940
+file unit.o sha256 0050e2a419dec3502d79cfe9ae087f0ddf581e95750618f099151fae0b890a87 35284
 end
 job golden/fuzz/calls37.c
 run ["c6502", "golden/fuzz/calls37.c", "-c", "-O", "-o", "unit.o"]
@@ -16095,12 +16095,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f4', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "--defsym=mul64=0x9002", "--defsym=udivmod64=0x9004", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f4', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 868cedba4795de724a62bb644a747686e92abda5a3193877605db8d2e04c7361 26088
+file unit.o sha256 1f092d52b87213fd141bf756fff8bf60fc8f6f34c9e8ea2b77728f47842debf0 33112
 end
 job golden/fuzz/calls42.c
 run ["c6502", "golden/fuzz/calls42.c", "-c", "-O", "-o", "unit.o"]
@@ -16134,12 +16134,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'f4', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'f4']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'f4', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 58f3cdbec3e6ce32449f0bb6dcb8b731d8551cb614dc328cfcddbf97643f05ec 27908
+file unit.o sha256 d14bcdf94be9982b07841b528184f15d4a6a45d51ee601a26e6a42a3af5d0403 33600
 end
 job golden/fuzz/calls45.c
 run ["c6502", "golden/fuzz/calls45.c", "-c", "-O", "-o", "unit.o"]
@@ -16160,12 +16160,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f1']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f1', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f1']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f1', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9298a113378eace47d4f3728853c7be57af096f8c99a38ab001033eec465c5c8 20512
+file unit.o sha256 839ced81ff39d991c6d8358b9c5ad85192ca0ee5eb832f314d9eb3babe199784 26972
 end
 job golden/fuzz/calls47.c
 run ["c6502", "golden/fuzz/calls47.c", "-c", "-O", "-o", "unit.o"]
@@ -16173,12 +16173,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f3']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f3', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f3']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f3', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 781fc6e825a3f2ee2daa6391d2219c302cf22866f53fa75d3d7dc7168567b498 21876
+file unit.o sha256 851427c437bd35e23b6859ad204e5e26d132099ff9342660ec950557e03a7847 28096
 end
 job golden/fuzz/calls48.c
 run ["c6502", "golden/fuzz/calls48.c", "-c", "-O", "-o", "unit.o"]
@@ -16225,12 +16225,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f2', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'f2', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 03d129dcd122d08742fec912c5242c38f28596cbc6d121696d5a5e0c4f17938e 21340
+file unit.o sha256 2381a85b342c066c630e4d58c1658311651f954d19e8be9ef4c3c04c6e316128 29196
 end
 job golden/fuzz/calls52.c
 run ["c6502", "golden/fuzz/calls52.c", "-c", "-O", "-o", "unit.o"]
@@ -16315,13 +16315,13 @@ run ["c6502", "golden/fuzz/calls58.c", "-c", "-O", "-o", "unit.o"]
 status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 f7feaf4f0169dadfd777262ce6cbca77f2693435a4282dcb823d8c11d59e35a4 5596
-file prog_t sha256 25fa6463d3e658dd26ea0a84cf81d2ee1ff68a5d70206223dad8cb03b40e1f4a 6400
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cdac89122e3742aec16865858d37fbe65b097f9611889ed795a410ea599c758e 13980
+file unit.o sha256 70c74f3ed491810d0022a14aed07321bfee523756c038f0f74efa0e11e732845 19880
 end
 job golden/fuzz/calls59.c
 run ["c6502", "golden/fuzz/calls59.c", "-c", "-O", "-o", "unit.o"]
@@ -16393,13 +16393,13 @@ run ["c6502", "golden/fuzz/calls64.c", "-c", "-O", "-o", "unit.o"]
 status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 0
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 0
-file prog sha256 a24eba9fb00e3832a50668c2b10f2e10030002c654e0a1e74e2724a86a92cbea 5872
-file prog_t sha256 17c329be4da72785e8febf33d8ca172eee3e462304e0d110af6f50859f5aa1dc 7060
+status 1
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c549b6bc1f648782c3f60ad65ec25e97f4a8184db24b52e81d883c10ebfc6d47 13808
+file unit.o sha256 9a89260b9a5850d603be974b4d43d32cbc9af635cedfdd350c94f5ab54916d69 23220
 end
 job golden/fuzz/calls65.c
 run ["c6502", "golden/fuzz/calls65.c", "-c", "-O", "-o", "unit.o"]
@@ -16446,12 +16446,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b24b20728fb39317d0912cf4d31ce330d6cc2ef9a11913fc07387e8750d609db 29008
+file unit.o sha256 88b9f2e1f78d40597630c84d9cbf65b2fda874a0a398bb09d1dc89505ed07262 36212
 end
 job golden/fuzz/calls69.c
 run ["c6502", "golden/fuzz/calls69.c", "-c", "-O", "-o", "unit.o"]
@@ -16459,12 +16459,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d77880e7d0fa4866678ba0e55587193a8d4aba5462689711d7fd52841ca71380 15316
+file unit.o sha256 eda8ebe44d20f9956bf4b4622be027734c198513cce7314367f4adb867607f9c 21204
 end
 job golden/fuzz/calls70.c
 run ["c6502", "golden/fuzz/calls70.c", "-c", "-O", "-o", "unit.o"]
@@ -16576,12 +16576,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0f2fd5933bb8df979d1b188e83fc0b11b499987fda4f9c68134638bc619263d6 15868
+file unit.o sha256 9b0b89c302d6cb77eab8f94e9922c46ad92c906316d90b99790fc9bbf227e856 22180
 end
 job golden/fuzz/calls79.c
 run ["c6502", "golden/fuzz/calls79.c", "-c", "-O", "-o", "unit.o"]
@@ -16797,12 +16797,12 @@ status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x9000", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0']\n"
+stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f0', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a28548bab99ef26b0dc46ffe068978c6253efadeae0c7bba7fca6e8695d72284 30592
+file unit.o sha256 5973f0eac39e1c8feae141edc75cb900daca2d84d97773d99b689f7d2280233d 38904
 end
 job golden/fuzz/calls96.c
 run ["c6502", "golden/fuzz/calls96.c", "-c", "-O", "-o", "unit.o"]

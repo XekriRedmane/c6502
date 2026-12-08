@@ -1020,6 +1020,15 @@ class Assembler {
       field(sec, data, v, 1, local, w, false);
       return;
     }
+    // An operand that a symbol gives is checked by the linker, which
+    // knows the symbol's address (ld::relocate).
+    if (in.mode == Mode::kInd && !v.symbol && (select_of(v) & Int(0xFF)) == 0xFF) {
+      error(w + ": " + op + " ($" + pyrepr::hex(select_of(v), 4) +
+            ") would take the target's high byte from $" +
+            pyrepr::hex(select_of(v) & Int(0xFF00), 4) +
+            ", since the NMOS 6502 doesn't carry into the high byte of a `JMP (addr)` pointer "
+            "whose low byte is $FF");
+    }
     const int width = opcodes::size(in.mode) - 1;
     if (width == 1 && v.select == Byte::kWhole && !v.symbol && (v.addend < 0 || v.addend > 0xFF)) {
       error(w + ": $" + pyrepr::hex(v.addend, 0) + " isn't in zero page");

@@ -93,6 +93,7 @@ class Resolver {
   std::int64_t value(const elf::Symbol& sym, int unit) const;
 
   const Definitions& definitions() const { return definitions_; }
+  const Objects& objects() const { return *objects_; }
 
  private:
   const Objects* objects_;
@@ -113,11 +114,18 @@ using ValueOf = std::function<std::optional<std::int64_t>(const elf::SymbolPtr&)
 std::int64_t relax(const elf::SectionPtr& sec, const std::vector<elf::SymbolPtr>& symbols,
                    const ValueOf& value_of);
 
+// Returns the relocations of code section `sec` that give the operand of
+// a `JMP (addr)`, decoding the section as `relax` does. `symbols` are
+// the object's symbols, whose mapping symbols mark the data in it.
+std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
+                                              const std::vector<elf::SymbolPtr>& symbols);
+
 // Returns the bytes of placed section `p` with its relocations applied.
 // `path` names the object in messages. Throws
 // `CompileError("LinkError", ...)` when a value
-// doesn't fit its field, for a branch out of reach, and for a type it
-// doesn't know.
+// doesn't fit its field, for a branch out of reach, for a type it
+// doesn't know, and for a `JMP (addr)` whose `addr` has the low byte
+// $FF.
 std::string relocate(const Placed& p, const Resolver& resolver, const std::string& path);
 
 // Returns the executable for `outputs`, with every input section's

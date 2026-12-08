@@ -5,11 +5,20 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 17;
+int tbox = 9;
+unsigned char tcount;
+unsigned char (*gp)(unsigned int, signed char, unsigned int);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 static unsigned char f2(unsigned int p0, signed char p1, unsigned int p2) {
     signed char l0 = 1;
     int l1 = ((((unsigned char)(p0))) != (p1));
     return ((int)(((g0) / ((p0) | 1))));
 }
+unsigned char tail_g(void) { return gp((unsigned int)59, (signed char)281, (unsigned int)152); }
+unsigned char tail_p(unsigned char (*f)(unsigned int, signed char, unsigned int)) { return f((unsigned int)59, (signed char)281, (unsigned int)152); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 long f1(long p0, long p1) {
     unsigned long l0 = ((((p0) <= (p0))) >= (p1));
     int l1 = ((unsigned char)(((p0) >= (l0))));
@@ -32,8 +41,13 @@ struct s4 f0(const char *ps [[c6502::inline_arg(text)]], register unsigned int p
     return r;
 }
 int main(void) {
+    gp = f2;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     struct s4 m = f0("\xC1\xFF", 178, 198, 167, 263);
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0;
+    r ^= (long)tail_g() ^ (long)tail_p(f2) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

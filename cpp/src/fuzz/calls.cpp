@@ -404,6 +404,40 @@ GeneratedProgram make_program(Int seed) {
     const auto it = value_param.find(i);
     return it != value_param.end() && it->second == p.name;
   };
+  // The tail calls through a pointer come from a stream of their own, and
+  // add to the program without changing what was there. In some seeds the
+  // function called through a pointer gets two wrappers that end by
+  // calling it through a pointer, `tail_g` through the global `gp`, which
+  // main sets, and `tail_p` through its parameter. `tail_g` has no frame
+  // to tear down, so -O makes its call a `JMP (addr)`. Main calls both,
+  // and `tail_v`, which jumps through `gv`, a pointer in zero page.
+  py_random::Random trng(seed * 86028121 + 17);
+  const int pointee = n - 1;
+  const bool use_tail =
+      use_ptr_fn && aggregate_of(sigs[pointee].ret) == nullptr && trng.random() < 0.6;
+  std::vector<std::string> tail_lines;
+  if (use_tail) {
+    std::vector<std::string> ptypes;
+    std::vector<std::string> targs;
+    for (const Param& p : sigs[pointee].params) {
+      ptypes.push_back(p.type);
+      targs.push_back(p.type == kPointer ? "&tbox"
+                                         : "(" + p.type + ")" + decimal(trng.randint(0, 300)));
+    }
+    const std::string& ret = sigs[pointee].ret;
+    const std::string sig = "(" + (ptypes.empty() ? std::string("void") : join(ptypes, ", ")) + ")";
+    out.push_back("int tbox = 9;");
+    out.push_back("unsigned char tcount;");
+    out.push_back(ret + " (*gp)" + sig + ";");
+    out.push_back("typedef void (*tail_fn)(void);");
+    out.push_back("tail_fn gv [[c6502::zeropage]];");
+    tail_lines = {
+        ret + " tail_g(void) { return gp(" + join(targs, ", ") + "); }",
+        ret + " tail_p(" + ret + " (*f)" + sig + ") { return f(" + join(targs, ", ") + "); }",
+        "void bump_v(void) { tcount += 7; }",
+        "void tail_v(void) { gv(); }",
+    };
+  }
 
   std::vector<std::string> lines;
   if (use_string_fns) lines.push_back(kStringFns);
@@ -573,9 +607,16 @@ GeneratedProgram make_program(Int seed) {
                     ") {");
     lines.insert(lines.end(), body.begin(), body.end());
     lines.push_back("}");
+    if (i == pointee) lines.insert(lines.end(), tail_lines.begin(), tail_lines.end());
   }
 
   std::vector<std::string> pre;
+  if (use_tail) {
+    pre.push_back("    gp = f" + std::to_string(pointee) + ";");
+    pre.push_back("    gv = bump_v;");
+    pre.push_back("    tail_v();");
+    pre.push_back("    tail_v();");
+  }
   std::vector<std::string> margs;
   for (const Param& p : sigs[0].params) {
     if (p.type == kPointer) {
@@ -604,6 +645,10 @@ GeneratedProgram make_program(Int seed) {
     all.push_back("    long r = (long)f0(" + join(margs, ", ") + ");");
   }
   all.push_back("    r ^= " + join(mix, " ^ ") + ";");
+  if (use_tail) {
+    all.push_back("    r ^= (long)tail_g() ^ (long)tail_p(f" + std::to_string(pointee) +
+                  ") ^ tcount;");
+  }
   all.push_back("    return (int)(r ^ (r >> 16));");
   all.push_back("}");
   return {join(all, "\n") + "\n", std::nullopt};

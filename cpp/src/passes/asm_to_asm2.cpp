@@ -480,6 +480,9 @@ void instruction(const in::Type_instruction& instr, Instrs& outs) {
     case in::Kind_instruction::Jump:
       outs.push_back(out::Jump{.target = std::get<in::Jump>(instr).target});
       return;
+    case in::Kind_instruction::JumpIndirect:
+      outs.push_back(out::JumpIndirect{.src = operand(std::get<in::JumpIndirect>(instr).src)});
+      return;
     case in::Kind_instruction::JumpTable: {
       const auto& t = std::get<in::JumpTable>(instr);
       outs.push_back(

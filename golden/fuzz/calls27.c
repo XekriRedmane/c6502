@@ -1,6 +1,11 @@
 long g0 = 73;
 unsigned int g1 = 18;
 unsigned char g2 = 65;
+int tbox = 9;
+unsigned char tcount;
+signed char (*gp)(unsigned char, int, unsigned _BitInt(29), int, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 signed char f5(unsigned char p0, int p1, unsigned _BitInt(29) p2, int p3, unsigned char py) {
     int l0 = ((p1) / ((((p2) < (p3))) | 1));
     long l1 = p1;
@@ -8,6 +13,10 @@ signed char f5(unsigned char p0, int p1, unsigned _BitInt(29) p2, int p3, unsign
     l0 += py + (((l2) != (g1)));
     return ((p3) - (p1));
 }
+signed char tail_g(void) { return gp((unsigned char)287, (int)76, (unsigned _BitInt(29))216, (int)105, (unsigned char)92); }
+signed char tail_p(signed char (*f)(unsigned char, int, unsigned _BitInt(29), int, unsigned char)) { return f((unsigned char)287, (int)76, (unsigned _BitInt(29))216, (int)105, (unsigned char)92); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 [[c6502::return_bool_in_carry]] [[c6502::preserves_x]] static bool f4(int p0, unsigned char p1, unsigned _BitInt(33) p2, long p3) {
     unsigned _BitInt(33) l0 = ((100) * (((p1) <= (100))));
     unsigned long l1 = ((int)(p3));
@@ -44,7 +53,12 @@ static unsigned char f1(register unsigned char p0, unsigned _BitInt(33) p1, unsi
     return ((((l0) + (p1))) + (((unsigned _BitInt(29))(g2))));
 }
 int main(void) {
+    gp = f5;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0(216, 84, 257);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
+    r ^= (long)tail_g() ^ (long)tail_p(f5) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

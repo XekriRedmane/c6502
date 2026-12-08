@@ -5,11 +5,20 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 int g0 = 170;
+int tbox = 9;
+unsigned char tcount;
+unsigned char (*gp)(int, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 [[c6502::preserves_x, c6502::preserves_y]] unsigned char f3(int p0, unsigned char py) {
     unsigned char l0 = (((!g0)) * ((!g0)));
     l0 += py + (((p0) ^ (p0)));
     return ((p0) % ((((unsigned long)(l0))) | 1));
 }
+unsigned char tail_g(void) { return gp((int)70, (unsigned char)28); }
+unsigned char tail_p(unsigned char (*f)(int, unsigned char)) { return f((int)70, (unsigned char)28); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 long f2(void) {
     long l0 = ((((g0) + (g0))) % ((g0) | 1));
     unsigned char (*fp)(int, unsigned char) = f3;
@@ -39,7 +48,12 @@ unsigned int f0(unsigned char py) {
     return l1;
 }
 int main(void) {
+    gp = f3;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0(38);
     r ^= (long)g0;
+    r ^= (long)tail_g() ^ (long)tail_p(f3) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

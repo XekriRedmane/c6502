@@ -193,16 +193,14 @@ f4:
    AND   #$07
    TAX
    LDA   #$64
-   STA   __local_f4__0
    CPX   #$00
    BEQ   .shift_done@1
 .shift_loop@0:
-   LSR   __local_f4__0
+   LSR
    DEX
    BNE   .shift_loop@0
 .shift_done@1:
-   LDA   __zpabi_f5__p0_0
-   ORA   __local_f4__0
+   ORA   __zpabi_f5__p0_0
    STY   __local_f4__it_0
    LDY   #$00
    CLC
@@ -420,14 +418,15 @@ f3:
    AND   #$07
    TAX
    LDA   __local_f3__9
-   STA   __local_f3__1
    CPX   #$00
    BEQ   .shift_done@14
 .shift_loop@13:
-   LSR   __local_f3__1
+   LSR
    DEX
    BNE   .shift_loop@13
 .shift_done@14:
+   STA   __local_f3__1
+   LDA   __local_f3__9
    CMP   __local_f3__9
    BEQ   .cmp_true@15
    LDA   #$00

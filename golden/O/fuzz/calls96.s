@@ -248,17 +248,15 @@ f0:
    AND   #$07
    TAX
    LDA   g1
-   STA   __local_f0__compound_literal_2
    CPX   #$00
    BEQ   .shift_done@2
 .shift_loop@1:
-   LSR   __local_f0__compound_literal_2
+   LSR
    DEX
    BNE   .shift_loop@1
 .shift_done@2:
-   LDA   __zpabi_f0__py
    CLC
-   ADC   __local_f0__compound_literal_2
+   ADC   __zpabi_f0__py
    STA   __zpabi_f2__p1_0
    TYA
    ADC   #$00
@@ -476,16 +474,14 @@ f0:
    AND   #$07
    TAX
    LDA   #$64
-   STA   __local_f0__compound_literal_2
    CPX   #$00
    BEQ   .shift_done@10
 .shift_loop@9:
-   LSR   __local_f0__compound_literal_2
+   LSR
    DEX
    BNE   .shift_loop@9
 .shift_done@10:
-   LDA   g1
-   AND   __local_f0__compound_literal_2
+   AND   g1
    LDY   #$01
    STA   (__local_f0__11),Y
    LDA   __local_f0__compound_literal_0

@@ -25,7 +25,6 @@ __local_check__3	EQU	$94
 __local_check__4	EQU	$95
 __local_check__5	EQU	$96
 __local_check__6	EQU	$97
-__local_check__7	EQU	$98
 __local_check__v0_1	EQU	$99
 __local_check__v0_0	EQU	$9A
 
@@ -111,14 +110,14 @@ check:
    STA   __local_check__fail_0
    LDA   __zpabi_check__v3
 .vthread@0:
-   STA   __local_check__7
    LDX   __local_check__v1
    BEQ   .shift_done@1
 .shift_loop@0:
-   LSR   __local_check__7
+   LSR
    DEX
    BNE   .shift_loop@0
 .shift_done@1:
+   PHA
    LDA   __zpabi_check__v4_0
    STA   HARGS
    LDA   __zpabi_check__v4_1
@@ -146,7 +145,7 @@ check:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   __local_check__7
+   PLA
    CLC
    SBC   HARGS+16
    LDA   #$00

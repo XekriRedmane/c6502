@@ -22,7 +22,6 @@ __local_f0__2	EQU	$93
 __local_f0__l0_1	EQU	$94
 __local_f0__p0_1	EQU	$95
 __local_f0__p0_0	EQU	$96
-__local_f1__p2	EQU	$99
 __local_f1__it_1	EQU	$9A
 __local_f1__it_0	EQU	$9B
 __local_f1__l0	EQU	$9C
@@ -131,16 +130,14 @@ f1:
    AND   #$07
    TAX
    LDA   g0
-   STA   __local_f1__p2
    CPX   #$00
    BEQ   .shift_done@7
 .shift_loop@6:
-   LSR   __local_f1__p2
+   LSR
    DEX
    BNE   .shift_loop@6
 .shift_done@7:
-   LDA   __local_f1__it_1
-   ORA   __local_f1__p2
+   ORA   __local_f1__it_1
    AND   #$7F
    STA   __local_f1__l0
    LDA   #$00

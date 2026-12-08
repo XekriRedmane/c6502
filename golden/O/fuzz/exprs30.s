@@ -55,14 +55,14 @@ check:
    JSR   sdivmod32
    LDX   HARGS+12
    LDA   #$00
-   STA   __local_check__fail_1
    CPX   #$00
    BEQ   .shift_done@3
 .shift_loop@2:
-   LSR   __local_check__fail_1
+   LSR
    DEX
    BNE   .shift_loop@2
 .shift_done@3:
+   STA   __local_check__fail_1
    LDA   v2
    ORA   v2+1
    BEQ   .and_false@0

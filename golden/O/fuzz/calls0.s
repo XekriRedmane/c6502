@@ -404,14 +404,14 @@ f4:
    AND   #$07
    TAX
    LDA   #$00
-   STA   __local_f4__compound_literal_2
    CPX   #$00
    BEQ   .shift_done@26
 .shift_loop@25:
-   LSR   __local_f4__compound_literal_2
+   LSR
    DEX
    BNE   .shift_loop@25
 .shift_done@26:
+   STA   __local_f4__compound_literal_2
    LDA   g0
    CMP   __local_f4__compound_literal_2
    LDA   __local_f4__compound_literal_1

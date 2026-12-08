@@ -829,8 +829,7 @@ random_in_range:
 
    STA   __local_random_in_range__limit
    ORA   #$00
-   BNE   .if_end@16
-   RTS
+   BEQ   .random_in_range@rts@0
 .if_end@16:
    CMP   #$82
    BCC   .if_else@18
@@ -864,21 +863,21 @@ random_in_range:
 .loop@7_break:
 .if_end@17:
    LDA   #$7F
-   STA   __local_random_in_range__2
    LDX   __local_random_in_range__shift
    BEQ   .shift_done@4
 .shift_loop@3:
-   LSR   __local_random_in_range__2
+   LSR
    DEX
    BNE   .shift_loop@3
 .shift_done@4:
    LDX   __local_random_in_range__shift
    BEQ   .shift_done@6
 .shift_loop@5:
-   ASL   __local_random_in_range__2
+   ASL
    DEX
    BNE   .shift_loop@5
 .shift_done@6:
+   STA   __local_random_in_range__2
    LDX   __local_random_in_range__shift
    BEQ   .shift_done@8
 .shift_loop@7:
@@ -903,6 +902,7 @@ random_in_range:
    BNE   .shift_loop@10
 .shift_done@11:
    LDA   __local_random_in_range__1
+.random_in_range@rts@0:
    RTS
 
 compute_checksum:

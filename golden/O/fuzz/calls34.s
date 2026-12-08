@@ -445,14 +445,14 @@ f3:
    AND   #$07
    TAX
    LDA   #$01
-   STA   __local_f3__r_0
    CPX   #$00
    BEQ   .shift_done@15
 .shift_loop@14:
-   LSR   __local_f3__r_0
+   LSR
    DEX
    BNE   .shift_loop@14
 .shift_done@15:
+   TAY
    SEC
    LDA   #$00
    SBC   g2
@@ -466,7 +466,7 @@ f3:
    LDA   __zpabi_f3__p0_1
    EOR   __local_f3__r_2
    STA   __local_f3__r_2
-   LDA   __local_f3__r_0
+   TYA
    LDY   #$00
    STA   (__local_f3__1),Y
    LDA   __local_f3__r_1

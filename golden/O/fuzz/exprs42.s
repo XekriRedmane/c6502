@@ -195,17 +195,15 @@ check:
    LDA   #$01
 .lnot_end@12:
    STA   __local_check__1
-   LDA   #$00
-   STA   __local_check__0
+   TYA
    LDX   __local_check__v2
    BEQ   .shift_done@14
 .shift_loop@13:
-   LSR   __local_check__0
+   LSR
    DEX
    BNE   .shift_loop@13
 .shift_done@14:
-   LDA   __local_check__1
-   EOR   __local_check__0
+   EOR   __local_check__1
    CMP   #$01
    BEQ   .if_end@10
    LDA   __local_check__fail_0

@@ -405,14 +405,14 @@ f4:
    AND   #$07
    TAX
    LDA   (FP),Y
-   STA   $C0
    CPX   #$00
    BEQ   .shift_done@2
 .shift_loop@1:
-   ASL   $C0
+   ASL
    DEX
    BNE   .shift_loop@1
 .shift_done@2:
+   STA   $C0
    LDA   #$00
    JSR   ssum
    DC.B  $00
@@ -445,14 +445,15 @@ f4:
    AND   #$07
    TAX
    LDA   g0
-   STA   $84
    CPX   #$00
    BEQ   .shift_done@5
 .shift_loop@4:
-   LSR   $84
+   LSR
    DEX
    BNE   .shift_loop@4
 .shift_done@5:
+   STA   $84
+   LDA   g0
    STA   $83
    CLC
    LDA   FP
@@ -1056,14 +1057,14 @@ f1:
    AND   #$07
    TAX
    LDA   $C7
-   STA   $81
    CPX   #$00
    BEQ   .shift_done@26
 .shift_loop@25:
-   ASL   $81
+   ASL
    DEX
    BNE   .shift_loop@25
 .shift_done@26:
+   STA   $81
    LDA   $C8
    CMP   $C1
    LDA   #$00

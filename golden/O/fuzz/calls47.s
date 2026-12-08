@@ -37,7 +37,7 @@ __local_ssum__3	EQU	$A2
 
 ; @zp-link-meta-begin
 ; def bump_v params= locals= indirect=false in_cycle=false
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__p0_0,__local_f0__p0_1,__local_f0__9,__local_f0__10 indirect=false in_cycle=false param_regs=A,X,,,,, changes=__zpabi_f0__p1_0 preserves=X
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__p0_0,__local_f0__p0_1,__local_f0__9,__local_f0__10 indirect=false in_cycle=false param_regs=A,X,,,,, preserves=X
 ; def f1 params=__zpabi_f1__pc locals=__local_f1__r,__local_f1__0,__local_f1__1,__local_f1__2 indirect=false in_cycle=false param_regs=C
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__py,__zpabi_f2__pc locals=__local_f2__pc,__local_f2__p0_1,__local_f2__p0_0,__local_f2__0 indirect=false in_cycle=false param_regs=A,X,,,,,,C
 ; def f3 params= locals= indirect=true in_cycle=false
@@ -687,12 +687,15 @@ f0:
    LDA   __zpabi_f0__p2
    AND   #$07
    TAX
+   LDA   __zpabi_f0__p1_0
+   CPX   #$00
    BEQ   .shift_done@23
 .shift_loop@22:
-   ASL   __zpabi_f0__p1_0
+   ASL
    DEX
    BNE   .shift_loop@22
 .shift_done@23:
+   STA   __zpabi_f2__py
    LDA   __local_f0__9
    SEC
    SBC   __local_f0__p0_0
@@ -716,8 +719,6 @@ f0:
    STA   __zpabi_f2__p1_2
    LDA   HARGS+11
    STA   __zpabi_f2__p1_3
-   LDA   __zpabi_f0__p1_0
-   STA   __zpabi_f2__py
    LDX   __local_f0__7
    LDA   __local_f0__8
    JSR   f2

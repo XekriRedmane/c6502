@@ -26,6 +26,7 @@ __zpabi_f3__py	EQU	$89
 __local_f1__3	EQU	$8A
 __zpabi_f4__py	EQU	$8A
 __local_f1__4	EQU	$8B
+__local_f2__0	EQU	$8B
 __local_main__m_0	EQU	$8B
 __local_f1__5	EQU	$8C
 __local_f2__1	EQU	$8C
@@ -463,13 +464,13 @@ f2:
    STA   __local_f2__1
    LDA   #$00
    ADC   #$00
-   STA   __zpabi_f4__py
+   STA   __local_f2__0
    LDA   __local_f2__9
    CLC
    ADC   __local_f2__1
    STA   __local_f2__3
    LDA   #$00
-   ADC   __zpabi_f4__py
+   ADC   __local_f2__0
    STA   __local_f2__2
    PLA
    CMP   g0
@@ -492,14 +493,14 @@ f2:
    AND   #$07
    TAX
    LDA   #$03
-   STA   __zpabi_f4__py
    CPX   #$00
    BEQ   .shift_done@19
 .shift_loop@18:
-   ASL   __zpabi_f4__py
+   ASL
    DEX
    BNE   .shift_loop@18
 .shift_done@19:
+   STA   __zpabi_f4__py
    LDX   #$00
    LDA   __local_f2__9
    JSR   f4
@@ -511,12 +512,12 @@ f2:
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   STA   __zpabi_f4__py
+   STA   __local_f2__0
    LDA   __local_f2__3
    EOR   __local_f2__1
    STA   HARGS+8
    LDA   __local_f2__2
-   EOR   __zpabi_f4__py
+   EOR   __local_f2__0
    STA   HARGS+9
    LDA   #$00
    STA   HARGS+10

@@ -368,16 +368,16 @@ f1:
    AND   #$07
    TAX
    LDA   #$07
-   STA   __local_f1__l0
    CPX   #$00
    BEQ   .shift_done@8
 .shift_loop@7:
-   ASL   __local_f1__l0
+   ASL
    DEX
    BNE   .shift_loop@7
 .shift_done@8:
-   LDA   __local_f1__l0
+   STA   __local_f1__l0
    STA   __local_f1__box4
+   ORA   #$00
    BMI   .sx_neg@9
    LDA   #$00
    BEQ   .sx_done@10

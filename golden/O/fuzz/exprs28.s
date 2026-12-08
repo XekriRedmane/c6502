@@ -12,7 +12,6 @@ __zpabi_check__v4_0	EQU	$86
 __zpabi_check__v4_1	EQU	$87
 __local_check__fail_1	EQU	$89
 __local_check__fail_0	EQU	$8A
-__local_check__0	EQU	$8B
 __local_check__1	EQU	$8C
 __local_check__v0	EQU	$8F
 
@@ -175,15 +174,14 @@ check:
    EOR   #$01
    TAX
    LDA   #$00
-   STA   __local_check__0
    CPX   #$00
    BEQ   .shift_done@9
 .shift_loop@8:
-   LSR   __local_check__0
+   LSR
    DEX
    BNE   .shift_loop@8
 .shift_done@9:
-   LDA   __local_check__0
+   ORA   #$00
    BEQ   .if_end@9
    LDA   __local_check__fail_0
    ORA   #$80

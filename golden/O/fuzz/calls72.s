@@ -222,14 +222,14 @@ f2:
    ADC   __local_f2__1
    CLC
    ADC   #$03
-   STA   __local_f2__1
    CPX   #$00
    BEQ   .shift_done@8
 .shift_loop@7:
-   ASL   __local_f2__1
+   ASL
    DEX
    BNE   .shift_loop@7
 .shift_done@8:
+   STA   __local_f2__1
    LDA   __local_f2__2
    EOR   g1
    ORA   __local_f2__1
@@ -878,15 +878,13 @@ main:
    AND   #$07
    TAX
    LDA   #$02
-   STA   __local_main__0
    CPX   #$00
    BEQ   .shift_done@37
 .shift_loop@36:
-   LSR   __local_main__0
+   LSR
    DEX
    BNE   .shift_loop@36
 .shift_done@37:
-   LDA   __local_main__0
    JSR   ssum@str0
    LDA   g0
    CMP   __local_main__8

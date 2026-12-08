@@ -803,15 +803,14 @@ f1:
    AND   #$07
    TAX
    LDA   __local_f1__4
-   STA   __local_f1__0
    CPX   #$00
    BEQ   .shift_done@28
 .shift_loop@27:
-   LSR   __local_f1__0
+   LSR
    DEX
    BNE   .shift_loop@27
 .shift_done@28:
-   ORA   __local_f1__0
+   ORA   __local_f1__4
    LDY   #$00
    STA   __zpabi_f2__p1_0
    STY   __local_f1__box2+1

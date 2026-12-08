@@ -618,14 +618,14 @@ f0:
    AND   #$07
    TAX
    LDA   g1
-   STA   $84
    CPX   #$00
    BEQ   .shift_done@14
 .shift_loop@13:
-   LSR   $84
+   LSR
    DEX
    BNE   .shift_loop@13
 .shift_done@14:
+   STA   $84
    SEC
    LDA   SSP
    SBC   #$06

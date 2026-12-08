@@ -38,5 +38,6 @@
 - [[codebase/user-docs]]
 - [[codebase/value-range-guards]]
 - [[codebase/walking-pointer-loops]]
+- [[codebase/zero-page-returns]]
 - [[codebase/worktree-guard]]
 - [[codebase/y-peephole-models]]

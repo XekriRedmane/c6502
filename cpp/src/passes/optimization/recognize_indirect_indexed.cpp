@@ -1,5 +1,6 @@
 #include "passes/optimization/recognize_indirect_indexed.h"
 
+#include <algorithm>
 #include <set>
 #include <tuple>
 
@@ -586,7 +587,8 @@ std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> indirect_acce
 //
 // The pointer `p` is a Phi whose one source other than its steps is a
 // `GetAddress`, so that the rebased start `&obj - c` is an immediate.
-// Every read of `p` is its step or the pointer of an access whose index
+// Each step is read only by the Phi, and every read of `p` is a step or
+// the pointer of an access whose index
 // `x` has an `x + c` before it in the access's block, and the jumps
 // that guard the access bound `x` so that `x + c` doesn't pass 0xFF.
 // `(p - c) + (x + c)` is then `p + x` on every pass, since the step
@@ -643,6 +645,11 @@ ir::Function share_rebased_indexes(ir::Function fn, const PassContext& ctx) {
           (std::holds_alternative<ir::Add>(step->op) ||
            std::holds_alternative<ir::Subtract>(step->op)) &&
           is_var(step->src1, *p) && std::holds_alternative<ir::Constant>(step->src2)) {
+        // The stepped value is rebased with `p`, so the Phi has to be its
+        // only reader. A `do` loop reads it after the loop as well.
+        const auto& step_reads = reads[sv->name];
+        ok = std::all_of(step_reads.begin(), step_reads.end(),
+                         [&](std::size_t r) { return r == h; });
         steps.insert(def.at(sv->name));
       } else if (d != nullptr && std::holds_alternative<ir::GetAddress>(*d) && !start_arg) {
         start_arg = a;

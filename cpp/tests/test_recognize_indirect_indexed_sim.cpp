@@ -413,6 +413,60 @@ int main(void) {
   CHECK_FALSE(search(R"(-240\)|-32\))", codegen(src, true)));
 }
 
+// Rows whose stepped pointer is read other than through the Phi: after
+// the loop, where a `do` loop leaves the stepped value, and in the body
+// after the step. A rebased start would leave those reads 0x1F short,
+// so each row keeps its own index. Each program gives under -O what it
+// gives without.
+TEST_CASE("recognize_indirect_indexed: a stepped row read past its step") {
+  const char* const src = R"c(#include <stdint.h>
+uint8_t MASK[120][3];
+uint8_t PIX[120][3];
+uint8_t SCREEN[64][40];
+const uint8_t *last;
+void after(void) {
+    const uint8_t *row = &MASK[0][0];
+    uint8_t i = 0;
+    do {
+        uint8_t *screen = SCREEN[i & 63];
+        for (uint8_t k = 0; k < 3; k++) {
+            uint8_t col = 0x1F + k;
+            screen[col] ^= row[k];
+        }
+        row += 3;
+    } while (++i < 100);
+    last = row;
+}
+void inside(void) {
+    const uint8_t *row = &PIX[0][0];
+    for (uint8_t i = 0; i < 100; i++) {
+        uint8_t *screen = SCREEN[i & 63];
+        for (uint8_t k = 0; k < 3; k++) {
+            uint8_t col = 0x1F + k;
+            screen[col] += row[k];
+        }
+        row += 3;
+        screen[5] = row[0];
+    }
+}
+int main(void) {
+    for (uint8_t r = 0; r < 120; r++)
+        for (uint8_t k = 0; k < 3; k++) {
+            MASK[r][k] = (uint8_t)(r * 5 + k);
+            PIX[r][k] = (uint8_t)(r ^ (k << 4));
+        }
+    after();
+    inside();
+    uint16_t sum = (uint16_t)(last - &MASK[0][0]) + *last;
+    for (uint8_t r = 0; r < 64; r++)
+        for (uint8_t c = 0; c < 0x23; c++) sum = (uint16_t)(sum * 3 + SCREEN[r][c]);
+    return (int)(sum & 0x7FFF);
+}
+)c";
+  const auto [a, b] = both_paths(src);
+  CHECK(a == b);
+}
+
 }  // namespace shared_index
 
 }  // namespace

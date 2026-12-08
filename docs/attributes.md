@@ -1009,7 +1009,7 @@ pushes the address 5 past it, the last of the bytes, and the function's
 that arrives in A or Y waits in `HARGS` or `HARGS+1` while the entry
 uses those registers, and one in X stays there. The entry of a
 function with `preserves_y` keeps Y in `HARGS+1` the same way, and
-no entry changes X. The helper form keeps A, X, and Y.
+no entry changes X.
 
 With `-O`, each source file chooses one form for its entries, the one
 that adds fewer bytes, counting `inline_args`'s 88 bytes once against

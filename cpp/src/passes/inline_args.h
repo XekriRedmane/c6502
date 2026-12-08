@@ -56,8 +56,8 @@ using Entries = std::vector<std::pair<std::string, bool>>;
 // the `JMP` that `apply_fall_through_order` drops. `saves` counts the
 // registers that the self-contained form keeps in HARGS while Y
 // indexes the bytes, A for a parameter in A and Y for a parameter in
-// Y or a `preserves_y`. The helper form also takes
-// `inline_args` (rtlib/helpers.h), `kHelperBytes`, once in a program.
+// Y or a `preserves_y`. The helper form also takes `inline_args`
+// (rtlib/helpers.h), `kHelperBytes`, once in a program.
 long helper_entry_bytes(long n);
 long self_entry_bytes(long n, long saves);
 inline constexpr long kHelperBytes = 88;

@@ -263,8 +263,7 @@ bool any_arrival_marker(const Markers& markers) {
 }
 
 // Returns whether `r` is one of A, X, and Y, a register a parameter byte
-// arrives in, which the inline-string bytes' `S`, the value bytes' `V`,
-// and an `in_carry` parameter's `C` aren't.
+// arrives in.
 bool is_arrival_register(const std::optional<std::string>& r) {
   return r.has_value() && !r->empty() && !inline_string::is_register(r) &&
          !is_value_placeholder(r) && *r != "C";

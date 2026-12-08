@@ -411,7 +411,13 @@ through a function pointer are not decided. Built and merged:
 self-contained inline_string (`inline_string(self_contained)`), the
 fall-through layout, and the restart as `__c6502_reset_stack()` at the
 target's entry. Robert also decided that every byte product calls
-umul8x8. preserves_x/preserves_y is being built.
+umul8x8. preserves_x/preserves_y is being built. Later on 7 Dec 2026:
+features 5 (carry in and BCD carry out) and 6 (SEI/CLI/PHP/PLP) are
+wanted and being built; feature 2 is wanted as a generalization of
+inline_string (value and text forms of one parameter attribute), with
+inline_string removed after its users move; feature 7 is declined; the
+tail call through a function pointer is an ordinary optimization, and
+the linker must keep every `JMP (addr)` operand off $xxFF.
 
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and

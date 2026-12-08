@@ -412,6 +412,26 @@ the inverted sign bit in C. Error messages name parameters by their
 resolved names, such as `@0.a`. JMP_BACK saves cycles but no bytes,
 since every site's loop exits elsewhere than after the `JMP`.
 
+Open from the later round 6 merges (8 Dec 2026, through c4da55cd),
+none in TODO.md: REORDER (2 bytes each in `mon_melee` and `cmd_cast`)
+changes the order of c99_to_tac's temporaries and so most of golden/.
+REMAT and SELCONST lose a few bytes to the pass that holds a slot in
+Y and to `shared_tails` (incr_and_decr_through_pointer +4,
+compound_assign_through_pointer +2, convert_by_assignment +6), and
+late rewrites in general can make two copies that `shared_tails` or
+`outline_runs` would share differ (calls71, exprs0). No pass folds
+`LDA #k; BEQ L` with A dead at L, or the `EOR #$FF` of a known A that
+REVSUB can leave. HOIST can't move loads that set the Z a `BEQ` after
+`TXA` reads (`step`). BCD_SLOT folds one-byte chains only, and not a
+store past a store to a `Data` global. AND_MASK, COPY_RELOAD, and
+INL_ADDR were left (2, 4, and 8 bytes). intro_show's `anim` could live
+in `INTRO_TABLES`. Under -O the linker refuses a unit with an
+indirect call, since its private pools can't tell which functions a
+pointer call reaches; that also keeps `JMP (ptr)` off RAM pointers.
+A function with parameters gets a frame when it calls through a
+pointer, so that call can't be a tail call. `asm_dead_store` keeps
+the stores before `JSR icall` that nothing reads.
+
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
 the parameter sits on its NUL at every return), chosen by -O where it

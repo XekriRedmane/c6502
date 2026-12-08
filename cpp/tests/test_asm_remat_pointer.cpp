@@ -62,9 +62,8 @@ TEST_CASE("remat: a byte read through a pointer is read again in place of its sl
 }
 
 TEST_CASE("remat: a byte read through a pointer stays in its slot across what may change it") {
-  // A store to memory other than a slot may reach the byte, including a
-  // `ZP` cell at $90 that the pointer may point at, a store to the slot
-  // at $40 changes the pointer, and a write of Y moves it, as
+  // A store to memory other than a slot may reach the byte, a store to
+  // the slot at $40 changes the pointer, and a write of Y moves it, as
   // does the `LDY #3` that reads a frame byte. The store to the slot then
   // stays for the read after it, and so does the `EOR` of the slot before
   // it, which costs the same as an `EOR` through the pointer.
@@ -152,10 +151,10 @@ int main(void) {
 }
 
 TEST_CASE("remat sim: a byte in zero page written between two reads through a pointer") {
-  // Each pointer points at a zero-page byte that the code then writes
-  // directly, a user object with `[[c6502::zeropage]]` in `f` and `g`,
-  // and a local whose address escapes in `h`, so the second read has to
-  // see the new value. Each returns 0x33 ^ ((0x5A ^ 0x33) & 0x0F).
+  // Between the two reads through a pointer, `f` and `h` write the byte
+  // it points at by name and `g` writes it through the pointer, so the
+  // second read has to see the new value and each function returns
+  // 0x33 ^ ((0x5A ^ 0x33) & 0x0F).
   const char* src = R"c(
 #include <stdint.h>
 uint8_t z [[c6502::zeropage]];

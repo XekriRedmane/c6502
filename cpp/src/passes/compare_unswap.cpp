@@ -1,7 +1,6 @@
-// The lowering of an unsigned `x < y` subtracts `x` from `y` with the
-// carry clear (translate_unsigned_ordering), so that C is the answer and
-// a carry-flag return needs nothing more. When `x` is in a register by
-// then, it has to be parked first:
+// The lowering of an unsigned `x < y` (translate_unsigned_ordering)
+// subtracts `x` from `y` with the carry clear. When `x` is in a register
+// by then, it has to be parked first.
 //
 //   STA t                  CMP y
 //   LDA y           ->     LDA #0
@@ -10,8 +9,7 @@
 //   LDA #0
 //   ROL
 //
-// The two leave the same A, C, N, and Z. V differs, and no code reads V
-// but the `BVC` right after a signed compare's own `SBC`.
+// The two leave the same A, C, N, and Z.
 #include "passes/compare_unswap.h"
 
 #include <cstddef>
@@ -59,7 +57,8 @@ bool same_byte(const ir::Type_operand& a, const ir::Type_operand& b) {
 }
 
 // Returns whether `CMP`, `CPX`, or `CPY` of `reg` (or `SBC` for A) takes
-// `other`, which the old code read after storing to each of `tmps`.
+// `other` as its operand, and `other` is none of `tmps`, since the old
+// code read `other` after storing to them.
 bool takes(const ir::Type_reg& reg, const ir::Type_operand& other,
            const std::vector<ir::Type_operand>& tmps) {
   for (const auto& t : tmps) {
@@ -164,9 +163,9 @@ bool rewrite_one(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slo
       resume = e + 2;
     } else if (const auto* br = as<ir::Branch>(instrs[e]);
                br != nullptr && isa<ir::CC, ir::CS>(br->cond)) {
-      // The old code leaves A holding `y - x - 1` and the new one leaves
-      // it alone, and C goes each way inverted, so A, N, Z, and C have to
-      // be dead past the branch.
+      // The new code leaves a different value in A, and C is inverted on
+      // both paths out of the branch, so A, N, Z, and C have to be dead
+      // past it.
       const long target = labels.find(br->target);
       if (target < 0 || e + 1 >= instrs.size() || !a_dead_at(instrs, labels, e) ||
           !flags_dead_at(instrs, labels, e) ||

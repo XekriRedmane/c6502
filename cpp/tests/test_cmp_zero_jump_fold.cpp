@@ -173,8 +173,6 @@ int main(void) {
   const std::string body = between(text, "\ntest:", "\nmain:");
   CHECK_FALSE(suite::contains(body, "BVC"));
   CHECK_FALSE(suite::contains(body, "SBC   #$00"));
-  // compare_unswap compares x with 10 in A, where the lowering parked x
-  // to subtract it from 10.
   CHECK(suite::contains(body, "CMP   #$0A"));
 }
 

@@ -1,6 +1,3 @@
-// An unsigned `x < y` whose `x` was parked to be subtracted from `y`
-// compares `x` directly, with the use of the carry inverted
-// (src/passes/compare_unswap.h).
 #include <string>
 
 #include "compile_case.h"

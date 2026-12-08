@@ -603,10 +603,7 @@ bool writes_same_byte(const ir::Type_operand& dst, const ir::Type_operand& recom
 // Returns whether the byte `recomp` reads through a pointer is the same
 // at `use_idx` as at `def_idx`. Nothing in between may call, write Y, or
 // write either byte of the pointer, and the only memory it may write is
-// a slot of the function whose address doesn't escape. A `ZP` cell is
-// usually a register-allocated local or a runtime cell, which no pointer
-// reaches, but an address-taken local without a slot symbol is a `ZP`
-// cell too (replace_pseudoregisters), so a write of one stops it.
+// a slot of the function whose address doesn't escape.
 bool Pass::pointer_unchanged(const ir::Type_operand& recomp, const InstrVec& instrs,
                              std::size_t def_idx, std::size_t use_idx) const {
   long long base = -1;

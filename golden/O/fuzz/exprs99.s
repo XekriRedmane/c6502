@@ -77,7 +77,6 @@ check:
    TXA
    ORA   __local_check__v0_0
    BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
@@ -118,9 +117,7 @@ check:
    LDA   __local_check__v1
    BEQ   .and_false@5
    LDA   #$01
-   BNE   .and_end@6
 .and_false@5:
-   LDA   #$00
 .and_end@6:
    CMP   __zpabi_check__v3_0
    LDA   #$00
@@ -227,9 +224,7 @@ check:
    ORA   __local_check__v0_1
    BEQ   .and_false@11
    LDA   #$01
-   BNE   .and_end@12
 .and_false@11:
-   LDA   #$00
 .and_end@12:
    STA   __local_check__5
    LDX   __zpabi_check__v5
@@ -299,9 +294,7 @@ check:
    JSR   check@run1
    BEQ   .and_false@15
    LDA   #$01
-   BNE   .and_end@16
 .and_false@15:
-   LDA   #$00
 .and_end@16:
    STA   __local_check__0
    LDA   __zpabi_check__v2

@@ -305,7 +305,6 @@ f12:
    DEC   __local_f12__i16
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   #$00
    STA   __local_f12__w18
 .loop@5_start:
    JSR   f7

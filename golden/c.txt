@@ -297,7 +297,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BLINK_ALT_C
 status 1
 stderr "c6502: link error: section .text runs past the end of region rom by 572 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cd1edb503dbaa0a17cfee997737bdc348e26b79dfa10b54164e725e61459764f 134140
+file unit.o sha256 88d2109cb7dee8299de78b49443a32c62c5823810eca03afbc528dded3c65fa4 134120
 end
 job examples/ali_baba/events.c
 run ["c6502", "examples/ali_baba/events.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -310,7 +310,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_CHEST_MES
 status 1
 stderr "c6502: link error: section .text runs past the end of region rom by 3917 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a9806c8891d32368ce7112ce8a9e00e8984cf252f4f7ccf93afb3f91cb3b0d3f 176908
+file unit.o sha256 6f518aafef7adcd47cc2e1828dddfdac496e40ab17c9b2ef4fcc14a4d8f43b55 176868
 end
 job examples/ali_baba/hrcg.c
 run ["c6502", "examples/ali_baba/hrcg.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -334,9 +334,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `render_font_char_direct`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=display_message=0x9000", "--defsym=fill_map=0x9002", "--defsym=hrcg_cout=0x9004", "--defsym=hrcg_init=0x9006", "--defsym=print_ctrl_ab=0x9008", "--defsym=print_fontchar_at_text_pos=0x900A", "--defsym=print_string=0x900C", "--defsym=random_in_range=0x900E", "--defsym=render_font_char_direct=0x9010", "--defsym=run_chain=0x9012", "--defsym=set_cursor_row21=0x9014", "--defsym=set_text_window_bottom=0x9016", "--defsym=set_text_window_wrap=0x9018", "--defsym=text_renderer=0x901A", "--defsym=tune_player=0x901C", "-o", "prog_t"]
 status 0
-file prog_t sha256 034280ddc9fbdad7ae210716f6dd3c047188e62e12fdbc690b50f162499eda5b 19632
+file prog_t sha256 16c6679782e4b26f6aabe5f1248635d81fc892da482b9aaf370448e1e3067293 19628
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a9ff6311e171c33d408d61fcda8369a2776f531da5f162460ee4842a2536e7f9 92224
+file unit.o sha256 d111778b25ff4f8697295b0d54d97a700461a7a5c7c4ffd841a10d0a607298c2 92152
 end
 job examples/ali_baba/input.c
 run ["c6502", "examples/ali_baba/input.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -349,7 +349,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=ANIM_INDEX=
 status 1
 stderr "c6502: link error: section .text runs past the end of region rom by 6774 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3f08a78ce01e75cafb2309a95fcbb5bc62c1d28878642ee903504e5106a3826b 255760
+file unit.o sha256 402255c8292378bd5df1686d6c7adafde869c8bd48f4e54ce958a55ee3f48d93 255716
 end
 job examples/ali_baba/main.c
 run ["c6502", "examples/ali_baba/main.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -362,7 +362,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=SOUND_ON=0x
 status 1
 stderr "c6502: link error: no output section in the script takes `main` (section .main, unit.o)\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ab4b57dffc004c459d2cc2f2970567b5574f60d9b929ea430447b39b0d230aef 59028
+file unit.o sha256 f6466afebd1dc624c0bfad75babde2ec7c11ee95e01b3cebcfdf93be243d6e31 59008
 end
 job examples/ali_baba/map.c
 run ["c6502", "examples/ali_baba/map.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -375,7 +375,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=GAME_SIG_SE
 status 0
 file prog_t sha256 7e06c8156a2d1894534eed0768abccda41db599430be5c1478b9bf96c90f593e 22240
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 610577ea992f901065b61bc65ff5eff095f6e78f4720761b4bc5d792a2e3217b 109020
+file unit.o sha256 26b37b03b43aff27bfc2cd68be863f200281a8f4dae2ca337c13a7aa789b94df 108972
 end
 job examples/ali_baba/sound.c
 run ["c6502", "examples/ali_baba/sound.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -401,7 +401,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=delay_with_
 status 0
 file prog_t sha256 7bad680bcd07768049e9cf288e155e52c6c0481fef1256747805a260aa4b9532 18332
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cd87f40a4e40bc253ccb40ff76b0cb4c292d00f3ed99693af5c4ee66cd98f3cc 85212
+file unit.o sha256 2e5a48a7733079e1e0b4a1966f63f8472f32023b38a2946d55fa48920cfc93d0 85196
 end
 job examples/ali_baba/turn.c
 run ["c6502", "examples/ali_baba/turn.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -427,7 +427,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=SOUND_ON=0x
 status 1
 stderr "c6502: link error: no output section in the script takes `cold_restart` (section .cold_restart, unit.o)\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 faad3bc0aaa823bf141873cf32d15038c64df40b31444e997fe62eda6451abd8 100016
+file unit.o sha256 70daf11b30085064ba7bd55d207edea0d160dfdf45ace629e5f3fabff58cfeba 99896
 end
 job examples/lode_runner/editor.c
 run ["c6502", "examples/lode_runner/editor.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -440,7 +440,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=HI_SCORE_DA
 status 1
 stderr "c6502: link error: section .rodata runs past the end of region rom by 103 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c9e87379fc7978ebeceefe27ef7042f41e0e27ec078dcebf2151fb4927155a50 132780
+file unit.o sha256 4d9c4aab6cd291ed350a01c802c0a07f560a816a60b693c21f12d63d7a00b904 132740
 end
 job examples/lode_runner/guards.c
 run ["c6502", "examples/lode_runner/guards.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -451,9 +451,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `half_screen_col_for`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=draw_sprite_at_pixel_coords=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=erase_sprite_at_pixel_coords=0x9006", "--defsym=half_screen_col_for=0x9008", "--defsym=load_sound_data=0x900A", "--defsym=screen_row_for=0x900C", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 13076 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 13074 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d653b21050aa3865bc25b316b14d4779b599abfd7fbed354ffbc3c6bb8790837 294772
+file unit.o sha256 20d9d9af0b99e4767f9c2fcac79a693fb35e46899bb57d3e46f6fb9ed467ad69 293952
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -466,7 +466,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=access_hi_s
 status 0
 file prog_t sha256 09525639307f095b21b9e3c0ea97dfae4e3540f39981088165df4f983857058f 16516
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e7a74c2625247eb7cbc51b98ba7a200ae6cfe30ce3981dba86beef1b86d02d02 67784
+file unit.o sha256 c0414cb102832bad42464a517f39ca5d5f45326df0112ed9d57b3ecdc1b5ca6d 67728
 end
 job examples/lode_runner/input.c
 run ["c6502", "examples/lode_runner/input.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -479,7 +479,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=clear_hgr2=
 status 0
 file prog_t sha256 d29ed7bbb0ee9094fecd5fdd2737f31b903cf1b62d10b5b60fb300aaa2b327ac 23344
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 599b108d14ea77a09c54b55823aee12208eb78e8bf49bcf5fdf1a605ffa11121 106532
+file unit.o sha256 e198339bbf2fa66e531f9f8c765679d9d4ec1ee3376b1900e08d6dc017e64134 106512
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -490,9 +490,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `draw_sprite_page2`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=draw_sprite_at_pixel_coords=0x9000", "--defsym=draw_sprite_page2=0x9002", "--defsym=iris_wipe=0x9004", "--defsym=reset_game=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 8367acf31cbf3f8da930749afa74665ab494a4da4dec2b419887a59ffe0d430e 19936
+file prog_t sha256 9ed9fef9b615a96f8504dc3da3b05557868972a28f71bb3abaae84b38f56aa64 19928
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1dbd52e0e42921c7385e72992bfe609c98c87dbfab327ad9d5ad75a4972bdaf8 96512
+file unit.o sha256 8a1ec789b510e9274f3cbcca19362d34ed03010259f64c354ab38f73849c9cac 96140
 end
 job examples/lode_runner/main.c
 run ["c6502", "examples/lode_runner/main.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -503,9 +503,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `hi_score_screen`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=GUARD_PATTERNS_LIST=0x9000", "--defsym=access_hi_score_data_from_disk=0x9002", "--defsym=add_and_update_score=0x9004", "--defsym=append_note=0x9006", "--defsym=bad_data_disk=0x9008", "--defsym=clear_hgr1=0x900A", "--defsym=detect_lack_of_joystick=0x900C", "--defsym=enable_next_level_ladders=0x900E", "--defsym=game_over_key=0x9010", "--defsym=handle_timers=0x9012", "--defsym=hi_score_screen=0x9014", "--defsym=level_editor=0x9016", "--defsym=load_level=0x9018", "--defsym=load_sound_data=0x901A", "--defsym=move_guards=0x901C", "--defsym=move_player=0x901E", "--defsym=play_sound=0x9020", "--defsym=put_status=0x9022", "--defsym=put_status_lives=0x9024", "--defsym=record_hi_score_data_to_disk=0x9026", "--defsym=row_to_addr=0x9028", "--defsym=spinning_game_over=0x902A", "--defsym=wait_for_key_with_cursor_page_1=0x902C", "--defsym=wait_key=0x902E", "-o", "prog_t"]
 status 0
-file prog_t sha256 22f4c6c83f17d3a12fa8dd8ff78c9022c95690d3f497328dab22952ec04c9ec5 17204
+file prog_t sha256 76bdb9c6f18ec0aa563d82480c5f95f68a838baa27dc7eee24b1e450533e70fb 17204
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 143f68825d10b8f195ec7491ba92e47c9bb3727a5c6f992182cc5377902facb7 67856
+file unit.o sha256 08026055d2a7f77945ea473bb84c2b6114518f87afb3b4891113b8c3af5907fa 67796
 end
 job examples/lode_runner/player.c
 run ["c6502", "examples/lode_runner/player.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -518,7 +518,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_upd
 status 1
 stderr "c6502: link error: section .text runs past the end of region rom by 2520 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7e2034ddf29a871db2a24f7f4800080cb91c629b95e1262840faa229983daafb 155052
+file unit.o sha256 70ac926d7ef8cc3143c555e2b51cb12c764c2378bda550390af2093186a4cb6a 154956
 end
 job examples/lode_runner/screen.c
 run ["c6502", "examples/lode_runner/screen.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -531,7 +531,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=draw_sprite
 status 0
 file prog_t sha256 612f3037b141a679754d11db3ba2787a48e314998391b8fd2773f40b5ea9915f 15756
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f0aa27feabe49ffd5d8fb199727ec9f3544d9a28ec3880e0f8b03a6b493e9b84 70544
+file unit.o sha256 c720c6c18bb0de789a002d0298427e3155d28c186e8f1c3ac1fbf084c2cdb665 70488
 end
 job examples/lode_runner/sound.c
 run ["c6502", "examples/lode_runner/sound.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -557,7 +557,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=row_to_addr
 status 0
 file prog_t sha256 0bda19113227aeb7e45e6bcf5accdf0d71ffe916925f348c3811e14d8e5b7b8c 15724
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4b27ab837662c8737a664a13a8848c55fef92cf845cc8249c30881c883cbc9cd 73992
+file unit.o sha256 d6392ca89455073bb6d24c8447fc6a0d871d3f1e9bce2bb379ca02c3ed6e202f 73944
 end
 job examples/lode_runner/timers.c
 run ["c6502", "examples/lode_runner/timers.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -570,7 +570,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_upd
 status 0
 file prog_t sha256 22e0502348b823153caf3e93b388cc22b751f956018c6436848d600ab658b2b5 15992
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6dc6c8fc316cddb2f861b20e24c3b28397476893c0b4cece2071102630534d48 62756
+file unit.o sha256 59eef6c078ee3e6d8fbc9b555bad4b14c722b0fe9892dfc5ae3b58810ea1cad5 62644
 end
 job examples/lode_runner/wipe.c
 run ["c6502", "examples/lode_runner/wipe.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -609,7 +609,7 @@ status 0
 file prog sha256 2e74bce9a8d66ddb4e1c3f62066722edaa2024c226ace46de8d80231cbde46b6 8680
 file prog_t sha256 b7aae1b43cc295058763a59bfd0e191d46263c76c49f154855422548ba863e21 10400
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 80e253e103257b7c0325088cb1bfb9ee405d673884acdf60b5c77048a22f07c1 28252
+file unit.o sha256 8e4435c9b0c607353835da58e839df8690fa3de92dfc9908cc6be5a37158ffd3 28216
 end
 job examples/zork/input.c
 run ["c6502", "examples/zork/input.c", "-I", "examples/zork", "-c", "-o", "unit.o"]

@@ -75,7 +75,7 @@ pass_string_args:
    TXA
    RTS
 .if_end@9:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -87,7 +87,7 @@ main:
    STX   __local_main__2
    ORA   __local_main__2
    BNE   .if_end@10
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@10:
@@ -117,7 +117,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@16
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@16:

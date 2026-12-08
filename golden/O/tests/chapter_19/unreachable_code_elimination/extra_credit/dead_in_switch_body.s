@@ -43,11 +43,9 @@ target:
    BEQ   .case@3
    BNE   .default@4
 .case@1:
-   LDA   #$01
    LDX   #$00
    RTS
 .case@2:
-   LDA   #$02
    LDX   #$00
    RTS
 .case@3:

@@ -192,9 +192,7 @@ f5:
    ORA   HARGS+15
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   __local_f5__r_1
    JSR   inline_str_ret
@@ -243,7 +241,6 @@ f4:
    ORA   __local_f4__1
    ORA   __local_f4__0
    BNE   .or_true@2
-   LDA   #$00
    STA   __local_f4__12
    BEQ   .loop@1_start
 .or_true@2:

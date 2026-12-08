@@ -388,9 +388,9 @@ get_next_code_byte@run0:
 
    STA   disk_sector+1
    LDA   HIGH_MEM_ADDR
-   CLC
    STA   disk_buffer
    LDA   HIGH_MEM_ADDR+1
+   CLC
    RTS
 
 load_address:

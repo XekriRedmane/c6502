@@ -570,9 +570,7 @@ f1:
    ORA   g2+1
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    ORA   $C2
    LDX   #$00
@@ -694,7 +692,6 @@ f0:
    ORA   g1+2
    ORA   g1+3
    BNE   .or_true@3
-   LDA   #$00
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -788,7 +785,6 @@ f0:
    ORA   g1+2
    ORA   g1+3
    BNE   .or_true@5
-   LDA   #$00
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01

@@ -45,7 +45,7 @@ main:
    LDA   #<str@2
    ORA   #>str@2
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:

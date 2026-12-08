@@ -529,7 +529,6 @@ f3:
    LDA   #$00
    BEQ   .and_end@2
 .and_false@1:
-   LDA   #$00
    STA   __local_f3__compound_literal_1
 .and_end@2:
    STA   __local_f3__compound_literal_2

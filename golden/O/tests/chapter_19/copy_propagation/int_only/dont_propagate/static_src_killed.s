@@ -25,7 +25,7 @@ f:
    STA   x
    LDA   #$00
    STA   x+1
-   LDX   #$00
+   TAX
    RTS
 
 target:

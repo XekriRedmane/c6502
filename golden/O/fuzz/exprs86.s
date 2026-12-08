@@ -94,7 +94,7 @@ main:
    STA   __zpabi_check__v5_5
    STA   __zpabi_check__v5_6
    STA   __zpabi_check__v5_7
-   LDX   #$00
+   TAX
    LDY   #$FF
    LDA   #$80
 
@@ -106,7 +106,6 @@ check:
    STY   __local_check__v4
    TXA
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:
@@ -341,8 +340,6 @@ check:
    AND   #$03
    BNE   .jcmp_skip@22
    LDA   __local_check__1
-   BNE   .jcmp_skip@22
-   LDA   #$00
    BNE   .jcmp_skip@22
    LDA   __local_check__5
    CMP   #$01

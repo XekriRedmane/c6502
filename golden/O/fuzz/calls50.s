@@ -243,7 +243,7 @@ f3:
    STA   __zpabi_f5__p1_3
    LDA   #$00
    STA   __zpabi_f5__p1_1
-   LDX   #$00
+   TAX
    LDA   __local_f3__compound_literal_3
    JSR   f5
    STA   __zpabi_f5__p1_0
@@ -307,9 +307,7 @@ f3:
    ORA   g0+1
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    CMP   HARGS+4
    LDA   #$00
@@ -392,9 +390,7 @@ f2:
    LDA   g1
    BEQ   .and_false@2
    LDA   #$01
-   BNE   .and_end@3
 .and_false@2:
-   LDA   #$00
 .and_end@3:
    JSR   f2@run1
    SBC   __local_f2__13
@@ -543,7 +539,7 @@ f2:
    LDA   #$00
    STA   __zpabi_f4__p1_1
    STA   __zpabi_f4__p2_1
-   LDX   #$00
+   TAX
    LDA   __local_f2__6
    JSR   f4
    STA   __local_f2__1

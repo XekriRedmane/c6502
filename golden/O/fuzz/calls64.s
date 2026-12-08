@@ -115,9 +115,7 @@ f5:
    ORA   __zpabi_f5__p2_2
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   __local_f5__1
    LDA   __local_f5__4
@@ -275,7 +273,6 @@ f0:
    LDA   __local_f0__5
    ORA   __local_f0__6
    BNE   .or_true@6
-   LDA   #$00
    STA   __local_f0__1
    BEQ   .vthread@0
 .or_true@6:

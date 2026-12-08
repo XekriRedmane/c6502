@@ -771,7 +771,7 @@ hrcg_cout:
    STA   TEXT_ROW
    LDA   #$00
    STA   TEXT_COL
-   LDX   #$00
+   TAX
    LDA   WNDTOP
    JSR   hrcg_clear_from
    JMP   HOME
@@ -874,7 +874,6 @@ hrcg_cout:
    STA   hrcg,X
    TXA
    BNE   .i8_i0_copy@18
-   LDA   #$00
    STA   hrcg_saved_valid
    STA   hrcg_saved_ch
    LDA   WNDTOP

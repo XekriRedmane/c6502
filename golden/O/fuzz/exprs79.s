@@ -214,8 +214,8 @@ check:
    LDA   __zpabi_check__v3_0
    ORA   __zpabi_check__v3_1
    BNE   .or_true@10
-   LDX   #$00
-   BEQ   .or_end@11
+   TAX
+   JMP   .or_end@11
 .or_true@10:
    LDX   #$01
 .or_end@11:

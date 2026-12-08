@@ -335,8 +335,6 @@ check:
    STA   __local_check__0
    TYA
    BNE   .if_end@8
-   LDA   #$00
-   BNE   .if_end@8
    LDA   __local_check__3
    CMP   __local_check__0
    BNE   .if_end@8
@@ -360,7 +358,6 @@ check:
    LDA   #$00
    BEQ   .and_end@10
 .and_false@9:
-   LDA   #$00
    STA   __local_check__3
 .and_end@10:
    STA   __local_check__2

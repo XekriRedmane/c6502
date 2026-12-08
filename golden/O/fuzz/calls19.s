@@ -307,7 +307,6 @@ f1:
    LDA   #$00
    BEQ   .and_end@2
 .and_false@1:
-   LDA   #$00
    STA   $81
 .and_end@2:
    STA   $80

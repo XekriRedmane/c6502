@@ -68,7 +68,7 @@ main:
    STA   __zpabi_even_arguments__f_1
    STA   __zpabi_even_arguments__g_1
    STA   __zpabi_even_arguments__h_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   even_arguments
    LDA   #$02
@@ -96,7 +96,7 @@ main:
    STA   __zpabi_odd_arguments__g_1
    STA   __zpabi_odd_arguments__h_1
    STA   __zpabi_odd_arguments__i_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   odd_arguments
    LDX   #$00

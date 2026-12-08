@@ -39,7 +39,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:
@@ -49,7 +49,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -59,7 +59,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -69,7 +69,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@3
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@3:

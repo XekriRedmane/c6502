@@ -180,7 +180,6 @@ check:
    JSR   check@run1
    ORA   HARGS+11
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:
@@ -249,7 +248,6 @@ check:
    JSR   udivmod32
    JSR   check@run1
    BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

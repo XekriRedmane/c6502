@@ -271,9 +271,7 @@ f3:
    ORA   g1+1
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    STA   __local_f3__r_1
    LDA   __local_f3__1

@@ -25,7 +25,7 @@ main:
    LDA   __local_main__i_0
    ORA   __local_main__i_1
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:

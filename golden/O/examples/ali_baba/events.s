@@ -1017,17 +1017,17 @@ event_faction_scene_cont:
 
    STA   __local_event_faction_scene_cont__index
    LDA   CHAR_PTR+1
-   CMP   #>(LOCATIONS+9)
+   CMP   #>LOCATIONS
    BNE   .if_end@34
    LDA   CHAR_PTR
-   CMP   #<(LOCATIONS+9)
+   CMP   #$09
    BNE   .if_end@34
    RTS
 .if_end@34:
    LDY   #$05
    LDA   (CHAR_PTR),Y
    AND   #$60
-   LDX   #<LOCATIONS
+   LDX   #$00
    STX   CHAR_PTR
    LDX   #>LOCATIONS
    STX   CHAR_PTR+1

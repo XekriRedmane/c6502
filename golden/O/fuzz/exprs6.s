@@ -73,7 +73,6 @@ check:
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:

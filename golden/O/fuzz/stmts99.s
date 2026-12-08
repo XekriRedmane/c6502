@@ -581,12 +581,12 @@ f29:
    STA   g3
    LDA   #$00
    STA   g3+1
-   LDX   #$00
+   TAX
 .loop@18_start:
    INX
    CPX   #$02
    BCC   .loop@18_start
-   LDX   #$00
+   TAX
    LDA   #$FF
    RTS
 

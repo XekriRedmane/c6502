@@ -263,9 +263,7 @@ f9:
    ORA   gs7+2
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   __zpabi_mix__v_0
    LDA   __local_f9__2

@@ -118,7 +118,6 @@ f5:
    ORA   __zpabi_f5__p0_1
    BNE   .or_true@2
 .f5@ssa_block@8:
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
@@ -251,9 +250,7 @@ f4:
    LDA   __local_f4__l3
    BEQ   .and_false@12
    LDA   #$01
-   BNE   .and_end@13
 .and_false@12:
-   LDA   #$00
 .and_end@13:
    STA   __zpabi_f5__p1_0
    LDA   #$00
@@ -351,7 +348,6 @@ f3:
    LDA   g0
    ORA   g0+1
    BNE   .or_true@14
-   LDA   #$00
    BEQ   .or_end@15
 .or_true@14:
    LDA   #$01
@@ -504,9 +500,7 @@ f2:
    ORA   __local_f2__l0_3
    BEQ   .and_false@16
    LDA   #$01
-   BNE   .and_end@17
 .and_false@16:
-   LDA   #$00
 .and_end@17:
    STA   __zpabi_f4__p1_0
    LDY   g0

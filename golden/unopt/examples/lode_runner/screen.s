@@ -307,7 +307,7 @@ clear_hgr1:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<HGR1
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>HGR1
@@ -368,7 +368,7 @@ clear_hgr2:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<HGR2
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>HGR2
@@ -462,7 +462,7 @@ put_status_draw:
    INY
    ORA   (FP),Y
    BEQ   .cond_else@0
-   LDA   #<HGR2
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>HGR2
@@ -478,7 +478,7 @@ put_status_draw:
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
-   LDA   #<HGR1
+   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    LDA   #>HGR1

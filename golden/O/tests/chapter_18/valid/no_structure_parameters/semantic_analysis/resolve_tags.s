@@ -483,13 +483,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@17
-   JMP   test_var_declaration@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@17:
    JSR   test_member_declaration
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@18
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@18:
@@ -497,7 +499,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@19
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@19:
@@ -505,7 +507,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@20
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@20:
@@ -513,7 +515,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@21
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@21:
@@ -521,7 +523,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@22
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@22:
@@ -529,7 +531,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@23
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@23:
@@ -537,7 +539,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@24
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@24:

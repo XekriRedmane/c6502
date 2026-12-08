@@ -271,7 +271,7 @@ main:
    STA   __local_main__l14
    LDA   #$00
    STA   __local_main__l14+1
-   LDX   #$00
+   TAX
 .loop@1_start:
    LDA   g3
    CLC

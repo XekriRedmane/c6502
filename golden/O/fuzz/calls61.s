@@ -594,7 +594,6 @@ f3:
    LDA   (__local_f3__it_1),Y
    STA   __local_f3__r_2
    BNE   .f3@rot@0
-   LDA   #$00
    STA   __local_f3__it_0
    STY   __local_f3__it_1
 .loop@1_start:

@@ -1122,7 +1122,7 @@ configure_input:
    LDX   MOVE_POINTS
    JMP   .cond_end@40
 .cond_else@39:
-   LDX   #$00
+   TAX
 .cond_end@40:
    STX   GAME_INPUT_OPTIONS
    TXA
@@ -1497,7 +1497,6 @@ setup_data_iob:
    STA   (RWTS_IOB_PTR),Y
    INY
    STA   (RWTS_IOB_PTR),Y
-   LDA   #<SCENE_TEXT_DATA
    LDY   #$08
    STA   (RWTS_IOB_PTR),Y
    LDA   #>SCENE_TEXT_DATA
@@ -1628,7 +1627,6 @@ transfer_game_data:
    CLC
    ADC   SAVE_TRACK_BASE,X
    JSR   verify_game_disk@run0
-   LDA   #<LOCATIONS
    LDY   #$08
    STA   (RWTS_IOB_PTR),Y
    LDA   #>LOCATIONS

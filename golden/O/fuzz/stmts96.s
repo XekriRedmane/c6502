@@ -380,7 +380,7 @@ f18:
    LDY   @15.s24
    LDA   #$00
    STA   __zpabi_f10__p13
-   LDX   #$00
+   TAX
    JSR   f10
    STA   __local_f18__l22
    BMI   .sx_neg@10

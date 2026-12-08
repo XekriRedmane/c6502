@@ -16,7 +16,7 @@ main:
 
    LDA   #$00
    STA   __local_main__a
-   LDX   #$00
+   TAX
    LDA   #$9C
    STA   __local_main__i
    LDY   #$FF

@@ -43,9 +43,10 @@ TEST_CASE("leaf_zp_abi: the caller passes the arguments in registers and slots")
   REQUIRE(main_at != std::string::npos);
   const std::string main_body = out.substr(main_at);
   // `add`'s declaration names no register, so `a` arrives in A (low
-  // byte) and X (high byte), and `b` in its slot bytes.
+  // byte) and X (high byte), and `b` in its slot bytes. X takes its 0
+  // from A, which the store of `b`'s high byte leaves 0.
   CHECK(suite::contains(main_body, "LDA   #$03"));
-  CHECK(suite::contains(main_body, "LDX   #$00"));
+  CHECK(suite::contains(main_body, "TAX"));
   CHECK_FALSE(suite::contains(main_body, "__zpabi_add__a"));
   CHECK(suite::contains(main_body, "STA   __zpabi_add__b_0"));
   CHECK(suite::contains(main_body, "STA   __zpabi_add__b_1"));

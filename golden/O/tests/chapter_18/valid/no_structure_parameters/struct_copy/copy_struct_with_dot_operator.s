@@ -23,15 +23,15 @@ __local_test_copy_from_conditional__small_struct_0	EQU	$86
 ; call main -> test_copy_from_nested_member
 ; call main -> test_copy_to_member
 ; call main -> test_copy_to_nested_member
-; item test_copy_from_member section=.text local=false zero=false into=test_copy_from_member@tail0
-; item test_copy_from_member@tail0 section=.text local=true zero=false
+; item test_copy_from_member section=.text local=false zero=false into=test_copy_from_member@tail1
+; item test_copy_from_member@tail1 section=.text local=true zero=false
 ; item test_copy_to_member section=.text local=false zero=false
 ; item test_copy_from_nested_member section=.text local=false zero=false
 ; item test_copy_to_nested_member section=.text local=false zero=false
 ; item test_copy_from_conditional section=.text local=false zero=false
 ; item test_copy_from_assignment section=.text local=false zero=false
-; item main section=.text local=false zero=false into=test_copy_from_member@tail1
-; item test_copy_from_member@tail1 section=.text local=true zero=false
+; item main section=.text local=false zero=false into=test_copy_from_member@tail0
+; item test_copy_from_member@tail0 section=.text local=true zero=false
 ; item @0.big_struct section=.data local=true zero=false
 ; item @4.big_struct section=.bss local=true zero=true
 ; item @7.small_struct section=.bss local=true zero=true
@@ -61,14 +61,14 @@ test_copy_from_member:
    LDA   @0.big_struct+4
    CMP   #$06
    BEQ   .if_end@19
-   JMP   test_copy_from_member@tail1
+   JMP   test_copy_from_member@tail0
 .test_copy_from_member@jthread@8:
    LDX   #$00
    TXA
    RTS
 .if_end@19:
 
-test_copy_from_member@tail0:
+test_copy_from_member@tail1:
    SUBROUTINE
 
    LDX   #$00
@@ -107,9 +107,11 @@ test_copy_to_member:
    LDA   @4.big_struct+6
    BEQ   .if_end@31
 .test_copy_to_member@jthread@4:
-   JMP   test_copy_from_member@tail1
-.if_end@31:
    JMP   test_copy_from_member@tail0
+.if_end@31:
+   TAX
+   LDA   #$01
+   RTS
 
 test_copy_from_nested_member:
    SUBROUTINE
@@ -140,9 +142,9 @@ test_copy_from_nested_member:
    CMP   #$FB
    BEQ   .if_end@40
 .test_copy_from_nested_member@jthread@3:
-   JMP   test_copy_from_member@tail1
-.if_end@40:
    JMP   test_copy_from_member@tail0
+.if_end@40:
+   JMP   test_copy_from_member@tail1
 
 test_copy_to_nested_member:
    SUBROUTINE
@@ -166,12 +168,14 @@ test_copy_to_nested_member:
    TYA
    BNE   .jcmp_skip@0
    BEQ   .if_end@53
-   LDX   #$00
+   TAX
    RTS
 .jcmp_skip@0:
-   JMP   test_copy_from_member@tail1
-.if_end@53:
    JMP   test_copy_from_member@tail0
+.if_end@53:
+   TAX
+   LDA   #$01
+   RTS
 
 test_copy_from_conditional:
    SUBROUTINE
@@ -190,7 +194,6 @@ test_copy_from_conditional:
    LDA   #$3F
    BNE   .cond_end@55
 .cond_else@54:
-   LDA   #$00
    STA   __local_test_copy_from_conditional__small_struct_0
    LDA   #$01
    STA   __local_test_copy_from_conditional__small_struct_1
@@ -216,7 +219,7 @@ test_copy_from_conditional:
    CMP   #$04
    BEQ   .if_end@64
 .test_copy_from_conditional@jthread@3:
-   JMP   test_copy_from_member@tail1
+   JMP   test_copy_from_member@tail0
 .if_end@64:
    LDA   @12.t
    ORA   @12.t+1
@@ -232,7 +235,6 @@ test_copy_from_conditional:
    LDA   #$3F
    BNE   .cond_end@66
 .cond_else@65:
-   LDA   #$00
    STA   __local_test_copy_from_conditional__small_struct_0
    LDA   #$01
    STA   __local_test_copy_from_conditional__small_struct_1
@@ -263,7 +265,7 @@ test_copy_from_conditional:
    TXA
    RTS
 .if_end@75:
-   JMP   test_copy_from_member@tail0
+   JMP   test_copy_from_member@tail1
 
 test_copy_from_assignment:
    SUBROUTINE
@@ -326,9 +328,9 @@ test_copy_from_assignment:
    CMP   #$F5
    BEQ   .if_end@98
 .test_copy_from_assignment@jthread@9:
-   JMP   test_copy_from_member@tail1
-.if_end@98:
    JMP   test_copy_from_member@tail0
+.if_end@98:
+   JMP   test_copy_from_member@tail1
 
 main:
    SUBROUTINE
@@ -337,13 +339,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@99
-   JMP   test_copy_from_member@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@99:
    JSR   test_copy_to_member
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@100
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@100:
@@ -351,7 +355,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@101
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@101:
@@ -359,7 +363,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@102
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@102:
@@ -367,7 +371,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@103
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@103:
@@ -375,12 +379,12 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@104
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@104:
 
-test_copy_from_member@tail1:
+test_copy_from_member@tail0:
    SUBROUTINE
 
    LDX   #$00

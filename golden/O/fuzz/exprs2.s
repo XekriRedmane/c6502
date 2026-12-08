@@ -67,7 +67,6 @@ check:
    ORA   v4+1
    ORA   v4+2
    BNE   .check@ssa_block@3
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@2
 .check@ssa_block@3:

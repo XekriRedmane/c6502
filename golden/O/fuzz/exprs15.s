@@ -145,7 +145,6 @@ check:
    BNE   .cmp_true@7
    LDA   __local_check__v0_0
    BNE   .cmp_true@7
-   LDA   #$00
    BEQ   .cmp_end@8
 .cmp_true@7:
    LDA   #$01

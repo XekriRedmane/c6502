@@ -85,7 +85,6 @@ check:
    ORA   HARGS+10
    ORA   HARGS+11
    BNE   .check@ssa_block@1
-   LDA   #$00
    BEQ   .if_end@0
 .check@ssa_block@1:
    LDA   #$01
@@ -110,7 +109,6 @@ check:
    LDA   v4
    ORA   v4+1
    BNE   .or_true@1
-   LDA   #$00
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01

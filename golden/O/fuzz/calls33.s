@@ -523,7 +523,7 @@ main:
    STA   __zpabi_f0__p2_1
    STA   __zpabi_f0__p2_2
    STA   __zpabi_f0__p2_3
-   LDX   #$00
+   TAX
    LDA   #$9F
    JSR   f0
    LDA   g0

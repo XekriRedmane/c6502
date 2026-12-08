@@ -63,13 +63,12 @@ __local_test_partial__first_half_only	EQU	$92
 ; call test_preserve_stack -> three
 ; item test_simple section=.text local=false zero=false
 ; item test_partial section=.text local=false zero=false
-; item test_non_constant_and_type_conversion section=.text local=false zero=false into=test_simple@tail0
-; item test_simple@tail0 section=.text local=true zero=false
+; item test_non_constant_and_type_conversion section=.text local=false zero=false
 ; item test_non_constant_and_type_conversion@run0 section=.text local=true zero=false
 ; item three section=.text local=false zero=false
 ; item test_preserve_stack section=.text local=false zero=false
-; item main section=.text local=false zero=false into=test_simple@tail1
-; item test_simple@tail1 section=.text local=true zero=false
+; item main section=.text local=false zero=false into=test_simple@tail0
+; item test_simple@tail0 section=.text local=true zero=false
 ; item @9.x section=.data local=true zero=false
 ; item one section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=12
@@ -119,7 +118,9 @@ test_simple:
 .jcmp_novf@0:
    BMI   .test_simple@reach@0
 .loop@0_break:
-   JMP   test_simple@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 .loop@1_break:
    INC   __local_test_simple__i_0
    BNE   .loop@0_start
@@ -198,7 +199,7 @@ test_simple:
    CMP   __local_test_simple__0
    BEQ   .if_end@0
 .jcmp_skip@2:
-   JMP   test_simple@tail1
+   JMP   test_simple@tail0
 .if_end@0:
    INC   __local_test_simple__j_0
    BNE   .loop@1_start
@@ -294,7 +295,7 @@ test_partial:
 .carry_inc@1:
    LDA   #$00
    STA   __local_test_partial__j
-   LDX   #$00
+   TAX
 .loop@3_start:
    LDA   __local_test_partial__j
    CMP   #$02
@@ -315,7 +316,9 @@ test_partial:
    INX
    JMP   .loop@3_start
 .loop@2_break:
-   JMP   test_simple@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 .test_partial@reach@0:
    LDA   __local_test_partial__j
    ASL
@@ -382,7 +385,7 @@ test_partial:
    LDA   __local_test_partial__1
    ORA   __local_test_partial__0
    BEQ   .if_end@7
-   JMP   test_simple@tail1
+   JMP   test_simple@tail0
 .if_end@10:
    INC   __local_test_partial__expected_0
    BNE   .inc_done@3
@@ -603,7 +606,7 @@ test_non_constant_and_type_conversion:
    LDA   __local_test_non_constant_and_type_conversion__7
    BEQ   .if_end@16
 .test_non_constant_and_type_conversion@jthread@1:
-   JMP   test_simple@tail1
+   JMP   test_simple@tail0
 .if_end@16:
    LDA   __local_test_non_constant_and_type_conversion__arr+25
    STA   __local_test_non_constant_and_type_conversion__6
@@ -681,11 +684,7 @@ test_non_constant_and_type_conversion:
    TXA
    RTS
 .if_end@21:
-
-test_simple@tail0:
-   SUBROUTINE
-
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -740,9 +739,11 @@ test_preserve_stack:
    LDA   #$00
    BEQ   .if_end@28
 .test_preserve_stack@jthread@1:
-   JMP   test_simple@tail1
-.if_end@28:
    JMP   test_simple@tail0
+.if_end@28:
+   TAX
+   LDA   #$01
+   RTS
 
 main:
    SUBROUTINE
@@ -751,13 +752,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@29
-   JMP   test_simple@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@29:
    JSR   test_partial
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@30
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@30:
@@ -765,7 +768,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@31
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@31:
@@ -773,12 +776,12 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@32
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@32:
 
-test_simple@tail1:
+test_simple@tail0:
    SUBROUTINE
 
    LDX   #$00

@@ -163,7 +163,6 @@ check:
    LDA   #$00
    BEQ   .and_end@6
 .and_false@5:
-   LDA   #$00
    STA   __local_check__1
 .and_end@6:
    CMP   __zpabi_check__v5_3

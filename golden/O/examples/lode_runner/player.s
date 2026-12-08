@@ -801,9 +801,7 @@ keep_digging:
    STA   __local_keep_digging__6
    BEQ   .cond_else@50
    LDA   #$0C
-   BNE   .cond_end@51
 .cond_else@50:
-   LDA   #$00
 .cond_end@51:
    STA   __local_keep_digging__5
    CLC
@@ -1054,7 +1052,6 @@ move_player:
    LDA   PLAYER_ROW
    CMP   #$0F
    BNE   .if_end@88
-   LDA   #$0F
    STA   __local_move_player__note_y
 .if_end@88:
 .if_end@84:

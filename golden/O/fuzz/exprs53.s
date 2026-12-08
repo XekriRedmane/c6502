@@ -93,7 +93,6 @@ check:
    STA   __local_check__fail_0
    BEQ   .sink@0
 .check@asm_ssa_split@1:
-   BNE   .or_true@1
 .check@asm_ssa_split@2:
 .or_true@1:
    LDA   #$01
@@ -108,7 +107,6 @@ check:
    BNE   .cmp_true@1
    LDA   __zpabi_check__v1_0
    BNE   .cmp_true@1
-   LDA   #$00
    BEQ   .cmp_end@2
 .cmp_true@1:
    LDA   #$01
@@ -179,7 +177,7 @@ check:
    STA   __local_check__fail_0
 .if_end@5:
    LDA   #$00
-   LDX   #$00
+   TAX
    ORA   #$00
    BEQ   .if_end@8
    LDA   __local_check__fail_0
@@ -269,7 +267,6 @@ check:
    STA   __local_check__3
    BEQ   .and_end@11
 .and_false@10:
-   LDA   #$00
    STA   __local_check__4
    LDY   #$00
    STY   __local_check__3

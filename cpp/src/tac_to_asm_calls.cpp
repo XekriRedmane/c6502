@@ -424,6 +424,11 @@ Instrs Translator::translate_indirect_call(const tac::IndirectCall& call) {
 // the address goes (the Mov into a zp_abi pointer argument's slot, for
 // one). For an automatic object the address is `FP + offset`, the
 // compound `LoadAddress` that the emitter writes as `CLC; LDA; ADC`.
+//
+// An object at a fixed address whose low byte is 0, such as a hi-res
+// page at $2000, gets `Imm(0)` for the low byte, so that
+// `absorb_zero_load` can fold the add of an index into a copy of the
+// index's low byte.
 Instrs Translator::translate_get_address(const tac::GetAddress& instr) {
   const auto* var = as<tac::Var>(instr.operand);
   if (var == nullptr) {
@@ -432,6 +437,11 @@ Instrs Translator::translate_get_address(const tac::GetAddress& instr) {
   }
   const ir::Type_operand dst_op = translate_val(instr.dst);
   if (is_static_storage(*this, var->name)) {
+    const asdl::Int* fixed = ctx.fixed_address(var->name);
+    if (fixed != nullptr && (*fixed & 0xFF) == 0) {
+      return {ir::Mov{.src = ir::Imm{.value = 0}, .dst = byte_at(dst_op, 0)},
+              ir::Mov{.src = ir::ImmLabelHigh{var->name, 0}, .dst = byte_at(dst_op, 1)}};
+    }
     return {ir::Mov{.src = ir::ImmLabelLow{var->name, 0}, .dst = byte_at(dst_op, 0)},
             ir::Mov{.src = ir::ImmLabelHigh{var->name, 0}, .dst = byte_at(dst_op, 1)}};
   }

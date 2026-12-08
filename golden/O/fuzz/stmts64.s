@@ -392,11 +392,8 @@ main:
    ORA   __local_main__0
    BEQ   .if_end@6
    INC   __local_main__l22_0
-   BNE   .inc_done@0
+   BNE   .loop@8_break
    INC   __local_main__l22_1
-.inc_done@0:
-   LDA   __local_main__l22_0
-   ORA   __local_main__l22_1
    BNE   .loop@8_break
    LDA   __local_main__l22_0
    STA   __zpabi_f10__p12_0

@@ -1123,7 +1123,7 @@ get_mob_data:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #<LOCATIONS
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -1252,7 +1252,7 @@ get_char_record:
    INY
    ORA   (FP),Y
    BEQ   .if_end@8
-   LDA   #<LOCATIONS
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -1286,7 +1286,7 @@ get_char_record:
    PLA
    RTS
 .if_end@8:
-   LDA   #<LOCATIONS
+   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -2029,7 +2029,7 @@ find_first_pc:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LOCATIONS
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -3479,13 +3479,13 @@ verify_integrity:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<DISK_IO_CODE
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>DISK_IO_CODE
    INY
    STA   (FP),Y
-   LDA   #<DISK_IO_CODE
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>DISK_IO_CODE

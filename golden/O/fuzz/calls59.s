@@ -902,9 +902,7 @@ f1:
    ORA   (FP),Y
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    STA   $89
    LDA   #$00
@@ -1266,7 +1264,6 @@ f0:
    LDA   #$00
    BEQ   .and_end@6
 .and_false@5:
-   LDA   #$00
    STA   $C6
 .and_end@6:
    STA   $C5
@@ -1298,7 +1295,6 @@ f0:
    STA   $80
    BEQ   .and_end@10
 .and_false@9:
-   LDA   #$00
    STA   $81
    LDY   #$00
    STY   $80

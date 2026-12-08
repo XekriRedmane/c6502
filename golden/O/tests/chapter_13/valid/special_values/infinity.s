@@ -70,7 +70,7 @@ main:
    JSR   dlt
    LDA   HARGS+16
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -232,7 +232,7 @@ main:
    JSR   dlt
    LDA   HARGS+16
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:

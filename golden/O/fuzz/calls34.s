@@ -200,7 +200,6 @@ f4:
    LDA   __zpabi_f4__p1_0
    ORA   __zpabi_f4__p1_1
    BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
@@ -534,7 +533,7 @@ f0:
    LDY   HARGS+9
    LDA   #$00
    STA   __local_f0__it_0
-   LDX   #$00
+   TAX
    STX   __local_f0__it_1
 .loop@3_start:
    LDA   __local_f0__it_0
@@ -589,7 +588,6 @@ f0:
    ORA   __zpabi_f0__p3_2
    ORA   __zpabi_f0__p3_3
    BNE   .or_true@6
-   LDA   #$00
    STA   __local_f0__it_0
    BEQ   .or_end@7
 .or_true@6:

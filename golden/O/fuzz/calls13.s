@@ -1222,7 +1222,6 @@ f0:
    LDA   HARGS+3
    STA   $8C
    BNE   .or_true@5
-   LDA   #$00
    STA   $CB
    BEQ   .or_end@6
 .or_true@5:

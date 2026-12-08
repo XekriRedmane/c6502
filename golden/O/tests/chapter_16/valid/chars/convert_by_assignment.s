@@ -302,7 +302,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:
@@ -310,13 +310,13 @@ main:
    STA   __zpabi_check_uint__expected_0
    LDA   #$FF
    STA   __zpabi_check_uint__expected_1
-   LDX   #$FF
+   TAX
    LDA   #$F6
    JSR   check_uint
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -343,7 +343,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -353,7 +353,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@3
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@3:
@@ -363,7 +363,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:
@@ -373,7 +373,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@5
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@5:
@@ -383,7 +383,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@6
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@6:
@@ -406,7 +406,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@7:
@@ -414,13 +414,13 @@ main:
    STA   __zpabi_check_int__expected_0
    LDA   #$00
    STA   __zpabi_check_int__expected_1
-   LDX   #$00
+   TAX
    LDA   #$F6
    JSR   check_int
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@8
-   LDX   #$00
+   TAX
    LDA   #$09
    RTS
 .if_end@8:
@@ -438,7 +438,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@9
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@9:
@@ -448,7 +448,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@10
-   LDX   #$00
+   TAX
    LDA   #$0B
    RTS
 .if_end@10:
@@ -458,7 +458,7 @@ main:
    STX   __local_main__uchar_array_1
    ORA   __local_main__uchar_array_1
    BNE   .if_end@11
-   LDX   #$00
+   TAX
    LDA   #$0C
    RTS
 .if_end@11:
@@ -475,7 +475,6 @@ main:
    LDA   #$0D
    RTS
 .if_end@12:
-   LDA   #$F6
    JSR   return_extended_schar
    LDA   HARGS+23
    CMP   #$FF
@@ -506,7 +505,6 @@ main:
    LDA   #$0E
    RTS
 .if_end@13:
-   LDA   #$F6
    STA   __zpabi_return_truncated_long__l_0
    LDA   #$00
    STA   __zpabi_return_truncated_long__l_1
@@ -534,7 +532,7 @@ main:
 .if_end@29:
    LDY   #$00
    BEQ   .if_end@34
-   LDX   #$00
+   TAX
    LDA   #$13
    RTS
 .if_end@34:
@@ -572,7 +570,7 @@ main:
    LDA   #$16
    RTS
 .if_end@41:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

@@ -674,13 +674,13 @@ check_encounter:
    STA   __local_check_encounter__ref_1
    JSR   find_mob_at_same_pos
    BNE   .if_end@1
-   LDX   #$00
-   BEQ   .loop@0_break
+   TAX
+   JMP   .loop@0_break
 .if_end@1:
    CMP   #$01
    BNE   .if_end@2
-   LDX   #$01
-   BNE   .loop@0_break
+   TAX
+   JMP   .loop@0_break
 .if_end@2:
    LDY   #$06
    LDA   (MOB_PTR),Y
@@ -920,7 +920,6 @@ pick_random_member:
    LDY   #$08
    LDA   (CHAR_PTR),Y
    BNE   .if_end@24
-   LDA   #$00
    STA   MOB_PTR
    STA   MOB_PTR+1
    RTS
@@ -2042,7 +2041,6 @@ handle_event_slot:
    JSR   commit_move
    JSR   check_threats_here
    BNE   .if_end@138
-   LDA   #$00
    STA   MOVE_POINTS
 .if_end@138:
    LDA   #$02

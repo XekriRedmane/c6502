@@ -926,7 +926,7 @@ reset_game:
    INY
    STA   (FP),Y
    STA   DRAW_PAGE
-   LDA   #<SPLASH_SCREEN
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>SPLASH_SCREEN
@@ -2190,7 +2190,6 @@ init_game_data:
    INY
    STA   (FP),Y
    STA   DEMO_MOVE_TURNS
-   LDA   #<DEMO_MOVES
    INY
    STA   (FP),Y
    LDA   #>DEMO_MOVES

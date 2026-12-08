@@ -40,7 +40,7 @@ target:
    JSR   target@run0
    JSR   callee
    JSR   target@run0
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 

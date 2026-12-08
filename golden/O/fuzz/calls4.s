@@ -266,8 +266,8 @@ f3:
    LDA   g0
    BNE   .or_true@1
 .f3@ssa_block@4:
-   LDX   #$00
-   BEQ   .or_end@2
+   TAX
+   JMP   .or_end@2
 .or_true@1:
    LDX   #$01
 .or_end@2:

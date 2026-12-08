@@ -362,7 +362,7 @@ main:
    BEQ   .case@13
    JMP   .default@20
 .case@11:
-   LDX   #$00
+   TAX
    LDA   #$02
    JSR   f9
    STA   __local_main__l13

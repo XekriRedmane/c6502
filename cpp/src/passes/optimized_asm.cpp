@@ -18,6 +18,7 @@
 
 #include "pass_order.h"
 #include "passes/asm_licm.h"
+#include "passes/branch_known_a.h"
 #include "passes/carry_known.h"
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
@@ -160,6 +161,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   }
   pass_order::ran("join_sink");
   prog = apply_join_sink(std::move(prog));
+  pass_order::ran("branch_known_a");
+  prog = apply_branch_known_a(std::move(prog), promised);
   pass_order::ran("reach_layout");
   prog = apply_reach_layout(std::move(prog));
   pass_order::ran("long_branches");

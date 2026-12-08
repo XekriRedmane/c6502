@@ -78,7 +78,6 @@ check:
    BNE   .or_true@2
    LDA   v3
    BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
@@ -114,7 +113,7 @@ check:
    LDX   #$01
    BNE   .and_end@9
 .and_false@8:
-   LDX   #$00
+   TAX
 .and_end@9:
    LDA   #$00
    STA   __local_check__3

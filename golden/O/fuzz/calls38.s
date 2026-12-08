@@ -1389,7 +1389,6 @@ f0:
    LDA   #$00
    BEQ   .and_end@11
 .and_false@10:
-   LDA   #$00
    STA   __local_f0__r_5
 .and_end@11:
    STA   __local_f0__r_6

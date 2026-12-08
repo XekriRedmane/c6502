@@ -222,6 +222,6 @@ main:
    BEQ   .if_end@18
    JMP   target_do_loop@tail1
 .if_end@18:
-   LDX   #$00
+   TAX
    TXA
    RTS

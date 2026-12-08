@@ -70,8 +70,7 @@ __local_validate_struct__4	EQU	$8F
 ; call test_use_incomplete_struct_pointers -> use_struct_pointers
 ; call use_struct_pointers -> puts
 ; call validate_incomplete_var -> strcmp
-; item test_block_scope_forward_decl section=.text local=false zero=false into=test_block_scope_forward_decl@tail1
-; item test_block_scope_forward_decl@tail1 section=.text local=true zero=false
+; item test_block_scope_forward_decl section=.text local=false zero=false
 ; item test_file_scope_forward_decl section=.text local=false zero=false into=validate_struct
 ; item validate_struct section=.text local=false zero=false
 ; item make_struct section=.text local=false zero=false
@@ -111,10 +110,6 @@ test_block_scope_forward_decl:
 .test_block_scope_forward_decl@jthread@0:
    JMP   test_block_scope_forward_decl@tail0
 .if_end@2:
-
-test_block_scope_forward_decl@tail1:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -172,7 +167,7 @@ validate_struct:
    RTS
 .and_false@3:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 make_struct:
@@ -242,7 +237,9 @@ validate_incomplete_var:
    BEQ   .if_end@5
    JMP   test_block_scope_forward_decl@tail0
 .if_end@5:
-   JMP   test_block_scope_forward_decl@tail1
+   TAX
+   LDA   #$01
+   RTS
 
 print_msg:
    SUBROUTINE
@@ -344,7 +341,9 @@ test_use_incomplete_struct_pointers:
 .tail@0:
    JMP   test_block_scope_forward_decl@tail0
 .if_end@18:
-   JMP   test_block_scope_forward_decl@tail1
+   TAX
+   LDA   #$01
+   RTS
 
 test_use_incomplete_struct_pointers@run0:
    SUBROUTINE
@@ -369,7 +368,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@19
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@19:
@@ -377,7 +376,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@20
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@20:
@@ -385,7 +384,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@21
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@21:
@@ -393,7 +392,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@22
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@22:
@@ -401,7 +400,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@23
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@23:

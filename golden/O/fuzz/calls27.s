@@ -162,7 +162,6 @@ f4:
    ORA   g0+2
    ORA   g0+3
    BNE   .or_true@2
-   LDA   #$00
    STA   $8C
    BEQ   .or_end@3
 .or_true@2:
@@ -429,7 +428,7 @@ f2:
    STA   __zpabi_f3__p1_3
    LDA   #$00
    STA   __zpabi_f3__p1_1
-   LDX   #$00
+   TAX
    LDA   g2
    JSR   f3
    LDA   HARGS+8

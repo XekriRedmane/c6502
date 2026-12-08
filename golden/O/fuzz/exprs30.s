@@ -71,7 +71,7 @@ check:
    LDX   #$01
    BNE   .and_end@1
 .and_false@0:
-   LDX   #$00
+   TAX
 .and_end@1:
    BEQ   .shift_done@5
 .shift_loop@4:
@@ -81,7 +81,6 @@ check:
 .shift_done@5:
    LDA   __local_check__fail_1
    BNE   .check@ssa_block@3
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@2
 .check@ssa_block@3:

@@ -276,7 +276,6 @@ f1:
    LDA   #$00
    BEQ   .and_end@3
 .and_false@2:
-   LDA   #$00
    STA   __local_f1__p0_0
 .and_end@3:
    STA   __local_f1__p0_1

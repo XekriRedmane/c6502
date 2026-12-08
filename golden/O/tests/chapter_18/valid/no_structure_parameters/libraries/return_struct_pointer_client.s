@@ -72,14 +72,13 @@ __local_test_update_nested_struct_thru_retval__small_1	EQU	$8D
 ; call test_get_struct_ptr -> make_struct_outer
 ; call test_update_member_thru_retval -> get_static_struct_ptr
 ; call test_update_nested_struct_thru_retval -> get_static_struct_ptr
-; item test_get_struct_ptr section=.text local=false zero=false into=test_get_struct_ptr@tail0
-; item test_get_struct_ptr@tail0 section=.text local=true zero=false
+; item test_get_struct_ptr section=.text local=false zero=false
 ; item test_get_struct_pointer_member section=.text local=false zero=false
 ; item get_static_struct_ptr section=.text local=false zero=false
 ; item test_update_member_thru_retval section=.text local=false zero=false
 ; item test_update_nested_struct_thru_retval section=.text local=false zero=false
-; item main section=.text local=false zero=false into=test_get_struct_ptr@tail1
-; item test_get_struct_ptr@tail1 section=.text local=true zero=false
+; item main section=.text local=false zero=false into=test_get_struct_ptr@tail0
+; item test_get_struct_ptr@tail0 section=.text local=true zero=false
 ; item @6.s section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -142,7 +141,7 @@ test_get_struct_ptr:
    CMP   #$0B
    BEQ   .if_end@2
 .test_get_struct_ptr@jthread@0:
-   JMP   test_get_struct_ptr@tail1
+   JMP   test_get_struct_ptr@tail0
 .if_end@2:
    LDY   #$10
    LDA   #$00
@@ -150,7 +149,7 @@ test_get_struct_ptr:
    DEY
    STA   __local_test_get_struct_ptr__o,Y
    BNE   .clear@3
-   LDX   #$00
+   TAX
    LDA   #$14
    JSR   make_struct_outer
    STA   __local_test_get_struct_ptr__8
@@ -217,10 +216,6 @@ test_get_struct_ptr:
    TXA
    RTS
 .if_end@10:
-
-test_get_struct_ptr@tail0:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -273,9 +268,9 @@ test_get_struct_pointer_member:
    LDA   __local_test_get_struct_pointer_member__7
    BEQ   .if_end@11
 .jcmp_skip@0:
-   JMP   test_get_struct_ptr@tail1
+   JMP   test_get_struct_ptr@tail0
 .if_end@11:
-   LDX   #$00
+   TAX
    LDA   #$02
    JSR   make_struct_outer
    STA   __local_test_get_struct_pointer_member__8
@@ -320,7 +315,7 @@ test_get_struct_pointer_member:
    BNE   .tail@0
    LDA   __local_test_get_struct_pointer_member__7
    BNE   .tail@0
-   LDX   #$00
+   TAX
    TXA
    JSR   make_struct_outermost
    STA   __local_test_get_struct_pointer_member__2
@@ -340,7 +335,8 @@ test_get_struct_pointer_member:
    TXA
    RTS
 .if_end@13:
-   JMP   test_get_struct_ptr@tail0
+   LDX   #$00
+   RTS
 
 get_static_struct_ptr:
    SUBROUTINE
@@ -428,9 +424,11 @@ test_update_member_thru_retval:
    LDA   __local_test_update_member_thru_retval__7
    BEQ   .if_end@16
 .test_update_member_thru_retval@jthread@0:
-   JMP   test_get_struct_ptr@tail1
-.if_end@16:
    JMP   test_get_struct_ptr@tail0
+.if_end@16:
+   TAX
+   LDA   #$01
+   RTS
 
 test_update_nested_struct_thru_retval:
    SUBROUTINE
@@ -546,9 +544,11 @@ test_update_nested_struct_thru_retval:
    CMP   #$0D
    BEQ   .if_end@18
 .jcmp_skip@3:
-   JMP   test_get_struct_ptr@tail1
-.if_end@18:
    JMP   test_get_struct_ptr@tail0
+.if_end@18:
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 main:
    SUBROUTINE
@@ -557,13 +557,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@19
-   JMP   test_get_struct_ptr@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@19:
    JSR   test_get_struct_pointer_member
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@20
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@20:
@@ -571,7 +573,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@21
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@21:
@@ -579,12 +581,12 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@22
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@22:
 
-test_get_struct_ptr@tail1:
+test_get_struct_ptr@tail0:
    SUBROUTINE
 
    LDX   #$00

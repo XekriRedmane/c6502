@@ -469,7 +469,6 @@ f3:
    STA   $84
    ORA   #$00
    BNE   .or_true@3
-   LDA   #$00
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -1093,7 +1092,6 @@ f1:
    STA   $82
    LDA   g0
    BNE   .or_true@7
-   LDA   #$00
    BEQ   .or_end@8
 .or_true@7:
    LDA   #$01

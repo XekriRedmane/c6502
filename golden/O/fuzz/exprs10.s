@@ -60,7 +60,6 @@ check:
    STA   __local_check__r
    LDA   v1
    BNE   .cmp_true@4
-   LDA   #$00
    BEQ   .cmp_end@5
 .cmp_true@4:
    LDA   #$01

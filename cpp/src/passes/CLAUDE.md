@@ -44,6 +44,11 @@ doesn't show.
   `branch_value_thread` no longer sent the loop's entry past the test,
   and every entry ran a `CMP` and a branch (`draw_sprite` in
   examples/lode_runner/sprites.c).
+- `branch_known_a` runs after `apply_tests_after_nz_calls`, so that
+  the branch after a call of a promised function reads the callee's N
+  and Z, and after `join_sink`. Run before `join_sink`, it rewrote a
+  load on one way into a join (`TAX` for `LDX #0`), and `join_sink`
+  then found the ways' tails different and didn't sink them.
 
 ## Invariants that no check enforces
 

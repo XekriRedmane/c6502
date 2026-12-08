@@ -212,9 +212,7 @@ f2:
    ORA   g2+2
    BEQ   .and_false@2
    LDA   #$01
-   BNE   .and_end@3
 .and_false@2:
-   LDA   #$00
 .and_end@3:
    STA   __local_f2__r_6
    LDA   __local_f2__r_3
@@ -510,7 +508,6 @@ f0:
    EOR   __local_f0__r
    ORA   __local_f0__l0
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

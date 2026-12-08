@@ -57,7 +57,7 @@ main:
    LDA   #$00
    STA   __zpabi_check__v5_0
    STA   __zpabi_check__v5_1
-   LDX   #$00
+   TAX
    LDY   #$01
 
 check:
@@ -74,7 +74,6 @@ check:
    SBC   __zpabi_check__v5_1
    ORA   __local_check__fail_0
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:

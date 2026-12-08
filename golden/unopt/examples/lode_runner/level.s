@@ -148,7 +148,7 @@ draw_level_page2:
    LDA   GAME_COLNUM
    LDY   #$03
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -559,7 +559,6 @@ draw_level_page2:
    LDA   #$00
    LDY   #$4A
    STA   (FP),Y
-   LDA   #<LEVEL_BG
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -692,7 +691,6 @@ draw_level_page2:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -782,7 +780,6 @@ draw_level_page2:
    STA   (FP),Y
    LDY   #$75
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -859,7 +856,6 @@ draw_level_page2:
    LDA   #$00
    LDY   #$85
    STA   (FP),Y
-   LDA   #<LEVEL_BG
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -1038,7 +1034,7 @@ draw_level_page2:
    BNE   .lb_skip@4
    JMP   .if_end@4
 .lb_skip@4:
-   LDA   #<HGR2
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>HGR2
@@ -1052,7 +1048,7 @@ draw_level_page2:
    LDA   (FP),Y
    LDY   #$A6
    STA   (FP),Y
-   LDA   #<HGR1
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>HGR1
@@ -1067,7 +1063,7 @@ draw_level_page2:
    LDY   #$AA
    STA   (FP),Y
 .loop@8_continue:
-   LDA   #<HGR1
+   LDA   #$00
    LDY   #$AB
    STA   (FP),Y
    LDA   #>HGR1
@@ -1262,7 +1258,7 @@ draw_level_page2:
    STA   (FP),Y
    STA   GAME_COLNUM
 .loop@10_start:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    LDY   #$C0
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -1916,7 +1912,7 @@ load_level:
    LDY   #$33
    STA   (FP),Y
 .if_end@11:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    LDY   #$49
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -1991,7 +1987,7 @@ load_level:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$58
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -2273,7 +2269,7 @@ compress_and_save_level_data:
    BNE   .lb_skip@17
    JMP   .loop@17_break
 .lb_skip@17:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -2595,7 +2591,7 @@ access_compressed_level_data:
    BNE   .lb_skip@20
    JMP   .if_end@16
 .lb_skip@20:
-   LDA   #<DEMO_LEVELS
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>DEMO_LEVELS
@@ -2875,7 +2871,7 @@ access_compressed_level_data:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #<DISK_BUFFER
+   LDA   #$00
    LDY   #$36
    STA   (FP),Y
    LDA   #>DISK_BUFFER
@@ -3132,7 +3128,7 @@ access_hi_score_data_from_disk:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #<HI_SCORES
+   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    LDA   #>HI_SCORES
@@ -3533,7 +3529,7 @@ enable_next_level_ladders:
    LDY   #$14
    LDA   (FP),Y
    STA   GAME_ROWNUM
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -3606,7 +3602,7 @@ enable_next_level_ladders:
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP

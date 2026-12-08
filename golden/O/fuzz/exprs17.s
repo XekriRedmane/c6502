@@ -187,9 +187,7 @@ check:
    JSR   check@run0
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    STA   __local_check__5
    LDY   #$00
@@ -221,7 +219,6 @@ check:
 .carry_inc@0:
    ORA   __local_check__6
    BNE   .check@ssa_block@4
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@3
 .check@ssa_block@4:

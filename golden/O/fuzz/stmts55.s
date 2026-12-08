@@ -343,7 +343,6 @@ f14:
    BNE   .cmp_true@13
    LDA   z4
    BNE   .cmp_true@13
-   LDA   #$00
    BEQ   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
@@ -357,7 +356,7 @@ main:
    JSR   f8@run0
    LDY   #$00
    STY   z4+7
-   LDX   #$00
+   TAX
    JSR   f14
    LDA   g3
    TAY

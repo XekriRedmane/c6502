@@ -680,7 +680,7 @@ f0:
    LDA   #$00
    STA   __zpabi_f2__p0_1
    STA   __zpabi_f2__p2_1
-   LDX   #$00
+   TAX
    LDA   __local_f0__0
    JSR   f2
    STA   __local_f0__0
@@ -716,7 +716,6 @@ f0:
    LDA   HARGS+4
    ORA   HARGS+5
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

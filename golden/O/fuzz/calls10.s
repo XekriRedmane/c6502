@@ -490,9 +490,7 @@ f1:
    LDA   __local_f1__2
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    JSR   sfwd
    DC.B  $48, $45, $4C, $4C, $4F, $00
@@ -563,7 +561,6 @@ f1:
    ORA   __local_f1__1
    ORA   __local_f1__0
    BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 
 f1@run0:

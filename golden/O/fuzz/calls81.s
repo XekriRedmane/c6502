@@ -405,7 +405,6 @@ f1:
    BNE   .or_true@4
    LDA   $88
    BNE   .or_true@4
-   LDA   #$00
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01

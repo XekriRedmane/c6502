@@ -164,7 +164,6 @@ __local_main__1	EQU	$99
 is_positive_zero@run4:
    SUBROUTINE
 
-   LDA   #$00
    STA   __zpabi_copysign__x_0
    STA   __zpabi_copysign__x_1
    STA   __zpabi_copysign__x_2
@@ -504,7 +503,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@14
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@14:
@@ -513,7 +512,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@15
-   LDX   #$00
+   TAX
    LDA   #$0B
    RTS
 .if_end@15:
@@ -522,7 +521,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@16
-   LDX   #$00
+   TAX
    LDA   #$0C
    RTS
 .if_end@16:
@@ -579,7 +578,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@19
-   LDX   #$00
+   TAX
    LDA   #$0F
    RTS
 .if_end@19:
@@ -588,7 +587,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@20
-   LDX   #$00
+   TAX
    LDA   #$10
    RTS
 .if_end@20:
@@ -597,7 +596,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@21
-   LDX   #$00
+   TAX
    LDA   #$11
    RTS
 .if_end@21:
@@ -630,7 +629,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@23
-   LDX   #$00
+   TAX
    LDA   #$13
    RTS
 .if_end@23:
@@ -639,7 +638,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@24
-   LDX   #$00
+   TAX
    LDA   #$14
    RTS
 .if_end@24:
@@ -648,7 +647,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@25
-   LDX   #$00
+   TAX
    LDA   #$15
    RTS
 .if_end@25:
@@ -657,7 +656,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@26
-   LDX   #$00
+   TAX
    LDA   #$16
    RTS
 .if_end@26:
@@ -666,7 +665,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@27
-   LDX   #$00
+   TAX
    LDA   #$17
    RTS
 .if_end@27:
@@ -675,7 +674,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@28
-   LDX   #$00
+   TAX
    LDA   #$18
    RTS
 .if_end@28:
@@ -684,7 +683,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@29
-   LDX   #$00
+   TAX
    LDA   #$19
    RTS
 .if_end@29:
@@ -693,7 +692,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@30
-   LDX   #$00
+   TAX
    LDA   #$1A
    RTS
 .if_end@30:
@@ -706,7 +705,7 @@ main:
    BPL   .main@reroll@0
    JSR   main@run3
    BNE   .if_end@31
-   LDX   #$00
+   TAX
    LDA   #$1B
    RTS
 .if_end@31:
@@ -719,7 +718,7 @@ main:
    BPL   .main@reroll@1
    JSR   main@run3
    BNE   .if_end@32
-   LDX   #$00
+   TAX
    LDA   #$1C
    RTS
 .if_end@32:
@@ -749,7 +748,7 @@ main:
    JSR   dlt
    LDA   HARGS+16
    BNE   .if_end@33
-   LDX   #$00
+   TAX
    LDA   #$1D
    RTS
 .if_end@33:
@@ -758,7 +757,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@34
-   LDX   #$00
+   TAX
    LDA   #$1E
    RTS
 .if_end@34:
@@ -767,7 +766,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@35
-   LDX   #$00
+   TAX
    LDA   #$1F
    RTS
 .if_end@35:
@@ -776,7 +775,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@36
-   LDX   #$00
+   TAX
    LDA   #$20
    RTS
 .if_end@36:

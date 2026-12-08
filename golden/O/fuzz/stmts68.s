@@ -408,7 +408,6 @@ f17:
    LDA   #$00
    BEQ   .and_end@3
 .and_false@2:
-   LDA   #$00
    STA   __zpabi_f9__p10_0
 .and_end@3:
    STA   __zpabi_f9__p10_1

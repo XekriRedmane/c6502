@@ -94,7 +94,6 @@ check:
    LDA   HARGS+6
    ORA   HARGS+7
    BNE   .check@ssa_block@8
-   LDA   #$00
    BEQ   .if_end@7
 .check@ssa_block@8:
    LDA   #$08

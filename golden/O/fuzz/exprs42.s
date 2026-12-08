@@ -181,9 +181,7 @@ check:
    ORA   __local_check__1
    BEQ   .and_false@7
    LDA   #$01
-   BNE   .and_end@8
 .and_false@7:
-   LDA   #$00
 .and_end@8:
    STA   __local_check__1
    LDA   __local_check__3

@@ -70,7 +70,6 @@ check:
    LDA   v2
    BNE   .check@ssa_block@5
 .and_false@0:
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@4
 .check@ssa_block@5:

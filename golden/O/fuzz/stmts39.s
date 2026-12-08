@@ -421,8 +421,8 @@ main:
    BNE   .or_true@7
    LDA   #$FF
    BNE   .or_true@7
-   LDX   #$00
-   BEQ   .or_end@8
+   TAX
+   JMP   .or_end@8
 .if_else@12:
    LDA   gs6+1
    STA   __local_main__0

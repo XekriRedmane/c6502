@@ -559,9 +559,7 @@ f4:
    LDA   __local_f4__p1
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    JSR   ssum
    DC.B  $00
@@ -686,9 +684,7 @@ f2:
    JSR   f4@run0
    BEQ   .and_false@7
    LDA   #$01
-   BNE   .and_end@8
 .and_false@7:
-   LDA   #$00
 .and_end@8:
    LDY   #$00
    CMP   g1
@@ -830,9 +826,7 @@ f2:
    JSR   f2@run1
    BEQ   .and_false@11
    LDA   #$01
-   BNE   .and_end@12
 .and_false@11:
-   LDA   #$00
 .and_end@12:
    STA   __zpabi_f4__p2
    LDA   #<__local_f2__t0
@@ -1007,7 +1001,6 @@ f1:
    INY
    ORA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    BEQ   .or_end@14
 .or_true@13:
    LDA   #$01

@@ -190,7 +190,6 @@ check:
    LDA   #$00
    BEQ   .and_end@3
 .and_false@2:
-   LDA   #$00
    STA   __local_check__9
 .and_end@3:
    STA   __local_check__8
@@ -413,9 +412,7 @@ check:
    ORA   __local_check__1
    BEQ   .and_false@7
    LDA   #$01
-   BNE   .and_end@8
 .and_false@7:
-   LDA   #$00
 .and_end@8:
    STA   __local_check__9
    LDA   __local_check__v3

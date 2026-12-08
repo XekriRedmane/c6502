@@ -850,13 +850,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@47
-   JMP   test_eightbytes@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@47:
    JSR   test_internal_padding
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@48
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@48:
@@ -864,7 +866,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@49
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@49:
@@ -872,7 +874,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@50
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@50:
@@ -880,7 +882,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@51
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@51:
@@ -888,7 +890,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@52
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@52:

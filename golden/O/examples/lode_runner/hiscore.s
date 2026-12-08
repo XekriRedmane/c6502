@@ -63,13 +63,12 @@ __local_record_hi_score_data_to_disk__2	EQU	$B1
 __local_record_hi_score_data_to_disk__3	EQU	$B2
 __local_record_hi_score_data_to_disk__4	EQU	$B3
 __local_record_hi_score_data_to_disk__5	EQU	$B4
-__local_record_hi_score_data_to_disk__6	EQU	$B5
-__local_record_hi_score_data_to_disk__n	EQU	$B6
-__local_hi_score_screen__0	EQU	$B7
-__local_hi_score_screen__1	EQU	$B8
-__local_hi_score_screen__i	EQU	$BA
-__local_hi_score_screen__3	EQU	$BB
-__local_hi_score_screen__n	EQU	$BC
+__local_record_hi_score_data_to_disk__n	EQU	$B5
+__local_hi_score_screen__0	EQU	$B6
+__local_hi_score_screen__1	EQU	$B7
+__local_hi_score_screen__i	EQU	$B9
+__local_hi_score_screen__3	EQU	$BA
+__local_hi_score_screen__n	EQU	$BB
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -130,7 +129,7 @@ DISK_IO	EQU	$C088
 
 ; @zp-link-meta-begin
 ; def hi_score_screen params= locals=__local_hi_score_screen__0,__local_hi_score_screen__1,__local_hi_score_screen__2,__local_hi_score_screen__i,__local_hi_score_screen__3,__local_hi_score_screen__n indirect=false in_cycle=false
-; def record_hi_score_data_to_disk params= locals=__local_record_hi_score_data_to_disk__0,__local_record_hi_score_data_to_disk__1,__local_record_hi_score_data_to_disk__i,__local_record_hi_score_data_to_disk__2,__local_record_hi_score_data_to_disk__3,__local_record_hi_score_data_to_disk__4,__local_record_hi_score_data_to_disk__5,__local_record_hi_score_data_to_disk__6,__local_record_hi_score_data_to_disk__n indirect=false in_cycle=false
+; def record_hi_score_data_to_disk params= locals=__local_record_hi_score_data_to_disk__0,__local_record_hi_score_data_to_disk__1,__local_record_hi_score_data_to_disk__i,__local_record_hi_score_data_to_disk__2,__local_record_hi_score_data_to_disk__3,__local_record_hi_score_data_to_disk__4,__local_record_hi_score_data_to_disk__5,__local_record_hi_score_data_to_disk__n indirect=false in_cycle=false
 ; ext DSKFORM params=
 ; ext RWTS params=__zpabi_RWTS__iob_0,__zpabi_RWTS__iob_1 param_regs=Y,A carry=true
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
@@ -344,9 +343,9 @@ hi_score_screen:
    STA   __local_hi_score_screen__i
    CLC
 .hi_score_screen@rot@0:
-   LDA   #>(HI_SCORES+4)
+   LDA   #>HI_SCORES
    STA   __local_hi_score_screen__1
-   LDA   #<(HI_SCORES+4)
+   LDA   #$04
    ADC   __local_hi_score_screen__3
    STA   __local_hi_score_screen__0
    BCC   .carry_inc@0
@@ -395,11 +394,10 @@ record_hi_score_data_to_disk:
    ASL
    ASL
    ASL
-   STA   __local_record_hi_score_data_to_disk__6
    STA   __local_record_hi_score_data_to_disk__4
    LDA   #>HI_SCORES
    STA   __local_record_hi_score_data_to_disk__5
-   LDX   __local_record_hi_score_data_to_disk__6
+   LDX   __local_record_hi_score_data_to_disk__4
    LDA   HI_SCORES+3,X
    STA   __local_record_hi_score_data_to_disk__0
    LDA   LEVELNUM
@@ -412,11 +410,11 @@ record_hi_score_data_to_disk:
    ROL
    JMP   .i0@end
 .i0_if_end@3:
-   LDA   #>(HI_SCORES+4)
+   LDA   #>HI_SCORES
    STA   __local_record_hi_score_data_to_disk__3
-   LDA   #<(HI_SCORES+4)
+   LDA   #$04
    CLC
-   ADC   __local_record_hi_score_data_to_disk__6
+   ADC   __local_record_hi_score_data_to_disk__4
    STA   __local_record_hi_score_data_to_disk__2
    BCC   .carry_inc@1
    INC   __local_record_hi_score_data_to_disk__3
@@ -455,20 +453,20 @@ record_hi_score_data_to_disk:
    LDA   HI_SCORES,X
    STA   HI_SCORES+8,X
 .loop@4_start:
-   CPX   __local_record_hi_score_data_to_disk__6
+   CPX   __local_record_hi_score_data_to_disk__4
    BNE   .record_hi_score_data_to_disk@rot@2
-   LDX   __local_record_hi_score_data_to_disk__6
+   LDX   __local_record_hi_score_data_to_disk__4
    LDA   #$A0
    STA   HI_SCORES,X
    STA   HI_SCORES+1,X
    STA   HI_SCORES+2,X
    LDA   LEVELNUM
    STA   HI_SCORES+3,X
-   LDA   #>(HI_SCORES+4)
+   LDA   #>HI_SCORES
    STA   __local_record_hi_score_data_to_disk__i
    TXA
    CLC
-   ADC   #<(HI_SCORES+4)
+   ADC   #$04
    STA   __local_record_hi_score_data_to_disk__1
    BCC   .carry_inc@2
    INC   __local_record_hi_score_data_to_disk__i

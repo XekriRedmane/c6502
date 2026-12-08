@@ -550,7 +550,6 @@ f0:
 
    LDA   g1
    BNE   .or_true@5
-   LDA   #$00
    STA   $C1
    BEQ   .or_end@6
 .or_true@5:

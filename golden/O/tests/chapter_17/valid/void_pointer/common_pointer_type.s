@@ -56,7 +56,7 @@ main:
    TXA
    ORA   __local_main__5
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:

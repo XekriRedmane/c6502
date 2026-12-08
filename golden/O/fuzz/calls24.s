@@ -277,7 +277,6 @@ f2:
    LDA   #$00
    BEQ   .and_end@1
 .and_false@0:
-   LDA   #$00
    STA   __local_f2__r_1
 .and_end@1:
    STA   __local_f2__r_2
@@ -404,7 +403,6 @@ f0:
    LDA   (__local_f0__ps),Y
    STA   __local_f0__p1
    BNE   .f0@rot@1
-   LDA   #$00
    STA   __zpabi_f2__p0_0
    STA   __zpabi_f2__p0_1
    STA   __zpabi_f2__p0_2
@@ -445,7 +443,6 @@ f0:
    LDA   HARGS+6
    ORA   HARGS+7
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

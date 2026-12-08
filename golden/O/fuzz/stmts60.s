@@ -225,7 +225,6 @@ f9:
    LDA   gs7+1
    ORA   gs7+2
    BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01

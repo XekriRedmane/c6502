@@ -21,7 +21,7 @@ main:
    STA   __local_main__sum_1
    STA   __local_main__i_0
    STA   __local_main__i_1
-   LDX   #$00
+   TAX
    LDY   #$00
 .loop@0_start:
    LDA   #$0A
@@ -78,5 +78,5 @@ main:
    RTS
 .and_false@1:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS

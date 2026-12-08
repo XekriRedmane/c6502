@@ -43,8 +43,7 @@ __local_test_copy_array_members__yet_another_union	EQU	$B1
 ; call main -> test_copy_to_pointer
 ; call test_copy_array_members -> strcmp
 ; call test_copy_to_pointer -> malloc
-; item test_copy_to_pointer section=.text local=false zero=false into=test_copy_to_pointer@tail0
-; item test_copy_to_pointer@tail0 section=.text local=true zero=false
+; item test_copy_to_pointer section=.text local=false zero=false
 ; item test_copy_from_pointer section=.text local=false zero=false
 ; item test_copy_array_members section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -139,10 +138,6 @@ test_copy_to_pointer:
    TXA
    RTS
 .if_end@8:
-
-test_copy_to_pointer@tail0:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -378,7 +373,9 @@ test_copy_array_members:
    TXA
    RTS
 .if_end@20:
-   JMP   test_copy_to_pointer@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 main:
    SUBROUTINE
@@ -387,13 +384,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@21
-   JMP   test_copy_to_pointer@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@21:
    JSR   test_copy_from_pointer
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@22
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@22:
@@ -401,7 +400,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@23
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@23:

@@ -193,3 +193,34 @@ TEST_CASE("and_sign_bit_branch uses the N that an earlier write of A set") {
     CHECK(run(text) == expect(text));
   }
 }
+
+TEST_CASE("and_sign_bit_branch tests a bit saved before a shift through the carry") {
+  // `bool out = lfsr & 1; lfsr >>= 1; if (out)` on 16 bits, where the
+  // `ROR` of the low byte puts the saved bit in C.
+  const std::string shifts =
+      R"(LogicalShiftRight(Data("lfsr" 1)) RotateRight(Data("lfsr" 0)) )";
+  auto saved = [&](const char* cond, const std::string& run_of, const std::string& after) {
+    return R"(Mov(Data("lfsr" 0) Reg(A) false) And(Imm(1) Reg(A)) )" + run_of +
+           "Or(Imm(0) Reg(A)) " + branch(cond, ".t") + after + kRet;
+  };
+  SUBCASE("BEQ becomes BCC") {
+    CHECK(run(saved("EQ", shifts, "")) == expect(shifts + branch("CC", ".t") + kRet));
+  }
+  SUBCASE("BNE becomes BCS") {
+    CHECK(run(saved("NE", shifts, "")) == expect(shifts + branch("CS", ".t") + kRet));
+  }
+  SUBCASE("kept when A is read after") {
+    const std::string text = saved("EQ", shifts, R"(Mov(Reg(A) Data("y" 0) false) )");
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when the last shift is of another byte") {
+    // C then holds bit 0 of lfsr+1, which the AND didn't save.
+    const std::string text = saved(
+        "EQ", R"(RotateRight(Data("lfsr" 0)) LogicalShiftRight(Data("lfsr" 1)) )", "");
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when the shift is to the left") {
+    const std::string text = saved("EQ", R"(ArithmeticShiftLeft(Data("lfsr" 0)) )", "");
+    CHECK(run(text) == expect(text));
+  }
+}

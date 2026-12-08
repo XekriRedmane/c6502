@@ -91,7 +91,7 @@ main:
    STA   __zpabi_add__b_0
    LDA   #$00
    STA   __zpabi_add__b_1
-   LDX   #$00
+   TAX
    LDA   #$7D
    JSR   add
    LDA   HARGS+23

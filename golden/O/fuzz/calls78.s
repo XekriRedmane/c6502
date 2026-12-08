@@ -405,7 +405,6 @@ f0:
    LDA   g0
    ORA   g0+1
    BNE   .or_true@2
-   LDA   #$00
    STA   $8C
    BEQ   .or_end@3
 .or_true@2:

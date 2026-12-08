@@ -532,9 +532,7 @@ f1:
    ORA   $8B
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    STA   $80
    SEC

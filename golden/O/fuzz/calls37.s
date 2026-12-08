@@ -313,7 +313,6 @@ f2:
    ORA   __zpabi_f2__p1_2
    ORA   __zpabi_f2__p1_3
    BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
@@ -699,7 +698,6 @@ f0:
    BNE   .cmp_true@41
    LDA   __local_f0__4
    BNE   .cmp_true@41
-   LDA   #$00
    BEQ   .cmp_end@42
 .cmp_true@41:
    LDA   #$01

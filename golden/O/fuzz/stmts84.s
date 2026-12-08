@@ -528,7 +528,6 @@ main:
    ORA   HARGS+6
    ORA   HARGS+7
    BNE   .lb_skip@0
-   LDA   #$00
    CMP   HARGS+5
    SBC   HARGS+6
    LDA   #$01

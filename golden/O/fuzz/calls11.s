@@ -244,7 +244,6 @@ f3:
    LDA   #$00
    BEQ   .and_end@3
 .and_false@2:
-   LDA   #$00
    STA   __local_f3__2
 .and_end@3:
    STA   __local_f3__3
@@ -687,7 +686,6 @@ f0:
    STA   __local_f0__it_1
    TYA
    BNE   .or_true@10
-   LDA   #$00
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
@@ -773,9 +771,7 @@ f0:
    ORA   __local_f0__r_2
    BEQ   .and_false@12
    LDA   #$01
-   BNE   .and_end@13
 .and_false@12:
-   LDA   #$00
 .and_end@13:
    STA   __local_f0__r_5
    LDA   g0

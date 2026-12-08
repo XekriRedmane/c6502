@@ -33,7 +33,6 @@ check:
 
    LDA   v0
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:
@@ -188,9 +187,7 @@ check:
    ORA   v0+1
    BEQ   .and_false@6
    LDA   #$01
-   BNE   .and_end@7
 .and_false@6:
-   LDA   #$00
 .and_end@7:
    STA   __local_check__r_2
    LDA   __local_check__r_1

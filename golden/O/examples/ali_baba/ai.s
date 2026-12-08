@@ -681,7 +681,6 @@ npc_move_ai:
    BEQ   .if_end@28
    LDA   AI_TARGET_POS
    BNE   .if_end@28
-   LDA   #$00
    RTS
 .if_end@28:
    LDA   #$00

@@ -2543,7 +2543,7 @@ return_handler:
    BNE   .lb_skip@21
    JMP   .loop@20_break
 .lb_skip@21:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG

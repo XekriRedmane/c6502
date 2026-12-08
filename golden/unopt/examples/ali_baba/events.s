@@ -4419,7 +4419,7 @@ event_faction_scene_cont:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LOCATIONS
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -4537,7 +4537,7 @@ event_faction_scene_cont:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #<LOCATIONS
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LOCATIONS

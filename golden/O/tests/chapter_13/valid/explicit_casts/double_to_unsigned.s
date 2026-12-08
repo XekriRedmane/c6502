@@ -172,7 +172,6 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   #$00
    STA   __zpabi_double_to_ulong__d_0
    STA   __zpabi_double_to_ulong__d_1
    STA   __zpabi_double_to_ulong__d_2
@@ -211,7 +210,7 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

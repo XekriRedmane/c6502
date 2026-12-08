@@ -501,7 +501,6 @@ main:
    BNE   .or_true@6
    LDA   z5
    BNE   .or_true@6
-   LDA   #$00
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
@@ -532,9 +531,7 @@ main:
    LDA   g2
    BEQ   .and_false@8
    LDA   #$01
-   BNE   .and_end@9
 .and_false@8:
-   LDA   #$00
 .and_end@9:
    STA   __local_main__0
    LDY   #$00

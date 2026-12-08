@@ -50,7 +50,6 @@ check:
    JSR   umul8x8
    ORA   HARGS+1
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:
@@ -262,7 +261,6 @@ check:
    STA   __local_check__r_2
    BNE   .vthread@0
 .and_false@8:
-   LDA   #$00
    STA   __local_check__r_2
    CMP   #$00
    BNE   .if_end@10

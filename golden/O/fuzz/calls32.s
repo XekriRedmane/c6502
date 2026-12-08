@@ -230,9 +230,7 @@ f0:
    ORA   $86
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   $8D
    LDY   #$04
@@ -384,7 +382,6 @@ f0:
    BNE   .or_true@4
    LDA   g0
    BNE   .or_true@4
-   LDA   #$00
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01

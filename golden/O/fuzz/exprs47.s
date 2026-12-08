@@ -81,8 +81,6 @@ check:
    BPL   .vthread@0
    LDA   #$FF
    BNE   .jcmp_skip@6
-   LDA   #$00
-   BNE   .jcmp_skip@6
 .vthread@0:
    LDA   __local_check__0
    CMP   #$01
@@ -104,7 +102,6 @@ check:
    ORA   __zpabi_check__v2_2
    ORA   __zpabi_check__v2_3
    BNE   .or_true@1
-   LDA   #$00
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
@@ -125,9 +122,7 @@ check:
    ORA   __zpabi_check__v5_1
    BEQ   .and_false@5
    LDA   #$01
-   BNE   .and_end@6
 .and_false@5:
-   LDA   #$00
 .and_end@6:
    STA   __local_check__1
    LDA   __local_check__2

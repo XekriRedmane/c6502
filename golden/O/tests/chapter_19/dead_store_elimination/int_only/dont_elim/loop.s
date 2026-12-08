@@ -94,7 +94,7 @@ fib:
    STA   __local_fib__n1_6
    STA   __local_fib__n1_7
    STA   __local_fib__i_0
-   LDX   #$00
+   TAX
    LDY   #$00
    STA   __local_fib__i_3
    STA   __local_fib__i_4

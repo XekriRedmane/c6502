@@ -215,9 +215,7 @@ f5:
    ORA   g0+1
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    CMP   g0
    LDA   #$00
@@ -442,7 +440,6 @@ f2:
    INY
    ORA   (FP),Y
    BNE   .or_true@7
-   LDA   #$00
    BEQ   .or_end@8
 .or_true@7:
    LDA   #$01

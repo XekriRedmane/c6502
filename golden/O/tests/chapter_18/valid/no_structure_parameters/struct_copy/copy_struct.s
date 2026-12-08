@@ -221,7 +221,9 @@ test_wonky_size:
    BEQ   .if_end@14
    JMP   test_auto@tail1
 .if_end@14:
-   JMP   test_auto@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 true_flag:
    SUBROUTINE
@@ -332,13 +334,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@22
-   JMP   test_auto@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@22:
    JSR   test_static
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@23
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@23:
@@ -346,7 +350,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@24
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@24:
@@ -354,7 +358,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@25
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@25:

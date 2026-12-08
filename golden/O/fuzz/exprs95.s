@@ -213,7 +213,7 @@ check:
    LDX   #$01
    BNE   .and_end@6
 .and_false@5:
-   LDX   #$00
+   TAX
 .and_end@6:
    LDA   __zpabi_check__v5_0
    STA   __local_check__2

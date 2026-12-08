@@ -1,5 +1,6 @@
 #pragma once
 
+#include <set>
 #include <string>
 #include <string_view>
 
@@ -59,10 +60,14 @@ namespace address_taken_zp {
 // one function can have the same source name, as two compound literals
 // or a name declared again in an inner block do, so the second takes
 // `@2` after its name, the third `@3`, and so on, since `@` can't occur
-// in a C identifier.
+// in a C identifier. A name in `taken`, which holds the names of the
+// function's colored pool bytes (`local_slot_names`), is skipped the
+// same way, since `apply_coloring` has already written those names into
+// the code for other bytes.
 OrderedMap<std::string, std::string> slot_symbols(std::string_view fn_name,
                                                   const OrderedMap<std::string, asdl::Int>& assignments,
-                                                  const SymbolTable* symbols, const TypeTable* types);
+                                                  const SymbolTable* symbols, const TypeTable* types,
+                                                  const std::set<std::string>* taken = nullptr);
 
 }  // namespace address_taken_zp
 

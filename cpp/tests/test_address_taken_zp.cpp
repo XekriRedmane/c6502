@@ -6,6 +6,7 @@
 #include <string>
 #include <utility>
 #include <variant>
+#include <vector>
 
 #include "asm_ast.h"
 #include "compile_case.h"
@@ -146,4 +147,37 @@ TEST_CASE("address_taken_zp: a callee's pointer argument to a local is an immedi
   CHECK_MESSAGE(has_immediate_address,
                 "expected `LDA #<__local_caller__row` in the caller's body; the address-taken "
                 "local didn't get the immediate address");
+}
+
+TEST_CASE("address_taken_zp: an address-taken local doesn't take a colored byte's name") {
+  // The `unsigned char r` colors to a pool byte named `__local_check__r`,
+  // and `f` shares that byte later. The address-taken `r` took the same
+  // symbol, whose one EQU put `f` on the first byte of the 8-byte `r`,
+  // so the store through `p` overwrote `f`.
+  const char* const source = R"(
+    unsigned int v3 = 9;
+    unsigned char v2 = 1;
+    signed char v4 = 4;
+    int check(void) {
+        int fail = 0;
+        { unsigned long r = (unsigned long)(0 | !v3); if (r != 0) fail |= 2; }
+        { unsigned char r = v2; if (r != 1) fail |= 4; }
+        {
+            unsigned long long r;
+            unsigned long long *p = &r;
+            unsigned char f = (v4 >= 13) ^ 1;
+            *p = 0 - (unsigned long long)(16 + (v4 >= 13));
+            if (f != 1 || r != 0xFFFFFFFFFFFFFFF0ULL) fail |= 512;
+        }
+        return fail;
+    }
+    int main(void) { return check(); }
+  )";
+  const auto r = compile_to_asm(source);
+  std::vector<std::string> names;
+  for (const auto& [sym, addr] : r.harness_symbols) names.push_back(sym);
+  std::sort(names.begin(), names.end());
+  CHECK(std::adjacent_find(names.begin(), names.end()) == names.end());
+  CHECK(slot(r, "__local_check__r@2").has_value());
+  CHECK(suite::build_sim(source, true).run().return_int() == 0);
 }

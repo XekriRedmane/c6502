@@ -186,7 +186,8 @@ namespace address_taken_zp {
 
 OrderedMap<std::string, std::string> slot_symbols(std::string_view fn_name,
                                                   const OrderedMap<std::string, asdl::Int>& assignments,
-                                                  const SymbolTable*, const TypeTable*) {
+                                                  const SymbolTable*, const TypeTable*,
+                                                  const std::set<std::string>* taken) {
   OrderedMap<std::string, std::string> out;
   OrderedMap<std::string, asdl::Int> used;
   const std::string prefix = local_slot_prefix(fn_name);
@@ -196,12 +197,13 @@ OrderedMap<std::string, std::string> slot_symbols(std::string_view fn_name,
       out.insert_or_assign(pname, prefix + "addr_" + pname);
       continue;
     }
-    std::string name = prefix + *source;
-    asdl::Int& count = used[name];
-    count += 1;
-    if (count > 1) {
-      name += "@" + asdl::int_to_string(count);
-    }
+    const std::string base = prefix + *source;
+    asdl::Int& count = used[base];
+    std::string name;
+    do {
+      count += 1;
+      name = count > 1 ? base + "@" + asdl::int_to_string(count) : base;
+    } while (taken != nullptr && taken->contains(name));
     out.insert_or_assign(pname, std::move(name));
   }
   return out;

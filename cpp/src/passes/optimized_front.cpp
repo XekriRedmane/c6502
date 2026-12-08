@@ -25,6 +25,7 @@
 // symbol table that later ones read.
 #include "passes/optimized_front.h"
 
+#include <set>
 #include <utility>
 
 #include "pass_order.h"
@@ -33,6 +34,7 @@
 #include "passes/carry_return_choice.h"
 #include "passes/function_local_sizing.h"
 #include "passes/ir_check.h"
+#include "passes/local_slot_names.h"
 #include "passes/lower_data_load_address.h"
 #include "passes/nz_return.h"
 #include "passes/optimization/pool.h"
@@ -230,8 +232,16 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
       final_.prog, acyclic_pools, final_.colorings, &symbols, &types);
   AddressTakenSymbols assignment_symbols;
   for (const auto& [fn, by_name] : assignments) {
+    std::set<std::string> taken;
+    const Coloring* coloring = final_.colorings.find(fn);
+    const std::vector<asdl::Int>* pool = local_pools.find(fn);
+    if (coloring != nullptr && pool != nullptr) {
+      for (const auto& [addr, name] : local_slot_names(fn, *coloring, *pool)) {
+        taken.insert(name);
+      }
+    }
     assignment_symbols.insert_or_assign(
-        fn, address_taken_zp::slot_symbols(fn, by_name, &symbols, &types));
+        fn, address_taken_zp::slot_symbols(fn, by_name, &symbols, &types, &taken));
   }
   const BareExitTables tables{.param_layouts = &abi,
                               .local_pools = &local_pools,

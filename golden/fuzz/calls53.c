@@ -24,7 +24,7 @@ bool f2(int * pp) {
     g0 += l0;
     return ((((3) != ((*pp)))) == (((32767) << ((g1) & 7))));
 }
-bool f1(register int p0) {
+bool f1(int p0 [[c6502::inline_arg]]) {
     signed char l0 = ((int)(((int)(g0))));
     unsigned char l1 = ((((100) & (g0))) + (((p0) >= (l0))));
     unsigned long l2 = ((((g0) - (g1))) && (p0));

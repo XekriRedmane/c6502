@@ -68,6 +68,7 @@ __local_rec__4	EQU	$B7
 ; item f4 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false into=f1@tail0
 ; item f1@tail0 section=.text local=true zero=false
+; item f0@in section=.text local=false zero=false into=f0
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -457,6 +458,37 @@ f1@tail0:
    CMP   #$01
    RTS
 
+f0@in:
+   SUBROUTINE
+
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$04
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_3
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_2
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_0
+   LDA   DPTR
+   CLC
+   ADC   #$04
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+
 f0:
    SUBROUTINE
 
@@ -653,13 +685,8 @@ main:
    STA   __zpabi_f0__p1_1
    STA   __zpabi_f0__p1_2
    STA   __zpabi_f0__p1_3
-   STA   __zpabi_f0__p3_1
-   STA   __zpabi_f0__p3_2
-   STA   __zpabi_f0__p3_3
    LDA   #$67
    STA   __zpabi_f0__p1_0
-   LDA   #$05
-   STA   __zpabi_f0__p3_0
    LDA   #<__local_main__mbox
    STA   __zpabi_f0__pp_0
    LDA   #>__local_main__mbox
@@ -667,7 +694,8 @@ main:
    LDA   #$B1
    STA   __zpabi_f0__py
    LDY   #$2C
-   JSR   f0
+   JSR   f0@in
+   DC.B  $05, $00, $00, $00
    LDA   #$00
    ROL
    EOR   g0

@@ -12,7 +12,7 @@ unsigned char g2 = 168;
     *pp += (int)(((p0) & (g1)));
     return ((((l0) && (g1))) << ((p0) & 7));
 }
-struct s3 f1(long p0, unsigned long p1) {
+struct s3 f1(long p0, unsigned long p1 [[c6502::inline_arg(self_contained)]]) {
     unsigned char l0 = p0;
     unsigned char l1 = ((g0) == (((p0) ^ (g1))));
     unsigned _BitInt(32) l2 = l0;

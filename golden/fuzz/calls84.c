@@ -5,7 +5,7 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 _BitInt(2) g0 = 1;
-[[c6502::return_bool_in_carry]] bool f4(register unsigned char p0, signed char p1, unsigned int p2, unsigned int p3) {
+[[c6502::return_bool_in_carry]] bool f4(register unsigned char p0, signed char p1, unsigned int p2 [[c6502::inline_arg]], unsigned int p3) {
     signed char l0 = ((g0) >> (((!p2)) & 7));
     int l1 = ((((0) + (1))) && (((p0) >= (p1))));
     _BitInt(23) l2 = ((((p2) >> ((l1) & 7))) <= (((p2) ^ (g0))));
@@ -18,14 +18,14 @@ static signed char f3(signed char p0) {
     int l1 = ((((p0) / ((1000) | 1))) + (((g0) || (g0))));
     long l2 = (!l0);
     unsigned long l3 = ((((0) == (l0))) ^ (((l0) << ((l0) & 7))));
-    l3 ^= f4((!100), ((1000) >> ((1000) & 7)), 0, l3);
+    l3 ^= f4((!100), ((1000) >> ((1000) & 7)), 15084, l3);
     return l2;
 }
 [[c6502::return_bool_in_carry]] bool f2(void) {
     _BitInt(2) l0 = ((((g0) + (g0))) <= (100));
     unsigned long l1 = ((((long)(l0))) / ((g0) | 1));
     long l2 = (((!0)) || (((l1) == (l0))));
-    if (f4(((_BitInt(23))(l2)), g0, ((7) / ((l2) | 1)), ((255) && (g0)))) l2 += 3; else l2 ^= 5;
+    if (f4(((_BitInt(23))(l2)), g0, 18250, ((255) && (g0)))) l2 += 3; else l2 ^= 5;
     return ((((l2) != (g0))) % ((l2) | 1));
 }
 [[c6502::return_bool_in_carry]] static bool f1(int * pp, register _BitInt(2) p0, _BitInt(23) p1, unsigned long p2, unsigned int p3) {

@@ -14,7 +14,7 @@ static bool f3(register int p0, int p1, long p2, unsigned char py) {
     l0 += rec(3, (int)(g2));
     return ((((l0) + (p0))) || (((p0) + (p1))));
 }
-[[c6502::return_bool_in_carry]] bool f2(unsigned int p0, signed char p1, unsigned long p2, long p3) {
+[[c6502::return_bool_in_carry]] bool f2(unsigned int p0, signed char p1, unsigned long p2, long p3 [[c6502::inline_arg(self_contained)]]) {
     unsigned int l0 = ((((7) && (p3))) < (((g2) <= (p0))));
     int l1 = 100;
     l1 += rec(3, (int)(((g1) < (255))));

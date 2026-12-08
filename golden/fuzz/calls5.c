@@ -23,7 +23,7 @@ static struct s1 f3(register unsigned char p0, signed char p1, register unsigned
     l0 += box4;
     return (struct s1){(unsigned char)(((((l2) ^ (0))) < (((l0) != (p0)))))};
 }
-signed char f2(unsigned char p0, register signed char p1, unsigned long p2, unsigned char p3) {
+signed char f2(unsigned char p0, register signed char p1, unsigned long p2, unsigned char p3 [[c6502::inline_arg]]) {
     unsigned long l0 = ((p0) != (((g0) == (32767))));
     unsigned long l1 = ((p2) & (32767));
     int box4 = (int)(l0);
@@ -33,7 +33,7 @@ signed char f2(unsigned char p0, register signed char p1, unsigned long p2, unsi
     l1 ^= ((long)t0.a);
     return ((((g2) == (p2))) != (((l1) > (3))));
 }
-static struct s3 f1(register unsigned int p0, unsigned char p1) {
+static struct s3 f1(register unsigned int p0, unsigned char p1 [[c6502::inline_arg]]) {
     unsigned long l0 = ((((g1) << ((g2) & 7))) & (((long)(g1))));
     register unsigned char ry = (unsigned char)(l0);
     int box4 = (int)(l0);

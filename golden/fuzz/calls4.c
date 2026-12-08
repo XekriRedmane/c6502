@@ -28,7 +28,7 @@ int f1(signed char p0) {
     for (int it = 0; it < 3; it++) { struct s2 t1 = fp((!l0), ((l0) >= (g0))); l1 += ((long)t1.a + (long)t1.b) + it; }
     return ((g0) / ((((g1) < (p0))) | 1));
 }
-struct s5 f0(int p0, signed char p1, unsigned char p2, long p3) {
+struct s5 f0(int p0, signed char p1, unsigned char p2, long p3 [[c6502::inline_arg(self_contained)]]) {
     unsigned int l0 = ((((2) != (g1))) < (((32767) << ((g1) & 7))));
     struct s5 r;
     r.a = (long)(((int)(((p0) % ((g0) | 1)))));

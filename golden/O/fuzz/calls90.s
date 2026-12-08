@@ -76,6 +76,7 @@ __local_ssum__3	EQU	$AA
 ; item f2 section=.text local=false zero=false
 ; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
+; item f0@in section=.text local=false zero=false into=f0
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
@@ -438,6 +439,37 @@ f1:
    CMP   #$01
    RTS
 
+f0@in:
+   SUBROUTINE
+
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$04
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p1_3
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p1_2
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p1_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p1_0
+   LDA   DPTR
+   CLC
+   ADC   #$04
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+
 f0:
    SUBROUTINE
 
@@ -674,16 +706,12 @@ main:
 
    LDA   #$D2
    STA   __zpabi_f0__p0_0
-   LDA   #$1D
-   STA   __zpabi_f0__p1_0
    LDA   #$00
    STA   __zpabi_f0__p0_1
    STA   __zpabi_f0__p0_2
-   STA   __zpabi_f0__p1_1
-   STA   __zpabi_f0__p1_2
-   STA   __zpabi_f0__p1_3
    LDY   #$FE
-   JSR   f0
+   JSR   f0@in
+   DC.B  $1D, $00, $00, $00
    LDA   #$00
    ROL
    TAY

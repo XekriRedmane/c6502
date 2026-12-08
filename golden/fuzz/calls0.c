@@ -48,7 +48,7 @@ unsigned char f1(long p0, int p1, long p2, unsigned char p3) {
     unsigned char l3 = p3;
     return 1;
 }
-bool f0(unsigned int p0, int p1) {
+bool f0(unsigned int p0, int p1 [[c6502::inline_arg(self_contained)]]) {
     signed char l0 = p0;
     l0 ^= f1(g0, p0, g0, ((0) == (1000)));
     l0 ^= (f4("\x7F\x05x")).a;

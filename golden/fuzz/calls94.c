@@ -16,7 +16,7 @@ unsigned int f2(unsigned char p0, unsigned long p1) {
     l2 += box3;
     return ((l1) && (((l1) >> ((p1) & 7))));
 }
-int f1(signed char p0, unsigned int p1, signed char p2, unsigned long p3) {
+int f1(signed char p0, unsigned int p1 [[c6502::inline_arg]], signed char p2, unsigned long p3) {
     signed char l0 = ((p2) <= (((long)(p1))));
     int l1 = 100;
     unsigned char l2 = 32767;

@@ -28,7 +28,7 @@ unsigned long f1(unsigned long p0, long p1, _BitInt(7) p2) {
     for (int it = 0; it < 3; it++) l2 += (fp(((l0) > (p2)), ((l1) == (l0)))) + it;
     return ((((g0) % ((p2) | 1))) * (((g0) / ((3) | 1))));
 }
-static struct s4 f0(unsigned long p0, int * pp) {
+static struct s4 f0(unsigned long p0 [[c6502::inline_arg]], int * pp) {
     unsigned int l0 = ((_BitInt(7))(((p0) > (p0))));
     unsigned int l1 = ((((g0) == (1000))) == (((g0) + (3))));
     unsigned long l2 = ((p0) == (((l1) <= (7))));

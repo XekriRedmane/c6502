@@ -56,6 +56,7 @@ __local_f4__2	EQU	$B5
 ; call f2 -> f4
 ; call f3 -> f4
 ; call main -> f0
+; item f4@in section=.text local=false zero=false into=f4
 ; item f4 section=.text local=false zero=false into=f4@tail0
 ; item f4@tail0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
@@ -66,6 +67,31 @@ __local_f4__2	EQU	$B5
 ; zp g0 size=1 at=auto def=true init=$01 weight=17
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
+
+f4@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f4__p2_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f4__p2_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
 
 f4:
    SUBROUTINE
@@ -198,10 +224,8 @@ f3:
    LDA   #$E8
    STA   __zpabi_f4__p1
    LDA   #$00
-   STA   __zpabi_f4__p2_0
-   LDY   #$00
-   STY   __zpabi_f4__p2_1
-   JSR   f4
+   JSR   f4@in
+   DC.B  $EC, $3A
    LDA   __local_f3__2
    RTS
 
@@ -219,13 +243,11 @@ f2:
 .and_end@7:
    LDA   g0
    STA   __zpabi_f4__p1
-   LDA   #$07
-   STA   __zpabi_f4__p2_0
    LDA   #$00
-   STA   __zpabi_f4__p2_1
    STA   __zpabi_f4__p3_1
    LDA   #$01
-   JSR   f4
+   JSR   f4@in
+   DC.B  $4A, $47
    LDA   #$04
    CMP   g0
    BNE   .cmp_true@20

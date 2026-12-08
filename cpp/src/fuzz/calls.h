@@ -33,7 +33,11 @@
 //     the calls, so that -O shares it among a function's calls through
 //     a stub. Half the functions walk their string to its NUL in the
 //     shape of the self-contained form (passes/inline_string_form.h),
-//     and half of those require that form with `self_contained`.
+//     and half of those require that form with `self_contained`;
+//   * `[[c6502::inline_arg]]` value parameters, one on some of the
+//     functions that will get zp_abi and take no string, whose
+//     constant arguments follow the call's JSR and whose other
+//     arguments go in the parameter's slot.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

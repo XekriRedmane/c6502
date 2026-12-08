@@ -105,6 +105,7 @@ __local_f5__2	EQU	$C2
 ; item f2 section=.text local=false zero=false
 ; item f2@run1 section=.text local=true zero=false
 ; item f2@run0 section=.text local=true zero=false
+; item f1@in section=.text local=false zero=false into=f1
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -560,6 +561,31 @@ f2@run0:
    ROL
    EOR   #$01
    RTS
+
+f1@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p1_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f1__p1_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
 
 f1:
    SUBROUTINE

@@ -8,20 +8,22 @@ __zpabi_f3__p0_0	EQU	$80
 __zpabi_f3__p0_1	EQU	$81
 __zpabi_f3__p0_2	EQU	$82
 __zpabi_f3__p0_3	EQU	$83
-__zpabi_f3__pp_0	EQU	$84
-__zpabi_f3__pp_1	EQU	$85
-__local_f3__1	EQU	$87
-__local_f3__2	EQU	$88
-__local_f3__box4	EQU	$89
-__local_f4__r_1	EQU	$8B
-__local_f4__r_0	EQU	$8C
-__local_f4__pp	EQU	$8D
-__local_f4__0	EQU	$8E
+__zpabi_f3__p1_0	EQU	$84
+__zpabi_f3__p1_1	EQU	$85
+__zpabi_f3__pp_0	EQU	$86
+__zpabi_f3__pp_1	EQU	$87
+__local_f3__1	EQU	$89
+__local_f3__2	EQU	$8A
+__local_f3__box4	EQU	$8B
+__local_f4__r_1	EQU	$8D
+__local_f4__r_0	EQU	$8E
+__local_f4__pp	EQU	$8F
+__local_f4__0	EQU	$90
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params= locals= indirect=false in_cycle=false
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__box4,__local_f3__4 indirect=false in_cycle=false param_regs=,,,,A,X,,
+; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__box4,__local_f3__4 indirect=false in_cycle=false
 ; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals=__local_f4__r_1,__local_f4__r_0,__local_f4__pp,__local_f4__0 indirect=false in_cycle=false param_regs=A,X,S,S
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -34,6 +36,7 @@ __local_f4__0	EQU	$8E
 ; call rec -> rec
 ; item rec section=.text local=false zero=false
 ; item f4 section=.text local=true zero=false
+; item f3@in section=.text local=false zero=false into=f3
 ; item f3 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
@@ -224,6 +227,29 @@ f4:
    LDX   __local_f4__r_1
    LDA   __local_f4__r_0
    RTS
+
+f3@in:
+   SUBROUTINE
+
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f3__p1_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f3__p1_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
 
 f3:
    SUBROUTINE

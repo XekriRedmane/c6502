@@ -14,7 +14,7 @@ _BitInt(33) f3(unsigned char py) {
     l0 += py + (g0);
     return ((((l0) != (l1))) - (l1));
 }
-[[c6502::return_bool_in_carry]] static bool f2(unsigned int p0, long p1, _BitInt(44) p2) {
+[[c6502::return_bool_in_carry]] static bool f2(unsigned int p0, long p1 [[c6502::inline_arg]], _BitInt(44) p2) {
     _BitInt(44) l0 = ((p0) & (32767));
     l0 ^= f4("HELLO", ((l0) >= (p0)));
     g0 += l0;

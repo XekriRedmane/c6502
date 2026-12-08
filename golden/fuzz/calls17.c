@@ -24,7 +24,7 @@ struct s2 f5(int * pp, unsigned _BitInt(25) p0, register int p1, unsigned _BitIn
     l0 += box5;
     return ((((g0) & (100))) >= (((l0) >> ((g1) & 7))));
 }
-static struct s2 f3(register unsigned int p0) {
+static struct s2 f3(unsigned int p0 [[c6502::inline_arg]]) {
     unsigned char l0 = ((((g0) % ((g1) | 1))) < (((g0) == (p0))));
     struct s2 r;
     r.a = (unsigned char)(p0);

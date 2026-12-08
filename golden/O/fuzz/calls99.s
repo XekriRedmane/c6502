@@ -47,6 +47,7 @@ __local_ssum__3	EQU	$8E
 ; item ssum section=.text local=false zero=false
 ; item rec section=.text local=false zero=false
 ; item f5 section=.text local=false zero=false
+; item f4@in section=.text local=false zero=false into=f4
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
@@ -54,8 +55,8 @@ __local_ssum__3	EQU	$8E
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g1 size=1 at=auto def=true init=$3A weight=24
-; zp g0 size=1 at=auto def=true init=$99 weight=23
+; zp g1 size=1 at=auto def=true init=$3A weight=23
+; zp g0 size=1 at=auto def=true init=$99 weight=15
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack
 ; @zp-link-meta-end
@@ -407,6 +408,31 @@ f5:
    PLA
    RTS
 
+f4@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f4__p3_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f4__p3_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
+
 f4:
    SUBROUTINE
 
@@ -615,8 +641,6 @@ f3:
    LDA   $C8
    AND   g1
    STA   __zpabi_f4__p1
-   LDA   g0
-   STA   $87
    LDY   #$0D
    LDA   (FP),Y
    STA   __zpabi_f4__p0_0
@@ -629,13 +653,10 @@ f3:
    INY
    LDA   (FP),Y
    STA   __zpabi_f4__p0_3
-   LDA   $87
-   STA   __zpabi_f4__p3_0
-   LDA   #$00
-   STA   __zpabi_f4__p3_1
    LDX   #$00
    LDA   #$FF
-   JSR   f4
+   JSR   f4@in
+   DC.B  $C8, $4F
    LDA   HARGS+8
    STA   $8A
    LDA   HARGS+9
@@ -1309,12 +1330,6 @@ f0:
    CMP   $C0
    ROL
    STA   __zpabi_f4__p1
-   LDA   #$07
-   CLC
-   SBC   g1
-   LDA   #$00
-   ROL
-   STA   __zpabi_f4__p3_0
    LDY   #$08
    LDA   (FP),Y
    STA   __zpabi_f4__p0_0
@@ -1327,11 +1342,10 @@ f0:
    INY
    LDA   (FP),Y
    STA   __zpabi_f4__p0_3
-   LDA   #$00
-   STA   __zpabi_f4__p3_1
    LDX   #$00
    LDA   #$64
-   JSR   f4
+   JSR   f4@in
+   DC.B  $D8, $34
    LDA   $C0
    EOR   HARGS+8
    CLC

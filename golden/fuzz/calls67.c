@@ -9,7 +9,7 @@ unsigned int f2(signed char p0) {
     unsigned int l0 = (((!g0)) <= (3));
     return (!((g0) % ((p0) | 1)));
 }
-unsigned long f1(int * pp, register int p0) {
+unsigned long f1(int * pp, int p0 [[c6502::inline_arg(self_contained)]]) {
     long l0 = p0;
     unsigned int l1 = ((((l0) >= (l0))) * (g0));
     register unsigned char ry = (unsigned char)(l0);
@@ -22,7 +22,7 @@ struct s2 f0(const char *ps [[c6502::inline_arg(text)]], long p0, int p1, unsign
     register unsigned char ry = (unsigned char)(l0);
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box1 = (int)(l0);
-    for (int it = 0; it < 3; it++) l0 += (f1(&box1, ((l0) - (7)))) + it;
+    for (int it = 0; it < 3; it++) l0 += (f1(&box1, 32166)) + it;
     l0 += box1;
     g0 += l0;
     return (struct s2){(unsigned char)(((((l1) * (ry))) | (((p0) / ((p1) | 1))))), (signed char)(p0)};

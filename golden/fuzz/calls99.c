@@ -24,7 +24,7 @@ int f5(signed char p0, unsigned int p1, unsigned char p2, int p3) {
     l3 += rec(3, (int)(((p2) <= (100))));
     return ((((p1) | (100))) >= (((l0) == (p1))));
 }
-unsigned long f4(unsigned long p0, signed char p1, register unsigned int p2, int p3) {
+unsigned long f4(unsigned long p0, signed char p1, register unsigned int p2, int p3 [[c6502::inline_arg]]) {
     unsigned long l0 = ((((p2) & (g1))) == (g0));
     unsigned char l1 = ((((l0) & (g1))) > (((l0) >= (3))));
     unsigned long l2 = (~((long)(p2)));
@@ -36,7 +36,7 @@ unsigned int f3(long p0) {
     int l1 = ((((p0) <= (255))) || (((g0) >= (255))));
     unsigned long l2 = g1;
     unsigned int l3 = ((((1000) != (l2))) != (((l0) < (p0))));
-    for (int it = 0; it < 3; it++) l2 += (f4(p0, ((l1) & (g1)), 255, g0)) + it;
+    for (int it = 0; it < 3; it++) l2 += (f4(p0, ((l1) & (g1)), 255, 20424)) + it;
     g1 += l2;
     l0 ^= f5(l0, g1, 32767, l3);
     g0 += l0;
@@ -67,7 +67,7 @@ struct s3 f1(unsigned char p0, unsigned int p1, unsigned long p2) {
 bool f0(long p0, unsigned long p1, unsigned long p2) {
     unsigned char l0 = (~((p0) * (p1)));
     l0 ^= f3(255);
-    l0 ^= f4(p1, ((0) >= (l0)), 100, ((g1) < (7)));
+    l0 ^= f4(p1, ((0) >= (l0)), 100, 13528);
     g0 += l0;
     return p2;
 }

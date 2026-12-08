@@ -44,7 +44,7 @@ struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2, unsi
     r.c = (int)(((g0) | (((7) * (g1)))));
     return r;
 }
-signed char f0(long p0, register unsigned char p1, unsigned long p2, unsigned int p3, unsigned char py) {
+signed char f0(long p0, register unsigned char p1, unsigned long p2 [[c6502::inline_arg(self_contained)]], unsigned int p3, unsigned char py) {
     int l0 = g1;
     l0 += py + (((0) << ((p2) & 7)));
     int box2 = (int)(l0);

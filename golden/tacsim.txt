@@ -8375,8 +8375,8 @@ found null
 end
 job golden/fuzz/calls48.c
 tacsim ["golden/fuzz/calls48.c"]
-result {"value": 4723}
-optimized {"value": 4723}
+result {"value": 4718}
+optimized {"value": 4718}
 found null
 end
 job golden/fuzz/calls49.c
@@ -8453,8 +8453,8 @@ found null
 end
 job golden/fuzz/calls61.c
 tacsim ["golden/fuzz/calls61.c"]
-result {"value": 217}
-optimized {"value": 217}
+result {"value": 215}
+optimized {"value": 215}
 found null
 end
 job golden/fuzz/calls62.c
@@ -8615,8 +8615,8 @@ found null
 end
 job golden/fuzz/calls88.c
 tacsim ["golden/fuzz/calls88.c"]
-result {"value": 301}
-optimized {"value": 301}
+result {"value": 318}
+optimized {"value": 318}
 found null
 end
 job golden/fuzz/calls89.c

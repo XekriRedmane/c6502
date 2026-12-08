@@ -14,7 +14,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
-signed char f4(register unsigned int p0, unsigned char py) {
+signed char f4(unsigned int p0 [[c6502::inline_arg(self_contained)]], unsigned char py) {
     unsigned long l0 = p0;
     unsigned char l1 = ((((g0) != (l0))) >= (((g0) < (l0))));
     signed char l2 = ((((l1) % ((l0) | 1))) % ((((g0) ^ (2))) | 1));
@@ -29,7 +29,7 @@ struct s1 f3(register unsigned char p0, unsigned int p1, register unsigned char 
     *pp += (int)((-l0));
     l0 += py + (l2);
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
-    for (int it = 0; it < 3; it++) l2 += (f4(((0) <= (p1)), ((100) >= (7)))) + it;
+    for (int it = 0; it < 3; it++) l2 += (f4(32008, ((100) >= (7)))) + it;
     g0 += l2;
     struct s1 r;
     r.a = (unsigned char)((!((unsigned int)((*pp)))));
@@ -43,7 +43,7 @@ unsigned long f2(unsigned char p0, unsigned char py) {
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((l2) / ((ry) | 1)));
     l1 += ssum("\x7F\x05x", (unsigned char)(((l3) & (0)))) ^ sfwd((unsigned char)(l2), "A");
-    l0 ^= f4(((ry) >> ((p0) & 7)), ((3) << ((l2) & 7)));
+    l0 ^= f4(9368, ((3) << ((l2) & 7)));
     return l0;
 }
 union u2 f1(unsigned long p0, int * pp, unsigned char py) {

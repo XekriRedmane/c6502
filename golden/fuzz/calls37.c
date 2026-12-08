@@ -25,7 +25,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     l0 += ssum("A", (unsigned char)(((g1) >= (l1)))) ^ sfwd((unsigned char)(((g0) > (p0))), "\xC1\xFF");
     return ((g1) + (((p0) || (p1))));
 }
-static unsigned int f1(register unsigned char p0, register signed char p1, signed char p2, unsigned char py) {
+static unsigned int f1(register unsigned char p0, register signed char p1, signed char p2 [[c6502::inline_arg]], unsigned char py) {
     unsigned long l0 = p0;
     unsigned char l1 = g1;
     unsigned long l2 = l1;
@@ -35,14 +35,14 @@ static unsigned int f1(register unsigned char p0, register signed char p1, signe
     if (f2(((g1) == (g0)), ((l2) - (l3)), (-g1), "HELLO")) l1 += 3; else l1 ^= 5;
     return ((((7) ^ (l1))) > (((g0) / ((100) | 1))));
 }
-static struct s4 f0(long p0, int p1, register unsigned int p2, unsigned char py) {
+static struct s4 f0(long p0, int p1, unsigned int p2 [[c6502::inline_arg]], unsigned char py) {
     long l0 = ((((g2) % ((g0) | 1))) & (((g0) != (p0))));
     unsigned char l1 = (((-p2)) << ((1) & 7));
     unsigned int l2 = p1;
     int l3 = ((1000) <= (((unsigned char)(g1))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + ((!p1));
-    for (int it = 0; it < 3; it++) l2 += (f1(((unsigned char)(7)), ((l2) * (g0)), l1, ((0) & (p2)))) + it;
+    for (int it = 0; it < 3; it++) l2 += (f1(((unsigned char)(7)), ((l2) * (g0)), 63, ((0) & (p2)))) + it;
     g0 += l2;
     for (int it = 0; it < 3; it++) l1 += (f2(((l1) % ((p2) | 1)), ((1000) + (p1)), p1, "HELLO")) + it;
     struct s4 r;

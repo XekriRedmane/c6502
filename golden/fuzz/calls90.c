@@ -36,7 +36,7 @@ _BitInt(25) f2(int * pp, _BitInt(18) p0, register unsigned char p1, unsigned cha
     l1 += ssum("", (unsigned char)(((3) != (l2)))) ^ sfwd((unsigned char)(((3) / ((g0) | 1))), "ab cd ef gh");
     return ((7) > (l0));
 }
-[[c6502::return_bool_in_carry]] bool f0(_BitInt(18) p0, long p1, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f0(_BitInt(18) p0, long p1 [[c6502::inline_arg(self_contained)]], unsigned char py) {
     int l0 = ((((p0) <= (0))) * (((g1) + (g2))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((p0) & (ry)));

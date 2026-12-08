@@ -15,7 +15,7 @@ int rec(int d, int x) {
     l1 += rec(3, (int)(((g0) > (l2))));
     return (*pp);
 }
-static bool f2(int p0, unsigned int p1, int * pp) {
+static bool f2(int p0, unsigned int p1 [[c6502::inline_arg]], int * pp) {
     signed char l0 = ((((255) || (g0))) != (((g0) <= (p1))));
     _BitInt(14) l1 = ((((p1) != (7))) || (100));
     int l2 = ((((l1) % ((p1) | 1))) * ((~g0)));
@@ -23,14 +23,14 @@ static bool f2(int p0, unsigned int p1, int * pp) {
     *pp += (int)(((int)(g0)));
     return ((l2) * (((1000) ^ (p1))));
 }
-static long f1(long p0) {
+static long f1(long p0 [[c6502::inline_arg]]) {
     unsigned long l0 = 1;
     unsigned int l1 = ((((255) == (7))) * (((3) + (p0))));
     _BitInt(22) l2 = ((g0) + (l0));
     int l3 = l0;
     register unsigned char ry = (unsigned char)(l0);
     int box2 = (int)(l0);
-    if (f2(((l0) ^ (l1)), ((l3) - (l2)), &box2)) l3 += 3; else l3 ^= 5;
+    if (f2(((l0) ^ (l1)), 21016, &box2)) l3 += 3; else l3 ^= 5;
     l3 += box2;
     g0 += l3;
     l0 += rec(3, (int)(l2));

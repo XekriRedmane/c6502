@@ -41,7 +41,7 @@ unsigned char f2(unsigned char py) {
     g1 += l1;
     return ((int)(((g0) - (l0))));
 }
-unsigned char f1(register signed char p0, int p1) {
+unsigned char f1(register signed char p0, int p1 [[c6502::inline_arg]]) {
     signed char l0 = (((~2)) >> (((-2)) & 7));
     signed char l1 = ((unsigned long)(((g1) & (p0))));
     unsigned char l2 = ((((l1) != (g1))) ^ (((l1) > (g1))));

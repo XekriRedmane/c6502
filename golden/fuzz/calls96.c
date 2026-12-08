@@ -13,7 +13,7 @@ static unsigned int f4(register unsigned char p0, int p1, const char *ps [[c6502
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     return p1;
 }
-bool f3(unsigned long p0, register signed char p1, int p2, register signed char p3, int * pp, unsigned char py) {
+bool f3(unsigned long p0, signed char p1 [[c6502::inline_arg]], int p2, register signed char p3, int * pp, unsigned char py) {
     unsigned long l0 = 1;
     unsigned long l1 = 3;
     *pp += (int)(2);

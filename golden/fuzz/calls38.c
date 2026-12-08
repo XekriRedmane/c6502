@@ -36,7 +36,7 @@ struct s4 f5(signed char p0, unsigned long p1, int * pp, unsigned char py) {
     g1 += l0;
     return ((((p1) < (g0))) && ((!0)));
 }
-static bool f3(long p0, register unsigned char p1, register signed char p2) {
+static bool f3(long p0 [[c6502::inline_arg]], register unsigned char p1, register signed char p2) {
     unsigned long l0 = ((((g1) > (p1))) << (((~7)) & 7));
     unsigned char l1 = ((((7) && (2))) && (p1));
     int l2 = 1;
@@ -46,7 +46,7 @@ static bool f3(long p0, register unsigned char p1, register signed char p2) {
 [[c6502::return_bool_in_carry]] bool f2(unsigned char p0, long p1, signed char p2) {
     long l0 = ((((255) & (p1))) >> ((((255) & (p0))) & 7));
     l0 += ssum("\xC1\xFF", (unsigned char)(((2) >> ((p0) & 7)))) ^ sfwd((unsigned char)(g0), "\x7F\x05x");
-    if (f3(((32767) == (32767)), ((int)(l0)), g0)) l0 += 3; else l0 ^= 5;
+    if (f3(587749, ((int)(l0)), g0)) l0 += 3; else l0 ^= 5;
     int box5 = (int)(l0);
     struct s4 (*fp)(signed char, unsigned long, int *, unsigned char) = f5;
     l0 ^= (fp(((p2) - (g1)), p0, &box5, ((g1) >= (p0)))).a;
@@ -62,7 +62,7 @@ int f1(long p0, unsigned long p1, unsigned char py) {
 }
 struct s5 f0(long p0) {
     unsigned int l0 = ((g0) & (((p0) + (g1))));
-    if (f3(((l0) != (1)), ((p0) / ((g0) | 1)), ((32767) - (l0)))) l0 += 3; else l0 ^= 5;
+    if (f3(176733, ((p0) / ((g0) | 1)), ((32767) - (l0)))) l0 += 3; else l0 ^= 5;
     g1 += l0;
     struct s5 r;
     r.a = (long)(((signed char)((~g1))));

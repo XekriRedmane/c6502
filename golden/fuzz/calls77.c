@@ -16,7 +16,7 @@ static union u2 f4(int * pp, const char *ps [[c6502::inline_arg(text)]]) {
     r.a = (int)(1000);
     return r;
 }
-long f3(long p0, register unsigned int p1, int * pp) {
+long f3(long p0, unsigned int p1 [[c6502::inline_arg]], int * pp) {
     unsigned long l0 = (!((unsigned int)(g0)));
     signed char l1 = p0;
     unsigned long l2 = g1;
@@ -39,7 +39,7 @@ static unsigned char f2(int * pp, unsigned int p0, unsigned char p1, int p2, int
     for (int it = 0; it < 3; it++) { union u2 t1 = f4(&box4, "ab cd ef gh"); l1 += ((long)t1.a + (long)t1.b) + it; }
     l1 += box4;
     int box3 = (int)(l0);
-    l1 ^= f3(((32767) - (l3)), ((1) << ((p2) & 7)), &box3);
+    l1 ^= f3(((32767) - (l3)), 30796, &box3);
     l1 += box3;
     g1 += l1;
     l0 += rec(3, (int)((((*pp)) - (p0))));

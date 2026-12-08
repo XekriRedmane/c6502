@@ -41,6 +41,7 @@ __local_f0__1	EQU	$A0
 ; item rec section=.text local=false zero=false
 ; item f3 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
+; item f0@in section=.text local=false zero=false into=f0
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
@@ -491,6 +492,39 @@ f1:
    PLA
    RTS
 
+f0@in:
+   SUBROUTINE
+
+   STA   HARGS
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$04
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_3
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_2
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f0__p3_0
+   LDA   DPTR
+   CLC
+   ADC   #$04
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+   LDA   HARGS
+
 f0:
    SUBROUTINE
 
@@ -552,18 +586,13 @@ main:
    STA   __zpabi_f0__p0_0
    LDA   #$ED
    STA   __zpabi_f0__p2
-   LDA   #$23
-   STA   __zpabi_f0__p3_0
-   LDA   #$01
-   STA   __zpabi_f0__p3_1
    LDA   #$00
    STA   __zpabi_f0__p0_1
-   STA   __zpabi_f0__p3_2
-   STA   __zpabi_f0__p3_3
    LDA   #<__local_main__m
    LDX   #>__local_main__m
    LDY   #$55
-   JSR   f0
+   JSR   f0@in
+   DC.B  $23, $01, $00, $00
    LDA   __local_main__m+1
    STA   __local_main__7
    LDA   __local_main__m+2

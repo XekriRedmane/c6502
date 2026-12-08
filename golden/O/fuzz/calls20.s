@@ -28,27 +28,25 @@ __zpabi_f3__p2_1	EQU	$8B
 __local_f1__0	EQU	$8C
 __local_f1__1	EQU	$8D
 __local_f1__2	EQU	$8E
-__local_f1__p1_1	EQU	$90
-__local_f1__p1_0	EQU	$91
-__local_f1__box3	EQU	$92
-__local_f2__0	EQU	$96
-__local_f2__1	EQU	$97
-__local_f2__2	EQU	$98
-__local_f2__3	EQU	$99
-__local_f2__4	EQU	$9A
-__local_f2__5	EQU	$9B
-__local_f2__p0	EQU	$9C
-__local_f2__box3	EQU	$9D
-__local_ssum__t_1	EQU	$A0
-__local_f3__1	EQU	$A1
-__local_ssum__t_0	EQU	$A1
-__local_ssum__2	EQU	$A4
-__local_ssum__s	EQU	$A5
-__local_ssum__3	EQU	$A6
+__local_f1__box3	EQU	$90
+__local_f2__0	EQU	$94
+__local_f2__1	EQU	$95
+__local_f2__2	EQU	$96
+__local_f2__3	EQU	$97
+__local_f2__4	EQU	$98
+__local_f2__5	EQU	$99
+__local_f2__p0	EQU	$9A
+__local_f2__box3	EQU	$9B
+__local_ssum__t_1	EQU	$9E
+__local_f3__1	EQU	$9F
+__local_ssum__t_0	EQU	$9F
+__local_ssum__2	EQU	$A2
+__local_ssum__s	EQU	$A3
+__local_ssum__3	EQU	$A4
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3 locals= indirect=false in_cycle=false carry=true
-; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__p1_1,__local_f1__p1_0,__local_f1__box3,__local_f1__5,__local_f1__6,__local_f1__7 indirect=false in_cycle=false param_regs=,,A,X,,,, carry=true
+; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__box3,__local_f1__5,__local_f1__6,__local_f1__7 indirect=false in_cycle=false param_regs=,,A,X,,,, carry=true
 ; def f2 params=__zpabi_f2__p0,__zpabi_f2__p1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__p0,__local_f2__box3,__local_f2__7,__local_f2__8 indirect=false in_cycle=false param_regs=A,
 ; def f3 params=__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__p0,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1 locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,A,X,, carry=true
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
@@ -65,6 +63,7 @@ __local_ssum__3	EQU	$A6
 ; call sfwd -> ssum
 ; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
+; item f3@in section=.text local=false zero=false into=f3
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=true zero=false
 ; item f2@run0 section=.text local=true zero=false
@@ -138,6 +137,28 @@ ssum:
    LDX   __local_ssum__t_1
    LDA   __local_ssum__t_0
    RTS
+
+f3@in:
+   SUBROUTINE
+
+   STA   HARGS
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$01
+   LDA   (DPTR),Y
+   STA   __zpabi_f3__p0
+   LDA   DPTR
+   CLC
+   ADC   #$01
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDA   HARGS
 
 f3:
    SUBROUTINE
@@ -232,13 +253,12 @@ f2:
    STA   __zpabi_f3__pp_0
    LDA   #>__local_f2__box3
    STA   __zpabi_f3__pp_1
-   LDA   #$64
-   STA   __zpabi_f3__p0
    LDA   #$00
    STA   __zpabi_f3__p2_1
    TXA
    LDX   #$00
-   JSR   f3
+   JSR   f3@in
+   DC.B  $15
    LDA   #$00
    ROL
    STA   __local_f2__0
@@ -296,8 +316,6 @@ ssum@str0:
 f1:
    SUBROUTINE
 
-   STA   __local_f1__p1_0
-   STX   __local_f1__p1_1
    LDA   __zpabi_f1__p2_0
    AND   #$3F
    LSR
@@ -357,13 +375,6 @@ f1:
    STA   __local_f1__box3
    LDA   #$00
    STA   __local_f1__box3+1
-   LDA   __local_f1__p1_0
-   CMP   __zpabi_f1__p0_0
-   LDA   __local_f1__p1_1
-   SBC   __zpabi_f1__p0_1
-   LDA   #$00
-   ROL
-   STA   __zpabi_f3__p0
    LDA   #<__local_f1__box3
    STA   __zpabi_f3__pp_0
    LDA   #>__local_f1__box3
@@ -374,7 +385,8 @@ f1:
    STA   __zpabi_f3__p2_1
    LDX   #$00
    LDA   #$07
-   JSR   f3
+   JSR   f3@in
+   DC.B  $67
    LDA   g0
    EOR   #$64
    BEQ   .cmp_end@7

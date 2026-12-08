@@ -112,6 +112,7 @@ __local_f5__4	EQU	$ED
 ; call f4 -> f5
 ; call main -> f0
 ; item f5 section=.text local=true zero=false
+; item f4@in section=.text local=false zero=false into=f4
 ; item f4 section=.text local=false zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
@@ -191,6 +192,33 @@ f5:
    LDA   __local_f5__0
    CMP   #$01
    RTS
+
+f4@in:
+   SUBROUTINE
+
+   STA   HARGS
+   STY   HARGS+1
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f4__p1_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f4__p1_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+   LDY   HARGS+1
+   LDA   HARGS
 
 f4:
    SUBROUTINE
@@ -742,13 +770,11 @@ f3:
    INY
    LDA   (__local_f3__pp),Y
    STA   __zpabi_f4__p2_1
-   LDA   #$00
-   STA   __zpabi_f4__p1_0
-   STA   __zpabi_f4__p1_1
    LDA   __local_f3__11
    LDX   __local_f3__10
    LDY   #$07
-   JSR   f4
+   JSR   f4@in
+   DC.B  $75, $44
    STA   __local_f3__1
    STX   __local_f3__0
    LDA   __local_f3__14

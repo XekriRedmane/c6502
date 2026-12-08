@@ -4,19 +4,21 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g2	EQU	$26
 g0	EQU	$27
-__zpabi_f3__p1_0	EQU	$80
-__zpabi_f3__p1_1	EQU	$81
-__zpabi_f3__p1_2	EQU	$82
-__zpabi_f3__p1_3	EQU	$83
-__local_f2__1	EQU	$85
-__local_f2__it_1	EQU	$86
-__local_f2__it_0	EQU	$87
-__local_f2__l0_1	EQU	$88
-__local_f2__l0_0	EQU	$89
+__zpabi_f3__p0_0	EQU	$80
+__zpabi_f3__p0_1	EQU	$81
+__zpabi_f3__p1_0	EQU	$82
+__zpabi_f3__p1_1	EQU	$83
+__zpabi_f3__p1_2	EQU	$84
+__zpabi_f3__p1_3	EQU	$85
+__local_f2__1	EQU	$87
+__local_f2__it_1	EQU	$88
+__local_f2__it_0	EQU	$89
+__local_f2__l0_1	EQU	$8A
+__local_f2__l0_0	EQU	$8B
 
 ; @zp-link-meta-begin
 ; def f2 params=__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__it_1,__local_f2__it_0,__local_f2__l0_1,__local_f2__l0_0,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=A carry=true
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3 locals= indirect=false in_cycle=false param_regs=A,X,,,,
+; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3 locals= indirect=false in_cycle=false
 ; def f4 params= locals= indirect=true in_cycle=false carry=true
 ; def f5 params= locals=__local_f5__0 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -24,13 +26,14 @@ __local_f2__l0_0	EQU	$89
 ; call main -> f4
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=true zero=false
+; item f3@in section=.text local=false zero=false into=f3
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item g1 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g2 size=1 at=auto def=true init=$41 weight=19
+; zp g2 size=1 at=auto def=true init=$41 weight=11
 ; zp g0 size=4 at=auto def=true init=$49,$00,$00,$00 weight=18
 ; runtime hargs_size=32 hargs_need=12
 ; soft_stack
@@ -341,6 +344,29 @@ f4:
    PLP
    RTS
 
+f3@in:
+   SUBROUTINE
+
+   PLA
+   STA   DPTR
+   PLA
+   STA   DPTR+1
+   LDY   #$02
+   LDA   (DPTR),Y
+   STA   __zpabi_f3__p0_1
+   DEY
+   LDA   (DPTR),Y
+   STA   __zpabi_f3__p0_0
+   LDA   DPTR
+   CLC
+   ADC   #$02
+   STA   DPTR
+   LDA   DPTR+1
+   ADC   #$00
+   PHA
+   LDA   DPTR
+   PHA
+
 f3:
    SUBROUTINE
 
@@ -424,9 +450,8 @@ f2:
    STA   __zpabi_f3__p1_3
    LDA   #$00
    STA   __zpabi_f3__p1_1
-   LDX   #$00
-   LDA   g2
-   JSR   f3
+   JSR   f3@in
+   DC.B  $33, $49
    LDA   HARGS+8
    CLC
    ADC   __local_f2__it_0

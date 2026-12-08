@@ -54,7 +54,7 @@ static struct s4 f2(const char *ps [[c6502::inline_arg(text)]]) {
     g0 += l0;
     return g0;
 }
-[[c6502::return_bool_in_carry]] bool f0(long p0, unsigned long p1, unsigned char p2, unsigned long p3, int * pp, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f0(long p0, unsigned long p1, unsigned char p2, unsigned long p3 [[c6502::inline_arg]], int * pp, unsigned char py) {
     unsigned long l0 = ((((p1) + (p1))) >> ((((int)(1000))) & 7));
     unsigned long l1 = ((p2) > (g0));
     register unsigned char ry = (unsigned char)(l0);

@@ -35,12 +35,9 @@
     - DIGIT_OUT keeps whether a digit has shown in NUM_ZSTATE, which is
       the local shown of print_digits().
     - TICK and TICK_SND are one body entered with the carry clear or
-      set, and tick_snd() queues the sound and calls tick(). TICK_FOOD
-      and TICK_MOVE hold their arguments, which here are parameters.
-    - TICK and MOVE_CNT_INC test the carry out of their decimal-mode
-      SBC and ADC. tick() and move_cnt_inc() add and subtract with
-      __c6502_bcd_add and __c6502_bcd_sub, and since C can't read the
-      carry, they compare the bytes instead.
+      set, which is tick()'s thump, a [[c6502::in_carry]] parameter.
+      TICK_FOOD and TICK_MOVE hold their arguments, which here are
+      parameters.
     - MOVE_CNT_INC carries into FOOD_FRAC, the byte after MOVE_CNT's
       ten, when all nine of MOVE_CNT's upper bytes are 99. move_cnt_inc()
       stops at MOVE_CNT's last byte. The count reaches that point after
@@ -366,31 +363,20 @@ uint8_t get_command(uint8_t key)
 
 /* ---- The cost of a turn ------------------------------------------------------ */
 
-/* BCD bytes order as their values do, so the subtraction borrows when
- * food_frac < food_cost, and the addition carries when the sum comes
- * out below the count it was added to. */
-void tick(uint8_t food_cost, uint8_t moves)
+void tick(uint8_t food_cost, uint8_t moves, bool thump [[c6502::in_carry]])
 {
-    if (player.food_frac < food_cost && player.food != 0)
+    if (thump)
+        sfx_queue(SFX_THUD);
+    if (__c6502_bcd_ckd_sub(&player.food_frac, player.food_frac, food_cost) && player.food != 0)
         player.food--;
-    player.food_frac = __c6502_bcd_sub(player.food_frac, food_cost);
-    uint8_t old = player.move_cnt[0];
-    player.move_cnt[0] = __c6502_bcd_add(old, moves);
-    if (player.move_cnt[0] < old)
+    if (__c6502_bcd_ckd_add(&player.move_cnt[0], player.move_cnt[0], moves))
         move_cnt_inc();
-}
-
-void tick_snd(uint8_t food_cost, uint8_t moves)
-{
-    sfx_queue(SFX_THUD);
-    tick(food_cost, moves);
 }
 
 void move_cnt_inc(void)
 {
     for (uint8_t i = 1; i < 10; i++) {
-        player.move_cnt[i] = __c6502_bcd_add(player.move_cnt[i], (uint8_t)1);
-        if (player.move_cnt[i] != 0)
+        if (!__c6502_bcd_ckd_add(&player.move_cnt[i], player.move_cnt[i], (uint8_t)1))
             return;
     }
 }

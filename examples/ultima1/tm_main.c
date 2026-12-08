@@ -59,7 +59,7 @@ static void draw_socket(uint8_t x, uint8_t color)
  * with the step's thump, and plays the queued sound effects. */
 static void turn_end(void)
 {
-    tick_snd(0x05, 0x50);
+    tick(0x05, 0x50, true);
     while (sfx_drain()) {
     }
 }
@@ -202,7 +202,7 @@ static void turn_end(void)
 
 void tm_pass(void)
 {
-    tick(0x01, 0x10);
+    tick(0x01, 0x10, false);
 }
 
 /* Runs 15 passes of the renderer, flashes the cursor, and returns the

@@ -258,3 +258,35 @@ TEST_CASE("licm hoists a store out of the inner loop and then the outer one") {
   CHECK_FALSE(stores_to(out, outer + 1, out.size(), "slot"));
   CHECK(stores_to(out, 0, outer, "slot"));
 }
+
+TEST_CASE("licm sends a branch into the loop's header to the hoisted store") {
+  // Left on the header, the branch would skip the store put in front of it.
+  const Instrs instrs = {
+      mov(data("k"), kA),
+      ir::Branch{.cond = ir::EQ{}, .target = ".loop_start"},
+      imm_mov(5, data("x")),
+      ir::Label{.name = ".loop_start"},
+      imm_mov(0x42, kA),
+      mov(kA, data("slot")),
+      mov(data("counter"), kA),
+      ir::Compare{.left = kA, .right = ir::Imm{.value = 0}},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop_start"},
+      mov(data("slot"), kA),
+      ir::Return{.save_a = true},
+  };
+  const Instrs expected = {
+      mov(data("k"), kA),
+      ir::Branch{.cond = ir::EQ{}, .target = ".loop_start@licm"},
+      imm_mov(5, data("x")),
+      ir::Label{.name = ".loop_start@licm"},
+      imm_mov(0x42, kA),
+      mov(kA, data("slot")),
+      ir::Label{.name = ".loop_start"},
+      mov(data("counter"), kA),
+      ir::Compare{.left = kA, .right = ir::Imm{.value = 0}},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop_start"},
+      mov(data("slot"), kA),
+      ir::Return{.save_a = true},
+  };
+  CHECK(run(instrs) == expected);
+}

@@ -68,10 +68,9 @@ f4:
    STA   __local_f4__q
    STX   __local_f4__ps_1
    LDA   g0
+   STA   HARGS
    AND   #$07
    STA   HARGS+8
-   LDA   g0
-   STA   HARGS
    LDA   g0+1
    STA   HARGS+1
    LDA   g0+2

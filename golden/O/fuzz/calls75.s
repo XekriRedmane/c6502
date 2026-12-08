@@ -543,10 +543,9 @@ f0:
    ADC   #$00
    STA   __local_f0__l2
    LDA   __zpabi_f0__p1_0
+   STA   HARGS
    AND   #$07
    STA   HARGS+4
-   LDA   __zpabi_f0__p1_0
-   STA   HARGS
    LDA   __zpabi_f0__p1_1
    STA   HARGS+1
    LDA   __zpabi_f0__p1_2

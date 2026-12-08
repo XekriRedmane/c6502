@@ -153,10 +153,9 @@ f5:
    ADC   __local_f5__p0_0
    STA   __local_f5__p0_0
    LDA   g1
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   g1
-   STA   HARGS
    JSR   udivmod8
    LDA   HARGS+2
    STA   __local_f5__0

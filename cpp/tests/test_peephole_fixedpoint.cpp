@@ -89,7 +89,7 @@ TEST_CASE("the sweep holds c6502's passes in its order") {
       "inc_peephole", "inc_low_byte_test", "carry_inc", "dec_peephole", "sub1_test_zero",
       "element_in_place", "direct_index_load", "dead_pha_pla", "cpx_cpy",
       "memory_value_propagation", "copied_y_index", "index_swap", "shift_in_a", "redundant_load_after_rmw",
-      "redundant_load", "redundant_store", "constant_store_order", "join_store",
+      "redundant_load", "redundant_store", "constant_store_order", "copy_first", "join_store",
       "remat", "asm_dead_store", "loop_constant_a", "dead_a_arith", "carry_compare",
       "dead_label_drop", "unreachable_drop", "branch_invert",
       "branch_to_next_drop", "branch_through_jump", "branch_thread",

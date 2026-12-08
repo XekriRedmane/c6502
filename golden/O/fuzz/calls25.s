@@ -1394,10 +1394,9 @@ main:
    ADC   $8C
    STA   $C0
    LDA   g0
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   g0
-   STA   HARGS
    JSR   udivmod8
    LDA   HARGS+2
    STA   $8D

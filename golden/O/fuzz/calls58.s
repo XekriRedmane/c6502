@@ -172,12 +172,13 @@ f2:
    LDA   HARGS+12
    STA   __local_f2__5
    LDA   g0
+   STA   HARGS
    AND   #$07
    STA   HARGS+4
-   LDX   #$03
+   LDX   #$02
 .f2@reroll@0:
-   LDA   g0,X
-   STA   HARGS,X
+   LDA   g0+1,X
+   STA   HARGS+1,X
    DEX
    BPL   .f2@reroll@0
    JSR   lsr32

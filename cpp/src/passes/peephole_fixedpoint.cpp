@@ -67,6 +67,7 @@
 #include "passes/compare_unswap.h"
 #include "passes/const_arith_fold.h"
 #include "passes/constant_store_order.h"
+#include "passes/copy_first.h"
 #include "passes/cpx_cpy_peephole.h"
 #include "passes/copied_y_index.h"
 #include "passes/cross_jump.h"
@@ -166,6 +167,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"redundant_store",
        [ctx](P p) { return apply_redundant_store_elimination(std::move(p), ctx); }},
       {"constant_store_order", [](P p) { return apply_constant_store_order(std::move(p)); }},
+      {"copy_first", [ctx](P p) { return apply_copy_first(std::move(p), ctx); }},
       {"join_store",
        [ctx, slots](P p) { return apply_join_store(std::move(p), ctx, slots); }},
       {"remat", [ctx, slots](P p) { return apply_remat(std::move(p), ctx, slots); }},

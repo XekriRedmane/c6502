@@ -193,10 +193,9 @@ f2:
    LDA   g0+3
    STA   __local_f2__p2_1
    LDA   __zpabi_f2__p3_0
+   STA   HARGS
    AND   #$07
    STA   HARGS+4
-   LDA   __zpabi_f2__p3_0
-   STA   HARGS
    LDA   __zpabi_f2__p3_1
    STA   HARGS+1
    LDA   __zpabi_f2__p3_2

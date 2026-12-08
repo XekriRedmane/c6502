@@ -362,10 +362,9 @@ f1:
    STA   __local_f1__q
    STX   __local_f1__ps_1
    LDA   g0
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   g0
-   STA   HARGS
    JSR   udivmod8
    LDA   HARGS+2
    CLC

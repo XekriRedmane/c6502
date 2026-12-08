@@ -709,10 +709,9 @@ f2:
    LDA   g0
    STA   __local_f2__l2
    LDA   __local_f2__14
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   __local_f2__14
-   STA   HARGS
    JSR   udivmod8
    LDA   g0+3
    BMI   .sx_neg@14

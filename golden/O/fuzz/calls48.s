@@ -856,10 +856,9 @@ f0:
    ROL
    TAX
    LDA   g0
+   STA   __zpabi_f3__p1_0
    EOR   #$FF
    STA   __zpabi_f3__py
-   LDA   g0
-   STA   __zpabi_f3__p1_0
    LDA   g0+1
    STA   __zpabi_f3__p1_1
    LDA   #$07

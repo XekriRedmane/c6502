@@ -21,6 +21,7 @@ const char kUsage41[] =
     "             [-O] [-T SCRIPT]\n"
     "             [--origin ADDR]\n"
     "             [--defsym NAME=VALUE]\n"
+    "             [--dump-asm FUNCTION]\n"
     "             inputs [inputs ...]\n";
 
 cc::Outcome run41(const std::vector<std::string>& args) {
@@ -109,6 +110,24 @@ TEST_CASE("compile: a C source on stdin") {
   CHECK(o.writes[0].text.rfind("<stdin>: warning: line 1: ", 0) == 0);
   CHECK(o.writes[1].stream == cc::Stream::kOut);
   CHECK(o.writes[1].text == "1:1\tkeyword\t_Bool\n1:7\tidentifier\tb\n1:8\tsymbol\t;\n");
+}
+
+TEST_CASE("compile: --dump-asm writes a function's asm after each pass") {
+  cc::Options options;
+  options.read_stdin = [] {
+    return std::string("unsigned char g;\nvoid f(void) { g = 1; }\nvoid h(void) { g = 2; }\n");
+  };
+  const cc::Outcome o = cc::run({"c6502", "-", "-S", "-O", "--dump-asm", "f"}, options);
+  CHECK(o.status == 0);
+  const std::string err = o.err();
+  CHECK(err.rfind("== tac_to_asm\n", 0) == 0);
+  CHECK(err.find("after to_ssa") != std::string::npos);
+  CHECK(err.find("after split_mem_to_mem: no change\n") != std::string::npos);
+  CHECK(err.find("after short_jumps") != std::string::npos);
+  CHECK(err.find("    MOV #$01 -> g\n") != std::string::npos);
+  // Only `f` is dumped.
+  CHECK(err.find("#$02") == std::string::npos);
+  CHECK(o.out().find("f:") != std::string::npos);
 }
 
 TEST_CASE("compile: _number reads numbers as Python's int does") {

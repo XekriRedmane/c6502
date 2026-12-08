@@ -49,6 +49,7 @@ cpp/build/bin/c6502cpp check-golden -j 12      # the compiler against golden/
 cpp/build/bin/c6502cpp check-golden -j 12 --update   # golden/ again, after a change made on purpose
 cpp/build/bin/c6502cpp check-frozen            # the passes against cpp/tests/frozen
 C6502_CHECK_IR=1 cpp/build/bin/c6502cpp compile <source.c> -S -O   # with IR checks after every pass
+cpp/build/bin/c6502cpp compile <source.c> -S -O --dump-asm FN   # FN's asm after each asm pass, on stderr
 ```
 
 `c6502cpp` run with no command prints the usage of each of its

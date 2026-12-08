@@ -355,16 +355,14 @@ read_joystick_for_command:
    LDA   PADDLE_VALUES
    LDX   paddle_thresholds+1
    JSR   past_threshold
-   BCC   .if_else@13
    LDA   #$CC
-   BNE   .if_end@12
+   BCS   .if_end@12
 .if_else@13:
    LDX   paddle_thresholds
    LDA   PADDLE_VALUES
    JSR   past_threshold
-   BCC   .if_else@15
    LDA   #$CA
-   BNE   .if_end@14
+   BCS   .if_end@14
 .if_else@15:
    LDA   #$C0
 .if_end@14:

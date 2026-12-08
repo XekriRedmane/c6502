@@ -201,14 +201,13 @@ f3:
    CMP   $82
    BNE   .cmp_true@5
    LDA   g1
+   LDX   #$00
    CMP   $83
-   BNE   .cmp_true@5
-   LDA   #$00
    BEQ   .cmp_end@6
 .cmp_true@5:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@6:
-   STA   $87
+   STX   $87
    LDY   #$0C
    LDA   (FP),Y
    CLC

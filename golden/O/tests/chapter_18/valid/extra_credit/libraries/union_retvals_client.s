@@ -772,24 +772,16 @@ main:
    BNE   .main@jthread@0
    LDA   __local_main__od
    BNE   .main@jthread@0
-   LDA   __local_main__od+7
+   LDA   #$40
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   __local_main__od+6
+   LDA   #$6E
    CMP   #$6E
    BNE   .main@jthread@0
-   LDA   __local_main__od+5
+   LDA   #$B0
    CMP   #$B0
    BNE   .main@jthread@0
-   LDA   __local_main__od+4
-   BNE   .main@jthread@0
-   LDA   __local_main__od+3
-   BNE   .main@jthread@0
-   LDA   __local_main__od+2
-   BNE   .main@jthread@0
-   LDA   __local_main__od+1
-   BNE   .main@jthread@0
-   LDA   __local_main__od
+   LDA   #$00
    BEQ   .if_end@2
 .main@jthread@0:
    LDX   #$00

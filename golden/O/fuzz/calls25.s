@@ -827,14 +827,13 @@ f2:
    ROL
    STA   __local_f2__0
    LDA   g0
+   LDX   #$00
    CMP   __local_f2__0
-   BNE   .cmp_true@17
-   LDA   #$00
    BEQ   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@18:
-   STA   __local_f2__4
+   STX   __local_f2__4
    LDA   __zpabi_f2__p0_0
    EOR   #$FF
    STA   __local_f2__3
@@ -1342,14 +1341,13 @@ main:
    JSR   tail_v
    JSR   tail_v
    LDA   g0
+   LDX   #$00
    CMP   g0
-   BEQ   .cmp_true@30
-   LDA   #$00
-   BEQ   .cmp_end@31
+   BNE   .cmp_end@31
 .cmp_true@30:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@31:
-   STA   $C3
+   STX   $C3
    LDA   g0
    AND   g0
    AND   #$07

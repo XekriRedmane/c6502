@@ -381,23 +381,21 @@ f4:
    CMP   $80
    BNE   .cmp_true@4
    LDA   $86
+   LDX   #$00
    CMP   $81
-   BNE   .cmp_true@4
-   LDA   #$00
    BEQ   .cmp_end@5
 .cmp_true@4:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@5:
-   STA   $80
+   STX   $80
    LDA   $82
+   LDX   #$00
    CMP   $80
-   BNE   .cmp_true@7
-   LDA   #$00
    BEQ   .cmp_end@8
 .cmp_true@7:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@8:
-   STA   $C2
+   STX   $C2
    LDY   #$07
    LDA   (FP),Y
    STA   DPTR
@@ -864,14 +862,13 @@ f0:
    CMP   $84
    BNE   .cmp_true@15
    LDA   g1
+   LDX   #$00
    CMP   $85
-   BNE   .cmp_true@15
-   LDA   #$00
    BEQ   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@16:
-   STA   $80
+   STX   $80
    LDY   #$1A
    LDA   (FP),Y
    ORA   $80

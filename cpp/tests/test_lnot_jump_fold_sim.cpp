@@ -52,5 +52,31 @@ int main(void) { return f(0) + f(5); }
   both_paths(src, 30);
 }
 
+// `horizontal` changes in the loop, so SSA gives it a new name for each
+// value, and each name is still a `bool` that `!` flips with `EOR #1`.
+TEST_CASE("lnot_jump_fold: a bool flipped in a loop is an EOR") {
+  std::string src = R"c(#include <stdbool.h>
+#include <stdint.h>
+uint8_t across;
+uint8_t walk(uint8_t tries, bool horizontal) {
+    uint8_t n = 0;
+    do {
+        if (horizontal) {
+            n += 3;
+        } else {
+            n += 5;
+        }
+        across = horizontal;
+        horizontal = !horizontal;
+    } while (--tries);
+    return n;
+}
+int main(void) { return walk(5, true) + 100 * across; }
+)c";
+  both_paths(src, 3 + 5 + 3 + 5 + 3 + 100);
+  const std::string text = codegen(src, Pipeline::kOptimized);
+  CHECK(text.find("EOR   #$01") != std::string::npos);
+}
+
 }  // namespace
 }  // namespace c6502::suite

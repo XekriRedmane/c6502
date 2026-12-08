@@ -393,14 +393,13 @@ f1:
    CMP   $C2
    BNE   .cmp_true@6
    LDA   $83
+   LDX   #$00
    CMP   $C3
-   BNE   .cmp_true@6
-   LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@7:
-   STA   $80
+   STX   $80
    SEC
    LDA   SSP
    SBC   #$08
@@ -610,14 +609,13 @@ f0:
    CMP   g0+1
    BNE   .cmp_true@11
    LDA   g0
+   LDX   #$00
    CMP   g0
-   BNE   .cmp_true@11
-   LDA   #$00
    BEQ   .cmp_end@12
 .cmp_true@11:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@12:
-   STA   $84
+   STX   $84
    LDY   #$0A
    LDA   (FP),Y
    STA   HARGS
@@ -694,14 +692,13 @@ f0:
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
+   LDX   #$00
    CMP   #$01
-   BNE   .cmp_true@14
-   LDA   #$00
    BEQ   .cmp_end@15
 .cmp_true@14:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@15:
-   STA   $87
+   STX   $87
    LDA   #$00
    SEC
    LDY   #$0A
@@ -833,14 +830,13 @@ f0:
    BNE   .cmp_true@23
    DEY
    LDA   (FP),Y
+   LDX   #$00
    CMP   $83
-   BNE   .cmp_true@23
-   LDA   #$00
    BEQ   .cmp_end@24
 .cmp_true@23:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@24:
-   STA   $84
+   STX   $84
    LDA   g0
    ORA   g0+1
    BEQ   .and_false@7
@@ -863,14 +859,13 @@ f0:
    ROL
    STA   $81
    LDA   $C5
+   LDX   #$00
    CMP   $C6
-   BEQ   .cmp_true@26
-   LDA   #$00
-   BEQ   .cmp_end@27
+   BNE   .cmp_end@27
 .cmp_true@26:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@27:
-   STA   $80
+   STX   $80
    SEC
    LDA   SSP
    SBC   #$1D

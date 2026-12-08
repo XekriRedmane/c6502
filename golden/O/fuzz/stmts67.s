@@ -646,14 +646,13 @@ f26:
    CMP   g3+1
    BNE   .cmp_true@18
    LDA   gs7+5
+   LDX   #$00
    CMP   g3
-   BNE   .cmp_true@18
-   LDA   #$00
    BEQ   .cmp_end@19
 .cmp_true@18:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@19:
-   STA   HARGS+16
+   STX   HARGS+16
    LDA   #$00
    STA   HARGS+17
    LDY   #$00

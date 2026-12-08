@@ -663,14 +663,13 @@ f3:
    CMP   $C4
    BNE   .cmp_true@17
    LDA   $82
+   LDX   #$00
    CMP   $C5
-   BNE   .cmp_true@17
-   LDA   #$00
    BEQ   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@18:
-   STA   $C9
+   STX   $C9
    LDY   #$0E
    LDA   (FP),Y
    CLC
@@ -1370,15 +1369,14 @@ f0:
    CMP   (FP),Y
    BNE   .cmp_true@39
    LDA   #$64
+   LDX   #$00
    DEY
    CMP   (FP),Y
-   BNE   .cmp_true@39
-   LDA   #$00
    BEQ   .cmp_end@40
 .cmp_true@39:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@40:
-   STA   $80
+   STX   $80
    SEC
    LDA   SSP
    SBC   #$04

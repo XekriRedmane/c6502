@@ -51,12 +51,9 @@ main:
 .sx_done@2:
    STA   __local_main__21
    STA   __local_main__19
-   INY
    AND   #$80
-   STA   __local_main__12
-   TYA
+   INY
    BNE   .jcmp_skip@3
-   LDA   __local_main__12
    CMP   #$80
    BNE   .jcmp_skip@3
    TYA

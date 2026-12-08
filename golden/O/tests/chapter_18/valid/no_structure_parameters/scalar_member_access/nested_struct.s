@@ -173,7 +173,7 @@ test_auto_dot:
    TYA
    STA   ptr_target+1
    BNE   .jcmp_skip@1
-   LDA   ptr_target
+   LDA   #$05
    CMP   #$05
    BNE   .jcmp_skip@1
    LDA   #$02
@@ -233,7 +233,7 @@ test_static_dot:
    BNE   .test_static_dot@jthread@1
    TYA
    BNE   .test_static_dot@jthread@1
-   LDA   @5.s+60
+   LDA   #$02
    CMP   #$02
    BNE   .test_static_dot@jthread@1
    LDA   @5.s+61
@@ -380,7 +380,7 @@ test_auto_arrow:
    LDA   __local_test_auto_arrow__s+51
    CMP   #$FF
    BNE   .test_auto_arrow@jthread@0
-   LDA   __local_test_auto_arrow__s+50
+   LDA   #$FB
    CMP   #$FB
    BEQ   .if_end@18
 .test_auto_arrow@jthread@0:
@@ -1207,11 +1207,11 @@ test_array_of_structs:
    BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__1
    CMP   #$34
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__2
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__3
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__4
    BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__5
@@ -1256,6 +1256,8 @@ test_array_of_structs:
    CMP   #$44
    BNE   .test_array_of_structs@jthread@4
    LDA   @19.struct_array+183
+   BNE   .test_array_of_structs@jthread@4
+   LDA   @19.struct_array+178
    BNE   .test_array_of_structs@jthread@4
    LDA   @19.struct_array+186
    CMP   #$24

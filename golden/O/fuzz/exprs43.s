@@ -395,14 +395,13 @@ check:
    CMP   #$00
    BNE   .cmp_true@22
    LDA   __local_check__1
+   LDX   #$00
    CMP   __local_check__v2
-   BNE   .cmp_true@22
-   LDA   #$00
    BEQ   .cmp_end@23
 .cmp_true@22:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@23:
-   STA   __local_check__0
+   STX   __local_check__0
    LDA   __local_check__2
    BNE   .if_end@9
    LDA   __local_check__3

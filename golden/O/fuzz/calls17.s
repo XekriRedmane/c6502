@@ -493,14 +493,13 @@ f2:
    CMP   __local_f2__l0_1
    BNE   .cmp_true@14
    LDA   g1
+   LDY   #$00
    CMP   __local_f2__l0_0
-   BNE   .cmp_true@14
-   LDA   #$00
    BEQ   .cmp_end@15
 .cmp_true@14:
-   LDA   #$01
+   LDY   #$01
 .cmp_end@15:
-   STA   __zpabi_f5__p2_0
+   STY   __zpabi_f5__p2_0
    LDY   #$00
    LDA   __local_f2__p0
    BMI   .sx_neg@17

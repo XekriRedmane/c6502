@@ -373,14 +373,13 @@ check:
    CMP   v3+1
    BNE   .cmp_true@42
    LDA   __local_check__4
+   LDX   #$00
    CMP   v3
-   BNE   .cmp_true@42
-   LDA   #$00
    BEQ   .cmp_end@43
 .cmp_true@42:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@43:
-   STA   __local_check__0
+   STX   __local_check__0
    LDA   #$00
    CMP   __local_check__r
    BNE   .cmp_end@46

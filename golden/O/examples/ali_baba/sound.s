@@ -491,14 +491,13 @@ tune_player:
    LDA   #$00
    STA   KBDSTRB
    LDA   __local_tune_player__tune
+   LDY   #$00
    CMP   #$03
-   BEQ   .cmp_true@0
-   LDA   #$00
-   BEQ   .cmp_end@1
+   BNE   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
+   INY
 .cmp_end@1:
-   STA   ATTRACT_FLAG
+   STY   ATTRACT_FLAG
    LDA   __local_tune_player__tune
    CMP   #$01
    BNE   .if_else@1

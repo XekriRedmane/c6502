@@ -479,14 +479,13 @@ f1:
    CMP   $82
    BNE   .cmp_true@11
    LDA   g0
+   LDX   #$00
    CMP   $C0
-   BNE   .cmp_true@11
-   LDA   #$00
    BEQ   .cmp_end@12
 .cmp_true@11:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@12:
-   STA   $8A
+   STX   $8A
    LDA   g0
    AND   #$07
    TAX

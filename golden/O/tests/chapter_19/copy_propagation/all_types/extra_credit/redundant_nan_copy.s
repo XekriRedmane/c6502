@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_double_isnan__d_0	EQU	$80
-__local_target__flag_0	EQU	$81
 __zpabi_double_isnan__d_1	EQU	$81
 __zpabi_double_isnan__d_2	EQU	$82
 __zpabi_double_isnan__d_3	EQU	$83
@@ -20,27 +19,12 @@ __local_main__0	EQU	$88
 ; call main -> double_isnan
 ; call main -> target
 ; item target section=.text local=false zero=false
-; item target@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item na section=.bss local=false zero=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
 target:
-   SUBROUTINE
-
-   STA   __local_target__flag_0
-   JSR   target@run0
-   TXA
-   ORA   __local_target__flag_0
-   BEQ   .if_end@0
-   JSR   target@run0
-.if_end@0:
-   LDX   #$00
-   TXA
-   RTS
-
-target@run0:
    SUBROUTINE
 
    LDA   #$00
@@ -54,6 +38,8 @@ target@run0:
    STA   na+6
    LDA   #$FF
    STA   na+7
+   LDX   #$00
+   TXA
    RTS
 
 main:

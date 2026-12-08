@@ -524,14 +524,13 @@ f0:
    CMP   __local_f0__p0_1
    BNE   .cmp_true@6
    LDA   g0
+   LDX   #$00
    CMP   __local_f0__p0_0
-   BNE   .cmp_true@6
-   LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@7:
-   STA   __local_f0__4
+   STX   __local_f0__4
    LDA   __local_f0__6
    CLC
    ADC   __local_f0__p0_0

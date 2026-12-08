@@ -205,3 +205,58 @@ TEST_CASE("carry_feed folds ADC #0 into the next add") {
                            mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
   CHECK(run(live) == expect(live));
 }
+
+// `m = m + y` and `(m + y) >= d` as 9 bits: the carry out of the add
+// is the sum's high byte, kept in t.
+TEST_CASE("carry_feed compares a 9-bit sum with a byte by its carry") {
+  const std::string kD = R"(Data("d" 0))";
+  const std::string add = mov(kM, kA) + kClc + adc(kY) + mov(kA, kM);
+  const std::string compare = kCarryByteAdc + mov(kA, kT) + mov(kM, kA) + cmp(kD) +
+                              mov(kT, kA) + sbc("Imm(0)");
+  const std::string ge = mov("Imm(1)", kR);
+  const std::string no = R"(Label(".no") )";
+  SUBCASE("a branch past the rest when the sum is below") {
+    CHECK(run(add + compare + R"(Branch(CC ".no") )" + ge + no + kRet) ==
+          expect(add + R"(Branch(CS ".ninebit@0") )" + cmp(kD) + R"(Branch(CC ".no") )" +
+                 R"(Label(".ninebit@0") )" + ge + no + kRet));
+  }
+  SUBCASE("a branch when the sum is at least d") {
+    CHECK(run(add + compare + R"(Branch(CS ".no") )" + ge + no + kRet) ==
+          expect(add + R"(Branch(CS ".no") )" + cmp(kD) + R"(Branch(CS ".no") )" + ge + no +
+                 kRet));
+  }
+  SUBCASE("the low byte in Y and the high byte in X, with a store before the compare") {
+    const std::string in_regs = mov(kM, kA) + kClc + adc(kY) + mov(kA, "Reg(Y)");
+    const std::string tail = R"(Branch(CC ".no") )" + ge + no + kRet;
+    CHECK(run(in_regs + kCarryByteAdc + mov(kA, "Reg(X)") + mov("Reg(Y)", kA) + mov(kA, kM) +
+              cmp(kD) + mov("Reg(X)", kA) + sbc("Imm(0)") + tail) ==
+          expect(in_regs + mov(kA, kM) + R"(Branch(CS ".ninebit@0") )" + cmp(kD) +
+                 R"(Branch(CC ".no") )" + R"(Label(".ninebit@0") )" + ge + no + kRet));
+  }
+  SUBCASE("not when t is read later") {
+    const std::string text =
+        add + compare + R"(Branch(CC ".no") )" + ge + no + mov(kT, "Reg(X)") + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when A is read past the branch") {
+    const std::string text = add + compare + R"(Branch(CC ".no") )" + mov(kA, kR) + no + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the high byte's subtract isn't of 0") {
+    const std::string one = kCarryByteAdc + mov(kA, kT) + mov(kM, kA) + cmp(kD) + mov(kT, kA) +
+                            sbc("Imm(1)");
+    const std::string text = add + one + R"(Branch(CC ".no") )" + ge + no + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the branch reads Z") {
+    const std::string text = add + compare + R"(Branch(EQ ".no") )" + ge + no + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the compare is indexed by the register that holds t") {
+    const std::string indexed = R"(IndexedData("d" 0 X))";
+    const std::string text = add + kCarryByteAdc + mov(kA, "Reg(X)") + mov(kM, kA) +
+                             cmp(indexed) + mov("Reg(X)", kA) + sbc("Imm(0)") +
+                             R"(Branch(CC ".no") )" + ge + no + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}

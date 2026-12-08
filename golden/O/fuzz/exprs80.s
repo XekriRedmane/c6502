@@ -280,14 +280,13 @@ check:
    CMP   HARGS+5
    BNE   .cmp_true@17
    LDA   __local_check__v0_0
+   LDX   #$00
    CMP   HARGS+4
-   BNE   .cmp_true@17
-   LDA   #$00
    BEQ   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@18:
-   STA   __local_check__0
+   STX   __local_check__0
    LDA   __local_check__v4
    CMP   __local_check__0
    BEQ   .if_end@8

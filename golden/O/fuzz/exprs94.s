@@ -39,14 +39,13 @@ check:
    CMP   v2+1
    BNE   .cmp_true@0
    LDA   v0
+   LDX   #$00
    CMP   v2
-   BNE   .cmp_true@0
-   LDA   #$00
    BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@1:
-   STA   __local_check__fail_0
+   STX   __local_check__fail_0
    LDA   v2
    CLC
    SBC   v5
@@ -64,11 +63,11 @@ check:
    TAY
    LDA   #$00
    SBC   #$00
-   TAX
+   STA   __local_check__fail_1
    TYA
    ORA   #$01
    STA   __local_check__fail_0
-   TXA
+   LDA   __local_check__fail_1
    BNE   .jcmp_skip@3
    LDA   __local_check__fail_0
    CMP   #$01
@@ -80,8 +79,8 @@ check:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-.if_end@0:
    STA   __local_check__fail_1
+.if_end@0:
    SEC
    SBC   v5
    ORA   #$BB

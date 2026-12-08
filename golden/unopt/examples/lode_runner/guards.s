@@ -1282,7 +1282,7 @@ check_for_gold_picked_up_by_guard:
    LDA   GUARD_LOC_COL
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -1471,7 +1471,6 @@ check_for_gold_picked_up_by_guard:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -1768,7 +1767,7 @@ guard_drop_gold:
    INY
    LDA   (FP),Y
    STA   GAME_COLNUM
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -1871,7 +1870,7 @@ guard_drop_gold:
    LDA   #$07
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -2418,7 +2417,7 @@ leave_cell:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -2546,7 +2545,7 @@ leave_cell:
    LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -2662,7 +2661,7 @@ enter_cell:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -2780,7 +2779,7 @@ enter_cell:
    LDA   #$08
    LDY   #$1A
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -3060,7 +3059,7 @@ guard_is_supported:
    LDA   GUARD_LOC_COL
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -3373,7 +3372,7 @@ guard_is_supported:
    PLA
    RTS
 .if_end@36:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -3606,7 +3605,7 @@ guard_is_supported:
    PLA
    RTS
 .if_end@40:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -3785,7 +3784,7 @@ guard_fall_into_row_below:
    LDA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -3960,7 +3959,7 @@ guard_fall_into_row_below:
    LDY   #$01
    LDA   (FP),Y
    STA   GAME_COLNUM
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$26
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -4063,7 +4062,7 @@ guard_fall_into_row_below:
    LDA   #$07
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -4141,7 +4140,7 @@ guard_fall_into_row_below:
    LDA   #$07
    LDY   #$4A
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -4405,7 +4404,7 @@ guard_fall:
    JMP   .if_end@50
 .lb_skip@5:
    JSR   check_for_gold_picked_up_by_guard
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -4728,7 +4727,7 @@ guard_blocked_above:
    PLA
    RTS
 .if_end@54:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -5326,7 +5325,7 @@ try_guard_move_down:
    STA   FP
    RTS
 .if_end@67:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -5777,7 +5776,7 @@ try_guard_move_left:
    STA   FP
    RTS
 .if_end@76:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -5981,7 +5980,7 @@ try_guard_move_left:
    BEQ   .lb_skip@7
    JMP   .or_true@77
 .lb_skip@7:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -6213,7 +6212,7 @@ try_guard_move_left:
 .if_else@85:
    JSR   check_for_gold_picked_up_by_guard
 .if_end@84:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$4F
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -6480,7 +6479,7 @@ try_guard_move_right:
    STA   FP
    RTS
 .if_end@89:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -6684,7 +6683,7 @@ try_guard_move_right:
    BEQ   .lb_skip@9
    JMP   .or_true@90
 .lb_skip@9:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -6918,7 +6917,7 @@ try_guard_move_right:
 .if_else@98:
    JSR   check_for_gold_picked_up_by_guard
 .if_end@97:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$4E
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -7850,7 +7849,7 @@ guard_find_candidate_row_above:
    STA   FP+1
 
 .loop@6_start:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -8011,7 +8010,7 @@ guard_find_candidate_row_above:
    BNE   .lb_skip@18
    JMP   .and_false@115
 .lb_skip@18:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -8114,7 +8113,7 @@ guard_find_candidate_row_above:
    BEQ   .lb_skip@17
    JMP   .or_true@117
 .lb_skip@17:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -8352,7 +8351,7 @@ guard_find_candidate_row_above:
    BNE   .lb_skip@16
    JMP   .and_false@121
 .lb_skip@16:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -8455,7 +8454,7 @@ guard_find_candidate_row_above:
    BEQ   .lb_skip@15
    JMP   .or_true@123
 .lb_skip@15:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -8766,7 +8765,7 @@ guard_find_candidate_row_below:
    BNE   .lb_skip@24
    JMP   .loop@7_break
 .lb_skip@24:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -8953,7 +8952,7 @@ guard_find_candidate_row_below:
    PLA
    RTS
 .if_end@130:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -9084,7 +9083,7 @@ guard_find_candidate_row_below:
    BNE   .lb_skip@22
    JMP   .if_end@132
 .lb_skip@22:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -9281,7 +9280,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$36
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$5C
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -9495,7 +9494,7 @@ guard_find_candidate_row_below:
    BNE   .lb_skip@20
    JMP   .and_false@138
 .lb_skip@20:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -9607,7 +9606,7 @@ guard_find_candidate_row_below:
    BEQ   .lb_skip@19
    JMP   .or_true@140
 .lb_skip@19:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -9913,7 +9912,7 @@ guard_left_col_limit:
    BNE   .lb_skip@28
    JMP   .loop@8_break
 .lb_skip@28:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -10200,7 +10199,7 @@ guard_left_col_limit:
    BNE   .lb_skip@26
    JMP   .loop@8_continue
 .lb_skip@26:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -10400,7 +10399,7 @@ guard_right_col_limit:
    BNE   .lb_skip@32
    JMP   .loop@9_break
 .lb_skip@32:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -10687,7 +10686,7 @@ guard_right_col_limit:
    BNE   .lb_skip@30
    JMP   .loop@9_continue
 .lb_skip@30:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -10971,7 +10970,7 @@ consider_column:
    BNE   .lb_skip@34
    JMP   .if_end@163
 .lb_skip@34:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -11215,7 +11214,7 @@ consider_column:
    BNE   .lb_skip@33
    JMP   .and_false@167
 .lb_skip@33:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -11425,7 +11424,7 @@ guard_can_cross:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -11638,7 +11637,7 @@ guard_can_cross:
    PLA
    RTS
 .if_end@174:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -12164,7 +12163,7 @@ determine_guard_move:
    LDA   GUARD_LOC_ROW
    INY
    STA   (FP),Y
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG

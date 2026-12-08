@@ -452,7 +452,6 @@ main:
    BNE   .cond_end@8
 .cond_else@7:
    LDX   g1
-   LDA   #$00
 .cond_end@8:
    STA   HARGS+2
    STX   HARGS
@@ -485,31 +484,6 @@ main:
    BMI   .sx_neg@6
    LDA   #$00
    BEQ   .sx_done@7
-.sx_neg@15:
-   LDA   #$FF
-.sx_done@16:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   STX   __zpabi_mix__v_1
-   JSR   mix
-   LDA   ga4+1
-   ASL
-   ASL
-   ASL
-   STA   ga4+1
-.if_end@9:
-.case@26:
-.case@27:
-.case@28:
-.switch@20_break:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
@@ -557,12 +531,10 @@ main:
    ORA   #$00
    BEQ   .case@21
    CMP   #$01
-   BEQ   .case@26
-   CMP   #$04
-   BEQ   .case@27
-   CMP   #$06
-   BEQ   .case@28
-   BNE   .switch@20_break
+   BNE   .lb_skip@0
+   JMP   .case@26
+.lb_skip@0:
+   JMP   .switch@20_break
 .case@21:
    LDA   gs5+5
    STA   __local_main__3
@@ -606,9 +578,7 @@ main:
    ORA   __local_main__2
    ORA   __zpabi_mix__v_0
    ORA   __local_main__0
-   BNE   .lb_skip@1
-   JMP   .if_end@9
-.lb_skip@1:
+   BEQ   .if_end@9
    LDY   #$00
    LDA   (gp6),Y
    STA   __local_main__0
@@ -632,6 +602,29 @@ main:
    BMI   .sx_neg@13
    LDA   #$00
    BEQ   .sx_done@14
+.sx_neg@15:
+   LDA   #$FF
+.sx_done@16:
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   STX   __zpabi_mix__v_1
+   JSR   mix
+   LDA   ga4+1
+   ASL
+   ASL
+   ASL
+   STA   ga4+1
+.if_end@9:
+.case@26:
+.switch@20_break:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
@@ -668,11 +661,9 @@ main:
    JSR   f13
    STA   __zpabi_mix__v_0
    TXA
-   BPL   .lb_skip@0
-   JMP   .sx_neg@15
-.lb_skip@0:
+   BMI   .sx_neg@15
    LDA   #$00
-   JMP   .sx_done@16
+   BEQ   .sx_done@16
 
 acc:
    DS.B  2

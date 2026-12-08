@@ -439,8 +439,7 @@ main:
    LDA   z6
    ORA   #$01
    STA   z6
-   LDA   __local_main__3
-   EOR   z6
+   EOR   __local_main__3
    PHA
    LDA   __local_main__2
    EOR   z6+1

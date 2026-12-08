@@ -13,5 +13,5 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS

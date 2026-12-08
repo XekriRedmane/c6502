@@ -237,6 +237,7 @@ main:
    STA   __zpabi_copysign__x_6
    LDA   #$C0
    STA   __zpabi_copysign__x_7
+   LDA   #$00
    JSR   main@run0
    STA   __zpabi_copysign__y_7
    JSR   copysign
@@ -286,14 +287,13 @@ main:
    LDA   #$08
    RTS
 .if_end@9:
-   LDX   #$00
+   TAX
    TXA
    RTS
 
 main@run1:
    SUBROUTINE
 
-   LDA   #$00
    STA   HARGS
    LDY   #$00
    STY   HARGS+1
@@ -306,7 +306,6 @@ main@run1:
 main@run0:
    SUBROUTINE
 
-   LDA   #$00
    STA   __zpabi_copysign__x_0
    STA   __zpabi_copysign__x_1
    STA   __zpabi_copysign__x_2

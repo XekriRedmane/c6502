@@ -364,7 +364,7 @@ f9:
    JMP   .cond_end@1
 .cond_else@0:
    LDY   #$7F
-   LDX   #$00
+   TAX
 .cond_end@1:
    TXA
    BMI   .sx_neg@14
@@ -388,10 +388,9 @@ f9:
    BEQ   .case@8
    BNE   .switch@4_break
 .case@5:
-   LDA   #$00
    STA   g2
    STA   g2+1
-   LDX   #$00
+   TAX
    LDY   #$00
 .loop@6_start:
    LDA   (gp8),Y
@@ -455,10 +454,8 @@ f16:
    JSR   f9
    LDA   z3
    EOR   #$81
-   STA   __local_f16__l21
    STA   z3
-   LDA   __zpabi_f16__p18_0
-   EOR   __local_f16__l21
+   EOR   __zpabi_f16__p18_0
    RTS
 
 f26:
@@ -469,7 +466,7 @@ f26:
    STA   __local_f26__l30
    STA   __local_f26__0
    STA   __local_f26__l30
-   LDX   #$00
+   TAX
 .loop@20_continue:
    TXA
    CLC

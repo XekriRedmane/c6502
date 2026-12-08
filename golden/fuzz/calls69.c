@@ -25,7 +25,9 @@ long f1(long p0, long p1) {
     signed char l2 = ((255) || (((l0) / ((g0) | 1))));
     long l3 = ((((32767) / ((p0) | 1))) == (((l1) * (l2))));
     unsigned char (*fp)(unsigned int, signed char, unsigned int) = f2;
+    __c6502_php(); __c6502_sei();
     l0 ^= fp(((l1) < (l3)), g0, ((p0) >> ((p0) & 7)));
+    __c6502_plp();
     g0 += l0;
     return l3;
 }

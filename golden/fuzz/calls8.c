@@ -44,7 +44,7 @@ struct s2 f1(unsigned int p0, unsigned int p1, register unsigned int p2) {
     r.b = (signed char)((((~g0)) != (((p1) << ((255) & 7)))));
     return r;
 }
-[[c6502::return_bool_in_carry]] bool f0(unsigned int p0) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] bool f0(unsigned int p0) {
     unsigned long l0 = ((((g1) | (g1))) >> ((((g1) >> ((p0) & 7))) & 7));
     signed char (*fp)(long, unsigned int) = f3;
     for (int it = 0; it < 3; it++) l0 += (fp(((255) * (g1)), ((g1) >> ((g1) & 7)))) + it;

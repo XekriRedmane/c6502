@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <utility>
 
+#include "builtin_functions.h"
 #include "errors.h"
 #include "passes/inline_string.h"
 #include "passes/optimization_asm/parallel_copies.h"
@@ -22,6 +23,9 @@ void append(Instrs& out, Instrs more) {
 
 // Returns the registers ("X", "Y") the function `fn_name` leaves
 // unchanged, from `[[c6502::preserves_x]]` and `preserves_y`, sorted.
+// Without `-O`, only a routine at a fixed address counts, because the
+// link checks that units agree on a C function's promise only for
+// units compiled with `-O`.
 std::vector<std::string> preserved_registers(const Translator& t, const std::string& fn_name) {
   if (t.symbols == nullptr) {
     return {};
@@ -31,7 +35,7 @@ std::vector<std::string> preserved_registers(const Translator& t, const std::str
     return {};
   }
   const auto* fun = std::get_if<passes::FunAttr>(&sym->attrs);
-  if (fun == nullptr) {
+  if (fun == nullptr || (!fun->address && !t.bare_exit)) {
     return {};
   }
   return {fun->preserves.begin(), fun->preserves.end()};
@@ -132,6 +136,8 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
   // Each register byte's register and source. The register decides the
   // order (X and Y before A), so the Movs are made after.
   std::vector<std::pair<std::string, ir::Type_operand>> reg_writes;
+  // The source of an `in_carry` argument, a `bool`.
+  std::optional<ir::Type_operand> carry;
   std::size_t flat_idx = 0;
   for (const auto& arg : args) {
     std::vector<ir::Type_operand> bytes = t.arg_bytes(arg);
@@ -156,6 +162,8 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
           continue;
         }
         slot_movs.push_back(ir::Mov{.src = std::move(src), .dst = ir::Data{sym, 0}});
+      } else if (*target_reg == "C") {
+        carry = std::move(src);
       } else {
         reg_writes.emplace_back(*target_reg, std::move(src));
       }
@@ -172,6 +180,14 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
            std::move(slot_movs), "argwrite_" + std::to_string(t.zp_call_site_counter),
            cycle_counter)) {
     out.push_back(std::move(m));
+  }
+  // A `bool` in memory goes into C with `LSR A`, before the register
+  // arguments, since their loads and transfers leave C alone. A constant
+  // is a `CLC` or `SEC` after them.
+  const ir::Imm* carry_imm = carry ? as<ir::Imm>(*carry) : nullptr;
+  if (carry && carry_imm == nullptr) {
+    out.push_back(ir::Mov{.src = *carry, .dst = reg_a()});
+    out.push_back(ir::LogicalShiftRight{.dst = reg_a()});
   }
   // The register arguments, ordered so A's load is last. TAX and TAY
   // leave A alone, but the LDA before each transfer overwrites it.
@@ -224,6 +240,13 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
   if (park_a) {
     out.push_back(ir::Pop{.dst = reg_a()});
   }
+  if (carry_imm != nullptr) {
+    if (carry_imm->value != 0) {
+      out.push_back(ir::SetCarry{});
+    } else {
+      out.push_back(ir::ClearCarry{});
+    }
+  }
   return out;
 }
 
@@ -264,6 +287,11 @@ Instrs capture_return(const Translator& t, const ir::Type_operand& dst_op, int d
 // HARGS+16..23.
 Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   const std::string& name = call.name;
+  // SEI, CLI, PHP, and PLP leave A, X, and Y alone, but every pass takes
+  // a call to clobber A.
+  if (builtin_functions::is_status_builtin(name)) {
+    return {ir::Call{.name = name, .preserves = {"X", "Y"}}};
+  }
   const passes::ParamLayout* layout = abi.find(name);
   const auto* zp = layout != nullptr ? std::get_if<passes::ZpLayout>(layout) : nullptr;
   Instrs emitted;
@@ -421,6 +449,11 @@ Instrs Translator::translate_indirect_call(const tac::IndirectCall& call) {
 // the address goes (the Mov into a zp_abi pointer argument's slot, for
 // one). For an automatic object the address is `FP + offset`, the
 // compound `LoadAddress` that the emitter writes as `CLC; LDA; ADC`.
+//
+// An object at a fixed address whose low byte is 0, such as a hi-res
+// page at $2000, gets `Imm(0)` for the low byte, so that
+// `absorb_zero_load` can fold the add of an index into a copy of the
+// index's low byte.
 Instrs Translator::translate_get_address(const tac::GetAddress& instr) {
   const auto* var = as<tac::Var>(instr.operand);
   if (var == nullptr) {
@@ -429,6 +462,11 @@ Instrs Translator::translate_get_address(const tac::GetAddress& instr) {
   }
   const ir::Type_operand dst_op = translate_val(instr.dst);
   if (is_static_storage(*this, var->name)) {
+    const asdl::Int* fixed = ctx.fixed_address(var->name);
+    if (fixed != nullptr && (*fixed & 0xFF) == 0) {
+      return {ir::Mov{.src = ir::Imm{.value = 0}, .dst = byte_at(dst_op, 0)},
+              ir::Mov{.src = ir::ImmLabelHigh{var->name, 0}, .dst = byte_at(dst_op, 1)}};
+    }
     return {ir::Mov{.src = ir::ImmLabelLow{var->name, 0}, .dst = byte_at(dst_op, 0)},
             ir::Mov{.src = ir::ImmLabelHigh{var->name, 0}, .dst = byte_at(dst_op, 1)}};
   }

@@ -21,7 +21,7 @@ __local_rec__4	EQU	$8D
 
 ; @zp-link-meta-begin
 ; def bump_v params= locals= indirect=false in_cycle=false
-; def f0 params= locals= indirect=true in_cycle=false carry=true
+; def f0 params= locals= indirect=true in_cycle=false carry=true preserves=Y
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__r indirect=false in_cycle=false param_regs=,,,,A,X
 ; def f3 params= locals=__local_f3__0 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -507,6 +507,8 @@ f1:
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 2 arg bytes, 8 local bytes, 8 callee-saved bytes
    SEC
    LDA   SSP
@@ -798,9 +800,9 @@ f0:
    ADC   $C5
    STA   g1
    SEC
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -840,7 +842,10 @@ f0:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
    RTS
 
 main:

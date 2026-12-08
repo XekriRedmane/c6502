@@ -44,14 +44,14 @@ main:
    LDA   #<__local_main__x
    ORA   #>__local_main__x
    BNE   .if_end@6
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@6:
    LDA   #<__local_main__x
    ORA   #>__local_main__x
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@7:
@@ -89,8 +89,8 @@ main:
 .if_end@13:
    LDA   #$00
    STA   __local_main__i
-   LDX   #$00
-   BEQ   .loop@0_continue
+   TAX
+   JMP   .loop@0_continue
 .main@rot@1:
    LDA   __local_main__i
    CMP   #$0A

@@ -224,7 +224,6 @@ f9:
    JSR   fin0@run1
    JMP   .if_end@0
 .if_else@1:
-   LDA   #$00
    STA   g4+1
    LDA   #$7F
    EOR   g4

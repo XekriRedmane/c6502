@@ -32,7 +32,6 @@ target:
    BEQ   .case@3
    BNE   .default@4
 .case@1:
-   LDA   #$01
    STA   globvar
    LDY   #$00
    STY   globvar+1

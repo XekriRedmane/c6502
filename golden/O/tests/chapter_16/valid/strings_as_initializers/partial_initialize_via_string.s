@@ -33,7 +33,6 @@ __local_test_automatic_nested__nested_auto	EQU	$8E
 ; call main -> test_static_nested
 ; item test_static section=.text local=false zero=false
 ; item test_static_nested section=.text local=false zero=false
-; item test_static_nested@tail0 section=.text local=true zero=false
 ; item test_automatic section=.text local=false zero=false
 ; item test_automatic_nested section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -62,7 +61,7 @@ test_static:
    RTS
 .and_false@0:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 test_static_nested:
@@ -86,7 +85,7 @@ test_static_nested:
    STA   __local_test_static_nested__1
    LDA   #$00
    STA   __local_test_static_nested__j_0
-   LDX   #$00
+   TAX
    STX   __local_test_static_nested__j_1
 .loop@1_start:
    LDA   __local_test_static_nested__j_0
@@ -133,7 +132,9 @@ test_static_nested:
    INY
    JMP   .loop@0_start
 .loop@0_break:
-   JMP   test_static_nested@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 .test_static_nested@cthread@0:
    LDA   __local_test_static_nested__j_1
    BNE   .and_false@12
@@ -143,13 +144,6 @@ test_static_nested:
 .and_false@12:
    LDA   #$00
    BEQ   .if_end@14
-
-test_static_nested@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
-   RTS
 
 test_automatic:
    SUBROUTINE
@@ -167,7 +161,7 @@ test_automatic:
    RTS
 .and_false@16:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 test_automatic_nested:
@@ -265,7 +259,9 @@ test_automatic_nested:
    INC   __local_test_automatic_nested__i_1
    JMP   .loop@2_start
 .loop@2_break:
-   JMP   test_static_nested@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 .if_else@25:
    LDA   __local_test_automatic_nested__i_1
    BNE   .and_false@43
@@ -354,13 +350,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@49
-   JMP   test_static_nested@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@49:
    JSR   test_static_nested
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@50
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@50:
@@ -368,7 +366,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@51
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@51:
@@ -376,7 +374,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@52
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@52:

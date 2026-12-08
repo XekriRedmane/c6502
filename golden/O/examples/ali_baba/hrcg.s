@@ -675,13 +675,13 @@ hrcg_cout:
    RTS
 .i2_if_else@13:
    JSR   hrcg_init@run0
+.hrcg_cout@rts@0:
    RTS
 .if_else@26:
    CPX   #$20
    BCC   .if_else@28
    ORA   #$00
-   BEQ   .lb_skip@0
-   JMP   .if_end@27
+   BNE   .hrcg_cout@rts@0
 .lb_skip@0:
    TXA
    SBC   #$20
@@ -771,7 +771,7 @@ hrcg_cout:
    STA   TEXT_ROW
    LDA   #$00
    STA   TEXT_COL
-   LDX   #$00
+   TAX
    LDA   WNDTOP
    JSR   hrcg_clear_from
    JMP   HOME
@@ -864,8 +864,7 @@ hrcg_cout:
    JMP   hrcg_line_feed
 .i8_case@11:
    LDA   hrcg_saved_valid
-   BNE   .i8_i0_if_end@17
-   RTS
+   BEQ   .if_end@27
 .i8_i0_if_end@17:
    LDX   #$05
 .i8_i0_copy@18:
@@ -874,7 +873,6 @@ hrcg_cout:
    STA   hrcg,X
    TXA
    BNE   .i8_i0_copy@18
-   LDA   #$00
    STA   hrcg_saved_valid
    STA   hrcg_saved_ch
    LDA   WNDTOP

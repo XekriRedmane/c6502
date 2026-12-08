@@ -53,7 +53,7 @@ set_globvar:
    STA   globl
    LDA   #$00
    STA   globl+1
-   LDX   #$00
+   TAX
    RTS
 
 target:

@@ -46,7 +46,7 @@ struct s3 f4(signed char p0, unsigned long p1, unsigned long p2, signed char p3)
     r.a = (int)(((l0) > (((unsigned char)(g0)))));
     return r;
 }
-long f3(unsigned char p0, long p1, unsigned char py) {
+[[c6502::preserves_y]] long f3(unsigned char p0, long p1, unsigned char py) {
     signed char l0 = p0;
     long l1 = ((long)((~g0)));
     signed char l2 = p0;
@@ -59,11 +59,12 @@ long f3(unsigned char p0, long p1, unsigned char py) {
     g0 += l0;
     return ((((l0) * (p1))) >= (((g0) & (p1))));
 }
-signed char f2(unsigned long p0, unsigned long p1, unsigned char p2, long p3, const char *ps [[c6502::inline_string]]) {
+signed char f2(unsigned long p0, unsigned long p1, bool pc [[c6502::in_carry]], unsigned char p2, long p3, const char *ps [[c6502::inline_string]]) {
     unsigned int l0 = ((g0) != (((p0) > (3))));
     unsigned long l1 = p0;
     signed char l2 = (((~p0)) == (((0) != (p3))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((100) && (l2))) : 5;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((p3) / ((p0) | 1))) / ((p1) | 1));
 }
@@ -72,7 +73,9 @@ unsigned int f1(void) {
     int l1 = (((-l0)) || (l0));
     int l2 = ((((32767) & (g0))) < (l1));
     l2 += ssum("HELLO", (unsigned char)(g0)) ^ sfwd((unsigned char)(((unsigned long)(32767))), "\x7F\x05x");
+    __c6502_php(); __c6502_sei();
     l2 ^= f3(((l1) << ((l1) & 7)), ((l2) > (l0)), l1);
+    __c6502_plp();
     g0 += l2;
     int box5 = (int)(l0);
     int (*fp)(int, unsigned char, unsigned long, int *, unsigned char) = f5;
@@ -85,7 +88,7 @@ static int f0(unsigned char py) {
     l0 += py + (((g0) < (g0)));
     l0 += ssum("HELLO", (unsigned char)(((unsigned long)(3)))) ^ sfwd((unsigned char)(l0), "");
     l0 ^= f3(l0, ((g0) / ((g0) | 1)), ((g0) * (7)));
-    l0 ^= f2(((unsigned int)(g0)), l0, ((3) || (g0)), g0, "\xC1\xFF");
+    l0 ^= f2(((unsigned int)(g0)), l0, (((g0) != (l0))) > 90, ((3) || (g0)), g0, "\xC1\xFF");
     return ((((l0) + (l0))) / ((((g0) + (3))) | 1));
 }
 int main(void) {

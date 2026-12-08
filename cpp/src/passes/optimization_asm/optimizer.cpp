@@ -168,8 +168,9 @@ Hints param_register_hints(const ir::Function& fn, const ParamLayout* layout,
       const auto& reg = zp->param_registers[static_cast<std::size_t>(off)];
       // No hint for Y. A `register` local is the one value the
       // allocation keeps in Y, and the soft-stack prologue writes Y, so
-      // a Y parameter is read from its slot.
-      if (reg && *reg != "Y") {
+      // a Y parameter is read from its slot. No hint for C either, which
+      // the allocation doesn't color to.
+      if (reg && *reg != "Y" && *reg != "C") {
         // The parameter's versions, and the local its value at entry is
         // copied into (`tac_to_asm`).
         hints.insert_or_assign(pname, *reg);

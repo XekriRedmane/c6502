@@ -42,6 +42,7 @@ __local_main__7	EQU	$91
 main:
    SUBROUTINE
 
+   LDA   #$00
    JSR   main@run5
    LDX   #$07
 .main@reroll@0:
@@ -90,6 +91,7 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BEQ   .lb_skip@4
+   LDA   #$00
    JSR   main@run5
    LDA   __local_main__7
    STA   HARGS+8
@@ -209,7 +211,7 @@ main:
    LDA   __local_main__1
    STA   HARGS+6
    LDA   __local_main__0
-   JSR   main@run8
+   JSR   main@run7
    JSR   main@run3
    BEQ   .lb_skip@0
    JMP   .main@jthread@7
@@ -247,7 +249,7 @@ main:
    LDA   __local_main__1
    STA   HARGS+6
    LDA   __local_main__0
-   JSR   main@run8
+   JSR   main@run7
    JSR   main@run4
    BEQ   .if_end@17
 .main@jthread@7:
@@ -333,10 +335,11 @@ main:
    STX   __local_main__nan_is_nonzero_1
    ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@20
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@20:
+   LDA   #$00
    JSR   main@run0
    STA   HARGS+5
    LDA   #$10
@@ -364,11 +367,12 @@ main:
    STX   __local_main__nan_is_nonzero_1
    ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@21
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@21:
-   JSR   main@run7
+   LDA   #$00
+   JSR   main@run8
    STA   HARGS+4
    LDA   #$30
    STA   HARGS+5
@@ -397,7 +401,7 @@ main:
    STX   __local_main__nan_is_nonzero_1
    ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@22
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@22:
@@ -422,7 +426,7 @@ main:
    STX   __local_main__nan_is_nonzero_1
    ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@23
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@23:
@@ -435,7 +439,7 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BNE   .if_end@24
-   LDX   #$00
+   TAX
    LDA   #$09
    RTS
 .if_end@24:
@@ -448,7 +452,7 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BNE   .if_end@25
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@25:
@@ -461,7 +465,7 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BNE   .if_end@27
-   LDX   #$00
+   TAX
    LDA   #$0B
    RTS
 .if_end@27:
@@ -474,7 +478,7 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BNE   .if_end@28
-   LDX   #$00
+   TAX
    LDA   #$0C
    RTS
 .if_end@28:
@@ -483,11 +487,8 @@ main:
    STA   __local_main__nan_is_nonzero_1
 .loop@2_start:
    INC   __local_main__nan_is_nonzero_0
-   BNE   .inc_done@0
+   BNE   .if_end@30
    INC   __local_main__nan_is_nonzero_1
-.inc_done@0:
-   LDA   __local_main__nan_is_nonzero_0
-   ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@30
    LDA   __local_main__7
    ORA   __local_main__6
@@ -501,7 +502,7 @@ main:
    LDA   __local_main__nan_is_nonzero_0
    ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@30
-   LDX   #$00
+   TAX
    LDA   #$0D
    RTS
 .if_end@30:
@@ -514,7 +515,7 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BNE   .if_end@33
-   LDX   #$00
+   TAX
    LDA   #$0E
    RTS
 .if_end@33:
@@ -525,22 +526,21 @@ main:
 main@run8:
    SUBROUTINE
 
-   JSR   main@run1
-   STA   HARGS+13
-   LDA   #$F0
-   STA   HARGS+14
-   LDA   #$3F
-   RTS
-
-main@run7:
-   SUBROUTINE
-
-   LDA   #$00
    STA   HARGS
    LDY   #$00
    STY   HARGS+1
    STY   HARGS+2
    STY   HARGS+3
+   RTS
+
+main@run7:
+   SUBROUTINE
+
+   JSR   main@run1
+   STA   HARGS+13
+   LDA   #$F0
+   STA   HARGS+14
+   LDA   #$3F
    RTS
 
 main@run6:
@@ -616,7 +616,7 @@ main@run1:
 main@run0:
    SUBROUTINE
 
-   JSR   main@run7
+   JSR   main@run8
    STY   HARGS+4
    RTS
 

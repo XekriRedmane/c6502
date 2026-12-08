@@ -55,6 +55,7 @@ target:
    ORA   __zpabi_target__flag_6
    ORA   __zpabi_target__flag_7
    BEQ   .if_else@1
+   LDA   #$00
    JSR   target@run0
    LDA   #$14
    BNE   .if_end@0
@@ -115,7 +116,6 @@ callee:
 target@run0:
    SUBROUTINE
 
-   LDA   #$00
    STA   @4.y+1
    STA   @4.y+2
    STA   @4.y+3

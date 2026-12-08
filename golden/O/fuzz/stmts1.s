@@ -76,6 +76,7 @@ __local_mix__2	EQU	$A8
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run2 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
+; item fin2@run4 section=.text local=true zero=false into=fin2@run1
 ; item fin2@run1 section=.text local=true zero=false
 ; item f10 section=.text local=false zero=false
 ; item f17 section=.text local=false zero=false
@@ -234,14 +235,18 @@ fin2:
    LDA   ga7+7
    JSR   fin0@run0
    LDA   gs8+1
-   STA   __zpabi_mix__v_0
-   JSR   fin2@run1
+   JSR   fin2@run4
    LDA   gs8+2
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JMP   fin0@tail0
+
+fin2@run4:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_0
 
 fin2@run1:
    SUBROUTINE
@@ -342,26 +347,17 @@ f17:
    ASL
    LDA   #$00
    ROL
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   mix
+   JSR   fin2@run4
    LDX   #$00
    BEQ   .loop@7_continue
 .f17@rot@0:
    LDA   @11.s26
    LDX   #$FF
    SEC
-.div_loop@11:
+.div_loop@9:
    INX
    SBC   #$03
-   BCS   .div_loop@11
+   BCS   .div_loop@9
    ADC   #$03
    AND   #$07
    BEQ   .switch@8_break
@@ -382,9 +378,8 @@ f17:
    ROL
    STA   gs8+2
    LDA   __local_f17__l24
-   STA   __zpabi_mix__v_0
-   LDA   __local_f17__2
-   LDA   __zpabi_mix__v_0
+   LDX   __local_f17__2
+   TAX
    RTS
 
 f29:
@@ -400,8 +395,7 @@ f29:
    LDA   gs8+2
    ORA   #$81
    STA   gs8+2
-   STA   __zpabi_mix__v_0
-   JSR   fin2@run1
+   JSR   fin2@run4
    LDY   #$01
    LDA   (__zpabi_f29__pp32_0),Y
    STA   __local_f29__1
@@ -432,11 +426,11 @@ f29:
    LDA   #$00
    STA   ga7+1,X
    LDX   #$06
-.shift_loop@12:
+.shift_loop@10:
    ASL   __local_f29__l34
    ROL   __local_f29__l34+1
    DEX
-   BNE   .shift_loop@12
+   BNE   .shift_loop@10
    LDA   __local_f29__w37
    STA   __zpabi_f17__p19_0
    LDA   #$00
@@ -447,9 +441,9 @@ f29:
 .loop@13_start:
    LDA   #$FF
    CMP   gs8+2
-   BNE   .cmp_true@14
+   BNE   .cmp_true@12
    LDA   #$00
-   BEQ   .cmp_end@15
+   BEQ   .cmp_end@13
 .if_end@9:
    INC   __local_f29__w37
    LDA   __local_f29__w37
@@ -460,9 +454,9 @@ f29:
    LDX   __local_f29__l34+1
    LDA   __local_f29__l34
    RTS
-.cmp_true@14:
+.cmp_true@12:
    LDA   #$01
-.cmp_end@15:
+.cmp_end@13:
    PHA
    LDA   __local_f29__w38
    STA   HARGS
@@ -477,12 +471,12 @@ f29:
    PLA
    JSR   f17
    STA   __local_f29__l35
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   __local_f29__l35+1
    INC   __local_f29__w38
    LDA   __local_f29__w38
@@ -503,9 +497,9 @@ f29:
    SBC   #$00
    LDA   @21.s36+3
    SBC   #$00
-   BVC   .cmp_novf@18
+   BVC   .cmp_novf@16
    EOR   #$80
-.cmp_novf@18:
+.cmp_novf@16:
    ASL
    LDA   #$00
    ROL

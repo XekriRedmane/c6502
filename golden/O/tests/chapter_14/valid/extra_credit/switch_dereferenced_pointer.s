@@ -78,7 +78,6 @@ main:
    BNE   .jcmp_skip@0
 .case@1:
    LDX   #$00
-   LDA   #$01
    RTS
 .jcmp_skip@0:
    LDA   __local_main__0

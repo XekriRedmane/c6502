@@ -78,8 +78,7 @@ __local_validate_two_structs__12	EQU	$91
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call validate_full_initialization -> strcmp
 ; call validate_two_structs -> strcmp
-; item validate_full_initialization section=.text local=false zero=false into=validate_full_initialization@tail0
-; item validate_full_initialization@tail0 section=.text local=true zero=false
+; item validate_full_initialization section=.text local=false zero=false
 ; item validate_partial_initialization section=.text local=false zero=false
 ; item validate_converted section=.text local=false zero=false
 ; item validate_two_structs section=.text local=false zero=false
@@ -233,11 +232,7 @@ validate_full_initialization:
    TXA
    RTS
 .if_end@12:
-
-validate_full_initialization@tail0:
-   SUBROUTINE
-
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -324,7 +319,9 @@ validate_partial_initialization:
    TXA
    RTS
 .if_end@23:
-   JMP   validate_full_initialization@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 validate_converted:
    SUBROUTINE
@@ -441,7 +438,9 @@ validate_converted:
    TXA
    RTS
 .if_end@36:
-   JMP   validate_full_initialization@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 validate_two_structs:
    SUBROUTINE
@@ -627,7 +626,9 @@ validate_two_structs:
    TXA
    RTS
 .if_end@50:
-   JMP   validate_full_initialization@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 str@0:
    DC.B  $49, $27, $6D, $20, $61, $20, $73, $74, $72, $75, $63, $74, $21, $00

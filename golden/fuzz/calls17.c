@@ -40,9 +40,11 @@ unsigned _BitInt(59) f2(register signed char p0, int * pp, const char *ps [[c650
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l2 ^= f4("HELLO");
     int box5 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     struct s2 t1 = f5(&box5, 1, (~l0), ((g1) != (l0)), p0, "");
     l0 ^= ((long)t1.a + (long)t1.b);
     l0 += box5;
+    __c6502_plp();
     g0 += l0;
     return ((1) < (1000));
 }
@@ -50,18 +52,21 @@ static bool f1(unsigned _BitInt(59) p0, long p1, unsigned long p2, unsigned char
     int l0 = ((((p1) ^ (p2))) >= (p2));
     unsigned _BitInt(59) l1 = g0;
     l0 += py + (((255) >= (l1)));
+    __c6502_php(); __c6502_sei();
     if (f4("")) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     return 0;
 }
-long f0(unsigned char py) {
+long f0(unsigned char py, bool pc [[c6502::in_carry]]) {
     unsigned _BitInt(25) l0 = ((((g0) | (g0))) ^ (g0));
     unsigned _BitInt(59) l1 = g1;
     int l2 = ((((l1) <= (g1))) & (((3) | (l1))));
     l0 += py + (((l0) <= (l1)));
+    l0 += pc ? (((g0) * (0))) : 5;
     return ((((2) != (l0))) - (g1));
 }
 int main(void) {
-    long r = (long)f0(252);
+    long r = (long)f0(252, false);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

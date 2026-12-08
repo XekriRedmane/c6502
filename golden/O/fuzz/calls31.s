@@ -20,7 +20,7 @@ __local_ssum__3	EQU	$87
 
 ; @zp-link-meta-begin
 ; def bump_v params= locals= indirect=false in_cycle=false
-; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__p3 locals=__local_f0__p2,__local_f0__0 indirect=false in_cycle=false param_regs=A,,,,,Y, carry=true
+; def f0 params=__zpabi_f0__pc,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__p3 locals=__local_f0__p2,__local_f0__0 indirect=false in_cycle=false param_regs=C,A,,,,,Y, carry=true
 ; def f2 params= locals=__local_f2__0 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
@@ -374,6 +374,7 @@ main:
    LDA   #$9D
    STA   __zpabi_f0__p3
    LDY   #$D9
+   CLC
    JSR   f0
    LDA   #$00
    ROL

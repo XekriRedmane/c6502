@@ -724,7 +724,7 @@ game_init:
    JSR   SETPWRC
    LDA   #$14
    STA   BLINK_COL
-   LDA   #<HIRES_PAGE_1
+   LDA   #$00
    STA   __local_game_init__0
    LDA   #>HIRES_PAGE_1
    STA   __local_game_init__1
@@ -873,9 +873,9 @@ game_init:
    JSR   run_chain
    LDA   #$00
    STA   TOTAL_MOB_COUNT
-   LDA   #<(LOCATIONS+9)
+   LDA   #$09
    STA   CHAR_PTR
-   LDA   #>(LOCATIONS+9)
+   LDA   #>LOCATIONS
    STA   CHAR_PTR+1
    JMP   .i2_loop@10_continue
 .game_init@rot@3:

@@ -2615,7 +2615,6 @@ init_mob_count:
    LDY   #$01
    STA   (FP),Y
    STA   TOTAL_MOB_COUNT
-   LDA   #<LOCATIONS
    INY
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -2948,7 +2947,6 @@ clear_hires_page1:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #<HIRES_PAGE_1
    INY
    STA   (FP),Y
    LDA   #>HIRES_PAGE_1

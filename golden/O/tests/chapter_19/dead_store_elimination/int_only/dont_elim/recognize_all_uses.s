@@ -45,7 +45,6 @@ __local_test_binary__arg2_0	EQU	$87
 ; item test_funcall section=.text local=false zero=false into=f
 ; item f section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -80,7 +79,7 @@ test_jnz:
    BNE   .or_true@4
 .test_jnz@ssa_block@3:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .or_true@4:
    LDA   #$01
@@ -214,7 +213,10 @@ main:
    LDA   #$02
    RTS
 .if_end@12:
-   JSR   main@run2
+   STA   __zpabi_test_jnz__arg_0
+   LDA   #$00
+   STA   __zpabi_test_jnz__arg_1
+   TAX
    LDA   #$01
    JSR   test_jnz
    STX   __local_main__0
@@ -224,7 +226,11 @@ main:
    LDA   #$03
    RTS
 .if_end@13:
-   JSR   main@run2
+   LDA   #$01
+   STA   __zpabi_test_jnz__arg_0
+   LDA   #$00
+   STA   __zpabi_test_jnz__arg_1
+   TAX
    JSR   test_jnz
    STA   __local_main__1
    TXA
@@ -278,7 +284,7 @@ main:
    LDA   #$07
    RTS
 .if_end@17:
-   JSR   main@run3
+   JSR   main@run2
    JSR   test_unary
    CPX   #$FF
    BNE   .jcmp_skip@6
@@ -289,7 +295,7 @@ main:
    LDA   #$08
    RTS
 .if_end@18:
-   JSR   main@run3
+   JSR   main@run2
    LDA   #$01
    JSR   test_unary
    CPX   #$FF
@@ -305,7 +311,7 @@ main:
    STA   __zpabi_test_funcall__arg_0
    LDA   #$00
    STA   __zpabi_test_funcall__arg_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   test_funcall
    STA   __local_main__1
@@ -323,7 +329,7 @@ main:
    STA   __zpabi_test_funcall__arg_0
    LDA   #$00
    STA   __zpabi_test_funcall__arg_1
-   LDX   #$00
+   TAX
    JSR   test_funcall
    STA   __local_main__1
    TXA
@@ -340,24 +346,14 @@ main:
    TXA
    RTS
 
-main@run3:
+main@run2:
    SUBROUTINE
 
    LDA   #$08
    STA   __zpabi_test_unary__arg_0
    LDA   #$00
    STA   __zpabi_test_unary__arg_1
-   LDX   #$00
-   RTS
-
-main@run2:
-   SUBROUTINE
-
-   LDA   #$01
-   STA   __zpabi_test_jnz__arg_0
-   LDA   #$00
-   STA   __zpabi_test_jnz__arg_1
-   LDX   #$00
+   TAX
    RTS
 
 main@run1:
@@ -367,7 +363,7 @@ main@run1:
    STA   __zpabi_test_jz__arg_0
    LDA   #$00
    STA   __zpabi_test_jz__arg_1
-   LDX   #$00
+   TAX
    RTS
 
 main@run0:
@@ -380,5 +376,5 @@ main@run0:
    LDA   #$00
    STA   __zpabi_test_binary__arg1_1
    STA   __zpabi_test_binary__arg2_1
-   LDX   #$00
+   TAX
    RTS

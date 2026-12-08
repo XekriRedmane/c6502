@@ -64,7 +64,7 @@ main:
    LDA   #$00
    STA   __zpabi_target__flag_0
    STA   __zpabi_target__flag_1
-   LDX   #$00
+   TAX
    LDA   #$04
    JSR   target
    STA   __local_main__1
@@ -82,7 +82,7 @@ main:
    STA   __zpabi_target__flag_0
    LDA   #$00
    STA   __zpabi_target__flag_1
-   LDX   #$00
+   TAX
    LDA   #$03
    JSR   target
    STA   __local_main__1

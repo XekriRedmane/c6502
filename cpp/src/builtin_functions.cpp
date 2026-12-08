@@ -7,20 +7,24 @@ The names are in the implementation's reserved namespace (C99 §7.1.3,
 an identifier beginning with two underscores), so they can't collide
 with a program's own names.
 
-Three builtins work with packed BCD in the 6502's decimal mode
+Five builtins work with packed BCD in the 6502's decimal mode
 (docs/builtins.md), `__c6502_reset_stack()` marks a function that
 starts the program over (docs/builtins.md, "Restarting at a function"),
-and the rest are C23's bit and byte utilities, which <stdbit.h> names
-(docs/stdbit.md).
+four compile to SEI, CLI, PHP, and PLP (docs/builtins.md, "Interrupts
+and the status register"), and the rest are C23's bit and byte
+utilities, which <stdbit.h> names (docs/stdbit.md).
 
   `__c6502_bcd_add(a, b)` is `a + b` in packed BCD.
   `__c6502_bcd_sub(a, b)` is `a - b` in packed BCD.
+  `__c6502_bcd_ckd_add(r, a, b)` stores `a + b` at `r` and is the carry.
+  `__c6502_bcd_ckd_sub(r, a, b)` stores `a - b` at `r` and is the borrow.
   `__c6502_bin_to_bcd(x)` is the 16-bit `x` as five packed BCD digits.
 
 Packed BCD holds two decimal digits in each byte, the higher digit in
 the high nibble, and a multi-byte value keeps its low byte first like
-any c6502 integer, so 0x0250 is 250. The two arithmetic builtins lower
-to TAC `Binary(BcdAdd)` and `Binary(BcdSubtract)`, and
+any c6502 integer, so 0x0250 is 250. The arithmetic builtins lower
+to TAC `Binary(BcdAdd)` and `Binary(BcdSubtract)`, the checked ones
+with a `Binary(BcdAddCarry)` or `Binary(BcdSubtractBorrow)` before it, and
 `__c6502_bin_to_bcd` to `Unary(BinToBcd)`, which tac_to_asm lowers to a
 call of the runtime helper `bin16_to_bcd`.
 
@@ -95,16 +99,30 @@ std::optional<int> builtin_arity(std::string_view name) {
   if (name == kBcdAdd || name == kBcdSub) {
     return 2;
   }
+  if (name == kBcdCkdAdd || name == kBcdCkdSub) {
+    return 3;
+  }
   if (name == kBinToBcd || find_stdbit_builtin(name) != nullptr) {
     return 1;
   }
-  if (name == kResetStack) {
+  if (name == kResetStack || is_status_builtin(name)) {
     return 0;
   }
   return std::nullopt;
 }
 
 bool is_builtin(std::string_view name) { return builtin_arity(name).has_value(); }
+
+bool is_status_builtin(std::string_view name) {
+  return name == kSei || name == kCli || name == kPhp || name == kPlp;
+}
+
+int status_stack_change(std::string_view name) {
+  if (name == kPhp) {
+    return 1;
+  }
+  return name == kPlp ? -1 : 0;
+}
 
 ByteResult adc_byte(int a, int b, int carry) {
   int nibble0 = (b & 0xF) + (a & 0xF) + carry;
@@ -173,6 +191,22 @@ asdl::Int bcd_sub(asdl::Int a, asdl::Int b, int nbytes) {
     out |= asdl::Int(r.a) << (8 * k);
   }
   return out;
+}
+
+bool bcd_add_carries(asdl::Int a, asdl::Int b, int nbytes) {
+  int carry = 0;
+  for (int k = 0; k < nbytes; ++k) {
+    carry = adc_byte(byte_of(a, k), byte_of(b, k), carry).carry;
+  }
+  return carry != 0;
+}
+
+bool bcd_sub_borrows(asdl::Int a, asdl::Int b, int nbytes) {
+  int carry = 1;
+  for (int k = 0; k < nbytes; ++k) {
+    carry = sbc_byte(byte_of(a, k), byte_of(b, k), carry).carry;
+  }
+  return carry == 0;
 }
 
 asdl::Int bin_to_bcd(asdl::Int value) {

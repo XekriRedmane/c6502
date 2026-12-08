@@ -1051,7 +1051,7 @@ main:
    BEQ   .lb_skip@7
    JMP   .if_end@0
 .lb_skip@7:
-   LDX   #$00
+   TAX
    LDA   #$01
 
    ; epilogue
@@ -1324,7 +1324,7 @@ main:
    BEQ   .lb_skip@6
    JMP   .if_end@1
 .lb_skip@6:
-   LDX   #$00
+   TAX
    LDA   #$02
 
    ; epilogue
@@ -1776,7 +1776,7 @@ main:
    BEQ   .lb_skip@5
    JMP   .if_end@2
 .lb_skip@5:
-   LDX   #$00
+   TAX
    LDA   #$03
 
    ; epilogue
@@ -2024,7 +2024,7 @@ main:
    STA   __zpabi_pass_borderline_union__i4_1
    STA   __zpabi_pass_borderline_union__i5_1
    STA   __zpabi_pass_borderline_union__two_gp_10
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   pass_borderline_union
    STA   $BD
@@ -2033,7 +2033,7 @@ main:
    BEQ   .lb_skip@4
    JMP   .if_end@3
 .lb_skip@4:
-   LDX   #$00
+   TAX
    LDA   #$04
 
    ; epilogue
@@ -2518,7 +2518,7 @@ main:
    BEQ   .lb_skip@3
    JMP   .if_end@4
 .lb_skip@3:
-   LDX   #$00
+   TAX
    LDA   #$05
 
    ; epilogue
@@ -2819,7 +2819,7 @@ main:
    BEQ   .lb_skip@2
    JMP   .if_end@5
 .lb_skip@2:
-   LDX   #$00
+   TAX
    LDA   #$06
 
    ; epilogue
@@ -3093,7 +3093,7 @@ main:
    BEQ   .lb_skip@1
    JMP   .if_end@6
 .lb_skip@1:
-   LDX   #$00
+   TAX
    LDA   #$07
 
    ; epilogue
@@ -3389,7 +3389,7 @@ main:
    BEQ   .lb_skip@0
    JMP   .if_end@7
 .lb_skip@0:
-   LDX   #$00
+   TAX
    LDA   #$08
 
    ; epilogue

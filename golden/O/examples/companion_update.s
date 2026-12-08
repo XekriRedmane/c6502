@@ -165,14 +165,12 @@ entity_proximity:
    STA   __zpabi_find_active_entity__out_row_1
    LDA   __zpabi_entity_proximity__hit_max
    JSR   find_active_entity
-   BCS   .if_end@1
-   RTS
+   BCC   .if_end@6
 .if_end@1:
    LDX   __local_entity_proximity__slot
    LDA   __local_entity_proximity__entity_row
    CMP   companion_row,X
-   BEQ   .if_end@2
-   RTS
+   BNE   .if_end@6
 .if_end@2:
    LDA   __local_entity_proximity__screen_x
    CMP   #$40
@@ -222,7 +220,6 @@ smc_body_draw:
    STA   __local_smc_body_draw__lo
    LDA   __zpabi_smc_body_draw__state
    BNE   .if_else@15
-   LDA   #$00
    STA   __local_smc_body_draw__pose
    BEQ   .if_end@14
 .if_else@15:
@@ -319,13 +316,11 @@ player_catch:
    STA   __local_player_catch__screen_x
    TYA
    CMP   __local_player_catch__screen_x
-   BCC   .if_end@23
-   RTS
+   BCS   .player_catch@jthread@0
 .if_end@23:
    ADC   #$1A
    CMP   __local_player_catch__screen_x
-   BCS   .if_end@24
-   RTS
+   BCC   .player_catch@jthread@0
 .if_end@24:
    LDA   #$FF
    STA   hit_flag

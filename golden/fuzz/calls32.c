@@ -14,12 +14,12 @@ unsigned int tail_g(void) { return gp((long)192, (signed char)123, (unsigned cha
 unsigned int tail_p(unsigned int (*f)(long, signed char, unsigned char)) { return f((long)192, (signed char)123, (unsigned char)165); }
 void bump_v(void) { tcount += 7; }
 void tail_v(void) { gv(); }
-[[c6502::return_bool_in_carry]] bool f1(register signed char p0, long p1, unsigned char py) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] bool f1(register signed char p0, long p1, unsigned char py) {
     signed char l0 = g0;
     l0 += py + (l0);
     return ((g0) <= (((3) ^ (p1))));
 }
-signed char f0(int * pp) {
+[[c6502::preserves_x]] signed char f0(int * pp) {
     long l0 = ((((g0) ^ (g0))) >= (((g0) < (g0))));
     unsigned char l1 = ((long)((!g0)));
     unsigned char l2 = l0;

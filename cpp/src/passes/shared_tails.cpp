@@ -16,10 +16,12 @@
 // the same instructions with their labels renamed consistently. Neither
 // function may have a soft-stack frame (a `FunctionPrologue`), whose
 // `Ret` depends on the function's own frame, and a segment may not hold
-// a `JumpTable`, whose table is named for its function. The functions
-// are in one section, which the new function goes in too, since a
-// linker script may place a section apart from the others or load it
-// at another time.
+// a `JumpTable`, whose table is named for its function, or any part of
+// a `[[c6502::keep]]` loop, whose labels mark it for the linker
+// (passes/keep_loops.h) and would be renamed in the new function. The
+// functions are in one section, which the new function goes in too,
+// since a linker script may place a section apart from the others or
+// load it at another time.
 //
 // The instructions are the same, so they do the same thing in either
 // function: they name only registers, globals, and other functions'
@@ -52,6 +54,7 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_operands.h"
+#include "passes/keep_loops.h"
 #include "sim/assembler.h"
 
 namespace c6502::passes {
@@ -107,10 +110,11 @@ class FnInfo {
     }
     shapes.reserve(instrs.size());
     blocked.reserve(instrs.size());
+    const std::vector<bool> kept = keep_loops::inside(instrs);
     for (std::size_t k = 0; k < instrs.size(); ++k) {
       const auto& ins = instrs[k];
       shapes.push_back(shape(ins));
-      blocked.push_back(isa<ir::JumpTable>(ins) ||
+      blocked.push_back(kept[k] || isa<ir::JumpTable>(ins) ||
                         through_slot_pointer(ins, slot_addrs));
       if (is_end(ins)) {
         ends.push_back(k);

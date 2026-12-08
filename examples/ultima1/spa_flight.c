@@ -42,7 +42,8 @@
     - The four pan commands differ only in the direction they set, and
       here they're one function with the direction as parameters.
     - RNG_STEP_PIX returns a pixel offset in A and leaves a carry that
-      its first caller adds in, which here is a struct.
+      its first caller adds in. Here the two are a struct, which
+      [[c6502::return_bool_in_carry]] returns in A and the carry flag.
     - Only the first four bytes of SCAN_CELLGLYPH are glyphs. The rest
       are the main loop's Noise and Ztats handlers (spa_main.c).
 */
@@ -270,13 +271,13 @@ void rng_to_pixel(void)
  * it. */
 struct pixel_jitter {
     uint8_t offset;
-    uint8_t carry;
+    bool carry;
 };
 
 /* Returns a random offset from SPA's generator. The offset is the
- * generator's byte when that byte is even, with a carry of 0, and
- * otherwise -33 to 31, with a carry of 1 when it's not negative. */
-static struct pixel_jitter rng_step_pix(void)
+ * generator's byte when that byte is even, with no carry, and
+ * otherwise -33 to 31, with a carry when it's not negative. */
+[[c6502::return_bool_in_carry]] static struct pixel_jitter rng_step_pix(void)
 {
     uint8_t r = rng_step();
     if ((r & 1) == 0)

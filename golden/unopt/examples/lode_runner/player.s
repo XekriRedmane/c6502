@@ -135,7 +135,7 @@ map_row:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -221,7 +221,7 @@ bg_row:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<LEVEL_BG
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -652,7 +652,7 @@ check_for_gold_picked_up_by_player:
    STA   FP
    RTS
 .if_end@5:
-   LDA   #<LEVEL_BG
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_BG
@@ -2201,7 +2201,7 @@ try_moving_left:
    STA   FP
    RTS
 .if_end@26:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -2509,7 +2509,7 @@ try_moving_right:
    STA   FP
    RTS
 .if_end@31:
-   LDA   #<LEVEL_MAP
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP

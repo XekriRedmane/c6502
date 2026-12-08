@@ -17,7 +17,7 @@ struct s1 f5(int * pp, unsigned int p0, long p1) {
     r.a = (unsigned char)(((((l0) > (1))) != (g2)));
     return r;
 }
-long f4(int * pp, unsigned long p0, unsigned int p1, unsigned long p2, unsigned char p3) {
+[[c6502::preserves_x, c6502::preserves_y]] long f4(int * pp, unsigned long p0, unsigned int p1, unsigned long p2, unsigned char p3) {
     unsigned char l0 = (!((0) && (100)));
     unsigned int l1 = 100;
     unsigned char l2 = ((((p3) - (g0))) < (p3));
@@ -54,17 +54,18 @@ unsigned int f3(void) {
     register unsigned char ry = (unsigned char)(l0);
     return g1;
 }
-unsigned long f0(signed char p0, unsigned long p1, const char *ps [[c6502::inline_string(self_contained)]]) {
+unsigned long f0(bool pc [[c6502::in_carry]], signed char p0, unsigned long p1, const char *ps [[c6502::inline_string(self_contained)]]) {
     long l0 = ((((g2) + (1))) | (((p1) << ((p1) & 7))));
     unsigned long l1 = ((((p0) % ((g0) | 1))) <= (l0));
     signed char l2 = g1;
     long l3 = 1;
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((g1) ^ (l1))) : 8;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((l2) != (g1))) % ((g2) | 1));
 }
 int main(void) {
-    long r = (long)f0(34, 145, "A");
+    long r = (long)f0(false, 34, 145, "A");
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));
 }

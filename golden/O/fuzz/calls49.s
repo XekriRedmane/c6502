@@ -2,10 +2,11 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-g1	EQU	$26
-g0	EQU	$28
+g0	EQU	$26
+g1	EQU	$28
 __local_main__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
+__local_f1__1	EQU	$81
 __local_main__1	EQU	$81
 __zpabi_f2__p0_1	EQU	$81
 __local_main__2	EQU	$82
@@ -22,7 +23,7 @@ __zpabi_f2__p3_0	EQU	$88
 __zpabi_f2__p3_1	EQU	$89
 
 ; @zp-link-meta-begin
-; def f0 params= locals=__local_f0__0,__local_f0__1 indirect=false in_cycle=false
+; def f0 params=__zpabi_f0__pc locals=__local_f0__0,__local_f0__1 indirect=false in_cycle=false param_regs=C
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7 indirect=false in_cycle=false param_regs=A,X
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p3_0,__zpabi_f2__p3_1 locals=__local_f2__r indirect=false in_cycle=false param_regs=,,,,A,,,,,,
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9 indirect=false in_cycle=false
@@ -32,8 +33,8 @@ __zpabi_f2__p3_1	EQU	$89
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; zp g0 size=2 at=auto def=true init=$1C,$00 weight=9
 ; zp g1 size=2 at=auto def=true init=$C0,$00 weight=9
-; zp g0 size=2 at=auto def=true init=$1C,$00 weight=8
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end
 
@@ -86,13 +87,10 @@ f1:
    SBC   __local_f1__4
    LDA   #$00
    ROL
-   CMP   g0
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@4
-   EOR   #$80
-.cmp_novf@4:
-   ASL
+   STA   __local_f1__1
+   LDA   g0
+   CLC
+   SBC   __local_f1__1
    LDA   #$00
    ROL
    LDX   #$00
@@ -102,12 +100,12 @@ f0:
    SUBROUTINE
 
    LDA   g1+1
-   BMI   .sx_neg@5
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@6:
+.sx_done@5:
    STA   HARGS+10
    STA   HARGS+11
    LDA   g1
@@ -119,14 +117,15 @@ f0:
 main:
    SUBROUTINE
 
+   SEC
    JSR   f0
    LDA   g1+1
-   BMI   .sx_neg@7
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@8:
+.sx_done@7:
    STA   __local_main__1
    STA   __local_main__0
    LDA   g0

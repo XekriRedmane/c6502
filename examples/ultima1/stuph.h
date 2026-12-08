@@ -235,7 +235,7 @@ void page_flip(void);
 /* Draws glyph c & $7F of FONT_BANK at the text cursor on both pages,
  * XORed with ZP_INVERSE. Draws nothing when MON_CH is outside the
  * window. Doesn't move the cursor; char_out() (engine.h) does. */
-void font_draw(uint8_t c);
+[[c6502::preserves_x]] void font_draw(uint8_t c);
 /* Draws the 19 x 9 tile view of the map at MAP_BASE centered
  * on ZP_PLR_X, ZP_PLR_Y, with player_tile at the center, then calls
  * page_flip(), animates the tiles, and polls the keyboard. Cells off

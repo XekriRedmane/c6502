@@ -21,7 +21,9 @@ int f1(unsigned char py) {
     int l2 = ((((g1) >> ((l1) & 7))) < (g0));
     l0 += py + (((7) < (l0)));
     unsigned char (*fp)(int, long, int, unsigned long) = f2;
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l2 += (fp(((255) && (g0)), ((unsigned long)(l0)), ((1) | (l2)), 2)) + it;
+    __c6502_plp();
     return ((l2) >= (g0));
 }
 long f0(int * pp) {
@@ -29,7 +31,9 @@ long f0(int * pp) {
     int l1 = (~((g1) * (g1)));
     *pp += (int)(((l1) && (l1)));
     unsigned char (*fp)(int, long, int, unsigned long) = f2;
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l0 += (fp(((g0) % ((255) | 1)), l1, 1, (*pp))) + it;
+    __c6502_plp();
     return (*pp);
 }
 int main(void) {

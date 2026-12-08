@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "builtin_functions.h"
 #include "errors.h"
 #include "passes/asm_liveness.h"
 #include "passes/inline_string.h"
@@ -34,7 +35,23 @@ const ir::Return* return_at(const std::vector<ir::Type_instruction>& instrs,
   return nullptr;
 }
 
-void rewrite_function(ir::Function& fn) {
+// Returns whether the call `call` comes back with each register of
+// `promised` as the caller passed it in, so that a `JMP` to the callee
+// keeps the caller's promise (register_promises.h).
+bool keeps_promise(const ir::Call& call, const NameSet* promised) {
+  if (promised == nullptr) {
+    return true;
+  }
+  for (const auto& r : *promised) {
+    if (!call_preserves(call, r) ||
+        std::find(call.reg_args.begin(), call.reg_args.end(), r) != call.reg_args.end()) {
+      return false;
+    }
+  }
+  return true;
+}
+
+void rewrite_function(ir::Function& fn, const NameSet* promised) {
   const std::vector<ir::Type_instruction>& original = fn.instructions;
   const LabelMap labels(original);
   std::vector<ir::Type_instruction> instrs;
@@ -56,9 +73,11 @@ void rewrite_function(ir::Function& fn) {
       // A call followed by an inline string stays a `JSR`, since the
       // callee finds the string through the return address it pushes.
       // So does a call of `inline_str_ret`, which finds its caller's
-      // return address just above its own.
+      // return address just above its own, and a status builtin, which
+      // is an instruction of its own and nothing to jump to.
       if (auto* call = as<ir::Call>(instrs[i]);
-          call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name)) {
+          call != nullptr && !call->inline_string && !rtlib::reads_return_address(call->name) &&
+          keeps_promise(*call, promised) && !builtin_functions::is_status_builtin(call->name)) {
         out.push_back(ir::Jump{.target = std::move(call->name),
                                .reg_args = std::move(call->reg_args)});
         i += 2;
@@ -73,10 +92,16 @@ void rewrite_function(ir::Function& fn) {
 
 }  // namespace
 
-asm_ast::Program apply_tail_call(asm_ast::Program prog) {
+asm_ast::Program apply_tail_call(asm_ast::Program prog, const AsmContext& ctx) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn);
+      const NameSet* promised = nullptr;
+      if (ctx.promises != nullptr) {
+        if (const auto it = ctx.promises->find(fn->name); it != ctx.promises->end()) {
+          promised = &it->second;
+        }
+      }
+      rewrite_function(*fn, promised);
     }
   }
   return prog;

@@ -11,8 +11,10 @@ signed char f1(void) {
     _BitInt(3) l0 = ((g0) - (((g1) == (g1))));
     int box2 = (int)(l0);
     unsigned _BitInt(23) (*fp)(int *, unsigned char) = f2;
+    __c6502_php(); __c6502_sei();
     l0 ^= fp(&box2, g0);
     l0 += box2;
+    __c6502_plp();
     return ((((l0) <= (g1))) | (l0));
 }
 static bool f0(signed char p0, unsigned _BitInt(23) p1, unsigned long p2, unsigned _BitInt(23) p3, unsigned char py) {

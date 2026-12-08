@@ -421,8 +421,7 @@ buffer_char:
    JMP   dump_buffer_with_more
 .if_end@0:
    CMP   #$20
-   BCS   .if_end@1
-   RTS
+   BCC   .buffer_char@rts@0
 .if_end@1:
    CMP   #$60
    BCC   .if_end@4
@@ -437,6 +436,7 @@ buffer_char:
    BCS   .if_end@5
    INX
    STX   BUFF_END
+.buffer_char@rts@0:
    RTS
 .if_end@5:
 .loop@0_start:
@@ -458,8 +458,7 @@ buffer_char:
    STA   BUFF_LINE_LEN
    LDA   WNDWDTH
    CMP   __local_buffer_char__0
-   BCS   .if_end@8
-   RTS
+   BCC   .buffer_char@rts@0
 .if_end@8:
    LDX   __local_buffer_char__0
    LDA   BUFF_AREA,X

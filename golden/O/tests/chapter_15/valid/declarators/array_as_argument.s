@@ -26,8 +26,7 @@ __local_nested_array_param__0	EQU	$B5
 ; def nested_array_param params=__zpabi_nested_array_param__a_0,__zpabi_nested_array_param__a_1 locals=__local_nested_array_param__a,__local_nested_array_param__0 indirect=false in_cycle=false param_regs=A,X
 ; call main -> array_param
 ; call main -> nested_array_param
-; item array_param section=.text local=false zero=false into=array_param@tail0
-; item array_param@tail0 section=.text local=true zero=false
+; item array_param section=.text local=false zero=false
 ; item nested_array_param section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
@@ -43,13 +42,9 @@ array_param:
    LDA   #$00
    LDY   #$08
    STA   (__local_array_param__a),Y
-
-array_param@tail0:
-   SUBROUTINE
-
-   LDY   #$09
+   INY
    STA   (DPTR),Y
-   LDX   #$00
+   TAX
    RTS
 
 nested_array_param:
@@ -63,7 +58,10 @@ nested_array_param:
    LDY   #$08
    STA   (__local_nested_array_param__a),Y
    LDA   #$00
-   JMP   array_param@tail0
+   INY
+   STA   (DPTR),Y
+   TAX
+   RTS
 
 main:
    SUBROUTINE
@@ -103,7 +101,6 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$00
    STA   __local_main__i_0
    LDY   #$00
    STY   __local_main__j
@@ -250,7 +247,7 @@ main:
 .carry_inc@0:
    LDA   #$00
    STA   __local_main__j
-   LDX   #$00
+   TAX
 .loop@2_start:
    LDA   __local_main__j
    CMP   #$03

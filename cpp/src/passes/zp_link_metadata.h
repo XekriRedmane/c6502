@@ -32,6 +32,9 @@ struct FunctionMeta {
   // Whether the function returns its byte with N and Z set from it
   // (passes/nz_return.h).
   bool nz = false;
+  // The registers ("X", "Y") the function gives back to its caller
+  // (passes/register_promises.h).
+  std::vector<std::string> preserves;
 };
 
 // A zp_abi function the unit declares without defining it.
@@ -42,6 +45,7 @@ struct ExternMeta {
   std::vector<std::optional<asdl::Int>> pinned;
   bool carry = false;
   bool nz = false;
+  std::vector<std::string> preserves;
 };
 
 // A function or object the unit defines, with its section. `into` names
@@ -89,6 +93,24 @@ struct SplitMeta {
   bool operator==(const SplitMeta&) const = default;
 };
 
+// A `[[c6502::keep]]` loop of function `function`, which runs from
+// label `lo` to label `hi`, both `.` labels of the unit's text: from its
+// first instruction to the end of its last one. The linker places the
+// function so that `lo` and `hi` share a page (passes/keep_loops.h).
+// `nth` is the loop's place among the `keep` loops written in the
+// function, counted from 1 in source order, or 0 for one that `-O`
+// inlined from another function. `label` is the label of the loop in
+// the unit's `-S` text that names it in messages.
+struct KeepMeta {
+  std::string function;
+  std::string lo;
+  std::string hi;
+  asdl::Int nth = 0;
+  std::string label;
+
+  bool operator==(const KeepMeta&) const = default;
+};
+
 struct LinkMetadata {
   std::vector<FunctionMeta> defs;
   std::vector<ExternMeta> externs;
@@ -102,6 +124,7 @@ struct LinkMetadata {
   std::vector<ItemMeta> items;
   std::vector<SlotShare> shares;
   std::vector<SplitMeta> splits;
+  std::vector<KeepMeta> keeps;
   // Whether the unit's code moves SSP, and the functions whose stack
   // reset leaves SSP alone because the unit's code doesn't move it. The
   // linker rejects a program that has both, in any of its units.

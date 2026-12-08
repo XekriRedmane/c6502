@@ -322,7 +322,7 @@ f14:
    BEQ   .sink@0
 .f14@rot@1:
    LDA   #$00
-   LDX   #$00
+   TAX
    AND   __zpabi_f14__p16_0
    STA   g3
    STX   g3+1
@@ -350,7 +350,6 @@ f14:
    TXA
 .cond_end@3:
    STA   (__zpabi_f14__pp17_0),Y
-   BCC   .loop@0_continue
 .if_else@1:
 .loop@0_continue:
    LDY   __local_f14__8

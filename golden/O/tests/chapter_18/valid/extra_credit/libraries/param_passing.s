@@ -794,8 +794,7 @@ __local_pass_mixed_reg_in_memory__7	EQU	$C3
 ; item pass_unions_and_structs@tail0@tail1 section=.text local=true zero=false
 ; item pass_gp_union_in_memory section=.text local=false zero=false
 ; item pass_xmm_union_in_memory section=.text local=false zero=false
-; item pass_borderline_union section=.text local=false zero=false into=pass_borderline_union@tail2
-; item pass_borderline_union@tail2 section=.text local=true zero=false
+; item pass_borderline_union section=.text local=false zero=false
 ; item pass_borderline_xmm_union section=.text local=false zero=false
 ; item pass_mixed_reg_in_memory section=.text local=false zero=false
 ; item pass_uneven_union_in_memory section=.text local=false zero=false
@@ -1522,7 +1521,7 @@ pass_xmm_union_in_memory:
    PLA
    RTS
 .if_end@51:
-   LDX   #$00
+   TAX
    LDA   #$01
 
    ; epilogue
@@ -1591,11 +1590,7 @@ pass_borderline_union:
 .tail@0:
    JMP   pass_unions_and_structs@tail0
 .if_end@61:
-
-pass_borderline_union@tail2:
-   SUBROUTINE
-
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -2043,7 +2038,7 @@ pass_borderline_xmm_union:
    PLA
    RTS
 .if_end@76:
-   LDX   #$00
+   TAX
    LDA   #$01
 
    ; epilogue
@@ -2265,7 +2260,9 @@ pass_mixed_reg_in_memory:
 .pass_mixed_reg_in_memory@jthread@9:
    JMP   pass_unions_and_structs@tail0@tail1
 .if_end@98:
-   JMP   pass_borderline_union@tail2
+   TAX
+   LDA   #$01
+   RTS
 
 pass_uneven_union_in_memory:
    SUBROUTINE
@@ -2407,7 +2404,9 @@ pass_uneven_union_in_memory:
    TXA
    RTS
 .if_end@112:
-   JMP   pass_borderline_union@tail2
+   TAX
+   LDA   #$01
+   RTS
 
 pass_in_mem_first:
    SUBROUTINE

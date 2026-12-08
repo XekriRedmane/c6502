@@ -28,7 +28,8 @@
       CMP. Both are ordinary arithmetic here.
     - CELL_TYPE keeps the row in the operand of an LDY, so that it
       returns with Y unchanged. cell_type() takes the row as a
-      parameter.
+      parameter, and doesn't promise to give Y back, because its
+      callers would be no smaller for it.
     - OBJ_REMOVE returns the removed cell byte, which no caller uses,
       and obj_remove() returns nothing.
     - The four movement commands share POS_LOAD's position and branch
@@ -132,10 +133,7 @@ static void move_do(uint8_t x, uint8_t y)
     uint8_t t = player.ready_transport;
     if (t == 0)
         move_cnt_inc();
-    if (t >= 3)
-        tick(FOOD_TBL[t], TIME_TBL[t]);
-    else
-        tick_snd(FOOD_TBL[t], TIME_TBL[t]);
+    tick(FOOD_TBL[t], TIME_TBL[t], t < 3);
 }
 
 /* Refuses a step with message n of STR_BLOCKED. */

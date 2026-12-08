@@ -30,8 +30,9 @@ struct s2 f4(unsigned char p0, unsigned char py) {
     g2 += l0;
     return (struct s2){(unsigned char)(((((32767) << ((g2) & 7))) >> ((((g0) > (p0))) & 7))), (signed char)(((signed char)(((g2) > (7)))))};
 }
-static unsigned long f3(void) {
+static unsigned long f3(bool pc [[c6502::in_carry]]) {
     signed char l0 = ((((int)(g0))) >= (((g2) < (g0))));
+    l0 += pc ? (((g1) % ((l0) | 1))) : 8;
     return ((l0) || (((g1) < (l0))));
 }
 bool f2(int * pp) {

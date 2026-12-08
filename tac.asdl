@@ -249,6 +249,13 @@ module TAC {
         -- opaque pure operation. tac_to_asm lowers them to one asm
         -- `DecimalArith`.
         | BcdAdd | BcdSubtract
+        -- The carry out of `BcdAdd` and the borrow out of `BcdSubtract`
+        -- of the same operands, from `__c6502_bcd_ckd_add` and
+        -- `__c6502_bcd_ckd_sub`. `dst` is a `bool`, 1 when the top byte
+        -- carries (borrows). c99_to_tac writes one right before the
+        -- `BcdAdd` (`BcdSubtract`) of the same operands, and tac_to_asm
+        -- lowers such a pair to one `DecimalArith` and a capture of C.
+        | BcdAddCarry | BcdSubtractBorrow
     -- TAC's `data_type` sum covers c99's object-typed scalar
     -- categories. Pointer is its own variant because a 6502 address
     -- (2 bytes) is narrower than `Long` (4 bytes) under the

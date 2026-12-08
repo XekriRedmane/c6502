@@ -68,6 +68,6 @@ main:
    TXA
    RTS
 .if_end@0:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS

@@ -20,8 +20,7 @@ __local_validate_has_union_array__i_0	EQU	$85
 ; call validate_padded_union_array -> strcmp
 ; item validate_simple section=.text local=false zero=false
 ; item validate_has_union section=.text local=false zero=false
-; item validate_has_union_array section=.text local=false zero=false into=validate_has_union_array@tail0
-; item validate_has_union_array@tail0 section=.text local=true zero=false
+; item validate_has_union_array section=.text local=false zero=false
 ; item validate_uninitialized section=.text local=false zero=false
 ; item validate_padded_union_array section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
@@ -53,7 +52,7 @@ validate_has_union:
    RTS
 .and_false@2:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 validate_has_union_array:
@@ -129,10 +128,6 @@ validate_has_union_array:
    TXA
    RTS
 .if_end@15:
-
-validate_has_union_array@tail0:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -153,7 +148,9 @@ validate_uninitialized:
    TXA
    RTS
 .if_end@16:
-   JMP   validate_has_union_array@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 validate_padded_union_array:
    SUBROUTINE
@@ -193,7 +190,9 @@ validate_padded_union_array:
    TXA
    RTS
 .if_end@19:
-   JMP   validate_has_union_array@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 str@0:
    DC.B  $66, $69, $72, $73, $74, $20, $73, $74, $72, $69, $6E, $67, $00

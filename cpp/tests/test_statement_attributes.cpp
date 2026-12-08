@@ -18,7 +18,7 @@ TEST_CASE("statement_attributes: keep keeps a delay loop") {
     const std::string tac = suite::run_source(
         suite::Stage::kTac,
         "void f(void) { " + attribute + "for (unsigned char y = 0xB4; --y;) { } }", options);
-    CHECK(suite::contains(tac, "_keep_start") == kept);
+    CHECK(suite::contains(tac, "_keep1_start") == kept);
     CHECK(suite::contains(tac, "Jump(") == kept);
   }
 }

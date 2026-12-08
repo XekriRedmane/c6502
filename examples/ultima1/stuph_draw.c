@@ -30,6 +30,8 @@
       and 1. TILE_ROLL ends by storing the byte that came round to
       plane 0 again, which changes nothing, and tile_roll() leaves that
       store out.
+    - FONT_DRAW gives back A as well as X, which it saves in FONT_XSAV.
+      font_draw() promises only X, and saves it on the stack.
 */
 #include "stuph.h"
 

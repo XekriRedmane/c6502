@@ -27,7 +27,7 @@ main:
    BEQ   .case@3
    BNE   .default@4
 .case@1:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .case@2:
@@ -50,7 +50,7 @@ update_x:
    STA   x
    LDA   #$00
    STA   x+1
-   LDX   #$00
+   TAX
    RTS
 
 x:

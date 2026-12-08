@@ -155,7 +155,7 @@ set_doubles:
    STX   __local_set_doubles__array_1
    LDA   #$00
    STA   __local_set_doubles__i_0
-   LDX   #$00
+   TAX
    STA   __local_set_doubles__i_2
    LDY   #$00
    STY   __local_set_doubles__i_3
@@ -246,7 +246,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:

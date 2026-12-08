@@ -7,9 +7,11 @@ namespace c6502::passes {
 
 // Shortens the jumps of every function of the program, as the comment
 // at the top of short_jumps.cpp describes: a jump to a stub that only
-// tail-calls another function goes there itself, the stubs nothing
-// reaches go, and a `JMP` where a flag's value is known becomes a
-// branch on that flag when its label is in reach. `promised` and
+// tail-calls another function goes there itself, a jump to an `RTS`
+// becomes one, the stubs nothing reaches go, a `JMP` where a flag's
+// value is known becomes a branch on that flag when its label is in
+// reach, and a branch around an `RTS` goes to another `RTS` in reach
+// on the opposite condition. `promised` and
 // `noreturn` are those that `check_nz_returns` (nz_return.h) is given
 // later, and the branches don't change that check's verdict on the
 // program.

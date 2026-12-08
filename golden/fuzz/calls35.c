@@ -12,7 +12,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-unsigned long f4(int * pp, unsigned char py) {
+[[c6502::preserves_x]] unsigned long f4(int * pp, unsigned char py) {
     _BitInt(33) l0 = g0;
     signed char l1 = ((((l0) == (g0))) & (((unsigned int)(3))));
     signed char l2 = ((int)(g0));
@@ -35,8 +35,10 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     register unsigned char ry = (unsigned char)(l0);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l2 ^= f4(&box4, ((32767) >> ((g0) & 7)));
     l2 += box4;
+    __c6502_plp();
     int box3 = (int)(l0);
     l2 ^= (f3(&box3)).a;
     l2 += box3;
@@ -46,7 +48,7 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     r.b = (int)(((unsigned int)(((l3) >= (l1)))));
     return r;
 }
-[[c6502::return_bool_in_carry]] bool f1(void) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x]] bool f1(void) {
     signed char l0 = ((7) << ((((int)(g0))) & 7));
     int box4 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f4(&box4, ((l0) || (g0)))) + it;
@@ -54,12 +56,13 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     g0 += l0;
     return g0;
 }
-[[c6502::return_bool_in_carry]] bool f0(long p0, unsigned long p1, unsigned char p2, unsigned long p3, int * pp, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f0(long p0, unsigned long p1, unsigned char p2, unsigned long p3, int * pp, unsigned char py, bool pc [[c6502::in_carry]]) {
     unsigned long l0 = ((((p1) + (p1))) >> ((((int)(1000))) & 7));
     unsigned long l1 = ((p2) > (g0));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((2) | (3)));
     l0 += py + (((p2) | (l1)));
+    l0 += pc ? (((unsigned int)(l0))) : 3;
     int box4 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f4(&box4, (((*pp)) ^ (p3)))) + it;
     l0 += box4;
@@ -68,7 +71,7 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
 }
 int main(void) {
     int mbox = 5;
-    long r = (long)f0(175, 103, 300, 5, &mbox, 177);
+    long r = (long)f0(175, 103, 300, 5, &mbox, 177, false);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

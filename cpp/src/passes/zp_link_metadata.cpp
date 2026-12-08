@@ -87,6 +87,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     if (d.nz) {
       line += " nz=true";
     }
+    if (!d.preserves.empty()) {
+      line += " preserves=" + join(d.preserves);
+    }
     lines.push_back(std::move(line));
   }
   for (const auto& e : meta.externs) {
@@ -102,6 +105,9 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     }
     if (e.nz) {
       line += " nz=true";
+    }
+    if (!e.preserves.empty()) {
+      line += " preserves=" + join(e.preserves);
     }
     lines.push_back(std::move(line));
   }
@@ -145,6 +151,10 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
   for (const auto& s : meta.splits) {
     lines.push_back("; split " + s.name + " table=" + s.table +
                     " width=" + pyrepr::integer(s.width) + " count=" + pyrepr::integer(s.count));
+  }
+  for (const auto& k : meta.keeps) {
+    lines.push_back("; keep " + k.function + " lo=" + k.lo + " hi=" + k.hi +
+                    " nth=" + pyrepr::integer(k.nth) + " label=" + k.label);
   }
   for (const auto& z : meta.zp_objects) {
     std::string at = "auto";
@@ -194,10 +204,7 @@ LinkMetadata build_metadata(const tac_ast::Program& prog, const Abi& abi,
     for (const auto& instr : fn->instructions) {
       if (asdl::isa<tac::IndirectCall>(instr)) {
         indirect.insert(fn->name);
-      } else if (const auto* call = asdl::as<tac::FunctionCall>(instr)) {
-        if (abandons_caller(instr)) {
-          continue;
-        }
+      } else if (const auto* call = graph_call(instr)) {
         callgraph[fn->name].insert(call->name);
         const auto [it, fresh] = saved.try_emplace({fn->name, call->name}, true);
         it->second = it->second && call->hw_stack_save;
@@ -443,6 +450,7 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     d.changes = split_csv(r.get("changes"));
     d.carry = r.is_true("carry");
     d.nz = r.is_true("nz");
+    d.preserves = split_csv(r.get("preserves"));
     out.defs.push_back(std::move(d));
   } else if (kind == "ext") {
     if (parts.size() < 3) r.malformed();
@@ -454,6 +462,7 @@ void parse_record(std::string_view text, LinkMetadata& out) {
     e.pinned = parse_pinned(r, r.get("pinned"));
     e.carry = r.is_true("carry");
     e.nz = r.is_true("nz");
+    e.preserves = split_csv(r.get("preserves"));
     out.externs.push_back(std::move(e));
   } else if (kind == "share") {
     SlotShare share;
@@ -507,6 +516,14 @@ void parse_record(std::string_view text, LinkMetadata& out) {
                                    .table = r.at("table"),
                                    .width = r.number(r.at("width"), 10),
                                    .count = r.number(r.at("count"), 10)});
+  } else if (kind == "keep") {
+    if (parts.size() != 6) r.malformed();
+    r.read_fields(2);
+    out.keeps.push_back(KeepMeta{.function = parts[1],
+                                 .lo = r.at("lo"),
+                                 .hi = r.at("hi"),
+                                 .nth = r.number(r.at("nth"), 10),
+                                 .label = r.at("label")});
   } else if (kind == "runtime") {
     r.read_fields(1);
     out.hargs_size = r.number(r.at("hargs_size"), 10);

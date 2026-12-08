@@ -349,6 +349,8 @@ f1:
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   PHP
+   SEI
    CLC
    LDA   FP
    ADC   #$0C
@@ -496,6 +498,8 @@ f1:
    STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   PLP
+   LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
    ORA   #$00

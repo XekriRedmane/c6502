@@ -3,7 +3,6 @@
 #include <cstdint>
 #include <functional>
 #include <optional>
-#include <set>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -120,14 +119,6 @@ std::int64_t relax(const elf::SectionPtr& sec, const std::vector<elf::SymbolPtr>
 // the object's symbols, whose mapping symbols mark the data in it.
 std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
                                               const std::vector<elf::SymbolPtr>& symbols);
-
-// Returns the first address from `addr` up at which no offset of
-// `offsets` lands on an address whose low byte is $FF. The NMOS 6502's
-// `JMP ($xxFF)` reads the target's high byte from $xx00, so an object
-// that a `JMP (name+offset)` reads its target from keeps its pointer off
-// such an address. Returns `addr` when every one of the 256 addresses
-// from `addr` up puts some offset there.
-std::int64_t clear_of_page_ends(std::int64_t addr, const std::set<std::int64_t>& offsets);
 
 // Returns the bytes of placed section `p` with its relocations applied.
 // `path` names the object in messages. Throws

@@ -31,7 +31,7 @@ f:
    STA   @0.i
    LDA   #$00
    STA   @0.i+1
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -58,7 +58,7 @@ main:
    LDA   #$02
    RTS
 .if_end@2:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

@@ -97,7 +97,8 @@ std::size_t matches(const std::string& pattern, const std::string& text) {
 
 TEST_CASE("preserves: the type checker rejects a misused promise") {
   const std::vector<std::pair<std::string, std::string>> bad = {
-      {"no address", "[[c6502::preserves_x]] void f(void);\n"},
+      {"int result of a C function in X", "[[c6502::preserves_x]] int f(void);\n"},
+      {"pointer result in X", "[[c6502::preserves_x, c6502::address(0x1000)]] char *f(void);\n"},
       {"int result in X", "[[c6502::preserves_x, c6502::address(0x1000)]] int f(void);\n"},
       {"unsigned int result in X",
        "[[c6502::preserves_x, c6502::address(0x1000)]] unsigned int f(void);\n"},

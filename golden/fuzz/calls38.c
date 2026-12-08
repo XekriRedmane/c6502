@@ -30,9 +30,11 @@ struct s4 f5(signed char p0, unsigned long p1, int * pp, unsigned char py) {
     l0 += ssum("\x7F\x05x", (unsigned char)(p1)) ^ sfwd((unsigned char)(p1), "A");
     int box5 = (int)(l0);
     struct s4 (*fp)(signed char, unsigned long, int *, unsigned char) = f5;
+    __c6502_php(); __c6502_sei();
     struct s4 t0 = fp(((p2) | (p3)), ((int)(p1)), &box5, p1);
     l0 ^= ((long)t0.a + (long)t0.b);
     l0 += box5;
+    __c6502_plp();
     g1 += l0;
     return ((((p1) < (g0))) && ((!0)));
 }
@@ -53,16 +55,20 @@ static bool f3(long p0, register unsigned char p1, register signed char p2) {
     l0 += box5;
     return ((p1) + (((g0) * (l0))));
 }
-int f1(long p0, unsigned long p1, unsigned char py) {
+[[c6502::preserves_y]] int f1(long p0, unsigned long p1, unsigned char py) {
     int l0 = (((~g0)) / ((((g0) ^ (g0))) | 1));
     l0 += py + (((7) * (g1)));
     l0 += ssum("HELLO", (unsigned char)(p0)) ^ sfwd((unsigned char)(((p1) > (g0))), "A");
+    __c6502_php(); __c6502_sei();
     l0 ^= f2(p1, g0, p1);
+    __c6502_plp();
     return ((((p0) >= (g0))) & (((3) == (g0))));
 }
-struct s5 f0(long p0) {
+[[c6502::preserves_y]] struct s5 f0(long p0) {
     unsigned int l0 = ((g0) & (((p0) + (g1))));
+    __c6502_php(); __c6502_sei();
     if (f3(((l0) != (1)), ((p0) / ((g0) | 1)), ((32767) - (l0)))) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     g1 += l0;
     struct s5 r;
     r.a = (long)(((signed char)((~g1))));

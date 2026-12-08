@@ -38,6 +38,7 @@
 #include "binutils/assembler.h"
 #include "binutils/opcodes.h"
 #include "errors.h"
+#include "passes/keep_loops.h"
 #include "passes/runtime_library.h"
 #include "passes/zp_globals.h"
 #include "pyrepr.h"
@@ -171,13 +172,32 @@ elf::ElfFile without_init(const elf::ElfFile& obj) {
 }
 
 link_layout::Unit unit(int k, const std::string& path, const elf::ElfFile& obj,
-                       const std::vector<ItemMeta>& items) {
+                       const std::vector<ItemMeta>& items, const std::vector<KeepMeta>& keeps) {
   link_layout::Unit u;
   u.path = path;
   u.index = k;
   u.items = items;
   for (const ItemMeta& it : items)
     u.sections.insert_or_assign(it.name, item_symbol(obj, it.name)->section);
+  const auto label = [&](const std::string& name) {
+    for (const elf::SymbolPtr& s : obj.symbols) {
+      if (s->name == name && s->section != nullptr) return s;
+    }
+    throw CompileError("LinkError", path + ": the link metadata names the label " + name +
+                                        ", which the object doesn't define");
+  };
+  for (const KeepMeta& keep : keeps) {
+    const elf::SymbolPtr lo = label(keep.lo);
+    const elf::SymbolPtr hi = label(keep.hi);
+    if (lo->section != hi->section || hi->value < lo->value) {
+      throw CompileError("LinkError", path + ": the labels " + keep.lo + " and " + keep.hi +
+                                          " of a `keep` loop aren't in order in one section");
+    }
+    u.keeps.push_back(link_layout::KeepSpan{.section = lo->section.get(),
+                                            .lo = lo->value,
+                                            .hi = hi->value,
+                                            .what = keep_loops::describe(keep)});
+  }
   for (const ItemMeta& it : items) {
     const elf::SectionPtr& sec = u.sections.at(it.name);
     if ((sec->flags & elf::SHF_EXECINSTR) != 0) {

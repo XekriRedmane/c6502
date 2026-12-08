@@ -1797,6 +1797,8 @@ f0:
    LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
+   PHP
+   SEI
    LDA   #$00
    INY
    STA   (FP),Y
@@ -2239,6 +2241,7 @@ f0:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$7B

@@ -6,14 +6,13 @@ __local_check__fail_1	EQU	$81
 __local_check__fail_0	EQU	$82
 __local_check__r_3	EQU	$83
 __local_check__r_2	EQU	$84
-__local_check__r_1	EQU	$85
+__local_check__0	EQU	$87
 __local_check__1	EQU	$88
 __local_check__2	EQU	$89
 __local_check__3	EQU	$8A
-__local_check__4	EQU	$8B
 
 ; @zp-link-meta-begin
-; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4 indirect=false in_cycle=false
+; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check@run1 section=.text local=true zero=false
@@ -128,7 +127,6 @@ check:
    LDA   #$00
    BEQ   .and_end@4
 .and_false@3:
-   LDA   #$00
    STA   HARGS
 .and_end@4:
    STA   HARGS+1
@@ -143,13 +141,13 @@ check:
    BPL   .check@reroll@0
    JSR   sdivmod32
    LDA   HARGS+12
-   STA   __local_check__4
-   LDA   HARGS+13
    STA   __local_check__3
-   LDA   HARGS+14
+   LDA   HARGS+13
    STA   __local_check__2
-   LDA   HARGS+15
+   LDA   HARGS+14
    STA   __local_check__1
+   LDA   HARGS+15
+   STA   __local_check__0
    LDA   v0+1
    BMI   .sx_neg@4
    LDA   #$00
@@ -157,7 +155,7 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__r_1
+   STA   __local_check__r_2
    LDA   v4+3
    BNE   .cmp_true@6
    LDA   v4+2
@@ -166,29 +164,23 @@ check:
    BNE   .cmp_true@6
    LDA   v4
    BNE   .cmp_true@6
-   LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __local_check__r_3
-   LDA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   HARGS+6
-   STA   HARGS+7
+   STA   HARGS+4
    LDA   v0
    STA   HARGS
    LDA   v0+1
    STA   HARGS+1
-   LDA   __local_check__r_1
+   LDA   __local_check__r_2
    STA   HARGS+2
    STA   HARGS+3
-   LDA   __local_check__r_3
-   STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
+   LDY   #$00
+   STY   HARGS+6
+   STA   HARGS+7
    JSR   udivmod32
    LDX   #$03
 .check@reroll@1:
@@ -196,13 +188,13 @@ check:
    STA   HARGS+4,X
    DEX
    BPL   .check@reroll@1
-   LDA   __local_check__4
-   STA   HARGS
    LDA   __local_check__3
-   STA   HARGS+1
+   STA   HARGS
    LDA   __local_check__2
-   STA   HARGS+2
+   STA   HARGS+1
    LDA   __local_check__1
+   STA   HARGS+2
+   LDA   __local_check__0
    JSR   check@run0
    BEQ   .if_end@5
    LDA   __local_check__fail_0
@@ -210,12 +202,12 @@ check:
    STA   __local_check__fail_0
 .if_end@5:
    LDA   v0+1
-   BMI   .sx_neg@11
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@12:
+.sx_done@10:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   #$FF
@@ -225,29 +217,26 @@ check:
    SBC   __local_check__r_2
    LDA   #$7F
    SBC   __local_check__r_3
-   LDA   #$00
-   ROL
-   EOR   #$01
-   BEQ   .if_end@6
+   BCS   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@6:
    LDA   v2+1
+   BMI   .sx_neg@11
+   LDA   #$00
+   BEQ   .sx_done@12
+.sx_neg@11:
+   LDA   #$FF
+.sx_done@12:
+   STA   __local_check__1
+   LDA   v0+1
    BMI   .sx_neg@13
    LDA   #$00
    BEQ   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_check__1
-   LDA   v0+1
-   BMI   .sx_neg@15
-   LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
-   LDA   #$FF
-.sx_done@16:
    STA   __local_check__r_2
    STA   __local_check__r_3
    LDA   v4
@@ -277,15 +266,15 @@ check:
    STA   __local_check__fail_0
 .if_end@9:
    LDA   v3+3
-   BNE   .jcmp_skip@17
+   BNE   .jcmp_skip@15
    LDA   v3+2
-   BNE   .jcmp_skip@17
+   BNE   .jcmp_skip@15
    LDA   v3+1
-   BNE   .jcmp_skip@17
+   BNE   .jcmp_skip@15
    LDA   v3
    CMP   #$01
    BEQ   .if_end@10
-.jcmp_skip@17:
+.jcmp_skip@15:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

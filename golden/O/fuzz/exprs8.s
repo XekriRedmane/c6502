@@ -94,25 +94,16 @@ check:
    STA   __local_check__fail
 .if_end@7:
    LDA   __zpabi_check__v4_1
-   BNE   .thread@0
-   LDA   __zpabi_check__v4_0
-   BEQ   .cmp_true@0
-.thread@0:
+   ORA   __zpabi_check__v4_0
+   BEQ   .cmp_true@1
    TXA
-   JMP   .cmp_end@1
-.cmp_true@0:
+   JMP   .cmp_end@0
+.cmp_true@1:
    LDA   #$01
-.cmp_end@1:
-   STA   __local_check__v2
-   LDA   __local_check__v1
-   EOR   __local_check__v2
-   STA   __local_check__0
-   TXA
-   BNE   .jcmp_skip@3
-   LDA   __local_check__0
+.cmp_end@0:
+   EOR   __local_check__v1
    CMP   #$31
    BEQ   .if_end@8
-.jcmp_skip@3:
    LDA   __local_check__fail
    ORA   #$40
    STA   __local_check__fail

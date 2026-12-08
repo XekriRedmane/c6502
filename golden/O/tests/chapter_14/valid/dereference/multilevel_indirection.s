@@ -210,7 +210,6 @@ main:
    LDA   #$0B
    RTS
 .if_end@10:
-   LDA   #$00
    STA   __local_main__d2
    STA   __local_main__d2+1
    STA   __local_main__d2+2
@@ -373,6 +372,6 @@ main:
    LDA   #$12
    RTS
 .if_end@17:
-   LDX   #$00
+   TAX
    TXA
    RTS

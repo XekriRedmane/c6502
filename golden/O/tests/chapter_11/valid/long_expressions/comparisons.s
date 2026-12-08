@@ -16,8 +16,7 @@ __local_main__0	EQU	$80
 ; call main -> l_eq_l2
 ; call main -> l_geq_2_30
 ; call main -> ulong_max_leq_l
-; item compare_constants section=.text local=false zero=false into=compare_constants@tail1
-; item compare_constants@tail1 section=.text local=true zero=false
+; item compare_constants section=.text local=false zero=false
 ; item compare_constants_2 section=.text local=false zero=false
 ; item ulong_max_leq_l section=.text local=false zero=false
 ; item l_eq_l2 section=.text local=false zero=false
@@ -33,9 +32,6 @@ __local_main__0	EQU	$80
 compare_constants:
    SUBROUTINE
 
-compare_constants@tail1:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -43,7 +39,9 @@ compare_constants@tail1:
 compare_constants_2:
    SUBROUTINE
 
-   JMP   compare_constants@tail1
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 ulong_max_leq_l:
    SUBROUTINE
@@ -101,13 +99,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@0
-   JMP   compare_constants@tail1
+   TAX
+   LDA   #$01
+   RTS
 .if_end@0:
    JSR   compare_constants_2
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -147,7 +147,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:
@@ -155,7 +155,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@5
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@5:
@@ -169,7 +169,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@6
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@6:

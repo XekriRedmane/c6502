@@ -350,7 +350,6 @@ init_game_data:
    STA   WIPE_MODE
    STA   GUARD_RESURRECT_COL
    STA   DEMO_MOVE_TURNS
-   LDA   #<DEMO_MOVES
    STA   DEMO_PTR
    LDA   #>DEMO_MOVES
    STA   DEMO_PTR+1
@@ -533,13 +532,12 @@ reset_game:
    JSR   clear_hgr1
    LDA   #$20
    STA   DRAW_PAGE
-   LDA   #<SPLASH_SCREEN
-   STA   __local_reset_game__p_0
    LDA   #>SPLASH_SCREEN
    STA   __local_reset_game__p_1
    LDA   #$00
    STA   GAME_MODE
    STA   DISK_LEVEL_LOC
+   STA   __local_reset_game__p_0
    STA   __local_reset_game__row
 .reset_game@rot@3:
    LDX   #$20

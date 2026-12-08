@@ -538,7 +538,7 @@ main:
    BPL   .main@reroll@1
    LDA   #$00
    STA   __local_main__l22
-   LDX   #$00
+   TAX
 .loop@15_continue:
    TXA
    CLC
@@ -636,7 +636,7 @@ main:
    STA   z4+1
    STA   z4+2
    STA   z4+3
-   LDX   #$00
+   TAX
 .loop@16_start:
    LDA   __local_main__l22
    SEC

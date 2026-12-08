@@ -12,9 +12,9 @@ __local_ssum__s	EQU	$86
 __local_ssum__3	EQU	$87
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=true in_cycle=false
-; def f1 params= locals= indirect=true in_cycle=false
-; def f2 params= locals= indirect=true in_cycle=false
+; def f0 params= locals= indirect=true in_cycle=false preserves=X
+; def f1 params= locals= indirect=true in_cycle=false preserves=Y
+; def f2 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
@@ -187,6 +187,8 @@ f3:
 f2:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 15 arg bytes, 4 local bytes, 2 callee-saved bytes
    SEC
    LDA   SSP
@@ -464,9 +466,7 @@ f2:
    LDA   $8F
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C1
-   EOR   $80
+   EOR   $C1
    STA   $81
    LDY   #$03
    LDA   (FP),Y
@@ -487,8 +487,6 @@ f2:
    LDY   #$08
    LDA   (FP),Y
    ORA   $80
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -516,11 +514,17 @@ f2:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 2 local bytes
    SEC
    LDA   SSP
@@ -609,9 +613,7 @@ f1:
    LDA   $8A
    BEQ   .and_false@2
    LDA   #$01
-   BNE   .and_end@3
 .and_false@2:
-   LDA   #$00
 .and_end@3:
    STA   $80
    SEC
@@ -692,8 +694,6 @@ f1:
    SBC   (FP),Y
    LDA   #$00
    ROL
-
-   ; epilogue
    PHA
    CLC
    LDA   FP
@@ -711,11 +711,17 @@ f1:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f0:
    SUBROUTINE
 
+   TXA
+   PHA
    ; prologue: 3 arg bytes, 6 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
@@ -779,9 +785,7 @@ f0:
    ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   BNE   .and_end@5
 .and_false@4:
-   LDA   #$00
 .and_end@5:
    STA   $C0
    LDY   #$09
@@ -813,7 +817,6 @@ f0:
    INY
    ORA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
@@ -857,9 +860,9 @@ f0:
    INY
    STA   (FP),Y
    LDA   #<f3
-   STA   $85
+   STA   $83
    LDA   #>f3
-   STA   $86
+   STA   $84
    LDY   #$0A
    LDA   (FP),Y
    DEY
@@ -869,12 +872,6 @@ f0:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   $84
-   LDA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
-   STA   $83
    STA   $82
    CLC
    LDA   FP
@@ -913,16 +910,14 @@ f0:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDA   $84
+   LDA   $82
    INY
    STA   (SSP),Y
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $83
    INY
    STA   (SSP),Y
-   LDA   $82
    INY
    STA   (SSP),Y
    LDA   $80
@@ -935,9 +930,9 @@ f0:
    LDA   (FP),Y
    LDY   #$10
    STA   (SSP),Y
-   LDA   $85
+   LDA   $83
    STA   DPTR
-   LDA   $86
+   LDA   $84
    STA   DPTR+1
    JSR   icall
    LDY   #$09
@@ -960,12 +955,12 @@ f0:
    STA   $83
    LDA   $80
    STA   $82
-   BMI   .sx_neg@17
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@18:
+.sx_done@16:
    STA   $81
    STA   $80
    LDA   $83
@@ -983,8 +978,6 @@ f0:
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+12
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -1014,6 +1007,10 @@ f0:
    TXA
    STA   FP
    PLA
+   TAY
+   PLA
+   TAX
+   TYA
    RTS
 
 main:
@@ -1039,12 +1036,12 @@ main:
    STA   $84
    LDA   g0
    STA   $83
-   BMI   .sx_neg@19
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@20:
+.sx_done@18:
    STA   $82
    STA   $81
    STA   $80

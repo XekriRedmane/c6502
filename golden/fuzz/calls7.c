@@ -26,8 +26,10 @@ static struct s1 f3(const char *ps [[c6502::inline_string(self_contained)]], sig
     signed char l3 = ((g0) == (((p1) - (l0))));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l2 ^= f4(&box4, ((l2) / ((l2) | 1)), ((g0) < (p1)), (~p1), ((unsigned char)(l2)), "HELLO");
     l2 += box4;
+    __c6502_plp();
     return (struct s1){(unsigned char)((!((l0) < (p1))))};
 }
 [[c6502::return_bool_in_carry]] static bool f2(int * pp) {
@@ -36,9 +38,13 @@ static struct s1 f3(const char *ps [[c6502::inline_string(self_contained)]], sig
     long l2 = ((((3) > (l0))) == (((l0) > (l1))));
     *pp += (int)(((1) != (l0)));
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l1 ^= f4(&box4, (*pp), ((l1) / ((g0) | 1)), ((l2) < (255)), 255, "A");
     l1 += box4;
+    __c6502_plp();
+    __c6502_php(); __c6502_sei();
     l2 ^= (f3("", ((l0) % ((l2) | 1)), ((l1) % (((*pp)) | 1)), g0)).a;
+    __c6502_plp();
     g0 += l2;
     return ((l0) && (((l0) == (l1))));
 }

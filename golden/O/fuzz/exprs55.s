@@ -36,9 +36,7 @@ check:
 
    LDA   v3
    ORA   v2
-   STA   __local_check__fail_1
-   LDA   v1
-   EOR   __local_check__fail_1
+   EOR   v1
    STA   __local_check__r
    LDA   v1+1
    BMI   .sx_neg@0
@@ -78,7 +76,6 @@ check:
    BNE   .or_true@2
    LDA   v3
    BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
@@ -114,7 +111,7 @@ check:
    LDX   #$01
    BNE   .and_end@9
 .and_false@8:
-   LDX   #$00
+   TAX
 .and_end@9:
    LDA   #$00
    STA   __local_check__3
@@ -143,13 +140,8 @@ check:
    SBC   v5+2
    LDA   #$00
    ROL
-   STA   __local_check__r
-   LDA   #$00
-   BNE   .jcmp_skip@7
-   LDA   __local_check__r
    CMP   #$01
    BEQ   .if_end@10
-.jcmp_skip@7:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

@@ -26,6 +26,6 @@ main:
    LDA   #$01
    RTS
 .jcmp_skip@2:
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS

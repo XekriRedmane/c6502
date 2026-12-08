@@ -78,8 +78,7 @@ and:
    LDX   #$00
    RTS
 .and_false@1:
-   LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 or:
@@ -97,8 +96,7 @@ or:
    ORA   __zpabi_or__l2_6
    ORA   __zpabi_or__l2_7
    BNE   .or_true@3
-   LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .or_true@3:
    LDA   #$01
@@ -122,7 +120,6 @@ main:
    LDA   #$01
    RTS
 .if_end@5:
-   LDA   #$00
    STA   __zpabi_not__l_0
    STA   __zpabi_not__l_1
    STA   __zpabi_not__l_2
@@ -131,7 +128,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@6
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@6:
@@ -145,7 +142,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@7:
@@ -192,13 +189,13 @@ main:
    STA   __zpabi_or__l2_5
    STA   __zpabi_or__l2_6
    STA   __zpabi_or__l2_7
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   or
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@10
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@10:
@@ -230,7 +227,7 @@ if_cond:
    LDA   #$01
    RTS
 .if_end@0:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

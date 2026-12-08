@@ -90,11 +90,9 @@ bool is_truth_valued(const Exp& exp);
 // which names memory the program doesn't own.
 void check_unowned_object(const std::string& name, const InitialValue& initial,
                           const std::optional<Int>& address);
-// Throws for `preserves_x` or `preserves_y` on a function without an
-// address, and for `preserves_x` on a function whose result comes back
-// with a high byte in X. `types` may be null.
-void check_preserves(const std::string& name, const Type& ftype,
-                     const std::optional<Int>& address, const NameSet& preserves,
+// Throws for `preserves_x` on a function whose result may come back
+// with a byte in X. `types` may be null.
+void check_preserves(const std::string& name, const Type& ftype, const NameSet& preserves,
                      const TypeTable* types);
 // Returns the size of the value member, 1 or 2, when `ret` is a struct
 // that a `return_bool_in_carry` function may return (exactly two
@@ -378,6 +376,12 @@ class TypeChecker {
   Type check_stdbit_call(c99_ast::FunctionCall& exp);
   Type check_bin_to_bcd_call(c99_ast::FunctionCall& exp);
   Type check_bcd_call(c99_ast::FunctionCall& exp);
+  Type check_bcd_ckd_call(c99_ast::FunctionCall& exp);
+  // Checks the packed BCD operands `exp.args[first:]` and converts them
+  // to the result type, which is `target` when given and otherwise the
+  // widest operand type. Returns the result type.
+  Type check_bcd_operands(c99_ast::FunctionCall& exp, std::size_t first,
+                          const std::optional<Type>& target);
   c99_ast::FunType check_callee(c99_ast::IndirectCall& exp);
   bool is_bool_var(const Exp& exp) const;
   bool is_carry_call(const Exp& exp) const;

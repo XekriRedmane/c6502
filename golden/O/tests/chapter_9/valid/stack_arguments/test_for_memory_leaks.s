@@ -130,7 +130,7 @@ main:
    STA   __zpabi_lots_of_args__m_1
    STA   __zpabi_lots_of_args__n_1
    STA   __zpabi_lots_of_args__o_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   lots_of_args
    TAY

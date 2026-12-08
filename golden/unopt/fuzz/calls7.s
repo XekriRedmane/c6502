@@ -1247,6 +1247,8 @@ f3:
    LDA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
+   PHP
+   SEI
    CLC
    LDA   FP
    ADC   #$3E
@@ -1508,6 +1510,7 @@ f3:
    STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
+   PLP
    LDY   #$10
    LDA   (FP),Y
    LDY   #$68
@@ -1903,6 +1906,8 @@ f2:
    LDA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
+   PHP
+   SEI
    CLC
    LDA   FP
    ADC   #$29
@@ -2164,6 +2169,9 @@ f2:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   PLP
+   PHP
+   SEI
    LDY   #$05
    LDA   (FP),Y
    LDY   #$53
@@ -2435,6 +2443,7 @@ f2:
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   PLP
    LDA   g0
    LDY   #$7D
    STA   (FP),Y

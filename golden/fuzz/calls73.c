@@ -1,6 +1,6 @@
 _BitInt(37) g0 = 144;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-unsigned long f4(int * pp, int p0, unsigned int p1) {
+[[c6502::preserves_x, c6502::preserves_y]] unsigned long f4(int * pp, int p0, unsigned int p1) {
     unsigned int l0 = ((p1) >= (((unsigned long)(p0))));
     int l1 = ((32767) / ((((l0) / ((p0) | 1))) | 1));
     long l2 = ((p0) | (g0));
@@ -24,7 +24,7 @@ bool f2(unsigned _BitInt(7) p0, int p1, signed char p2, long p3) {
     l0 += rec(3, (int)(((unsigned int)(2))));
     return ((((l1) & (l1))) & (((p3) == (l1))));
 }
-static bool f1(signed char p0, unsigned _BitInt(7) p1, unsigned long p2) {
+[[c6502::preserves_x, c6502::preserves_y]] static bool f1(signed char p0, unsigned _BitInt(7) p1, unsigned long p2) {
     unsigned char l0 = ((((p1) << ((p0) & 7))) < (((p2) >> ((100) & 7))));
     l0 ^= f3();
     g0 += l0;

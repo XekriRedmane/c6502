@@ -22,12 +22,12 @@ set_foo_to_positive_num:
 
    STA   __local_set_foo_to_positive_num__a_0
    TXA
-   BPL   .if_end@0
-   RTS
+   BMI   .set_foo_to_positive_num@rts@0
 .if_end@0:
    STA   foo+1
    LDA   __local_set_foo_to_positive_num__a_0
    STA   foo
+.set_foo_to_positive_num@rts@0:
    RTS
 
 do_nothing:
@@ -48,7 +48,7 @@ main:
    LDA   #$01
    RTS
 .if_end@1:
-   LDX   #$00
+   TAX
    LDA   #$0C
    JSR   set_foo_to_positive_num
    LDA   foo+1

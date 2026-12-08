@@ -136,7 +136,6 @@ kill_aliased:
    TXA
    RTS
 .if_end@0:
-   LDA   #$00
    STA   __local_kill_aliased__d
    STA   __local_kill_aliased__d+1
    STA   __local_kill_aliased__d+2
@@ -263,7 +262,6 @@ main:
    LDA   #$02
    RTS
 .if_end@3:
-   LDA   #$00
    STA   __local_main__d
    STA   __local_main__d+1
    STA   __local_main__d+2
@@ -312,7 +310,7 @@ main:
    LDA   #$04
    RTS
 .if_end@5:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

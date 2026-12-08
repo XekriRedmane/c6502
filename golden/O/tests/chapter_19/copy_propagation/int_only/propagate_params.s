@@ -60,7 +60,7 @@ set_globvar:
    STA   globl
    LDA   #$00
    STA   globl+1
-   LDX   #$00
+   TAX
    RTS
 
 target:
@@ -105,7 +105,7 @@ main:
    STA   __zpabi_target__b_0
    LDA   #$00
    STA   __zpabi_target__b_1
-   LDX   #$00
+   TAX
    LDA   #$05
    JSR   target
    STA   __local_main__1

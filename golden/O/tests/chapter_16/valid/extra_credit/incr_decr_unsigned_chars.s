@@ -21,7 +21,7 @@ main:
    STA   __local_main__0
    LDA   #$00
    BEQ   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@1:
@@ -55,6 +55,6 @@ main:
    LDA   #$09
    RTS
 .if_end@8:
-   LDX   #$00
+   TAX
    TXA
    RTS

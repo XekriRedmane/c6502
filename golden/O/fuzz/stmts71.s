@@ -37,12 +37,11 @@ __local_main__l22	EQU	$92
 __local_f8__0	EQU	$94
 __local_f8__p9_1	EQU	$96
 __local_f8__p9_0	EQU	$97
-__local_f8__4	EQU	$9A
-__local_mix__2	EQU	$9D
+__local_mix__2	EQU	$9A
 
 ; @zp-link-meta-begin
 ; def f14 params=__zpabi_f14__p15_0,__zpabi_f14__p15_1,__zpabi_f14__p16,__zpabi_f14__p17_0,__zpabi_f14__p17_1 locals=__local_f14__l19,__local_f14__0,__local_f14__1,__local_f14__2,__local_f14__3,__local_f14__4,__local_f14__5,__local_f14__6,__local_f14__i21,__local_f14__7,__local_f14__p16,__local_f14__8 indirect=false in_cycle=false param_regs=A,X,Y,, nz=true
-; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p10_0,__zpabi_f8__p10_1 locals=__local_f8__0,__local_f8__1,__local_f8__p9_1,__local_f8__p9_0,__local_f8__2,__local_f8__3,__local_f8__4 indirect=false in_cycle=false param_regs=A,X,,
+; def f8 params=__zpabi_f8__p9_0,__zpabi_f8__p9_1,__zpabi_f8__p10_0,__zpabi_f8__p10_1 locals=__local_f8__0,__local_f8__1,__local_f8__p9_1,__local_f8__p9_0 indirect=false in_cycle=false param_regs=A,X,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -271,21 +270,15 @@ f8:
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
-   STA   __local_f8__4
+   STA   ga6+24
    LDA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
-   LDX   __local_f8__4
-   STX   ga6+24
-   LDX   #$00
-   STX   ga6+25
-   STA   ga6+26
-   STA   ga6+27
-   STA   ga6+28
-   STA   ga6+29
-   STA   ga6+30
-   AND   #$07
+   STA   ga6+25
+   LDY   #$00
+   STY   ga6+26
+   STY   ga6+27
+   STY   ga6+28
+   STY   ga6+29
+   STY   ga6+30
    STA   ga6+31
    LDA   #$01
    STA   __zpabi_mix__v_0
@@ -298,12 +291,12 @@ f8:
    DEC   g1+1
 .carry_inc@0:
    LDA   gs7+3
-   BMI   .sx_neg@15
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@16:
+.sx_done@14:
    TAY
    LDA   gs7+3
    CLC
@@ -333,41 +326,11 @@ f14:
    STA   __local_f14__0
    LDA   #$03
    STA   __local_f14__i21
-.loop@0_start:
-   LDA   __local_f14__i21
-   BEQ   .loop@0_break
+.f14@rot@0:
    LDA   g2
-   LDX   g2+1
-   STX   __local_f14__1
-   LDX   g2+2
-   STX   __local_f14__0
-   LDX   g2+3
-   STX   __local_f14__l19
-   ORA   __local_f14__1
-   ORA   __local_f14__0
-   ORA   __local_f14__l19
-   BEQ   .lnot_true@17
-   LDA   #$00
-   BEQ   .lnot_end@18
-.lnot_true@17:
-   LDA   #$01
-.lnot_end@18:
-   AND   #$07
-   CMP   #$05
-   BEQ   .case@2
-   CMP   #$06
-   BEQ   .case@3
-   BNE   .switch@1_break
-.case@2:
-.case@3:
-   LDA   g1
-   SEC
-   SBC   #$03
-   STA   g1
-   BCS   .carry_inc@1
-   DEC   g1+1
-.carry_inc@1:
-.switch@1_break:
+   LDA   g2+1
+   LDA   g2+2
+   LDA   g2+3
    LDX   #$07
 .f14@reroll@0:
    LDA   ga6+8,X
@@ -387,8 +350,7 @@ f14:
    AND   #$07
    STA   ga6+15
    DEC   __local_f14__i21
-   JMP   .loop@0_start
-.loop@0_break:
+   BNE   .f14@rot@0
    LDA   ga6+26
    STA   __local_f14__6
    LDA   ga6+27
@@ -407,19 +369,19 @@ f14:
    STA   __local_f14__0
    LDA   ga6+25
    ADC   gs7+2
-   BCC   .carry_inc@2
+   BCC   .carry_inc@1
    INC   __local_f14__6
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   __local_f14__5
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   __local_f14__4
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   __local_f14__3
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   __local_f14__2
-   BNE   .carry_inc@2
+   BNE   .carry_inc@1
    INC   __local_f14__1
-.carry_inc@2:
+.carry_inc@1:
    STA   ga6+9
    LDA   __local_f14__0
    STA   ga6+8
@@ -440,7 +402,7 @@ f14:
    STA   __zpabi_f8__p10_0
    LDA   #$00
    STA   __zpabi_f8__p10_1
-   LDX   #$00
+   TAX
    LDA   z5
    JSR   f8
    LDA   g2
@@ -450,7 +412,7 @@ f14:
    LDA   g2+3
    LDA   #$00
    STA   __zpabi_f8__p10_1
-   LDX   #$00
+   TAX
    LDA   #$FF
    JSR   f8
    LDA   @9.s20
@@ -465,13 +427,13 @@ f14:
    CLC
    ADC   #$FF
    STA   __local_f14__l19
-   BCC   .carry_inc@3
+   BCC   .carry_inc@2
    INC   __local_f14__2
-   BNE   .carry_inc@3
+   BNE   .carry_inc@2
    INC   __local_f14__1
-   BNE   .carry_inc@3
+   BNE   .carry_inc@2
    INC   __local_f14__0
-.carry_inc@3:
+.carry_inc@2:
    STA   g3
    LDA   __local_f14__2
    STA   g3+1

@@ -50,6 +50,9 @@
 //     a step of A goes through `CLC; ADC #1`.
 //   * `Push(Reg(A))` is `PHA`, `Pop(Reg(A))` is `PLA`, `PushStatus` is
 //     `PHP`, and `PullStatus` is `PLP`.
+//   * `SetInterruptDisable` is `SEI` and `ClearInterruptDisable` is
+//     `CLI`, which only the builtins `__c6502_sei` and `__c6502_cli`
+//     make.
 //   * `SetDecimal` is `SED` and `ClearDecimal` is `CLD`, which only the
 //     expansion of a packed BCD `DecimalArith` makes.
 //   * `StackPointerToX` is `TSX`, which only two runtime helpers write,
@@ -1079,6 +1082,10 @@ Lines Emitter::instruction(const ir::Type_instruction& instr) const {
       return {instr_line("SED")};
     case ir::Kind_instruction::ClearDecimal:
       return {instr_line("CLD")};
+    case ir::Kind_instruction::SetInterruptDisable:
+      return {instr_line("SEI")};
+    case ir::Kind_instruction::ClearInterruptDisable:
+      return {instr_line("CLI")};
     case ir::Kind_instruction::StackPointerToX:
       return {instr_line("TSX")};
     case ir::Kind_instruction::XToStackPointer:

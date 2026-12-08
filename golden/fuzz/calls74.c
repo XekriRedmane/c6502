@@ -13,7 +13,7 @@ bool f1(void) {
     g0 += l0;
     return ((((g1) >= (l0))) ^ (g0));
 }
-[[c6502::return_bool_in_carry]] static bool f0(int p0, unsigned int p1, unsigned char p2, int p3, unsigned char py) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] static bool f0(int p0, unsigned int p1, unsigned char p2, int p3, unsigned char py) {
     unsigned long l0 = (~p1);
     signed char l1 = ((signed char)(((p1) ^ (g0))));
     unsigned int l2 = 2;

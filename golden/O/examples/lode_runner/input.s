@@ -222,6 +222,7 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@lo section=.rodata local=true zero=false merge=true
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item __zp_init section=.text local=false zero=false
+; keep check_joystick_or_delay lo=.keep@0_lo hi=.keep@0_hi nth=1 label=.loop@24_keep1_start
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=
@@ -299,12 +300,12 @@ read_paddles:
 .if_end@1:
    LDA   PADDL
    ORA   PADDL+1
-   BMI   .if_end@2
-   RTS
+   BPL   .read_paddles@rts@0
 .if_end@2:
    LDA   PADDLE_VALUES
    ORA   PADDLE_VALUES+1
    BPL   .loop@0_start
+.read_paddles@rts@0:
    RTS
 
 past_threshold:
@@ -677,9 +678,11 @@ check_joystick_or_delay:
    LDX   #$02
 .check_joystick_or_delay@rot@4:
    LDY   #$00
-.loop@24_keep_start:
+.keep@0_lo:
+.loop@24_keep1_start:
    DEY
-   BNE   .loop@24_keep_start
+   BNE   .loop@24_keep1_start
+.keep@0_hi:
    DEX
    BNE   .check_joystick_or_delay@rot@4
    BEQ   .if_end@54
@@ -728,12 +731,12 @@ poll_for_key:
    JSR   check_joystick_or_delay
    BCC   .if_end@58
    LDA   __local_poll_for_key__joystick_ends
-   BEQ   .if_end@58
-   RTS
+   BNE   .poll_for_key@rts@0
 .if_end@58:
    DEC   __local_poll_for_key__n
    BNE   .poll_for_key@rot@6
    CLC
+.poll_for_key@rts@0:
    RTS
 
 wait_for_key:
@@ -812,8 +815,7 @@ detect_lack_of_joystick:
 .detect_lack_of_joystick@rot@7:
    LDA   PADDL
    ORA   PADDL+1
-   BMI   .if_end@65
-   RTS
+   BPL   .detect_lack_of_joystick@rts@0
 .if_end@65:
    LDA   __local_detect_lack_of_joystick__n_0
    SEC
@@ -826,6 +828,7 @@ detect_lack_of_joystick:
    BNE   .detect_lack_of_joystick@rot@7
    LDA   #$CB
    STA   INPUT_MODE
+.detect_lack_of_joystick@rts@0:
    RTS
 
 VALID_KEY_COMMANDS:

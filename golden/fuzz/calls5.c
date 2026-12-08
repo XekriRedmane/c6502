@@ -7,7 +7,7 @@ struct s5 { long a; unsigned char b; int c; };
 int g0 = 176;
 unsigned long g1 = 166;
 long g2 = 7;
-static unsigned int f4(register unsigned char p0, int * pp, unsigned char py) {
+[[c6502::preserves_y]] static unsigned int f4(register unsigned char p0, int * pp, unsigned char py) {
     unsigned int l0 = g0;
     unsigned char l1 = l0;
     *pp += (int)(((g1) < (1000)));
@@ -33,12 +33,15 @@ signed char f2(unsigned char p0, register signed char p1, unsigned long p2, unsi
     l1 ^= ((long)t0.a);
     return ((((g2) == (p2))) != (((l1) > (3))));
 }
-static struct s3 f1(register unsigned int p0, unsigned char p1) {
+static struct s3 f1(register unsigned int p0, bool pc [[c6502::in_carry]], unsigned char p1) {
     unsigned long l0 = ((((g1) << ((g2) & 7))) & (((long)(g1))));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? ((~0)) : 7;
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l0 += (f4(((g1) - (2)), &box4, ((100) * (1)))) + it;
     l0 += box4;
+    __c6502_plp();
     struct s3 r;
     r.a = (int)(((((p0) > (p1))) >= (g0)));
     return r;

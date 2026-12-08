@@ -153,6 +153,8 @@ struct SetDecimal;
 struct ClearDecimal;
 struct PushStatus;
 struct PullStatus;
+struct SetInterruptDisable;
+struct ClearInterruptDisable;
 struct Xor;
 struct And;
 struct Or;
@@ -171,7 +173,7 @@ struct LoadAddress;
 struct Comment;
 struct Blank;
 struct XToStackPointer;
-using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, JumpIndirect, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
+using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, SetInterruptDisable, ClearInterruptDisable, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, JumpIndirect, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -234,6 +236,12 @@ struct PushStatus {
 };
 struct PullStatus {
   bool operator==(const PullStatus& other) const;
+};
+struct SetInterruptDisable {
+  bool operator==(const SetInterruptDisable& other) const;
+};
+struct ClearInterruptDisable {
+  bool operator==(const ClearInterruptDisable& other) const;
 };
 struct Xor {
   Type_operand src1;
@@ -448,6 +456,8 @@ enum class Kind_instruction : std::uint8_t {
   ClearDecimal,
   PushStatus,
   PullStatus,
+  SetInterruptDisable,
+  ClearInterruptDisable,
   Xor,
   And,
   Or,
@@ -643,6 +653,12 @@ inline bool PushStatus::operator==(const PushStatus&) const {
 inline bool PullStatus::operator==(const PullStatus&) const {
   return true;
 }
+inline bool SetInterruptDisable::operator==(const SetInterruptDisable&) const {
+  return true;
+}
+inline bool ClearInterruptDisable::operator==(const ClearInterruptDisable&) const {
+  return true;
+}
 inline bool Xor::operator==(const Xor& other) const {
   return src1 == other.src1
       && src2 == other.src2
@@ -827,6 +843,10 @@ void write(::c6502::asdl::Writer& w, const PushStatus& v);
 PushStatus read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PushStatus>);
 void write(::c6502::asdl::Writer& w, const PullStatus& v);
 PullStatus read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PullStatus>);
+void write(::c6502::asdl::Writer& w, const SetInterruptDisable& v);
+SetInterruptDisable read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SetInterruptDisable>);
+void write(::c6502::asdl::Writer& w, const ClearInterruptDisable& v);
+ClearInterruptDisable read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<ClearInterruptDisable>);
 void write(::c6502::asdl::Writer& w, const Xor& v);
 Xor read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Xor>);
 void write(::c6502::asdl::Writer& w, const And& v);
@@ -954,6 +974,8 @@ void repr(std::string& out, const SetDecimal& v);
 void repr(std::string& out, const ClearDecimal& v);
 void repr(std::string& out, const PushStatus& v);
 void repr(std::string& out, const PullStatus& v);
+void repr(std::string& out, const SetInterruptDisable& v);
+void repr(std::string& out, const ClearInterruptDisable& v);
 void repr(std::string& out, const Xor& v);
 void repr(std::string& out, const And& v);
 void repr(std::string& out, const Or& v);
@@ -1038,6 +1060,8 @@ void pretty(std::string& out, const SetDecimal& v, int depth);
 void pretty(std::string& out, const ClearDecimal& v, int depth);
 void pretty(std::string& out, const PushStatus& v, int depth);
 void pretty(std::string& out, const PullStatus& v, int depth);
+void pretty(std::string& out, const SetInterruptDisable& v, int depth);
+void pretty(std::string& out, const ClearInterruptDisable& v, int depth);
 void pretty(std::string& out, const Xor& v, int depth);
 void pretty(std::string& out, const And& v, int depth);
 void pretty(std::string& out, const Or& v, int depth);

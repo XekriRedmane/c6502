@@ -449,7 +449,6 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .tail@0
-   LDA   #$00
    STA   __local_main__arr
    STA   __local_main__arr+1
    LDY   #$01
@@ -484,7 +483,9 @@ main:
    LDA   __local_main__1
    RTS
 .if_end@12:
-   JMP   assign_in_index@tail0
+   TAX
+   TXA
+   RTS
 
 @3.index:
    DS.B  2

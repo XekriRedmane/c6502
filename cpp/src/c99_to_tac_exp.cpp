@@ -264,10 +264,10 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
       const auto& s = std::get<c99::ForStmt>(stmt);
       std::string label = s.label;
       if (s.loop_attribute == "keep") {
-        // `[[c6502::keep]]`: the labels carry `kKeepLoopMark`, which
-        // dead-loop elimination reads.
-        keep_loops.insert(label);
-        label += kKeepLoopMark;
+        keep_count += 1;
+        const std::string marked = label + std::string(kKeepLoopMark) + std::to_string(keep_count);
+        keep_loops.insert_or_assign(label, marked);
+        label = marked;
       }
       const std::string start = start_label(label);
       const std::string cont = continue_label(label);
@@ -739,6 +739,10 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // The reset is the function's `FunAttr.reset_stack`, which code
       // generation puts in front of the whole function.
       if (f.name == builtin_functions::kResetStack) {
+        return std::nullopt;
+      }
+      if (builtin_functions::is_status_builtin(f.name)) {
+        instrs.push_back(tac::FunctionCall{.name = f.name});
         return std::nullopt;
       }
       if (builtin_functions::is_builtin(f.name)) {

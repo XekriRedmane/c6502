@@ -71,3 +71,36 @@ TEST_CASE("inc_low_byte_test leaves other shapes alone") {
               R"(Label(".t") )" + kRet);
   }
 }
+
+TEST_CASE("inc_low_byte_test moves a test of the whole value onto the chain") {
+  // `++n != 0` on 16 bits: `LDA n; ORA n+1` after the chain.
+  const std::string ora = R"(Or(Data("P" 1) Reg(A)) )";
+  SUBCASE("BNE goes from every INC") {
+    CHECK(run(kChain2 + kLdaM0 + ora + R"(Branch(NE ".t") )" + kBody + R"(Label(".t") )" +
+              kRet) == expect(R"(Inc(Data("P" 0)) Branch(NE ".t") Inc(Data("P" 1))
+                                 Branch(NE ".t") )" +
+                              kBody + R"(Label(".t") )" + kRet));
+  }
+  SUBCASE("BEQ goes from the last INC") {
+    CHECK(run(kChain2 + kLdaM0 + ora + R"(Branch(EQ ".t") )" + kBody + R"(Label(".t") )" +
+              kRet) == expect(R"(Inc(Data("P" 0)) Branch(NE ".d") Inc(Data("P" 1))
+                                 Branch(EQ ".t") Label(".d") )" +
+                              kBody + R"(Label(".t") )" + kRet));
+  }
+  SUBCASE("the bytes read in the other order") {
+    CHECK(run(kChain2 + R"(Mov(Data("P" 1) Reg(A) false) Or(Data("P" 0) Reg(A)) Branch(NE ".t") )" +
+              kBody + R"(Label(".t") )" + kRet) ==
+          expect(R"(Inc(Data("P" 0)) Branch(NE ".t") Inc(Data("P" 1)) Branch(NE ".t") )" + kBody +
+                 R"(Label(".t") )" + kRet));
+  }
+  SUBCASE("kept when N is read where the value isn't 0") {
+    const std::string text = kChain2 + kLdaM0 + ora + R"(Branch(NE ".t") )" + kBody +
+                             R"(Label(".t") Branch(MI ".m") Label(".m") )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept when the test reads a byte the chain doesn't increment") {
+    const std::string text = kChain2 + kLdaM0 + R"(Or(Data("Q" 0) Reg(A)) Branch(NE ".t") )" +
+                             kBody + R"(Label(".t") )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}

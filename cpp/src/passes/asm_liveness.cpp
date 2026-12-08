@@ -285,7 +285,8 @@ bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
         continue;
       }
       if (reads_c &&
-          isa<ir::Add, ir::Sub, ir::RotateLeft, ir::RotateRight>(instr)) {
+          (isa<ir::Add, ir::Sub, ir::RotateLeft, ir::RotateRight>(instr) ||
+           passes_carry(instr))) {
         return false;
       }
       if (const auto* ret = as<ir::Ret>(instr)) {
@@ -328,10 +329,12 @@ bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
 enum class Flag { kC, kV };
 
 // Returns whether `instr` reads the flag before it may write it. ADC,
-// SBC, ROL, and ROR read C, and no instruction but a branch reads V.
+// SBC, ROL, and ROR read C, and so does a call that passes an argument
+// in C. No instruction but a branch reads V.
 bool flag_reader(const ir::Type_instruction& instr, Flag flag) {
   return flag == Flag::kC &&
-         isa<ir::Add, ir::Sub, ir::RotateLeft, ir::RotateRight>(instr);
+         (isa<ir::Add, ir::Sub, ir::RotateLeft, ir::RotateRight>(instr) ||
+          passes_carry(instr));
 }
 
 bool flag_branch(const ir::Type_condition& cond, Flag flag) {
@@ -610,6 +613,16 @@ bool returns_carry(const ir::Type_instruction& instr) {
   }
   if (const auto* ret = as<ir::Return>(instr)) {
     return ret->save_c;
+  }
+  return false;
+}
+
+bool passes_carry(const ir::Type_instruction& instr) {
+  if (const auto* call = as<ir::Call>(instr)) {
+    return contains(call->reg_args, "C");
+  }
+  if (const auto* jump = as<ir::Jump>(instr)) {
+    return contains(jump->reg_args, "C");
   }
   return false;
 }

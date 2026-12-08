@@ -6698,7 +6698,7 @@ setup_data_iob:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #<SCENE_TEXT_DATA
+   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    LDA   #>SCENE_TEXT_DATA
@@ -7933,7 +7933,7 @@ setup_slot_iob:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #<LOCATIONS
+   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    LDA   #>LOCATIONS

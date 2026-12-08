@@ -19,7 +19,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     g0 += k;
     return ssum(s, k);
 }
-long f4(unsigned long p0, unsigned char p1, long p2) {
+[[c6502::preserves_y]] long f4(unsigned long p0, unsigned char p1, long p2) {
     int l0 = ((((p2) && (p1))) & (((p0) | (7))));
     unsigned char l1 = p2;
     unsigned int l2 = ((((l0) * (7))) > (p1));
@@ -37,7 +37,7 @@ bool f3(register unsigned int p0, int * pp, unsigned char py) {
     l0 += py + ((((*pp)) % ((1) | 1)));
     return ((((l0) >= (ry))) & (((2) > ((*pp)))));
 }
-struct s1 f2(unsigned int p0, register unsigned int p1, int p2) {
+[[c6502::preserves_y]] struct s1 f2(unsigned int p0, register unsigned int p1, int p2) {
     signed char l0 = ((((g0) + (p0))) >= (((p1) ^ (g0))));
     unsigned long l1 = p1;
     unsigned char l2 = ((((l1) >= (32767))) && (((0) & (l0))));
@@ -54,12 +54,13 @@ unsigned long f1(register int p0, long p1, int p2) {
     l2 += ssum("\x7F\x05x", (unsigned char)(((l2) % ((p2) | 1)))) ^ sfwd((unsigned char)(((p1) / ((p1) | 1))), "ab cd ef gh");
     return l0;
 }
-unsigned long f0(register unsigned char p0) {
+unsigned long f0(register unsigned char p0, bool pc [[c6502::in_carry]]) {
     int l0 = (((-p0)) != (g0));
     int l1 = (~l0);
     int l2 = ((((signed char)(g0))) ^ (((l1) - (l0))));
     signed char l3 = ((((l0) / ((7) | 1))) != (l1));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((l0) <= (7))) : 3;
     for (int it = 0; it < 3; it++) l1 += (f1(((g0) / ((l2) | 1)), ((long)(255)), ((p0) + (g0)))) + it;
     l2 ^= (f2(((unsigned char)(l1)), ((p0) | (p0)), ((ry) == (100)))).a;
     return ((((3) * (l0))) || (((l0) / ((l2) | 1))));
@@ -69,7 +70,7 @@ int main(void) {
     gv = bump_v;
     tail_v();
     tail_v();
-    long r = (long)f0(117);
+    long r = (long)f0(117, true);
     r ^= (long)g0;
     r ^= (long)tail_g() ^ (long)tail_p(f4) ^ tcount;
     return (int)(r ^ (r >> 16));

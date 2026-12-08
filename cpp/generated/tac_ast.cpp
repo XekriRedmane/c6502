@@ -1617,6 +1617,52 @@ BcdSubtract read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdSubtract>) {
   return read_body_BcdSubtract(r);
 }
 
+void write(::c6502::asdl::Writer& w, const BcdAddCarry&) {
+  w.write_name("BcdAddCarry");
+}
+
+static BcdAddCarry read_body_BcdAddCarry(::c6502::asdl::Reader& r) {
+  (void)r;
+  return BcdAddCarry{};
+}
+
+void repr(std::string& out, const BcdAddCarry&) {
+  out += "BcdAddCarry(";
+  out += ")";
+}
+
+void pretty(std::string& out, const BcdAddCarry&, int) {
+  out += "BcdAddCarry()";
+}
+
+BcdAddCarry read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdAddCarry>) {
+  r.expect_name("BcdAddCarry");
+  return read_body_BcdAddCarry(r);
+}
+
+void write(::c6502::asdl::Writer& w, const BcdSubtractBorrow&) {
+  w.write_name("BcdSubtractBorrow");
+}
+
+static BcdSubtractBorrow read_body_BcdSubtractBorrow(::c6502::asdl::Reader& r) {
+  (void)r;
+  return BcdSubtractBorrow{};
+}
+
+void repr(std::string& out, const BcdSubtractBorrow&) {
+  out += "BcdSubtractBorrow(";
+  out += ")";
+}
+
+void pretty(std::string& out, const BcdSubtractBorrow&, int) {
+  out += "BcdSubtractBorrow()";
+}
+
+BcdSubtractBorrow read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<BcdSubtractBorrow>) {
+  r.expect_name("BcdSubtractBorrow");
+  return read_body_BcdSubtractBorrow(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Type_binary_operator& v) {
   switch (v.index()) {
     case 0:
@@ -1672,6 +1718,12 @@ void write(::c6502::asdl::Writer& w, const Type_binary_operator& v) {
       return;
     case 17:
       write(w, *std::get_if<17>(&v));
+      return;
+    case 18:
+      write(w, *std::get_if<18>(&v));
+      return;
+    case 19:
+      write(w, *std::get_if<19>(&v));
       return;
   }
 }
@@ -1732,6 +1784,12 @@ void repr(std::string& out, const Type_binary_operator& v) {
     case 17:
       repr(out, *std::get_if<17>(&v));
       return;
+    case 18:
+      repr(out, *std::get_if<18>(&v));
+      return;
+    case 19:
+      repr(out, *std::get_if<19>(&v));
+      return;
   }
 }
 
@@ -1790,6 +1848,12 @@ void pretty(std::string& out, const Type_binary_operator& v, int depth) {
       return;
     case 17:
       pretty(out, *std::get_if<17>(&v), depth);
+      return;
+    case 18:
+      pretty(out, *std::get_if<18>(&v), depth);
+      return;
+    case 19:
+      pretty(out, *std::get_if<19>(&v), depth);
       return;
   }
 }
@@ -1861,10 +1925,18 @@ Type_binary_operator read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_bina
       if (name == "BcdSubtract") {
         return read_body_BcdSubtract(r);
       }
+      if (name == "BcdAddCarry") {
+        return read_body_BcdAddCarry(r);
+      }
       break;
     case 14:
       if (name == "GreaterOrEqual") {
         return read_body_GreaterOrEqual(r);
+      }
+      break;
+    case 17:
+      if (name == "BcdSubtractBorrow") {
+        return read_body_BcdSubtractBorrow(r);
       }
       break;
   }

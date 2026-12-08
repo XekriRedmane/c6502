@@ -951,9 +951,9 @@ ir::Program Translator::translate_program(const tac::Program& prog) {
 namespace {
 
 // Appends to `out` the entry stub that copies the registers each
-// register parameter arrives in (`layout.param_registers`) into the
-// parameter's local, adds that local to the symbol table, and returns
-// `{parameter: local}`.
+// register parameter arrives in (`layout.param_registers`), and the
+// carry of an `in_carry` parameter, into the parameter's local, adds
+// that local to the symbol table, and returns `{parameter: local}`.
 //
 // The copies from A come first, since a copy from X or Y into a register
 // other than its own goes through A (`TXA; TAY`). The regalloc keeps
@@ -964,6 +964,7 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
                               const passes::ZpLayout& layout, Instrs& out) {
   Renames renames;
   std::vector<std::pair<int, ir::Type_instruction>> copies;
+  std::optional<ir::Type_operand> carry_local;
   std::size_t flat = 0;
   for (const auto& p : params) {
     const int n = t.size_of(tac::Var{p});
@@ -989,6 +990,10 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
         continue;
       }
       const std::string& r = *regs[k];
+      if (r == "C") {
+        carry_local = ir::Pseudo{local, asdl::Int(k)};
+        continue;
+      }
       const int order = r == "A" ? 0 : r == "X" ? 1 : 2;
       const ir::Type_operand src = order == 0 ? reg_a() : order == 1 ? reg_x() : reg_y();
       copies.emplace_back(order, ir::Mov{.src = src, .dst = ir::Pseudo{local, asdl::Int(k)}});
@@ -1001,6 +1006,14 @@ Renames register_param_locals(Translator& t, const std::vector<std::string>& par
         out.push_back(std::move(m));
       }
     }
+  }
+  // The copies leave C alone, and the capture of an `in_carry` parameter
+  // goes through A after them.
+  if (carry_local) {
+    for (auto& i : carry_to_value({}, false)) {
+      out.push_back(std::move(i));
+    }
+    out.push_back(ir::Mov{.src = reg_a(), .dst = *carry_local});
   }
   return renames;
 }
@@ -1290,6 +1303,9 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
   auto [pairs, pair_skip] = plan_divmod_pairs(instrs, exclude);
   divmod_pairs = std::move(pairs);
   rotate_skip.insert(pair_skip.begin(), pair_skip.end());
+  exclude.insert(pair_skip.begin(), pair_skip.end());
+  bcd_fused_sums = plan_bcd_carries(instrs, exclude);
+  rotate_skip.insert(bcd_fused_sums.begin(), bcd_fused_sums.end());
   for (int i = 0; i < static_cast<int>(instrs.size()); ++i) {
     prev_tac = i != 0 ? &instrs[i - 1] : nullptr;
     tac_list = &instrs;

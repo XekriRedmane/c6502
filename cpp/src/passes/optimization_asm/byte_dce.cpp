@@ -34,11 +34,14 @@
 // A packed BCD `DecimalArith` is pure, so it goes when nothing reads a
 // byte it writes, and it loses its top bytes when only they aren't
 // read, since a byte of the chain depends only on the bytes below it.
+// One whose carry out is read after it (a checked BCD builtin) stays
+// whole, since the carry comes out of the top byte.
 #include "passes/optimization_asm/byte_dce.h"
 
 #include <set>
 #include <vector>
 
+#include "passes/asm_liveness.h"
 #include "passes/optimization_asm/ssa_operands.h"
 
 namespace c6502::passes {
@@ -47,6 +50,7 @@ namespace {
 
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
+using ::c6502::asdl::isa;
 
 using UseSet = std::set<ByteVar>;
 
@@ -124,10 +128,21 @@ ir::Function byte_dce(ir::Function fn, const StaticNames& statics) {
   const ExcludedNames excluded = excluded_pseudo_names(fn);
   while (true) {
     const UseSet uses = collect_pseudo_uses(fn);
+    std::set<std::size_t> carry_read;
+    for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+      if (isa<ir::DecimalArith>(fn.instructions[i]) && !c_dead_at(fn.instructions, i + 1)) {
+        carry_read.insert(i);
+      }
+    }
     bool changed = false;
     std::vector<ir::Type_instruction> out;
     out.reserve(fn.instructions.size());
-    for (auto& instr : fn.instructions) {
+    for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+      auto& instr = fn.instructions[i];
+      if (carry_read.contains(i)) {
+        out.push_back(std::move(instr));
+        continue;
+      }
       if (is_dead(instr, uses, statics, excluded)) {
         changed = true;
         continue;

@@ -38,7 +38,6 @@ target:
    CMP   #$01
    BNE   .default@2
    LDX   #$00
-   LDA   #$01
    RTS
 .default@2:
    LDX   #$00

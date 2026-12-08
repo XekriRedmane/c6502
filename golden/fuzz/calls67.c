@@ -22,8 +22,10 @@ struct s2 f0(const char *ps [[c6502::inline_string]], long p0, int p1, unsigned 
     register unsigned char ry = (unsigned char)(l0);
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box1 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l0 += (f1(&box1, ((l0) - (7)))) + it;
     l0 += box1;
+    __c6502_plp();
     g0 += l0;
     return (struct s2){(unsigned char)(((((l1) * (ry))) | (((p0) / ((p1) | 1))))), (signed char)(p0)};
 }

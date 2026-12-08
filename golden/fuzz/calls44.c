@@ -37,7 +37,7 @@ int tail_g(void) { return gp(); }
 int tail_p(int (*f)(void)) { return f(); }
 void bump_v(void) { tcount += 7; }
 void tail_v(void) { gv(); }
-struct s1 f4(signed char p0, unsigned long p1, unsigned char py) {
+[[c6502::preserves_y]] struct s1 f4(signed char p0, unsigned long p1, unsigned char py) {
     int l0 = p1;
     l0 += py + (((p0) % ((p0) | 1)));
     int (*fp)() = f5;
@@ -70,13 +70,14 @@ long f1(unsigned long p0, unsigned long p1) {
     register unsigned char ry = (unsigned char)(l0);
     return ((((g1) != (1000))) == (g2));
 }
-[[c6502::return_bool_in_carry]] static bool f0(int * pp, unsigned char py) {
+[[c6502::return_bool_in_carry]] static bool f0(int * pp, unsigned char py, bool pc [[c6502::in_carry]]) {
     unsigned int l0 = (~((g0) & (g2)));
     signed char l1 = ((((l0) || (g1))) != (((g2) == (g2))));
     signed char l2 = ((int)(l1));
     unsigned long l3 = g0;
     *pp += (int)(((l0) << ((l0) & 7)));
     l0 += py + (l1);
+    l0 += pc ? (((l1) > (g2))) : 5;
     l0 += ssum("\x7F\x05x", (unsigned char)((((*pp)) != (l1)))) ^ sfwd((unsigned char)(l3), "\x7F\x05x");
     return g0;
 }
@@ -86,7 +87,7 @@ int main(void) {
     tail_v();
     tail_v();
     int mbox = 5;
-    long r = (long)f0(&mbox, 69);
+    long r = (long)f0(&mbox, 69, true);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     r ^= (long)tail_g() ^ (long)tail_p(f5) ^ tcount;
     return (int)(r ^ (r >> 16));

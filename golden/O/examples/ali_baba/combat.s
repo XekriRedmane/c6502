@@ -674,13 +674,13 @@ check_encounter:
    STA   __local_check_encounter__ref_1
    JSR   find_mob_at_same_pos
    BNE   .if_end@1
-   LDX   #$00
-   BEQ   .loop@0_break
+   TAX
+   JMP   .loop@0_break
 .if_end@1:
    CMP   #$01
    BNE   .if_end@2
-   LDX   #$01
-   BNE   .loop@0_break
+   TAX
+   JMP   .loop@0_break
 .if_end@2:
    LDY   #$06
    LDA   (MOB_PTR),Y
@@ -806,8 +806,7 @@ sum_hostile_at_pos:
    JSR   find_entity_at_pos
    STA   __local_sum_hostile_at_pos__0
    TXA
-   BMI   .if_end@18
-   RTS
+   BPL   .sum_hostile_at_pos@rts@0
 .if_end@18:
    LDA   __local_sum_hostile_at_pos__0
    JSR   check_encounter@run3
@@ -834,6 +833,7 @@ sum_hostile_at_pos:
    JSR   find_mob_at_same_pos
    CMP   #$02
    BEQ   .loop@2_start
+.sum_hostile_at_pos@rts@0:
    RTS
 
 check_threats_here:
@@ -920,9 +920,9 @@ pick_random_member:
    LDY   #$08
    LDA   (CHAR_PTR),Y
    BNE   .if_end@24
-   LDA   #$00
    STA   MOB_PTR
    STA   MOB_PTR+1
+.pick_random_member@rts@0:
    RTS
 .if_end@24:
    JSR   random_in_range
@@ -935,8 +935,7 @@ pick_random_member:
    CMP   #$15
    BCS   .if_end@27
    DEC   __local_pick_random_member__n
-   BNE   .if_end@27
-   RTS
+   BEQ   .pick_random_member@rts@0
 .if_end@27:
    JSR   next_group_member
    JMP   .loop@5_start
@@ -972,13 +971,11 @@ auto_heal:
    LDA   (ENTITY_PTR),Y
    AND   #$3F
    CMP   #$28
-   BCC   .if_end@43
-   RTS
+   BCS   .if_end@47
 .if_end@43:
    LDA   #$01
    JSR   random_in_range
-   BNE   .if_end@44
-   RTS
+   BEQ   .if_end@47
 .if_end@44:
    LDA   #$00
    STA   HEAL_NOTIFIED
@@ -1414,8 +1411,7 @@ calc_combat_strength:
    LDA   #$0D
 .cond_end@80:
    JSR   random_in_range
-   BEQ   .if_end@81
-   RTS
+   BNE   .calc_combat_strength@jthread@0
 .if_end@81:
    LDA   #$81
    LDY   #$00
@@ -2042,7 +2038,6 @@ handle_event_slot:
    JSR   commit_move
    JSR   check_threats_here
    BNE   .if_end@138
-   LDA   #$00
    STA   MOVE_POINTS
 .if_end@138:
    LDA   #$02

@@ -194,10 +194,8 @@ f8:
    INC   @2.s13
    BNE   .inc_done@0
    INC   @2.s13+1
-.inc_done@0:
-   LDA   @2.s13
-   ORA   @2.s13+1
    BEQ   .if_end@2
+.inc_done@0:
    LDA   #$FF
    STA   g2
    LDA   #$00

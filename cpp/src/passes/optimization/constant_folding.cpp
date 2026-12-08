@@ -1,5 +1,6 @@
 #include "passes/optimization/constant_folding.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <string>
 #include <utility>
@@ -862,6 +863,22 @@ FoldResult fold(const ir::Type_instruction& instr, const SymbolTable* symbols) {
         break;
       }
       const BK k = ir::kind(b.op);
+      if (k == BK::BcdAddCarry || k == BK::BcdSubtractBorrow) {
+        // The dst is a bool, so the operands' constants give the width.
+        const auto l1 = bit_precise::integer_const_layout(*c1);
+        const auto l2 = bit_precise::integer_const_layout(*c2);
+        if (!l1 || !l2) {
+          return kUnchanged;
+        }
+        const int nbytes = std::max(l1->bytes, l2->bytes);
+        const asdl::Int mask = (asdl::Int(1) << (8 * nbytes)) - 1;
+        const bool out =
+            k == BK::BcdAddCarry
+                ? builtin_functions::bcd_add_carries(raw(*c1) & mask, raw(*c2) & mask, nbytes)
+                : builtin_functions::bcd_sub_borrows(raw(*c1) & mask, raw(*c2) & mask, nbytes);
+        return replaced(
+            copy_of(truth_as_dst(ir::ConstInt{.value = out ? 1 : 0}, b.dst, symbols), b.dst));
+      }
       if (k == BK::BcdAdd || k == BK::BcdSubtract) {
         auto res = fold_bcd(b.op, *c1, *c2, b.dst, symbols);
         if (!res) {

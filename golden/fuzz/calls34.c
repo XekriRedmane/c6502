@@ -21,7 +21,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     g0 += k;
     return ssum(s, k);
 }
-int f4(_BitInt(12) p0, _BitInt(12) p1, unsigned int p2, unsigned int p3) {
+[[c6502::preserves_y]] int f4(_BitInt(12) p0, _BitInt(12) p1, unsigned int p2, unsigned int p3) {
     unsigned _BitInt(18) l0 = ((int)(((p3) << ((p3) & 7))));
     unsigned int l1 = g0;
     unsigned char l2 = ((((32767) == (100))) >= (g1));
@@ -39,7 +39,7 @@ struct s4 f3(unsigned _BitInt(18) p0) {
     r.b = (int)(((p0) ^ ((-g2))));
     return r;
 }
-struct s3 f2(int p0, long p1, long p2) {
+[[c6502::preserves_y]] struct s3 f2(int p0, long p1, long p2) {
     signed char l0 = ((((g1) / ((100) | 1))) < (((p2) - (p2))));
     long l1 = ((((_BitInt(12))(g1))) == (((l0) & (0))));
     _BitInt(12) l2 = g1;
@@ -56,10 +56,11 @@ int f1(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1
     l0 += ssum("\x7F\x05x", (unsigned char)(((l2) ^ (3)))) ^ sfwd((unsigned char)(((long)(p3))), "\xC1\xFF");
     return l0;
 }
-struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
+struct s4 f0(int p0, register unsigned char p1, bool pc [[c6502::in_carry]], long p2, unsigned long p3, unsigned char py, const char *ps [[c6502::inline_string(self_contained)]]) {
     unsigned _BitInt(18) l0 = 2;
     unsigned char l1 = (~((p2) / ((255) | 1)));
     l0 += py + (((1) <= (p2)));
+    l0 += pc ? (p1) : 3;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     for (int it = 0; it < 3; it++) { struct s3 t0 = f2(((p1) / ((p3) | 1)), ((1) + (g0)), p0); l1 += ((long)t0.a) + it; }
     return (struct s4){(unsigned char)(p2), (int)(((((p1) || (p3))) & (((l1) / ((g1) | 1)))))};
@@ -69,7 +70,7 @@ int main(void) {
     gv = bump_v;
     tail_v();
     tail_v();
-    struct s4 m = f0(273, 104, 74, 264, 223, "\x7F\x05x");
+    struct s4 m = f0(273, 104, true, 74, 264, 223, "\x7F\x05x");
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     r ^= (long)tail_g() ^ (long)tail_p(f4) ^ tcount;

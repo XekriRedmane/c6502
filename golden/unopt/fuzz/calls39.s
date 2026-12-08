@@ -1295,6 +1295,8 @@ f1:
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$41
    LDA   (FP),Y
    LDY   #$0F
@@ -1469,6 +1471,7 @@ f1:
    LDY   #$0E
    STA   (FP),Y
 .if_end@5:
+   PLP
    LDA   g0
    LDY   #$26
    STA   (FP),Y
@@ -1626,6 +1629,8 @@ f1:
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 4 arg bytes, 142 local bytes
    SEC
    LDA   SSP
@@ -2493,9 +2498,9 @@ f0:
    LDY   #$8E
    STA   (FP),Y
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    CLC
    LDA   FP
    ADC   #$94
@@ -2511,7 +2516,10 @@ f0:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
    RTS
 
 main:

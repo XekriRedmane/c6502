@@ -7,6 +7,7 @@
 #include <string>
 #include <utility>
 
+#include "builtin_functions.h"
 #include "errors.h"
 #include "passes/ir_check.h"
 #include "pyrepr.h"
@@ -378,6 +379,22 @@ void instruction(const in::Type_instruction& instr, Instrs& outs) {
     }
     case in::Kind_instruction::Call: {
       const auto& c = std::get<in::Call>(instr);
+      if (c.name == builtin_functions::kSei) {
+        outs.push_back(out::SetInterruptDisable{});
+        return;
+      }
+      if (c.name == builtin_functions::kCli) {
+        outs.push_back(out::ClearInterruptDisable{});
+        return;
+      }
+      if (c.name == builtin_functions::kPhp) {
+        outs.push_back(out::PushStatus{});
+        return;
+      }
+      if (c.name == builtin_functions::kPlp) {
+        outs.push_back(out::PullStatus{});
+        return;
+      }
       outs.push_back(out::Call{.name = c.name});
       if (c.inline_string) {
         outs.push_back(out::InlineBytes{.bytes = *c.inline_string});

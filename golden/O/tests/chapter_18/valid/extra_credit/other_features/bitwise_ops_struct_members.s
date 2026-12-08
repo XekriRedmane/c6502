@@ -32,8 +32,6 @@ main:
    LDY   #$80
    STY   __local_main__4
    LDY   #$00
-   STY   __local_main__3
-   STY   __local_main__2
    STY   __local_main__1
    CMP   #$00
    BNE   .jcmp_skip@0
@@ -77,11 +75,11 @@ main:
    PLA
    EOR   __local_main__4
    STA   __local_main__4
-   LDA   __local_main__11
-   EOR   __local_main__3
+   TYA
+   EOR   __local_main__11
    STA   __local_main__3
-   LDA   __local_main__10
-   EOR   __local_main__2
+   TYA
+   EOR   __local_main__10
    STA   __local_main__2
    LDA   __local_main__9
    EOR   __local_main__1
@@ -173,7 +171,7 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

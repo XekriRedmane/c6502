@@ -53,7 +53,7 @@ main:
    STA   __local_main__3
    LDA   #$00
    STA   __local_main__2
-   LDX   #$00
+   TAX
    STX   __local_main__j_0
 .loop@1_start:
    LDA   __local_main__2

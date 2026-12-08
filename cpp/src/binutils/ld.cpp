@@ -268,16 +268,6 @@ std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
   return out;
 }
 
-std::int64_t clear_of_page_ends(std::int64_t addr, const std::set<std::int64_t>& offsets) {
-  for (std::int64_t pad = 0; pad < 0x100; ++pad) {
-    if (std::none_of(offsets.begin(), offsets.end(),
-                     [&](std::int64_t o) { return ((addr + pad + o) & 0xFF) == 0xFF; })) {
-      return addr + pad;
-    }
-  }
-  return addr;
-}
-
 std::string relocate(const Placed& p, const Resolver& resolver, const std::string& path) {
   const elf::Section& sec = *p.section;
   std::string data = sec.type != elf::SHT_NOBITS ? prefix(sec.data, p.size) : std::string();

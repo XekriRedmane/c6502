@@ -10,8 +10,13 @@ namespace c6502::passes {
 // that passes no arguments, which isn't an edge of the call graph.
 bool abandons_caller(const tac_ast::Type_instruction& instr);
 
-// Returns the direct calls of `fn` that are edges of the call graph,
-// every `FunctionCall` but those that abandon `fn`, in order. The
+// Returns the call `instr` is when it's an edge of the call graph, which
+// every `FunctionCall` is but those that abandon their caller and those
+// of the status builtins (builtin_functions.h), which call nothing.
+// Returns null otherwise.
+const tac_ast::FunctionCall* graph_call(const tac_ast::Type_instruction& instr);
+
+// Returns the calls of `fn` that `graph_call` gives, in order. The
 // pointers are into `fn`, which has to outlive them.
 std::vector<const tac_ast::FunctionCall*> graph_calls(const tac_ast::Function& fn);
 

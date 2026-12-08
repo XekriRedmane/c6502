@@ -25,8 +25,7 @@ beam_target_draw:
 
    STA   __local_beam_target_draw__page_flag
    LDA   beam_state
-   BNE   .if_end@0
-   RTS
+   BEQ   .beam_target_draw@rts@0
 .if_end@0:
    AND   #$0F
    TAX
@@ -35,6 +34,7 @@ beam_target_draw:
    SBC   beam_y
    TAX
    BNE   .if_end@1
+.beam_target_draw@rts@0:
    RTS
 .if_end@1:
    CPX   #$05

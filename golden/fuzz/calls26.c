@@ -14,12 +14,13 @@ long f3(const char *ps [[c6502::inline_string]], unsigned int p0, int p1, unsign
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return l0;
 }
-static struct s4 f2(register unsigned char p0, int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
+static struct s4 f2(register unsigned char p0, bool pc [[c6502::in_carry]], int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
     unsigned char l0 = p0;
     signed char l1 = ((long)(g2));
     signed char l2 = ((((l1) / ((p0) | 1))) <= (((g0) <= (32767))));
     long l3 = ((((l1) <= (g0))) < (g1));
     *pp += (int)(p0);
+    l0 += pc ? (g2) : 4;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l3 ^= f3("HELLO", ((p0) % ((g0) | 1)), (-32767), ((0) / (((*pp)) | 1)));
     g0 += l3;
@@ -34,7 +35,7 @@ struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2, unsi
     l0 += py + (g2);
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box2 = (int)(l0);
-    l0 ^= (f2(((g2) >> ((l1) & 7)), &box2, "ab cd ef gh")).b;
+    l0 ^= (f2(((g2) >> ((l1) & 7)), true, &box2, "ab cd ef gh")).b;
     l0 += box2;
     l1 ^= f3("ab cd ef gh", ((1) > (p1)), g0, ((p1) * (l1)));
     g0 += l1;
@@ -48,9 +49,11 @@ signed char f0(long p0, register unsigned char p1, unsigned long p2, unsigned in
     int l0 = g1;
     l0 += py + (((0) << ((p2) & 7)));
     int box2 = (int)(l0);
-    struct s4 t1 = f2(((p3) & (p1)), &box2, "ab cd ef gh");
+    __c6502_php(); __c6502_sei();
+    struct s4 t1 = f2(((p3) & (p1)), false, &box2, "ab cd ef gh");
     l0 ^= ((long)t1.a + (long)t1.b);
     l0 += box2;
+    __c6502_plp();
     g1 += l0;
     l0 ^= f3("", ((p2) != (g0)), ((signed char)(32767)), (!g1));
     return ((((unsigned long)(g2))) & (100));

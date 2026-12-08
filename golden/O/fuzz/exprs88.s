@@ -86,7 +86,6 @@ check:
    LDA   #$01
    BNE   .check@ssa_block@3
 .vthread@0:
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@2
 .check@ssa_block@3:
@@ -148,18 +147,7 @@ check:
    EOR   #$80
 .cmp_novf@5:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   STA   __local_check__2
-   LDA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
-   STA   __local_check__0
-   ORA   __local_check__2
-   ORA   __local_check__0
-   BEQ   .if_end@3
+   BCS   .if_end@3
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
@@ -172,11 +160,11 @@ check:
 .if_end@4:
    LDA   __zpabi_check__v4_1
    CMP   #$FF
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v4_0
    CMP   #$FF
    BEQ   .if_end@5
-.jcmp_skip@8:
+.jcmp_skip@6:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
@@ -186,11 +174,11 @@ check:
    STA   __local_check__1
    LDA   __zpabi_check__v4_1
    CMP   #$FF
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@7
    LDA   __local_check__1
    CMP   #$80
    BEQ   .if_end@6
-.jcmp_skip@9:
+.jcmp_skip@7:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

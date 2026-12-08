@@ -113,7 +113,6 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   #$0F
    STA   HARGS
    LDY   #$0F
    STY   HARGS+1
@@ -193,6 +192,6 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
-   LDX   #$00
+   TAX
    TXA
    RTS

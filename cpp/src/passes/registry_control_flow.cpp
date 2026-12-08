@@ -97,9 +97,9 @@ std::string run_branch_value_thread(asm_ast::Program input, const AsmContext& ct
   return asdl::dump(apply_branch_value_thread(std::move(input), ctx));
 }
 
-std::string run_tail_call(asm_ast::Program input, const AsmContext&,
+std::string run_tail_call(asm_ast::Program input, const AsmContext& ctx,
                           const json::Value&, const json::Value&) {
-  return asdl::dump(apply_tail_call(std::move(input)));
+  return asdl::dump(apply_tail_call(std::move(input), ctx));
 }
 
 std::string run_tail_merge(asm_ast::Program input, const AsmContext&,

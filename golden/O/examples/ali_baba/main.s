@@ -435,9 +435,9 @@ main:
 
    JSR   game_init
 .loop@0_start:
-   LDA   #<(LOCATIONS+9)
+   LDA   #$09
    STA   CHAR_PTR
-   LDA   #>(LOCATIONS+9)
+   LDA   #>LOCATIONS
    STA   CHAR_PTR+1
    LDA   TOTAL_MOB_COUNT
    BNE   .if_end@0

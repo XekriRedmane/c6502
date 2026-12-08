@@ -14,7 +14,6 @@ __local_update_static_or_global__update_global_1	EQU	$84
 ; call main -> update_static_or_global
 ; item update_static_or_global section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
 ; item i section=.bss local=false zero=true
 ; item @2.i section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=0
@@ -53,7 +52,9 @@ main:
 .if_end@2:
    LDA   #$0A
    STA   __zpabi_update_static_or_global__new_val_0
-   JSR   main@run0
+   LDA   #$00
+   STA   __zpabi_update_static_or_global__new_val_1
+   TAX
    LDA   #$01
    JSR   update_static_or_global
    STX   __local_main__0
@@ -66,7 +67,9 @@ main:
    BNE   .jcmp_skip@4
    LDA   #$09
    STA   __zpabi_update_static_or_global__new_val_0
-   JSR   main@run0
+   LDA   #$00
+   STA   __zpabi_update_static_or_global__new_val_1
+   TAX
    JSR   update_static_or_global
    STA   __local_main__1
    TXA
@@ -81,7 +84,9 @@ main:
    BNE   .jcmp_skip@4
    LDA   #$0B
    STA   __zpabi_update_static_or_global__new_val_0
-   JSR   main@run0
+   LDA   #$00
+   STA   __zpabi_update_static_or_global__new_val_1
+   TAX
    LDA   #$01
    JSR   update_static_or_global
    STA   __local_main__1
@@ -102,14 +107,6 @@ main:
 .if_end@8:
    LDX   #$00
    TXA
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_update_static_or_global__new_val_1
-   LDX   #$00
    RTS
 
 i:

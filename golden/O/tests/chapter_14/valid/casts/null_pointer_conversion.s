@@ -68,18 +68,17 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   #$00
    BEQ   .if_end@3
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@3:
-   LDX   #$00
+   TAX
    JSR   expect_null_param
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@5
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@5:
@@ -91,7 +90,7 @@ main:
    LDA   #$07
    RTS
 .if_end@6:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

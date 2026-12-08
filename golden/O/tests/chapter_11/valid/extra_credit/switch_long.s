@@ -122,7 +122,7 @@ switch_on_long:
    BEQ   .case@3
    BNE   .default@4
 .case@1:
-   LDX   #$00
+   TAX
    TXA
    RTS
 .case@2:
@@ -130,7 +130,7 @@ switch_on_long:
    LDA   #$01
    RTS
 .case@3:
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .default@4:

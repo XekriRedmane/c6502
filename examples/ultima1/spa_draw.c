@@ -692,5 +692,5 @@ void win_stats_draw(void)
 
 void spend_turn(void)
 {
-    tick(0, 5);
+    tick(0, 5, false);
 }

@@ -94,7 +94,6 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$00
    STA   __zpabi_long_to_double__l_0
    LDA   #$6C
    STA   __zpabi_long_to_double__l_1
@@ -133,6 +132,6 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDX   #$00
+   TAX
    TXA
    RTS

@@ -20,14 +20,11 @@ __zpabi_check__v5_0	EQU	$8E
 __zpabi_check__v5_1	EQU	$8F
 __local_check__fail_1	EQU	$91
 __local_check__fail_0	EQU	$92
-__local_check__0	EQU	$93
 __local_check__v2	EQU	$94
 __local_check__1	EQU	$95
-__local_check__2	EQU	$96
-__local_check__3	EQU	$97
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v1_3,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__v2,__local_check__1,__local_check__2,__local_check__3 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,,,,,,
+; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v1_3,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v4_2,__zpabi_check__v4_3,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__v2,__local_check__1 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,,,,,,
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item main section=.text local=false zero=false into=check
@@ -74,16 +71,16 @@ check:
    TYA
    CLC
    ADC   __zpabi_check__v0_0
-   STA   __local_check__3
+   STA   __local_check__1
    TXA
    ADC   __zpabi_check__v0_1
-   STA   __local_check__2
+   STA   __local_check__v2
    PLA
    ADC   __zpabi_check__v0_2
-   STA   __local_check__1
+   TAY
    LDA   __local_check__fail_1
    ADC   __zpabi_check__v0_3
-   STA   __local_check__v2
+   TAX
    LDA   __zpabi_check__v3_0
    CMP   #$01
    LDA   __zpabi_check__v3_1
@@ -94,21 +91,15 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
-   STA   __local_check__fail_0
    STA   __local_check__fail_1
-   LDA   __local_check__3
-   CMP   __local_check__0
-   LDA   __local_check__2
-   SBC   #$00
    LDA   __local_check__1
-   SBC   __local_check__fail_0
+   CMP   __local_check__fail_1
    LDA   __local_check__v2
-   SBC   __local_check__fail_1
+   SBC   #$00
+   TYA
+   SBC   #$00
+   TXA
+   SBC   #$00
    LDA   #$00
    ROL
    SEC
@@ -116,14 +107,14 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
    SBC   #$FF
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   __local_check__fail_0
    CMP   #$02
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@2
-.jcmp_skip@4:
+.jcmp_skip@2:
    LDA   #$04
    STA   __local_check__fail_0
    LDA   #$00
@@ -134,13 +125,13 @@ check:
    LDA   __zpabi_check__v3_1
    STA   __local_check__1
    LDX   __zpabi_check__v5_0
-   BEQ   .shift_done@6
-.shift_loop@5:
+   BEQ   .shift_done@4
+.shift_loop@3:
    LSR   __local_check__1
    ROR   __local_check__v2
    DEX
-   BNE   .shift_loop@5
-.shift_done@6:
+   BNE   .shift_loop@3
+.shift_done@4:
    LDA   #$00
    CMP   __zpabi_check__v4_0
    LDA   #$01
@@ -160,15 +151,15 @@ check:
    STA   __local_check__fail_1
 .if_end@4:
    LDA   __zpabi_check__v1_3
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v1_2
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v1_1
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   __zpabi_check__v1_0
    CMP   #$01
    BEQ   .if_end@5
-.jcmp_skip@7:
+.jcmp_skip@5:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
@@ -181,12 +172,12 @@ check:
    STA   __local_check__fail_0
 .if_end@6:
    LDA   __zpabi_check__v3_0
-   BMI   .sx_neg@8
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@9:
+.sx_done@7:
    STA   HARGS+3
    LDA   #$45
    STA   HARGS

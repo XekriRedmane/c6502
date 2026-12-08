@@ -205,6 +205,8 @@ rec:
 f2:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 10 arg bytes, 68 local bytes
    SEC
    LDA   SSP
@@ -585,8 +587,6 @@ f2:
    INY
    LDA   (FP),Y
    STA   HARGS+21
-
-   ; epilogue
    CLC
    LDA   FP
    ADC   #$50
@@ -602,11 +602,15 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
    RTS
 
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 21 arg bytes, 104 local bytes
    SEC
    LDA   SSP
@@ -655,6 +659,9 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   PHP
+   SEI
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    ORA   #$00
@@ -1145,6 +1152,7 @@ f1:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
+   PLP
    LDA   g1
    LDY   #$67
    STA   (FP),Y
@@ -1154,8 +1162,6 @@ f1:
    TAX
    DEY
    LDA   (FP),Y
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -1177,6 +1183,10 @@ f1:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f0:
@@ -1659,6 +1669,8 @@ f0:
    LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   PHP
+   SEI
    LDA   #$00
    LDY   #$47
    STA   (FP),Y
@@ -2068,6 +2080,7 @@ f0:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDA   g1
    LDY   #$88
    STA   (FP),Y

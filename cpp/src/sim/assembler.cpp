@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "binutils/opcodes.h"
+#include "builtin_functions.h"
 #include "errors.h"
 #include "pyrepr.h"
 
@@ -61,6 +62,24 @@ std::uint8_t op_code(std::string_view mnemonic, Mode mode) {
 }
 
 std::uint8_t implied(std::string_view mnemonic) { return op_code(mnemonic, Mode::kImp); }
+
+// The instruction that a `Call` of a status builtin is, as
+// `asm_to_asm2` expands it, or none for any other call.
+std::optional<std::string_view> status_mnemonic(const std::string& name) {
+  if (name == builtin_functions::kSei) {
+    return "SEI";
+  }
+  if (name == builtin_functions::kCli) {
+    return "CLI";
+  }
+  if (name == builtin_functions::kPhp) {
+    return "PHP";
+  }
+  if (name == builtin_functions::kPlp) {
+    return "PLP";
+  }
+  return std::nullopt;
+}
 
 bool is_reg_a(const ir::Type_operand& op) {
   const auto* r = as<ir::Reg>(op);
@@ -500,6 +519,9 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
     case ir::Kind_instruction::RotateRight:
       return shift_size(std::get<ir::RotateRight>(instr).dst);
     case ir::Kind_instruction::Call: {
+      if (status_mnemonic(std::get<ir::Call>(instr).name)) {
+        return 1;
+      }
       // JSR abs, and the bytes of an inline string after it.
       const auto& s = std::get<ir::Call>(instr).inline_string;
       return 3 + (s ? static_cast<int>(pyrepr::code_points(*s).size()) : 0);
@@ -1320,6 +1342,10 @@ void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes&
       return;
     case ir::Kind_instruction::Call: {
       const auto& call = std::get<ir::Call>(instr);
+      if (const auto mnemonic = status_mnemonic(call.name)) {
+        out.push_back(implied(*mnemonic));
+        return;
+      }
       const std::int64_t to = lookup(call.name);
       out.push_back(op_code("JSR", Mode::kAbs));
       abs_word(to, out);

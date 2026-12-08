@@ -222,6 +222,7 @@ DISK_IO	EQU	$C088
 ; item put_status section=.text local=false zero=false into=put_status_draw
 ; item put_status_draw section=.text local=false zero=false into=add_and_update_score
 ; item add_and_update_score section=.text local=false zero=false
+; item put_status_draw@run0 section=.text local=true zero=false
 ; item row_to_addr section=.text local=false zero=false
 ; item put_status_lives section=.text local=false zero=false into=put_status_byte
 ; item put_status_byte section=.text local=true zero=false into=put_digit
@@ -297,7 +298,7 @@ clear_hgr1:
    SUBROUTINE
 
    LDX   #>HGR1
-   LDA   #<HGR1
+   LDA   #$00
 
 clear_page:
    SUBROUTINE
@@ -321,7 +322,7 @@ clear_hgr2:
    SUBROUTINE
 
    LDX   #>HGR2
-   LDA   #<HGR2
+   LDA   #$00
    JMP   clear_page
 
 put_status:
@@ -336,41 +337,29 @@ put_status_draw:
    LDA   DRAW_PAGE
    CMP   #$40
    BNE   .cond_else@0
-   LDA   #<HGR2
-   STA   __local_put_status_draw__0
    LDA   #>HGR2
    STA   __local_put_status_draw__8
    JMP   .cond_end@1
 .cond_else@0:
-   LDA   #<HGR1
-   STA   __local_put_status_draw__0
    LDY   #>HGR1
    STY   __local_put_status_draw__8
 .cond_end@1:
-   LDA   __local_put_status_draw__0
-   CLC
-   ADC   #$50
+   JSR   put_status_draw@run0
    STA   __local_put_status_draw__6
    LDA   __local_put_status_draw__8
    ADC   #$03
    STA   __local_put_status_draw__7
-   LDA   __local_put_status_draw__0
-   CLC
-   ADC   #$50
+   JSR   put_status_draw@run0
    STA   __local_put_status_draw__4
    LDA   __local_put_status_draw__8
    ADC   #$07
    STA   __local_put_status_draw__5
-   LDA   __local_put_status_draw__0
-   CLC
-   ADC   #$50
+   JSR   put_status_draw@run0
    STA   __local_put_status_draw__2
    LDA   __local_put_status_draw__8
    ADC   #$0B
    STA   __local_put_status_draw__3
-   LDA   __local_put_status_draw__0
-   CLC
-   ADC   #$50
+   JSR   put_status_draw@run0
    STA   __local_put_status_draw__0
    LDA   __local_put_status_draw__8
    ADC   #$0F
@@ -442,6 +431,14 @@ add_and_update_score:
    JSR   put_digit
    DEC   __local_add_and_update_score__i
    BPL   .loop@3_start
+   RTS
+
+put_status_draw@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   CLC
+   ADC   #$50
    RTS
 
 row_to_addr:

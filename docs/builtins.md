@@ -9,9 +9,11 @@ program's own names can't collide with them. A program can't declare
 one of them, and can't use one as a value, such as by taking its
 address.
 
-Three of the builtins this document describes work with packed BCD in
-the 6502's decimal mode, and the fourth makes a function into a place
-that the program restarts at, from any depth of calls. The functions
+Five of the builtins this document describes work with packed BCD in
+the 6502's decimal mode, the sixth makes a function into a place
+that the program restarts at, from any depth of calls, and the last
+four are the 6502's instructions for masking interrupts and for
+saving and restoring the status register. The functions
 of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
 [stdbit.md](stdbit.md) describes them.
 
@@ -19,12 +21,17 @@ of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
 |---|---|
 | `__c6502_bcd_add(a, b)` | `a + b` in packed BCD |
 | `__c6502_bcd_sub(a, b)` | `a - b` in packed BCD |
+| `__c6502_bcd_ckd_add(r, a, b)` | `a + b` in packed BCD, stored at `r`, and whether it carried |
+| `__c6502_bcd_ckd_sub(r, a, b)` | `a - b` in packed BCD, stored at `r`, and whether it borrowed |
 | `__c6502_bin_to_bcd(x)` | the 16-bit `x` as five packed BCD digits |
 | `__c6502_reset_stack()` | nothing, and empties both stacks at its function's entry |
+| `__c6502_sei()`, `__c6502_cli()` | nothing, and masks (`SEI`) or unmasks (`CLI`) interrupts |
+| `__c6502_php()`, `__c6502_plp()` | nothing, and pushes (`PHP`) or pulls (`PLP`) the status register |
 
-The first two are described up to "Limits", the third under
-"Converting a number to packed BCD", and the fourth under "Restarting
-at a function".
+The first four are described up to "Limits", the fifth under
+"Converting a number to packed BCD", the sixth under "Restarting
+at a function", and the last four under "Interrupts and the status
+register".
 
 ## Packed BCD
 
@@ -114,6 +121,60 @@ same tutorial gives a different `SBC` for the 65C02, so on a 65C02 a
 result for invalid digits may differ from the one the compiler
 folds, which hasn't been tried either.
 
+## The carry and the borrow
+
+A program written for the 6502 often tests the carry that a decimal
+chain leaves. A food counter that borrows takes a whole unit of food
+away, and a move counter whose low byte carries adds one to the bytes
+above it. `__c6502_bcd_ckd_add(r, a, b)` stores `a + b` at `*r` and
+returns `true` when the addition carries out of the top byte, and
+`__c6502_bcd_ckd_sub(r, a, b)` stores `a - b` at `*r` and returns
+`true` when the subtraction borrows, which leaves the 6502's carry
+clear. The result has type `bool`.
+
+```c
+void tick(uint8_t food_cost) {
+    if (__c6502_bcd_ckd_sub(&player.food_frac, player.food_frac, food_cost)
+        && player.food != 0)
+        player.food--;
+}
+```
+
+The form is that of C23's `ckd_add` and `ckd_sub` (§7.20), which
+store the result through their first argument and return whether it
+overflowed. That keeps the sum in the type of the object it's stored
+in, and leaves the return value free for the carry. A result one byte
+wider than the operands, with the carry in its top byte, would have
+to be tested and then truncated in two more steps, and it would make
+the carry a byte of memory where the 6502 has it in a flag.
+
+`r` points to the type of the operation, one of the unsigned types
+an operand may have, and the object it points to can't be `const`.
+Each operand is converted to that type, and an operand of a wider
+type is an error, unless it's a constant whose value fits.
+
+The chain leaves the carry in C, and the result reads it there. With
+`-O`, a test of the result branches on the flag right after the
+chain's `CLD`. When `r` is the address of a static object, or of a
+member of one at a constant offset, and the same object or member is
+an operand, the chain writes the result over it. With
+`player.food_frac` at `player+119`, `tick` above starts this way.
+
+```
+tick:
+   STA   __local_tick__food_cost
+   SED
+   SEC
+   LDA   player+119
+   SBC   __local_tick__food_cost
+   STA   player+119
+   CLD
+   BCS   .if_end@2
+```
+
+A result that isn't tested at once is the flag shifted into a byte,
+`LDA #0; ROL A`, and for a subtraction then `EOR #1`.
+
 ## Constants
 
 When both operands are constants, the compiler computes the result
@@ -126,6 +187,10 @@ size an array.
 ```c
 static uint16_t bonus = __c6502_bcd_add(0x0999, 1);   /* 0x1000 */
 ```
+
+A checked form with constant operands stores the folded result and
+is the folded carry or borrow. It stores through its first argument,
+so it isn't a constant expression.
 
 ## The code they compile to
 
@@ -240,15 +305,16 @@ add_to_score:
 ```
 
 The score wraps from 99999999 to 0. To stop it at the top, a program
-can compare the result with the old score as unsigned integers. Packed
-BCD of valid digits orders the same way as the numbers it holds, so a
-sum that wrapped is smaller than the score it started from.
+can add with `__c6502_bcd_ckd_add`, which returns `true` when the sum
+wrapped, and then set the score to 0x99999999.
 
 ## What the compiler rejects
 
 | Mistake | Why it's an error |
 |---|---|
-| A call with other than two arguments | Each builtin takes two operands. |
+| A call with other than two arguments, or three for a checked form | Each builtin takes two operands, and a checked form takes the pointer to its result first. |
+| A checked form whose first argument isn't a pointer, points to a `const` object, or points to a type other than `unsigned char`, `unsigned short`, `unsigned int`, `unsigned long`, and `unsigned long long` | The result is stored in the object it points to, in that object's type. |
+| An operand of a checked form whose type is wider than the type the first argument points to, unless it's a constant that fits | Its high digits would be dropped without a word. |
 | An operand of signed type that isn't a nonnegative constant | A BCD digit has no sign, and a negative value would be taken as its 2's complement bytes. |
 | A floating operand, a pointer or array, or a structure or union | Only an integer holds packed BCD. |
 | A `bool` or plain `char` operand | A `bool` can't hold the result, and a byte of BCD is an `unsigned char`. |
@@ -272,9 +338,10 @@ be one, since it's copied into a byte of zero page when its register
 won't do.
 
 `ADC` and `SBC` leave N, Z, and V unreliable in an NMOS 6502's decimal
-mode, and the compiler reads no flag the chain leaves. A test of the
-result, such as `if (__c6502_bcd_add(a, b) == 0)`, loads the result
-again and tests it in binary.
+mode, and the compiler reads none of them after the chain. It reads C,
+whose value is the decimal carry, only for a checked form. A test of
+the result, such as `if (__c6502_bcd_add(a, b) == 0)`, loads the
+result again and tests it in binary.
 
 ## Converting a number to packed BCD
 
@@ -526,8 +593,8 @@ the compiled code reads.
   call can run (see "The decimal flag"). A restart from an interrupt handler leaves
   interrupts masked, as the 6502 masked them on taking the interrupt,
   since the `RTI` that would unmask them never runs. A program that
-  restarts from a handler has to unmask interrupts itself, such as by
-  calling an assembly routine that runs `CLI`.
+  restarts from a handler has to unmask interrupts itself, with
+  `__c6502_cli()` (see "Interrupts and the status register").
 - A and Y hold whatever they held at the call, and A holds `__ssp_init`'s
   high byte when the reset sets SSP. Compiled code reads no register
   at a function's entry other than its parameters, and the function
@@ -556,3 +623,133 @@ and with `C6502_CHECK_IR=1` a check rejects a reset anywhere else.
 The TAC interpreter drops every frame of the call when the function
 is entered and runs it as the only frame, so a program that restarts
 many times doesn't reach the interpreter's depth limit.
+
+## Interrupts and the status register
+
+Four builtins each compile to the one 6502 instruction of their name.
+None takes an argument or gives a value.
+
+| Builtin | Instruction | Bytes | Cycles |
+|---|---|---|---|
+| `__c6502_sei()` | `SEI`, which masks interrupts | 1 | 2 |
+| `__c6502_cli()` | `CLI`, which unmasks them | 1 | 2 |
+| `__c6502_php()` | `PHP`, which pushes the status register on the hardware stack | 1 | 3 |
+| `__c6502_plp()` | `PLP`, which pulls it back | 1 | 4 |
+
+A program masks interrupts around code that an interrupt handler
+mustn't run in the middle of, such as an update of a counter the
+handler also changes, or a loop whose timing makes a sound.
+
+```c
+#include <stdint.h>
+
+/* The vertical-blank handler decrements it. */
+volatile uint8_t ticks;
+
+/* Returns the ticks counted since the last call, and starts over. */
+uint8_t take_ticks(void) {
+    __c6502_sei();
+    uint8_t n = ticks;
+    ticks = 0;
+    __c6502_cli();
+    return n;
+}
+```
+
+`__c6502_cli()` at the end unmasks interrupts whether or not they were
+masked when the function was called. A function that may be called
+with interrupts already masked saves the status register first, and
+puts it back at the end, so it leaves the interrupt disable flag as it
+found it.
+
+```c
+void play_tone(uint8_t pitch) {
+    __c6502_php();
+    __c6502_sei();
+    tone(pitch);
+    __c6502_plp();
+}
+```
+
+With `-O`, `play_tone` stores `pitch` before the `PHP` and loads it
+into A again for the call, since the compiler takes each builtin to
+change A (see below).
+
+### What the compiler keeps in place
+
+The compiler takes each of the four builtins to read and write every
+object that a call of an unknown function could, so it moves no load
+or store of such an object from one side of the builtin to the other,
+and it doesn't reuse a value loaded before the builtin after it, even
+from an object that isn't `volatile`. The `__c6502_sei()` and the
+`__c6502_cli()` around a piece of code therefore mask interrupts for
+exactly that code. A local whose address the function never takes is
+one that no interrupt handler can reach, and the compiler may keep its
+value in a register across a builtin.
+
+The compiler also takes each builtin to change A, as a call does, so a
+value that's in A before one and needed after it is kept in X, Y, or
+memory over it. None of the four instructions changes A, so this costs
+a store and a load that the instruction itself doesn't need. X and Y
+keep their values.
+
+`PLP` sets every flag from the byte it pulls, so after
+`__c6502_plp()` no flag holds what the code before it set. Compiled
+code reads no flag across a builtin, and it runs correctly only with
+the decimal flag clear, which it is at every `__c6502_php()` (see
+"The decimal flag"), so the decimal flag that `PLP` puts back is clear
+too.
+
+### Pairing PHP with PLP
+
+`PHP` and `PLP` move the hardware stack, which also holds the return
+addresses that `JSR` pushes and `RTS` pulls. So a function's
+`__c6502_php()` calls are pulled by `__c6502_plp()` calls in the same
+function, and the compiler checks that each path through the function
+pairs them.
+
+- Each path into a statement has pushed the same number of bytes with
+  `__c6502_php()` and not yet pulled them, so that the code after it
+  finds its own bytes on the stack whichever way it came.
+- No path reaches a `__c6502_plp()` with no byte pushed.
+- Each path reaches a `return`, or the end of the function's body,
+  with every byte pulled. The `RTS` would otherwise pull a pushed
+  status register as part of its return address.
+- A path that ends in a call of a `[[noreturn]]` function may leave
+  bytes pushed, since nothing returns through them.
+
+A loop is one statement, so a loop whose body pushes more than it
+pulls is an error. A pair nested inside another pair is fine, and so
+is a pair in a loop.
+
+The compiler's own uses of the hardware stack take a pushed status
+register into account. A byte it keeps on the stack with `PHA` and
+`PLA` across some code, in place of a byte of zero page, is never
+kept across an unpaired `PHP` or `PLP`.
+
+### What the compiler rejects
+
+| Mistake | Why it's an error |
+|---|---|
+| A call with arguments | There's nothing to pass. |
+| A use of the call's value | There's no value. |
+| A path that returns, or reaches the end of the body, with a byte that `__c6502_php()` pushed | The `RTS` would pull it as part of its return address. |
+| A path that reaches `__c6502_plp()` with nothing pushed | `PLP` would pull a byte of the caller's return address into the status register. |
+| Two paths that meet having pushed different numbers of bytes | The code after them couldn't know where its return address is. |
+| A declaration of one of the names | The name is the implementation's, as with the other builtins. |
+
+The compiler checks the pairing in both pipelines, and each of its
+errors names the function.
+
+### Limits
+
+C has no interrupt handler, so these builtins don't make one. A
+handler written in C is a function that an assembly routine calls,
+and the assembly routine starts with `CLD` and ends in `RTI` (see
+"Interrupts" under "The decimal flag"). A program that restarts at a
+function from an interrupt handler (see "Restarting at a function")
+unmasks interrupts with `__c6502_cli()` after the reset, since the
+reset has to be the function's first statement.
+
+The TAC interpreter takes no interrupts and has no status register, so
+it runs the four builtins as doing nothing.

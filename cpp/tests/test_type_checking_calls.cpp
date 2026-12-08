@@ -215,11 +215,11 @@ std::vector<Case> cases() {
      text({R"~~({"type": "TypeCheckError", "message": "'g' is in zero page, so it can't also be in section '.d'"})~~"}),
      text({R"~~()~~"})},
     {text({R"~~(Program([
-  FunctionDecl(function_decl("f" [] None FunType([] Void) None None [] false None ["X"] None false))
+  FunctionDecl(function_decl("f" [] None FunType([] Pointer(UChar)) None None [] false None ["X"] None false))
 ])
 )~~"}),
      true,
-     text({R"~~({"type": "TypeCheckError", "message": "function 'f' has `preserves_x` but no `[[c6502::address(...)]]`; only a routine at a fixed address, whose code the compiler doesn't compile, can declare which registers it preserves"})~~"}),
+     text({R"~~({"type": "TypeCheckError", "message": "function 'f' has `preserves_x` but returns `unsigned char *`, a 2-byte value whose high byte may come back in X"})~~"}),
      text({R"~~()~~"})},
     {text({R"~~(Program([
   VarDecl(var_decl("x" InitList([InitList([] None None)] None None) Int None None None None false))

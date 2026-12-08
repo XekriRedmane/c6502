@@ -71,11 +71,12 @@ TEST_CASE("cli_errors: misused attributes are one-line errors with and without -
   const std::vector<std::pair<std::string, std::string>> cases = {
       {"[[c6502::bogus]] void f(void);", "unknown attribute"},
       {"[[c6502::zp_abi, c6502::zp_abi]] void f(void);", "`c6502::zp_abi` is given twice"},
-      {"[[c6502::preserves_x]] void f(void);",
-       "has `preserves_x` but no `[[c6502::address(...)]]`"},
       {"[[c6502::preserves_x, c6502::address(0x1000)]] int f(void);",
        "whose high byte comes back in X"},
-      {"[[c6502::preserves_y]] void f(void) {}", "can't have `preserves_x` or `preserves_y`"},
+      {"[[c6502::preserves_x]] unsigned f(void) { return 1; }",
+       "whose high byte comes back in X"},
+      {"[[c6502::preserves_x, c6502::address(0x1000)]] char *f(void);",
+       "a 2-byte value whose high byte may come back in X"},
       {"struct s { int v; bool end; };\n"
        "[[c6502::preserves_x, c6502::return_bool_in_carry, c6502::"
        "address(0x1000)]] struct s f(void);",

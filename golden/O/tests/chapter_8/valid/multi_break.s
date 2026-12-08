@@ -56,5 +56,5 @@ main:
    RTS
 .and_false@2:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS

@@ -213,7 +213,7 @@ main:
 
    JSR   game_init
 .loop@0_start:
-   LDA   #<LOCATIONS
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>LOCATIONS

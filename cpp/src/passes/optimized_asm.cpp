@@ -3,8 +3,8 @@
 // Under `-O`, `optimized_region` runs the passes below on the program
 // that `synthesize_prologue` returns, from `apply_licm` through
 // `apply_fall_through_order`. Without `-O`, `unoptimized_region` runs the
-// peephole fixed point and the expansion of long branches on the
-// program `replace_pseudoregisters` returns.
+// peephole fixed point, `apply_register_promises`, and the expansion of
+// long branches on the program `replace_pseudoregisters` returns.
 //
 // The stage's driver (src/passes/codegen.cpp) runs the region and
 // enters the functions that `apply_shared_tails` and
@@ -12,16 +12,19 @@
 // the symbol table.
 #include "passes/optimized_asm.h"
 
+#include <algorithm>
 #include <utility>
 #include <vector>
 
 #include "pass_order.h"
 #include "passes/asm_licm.h"
+#include "passes/branch_known_a.h"
 #include "passes/carry_known.h"
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
 #include "passes/indirect_jump.h"
+#include "passes/inline_string.h"
 #include "passes/join_sink.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
@@ -34,6 +37,7 @@
 #include "passes/promote_loop_carried_to_a.h"
 #include "passes/reach_layout.h"
 #include "passes/redundant_compare.h"
+#include "passes/register_promises.h"
 #include "passes/reroll_copies.h"
 #include "passes/ret_slot_coalescing.h"
 #include "passes/rotate_loop_test.h"
@@ -100,18 +104,45 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("reroll_copies");
   prog = apply_reroll_copies(std::move(prog), ctx);
   const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
+  NameSet keeps;
+  NameSet keeps_x;
+  NameSet keeps_y;
+  if (ctx.promises != nullptr) {
+    for (const auto& [name, regs] : *ctx.promises) {
+      keeps.insert(name);
+      if (regs.contains("X")) {
+        keeps_x.insert(name);
+      }
+      if (regs.contains("Y")) {
+        keeps_y.insert(name);
+      }
+    }
+  }
   pass_order::ran("jump_tables");
-  prog = apply_jump_tables(std::move(prog), nz);
+  prog = apply_jump_tables(std::move(prog), nz, keeps);
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
-  // jump_table_returns runs after the last pass that reads liveness,
-  // and park_slot reads it.
+  // jump_table_returns runs after the last passes that read liveness,
+  // park_slot and register_promises.
   pass_order::ran("park_slot");
   prog = apply_park_slot(std::move(prog), ctx, args.slot_symbols);
+  // register_promises also runs before jump_table_returns because a
+  // case's `RTS` would look like an exit, and before nz_returns, which
+  // sets N and Z after the register comes back.
+  pass_order::ran("register_promises");
+  NameSet inline_string_fns;
+  for (const auto& [name, layout] : args.abi) {
+    if (layout && std::any_of(layout->param_registers.begin(), layout->param_registers.end(),
+                              [](const auto& r) { return inline_string::is_register(r); })) {
+      inline_string_fns.insert(name);
+    }
+  }
+  prog = apply_register_promises(std::move(prog), ctx, /*optimized=*/true, args.noreturn,
+                                 inline_string_fns);
   pass_order::ran("jump_table_returns");
-  prog = apply_jump_table_returns(std::move(prog), nz);
+  prog = apply_jump_table_returns(std::move(prog), nz, keeps);
   pass_order::ran("nz_returns");
-  prog = apply_nz_returns(std::move(prog), nz, args.noreturn);
+  prog = apply_nz_returns(std::move(prog), nz, args.noreturn, keeps_x, keeps_y);
   prog = apply_tests_after_nz_calls(std::move(prog), ctx);
   pass_order::ran("string_stubs");
   std::vector<StringStub> stubs;
@@ -131,6 +162,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   }
   pass_order::ran("join_sink");
   prog = apply_join_sink(std::move(prog));
+  pass_order::ran("branch_known_a");
+  prog = apply_branch_known_a(std::move(prog), promised);
   pass_order::ran("reach_layout");
   prog = apply_reach_layout(std::move(prog));
   pass_order::ran("long_branches");
@@ -175,8 +208,9 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
 
 asm_ast::Program unoptimized_region(asm_ast::Program prog, const AsmContext& ctx,
                                     const SymbolAddrs& zp_global_symbols) {
-  return expand_long_branches(
-      peephole_fixedpoint(std::move(prog), ctx, nullptr, &zp_global_symbols));
+  return expand_long_branches(apply_register_promises(
+      peephole_fixedpoint(std::move(prog), ctx, nullptr, &zp_global_symbols), ctx,
+      /*optimized=*/false));
 }
 
 }  // namespace c6502::passes

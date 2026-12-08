@@ -14,6 +14,7 @@
 #include "passes/optimization/distribute_constant.h"
 #include "passes/optimization/divmod_hoist.h"
 #include "passes/optimization/fold_producer_jumps.h"
+#include "passes/optimization/index_offset.h"
 #include "passes/optimization/induction.h"
 #include "passes/optimization/jump_thread.h"
 #include "passes/optimization/known_compare_thread.h"
@@ -91,6 +92,7 @@ PhaseDriver make_driver() {
       {"narrow_widened_arith", &apply_narrow_widened_arith, "NarrowWidenedArith"},
       {"narrow_byte_range", &narrow_byte_range, "NarrowByteRange"},
       {"narrow_byte_bitwise", &narrow_byte_bitwise, "NarrowByteBitwise"},
+      {"fold_index_offset", &fold_index_offset, "FoldIndexOffset"},
   };
   d.post_fixedpoint = {
       {"phi_offset", &phi_offset, "PhiOffset"},

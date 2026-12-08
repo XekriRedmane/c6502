@@ -768,8 +768,9 @@ std::string register_marker(const std::optional<AttrList>& specs, bool is_regist
   if (specs->size() != 1) {
     throw ParserError(
         "a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a "
-        "pair such as `c6502::in_ay`, naming the register it arrives in, "
-        "`c6502::zeropage(addr)`, naming its zero-page address, or `c6502::inline_string`, "
+        "pair such as `c6502::in_ay`, naming the register it arrives in, `c6502::in_carry`, "
+        "for a `bool` that arrives in the carry flag, `c6502::zeropage(addr)`, naming its "
+        "zero-page address, or `c6502::inline_string`, "
         "for a string that follows the JSR");
   }
   const auto& [name, arg] = (*specs)[0];
@@ -807,6 +808,12 @@ std::string register_marker(const std::optional<AttrList>& specs, bool is_regist
     }
     return "@" + pyrepr::integer(arg.integer.value);
   }
+  if (name == "in_carry") {
+    if (!arg.is_none()) {
+      throw ParserError("`c6502::in_carry` doesn't take an argument");
+    }
+    return "C";
+  }
   std::string regs;
   if (name.starts_with("in_")) {
     regs = name.substr(3);
@@ -822,8 +829,8 @@ std::string register_marker(const std::optional<AttrList>& specs, bool is_regist
     throw ParserError("`c6502::" + name +
                       "` doesn't apply to a parameter; a parameter takes `c6502::in_a`, "
                       "`c6502::in_x`, or `c6502::in_y`, or for a 2-byte parameter a pair such as "
-                      "`c6502::in_ay` (low byte in A, high byte in Y), or "
-                      "`c6502::zeropage(addr)`");
+                      "`c6502::in_ay` (low byte in A, high byte in Y), `c6502::in_carry` for a "
+                      "`bool` that arrives in the carry flag, or `c6502::zeropage(addr)`");
   }
   if (!arg.is_none()) {
     throw ParserError("`c6502::" + name + "` doesn't take an argument");

@@ -84,14 +84,8 @@ main:
    STA   __local_main__x+17
    LDY   #$00
    LDX   #$00
-.loop@0_start:
-   CPY   #$12
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   BEQ   .loop@0_start
+.main@rot@0:
    LDA   __local_main__x,Y
    CPX   #$00
    BNE   .if_else@2
@@ -137,8 +131,12 @@ main:
    INY
    BNE   .loop@0_start
    INX
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   CPY   #$12
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDX   #$00
    TXA
    RTS

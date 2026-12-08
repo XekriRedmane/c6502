@@ -35,11 +35,9 @@ print_alphabet:
    LDA   @1.count
    CMP   #$1A
    LDA   @1.count+1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .if_end@0
+   SBC   #$80
+   BCS   .if_end@0
    JSR   print_alphabet
 .if_end@0:
    LDX   @1.count+1

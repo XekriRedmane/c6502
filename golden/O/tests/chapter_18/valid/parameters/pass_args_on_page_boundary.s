@@ -110,11 +110,9 @@ f:
 .loop@0_start:
    CPY   #$09
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   SBC   #$80
+   BCS   .loop@0_break
    LDA   __zpabi_f__in_reg_0,Y
    STA   __local_f__2
    LDA   __zpabi_f__on_stack_0,Y

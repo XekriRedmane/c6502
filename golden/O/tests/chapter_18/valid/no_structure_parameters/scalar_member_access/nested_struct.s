@@ -1703,15 +1703,12 @@ test_array_of_struct_pointers:
    LDA   __local_test_array_of_struct_pointers__i
    CMP   #$04
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@10
    EOR   #$80
-.jcmp_novf@10:
-   BMI   .lb_skip@8
+   SBC   #$80
+   BCC   .lb_skip@8
    JMP   .loop@0_break
 .lb_skip@8:
    LDA   __local_test_array_of_struct_pointers__ptr_array_0
-   CLC
    ADC   #$06
    STA   __local_test_array_of_struct_pointers__1
    LDA   __local_test_array_of_struct_pointers__ptr_array_1
@@ -1776,11 +1773,11 @@ test_array_of_struct_pointers:
    LDA   (__local_test_array_of_struct_pointers__8),Y
    BEQ   .if_end@99
    CPX   #$00
-   BNE   .jcmp_skip@11
+   BNE   .jcmp_skip@10
    LDA   __local_test_array_of_struct_pointers__i
    CMP   #$01
    BEQ   .if_end@99
-.jcmp_skip@11:
+.jcmp_skip@10:
    LDX   #$00
    TXA
    RTS
@@ -1920,13 +1917,10 @@ test_array_of_struct_pointers:
    LDA   __local_test_array_of_struct_pointers__i
    CMP   #$04
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@12
    EOR   #$80
-.jcmp_novf@12:
-   BPL   .loop@1_break
+   SBC   #$80
+   BCS   .loop@1_break
    LDA   __local_test_array_of_struct_pointers__ptr_array_2
-   CLC
    ADC   #$06
    STA   __local_test_array_of_struct_pointers__1
    LDA   __local_test_array_of_struct_pointers__ptr_array_3

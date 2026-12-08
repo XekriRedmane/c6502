@@ -364,15 +364,8 @@ f1:
    LDA   #$00
    STA   $C1
    STA   $C0
-.loop@1_start:
-   LDA   $C1
-   CMP   #$03
-   LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@7
-   EOR   #$80
-.jcmp_novf@7:
-   BPL   .loop@1_break
+   BEQ   .loop@1_start
+.f1@rot@0:
    SEC
    LDA   SSP
    SBC   #$05
@@ -411,25 +404,30 @@ f1:
    INC   $C1
    BNE   .loop@1_start
    INC   $C0
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   $C1
+   CMP   #$03
+   LDA   $C0
+   EOR   #$80
+   SBC   #$80
+   BCC   .f1@rot@0
    LDA   g0
    STA   $82
-   BMI   .sx_neg@8
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@9:
+.sx_done@8:
    STA   $81
    LDY   #$08
    LDA   (FP),Y
-   BMI   .sx_neg@10
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@11:
+.sx_done@10:
    STA   $80
    LDA   (FP),Y
    CLC
@@ -533,12 +531,12 @@ f0:
    STA   __local_f0__0
    STX   __local_f0__1
    LDA   g0
-   BMI   .sx_neg@12
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@13:
+.sx_done@12:
    TAY
    LDA   g0
    ORA   #$01
@@ -552,12 +550,12 @@ f0:
    JSR   sdivmod16
    LDA   HARGS+7
    STA   __local_f0__r_1
-   BMI   .sx_neg@14
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@15:
+.sx_done@14:
    STA   __local_f0__r_2
    LDA   HARGS+6
    LDY   #$00
@@ -618,12 +616,12 @@ main:
    STA   __local_main__3
    LDA   __local_main__m+6
    STA   __local_main__2
-   BMI   .sx_neg@16
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@17:
+.sx_done@16:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__4
@@ -640,12 +638,12 @@ main:
    ADC   __local_main__0
    STA   __local_main__6
    LDA   g0
-   BMI   .sx_neg@18
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@19:
+.sx_done@18:
    TAY
    STA   __local_main__5
    LDA   g0

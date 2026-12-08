@@ -103,21 +103,14 @@ main:
 .if_end@0:
    STA   __local_main__i_0
    STA   __local_main__j
-.loop@0_start:
-   LDA   __local_main__i_0
-   CMP   #$08
+   BEQ   .loop@0_start
+.main@rot@0:
    LDA   __local_main__j
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
-   LDA   __local_main__j
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   __local_main__i_0
    CMP   #$04
    BEQ   .if_end@3
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDA   __local_main__i_0
    ASL
    CLC
@@ -141,11 +134,11 @@ main:
    STA   __local_main__0
    TYA
    CMP   __local_main__0
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@1
    LDA   __local_main__3
    CMP   __local_main__1
    BEQ   .if_end@3
-.jcmp_skip@2:
+.jcmp_skip@1:
    LDX   #$00
    LDA   #$02
    RTS
@@ -153,8 +146,13 @@ main:
    INC   __local_main__i_0
    BNE   .loop@0_start
    INC   __local_main__j
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_main__i_0
+   CMP   #$08
+   LDA   __local_main__j
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDA   #$FF
    STA   __local_main__nested_arr
    LDY   #$FF
@@ -188,15 +186,59 @@ main:
    LDA   #<__local_main__nested_arr
    JSR   nested_array_param
    LDA   __local_main__nested_arr+9
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@2
    LDA   __local_main__nested_arr+8
    CMP   #$01
    BEQ   .if_end@4
-.jcmp_skip@3:
+.jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS
-.loop@2_break:
+.main@rot@1:
+   LDA   __local_main__i_1
+   BNE   .main@jthread@1
+   LDA   __local_main__6
+   CMP   #$01
+   BNE   .main@jthread@1
+   CPX   #$00
+   BNE   .main@jthread@1
+   LDA   __local_main__j
+   CMP   #$01
+   BEQ   .if_end@9
+.main@jthread@1:
+   LDA   __local_main__j
+   ASL
+   CLC
+   ADC   __local_main__i_0
+   STA   __local_main__2
+   LDA   __local_main__5
+   ADC   #$00
+   STA   __local_main__3
+   LDY   #$00
+   LDA   (__local_main__2),Y
+   STA   __local_main__1
+   INY
+   LDA   (__local_main__2),Y
+   CMP   __local_main__expected.1.iv0_1
+   BNE   .jcmp_skip@3
+   LDA   __local_main__1
+   CMP   __local_main__expected.1.iv0_0
+   BEQ   .if_end@9
+.jcmp_skip@3:
+   LDX   #$00
+   LDA   #$04
+   RTS
+.if_end@9:
+   INC   __local_main__j
+   BNE   .loop@2_start
+   INX
+.loop@2_start:
+   LDA   __local_main__j
+   CMP   #$03
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@1
    INC   __local_main__6
    BNE   .inc_done@2
    INC   __local_main__i_1
@@ -223,11 +265,9 @@ main:
    LDA   __local_main__6
    CMP   #$04
    LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@4
    EOR   #$80
-.jcmp_novf@4:
-   BPL   .loop@1_break
+   SBC   #$80
+   BCS   .loop@1_break
    LDA   #>__local_main__nested_arr
    STA   __local_main__5
    LDA   __local_main__6
@@ -245,50 +285,4 @@ main:
    LDA   #$00
    STA   __local_main__j
    TAX
-.loop@2_start:
-   LDA   __local_main__j
-   CMP   #$03
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@5
-   EOR   #$80
-.jcmp_novf@5:
-   BPL   .loop@2_break
-   LDA   __local_main__i_1
-   BNE   .main@jthread@1
-   LDA   __local_main__6
-   CMP   #$01
-   BNE   .main@jthread@1
-   CPX   #$00
-   BNE   .main@jthread@1
-   LDA   __local_main__j
-   CMP   #$01
-   BEQ   .if_end@9
-.main@jthread@1:
-   LDA   __local_main__j
-   ASL
-   CLC
-   ADC   __local_main__i_0
-   STA   __local_main__2
-   LDA   __local_main__5
-   ADC   #$00
-   STA   __local_main__3
-   LDY   #$00
-   LDA   (__local_main__2),Y
-   STA   __local_main__1
-   INY
-   LDA   (__local_main__2),Y
-   CMP   __local_main__expected.1.iv0_1
-   BNE   .jcmp_skip@6
-   LDA   __local_main__1
-   CMP   __local_main__expected.1.iv0_0
-   BEQ   .if_end@9
-.jcmp_skip@6:
-   LDX   #$00
-   LDA   #$04
-   RTS
-.if_end@9:
-   INC   __local_main__j
-   BNE   .loop@2_start
-   INX
    JMP   .loop@2_start

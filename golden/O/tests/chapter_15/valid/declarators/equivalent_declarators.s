@@ -46,11 +46,9 @@ test_arr:
    LDA   __local_test_arr__i_0
    CMP   #$04
    LDA   __local_test_arr__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   SBC   #$80
+   BCS   .loop@0_break
    LDA   __local_test_arr__i_0
    ASL
    ASL
@@ -60,27 +58,27 @@ test_arr:
    INC   __local_test_arr__i_1
 .inc_done@0:
    LDA   __local_test_arr__i_1
-   BMI   .sx_neg@1
+   BMI   .sx_neg@0
    TYA
-   JMP   .sx_done@2
-.sx_neg@1:
+   JMP   .sx_done@1
+.sx_neg@0:
    LDA   #$FF
-.sx_done@2:
+.sx_done@1:
    STA   __local_test_arr__1
    STA   __local_test_arr__0
    LDA   arr+3,X
    CMP   __local_test_arr__0
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@2
    LDA   arr+2,X
    CMP   __local_test_arr__1
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@2
    LDA   arr+1,X
    CMP   __local_test_arr__i_1
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@2
    LDA   arr,X
    CMP   __local_test_arr__i_0
    BEQ   .loop@0_start
-.jcmp_skip@3:
+.jcmp_skip@2:
    LDX   #$00
    LDA   #$01
    RTS
@@ -116,11 +114,11 @@ test_ptr_to_arr:
    INY
    STA   (DPTR),Y
    LDA   @1.nested_arr+33
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   @1.nested_arr+32
    CMP   #$64
    BEQ   .if_end@2
-.jcmp_skip@4:
+.jcmp_skip@3:
    LDX   #$00
    LDA   #$03
    RTS
@@ -137,15 +135,8 @@ test_array_of_pointers:
    LDA   #$00
    STA   __local_test_array_of_pointers__i_0
    LDY   #$00
-.loop@1_start:
-   LDA   __local_test_array_of_pointers__i_0
-   CMP   #$03
-   TYA
-   SBC   #$00
-   BVC   .jcmp_novf@5
-   EOR   #$80
-.jcmp_novf@5:
-   BPL   .loop@1_break
+   BEQ   .loop@1_start
+.test_array_of_pointers@rot@0:
    LDA   __local_test_array_of_pointers__i_0
    ASL
    TAX
@@ -163,8 +154,13 @@ test_array_of_pointers:
    INC   __local_test_array_of_pointers__i_0
    BNE   .loop@1_start
    INY
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_test_array_of_pointers__i_0
+   CMP   #$03
+   TYA
+   EOR   #$80
+   SBC   #$80
+   BCC   .test_array_of_pointers@rot@0
    LDA   array_of_pointers+4
    STA   __local_test_array_of_pointers__0
    LDA   array_of_pointers+5
@@ -180,11 +176,11 @@ test_array_of_pointers:
    STA   __local_test_array_of_pointers__1
    INY
    LDA   (__local_test_array_of_pointers__ptr),Y
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@4
    LDA   __local_test_array_of_pointers__1
    CMP   #$0B
    BEQ   .if_end@4
-.jcmp_skip@6:
+.jcmp_skip@4:
    LDX   #$00
    LDA   #$05
    RTS
@@ -192,15 +188,8 @@ test_array_of_pointers:
    LDA   #$00
    STA   __local_test_array_of_pointers__2
    STA   __local_test_array_of_pointers__i_1
-.loop@2_start:
-   LDA   __local_test_array_of_pointers__2
-   CMP   #$03
-   LDA   __local_test_array_of_pointers__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@7
-   EOR   #$80
-.jcmp_novf@7:
-   BPL   .loop@2_break
+   BEQ   .loop@2_start
+.test_array_of_pointers@rot@1:
    LDA   __local_test_array_of_pointers__2
    ASL
    TAX
@@ -213,11 +202,11 @@ test_array_of_pointers:
    STA   __local_test_array_of_pointers__1
    INY
    LDA   (__local_test_array_of_pointers__i_0),Y
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@5
    LDA   __local_test_array_of_pointers__1
    CMP   #$0B
    BEQ   .if_end@5
-.jcmp_skip@8:
+.jcmp_skip@5:
    LDX   #$00
    LDA   #$06
    RTS
@@ -225,8 +214,13 @@ test_array_of_pointers:
    INC   __local_test_array_of_pointers__2
    BNE   .loop@2_start
    INC   __local_test_array_of_pointers__i_1
-   JMP   .loop@2_start
-.loop@2_break:
+.loop@2_start:
+   LDA   __local_test_array_of_pointers__2
+   CMP   #$03
+   LDA   __local_test_array_of_pointers__i_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .test_array_of_pointers@rot@1
    LDX   #$00
    TXA
    RTS

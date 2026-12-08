@@ -34,15 +34,8 @@ main:
    STA   __local_main__i
    TAX
    LDY   #$00
-.loop@0_start:
-   LDA   __local_main__i
-   CMP   #$64
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   BEQ   .loop@0_start
+.main@rot@0:
    LDA   (__local_main__1),Y
    BEQ   .if_end@0
    LDX   #$00
@@ -53,11 +46,16 @@ main:
    BNE   .inc_done@0
    INX
 .inc_done@0:
-   INC   __local_main__1
+   INY
    BNE   .loop@0_start
    INC   __local_main__2
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_main__i
+   CMP   #$64
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDA   #$63
    STA   __zpabi_fill_100_bytes__byte_0
    LDA   #$00
@@ -73,15 +71,8 @@ main:
    STA   __local_main__i
    TAX
    LDY   #$00
-.loop@1_start:
-   LDA   __local_main__i
-   CMP   #$64
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@1
-   EOR   #$80
-.jcmp_novf@1:
-   BPL   .loop@1_break
+   BEQ   .loop@1_start
+.main@rot@1:
    LDA   (__local_main__1),Y
    CMP   #$63
    BEQ   .if_end@1
@@ -93,11 +84,16 @@ main:
    BNE   .inc_done@2
    INX
 .inc_done@2:
-   INC   __local_main__1
+   INY
    BNE   .loop@1_start
    INC   __local_main__2
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_main__i
+   CMP   #$64
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@1
    LDX   __local_main__3
    LDA   __local_main__4
    JSR   free_bytes

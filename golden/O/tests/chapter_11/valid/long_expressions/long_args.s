@@ -140,11 +140,9 @@ test_sum:
    LDA   __local_test_sum__1
    SBC   #$00
    LDA   __local_test_sum__0
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .if_end@0
+   SBC   #$80
+   BCS   .if_end@0
    LDX   #$00
    LDA   #$01
    RTS
@@ -164,15 +162,12 @@ test_sum:
    LDA   __zpabi_test_sum__i_6
    SBC   #$00
    LDA   __zpabi_test_sum__i_7
-   SBC   #$00
-   BVC   .jcmp_novf@1
    EOR   #$80
-.jcmp_novf@1:
-   BPL   .if_end@1
+   SBC   #$80
    LDX   #$00
+   BCS   .if_end@1
    LDA   #$02
    RTS
 .if_end@1:
-   LDX   #$00
    TXA
    RTS

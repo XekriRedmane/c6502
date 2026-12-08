@@ -596,6 +596,29 @@ Instrs jcmp_signed_ordering(Translator& t, const ir::Type_operand& left_op,
     }
     return out;
   }
+  if (right_imm != nullptr && size >= 2) {
+    // Flipping bit 7 of both top bytes maps the signed order onto the
+    // unsigned one, so the top byte's `SBC` leaves the answer in C:
+    // `LDA hi; EOR #$80; SBC #(k_hi ^ $80); BCC` for `<`. The `EOR`
+    // keeps the borrow from the bytes below, and the form is 2 bytes
+    // shorter than correcting the sign by V.
+    Instrs out{ir::Mov{.src = byte_at(left_op, 0), .dst = reg_a()}, ir::SetCarry{},
+               ir::Sub{.src = byte_at(right_op, 0), .dst = reg_a()}};
+    for (int k = 1; k < size; ++k) {
+      out.push_back(ir::Mov{.src = byte_at(left_op, k), .dst = reg_a()});
+      if (k < size - 1) {
+        out.push_back(ir::Sub{.src = byte_at(right_op, k), .dst = reg_a()});
+        continue;
+      }
+      const asdl::Int top = std::get<ir::Imm>(byte_at(right_op, k)).value & 0xFF;
+      out.push_back(ir::Xor{.src1 = reg_a(), .src2 = ir::Imm{0x80}, .dst = reg_a()});
+      out.push_back(ir::Sub{.src = ir::Imm{.value = top ^ 0x80}, .dst = reg_a()});
+    }
+    out.push_back(ir::Branch{.cond = isa<ir::MI>(branch_cond) ? ir::Type_condition{ir::CC{}}
+                                                               : ir::Type_condition{ir::CS{}},
+                             .target = target});
+    return out;
+  }
   const std::string novf_label = t.make_label("jcmp_novf");
   Instrs out{ir::Mov{.src = byte_at(left_op, 0), .dst = reg_a()}, ir::SetCarry{},
              ir::Sub{.src = byte_at(right_op, 0), .dst = reg_a()}};

@@ -64,27 +64,25 @@ target:
 .carry_inc@0:
    CMP   #$5A
    LDA   __local_target__y_1
-   SBC   #$00
-   BVC   .jcmp_novf@1
    EOR   #$80
-.jcmp_novf@1:
-   BMI   .loop@0_start
+   SBC   #$80
+   BCC   .loop@0_start
    LDA   __local_target__x_1
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@1
    LDA   __local_target__x_0
    CMP   #$5A
    BEQ   .if_end@1
-.jcmp_skip@2:
+.jcmp_skip@1:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@1:
    LDA   __local_target__y_1
-   BNE   .jcmp_skip@3
+   BNE   .jcmp_skip@2
    LDA   __local_target__y_0
    CMP   #$5D
    BEQ   .if_end@2
-.jcmp_skip@3:
+.jcmp_skip@2:
    LDX   #$00
    LDA   #$02
    RTS

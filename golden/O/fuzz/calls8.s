@@ -592,11 +592,9 @@ f0:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@11
    EOR   #$80
-.jcmp_novf@11:
-   BMI   .lb_skip@1
+   SBC   #$80
+   BCC   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
    LDA   g1
@@ -608,12 +606,12 @@ f0:
    LDA   $88
    SBC   #$00
    STA   $88
-   BMI   .sx_neg@12
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@13:
+.sx_done@12:
    STA   $86
    STA   $85
    LDA   g1
@@ -622,12 +620,12 @@ f0:
    LDA   g1
    STA   $84
    CPX   #$00
-   BEQ   .shift_done@15
-.shift_loop@14:
+   BEQ   .shift_done@14
+.shift_loop@13:
    LSR   $84
    DEX
-   BNE   .shift_loop@14
-.shift_done@15:
+   BNE   .shift_loop@13
+.shift_done@14:
    SEC
    LDA   SSP
    SBC   #$06
@@ -660,12 +658,12 @@ f0:
    JSR   icall
    STA   $85
    ORA   #$00
-   BMI   .sx_neg@16
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@17:
+.sx_done@16:
    STA   $84
    LDA   $85
    CLC
@@ -674,12 +672,12 @@ f0:
    LDA   $84
    ADC   $C0
    STA   $86
-   BMI   .sx_neg@18
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@19:
+.sx_done@18:
    STA   $85
    STA   $84
    LDA   $C5
@@ -700,9 +698,9 @@ f0:
    INC   $C0
 .lb_skip@0:
    JMP   .loop@0_start
-.sx_neg@21:
+.sx_neg@19:
    LDA   #$FF
-.sx_done@22:
+.sx_done@20:
    STA   $86
    STA   $85
    STA   $84
@@ -720,9 +718,9 @@ f0:
    ADC   $84
    STA   $88
    LDA   $C0
-   BMI   .sx_neg@23
+   BMI   .sx_neg@21
    LDA   #$00
-   BEQ   .sx_done@24
+   BEQ   .sx_done@22
 .loop@0_break:
    LDA   g1
    CLC
@@ -735,11 +733,9 @@ f0:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@20
    EOR   #$80
-.jcmp_novf@20:
-   BPL   .loop@1_break
+   SBC   #$80
+   BCS   .loop@1_break
    LDA   $C5
    STA   __zpabi_f1__p0_0
    LDA   $C4
@@ -754,12 +750,12 @@ f0:
    STA   $88
    STX   $87
    TXA
-   BMI   .sx_neg@21
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@23:
+   BEQ   .sx_done@20
+.sx_neg@21:
    LDA   #$FF
-.sx_done@24:
+.sx_done@22:
    STA   $85
    STA   $84
    LDA   $87
@@ -943,12 +939,12 @@ main:
    JSR   tail_g
    STA   $C3
    ORA   #$00
-   BMI   .sx_neg@25
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@26:
+.sx_done@24:
    STA   $C2
    STA   $C1
    STA   $C0
@@ -968,12 +964,12 @@ main:
    JSR   tail_p
    STA   $83
    ORA   #$00
-   BMI   .sx_neg@27
+   BMI   .sx_neg@25
    LDA   #$00
-   BEQ   .sx_done@28
-.sx_neg@27:
+   BEQ   .sx_done@26
+.sx_neg@25:
    LDA   #$FF
-.sx_done@28:
+.sx_done@26:
    STA   $82
    STA   $81
    STA   $80

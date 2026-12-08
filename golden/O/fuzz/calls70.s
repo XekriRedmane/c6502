@@ -473,11 +473,9 @@ f0:
    LDA   __local_f0__it_0
    CMP   #$03
    LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@16
    EOR   #$80
-.jcmp_novf@16:
-   BPL   .loop@1_break
+   SBC   #$80
+   BCS   .loop@1_break
    LDA   g0+3
    CMP   __local_f0__0
    BNE   .thread@1
@@ -489,13 +487,13 @@ f0:
    BNE   .thread@1
    LDA   g0
    CMP   __local_f0__l0_0
-   BEQ   .cmp_true@17
+   BEQ   .cmp_true@16
 .thread@1:
    LDA   #$00
-   BEQ   .cmp_end@18
-.cmp_true@17:
+   BEQ   .cmp_end@17
+.cmp_true@16:
    LDA   #$01
-.cmp_end@18:
+.cmp_end@17:
    STA   __zpabi_f1__p2_0
    LDA   #$00
    STA   __zpabi_f1__p2_1
@@ -531,12 +529,12 @@ f0:
    JMP   .loop@1_start
 .loop@1_break:
    LDA   __local_f0__l1_1
-   BMI   .sx_neg@20
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@21:
+.sx_done@20:
    STA   __local_f0__q
    STA   __local_f0__t0_0
    LDA   g0

@@ -17,10 +17,6 @@ main:
    LDA   #$00
    STA   __local_main__i_0
    STA   __local_main__i_1
-   BEQ   .main@target
-.main@rot@0:
-   EOR   #$80
-   BVS   .jcmp_novf@0
 .main@target:
    LDA   __local_main__i_0
    ORA   __local_main__i_1
@@ -36,10 +32,9 @@ main:
    LDA   __local_main__i_0
    CMP   #$0A
    LDA   __local_main__i_1
-   SBC   #$00
-   BVS   .main@rot@0
-.jcmp_novf@0:
-   BMI   .main@target
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@target
    LDX   #$00
    TXA
    RTS

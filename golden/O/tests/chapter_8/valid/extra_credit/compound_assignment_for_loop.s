@@ -14,31 +14,28 @@ main:
 
    LDY   #$FF
    LDX   #$FF
-.loop@0_start:
-   CPY   #$9C
-   TXA
-   SBC   #$FF
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BMI   .loop@0_break
+   BNE   .loop@0_start
+.main@rot@0:
    TYA
-   SEC
    SBC   #$03
    TAY
    BCS   .loop@0_start
    DEX
-   BCC   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   CPY   #$9C
+   TXA
+   EOR   #$80
+   SBC   #$7F
+   BCS   .main@rot@0
    CPX   #$FF
    BNE   .thread@0
    CPY   #$99
-   BEQ   .cmp_true@1
+   BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@2
-.cmp_true@1:
+   BEQ   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@2:
+.cmp_end@1:
    LDX   #$00
    RTS

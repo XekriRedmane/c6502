@@ -21,15 +21,8 @@ main:
    STA   __local_main__sum_1
    STA   __local_main__i_0
    STA   __local_main__i_1
-.loop@0_start:
-   LDA   __local_main__i_0
-   CMP   #$0A
-   LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   BEQ   .loop@0_start
+.main@rot@0:
    INC   __local_main__i_0
    BNE   .inc_done@0
    INC   __local_main__i_1
@@ -53,8 +46,13 @@ main:
    LDA   __local_main__sum_1
    ADC   __local_main__i_1
    STA   __local_main__sum_1
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_main__i_0
+   CMP   #$0A
+   LDA   __local_main__i_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDX   __local_main__sum_1
    LDA   __local_main__sum_0
    RTS

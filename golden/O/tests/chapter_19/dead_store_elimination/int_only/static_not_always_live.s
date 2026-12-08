@@ -29,13 +29,10 @@ target:
    LDA   __local_target__counter_0
    CMP   #$0A
    LDA   __local_target__counter_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .if_else@1
+   SBC   #$80
+   BCS   .if_else@1
    LDA   __local_target__counter_0
-   CLC
    ADC   #$01
    JMP   .if_end@0
 .if_else@1:
@@ -51,9 +48,9 @@ target:
    CMP   __local_target__counter_0
    LDA   #$00
    SBC   __local_target__counter_1
-   BVC   .jcmp_novf@1
+   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@1:
+.jcmp_novf@0:
    BPL   .if_end@2
    LDX   i+1
    LDA   i

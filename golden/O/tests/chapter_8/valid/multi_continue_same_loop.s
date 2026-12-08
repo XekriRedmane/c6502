@@ -41,11 +41,9 @@ main:
    LDA   __local_main__y
    CMP   #$0A
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@1
    EOR   #$80
-.jcmp_novf@1:
-   BPL   .loop@0_continue
+   SBC   #$80
+   BCS   .loop@0_continue
    INC   __local_main__y
    BNE   .inc_done@1
    INX

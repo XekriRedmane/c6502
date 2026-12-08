@@ -856,54 +856,52 @@ random_in_range:
    LDA   __local_random_in_range__0
    CMP   #$40
    LDA   __local_random_in_range__1
-   SBC   #$00
-   BVC   .jcmp_novf@3
    EOR   #$80
-.jcmp_novf@3:
-   BPL   .loop@7_break
+   SBC   #$80
+   BCS   .loop@7_break
    INC   __local_random_in_range__shift
-   JMP   .loop@7_continue
+   BCC   .loop@7_continue
 .loop@7_break:
 .if_end@17:
    LDA   #$7F
    STA   __local_random_in_range__2
    LDX   __local_random_in_range__shift
-   BEQ   .shift_done@5
-.shift_loop@4:
+   BEQ   .shift_done@4
+.shift_loop@3:
    LSR   __local_random_in_range__2
    DEX
-   BNE   .shift_loop@4
-.shift_done@5:
+   BNE   .shift_loop@3
+.shift_done@4:
    LDX   __local_random_in_range__shift
-   BEQ   .shift_done@7
-.shift_loop@6:
+   BEQ   .shift_done@6
+.shift_loop@5:
    ASL   __local_random_in_range__2
    DEX
-   BNE   .shift_loop@6
-.shift_done@7:
+   BNE   .shift_loop@5
+.shift_done@6:
    LDX   __local_random_in_range__shift
-   BEQ   .shift_done@9
-.shift_loop@8:
+   BEQ   .shift_done@8
+.shift_loop@7:
    ASL   __local_random_in_range__limit
    DEX
-   BNE   .shift_loop@8
-.shift_done@9:
+   BNE   .shift_loop@7
+.shift_done@8:
 .loop@8_start:
    JSR   step_prng
    AND   __local_random_in_range__2
    STA   __local_random_in_range__1
    SEC
    SBC   __local_random_in_range__limit
-   BMI   .jcmp_neg@10
+   BMI   .jcmp_neg@9
    BNE   .loop@8_start
-.jcmp_neg@10:
+.jcmp_neg@9:
    LDX   __local_random_in_range__shift
-   BEQ   .shift_done@12
-.shift_loop@11:
+   BEQ   .shift_done@11
+.shift_loop@10:
    LSR   __local_random_in_range__1
    DEX
-   BNE   .shift_loop@11
-.shift_done@12:
+   BNE   .shift_loop@10
+.shift_done@11:
    LDA   __local_random_in_range__1
    RTS
 
@@ -968,10 +966,10 @@ verify_integrity:
    LDA   #$00
    JSR   compute_checksum
    CPX   #$7A
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@12
    CMP   #$AE
    BEQ   .if_end@21
-.jcmp_skip@13:
+.jcmp_skip@12:
    JSR   integrity_fail
 .if_end@21:
    RTS

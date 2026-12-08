@@ -476,30 +476,28 @@ f1:
    LDA   $C9
    CMP   #$03
    LDA   $C8
-   SBC   #$00
-   BVC   .jcmp_novf@4
    EOR   #$80
-.jcmp_novf@4:
-   BMI   .lb_skip@1
+   SBC   #$80
+   BCC   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   g0
    STA   $84
    STA   $80
    LDA   $CA
-   BNE   .cmp_true@5
+   BNE   .cmp_true@4
    LDA   $CB
-   BNE   .cmp_true@5
+   BNE   .cmp_true@4
    LDA   $CC
-   BNE   .cmp_true@5
+   BNE   .cmp_true@4
    LDA   $CD
    CMP   $80
-   BNE   .cmp_true@5
+   BNE   .cmp_true@4
    LDA   #$00
-   BEQ   .cmp_end@6
-.cmp_true@5:
+   BEQ   .cmp_end@5
+.cmp_true@4:
    LDA   #$01
-.cmp_end@6:
+.cmp_end@5:
    STA   $80
    LDA   $CD
    SEC
@@ -568,15 +566,8 @@ f1:
    STA   $C2
    STA   $C1
    STA   $C0
-.i0_loop@0_start:
-   LDA   $C1
-   CMP   #$03
-   LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@8
-   EOR   #$80
-.jcmp_novf@8:
-   BPL   .i0_loop@0_break
+   BEQ   .i0_loop@0_start
+.f1@rot@0:
    JSR   f3
    CLC
    ADC   $C1
@@ -594,8 +585,13 @@ f1:
    INC   $C1
    BNE   .i0_loop@0_start
    INC   $C0
-   JMP   .i0_loop@0_start
-.i0_loop@0_break:
+.i0_loop@0_start:
+   LDA   $C1
+   CMP   #$03
+   LDA   $C0
+   EOR   #$80
+   SBC   #$80
+   BCC   .f1@rot@0
    LDA   g0
    CLC
    ADC   $C3
@@ -793,27 +789,27 @@ f0:
 
    LDY   #$09
    LDA   (FP),Y
-   BMI   .sx_neg@9
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@10:
+.sx_done@8:
    STA   $80
    LDY   #$0D
    LDA   (FP),Y
    CMP   $80
-   BNE   .cmp_true@11
+   BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
    LDY   #$09
    CMP   (FP),Y
-   BNE   .cmp_true@11
+   BNE   .cmp_true@9
    LDA   #$00
-   BEQ   .cmp_end@12
-.cmp_true@11:
+   BEQ   .cmp_end@10
+.cmp_true@9:
    LDA   #$01
-.cmp_end@12:
+.cmp_end@10:
    STA   $84
    LDY   #$0E
    LDA   (FP),Y
@@ -825,12 +821,12 @@ f0:
    INY
    ADC   (FP),Y
    STA   $82
-   BMI   .sx_neg@14
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@15:
+.sx_done@13:
    STA   $81
    STA   $80
    LDA   $84

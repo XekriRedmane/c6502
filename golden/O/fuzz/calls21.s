@@ -863,11 +863,9 @@ f0:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@14
    EOR   #$80
-.jcmp_novf@14:
-   BMI   .lb_skip@1
+   SBC   #$80
+   BCC   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
    LDX   #$03
@@ -939,12 +937,12 @@ f0:
    LDA   #$00
    ADC   $C0
    STA   $82
-   BMI   .sx_neg@15
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@16:
+.sx_done@15:
    STA   $81
    STA   $80
    LDA   $C5
@@ -1049,9 +1047,9 @@ f0:
    LDA   #$00
    SBC   #$00
    ORA   $81
-   BEQ   .cmp_end@17
+   BEQ   .cmp_end@16
    LDA   #$01
-.cmp_end@17:
+.cmp_end@16:
    CMP   #$01
 
    ; epilogue

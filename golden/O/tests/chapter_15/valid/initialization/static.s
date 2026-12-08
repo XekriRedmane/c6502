@@ -338,15 +338,8 @@ check_long_arr:
    LDA   #$00
    STA   __local_check_long_arr__i
    TAX
-.loop@0_start:
-   LDA   __local_check_long_arr__i
-   CMP   #$64
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@5
-   EOR   #$80
-.jcmp_novf@5:
-   BPL   .loop@0_break
+   JMP   .loop@0_start
+.check_long_arr@rot@0:
    LDY   #$01
    LDA   (__local_check_long_arr__arr_0),Y
    STA   __local_check_long_arr__2
@@ -371,13 +364,17 @@ check_long_arr:
    INX
 .inc_done@0:
    LDA   __local_check_long_arr__arr_0
-   CLC
    ADC   #$04
    STA   __local_check_long_arr__arr_0
    BCC   .loop@0_start
    INC   __local_check_long_arr__arr_1
-   BCS   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_check_long_arr__i
+   CMP   #$64
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .check_long_arr@rot@0
    LDX   #$00
    TXA
    RTS
@@ -410,23 +407,23 @@ check_ulong_arr:
    STA   __local_check_ulong_arr__1
    INY
    LDA   (__local_check_ulong_arr__arr),Y
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__1
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__2
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__3
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__4
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__5
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__6
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_check_ulong_arr__7
    CMP   #$64
    BEQ   .if_end@10
-.jcmp_skip@6:
+.jcmp_skip@5:
    LDX   #$00
    LDA   #$09
    RTS
@@ -454,23 +451,23 @@ check_ulong_arr:
    STA   __local_check_ulong_arr__1
    INY
    LDA   (__local_check_ulong_arr__arr),Y
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__1
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__2
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__3
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__4
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__5
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__6
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@6
    LDA   __local_check_ulong_arr__7
    CMP   #$0B
    BEQ   .if_end@11
-.jcmp_skip@7:
+.jcmp_skip@6:
    LDX   #$00
    LDA   #$0A
    RTS
@@ -498,24 +495,24 @@ check_ulong_arr:
    STA   __local_check_ulong_arr__1
    INY
    LDA   (__local_check_ulong_arr__arr),Y
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__1
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__2
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__3
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__4
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__5
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__6
    CMP   #$30
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@7
    LDA   __local_check_ulong_arr__7
    CMP   #$39
    BEQ   .if_end@12
-.jcmp_skip@8:
+.jcmp_skip@7:
    LDX   #$00
    LDA   #$0B
    RTS
@@ -543,24 +540,24 @@ check_ulong_arr:
    STA   __local_check_ulong_arr__1
    INY
    LDA   (__local_check_ulong_arr__arr),Y
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__1
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__2
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__3
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__4
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__5
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__6
    CMP   #$FF
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __local_check_ulong_arr__7
    CMP   #$FF
    BEQ   .if_end@13
-.jcmp_skip@9:
+.jcmp_skip@8:
    LDX   #$00
    LDA   #$0C
    RTS

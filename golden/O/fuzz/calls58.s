@@ -313,26 +313,18 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__it_1
-.loop@2_start:
-   LDA   __local_f0__it_0
-   CMP   #$03
-   LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@6
-   EOR   #$80
-.jcmp_novf@6:
-   BPL   .loop@2_break
+   BEQ   .loop@2_start
+.f0@rot@0:
    LDA   __zpabi_f0__p1_0
-   CLC
    JSR   f2
    STA   __local_f0__1
    ORA   #$00
-   BMI   .sx_neg@7
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@8:
+.sx_done@7:
    TAY
    LDA   __local_f0__1
    CLC
@@ -351,8 +343,13 @@ f0:
    INC   __local_f0__it_0
    BNE   .loop@2_start
    INC   __local_f0__it_1
-   JMP   .loop@2_start
-.loop@2_break:
+.loop@2_start:
+   LDA   __local_f0__it_0
+   CMP   #$03
+   LDA   __local_f0__it_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .f0@rot@0
    LDA   g0
    CLC
    ADC   __local_f0__l1_0
@@ -366,12 +363,12 @@ f0:
    INC   g0+3
 .carry_inc@0:
    LDA   __local_f0__p2_1
-   BMI   .sx_neg@9
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@10:
+.sx_done@9:
    STA   __local_f0__1
    STA   __local_f0__0
    LDA   g0

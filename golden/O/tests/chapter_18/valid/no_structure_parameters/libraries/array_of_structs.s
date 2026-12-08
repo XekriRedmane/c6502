@@ -33,11 +33,9 @@ validate_struct_array:
    LDA   __local_validate_struct_array__i_0
    CMP   #$03
    LDA   __local_validate_struct_array__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   SBC   #$80
+   BCS   .loop@0_break
    LDA   __local_validate_struct_array__i_0
    ASL
    STA   __local_validate_struct_array__2
@@ -73,11 +71,11 @@ validate_struct_array:
    STA   __local_validate_struct_array__1
    LDA   #$00
    CMP   __local_validate_struct_array__1
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   __local_validate_struct_array__2
    CMP   __local_validate_struct_array__0
    BEQ   .if_end@0
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDX   #$00
    TXA
    RTS
@@ -110,26 +108,26 @@ validate_struct_array:
    LDA   __local_validate_struct_array__1
    ADC   __local_validate_struct_array__i_1
    STA   __local_validate_struct_array__2
-   BMI   .sx_neg@2
+   BMI   .sx_neg@1
    LDA   #$00
-   BEQ   .sx_done@3
-.sx_neg@2:
+   BEQ   .sx_done@2
+.sx_neg@1:
    LDA   #$FF
-.sx_done@3:
+.sx_done@2:
    STA   __local_validate_struct_array__1
    STA   __local_validate_struct_array__0
    LDA   __local_validate_struct_array__4
    CMP   __local_validate_struct_array__0
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_validate_struct_array__5
    CMP   __local_validate_struct_array__1
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_validate_struct_array__6
    CMP   __local_validate_struct_array__2
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   __local_validate_struct_array__7
    CMP   __local_validate_struct_array__3
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    INY
    LDA   __local_validate_struct_array__i_0
    ASL
@@ -141,10 +139,10 @@ validate_struct_array:
    STA   __local_validate_struct_array__4
    LDA   #$00
    CMP   __local_validate_struct_array__4
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   (__local_validate_struct_array__8),Y
    CMP   __local_validate_struct_array__3
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    INY
    LDA   __local_validate_struct_array__3
    CLC
@@ -155,13 +153,13 @@ validate_struct_array:
    STA   __local_validate_struct_array__0
    LDA   #$00
    CMP   __local_validate_struct_array__0
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@5
    LDA   (__local_validate_struct_array__8),Y
    CMP   __local_validate_struct_array__1
    BNE   .lb_skip@0
    JMP   .if_end@3
 .lb_skip@0:
-.jcmp_skip@6:
+.jcmp_skip@5:
    LDX   #$00
    TXA
    RTS

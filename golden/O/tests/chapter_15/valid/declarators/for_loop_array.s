@@ -34,11 +34,9 @@ main:
    LDA   __local_main__counter_0
    CMP   #$03
    LDA   __local_main__counter_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   SBC   #$80
+   BCS   .loop@0_break
    LDA   __local_main__counter_0
    ASL
    CLC
@@ -57,11 +55,11 @@ main:
    INC   __local_main__counter_1
 .inc_done@0:
    CMP   __local_main__counter_1
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   __local_main__1
    CMP   __local_main__counter_0
    BEQ   .loop@0_start
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS

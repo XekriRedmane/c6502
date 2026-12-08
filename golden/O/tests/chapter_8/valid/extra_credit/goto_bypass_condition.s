@@ -21,10 +21,8 @@ main:
 .inc_done@0:
    CPY   #$0A
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BMI   .main@while_start
+   SBC   #$80
+   BCC   .main@while_start
    TYA
    RTS

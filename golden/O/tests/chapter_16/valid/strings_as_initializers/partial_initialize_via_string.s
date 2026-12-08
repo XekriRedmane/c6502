@@ -74,11 +74,9 @@ test_static_nested:
    LDA   __local_test_static_nested__i
    CMP   #$03
    TYA
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   SBC   #$80
+   BCS   .loop@0_break
    LDA   __local_test_static_nested__i
    ASL
    ASL
@@ -86,17 +84,9 @@ test_static_nested:
    LDA   #$00
    STA   __local_test_static_nested__j_0
    STA   __local_test_static_nested__j_1
-.loop@1_start:
+   BEQ   .loop@1_start
+.test_static_nested@rot@0:
    LDA   __local_test_static_nested__j_0
-   CMP   #$04
-   LDA   __local_test_static_nested__j_1
-   SBC   #$00
-   BVC   .jcmp_novf@1
-   EOR   #$80
-.jcmp_novf@1:
-   BPL   .loop@1_break
-   LDA   __local_test_static_nested__j_0
-   CLC
    ADC   __local_test_static_nested__1
    TAX
    CPY   #$00
@@ -133,12 +123,17 @@ test_static_nested:
    INC   __local_test_static_nested__j_0
    BNE   .loop@1_start
    INC   __local_test_static_nested__j_1
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_test_static_nested__j_0
+   CMP   #$04
+   LDA   __local_test_static_nested__j_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .test_static_nested@rot@0
    INC   __local_test_static_nested__i
    BNE   .loop@0_start
    INY
-   JMP   .loop@0_start
+   BCS   .loop@0_start
 .loop@0_break:
    LDX   #$00
    LDA   #$01
@@ -197,11 +192,9 @@ test_automatic_nested:
    LDA   __local_test_automatic_nested__i_0
    CMP   #$02
    LDA   __local_test_automatic_nested__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@2
    EOR   #$80
-.jcmp_novf@2:
-   BPL   .loop@2_break
+   SBC   #$80
+   BCS   .loop@2_break
    LDA   #>__local_test_automatic_nested__nested_auto
    STA   __local_test_automatic_nested__5
    LDA   __local_test_automatic_nested__i_0
@@ -221,11 +214,9 @@ test_automatic_nested:
    LDA   __local_test_automatic_nested__j_0
    CMP   #$02
    LDA   __local_test_automatic_nested__j_1
-   SBC   #$00
-   BVC   .jcmp_novf@3
    EOR   #$80
-.jcmp_novf@3:
-   BPL   .loop@3_break
+   SBC   #$80
+   BCS   .loop@3_break
    LDA   __local_test_automatic_nested__j_0
    ASL
    ASL
@@ -241,21 +232,19 @@ test_automatic_nested:
 .loop@4_start:
    CPY   #$04
    LDA   __local_test_automatic_nested__k_1
-   SBC   #$00
-   BVC   .jcmp_novf@4
    EOR   #$80
-.jcmp_novf@4:
-   BMI   .test_automatic_nested@reach@0
+   SBC   #$80
+   BCC   .test_automatic_nested@reach@0
 .loop@4_break:
    INC   __local_test_automatic_nested__j_0
    BNE   .loop@3_start
    INC   __local_test_automatic_nested__j_1
-   JMP   .loop@3_start
+   BCS   .loop@3_start
 .loop@3_break:
    INC   __local_test_automatic_nested__i_0
    BNE   .loop@2_start
    INC   __local_test_automatic_nested__i_1
-   JMP   .loop@2_start
+   BCS   .loop@2_start
 .loop@2_break:
    LDX   #$00
    LDA   #$01
@@ -327,14 +316,14 @@ test_automatic_nested:
    BNE   .if_end@24
 .if_else@27:
    LDA   __local_test_automatic_nested__k_1
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@1
    CPY   #$01
    BEQ   .test_automatic_nested@ssa_block@10
    CMP   #$00
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@1
    CPY   #$02
    BEQ   .test_automatic_nested@ssa_block@10
-.jcmp_skip@6:
+.jcmp_skip@1:
    LDA   #$00
    BEQ   .if_end@24
 .test_automatic_nested@ssa_block@10:

@@ -146,15 +146,8 @@ f1:
    LDA   #$00
    STA   __local_f1__it_0
    STA   __local_f1__it_1
-.loop@1_start:
-   LDA   __local_f1__it_0
-   CMP   #$03
-   LDA   __local_f1__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@8
-   EOR   #$80
-.jcmp_novf@8:
-   BPL   .loop@1_break
+   BEQ   .loop@1_start
+.f1@rot@1:
    JSR   f2
    DC.B  $48, $45, $4C, $4C, $4F, $00
    CLC
@@ -166,26 +159,31 @@ f1:
    INC   __local_f1__it_0
    BNE   .loop@1_start
    INC   __local_f1__it_1
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_f1__it_0
+   CMP   #$03
+   LDA   __local_f1__it_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .f1@rot@1
    LDA   g0
    CLC
    ADC   __local_f1__l0
    STA   g0
    LDA   __zpabi_f1__p0_2
-   BMI   .sx_neg@9
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@10:
+.sx_done@9:
    ORA   __zpabi_f1__p0_2
    ORA   __zpabi_f1__p0_1
    ORA   __zpabi_f1__p0_0
-   BEQ   .cmp_end@11
+   BEQ   .cmp_end@10
    SEC
    RTS
-.cmp_end@11:
+.cmp_end@10:
    CLC
    RTS
 
@@ -206,12 +204,12 @@ f0:
    LDA   HARGS+5
    STA   __local_f0__l0_1
    LDA   __zpabi_f0__p1
-   BMI   .sx_neg@12
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@13:
+.sx_done@12:
    STA   __local_f0__2
    LDA   HARGS+4
    CLC
@@ -227,29 +225,27 @@ f0:
    LDA   __local_f0__it_0
    CMP   #$03
    LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@14
    EOR   #$80
-.jcmp_novf@14:
-   BPL   .loop@2_break
+   SBC   #$80
+   BCS   .loop@2_break
    LDA   __local_f0__l0_0
    CMP   __zpabi_f0__p1
    LDA   __local_f0__l0_1
    SBC   __local_f0__2
-   BVC   .cmp_novf@15
+   BVC   .cmp_novf@13
    EOR   #$80
-.cmp_novf@15:
+.cmp_novf@13:
    ASL
    LDA   #$00
    ROL
    STA   __zpabi_f1__p0_0
    LDA   __local_f0__l0_1
-   BMI   .sx_neg@16
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@17:
+.sx_done@15:
    STA   __zpabi_f1__p1_2
    STA   __zpabi_f1__p1_3
    LDA   #$00

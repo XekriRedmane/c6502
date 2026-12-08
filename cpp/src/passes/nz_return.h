@@ -34,9 +34,7 @@ namespace c6502::passes {
 // address, not `main`, and not `noreturn`. A function whose declaration
 // in `c99` names a register or a zero-page address for a parameter
 // isn't chosen either, since that is how a routine written in assembly
-// is declared, and its code sets the flags as it does. Nor is one
-// declared `preserves_x` and `preserves_y`, which has neither X nor Y
-// to set the flags with at a return that doesn't already. A `static`
+// is declared, and its code sets the flags as it does. A `static`
 // function's calls are all in `prog`, so it is chosen only when a
 // call's result goes to a conditional jump or is returned, since
 // otherwise the promise would cost it a `TAX` and save no caller
@@ -48,10 +46,12 @@ NameSet choose_nz_returns(const tac_ast::Program& prog, const c99_ast::Program& 
 // it defines leaving N and Z from A, by a `TAX` before a return that
 // doesn't, and by `JSR f; TAX; RTS` in place of a tail call `JMP f` of
 // a function that doesn't. A function of `keeps_x`, which gives X back
-// to its caller (register_promises.h), gets `TAY` in place of `TAX`. A
-// call or a jump to a function of `noreturn` ends its path.
+// to its caller (register_promises.h), gets `TAY` in place of `TAX`, and
+// one of `keeps_x` and `keeps_y` gets `ORA #0`. A call or a jump to a
+// function of `noreturn` ends its path.
 asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised,
-                                  const NameSet& noreturn = {}, const NameSet& keeps_x = {});
+                                  const NameSet& noreturn = {}, const NameSet& keeps_x = {},
+                                  const NameSet& keeps_y = {});
 
 // For each instruction of a function, whether N and Z were set from A
 // before it, by the walks of `check_nz_returns`: entered with them set

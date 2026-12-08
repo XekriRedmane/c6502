@@ -1044,8 +1044,9 @@ promise that its own declaration makes.
 Under `-O`, a function that returns a byte sets N and Z from it at
 its return, with a `TAX` when the last instruction doesn't already do
 that. A function that promises X does it with `TAY` instead, and a
-function that promises both X and Y doesn't make that promise about
-the flags.
+function that promises both X and Y does it with `ORA #$00`, which is
+a byte longer. A restore that ends by loading A sets the flags
+already, so the function often needs neither.
 
 ### One-byte enums
 

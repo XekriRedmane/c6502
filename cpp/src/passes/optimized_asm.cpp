@@ -104,11 +104,15 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
   NameSet keeps;
   NameSet keeps_x;
+  NameSet keeps_y;
   if (ctx.promises != nullptr) {
     for (const auto& [name, regs] : *ctx.promises) {
       keeps.insert(name);
       if (regs.contains("X")) {
         keeps_x.insert(name);
+      }
+      if (regs.contains("Y")) {
+        keeps_y.insert(name);
       }
     }
   }
@@ -136,7 +140,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("jump_table_returns");
   prog = apply_jump_table_returns(std::move(prog), nz, keeps);
   pass_order::ran("nz_returns");
-  prog = apply_nz_returns(std::move(prog), nz, args.noreturn, keeps_x);
+  prog = apply_nz_returns(std::move(prog), nz, args.noreturn, keeps_x, keeps_y);
   prog = apply_tests_after_nz_calls(std::move(prog), ctx);
   pass_order::ran("string_stubs");
   std::vector<StringStub> stubs;

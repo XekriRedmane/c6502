@@ -126,12 +126,13 @@ class Analysis {
   }
 
   // Returns whether `fn` may write `r` anywhere, its callees included.
-  // A function of `nz_returns` may get a `TAX` (or a `TAY` when it
-  // promises X) before a return from `apply_nz_returns`, which runs
-  // later.
+  // A function of `nz_returns` may get a `TAX` before a return from
+  // `apply_nz_returns`, which runs later, or a `TAY` when it promises X,
+  // or an `ORA #0` when it promises both.
   bool writes(const ir::Function& fn, std::string_view r) const {
-    if (ctx_.returns_nz(fn.name) &&
-        r == (ctx_.keeps_register(fn.name, "X") ? std::string_view("Y") : "X")) {
+    const bool keeps_x = ctx_.keeps_register(fn.name, "X");
+    if (ctx_.returns_nz(fn.name) && !ctx_.keeps_register(fn.name, r) &&
+        r == (keeps_x ? std::string_view("Y") : "X")) {
       return true;
     }
     const LabelMap labels(fn.instructions);

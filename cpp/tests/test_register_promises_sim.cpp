@@ -118,12 +118,22 @@ int main(void) {
     return n;
 }
 )c";
-  // The probe takes the 7, and the loop finds the 9.
-  for (bool optimize : {false, true}) {
-    INFO("optimize=" << optimize);
-    const auto r = run_probe(src, optimize, {"next"});
-    CHECK(r.memory[kOut] == kX);
-    CHECK(r.return_int() == 1);
+  // One that gives both X and Y back sets them with `ORA #0`, or with
+  // the `LDA` that ends its restore.
+  const std::string both = replace_all(src, "c6502::preserves_x]]",
+                                       "c6502::preserves_x, c6502::preserves_y]]");
+  for (const auto& text : {src, both}) {
+    CHECK(search("; def next .*nz=true", codegen(kProbeDecl + text, true)));
+    // The probe takes the 7, and the loop finds the 9.
+    for (bool optimize : {false, true}) {
+      INFO("optimize=" << optimize);
+      const auto r = run_probe(text, optimize, {"next"});
+      CHECK(r.memory[kOut] == kX);
+      if (text == both) {
+        CHECK(r.memory[kOut + 1] == kY);
+      }
+      CHECK(r.return_int() == 1);
+    }
   }
 }
 

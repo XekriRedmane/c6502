@@ -386,7 +386,7 @@ NameSet choose_nz_returns(const tac_ast::Program& prog, const c99_ast::Program& 
     const auto* fun = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;
     const auto* ft = sym != nullptr ? as<c99_ast::FunType>(sym->type) : nullptr;
     if (fun == nullptr || ft == nullptr || fun->carry_return || fun->address || fun->noreturn ||
-        fun->preserves.size() == 2 || (!fun->is_global && !tested.contains(name))) {
+        (!fun->is_global && !tested.contains(name))) {
       continue;
     }
     const auto& ret = type_checking::strip_quals(*ft->ret);
@@ -398,7 +398,8 @@ NameSet choose_nz_returns(const tac_ast::Program& prog, const c99_ast::Program& 
 }
 
 asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised,
-                                  const NameSet& noreturn, const NameSet& keeps_x) {
+                                  const NameSet& noreturn, const NameSet& keeps_x,
+                                  const NameSet& keeps_y) {
   // Each promised function will keep the promise once this pass is
   // done, so a call of one counts as keeping it.
   const Statuses ok = statuses(prog, promised, noreturn, /*trust=*/true);
@@ -410,15 +411,19 @@ asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised
     }
     const Walk w = walk(*fn, false, callee_ok, noreturn);
     // A function that gives X back (register_promises.h) sets the flags
-    // with `TAY`. None gives both X and Y back (`choose_nz_returns`).
-    const ir::Type_operand copy = keeps_x.contains(fn->name) ? reg_y() : reg_x();
+    // with `TAY`, and one that gives both X and Y back with `ORA #0`.
+    const bool x = keeps_x.contains(fn->name);
+    const bool y = keeps_y.contains(fn->name);
+    const ir::Type_instruction set_nz =
+        x && y ? ir::Type_instruction(ir::Or{.src = ir::Imm{.value = 0}, .dst = reg_a()})
+               : ir::Mov{.src = reg_a(), .dst = x ? reg_y() : reg_x()};
     // From the last, so that each index still names its instruction.
     for (auto it = w.bad.rbegin(); it != w.bad.rend(); ++it) {
       const auto pos = fn->instructions.begin() + static_cast<std::ptrdiff_t>(*it);
       if (const auto* j = as<ir::Jump>(*pos)) {
         ir::Call call{.name = j->target, .reg_args = j->reg_args, .preserves = {}};
         *pos = ir::Return{.save_a = true};
-        fn->instructions.insert(pos, {std::move(call), ir::Mov{.src = reg_a(), .dst = copy}});
+        fn->instructions.insert(pos, {std::move(call), set_nz});
         continue;
       }
       if (const auto* r = as<ir::Ret>(*pos); r != nullptr && r->arg_bytes + r->local_bytes != 0) {
@@ -426,7 +431,7 @@ asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised
                             "' returns its byte with N and Z set from it, but its frame "
                             "teardown doesn't keep the byte in A");
       }
-      fn->instructions.insert(pos, ir::Mov{.src = reg_a(), .dst = copy});
+      fn->instructions.insert(pos, set_nz);
     }
   }
   return prog;

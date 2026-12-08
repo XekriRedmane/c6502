@@ -398,9 +398,9 @@ void inventory(void)
     if (player.sex != 0)
         msg_print("fe");
     msg_print("male ");
-    str_nth(STR_RACES, (uint8_t)player.race);
+    str_nth(STR_RACES, player.race);
     MON_CH++;
-    str_nth(STR_CLASSES, (uint8_t)player.class);
+    str_nth(STR_CLASSES, player.class);
     itemwin_set();
     MON_CV--;
 

@@ -64,7 +64,7 @@ static bool cast_check(void)
     uint8_t spell = player.ready_spell;
     if (spell != SPELL_PRAYER_IX)
         player.owned_spells[spell]--;
-    if ((uint8_t)player.class != 2 && rnd_mod(3) == 0)
+    if (player.class != 2 && rnd_mod(3) == 0)
         return false;
     if (spell != SPELL_CREATE && spell != SPELL_DESTROY && cell_distance() >= 7)
         return false;

@@ -135,8 +135,13 @@ struct player_block {
     char name[14];              /* PLR_NAME: zero-terminated */
     uint16_t stats[7];          /* PLR_HITS, PLR_STR ... PLR_INT, by STAT_xxx */
     uint16_t coin;              /* PLR_COIN: in copper pence, 10 to a silver piece, 100 to a gold crown */
-    uint16_t race;              /* PLR_RACE: index into STR_RACES */
-    uint16_t class;             /* PLR_CLASS: index into STR_CLASSES */
+    /* PLR_RACE and PLR_CLASS are words in the original's block, and
+     * every routine reads and writes only their low bytes, so each high
+     * byte is padding that stays 0. */
+    uint8_t race;               /* PLR_RACE: index into STR_RACES */
+    uint8_t race_pad;
+    uint8_t class;              /* PLR_CLASS: index into STR_CLASSES */
+    uint8_t class_pad;
     uint8_t move_cnt[10];       /* MOVE_CNT: BCD, low byte first, byte 0 in hundredths of a move */
     uint8_t food_frac;          /* FOOD_FRAC: BCD hundredths of a food */
     uint16_t food;              /* PLR_FOOD */

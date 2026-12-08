@@ -387,7 +387,7 @@ void cmd_steal(void)
         return;
     uint8_t r = rnd();
     if (r >= 0x26 && king_reject == 0
-        && ((uint8_t)player.class == 4 || r >= 0x4D)) {
+        && (player.class == 4 || r >= 0x4D)) {
         storeroom_find(code);
         return;
     }

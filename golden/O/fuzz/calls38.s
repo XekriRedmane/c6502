@@ -251,15 +251,11 @@ f5:
    LDY   #$05
    LDA   (FP),Y
    ORA   __local_f5__1
-   STA   __local_f5__compound_literal_1
-   LDA   __local_f5__5
-   STA   __local_f5__compound_literal_2
-   LDA   __local_f5__0
    CLC
-   ADC   __local_f5__compound_literal_1
+   ADC   __local_f5__0
    STA   __local_f5__compound_literal_1
    LDA   __local_f5__compound_literal_0
-   ADC   __local_f5__compound_literal_2
+   ADC   __local_f5__5
    STA   __local_f5__compound_literal_2
    LDY   #$0A
    LDA   (FP),Y

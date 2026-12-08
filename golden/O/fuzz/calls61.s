@@ -731,14 +731,10 @@ f2:
    INY
    STA   (SSP),Y
    JSR   rec
-   LDA   __zpabi_f2__p0_0
-   STA   __local_f2__2
-   LDA   __zpabi_f2__p0_1
-   STA   __local_f2__pp
    LDA   __zpabi_f2__p0_3
    ORA   __zpabi_f2__p0_2
-   ORA   __local_f2__pp
-   ORA   __local_f2__2
+   ORA   __zpabi_f2__p0_1
+   ORA   __zpabi_f2__p0_0
    JMP   f5@tail0
 
 f1:

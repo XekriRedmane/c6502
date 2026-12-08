@@ -1,5 +1,7 @@
 #include "passes/asm_remat.h"
 
+#include <algorithm>
+#include <optional>
 #include <set>
 #include <string>
 #include <utility>
@@ -139,13 +141,62 @@ bool is_block_boundary(const ir::Type_instruction& instr) {
              ir::DecimalArith>(instr);
 }
 
-bool is_recomputable_shape(const ir::Type_operand& src) {
-  return isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Data, ir::IndexedData>(src);
-}
-
 bool matches_local(const ir::Type_operand& op, const std::string& name) {
   const auto* d = as<ir::Data>(op);
   return d != nullptr && d->name == name && d->offset == 0;
+}
+
+// Returns whether `src` is a byte through a zero-page pointer at the Y
+// that the code before it loaded, `(zp),Y`, which only A can load.
+bool is_pointer_read(const ir::Type_operand& src) {
+  return isa<ir::IndirectY, ir::IndirectZpY>(src);
+}
+
+bool is_recomputable_shape(const ir::Type_operand& src) {
+  return isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Data, ir::IndexedData>(src) ||
+         is_pointer_read(src);
+}
+
+// Returns the operand of `instr` that reads `name` alongside A, when
+// `instr` is an `ADC`, `SBC`, `AND`, `ORA`, `EOR`, or `CMP` with A,
+// which take every operand a load into A takes.
+ir::Type_operand* alu_read(ir::Type_instruction& instr, const std::string& name) {
+  const auto slot = [&](ir::Type_operand& op) { return matches_local(op, name) ? &op : nullptr; };
+  using K = ir::Kind_instruction;
+  switch (ir::kind(instr)) {
+    case K::Add: {
+      auto& i = std::get<ir::Add>(instr);
+      return is_reg_a(i.dst) ? slot(i.src) : nullptr;
+    }
+    case K::Sub: {
+      auto& i = std::get<ir::Sub>(instr);
+      return is_reg_a(i.dst) ? slot(i.src) : nullptr;
+    }
+    case K::And: {
+      auto& i = std::get<ir::And>(instr);
+      return is_reg_a(i.dst) ? slot(i.src) : nullptr;
+    }
+    case K::Or: {
+      auto& i = std::get<ir::Or>(instr);
+      return is_reg_a(i.dst) ? slot(i.src) : nullptr;
+    }
+    case K::Xor: {
+      auto& i = std::get<ir::Xor>(instr);
+      if (!is_reg_a(i.dst)) {
+        return nullptr;
+      }
+      if (is_reg_a(i.src1)) {
+        return slot(i.src2);
+      }
+      return is_reg_a(i.src2) ? slot(i.src1) : nullptr;
+    }
+    case K::Compare: {
+      auto& i = std::get<ir::Compare>(instr);
+      return is_reg_a(i.left) ? slot(i.right) : nullptr;
+    }
+    default:
+      return nullptr;
+  }
 }
 
 bool writes_local(const ir::Type_instruction& instr, const std::string& name) {
@@ -328,6 +379,8 @@ class Pass {
                                          const std::string& local_name) const;
   bool can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
                  std::size_t def_idx, std::size_t use_idx) const;
+  bool pointer_unchanged(const ir::Type_operand& recomp, const InstrVec& instrs,
+                         std::size_t def_idx, std::size_t use_idx) const;
   bool store_may_reach(const ir::Type_operand& dst,
                        const ir::Type_operand& recomp) const;
   bool is_zero_page_name(const std::string& name) const;
@@ -542,10 +595,67 @@ bool writes_same_byte(const ir::Type_operand& dst, const ir::Type_operand& recom
   return a == nullptr || b == nullptr || a->offset == b->offset;
 }
 
+// Returns whether the byte `recomp` reads through a pointer is the same
+// at `use_idx` as at `def_idx`. Nothing in between may write Y or the
+// pointer, and nothing may write memory but the function's own slots,
+// whose addresses the code never takes, so no pointer reaches them. A
+// slot may still hold the pointer itself, which the check of its
+// address covers.
+bool Pass::pointer_unchanged(const ir::Type_operand& recomp, const InstrVec& instrs,
+                             std::size_t def_idx, std::size_t use_idx) const {
+  long long base = -1;
+  if (const auto* zp = as<ir::IndirectZpY>(recomp)) {
+    base = static_cast<long long>(zp->address);
+  } else if (const auto it = runtime_.find("DPTR"); it != runtime_.end()) {
+    base = static_cast<long long>(it->second);
+  } else {
+    return false;
+  }
+  const auto is_pointer_byte = [&](long long addr) { return addr == base || addr == base + 1; };
+  std::optional<NameSet> escaped;
+  for (std::size_t k = def_idx + 1; k < use_idx; ++k) {
+    const ir::Type_instruction& instr = instrs[k];
+    if (isa<ir::Call>(instr) || writes_reg(instr, ir::Y{}) || kills_y(instr) ||
+        sets_up_y(instr)) {
+      return false;
+    }
+    for (const auto& dst : dsts_of(instr)) {
+      if (isa<ir::Reg>(dst)) {
+        continue;
+      }
+      if (const auto* z = as<ir::ZP>(dst)) {
+        if (is_pointer_byte(static_cast<long long>(z->address + z->offset))) {
+          return false;
+        }
+        continue;
+      }
+      const auto* d = as<ir::Data>(dst);
+      if (d == nullptr || !d->name.starts_with("__local_")) {
+        return false;
+      }
+      const auto slot = slots_.find(d->name);
+      if (slot == slots_.end() ||
+          is_pointer_byte(static_cast<long long>(slot->second + d->offset))) {
+        return false;
+      }
+      if (!escaped) {
+        escaped = collect_escaped_names(instrs, nullptr);
+      }
+      if (escaped->contains(d->name)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 bool Pass::can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
                      std::size_t def_idx, std::size_t use_idx) const {
   if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(recomp)) {
     return true;
+  }
+  if (is_pointer_read(recomp)) {
+    return pointer_unchanged(recomp, instrs, def_idx, use_idx);
   }
   if (!isa<ir::Data, ir::IndexedData>(recomp)) {
     return false;
@@ -588,13 +698,20 @@ std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
     if (is_block_boundary(cur) || writes_local(cur, local_name)) {
       break;
     }
+    ir::Type_instruction probe = cur;
     const auto* mov = as<ir::Mov>(cur);
-    if (mov == nullptr || mov->is_volatile || !matches_local(mov->src, local_name)) {
-      continue;
+    if (alu_read(probe, local_name) == nullptr) {
+      if (mov == nullptr || mov->is_volatile || !matches_local(mov->src, local_name)) {
+        continue;
+      }
+      // Only A loads through a pointer.
+      if (is_pointer_read(recomp) && !is_reg_a(mov->dst)) {
+        continue;
+      }
     }
     // There's no `LDX abs,X` or `LDY abs,Y`, so an indexed read can't
     // load its own index register.
-    if (indexed != nullptr) {
+    if (indexed != nullptr && mov != nullptr) {
       const auto* r = as<ir::Reg>(mov->dst);
       if (r != nullptr && r->reg.index() == indexed->index.index()) {
         continue;
@@ -631,23 +748,36 @@ void Pass::rewrite_uses(InstrVec& out, const std::string& fn_name) const {
       continue;
     }
     InstrVec reads;
-    for (const std::size_t j : uses) {
+    std::vector<bool> alu(uses.size(), false);
+    for (std::size_t k = 0; k < uses.size(); ++k) {
+      const std::size_t j = uses[k];
       reads.push_back(out[j]);
+      if (ir::Type_operand* op = alu_read(out[j], local_name)) {
+        *op = recomp;
+        alu[k] = true;
+        continue;
+      }
       const auto& cur = std::get<ir::Mov>(out[j]);
       out[j] = ir::Mov{.src = recomp, .dst = cur.dst, .is_volatile = cur.is_volatile};
     }
-    if (!dearer) {
+    const bool any_alu = std::find(alu.begin(), alu.end(), true) != alu.end();
+    if (!dearer && !any_alu) {
       continue;
     }
     // Other reads of the slot remain, so the rewrite stands only when no
     // path from the store reads the slot before storing to it again, and
-    // the store is then dropped.
+    // the store is then dropped. An operation that reads the slot is
+    // rewritten only then too: with the store kept, `CMP slot` and `CMP
+    // (p),Y` cost the same, and a later pass that folds a chain of
+    // compares of the slot no longer finds them all alike.
     if (asm_dead_store::mem_dead_after(out, i, ir::Data{.name = local_name, .offset = 0}, ctx_,
                                        fn_name, &slots_)) {
       dead.insert(i);
     } else {
       for (std::size_t k = 0; k < uses.size(); ++k) {
-        out[uses[k]] = reads[k];
+        if (dearer || alu[k]) {
+          out[uses[k]] = reads[k];
+        }
       }
     }
   }

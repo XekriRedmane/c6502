@@ -282,26 +282,17 @@ main:
    BNE   .carry_inc@1
    INC   g2+3
 .carry_inc@1:
-   LDA   ga5
-   STA   __local_main__3
-   LDA   ga5+1
-   STA   __local_main__2
-   LDA   ga5+2
-   STA   __local_main__1
-   LDA   ga5+3
-   STA   __local_main__0
-   LDA   g2
    CLC
-   ADC   __local_main__3
+   ADC   ga5
    TAY
    LDA   g2+1
-   ADC   __local_main__2
+   ADC   ga5+1
    STA   __local_main__2
    LDA   g2+2
-   ADC   __local_main__1
+   ADC   ga5+2
    STA   __local_main__1
    LDA   g2+3
-   ADC   __local_main__0
+   ADC   ga5+3
    STA   __local_main__0
    TYA
    ORA   __local_main__2
@@ -309,12 +300,9 @@ main:
    ORA   __local_main__0
    BEQ   .if_else@5
    LDA   #$FF
-   STA   __local_main__3
    LDY   #$00
    STA   (gp7),Y
-   LDA   #$01
-   SEC
-   SBC   __local_main__3
+   LDA   #$02
    STA   z4
    LDA   #$00
    INY

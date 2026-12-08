@@ -22,6 +22,7 @@ __zpabi_f1__p0_3	EQU	$83
 __local_main__4	EQU	$84
 __local_rec__4	EQU	$84
 __zpabi_f1__p1_0	EQU	$84
+__local_main__5	EQU	$85
 __zpabi_f1__p1_1	EQU	$85
 __local_main__6	EQU	$86
 __zpabi_f1__p1_2	EQU	$86
@@ -905,7 +906,7 @@ main:
    TAX
    LDA   g0+2
    EOR   __local_main__1
-   PHA
+   STA   __local_main__5
    LDA   g0+3
    EOR   __local_main__0
    STA   __local_main__4
@@ -915,10 +916,6 @@ main:
    TXA
    EOR   g2+1
    STA   __local_main__2
-   PLA
-   STA   __local_main__1
-   LDA   __local_main__4
-   STA   __local_main__0
    LDA   __local_main__6
    EOR   __local_main__3
    STA   __local_main__3
@@ -926,10 +923,10 @@ main:
    EOR   __local_main__2
    STA   __local_main__2
    LDA   #$00
-   EOR   __local_main__1
+   EOR   __local_main__5
    STA   HARGS+2
    LDA   #$00
-   EOR   __local_main__0
+   EOR   __local_main__4
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

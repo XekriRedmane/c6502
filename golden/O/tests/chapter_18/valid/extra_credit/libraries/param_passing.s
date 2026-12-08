@@ -714,14 +714,12 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_11	EQU	$B7
 __zpabi_strcmp__s2_0	EQU	$B7
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_12	EQU	$B8
 __zpabi_strcmp__s2_1	EQU	$B8
-__local_pass_in_mem_first__0	EQU	$B9
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_13	EQU	$B9
 __local_pass_in_mem_first__1	EQU	$BA
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_14	EQU	$BA
 __local_pass_in_mem_first__2	EQU	$BB
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 __local_pass_in_mem_first__3	EQU	$BC
-__local_pass_mixed_reg_in_memory__0	EQU	$BC
 __local_pass_in_mem_first__4	EQU	$BD
 __local_pass_mixed_reg_in_memory__1	EQU	$BD
 __local_pass_in_mem_first__5	EQU	$BE
@@ -2201,28 +2199,14 @@ pass_mixed_reg_in_memory:
 .pass_mixed_reg_in_memory@jthread@8:
    JMP   pass_unions_and_structs@tail0
 .if_end@95:
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+1
-   STA   __local_pass_mixed_reg_in_memory__6
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+2
-   STA   __local_pass_mixed_reg_in_memory__5
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+3
-   STA   __local_pass_mixed_reg_in_memory__4
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+4
-   STA   __local_pass_mixed_reg_in_memory__3
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+5
-   STA   __local_pass_mixed_reg_in_memory__2
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+6
-   STA   __local_pass_mixed_reg_in_memory__1
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+7
-   STA   __local_pass_mixed_reg_in_memory__0
    LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0
-   ORA   __local_pass_mixed_reg_in_memory__6
-   ORA   __local_pass_mixed_reg_in_memory__5
-   ORA   __local_pass_mixed_reg_in_memory__4
-   ORA   __local_pass_mixed_reg_in_memory__3
-   ORA   __local_pass_mixed_reg_in_memory__2
-   ORA   __local_pass_mixed_reg_in_memory__1
-   ORA   __local_pass_mixed_reg_in_memory__0
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+1
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+2
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+3
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+4
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+5
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+6
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+7
    BNE   .pass_mixed_reg_in_memory@jthread@9
    LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+8
    STA   __local_pass_mixed_reg_in_memory__7
@@ -2298,28 +2282,14 @@ pass_uneven_union_in_memory:
 .pass_uneven_union_in_memory@jthread@3:
    JMP   pass_unions_and_structs@tail0
 .if_end@107:
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+1
-   STA   __local_pass_uneven_union_in_memory__4
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+2
-   STA   __local_pass_uneven_union_in_memory__3
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+3
-   STA   __local_pass_uneven_union_in_memory__2
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+4
-   STA   __local_pass_uneven_union_in_memory__1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+5
-   STA   __local_pass_uneven_union_in_memory__0
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+6
-   STA   __local_pass_uneven_union_in_memory__i1_0
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+7
-   STA   __local_pass_uneven_union_in_memory__i1_1
    LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0
-   ORA   __local_pass_uneven_union_in_memory__4
-   ORA   __local_pass_uneven_union_in_memory__3
-   ORA   __local_pass_uneven_union_in_memory__2
-   ORA   __local_pass_uneven_union_in_memory__1
-   ORA   __local_pass_uneven_union_in_memory__0
-   ORA   __local_pass_uneven_union_in_memory__i1_0
-   ORA   __local_pass_uneven_union_in_memory__i1_1
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+1
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+2
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+3
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+4
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+5
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+6
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+7
    BNE   .pass_uneven_union_in_memory@jthread@4
    LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+8
    STA   __local_pass_uneven_union_in_memory__5
@@ -2515,28 +2485,14 @@ pass_in_mem_first:
 .pass_in_mem_first@jthread@1:
    JMP   pass_unions_and_structs@tail0
 .if_end@117:
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+1
-   STA   __local_pass_in_mem_first__6
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+2
-   STA   __local_pass_in_mem_first__5
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+3
-   STA   __local_pass_in_mem_first__4
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+4
-   STA   __local_pass_in_mem_first__3
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+5
-   STA   __local_pass_in_mem_first__2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+6
-   STA   __local_pass_in_mem_first__1
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+7
-   STA   __local_pass_in_mem_first__0
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0
-   ORA   __local_pass_in_mem_first__6
-   ORA   __local_pass_in_mem_first__5
-   ORA   __local_pass_in_mem_first__4
-   ORA   __local_pass_in_mem_first__3
-   ORA   __local_pass_in_mem_first__2
-   ORA   __local_pass_in_mem_first__1
-   ORA   __local_pass_in_mem_first__0
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+1
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+2
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+3
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+4
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+5
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+6
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+7
    BNE   .if_end@121
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+8
    STA   __local_pass_in_mem_first__7

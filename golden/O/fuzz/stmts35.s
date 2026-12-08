@@ -800,10 +800,9 @@ f7:
    STY   g1
    STA   g1+1
    LDA   gs4+1
-   STA   __zpabi_mix__v_2
    ASL
    CLC
-   ADC   __zpabi_mix__v_2
+   ADC   gs4+1
    STA   gs4+1
    LDY   #$00
    LDA   (gp5),Y

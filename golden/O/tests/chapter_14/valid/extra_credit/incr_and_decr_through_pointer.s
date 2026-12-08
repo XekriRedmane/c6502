@@ -19,6 +19,7 @@ __local_main__d	EQU	$9C
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__x,__local_main__19,__local_main__ul,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__d,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 
@@ -145,30 +146,22 @@ main:
    RTS
 .if_end@7:
    LDA   #$00
-   LDY   #$00
    SEC
    SBC   #$01
    STA   __local_main__7
-   TYA
-   SBC   #$00
+   JSR   main@run0
    STA   __local_main__6
-   TYA
-   SBC   #$00
+   JSR   main@run0
    STA   __local_main__5
-   TYA
-   SBC   #$00
+   JSR   main@run0
    STA   __local_main__4
-   TYA
-   SBC   #$00
+   JSR   main@run0
    STA   __local_main__3
-   TYA
-   SBC   #$00
+   JSR   main@run0
    STA   __local_main__2
-   TYA
-   SBC   #$00
+   JSR   main@run0
    STA   __local_main__1
-   TYA
-   SBC   #$00
+   JSR   main@run0
    LDX   __local_main__7
    STX   __local_main__ul
    LDX   __local_main__6
@@ -184,9 +177,9 @@ main:
    LDX   __local_main__1
    STX   __local_main__ul+6
    STA   __local_main__ul+7
-   TYA
+   LDA   #$00
    BEQ   .if_end@8
-   LDX   #$00
+   TAX
    LDA   #$09
    RTS
 .if_end@8:
@@ -215,6 +208,10 @@ main:
    LDA   #$0A
    RTS
 .if_end@9:
+   LDA   #<__local_main__d
+   STA   __local_main__8
+   LDA   #>__local_main__d
+   STA   __local_main__9
    LDA   #$00
    STA   __local_main__d
    STA   __local_main__d+1
@@ -224,12 +221,8 @@ main:
    STA   __local_main__d+5
    STA   __local_main__d+6
    STA   __local_main__d+7
-   LDA   #<__local_main__d
-   STA   __local_main__8
-   LDA   #>__local_main__d
-   STA   __local_main__9
-   TYA
    STA   HARGS
+   LDY   #$00
    STY   HARGS+1
    STY   HARGS+2
    STY   HARGS+3
@@ -335,4 +328,11 @@ main:
 .if_end@11:
    TAX
    TXA
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   SBC   #$00
    RTS

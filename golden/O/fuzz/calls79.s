@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g1	EQU	$26
 g0	EQU	$27
-__local_main__0	EQU	$80
 __zpabi_f3__p0_0	EQU	$80
 __local_main__1	EQU	$81
 __zpabi_f3__p0_1	EQU	$81
@@ -643,11 +642,7 @@ main:
    STA   __local_main__1
    LDA   g0
    EOR   g1
-   STA   __local_main__3
-   LDA   __local_main__1
-   STA   __local_main__0
-   LDA   __local_main__5
-   EOR   __local_main__3
+   EOR   __local_main__5
    STA   __local_main__3
    LDA   #$00
    EOR   g0+1
@@ -656,7 +651,7 @@ main:
    EOR   __local_main__1
    STA   HARGS+2
    LDA   #$00
-   EOR   __local_main__0
+   EOR   __local_main__1
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

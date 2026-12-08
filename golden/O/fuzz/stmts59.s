@@ -19,7 +19,6 @@ __zpabi_mix__v_0	EQU	$89
 __zpabi_mix__v_1	EQU	$8A
 __zpabi_mix__v_2	EQU	$8B
 __zpabi_mix__v_3	EQU	$8C
-__local_main__0	EQU	$8D
 __local_main__3	EQU	$90
 __local_main__4	EQU	$91
 __local_main__l17	EQU	$92
@@ -325,13 +324,8 @@ main:
    LDA   __local_main__l17
    LDA   __local_main__5
    LDX   #$00
-.loop@3_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_main__4
-   CPX   #$01
-   BCS   .loop@3_break
+   BEQ   .loop@3_continue
+.main@rot@2:
    LDA   g2
    SEC
    SBC   #$01
@@ -352,26 +346,18 @@ main:
    STA   __zpabi_mix__v_2
    JMP   .cond_end@3
 .cond_else@2:
-   LDA   gs4+2
-   STA   __local_main__3
-   LDA   gs4+3
-   STA   __zpabi_f7__p8_0
-   LDA   gs4+4
-   STA   __zpabi_f7__p8_1
-   LDA   gs4+5
-   STA   __local_main__0
    LDA   #$F2
    CLC
-   ADC   __local_main__3
+   ADC   gs4+2
    TAX
    LDA   #$00
-   ADC   __zpabi_f7__p8_0
+   ADC   gs4+3
    TAY
    LDA   #$00
-   ADC   __zpabi_f7__p8_1
+   ADC   gs4+4
    STA   __zpabi_mix__v_2
    LDA   #$00
-   ADC   __local_main__0
+   ADC   gs4+5
 .cond_end@3:
    STX   __zpabi_mix__v_0
    STY   __zpabi_mix__v_1
@@ -385,8 +371,13 @@ main:
    INC   gs4+5
 .inc_done@0:
    LDX   __local_main__4
-   JMP   .loop@3_continue
-.loop@3_break:
+.loop@3_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_main__4
+   CPX   #$01
+   BCC   .main@rot@2
    LDY   #$00
    LDA   (gp5),Y
    EOR   #$FF

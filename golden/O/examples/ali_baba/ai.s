@@ -851,11 +851,9 @@ ai_choose_target:
    JSR   check_hostile
    BCC   .if_end@42
    LDY   #$03
-   LDA   (MOB_PTR),Y
-   PHA
    LDA   (ENTITY_PTR),Y
    TAX
-   PLA
+   LDA   (MOB_PTR),Y
    JSR   manhattan_distance
    CMP   AI_TARGET_COL
    BCS   .if_end@43
@@ -1184,12 +1182,10 @@ shop_buy_handler:
    LDY   #$08
    STA   (ENTITY_PTR),Y
    LDY   #$0B
-   LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__2
    SEC
    SBC   __local_shop_buy_handler__0
-   ORA   __local_shop_buy_handler__1
+   ORA   (ENTITY_PTR),Y
 .if_end@59:
 .if_end@57:
    STA   (ENTITY_PTR),Y

@@ -126,14 +126,10 @@ check:
 .if_end@3:
    TYA
    ORA   __zpabi_check__v2_0
-   STA   __local_check__1
-   LDA   __zpabi_check__v2_1
-   STA   __local_check__0
-   LDA   #$FF
-   EOR   __local_check__1
+   EOR   #$FF
    STA   __local_check__1
    TXA
-   EOR   __local_check__0
+   EOR   __zpabi_check__v2_1
    BNE   .jcmp_skip@4
    LDA   __local_check__1
    CMP   #$7F

@@ -21,7 +21,6 @@ __zpabi_mix__v_1	EQU	$83
 __local_f23__l26	EQU	$84
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
-__local_main__l32.n0	EQU	$86
 __local_main__0	EQU	$87
 __local_main__2	EQU	$89
 __local_main__l32	EQU	$8A
@@ -482,16 +481,12 @@ main:
    LDA   #$01
 .cmp_end@14:
    TAX
-   LDA   __local_main__l32
-   STA   __local_main__0
-   LDA   __local_main__l32+1
-   STA   __local_main__l32.n0
    LDA   #$01
    SEC
-   SBC   __local_main__0
+   SBC   __local_main__l32
    STA   __zpabi_f16__p19_0
    LDA   #$00
-   SBC   __local_main__l32.n0
+   SBC   __local_main__l32+1
    STA   __zpabi_f16__p19_1
    LDA   HARGS+4
    JSR   f16
@@ -512,13 +507,13 @@ main:
    STA   __local_main__0
    STA   g1
    LDA   g3
-   TAY
+   STA   __zpabi_mix__v_0
    LSR
    LSR
    LSR
    LSR
    STA   __zpabi_mix__v_1
-   TYA
+   LDA   __zpabi_mix__v_0
    ASL
    ASL
    ASL
@@ -532,7 +527,7 @@ main:
    ROR   __local_main__0
    LDA   __local_main__l32
    ROR
-   STA   __local_main__l32.n0
+   STA   __zpabi_mix__v_0
    LDA   __local_main__0
    BMI   .sx_neg@16
    LDA   #$00
@@ -542,8 +537,6 @@ main:
 .sx_done@17:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   LDA   __local_main__l32.n0
-   STA   __zpabi_mix__v_0
    LDA   __local_main__0
    STA   __zpabi_mix__v_1
    JSR   mix

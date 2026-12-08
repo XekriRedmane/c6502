@@ -760,16 +760,12 @@ f0:
    LDA   __local_f0__l0_1
    EOR   HARGS+9
    TAX
-   LDA   __local_f0__box3
-   STA   __local_f0__1
-   LDA   __local_f0__box3+1
-   STA   __local_f0__0
    TYA
    CLC
-   ADC   __local_f0__1
+   ADC   __local_f0__box3
    STA   __local_f0__1
    TXA
-   ADC   __local_f0__0
+   ADC   __local_f0__box3+1
    STA   __local_f0__0
    LDA   g0
    CLC

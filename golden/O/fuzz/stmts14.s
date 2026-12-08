@@ -6,7 +6,6 @@ z3	EQU	$26
 gp6	EQU	$28
 g2	EQU	$2A
 @4.s14	EQU	$2E
-__local_main__0	EQU	$80
 __zpabi_f8__p9_0	EQU	$80
 __local_main__1	EQU	$81
 __zpabi_f8__p9_1	EQU	$81
@@ -336,11 +335,8 @@ main:
    LDA   gs5+1
    ORA   #$81
    STA   __local_main__1
-   LDA   gs5+2
-   STA   __local_main__0
-   LDA   __local_main__1
    STA   gs5+1
-   ORA   __local_main__0
+   ORA   gs5+2
    BEQ   .if_end@0
    LDA   #$00
    LDY   #$00

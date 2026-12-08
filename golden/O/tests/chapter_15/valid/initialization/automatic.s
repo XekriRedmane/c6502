@@ -192,7 +192,12 @@ test_partial:
    LDA   __local_test_partial__5
    BNE   .and_false@5
    LDA   __local_test_partial__6
-   BNE   .and_false@5
+   BEQ   .test_partial@reach@0
+.and_false@5:
+   LDA   #$00
+   TAX
+   RTS
+.test_partial@reach@0:
    LDA   __local_test_partial__7
    BNE   .and_false@5
    LDA   __local_test_partial__arr+8
@@ -211,12 +216,7 @@ test_partial:
    STA   __local_test_partial__1
    LDA   __local_test_partial__arr+15
    CMP   #$41
-   BEQ   .test_partial@reach@0
-.and_false@5:
-   LDA   #$00
-   TAX
-   RTS
-.test_partial@reach@0:
+   BNE   .and_false@5
    LDA   __local_test_partial__1
    CMP   #$32
    BNE   .and_false@5
@@ -234,79 +234,36 @@ test_partial:
    BNE   .and_false@5
    LDA   __local_test_partial__7
    BNE   .and_false@5
-   LDA   __local_test_partial__arr+17
-   STA   __local_test_partial__6
-   LDA   __local_test_partial__arr+18
-   STA   __local_test_partial__5
-   LDA   __local_test_partial__arr+19
-   STA   __local_test_partial__4
-   LDA   __local_test_partial__arr+20
-   STA   __local_test_partial__3
-   LDA   __local_test_partial__arr+21
-   STA   __local_test_partial__2
-   LDA   __local_test_partial__arr+22
-   STA   __local_test_partial__1
-   LDA   __local_test_partial__arr+23
-   STA   __local_test_partial__0
    LDA   __local_test_partial__arr+16
-   ORA   __local_test_partial__6
-   ORA   __local_test_partial__5
-   ORA   __local_test_partial__4
-   ORA   __local_test_partial__3
-   ORA   __local_test_partial__2
-   ORA   __local_test_partial__1
-   ORA   __local_test_partial__0
+   ORA   __local_test_partial__arr+17
+   ORA   __local_test_partial__arr+18
+   ORA   __local_test_partial__arr+19
+   ORA   __local_test_partial__arr+20
+   ORA   __local_test_partial__arr+21
+   ORA   __local_test_partial__arr+22
+   ORA   __local_test_partial__arr+23
    BNE   .and_false@5
-   LDA   __local_test_partial__arr+25
-   STA   __local_test_partial__6
-   LDA   __local_test_partial__arr+26
-   STA   __local_test_partial__5
-   LDA   __local_test_partial__arr+27
-   STA   __local_test_partial__4
-   LDA   __local_test_partial__arr+28
-   STA   __local_test_partial__3
-   LDA   __local_test_partial__arr+29
-   STA   __local_test_partial__2
-   LDA   __local_test_partial__arr+30
-   STA   __local_test_partial__1
-   LDA   __local_test_partial__arr+31
-   STA   __local_test_partial__0
    LDA   __local_test_partial__arr+24
-   ORA   __local_test_partial__6
-   ORA   __local_test_partial__5
-   ORA   __local_test_partial__4
-   ORA   __local_test_partial__3
-   ORA   __local_test_partial__2
-   ORA   __local_test_partial__1
-   ORA   __local_test_partial__0
-   BEQ   .lb_skip@1
-   JMP   .and_false@5
-.lb_skip@1:
-   LDA   __local_test_partial__arr+33
-   STA   __local_test_partial__6
-   LDA   __local_test_partial__arr+34
-   STA   __local_test_partial__5
-   LDA   __local_test_partial__arr+35
-   STA   __local_test_partial__4
-   LDA   __local_test_partial__arr+36
-   STA   __local_test_partial__3
-   LDA   __local_test_partial__arr+37
-   STA   __local_test_partial__2
-   LDA   __local_test_partial__arr+38
-   STA   __local_test_partial__1
-   LDA   __local_test_partial__arr+39
-   STA   __local_test_partial__0
-   LDA   __local_test_partial__arr+32
-   ORA   __local_test_partial__6
-   ORA   __local_test_partial__5
-   ORA   __local_test_partial__4
-   ORA   __local_test_partial__3
-   ORA   __local_test_partial__2
-   ORA   __local_test_partial__1
-   ORA   __local_test_partial__0
+   ORA   __local_test_partial__arr+25
+   ORA   __local_test_partial__arr+26
+   ORA   __local_test_partial__arr+27
+   ORA   __local_test_partial__arr+28
+   ORA   __local_test_partial__arr+29
+   ORA   __local_test_partial__arr+30
+   ORA   __local_test_partial__arr+31
    BEQ   .lb_skip@0
+.lb_skip@1:
    JMP   .and_false@5
 .lb_skip@0:
+   LDA   __local_test_partial__arr+32
+   ORA   __local_test_partial__arr+33
+   ORA   __local_test_partial__arr+34
+   ORA   __local_test_partial__arr+35
+   ORA   __local_test_partial__arr+36
+   ORA   __local_test_partial__arr+37
+   ORA   __local_test_partial__arr+38
+   ORA   __local_test_partial__arr+39
+   BNE   .lb_skip@1
 
 test_simple@tail0:
    SUBROUTINE

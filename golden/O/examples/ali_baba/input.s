@@ -933,10 +933,10 @@ joy_to_zone:
    LSR
    LDX   __local_joy_to_zone__old_zone
    CMP   ZONE_THRESH_PLUS,X
-   BCC   .if_end@13
+   BCC   .vthread@0
    LDA   #$00
    RTS
-.if_end@13:
+.vthread@0:
    CMP   ZONE_THRESH_MINUS,X
    BCC   .if_end@14
    LDA   #$01

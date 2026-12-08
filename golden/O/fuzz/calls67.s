@@ -316,16 +316,12 @@ f0:
 .lb_skip@0:
    JMP   .loop@1_start
 .loop@1_break:
-   LDA   __local_f0__box1
-   STA   __local_f0__0
-   LDA   __local_f0__box1+1
-   STA   __local_f0__compound_literal
    LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__box1
    STA   __local_f0__0
    LDA   __local_f0__l0_1
-   ADC   __local_f0__compound_literal
+   ADC   __local_f0__box1+1
    STA   __local_f0__compound_literal
    PLP
    LDA   g0

@@ -30,6 +30,7 @@ __local_main__0	EQU	$95
 __local_main__1	EQU	$96
 __local_main__2	EQU	$97
 __local_main__3	EQU	$98
+__local_main__4	EQU	$99
 __local_main__5	EQU	$9A
 __local_f1__r	EQU	$9C
 __local_f1__it_1	EQU	$9E
@@ -515,14 +516,10 @@ main:
    STA   __local_main__1
    LDA   g0+3
    EOR   __local_main__0
-   TAX
+   STA   __local_main__4
    TYA
    EOR   g2
-   STA   __local_main__3
-   TXA
-   STA   __local_main__0
-   LDA   __local_main__5
-   EOR   __local_main__3
+   EOR   __local_main__5
    STA   __local_main__3
    LDA   #$00
    EOR   __local_main__2
@@ -531,7 +528,7 @@ main:
    EOR   __local_main__1
    STA   HARGS+2
    LDA   #$00
-   EOR   __local_main__0
+   EOR   __local_main__4
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

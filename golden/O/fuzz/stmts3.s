@@ -58,7 +58,6 @@ __local_f12__0	EQU	$A5
 __local_f12__3	EQU	$A8
 __local_f12__4	EQU	$A9
 __local_f12__5	EQU	$AA
-__local_f12__7	EQU	$AC
 __local_f12__10	EQU	$AF
 __local_f12__l17	EQU	$B0
 __local_f12__11	EQU	$B1
@@ -880,8 +879,8 @@ f12:
    LDA   #$FF
 .sx_done@9:
    TAY
+   TAX
    PHA
-   STA   __local_f12__7
    LDA   __zpabi_f12__p13_0
    ASL
    STA   __local_f12__3
@@ -893,25 +892,19 @@ f12:
    STA   __local_f12__5
    LDA   __zpabi_f12__p13_3
    ROL
-   LDX   __local_f12__3
-   STX   __zpabi_mix__v_0
-   LDX   __local_f12__4
-   STX   __zpabi_mix__v_1
-   LDX   __local_f12__5
-   STX   __local_f12__0
    JSR   f12@run1
    STA   __local_f12__l16
    LDA   __local_f12__10
    CLC
-   ADC   __zpabi_mix__v_0
+   ADC   __local_f12__3
    STA   __zpabi_mix__v_0
    TYA
-   ADC   __zpabi_mix__v_1
+   ADC   __local_f12__4
    STA   __zpabi_mix__v_1
-   PLA
-   ADC   __local_f12__0
+   TXA
+   ADC   __local_f12__5
    STA   __local_f12__0
-   LDA   __local_f12__7
+   PLA
    ADC   __local_f12__l16
    AND   #$1F
    LDX   __local_f12__0

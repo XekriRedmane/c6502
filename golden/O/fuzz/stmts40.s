@@ -16,7 +16,6 @@ __zpabi_mix__v_3	EQU	$83
 __local_main__0	EQU	$84
 __local_main__2	EQU	$86
 __local_main__3	EQU	$87
-__local_main__4	EQU	$88
 __local_main__l22	EQU	$89
 __local_f10__l11_1	EQU	$8E
 __local_f10__l11_0	EQU	$8F
@@ -49,7 +48,6 @@ __local_mix__2	EQU	$96
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f10 section=.text local=false zero=false
-; item f10@run1 section=.text local=true zero=false
 ; item f14 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
@@ -264,9 +262,12 @@ f10:
    STA   __zpabi_mix__v_2
    LDA   #$00
    EOR   __local_f10__l11_1
-   JSR   f10@run1
+   STA   __zpabi_mix__v_3
+   LDA   __zpabi_mix__v_0
+   ORA   __zpabi_mix__v_1
+   ORA   __zpabi_mix__v_2
+   ORA   __zpabi_mix__v_3
    BEQ   .if_else@1
-   LDY   #$03
    LDA   (gp9),Y
    STA   __zpabi_mix__v_2
    LDY   #$00
@@ -350,13 +351,9 @@ f10:
    STA   ga6+7
    LDA   __local_f10__l11_1
    ORA   #$01
-   STA   __zpabi_mix__v_0
-   LDA   __local_f10__l11_0
-   STA   __zpabi_mix__v_1
-   LDA   __local_f10__4
-   STA   __zpabi_mix__v_2
-   LDA   __local_f10__5
-   JSR   f10@run1
+   ORA   __local_f10__l11_0
+   ORA   __local_f10__4
+   ORA   __local_f10__5
    BNE   .f10@ssa_block@2
    LDA   #$FF
    BNE   .if_end@2
@@ -444,16 +441,6 @@ f10:
    LDA   __local_f10__l11_0
    RTS
 
-f10@run1:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_3
-   LDA   __zpabi_mix__v_0
-   ORA   __zpabi_mix__v_1
-   ORA   __zpabi_mix__v_2
-   ORA   __zpabi_mix__v_3
-   RTS
-
 f14:
    SUBROUTINE
 
@@ -503,26 +490,22 @@ main:
    STX   __zpabi_mix__v_1
    JSR   mix
    JSR   f10
-   LDA   gs7+1
-   STA   __local_main__4
    LDA   gs7+2
    STA   __local_main__3
    LDA   gs7+3
    STA   __local_main__2
-   LDA   gs7+4
-   STA   __zpabi_mix__v_0
    LDA   #$00
    SEC
-   SBC   __local_main__4
+   SBC   gs7+1
    TAY
-   LDA   __local_main__4
+   LDA   gs7+1
    SBC   __local_main__3
    STA   gs7+2
    LDA   __local_main__3
    SBC   __local_main__2
    STA   gs7+3
    LDA   __local_main__2
-   SBC   __zpabi_mix__v_0
+   SBC   gs7+4
    STA   gs7+4
    TYA
    STA   gs7+1
@@ -578,25 +561,17 @@ main:
    RTS
 .case@14:
 .case@15:
-   LDA   gs7+1
-   STA   __local_main__3
-   LDA   gs7+2
-   STA   __local_main__2
-   LDA   gs7+3
-   STA   __zpabi_mix__v_0
-   LDA   gs7+4
-   STA   __local_main__0
    LDA   g3
-   AND   __local_main__3
+   AND   gs7+1
    STA   __local_main__3
    LDA   g3+1
-   AND   __local_main__2
+   AND   gs7+2
    STA   __local_main__2
    LDA   g3+2
-   AND   __zpabi_mix__v_0
+   AND   gs7+3
    STA   __zpabi_mix__v_0
    LDA   g3+3
-   AND   __local_main__0
+   AND   gs7+4
    STA   __local_main__0
    LDA   #$00
    EOR   __local_main__3

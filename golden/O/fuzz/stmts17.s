@@ -501,14 +501,10 @@ main:
    STX   __local_main__2
    LDX   g2+2
    LDX   g2+3
-   LDX   gs6+2
-   STX   __zpabi_mix__v_0
-   LDX   gs6+3
-   STX   __local_main__0
-   SBC   __zpabi_mix__v_0
+   SBC   gs6+2
    STA   g3
    LDA   __local_main__2
-   SBC   __local_main__0
+   SBC   gs6+3
    STA   g3+1
    LDX   __local_main__5
    JMP   .loop@14_continue

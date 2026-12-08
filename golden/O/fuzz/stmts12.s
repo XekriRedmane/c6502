@@ -59,7 +59,6 @@ __local_mix__2	EQU	$A1
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false into=fin1@tail0
 ; item fin1@tail0 section=.text local=true zero=false
-; item fin1@run4 section=.text local=true zero=false
 ; item fin1@run3 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
@@ -152,7 +151,9 @@ fin0@run1:
 fin1:
    SUBROUTINE
 
-   JSR   fin1@run4
+   LDA   ga4+8
+   STA   __zpabi_mix__v_0
+   LDA   ga4+9
    STA   __zpabi_mix__v_1
    LDA   ga4+10
    STA   __zpabi_mix__v_2
@@ -186,14 +187,6 @@ fin1@tail0:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    JMP   mix
-
-fin1@run4:
-   SUBROUTINE
-
-   LDA   ga4+8
-   STA   __zpabi_mix__v_0
-   LDA   ga4+9
-   RTS
 
 fin1@run3:
    SUBROUTINE
@@ -323,13 +316,11 @@ f15:
    TXA
    RTS
 .if_else@6:
-   JSR   fin1@run4
-   STA   __local_f15__1
    LDA   #$80
-   AND   __zpabi_mix__v_0
+   AND   ga4+8
    STA   __zpabi_mix__v_0
    LDA   #$00
-   AND   __local_f15__1
+   AND   ga4+9
    TAX
    LDA   __zpabi_mix__v_0
    RTS

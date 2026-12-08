@@ -330,25 +330,17 @@ f10:
 .sx_done@5:
    TAY
    PHA
-   LDA   gs7+5
-   STA   __local_f10__2
-   LDA   gs7+6
-   STA   __local_f10__1
-   LDA   gs7+7
-   STA   __local_f10__0
-   LDA   gs7+8
-   STA   __local_f10__l12
    LDA   __local_f10__p11_0
-   AND   __local_f10__2
+   AND   gs7+5
    STA   __zpabi_mix__v_0
    TXA
-   AND   __local_f10__1
+   AND   gs7+6
    STA   __zpabi_mix__v_1
    TYA
-   AND   __local_f10__0
+   AND   gs7+7
    STA   __zpabi_mix__v_2
    PLA
-   AND   __local_f10__l12
+   AND   gs7+8
    JSR   fin0@run0
    LDA   #$EE
    LDX   #$2C

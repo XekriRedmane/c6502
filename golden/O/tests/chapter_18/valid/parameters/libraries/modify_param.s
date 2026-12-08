@@ -57,7 +57,7 @@ modify_simple_struct:
 
    LDA   __zpabi_modify_simple_struct__s_0
    STA   __local_modify_simple_struct__copy_0
-   LDY   #$00
+   LDA   #$00
    BNE   .modify_simple_struct@jthread@1
    LDA   __zpabi_modify_simple_struct__s_0+8
    STA   __local_modify_simple_struct__1

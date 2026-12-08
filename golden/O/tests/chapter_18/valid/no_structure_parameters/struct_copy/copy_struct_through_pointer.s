@@ -430,16 +430,10 @@ test_copy_to_array_elem:
    LDA   @12.arr+3
    ORA   @12.arr+4
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   @12.arr+6
-   STA   __local_test_copy_to_array_elem__2
-   LDA   @12.arr+7
-   STA   __local_test_copy_to_array_elem__1
-   LDA   @12.arr+8
-   STA   __local_test_copy_to_array_elem__0
    LDA   @12.arr+5
-   ORA   __local_test_copy_to_array_elem__2
-   ORA   __local_test_copy_to_array_elem__1
-   ORA   __local_test_copy_to_array_elem__0
+   ORA   @12.arr+6
+   ORA   @12.arr+7
+   ORA   @12.arr+8
    BNE   .test_copy_to_array_elem@jthread@4
    LDA   @12.arr+18
    BNE   .test_copy_to_array_elem@jthread@4

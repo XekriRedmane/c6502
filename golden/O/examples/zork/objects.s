@@ -91,7 +91,6 @@ __local_instr_get_prop__2	EQU	$E7
 __local_instr_insert_obj__3	EQU	$E7
 __local_attr_ptr_and_mask__attr	EQU	$E8
 __local_instr_insert_obj__4	EQU	$E8
-__local_attr_ptr_and_mask__0	EQU	$E9
 __local_instr_insert_obj__5	EQU	$E9
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
@@ -584,10 +583,9 @@ attr_ptr_and_mask:
    BNE   .attr_ptr_and_mask@rot@0
    LDY   #$00
    LDA   (attr_ptr),Y
-   STA   __local_attr_ptr_and_mask__0
    INY
+   TAX
    LDA   (attr_ptr),Y
-   LDX   __local_attr_ptr_and_mask__0
    RTS
 
 instr_test_attr:
@@ -719,12 +717,10 @@ instr_get_prop:
    DEY
    DEY
    LDA   (__local_instr_get_prop__1),Y
-   STA   __local_instr_get_prop__y
    LDY   __local_instr_get_prop__0
    DEY
+   TAX
    LDA   (__local_instr_get_prop__1),Y
-.xjump@0:
-   LDX   __local_instr_get_prop__y
    JMP   store_result
 .if_end@6:
    LDA   __local_instr_get_prop__y
@@ -746,10 +742,10 @@ instr_get_prop:
    CMP   #$01
    BNE   .if_else@10
    LDA   (props),Y
-   STA   __local_instr_get_prop__y
    INY
+   TAX
    LDA   (props),Y
-   JMP   .xjump@0
+   JMP   store_result
 .if_else@10:
    JMP   internal_error
 

@@ -266,21 +266,19 @@ f13:
    LDA   #$00
    STA   __local_f13__w18
 .loop@2_start:
-   LDA   gs5+2
-   STA   __local_f13__2
-   LDA   gs5+3
-   STA   __local_f13__0
    LDA   #$00
    SEC
-   SBC   __local_f13__2
+   SBC   gs5+2
    STA   __zpabi_mix__v_0
-   LDA   __local_f13__2
-   SBC   __local_f13__0
+   LDA   gs5+2
+   SBC   gs5+3
    STA   gs5+3
    STA   __zpabi_mix__v_1
    LDA   __zpabi_mix__v_0
    STA   gs5+2
-   JSR   fin0@run1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   JSR   fin0@run0
    INC   ga4+12
    BNE   .inc_done@0
    INC   ga4+13

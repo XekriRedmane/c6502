@@ -405,28 +405,14 @@ f11:
    JSR   f11@run5
    JMP   .if_end@0
 .if_else@1:
-   LDA   gs8+6
-   STA   __local_f11__5
-   LDA   gs8+7
-   STA   __local_f11__4
-   LDA   gs8+8
-   STA   __local_f11__3
-   LDA   gs8+9
-   STA   __local_f11__2
-   LDA   gs8+10
-   STA   __local_f11__1
-   LDA   gs8+11
-   STA   __local_f11__0
-   LDA   gs8+12
-   STA   __local_f11__l16
    LDA   gs8+5
-   ORA   __local_f11__5
-   ORA   __local_f11__4
-   ORA   __local_f11__3
-   ORA   __local_f11__2
-   ORA   __local_f11__1
-   ORA   __local_f11__0
-   ORA   __local_f11__l16
+   ORA   gs8+6
+   ORA   gs8+7
+   ORA   gs8+8
+   ORA   gs8+9
+   ORA   gs8+10
+   ORA   gs8+11
+   ORA   gs8+12
    BEQ   .lnot_true@12
    LDA   #$00
    BEQ   .lnot_end@13

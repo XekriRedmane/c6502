@@ -2,8 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_target__2	EQU	$0202
-__local_target__3	EQU	$0203
 __local_target__4	EQU	$0204
 __local_target__nested	EQU	$0205
 
@@ -26,16 +24,12 @@ target:
    STA   __local_target__4
 .clear@0:
    DEC   __local_target__4
-   LDA   #<__local_target__nested
-   STA   __local_target__2
-   LDA   #>__local_target__nested
-   STA   __local_target__3
    LDA   __local_target__4
    CLC
-   ADC   __local_target__2
+   ADC   #<__local_target__nested
    TAY
    LDA   #$00
-   ADC   __local_target__3
+   ADC   #>__local_target__nested
    STA   DPTR+1
    TYA
    STA   DPTR
@@ -52,16 +46,12 @@ target:
    STA   __local_target__4
 .clear@1:
    DEC   __local_target__4
-   LDA   #<__local_target__nested
-   STA   __local_target__2
-   LDA   #>__local_target__nested
-   STA   __local_target__3
    LDA   __local_target__4
    CLC
-   ADC   __local_target__2
+   ADC   #<__local_target__nested
    TAY
    LDA   #$00
-   ADC   __local_target__3
+   ADC   #>__local_target__nested
    STA   DPTR+1
    TYA
    STA   DPTR

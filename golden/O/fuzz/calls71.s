@@ -78,11 +78,8 @@ __local_f2__13	EQU	$93
 __local_main__5	EQU	$93
 __local_f2__14	EQU	$94
 __local_main__6	EQU	$94
-__local_f2__15	EQU	$95
-__local_f2__16	EQU	$96
 __local_main__8	EQU	$96
 __local_f0__0	EQU	$97
-__local_f2__17	EQU	$97
 __local_f0__pc	EQU	$98
 __local_f2__18	EQU	$98
 __local_f0__1	EQU	$99
@@ -605,12 +602,6 @@ f2:
    ADC   __local_f2__0
    LDX   __local_f2__7
    STX   __local_f2__18
-   LDX   __local_f2__6
-   STX   __local_f2__17
-   LDX   __local_f2__5
-   STX   __local_f2__16
-   LDX   __local_f2__4
-   STX   __local_f2__15
    LDX   __local_f2__3
    STX   __local_f2__14
    LDX   __local_f2__2
@@ -647,13 +638,13 @@ f2:
    SBC   __local_f2__18
    STA   __local_f2__7
    PLA
-   SBC   __local_f2__17
+   SBC   __local_f2__6
    STA   __local_f2__6
    PLA
-   SBC   __local_f2__16
+   SBC   __local_f2__5
    STA   __local_f2__5
    PLA
-   SBC   __local_f2__15
+   SBC   __local_f2__4
    STA   __local_f2__4
    PLA
    SBC   __local_f2__14
@@ -1048,7 +1039,7 @@ main:
    TAX
    LDA   __local_main__5
    EOR   __local_main__1
-   PHA
+   STA   __local_main__5
    LDA   __local_main__4
    EOR   __local_main__0
    STA   __local_main__4
@@ -1058,10 +1049,6 @@ main:
    TXA
    EOR   g2+1
    STA   __local_main__2
-   PLA
-   STA   __local_main__1
-   LDA   __local_main__4
-   STA   __local_main__0
    LDA   __local_main__8
    EOR   __local_main__3
    STA   __local_main__3
@@ -1069,10 +1056,10 @@ main:
    EOR   __local_main__2
    STA   __local_main__2
    LDA   #$00
-   EOR   __local_main__1
+   EOR   __local_main__5
    STA   HARGS+2
    LDA   #$00
-   EOR   __local_main__0
+   EOR   __local_main__4
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

@@ -116,8 +116,7 @@ main:
    LDA   x+414
    STA   __local_main__1
    LDA   x+415
-   STA   __local_main__0
-   CMP   __local_main__0
+   CMP   x+415
    BNE   .jcmp_skip@0
    LDA   __local_main__1
    CMP   __local_main__1

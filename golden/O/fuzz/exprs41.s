@@ -335,7 +335,7 @@ check:
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:
-   TAY
+   STA   __local_check__2
    LDA   v2
    CMP   v2
    LDA   v2+1
@@ -348,14 +348,12 @@ check:
    ROL
    EOR   v4
    STA   __local_check__1
-   TYA
-   STA   __local_check__0
    SEC
    LDA   #$00
    SBC   __local_check__1
    STA   __local_check__1
    LDA   #$00
-   SBC   __local_check__0
+   SBC   __local_check__2
    CMP   #$FF
    BNE   .jcmp_skip@21
    LDA   __local_check__1

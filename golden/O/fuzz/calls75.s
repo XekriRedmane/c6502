@@ -488,12 +488,10 @@ f2:
    LDA   #<__local_f2__box4
    LDX   #>__local_f2__box4
    JSR   f4
-   LDA   __local_f2__box4
-   STA   __local_f2__l0_3
    LDA   __local_f2__l0_0
    EOR   HARGS+8
    CLC
-   ADC   __local_f2__l0_3
+   ADC   __local_f2__box4
    CLC
    ADC   g1
    STA   g1

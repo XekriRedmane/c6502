@@ -63,8 +63,6 @@ DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
 __local_draw_sprite_at_pixel_coords__0	EQU	$AE
 __local_erase_sprite_at_pixel_coords__0	EQU	$AE
-__local_draw_sprite_at_pixel_coords__sprite	EQU	$AF
-__local_erase_sprite_at_pixel_coords__sprite	EQU	$AF
 __local_draw_sprite__1	EQU	$B0
 __local_erase_sprite_at_pixel_coords__b	EQU	$B0
 __local_draw_sprite__2	EQU	$B1
@@ -498,11 +496,9 @@ erase_sprite_at_pixel_coords:
    LDX   __local_erase_sprite_at_pixel_coords__i
    JMP   .loop@3_start
 .erase_sprite_at_pixel_coords@rot@1:
-   LDA   (__local_erase_sprite_at_pixel_coords__3),Y
-   STA   __local_erase_sprite_at_pixel_coords__sprite
    LDA   BLOCK_DATA,X
    EOR   #$7F
-   AND   __local_erase_sprite_at_pixel_coords__sprite
+   AND   (__local_erase_sprite_at_pixel_coords__3),Y
    ORA   (__local_erase_sprite_at_pixel_coords__1),Y
    STA   (__local_erase_sprite_at_pixel_coords__3),Y
    DEC   __local_erase_sprite_at_pixel_coords__b
@@ -562,16 +558,12 @@ draw_sprite_at_pixel_coords:
    JMP   .loop@5_start
 .draw_sprite_at_pixel_coords@rot@3:
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
-   PHA
    EOR   (__local_draw_sprite_at_pixel_coords__2),Y
-   STA   __local_draw_sprite_at_pixel_coords__0
-   LDA   BLOCK_DATA,X
-   STA   __local_draw_sprite_at_pixel_coords__sprite
-   AND   __local_draw_sprite_at_pixel_coords__0
+   AND   BLOCK_DATA,X
    ORA   __local_draw_sprite_at_pixel_coords__screens_differ
    STA   __local_draw_sprite_at_pixel_coords__screens_differ
-   PLA
-   ORA   __local_draw_sprite_at_pixel_coords__sprite
+   LDA   (__local_draw_sprite_at_pixel_coords__4),Y
+   ORA   BLOCK_DATA,X
    STA   (__local_draw_sprite_at_pixel_coords__4),Y
    DEC   __local_draw_sprite_at_pixel_coords__b
    INY

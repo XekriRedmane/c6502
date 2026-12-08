@@ -323,16 +323,12 @@ f11:
    LDA   __local_f11__p13
    STA   gs9+4
    JSR   fin0@run0
-   LDA   gs9+1
-   STA   __local_f11__p13
-   LDA   gs9+2
-   STA   __local_f11__2
    LDA   g2
    SEC
-   SBC   __local_f11__p13
+   SBC   gs9+1
    TAY
    LDA   g2+1
-   SBC   __local_f11__2
+   SBC   gs9+2
    STA   __local_f11__2
    TYA
    LDX   __local_f11__2

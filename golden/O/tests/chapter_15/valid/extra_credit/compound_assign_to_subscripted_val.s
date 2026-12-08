@@ -14,6 +14,7 @@ __local_main__7	EQU	$87
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
+; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item unsigned_arr section=.data local=false zero=false
@@ -49,15 +50,7 @@ main:
    BNE   .carry_inc@0
    INC   unsigned_arr+7
 .carry_inc@0:
-   LDX   unsigned_arr+5
-   STX   __local_main__2
-   LDX   unsigned_arr+6
-   STX   __local_main__1
-   LDX   unsigned_arr+7
-   STX   __local_main__0
-   ORA   __local_main__2
-   ORA   __local_main__1
-   ORA   __local_main__0
+   JSR   main@run2
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -340,16 +333,8 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDA   unsigned_arr+5
-   STA   __local_main__2
-   LDA   unsigned_arr+6
-   STA   __local_main__1
-   LDA   unsigned_arr+7
-   STA   __local_main__0
    LDA   unsigned_arr+4
-   ORA   __local_main__2
-   ORA   __local_main__1
-   ORA   __local_main__0
+   JSR   main@run2
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -398,6 +383,14 @@ main:
 .if_end@8:
    LDX   #$00
    TXA
+   RTS
+
+main@run2:
+   SUBROUTINE
+
+   ORA   unsigned_arr+5
+   ORA   unsigned_arr+6
+   ORA   unsigned_arr+7
    RTS
 
 main@run1:

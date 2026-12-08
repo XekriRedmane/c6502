@@ -743,10 +743,9 @@ main:
    ORA   __local_main__0
    BEQ   .if_end@4
    LDA   gs9+5
-   STA   __local_main__1
    ASL
    CLC
-   ADC   __local_main__1
+   ADC   gs9+5
    STA   gs9+5
    JMP   .loop@11_continue
 .if_end@4:

@@ -141,13 +141,11 @@ main:
 .jcmp_novf@6:
    BPL   .loop@3_break
    LDY   __local_main__j_0
-   LDA   (__local_main__2),Y
-   PHA
    TYA
    CLC
    ADC   __local_main__i_0
    TAX
-   PLA
+   LDA   (__local_main__2),Y
    CMP   str@1,X
    BEQ   .if_end@1
    LDX   #$00

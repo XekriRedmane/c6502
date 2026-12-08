@@ -455,11 +455,9 @@ f20:
    DEC   gs7+3
    TYA
    ORA   __local_f20__l22
-   LDX   __local_f20__3
-   STX   __local_f20__l22
    ORA   __local_f20__1
    ORA   __local_f20__0
-   ORA   __local_f20__l22
+   ORA   __local_f20__3
    BEQ   .if_end@3
    LDA   z5
    INC   z5

@@ -459,16 +459,12 @@ f0:
    CLC
    ADC   __zpabi_f0__py
    JSR   f0@run0
-   LDA   __zpabi_f2__p1_0
-   STA   __local_f0__it_1
-   LDA   __zpabi_f2__p1_1
-   STA   __zpabi_f2__p1_0
    LDA   #$02
    CLC
-   ADC   __local_f0__it_1
+   ADC   __zpabi_f2__p1_0
    TAY
    LDA   #$00
-   ADC   __zpabi_f2__p1_0
+   ADC   __zpabi_f2__p1_1
    JSR   f0@run0
    TYA
    STA   __local_f0__0

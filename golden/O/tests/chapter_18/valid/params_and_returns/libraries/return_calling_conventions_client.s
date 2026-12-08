@@ -661,18 +661,6 @@ main:
    LDX   #>__local_main__addr_%92
    LDA   #<__local_main__addr_%92
    JSR   pass_and_return_regs
-   LDA   __local_main__addr_%92+1
-   STA   __local_main__6
-   LDA   __local_main__addr_%92+2
-   STA   __local_main__5
-   LDA   __local_main__addr_%92+3
-   STA   __local_main__4
-   LDA   __local_main__addr_%92+4
-   STA   __local_main__3
-   LDA   __local_main__addr_%92+5
-   STA   __local_main__2
-   LDA   __local_main__addr_%92+6
-   STA   __local_main__1
    LDA   __local_main__addr_%92+8
    STA   __local_main__s7+8
    LDA   __local_main__addr_%92+9
@@ -691,16 +679,14 @@ main:
    STA   __local_main__s7+15
    LDA   __local_main__addr_%92+16
    STA   __local_main__s7+16
-   LDA   __local_main__addr_%92+7
-   STA   __local_main__0
    LDA   __local_main__addr_%92
-   ORA   __local_main__6
-   ORA   __local_main__5
-   ORA   __local_main__4
-   ORA   __local_main__3
-   ORA   __local_main__2
-   ORA   __local_main__1
-   ORA   __local_main__0
+   ORA   __local_main__addr_%92+1
+   ORA   __local_main__addr_%92+2
+   ORA   __local_main__addr_%92+3
+   ORA   __local_main__addr_%92+4
+   ORA   __local_main__addr_%92+5
+   ORA   __local_main__addr_%92+6
+   ORA   __local_main__addr_%92+7
    BNE   .main@jthread@10
    LDA   __local_main__s7+8
    BNE   .main@jthread@10

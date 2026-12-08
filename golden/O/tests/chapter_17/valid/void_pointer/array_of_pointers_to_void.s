@@ -86,18 +86,10 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__1
    CMP   #$0A
-   BEQ   .if_end@1
+   BEQ   .if_end@2
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$02
-   RTS
-.if_end@1:
-   LDA   #$00
-   STY   __local_main__0
-   ORA   __local_main__0
-   BEQ   .if_end@2
-   LDX   #$00
-   LDA   #$03
    RTS
 .if_end@2:
    LDA   #>__local_main__arr

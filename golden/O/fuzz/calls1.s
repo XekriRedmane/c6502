@@ -459,7 +459,7 @@ main:
    TAX
    LDA   __local_main__5
    EOR   __local_main__1
-   PHA
+   STA   __local_main__5
    LDA   __local_main__4
    EOR   __local_main__0
    STA   __local_main__4
@@ -469,10 +469,6 @@ main:
    TXA
    EOR   g2+1
    STA   __local_main__2
-   PLA
-   STA   __local_main__1
-   LDA   __local_main__4
-   STA   __local_main__0
    LDA   __local_main__11
    EOR   __local_main__3
    STA   __local_main__3
@@ -480,10 +476,10 @@ main:
    EOR   __local_main__2
    STA   __local_main__2
    LDA   __local_main__9
-   EOR   __local_main__1
+   EOR   __local_main__5
    STA   HARGS+2
    LDA   __local_main__8
-   EOR   __local_main__0
+   EOR   __local_main__4
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

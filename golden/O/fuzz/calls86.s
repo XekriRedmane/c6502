@@ -12,6 +12,7 @@ __local_main__2	EQU	$82
 __zpabi_f1__p0_2	EQU	$82
 __local_main__3	EQU	$83
 __zpabi_f1__p0_3	EQU	$83
+__local_main__4	EQU	$84
 __zpabi_f1__p0_4	EQU	$84
 __zpabi_f1__p0_5	EQU	$85
 __zpabi_f1__p0_6	EQU	$86
@@ -22,9 +23,7 @@ __zpabi_f1__p2_1	EQU	$89
 __zpabi_f2__p0_0	EQU	$8A
 __zpabi_f2__p0_1	EQU	$8B
 __zpabi_f2__p0_2	EQU	$8C
-__local_f0__0	EQU	$8D
 __local_f1__0	EQU	$8D
-__local_f0__1	EQU	$8E
 __local_f1__1	EQU	$8E
 __local_f0__it_1	EQU	$90
 __local_f1__it_1	EQU	$90
@@ -219,15 +218,11 @@ f1:
    LDX   #>__local_f1__t0
    LDA   #<__local_f1__t0
    JSR   f2
-   LDA   __local_f1__t0+4
-   STA   __local_f1__0
-   LDA   __local_f1__t0+5
-   STA   __local_f1__1
    LDA   __local_f1__t0
    CLC
-   ADC   __local_f1__0
+   ADC   __local_f1__t0+4
    CLC
-   ADC   __local_f1__1
+   ADC   __local_f1__t0+5
    CLC
    ADC   __local_f1__it_0
    CLC
@@ -318,15 +313,11 @@ f0:
    LDX   #>__local_f0__t1
    LDA   #<__local_f0__t1
    JSR   f2
-   LDA   __local_f0__t1+4
-   STA   __local_f0__0
-   LDA   __local_f0__t1+5
-   STA   __local_f0__1
    LDA   __local_f0__t1
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__t1+4
    CLC
-   ADC   __local_f0__1
+   ADC   __local_f0__t1+5
    CLC
    ADC   __local_f0__it_0
    CLC
@@ -370,14 +361,10 @@ main:
    STA   __local_main__1
    LDA   g0+3
    EOR   __local_main__0
-   TAX
+   STA   __local_main__4
    TYA
    EOR   g2
-   STA   __local_main__3
-   TXA
-   STA   __local_main__0
-   LDA   __local_main__8
-   EOR   __local_main__3
+   EOR   __local_main__8
    STA   __local_main__3
    LDA   #$00
    EOR   __local_main__2
@@ -386,7 +373,7 @@ main:
    EOR   __local_main__1
    STA   HARGS+2
    LDA   #$00
-   EOR   __local_main__0
+   EOR   __local_main__4
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

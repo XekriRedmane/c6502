@@ -660,21 +660,18 @@ main:
    LDA   acc
    RTS
 .case@28:
-   LDA   gs9+2
-   STA   __local_main__l39
    LDA   gs9+3
-   STA   __local_main__2
    LSR
-   LDA   __local_main__l39
+   LDA   gs9+2
    ROR
    STA   __zpabi_mix__v_1
    TYA
    ROR
    CLC
-   ADC   __local_main__l39
+   ADC   gs9+2
    STA   __zpabi_mix__v_0
    LDA   __zpabi_mix__v_1
-   ADC   __local_main__2
+   ADC   gs9+3
    STA   gs9+3
    LDA   __zpabi_mix__v_0
    STA   gs9+2

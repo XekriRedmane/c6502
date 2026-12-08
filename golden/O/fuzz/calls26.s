@@ -604,16 +604,12 @@ f0:
    STX   __zpabi_f2__pp_1
    CLC
    JSR   f2@str0
-   LDA   __local_f0__t1+1
-   STA   __local_f0__1
-   LDA   __local_f0__t1+2
-   STA   __local_f0__0
    LDA   __local_f0__t1
    CLC
-   ADC   __local_f0__1
+   ADC   __local_f0__t1+1
    STA   __local_f0__1
    LDA   #$00
-   ADC   __local_f0__0
+   ADC   __local_f0__t1+2
    STA   __local_f0__0
    LDA   __local_f0__6
    EOR   __local_f0__1

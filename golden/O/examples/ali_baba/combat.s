@@ -1053,7 +1053,7 @@ resolve_attack:
    STA   __local_resolve_attack__m
    AND   #$1F
    TAX
-   LDA   __local_resolve_attack__m
+   LDA   (ENTITY_PTR),Y
    AND   #$20
    BEQ   .if_end@60
    LDA   __local_resolve_attack__m
@@ -1496,7 +1496,7 @@ player_attack:
    STA   __local_player_attack__2
    AND   #$C0
    TAX
-   LDA   __local_player_attack__2
+   LDA   (__local_player_attack__target),Y
    AND   #$1F
    STA   __local_player_attack__1
    TXA
@@ -1783,11 +1783,9 @@ get_entity_threat:
    JSR   check_hostile
    BCC   .cond_else@114
    LDY   #$03
-   LDA   (MOB_PTR),Y
-   PHA
    LDA   (ENTITY_PTR),Y
    TAX
-   PLA
+   LDA   (MOB_PTR),Y
    JSR   manhattan_distance
    CMP   #$01
    BNE   .if_end@113
@@ -2252,10 +2250,9 @@ modify_char_stats:
    STA   STAT_SCALE
    LDY   #$0C
    LDA   (__local_modify_char_stats__rec),Y
-   TAX
    AND   #$0F
    STA   __local_modify_char_stats__0
-   TXA
+   LDA   (__local_modify_char_stats__rec),Y
    LSR
    LSR
    LSR

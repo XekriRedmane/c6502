@@ -324,19 +324,14 @@ f0:
 .sx_done@4:
    STA   __local_f0__compound_literal_0
    STA   __zpabi_f2__p1_0
-   LDA   __local_f0__10
-   STA   __local_f0__1
-   LDA   __local_f0__9
-   STA   __local_f0__0
-   LDA   __local_f0__compound_literal_0
    AND   #$03
    STA   __local_f0__compound_literal_2
    LDA   g0
    CLC
-   ADC   __local_f0__1
+   ADC   __local_f0__10
    STA   __local_f0__1
    LDA   g0+1
-   ADC   __local_f0__0
+   ADC   __local_f0__9
    STA   __local_f0__0
    LDA   g0+2
    ADC   __local_f0__compound_literal_0
@@ -408,11 +403,12 @@ f0:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDX   __local_f0__8
-   STX   __local_f0__6
-   LDX   __local_f0__7
-   STX   __local_f0__5
-   STA   __local_f0__4
+   STA   __local_f0__compound_literal_0
+   LDA   __local_f0__8
+   STA   __local_f0__6
+   LDA   __local_f0__7
+   STA   __local_f0__5
+   LDA   __local_f0__compound_literal_0
    STA   __local_f0__3
    AND   #$03
    STA   __local_f0__2
@@ -424,7 +420,7 @@ f0:
    ADC   __local_f0__5
    STA   __local_f0__0
    LDA   g0+2
-   ADC   __local_f0__4
+   ADC   __local_f0__compound_literal_0
    STA   __local_f0__compound_literal_0
    LDA   g0+3
    ADC   __local_f0__3

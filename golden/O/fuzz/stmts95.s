@@ -382,9 +382,7 @@ f12:
    CMP   #$02
    BEQ   .case@3
    CMP   #$03
-   BNE   .lb_skip@0
-   JMP   .case@4
-.lb_skip@0:
+   BEQ   .case@4
    CMP   #$04
    BEQ   .switch@1_break
 .default@6:
@@ -404,11 +402,9 @@ f12:
    INX
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   @5.s15
-   STA   __local_f12__0
    LDY   #$00
    LDA   (__local_f12__pp13),Y
-   SBC   __local_f12__0
+   SBC   @5.s15
    RTS
 .case@2:
    LDA   g2

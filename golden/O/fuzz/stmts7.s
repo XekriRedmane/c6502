@@ -246,12 +246,11 @@ f6:
    CPX   #$01
    BCC   .f6@rot@1
    LDA   ga4+1
-   STA   __local_f6__1
    LSR
    LDA   #$00
    ROR
    CLC
-   ADC   __local_f6__1
+   ADC   ga4+1
    STA   ga4+1
    ORA   g1
    STA   g1

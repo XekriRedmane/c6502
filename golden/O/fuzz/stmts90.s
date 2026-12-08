@@ -310,21 +310,17 @@ f10:
    RTS
 .case@3:
    LDA   ga6+2
-   STA   __local_f10__2
-   LDA   ga6+3
-   STA   __local_f10__1
-   LDA   __local_f10__2
    ASL
    TAY
-   LDA   __local_f10__1
+   LDA   ga6+3
    ROL
    TAX
    TYA
    CLC
-   ADC   __local_f10__2
+   ADC   ga6+2
    STA   ga6+2
    TXA
-   ADC   __local_f10__1
+   ADC   ga6+3
    STA   ga6+3
    JMP   .switch@2_break
 .case@4:

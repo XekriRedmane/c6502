@@ -474,8 +474,10 @@ proves the bytes overlap no other use. A 3-byte struct is returned in
 A, X, and Y, which extends the rule for A and X. C23's `unreachable()`
 is supported as a source of value ranges, because it is standard C.
 `<stdckdint.h>`'s `ckd_add` and `ckd_sub` are wanted. GET_COMMAND's
-convention and calls through function pointers under -O are waiting
-on the details he asked for.
+carry is ported with the existing convention, a struct of the command
+and a `bool` under `return_bool_in_carry`, and its doubled index is
+left out. Calls through function pointers under -O stay unlinkable,
+and the linker's error names them in words and is shown in the README.
 
 C side (round 4): out_combat's aim struct at file scope (~20),
 coin_digit's text as inline_string (~5), mi_decode taking the line and

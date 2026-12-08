@@ -44,9 +44,15 @@ for call. Those runs use files that aren't in this repository (see
   calls through a function pointer. Under `-O` the linker gives every
   function a private pool of zero-page bytes, shared with the functions
   that can't be running at the same time, and it can't tell which
-  functions a call through a pointer reaches. Such a program links
-  when its units are compiled without `-O`, or when another assembler
-  takes the `-S` text.
+  functions a call through a pointer reaches. The link stops with this
+  error, which names each function that makes such a call.
+
+  ```
+  c6502: link error: function(s) in units compiled with -O that call through a function pointer (the linker can't tell which functions such a call reaches, so it can't keep their zero-page bytes apart; compile those units without -O): ['dispatch']
+  ```
+
+  Such a program links when its units are compiled without `-O`, or
+  when another assembler takes the `-S` text.
 - There's no startup code. Something has to set the soft stack
   pointer `SSP`, call `__zp_init`, and then call `main` (see
   [Zero page](#zero-page) below).

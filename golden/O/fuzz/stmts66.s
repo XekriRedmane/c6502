@@ -502,14 +502,13 @@ main:
    CMP   g1+1
    BNE   .cmp_true@8
    LDA   __local_main__3
+   LDX   #$00
    CMP   g1
-   BNE   .cmp_true@8
-   LDA   #$00
    BEQ   .cmp_end@9
 .cmp_true@8:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@9:
-   STA   z5
+   STX   z5
    LDA   z4
    STA   __zpabi_mix__v_0
    LDA   z4+1

@@ -556,14 +556,13 @@ main:
    LDA   gs4+3
    BNE   .cmp_true@12
    LDA   gs4+2
+   LDX   #$00
    CMP   #$FF
-   BNE   .cmp_true@12
-   LDA   #$00
    BEQ   .cmp_end@13
 .cmp_true@12:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@13:
-   STA   __zpabi_f7__p8_0
+   STX   __zpabi_f7__p8_0
    LDA   #$00
    STA   __zpabi_f7__p8_1
    STA   __zpabi_f7__p8_2
@@ -629,14 +628,13 @@ main:
    CMP   gs4+3
    BNE   .cmp_true@17
    LDA   __local_main__l32
+   LDX   #$00
    CMP   gs4+2
-   BNE   .cmp_true@17
-   LDA   #$00
    BEQ   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@18:
-   STA   __zpabi_f24__p25_0
+   STX   __zpabi_f24__p25_0
    LDA   #$00
    STA   __zpabi_f24__p25_1
    STA   __zpabi_f24__p25_2

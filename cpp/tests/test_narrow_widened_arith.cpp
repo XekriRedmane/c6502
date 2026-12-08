@@ -111,3 +111,20 @@ TEST_CASE("narrow_widened_arith: a truncate's name is one no other pass took") {
       true);
   CHECK(suite::contains(text, "\ncheck:"));
 }
+
+// The 16-bit sum is read by the compare as well as by the truncate, so
+// it stays, and the byte stored in `err` is its low byte.
+TEST_CASE("narrow_widened_arith: a sum that stays wide is added once") {
+  const std::string body = between(R"(#include <stdint.h>
+uint8_t err = 200, dy = 100, dx = 250, hits;
+void step(void) {
+    uint16_t sum = err + dy;
+    err = (uint8_t)sum;
+    if (sum >= dx) hits++;
+}
+int main(void) { step(); return err + hits; }
+)",
+                                   "\nstep:", "\nmain:");
+  INFO(body);
+  CHECK(suite::count(body, "ADC   dy") == 1);
+}

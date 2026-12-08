@@ -146,14 +146,13 @@ check:
    CMP   __zpabi_check__v4_1
    BNE   .cmp_true@4
    LDA   #$FF
+   LDX   #$00
    CMP   __zpabi_check__v4_0
-   BNE   .cmp_true@4
-   LDA   #$00
    BEQ   .cmp_end@5
 .cmp_true@4:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@5:
-   STA   HARGS+4
+   STX   HARGS+4
    LDA   __zpabi_check__v4_0
    STA   HARGS
    LDA   __zpabi_check__v4_1

@@ -377,8 +377,9 @@ main:
    AND   #$07
    CMP   #$01
    BEQ   .lb_skip@0
+   LDX   #$00
    CMP   #$03
-   BEQ   .case@2
+   BEQ   .loop@3_continue
    CMP   #$05
    BEQ   .case@5
    CMP   #$07
@@ -387,9 +388,6 @@ main:
 .lb_skip@1:
 .lb_skip@0:
    JMP   .switch@0_break
-.case@2:
-   LDX   #$00
-   BEQ   .loop@3_continue
 .main@rot@1:
    DEC   gs6+1
    AND   #$03

@@ -102,15 +102,8 @@ switch_on_long:
    LDA   __zpabi_switch_on_long__l_0
    CMP   #$64
    BEQ   .case@2
-   LDA   __zpabi_switch_on_long__l_7
+   LDA   #$00
    BNE   .default@4
-   LDA   __zpabi_switch_on_long__l_6
-   BNE   .default@4
-   LDA   __zpabi_switch_on_long__l_5
-   BNE   .default@4
-   LDA   __zpabi_switch_on_long__l_4
-   BNE   .default@4
-   LDA   __zpabi_switch_on_long__l_3
 .vthread@0:
    CMP   #$40
    BNE   .default@4

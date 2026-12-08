@@ -115,14 +115,13 @@ check:
    LDA   __local_check__2
    BNE   .cmp_true@5
    LDA   __zpabi_check__v4
+   LDX   #$00
    CMP   __local_check__1
-   BNE   .cmp_true@5
-   LDA   #$00
    BEQ   .cmp_end@6
 .cmp_true@5:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@6:
-   STA   __local_check__0
+   STX   __local_check__0
    LDA   __local_check__3
    CMP   __local_check__0
    BCS   .if_end@7

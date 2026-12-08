@@ -1,5 +1,8 @@
 #include <cstdint>
+#include <string>
+#include <utility>
 
+#include "compile_case.h"
 #include "doctest.h"
 #include "sim_case.h"
 
@@ -99,6 +102,59 @@ TEST_CASE("carry_feed sim: each sum with its carry kept in the flag gives its va
     INFO("optimize=" << optimize);
     CHECK(build_sim(kSource, optimize).run().return_int() == want);
   }
+}
+
+// The shallow loop of a Bresenham line, whose 9-bit `err + dy` is
+// compared with `dx` by the add's carry, run for slopes whose sums
+// cross 255.
+TEST_CASE("carry_feed sim: a 9-bit sum compared with a byte steps where it should") {
+  const std::string source = R"c(
+#include <stdint.h>
+uint8_t ys;
+uint16_t hash;
+void line(uint8_t dx, uint8_t dy) {
+    uint8_t err = dx >> 1;
+    uint8_t count = dx;
+    do {
+        uint16_t sum = err + dy;
+        err = (uint8_t)sum;
+        if (sum >= dx) {
+            err = (uint8_t)(sum - dx);
+            ys++;
+        }
+        hash = (uint16_t)(hash * 3 + err);
+    } while (--count);
+}
+int main(void) {
+    line(200, 199);
+    line(250, 7);
+    line(140, 139);
+    line(9, 3);
+    return (hash ^ ys) & 0x7FFF;
+}
+)c";
+  std::uint16_t hash = 0;
+  std::uint8_t ys = 0;
+  const std::pair<int, int> lines[] = {{200, 199}, {250, 7}, {140, 139}, {9, 3}};
+  for (const auto& [dx, dy] : lines) {
+    std::uint8_t err = static_cast<std::uint8_t>(dx >> 1);
+    std::uint8_t count = static_cast<std::uint8_t>(dx);
+    do {
+      const unsigned sum = err + dy;
+      err = static_cast<std::uint8_t>(sum);
+      if (sum >= static_cast<unsigned>(dx)) {
+        err = static_cast<std::uint8_t>(sum - dx);
+        ys++;
+      }
+      hash = static_cast<std::uint16_t>(hash * 3 + err);
+    } while (--count);
+  }
+  const int want = (hash ^ ys) & 0x7FFF;
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == want);
+  }
+  CHECK(codegen(source, Pipeline::kOptimized).find(".ninebit@") != std::string::npos);
 }
 
 }  // namespace c6502::suite

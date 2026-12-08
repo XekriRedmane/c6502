@@ -241,14 +241,13 @@ check:
    CMP   __local_check__4
    BNE   .cmp_true@24
    LDA   #$07
+   LDX   #$00
    CMP   __local_check__5
-   BNE   .cmp_true@24
-   LDA   #$00
    BEQ   .cmp_end@25
 .cmp_true@24:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@25:
-   STA   __local_check__r
+   STX   __local_check__r
    LDA   HARGS+11
    BNE   .if_end@3
    LDA   HARGS+10

@@ -622,8 +622,10 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   if (!narrow_s2) {
     return std::nullopt;
   }
-  const bool wide_stays = count_of(run.counts, bin_dst->name) != 1;
-  if (wide_stays && !pre.empty()) {
+  // A wide result that another instruction reads stays, and its low
+  // byte is the narrow result already. The narrow Binary would compute
+  // that byte a second time.
+  if (count_of(run.counts, bin_dst->name) != 1) {
     return std::nullopt;
   }
   for (const auto& t : pre) {
@@ -636,10 +638,6 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   r.replacement = pre;
   r.replacement.push_back(
       ir::Binary{.op = bin->op, .src1 = *narrow_s1, .src2 = *narrow_s2, .dst = *dst});
-  if (wide_stays) {
-    count_new_uses(run.counts, r.replacement);
-    return r;
-  }
   r.drop_defs.push_back(bin_dst->name);
   for (const ir::Type_val* operand : {&bin->src1, &bin->src2}) {
     const auto* v = std::get_if<ir::Var>(operand);

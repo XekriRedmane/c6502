@@ -593,14 +593,13 @@ f2:
 .and_end@6:
    STA   __local_f2__0
    LDA   HARGS+6
+   LDX   #$00
    CMP   __local_f2__0
-   BEQ   .cmp_true@8
-   LDA   #$00
-   BEQ   .cmp_end@9
+   BNE   .cmp_end@9
 .cmp_true@8:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@9:
-   STA   __local_f2__0
+   STX   __local_f2__0
    JSR   inline_str_ret
    LDA   __local_f2__0
    STA   HARGS+8

@@ -463,8 +463,7 @@ TEST_CASE("runtime_library sim: umul8x8") {
 
 // The unit is compiled without -O, since the linker refuses a function
 // that calls through a pointer under -O, where every function needs a
-// private pool. The calls go through a table, a global, and a
-// parameter.
+// private pool.
 TEST_CASE("runtime_library sim: icall") {
   const std::string src =
       "#include <stdint.h>\n"

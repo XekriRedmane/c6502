@@ -149,9 +149,10 @@ std::optional<std::pair<int, std::string>> update_of(
   return std::make_pair(*i, t);
 }
 
-// Returns whether `ins` is a packed BCD sum or difference whose reads of
-// `obj` are each of the whole object, the bytes from `base` 0 up that
-// the result is stored over. Byte k of the chain reads byte k of each
+// Returns whether `ins` is a packed BCD sum or difference whose result
+// is stored at `base` 0 of `obj` and whose reads of `obj` are each as
+// wide as the result, so that each reads the bytes the result is stored
+// over. Byte k of the chain reads byte k of each
 // operand before it writes byte k of the result, and the bytes above
 // it only after, so writing the result over such an operand changes no
 // byte the chain still has to read.

@@ -336,8 +336,9 @@ GeneratedProgram make_program(Int seed) {
       with_string.insert(i);
     }
   }
-  // Some functions take a `bool` in the carry flag, `pc`, at a place in
-  // their parameters that a stream of its own picks, as do its arguments.
+  // Some functions take a `bool` parameter `pc` in the carry flag. A
+  // stream of its own picks those functions, the place of `pc` among
+  // their parameters, and the arguments passed for it.
   py_random::Random cprng(seed * 86028121 + 53);
   Generator cgen(cprng, types);
   std::set<int> with_carry;

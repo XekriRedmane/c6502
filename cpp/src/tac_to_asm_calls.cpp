@@ -284,10 +284,8 @@ Instrs capture_return(const Translator& t, const ir::Type_operand& dst_op, int d
 // HARGS+16..23.
 Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   const std::string& name = call.name;
-  // A status builtin stays a `Call`, which every asm pass takes to read
-  // and write memory and to leave the flags unknown, so none moves code
-  // across it. SEI, CLI, PHP, and PLP leave X and Y alone. They leave A
-  // alone too, but every pass takes a call to clobber A.
+  // SEI, CLI, PHP, and PLP leave A, X, and Y alone, but every pass takes
+  // a call to clobber A.
   if (builtin_functions::is_status_builtin(name)) {
     return {ir::Call{.name = name, .preserves = {"X", "Y"}}};
   }

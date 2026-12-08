@@ -1404,10 +1404,10 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
     }
     case K::BcdAddCarry:
     case K::BcdSubtractBorrow: {
-      // The chain into the destination of the sum after it, which is
-      // then lowered with this instruction (`bcd_fused_sums`), or into a
-      // local of its own when that sum is gone. The carry out of the top
-      // byte survives the `CLD`, and the capture reads it.
+      // The chain writes into the destination of the sum after it when
+      // `bcd_fused_sums` lowers that sum here, and otherwise into a local
+      // of its own. The carry out of the top byte survives the `CLD`, and
+      // the capture reads it.
       const bool subtract = k == K::BcdSubtractBorrow;
       ir::Type_operand sum_op;
       if (bcd_fused_sums.contains(tac_index + 1)) {

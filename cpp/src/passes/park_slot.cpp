@@ -108,8 +108,6 @@ std::size_t paired_load(Instrs instrs, std::size_t s, const ir::Data& slot,
       if (rtlib::reads_return_address(call->name)) {
         return s;
       }
-      // `__c6502_php()` and `__c6502_plp()` push and pull a byte as
-      // `PHA` and `PLA` do.
       depth += builtin_functions::status_stack_change(call->name);
       if (depth < 0) {
         return s;

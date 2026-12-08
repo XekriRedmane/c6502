@@ -356,8 +356,8 @@ uint8_t get_command(uint8_t key);
 /* Charges a turn. Subtracts food_cost, in BCD hundredths of a food,
  * from food_frac, and adds moves, in BCD hundredths of a move, to
  * move_cnt. player.food falls by one when food_frac borrows, unless
- * player.food is already 0. With thump, which arrives in the carry
- * flag, it first queues SFX_THUD, the step's thump. */
+ * player.food is already 0. When thump is set, tick() first queues
+ * SFX_THUD, the step's thump. */
 void tick(uint8_t food_cost, uint8_t moves, bool thump [[c6502::in_carry]]);
 /* Adds one whole move to move_cnt, by adding 1 to move_cnt[1] and
  * carrying into the bytes above it. */

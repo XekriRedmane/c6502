@@ -222,6 +222,7 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@lo section=.rodata local=true zero=false merge=true
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item __zp_init section=.text local=false zero=false
+; keep check_joystick_or_delay lo=.keep@0_lo hi=.keep@0_hi nth=1 label=.loop@24_keep1_start
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=
@@ -677,9 +678,11 @@ check_joystick_or_delay:
    LDX   #$02
 .check_joystick_or_delay@rot@4:
    LDY   #$00
-.loop@24_keep_start:
+.keep@0_lo:
+.loop@24_keep1_start:
    DEY
-   BNE   .loop@24_keep_start
+   BNE   .loop@24_keep1_start
+.keep@0_hi:
    DEX
    BNE   .check_joystick_or_delay@rot@4
    BEQ   .if_end@54

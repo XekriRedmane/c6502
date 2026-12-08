@@ -144,6 +144,34 @@ with `-O` gives its functions in the order the compiler chose, so a
 function whose place within a file matters, such as the entry of a
 boot sector, goes in a section of its own.
 
+## Loops kept in one page
+
+A loop marked `[[c6502::keep]]`, such as a delay loop, has to lie in
+one 256-byte page, with the address after its last instruction
+([attributes.md](attributes.md#keep) gives the reason). The object
+marks each such loop's bytes, and when a function's loop would cross
+a page where the function falls, the linker puts zero bytes in front
+of the function, the fewest that move the loop into one page. A chain
+of functions that fall into each other moves as one, with the bytes in
+front of its first function. The bytes count in the output section's
+size, and are never run, since the item before them doesn't fall into
+the next one.
+
+The linker doesn't move the first item of an output section, nor the
+first item after an assignment, since the script gives its address.
+A loop there that crosses a page fails the link, and so does one of
+256 bytes or more:
+
+```
+c6502: link error: the 1st `keep` loop of `f` (u.o) runs from $08FC to $0902, across a page, and the linker can't move `f` from $08F8, where it starts output section .text or follows an assignment. A `keep` loop has to lie in one page, with the address after its last instruction, so that none of its branches takes the extra cycle of crossing a page. Put something else in front of it in the script
+```
+
+`(NOREORDER)` doesn't change any of this, since the padding moves
+items without reordering them. A section that the padding runs past
+the end of its region, or past an address that a later `. = ...` in
+the section gives, fails the link with a message that gives the
+padding's size.
+
 ## What's supported
 
 - `MEMORY` regions, `name [(attrs)] : ORIGIN = n, LENGTH = n`, also

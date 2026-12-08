@@ -37,13 +37,25 @@ std::string address_text(asdl::Int n);
 // metadata. `sections` gives each item's input section, by the item's
 // name, in the items' order, and several items may share a section.
 // `tails` gives, for each function that ends in a `JMP` to a function,
-// that function's name (`tail_jump`).
+// that function's name (`tail_jump`). `keeps` gives the bytes of each
+// `[[c6502::keep]]` loop of its functions (`KeepSpan`).
+struct KeepSpan {
+  // The section of the function the loop is in, and the loop's first
+  // byte and the byte after its last, as offsets in that section.
+  const elf::Section* section = nullptr;
+  std::int64_t lo = 0;
+  std::int64_t hi = 0;
+  // How a message names the loop (`keep_loops::describe`).
+  std::string what;
+};
+
 struct Unit {
   std::string path;
   int index = 0;
   std::vector<ItemMeta> items;
   OrderedMap<std::string, elf::SectionPtr> sections;
   OrderedMap<std::string, std::string> tails;
+  std::vector<KeepSpan> keeps;
 };
 
 // An item for `fall_through`: its name, whether it's a function, the
@@ -60,10 +72,12 @@ struct Entry {
 
 // The output sections, with every input section placed, and the symbols
 // the layout defines, each section's bounds and each of the script's
-// assignments, in order.
+// assignments, in order. `padding` is the number of bytes left out in
+// front of functions to keep their `keep` loops in one page.
 struct Layout {
   std::vector<binutils::ld::OutputSection> outputs;
   OrderedMap<std::string, std::int64_t> symbols;
+  std::int64_t padding = 0;
 };
 
 // The value of a symbol that the script names and the layout doesn't
@@ -116,10 +130,11 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 // `CompileError("LayoutError", ...)` for an item
 // no output section takes, an item that a NOLOAD section can't hold, a
 // section with nowhere to go, one that runs past the end of its region,
-// one whose run or load bytes lie outside $0000-$FFFF, and an
-// expression the layout can't evaluate. A value past the 128
-// bits the evaluator computes in, or an address past 64 bits, throws
-// `InternalError`.
+// one whose run or load bytes lie outside $0000-$FFFF, an expression
+// the layout can't evaluate, and a `keep` loop that can't lie in one
+// page (the comment in link_layout.cpp gives the cases). A value past
+// the 128 bits the evaluator computes in, or an address past 64 bits,
+// throws `InternalError`.
 Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units,
                const Lookup& lookup = {});
 

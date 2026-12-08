@@ -1054,8 +1054,9 @@ where C23 §6.8 allows an attribute list.
 The attribute can share the loop's line, as above, or sit on the line
 before it. `unroll` and `save_hardware_stack` take effect only under
 `-O`, and without it the code compiles as if they weren't there. A
-misplaced one is an error either way. `keep` matters only under `-O`
-too, since dead-loop elimination runs only there.
+misplaced one is an error either way. `keep` keeps its loop in one
+page in both pipelines, and keeps it from dead-loop elimination, which
+runs only under `-O`.
 
 A statement attribute anywhere else is an error whose message names
 the place it goes. That covers `unroll` or `keep` before a `while`
@@ -1118,9 +1119,45 @@ void sound_delay1(uint8_t count) {
 
 `keep` makes dead-loop elimination leave the loop alone. The other
 optimizations still apply to it, so the loop may compile to fewer
-instructions than a straightforward translation, and the time it takes
-can change from one version of the compiler to the next. A delay that
-has to be exact belongs in assembly.
+instructions than a straightforward translation.
+
+On the 6502 a taken branch costs one more cycle when its target is in
+another 256-byte page than the instruction after the branch, so a loop
+that crosses a page takes one more cycle each time round than the same
+loop inside one. A `keep` loop therefore lies in one page, in both
+pipelines: every byte from its first instruction through its last,
+and the address after its last, share the high byte of their address.
+No branch from one part of the loop to another then crosses a page, and
+the loop takes the same time wherever the program puts it.
+
+The compiler marks the loop's bytes in the object, and the linker puts
+zero bytes in front of its function when the loop would otherwise
+cross a page, the fewest that move it into one (a delay loop of `DEY`
+and `BNE` takes at most 2). The function's own code isn't changed, and
+the bytes are never run. [linker_scripts.md](linker_scripts.md#loops-kept-in-one-page)
+says where the linker can pad. A loop inside another `keep` loop lies
+in one page too, as does the outer one. The link fails, with a message
+that names the loop by its place among the function's `keep` loops,
+when:
+
+- the loop takes 256 bytes or more;
+- its function is the first item of an output section or the first
+  after an assignment in a linker script, where the script fixes the
+  address, and the loop crosses a page there;
+- two `keep` loops of one function, or of functions that fall into one
+  another, can't each lie in a page at once;
+- the padding runs the section past the end of its region, or past an
+  address a later `. = ...` in the section gives.
+
+Some of a loop's time still depends on things the rule doesn't cover.
+A branch that leaves the loop can cross a page on its way out, which
+costs one cycle once. An indexed read such as `LDA table,X` costs one
+more cycle when the index carries it into the next page, which depends
+on the data. The instructions the compiler chooses for the loop can
+change from one version of the compiler to the next, so a delay that
+has to be exact in cycles still belongs in assembly. Hand-written
+assembly is outside the rule, since the linker knows nothing of its
+loops.
 
 ### `save_hardware_stack`
 
@@ -1540,6 +1577,7 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | A function with an `inline_string` parameter that can't use `zp_abi` with `-O`, such as a recursive one, and a routine with `address` and an `inline_string` parameter but no `zp_abi` | Only `zp_abi` passes no argument on the soft stack for the string. |
 | A function compiled without `-O` that passes its inline string on to a routine with `address` | Without `-O` the function takes its string as a pointer, and has no `JSR` with a string after it. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |
+| A `keep` loop of 256 bytes or more, one that crosses a page where a linker script fixes its function's address, two `keep` loops that can't each lie in a page at once, or padding that runs a section past its region (link errors) | A `keep` loop has to lie in one page, so that no branch in it takes the extra cycle of crossing one. |
 | `save_hardware_stack` before an `if`, a loop, or a block | It would cover the calls in the statements nested inside. |
 | `save_hardware_stack` on a statement or declaration without a call, or on a call that can't recurse | There's nothing for it to save around. |
 | A statement attribute on a declaration other than one in a block, or before a label | It applies to a statement, and C23 gives the attributes before a label to the label. |

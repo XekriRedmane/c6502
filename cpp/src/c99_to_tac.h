@@ -13,7 +13,9 @@
 namespace c6502::c99_to_tac {
 
 // The part of the label names of a loop marked `[[c6502::keep]]`,
-// which dead-loop elimination reads.
+// which dead-loop elimination reads. The loop's place among the
+// function's `keep` loops follows it, counted from 1 in source order
+// (`.loop@3_keep2_start`), and passes/keep_loops.h reads both.
 inline constexpr std::string_view kKeepLoopMark = "_keep";
 
 // Translates the type-checked program `prog` to TAC. `symbols` and

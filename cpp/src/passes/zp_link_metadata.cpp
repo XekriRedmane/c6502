@@ -146,6 +146,10 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     lines.push_back("; split " + s.name + " table=" + s.table +
                     " width=" + pyrepr::integer(s.width) + " count=" + pyrepr::integer(s.count));
   }
+  for (const auto& k : meta.keeps) {
+    lines.push_back("; keep " + k.function + " lo=" + k.lo + " hi=" + k.hi +
+                    " nth=" + pyrepr::integer(k.nth) + " label=" + k.label);
+  }
   for (const auto& z : meta.zp_objects) {
     std::string at = "auto";
     if (z.at) {
@@ -507,6 +511,14 @@ void parse_record(std::string_view text, LinkMetadata& out) {
                                    .table = r.at("table"),
                                    .width = r.number(r.at("width"), 10),
                                    .count = r.number(r.at("count"), 10)});
+  } else if (kind == "keep") {
+    if (parts.size() != 6) r.malformed();
+    r.read_fields(2);
+    out.keeps.push_back(KeepMeta{.function = parts[1],
+                                 .lo = r.at("lo"),
+                                 .hi = r.at("hi"),
+                                 .nth = r.number(r.at("nth"), 10),
+                                 .label = r.at("label")});
   } else if (kind == "runtime") {
     r.read_fields(1);
     out.hargs_size = r.number(r.at("hargs_size"), 10);

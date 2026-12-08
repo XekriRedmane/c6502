@@ -397,6 +397,8 @@ WAIT	EQU	$FCA8
 ; item play_low_tone section=.text local=true zero=false
 ; item tune_player section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; keep play_high_tone lo=.keep@0_lo hi=.keep@0_hi nth=1 label=.loop@2_keep1_start
+; keep play_low_tone lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@5_keep1_start
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=
@@ -433,9 +435,11 @@ play_high_tone:
    STA   __local_play_high_tone__clicks
 .loop@1_start:
    LDA   SPKR
-.loop@2_keep_start:
+.keep@0_lo:
+.loop@2_keep1_start:
    DEY
-   BNE   .loop@2_keep_start
+   BNE   .loop@2_keep1_start
+.keep@0_hi:
    DEC   __local_play_high_tone__clicks
    BEQ   .loop@0_continue
    LDY   __local_play_high_tone__freq
@@ -458,10 +462,12 @@ play_low_tone:
    STA   __local_play_low_tone__clicks
 .loop@4_start:
    LDA   SPKR
-.loop@5_keep_start:
+.keep@1_lo:
+.loop@5_keep1_start:
    INC   tone_padding
    DEY
-   BNE   .loop@5_keep_start
+   BNE   .loop@5_keep1_start
+.keep@1_hi:
    INC   tone_padding
    INC   tone_padding
    DEC   __local_play_low_tone__clicks

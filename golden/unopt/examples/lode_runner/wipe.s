@@ -2791,7 +2791,8 @@ show_anim_line:
    LDA   anim_count
    INY
    STA   (FP),Y
-.loop@6_keep_start:
+.keep@0_lo:
+.loop@6_keep1_start:
    LDY   #$34
    STA   (FP),Y
    LDA   #$00
@@ -2814,8 +2815,9 @@ show_anim_line:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .loop@6_keep_break
-.loop@7_keep_start:
+   BEQ   .loop@6_keep1_break
+.keep@1_lo:
+.loop@7_keep2_start:
    LDY   #$32
    LDA   (FP),Y
    SEC
@@ -2825,7 +2827,8 @@ show_anim_line:
    LDY   #$32
    STA   (FP),Y
    ORA   #$00
-   BNE   .loop@7_keep_start
+   BNE   .loop@7_keep2_start
+.keep@1_hi:
    INY
    LDA   (FP),Y
    LDY   #$39
@@ -2836,8 +2839,9 @@ show_anim_line:
    STA   (FP),Y
    LDY   #$33
    STA   (FP),Y
-   JMP   .loop@6_keep_start
-.loop@6_keep_break:
+   JMP   .loop@6_keep1_start
+.keep@0_hi:
+.loop@6_keep1_break:
    LDA   anim_count
    LDY   #$3B
    STA   (FP),Y

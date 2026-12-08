@@ -38,7 +38,9 @@
 // each pass through it then runs one `JMP` fewer. When nothing else
 // jumps to `L`, its label goes, so the end of the body runs straight
 // into the test, and a load of the counter right after the body's `DEC`
-// of it can go.
+// of it can go. When `L` is a `keep` loop's start label, the body's
+// label takes a name made from it, `L@rot@<n>`, which marks the loop
+// for the linker (passes/keep_loops.h).
 //
 // Eligibility
 //
@@ -70,6 +72,7 @@
 #include "errors.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
+#include "passes/keep_loops.h"
 #include "passes/long_branches.h"
 #include "sim/assembler.h"
 
@@ -548,6 +551,26 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
         kept.push_back(std::move(i));
       }
       out = std::move(kept);
+      // The start label of a `keep` loop is how the compiler finds the
+      // loop again, so the body's label, now the loop's head, takes a
+      // name made from it (passes/keep_loops.h).
+      if (keep_loops::anchor_loop(target) && !keep_loops::anchor_loop(body_label)) {
+        const std::string renamed = target + "@rot@" + std::to_string(counter);
+        ++counter;
+        for (auto& i : out) {
+          if (auto* label = std::get_if<ir::Label>(&i); label && label->name == body_label) {
+            label->name = renamed;
+          } else if (auto* jj = std::get_if<ir::Jump>(&i); jj && jj->target == body_label) {
+            jj->target = renamed;
+          } else if (auto* bb = std::get_if<ir::Branch>(&i); bb && bb->target == body_label) {
+            bb->target = renamed;
+          } else if (auto* table = std::get_if<ir::JumpTable>(&i)) {
+            for (auto& t : table->targets) {
+              if (t == body_label) t = renamed;
+            }
+          }
+        }
+      }
     }
     return out;
   }

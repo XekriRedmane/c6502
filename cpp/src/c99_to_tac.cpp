@@ -47,7 +47,8 @@
 //   a run of digits.
 // - A loop's labels derive from the base label `.loop@N` that loop
 //   labeling gave it: `_start`, `_continue`, and `_break`, with
-//   `kKeepLoopMark` before them for a loop marked `[[c6502::keep]]`.
+//   `kKeepLoopMark` and the loop's place among the function's `keep`
+//   loops before them for a loop marked `[[c6502::keep]]`.
 //   `while` tests at its continue label, `do`-`while` tests between the
 //   body and the break label with its continue label before the test,
 //   and `for` runs its init once, tests after its start label (a missing
@@ -2026,8 +2027,8 @@ std::string break_label(std::string_view loop_label) {
 // A `break` or `continue` carries the loop's label without
 // `kKeepLoopMark`, which a `keep` loop's labels have.
 std::string Translator::loop_targets(std::string_view label) const {
-  if (keep_loops.contains(label)) {
-    return std::string(label) + std::string(kKeepLoopMark);
+  if (const auto it = keep_loops.find(label); it != keep_loops.end()) {
+    return it->second;
   }
   return std::string(label);
 }
@@ -2321,6 +2322,7 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   std::optional<std::string> prior = std::move(sret_param);
   sret_param = sret;
   copy_temps = OrderedMap<std::string, tac::Var>{};
+  keep_count = 0;
   Instrs instrs;
   translate_block(**fd.body, instrs);
   sret_param = std::move(prior);

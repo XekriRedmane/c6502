@@ -386,9 +386,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `step_prng`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BORDER_ANIM_ON=0x9000", "--defsym=border_anim_step=0x9002", "--defsym=step_prng=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 78fbba6dbd6d70ef9ab9a8833a7da8bb24e9be08807e5c0323cbdcf6d0065186 14796
+file prog_t sha256 8ea1a962972591652b931ffe254573c451a483bbb0c7c1cc92d8b8c64da334ac 14908
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4baebf9666d1c858413e42a28882608adb757a12220a6426682ea6a76508020c 43956
+file unit.o sha256 b5e5c21aac01ade20ef82cb2cb29de0abdaf149ca11517edce54bc54a7fb9419 44444
 end
 job examples/ali_baba/text.c
 run ["c6502", "examples/ali_baba/text.c", "-I", "examples/ali_baba", "-c", "-o", "unit.o"]
@@ -477,9 +477,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `put_status_lives`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=clear_hgr2=0x9000", "--defsym=draw_sprite_page1=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=hi_score_screen=0x9006", "--defsym=put_status_lives=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 ed9ff0ed18e70e39b17e3896aa5c49e1784782d962b174aac4d33bb1251a8440 23288
+file prog_t sha256 d29ed7bbb0ee9094fecd5fdd2737f31b903cf1b62d10b5b60fb300aaa2b327ac 23344
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ee016be45efab6129f969d0c6141e036d8092ca13f94633c0d2aff2a40faa1b5 106264
+file unit.o sha256 599b108d14ea77a09c54b55823aee12208eb78e8bf49bcf5fdf1a605ffa11121 106532
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -541,10 +541,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 735eb34a38582ca995fd7d02b1f52001103a88f6541453b9bdd1961952732ebf 10044
-file prog_t sha256 c341e71c10abb9fd0149355995fffad6ab06dbb3bcadba58a07aeab9abd74a36 11816
+file prog sha256 2ddf5dc08a26c41fa0c673949f8b3162968a110ca30d15ddbe6ef9041881bc93 10152
+file prog_t sha256 15669762e4bf94da6ecb09204df8a6623a2a4cd133a231adfa60c264426e0c51 11924
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 8ae144fb0b9574bf01a063c3197551ef3f0164046f356c4d36f45b52922ca022 33356
+file unit.o sha256 c0cd899726c1294b637f2051715e82beb6a79c5df8aedf07ad6dd279dae8edf2 33824
 end
 job examples/lode_runner/sprites.c
 run ["c6502", "examples/lode_runner/sprites.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]
@@ -581,9 +581,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `row_to_addr`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=put_status_level=0x9000", "--defsym=put_status_lives=0x9002", "--defsym=row_to_addr=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 9dbb66d9542b6d9590249cc6fa0fce222381fed2554c0e75970651a750a45552 18244
+file prog_t sha256 690874e65a1b113483aa59b4f33cc22b8a1f11d41313c3da3754abfbb5fd76e3 18356
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 42f7d2348af347c4990594fe4693543c75531a7c718a587dcbeceac21090e12f 90464
+file unit.o sha256 2f4ba4151532bcdfffc3c5f917516acfb0228d60b49e63ffcb41ea4fe1e1bc9b 90956
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "-c", "-o", "unit.o"]

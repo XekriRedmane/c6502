@@ -75,7 +75,6 @@ check:
    LDA   v0
    BNE   .or_true@2
    LDA   v3
-   BNE   .or_true@2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

@@ -339,7 +339,6 @@ f1:
    LDA   __local_f1__p0
    BNE   .or_true@10
    JSR   f1@run0
-   BNE   .or_true@10
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
@@ -499,7 +498,6 @@ f0:
    ORA   __local_f0__3
    ORA   __local_f0__2
    ORA   __local_f0__1
-   BNE   .or_true@14
    BEQ   .or_end@15
 .or_true@14:
    LDA   #$01

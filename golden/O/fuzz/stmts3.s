@@ -715,7 +715,6 @@ main:
    LDA   __local_main__i41
    BNE   .or_true@5
    LDA   g3
-   BNE   .or_true@5
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
@@ -756,7 +755,6 @@ main:
    BNE   .or_true@9
    LDA   gs9+1
    ORA   gs9+2
-   BNE   .or_true@9
    BEQ   .or_end@10
 .or_true@9:
    LDA   #$01

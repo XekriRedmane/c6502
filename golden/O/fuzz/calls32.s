@@ -502,7 +502,6 @@ f0:
    ORA   $86
    BNE   .or_true@4
    LDA   g0
-   BNE   .or_true@4
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01

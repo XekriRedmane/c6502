@@ -500,7 +500,6 @@ main:
    ORA   z3+1
    BNE   .or_true@6
    LDA   z5
-   BNE   .or_true@6
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01

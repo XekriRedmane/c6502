@@ -382,7 +382,6 @@ f4:
    AND   g0
    STA   __local_f4__compound_literal_1
    LDA   g0
-   BNE   .or_true@4
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01

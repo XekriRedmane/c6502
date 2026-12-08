@@ -949,7 +949,6 @@ f0:
    ORA   __zpabi_f0__p1_1
    ORA   __zpabi_f0__p1_2
    ORA   __zpabi_f0__p1_3
-   BNE   .or_true@4
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01

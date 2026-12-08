@@ -236,7 +236,6 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    JSR   check@run1
-   BNE   .or_true@2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

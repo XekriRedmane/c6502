@@ -465,7 +465,6 @@ f1:
    ORA   __local_f1__l0_2
    ORA   __local_f1__l0_3
    ORA   __local_f1__0
-   BNE   .or_true@2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

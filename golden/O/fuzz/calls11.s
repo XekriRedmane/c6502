@@ -672,7 +672,6 @@ f0:
    ROR
    STA   __local_f0__r_3
    TYA
-   BNE   .or_true@10
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01

@@ -362,7 +362,6 @@ f5:
    BNE   .or_true@1
    LDA   g2
    ORA   g2+1
-   BNE   .or_true@1
    BEQ   .vthread@1
 .or_true@1:
    LDA   #$01
@@ -771,7 +770,6 @@ f2:
    BNE   .or_true@3
    LDY   #$0E
    LDA   (FP),Y
-   BNE   .or_true@3
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -868,7 +866,6 @@ f0:
    ORA   __local_f0__2
    BNE   .or_true@5
    LDA   g1
-   BNE   .or_true@5
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01

@@ -205,7 +205,6 @@ check:
    BNE   .or_true@5
    LDA   __zpabi_check__v3_0
    ORA   __zpabi_check__v3_1
-   BNE   .or_true@5
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01

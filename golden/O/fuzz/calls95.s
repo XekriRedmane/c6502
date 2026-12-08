@@ -687,7 +687,6 @@ f2:
    LDA   HARGS+12
    ORA   HARGS+13
    ORA   __local_f2__0
-   BNE   .or_true@3
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -795,7 +794,6 @@ f1:
    ORA   HARGS+7
    BNE   .or_true@5
    LDA   g0
-   BNE   .or_true@5
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01

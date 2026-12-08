@@ -687,7 +687,6 @@ f0:
    ORA   g1+1
    ORA   g1+2
    ORA   g1+3
-   BNE   .or_true@3
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -778,7 +777,6 @@ f0:
    ORA   g1+1
    ORA   g1+2
    ORA   g1+3
-   BNE   .or_true@5
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01

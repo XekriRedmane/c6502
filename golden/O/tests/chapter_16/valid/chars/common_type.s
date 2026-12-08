@@ -50,7 +50,6 @@ ternary:
    ORA   __local_ternary__flag_1
    BEQ   .cond_else@0
    TYA
-   BMI   .sx_neg@0
    BPL   .cond_end@1
 .sx_neg@0:
    LDA   #$FF

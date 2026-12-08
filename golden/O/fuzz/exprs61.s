@@ -60,7 +60,6 @@ check:
    ORA   v4+1
    BNE   .or_true@0
    LDA   v0
-   BNE   .or_true@0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
@@ -101,7 +100,6 @@ check:
    ORA   __local_check__r_5
    ORA   __local_check__r_6
    ORA   __local_check__fail
-   BNE   .check@ssa_block@3
    BEQ   .if_end@2
 .check@ssa_block@3:
    LDA   #$01

@@ -485,7 +485,6 @@ f0:
    LDA   #$00
    EOR   __local_f0__r
    ORA   __local_f0__l0
-   BNE   .or_true@8
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

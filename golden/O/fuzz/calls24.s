@@ -410,7 +410,6 @@ f0:
    JSR   sdivmod16
    LDA   HARGS+6
    ORA   HARGS+7
-   BNE   .or_true@12
    BEQ   .or_end@13
 .or_true@12:
    LDA   #$01

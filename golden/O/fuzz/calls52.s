@@ -133,7 +133,6 @@ f4:
 .and_end@1:
    ORA   g0
    ORA   g0+1
-   BNE   .or_true@2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

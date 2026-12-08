@@ -578,7 +578,6 @@ f3:
 .or_end@2:
    STA   $84
    ORA   #$00
-   BNE   .or_true@3
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -1194,7 +1193,6 @@ f1:
    LDA   (DPTR),Y
    STA   $82
    LDA   g0
-   BNE   .or_true@7
    BEQ   .or_end@8
 .or_true@7:
    LDA   #$01

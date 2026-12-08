@@ -104,7 +104,6 @@ check:
    LDA   __zpabi_check__v1_1
    BNE   .cmp_true@1
    LDA   __zpabi_check__v1_0
-   BNE   .cmp_true@1
    BEQ   .cmp_end@2
 .cmp_true@1:
    LDA   #$01

@@ -162,7 +162,6 @@ check:
    LDA   v4+1
    BNE   .cmp_true@6
    LDA   v4
-   BNE   .cmp_true@6
    BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01

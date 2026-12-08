@@ -344,7 +344,6 @@ f3:
    STA   __zpabi_f5__p0_1
    LDA   g0
    ORA   g0+1
-   BNE   .or_true@14
    BEQ   .or_end@15
 .or_true@14:
    LDA   #$01

@@ -265,7 +265,6 @@ check:
    STA   __local_check__1
    LDA   v0
    ORA   v0+1
-   BNE   .or_true@10
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01

@@ -447,7 +447,6 @@ f1:
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@19
    BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
@@ -742,7 +741,6 @@ f1:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01

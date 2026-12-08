@@ -461,7 +461,6 @@ f0:
    STA   HARGS+3
    JSR   udivmod32
    LDA   __local_f0__p0
-   BNE   .or_true@9
    BEQ   .or_end@10
 .or_true@9:
    LDA   #$01

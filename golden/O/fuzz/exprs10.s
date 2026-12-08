@@ -57,7 +57,6 @@ check:
 .sx_done@3:
    STA   __local_check__fail_0
    LDA   v1
-   BNE   .cmp_true@4
    BEQ   .cmp_end@5
 .cmp_true@4:
    LDA   #$01

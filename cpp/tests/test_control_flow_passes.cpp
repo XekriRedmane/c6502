@@ -216,11 +216,12 @@ TEST_CASE("cross_jump shares the instructions before two jumps") {
     Jump(".end" []) Label(".x4") ArithmeticShiftLeft(Data("n" 0))
     RotateLeft(Data("n" 1)) ArithmeticShiftLeft(Data("n" 0)) RotateLeft(Data("n" 1))
     Jump(".end" []) Label(".end") Return(false false false))");
+  // The first copy sits right after the branch over it, so it goes with
+  // its jump, and the branch, inverted, goes to the second.
   const auto want = function(R"(
-    Branch(NE ".x4") Label(".xjump@0") ArithmeticShiftLeft(Data("n" 0))
-    RotateLeft(Data("n" 1)) Jump(".end" []) Label(".x4")
-    ArithmeticShiftLeft(Data("n" 0)) RotateLeft(Data("n" 1)) Jump(".xjump@0" [])
-    Label(".end") Return(false false false))");
+    Branch(EQ ".xjump@0") Label(".x4") ArithmeticShiftLeft(Data("n" 0))
+    RotateLeft(Data("n" 1)) Label(".xjump@0") ArithmeticShiftLeft(Data("n" 0))
+    RotateLeft(Data("n" 1)) Jump(".end" []) Label(".end") Return(false false false))");
   CHECK(dump(apply_cross_jump(in)) == dump(want));
 }
 

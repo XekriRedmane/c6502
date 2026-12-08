@@ -28,7 +28,6 @@ __local_f19__l23	EQU	$8A
 __local_f12__6	EQU	$8B
 __local_f19__2	EQU	$8B
 __local_f12__7	EQU	$8C
-__local_f19__3	EQU	$8C
 __local_f12__i16	EQU	$8D
 __local_f19__p20	EQU	$8D
 __local_f12__l15	EQU	$8E
@@ -371,26 +370,22 @@ f19:
    SUBROUTINE
 
    STA   __local_f19__p20
-   LDA   gs6+1
-   STA   __local_f19__3
    LDA   gs6+2
    STA   __local_f19__2
    LDA   gs6+3
    STA   __local_f19__l23
-   LDA   gs6+4
-   STA   __local_f19__1
    LDA   #$00
    SEC
-   SBC   __local_f19__3
+   SBC   gs6+1
    TAY
-   LDA   __local_f19__3
+   LDA   gs6+1
    SBC   __local_f19__2
    STA   gs6+2
    LDA   __local_f19__2
    SBC   __local_f19__l23
    STA   gs6+3
    LDA   __local_f19__l23
-   SBC   __local_f19__1
+   SBC   gs6+4
    STA   gs6+4
    TYA
    STA   gs6+1

@@ -15,7 +15,6 @@ __zpabi_mix__v_1	EQU	$83
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
-__local_main__1	EQU	$87
 __local_main__2	EQU	$88
 __local_main__4	EQU	$8A
 __local_main__l22_1	EQU	$8B
@@ -26,7 +25,6 @@ __local_main__l21_1	EQU	$8F
 __local_main__l21_0	EQU	$90
 __local_f10__0	EQU	$92
 __local_f10__1	EQU	$93
-__local_f10__2	EQU	$94
 __local_f10__i16	EQU	$95
 __local_f10__3	EQU	$96
 __local_f10__l15	EQU	$97
@@ -221,10 +219,7 @@ f10:
    STA   __local_f10__3
    LDA   #$00
    STA   __local_f10__i16
-.loop@0_start:
-   LDA   __local_f10__i16
-   CMP   #$04
-   BCS   .loop@0_break
+.f10@rot@1:
    LDX   #$03
 .f10@rot@0:
    LDA   g3
@@ -233,18 +228,14 @@ f10:
    LDA   #$00
    STA   g3+1
    STA   g3+2
-   LDA   __zpabi_f10__p12_0
-   STA   __local_f10__2
-   LDA   __zpabi_f10__p12_1
-   STA   __local_f10__1
    LDA   __local_f10__3
    AND   #$07
    STA   __local_f10__0
    LDA   g3
-   AND   __local_f10__2
+   AND   __zpabi_f10__p12_0
    TAY
    LDA   #$00
-   AND   __local_f10__1
+   AND   __zpabi_f10__p12_1
    STA   __local_f10__1
    LDA   #$00
    AND   __local_f10__0
@@ -264,8 +255,9 @@ f10:
    AND   gs7+1
    JSR   fin1@run0
    INC   __local_f10__i16
-   JMP   .loop@0_start
-.loop@0_break:
+   LDA   __local_f10__i16
+   CMP   #$04
+   BCC   .f10@rot@1
    LDA   gs7+3
    ORA   #$03
    STA   gs7+3
@@ -288,13 +280,13 @@ f10:
    JMP   .switch@2_break
 .case@4:
    LDX   #$01
-.f10@rot@1:
+.f10@rot@2:
    LDA   __local_f10__l15
    SEC
    SBC   #$01
    STA   __local_f10__l15
    DEX
-   BNE   .f10@rot@1
+   BNE   .f10@rot@2
 .case@7:
 .switch@2_break:
    LDA   #$7F
@@ -381,15 +373,9 @@ main:
 .if_end@5:
    LDA   __local_main__l21_0
    EOR   __local_main__4
-   LDX   __local_main__l21_1
-   STX   __local_main__2
-   LDX   __local_main__l21_2
-   STX   __local_main__1
-   LDX   __local_main__l21_3
-   STX   __local_main__0
-   ORA   __local_main__2
-   ORA   __local_main__1
-   ORA   __local_main__0
+   ORA   __local_main__l21_1
+   ORA   __local_main__l21_2
+   ORA   __local_main__l21_3
    BEQ   .if_end@6
    INC   __local_main__l22_0
    BNE   .loop@8_break

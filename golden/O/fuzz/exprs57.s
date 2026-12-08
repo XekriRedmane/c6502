@@ -468,13 +468,10 @@ check:
 .sx_done@16:
    STA   __local_check__2
    STA   __local_check__1
-   LDA   __local_check__v0
-   STA   __local_check__3
-   LDA   __local_check__2
    AND   #$7F
    STA   __local_check__0
    LDA   __local_check__v1
-   EOR   __local_check__3
+   EOR   __local_check__v0
    STA   __local_check__3
    LDA   __local_check__6
    EOR   __local_check__2

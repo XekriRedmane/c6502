@@ -35,7 +35,6 @@ __local_f17__2	EQU	$91
 __local_f22__p23	EQU	$91
 __local_f17__pp18	EQU	$93
 __local_f17__4	EQU	$94
-__local_f17__7	EQU	$97
 __local_mix__2	EQU	$9B
 
 ; @zp-link-meta-begin
@@ -402,9 +401,6 @@ f17:
    LDA   g1
    RTS
 .if_end@2:
-   LDA   gs7+1
-   STA   __local_f17__7
-   LDA   #$00
    CMP   ga6+23
    BNE   .vthread@0
    CMP   ga6+22
@@ -417,7 +413,7 @@ f17:
    BNE   .vthread@0
    CMP   ga6+18
    BNE   .vthread@0
-   LDA   __local_f17__7
+   LDA   gs7+1
    CMP   ga6+17
    BNE   .thread@0
    CMP   ga6+16

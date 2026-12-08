@@ -22,7 +22,6 @@ __local_test_copy__b	EQU	$89
 __local_test_copy__c	EQU	$8C
 __local_validate_array__0	EQU	$90
 __local_validate_array__1	EQU	$91
-__local_validate_array__2	EQU	$92
 __local_validate_array__i	EQU	$93
 __local_validate_array__char_array	EQU	$94
 __local_validate_array__3	EQU	$95
@@ -172,8 +171,6 @@ validate_array:
    STY   __local_validate_array__i
 .loop@0_start:
    LDY   __local_validate_array__i
-   LDA   (__local_validate_array__char_array),Y
-   STA   __local_validate_array__2
    TYA
    CLC
    ADC   __zpabi_validate_array__start_0
@@ -184,7 +181,7 @@ validate_array:
    LDA   #$00
    CMP   __local_validate_array__0
    BNE   .jcmp_skip@0
-   LDA   __local_validate_array__2
+   LDA   (__local_validate_array__char_array),Y
    CMP   __local_validate_array__1
    BEQ   .if_end@0
 .jcmp_skip@0:

@@ -478,51 +478,27 @@ f21:
    AND   #$07
    BEQ   .case@9
    CMP   #$02
-   BEQ   .lb_skip@0
+   BEQ   .switch@8_break
    CMP   #$06
    BEQ   .case@11
    CMP   #$07
    BEQ   .case@12
-   JMP   .default@13
-.case@9:
-   INC   gs4+9
-   BNE   .inc_done@0
-   INC   gs4+10
-   BNE   .inc_done@0
-   INC   gs4+11
-   BNE   .inc_done@0
-   INC   gs4+12
-.inc_done@0:
-   LDY   #$00
-   LDA   (gp5),Y
-   EOR   #$81
-   STA   (gp5),Y
-.lb_skip@0:
-   JMP   .switch@8_break
+   BNE   .default@13
 .case@11:
 .case@12:
    LDA   gs4+9
    EOR   #$81
-   STA   __local_f21__3
-   LDA   gs4+10
-   STA   __local_f21__2
-   LDA   gs4+11
-   STA   __local_f21__1
-   LDA   gs4+12
-   STA   __local_f21__0
-   LDA   __local_f21__3
    STA   gs4+9
-   LDA   __local_f21__w27
-   EOR   __local_f21__3
+   EOR   __local_f21__w27
    TAY
    LDA   #$00
-   EOR   __local_f21__2
+   EOR   gs4+10
    STA   __local_f21__2
    LDA   #$00
-   EOR   __local_f21__1
+   EOR   gs4+11
    STA   __local_f21__1
    LDA   #$00
-   EOR   __local_f21__0
+   EOR   gs4+12
    STA   __local_f21__0
    TYA
    ORA   __local_f21__2
@@ -553,12 +529,26 @@ f21:
 .default@13:
 .switch@8_break:
    INC   __local_f21__w27
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    JMP   .loop@7_start
-.lb_skip@1:
+.lb_skip@0:
    LDX   __zpabi_f21__p22_1
    LDA   __zpabi_f21__p22_0
    RTS
+.case@9:
+   INC   gs4+9
+   BNE   .inc_done@0
+   INC   gs4+10
+   BNE   .inc_done@0
+   INC   gs4+11
+   BNE   .inc_done@0
+   INC   gs4+12
+.inc_done@0:
+   LDY   #$00
+   LDA   (gp5),Y
+   EOR   #$81
+   STA   (gp5),Y
+   JMP   .switch@8_break
 
 main:
    SUBROUTINE
@@ -676,9 +666,9 @@ main:
    INC   __local_main__w31
    LDA   __local_main__w31
    CMP   #$03
-   BCS   .lb_skip@2
+   BCS   .lb_skip@1
    JMP   .loop@15_start
-.lb_skip@2:
+.lb_skip@1:
    LDA   #$00
    SBC   g2
    STA   __zpabi_mix__v_0

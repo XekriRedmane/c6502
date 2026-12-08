@@ -41,7 +41,6 @@ __local_f17__l24	EQU	$9F
 __local_f17__2	EQU	$A0
 __local_f17__l25	EQU	$A1
 __local_f10__0	EQU	$A2
-__local_f10__1	EQU	$A3
 __local_f10__pp11	EQU	$A4
 __local_f10__2	EQU	$A5
 __local_mix__2	EQU	$A8
@@ -310,10 +309,9 @@ f10:
    RTS
 .if_else@3:
    LDA   gs8+2
-   STA   __local_f10__1
    ASL
    CLC
-   ADC   __local_f10__1
+   ADC   gs8+2
    STA   gs8+2
    LDA   #$FF
    STA   __zpabi_mix__v_0
@@ -485,14 +483,10 @@ f29:
    LDA   __local_f29__l35
    ORA   __local_f29__l35+1
    BEQ   .if_end@9
-   LDA   __local_f29__l34
-   STA   __local_f29__1
-   LDA   __local_f29__l34+1
-   STA   __local_f29__0
    LDA   @21.s36
-   CMP   __local_f29__1
+   CMP   __local_f29__l34
    LDA   @21.s36+1
-   SBC   __local_f29__0
+   SBC   __local_f29__l34+1
    LDA   @21.s36+2
    SBC   #$00
    LDA   @21.s36+3

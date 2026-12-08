@@ -198,11 +198,10 @@ check:
    ASL
    TYA
    ROL
-   EOR   #$FF
-   CLC
-   ADC   v5
+   CMP   v5
    TYA
    ROL
+   EOR   #$01
    SEC
    EOR   #$FF
    ADC   #$00

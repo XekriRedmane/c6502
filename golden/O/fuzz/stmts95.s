@@ -402,10 +402,9 @@ f12:
    INX
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   @5.s15
-   EOR   #$FF
    LDY   #$00
-   ADC   (__local_f12__pp13),Y
+   LDA   (__local_f12__pp13),Y
+   SBC   @5.s15
    RTS
 .case@2:
    LDA   g2

@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__1	EQU	$81
-__local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__6	EQU	$86
@@ -43,13 +42,13 @@ main:
    TAX
    TYA
    ROL
-   STA   __local_main__3
+   PHA
    TXA
    CLC
    ADC   #$FD
    STA   __local_main__1
-   TYA
-   ADC   __local_main__3
+   PLA
+   ADC   #$FF
    STA   __local_main__arr+5
    LDX   __local_main__1
    STX   __local_main__arr+4
@@ -105,28 +104,22 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDA   __local_main__arr
-   STA   __local_main__1
    LDA   __local_main__arr+1
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__arr
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__arr+2
-   STA   __local_main__1
    LDA   __local_main__arr+3
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__arr+2
    CMP   #$FE
    BNE   .main@jthread@2
-   LDA   __local_main__arr+4
-   STA   __local_main__1
    LDA   __local_main__arr+5
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__arr+4
    CMP   #$F7
    BNE   .main@jthread@2
    LDA   __local_main__arr+6

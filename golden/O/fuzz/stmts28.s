@@ -32,8 +32,6 @@ __local_f22__2	EQU	$94
 __local_main__2	EQU	$94
 __local_f22__3	EQU	$95
 __local_main__l32	EQU	$96
-__local_f22__6	EQU	$98
-__local_f22__7	EQU	$99
 __local_f22__8	EQU	$9A
 __local_f22__9	EQU	$9B
 __local_f22__10	EQU	$9C
@@ -445,6 +443,23 @@ f22:
    BNE   .or_true@1
    STA   __zpabi_f8__p9_0
    BEQ   .vthread@0
+.loop@6_break:
+   INC   __local_f22__i27
+   BCS   .loop@5_start
+.loop@5_break:
+   LDA   __local_f22__l26
+   AND   gs6+4
+   STA   HARGS+8
+   LDA   __local_f22__l26+1
+   AND   gs6+5
+   STA   HARGS+9
+   LDA   __local_f22__l26+2
+   AND   gs6+6
+   STA   HARGS+10
+   LDA   __local_f22__l26+3
+   AND   gs6+7
+   STA   HARGS+11
+   RTS
 .or_true@1:
    LDA   #$01
    STA   __zpabi_f8__p9_0
@@ -461,31 +476,6 @@ f22:
    BMI   .sx_neg@8
    LDA   #$00
    BEQ   .sx_done@9
-.loop@6_break:
-   INC   __local_f22__i27
-   BCS   .loop@5_start
-.loop@5_break:
-   LDA   gs6+4
-   STA   __local_f22__3
-   LDA   gs6+5
-   STA   __local_f22__2
-   LDA   gs6+6
-   STA   __local_f22__1
-   LDA   gs6+7
-   STA   __local_f22__0
-   LDA   __local_f22__l26
-   AND   __local_f22__3
-   STA   HARGS+8
-   LDA   __local_f22__l26+1
-   AND   __local_f22__2
-   STA   HARGS+9
-   LDA   __local_f22__l26+2
-   AND   __local_f22__1
-   STA   HARGS+10
-   LDA   __local_f22__l26+3
-   AND   __local_f22__0
-   STA   HARGS+11
-   RTS
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
@@ -531,37 +521,30 @@ f22:
    BNE   .carry_inc@0
    INC   __local_f22__9
 .carry_inc@0:
-   LDA   gs6+4
-   STA   __local_f22__3
-   LDA   gs6+5
-   STA   __local_f22__2
-   LDA   gs6+6
-   STA   __local_f22__7
    LDA   gs6+7
-   STA   __local_f22__6
    LSR
-   LDA   __local_f22__7
+   LDA   gs6+6
    ROR
    TAY
-   LDA   __local_f22__2
+   LDA   gs6+5
    ROR
    TAX
-   LDA   __local_f22__3
+   LDA   gs6+4
    ROR
    PHA
    LDA   #$00
    ROR
    CLC
-   ADC   __local_f22__3
+   ADC   gs6+4
    STA   __local_f22__3
    PLA
-   ADC   __local_f22__2
+   ADC   gs6+5
    STA   __local_f22__2
    TXA
-   ADC   __local_f22__7
+   ADC   gs6+6
    STA   __local_f22__1
    TYA
-   ADC   __local_f22__6
+   ADC   gs6+7
    STA   __local_f22__0
    LDA   __local_f22__3
    STA   gs6+4

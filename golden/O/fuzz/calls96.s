@@ -46,8 +46,6 @@ __local_f0__1	EQU	$A3
 __local_f0__2	EQU	$A4
 __local_f0__3	EQU	$A5
 __local_f0__4	EQU	$A6
-__local_f0__5	EQU	$A7
-__local_f0__6	EQU	$A8
 __local_f0__7	EQU	$A9
 __local_f0__8	EQU	$AA
 __local_f0__9	EQU	$AB
@@ -324,19 +322,14 @@ f0:
 .sx_done@4:
    STA   __local_f0__compound_literal_0
    STA   __zpabi_f2__p1_0
-   LDA   __local_f0__10
-   STA   __local_f0__1
-   LDA   __local_f0__9
-   STA   __local_f0__0
-   LDA   __local_f0__compound_literal_0
    AND   #$03
    STA   __local_f0__compound_literal_2
    LDA   g0
    CLC
-   ADC   __local_f0__1
+   ADC   __local_f0__10
    STA   __local_f0__1
    LDA   g0+1
-   ADC   __local_f0__0
+   ADC   __local_f0__9
    STA   __local_f0__0
    LDA   g0+2
    ADC   __local_f0__compound_literal_0
@@ -408,23 +401,19 @@ f0:
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   LDX   __local_f0__8
-   STX   __local_f0__6
-   LDX   __local_f0__7
-   STX   __local_f0__5
-   STA   __local_f0__4
+   STA   __local_f0__compound_literal_0
    STA   __local_f0__3
    AND   #$03
    STA   __local_f0__2
    LDA   g0
    CLC
-   ADC   __local_f0__6
+   ADC   __local_f0__8
    STA   __local_f0__1
    LDA   g0+1
-   ADC   __local_f0__5
+   ADC   __local_f0__7
    STA   __local_f0__0
    LDA   g0+2
-   ADC   __local_f0__4
+   ADC   __local_f0__compound_literal_0
    STA   __local_f0__compound_literal_0
    LDA   g0+3
    ADC   __local_f0__3
@@ -445,10 +434,10 @@ f0:
    BNE   .or_true@16
    CMP   g0+2
    BNE   .or_true@16
-   LDA   __local_f0__5
+   LDA   __local_f0__7
    CMP   g0+1
    BNE   .or_true@16
-   LDA   __local_f0__6
+   LDA   __local_f0__8
    CMP   g0
    BNE   .or_true@16
    ORA   #$01

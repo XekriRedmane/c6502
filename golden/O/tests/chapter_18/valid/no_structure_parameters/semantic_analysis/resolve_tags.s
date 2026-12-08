@@ -28,23 +28,16 @@ __local_test_for_loop__loop_struct_0	EQU	$8B
 __local_test_function_declaration__1	EQU	$8B
 __local_test_derived_types__2	EQU	$8C
 __local_test_derived_types__3	EQU	$8D
-__local_test_for_loop__1	EQU	$8D
 __local_test_function_declaration__3	EQU	$8D
 __local_test_derived_types__4	EQU	$8E
-__local_test_for_loop__2	EQU	$8E
 __local_test_function_declaration__outer_struct	EQU	$8E
 __local_test_derived_types__5	EQU	$8F
-__local_test_for_loop__3	EQU	$8F
 __local_copy_struct__0	EQU	$90
 __local_test_derived_types__6	EQU	$90
-__local_test_for_loop__4	EQU	$90
 __local_test_derived_types__7	EQU	$91
-__local_test_for_loop__5	EQU	$91
 __local_copy_struct__2	EQU	$92
 __local_test_derived_types__outer_struct	EQU	$92
-__local_test_for_loop__6	EQU	$92
 __local_copy_struct__3	EQU	$93
-__local_test_for_loop__7	EQU	$93
 __local_copy_struct__arg	EQU	$94
 __local_test_derived_types__inner_struct	EQU	$94
 __local_copy_struct__4	EQU	$95
@@ -163,12 +156,10 @@ test_function_declaration:
    STA   __local_test_function_declaration__3
    INY
    LDA   (__local_test_function_declaration__0),Y
-   LDX   __local_test_function_declaration__outer_struct
-   STX   __local_test_function_declaration__1
    CMP   __local_test_function_declaration__outer_struct+1
    BNE   .jcmp_skip@3
    LDA   __local_test_function_declaration__3
-   CMP   __local_test_function_declaration__1
+   CMP   __local_test_function_declaration__outer_struct
    BEQ   .if_end@3
 .jcmp_skip@3:
    JMP   test_var_declaration@tail1
@@ -220,10 +211,7 @@ test_for_loop:
    LDA   #$00
    STA   __local_test_for_loop__loop_struct_1
 .loop@0_start:
-   BPL   .test_for_loop@reach@0
-.loop@0_break:
-   JMP   test_var_declaration@tail0
-.test_for_loop@reach@0:
+   BMI   .loop@0_break
    ORA   __local_test_for_loop__loop_struct_0
    BEQ   .loop@0_break
    LDX   #$07
@@ -256,40 +244,28 @@ test_for_loop:
    LDA   __local_test_for_loop__loop_struct_0
    CMP   #$01
    BNE   .vthread@0
-   LDA   @17.loop_body_struct
-   STA   __local_test_for_loop__7
-   LDA   @17.loop_body_struct+1
-   STA   __local_test_for_loop__6
-   LDA   @17.loop_body_struct+2
-   STA   __local_test_for_loop__5
-   LDA   @17.loop_body_struct+3
-   STA   __local_test_for_loop__4
-   LDA   @17.loop_body_struct+4
-   STA   __local_test_for_loop__3
-   LDA   @17.loop_body_struct+5
-   STA   __local_test_for_loop__2
-   LDA   @17.loop_body_struct+6
-   STA   __local_test_for_loop__1
    LDA   @17.loop_body_struct+7
    CMP   #$40
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__1
+   LDA   @17.loop_body_struct+6
    CMP   #$24
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__2
+   LDA   @17.loop_body_struct+5
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__3
+   LDA   @17.loop_body_struct+4
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__4
+   LDA   @17.loop_body_struct+3
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__5
+   LDA   @17.loop_body_struct+2
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__6
+   LDA   @17.loop_body_struct+1
    BNE   .jcmp_skip@4
-   LDA   __local_test_for_loop__7
+   LDA   @17.loop_body_struct
    BEQ   .if_end@5
 .jcmp_skip@4:
    JMP   test_var_declaration@tail1
+.loop@0_break:
+   JMP   test_var_declaration@tail0
 .if_end@5:
 .if_end@4:
    LDA   __local_test_for_loop__loop_struct_0

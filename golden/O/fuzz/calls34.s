@@ -439,10 +439,8 @@ f3:
    SBC   __local_f3__r_1
    LDA   g2+3
    SBC   __local_f3__r_2
-   BCC   .lnot_true@12
    LDA   #$00
-   BEQ   .lnot_end@13
-.lnot_true@12:
+   BCS   .lnot_end@13
    LDA   #$01
 .lnot_end@13:
    AND   #$07
@@ -645,16 +643,12 @@ f0:
    CLC
    ADC   __zpabi_f0__py
    JSR   f0@run0
-   LDA   __zpabi_f2__p1_0
-   STA   __local_f0__it_1
-   LDA   __zpabi_f2__p1_1
-   STA   __zpabi_f2__p1_0
    LDA   #$02
    CLC
-   ADC   __local_f0__it_1
+   ADC   __zpabi_f2__p1_0
    TAY
    LDA   #$00
-   ADC   __zpabi_f2__p1_0
+   ADC   __zpabi_f2__p1_1
    JSR   f0@run0
    TYA
    STA   __local_f0__0

@@ -16,11 +16,8 @@ __zpabi_calloc__size_2	EQU	$86
 __zpabi_calloc__size_3	EQU	$87
 __local_main__0	EQU	$88
 __local_test_arrow__0	EQU	$8B
-__local_test_dot__my_simple_union_0	EQU	$8B
 __local_test_arrow__1	EQU	$8C
-__local_test_dot__my_simple_union_3	EQU	$8C
 __local_test_arrow__2	EQU	$8D
-__local_test_dot__my_simple_union_2	EQU	$8D
 __local_test_arrow__3	EQU	$8E
 __local_test_arrow__4	EQU	$8F
 __local_test_arrow__small_union_1	EQU	$90
@@ -54,7 +51,7 @@ test_dot:
 
    LDY   #$FF
    TYA
-   STA   __local_test_dot__my_struct
+   STA   __local_test_dot__my_struct+3
    STA   @7.my_union
    STA   @7.my_union+1
    STA   @7.my_union+2
@@ -72,36 +69,30 @@ test_dot:
    BNE   .test_dot@jthread@0
    LDA   #$86
    CMP   #$86
-   BNE   .test_dot@jthread@0
+   BNE   .tail@0
    LDA   #$A0
    CMP   #$A0
-   BNE   .test_dot@jthread@0
-   LDA   __local_test_dot__my_struct
+   BNE   .tail@0
+   LDA   __local_test_dot__my_struct+3
    CMP   #$FF
-   BNE   .test_dot@jthread@0
+   BNE   .tail@0
    CPY   #$FF
-   BNE   .test_dot@jthread@0
+   BNE   .tail@0
    CMP   #$FF
    BEQ   .if_end@2
 .test_dot@jthread@0:
    TXA
    RTS
 .if_end@2:
-   LDA   @7.my_union+4
-   STA   __local_test_dot__my_simple_union_2
-   LDA   @7.my_union+5
-   STA   __local_test_dot__my_simple_union_3
-   LDA   @7.my_union+6
-   STA   __local_test_dot__my_simple_union_0
    TXA
    BNE   .tail@0
-   LDA   __local_test_dot__my_simple_union_0
+   LDA   @7.my_union+6
    CMP   #$01
    BNE   .tail@0
-   LDA   __local_test_dot__my_simple_union_3
+   LDA   @7.my_union+5
    CMP   #$86
    BNE   .test_dot@jthread@1
-   LDA   __local_test_dot__my_simple_union_2
+   LDA   @7.my_union+4
    CMP   #$A0
    BNE   .tail@0
    LDA   #$2D
@@ -120,28 +111,20 @@ test_dot:
    STA   @8.another_struct,X
    TXA
    BNE   .copy@5
-   LDA   @8.another_struct+4
-   STA   __local_test_dot__my_simple_union_2
-   LDA   @8.another_struct+5
-   STA   __local_test_dot__my_simple_union_3
-   LDA   @8.another_struct+6
-   STA   __local_test_dot__my_simple_union_0
    LDA   @8.another_struct+7
    BNE   .test_dot@jthread@1
-   LDA   __local_test_dot__my_simple_union_0
+   LDA   @8.another_struct+6
    CMP   #$01
    BNE   .test_dot@jthread@1
-   LDA   __local_test_dot__my_simple_union_3
+   LDA   @8.another_struct+5
    CMP   #$86
    BNE   .test_dot@jthread@1
-   LDA   __local_test_dot__my_simple_union_2
+   LDA   @8.another_struct+4
    CMP   #$A0
    BNE   .test_dot@jthread@1
-   LDA   @8.another_struct
-   STA   __local_test_dot__my_simple_union_0
    LDA   @8.another_struct+1
    BNE   .test_dot@jthread@1
-   LDA   __local_test_dot__my_simple_union_0
+   LDA   @8.another_struct
    CMP   #$2D
    BEQ   .if_end@8
 .test_dot@jthread@1:

@@ -370,12 +370,10 @@ main:
    LDA   #$05
    RTS
 .if_end@8:
-   LDA   __local_main__long_ptr_array_4
-   STA   __local_main__some_other_ptr
    LDA   __local_main__long_ptr_array_5
    CMP   __local_main__long_ptr_array_5
    BNE   .jcmp_skip@5
-   LDA   __local_main__some_other_ptr
+   LDA   __local_main__long_ptr_array_4
    CMP   __local_main__long_ptr_array_4
    BEQ   .if_end@9
 .jcmp_skip@5:

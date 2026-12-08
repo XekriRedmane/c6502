@@ -552,15 +552,11 @@ f0:
    LDA   g0+3
    ADC   __local_f0__t0_0
    STA   g0+3
-   LDA   __zpabi_f1__p0_0
-   STA   __local_f0__q
-   LDA   __zpabi_f1__p0_1
-   STA   __local_f0__t0_0
    LDA   __zpabi_f0__p2_0
-   EOR   __local_f0__q
+   EOR   __zpabi_f1__p0_0
    STA   __local_f0__q
    LDA   __zpabi_f0__p2_1
-   EOR   __local_f0__t0_0
+   EOR   __zpabi_f1__p0_1
    STA   __local_f0__t0_0
    SEC
    LDA   SSP
@@ -582,14 +578,12 @@ f0:
    INY
    STA   (SSP),Y
    JSR   rec
-   LDA   __zpabi_f0__p3_0
-   STA   __local_f0__q
    LDA   #$7F
    AND   __zpabi_f0__p3_1
    STA   __local_f0__t0_0
    LDA   #$01
    CLC
-   SBC   __local_f0__q
+   SBC   __zpabi_f0__p3_0
    LDA   #$00
    SBC   __local_f0__t0_0
    LDA   #$00

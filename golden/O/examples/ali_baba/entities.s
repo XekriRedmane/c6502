@@ -660,6 +660,7 @@ get_entity_fontchar:
    BNE   .if_else@3
    ORA   __local_get_entity_fontchar__e
    BNE   .cond_else@4
+.xjump@0:
    LDX   BLINK_ALT_CHAR
    JMP   .if_end@2
 .cond_else@4:
@@ -686,16 +687,11 @@ get_entity_fontchar:
    LDX   #$1B
    BNE   .if_end@8
 .if_else@9:
-   CMP   #$40
-   BNE   .if_else@11
    LDX   #$1C
-   BNE   .if_end@10
-.if_else@11:
+   CMP   #$40
+   BEQ   .if_end@10
    CMP   #$80
-   BNE   .if_else@13
-   LDX   BLINK_ALT_CHAR
-   JMP   .if_end@12
-.if_else@13:
+   BEQ   .xjump@0
    LDA   __local_get_entity_fontchar__1
    CMP   #$FE
    BNE   .if_else@15
@@ -708,20 +704,15 @@ get_entity_fontchar:
    JMP   .if_end@14
 .if_else@15:
    CMP   #$D5
-   BCC   .if_else@18
    LDX   #$1D
-   BNE   .if_end@17
-.if_else@18:
+   BCS   .if_end@17
    CMP   #$D2
-   BCC   .if_else@20
    LDX   #$18
-   BNE   .if_end@19
-.if_else@20:
+   BCS   .if_end@19
    LDX   #$1A
 .if_end@19:
 .if_end@17:
 .if_end@14:
-.if_end@12:
 .if_end@10:
 .if_end@8:
 .if_end@6:

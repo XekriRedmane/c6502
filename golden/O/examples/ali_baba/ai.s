@@ -851,11 +851,9 @@ ai_choose_target:
    JSR   check_hostile
    BCC   .if_end@42
    LDY   #$03
-   LDA   (MOB_PTR),Y
-   PHA
    LDA   (ENTITY_PTR),Y
    TAX
-   PLA
+   LDA   (MOB_PTR),Y
    JSR   manhattan_distance
    CMP   AI_TARGET_COL
    BCS   .if_end@43
@@ -875,10 +873,7 @@ ai_choose_target:
    JMP   .if_end@40
 .if_else@41:
    CMP   #$04
-   BNE   .if_else@46
-   LDA   #$00
-   BEQ   .if_end@45
-.if_else@46:
+   BEQ   .if_else@39
    JSR   first_group_member
    LDA   #$00
    STA   __local_ai_choose_target__best_strength
@@ -908,7 +903,6 @@ ai_choose_target:
    STA   __local_ai_choose_target__mode
 .cond_end@50:
    LDA   __local_ai_choose_target__mode
-.if_end@45:
 .if_end@40:
 .if_end@36:
    STA   AI_TARGET_POS
@@ -1109,13 +1103,11 @@ shop_buy_handler:
 .loop@10_start:
    CPX   #$05
    BCS   .loop@10_break
-   LDA   WEAPON_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__4
    CMP   WEAPON_EFFECT_ADDRS+5,X
-   BNE   .if_else@58
+   BNE   .vthread@2
    LDA   __local_shop_buy_handler__5
-   CMP   __local_shop_buy_handler__1
+   CMP   WEAPON_EFFECT_ADDRS,X
    BNE   .if_else@58
    CPX   #$03
    BCS   .i0_cond_else@54
@@ -1140,13 +1132,12 @@ shop_buy_handler:
    LDY   __local_shop_buy_handler__3
    JMP   .if_end@57
 .if_else@58:
-   LDA   ARMOR_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__4
+.vthread@2:
    CMP   ARMOR_EFFECT_ADDRS+5,X
    BNE   .sink@1
    LDA   __local_shop_buy_handler__5
-   CMP   __local_shop_buy_handler__1
+   CMP   ARMOR_EFFECT_ADDRS,X
    BNE   .sink@1
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
@@ -1187,12 +1178,10 @@ shop_buy_handler:
    LDY   #$08
    STA   (ENTITY_PTR),Y
    LDY   #$0B
-   LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__2
    SEC
    SBC   __local_shop_buy_handler__0
-   ORA   __local_shop_buy_handler__1
+   ORA   (ENTITY_PTR),Y
 .if_end@59:
 .if_end@57:
    STA   (ENTITY_PTR),Y

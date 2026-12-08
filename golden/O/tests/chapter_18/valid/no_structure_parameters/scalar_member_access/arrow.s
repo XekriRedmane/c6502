@@ -53,16 +53,12 @@ __local_test_auto__3	EQU	$A1
 __local_test_exp_result_member__3	EQU	$A1
 __local_test_static__3	EQU	$A1
 __local_test_auto__autom_13	EQU	$A2
-__local_test_exp_result_member__4	EQU	$A2
 __local_test_static__4	EQU	$A2
 __local_test_auto__autom_14	EQU	$A3
-__local_test_exp_result_member__5	EQU	$A3
 __local_test_static__5	EQU	$A3
 __local_test_auto__autom_12	EQU	$A4
-__local_test_exp_result_member__6	EQU	$A4
 __local_test_static__6	EQU	$A4
 __local_test_auto__autom_11	EQU	$A5
-__local_test_exp_result_member__7	EQU	$A5
 __local_test_static__7	EQU	$A5
 __local_test_auto__autom_10	EQU	$A6
 __local_test_exp_result_member__s1	EQU	$A6
@@ -377,13 +373,13 @@ test_auto:
    LDA   __local_test_auto__autom_8
    CMP   #$7F
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_12
+   LDA   HARGS+11
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_11
+   LDA   HARGS+10
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_10
+   LDA   HARGS+9
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_9
+   LDA   HARGS+8
    CMP   #$3A
    BNE   .test_auto@jthread@2
    LDA   #>__local_test_auto__chr
@@ -391,10 +387,10 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .if_end@25
+   BEQ   .vthread@1
 .test_auto@jthread@2:
    JMP   accept_params@tail1
-.if_end@25:
+.vthread@1:
    LDA   __local_test_auto__autom_0
    STA   HARGS
    LDA   __local_test_auto__autom_1
@@ -950,11 +946,7 @@ test_static:
    LDY   #$00
    LDA   (__local_test_static__0),Y
    CMP   #$64
-   BEQ   .if_end@37
-   LDX   #$00
-   TXA
-   RTS
-.if_end@37:
+   BNE   .test_static@jthread@3
    LDX   #$07
 .test_static@reroll@9:
    LDA   @15.stat,X
@@ -1106,64 +1098,35 @@ test_exp_result_member:
 .if_end@41:
    LDA   __local_test_exp_result_member__s2+8
    CMP   #$62
-   BEQ   .if_end@42
-   LDX   #$00
-   TXA
-   RTS
-.if_end@42:
-   LDA   __local_test_exp_result_member__s2
-   STA   __local_test_exp_result_member__7
-   LDA   __local_test_exp_result_member__s2+1
-   STA   __local_test_exp_result_member__6
-   LDA   __local_test_exp_result_member__s2+2
-   STA   __local_test_exp_result_member__5
-   LDA   __local_test_exp_result_member__s2+3
-   STA   __local_test_exp_result_member__4
-   LDA   __local_test_exp_result_member__s2+4
-   STA   __local_test_exp_result_member__3
-   LDA   __local_test_exp_result_member__s2+5
-   STA   __local_test_exp_result_member__2
-   LDA   __local_test_exp_result_member__s2+6
-   STA   __local_test_exp_result_member__1
+   BNE   .tail@2
    LDA   __local_test_exp_result_member__s2+7
    CMP   #$40
-   BNE   .test_exp_result_member@jthread@0
-   LDA   __local_test_exp_result_member__1
+   BNE   .tail@2
+   LDA   __local_test_exp_result_member__s2+6
    CMP   #$28
-   BNE   .test_exp_result_member@jthread@0
-   LDA   __local_test_exp_result_member__2
-   BNE   .test_exp_result_member@jthread@0
-   LDA   __local_test_exp_result_member__3
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__4
+   LDA   __local_test_exp_result_member__s2+5
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__5
+   LDA   __local_test_exp_result_member__s2+4
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__6
+   LDA   __local_test_exp_result_member__s2+3
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__7
+   LDA   __local_test_exp_result_member__s2+2
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__s2+9
-   STA   __local_test_exp_result_member__3
-   LDA   __local_test_exp_result_member__s2+10
-   STA   __local_test_exp_result_member__2
-   LDA   __local_test_exp_result_member__s2+11
-   STA   __local_test_exp_result_member__1
+   LDA   __local_test_exp_result_member__s2+1
+   BNE   .tail@2
+   LDA   __local_test_exp_result_member__s2
+   BNE   .tail@2
    LDA   __local_test_exp_result_member__s2+12
    CMP   #$80
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__1
+   LDA   __local_test_exp_result_member__s2+11
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__2
+   LDA   __local_test_exp_result_member__s2+10
    BNE   .tail@2
-   LDA   __local_test_exp_result_member__3
+   LDA   __local_test_exp_result_member__s2+9
    CMP   #$01
-   BEQ   .if_end@45
-.test_exp_result_member@jthread@0:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@45:
+   BNE   .tail@2
    STA   __zpabi_calloc__nmemb_0
    LDA   #$0F
    STA   __zpabi_calloc__size_0

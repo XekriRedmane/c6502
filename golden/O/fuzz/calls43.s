@@ -79,16 +79,12 @@ f2:
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f2__2
-   LDA   g1
-   STA   __local_f2__1
-   LDA   g1+1
-   STA   __local_f2__0
    LDA   __local_f2__3
    CLC
-   ADC   __local_f2__1
+   ADC   g1
    STA   __local_f2__1
    LDA   __local_f2__2
-   ADC   __local_f2__0
+   ADC   g1+1
    STA   __local_f2__0
    LDY   #$03
    LDA   (FP),Y

@@ -41,18 +41,36 @@
 // shares a segment when that's smaller before the link too, when `s +
 // 3n < n * s`. It looks for the most bytes saved first, adds every
 // other function that ends with the same segment, and repeats.
+//
+// Store order
+//
+// Functions that set a group of bytes to constants, such as the window
+// setters of a text screen, often store some of the same constants to
+// the same bytes, but in an order that matches only at the very end.
+// When a function ends with a run of stores of constants to distinct
+// `Data` bytes, through A, and A and the flags are dead at the end
+// (`order_end_stores`), the stores can go in any order. The pass orders
+// the runs so that the stores several functions have in common come
+// last, in the same order in each, picking from the end the store that
+// the most runs have, then splitting the runs by whether they have it.
+// That can cost a run a load, so the pass shares tails both with the
+// stores reordered and without, and keeps the smaller program.
 #include "passes/shared_tails.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/keep_loops.h"
 #include "sim/assembler.h"
@@ -365,13 +383,276 @@ std::optional<Share> best_share(const std::vector<ir::Type_top_level>& top,
   return best;
 }
 
-}  // namespace
+bool is_constant(const ir::Type_operand& op) {
+  return isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(op);
+}
 
-asm_ast::Program apply_shared_tails(asm_ast::Program prog,
-                                    const NameSet* zp_names,
-                                    const std::set<asdl::Int>& slot_addrs,
-                                    std::vector<NewFunction>* new_functions,
-                                    const SectionInfos* sections) {
+bool is_constant_load(const ir::Type_instruction& ins) {
+  const auto* m = as<ir::Mov>(ins);
+  return m != nullptr && !m->is_volatile && is_constant(m->src) && is_reg_a(m->dst);
+}
+
+bool is_store(const ir::Type_instruction& ins) {
+  const auto* m = as<ir::Mov>(ins);
+  return m != nullptr && !m->is_volatile && is_reg_a(m->src) && isa<ir::Data>(m->dst);
+}
+
+// Returns whether `ins` stores a constant to a `Data` byte, which is
+// emitted as a load into A and a store.
+bool is_constant_store(const ir::Type_instruction& ins) {
+  const auto* m = as<ir::Mov>(ins);
+  return m != nullptr && !m->is_volatile && is_constant(m->src) && isa<ir::Data>(m->dst);
+}
+
+// Returns whether A and the flags are dead at `ins`, the end of a run:
+// a return of no value in A or the carry, or a tail call that passes
+// neither. N and Z are never read across a call or a return here, since
+// a function that promises them returns a value in A.
+bool frees_a_and_flags(const ir::Type_instruction& ins) {
+  if (const auto* ret = as<ir::Return>(ins)) {
+    return !ret->save_a && !ret->save_c;
+  }
+  const auto* jump = as<ir::Jump>(ins);
+  return jump != nullptr && !jump->target.starts_with(".") && !reads_a(ins) &&
+         !passes_carry(ins);
+}
+
+// A store of the run, and the constant it stores, each by its dump.
+struct Pair {
+  std::string value;
+  std::string dst;
+  bool operator<(const Pair& o) const {
+    return std::tie(value, dst) < std::tie(o.value, o.dst);
+  }
+  bool operator==(const Pair& o) const = default;
+};
+
+struct Run {
+  std::size_t fn = 0;
+  long start = 0;
+  long end = 0;  // the index of the `Return` or `Jump`
+  std::vector<Pair> pairs;
+  std::map<std::string, ir::Type_operand> values;
+  std::map<std::string, ir::Type_operand> dsts;
+  std::vector<Pair> chosen;  // the stores ordered last, the last first
+};
+
+// Returns the run of constant stores that ends at `instrs[end]`, when
+// it has two stores or more, each to a different byte, and none of it
+// is inside a `[[c6502::keep]]` loop.
+std::optional<Run> store_run(const Instructions& instrs, long end,
+                             const std::vector<bool>& kept) {
+  if (!frees_a_and_flags(instrs[end])) {
+    return std::nullopt;
+  }
+  long start = end;
+  while (start > 0 && !kept[start - 1] &&
+         (is_constant_load(instrs[start - 1]) || is_store(instrs[start - 1]) ||
+          is_constant_store(instrs[start - 1]))) {
+    start -= 1;
+  }
+  while (start < end && is_store(instrs[start])) {
+    start += 1;
+  }
+  Run run{.start = start, .end = end};
+  std::string value;
+  std::set<std::string> dsts;
+  for (long k = start; k < end; ++k) {
+    const auto& m = std::get<ir::Mov>(instrs[k]);
+    if (!is_store(instrs[k])) {
+      value = asdl::dump(m.src);
+      run.values.emplace(value, m.src);
+      if (is_constant_load(instrs[k])) {
+        continue;
+      }
+    }
+    const std::string dst = asdl::dump(m.dst);
+    if (!dsts.insert(dst).second) {
+      return std::nullopt;
+    }
+    run.dsts.emplace(dst, m.dst);
+    run.pairs.push_back(Pair{.value = value, .dst = dst});
+  }
+  if (run.pairs.size() < 2) {
+    return std::nullopt;
+  }
+  return run;
+}
+
+bool has(const Run& run, const Pair& p) {
+  return std::find(run.pairs.begin(), run.pairs.end(), p) != run.pairs.end();
+}
+
+// Picks, for each group of runs, the store the most of them have, adds
+// it to the `chosen` stores of each run that has it, and repeats within
+// the runs that have it and within those that don't.
+void choose_last_stores(std::vector<Run*> all) {
+  struct Work {
+    std::vector<Run*> group;
+    std::string last;
+  };
+  std::vector<Work> work{{std::move(all), ""}};
+  while (!work.empty()) {
+    Work w = std::move(work.back());
+    work.pop_back();
+    while (w.group.size() >= 2) {
+      std::map<Pair, long> counts;
+      for (const Run* run : w.group) {
+        for (const Pair& p : run->pairs) {
+          counts[p] += 1;
+        }
+      }
+      long most = 0;
+      for (const auto& [p, n] : counts) {
+        most = std::max(most, n);
+      }
+      if (most < 2) {
+        break;
+      }
+      // Among the stores the most runs have, prefer one of the constant
+      // just chosen, which needs no load of its own, and then one whose
+      // constant the same runs store to the most other bytes.
+      std::optional<Pair> best;
+      std::pair<bool, long> best_score{false, -1};
+      for (const auto& [p, n] : counts) {
+        if (n != most) {
+          continue;
+        }
+        long peers = 0;
+        for (const auto& [q, m] : counts) {
+          if (q.value != p.value || q == p) {
+            continue;
+          }
+          bool everywhere = true;
+          for (const Run* run : w.group) {
+            if (has(*run, p) && !has(*run, q)) {
+              everywhere = false;
+            }
+          }
+          peers += everywhere ? 1 : 0;
+        }
+        const std::pair<bool, long> score{p.value == w.last, peers};
+        if (!best || score > best_score) {
+          best = p;
+          best_score = score;
+        }
+      }
+      Work sub{.last = best->value};
+      std::vector<Run*> rest;
+      for (Run* run : w.group) {
+        if (has(*run, *best)) {
+          run->pairs.erase(std::find(run->pairs.begin(), run->pairs.end(), *best));
+          run->chosen.push_back(*best);
+          sub.group.push_back(run);
+        } else {
+          rest.push_back(run);
+        }
+      }
+      work.push_back(std::move(sub));
+      w.group = std::move(rest);
+    }
+  }
+}
+
+// Returns the instructions of `run` in its new order. The stores not
+// chosen come first, in their old order except that those of the same
+// constant as the earliest chosen store come last, and the chosen
+// stores follow.
+Instructions reordered(const Run& run) {
+  std::vector<Pair> order;
+  const std::string join = run.chosen.empty() ? "" : run.chosen.back().value;
+  for (const bool joined : {false, true}) {
+    for (const Pair& p : run.pairs) {
+      if ((p.value == join) == joined) {
+        order.push_back(p);
+      }
+    }
+  }
+  order.insert(order.end(), run.chosen.rbegin(), run.chosen.rend());
+  Instructions out;
+  std::string held;
+  // A store whose constant differs from the one before it stores the
+  // constant, and the others store A.
+  for (const Pair& p : order) {
+    ir::Type_operand src = ir::Reg{.reg = ir::A{}};
+    if (p.value != held) {
+      src = run.values.at(p.value);
+      held = p.value;
+    }
+    out.push_back(ir::Mov{.src = std::move(src), .dst = run.dsts.at(p.dst), .is_volatile = false});
+  }
+  return out;
+}
+
+// Returns `prog` with the runs of constant stores that end its functions
+// ordered for sharing, or nothing when no run changes.
+std::optional<asm_ast::Program> order_end_stores(asm_ast::Program prog,
+                                                 const SectionInfos* sections) {
+  std::vector<ir::Type_top_level>& top = prog.top_level;
+  std::vector<Run> runs;
+  for (std::size_t i = 0; i < top.size(); ++i) {
+    const auto* fn = as<ir::Function>(top[i]);
+    if (fn == nullptr) {
+      continue;
+    }
+    const Instructions& instrs = fn->instructions;
+    const std::vector<bool> kept = keep_loops::inside(instrs);
+    for (long k = 0; k < static_cast<long>(instrs.size()); ++k) {
+      if (auto run = store_run(instrs, k, kept)) {
+        run->fn = i;
+        runs.push_back(std::move(*run));
+      }
+    }
+  }
+  std::map<std::string, std::vector<Run*>> by_section;
+  for (Run& run : runs) {
+    const auto& fn = std::get<ir::Function>(top[run.fn]);
+    by_section[function_section(sections, fn.name)].push_back(&run);
+  }
+  for (auto& [section, group] : by_section) {
+    choose_last_stores(group);
+  }
+  bool changed = false;
+  // Later runs first, so that the indices of earlier runs stay valid.
+  for (auto it = runs.rbegin(); it != runs.rend(); ++it) {
+    if (it->chosen.empty()) {
+      continue;
+    }
+    auto& instrs = std::get<ir::Function>(top[it->fn]).instructions;
+    Instructions body = reordered(*it);
+    if (std::equal(body.begin(), body.end(), instrs.begin() + it->start,
+                   instrs.begin() + it->end)) {
+      continue;
+    }
+    instrs.erase(instrs.begin() + it->start, instrs.begin() + it->end);
+    instrs.insert(instrs.begin() + it->start, std::make_move_iterator(body.begin()),
+                  std::make_move_iterator(body.end()));
+    changed = true;
+  }
+  if (!changed) {
+    return std::nullopt;
+  }
+  return prog;
+}
+
+long code_size(const asm_ast::Program& prog, const NameSet* zp_names, long new_functions) {
+  long total = 0;
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl)) {
+      for (const auto& ins : fn->instructions) {
+        total += sim::instruction_size(ins, zp_names);
+      }
+    }
+  }
+  // The linker places each new function right after a function that
+  // jumps to it and drops that jump.
+  return total - 3 * new_functions;
+}
+
+asm_ast::Program share_tails(asm_ast::Program prog, const NameSet* zp_names,
+                             const std::set<asdl::Int>& slot_addrs,
+                             std::vector<NewFunction>* new_functions,
+                             const SectionInfos* sections) {
   std::vector<ir::Type_top_level>& top = prog.top_level;
   std::vector<std::unique_ptr<FnInfo>> infos(top.size());
   // A function made here goes in its owner's section.
@@ -418,6 +699,31 @@ asm_ast::Program apply_shared_tails(asm_ast::Program prog,
                             .instructions = std::move(*body)});
     infos.insert(infos.begin() + static_cast<long>(at) + 1, nullptr);
   }
+}
+
+}  // namespace
+
+asm_ast::Program apply_shared_tails(asm_ast::Program prog,
+                                    const NameSet* zp_names,
+                                    const std::set<asdl::Int>& slot_addrs,
+                                    std::vector<NewFunction>* new_functions,
+                                    const SectionInfos* sections) {
+  std::optional<asm_ast::Program> ordered = order_end_stores(prog, sections);
+  std::vector<NewFunction> made;
+  prog = share_tails(std::move(prog), zp_names, slot_addrs, &made, sections);
+  if (ordered) {
+    std::vector<NewFunction> made_ordered;
+    *ordered = share_tails(std::move(*ordered), zp_names, slot_addrs, &made_ordered, sections);
+    if (code_size(*ordered, zp_names, static_cast<long>(made_ordered.size())) <
+        code_size(prog, zp_names, static_cast<long>(made.size()))) {
+      prog = std::move(*ordered);
+      made = std::move(made_ordered);
+    }
+  }
+  if (new_functions != nullptr) {
+    new_functions->insert(new_functions->end(), made.begin(), made.end());
+  }
+  return prog;
 }
 
 }  // namespace c6502::passes

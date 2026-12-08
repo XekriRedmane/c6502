@@ -337,7 +337,7 @@ get_next_code_byte:
    STA   __local_get_next_code_byte__page
    LDA   Z_PC+2
    BNE   .if_else@12
-   LDA   __local_get_next_code_byte__page
+   LDA   Z_PC+1
    CMP   NUM_IMAGE_PAGES
    BCC   .vthread@0
 .if_else@12:
@@ -454,7 +454,7 @@ get_next_code_byte2:
    STA   __local_get_next_code_byte2__page
    LDA   Z_PC2+2
    BNE   .if_else@22
-   LDA   __local_get_next_code_byte2__page
+   LDA   Z_PC2+1
    CMP   NUM_IMAGE_PAGES
    BCC   .vthread@1
 .if_else@22:

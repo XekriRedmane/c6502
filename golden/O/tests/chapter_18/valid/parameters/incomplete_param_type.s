@@ -6,8 +6,6 @@ __zpabi_foo__blah_0	EQU	$80
 __zpabi_foo__blah_1	EQU	$81
 __zpabi_foo__blah_2	EQU	$82
 __zpabi_foo__blah_3	EQU	$83
-__local_foo__0	EQU	$85
-__local_foo__1	EQU	$86
 
 ; @zp-link-meta-begin
 ; def foo params=__zpabi_foo__blah_0,__zpabi_foo__blah_1,__zpabi_foo__blah_2,__zpabi_foo__blah_3 locals=__local_foo__0,__local_foo__1,__local_foo__2,__local_foo__3,__local_foo__4 indirect=false in_cycle=false changes=__zpabi_foo__blah_0,__zpabi_foo__blah_1,__zpabi_foo__blah_2,__zpabi_foo__blah_3
@@ -32,16 +30,12 @@ main:
 foo:
    SUBROUTINE
 
-   LDA   __zpabi_foo__blah_0+2
-   STA   __local_foo__0
-   LDA   __zpabi_foo__blah_0+3
-   STA   __local_foo__1
    LDA   __zpabi_foo__blah_0
    CLC
-   ADC   __local_foo__0
+   ADC   __zpabi_foo__blah_0+2
    TAY
    LDA   __zpabi_foo__blah_0+1
-   ADC   __local_foo__1
+   ADC   __zpabi_foo__blah_0+3
    TAX
    TYA
    RTS

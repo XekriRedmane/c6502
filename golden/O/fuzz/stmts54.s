@@ -263,8 +263,6 @@ f9:
    STA   __local_f9__2
    LDA   ga7+22
    STA   __local_f9__1
-   LDA   ga7+23
-   STA   __local_f9__0
    LDA   #$00
    SEC
    SBC   __local_f9__7
@@ -288,7 +286,7 @@ f9:
    SBC   __local_f9__1
    STA   ga7+22
    LDA   __local_f9__1
-   SBC   __local_f9__0
+   SBC   ga7+23
    STA   ga7+23
    LDA   z5
    STA   __local_f9__0

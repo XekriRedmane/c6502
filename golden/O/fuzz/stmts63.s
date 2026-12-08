@@ -610,20 +610,14 @@ main:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDX   gs5+1
-   STX   __local_main__3
-   LDX   gs5+2
-   STX   __local_main__2
-   LDX   gs5+3
-   STX   __local_main__1
    CMP   gs5+4
    BNE   .thread@1
-   CMP   __local_main__1
+   CMP   gs5+3
    BNE   .thread@1
-   CMP   __local_main__2
+   CMP   gs5+2
    BNE   .thread@1
    LDA   __local_main__7
-   CMP   __local_main__3
+   CMP   gs5+1
    BEQ   .cmp_true@25
 .thread@1:
    LDA   #$00
@@ -766,21 +760,17 @@ main:
    BCS   .carry_inc@3
    DEC   __local_main__7
 .carry_inc@3:
-   LDA   __local_main__1
-   TAY
    LDA   __local_main__0
    STA   __zpabi_f22__p24_0
-   LDA   __local_main__8
-   STA   __local_main__1
    LDA   __local_main__7
    AND   #$7F
    STA   __local_main__0
-   TYA
+   LDA   __local_main__1
    ORA   __zpabi_f22__p24_0
    ORA   __local_main__4
    ORA   __local_main__3
    ORA   __local_main__2
-   ORA   __local_main__1
+   ORA   __local_main__8
    ORA   __local_main__0
    BNE   .main@reach@0
 .if_end@11:

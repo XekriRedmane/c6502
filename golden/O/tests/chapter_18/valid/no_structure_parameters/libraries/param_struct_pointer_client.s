@@ -27,13 +27,6 @@ __zpabi_access_members_through_pointer__expected_d_7	EQU	$8B
 __zpabi_access_members_through_pointer__expected_i_0	EQU	$8C
 __zpabi_access_members_through_pointer__expected_i_1	EQU	$8D
 __local_main__0	EQU	$8E
-__local_main__1	EQU	$8F
-__local_main__2	EQU	$90
-__local_main__3	EQU	$91
-__local_main__4	EQU	$92
-__local_main__5	EQU	$93
-__local_main__6	EQU	$94
-__local_main__7	EQU	$95
 __local_main__s	EQU	$96
 __local_main__inner_struct	EQU	$A2
 
@@ -135,43 +128,27 @@ main:
    LDA   __local_main__s+1
    CMP   #$06
    BNE   .main@jthread@2
-   LDA   __local_main__s+2
-   STA   __local_main__7
-   LDA   __local_main__s+3
-   STA   __local_main__6
-   LDA   __local_main__s+4
-   STA   __local_main__5
-   LDA   __local_main__s+5
-   STA   __local_main__4
-   LDA   __local_main__s+6
-   STA   __local_main__3
-   LDA   __local_main__s+7
-   STA   __local_main__2
-   LDA   __local_main__s+8
-   STA   __local_main__1
    LDA   __local_main__s+9
    CMP   #$40
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__s+8
    CMP   #$1C
    BNE   .main@jthread@2
-   LDA   __local_main__2
+   LDA   __local_main__s+7
    BNE   .main@jthread@2
-   LDA   __local_main__3
+   LDA   __local_main__s+6
    BNE   .main@jthread@2
-   LDA   __local_main__4
+   LDA   __local_main__s+5
    BNE   .main@jthread@2
-   LDA   __local_main__5
+   LDA   __local_main__s+4
    BNE   .main@jthread@2
-   LDA   __local_main__6
+   LDA   __local_main__s+3
    BNE   .main@jthread@2
-   LDA   __local_main__7
+   LDA   __local_main__s+2
    BNE   .main@jthread@2
-   LDA   __local_main__s+10
-   STA   __local_main__1
    LDA   __local_main__s+11
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__s+10
    CMP   #$08
    BEQ   .if_end@7
 .main@jthread@2:

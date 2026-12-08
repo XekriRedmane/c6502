@@ -11,7 +11,6 @@ __zpabi_mix__v_0	EQU	$82
 __zpabi_mix__v_1	EQU	$83
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
-__local_f20__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
@@ -54,10 +53,10 @@ __local_mix__2	EQU	$99
 ; item fin0@run3 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run2 section=.text local=true zero=false
 ; item fin1@run1 section=.text local=true zero=false
+; item fin1@run0 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
-; item fin2@run0 section=.text local=true zero=false
+; item fin2@run2 section=.text local=true zero=false
 ; item f8 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
 ; item f20 section=.text local=false zero=false
@@ -155,15 +154,15 @@ fin1:
    SUBROUTINE
 
    LDA   ga4+1
-   JSR   fin1@run1
+   JSR   fin1@run0
    LDA   ga4+2
-   JSR   fin1@run1
+   JSR   fin1@run0
    LDA   ga4+3
+   JSR   fin1@run0
    JSR   fin1@run1
-   JSR   fin1@run2
    JMP   fin0@tail0
 
-fin1@run2:
+fin1@run1:
    SUBROUTINE
 
    LDA   gs5+1
@@ -175,7 +174,7 @@ fin1@run2:
    LDA   gs5+4
    RTS
 
-fin1@run1:
+fin1@run0:
    SUBROUTINE
 
    JSR   fin0@run4
@@ -185,10 +184,10 @@ fin1@run1:
 fin2:
    SUBROUTINE
 
-   JSR   fin2@run0
+   JSR   fin2@run2
    JMP   fin0@tail0
 
-fin2@run0:
+fin2@run2:
    SUBROUTINE
 
    LDA   gs5+7
@@ -397,20 +396,18 @@ f20:
 .sx_done@7:
    TAY
    PHA
-   JSR   fin2@run0
-   STA   __local_f20__0
    LDA   __local_f20__p21_0
    CLC
-   ADC   __zpabi_mix__v_0
+   ADC   gs5+7
    STA   __zpabi_mix__v_0
    TXA
-   ADC   __zpabi_mix__v_1
+   ADC   gs5+8
    STA   __zpabi_mix__v_1
    TYA
-   ADC   __zpabi_mix__v_2
+   ADC   gs5+9
    STA   __zpabi_mix__v_2
    PLA
-   ADC   __local_f20__0
+   ADC   gs5+10
    AND   #$03
    EOR   #$02
    SEC
@@ -449,7 +446,7 @@ f20:
 .switch@2_break:
    STA   g2+3
 .sink@0:
-   JSR   fin1@run2
+   JSR   fin1@run1
    JSR   fin0@run3
    JSR   f14
    LDA   g1
@@ -506,7 +503,7 @@ main:
    STY   g1+3
    STY   g1+4
    STA   g1+5
-   JSR   fin2@run0
+   JSR   fin2@run2
    JSR   fin0@run3
    JSR   f14
    LDX   #>__local_main__l26

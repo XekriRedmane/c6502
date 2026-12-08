@@ -40,7 +40,8 @@
 // updated for it, and a `Data(name, k)` or `ZP(addr, k)` whose value is
 // known becomes that `Imm`. Only the operands that take an `Imm` are
 // candidates: the source of a `Mov` into A, of an `And`, `Or`, `Add`,
-// or `Sub`, and the right side of a `Compare`.
+// or `Sub`, the source of an `Xor` other than A, and the right side of
+// a `Compare`.
 //
 // The boundaries of a block
 //
@@ -183,6 +184,11 @@ std::optional<ir::Type_instruction> substitute(const ir::Type_instruction& instr
     case K::Compare:
       src = &std::get<ir::Compare>(out).right;
       break;
+    case K::Xor: {
+      auto& x = std::get<ir::Xor>(out);
+      src = is_reg_a(x.src1) ? &x.src2 : &x.src1;
+      break;
+    }
     default:
       return std::nullopt;
   }

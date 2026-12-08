@@ -35,8 +35,6 @@ __local_test_auto__0	EQU	$9E
 __local_test_static__0	EQU	$9E
 __local_test_static__1	EQU	$9F
 __local_test_auto__2	EQU	$A0
-__local_test_static__2	EQU	$A0
-__local_test_static__3	EQU	$A1
 __local_test_auto__autom_13	EQU	$A2
 __local_test_static__4	EQU	$A2
 __local_test_auto__autom_14	EQU	$A3
@@ -301,15 +299,15 @@ test_auto:
    LDA   __local_test_auto__autom_8
    CMP   #$7F
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_12
+   LDA   HARGS+11
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_11
+   LDA   HARGS+10
    CMP   #$01
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_10
+   LDA   HARGS+9
    CMP   #$E2
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_9
+   LDA   HARGS+8
    CMP   #$40
    BNE   .test_auto@jthread@2
    LDA   #>__local_test_auto__chr
@@ -317,12 +315,12 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .if_end@25
+   BEQ   .vthread@1
 .test_auto@jthread@2:
    LDX   #$00
    TXA
    RTS
-.if_end@25:
+.vthread@1:
    LDA   __local_test_auto__autom_0
    STA   HARGS
    LDA   __local_test_auto__autom_1
@@ -569,21 +567,15 @@ test_static:
    LDA   @12.stat+8
    CMP   #$7F
    BNE   .test_static@jthread@2
-   LDA   @12.stat+9
-   STA   __local_test_static__3
-   LDA   @12.stat+10
-   STA   __local_test_static__2
-   LDA   @12.stat+11
-   STA   __local_test_static__1
    LDA   @12.stat+12
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__1
+   LDA   @12.stat+11
    CMP   #$01
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__2
+   LDA   @12.stat+10
    CMP   #$E2
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__3
+   LDA   @12.stat+9
    CMP   #$40
    BNE   .test_static@jthread@2
    LDA   @12.stat+13
@@ -629,11 +621,7 @@ test_static:
    LDY   #$00
    LDA   (__local_test_static__0),Y
    CMP   #$64
-   BEQ   .if_end@37
-   LDX   #$00
-   TXA
-   RTS
-.if_end@37:
+   BNE   .test_static@jthread@2
    LDA   __local_test_static__11
    STA   HARGS
    LDA   __local_test_static__10

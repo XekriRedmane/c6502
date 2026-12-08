@@ -103,9 +103,9 @@ main:
    EOR   #$80
 .jcmp_novf@0:
    BPL   .loop@1_break
-   LDA   (__local_main__1),Y
    CPY   __local_main__i_1
    BNE   .jcmp_skip@1
+   LDA   (__local_main__1),Y
    CMP   __local_main__i_0
    BEQ   .if_end@0
 .jcmp_skip@1:

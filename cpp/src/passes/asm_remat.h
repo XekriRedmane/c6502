@@ -6,10 +6,15 @@
 namespace c6502::passes {
 
 // Rewrites each read of a `__local_<fn>__*` staging slot whose value
-// can be recomputed at the read (an immediate, or a byte or an element
-// nothing changes in between, loaded into A, X, or Y) to read the
-// source itself, drops a staging store that no path then reads, and
-// turns a store into a slot that nothing reads any more into its load.
+// can be recomputed at the read to read the source itself, drops a
+// staging store that no path then reads, and turns a store into a slot
+// that nothing reads any more into its load. The source is an
+// immediate, a byte or an element that nothing changes in between, or a
+// byte read through a zero-page pointer, `(zp),Y`, when nothing in
+// between writes Y, the pointer, or memory the pointer may reach. A read
+// is a load into A, X, or Y (only A for `(zp),Y`), or an `ADC`, `SBC`,
+// `AND`, `ORA`, `EOR`, or `CMP` of A, which is rewritten only when the
+// store then goes. Reads are looked for past a branch out of the block.
 // `zp_slot_symbols`, which may be null, maps each slot symbol to its
 // zero-page address.
 asm_ast::Program apply_remat(asm_ast::Program prog, const AsmContext& ctx,

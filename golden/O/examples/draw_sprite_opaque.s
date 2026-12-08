@@ -51,10 +51,10 @@ draw_sprite_opaque:
 .draw_sprite_opaque@rot@1:
    TXA
    TAY
-   LDA   (__local_draw_sprite_opaque__3),Y
-   STA   __local_draw_sprite_opaque__2
    LDA   screen_row_addr_lo,X
    STA   __local_draw_sprite_opaque__1
+   LDA   (__local_draw_sprite_opaque__3),Y
+   STA   __local_draw_sprite_opaque__2
    LDA   __local_draw_sprite_opaque__width
    STA   __local_draw_sprite_opaque__row_remain
    LDA   __local_draw_sprite_opaque__sprite_x

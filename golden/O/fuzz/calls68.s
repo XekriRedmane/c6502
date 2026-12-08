@@ -403,11 +403,10 @@ f3:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   EOR   #$FF
-   CLC
-   ADC   __local_f3__1
+   CMP   __local_f3__1
    LDA   #$00
    ROL
+   EOR   #$01
    STA   __local_f3__2
    CLC
    ADC   __local_f3__py

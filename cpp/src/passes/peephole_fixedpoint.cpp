@@ -64,6 +64,7 @@
 #include "passes/carry_return.h"
 #include "passes/cmp_sbc_fusion.h"
 #include "passes/cmp_through_tmp_fold.h"
+#include "passes/compare_unswap.h"
 #include "passes/const_arith_fold.h"
 #include "passes/constant_store_order.h"
 #include "passes/cpx_cpy_peephole.h"
@@ -94,6 +95,7 @@
 #include "passes/redundant_load_after_rmw.h"
 #include "passes/redundant_store.h"
 #include "passes/round_trip_load.h"
+#include "passes/select_constant.h"
 #include "passes/self_store_drop.h"
 #include "passes/shift_in_a.h"
 #include "passes/split_mem_to_mem.h"
@@ -196,6 +198,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"carry_const_fold", [](P p) { return apply_carry_const_fold(std::move(p)); }},
       {"carry_branch_fold",
        [ctx, slots](P p) { return apply_carry_branch_fold(std::move(p), ctx, slots); }},
+      {"compare_unswap",
+       [ctx, slots](P p) { return apply_compare_unswap(std::move(p), ctx, slots); }},
       {"round_trip_load_drop", [](P p) { return apply_round_trip_load_drop(std::move(p)); }},
       {"and_sign_bit_branch", [](P p) { return apply_and_sign_bit_branch(std::move(p)); }},
       {"self_store_drop", [](P p) { return apply_self_store_drop(std::move(p)); }},
@@ -215,6 +219,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"tail_call", [ctx](P p) { return apply_tail_call(std::move(p), ctx); }},
       {"tail_merge", [](P p) { return apply_tail_merge(std::move(p)); }},
       {"cross_jump", [](P p) { return apply_cross_jump(std::move(p)); }},
+      {"select_constant", [](P p) { return apply_select_constant(std::move(p)); }},
       {"via_a_store_fold", [](P p) { return apply_via_a_store_fold(std::move(p)); }},
       {"test_before_step",
        [zp_cells, zp_addrs](P p) { return apply_test_before_step(std::move(p), zp_addrs); }},

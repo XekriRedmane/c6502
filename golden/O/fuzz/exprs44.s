@@ -85,11 +85,10 @@ check:
    ASL
    LDA   #$00
    ROL
-   EOR   #$FF
-   CLC
-   ADC   __local_check__3
+   CMP   __local_check__3
    LDA   #$00
    ROL
+   EOR   #$01
    CMP   #$01
    BNE   .check@ssa_block@1
    LDA   #$00

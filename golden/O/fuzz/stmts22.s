@@ -41,12 +41,6 @@ __local_f8__3	EQU	$9B
 __local_f8__7	EQU	$9F
 __local_f8__i13	EQU	$A0
 __local_f8__l12	EQU	$A1
-__local_f8__8	EQU	$A2
-__local_f8__9	EQU	$A3
-__local_f8__10	EQU	$A4
-__local_f8__11	EQU	$A5
-__local_f8__12	EQU	$A6
-__local_f8__13	EQU	$A7
 __local_mix__2	EQU	$AA
 
 ; @zp-link-meta-begin
@@ -256,69 +250,53 @@ f8:
    LDA   g3
    JSR   fin0@run0
    LDA   gs6+2
-   STA   __local_f8__13
-   LDA   gs6+3
-   STA   __local_f8__12
-   LDA   gs6+4
-   STA   __local_f8__11
-   LDA   gs6+5
-   STA   __local_f8__10
-   LDA   gs6+6
-   STA   __local_f8__9
-   LDA   gs6+7
-   STA   __local_f8__8
-   LDA   gs6+8
-   STA   __local_f8__l12
-   LDA   gs6+9
-   STA   __local_f8__i13
-   LDA   __local_f8__13
    ASL
    TAY
-   LDA   __local_f8__12
+   LDA   gs6+3
    ROL
    TAX
-   LDA   __local_f8__11
+   LDA   gs6+4
    ROL
    PHA
-   LDA   __local_f8__10
+   LDA   gs6+5
    ROL
    STA   __local_f8__3
-   LDA   __local_f8__9
+   LDA   gs6+6
    ROL
    STA   __zpabi_mix__v_3
-   LDA   __local_f8__8
+   LDA   gs6+7
    ROL
    STA   __zpabi_mix__v_2
-   LDA   __local_f8__l12
+   LDA   gs6+8
    ROL
    STA   __zpabi_mix__v_1
-   LDA   __local_f8__i13
+   LDA   gs6+9
    ROL
    STA   __local_f8__7
    TYA
    CLC
-   ADC   __local_f8__13
+   ADC   gs6+2
    STA   gs6+2
    TXA
-   ADC   __local_f8__12
+   ADC   gs6+3
    STA   gs6+3
    PLA
-   ADC   __local_f8__11
+   ADC   gs6+4
    STA   gs6+4
    LDA   __local_f8__3
-   ADC   __local_f8__10
+   ADC   gs6+5
    STA   gs6+5
    LDA   __zpabi_mix__v_3
-   ADC   __local_f8__9
+   ADC   gs6+6
    STA   gs6+6
    LDA   __zpabi_mix__v_2
-   ADC   __local_f8__8
+   ADC   gs6+7
    STA   gs6+7
    LDA   __zpabi_mix__v_1
-   ADC   __local_f8__l12
+   ADC   gs6+8
    STA   gs6+8
    LDA   __local_f8__7
-   ADC   __local_f8__i13
+   ADC   gs6+9
    STA   gs6+9
    JMP   .switch@0_break
 .case@3:

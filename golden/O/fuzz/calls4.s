@@ -288,9 +288,8 @@ f3:
    CMP   g1
    TYA
    SBC   g1+1
-   BCC   .or_true@5
    LDA   #$00
-   BEQ   .or_end@6
+   BCS   .or_end@6
 .or_true@5:
    LDA   #$01
 .or_end@6:
@@ -648,16 +647,13 @@ main:
    LDA   #$FF
 .sx_done@19:
    TAY
-   TAX
+   STA   __local_main__5
    LDA   g0
    EOR   g1
    STA   __local_main__3
    TYA
    EOR   g1+1
    STA   __local_main__2
-   TXA
-   STA   __local_main__1
-   STA   __local_main__0
    LDA   __local_main__9
    EOR   __local_main__3
    STA   __local_main__3
@@ -665,10 +661,10 @@ main:
    EOR   __local_main__2
    STA   __local_main__2
    LDA   __local_main__7
-   EOR   __local_main__1
+   EOR   __local_main__5
    STA   HARGS+2
    LDA   __local_main__6
-   EOR   __local_main__0
+   EOR   __local_main__5
    STA   HARGS+3
    LDA   __local_main__3
    STA   HARGS

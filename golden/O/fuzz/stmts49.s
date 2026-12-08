@@ -28,7 +28,6 @@ __local_f21__4	EQU	$8C
 __local_f21__l23	EQU	$8D
 __local_f21__pp22	EQU	$8E
 __local_f21__5	EQU	$8F
-__local_f14__0	EQU	$90
 __local_f8__l11	EQU	$90
 __local_f14__1	EQU	$91
 __local_f8__0	EQU	$91
@@ -66,11 +65,10 @@ __local_mix__2	EQU	$9F
 ; call main -> mix
 ; item fin0 section=.text local=false zero=false into=fin0@tail0
 ; item fin0@tail0 section=.text local=true zero=false
-; item fin0@run3 section=.text local=true zero=false into=mix
+; item fin0@run2 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run2 section=.text local=true zero=false
 ; item fin0@run1 section=.text local=true zero=false
-; item fin0@tail0@run4 section=.text local=true zero=false
+; item fin0@tail0@run3 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run0 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
@@ -103,7 +101,7 @@ fin0:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   JSR   fin0@run3
+   JSR   fin0@run1
    LDA   g2
    STA   __zpabi_mix__v_0
    BMI   .sx_neg@2
@@ -112,7 +110,7 @@ fin0:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   JSR   fin0@run3
+   JSR   fin0@run1
    LDA   z3
    BMI   .sx_neg@4
    LDA   #$00
@@ -128,13 +126,17 @@ fin0:
 fin0@tail0:
    SUBROUTINE
 
-   JSR   fin0@tail0@run4
+   JSR   fin0@tail0@run3
    JMP   mix
 
-fin0@run3:
+fin0@run2:
    SUBROUTINE
 
-   JSR   fin0@run1
+   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   LDA   z3
+   STA   __zpabi_mix__v_0
 
 mix:
    SUBROUTINE
@@ -161,23 +163,15 @@ mix:
    STA   acc+1
    RTS
 
-fin0@run2:
-   SUBROUTINE
-
-   JSR   fin0@run1
-   LDA   z3
-   STA   __zpabi_mix__v_0
-   JMP   mix
-
 fin0@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   RTS
+   JMP   mix
 
-fin0@tail0@run4:
+fin0@tail0@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -209,7 +203,7 @@ fin1:
 fin1@run0:
    SUBROUTINE
 
-   JSR   fin0@tail0@run4
+   JSR   fin0@tail0@run3
    JMP   mix
 
 fin2:
@@ -303,7 +297,7 @@ f14:
    LDA   g1
    CLC
    ADC   #$81
-   STA   __local_f14__0
+   STA   __zpabi_mix__v_0
    STA   g1
    BMI   .sx_neg@12
    LDA   #$00
@@ -312,73 +306,21 @@ f14:
    LDA   #$FF
 .sx_done@13:
    JSR   fin0@run1
-   LDA   __local_f14__0
-   STA   __zpabi_mix__v_0
-   JSR   mix
    LDA   __local_f14__p16_0
    ASL
-   TAY
+   STA   __zpabi_mix__v_0
    LDA   __local_f14__p16_1
    ROL
-   TAX
-   TYA
+   TAY
+   LDA   __zpabi_mix__v_0
    CLC
    ADC   __local_f14__p16_0
    STA   __local_f14__p15_0
-   TXA
+   TYA
    ADC   __local_f14__p16_1
    STA   __local_f14__p15_1
    ORA   __local_f14__p15_0
-   BEQ   .if_else@1
-   LDA   z3
-   CLC
-   ADC   #$05
-   STA   z3
-   AND   gs6+1
-   STA   g1
-   LDX   #$00
-   LDA   __zpabi_f14__p16_0
-   STA   __local_f14__p16_0
-   LDA   __zpabi_f14__p16_1
-   STA   __local_f14__p16_1
-.loop@0_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f14__2
-   CPX   #$03
-   BCC   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
-   INC   __local_f14__p16_0
-   BNE   .inc_done@0
-   INC   __local_f14__p16_1
-.inc_done@0:
-   LDA   @9.s19
-   LDY   #$00
-   LDA   (gp7),Y
-   STA   __local_f14__0
-   INY
-   LDA   (gp7),Y
-   STA   __local_f14__1
-   INC   __local_f14__0
-   BNE   .inc_done@1
-   INC   __local_f14__1
-.inc_done@1:
-   LDA   __local_f14__0
-   DEY
-   STA   (gp7),Y
-   LDA   __local_f14__1
-   INY
-   STA   (gp7),Y
-   LDA   g1
-   SEC
-   SBC   #$01
-   STA   g1
-   STA   gs6+9
-   BMI   .sx_neg@14
-   LDA   #$00
-   BEQ   .sx_done@15
+   BNE   .f14@reach@0
 .if_else@1:
    LDA   __zpabi_f14__p16_1
    BMI   .sx_neg@16
@@ -410,10 +352,10 @@ f14:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   TAY
+   STA   __zpabi_mix__v_0
    LDA   __local_f14__1
    CMP   __local_f14__p16_0
-   TYA
+   LDA   __zpabi_mix__v_0
    SBC   __local_f14__p16_1
    BVC   .cmp_novf@20
    EOR   #$80
@@ -423,6 +365,54 @@ f14:
    ROL
    EOR   #$01
    RTS
+.f14@reach@0:
+   LDA   z3
+   CLC
+   ADC   #$05
+   STA   z3
+   AND   gs6+1
+   STA   g1
+   LDX   #$00
+   LDA   __zpabi_f14__p16_0
+   STA   __local_f14__p16_0
+   LDA   __zpabi_f14__p16_1
+   STA   __local_f14__p16_1
+.loop@0_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f14__2
+   CPX   #$03
+   BCS   .loop@0_break
+   INC   __local_f14__p16_0
+   BNE   .inc_done@0
+   INC   __local_f14__p16_1
+.inc_done@0:
+   LDA   @9.s19
+   LDY   #$00
+   LDA   (gp7),Y
+   STA   __zpabi_mix__v_0
+   INY
+   LDA   (gp7),Y
+   STA   __local_f14__1
+   INC   __zpabi_mix__v_0
+   BNE   .inc_done@1
+   INC   __local_f14__1
+.inc_done@1:
+   LDA   __zpabi_mix__v_0
+   DEY
+   STA   (gp7),Y
+   LDA   __local_f14__1
+   INY
+   STA   (gp7),Y
+   LDA   g1
+   SEC
+   SBC   #$01
+   STA   g1
+   STA   gs6+9
+   BMI   .sx_neg@14
+   LDA   #$00
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -432,16 +422,12 @@ f14:
    DEC   __local_f14__p15_1
 .carry_inc@0:
    DEC   __local_f14__p15_0
-   LDA   gs6+9
-   STA   __local_f14__1
-   LDA   gs6+10
-   STA   __local_f14__0
    LDA   __local_f14__p15_0
    CLC
-   ADC   __local_f14__1
+   ADC   gs6+9
    STA   __zpabi_mix__v_0
    LDA   __local_f14__p15_1
-   ADC   __local_f14__0
+   ADC   gs6+10
    JSR   fin1@run0
    LDX   __local_f14__2
    JMP   .loop@0_continue
@@ -597,7 +583,7 @@ main:
    AND   #$02
    STA   __zpabi_mix__v_0
    LDA   #$00
-   JSR   fin0@run3
+   JSR   fin0@run1
    JSR   fin0
    JSR   fin1
    JSR   fin2

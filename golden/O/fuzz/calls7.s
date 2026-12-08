@@ -1094,17 +1094,11 @@ f0:
    LDA   #$00
    ROL
    EOR   __local_f0__l0_0
-   STA   __zpabi_f4__p0
-   LDA   __local_f0__box4
-   STA   __local_f0__q
-   LDA   __local_f0__box4+1
-   STA   __zpabi_f4__p2_0
-   LDA   __zpabi_f4__p0
    CLC
-   ADC   __local_f0__q
+   ADC   __local_f0__box4
    STA   __local_f0__q
    LDA   __local_f0__l0_1
-   ADC   __zpabi_f4__p2_0
+   ADC   __local_f0__box4+1
    STA   __zpabi_f4__p2_0
    LDA   g0
    CLC

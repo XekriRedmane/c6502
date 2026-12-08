@@ -216,17 +216,15 @@ f6:
    STA   __local_f6__2
    STA   __local_f6__l12
    TAX
-   JMP   .sink@0
-.f6@rot@3:
+   JMP   .loop@0_continue
+.f6@rot@1:
    LDA   gs5+2
-   BEQ   .if_end@0
-   BNE   .loop@0_continue
-.if_end@0:
+   BNE   .loop@1_break
    LDA   __local_f6__l11
    LDA   __local_f6__2
    LDX   #$00
    BEQ   .loop@1_continue
-.f6@rot@1:
+.f6@rot@0:
    LDA   __local_f6__l12
    LDA   g2
    ORA   g2+1
@@ -237,24 +235,22 @@ f6:
    ADC   #$01
    STA   __local_f6__0
    CPX   #$04
-   BCC   .f6@rot@1
+   BCC   .f6@rot@0
 .loop@1_break:
-.loop@0_continue:
    LDX   __local_f6__1
-.sink@0:
+.loop@0_continue:
    TXA
    CLC
    ADC   #$01
    STA   __local_f6__1
    CPX   #$01
-   BCC   .f6@rot@3
+   BCC   .f6@rot@1
    LDA   ga4+1
-   STA   __local_f6__1
    LSR
    LDA   #$00
    ROR
    CLC
-   ADC   __local_f6__1
+   ADC   ga4+1
    STA   ga4+1
    ORA   g1
    STA   g1

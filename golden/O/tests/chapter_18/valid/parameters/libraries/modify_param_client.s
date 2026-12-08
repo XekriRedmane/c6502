@@ -96,42 +96,26 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   __local_main__s_inner
-   STA   __local_main__s_o_8
-   LDA   __local_main__s_inner+1
-   STA   __local_main__s_o_9
-   LDA   __local_main__s_inner+2
-   STA   __local_main__s_o_12
-   LDA   __local_main__s_inner+3
-   STA   __local_main__s_o_13
-   LDA   __local_main__s_inner+4
-   STA   __local_main__s_o_14
-   LDA   __local_main__s_inner+5
-   STA   __local_main__s_o_15
-   LDA   __local_main__s_inner+6
-   STA   __local_main__1
    LDA   __local_main__s_inner+7
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__s_inner+6
    BNE   .main@jthread@0
-   LDA   __local_main__s_o_15
+   LDA   __local_main__s_inner+5
    BNE   .main@jthread@0
-   LDA   __local_main__s_o_14
+   LDA   __local_main__s_inner+4
    BNE   .main@jthread@0
-   LDA   __local_main__s_o_13
+   LDA   __local_main__s_inner+3
    BNE   .main@jthread@0
-   LDA   __local_main__s_o_12
+   LDA   __local_main__s_inner+2
    BNE   .main@jthread@0
-   LDA   __local_main__s_o_9
+   LDA   __local_main__s_inner+1
    BNE   .main@jthread@0
-   LDA   __local_main__s_o_8
+   LDA   __local_main__s_inner
    BNE   .main@jthread@0
-   LDA   __local_main__s_inner+8
-   STA   __local_main__1
    LDA   __local_main__s_inner+9
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__s_inner+8
    CMP   #$03
    BEQ   .if_end@3
 .main@jthread@0:

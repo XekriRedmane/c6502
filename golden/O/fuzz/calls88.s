@@ -437,11 +437,10 @@ f3:
 .cmp_true@16:
    LDA   #$01
 .cmp_end@17:
-   EOR   #$FF
-   CLC
-   ADC   __local_f3__1
+   CMP   __local_f3__1
    LDA   #$00
    ROL
+   EOR   #$01
    STA   __local_f3__8
    LDA   g0
    CLC
@@ -757,16 +756,12 @@ f0:
    LDA   __local_f0__l0_1
    EOR   HARGS+9
    TAX
-   LDA   __local_f0__box3
-   STA   __local_f0__1
-   LDA   __local_f0__box3+1
-   STA   __local_f0__0
    TYA
    CLC
-   ADC   __local_f0__1
+   ADC   __local_f0__box3
    STA   __local_f0__1
    TXA
-   ADC   __local_f0__0
+   ADC   __local_f0__box3+1
    STA   __local_f0__0
    LDA   g0
    CLC

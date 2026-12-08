@@ -23,7 +23,6 @@ __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_adj_drop_dec__1	EQU	$81
 __local_check_can_leave__1	EQU	$81
-__local_flush_pending_xp__1	EQU	$81
 __local_scan_for_hostile__1	EQU	$81
 __local_trigger_scene_event__ev	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
@@ -32,7 +31,6 @@ __local_flush_pending_xp__2	EQU	$82
 __local_pick_random_mob__index	EQU	$82
 __local_scan_for_hostile__2	EQU	$82
 __local_trigger_scene_event__1	EQU	$82
-__local_drop_gold_exec__1	EQU	$83
 __local_init_drop_gold__1	EQU	$83
 __local_pickup_treasure__0	EQU	$83
 __local_process_char_events__e	EQU	$83
@@ -814,6 +812,7 @@ pickup_treasure:
    STA   __local_pickup_treasure__0
    LDA   (__local_pickup_treasure__ev),Y
    STA   __local_pickup_treasure__1
+   LDA   (__local_pickup_treasure__ev),Y
    LDX   __local_pickup_treasure__0
    DEY
    JSR   modify_current_stats
@@ -1235,8 +1234,6 @@ flush_pending_xp:
    RTS
 .if_end@53:
    LDY   #$0B
-   LDA   (ENTITY_PTR),Y
-   STA   __local_flush_pending_xp__1
    LDA   __local_flush_pending_xp__2
    LSR
    LSR
@@ -1244,7 +1241,7 @@ flush_pending_xp:
    LSR
    AND   #$07
    CLC
-   ADC   __local_flush_pending_xp__1
+   ADC   (ENTITY_PTR),Y
    STA   (ENTITY_PTR),Y
    JSR   set_cursor_row21
    LDA   #$2B
@@ -1408,12 +1405,8 @@ drop_gold_exec:
    STA   DROP_STEP+1
    JSR   set_cursor_row21
    JSR   adj_drop_inc@run0
-   TAY
-   LDA   DROP_AMOUNT
-   STA   __local_drop_gold_exec__1
-   TYA
    BMI   .jcmp_neg@0
-   ORA   __local_drop_gold_exec__1
+   ORA   DROP_AMOUNT
    BNE   .if_else@61
 .jcmp_neg@0:
    LDA   #$2C

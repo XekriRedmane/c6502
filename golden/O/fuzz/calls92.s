@@ -772,7 +772,7 @@ f0:
    STA   __local_f0__8
    JSR   f1@run5
    BNE   .or_true@14
-   LDA   __local_f0__8
+   LDA   g1
    CMP   #$08
    BCS   .or_true@14
    LDA   #$00

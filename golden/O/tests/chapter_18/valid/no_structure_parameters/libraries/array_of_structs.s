@@ -131,8 +131,6 @@ validate_struct_array:
    CMP   __local_validate_struct_array__3
    BNE   .jcmp_skip@6
    INY
-   LDA   (__local_validate_struct_array__8),Y
-   STA   __local_validate_struct_array__0
    LDA   __local_validate_struct_array__i_0
    ASL
    STA   __local_validate_struct_array__3
@@ -144,12 +142,10 @@ validate_struct_array:
    LDA   #$00
    CMP   __local_validate_struct_array__4
    BNE   .jcmp_skip@6
-   LDA   __local_validate_struct_array__0
+   LDA   (__local_validate_struct_array__8),Y
    CMP   __local_validate_struct_array__3
    BNE   .jcmp_skip@6
    INY
-   LDA   (__local_validate_struct_array__8),Y
-   STA   __local_validate_struct_array__2
    LDA   __local_validate_struct_array__3
    CLC
    ADC   __local_validate_struct_array__i_0
@@ -160,7 +156,7 @@ validate_struct_array:
    LDA   #$00
    CMP   __local_validate_struct_array__0
    BNE   .jcmp_skip@6
-   LDA   __local_validate_struct_array__2
+   LDA   (__local_validate_struct_array__8),Y
    CMP   __local_validate_struct_array__1
    BNE   .lb_skip@0
    JMP   .if_end@3

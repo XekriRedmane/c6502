@@ -303,15 +303,13 @@ main:
    ROL
    PHA
    LDA   g1
-   LDX   gs7+1
-   STX   __local_main__1
-   CMP   __local_main__1
+   CMP   gs7+1
    LDA   #$00
    ROL
    TAX
    LDA   gs7+2
    CLC
-   ADC   __local_main__1
+   ADC   gs7+1
    TAY
    LDA   #<__local_main__l19
    STA   __zpabi_f8__pp12_0

@@ -10,10 +10,8 @@ __zpabi_mix__v_0	EQU	$80
 __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
-__local_f13__0	EQU	$84
-__local_f13__1	EQU	$85
+__local_f13__3	EQU	$87
 __local_f13__4	EQU	$88
-__local_f13__5	EQU	$89
 __local_f8__0	EQU	$8B
 __local_f8__1	EQU	$8C
 __local_mix__2	EQU	$91
@@ -362,22 +360,22 @@ f13:
    STA   __local_f13__4
    LDA   g2+1
    SBC   #$00
-   STA   __zpabi_mix__v_3
+   STA   __local_f13__3
    LDA   g2+2
    SBC   #$00
    STA   __zpabi_mix__v_2
    LDA   g2+3
    SBC   #$00
-   STA   __local_f13__1
+   STA   __zpabi_mix__v_3
    LDA   g2+4
    SBC   #$00
    LDX   __local_f13__4
    STX   g2
-   LDX   __zpabi_mix__v_3
+   LDX   __local_f13__3
    STX   g2+1
    LDX   __zpabi_mix__v_2
    STX   g2+2
-   LDX   __local_f13__1
+   LDX   __zpabi_mix__v_3
    STX   g2+3
    AND   #$01
    STA   g2+4
@@ -403,7 +401,7 @@ f13:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   STA   __zpabi_mix__v_3
+   STA   __local_f13__3
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
@@ -411,31 +409,25 @@ f13:
    LDA   #$FF
 .sx_done@11:
    STA   __zpabi_mix__v_2
-   STA   __local_f13__1
+   STA   __zpabi_mix__v_3
    LDA   #$01
    CLC
    ADC   z4
    TAY
    LDA   #$00
-   ADC   __zpabi_mix__v_3
-   STA   __zpabi_mix__v_3
+   ADC   __local_f13__3
+   TAX
    LDA   #$00
    ADC   __zpabi_mix__v_2
    STA   __zpabi_mix__v_2
    LDA   #$00
-   ADC   __local_f13__1
-   LDX   __zpabi_mix__v_3
-   STX   __local_f13__5
+   ADC   __zpabi_mix__v_3
    STA   __zpabi_mix__v_3
-   LDA   gs6+1
-   STA   __local_f13__1
-   LDA   gs6+2
-   STA   __local_f13__0
    TYA
-   ORA   __local_f13__1
+   ORA   gs6+1
    STA   __zpabi_mix__v_0
-   LDA   __local_f13__5
-   ORA   __local_f13__0
+   TXA
+   ORA   gs6+2
    JSR   f8@run3
    LDA   g3
    CLC

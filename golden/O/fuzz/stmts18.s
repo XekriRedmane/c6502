@@ -75,10 +75,9 @@ __local_mix__2	EQU	$A4
 ; item fin0@run0@run4 section=.text local=true zero=false into=fin0@run2
 ; item fin0@run2 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run8 section=.text local=true zero=false
+; item fin1@run7 section=.text local=true zero=false
 ; item fin1@run3 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
-; item fin2@run7 section=.text local=true zero=false
 ; item f11 section=.text local=false zero=false
 ; item f19 section=.text local=false zero=false
 ; item f26 section=.text local=false zero=false
@@ -190,7 +189,7 @@ fin0@run2:
 fin1:
    SUBROUTINE
 
-   JSR   fin1@run8
+   JSR   fin1@run7
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
@@ -221,7 +220,7 @@ fin1:
    JSR   fin0@run1@run6
    JMP   mix
 
-fin1@run8:
+fin1@run7:
    SUBROUTINE
 
    LDA   z5
@@ -255,18 +254,12 @@ fin2:
    LDA   #$FF
 .sx_done@7:
    JSR   fin0@run2
-   JSR   fin2@run7
-   JSR   fin1@run3
-   LDA   gs8+3
-   JMP   fin0@tail0
-
-fin2@run7:
-   SUBROUTINE
-
    LDA   gs8+1
    STA   __zpabi_mix__v_0
    LDA   gs8+2
-   RTS
+   JSR   fin1@run3
+   LDA   gs8+3
+   JMP   fin0@tail0
 
 f11:
    SUBROUTINE
@@ -286,15 +279,11 @@ f11:
 .lb_skip@0:
    LDA   #$03
    STA   __local_f11__i17
-.loop@0_start:
-   LDA   __local_f11__i17
-   BEQ   .loop@0_break
-   JSR   fin2@run7
-   STA   __zpabi_mix__v_1
+.f11@rot@0:
    LDA   g2
-   CMP   __zpabi_mix__v_0
+   CMP   gs8+1
    LDA   g2+1
-   SBC   __zpabi_mix__v_1
+   SBC   gs8+2
    LDA   #$00
    ROL
    JSR   fin0@run0
@@ -304,7 +293,7 @@ f11:
    LDY   #$00
    ORA   #$00
    BNE   .loop@0_break
-   JSR   fin1@run8
+   JSR   fin1@run7
    LDA   __zpabi_mix__v_0
    SEC
    SBC   #$FF
@@ -321,7 +310,7 @@ f11:
    JSR   fin0@run2
    JSR   mix
    DEC   __local_f11__i17
-   JMP   .loop@0_start
+   BNE   .f11@rot@0
 .loop@0_break:
    LDA   z6
    CLC
@@ -513,7 +502,7 @@ f26:
    STA   __local_f26__l32
    LDA   #$00
    STA   __local_f26__p29
-.f26@rot@0:
+.f26@rot@1:
    SEC
    LDA   #$00
    SBC   __local_f26__p29
@@ -546,7 +535,7 @@ f26:
    INC   __local_f26__p29
    LDA   __local_f26__p29
    CMP   #$04
-   BCC   .f26@rot@0
+   BCC   .f26@rot@1
    LDA   #$FF
    CMP   gs8+3
    LDA   #$00
@@ -577,19 +566,17 @@ f26:
    LDA   __zpabi_f26__p29_0
    EOR   #$81
    STA   __local_f26__p29
-   LDA   __zpabi_f26__p29_1
-   STA   __local_f26__l32
-   LDA   g2
+   EOR   #$FF
    SEC
-   SBC   __local_f26__p29
+   ADC   g2
    STA   __zpabi_mix__v_0
    LDA   g2+1
-   SBC   __local_f26__l32
+   SBC   __zpabi_f26__p29_1
    JSR   fin0@run1
 .if_end@4:
    LDX   #$00
    BEQ   .loop@4_continue
-.f26@rot@1:
+.f26@rot@2:
    LDA   g1
    BMI   .sx_neg@25
    LDA   #$00
@@ -615,7 +602,7 @@ f26:
    ADC   #$01
    STA   __local_f26__1
    CPX   #$04
-   BCC   .f26@rot@1
+   BCC   .f26@rot@2
    LDA   __local_f26__p27
    SBC   gs8+3
    STA   __zpabi_mix__v_0

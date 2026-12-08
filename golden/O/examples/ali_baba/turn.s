@@ -645,6 +645,9 @@ run_chain:
    BCC   .sink@0
    LDA   #$01
    JSR   random_in_range
+   CLC
+   ADC   #$01
+.xjump@2:
    JMP   .i0_if_end@8
 .i0_if_else@9:
    JSR   check_threats_here
@@ -654,18 +657,14 @@ run_chain:
    CMP   #$02
    BCC   .sink@0
    JSR   random_in_range
-   BEQ   .i0_if_else@15
-   BNE   .sink@1
-.i0_if_else@15:
+   BNE   .xjump@2
    LDA   #$01
    JSR   random_in_range
-.i0_if_end@14:
+   CLC
+   ADC   #$01
 .i0_if_end@13:
 .i0_if_end@8:
 .case@3:
-   CLC
-   ADC   #$01
-.sink@1:
    STA   MOVE_POINTS
 .sink@0:
    JMP   move_loop
@@ -776,6 +775,7 @@ move_loop:
 .if_else@22:
    JSR   configure_input
    BNE   .if_end@30
+.xjump@1:
    LDA   #$12
    RTS
 .if_end@30:
@@ -784,10 +784,7 @@ move_loop:
    JSR   read_keyboard
    STA   __local_move_loop__dir
    STA   INPUT_DIR
-   BNE   .if_end@31
-   LDA   #$12
-   RTS
-.if_end@31:
+   BEQ   .xjump@1
 .if_end@21:
    LDA   ENCOUNTER_RESULT
    CMP   #$02

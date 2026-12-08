@@ -62,7 +62,6 @@ ZDECOMPRESS_STATE	EQU	$D0
 ZCHARS	EQU	$D1
 ZCHAR_SCRATCH1	EQU	$D3
 ZCHAR_SCRATCH2	EQU	$DA
-__local_print_zstring__c_1	EQU	$E0
 __zpabi_cout_string__s_0	EQU	$E0
 __zpabi_print_ascii_string__s_0	EQU	$E0
 __local_print_zstring__c_0	EQU	$E1
@@ -269,11 +268,8 @@ print_zstring:
    ASL
    TAY
    LDA   (Z_ABBREV_TABLE),Y
-   STA   __local_print_zstring__c_0
    INY
-   LDA   (Z_ABBREV_TABLE),Y
-   STA   __local_print_zstring__c_1
-   LDX   __local_print_zstring__c_0
+   TAX
    LDA   LOCKED_ALPHABET
    PHA
    LDA   ZDECOMPRESS_STATE
@@ -288,7 +284,7 @@ print_zstring:
    PHA
    LDA   Z_PC2+2
    PHA
-   LDA   __local_print_zstring__c_1
+   LDA   (Z_ABBREV_TABLE),Y
    JSR   load_packed_address
    JSR   print_zstring
    PLA
@@ -378,13 +374,13 @@ A_mod_3:
    SUBROUTINE
 
    JMP   .loop@1_continue
-.A_mod_3@rot@0:
+.A_mod_3@rot@1:
    SBC   #$03
 .loop@1_continue:
    TAX
    CPX   #$03
    TXA
-   BCS   .A_mod_3@rot@0
+   BCS   .A_mod_3@rot@1
    RTS
 
 get_alphabet:

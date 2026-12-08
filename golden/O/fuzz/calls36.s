@@ -744,6 +744,44 @@ f0:
    BEQ   .cond_else@8
    LDA   #$01
    BNE   .cond_end@9
+.loop@1_break:
+   LDA   __local_f0__p0
+   ORA   __local_f0__p0
+   TAY
+   LDA   __local_f0__l1_0
+   STA   __zpabi_f2__p0_0
+   LDA   #$00
+   STA   __zpabi_f2__p0_1
+   STA   __zpabi_f2__p2_0
+   STA   __zpabi_f2__p2_1
+   TAX
+   TYA
+   JSR   f2
+   EOR   __local_f0__4
+   STA   __local_f0__2
+   LDA   __local_f0__pc
+   ASL
+   CLC
+   ADC   __local_f0__pc
+   BNE   .or_true@10
+   LDA   __local_f0__2
+   ORA   #$01
+   STA   HARGS+2
+   LDA   __local_f0__3
+   STA   HARGS+3
+   LDA   __local_f0__pc
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   JSR   sdivmod16
+   LDA   HARGS+4
+   ORA   HARGS+5
+   BNE   .or_true@10
+   BEQ   .or_end@11
+.or_true@10:
+   LDA   #$01
+.or_end@11:
+   JMP   f1@tail0
 .cond_else@8:
    LDA   #$03
 .cond_end@9:
@@ -766,63 +804,6 @@ f0:
    BMI   .sx_neg@38
    LDA   #$00
    BEQ   .sx_done@39
-.loop@1_break:
-   LDA   __local_f0__p0
-   ORA   __local_f0__p0
-   TAY
-   LDA   __local_f0__l1_0
-   STA   __zpabi_f2__p0_0
-   LDA   #$00
-   STA   __zpabi_f2__p0_1
-   STA   __zpabi_f2__p2_0
-   STA   __zpabi_f2__p2_1
-   TAX
-   TYA
-   JSR   f2
-   EOR   __local_f0__4
-   STA   __local_f0__2
-   LDA   __local_f0__3
-   STA   __local_f0__1
-   LDA   __local_f0__pc
-   ASL
-   CLC
-   ADC   __local_f0__pc
-   BNE   .or_true@10
-   LDA   __local_f0__2
-   ORA   #$01
-   STA   HARGS+2
-   LDA   __local_f0__1
-   STA   HARGS+3
-   LDA   __local_f0__pc
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   JSR   sdivmod16
-   LDA   HARGS+4
-   ORA   HARGS+5
-   BNE   .or_true@10
-   BEQ   .or_end@11
-.or_true@10:
-   LDA   #$01
-.or_end@11:
-   JMP   f1@tail0
-.sx_neg@38:
-   LDA   #$FF
-.sx_done@39:
-   STA   HARGS+1
-   LDA   __local_f0__4
-   ORA   #$01
-   STA   HARGS+2
-   LDA   __local_f0__3
-   STA   HARGS+3
-   LDA   g0
-   STA   HARGS
-   JSR   sdivmod16
-   LDX   HARGS+5
-   LDA   g0
-   BMI   .sx_neg@40
-   LDA   #$00
-   BEQ   .sx_done@41
 .sx_neg@40:
    LDA   #$FF
 .sx_done@41:
@@ -857,10 +838,26 @@ f0:
    ADC   __local_f0__0
    STA   __local_f0__l1_1
    INC   __local_f0__it_0
-   BNE   .lb_skip@0
+   BNE   .loop@1_start
    INC   __local_f0__it_1
-.lb_skip@0:
    JMP   .loop@1_start
+.sx_neg@38:
+   LDA   #$FF
+.sx_done@39:
+   STA   HARGS+1
+   LDA   __local_f0__4
+   ORA   #$01
+   STA   HARGS+2
+   LDA   __local_f0__3
+   STA   HARGS+3
+   LDA   g0
+   STA   HARGS
+   JSR   sdivmod16
+   LDX   HARGS+5
+   LDA   g0
+   BMI   .sx_neg@40
+   LDA   #$00
+   BEQ   .sx_done@41
 
 main:
    SUBROUTINE

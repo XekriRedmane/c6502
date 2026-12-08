@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__j_1	EQU	$82
 __local_main__j_0	EQU	$83
 __local_main__2	EQU	$84
@@ -80,12 +79,10 @@ main:
    CLC
    ADC   __local_main__2
    TAX
-   LDA   str@0,X
-   STA   __local_main__0
    PLA
    BNE   .jcmp_skip@4
    LDA   __local_main__j_1
-   CMP   __local_main__0
+   CMP   str@0,X
    BEQ   .if_end@0
 .jcmp_skip@4:
    LDX   #$00
@@ -138,13 +135,11 @@ main:
 .jcmp_novf@6:
    BPL   .loop@3_break
    LDY   __local_main__j_0
-   LDA   (__local_main__2),Y
-   PHA
    TYA
    CLC
    ADC   __local_main__i_0
    TAX
-   PLA
+   LDA   (__local_main__2),Y
    CMP   str@1,X
    BEQ   .if_end@1
    LDX   #$00

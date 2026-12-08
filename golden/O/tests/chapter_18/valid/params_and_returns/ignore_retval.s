@@ -4,8 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__addr_%33	EQU	$88
 __local_main__addr_%35	EQU	$96
-__local_return_in_mem__2	EQU	$A6
-__local_return_in_mem__3	EQU	$A7
 __local_return_in_mem__8	EQU	$AC
 __local_return_in_mem__9	EQU	$AD
 
@@ -65,21 +63,17 @@ return_in_mem:
    DEX
    BPL   .return_in_mem@reroll@1
    LDA   globl2+8
-   STA   __local_return_in_mem__3
-   LDA   globl2+9
-   STA   __local_return_in_mem__2
-   LDA   __local_return_in_mem__3
    ASL
    TAY
-   LDA   __local_return_in_mem__2
+   LDA   globl2+9
    ROL
    TAX
    TYA
    CLC
-   ADC   __local_return_in_mem__3
+   ADC   globl2+8
    STA   globl2+8
    TXA
-   ADC   __local_return_in_mem__2
+   ADC   globl2+9
    STA   globl2+9
    JSR   return_in_mem@run0
    LDA   globl2+13

@@ -15,6 +15,7 @@
 #include "passes/branch_value_thread.h"
 #include "passes/copy_through_index.h"
 #include "passes/cross_jump.h"
+#include "passes/select_constant.h"
 #include "passes/dead_label_drop.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
@@ -110,6 +111,11 @@ std::string run_tail_merge(asm_ast::Program input, const AsmContext&,
 std::string run_cross_jump(asm_ast::Program input, const AsmContext&,
                            const json::Value&, const json::Value&) {
   return asdl::dump(apply_cross_jump(std::move(input)));
+}
+
+std::string run_select_constant(asm_ast::Program input, const AsmContext&,
+                                const json::Value&, const json::Value&) {
+  return asdl::dump(apply_select_constant(std::move(input)));
 }
 
 std::string run_slot_coalescing(asm_ast::Program input, const AsmContext&,

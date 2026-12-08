@@ -702,6 +702,15 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // is a single Var. When both values are `void` (C99 §6.5.15p5),
       // there's no value and no copies.
       const auto& c = std::get<c99::Conditional>(*exp);
+      // `c ? 1 : 0` of a condition that is 0 or 1 is the condition, which
+      // the back end computes without a branch.
+      if (c.data_type && is_integer_type(*c.data_type) &&
+          is_zero_or_one(*c.condition) &&
+          data_type_of(*c.condition) == c.data_type &&
+          const_int_or_none(&*c.true_clause) == asdl::Int(1) &&
+          const_int_or_none(&*c.false_clause) == asdl::Int(0)) {
+        return translate_value(*c.condition, instrs);
+      }
       const Val cond_val = translate_value(*c.condition, instrs);
       const std::string else_label = make_label("cond_else");
       const std::string end_label = make_label("cond_end");

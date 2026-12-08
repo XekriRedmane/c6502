@@ -238,9 +238,7 @@ f9:
    LDA   __local_f9__4
    ORA   __local_f9__w14
    ORA   __local_f9__3
-   BNE   .lb_skip@1
-   JMP   .if_end@0
-.lb_skip@1:
+   BEQ   .if_end@0
    LDA   #$00
    STA   __local_f9__w14
 .loop@0_start:
@@ -268,31 +266,6 @@ f9:
    CMP   #$07
    BEQ   .case@4
    BNE   .switch@1_break
-.case@3:
-   LDA   __local_f9__p11
-   ASL
-   ASL
-   ASL
-   STA   __local_f9__p11
-   JSR   fin1@run2
-.case@4:
-   LDY   #$00
-   LDA   (__zpabi_f9__pp12_0),Y
-   EOR   #$FF
-   STA   __zpabi_mix__v_0
-   INY
-   LDA   (__zpabi_f9__pp12_0),Y
-   STA   __zpabi_mix__v_1
-   INY
-   LDA   (__zpabi_f9__pp12_0),Y
-   STA   __zpabi_mix__v_2
-   LDA   __zpabi_mix__v_0
-   LDY   #$00
-   STA   (__zpabi_f9__pp12_0),Y
-   LDA   __zpabi_mix__v_2
-   BMI   .sx_neg@6
-   LDA   #$00
-   BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
@@ -300,23 +273,15 @@ f9:
 .switch@1_break:
    LDA   gs7+1
    ORA   #$5A
-   LDX   gs7+2
-   STX   __zpabi_mix__v_0
-   LDX   gs7+3
-   STX   __zpabi_mix__v_1
-   LDX   gs7+4
-   STX   __zpabi_mix__v_2
    STA   gs7+1
-   ORA   __zpabi_mix__v_0
-   ORA   __zpabi_mix__v_1
-   ORA   __zpabi_mix__v_2
+   ORA   gs7+2
+   ORA   gs7+3
+   ORA   gs7+4
    BNE   .loop@0_break
    INC   __local_f9__w14
    LDA   __local_f9__w14
    CMP   #$02
-   BCS   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BCC   .loop@0_start
 .loop@0_break:
 .if_end@0:
    LDA   __local_f9__l13
@@ -342,6 +307,33 @@ f9:
    TAX
    LDA   __zpabi_mix__v_2
    RTS
+.case@3:
+   LDA   __local_f9__p11
+   ASL
+   ASL
+   ASL
+   STA   __local_f9__p11
+   JSR   fin1@run2
+.case@4:
+   LDY   #$00
+   LDA   (__zpabi_f9__pp12_0),Y
+   EOR   #$FF
+   STA   __zpabi_mix__v_0
+   INY
+   LDA   (__zpabi_f9__pp12_0),Y
+   STA   __zpabi_mix__v_1
+   INY
+   LDA   (__zpabi_f9__pp12_0),Y
+   STA   __zpabi_mix__v_2
+   LDA   __zpabi_mix__v_0
+   LDY   #$00
+   STA   (__zpabi_f9__pp12_0),Y
+   LDA   __zpabi_mix__v_2
+   BPL   .lb_skip@0
+   JMP   .sx_neg@6
+.lb_skip@0:
+   LDA   #$00
+   JMP   .sx_done@7
 
 main:
    SUBROUTINE

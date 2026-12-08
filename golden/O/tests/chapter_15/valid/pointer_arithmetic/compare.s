@@ -8,7 +8,6 @@ __zpabi_ge_nested__b_0	EQU	$82
 __zpabi_ge_nested__b_1	EQU	$83
 __zpabi_gt__b_0	EQU	$84
 __zpabi_gt__b_1	EQU	$85
-__local_lt__a_1	EQU	$86
 __zpabi_gt_nested__b_0	EQU	$86
 __zpabi_le__b_0	EQU	$86
 __zpabi_gt_nested__b_1	EQU	$87
@@ -42,7 +41,8 @@ __local_le__a_0	EQU	$F6
 ; share member=gt:__zpabi_gt__b_0,__zpabi_gt__b_1 holder=main live=main:ge,gt,le,lt forward=main>gt writer=main
 ; share member=lt:__zpabi_lt__b_0,__zpabi_lt__b_1 holder=main live=main:lt writer=main
 ; item gt section=.text local=false zero=false into=gt@tail0
-; item gt@tail0 section=.text local=true zero=false
+; item gt@tail0 section=.text local=true zero=false into=gt@tail0@tail1
+; item gt@tail0@tail1 section=.text local=true zero=false
 ; item lt section=.text local=false zero=false
 ; item ge section=.text local=false zero=false
 ; item le section=.text local=false zero=false
@@ -66,6 +66,10 @@ gt@tail0:
 
    LDA   #$00
    ROL
+
+gt@tail0@tail1:
+   SUBROUTINE
+
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
@@ -76,13 +80,13 @@ gt@tail0:
 lt:
    SUBROUTINE
 
-   STX   __local_lt__a_1
-   EOR   #$FF
-   CLC
-   ADC   __zpabi_lt__b_0
-   LDA   __zpabi_lt__b_1
-   SBC   __local_lt__a_1
-   JMP   gt@tail0
+   CMP   __zpabi_lt__b_0
+   TXA
+   SBC   __zpabi_lt__b_1
+   LDA   #$00
+   ROL
+   EOR   #$01
+   JMP   gt@tail0@tail1
 
 ge:
    SUBROUTINE

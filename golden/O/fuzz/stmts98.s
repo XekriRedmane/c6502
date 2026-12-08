@@ -547,20 +547,14 @@ main:
    STA   gs7+2
    LDA   __local_main__4
    ORA   __local_main__0
-   TAY
+   STA   __local_main__4
    LDA   __local_main__3
    ORA   __local_main__1
-   STA   __local_main__3
-   LDA   __local_main__6
-   STA   __local_main__1
-   LDA   __local_main__5
-   STA   __local_main__0
-   TYA
-   ORA   __local_main__3
+   ORA   __local_main__4
    ORA   __local_main__2
    ORA   __local_main__w27
-   ORA   __local_main__1
-   ORA   __local_main__0
+   ORA   __local_main__6
+   ORA   __local_main__5
    BEQ   .if_end@9
    LDA   #$00
    STA   __zpabi_f16__p17_0

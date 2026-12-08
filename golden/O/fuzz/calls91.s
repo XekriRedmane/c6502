@@ -327,14 +327,11 @@ f1:
    LDA   #$FF
 .sx_done@11:
    STA   __zpabi_f2__p1_1
-   LDA   __local_f1__6
-   STA   __zpabi_f2__p1_0
-   LDA   __zpabi_f2__p1_1
    AND   #$07
    STA   __local_f1__0
    LDA   g2
    CLC
-   ADC   __zpabi_f2__p1_0
+   ADC   __local_f1__6
    STA   __zpabi_f2__p1_0
    LDA   g2+1
    ADC   __zpabi_f2__p1_1
@@ -570,8 +567,6 @@ main:
    PLA
    EOR   g2+2
    STA   __local_main__0
-   LDA   __local_main__3
-   STA   __local_main__m_0
    LDA   __local_main__7
    EOR   __local_main__2
    STA   __local_main__2
@@ -582,7 +577,7 @@ main:
    EOR   __local_main__0
    STA   HARGS+2
    LDA   __local_main__8
-   EOR   __local_main__m_0
+   EOR   __local_main__3
    STA   HARGS+3
    LDA   __local_main__2
    STA   HARGS

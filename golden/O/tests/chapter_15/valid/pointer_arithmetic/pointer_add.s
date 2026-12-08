@@ -35,7 +35,6 @@ __local_test_subtract_different_index_types__2	EQU	$84
 __local_test_subtract_from_pointer__2	EQU	$84
 __local_test_subtract_multi_dimensional__4	EQU	$84
 __local_test_add_complex_expressions__3	EQU	$85
-__local_test_add_constant_to_pointer__3	EQU	$85
 __local_test_add_different_index_types__3	EQU	$85
 __local_test_add_multi_dimensional__3	EQU	$85
 __local_test_add_pointer_to_int__3	EQU	$85
@@ -64,7 +63,6 @@ __local_test_add_pointer_to_int__int_arr	EQU	$88
 __local_test_add_to_subarray_pointer__nested_arr	EQU	$88
 __local_test_subtract_different_index_types__6	EQU	$88
 __local_test_subtract_multi_dimensional__8	EQU	$88
-__local_test_add_different_index_types__7	EQU	$89
 __local_test_subtract_different_index_types__7	EQU	$89
 __local_test_subtract_from_pointer__7	EQU	$89
 __local_test_subtract_multi_dimensional__nested_arr	EQU	$89
@@ -160,14 +158,12 @@ test_add_constant_to_pointer:
    STA   (__local_test_add_constant_to_pointer__0),Y
    LDA   __local_test_add_constant_to_pointer__4
    BNE   .clear@0
-   INY
-   STY   __local_test_add_constant_to_pointer__3
    LDY   #$00
    CMP   #$00
    BNE   .thread@0
    TYA
    BNE   .thread@0
-   LDA   __local_test_add_constant_to_pointer__3
+   LDA   #$0D
    CMP   #$0D
    BEQ   .cmp_true@0
 .thread@0:
@@ -203,11 +199,9 @@ test_add_negative_index:
    LDA   __local_test_add_negative_index__4
    BNE   .clear@1
    LDY   #$00
-   LDA   __local_test_add_negative_index__unsigned_arr+4
-   STA   __local_test_add_negative_index__1
    LDA   __local_test_add_negative_index__unsigned_arr+5
    BNE   .thread@1
-   LDA   __local_test_add_negative_index__1
+   LDA   __local_test_add_negative_index__unsigned_arr+4
    CMP   #$02
    BEQ   .cmp_true@3
 .thread@1:
@@ -324,9 +318,7 @@ test_add_different_index_types:
 .carry_inc@5:
    LDA   __local_test_add_different_index_types__11
    CMP   __local_test_add_different_index_types__8
-   BEQ   .lb_skip@0
-   JMP   .and_false@6
-.lb_skip@0:
+   BNE   .and_false@6
    LDA   __local_test_add_different_index_types__9
    CMP   __local_test_add_different_index_types__6
    BNE   .and_false@6
@@ -342,37 +334,23 @@ test_add_different_index_types:
    LDA   __local_test_add_different_index_types__9
    CMP   __local_test_add_different_index_types__0
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__double_arr+40
-   STA   __local_test_add_different_index_types__7
-   LDA   __local_test_add_different_index_types__double_arr+41
-   STA   __local_test_add_different_index_types__6
-   LDA   __local_test_add_different_index_types__double_arr+42
-   STA   __local_test_add_different_index_types__5
-   LDA   __local_test_add_different_index_types__double_arr+43
-   STA   __local_test_add_different_index_types__4
-   LDA   __local_test_add_different_index_types__double_arr+44
-   STA   __local_test_add_different_index_types__3
-   LDA   __local_test_add_different_index_types__double_arr+45
-   STA   __local_test_add_different_index_types__2
-   LDA   __local_test_add_different_index_types__double_arr+46
-   STA   __local_test_add_different_index_types__1
    LDA   __local_test_add_different_index_types__double_arr+47
    CMP   #$40
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__1
+   LDA   __local_test_add_different_index_types__double_arr+46
    CMP   #$18
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__2
+   LDA   __local_test_add_different_index_types__double_arr+45
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__3
+   LDA   __local_test_add_different_index_types__double_arr+44
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__4
+   LDA   __local_test_add_different_index_types__double_arr+43
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__5
+   LDA   __local_test_add_different_index_types__double_arr+42
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__6
+   LDA   __local_test_add_different_index_types__double_arr+41
    BNE   .and_false@6
-   LDA   __local_test_add_different_index_types__7
+   LDA   __local_test_add_different_index_types__double_arr+40
    BNE   .and_false@6
    JMP   test_add_pointer_to_int@tail0
 .and_false@6:
@@ -811,9 +789,9 @@ test_subtract_different_index_types:
    LDA   __local_test_subtract_different_index_types__6
    BNE   .and_false@18
    LDA   __local_test_subtract_different_index_types__7
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .and_false@18
-.lb_skip@1:
+.lb_skip@0:
 
 test_add_pointer_to_int@tail0:
    SUBROUTINE

@@ -251,15 +251,11 @@ f5:
    LDY   #$05
    LDA   (FP),Y
    ORA   __local_f5__1
-   STA   __local_f5__compound_literal_1
-   LDA   __local_f5__5
-   STA   __local_f5__compound_literal_2
-   LDA   __local_f5__0
    CLC
-   ADC   __local_f5__compound_literal_1
+   ADC   __local_f5__0
    STA   __local_f5__compound_literal_1
    LDA   __local_f5__compound_literal_0
-   ADC   __local_f5__compound_literal_2
+   ADC   __local_f5__5
    STA   __local_f5__compound_literal_2
    LDY   #$0A
    LDA   (FP),Y
@@ -724,10 +720,8 @@ f4:
    INY
    LDA   (FP),Y
    SBC   g0+3
-   BCS   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
-.and_false@0:
+   BCC   .and_end@1
    LDA   #$00
 .and_end@1:
    CMP   #$01

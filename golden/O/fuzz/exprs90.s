@@ -87,20 +87,16 @@ check:
    BCC   .carry_inc@0
    INC   __local_check__1
 .carry_inc@0:
-   LDA   __local_check__fail_0
-   STA   __local_check__0
-   LDA   __local_check__fail_1
-   STA   __local_check__fail_0
    LDA   __local_check__1
    AND   #$03
    EOR   #$02
    SEC
    SBC   #$02
    BNE   .jcmp_skip@0
-   LDA   __local_check__fail_0
+   LDA   __local_check__fail_1
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_check__0
+   LDA   __local_check__fail_0
    CMP   #$FE
    BNE   .jcmp_skip@0
    LDA   #$00

@@ -452,8 +452,6 @@ check:
    LDA   __local_check__9
    ORA   __local_check__1
    STA   __local_check__1
-   LDA   __local_check__7
-   STA   __local_check__0
    TYA
    CMP   #$FF
    BNE   .jcmp_skip@29
@@ -468,7 +466,7 @@ check:
    BNE   .jcmp_skip@29
    LDA   __local_check__6
    BNE   .jcmp_skip@29
-   LDA   __local_check__0
+   LDA   __local_check__7
    BNE   .jcmp_skip@29
    LDA   __local_check__1
    CMP   #$01

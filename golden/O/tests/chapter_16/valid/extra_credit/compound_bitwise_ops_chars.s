@@ -100,9 +100,9 @@ do_unsigned_ops:
    LDA   #$FF
    STA   x+2
    STA   x+3
-   LDA   #$38
    DEY
-   EOR   (__local_do_unsigned_ops__u_arr),Y
+   LDA   (__local_do_unsigned_ops__u_arr),Y
+   EOR   #$38
    STA   (__local_do_unsigned_ops__u_arr),Y
    LDX   #$00
    TXA

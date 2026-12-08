@@ -933,10 +933,10 @@ joy_to_zone:
    LSR
    LDX   __local_joy_to_zone__old_zone
    CMP   ZONE_THRESH_PLUS,X
-   BCC   .if_end@13
+   BCC   .vthread@0
    LDA   #$00
    RTS
-.if_end@13:
+.vthread@0:
    CMP   ZONE_THRESH_MINUS,X
    BCC   .if_end@14
    LDA   #$01
@@ -1582,16 +1582,15 @@ verify_disk_signature:
    BCC   .loop@21_break
    DEC   __local_verify_disk_signature__tries
    BNE   .loop@21_continue
+.xjump@0:
+   SEC
    RTS
 .loop@21_break:
    LDX   #$00
 .verify_disk_signature@rot@7:
    LDA   SCENE_TEXT_DATA,X
    CMP   DISK_SIGNATURE,X
-   BEQ   .if_end@56
-   SEC
-   RTS
-.if_end@56:
+   BNE   .xjump@0
    INX
    CPX   #$03
    BCC   .verify_disk_signature@rot@7

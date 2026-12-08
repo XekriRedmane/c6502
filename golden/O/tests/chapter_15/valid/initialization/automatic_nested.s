@@ -9,11 +9,9 @@ __local_test_simple__0	EQU	$82
 __local_test_non_constant_and_type_conversion__1	EQU	$83
 __local_test_partial__1	EQU	$83
 __local_test_simple__1	EQU	$83
-__local_test_non_constant_and_type_conversion__2	EQU	$84
 __local_test_partial__2	EQU	$84
 __local_test_preserve_stack__arr_3	EQU	$84
 __local_test_simple__2	EQU	$84
-__local_test_non_constant_and_type_conversion__3	EQU	$85
 __local_test_partial__3	EQU	$85
 __local_test_preserve_stack__arr_2	EQU	$85
 __local_test_simple__3	EQU	$85
@@ -21,13 +19,10 @@ __local_test_non_constant_and_type_conversion__4	EQU	$86
 __local_test_partial__k_1	EQU	$86
 __local_test_preserve_stack__arr_0	EQU	$86
 __local_test_simple__j_1	EQU	$86
-__local_test_non_constant_and_type_conversion__5	EQU	$87
 __local_test_partial__k_0	EQU	$87
 __local_test_simple__j_0	EQU	$87
-__local_test_non_constant_and_type_conversion__6	EQU	$88
 __local_test_partial__4	EQU	$88
 __local_test_simple__4	EQU	$88
-__local_test_non_constant_and_type_conversion__7	EQU	$89
 __local_test_partial__5	EQU	$89
 __local_test_simple__5	EQU	$89
 __local_test_non_constant_and_type_conversion__8	EQU	$8A
@@ -502,178 +497,89 @@ test_non_constant_and_type_conversion:
    STA   (__local_test_non_constant_and_type_conversion__0),Y
    LDA   __local_test_non_constant_and_type_conversion__4
    BNE   .clear@11
-   LDA   __local_test_non_constant_and_type_conversion__arr
-   STA   __local_test_non_constant_and_type_conversion__7
-   LDA   __local_test_non_constant_and_type_conversion__arr+1
-   STA   __local_test_non_constant_and_type_conversion__6
-   LDA   __local_test_non_constant_and_type_conversion__arr+2
-   STA   __local_test_non_constant_and_type_conversion__5
-   LDA   __local_test_non_constant_and_type_conversion__arr+3
-   STA   __local_test_non_constant_and_type_conversion__4
-   LDA   __local_test_non_constant_and_type_conversion__arr+4
-   STA   __local_test_non_constant_and_type_conversion__3
-   LDA   __local_test_non_constant_and_type_conversion__arr+5
-   STA   __local_test_non_constant_and_type_conversion__2
-   LDA   __local_test_non_constant_and_type_conversion__arr+6
-   STA   __local_test_non_constant_and_type_conversion__1
    LDA   __local_test_non_constant_and_type_conversion__arr+7
    CMP   #$40
-   BEQ   .lb_skip@1
-.lb_skip@2:
-   JMP   .test_non_constant_and_type_conversion@jthread@1
-.lb_skip@1:
-   LDA   __local_test_non_constant_and_type_conversion__1
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr+6
    CMP   #$59
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__2
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__3
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__4
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__5
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__6
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__7
-   BNE   .lb_skip@2
-   LDA   __local_test_non_constant_and_type_conversion__arr+8
-   STA   __local_test_non_constant_and_type_conversion__7
-   LDA   __local_test_non_constant_and_type_conversion__arr+9
-   STA   __local_test_non_constant_and_type_conversion__6
-   LDA   __local_test_non_constant_and_type_conversion__arr+10
-   STA   __local_test_non_constant_and_type_conversion__5
-   LDA   __local_test_non_constant_and_type_conversion__arr+11
-   STA   __local_test_non_constant_and_type_conversion__4
-   LDA   __local_test_non_constant_and_type_conversion__arr+12
-   STA   __local_test_non_constant_and_type_conversion__3
-   LDA   __local_test_non_constant_and_type_conversion__arr+13
-   STA   __local_test_non_constant_and_type_conversion__2
-   LDA   __local_test_non_constant_and_type_conversion__arr+14
-   STA   __local_test_non_constant_and_type_conversion__1
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr+5
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr+4
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr+3
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr+2
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr+1
+   BNE   .test_non_constant_and_type_conversion@jthread@1
+   LDA   __local_test_non_constant_and_type_conversion__arr
+   BNE   .test_non_constant_and_type_conversion@jthread@1
    LDA   __local_test_non_constant_and_type_conversion__arr+15
    CMP   #$C0
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__1
+   LDA   __local_test_non_constant_and_type_conversion__arr+14
    CMP   #$39
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__2
+   LDA   __local_test_non_constant_and_type_conversion__arr+13
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__3
+   LDA   __local_test_non_constant_and_type_conversion__arr+12
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__4
+   LDA   __local_test_non_constant_and_type_conversion__arr+11
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__5
+   LDA   __local_test_non_constant_and_type_conversion__arr+10
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__6
+   LDA   __local_test_non_constant_and_type_conversion__arr+9
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__7
+   LDA   __local_test_non_constant_and_type_conversion__arr+8
    BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__arr+16
-   STA   __local_test_non_constant_and_type_conversion__7
-   LDA   __local_test_non_constant_and_type_conversion__arr+17
-   STA   __local_test_non_constant_and_type_conversion__6
-   LDA   __local_test_non_constant_and_type_conversion__arr+18
-   STA   __local_test_non_constant_and_type_conversion__5
-   LDA   __local_test_non_constant_and_type_conversion__arr+19
-   STA   __local_test_non_constant_and_type_conversion__4
-   LDA   __local_test_non_constant_and_type_conversion__arr+20
-   STA   __local_test_non_constant_and_type_conversion__3
-   LDA   __local_test_non_constant_and_type_conversion__arr+21
-   STA   __local_test_non_constant_and_type_conversion__2
-   LDA   __local_test_non_constant_and_type_conversion__arr+22
-   STA   __local_test_non_constant_and_type_conversion__1
    LDA   __local_test_non_constant_and_type_conversion__arr+23
    CMP   #$40
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__1
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+22
    CMP   #$08
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__2
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__3
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__4
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__5
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__6
-   BNE   .test_non_constant_and_type_conversion@jthread@1
-   LDA   __local_test_non_constant_and_type_conversion__7
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+21
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+20
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+19
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+18
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+17
+   BNE   .test_non_constant_and_type_conversion@jthread@3
+   LDA   __local_test_non_constant_and_type_conversion__arr+16
    BEQ   .if_end@16
 .test_non_constant_and_type_conversion@jthread@1:
    JMP   test_simple@tail0
 .if_end@16:
-   LDA   __local_test_non_constant_and_type_conversion__arr+25
-   STA   __local_test_non_constant_and_type_conversion__6
-   LDA   __local_test_non_constant_and_type_conversion__arr+26
-   STA   __local_test_non_constant_and_type_conversion__5
-   LDA   __local_test_non_constant_and_type_conversion__arr+27
-   STA   __local_test_non_constant_and_type_conversion__4
-   LDA   __local_test_non_constant_and_type_conversion__arr+28
-   STA   __local_test_non_constant_and_type_conversion__3
-   LDA   __local_test_non_constant_and_type_conversion__arr+29
-   STA   __local_test_non_constant_and_type_conversion__2
-   LDA   __local_test_non_constant_and_type_conversion__arr+30
-   STA   __local_test_non_constant_and_type_conversion__1
-   LDA   __local_test_non_constant_and_type_conversion__arr+31
-   STA   __local_test_non_constant_and_type_conversion__0
    LDA   __local_test_non_constant_and_type_conversion__arr+24
-   ORA   __local_test_non_constant_and_type_conversion__6
-   ORA   __local_test_non_constant_and_type_conversion__5
-   ORA   __local_test_non_constant_and_type_conversion__4
-   ORA   __local_test_non_constant_and_type_conversion__3
-   ORA   __local_test_non_constant_and_type_conversion__2
-   ORA   __local_test_non_constant_and_type_conversion__1
-   ORA   __local_test_non_constant_and_type_conversion__0
-   BEQ   .lb_skip@0
-   JMP   .test_non_constant_and_type_conversion@jthread@3
-.lb_skip@0:
-   LDA   __local_test_non_constant_and_type_conversion__arr+33
-   STA   __local_test_non_constant_and_type_conversion__6
-   LDA   __local_test_non_constant_and_type_conversion__arr+34
-   STA   __local_test_non_constant_and_type_conversion__5
-   LDA   __local_test_non_constant_and_type_conversion__arr+35
-   STA   __local_test_non_constant_and_type_conversion__4
-   LDA   __local_test_non_constant_and_type_conversion__arr+36
-   STA   __local_test_non_constant_and_type_conversion__3
-   LDA   __local_test_non_constant_and_type_conversion__arr+37
-   STA   __local_test_non_constant_and_type_conversion__2
-   LDA   __local_test_non_constant_and_type_conversion__arr+38
-   STA   __local_test_non_constant_and_type_conversion__1
-   LDA   __local_test_non_constant_and_type_conversion__arr+39
-   STA   __local_test_non_constant_and_type_conversion__0
-   LDA   __local_test_non_constant_and_type_conversion__arr+32
-   ORA   __local_test_non_constant_and_type_conversion__6
-   ORA   __local_test_non_constant_and_type_conversion__5
-   ORA   __local_test_non_constant_and_type_conversion__4
-   ORA   __local_test_non_constant_and_type_conversion__3
-   ORA   __local_test_non_constant_and_type_conversion__2
-   ORA   __local_test_non_constant_and_type_conversion__1
-   ORA   __local_test_non_constant_and_type_conversion__0
+   ORA   __local_test_non_constant_and_type_conversion__arr+25
+   ORA   __local_test_non_constant_and_type_conversion__arr+26
+   ORA   __local_test_non_constant_and_type_conversion__arr+27
+   ORA   __local_test_non_constant_and_type_conversion__arr+28
+   ORA   __local_test_non_constant_and_type_conversion__arr+29
+   ORA   __local_test_non_constant_and_type_conversion__arr+30
+   ORA   __local_test_non_constant_and_type_conversion__arr+31
    BNE   .test_non_constant_and_type_conversion@jthread@3
-   LDA   __local_test_non_constant_and_type_conversion__arr+41
-   STA   __local_test_non_constant_and_type_conversion__6
-   LDA   __local_test_non_constant_and_type_conversion__arr+42
-   STA   __local_test_non_constant_and_type_conversion__5
-   LDA   __local_test_non_constant_and_type_conversion__arr+43
-   STA   __local_test_non_constant_and_type_conversion__4
-   LDA   __local_test_non_constant_and_type_conversion__arr+44
-   STA   __local_test_non_constant_and_type_conversion__3
-   LDA   __local_test_non_constant_and_type_conversion__arr+45
-   STA   __local_test_non_constant_and_type_conversion__2
-   LDA   __local_test_non_constant_and_type_conversion__arr+46
-   STA   __local_test_non_constant_and_type_conversion__1
-   LDA   __local_test_non_constant_and_type_conversion__arr+47
-   STA   __local_test_non_constant_and_type_conversion__0
+   LDA   __local_test_non_constant_and_type_conversion__arr+32
+   ORA   __local_test_non_constant_and_type_conversion__arr+33
+   ORA   __local_test_non_constant_and_type_conversion__arr+34
+   ORA   __local_test_non_constant_and_type_conversion__arr+35
+   ORA   __local_test_non_constant_and_type_conversion__arr+36
+   ORA   __local_test_non_constant_and_type_conversion__arr+37
+   ORA   __local_test_non_constant_and_type_conversion__arr+38
+   ORA   __local_test_non_constant_and_type_conversion__arr+39
+   BNE   .test_non_constant_and_type_conversion@jthread@3
    LDA   __local_test_non_constant_and_type_conversion__arr+40
-   ORA   __local_test_non_constant_and_type_conversion__6
-   ORA   __local_test_non_constant_and_type_conversion__5
-   ORA   __local_test_non_constant_and_type_conversion__4
-   ORA   __local_test_non_constant_and_type_conversion__3
-   ORA   __local_test_non_constant_and_type_conversion__2
-   ORA   __local_test_non_constant_and_type_conversion__1
-   ORA   __local_test_non_constant_and_type_conversion__0
+   ORA   __local_test_non_constant_and_type_conversion__arr+41
+   ORA   __local_test_non_constant_and_type_conversion__arr+42
+   ORA   __local_test_non_constant_and_type_conversion__arr+43
+   ORA   __local_test_non_constant_and_type_conversion__arr+44
+   ORA   __local_test_non_constant_and_type_conversion__arr+45
+   ORA   __local_test_non_constant_and_type_conversion__arr+46
+   ORA   __local_test_non_constant_and_type_conversion__arr+47
    BEQ   .if_end@21
 .test_non_constant_and_type_conversion@jthread@3:
    LDX   #$00

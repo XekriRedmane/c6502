@@ -14,7 +14,6 @@ __local_check__2	EQU	$86
 __local_check__3	EQU	$87
 __local_check__4	EQU	$88
 __local_check__5	EQU	$89
-__local_check__7	EQU	$8B
 __local_check__8	EQU	$8C
 __local_check__9	EQU	$8D
 __local_check__10	EQU	$8E
@@ -294,30 +293,20 @@ check:
    BNE   .carry_inc@0
    INC   __local_check__0
 .carry_inc@0:
-   LDA   __local_check__4
-   STA   __local_check__11
-   LDA   __local_check__3
-   STA   __local_check__10
-   LDA   __local_check__r
-   STA   __local_check__9
-   LDA   __local_check__2
-   STA   __local_check__8
-   LDA   __local_check__1
-   STA   __local_check__7
    LDA   __local_check__0
    AND   #$1F
    LDY   #$00
    ORA   #$00
    BNE   .thread@0
-   LDA   __local_check__7
+   LDA   __local_check__1
    BNE   .thread@0
-   LDA   __local_check__8
+   LDA   __local_check__2
    BNE   .thread@0
-   LDA   __local_check__9
+   LDA   __local_check__r
    BNE   .thread@0
-   LDA   __local_check__10
+   LDA   __local_check__3
    BNE   .thread@0
-   LDA   __local_check__11
+   LDA   __local_check__4
    BNE   .thread@0
    LDA   v0
    CMP   v1

@@ -41,7 +41,6 @@ __local_f17__w25	EQU	$9D
 __local_f9__l13	EQU	$9E
 __local_f9__0	EQU	$9F
 __local_f9__i14	EQU	$A0
-__local_f9__1	EQU	$A1
 __local_f9__2	EQU	$A2
 __local_f9__3	EQU	$A3
 __local_f9__p11	EQU	$A5
@@ -310,21 +309,11 @@ f9:
    BCC   .f9@rot@0
 .loop@0_break:
    LDX   #$00
-.loop@1_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f9__3
-   CPX   #$01
-   BCS   .loop@1_break
+   BEQ   .loop@1_continue
+.f9@rot@2:
    LDX   #$00
-.loop@2_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f9__2
-   CPX   #$01
-   BCS   .loop@2_break
+   BEQ   .loop@2_continue
+.f9@rot@1:
    LDA   gs6+1
    EOR   #$01
    STA   gs6+1
@@ -347,35 +336,37 @@ f9:
    TAY
    TAX
    PHA
-   LDA   gs6+1
-   STA   __local_f9__1
-   LDA   gs6+2
-   STA   __local_f9__i14
-   LDA   gs6+3
-   STA   __local_f9__0
-   LDA   gs6+4
-   STA   __local_f9__l13
    LDA   __local_f9__p11
-   AND   __local_f9__1
+   AND   gs6+1
    STA   HARGS+8
    TYA
-   AND   __local_f9__i14
+   AND   gs6+2
    STA   HARGS+9
    TXA
-   AND   __local_f9__0
+   AND   gs6+3
    STA   HARGS+10
    PLA
-   AND   __local_f9__l13
+   AND   gs6+4
    STA   HARGS+11
    RTS
 .case@6:
 .switch@3_break:
    LDX   __local_f9__2
-   JMP   .loop@2_continue
-.loop@2_break:
+.loop@2_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f9__2
+   CPX   #$01
+   BCC   .f9@rot@1
    LDX   __local_f9__3
-   BCS   .loop@1_continue
-.loop@1_break:
+.loop@1_continue:
+   TXA
+   CLC
+   ADC   #$01
+   STA   __local_f9__3
+   CPX   #$01
+   BCC   .f9@rot@2
    LDA   g3
    ASL
    ROL

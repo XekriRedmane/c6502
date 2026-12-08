@@ -173,8 +173,7 @@ int main(void) {
   const std::string body = between(text, "\ntest:", "\nmain:");
   CHECK_FALSE(suite::contains(body, "BVC"));
   CHECK_FALSE(suite::contains(body, "SBC   #$00"));
-  // `x < 10` is `~x >= $F6`, after adc_commute adds the complement.
-  CHECK(suite::contains(body, "CMP   #$F6"));
+  CHECK(suite::contains(body, "CMP   #$0A"));
 }
 
 TEST_CASE("cmp_zero_jump_fold: a global byte compared with a constexpr byte is a byte compare") {

@@ -12,7 +12,6 @@ __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
 __local_f7__p8	EQU	$86
 __local_main__1	EQU	$87
-__local_main__2	EQU	$88
 __local_mix__2	EQU	$8B
 
 ; @zp-link-meta-begin
@@ -214,14 +213,10 @@ main:
    INX
    CPX   #$03
    BCC   .loop@0_start
-   LDA   ga4+6
-   STA   __local_main__2
-   LDA   ga4+7
-   STA   __local_main__1
    LDA   gs5+1
-   CMP   __local_main__2
+   CMP   ga4+6
    LDA   #$00
-   SBC   __local_main__1
+   SBC   ga4+7
    LDA   #$00
    ROL
    LDY   #$00

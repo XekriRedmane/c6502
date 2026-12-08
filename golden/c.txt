@@ -451,9 +451,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `half_screen_col_for`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=draw_sprite_at_pixel_coords=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=erase_sprite_at_pixel_coords=0x9006", "--defsym=half_screen_col_for=0x9008", "--defsym=load_sound_data=0x900A", "--defsym=screen_row_for=0x900C", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 13074 bytes\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 13068 bytes\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 20d9d9af0b99e4767f9c2fcac79a693fb35e46899bb57d3e46f6fb9ed467ad69 293952
+file unit.o sha256 8351716cd1d31777fb17971a68780913627108da0d5271fc82d8b59bb370b594 293792
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "-c", "-o", "unit.o"]

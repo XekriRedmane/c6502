@@ -459,7 +459,6 @@ move_guards:
 .i19_i16_if_end@50:
 .i19_i16_if_end@48:
    JSR   draw_guard
-.i19_if_end@109:
 .i19_if_end@102:
    LDX   GUARD_NUM
    LDA   GUARD_LOC_COL
@@ -537,10 +536,7 @@ move_guards:
    JMP   .i19_if_end@102
 .i19_if_else@103:
    JSR   guard_is_supported
-   BCC   .i19_if_else@110
-   JSR   guard_take_move
-   JMP   .i19_if_end@109
-.i19_if_else@110:
+   BCS   .i19_if_else@108
    JSR   move_guards@run1
    LDA   GUARD_FACING_DIRECTION
    BPL   .i19_i16_cond_else@46

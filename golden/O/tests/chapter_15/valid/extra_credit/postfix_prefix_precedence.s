@@ -171,11 +171,9 @@ main:
    LDA   #$06
    RTS
 .loop@0_break:
-   LDA   __local_main__arr+8
-   STA   __local_main__1
    LDA   __local_main__arr+9
    BNE   .jcmp_skip@6
-   LDA   __local_main__1
+   LDA   __local_main__arr+8
    CMP   #$06
    BEQ   .if_end@6
 .jcmp_skip@6:

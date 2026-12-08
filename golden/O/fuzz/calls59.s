@@ -6,8 +6,6 @@ g0	EQU	$26
 __local_f3__0	EQU	$80
 __local_f3__1	EQU	$81
 __local_f3__2	EQU	$82
-__local_f3__3	EQU	$83
-__local_f3__4	EQU	$84
 __local_f3__5	EQU	$85
 __local_f3__6	EQU	$86
 __local_f3__7	EQU	$87
@@ -315,7 +313,7 @@ f3:
    STA   __local_f3__10
    ORA   g0
    BNE   .or_true@1
-   LDA   __local_f3__10
+   LDA   g0+1
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
@@ -324,11 +322,6 @@ f3:
 .sx_done@3:
    STA   __local_f3__2
    STA   __local_f3__1
-   LDA   __local_f3__11
-   STA   __local_f3__4
-   LDA   __local_f3__10
-   STA   __local_f3__3
-   LDA   __local_f3__2
    AND   #$3F
    STA   __local_f3__0
    CMP   g0+4
@@ -338,10 +331,10 @@ f3:
    BNE   .or_true@1
    CMP   g0+2
    BNE   .or_true@1
-   LDA   __local_f3__3
+   LDA   __local_f3__10
    CMP   g0+1
    BNE   .or_true@1
-   LDA   __local_f3__4
+   LDA   __local_f3__11
    CMP   g0
    BNE   .or_true@1
    LDA   #$00
@@ -368,10 +361,6 @@ f3:
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f3__5
-   LDA   __local_f3__7
-   STA   __local_f3__4
-   LDA   #$00
-   STA   __local_f3__3
    DEY
    STY   __local_f3__2
    STY   __local_f3__1

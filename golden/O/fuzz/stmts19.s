@@ -35,8 +35,6 @@ __local_f22__4	EQU	$97
 __local_f22__5	EQU	$98
 __local_f22__6	EQU	$99
 __local_f22__l30	EQU	$9A
-__local_f17__0	EQU	$9E
-__local_f17__1	EQU	$9F
 __local_f17__2	EQU	$A0
 __local_f17__3	EQU	$A1
 __local_f17__i21	EQU	$A2
@@ -44,11 +42,6 @@ __local_f17__w20	EQU	$A3
 __local_f17__l19	EQU	$A4
 __local_f9__l14	EQU	$AA
 __local_f9__0	EQU	$AB
-__local_f9__1	EQU	$AC
-__local_f9__2	EQU	$AD
-__local_f9__3	EQU	$AE
-__local_f9__4	EQU	$AF
-__local_f9__5	EQU	$B0
 __local_f9__p11	EQU	$B8
 __local_mix__2	EQU	$BB
 
@@ -284,21 +277,6 @@ f9:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
-   STA   HARGS+1
-   LDA   g2
-   STA   HARGS
-   LDA   #$06
-   JSR   f9@run6
-   LDA   HARGS+6
-   ORA   HARGS+7
-   BEQ   .if_else@1
-   LDA   ga6+5
-   BMI   .sx_neg@16
-   LDA   #$00
-   BEQ   .sx_done@17
 .if_else@1:
    LDY   #$00
    LDA   (__zpabi_f9__pp12_0),Y
@@ -325,57 +303,52 @@ f9:
 .sx_done@26:
    TAY
    TAX
-   LDA   gs7+8
-   STA   __local_f9__2
-   LDA   gs7+9
-   STA   __local_f9__1
-   LDA   gs7+10
-   STA   __local_f9__0
-   LDA   gs7+11
-   STA   __local_f9__l14
    LDA   ga6+2
-   AND   __local_f9__2
+   AND   gs7+8
    STA   HARGS+8
    LDA   ga6+3
-   AND   __local_f9__1
+   AND   gs7+9
    STA   HARGS+9
    TYA
-   AND   __local_f9__0
+   AND   gs7+10
    STA   HARGS+10
    TXA
-   AND   __local_f9__l14
+   AND   gs7+11
    STA   HARGS+11
    RTS
+.sx_neg@14:
+   LDA   #$FF
+.sx_done@15:
+   STA   HARGS+1
+   LDA   g2
+   STA   HARGS
+   LDA   #$06
+   JSR   f9@run6
+   LDA   HARGS+6
+   ORA   HARGS+7
+   BEQ   .if_else@1
+   LDA   ga6+5
+   BMI   .sx_neg@16
+   LDA   #$00
+   BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDX   gs7+1
-   STX   __local_f9__5
-   LDX   gs7+2
-   STX   __local_f9__4
-   LDX   gs7+3
-   STX   __local_f9__3
-   LDX   gs7+4
-   STX   __local_f9__2
-   LDX   gs7+5
-   STX   __local_f9__1
-   LDX   gs7+6
-   STX   __local_f9__0
    CMP   gs7+7
    BNE   .thread@0
-   CMP   __local_f9__0
+   CMP   gs7+6
    BNE   .thread@0
-   CMP   __local_f9__1
+   CMP   gs7+5
    BNE   .thread@0
-   CMP   __local_f9__2
+   CMP   gs7+4
    BNE   .thread@0
-   CMP   __local_f9__3
+   CMP   gs7+3
    BNE   .thread@0
    LDA   ga6+5
-   CMP   __local_f9__4
+   CMP   gs7+2
    BNE   .thread@0
    LDA   ga6+4
-   CMP   __local_f9__5
+   CMP   gs7+1
    BEQ   .cmp_true@18
 .thread@0:
    LDA   #$00
@@ -466,14 +439,7 @@ f17:
    LDA   #$7F
    STA   __local_f17__3
    LDA   #$00
-   JMP   .cond_end@3
-.cond_else@2:
-   LDY   #$00
-   LDA   (gp8),Y
-   STA   __local_f17__3
-   BMI   .sx_neg@27
-   LDA   #$00
-   BEQ   .sx_done@28
+   BEQ   .cond_end@3
 .loop@5_break:
    INC   __local_f17__w20
    BEQ   .loop@4_start
@@ -505,16 +471,10 @@ f17:
    STA   gs7+8
    AND   #$07
    CMP   #$02
-   LDA   gs7+9
-   STA   __local_f17__2
-   LDA   gs7+10
-   STA   __local_f17__1
-   LDA   gs7+11
-   STA   __local_f17__0
    LDA   gs7+8
-   ORA   __local_f17__2
-   ORA   __local_f17__1
-   ORA   __local_f17__0
+   ORA   gs7+9
+   ORA   gs7+10
+   ORA   gs7+11
    BEQ   .cond_else@4
    LDX   g1
    BPL   .cond_end@5
@@ -524,6 +484,13 @@ f17:
 .cond_end@5:
    TXA
    RTS
+.cond_else@2:
+   LDY   #$00
+   LDA   (gp8),Y
+   STA   __local_f17__3
+   BMI   .sx_neg@27
+   LDA   #$00
+   BEQ   .sx_done@28
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:

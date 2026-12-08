@@ -220,12 +220,10 @@ check:
 .and_end@7:
    EOR   __local_check__3
    STA   __local_check__3
-   LDA   __local_check__5
-   STA   __local_check__1
    LDA   #$00
    CMP   __local_check__4
    BNE   .if_end@8
-   CMP   __local_check__1
+   CMP   __local_check__5
    BNE   .if_end@8
    CMP   __local_check__2
    BNE   .if_end@8

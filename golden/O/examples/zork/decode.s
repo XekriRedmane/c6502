@@ -481,13 +481,11 @@ get_nonstack_var:
    LDA   GLOBAL_ZVARS_ADDR+1
    ADC   __local_get_nonstack_var__var
    STA   __local_get_nonstack_var__2
-   LDY   #$01
+   LDY   #$00
    LDA   (__local_get_nonstack_var__1),Y
-   PHA
-   DEY
-   LDA   (__local_get_nonstack_var__1),Y
+   INY
    TAX
-   PLA
+   LDA   (__local_get_nonstack_var__1),Y
    RTS
 
 get_const_word:

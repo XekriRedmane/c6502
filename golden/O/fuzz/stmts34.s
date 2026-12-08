@@ -10,8 +10,6 @@ __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
 __local_main__l14	EQU	$86
-__local_f8__2	EQU	$8A
-__local_f8__3	EQU	$8B
 __local_f8__l10	EQU	$8C
 __local_f8__4	EQU	$8D
 __local_mix__2	EQU	$90
@@ -204,21 +202,18 @@ f8:
    ORA   #$00
    STA   gs6+1
    BNE   .if_end@0
-   LDA   gs6+3
-   STA   __local_f8__3
    LDA   gs6+4
-   STA   __local_f8__2
    LSR
-   LDA   __local_f8__3
+   LDA   gs6+3
    ROR
    STA   __zpabi_mix__v_1
    TYA
    ROR
    CLC
-   ADC   __local_f8__3
+   ADC   gs6+3
    STA   gs6+3
    LDA   __zpabi_mix__v_1
-   ADC   __local_f8__2
+   ADC   gs6+4
    STA   gs6+4
    STY   g2+1
 .if_end@0:

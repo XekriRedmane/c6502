@@ -86,11 +86,10 @@ f1:
    SBC   __local_f1__4
    LDA   #$00
    ROL
-   EOR   #$FF
-   CLC
-   ADC   g0
+   CMP   g0
    LDA   #$00
    ROL
+   EOR   #$01
    LDX   #$00
    RTS
 

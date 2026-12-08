@@ -132,19 +132,16 @@ __zpabi_pass_later_structs_in_regs__struct1_1	EQU	$92
 __zpabi_pass_small_structs__int_struct_2	EQU	$92
 __zpabi_pass_uneven_struct_in_mem__struct2_0	EQU	$92
 __zpabi_structs_and_scalars__mem_1	EQU	$92
-__local_a_bunch_of_arguments__i0_0	EQU	$93
 __zpabi_pass_borderline_struct_in_memory__ptr_1	EQU	$93
 __zpabi_pass_later_structs_in_regs__struct1_2	EQU	$93
 __zpabi_pass_small_structs__xmm_struct_0	EQU	$93
 __zpabi_pass_uneven_struct_in_mem__struct2_1	EQU	$93
 __zpabi_structs_and_scalars__mem_2	EQU	$93
-__local_a_bunch_of_arguments__0	EQU	$94
 __zpabi_pass_borderline_struct_in_memory__t_i_n_0	EQU	$94
 __zpabi_pass_later_structs_in_regs__struct1_3	EQU	$94
 __zpabi_pass_small_structs__xmm_struct_1	EQU	$94
 __zpabi_pass_uneven_struct_in_mem__struct2_2	EQU	$94
 __zpabi_structs_and_scalars__mem_3	EQU	$94
-__local_a_bunch_of_arguments__1	EQU	$95
 __zpabi_pass_borderline_struct_in_memory__t_i_n_1	EQU	$95
 __zpabi_pass_later_structs_in_regs__struct1_4	EQU	$95
 __zpabi_pass_small_structs__xmm_struct_2	EQU	$95
@@ -214,41 +211,27 @@ __zpabi_pass_later_structs_in_regs__struct2_7	EQU	$A2
 __zpabi_pass_small_structs__mixed_struct_7	EQU	$A2
 __zpabi_pass_uneven_struct_in_mem__m_1	EQU	$A2
 __zpabi_structs_and_scalars__xmm_struct_0	EQU	$A2
-__local_pass_borderline_struct_in_memory__1	EQU	$A3
 __zpabi_pass_small_structs__mixed_struct_8	EQU	$A3
 __zpabi_pass_uneven_struct_in_mem__m_2	EQU	$A3
 __zpabi_structs_and_scalars__xmm_struct_1	EQU	$A3
-__local_pass_borderline_struct_in_memory__2	EQU	$A4
-__local_pass_later_structs_in_regs__1	EQU	$A4
 __zpabi_pass_small_structs__mixed_struct_9	EQU	$A4
 __zpabi_pass_uneven_struct_in_mem__m_3	EQU	$A4
 __zpabi_structs_and_scalars__xmm_struct_2	EQU	$A4
-__local_pass_borderline_struct_in_memory__3	EQU	$A5
-__local_pass_later_structs_in_regs__2	EQU	$A5
 __zpabi_pass_small_structs__mixed_struct_10	EQU	$A5
 __zpabi_pass_uneven_struct_in_mem__m_4	EQU	$A5
 __zpabi_structs_and_scalars__xmm_struct_3	EQU	$A5
-__local_pass_borderline_struct_in_memory__4	EQU	$A6
-__local_pass_later_structs_in_regs__3	EQU	$A6
 __zpabi_pass_small_structs__int_struct@2_0	EQU	$A6
 __zpabi_pass_uneven_struct_in_mem__m_5	EQU	$A6
 __zpabi_structs_and_scalars__xmm_struct_4	EQU	$A6
-__local_pass_borderline_struct_in_memory__5	EQU	$A7
-__local_pass_later_structs_in_regs__4	EQU	$A7
 __zpabi_pass_small_structs__int_struct@2_1	EQU	$A7
 __zpabi_pass_uneven_struct_in_mem__m_6	EQU	$A7
 __zpabi_structs_and_scalars__xmm_struct_5	EQU	$A7
-__local_pass_borderline_struct_in_memory__6	EQU	$A8
-__local_pass_later_structs_in_regs__5	EQU	$A8
 __zpabi_pass_small_structs__int_struct@2_2	EQU	$A8
 __zpabi_pass_uneven_struct_in_mem__m_7	EQU	$A8
 __zpabi_structs_and_scalars__xmm_struct_6	EQU	$A8
-__local_pass_borderline_struct_in_memory__7	EQU	$A9
-__local_pass_later_structs_in_regs__6	EQU	$A9
 __zpabi_pass_small_structs__int_struct@2_3	EQU	$A9
 __zpabi_pass_uneven_struct_in_mem__m_8	EQU	$A9
 __zpabi_structs_and_scalars__xmm_struct_7	EQU	$A9
-__local_pass_later_structs_in_regs__7	EQU	$AA
 __zpabi_pass_small_structs__int_struct@2_4	EQU	$AA
 __zpabi_pass_uneven_struct_in_mem__m_9	EQU	$AA
 __zpabi_strcmp__s2_0	EQU	$AA
@@ -258,33 +241,19 @@ __zpabi_strcmp__s2_1	EQU	$AB
 __local_structs_and_scalars__0	EQU	$AC
 __zpabi_pass_small_structs__int_struct@2_6	EQU	$AC
 __zpabi_pass_uneven_struct_in_mem__m_11	EQU	$AC
-__local_structs_and_scalars__1	EQU	$AD
 __zpabi_pass_small_structs__int_struct@2_7	EQU	$AD
 __zpabi_pass_uneven_struct_in_mem__m_12	EQU	$AD
 __local_structs_and_scalars__2	EQU	$AE
 __zpabi_pass_small_structs__int_struct@2_8	EQU	$AE
 __zpabi_pass_uneven_struct_in_mem__m_13	EQU	$AE
-__local_structs_and_scalars__3	EQU	$AF
 __zpabi_pass_small_structs__int_struct@2_9	EQU	$AF
 __zpabi_pass_uneven_struct_in_mem__m_14	EQU	$AF
-__local_structs_and_scalars__4	EQU	$B0
 __zpabi_pass_small_structs__another_int_struct_0	EQU	$B0
 __zpabi_pass_uneven_struct_in_mem__m_15	EQU	$B0
-__local_structs_and_scalars__5	EQU	$B1
 __zpabi_pass_small_structs__another_int_struct_1	EQU	$B1
 __zpabi_pass_uneven_struct_in_mem__m_16	EQU	$B1
-__local_structs_and_scalars__6	EQU	$B2
 __zpabi_pass_small_structs__another_int_struct_2	EQU	$B2
-__local_pass_uneven_struct_in_mem__1	EQU	$B3
-__local_structs_and_scalars__7	EQU	$B3
 __zpabi_pass_small_structs__another_int_struct_3	EQU	$B3
-__local_pass_small_structs__1	EQU	$B5
-__local_pass_small_structs__2	EQU	$B6
-__local_pass_small_structs__3	EQU	$B7
-__local_pass_small_structs__4	EQU	$B8
-__local_pass_small_structs__5	EQU	$B9
-__local_pass_small_structs__6	EQU	$BA
-__local_pass_small_structs__7	EQU	$BB
 
 ; @zp-link-meta-begin
 ; def a_bunch_of_arguments params=__zpabi_a_bunch_of_arguments__i0_0,__zpabi_a_bunch_of_arguments__i0_1,__zpabi_a_bunch_of_arguments__i1_0,__zpabi_a_bunch_of_arguments__i1_1,__zpabi_a_bunch_of_arguments__i2_0,__zpabi_a_bunch_of_arguments__i2_1,__zpabi_a_bunch_of_arguments__i3_0,__zpabi_a_bunch_of_arguments__i3_1,__zpabi_a_bunch_of_arguments__i4_0,__zpabi_a_bunch_of_arguments__i4_1,__zpabi_a_bunch_of_arguments__param_0,__zpabi_a_bunch_of_arguments__param_1,__zpabi_a_bunch_of_arguments__param_2,__zpabi_a_bunch_of_arguments__param_3,__zpabi_a_bunch_of_arguments__param_4,__zpabi_a_bunch_of_arguments__param_5,__zpabi_a_bunch_of_arguments__param_6,__zpabi_a_bunch_of_arguments__param_7,__zpabi_a_bunch_of_arguments__i5_0,__zpabi_a_bunch_of_arguments__i5_1 locals=__local_a_bunch_of_arguments__i0_1,__local_a_bunch_of_arguments__i0_0,__local_a_bunch_of_arguments__0,__local_a_bunch_of_arguments__1,__local_a_bunch_of_arguments__2,__local_a_bunch_of_arguments__3 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,, changes=__zpabi_a_bunch_of_arguments__param_0,__zpabi_a_bunch_of_arguments__param_1,__zpabi_a_bunch_of_arguments__param_2,__zpabi_a_bunch_of_arguments__param_3,__zpabi_a_bunch_of_arguments__param_4,__zpabi_a_bunch_of_arguments__param_5,__zpabi_a_bunch_of_arguments__param_6,__zpabi_a_bunch_of_arguments__param_7
@@ -298,14 +267,13 @@ __local_pass_small_structs__7	EQU	$BB
 ; ext strncmp params=__zpabi_strncmp__s1_0,__zpabi_strncmp__s1_1,__zpabi_strncmp__s2_0,__zpabi_strncmp__s2_1,__zpabi_strncmp__n_0,__zpabi_strncmp__n_1,__zpabi_strncmp__n_2,__zpabi_strncmp__n_3 param_regs=A,X,,,,,,
 ; call struct_in_mem -> strcmp
 ; call structs_and_scalars -> strcmp
-; item pass_small_structs section=.text local=false zero=false into=pass_small_structs@tail1
-; item pass_small_structs@tail1 section=.text local=true zero=false
+; item pass_small_structs section=.text local=false zero=false into=pass_small_structs@tail0
+; item pass_small_structs@tail0 section=.text local=true zero=false
 ; item a_bunch_of_arguments section=.text local=false zero=false
 ; item structs_and_scalars section=.text local=false zero=false
 ; item struct_in_mem section=.text local=false zero=false
 ; item pass_borderline_struct_in_memory section=.text local=false zero=false
-; item pass_uneven_struct_in_mem section=.text local=false zero=false into=pass_small_structs@tail0
-; item pass_small_structs@tail0 section=.text local=true zero=false
+; item pass_uneven_struct_in_mem section=.text local=false zero=false
 ; item pass_later_structs_in_regs section=.text local=false zero=false
 ; item str@2 section=.rodata local=true zero=false
 ; item str@3 section=.rodata local=true zero=false
@@ -317,85 +285,51 @@ __local_pass_small_structs__7	EQU	$BB
 pass_small_structs:
    SUBROUTINE
 
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0
-   STA   __local_pass_small_structs__7
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+1
-   STA   __local_pass_small_structs__6
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+2
-   STA   __local_pass_small_structs__5
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+3
-   STA   __local_pass_small_structs__4
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+4
-   STA   __local_pass_small_structs__3
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+5
-   STA   __local_pass_small_structs__2
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+6
-   STA   __local_pass_small_structs__1
    LDA   __zpabi_pass_small_structs__two_xmm_struct_0+7
    CMP   #$40
-   BEQ   .lb_skip@0
-.lb_skip@1:
-   JMP   .pass_small_structs@jthread@0
-.lb_skip@0:
-   LDA   __local_pass_small_structs__1
+   BNE   .if_end@2
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+6
    CMP   #$4B
-   BNE   .lb_skip@1
-   LDA   __local_pass_small_structs__2
+   BNE   .if_end@2
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+5
    CMP   #$C0
-   BNE   .pass_small_structs@jthread@0
-   LDA   __local_pass_small_structs__3
-   BNE   .pass_small_structs@jthread@0
-   LDA   __local_pass_small_structs__4
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__5
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+4
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__6
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+3
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__7
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+2
    BNE   .if_end@2
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+8
-   STA   __local_pass_small_structs__7
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+9
-   STA   __local_pass_small_structs__6
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+10
-   STA   __local_pass_small_structs__5
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+11
-   STA   __local_pass_small_structs__4
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+12
-   STA   __local_pass_small_structs__3
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+13
-   STA   __local_pass_small_structs__2
-   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+14
-   STA   __local_pass_small_structs__1
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+1
+   BNE   .if_end@2
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0
+   BNE   .if_end@2
    LDA   __zpabi_pass_small_structs__two_xmm_struct_0+15
    CMP   #$40
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__1
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+14
    CMP   #$46
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__2
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+13
    CMP   #$33
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__3
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+12
    CMP   #$33
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__4
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+11
    CMP   #$33
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__5
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+10
    CMP   #$33
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__6
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+9
    CMP   #$33
    BNE   .if_end@2
-   LDA   __local_pass_small_structs__7
+   LDA   __zpabi_pass_small_structs__two_xmm_struct_0+8
    CMP   #$33
-   BEQ   .if_end@2
-.pass_small_structs@jthread@0:
-   JMP   pass_small_structs@tail0
 .if_end@2:
 
-pass_small_structs@tail1:
+pass_small_structs@tail0:
    SUBROUTINE
 
    LDX   #$00
@@ -407,19 +341,19 @@ a_bunch_of_arguments:
 
    STX   __local_a_bunch_of_arguments__i0_1
    ORA   __local_a_bunch_of_arguments__i0_1
-   BNE   .a_bunch_of_arguments@jthread@4
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i1_1
-   BNE   .a_bunch_of_arguments@jthread@4
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i1_0
    CMP   #$01
-   BNE   .a_bunch_of_arguments@jthread@4
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i2_1
-   BNE   .a_bunch_of_arguments@jthread@4
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i2_0
    CMP   #$02
-   BNE   .a_bunch_of_arguments@jthread@4
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i3_1
-   BNE   .a_bunch_of_arguments@jthread@4
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i3_0
    CMP   #$03
    BNE   .a_bunch_of_arguments@jthread@5
@@ -432,47 +366,32 @@ a_bunch_of_arguments:
    BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__i5_0
    CMP   #$05
-   BEQ   .if_end@24
-.a_bunch_of_arguments@jthread@4:
-   JMP   pass_small_structs@tail0
-.if_end@24:
-   LDA   __zpabi_a_bunch_of_arguments__param_0
-   STA   __local_a_bunch_of_arguments__1
-   LDA   __zpabi_a_bunch_of_arguments__param_0+1
-   STA   __local_a_bunch_of_arguments__0
-   LDA   __zpabi_a_bunch_of_arguments__param_0+2
-   STA   __local_a_bunch_of_arguments__i0_0
+   BNE   .a_bunch_of_arguments@jthread@5
    LDA   __zpabi_a_bunch_of_arguments__param_0+3
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __local_a_bunch_of_arguments__i0_0
+   LDA   __zpabi_a_bunch_of_arguments__param_0+2
    CMP   #$12
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __local_a_bunch_of_arguments__0
+   LDA   __zpabi_a_bunch_of_arguments__param_0+1
    CMP   #$D6
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __local_a_bunch_of_arguments__1
+   LDA   __zpabi_a_bunch_of_arguments__param_0
    CMP   #$87
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __zpabi_a_bunch_of_arguments__param_0+4
-   STA   __local_a_bunch_of_arguments__1
-   LDA   __zpabi_a_bunch_of_arguments__param_0+5
-   STA   __local_a_bunch_of_arguments__0
-   LDA   __zpabi_a_bunch_of_arguments__param_0+6
-   STA   __local_a_bunch_of_arguments__i0_0
    LDA   __zpabi_a_bunch_of_arguments__param_0+7
    CMP   #$05
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __local_a_bunch_of_arguments__i0_0
+   LDA   __zpabi_a_bunch_of_arguments__param_0+6
    CMP   #$4F
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __local_a_bunch_of_arguments__0
+   LDA   __zpabi_a_bunch_of_arguments__param_0+5
    CMP   #$93
    BNE   .a_bunch_of_arguments@jthread@5
-   LDA   __local_a_bunch_of_arguments__1
+   LDA   __zpabi_a_bunch_of_arguments__param_0+4
    CMP   #$38
    BEQ   .if_end@27
 .a_bunch_of_arguments@jthread@5:
-   JMP   pass_small_structs@tail1
+   JMP   pass_small_structs@tail0
 .if_end@27:
    LDX   #$00
    LDA   #$01
@@ -512,7 +431,9 @@ structs_and_scalars:
    LDA   __zpabi_structs_and_scalars__d_0
    BEQ   .if_end@29
 .jcmp_skip@1:
-   JMP   pass_small_structs@tail1
+   LDX   #$00
+   TXA
+   RTS
 .if_end@29:
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
@@ -523,11 +444,7 @@ structs_and_scalars:
    JSR   strcmp
    STX   __local_structs_and_scalars__0
    ORA   __local_structs_and_scalars__0
-   BEQ   .if_end@30
-   LDX   #$00
-   TXA
-   RTS
-.if_end@30:
+   BNE   .jcmp_skip@0
    LDA   #>__zpabi_structs_and_scalars__mem_0
    STA   __local_structs_and_scalars__2
    LDA   #<__zpabi_structs_and_scalars__mem_0
@@ -546,64 +463,40 @@ structs_and_scalars:
    JSR   strcmp
    STX   __local_structs_and_scalars__0
    ORA   __local_structs_and_scalars__0
-   BEQ   .lb_skip@2
-   JMP   .structs_and_scalars@jthread@2
-.lb_skip@2:
-   LDA   __zpabi_structs_and_scalars__mem_0
-   STA   __local_structs_and_scalars__7
-   LDA   __zpabi_structs_and_scalars__mem_0+1
-   STA   __local_structs_and_scalars__6
-   LDA   __zpabi_structs_and_scalars__mem_0+2
-   STA   __local_structs_and_scalars__5
-   LDA   __zpabi_structs_and_scalars__mem_0+3
-   STA   __local_structs_and_scalars__4
-   LDA   __zpabi_structs_and_scalars__mem_0+4
-   STA   __local_structs_and_scalars__3
-   LDA   __zpabi_structs_and_scalars__mem_0+5
-   STA   __local_structs_and_scalars__2
-   LDA   __zpabi_structs_and_scalars__mem_0+6
-   STA   __local_structs_and_scalars__1
+   BNE   .structs_and_scalars@jthread@2
    LDA   __zpabi_structs_and_scalars__mem_0+7
    CMP   #$40
    BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__1
+   LDA   __zpabi_structs_and_scalars__mem_0+6
    CMP   #$2F
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__2
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0+5
    CMP   #$80
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__3
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__4
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__5
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__6
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__7
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __zpabi_structs_and_scalars__mem_0+15
-   STA   __local_structs_and_scalars__1
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0+4
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0+3
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0+2
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0+1
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0
+   BNE   .jcmp_skip@2
    LDA   __zpabi_structs_and_scalars__mem_0+16
    CMP   #$0D
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __local_structs_and_scalars__1
+   BNE   .jcmp_skip@2
+   LDA   __zpabi_structs_and_scalars__mem_0+15
    CMP   #$05
-   BNE   .structs_and_scalars@jthread@2
-   LDA   __zpabi_structs_and_scalars__mem_0+11
-   STA   __local_structs_and_scalars__3
-   LDA   __zpabi_structs_and_scalars__mem_0+12
-   STA   __local_structs_and_scalars__2
-   LDA   __zpabi_structs_and_scalars__mem_0+13
-   STA   __local_structs_and_scalars__1
+   BNE   .jcmp_skip@2
    LDA   __zpabi_structs_and_scalars__mem_0+14
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__1
+   LDA   __zpabi_structs_and_scalars__mem_0+13
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__2
+   LDA   __zpabi_structs_and_scalars__mem_0+12
    CMP   #$11
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__3
+   LDA   __zpabi_structs_and_scalars__mem_0+11
    CMP   #$5C
    BEQ   .if_end@37
 .structs_and_scalars@jthread@2:
@@ -611,38 +504,24 @@ structs_and_scalars:
    TXA
    RTS
 .if_end@37:
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0
-   STA   __local_structs_and_scalars__7
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0+1
-   STA   __local_structs_and_scalars__6
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0+2
-   STA   __local_structs_and_scalars__5
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0+3
-   STA   __local_structs_and_scalars__4
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0+4
-   STA   __local_structs_and_scalars__3
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0+5
-   STA   __local_structs_and_scalars__2
-   LDA   __zpabi_structs_and_scalars__xmm_struct_0+6
-   STA   __local_structs_and_scalars__1
    LDA   __zpabi_structs_and_scalars__xmm_struct_0+7
    CMP   #$40
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__1
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0+6
    CMP   #$14
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__2
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0+5
    CMP   #$80
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__3
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0+4
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__4
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0+3
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__5
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0+2
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__6
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0+1
    BNE   .jcmp_skip@2
-   LDA   __local_structs_and_scalars__7
+   LDA   __zpabi_structs_and_scalars__xmm_struct_0
    BEQ   .if_end@38
 .jcmp_skip@2:
    LDX   #$00
@@ -678,20 +557,20 @@ struct_in_mem:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@5
-.lb_skip@6:
+   BEQ   .lb_skip@2
+.lb_skip@3:
    JMP   .struct_in_mem@jthread@1
-.lb_skip@5:
+.lb_skip@2:
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .lb_skip@6
+   BNE   .lb_skip@3
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@6
+   BNE   .lb_skip@3
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@6
+   BNE   .lb_skip@3
    DEY
    LDA   (FP),Y
    BNE   .struct_in_mem@jthread@1
@@ -809,9 +688,9 @@ struct_in_mem:
    JSR   strcmp
    STX   __local_struct_in_mem__0
    ORA   __local_struct_in_mem__0
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@1
    JMP   .struct_in_mem@jthread@2
-.lb_skip@4:
+.lb_skip@1:
    CLC
    LDA   FP
    ADC   #$1B
@@ -984,27 +863,27 @@ struct_in_mem:
    INY
    LDA   (__local_struct_in_mem__8),Y
    CMP   #$40
-   BEQ   .lb_skip@3
-.lb_skip@7:
+   BEQ   .lb_skip@0
+.lb_skip@4:
    JMP   .struct_in_mem@jthread@3
-.lb_skip@3:
+.lb_skip@0:
    LDA   __local_struct_in_mem__1
    CMP   #$4B
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    LDA   __local_struct_in_mem__2
    CMP   #$C0
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    LDA   __local_struct_in_mem__3
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    LDA   __local_struct_in_mem__4
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    LDA   __local_struct_in_mem__5
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    LDA   __local_struct_in_mem__6
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    LDA   __local_struct_in_mem__7
    CMP   #$00
-   BNE   .lb_skip@7
+   BNE   .lb_skip@4
    CLC
    LDA   FP
    ADC   #$2E
@@ -1327,31 +1206,22 @@ pass_borderline_struct_in_memory:
 
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0
    CMP   #$5F
-   BNE   .pass_borderline_struct_in_memory@jthread@2
-   LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+1
-   STA   __local_pass_borderline_struct_in_memory__1
+   BNE   .if_end@67
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+2
-   BNE   .pass_borderline_struct_in_memory@jthread@2
-   LDA   __local_pass_borderline_struct_in_memory__1
+   BNE   .if_end@67
+   LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+1
    CMP   #$05
-   BNE   .pass_borderline_struct_in_memory@jthread@2
-   LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+3
-   STA   __local_pass_borderline_struct_in_memory__1
+   BNE   .if_end@67
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+4
-   BNE   .pass_borderline_struct_in_memory@jthread@2
-   LDA   __local_pass_borderline_struct_in_memory__1
+   BNE   .if_end@67
+   LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+3
    CMP   #$06
-   BNE   .pass_borderline_struct_in_memory@jthread@2
-   LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+5
-   STA   __local_pass_borderline_struct_in_memory__1
+   BNE   .if_end@67
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+6
-   BNE   .pass_borderline_struct_in_memory@jthread@2
-   LDA   __local_pass_borderline_struct_in_memory__1
+   BNE   .if_end@67
+   LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+5
    CMP   #$07
-   BEQ   .if_end@62
-.pass_borderline_struct_in_memory@jthread@2:
-   JMP   pass_small_structs@tail0
-.if_end@62:
+   BNE   .if_end@67
    LDA   __zpabi_pass_borderline_struct_in_memory__c_1
    BNE   .if_end@67
    LDA   __zpabi_pass_borderline_struct_in_memory__c_0
@@ -1360,55 +1230,39 @@ pass_borderline_struct_in_memory:
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0
    CMP   #$70
    BNE   .if_end@67
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+1
-   STA   __local_pass_borderline_struct_in_memory__7
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+2
-   STA   __local_pass_borderline_struct_in_memory__6
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+3
-   STA   __local_pass_borderline_struct_in_memory__5
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+4
-   STA   __local_pass_borderline_struct_in_memory__4
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+5
-   STA   __local_pass_borderline_struct_in_memory__3
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+6
-   STA   __local_pass_borderline_struct_in_memory__2
-   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+7
-   STA   __local_pass_borderline_struct_in_memory__1
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+8
    CMP   #$40
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__1
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+7
    CMP   #$12
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__2
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+6
    CMP   #$3D
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__3
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+5
    CMP   #$70
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__4
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+4
    CMP   #$A3
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__5
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+3
    CMP   #$D7
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__6
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+2
    CMP   #$0A
    BNE   .if_end@67
-   LDA   __local_pass_borderline_struct_in_memory__7
+   LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+1
    CMP   #$3D
 .if_end@67:
-   JMP   pass_small_structs@tail1
+   JMP   pass_small_structs@tail0
 
 pass_uneven_struct_in_mem:
    SUBROUTINE
 
-   LDA   __zpabi_pass_uneven_struct_in_mem__struct1_0
-   STA   __local_pass_uneven_struct_in_mem__1
    LDA   __zpabi_pass_uneven_struct_in_mem__struct1_0+1
    CMP   #$FF
    BNE   .if_end@80
-   LDA   __local_pass_uneven_struct_in_mem__1
+   LDA   __zpabi_pass_uneven_struct_in_mem__struct1_0
    CMP   #$FF
    BNE   .if_end@80
    LDY   #$02
@@ -1423,51 +1277,33 @@ pass_uneven_struct_in_mem:
    LDA   __zpabi_pass_uneven_struct_in_mem__struct1_0,Y
    CMP   #$7D
 .if_end@80:
-
-pass_small_structs@tail0:
-   SUBROUTINE
-
-   JMP   pass_small_structs@tail1
+   JMP   pass_small_structs@tail0
 
 pass_later_structs_in_regs:
    SUBROUTINE
 
-   LDA   __zpabi_pass_later_structs_in_regs__m_0
-   STA   __local_pass_later_structs_in_regs__7
-   LDA   __zpabi_pass_later_structs_in_regs__m_0+1
-   STA   __local_pass_later_structs_in_regs__6
-   LDA   __zpabi_pass_later_structs_in_regs__m_0+2
-   STA   __local_pass_later_structs_in_regs__5
-   LDA   __zpabi_pass_later_structs_in_regs__m_0+3
-   STA   __local_pass_later_structs_in_regs__4
-   LDA   __zpabi_pass_later_structs_in_regs__m_0+4
-   STA   __local_pass_later_structs_in_regs__3
-   LDA   __zpabi_pass_later_structs_in_regs__m_0+5
-   STA   __local_pass_later_structs_in_regs__2
-   LDA   __zpabi_pass_later_structs_in_regs__m_0+6
-   STA   __local_pass_later_structs_in_regs__1
    LDA   __zpabi_pass_later_structs_in_regs__m_0+7
    CMP   #$40
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__1
+   LDA   __zpabi_pass_later_structs_in_regs__m_0+6
    CMP   #$15
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__2
+   LDA   __zpabi_pass_later_structs_in_regs__m_0+5
    CMP   #$61
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__3
+   LDA   __zpabi_pass_later_structs_in_regs__m_0+4
    CMP   #$47
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__4
+   LDA   __zpabi_pass_later_structs_in_regs__m_0+3
    CMP   #$AE
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__5
+   LDA   __zpabi_pass_later_structs_in_regs__m_0+2
    CMP   #$14
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__6
+   LDA   __zpabi_pass_later_structs_in_regs__m_0+1
    CMP   #$7A
    BNE   .if_end@99
-   LDA   __local_pass_later_structs_in_regs__7
+   LDA   __zpabi_pass_later_structs_in_regs__m_0
    CMP   #$E1
 .if_end@99:
    JMP   pass_small_structs@tail0

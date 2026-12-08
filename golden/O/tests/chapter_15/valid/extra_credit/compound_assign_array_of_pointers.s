@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
@@ -74,16 +73,12 @@ main:
    STA   @0.array_of_pointers
    BCC   .carry_inc@0
    INC   @0.array_of_pointers+1
-.carry_inc@0:
-   STA   __local_main__1
-   LDA   @0.array_of_pointers+1
-   STA   __local_main__0
-   LDA   #$FE
    CLC
-   ADC   __local_main__1
+.carry_inc@0:
+   ADC   #$FE
    STA   __local_main__2
    LDA   #$FF
-   ADC   __local_main__0
+   ADC   @0.array_of_pointers+1
    STA   __local_main__3
    LDY   #$00
    LDA   (__local_main__2),Y

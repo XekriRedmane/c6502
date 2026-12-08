@@ -68,12 +68,10 @@ access_members_through_pointer:
    RTS
 .if_end@0:
    INY
-   LDA   (__local_access_members_through_pointer__ptr),Y
-   STA   __local_access_members_through_pointer__0
    LDA   #$00
    CMP   __zpabi_access_members_through_pointer__expected_b_1
    BNE   .jcmp_skip@1
-   LDA   __local_access_members_through_pointer__0
+   LDA   (__local_access_members_through_pointer__ptr),Y
    CMP   __zpabi_access_members_through_pointer__expected_b_0
    BEQ   .if_end@1
 .jcmp_skip@1:

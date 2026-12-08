@@ -248,8 +248,13 @@ check_char_on_stack:
    SUBROUTINE
 
    STA   __local_check_char_on_stack__expected
+   LDA   #$00
    CPY   __local_check_char_on_stack__expected
-   JMP   check_char@tail0
+   BNE   .cmp_end@20
+   LDA   #$01
+.cmp_end@20:
+   LDX   #$00
+   RTS
 
 return_extended_uchar:
    SUBROUTINE

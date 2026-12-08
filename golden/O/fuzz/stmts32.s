@@ -10,8 +10,6 @@ __zpabi_mix__v_1	EQU	$81
 __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
 __local_f9__l11	EQU	$84
-__local_f9__1	EQU	$86
-__local_f9__2	EQU	$87
 __local_mix__2	EQU	$8E
 
 ; @zp-link-meta-begin
@@ -211,26 +209,18 @@ f9:
    LDA   #$00
    STA   __zpabi_mix__v_2
    JSR   fin0@run1
-   LDA   gs8+9
-   STA   __local_f9__2
-   LDA   gs8+10
-   STA   __local_f9__1
-   LDA   gs8+11
-   STA   __zpabi_mix__v_0
-   LDA   gs8+12
-   STA   __local_f9__l11
    LDA   gs8+1
    CLC
-   ADC   __local_f9__2
+   ADC   gs8+9
    STA   gs8+9
    LDA   gs8+2
-   ADC   __local_f9__1
+   ADC   gs8+10
    STA   gs8+10
    LDA   gs8+3
-   ADC   __zpabi_mix__v_0
+   ADC   gs8+11
    STA   gs8+11
    LDA   gs8+4
-   ADC   __local_f9__l11
+   ADC   gs8+12
    STA   gs8+12
    LDX   #$00
    LDA   #$FF

@@ -30,8 +30,6 @@ __local_f27__2	EQU	$8D
 __local_f27__3	EQU	$8E
 __local_f27__4	EQU	$8F
 __local_f27__l32	EQU	$90
-__local_main__5	EQU	$90
-__local_main__6	EQU	$91
 __local_f18__l25	EQU	$92
 __local_f9__p12	EQU	$93
 __local_f9__0	EQU	$94
@@ -621,37 +619,30 @@ main:
    STY   ga5+25
    STY   ga5+26
    STA   ga5+27
-   LDA   gs6+8
-   STA   __zpabi_mix__v_2
-   LDA   gs6+9
-   STA   __zpabi_mix__v_3
-   LDA   gs6+10
-   STA   __local_main__6
    LDA   gs6+11
-   STA   __local_main__5
    LSR
-   LDA   __local_main__6
+   LDA   gs6+10
    ROR
    STA   __zpabi_mix__v_0
-   LDA   __zpabi_mix__v_3
+   LDA   gs6+9
    ROR
    STA   __zpabi_mix__v_1
-   LDA   __zpabi_mix__v_2
+   LDA   gs6+8
    ROR
    TAX
    TYA
    ROR
    CLC
-   ADC   __zpabi_mix__v_2
+   ADC   gs6+8
    STA   __zpabi_mix__v_2
    TXA
-   ADC   __zpabi_mix__v_3
+   ADC   gs6+9
    STA   __zpabi_mix__v_3
    LDA   __zpabi_mix__v_1
-   ADC   __local_main__6
+   ADC   gs6+10
    STA   __local_main__1
    LDA   __zpabi_mix__v_0
-   ADC   __local_main__5
+   ADC   gs6+11
    LDX   __zpabi_mix__v_2
    STX   gs6+8
    STX   gs6+1

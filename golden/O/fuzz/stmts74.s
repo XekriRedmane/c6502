@@ -19,7 +19,6 @@ __zpabi_mix__v_2	EQU	$82
 __local_f20__2	EQU	$83
 __zpabi_f12__p15_3	EQU	$83
 __zpabi_mix__v_3	EQU	$83
-__local_f8__0	EQU	$84
 __zpabi_f12__p15_4	EQU	$84
 __zpabi_f12__p15_5	EQU	$85
 __zpabi_f12__p15_6	EQU	$86
@@ -248,8 +247,7 @@ f8:
    DEC   gs6+4
 .carry_inc@0:
    LDA   gs6+5
-   STA   __local_f8__0
-   CMP   __local_f8__0
+   CMP   gs6+5
    BEQ   .cmp_true@3
    LDA   #$00
    BEQ   .cmp_end@4

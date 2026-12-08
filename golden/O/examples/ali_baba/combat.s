@@ -589,13 +589,12 @@ WAIT	EQU	$FCA8
 ; call sum_hostile_at_pos -> find_mob_at_same_pos
 ; share member=modify_char_stats:__zpabi_modify_char_stats__amount_0,__zpabi_modify_char_stats__amount_1 holder=apply_damage live=apply_damage:modify_char_stats forward=apply_damage>modify_char_stats writer=apply_damage
 ; item check_encounter section=.text local=false zero=false
-; item check_encounter@run3 section=.text local=true zero=false
 ; item find_mob_at_same_pos section=.text local=true zero=false
 ; item check_hostile section=.text local=false zero=false
 ; item sum_hostile_at_pos section=.text local=true zero=false
 ; item check_threats_here section=.text local=false zero=false into=check_adjacent_threats
 ; item check_adjacent_threats section=.text local=false zero=false
-; item check_threats_here@run4 section=.text local=true zero=false
+; item check_threats_here@run3 section=.text local=true zero=false
 ; item next_colocated_mob section=.text local=true zero=false
 ; item pick_random_member section=.text local=false zero=false
 ; item check_attack_eligible section=.text local=false zero=false
@@ -611,8 +610,8 @@ WAIT	EQU	$FCA8
 ; item find_attack_target section=.text local=false zero=false
 ; item init_attack_display section=.text local=false zero=false
 ; item select_someone_else section=.text local=false zero=false
-; item resolve_attack@run6 section=.text local=true zero=false
 ; item resolve_attack@run5 section=.text local=true zero=false
+; item resolve_attack@run4 section=.text local=true zero=false
 ; item calc_combat_strength section=.text local=true zero=false
 ; item map_value_to_string section=.text local=true zero=false
 ; item player_attack section=.text local=true zero=false into=event_prng_check
@@ -662,26 +661,25 @@ check_encounter:
    STA   __local_check_encounter__ref_1
    TXA
    BMI   .check_encounter@asm_ssa_block@1
+.xjump@0:
    LDX   #$00
    BEQ   .if_end@0
 .check_encounter@asm_ssa_block@1:
    LDA   __local_check_encounter__ref_1
-   JSR   check_encounter@run3
+   STA   MOB_PTR
+   TXA
+   AND   #$7F
+   STA   MOB_PTR+1
 .loop@0_start:
    LDA   MOB_PTR
    STA   __local_check_encounter__ref_0
    LDA   MOB_PTR+1
    STA   __local_check_encounter__ref_1
    JSR   find_mob_at_same_pos
-   BNE   .if_end@1
-   TAX
-   JMP   .loop@0_break
-.if_end@1:
+   BEQ   .xjump@0
+   LDX   #$01
    CMP   #$01
-   BNE   .if_end@2
-   TAX
-   JMP   .loop@0_break
-.if_end@2:
+   BEQ   .loop@0_break
    LDY   #$06
    LDA   (MOB_PTR),Y
    AND   #$3F
@@ -696,15 +694,6 @@ check_encounter:
 .if_end@0:
    STX   ENCOUNTER_RESULT
    TXA
-   RTS
-
-check_encounter@run3:
-   SUBROUTINE
-
-   STA   MOB_PTR
-   TXA
-   AND   #$7F
-   STA   MOB_PTR+1
    RTS
 
 find_mob_at_same_pos:
@@ -809,7 +798,10 @@ sum_hostile_at_pos:
    BPL   .sum_hostile_at_pos@rts@0
 .if_end@18:
    LDA   __local_sum_hostile_at_pos__0
-   JSR   check_encounter@run3
+   STA   MOB_PTR
+   TXA
+   AND   #$7F
+   STA   MOB_PTR+1
 .loop@2_start:
    LDX   ENTITY_PTR+1
    LDA   ENTITY_PTR
@@ -839,7 +831,7 @@ sum_hostile_at_pos:
 check_threats_here:
    SUBROUTINE
 
-   JSR   check_threats_here@run4
+   JSR   check_threats_here@run3
    JSR   colrow_to_pos
 
 check_adjacent_threats:
@@ -884,7 +876,7 @@ check_adjacent_threats:
    ROL
    RTS
 
-check_threats_here@run4:
+check_threats_here@run3:
    SUBROUTINE
 
    LDX   CURRENT_ROW
@@ -1056,13 +1048,12 @@ resolve_attack:
 .if_else@59:
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_resolve_attack__m
    AND   #$1F
    TAX
-   LDA   __local_resolve_attack__m
+   LDA   (ENTITY_PTR),Y
    AND   #$20
    BEQ   .if_end@60
-   LDA   __local_resolve_attack__m
+   LDA   (ENTITY_PTR),Y
    AND   #$EF
    STA   (ENTITY_PTR),Y
    TXA
@@ -1129,7 +1120,7 @@ resolve_attack:
 .switch@9_break:
    TAX
 .sink@0:
-   JSR   resolve_attack@run6
+   JSR   resolve_attack@run5
    BCS   .if_end@64
    TXA
    ADC   #$18
@@ -1179,7 +1170,7 @@ resolve_attack:
    BEQ   .if_else@71
    JMP   player_attack
 .if_else@71:
-   JSR   resolve_attack@run5
+   JSR   resolve_attack@run4
    JSR   map_value_to_string
    JSR   scroll_status_line
    JSR   print_member_name
@@ -1198,13 +1189,7 @@ resolve_attack:
    LDA   (MOB_PTR),Y
    STA   MOB_DEFENSE
    AND   #$0F
-   BNE   .i10_if_end@105
-.xjump@0:
-   LDY   COMBAT_STRENGTH
-   LDA   MOB_PTR
-   LDX   MOB_PTR+1
-   JMP   apply_damage
-.i10_if_end@105:
+   BEQ   .xjump@1
    JSR   scroll_status_line
    LDA   MOB_DEFENSE
    BPL   .i10_cond_else@106
@@ -1226,9 +1211,13 @@ resolve_attack:
    STA   COMBAT_STRENGTH
    LDA   __local_resolve_attack__0
    JSR   display_message
-   JMP   .xjump@0
+.xjump@1:
+   LDY   COMBAT_STRENGTH
+   LDA   MOB_PTR
+   LDX   MOB_PTR+1
+   JMP   apply_damage
 .i10_if_else@109:
-   JSR   resolve_attack@run6
+   JSR   resolve_attack@run5
    BCS   .i10_if_else@111
    LDA   #$34
    JMP   display_message
@@ -1270,7 +1259,7 @@ attack_down:
 find_attack_target:
    SUBROUTINE
 
-   JSR   check_threats_here@run4
+   JSR   check_threats_here@run3
    JSR   colrow_to_pos
    JSR   find_entity_at_pos
    STA   __local_find_attack_target__1
@@ -1286,7 +1275,10 @@ find_attack_target:
    LDA   #$00
    STA   IS_PLAYER_TURN
    LDA   __local_find_attack_target__1
-   JSR   check_encounter@run3
+   STA   MOB_PTR
+   TXA
+   AND   #$7F
+   STA   MOB_PTR+1
    JSR   find_mob_at_same_pos
    BEQ   .if_end@54
    JSR   next_colocated_mob
@@ -1340,7 +1332,7 @@ select_someone_else:
    LDA   #$1C
    RTS
 
-resolve_attack@run6:
+resolve_attack@run5:
    SUBROUTINE
 
    LDY   #$06
@@ -1349,7 +1341,7 @@ resolve_attack@run6:
    CMP   #$03
    RTS
 
-resolve_attack@run5:
+resolve_attack@run4:
    SUBROUTINE
 
    JSR   calc_combat_strength
@@ -1478,7 +1470,7 @@ map_value_to_string:
 player_attack:
    SUBROUTINE
 
-   JSR   resolve_attack@run5
+   JSR   resolve_attack@run4
    JSR   map_value_to_string
    JSR   scroll_status_line
    LDA   MOB_PTR
@@ -1501,7 +1493,7 @@ player_attack:
    STA   __local_player_attack__2
    AND   #$C0
    TAX
-   LDA   __local_player_attack__2
+   LDA   (__local_player_attack__target),Y
    AND   #$1F
    STA   __local_player_attack__1
    TXA
@@ -1686,10 +1678,8 @@ apply_damage:
    BNE   .cond_end@36
 .cond_else@35:
    CMP   #$08
-   BCS   .cond_else@37
    LDA   #$0A
-   BNE   .cond_end@38
-.cond_else@37:
+   BCC   .cond_end@38
    LDA   #$0B
 .cond_end@38:
 .cond_end@36:
@@ -1788,11 +1778,9 @@ get_entity_threat:
    JSR   check_hostile
    BCC   .cond_else@114
    LDY   #$03
-   LDA   (MOB_PTR),Y
-   PHA
    LDA   (ENTITY_PTR),Y
    TAX
-   PLA
+   LDA   (MOB_PTR),Y
    JSR   manhattan_distance
    CMP   #$01
    BNE   .if_end@113
@@ -2126,7 +2114,7 @@ handle_mob_encounter:
 
    LDA   #$00
    STA   ADJACENT_THREAT
-   JSR   check_threats_here@run4
+   JSR   check_threats_here@run3
    JSR   colrow_to_pos
    JSR   sum_hostile_at_pos
    LDA   ADJACENT_THREAT
@@ -2257,10 +2245,9 @@ modify_char_stats:
    STA   STAT_SCALE
    LDY   #$0C
    LDA   (__local_modify_char_stats__rec),Y
-   TAX
    AND   #$0F
    STA   __local_modify_char_stats__0
-   TXA
+   LDA   (__local_modify_char_stats__rec),Y
    LSR
    LSR
    LSR

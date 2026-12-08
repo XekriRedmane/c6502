@@ -375,16 +375,12 @@ main:
    LDX   #$FF
    LDA   HARGS+2
    JSR   f9
-   LDA   ga6+6
-   STA   __local_main__1
-   LDA   ga6+7
-   STA   __local_main__0
    SEC
    LDA   #$00
-   SBC   __local_main__1
+   SBC   ga6+6
    STA   __zpabi_f15__p16_0
    LDA   #$00
-   SBC   __local_main__0
+   SBC   ga6+7
    STA   __zpabi_f15__p16_1
    LDA   gs7+1
    AND   g4

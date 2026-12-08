@@ -19,8 +19,6 @@ __zpabi_mix__v_3	EQU	$87
 __local_f6__l10	EQU	$88
 __local_f6__0	EQU	$89
 __local_f14__p17	EQU	$8A
-__local_main__4	EQU	$8C
-__local_main__5	EQU	$8D
 __local_main__l21	EQU	$8E
 __local_main__6	EQU	$8F
 __local_main__7	EQU	$90
@@ -346,15 +344,11 @@ main:
    AND   #$03
    ASL
    TAX
-   LDA   ga4,X
-   STA   __local_main__5
-   LDA   ga4+1,X
-   STA   __local_main__4
    LDA   gs5+5
    CLC
-   SBC   __local_main__5
+   SBC   ga4,X
    LDA   gs5+6
-   SBC   __local_main__4
+   SBC   ga4+1,X
    LDA   gs5+7
    SBC   #$00
    LDA   gs5+8

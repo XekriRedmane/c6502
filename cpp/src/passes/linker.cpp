@@ -83,8 +83,37 @@ void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadat
                      " uses the soft stack, whose pointer a restart has to reset too. Make "
                      "every function of " +
                      inputs[*soft_unit].first +
-                     " qualify for zp_abi, or compile " + inputs[reset_unit].first +
-                     " without -O, where the reset sets SSP as well");
+                     " qualify for zp_abi, or compile every unit without -O, where the reset "
+                     "sets SSP as well");
+  }
+}
+
+// Throws when one compiled unit was compiled with -O and another without
+// it. Without -O a unit calls every function on the soft stack, and
+// under -O it gives each function that qualifies zp_abi, from the
+// declaration alone, so a call between the two would pass its arguments
+// and its result in bytes that the other side doesn't read. `compiled[i]`
+// is whether `inputs[i]` holds link metadata, which a hand-written
+// `.asm` file doesn't, and `metas[i]` is its metadata.
+void check_one_convention(const ld::Objects& inputs, const std::vector<LinkMetadata>& metas,
+                          const std::vector<bool>& compiled) {
+  std::optional<std::size_t> with_o;
+  std::optional<std::size_t> without_o;
+  for (std::size_t i = 0; i < metas.size(); ++i) {
+    if (!compiled[i]) continue;
+    std::optional<std::size_t>& first = metas[i].unoptimized ? without_o : with_o;
+    if (!first) first = i;
+  }
+  if (with_o && without_o) {
+    throw link_error(inputs[*without_o].first + " was compiled without -O and " +
+                     inputs[*with_o].first +
+                     " with -O, and a program's units have to be compiled the same way. Under "
+                     "-O a function that qualifies for zp_abi takes its arguments in registers "
+                     "and zero-page bytes, and may return a flag, while a unit compiled without "
+                     "-O passes every call's arguments on the soft stack, so a call from one "
+                     "unit to the other would pass its arguments and result in bytes that the "
+                     "other side doesn't read. Compile every unit with -O, or every unit "
+                     "without it");
   }
 }
 
@@ -119,12 +148,14 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
                      " is outside the 6502's address space ($0000-$FFFF)");
   }
   std::vector<LinkMetadata> metas;
+  std::vector<bool> compiled;
   ld::Objects objects;
   for (auto& [path, obj] : inputs) {
     if (obj.type != elf::ET_REL) throw link_error(path + " isn't a relocatable object");
     const std::optional<std::string> text = obj.link_text();
     LinkMetadata meta;
-    if (text && !text->empty()) {
+    compiled.push_back(text && !text->empty());
+    if (compiled.back()) {
       try {
         meta = parse_metadata(*text);
       } catch (const CompileError& e) {
@@ -137,6 +168,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     std::erase_if(meta.items, [](const ItemMeta& it) { return it.name == kZpInitFunction; });
     metas.push_back(std::move(meta));
   }
+  check_one_convention(inputs, metas, compiled);
   check_stack_resets(inputs, metas);
   if (std::optional<Library> library = runtime_library(objects, defsyms)) {
     objects.push_back(std::move(library->object));

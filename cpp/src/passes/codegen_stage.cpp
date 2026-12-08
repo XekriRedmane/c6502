@@ -338,6 +338,7 @@ StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
         meta.externs.push_back(std::move(ext));
       }
       meta.hargs_size = zp.layout.hargs_size;
+      meta.unoptimized = true;
       args.meta = std::move(meta);
     }
     args.zp = zp;

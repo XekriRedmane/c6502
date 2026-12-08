@@ -943,6 +943,14 @@ checks, for the whole program, that nothing such a call reaches
 writes those bytes, and stops with an error naming the function that
 does.
 
+Every unit of a program has to be compiled with `-O`, or every one
+without it, because a unit compiled without `-O` passes every call's
+arguments on the soft stack. The linker rejects a program that mixes
+the two, with an error that names a unit of each kind. The check
+doesn't cover an assembly file without link metadata, such as a
+hand-written one, or the `-S` text of a unit compiled without `-O`,
+which has none.
+
 The linker handles only programs whose functions all use zp_abi. It
 rejects a recursive function and one that calls through a pointer,
 with an error that names them. A call to a `[[noreturn]]` function

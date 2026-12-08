@@ -16,6 +16,11 @@ namespace c6502::builtin_functions {
 
 inline constexpr std::string_view kBcdAdd = "__c6502_bcd_add";
 inline constexpr std::string_view kBcdSub = "__c6502_bcd_sub";
+// `ckd_add(result, a, b)` and `ckd_sub` of C23 (§7.20) in packed BCD,
+// which store the sum or difference and return the carry or borrow out
+// of the top byte.
+inline constexpr std::string_view kBcdCkdAdd = "__c6502_bcd_ckd_add";
+inline constexpr std::string_view kBcdCkdSub = "__c6502_bcd_ckd_sub";
 inline constexpr std::string_view kBinToBcd = "__c6502_bin_to_bcd";
 inline constexpr std::string_view kResetStack = "__c6502_reset_stack";
 
@@ -90,6 +95,13 @@ asdl::Int bcd_add(asdl::Int a, asdl::Int b, int nbytes);
 // an `SBC` per byte, low byte first, compute it. The borrow out of the
 // top byte is dropped.
 asdl::Int bcd_sub(asdl::Int a, asdl::Int b, int nbytes);
+
+// Returns whether `bcd_add(a, b, nbytes)` carries out of the top byte.
+bool bcd_add_carries(asdl::Int a, asdl::Int b, int nbytes);
+
+// Returns whether `bcd_sub(a, b, nbytes)` borrows out of the top byte,
+// which leaves the carry clear.
+bool bcd_sub_borrows(asdl::Int a, asdl::Int b, int nbytes);
 
 // Returns the low 16 bits of `value` as five packed BCD digits, the ones
 // in bits 0-3 and the ten-thousands in bits 16-19, as the runtime helper

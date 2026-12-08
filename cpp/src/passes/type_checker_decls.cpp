@@ -735,6 +735,9 @@ Type TypeChecker::check_builtin_call(ir::FunctionCall& exp) {
   if (exp.name == bf::kBcdAdd || exp.name == bf::kBcdSub) {
     return check_bcd_call(exp);
   }
+  if (exp.name == bf::kBcdCkdAdd || exp.name == bf::kBcdCkdSub) {
+    return check_bcd_ckd_call(exp);
+  }
   if (exp.name == bf::kBinToBcd) {
     return check_bin_to_bcd_call(exp);
   }
@@ -824,6 +827,45 @@ Type TypeChecker::check_bin_to_bcd_call(ir::FunctionCall& exp) {
 }
 
 Type TypeChecker::check_bcd_call(ir::FunctionCall& exp) {
+  const Type result_t = check_bcd_operands(exp, 0, std::nullopt);
+  exp.data_type = result_t;
+  return result_t;
+}
+
+// Types `__c6502_bcd_ckd_add(result, a, b)` and `__c6502_bcd_ckd_sub`.
+// `result` points to the unsigned integer type that `a` and `b` are
+// converted to, and the call is a `bool`, true when the operation
+// carries (adds) or borrows (subtracts) out of that type's top byte.
+Type TypeChecker::check_bcd_ckd_call(ir::FunctionCall& exp) {
+  auto& args = exp.args;
+  check_exp(args[0]);
+  const std::optional<Type>& pt = data_type_of(args[0]);
+  const std::string where = "argument 1 of " + exp.name;
+  const Type* pointee = nullptr;
+  if (pt && is_pointer_type(strip_quals(*pt))) {
+    pointee = &*std::get<ir::Pointer>(strip_quals(*pt)).referenced_type;
+  }
+  if (pointee == nullptr) {
+    fail(where + " has type " + c_type_or_none(pt) +
+         "; it points to the object that receives the packed BCD result");
+  }
+  if (asdl::isa<ir::Const>(*pointee)) {
+    fail(where + " points to a const object (" + c_type(*pointee) +
+         "), which can't receive the packed BCD result");
+  }
+  const Type target = strip_quals(*pointee);
+  if (!asdl::isa<ir::UChar, ir::UShort, ir::UInt, ir::ULong, ir::ULongLong>(target)) {
+    fail(where + " points to " + c_type(target) +
+         "; the packed BCD result must have a standard unsigned integer type other than bool and "
+         "plain char");
+  }
+  check_bcd_operands(exp, 1, target);
+  exp.data_type = ir::Bool{};
+  return ir::Bool{};
+}
+
+Type TypeChecker::check_bcd_operands(ir::FunctionCall& exp, std::size_t first,
+                                     const std::optional<Type>& target) {
   auto& args = exp.args;
   const auto order = [](const Type& t) {
     switch (ir::kind(t)) {
@@ -847,7 +889,7 @@ Type TypeChecker::check_bcd_call(ir::FunctionCall& exp) {
     std::optional<Int> adapts;
   };
   std::vector<Kind> kinds;
-  for (std::size_t k = 0; k < args.size(); ++k) {
+  for (std::size_t k = first; k < args.size(); ++k) {
     check_exp(args[k]);
     args[k] = decay_if_array(std::move(args[k]));
     const std::optional<Type>& at = data_type_of(args[k]);
@@ -887,10 +929,17 @@ Type TypeChecker::check_bcd_call(ir::FunctionCall& exp) {
            "; packed BCD operands must have an unsigned integer type (cast it, or give a "
            "constant a `u` suffix)");
     }
+    if (target && !value && order(t) > order(*target)) {
+      fail(where + " has type " + c_type(t) + ", wider than " + c_type(*target) +
+           ", the type the first argument points to");
+    }
     kinds.push_back(Kind{t, is_signed(t) ? value : std::nullopt});
   }
-  std::optional<Type> result;
+  std::optional<Type> result = target;
   for (const auto& kd : kinds) {
+    if (target) {
+      break;
+    }
     if (kd.adapts) {
       continue;
     }
@@ -914,7 +963,7 @@ Type TypeChecker::check_bcd_call(ir::FunctionCall& exp) {
     }
   }
   const Type result_t = *result;
-  for (std::size_t k = 0; k < args.size(); ++k) {
+  for (std::size_t k = first; k < args.size(); ++k) {
     const std::optional<Int> value = evaluate_or_none(args[k]);
     if (!value) {
       args[k] = convert_to(std::move(args[k]), result_t);
@@ -923,11 +972,11 @@ Type TypeChecker::check_bcd_call(ir::FunctionCall& exp) {
     if (*value >= (Int(1) << (8 * int_width(result_t)))) {
       fail("argument " + std::to_string(k + 1) + " of " + exp.name + ", " + hex_prefixed(*value) +
            ", doesn't fit in " + c_type(result_t) +
-           ", the type of the result (cast the other operand to widen it)");
+           (target ? ", the type the first argument points to"
+                   : ", the type of the result (cast the other operand to widen it)"));
     }
     args[k] = ir::Constant{.const_ = const_for_value(*value, result_t), .data_type = result_t};
   }
-  exp.data_type = result_t;
   return result_t;
 }
 

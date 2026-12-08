@@ -215,11 +215,21 @@ bool dead_after_branch(const InstrList& instrs, std::size_t idx) {
   return a_dead_at(instrs, idx) && flags_dead_at(instrs, idx) && c_dead_at(instrs, idx);
 }
 
-ir::Type_condition carry_condition(const ir::Type_condition& cond) {
-  if (isa<ir::EQ>(cond)) {
+// Returns the branch on C that takes the same path as `cond` (BEQ or
+// BNE) on the captured carry, or on its complement when `inverted`.
+ir::Type_condition carry_condition(const ir::Type_condition& cond, bool inverted = false) {
+  if (isa<ir::EQ>(cond) != inverted) {
     return ir::CC{};
   }
   return ir::CS{};
+}
+
+// Returns whether `instr` is the `EOR #1` that turns a captured carry
+// into a borrow (`carry_to_value` with `invert`).
+bool is_invert_a(const ir::Type_instruction& instr) {
+  const auto* x = as<ir::Xor>(instr);
+  const auto* imm = x != nullptr ? as<ir::Imm>(x->src2) : nullptr;
+  return imm != nullptr && x->src1 == kA && x->dst == kA && (imm->value & 0xFF) == 1;
 }
 
 bool is_eq_or_ne_branch(const ir::Type_instruction& instr) {
@@ -236,15 +246,17 @@ std::optional<InstrList> fold_captures(const InstrList& instrs) {
       ++i;
       continue;
     }
-    if (is_eq_or_ne_branch(out[i + 2])) {
-      const auto br = std::get<ir::Branch>(out[i + 2]);
+    const bool inverted = i + 3 < out.size() && is_invert_a(out[i + 2]);
+    const std::size_t at = inverted ? i + 3 : i + 2;
+    if (is_eq_or_ne_branch(out[at])) {
+      const auto br = std::get<ir::Branch>(out[at]);
       const LabelMap labels(out);
       const long tgt = labels.find(br.target);
-      if (tgt >= 0 && dead_after_branch(out, i + 3) &&
+      if (tgt >= 0 && dead_after_branch(out, at + 1) &&
           dead_after_branch(out, static_cast<std::size_t>(tgt))) {
-        out[i] = ir::Branch{.cond = carry_condition(br.cond), .target = br.target};
+        out[i] = ir::Branch{.cond = carry_condition(br.cond, inverted), .target = br.target};
         const auto first = out.begin() + static_cast<std::ptrdiff_t>(i) + 1;
-        out.erase(first, first + 2);
+        out.erase(first, first + static_cast<std::ptrdiff_t>(at - i));
         changed = true;
         continue;
       }

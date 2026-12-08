@@ -1279,6 +1279,28 @@ std::pair<std::map<int, DivmodPair>, std::set<int>> Translator::plan_divmod_pair
   return {pairs, skip};
 }
 
+// c99_to_tac writes a checked BCD builtin as its carry (or borrow) and
+// then its sum (or difference) of the same operands, and one chain
+// computes both when the two are still next to each other and write
+// different variables.
+std::set<int> Translator::plan_bcd_carries(const std::vector<tac::Type_instruction>& instrs,
+                                           const std::set<int>& exclude) {
+  std::set<int> fused;
+  for (int i = 0; i + 1 < static_cast<int>(instrs.size()); ++i) {
+    const auto* c = as<tac::Binary>(instrs[i]);
+    const auto* s = as<tac::Binary>(instrs[i + 1]);
+    if (c == nullptr || s == nullptr || exclude.contains(i) || exclude.contains(i + 1) ||
+        !(c->src1 == s->src1) || !(c->src2 == s->src2) || c->dst == s->dst) {
+      continue;
+    }
+    if ((isa<tac::BcdAddCarry>(c->op) && isa<tac::BcdAdd>(s->op)) ||
+        (isa<tac::BcdSubtractBorrow>(c->op) && isa<tac::BcdSubtract>(s->op))) {
+      fused.insert(i + 1);
+    }
+  }
+  return fused;
+}
+
 // Returns a divide and a remainder of `src1` by `src2` planned by
 // `plan_divmod_pairs`, into the pair's `quot` and `rem`: one inline loop
 // for a byte divided by a constant, or else one call of the `divmod`
@@ -1379,6 +1401,40 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
         d.dst.push_back(byte_at(dst_op, b));
       }
       return {d};
+    }
+    case K::BcdAddCarry:
+    case K::BcdSubtractBorrow: {
+      // The chain into the destination of the sum after it, which is
+      // then lowered with this instruction (`bcd_fused_sums`), or into a
+      // local of its own when that sum is gone. The carry out of the top
+      // byte survives the `CLD`, and the capture reads it.
+      const bool subtract = k == K::BcdSubtractBorrow;
+      ir::Type_operand sum_op;
+      if (bcd_fused_sums.contains(tac_index + 1)) {
+        sum_op = translate_val(std::get<tac::Binary>((*tac_list)[tac_index + 1]).dst);
+      } else {
+        const auto* var = as<tac::Var>(src1) != nullptr ? as<tac::Var>(src1) : as<tac::Var>(src2);
+        if (var == nullptr || symbols == nullptr || symbols->find(var->name) == nullptr) {
+          throw InternalError("a packed BCD carry of two constants");
+        }
+        const std::string name = std::get<tac::Var>(dst).name + ".bcd";
+        passes::Symbol sym{.type = symbols->find(var->name)->type, .attrs = passes::LocalAttr{}};
+        symbols->insert_or_assign(name, std::move(sym));
+        sum_op = ir::Pseudo{name, 0};
+      }
+      ir::DecimalArith d{.subtract = subtract};
+      for (int b = 0; b < size; ++b) {
+        d.left.push_back(byte_at(src1_op, b));
+        d.right.push_back(byte_at(src2_op, b));
+        d.dst.push_back(byte_at(sum_op, b));
+      }
+      Instrs out{d};
+      append(out, carry_to_value({}, subtract));
+      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)});
+      for (int b = 1; b < dst_size; ++b) {
+        out.push_back(ir::Mov{.src = ir::Imm{0}, .dst = byte_at(dst_op, b)});
+      }
+      return out;
     }
     case K::Add:
       return translate_add_sub(src1_op, src2_op, dst_op, size, true);

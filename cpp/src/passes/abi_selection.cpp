@@ -917,7 +917,7 @@ namespace {
 bool may_write_y(const tac::Type_instruction& ins) {
   if (const auto* b = as<tac::Binary>(ins)) {
     return isa<tac::Multiply, tac::Divide, tac::Modulo, tac::LeftShift, tac::RightShift,
-               tac::BcdAdd, tac::BcdSubtract>(b->op);
+               tac::BcdAdd, tac::BcdSubtract, tac::BcdAddCarry, tac::BcdSubtractBorrow>(b->op);
   }
   if (const auto* u = as<tac::Unary>(ins)) {
     return isa<tac::BinToBcd>(u->op);

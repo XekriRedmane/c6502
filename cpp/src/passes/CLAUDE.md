@@ -90,13 +90,18 @@ doesn't show.
   a `Frame` or `Stack` byte through A before those peepholes run.
 - The generated code never reads a flag that an earlier operation set,
   except the carry of `return_bool_in_carry`, the carry of an
-  `in_carry` argument, and, under `-O`, N and Z after a call of a
-  function in `AsmContext::nz_returns` (nz_return.h). The caller sets
-  an `in_carry` argument's carry after its register loads, and the
+  `in_carry` argument, the carry out of a checked BCD chain, and,
+  under `-O`, N and Z after a call of a function in
+  `AsmContext::nz_returns` (nz_return.h). The caller sets an
+  `in_carry` argument's carry after its register loads, and the
   `Call` or tail `Jump` reads it (`asm_liveness.passes_carry`). The
   callee reads the carry as its body starts. Such a function always
   has zp_abi, so `prologue_synthesis` never puts a `FunctionPrologue`,
-  whose arithmetic would change the carry, before that read. `apply_nz_returns` makes the callee set those at its
+  whose arithmetic would change the carry, before that read. The
+  `DecimalArith` of a
+  `__c6502_bcd_ckd_add` or `__c6502_bcd_ckd_sub` leaves the carry for
+  the `LDA #0; ROL A` after it, so a pass that drops or shortens a
+  `DecimalArith` first asks `c_dead_at` after it, as `byte_dce` does. `apply_nz_returns` makes the callee set those at its
   return, and `apply_tests_after_nz_calls` drops the caller's test.
   Both run after the last peephole fixed point and after the passes
   that insert code after a call, so no flag is read across a call or

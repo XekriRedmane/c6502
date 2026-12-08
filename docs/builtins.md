@@ -9,8 +9,8 @@ program's own names can't collide with them. A program can't declare
 one of them, and can't use one as a value, such as by taking its
 address.
 
-Three of the builtins this document describes work with packed BCD in
-the 6502's decimal mode, the fourth makes a function into a place
+Five of the builtins this document describes work with packed BCD in
+the 6502's decimal mode, the sixth makes a function into a place
 that the program restarts at, from any depth of calls, and the last
 four are the 6502's instructions for masking interrupts and for
 saving and restoring the status register. The functions
@@ -21,13 +21,15 @@ of C23's `<stdbit.h>` are builtins too, named `__c6502_stdc_...`, and
 |---|---|
 | `__c6502_bcd_add(a, b)` | `a + b` in packed BCD |
 | `__c6502_bcd_sub(a, b)` | `a - b` in packed BCD |
+| `__c6502_bcd_ckd_add(r, a, b)` | `a + b` in packed BCD, stored at `r`, and whether it carried |
+| `__c6502_bcd_ckd_sub(r, a, b)` | `a - b` in packed BCD, stored at `r`, and whether it borrowed |
 | `__c6502_bin_to_bcd(x)` | the 16-bit `x` as five packed BCD digits |
 | `__c6502_reset_stack()` | nothing, and empties both stacks at its function's entry |
 | `__c6502_sei()`, `__c6502_cli()` | nothing, and masks (`SEI`) or unmasks (`CLI`) interrupts |
 | `__c6502_php()`, `__c6502_plp()` | nothing, and pushes (`PHP`) or pulls (`PLP`) the status register |
 
-The first two are described up to "Limits", the third under
-"Converting a number to packed BCD", the fourth under "Restarting
+The first four are described up to "Limits", the fifth under
+"Converting a number to packed BCD", the sixth under "Restarting
 at a function", and the last four under "Interrupts and the status
 register".
 
@@ -119,6 +121,60 @@ same tutorial gives a different `SBC` for the 65C02, so on a 65C02 a
 result for invalid digits may differ from the one the compiler
 folds, which hasn't been tried either.
 
+## The carry and the borrow
+
+A program written for the 6502 often tests the carry that a decimal
+chain leaves. A food counter that borrows takes a whole unit of food
+away, and a move counter whose low byte carries adds one to the bytes
+above it. `__c6502_bcd_ckd_add(r, a, b)` stores `a + b` at `*r` and
+returns `true` when the addition carries out of the top byte, and
+`__c6502_bcd_ckd_sub(r, a, b)` stores `a - b` at `*r` and returns
+`true` when the subtraction borrows, which leaves the 6502's carry
+clear. The result has type `bool`.
+
+```c
+void tick(uint8_t food_cost) {
+    if (__c6502_bcd_ckd_sub(&player.food_frac, player.food_frac, food_cost)
+        && player.food != 0)
+        player.food--;
+}
+```
+
+The form is that of C23's `ckd_add` and `ckd_sub` (§7.20), which
+store the result through their first argument and return whether it
+overflowed. That keeps the sum in the type of the object it's stored
+in, and leaves the return value free for the carry. A result one byte
+wider than the operands, with the carry in its top byte, would have
+to be tested and then truncated in two more steps, and it would make
+the carry a byte of memory where the 6502 has it in a flag.
+
+`r` points to the type of the operation, one of the unsigned types
+an operand may have, and the object it points to can't be `const`.
+Each operand is converted to that type, and an operand of a wider
+type is an error, unless it's a constant whose value fits.
+
+The chain leaves the carry in C, and the result reads it there. With
+`-O`, a test of the result branches on the flag right after the
+chain's `CLD`. When `r` is the address of a static object, or of a
+member of one at a constant offset, and the same object or member is
+an operand, the chain writes the result over it. With
+`player.food_frac` at `player+119`, `tick` above starts this way.
+
+```
+tick:
+   STA   __local_tick__food_cost
+   SED
+   SEC
+   LDA   player+119
+   SBC   __local_tick__food_cost
+   STA   player+119
+   CLD
+   BCS   .if_end@2
+```
+
+A result that isn't tested at once is the flag shifted into a byte,
+`LDA #0; ROL A`, and for a subtraction then `EOR #1`.
+
 ## Constants
 
 When both operands are constants, the compiler computes the result
@@ -131,6 +187,10 @@ size an array.
 ```c
 static uint16_t bonus = __c6502_bcd_add(0x0999, 1);   /* 0x1000 */
 ```
+
+A checked form with constant operands stores the folded result and
+is the folded carry or borrow. It stores through its first argument,
+so it isn't a constant expression.
 
 ## The code they compile to
 
@@ -245,15 +305,16 @@ add_to_score:
 ```
 
 The score wraps from 99999999 to 0. To stop it at the top, a program
-can compare the result with the old score as unsigned integers. Packed
-BCD of valid digits orders the same way as the numbers it holds, so a
-sum that wrapped is smaller than the score it started from.
+can add with `__c6502_bcd_ckd_add`, which returns `true` when the sum
+wrapped, and then set the score to 0x99999999.
 
 ## What the compiler rejects
 
 | Mistake | Why it's an error |
 |---|---|
-| A call with other than two arguments | Each builtin takes two operands. |
+| A call with other than two arguments, or three for a checked form | Each builtin takes two operands, and a checked form takes the pointer to its result first. |
+| A checked form whose first argument isn't a pointer, points to a `const` object, or points to a type other than `unsigned char`, `unsigned short`, `unsigned int`, `unsigned long`, and `unsigned long long` | The result is stored in the object it points to, in that object's type. |
+| An operand of a checked form whose type is wider than the type the first argument points to, unless it's a constant that fits | Its high digits would be dropped without a word. |
 | An operand of signed type that isn't a nonnegative constant | A BCD digit has no sign, and a negative value would be taken as its 2's complement bytes. |
 | A floating operand, a pointer or array, or a structure or union | Only an integer holds packed BCD. |
 | A `bool` or plain `char` operand | A `bool` can't hold the result, and a byte of BCD is an `unsigned char`. |
@@ -277,9 +338,10 @@ be one, since it's copied into a byte of zero page when its register
 won't do.
 
 `ADC` and `SBC` leave N, Z, and V unreliable in an NMOS 6502's decimal
-mode, and the compiler reads no flag the chain leaves. A test of the
-result, such as `if (__c6502_bcd_add(a, b) == 0)`, loads the result
-again and tests it in binary.
+mode, and the compiler reads none of them after the chain. It reads C,
+whose value is the decimal carry, only for a checked form. A test of
+the result, such as `if (__c6502_bcd_add(a, b) == 0)`, loads the
+result again and tests it in binary.
 
 ## Converting a number to packed BCD
 

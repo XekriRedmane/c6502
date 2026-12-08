@@ -2555,7 +2555,10 @@ void Translator::translate_var_init(const c99::Type_var_decl& vd, Instrs& instrs
 // Lowers a call of a builtin (builtin_functions.h). The packed BCD
 // builtins become `Binary(BcdAdd)` or `Binary(BcdSubtract)`. The type
 // checker converted both operands to the result type, and when both are
-// constants the result is folded here, in both pipelines. A <stdbit.h>
+// constants the result is folded here, in both pipelines. A checked
+// form puts the `Binary(BcdAddCarry)` or `Binary(BcdSubtractBorrow)` of
+// the same operands right before it, stores the sum through its first
+// argument, and is the carry or borrow. A <stdbit.h>
 // builtin goes to `translate_stdbit`. `__c6502_bin_to_bcd` becomes
 // `Unary(BinToBcd)` of the `unsigned int` the type checker converted its
 // argument to, or the folded constant.
@@ -2574,10 +2577,25 @@ Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) 
     instrs.push_back(tac::Unary{.op = tac::BinToBcd{}, .src = v, .dst = dst});
     return dst;
   }
-  const Val a = translate_value(exp.args.at(0), instrs);
-  const Val b = translate_value(exp.args.at(1), instrs);
-  const bool add = name == builtin_functions::kBcdAdd;
-  const Type t = strip_quals(need_type(exp.data_type));
+  const bool checked = name == builtin_functions::kBcdCkdAdd || name == builtin_functions::kBcdCkdSub;
+  const bool add = name == builtin_functions::kBcdAdd || name == builtin_functions::kBcdCkdAdd;
+  std::optional<Val> result_ptr;
+  bool result_volatile = false;
+  Type t;
+  if (checked) {
+    result_ptr = translate_value(exp.args.at(0), instrs);
+    const Type pointee =
+        *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(exp.args.at(0))))).referenced_type;
+    result_volatile = is_volatile_quals(pointee);
+    t = strip_quals(pointee);
+  } else {
+    t = strip_quals(need_type(exp.data_type));
+  }
+  const std::size_t first = checked ? 1 : 0;
+  const Val a = translate_value(exp.args.at(first), instrs);
+  const Val b = translate_value(exp.args.at(first + 1), instrs);
+  Val sum;
+  std::optional<Val> carry;
   if (std::holds_alternative<tac::Constant>(a) && std::holds_alternative<tac::Constant>(b)) {
     int width = 0;
     switch (c99::kind(t)) {
@@ -2597,19 +2615,40 @@ Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) 
       default:
         throw InternalError("a packed BCD builtin of an unexpected type");
     }
-    const asdl::Int value = add ? builtin_functions::bcd_add(const_raw_value(a), const_raw_value(b), width)
-                                : builtin_functions::bcd_sub(const_raw_value(a), const_raw_value(b), width);
-    return tac::Constant{.const_ = bcd_const(width, value)};
+    const asdl::Int x = const_raw_value(a);
+    const asdl::Int y = const_raw_value(b);
+    sum = tac::Constant{.const_ = bcd_const(width, add ? builtin_functions::bcd_add(x, y, width)
+                                                       : builtin_functions::bcd_sub(x, y, width))};
+    const bool out = add ? builtin_functions::bcd_add_carries(x, y, width)
+                         : builtin_functions::bcd_sub_borrows(x, y, width);
+    carry = tac::Constant{.const_ = tac::ConstUChar{.value = out ? 1 : 0}};
+  } else {
+    if (checked) {
+      tac::Var c = temp_var(Type{c99::Bool{}});
+      instrs.push_back(tac::Binary{
+          .op = add ? tac::Type_binary_operator{tac::BcdAddCarry{}}
+                    : tac::Type_binary_operator{tac::BcdSubtractBorrow{}},
+          .src1 = a,
+          .src2 = b,
+          .dst = c,
+      });
+      carry = c;
+    }
+    tac::Var dst = temp_var(t);
+    instrs.push_back(tac::Binary{
+        .op = add ? tac::Type_binary_operator{tac::BcdAdd{}}
+                  : tac::Type_binary_operator{tac::BcdSubtract{}},
+        .src1 = a,
+        .src2 = b,
+        .dst = dst,
+    });
+    sum = dst;
   }
-  tac::Var dst = temp_var(t);
-  instrs.push_back(tac::Binary{
-      .op = add ? tac::Type_binary_operator{tac::BcdAdd{}}
-                : tac::Type_binary_operator{tac::BcdSubtract{}},
-      .src1 = a,
-      .src2 = b,
-      .dst = dst,
-  });
-  return dst;
+  if (!checked) {
+    return sum;
+  }
+  instrs.push_back(tac::Store{.src = sum, .dst_ptr = *result_ptr, .is_volatile = result_volatile});
+  return *carry;
 }
 
 // Lowers a <stdbit.h> builtin (C23 §7.18, docs/stdbit.md). The type

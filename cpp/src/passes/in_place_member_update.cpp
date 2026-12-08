@@ -149,6 +149,27 @@ std::optional<std::pair<int, std::string>> update_of(
   return std::make_pair(*i, t);
 }
 
+// Returns whether `ins` is a packed BCD sum or difference whose reads of
+// `obj` are each of the whole object, the bytes from `base` 0 up that
+// the result is stored over. Byte k of the chain reads byte k of each
+// operand before it writes byte k of the result, and the bytes above
+// it only after, so writing the result over such an operand changes no
+// byte the chain still has to read.
+bool bcd_over_operand(const tac::Type_instruction& ins, std::string_view obj, asdl::Int base,
+                      const ValSize& size_of) {
+  const auto* b = asdl::as<tac::Binary>(ins);
+  if (b == nullptr || !asdl::isa<tac::BcdAdd, tac::BcdSubtract>(b->op) || base != 0) {
+    return false;
+  }
+  for (const tac::Type_val* v : {&b->src1, &b->src2}) {
+    const auto* var = asdl::as<tac::Var>(*v);
+    if (var != nullptr && var->name == obj && size_of(*v) != size_of(b->dst)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 std::vector<InPlaceUpdate> plan_in_place_updates(
@@ -205,8 +226,9 @@ std::vector<InPlaceUpdate> plan_in_place_updates(
       continue;
     }
     bool reads_obj = false;
+    const bool over_obj = bcd_over_operand(ins, obj, base, size_of);
     for (const auto v : uses_in(ins)) {
-      if (v == obj || taken.contains(v)) {
+      if ((v == obj && !over_obj) || taken.contains(v)) {
         reads_obj = true;
         break;
       }

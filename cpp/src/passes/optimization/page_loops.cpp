@@ -353,10 +353,11 @@ class PageLoops {
     std::optional<ir::Type_val> value;
     std::optional<std::size_t> loaded;
   };
+  void enter_counted(const Counted& loop, const PyIntSet& body);
   std::optional<std::vector<Access>> fusable_accesses(const Counted& loop, const PyIntSet& body,
                                                       std::set<std::string, std::less<>>& derived);
   std::optional<std::int64_t> fixed_address(const std::string& obj) const;
-  std::optional<Form> resolved(Form f) const;
+  Form resolved(Form f) const;
   bool fuse_next(int header, const PyIntSet& body);
 
   const ir::Function& fn_;
@@ -1545,15 +1546,13 @@ bool PageLoops::merge_nest(int header, const PyIntSet& body) {
 // pass makes them, when the loop is fusable, or none otherwise. A
 // fusable loop's body runs straight through from the header to the
 // latch, and does nothing but read and write bytes at the counter plus
-// a base and compute values. Each value
-// stored is a constant, an invariant, or a byte the same pass read, and
-// nothing outside the body reads a value the body computes. Fills
-// `derived` with the counter and the values computed from it, and leaves
-// the state of the loop (`start_loop`) set for `loop`.
+// a base and compute values. Each value stored is a constant, an
+// invariant, or a byte the same pass read, and nothing outside the body
+// reads a value the body computes. Fills `derived` with the counter and
+// the values computed from it. The forms are those of the loop that
+// `enter_counted` last made the current one, which has to be `loop`.
 std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
     const Counted& loop, const PyIntSet& body, std::set<std::string, std::less<>>& derived) {
-  start_loop(body);
-  ranges_.emplace(loop.iv, std::pair<std::int64_t, std::int64_t>{0, *loop.trips - 1});
   const std::set<std::pair<int, std::size_t>> skip = control_of(loop);
   std::vector<int> chain{loop.header};
   for (int b = *(std::find(cfg_.block_order.begin(), cfg_.block_order.end(), loop.header) + 1);;) {
@@ -1572,6 +1571,10 @@ std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
   }
   std::vector<Access> accesses;
   std::map<std::string, std::size_t, std::less<>> loads;
+  // The values the body computes, which no instruction outside the body
+  // may read. The counter is read after the loop as its trip count
+  // (`replace_after`), and a loaded byte only by the body's stores.
+  std::set<std::string, std::less<>> defined;
   derived = {loop.iv};
   const auto reads_derived = [&](const ir::Type_instruction& ins) {
     for (const std::string_view u : uses_in(ins)) {
@@ -1621,8 +1624,10 @@ std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
         continue;
       }
       if (pure(ins)) {
+        const std::string d(*framework::dst_name(ins));
+        defined.insert(d);
         if (reads_derived(ins)) {
-          derived.insert(std::string(*framework::dst_name(ins)));
+          derived.insert(d);
         }
         continue;
       }
@@ -1668,9 +1673,9 @@ std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
       }
     }
   }
-  for (const auto& n : derived) {
+  for (const auto& n : defined) {
     for (const auto& [ub, _] : uses(n)) {
-      if (!body.contains(ub) && n != loop.iv) {
+      if (!body.contains(ub)) {
         return std::nullopt;
       }
     }
@@ -1681,6 +1686,13 @@ std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
   return accesses;
 }
 
+// Makes the counted loop `loop` the loop being rewritten, with its
+// counter running from 0 to one less than its trip count.
+void PageLoops::enter_counted(const Counted& loop, const PyIntSet& body) {
+  start_loop(body);
+  ranges_.emplace(loop.iv, std::pair<std::int64_t, std::int64_t>{0, *loop.trips - 1});
+}
+
 std::optional<std::int64_t> PageLoops::fixed_address(const std::string& obj) const {
   const Symbol* sym = symbols_.find(obj);
   const auto* attr = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
@@ -1689,7 +1701,7 @@ std::optional<std::int64_t> PageLoops::fixed_address(const std::string& obj) con
 
 // Returns `f` with the address of each object at a fixed address
 // (`[[c6502::address]]`) added into its constant.
-std::optional<Form> PageLoops::resolved(Form f) const {
+Form PageLoops::resolved(Form f) const {
   for (auto it = f.terms.begin(); it != f.terms.end();) {
     const std::optional<std::int64_t> at =
         it->first.front() == '&' ? fixed_address(it->first.substr(1)) : std::nullopt;
@@ -1753,16 +1765,20 @@ bool PageLoops::fuse_next(int header, const PyIntSet& body) {
     return false;
   }
   std::set<std::string, std::less<>> later_derived;
+  enter_counted(*second, *second_body);
   const std::optional<std::vector<Access>> later = fusable_accesses(*second, *second_body, later_derived);
   if (!later) {
     return false;
   }
+  // The rewrite below reads the first loop's forms, so it stays the
+  // current loop from here on.
   std::set<std::string, std::less<>> earlier_derived;
+  enter_counted(*first, body);
   const std::optional<std::vector<Access>> earlier = fusable_accesses(*first, body, earlier_derived);
   if (!earlier || earlier->size() != later->size()) {
     return false;
   }
-  std::vector<std::pair<Form, bool>> bases;
+  std::vector<Form> bases;
   for (std::size_t k = 0; k < earlier->size(); ++k) {
     const Access& a = (*earlier)[k];
     const Access& b = (*later)[k];
@@ -1773,19 +1789,18 @@ bool PageLoops::fuse_next(int header, const PyIntSet& body) {
     base_a.ivs.clear();
     Form base_b = b.address;
     base_b.ivs.clear();
-    Form diff = *resolved(base_b);
-    diff.add(*resolved(base_a), -1);
+    Form diff = resolved(base_b);
+    diff.add(resolved(base_a), -1);
     if (!diff.terms.empty() || ((diff.constant - n1) & 0xFFFF) != 0) {
       return false;
     }
-    const bool numeric = base_a.terms != base_b.terms;
-    bases.emplace_back(numeric ? *resolved(base_a) : base_a, numeric);
+    bases.push_back(base_a.terms != base_b.terms ? resolved(base_a) : base_a);
   }
 
   const c99::Type_data_type ptr = c99::Pointer{.referenced_type = c99::UChar{}};
   Instrs init;
   std::vector<ir::Type_val> base_vals;
-  for (const auto& [f, _] : bases) {
+  for (const Form& f : bases) {
     const std::optional<ir::Type_val> v = emit_sum(f, ptr, first->iv, init);
     if (!v) {
       return false;

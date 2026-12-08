@@ -348,10 +348,11 @@ TEST_CASE("page loops sim: a copy into the object after another fuses with it") 
 
 // Loops in a row that don't continue each other stay apart. `gap`'s
 // second object starts a byte after the first ends, `between` stores
-// between the loops, `other` stores another value, and `byte` would
-// need a byte counter past 255. The two byte loops of `walk` fill one
-// array and fuse into one of 15 passes, after which `walk` returns both
-// counters.
+// between the loops, and `other` stores another value. `byte`'s loops
+// continue each other, but the fused loop would need a byte counter
+// past 255. The two byte loops of `walk` fill one array and fuse into
+// one of 15 passes, after which `walk` returns both counters. `keep`
+// returns a value that its second loop computes.
 TEST_CASE("page loops sim: loops in a row that don't continue each other") {
   const auto [a, b] = finished_paths(R"c(
         #include <stdint.h>
@@ -375,7 +376,16 @@ TEST_CASE("page loops sim: loops in a row that don't continue each other") {
         }
         void byte(void) {
             for (uint8_t i = 0; i < 200; i++) arr[i] = src[i];
-            for (uint8_t i = 0; i < 100; i++) arr[200 + i] = src[i];
+            for (uint8_t i = 0; i < 100; i++) arr[200 + i] = src[200 + i];
+        }
+        uint8_t keep(uint8_t x) {
+            uint8_t t = 0;
+            for (uint8_t i = 0; i < 10; i++) arr[i] = x;
+            for (uint8_t j = 0; j < 5; j++) {
+                t = (uint8_t)(x * 3 + 1);
+                arr[10 + j] = x;
+            }
+            return t;
         }
         uint8_t walk(void) {
             uint8_t i, j;
@@ -400,6 +410,7 @@ TEST_CASE("page loops sim: loops in a row that don't continue each other") {
             byte();
             sum = check(sum);
             sum = check(sum + walk());
+            sum = check(sum + keep(9));
             return (int)(sum & 0x7FFF);
         }
         )c");

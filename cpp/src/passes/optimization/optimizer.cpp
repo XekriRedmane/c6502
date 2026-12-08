@@ -43,6 +43,7 @@
 #include "passes/optimization/three_way_compare.h"
 #include "passes/optimization/truncate_extend_fold.h"
 #include "passes/optimization/unreachable_code_elimination.h"
+#include "passes/optimization/unreachable_paths.h"
 
 namespace c6502::passes {
 
@@ -106,6 +107,11 @@ PhaseDriver make_driver() {
       {"hoist_subtract_to_compare", &hoist_subtract_to_compare, "HoistSubtractToCompare"},
       {"hoist_divmod_pairs", &hoist_divmod_pairs, "HoistDivmodPairs"},
       {"count_loops_down", &count_loops_down, "CountLoopsDown"},
+      // After every pass that reads a value range, since the jumps into
+      // `unreachable()` are what bound the paths past them. Dropping a
+      // jump leaves its compare unread and can leave a block unreachable.
+      {"drop_unreachable_paths", &drop_unreachable_paths, "DropUnreachablePaths"},
+      {"eliminate_unreachable_code", &eliminate_unreachable_code, "EliminateUnreachableCode"},
       // static_indexed_access and recognize_indirect_indexed leave the
       // address arithmetic of each access they make indexed unread, and
       // in the asm optimizer its adds read the index, which keeps a loop

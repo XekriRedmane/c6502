@@ -38,6 +38,7 @@
 
 #include "errors.h"
 #include "pass_order.h"
+#include "passes/asm_dump.h"
 #include "passes/asm_liveness.h"
 #include "passes/optimization_asm/all_operands.h"
 #include "passes/optimization_asm/apply_coloring.h"
@@ -538,10 +539,13 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
     prog = apply_sub1_test_zero_peephole(std::move(prog));
     fn = std::move(std::get<ir::Function>(prog.top_level[0]));
   }
+  asm_dump::after("sub1_test_zero_peephole", fn);
   pass_order::ran("explicit_index_tests");
   fn = optimizer::explicit_index_tests(std::move(fn));
+  asm_dump::after("explicit_index_tests", fn);
   pass_order::ran("to_ssa");
   fn = to_ssa(fn, statics);
+  asm_dump::after("to_ssa", fn);
   // Forward and backward copy propagation and byte-granular dead code
   // elimination on the SSA form, to a fixed point. The forward pass
   // replaces uses by the copy's source, the backward one collapses the
@@ -556,13 +560,17 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
   while (true) {
     const std::vector<ir::Type_instruction> prev = fn.instructions;
     fn = copy_propagate(std::move(fn), statics);
+    asm_dump::after("copy_propagate", fn);
     fn = backward_copy_propagate(std::move(fn), statics);
+    asm_dump::after("backward_copy_propagate", fn);
     fn = byte_dce(std::move(fn), statics);
+    asm_dump::after("byte_dce", fn);
     // Collapse `Mov(Imm(0), A); Or(X, A)` to `Mov(X, A)` here, before
     // coalescing, so the cleaner chain of copies feeds the move
     // coalescing. or_zero_absorb.cpp says why this is apart from the
     // `const_arith_fold` pass after the coloring.
     fn = absorb_zero_load(std::move(fn));
+    asm_dump::after("absorb_zero_load", fn);
     if (fn.instructions == prev) {
       break;
     }
@@ -655,10 +663,12 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
   // they are `Mov(ZP($A), ZP($B))`, which the check on storage handles.
   pass_order::ran("apply_coloring");
   fn = apply_coloring(std::move(fn), coloring, local_pool);
+  asm_dump::after("apply_coloring", fn);
   pass_order::ran("from_ssa");
   NameSet frame = in_frame;
   frame.insert(coloring.spilled.begin(), coloring.spilled.end());
   fn = from_ssa(fn, &frame);
+  asm_dump::after("from_ssa", fn);
   return {std::move(fn), std::move(coloring)};
 }
 

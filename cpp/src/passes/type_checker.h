@@ -377,6 +377,7 @@ class TypeChecker {
   Type check_bin_to_bcd_call(c99_ast::FunctionCall& exp);
   Type check_bcd_call(c99_ast::FunctionCall& exp);
   Type check_bcd_ckd_call(c99_ast::FunctionCall& exp);
+  Type check_ckd_call(c99_ast::FunctionCall& exp);
   // Checks the packed BCD operands `exp.args[first:]` and converts them
   // to the result type, which is `target` when given and otherwise the
   // widest operand type. Returns the result type.

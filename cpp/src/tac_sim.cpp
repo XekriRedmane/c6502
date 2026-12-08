@@ -138,6 +138,10 @@ const char* binary_name(const ir::Type_binary_operator& op) {
     case K::BcdSubtract: return "BcdSubtract";
     case K::BcdAddCarry: return "BcdAddCarry";
     case K::BcdSubtractBorrow: return "BcdSubtractBorrow";
+    case K::AddCarry: return "AddCarry";
+    case K::SubtractBorrow: return "SubtractBorrow";
+    case K::AddOverflow: return "AddOverflow";
+    case K::SubtractOverflow: return "SubtractOverflow";
   }
   return "?";
 }
@@ -451,6 +455,16 @@ std::uint64_t eval_binary(const ir::Type_binary_operator& op, std::uint64_t a, s
     case K::BcdSubtract: return low64(builtin_functions::bcd_sub(Int(a), Int(b), w));
     case K::BcdAddCarry: return builtin_functions::bcd_add_carries(Int(a), Int(b), w) ? 1 : 0;
     case K::BcdSubtractBorrow: return builtin_functions::bcd_sub_borrows(Int(a), Int(b), w) ? 1 : 0;
+    case K::AddCarry: return Int(a) + Int(b) > Int(m) ? 1 : 0;
+    case K::SubtractBorrow: return a < b ? 1 : 0;
+    case K::AddOverflow:
+    case K::SubtractOverflow: {
+      const Int x = to_signed(a, w);
+      const Int y = to_signed(b, w);
+      const Int r = ir::kind(op) == K::AddOverflow ? x + y : x - y;
+      const Int top = Int(1) << (8 * w - 1);
+      return r < -top || r >= top ? 1 : 0;
+    }
     case K::Add: return (a + b) & m;
     case K::Subtract: return (a - b) & m;
     case K::Multiply: return (a * b) & m;
@@ -1409,6 +1423,9 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       // so SEI, CLI, PHP, and PLP change nothing it models.
       if (builtin_functions::is_status_builtin(c.name)) {
         return std::nullopt;
+      }
+      if (c.name == builtin_functions::kUnreachable) {
+        fail("the program reached unreachable(), which is undefined behavior");
       }
       // A function that resets the stacks discards every caller, as
       // its `LDX #$FF; TXS` does on the 6502.

@@ -182,10 +182,13 @@ struct Translator {
   // by the index of the instruction that lowers each.
   std::map<int, Rotation> rotations;
   std::map<int, DivmodPair> divmod_pairs;
-  // The indexes of the `BcdAdd` and `BcdSubtract` instructions that
-  // the `BcdAddCarry` or `BcdSubtractBorrow` of the same operands
-  // right before each lowers, as one chain (`plan_bcd_carries`).
-  std::set<int> bcd_fused_sums;
+  // The indexes of the sums and differences that the checked operation
+  // of the same operands right before each lowers, as one chain
+  // (`plan_checked_pairs`): a `BcdAdd` or `BcdSubtract` after its
+  // `BcdAddCarry` or `BcdSubtractBorrow`, and an `Add` or `Subtract`
+  // after its `AddCarry`, `SubtractBorrow`, `AddOverflow`, or
+  // `SubtractOverflow`.
+  std::set<int> checked_fused_sums;
   // Whether the function being translated takes an inline string in
   // the helper form, and so calls `inline_str_ret` before each return.
   bool fixes_return = false;
@@ -294,10 +297,16 @@ struct Translator {
   // the seconds of the pairs.
   std::pair<std::map<int, DivmodPair>, std::set<int>> plan_divmod_pairs(
       const std::vector<tac::Type_instruction>& instrs, const std::set<int>& exclude);
-  // Returns the indexes of the sums and differences that the carry or
-  // borrow before each can lower, leaving out those in `exclude`.
-  std::set<int> plan_bcd_carries(const std::vector<tac::Type_instruction>& instrs,
-                                 const std::set<int>& exclude);
+  // Returns the indexes of the sums and differences that the checked
+  // operation before each can lower, leaving out those in `exclude`.
+  std::set<int> plan_checked_pairs(const std::vector<tac::Type_instruction>& instrs,
+                                   const std::set<int>& exclude);
+  // Returns where the chain of the checked operation `dst = op(src1,
+  // src2)` at `tac_index` writes its sum or difference: the destination
+  // of the sum after it, when `checked_fused_sums` lowers that sum here,
+  // and otherwise a local of its own.
+  ir::Type_operand checked_sum_operand(const tac::Type_val& src1, const tac::Type_val& src2,
+                                       const tac::Type_val& dst);
   Instrs translate_divmod_pair(const tac::Type_val& src1, const tac::Type_val& src2,
                                const DivmodPair& pair);
   Instrs translate_binary(const tac::Type_binary_operator& op, const tac::Type_val& src1,

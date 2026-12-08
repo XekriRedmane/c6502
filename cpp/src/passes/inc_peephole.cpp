@@ -138,18 +138,11 @@ std::optional<Match> try_match(Instrs instrs, std::size_t start) {
     m.mem_ops.push_back(*next);
     m.consumed += 3;
   }
-  // The INC chain leaves C as it was, where the ADC chain sets it. A
-  // `BCC` over the next byte's `INC`, which carry_inc writes, reads the
-  // carry of the add's last byte.
-  if (!c_dead_at(instrs, start + m.consumed)) {
-    return std::nullopt;
-  }
-  const bool any_indexed = std::any_of(m.mem_ops.begin(), m.mem_ops.end(),
-                                       [](const ir::Type_operand& op) {
-                                         return is_x_indexed(op);
-                                       });
-  if (any_indexed && !(c_dead_at(instrs, start + m.consumed) &&
-                       v_dead_at(instrs, start + m.consumed))) {
+  // The INC chain leaves C and V as they were, where the ADC chain sets
+  // them. A `BCC` over the next byte's `INC`, which carry_inc writes,
+  // reads the carry of the add's last byte, and the `BVC` of a signed
+  // `ckd_add` reads its overflow.
+  if (!c_dead_at(instrs, start + m.consumed) || !v_dead_at(instrs, start + m.consumed)) {
     return std::nullopt;
   }
   return m;

@@ -1304,8 +1304,8 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
   divmod_pairs = std::move(pairs);
   rotate_skip.insert(pair_skip.begin(), pair_skip.end());
   exclude.insert(pair_skip.begin(), pair_skip.end());
-  bcd_fused_sums = plan_bcd_carries(instrs, exclude);
-  rotate_skip.insert(bcd_fused_sums.begin(), bcd_fused_sums.end());
+  checked_fused_sums = plan_checked_pairs(instrs, exclude);
+  rotate_skip.insert(checked_fused_sums.begin(), checked_fused_sums.end());
   for (int i = 0; i < static_cast<int>(instrs.size()); ++i) {
     prev_tac = i != 0 ? &instrs[i - 1] : nullptr;
     tac_list = &instrs;

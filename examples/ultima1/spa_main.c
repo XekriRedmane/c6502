@@ -356,9 +356,10 @@ static enum spa_step spa_loop(void)
     if (key == 0)
         return STEP_PHYSICS;
     spend_turn();
-    uint8_t cmd = get_command(key);
-    if (cmd == CMD_NONE)
+    struct command c = get_command(key);
+    if (c.none)
         return STEP_PHYSICS;
+    uint8_t cmd = c.cmd;
     if (cmd <= CMD_WEST && player.fuel == 0) {
         msg_print("~No fuel!!~Wilt thou drift forever?!?");
         return STEP_PHYSICS;

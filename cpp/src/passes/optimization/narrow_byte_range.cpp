@@ -2,15 +2,19 @@
 
 #include <cstddef>
 #include <optional>
+#include <set>
 #include <string>
 #include <utility>
 
 #include "bit_precise.h"
+#include "builtin_functions.h"
 #include "c99_ast.h"
 #include "errors.h"
+#include "passes/optimization/cfg.h"
 #include "passes/optimization/cmp_zero_jump_fold.h"
 #include "passes/optimization/strength_reduction.h"
 #include "passes/optimization/value_range.h"
+#include "passes/optimization/var_visit.h"
 
 namespace c6502::passes {
 
@@ -455,12 +459,148 @@ std::optional<ByteOperands> byte_compare(const ir::Type_val& a, const ir::Type_v
   return out;
 }
 
+// Returns whether no path from the instruction at `from` to the one at
+// `to` writes memory or the variable `name`: every instruction between
+// them only computes, reads, jumps, or returns, none of them writes
+// `name`, and each label between them is reached only from
+// instructions between them, so that every path from `from` to `to`
+// stays among them.
+bool no_write_between(const DefUseEnv& env, std::string_view name, std::size_t from,
+                      std::size_t to) {
+  std::set<std::string, std::less<>> inside;
+  for (std::size_t i = from + 1; i < to; ++i) {
+    const auto& ins = env.instructions[i];
+    if (!ins) {
+      return false;
+    }
+    for (const std::string_view def : defs_in(*ins)) {
+      if (def == name) {
+        return false;
+      }
+    }
+    switch (ir::kind(*ins)) {
+      case ir::Kind_instruction::Label:
+        inside.insert(std::get<ir::Label>(*ins).name);
+        break;
+      case ir::Kind_instruction::FunctionCall:
+        if (std::get<ir::FunctionCall>(*ins).name != builtin_functions::kUnreachable) {
+          return false;
+        }
+        break;
+      case ir::Kind_instruction::Binary:
+      case ir::Kind_instruction::Unary:
+      case ir::Kind_instruction::Copy:
+      case ir::Kind_instruction::Truncate:
+      case ir::Kind_instruction::ZeroExtend:
+      case ir::Kind_instruction::SignExtend:
+      case ir::Kind_instruction::IndexedLoad:
+      case ir::Kind_instruction::Phi:
+      case ir::Kind_instruction::Jump:
+      case ir::Kind_instruction::JumpIfTrue:
+      case ir::Kind_instruction::JumpIfFalse:
+      case ir::Kind_instruction::JumpIfCmp:
+      case ir::Kind_instruction::JumpIfMasked:
+      case ir::Kind_instruction::Ret:
+        break;
+      default:
+        return false;
+    }
+  }
+  for (std::size_t i = 0; i < env.instructions.size(); ++i) {
+    if (from < i && i < to) {
+      continue;
+    }
+    const auto& ins = env.instructions[i];
+    const std::string* target = ins ? tac_cfg::jump_target(*ins) : nullptr;
+    if (target != nullptr && inside.contains(*target)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// A store of a constant from 0 to 255, or of the zero extend of a byte,
+// to an element whose bytes above the first already hold zero writes
+// only the low byte. That is so when an
+// earlier load of the same element gave a value from 0 to 255, as a
+// test that `unreachable()` guards can prove, and no path from the load
+// to the store writes memory or the variable the store names. A scalar
+// static read through a pointer is such a variable, and a `Copy` writes
+// it.
+std::optional<DefUseRewrite> kept_high_store(const ir::IndexedSymbolStore& store, const Site& s) {
+  if (store.is_volatile || s.ctx.symbols == nullptr || s.ctx.ssa_dsts == nullptr ||
+      !std::holds_alternative<ir::Constant>(store.index)) {
+    return std::nullopt;
+  }
+  ir::Type_val low;
+  int width = 0;
+  if (const auto* c = std::get_if<ir::Constant>(&store.src)) {
+    const std::optional<asdl::Int> value = bit_precise::raw_value(c->const_);
+    const auto layout = bit_precise::integer_const_layout(c->const_);
+    width = layout ? layout->bytes : 0;
+    if (!value || *value < 0 || *value > 0xFF) {
+      return std::nullopt;
+    }
+    low = ir::Constant{.const_ = ir::ConstUChar{.value = *value}};
+  } else {
+    const auto* w = std::get_if<ir::Var>(&store.src);
+    const ir::Type_instruction* def =
+        w != nullptr && s.ctx.ssa_dsts->contains(w->name) ? s.env.def_of(*w) : nullptr;
+    const auto* ext = def != nullptr ? std::get_if<ir::ZeroExtend>(def) : nullptr;
+    const Symbol* sym = w != nullptr ? s.ctx.symbols->find(w->name) : nullptr;
+    if (ext == nullptr || sym == nullptr || is_volatile(sym->type)) {
+      return std::nullopt;
+    }
+    width = value_range::int_width(sym->type).value_or(0);
+    const auto* src = std::get_if<ir::Var>(&ext->src);
+    const Symbol* src_sym = src != nullptr ? s.ctx.symbols->find(src->name) : nullptr;
+    if (src_sym == nullptr || value_range::int_width(src_sym->type) != 1 ||
+        !s.ctx.ssa_dsts->contains(src->name)) {
+      return std::nullopt;
+    }
+    low = *src;
+  }
+  if (width < 2) {
+    return std::nullopt;
+  }
+  const auto at = static_cast<std::size_t>(s.use_idx);
+  for (std::size_t i = at; i-- > 0;) {
+    const auto& ins = s.env.instructions[i];
+    const auto* load = ins ? std::get_if<ir::IndexedLoad>(&*ins) : nullptr;
+    if (load == nullptr || load->name != store.name || !(load->index == store.index) ||
+        load->offset != store.offset || load->plane != 0 || load->is_volatile) {
+      continue;
+    }
+    const auto* v = std::get_if<ir::Var>(&load->dst);
+    const Symbol* v_sym = v != nullptr ? s.ctx.symbols->find(v->name) : nullptr;
+    if (v_sym == nullptr || value_range::int_width(v_sym->type) != width ||
+        !s.ctx.ssa_dsts->contains(v->name) || !no_write_between(s.env, store.name, i, at)) {
+      return std::nullopt;
+    }
+    const value_range::DefOf def_of = [&](const ir::Var& var) { return s.env.def_of(var); };
+    const value_range::Site site = range_site(s);
+    const auto r = value_range::range(*v, def_of, s.ctx.symbols, s.ctx.ssa_dsts, &site);
+    if (!r || r->lo < 0 || r->hi > 0xFF) {
+      return std::nullopt;
+    }
+    return DefUseRewrite::one(ir::IndexedSymbolStore{.name = store.name,
+                                                     .index = store.index,
+                                                     .src = std::move(low),
+                                                     .is_volatile = false,
+                                                     .offset = store.offset});
+  }
+  return std::nullopt;
+}
+
 std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
                                      const PassContext& ctx, std::size_t at,
                                      std::optional<value_range::Guards>& guards) {
   const Site s{ctx, env, static_cast<std::ptrdiff_t>(at), &guards};
   if (const auto* ext = std::get_if<ir::SignExtend>(&instr)) {
     return unsigned_extend(*ext, s);
+  }
+  if (const auto* store = std::get_if<ir::IndexedSymbolStore>(&instr)) {
+    return kept_high_store(*store, s);
   }
   if (const auto* jump = std::get_if<ir::JumpIfCmp>(&instr)) {
     if (!is_compare(ir::kind(jump->op))) {

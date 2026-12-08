@@ -25,13 +25,16 @@
 // symbol table that later ones read.
 #include "passes/optimized_front.h"
 
+#include <set>
 #include <utility>
 
 #include "pass_order.h"
 #include "passes/address_taken_zp.h"
+#include "passes/asm_dump.h"
 #include "passes/carry_return_choice.h"
 #include "passes/function_local_sizing.h"
 #include "passes/ir_check.h"
+#include "passes/local_slot_names.h"
 #include "passes/lower_data_load_address.h"
 #include "passes/nz_return.h"
 #include "passes/optimization/pool.h"
@@ -164,12 +167,14 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
                                      .slot_aliases = &aliases};
   asm_ast::Program asm0 = tac_to_asm::translate_program(tac, &symbols, &types, ctx, lowering);
   ir_check::check_asm(asm0, "tac_to_asm", /*pseudos=*/true);
+  asm_dump::section("tac_to_asm", asm0);
   AsmOptimizerOptions prelim_options;
   prelim_options.extra_statics = statics;
   prelim_options.param_layouts = &abi;
   prelim_options.symbols = &symbols;
   prelim_options.reserved_zp = zp.reserved;
   prelim_options.recursion_saves = &recursion;
+  asm_dump::section("the asm optimizer's run that sizes the pools", asm0);
   const OptimizedAsmProgram prelim = optimize_program(asm0, prelim_options);
   const OrderedMap<std::string, asdl::Int> local_bytes = compute_local_bytes(prelim.prog);
   const OrderedMap<std::string, asdl::Int> addr_taken_bytes =
@@ -208,6 +213,7 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
     local_pools = allocate_function_locals(tac, abi, combined, options);
     AsmOptimizerOptions final_options = prelim_options;
     final_options.local_pools = &local_pools;
+    asm_dump::section("the asm optimizer's run with the pools", asm0);
     final_ = optimize_program(asm0, final_options);
     auto grown = pool_shortfalls(prelim.colorings, final_.colorings, local_pools);
     for (const auto& [fn, extra] : address_taken_shortfalls(
@@ -226,8 +232,16 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
       final_.prog, acyclic_pools, final_.colorings, &symbols, &types);
   AddressTakenSymbols assignment_symbols;
   for (const auto& [fn, by_name] : assignments) {
+    std::set<std::string> taken;
+    const Coloring* coloring = final_.colorings.find(fn);
+    const std::vector<asdl::Int>* pool = local_pools.find(fn);
+    if (coloring != nullptr && pool != nullptr) {
+      for (const auto& [addr, name] : local_slot_names(fn, *coloring, *pool)) {
+        taken.insert(name);
+      }
+    }
     assignment_symbols.insert_or_assign(
-        fn, address_taken_zp::slot_symbols(fn, by_name, &symbols, &types));
+        fn, address_taken_zp::slot_symbols(fn, by_name, &symbols, &types, &taken));
   }
   const BareExitTables tables{.param_layouts = &abi,
                               .local_pools = &local_pools,
@@ -236,6 +250,7 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
   ir_check::check_asm(final_.prog, "the asm optimizer", /*pseudos=*/true);
   auto [asm1, dims_by_fn] = replace_program_bare_exit(std::move(final_.prog), statics, &symbols,
                                                       &types, &final_.colorings, tables);
+  asm_dump::after("replace_pseudoregisters", asm1);
   LocalSlots slots = local_slots(local_pools, final_.colorings, &assignments, &assignment_symbols);
   out.slot_symbols = merged(zp_slot_symbols, slots.slot_symbols);
   ByteNamesByFunction byte_names;
@@ -249,8 +264,10 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
   }
   pass_order::ran("lower_data_load_address");
   asm1 = lower_data_load_address(std::move(asm1), &out.slot_symbols, &byte_names);
+  asm_dump::after("lower_data_load_address", asm1);
   pass_order::ran("synthesize_prologue");
   out.prog = synthesize_program(std::move(asm1), dims_by_fn);
+  asm_dump::after("synthesize_prologue", out.prog);
   for (const auto& [name, addr] : merged(out.slot_symbols, zp.addrs)) {
     if (addr <= 0xFF) {
       out.zp_names.insert(name);

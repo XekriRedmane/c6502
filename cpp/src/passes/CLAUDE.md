@@ -100,7 +100,9 @@ doesn't show.
   a `Frame` or `Stack` byte through A before those peepholes run.
 - The generated code never reads a flag that an earlier operation set,
   except the carry of `return_bool_in_carry`, the carry of an
-  `in_carry` argument, the carry out of a checked BCD chain, and,
+  `in_carry` argument, the carry out of a checked BCD chain, the
+  carry or overflow that the `LDA #0; ROL A` or `BVC` after the ADC
+  or SBC chain of a `ckd_add` or `ckd_sub` reads, and,
   under `-O`, N and Z after a call of a function in
   `AsmContext::nz_returns` (nz_return.h). `apply_nz_returns` makes the
   callee set N and Z at its return, and `apply_tests_after_nz_calls`

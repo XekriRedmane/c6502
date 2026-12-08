@@ -305,7 +305,9 @@ void validate_eligibility(const LinkMetadata& merged) {
   }
   if (!indirect_fns.empty()) {
     link_error(
-        "function(s) contain IndirectCall and can't be linked under the private-pool model: " +
+        "function(s) in units compiled with -O that call through a function pointer (the "
+        "linker can't tell which functions such a call reaches, so it can't keep their "
+        "zero-page bytes apart; compile those units without -O): " +
         repr_sorted(indirect_fns));
   }
   const tac_ast::Program prog = synthesize(merged).prog;

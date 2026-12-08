@@ -191,8 +191,9 @@ TEST_CASE("validate_eligibility") {
   FunctionMeta b = def("b");
   b.indirect = true;
   CHECK(error_of([&] { linker::validate_eligibility(with_defs({z, b, def("c")})); }) ==
-        "LinkError: function(s) contain IndirectCall and can't be linked under the "
-        "private-pool model: ['b', 'z']");
+        "LinkError: function(s) in units compiled with -O that call through a function "
+        "pointer (the linker can't tell which functions such a call reaches, so it can't "
+        "keep their zero-page bytes apart; compile those units without -O): ['b', 'z']");
   FunctionMeta f = def("f");
   f.in_cycle = true;
   FunctionMeta g = def("g");

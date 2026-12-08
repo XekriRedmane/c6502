@@ -127,8 +127,9 @@ int main(void) {
     return 0;
 }
 )c";
-  // count_inc carries out of cnt[1] and cnt[2] and stops at 0x43,
-  // move_inc makes cnt[1] 0x01, and 0x43 - 0x50 borrows.
+  // count_inc carries out of cnt[1] and cnt[2] and stops at 0x43.
+  // move_inc makes cnt[1] 0x01, which sub_at(1, 1) takes back to 0x00
+  // with no borrow, and 0x43 - 0x50 borrows to leave 0x93.
   const std::vector<std::uint64_t> want = {0x00, 0x00, 0x00, 0x93, 1, 0};
   for (const bool optimize : {false, true}) {
     INFO("optimize=" << optimize);

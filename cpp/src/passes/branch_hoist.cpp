@@ -74,9 +74,10 @@ bool falls_through(const ir::Type_instruction& ins) {
 }
 
 // Returns whether only the branch at `b` enters the run of labels that
-// holds `instrs[t]`: no other branch, jump, jump table, or label operand
-// names one of them, and the instruction before the run doesn't fall
-// into it. Callers enter at a run that starts the function.
+// holds `instrs[t]`, and sets `*body` to the index after the run. No
+// other branch, jump, jump table, or label operand may name one of the
+// labels, and the instruction before the run can't fall into it. A run
+// that starts the function is entered by its callers.
 bool entered_only_by(const Instructions& instrs, const redundant_compare::LabelRefs& refs,
                      std::size_t b, std::size_t t, std::size_t* body) {
   std::size_t first = t;
@@ -104,11 +105,12 @@ bool entered_only_by(const Instructions& instrs, const redundant_compare::LabelR
   return true;
 }
 
-// Returns whether the branch at `b` ends a loop's test at its top: the
-// code from a label to `b` has no other way out, and an instruction
+// Returns whether the branch at `b` ends the test at the top of a loop.
+// The code from a label to `b` has no other way out, and an instruction
 // after `b` goes back to the label. `rotate_loop_test` moves such a
-// test to the bottom, and skips the test on the way in when it can
-// evaluate it there, which a load moved in front of the branch prevents.
+// test to the bottom of the loop, and skips the test on the way in when
+// its `entry_state` evaluates the test there, which a load moved in
+// front of the branch prevents.
 bool ends_top_test(const Instructions& instrs, const redundant_compare::LabelRefs& refs,
                    std::size_t b) {
   std::size_t k = b;
@@ -146,8 +148,9 @@ bool hoist_one(ir::Function& fn) {
       continue;
     }
     const Read flag = flag_read(branch->cond);
-    // Neither run can pass a label or the branch, since neither is an
-    // instruction that `keeps` accepts, so the two runs don't overlap.
+    // The run after the branch and the run at its target can't pass a
+    // label or a branch, since `keeps` accepts neither, so the two runs
+    // don't overlap.
     std::size_t n = 0;
     while (b + 1 + n < instrs.size() && body + n < instrs.size() &&
            instrs[b + 1 + n] == instrs[body + n] && keeps(instrs[body + n], flag)) {

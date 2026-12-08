@@ -25,7 +25,6 @@ bool is_slot(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP>(op); }
 
 bool foldable(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP, ir::IndexedData>(op); }
 
-// Returns the index register `op` is addressed with, if any.
 std::optional<ir::Kind_reg> index_of(const ir::Type_operand& op) {
   if (const auto* d = as<ir::IndexedData>(op)) {
     return ir::kind(d->index);
@@ -33,15 +32,12 @@ std::optional<ir::Kind_reg> index_of(const ir::Type_operand& op) {
   return std::nullopt;
 }
 
-// Returns whether `op` may go in `instr`: an operand indexed by Y can't
-// share a chain with the `LDY #off` of a soft-stack operand.
 bool fits(const ir::Type_operand& op, const ir::DecimalArith& instr) {
   return index_of(op) != ir::Kind_reg::Y || !decimal_arith::writes_y(instr);
 }
 
-// A copy between a slot and memory that isn't a slot of the chain,
-// `instrs[first..last]`: one memory-to-memory `Mov`, or a `Mov` through
-// A.
+// A copy between a slot and other memory at `instrs[first..last]`, which
+// is one memory-to-memory `Mov`, or a load into A and a store from A.
 struct Copy {
   ir::Type_operand mem;
   std::size_t first;
@@ -90,8 +86,9 @@ std::optional<Copy> store_from(const Instructions& instrs, std::size_t at,
   return Copy{.mem = store->dst, .first = at, .last = at + 1};
 }
 
-// The instructions a store may move up past: they don't branch, call,
-// or change the decimal flag.
+// Returns whether a store may move up past `ins`, which it may when
+// `ins` is a straight-line instruction that leaves the decimal flag
+// alone.
 bool passable(const ir::Type_instruction& ins) {
   return isa<ir::Mov, ir::ClearCarry, ir::SetCarry, ir::And, ir::Or, ir::Xor, ir::Add, ir::Sub,
              ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft, ir::RotateRight,
@@ -153,9 +150,8 @@ class Folder {
                  instrs.begin() + static_cast<std::ptrdiff_t>(copy.last + 1));
   }
 
-  // The slot the chain reads is written by the copy just before it. The
-  // chain overwrites a slot it also writes, and any other slot has to be
-  // dead after it.
+  // Folds the copy just before the chain into the slot of `left`. The
+  // slot has to be dead after the chain unless the chain also writes it.
   bool fold_left(std::size_t i, const ir::DecimalArith& d) {
     const ir::Type_operand& slot = d.left[0];
     if (i == 0 || !is_slot(slot) || d.right[0] == slot) {
@@ -171,9 +167,9 @@ class Folder {
     return true;
   }
 
-  // The store of the slot the chain writes moves into the chain, past the
-  // instructions between them. With none between, A holds the sum after
-  // either form, and otherwise it has to be dead.
+  // Folds the store of the slot in `dst` into the chain, moving it up past
+  // the instructions between them. With none between, A holds the sum
+  // after either form, and otherwise A has to be dead after the store.
   bool fold_dst(std::size_t i, const ir::DecimalArith& d) {
     const Instructions& instrs = fn_.instructions;
     const ir::Type_operand& slot = d.dst[0];

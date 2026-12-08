@@ -9,8 +9,9 @@ using c6502::asm_text::dump;
 using c6502::asm_text::function;
 
 TEST_CASE("index_swap indexes with Y when the value loaded through the index goes to X") {
-  // window_row: the high byte of the result goes to X, so the index
-  // goes in Y and the high byte is loaded straight into X.
+  // The code is window_row's (examples/ultima1/stuph_draw.c). The high
+  // byte of the result goes to X, so the index goes in Y and the high
+  // byte is loaded straight into X.
   const auto in = function(R"(
     Mov(Reg(A) Reg(X) false) Mov(IndexedData("lo" 0 X) Reg(A) false)
     Mov(IndexedData("hi" 0 X) Reg(Y) false) ClearCarry Add(Data("w" 0) Reg(A))

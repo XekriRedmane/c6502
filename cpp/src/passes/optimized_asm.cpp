@@ -124,7 +124,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
   // bcd_in_place puts the first `IndexedData` operands in a
   // `DecimalArith`, so it runs after the passes that rewrite operands,
-  // and before jump_table_returns, since it follows the slots' liveness.
+  // and before jump_table_returns, since it reads the slots' liveness.
   pass_order::ran("bcd_in_place");
   prog = apply_bcd_in_place(std::move(prog), ctx, args.slot_symbols);
   // jump_table_returns runs after the last passes that read liveness,

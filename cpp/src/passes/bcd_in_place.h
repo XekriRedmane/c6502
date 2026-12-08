@@ -15,15 +15,16 @@ namespace c6502::passes {
 // store folds into `dst` when its slot is dead after the store, and N
 // and Z are too, since the 6502 sets them from the binary sum after a
 // decimal `ADC` where the code before set them with an `LDA` of the
-// result. The store may come after instructions that neither touch the
-// destination, its index register, or the slot, nor need A, as the carry
-// capture of `__c6502_bcd_ckd_add` does, which reads the carry the add
-// leaves.
+// result. The store may come after straight-line instructions that
+// don't touch the destination or the slot and don't write the
+// destination's index register, such as the carry capture of
+// `__c6502_bcd_ckd_add`. A has to be dead after such a store, since A
+// no longer holds the sum there.
 //
-// The operands it folds in are `Data`, `ZP`, and `IndexedData`, which
-// only this pass puts in a `DecimalArith`, so it runs after every pass
-// that rewrites operands. An `IndexedData` indexed by Y stays out of a
-// chain with a soft-stack operand, whose `LDY #off` would change Y.
+// The operands it folds in are `Data`, `ZP`, and `IndexedData` bytes,
+// and no other pass puts an `IndexedData` in a `DecimalArith`. An
+// `IndexedData` indexed by Y stays out of a chain with a soft-stack
+// operand, whose `LDY #off` would change Y.
 // `slot_symbols` gives the zero-page address of each slot symbol.
 asm_ast::Program apply_bcd_in_place(asm_ast::Program prog, const AsmContext& ctx,
                                     const SymbolAddrs& slot_symbols);

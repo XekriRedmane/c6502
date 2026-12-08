@@ -72,7 +72,8 @@ bool swappable(const ir::Type_instruction& ins, const SymbolAddrs* zp_symbols) {
             ir::Pseudo>(op)) {
       ok = false;
     } else if (const auto* d = as<ir::IndexedData>(op)) {
-      // `STX abs,Y` and the read-modify-writes `abs,Y` don't exist.
+      // `STX abs,Y`, `BIT abs,Y`, and the read-modify-writes on `abs,Y`
+      // don't exist.
       const auto* mov = as<ir::Mov>(ins);
       ok = ok && !in_zero_page(d->name, zp_symbols) && !rmw(ins) && !isa<ir::BitTest>(ins) &&
            !(mov != nullptr && &op == &mov->dst && !is_reg_a(mov->src));
@@ -95,7 +96,7 @@ bool writes(const ir::Type_instruction& ins, R reg) {
   return dst != nullptr && reg_of(*dst) == reg;
 }
 
-// Returns whether a load of `reg` reads neither X nor Y.
+// Returns whether `ins` loads `reg` without reading X or Y.
 bool fresh_load(const ir::Type_instruction& ins, R reg) {
   const auto* mov = as<ir::Mov>(ins);
   if (mov == nullptr || reg_of(mov->dst) != reg) {

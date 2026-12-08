@@ -7,6 +7,11 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 58;
 signed char g1 = 99;
 unsigned long g2 = 16;
+int tbox = 9;
+unsigned char tcount;
+int (*gp)(_BitInt(12), _BitInt(12), unsigned int, unsigned int);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
@@ -22,6 +27,10 @@ int f4(_BitInt(12) p0, _BitInt(12) p1, unsigned int p2, unsigned int p3) {
     unsigned char l2 = ((((32767) == (100))) >= (g1));
     return ((((g0) << ((l2) & 7))) == (((p1) || (p1))));
 }
+int tail_g(void) { return gp((_BitInt(12))29, (_BitInt(12))34, (unsigned int)198, (unsigned int)67); }
+int tail_p(int (*f)(_BitInt(12), _BitInt(12), unsigned int, unsigned int)) { return f((_BitInt(12))29, (_BitInt(12))34, (unsigned int)198, (unsigned int)67); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 struct s4 f3(unsigned _BitInt(18) p0) {
     long l0 = ((((g1) % ((g2) | 1))) % ((g0) | 1));
     long l1 = ((((32767) >= (0))) && (((g0) <= (g2))));
@@ -56,8 +65,13 @@ struct s4 f0(int p0, register unsigned char p1, long p2, unsigned long p3, unsig
     return (struct s4){(unsigned char)(p2), (int)(((((p1) || (p3))) & (((l1) / ((g1) | 1)))))};
 }
 int main(void) {
+    gp = f4;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     struct s4 m = f0(273, 104, 74, 264, 223, "\x7F\x05x");
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
+    r ^= (long)tail_g() ^ (long)tail_p(f4) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

@@ -2,7 +2,9 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-g0	EQU	$26
+gv	EQU	$26
+g0	EQU	$28
+tcount	EQU	$29
 __local_f5__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
 __local_f5__1	EQU	$81
@@ -28,6 +30,7 @@ __local_f2__ps	EQU	$8E
 __local_f2__1	EQU	$8F
 
 ; @zp-link-meta-begin
+; def bump_v params= locals= indirect=false in_cycle=false
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__0,__local_f2__l0,__local_f2__ps,__local_f2__1 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,,,S,S nz=true
 ; def f3 params= locals= indirect=true in_cycle=false
@@ -36,6 +39,9 @@ __local_f2__1	EQU	$8F
 ; def main params= locals= indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
+; def tail_g params= locals= indirect=true in_cycle=false
+; def tail_p params= locals= indirect=true in_cycle=false
+; def tail_v params= locals= indirect=true in_cycle=false
 ; call f1 -> f3
 ; call f1 -> sfwd
 ; call f1 -> ssum
@@ -45,18 +51,29 @@ __local_f2__1	EQU	$8F
 ; call main -> f3
 ; call main -> sfwd
 ; call main -> ssum
+; call main -> tail_g
+; call main -> tail_p
+; call main -> tail_v
 ; call sfwd -> ssum
 ; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
 ; item f5 section=.text local=true zero=false
+; item tail_g section=.text local=false zero=false
+; item tail_p section=.text local=false zero=false
+; item bump_v section=.text local=false zero=false
+; item tail_v section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item ssum@str0 section=.text local=true zero=false merge=true
 ; item main section=.text local=false zero=false
+; item tbox section=.data local=false zero=false
+; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=1 at=auto def=true init=$4E weight=53
+; zp tcount size=1 at=auto def=true init=$00 weight=3
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack
 ; @zp-link-meta-end
@@ -205,6 +222,153 @@ f5:
    TAX
    PLA
    RTS
+
+tail_g:
+   SUBROUTINE
+
+   SEC
+   LDA   SSP
+   SBC   #$0A
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$93
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   LDA   #$28
+   INY
+   STA   (SSP),Y
+   LDA   #$DE
+   INY
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   #<tbox
+   INY
+   STA   (SSP),Y
+   LDA   #>tbox
+   INY
+   STA   (SSP),Y
+   LDA   #$1F
+   INY
+   STA   (SSP),Y
+   LDA   gp
+   STA   DPTR
+   LDA   gp+1
+   STA   DPTR+1
+   JMP   (DPTR)
+
+tail_p:
+   SUBROUTINE
+
+   ; prologue: 2 arg bytes, 0 local bytes
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   FP
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   FP+1
+   INY
+   STA   (SSP),Y
+   LDA   SSP
+   STA   FP
+   LDA   SSP+1
+   STA   FP+1
+
+   SEC
+   LDA   SSP
+   SBC   #$0A
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$93
+   DEY
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   LDA   #$28
+   INY
+   STA   (SSP),Y
+   LDA   #$DE
+   INY
+   STA   (SSP),Y
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDA   #<tbox
+   INY
+   STA   (SSP),Y
+   LDA   #>tbox
+   INY
+   STA   (SSP),Y
+   LDA   #$1F
+   INY
+   STA   (SSP),Y
+   LDY   #$03
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   JSR   icall
+
+   ; epilogue
+   PHA
+   TXA
+   PHA
+   CLC
+   LDA   FP
+   ADC   #$04
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   LDY   #$01
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   TAX
+   PLA
+   RTS
+
+bump_v:
+   SUBROUTINE
+
+   LDA   tcount
+   CLC
+   ADC   #$07
+   STA   tcount
+   RTS
+
+tail_v:
+   SUBROUTINE
+
+   JMP   (gv)
 
 f4:
    SUBROUTINE
@@ -1093,16 +1257,16 @@ ssum@str0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 5 local bytes, 5 callee-saved bytes
+   ; prologue: 0 arg bytes, 8 local bytes, 8 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$07
+   SBC   #$0A
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$06
+   LDY   #$09
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1126,7 +1290,26 @@ main:
    LDA   $C4
    INY
    STA   (FP),Y
+   LDA   $C5
+   INY
+   STA   (FP),Y
+   LDA   $C6
+   INY
+   STA   (FP),Y
+   LDA   $C7
+   INY
+   STA   (FP),Y
 
+   LDA   #<f5
+   STA   gp
+   LDA   #>f5
+   STA   gp+1
+   LDA   #<bump_v
+   STA   gv
+   LDA   #>bump_v
+   STA   gv+1
+   JSR   tail_v
+   JSR   tail_v
    LDA   g0
    CMP   g0
    BEQ   .cmp_true@31
@@ -1295,26 +1478,95 @@ main:
    STA   HARGS+3
    JSR   udivmod16
    LDA   HARGS+4
-   STA   $8F
+   STA   $90
    LDA   HARGS+5
-   STA   $8E
+   STA   $8F
    BMI   .sx_neg@37
    LDA   #$00
    BEQ   .sx_done@38
 .sx_neg@37:
    LDA   #$FF
 .sx_done@38:
-   STA   $90
+   STA   $8E
    STA   $8D
    LDA   g0
    STA   $8C
-   LDA   $8F
-   EOR   $8C
-   STA   $8F
-   STA   HARGS
    LDA   $90
+   EOR   $8C
+   STA   $C7
+   LDA   $8F
+   STA   $C6
+   LDA   $8E
+   STA   $C5
+   STA   $C4
+   JSR   tail_g
+   STA   $C3
+   STX   $C2
+   TXA
+   BMI   .sx_neg@39
+   LDA   #$00
+   BEQ   .sx_done@40
+.sx_neg@39:
+   LDA   #$FF
+.sx_done@40:
+   STA   $C1
+   STA   $C0
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #<f5
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #>f5
+   INY
+   STA   (SSP),Y
+   JSR   tail_p
+   STA   $8F
+   STX   $8E
+   TXA
+   BMI   .sx_neg@41
+   LDA   #$00
+   BEQ   .sx_done@42
+.sx_neg@41:
+   LDA   #$FF
+.sx_done@42:
+   STA   $8D
+   STA   $8C
+   LDA   $C3
+   EOR   $8F
+   STA   $8F
+   LDA   $C2
+   EOR   $8E
+   STA   $8E
+   LDA   $C1
+   EOR   $8D
+   STA   $8D
+   LDA   $C0
+   EOR   $8C
+   STA   $90
+   LDA   $8F
+   EOR   tcount
+   STA   $8F
+   LDA   $90
+   STA   $8C
+   LDA   $C7
+   EOR   $8F
+   STA   $8F
+   LDA   $C6
+   EOR   $8E
+   STA   $8E
+   LDA   $C5
+   EOR   $8D
    STA   HARGS+2
+   LDA   $C4
+   EOR   $8C
    STA   HARGS+3
+   LDA   $8F
+   STA   HARGS
    LDA   $8E
    STA   HARGS+1
    LDA   #$10
@@ -1351,9 +1603,18 @@ main:
    INY
    LDA   (FP),Y
    STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
+   INY
+   LDA   (FP),Y
+   STA   $C6
+   INY
+   LDA   (FP),Y
+   STA   $C7
    CLC
    LDA   FP
-   ADC   #$07
+   ADC   #$0A
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -1371,9 +1632,19 @@ main:
    PLA
    RTS
 
+tbox:
+   DC.W  $0009
+
+gp:
+   DS.B  2
+
 __zp_init:
    SUBROUTINE
 
+   LDA   #$00
+   STA   tcount
+   STA   gv
+   STA   gv+1
    LDA   #$4E
    STA   g0
    RTS

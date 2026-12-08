@@ -7,6 +7,11 @@ struct s5 { long a; unsigned char b; int c; };
 long g0 = 179;
 signed char g1 = 45;
 unsigned int g2 = 57;
+int tbox = 9;
+unsigned char tcount;
+int (*gp)(void);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
@@ -28,6 +33,10 @@ static int f5(void) {
     long l1 = 3;
     return ((g0) >> ((((l0) + (g1))) & 7));
 }
+int tail_g(void) { return gp(); }
+int tail_p(int (*f)(void)) { return f(); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 struct s1 f4(signed char p0, unsigned long p1, unsigned char py) {
     int l0 = p1;
     l0 += py + (((p0) % ((p0) | 1)));
@@ -72,8 +81,13 @@ long f1(unsigned long p0, unsigned long p1) {
     return g0;
 }
 int main(void) {
+    gp = f5;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     int mbox = 5;
     long r = (long)f0(&mbox, 69);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
+    r ^= (long)tail_g() ^ (long)tail_p(f5) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

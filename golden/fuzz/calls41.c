@@ -6,6 +6,11 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned int g0 = 42;
 unsigned _BitInt(42) g1 = 147;
+int tbox = 9;
+unsigned char tcount;
+int (*gp)(signed char, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int f5(signed char p0, unsigned char py) {
     unsigned int l0 = g0;
     unsigned _BitInt(42) l1 = ((((g1) - (p0))) * (((1) >= (2))));
@@ -14,6 +19,10 @@ int f5(signed char p0, unsigned char py) {
     l0 += py + (((long)(g0)));
     return ((g0) % ((l1) | 1));
 }
+int tail_g(void) { return gp((signed char)106, (unsigned char)137); }
+int tail_p(int (*f)(signed char, unsigned char)) { return f((signed char)106, (unsigned char)137); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 struct s2 f4(int * pp, signed char p0) {
     unsigned long l0 = g1;
     unsigned char l1 = ((((l0) > (7))) % ((g0) | 1));
@@ -65,7 +74,12 @@ bool f0(signed char p0, unsigned int p1, signed char p2) {
     return ((p2) >> ((((l3) | (l2))) & 7));
 }
 int main(void) {
+    gp = f5;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0(42, 178, 260);
     r ^= (long)g0 ^ (long)g1;
+    r ^= (long)tail_g() ^ (long)tail_p(f5) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

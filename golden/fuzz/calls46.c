@@ -1,11 +1,20 @@
 signed char g0 = 150;
 long g1 = 58;
+int tbox = 9;
+unsigned char tcount;
+unsigned char (*gp)(int, long, int, unsigned long);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 unsigned char f2(int p0, long p1, int p2, unsigned long p3) {
     unsigned char l0 = ((((p3) == (g0))) <= (((p2) == (100))));
     unsigned char l1 = ((((g0) < (g1))) > (p0));
     long l2 = p2;
     return ((((p0) >> ((p2) & 7))) ^ (((32767) | (p0))));
 }
+unsigned char tail_g(void) { return gp((int)66, (long)136, (int)190, (unsigned long)12); }
+unsigned char tail_p(unsigned char (*f)(int, long, int, unsigned long)) { return f((int)66, (long)136, (int)190, (unsigned long)12); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 int f1(unsigned char py) {
     signed char l0 = g0;
     unsigned char l1 = ((((g1) <= (g0))) < (((g0) <= (g0))));
@@ -24,8 +33,13 @@ long f0(int * pp) {
     return (*pp);
 }
 int main(void) {
+    gp = f2;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     int mbox = 5;
     long r = (long)f0(&mbox);
     r ^= (long)g0 ^ (long)g1;
+    r ^= (long)tail_g() ^ (long)tail_p(f2) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

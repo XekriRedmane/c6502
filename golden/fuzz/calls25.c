@@ -5,6 +5,11 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 78;
+int tbox = 9;
+unsigned char tcount;
+int (*gp)(int, unsigned char, unsigned long, int *, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
@@ -23,6 +28,10 @@ static int f5(int p0, unsigned char p1, unsigned long p2, int * pp, unsigned cha
     l0 += py + (((p0) >= (3)));
     return 0;
 }
+int tail_g(void) { return gp((int)147, (unsigned char)296, (unsigned long)222, &tbox, (unsigned char)31); }
+int tail_p(int (*f)(int, unsigned char, unsigned long, int *, unsigned char)) { return f((int)147, (unsigned char)296, (unsigned long)222, &tbox, (unsigned char)31); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 struct s3 f4(signed char p0, unsigned long p1, unsigned long p2, signed char p3) {
     unsigned char l0 = ((signed char)(((p1) << ((p1) & 7))));
     long l1 = g0;
@@ -80,7 +89,12 @@ static int f0(unsigned char py) {
     return ((((l0) + (l0))) / ((((g0) + (3))) | 1));
 }
 int main(void) {
+    gp = f5;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0(233);
     r ^= (long)g0;
+    r ^= (long)tail_g() ^ (long)tail_p(f5) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

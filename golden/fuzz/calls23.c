@@ -1,4 +1,9 @@
 signed char g0 = 151;
+int tbox = 9;
+unsigned char tcount;
+unsigned int (*gp)(signed char, unsigned char, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
 static unsigned int f4(signed char p0, unsigned char p1, unsigned char py) {
     unsigned long l0 = ((g0) >= (p0));
@@ -9,6 +14,10 @@ static unsigned int f4(signed char p0, unsigned char p1, unsigned char py) {
     l2 += rec(3, (int)(l1));
     return ((((p1) < (1000))) ^ (((l1) * (l0))));
 }
+unsigned int tail_g(void) { return gp((signed char)9, (unsigned char)254, (unsigned char)54); }
+unsigned int tail_p(unsigned int (*f)(signed char, unsigned char, unsigned char)) { return f((signed char)9, (unsigned char)254, (unsigned char)54); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 unsigned long f3(unsigned int p0, signed char p1, long p2) {
     unsigned int l0 = ((((1) < (p1))) || (((p1) < (1))));
     unsigned long l1 = ((((p2) + (g0))) + ((!3)));
@@ -56,8 +65,13 @@ bool f0(int * pp, unsigned long p0) {
     return ((((g0) * (g0))) > (((l1) << ((2) & 7))));
 }
 int main(void) {
+    gp = f4;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     int mbox = 5;
     long r = (long)f0(&mbox, 105);
     r ^= (long)g0;
+    r ^= (long)tail_g() ^ (long)tail_p(f4) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

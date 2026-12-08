@@ -1,5 +1,10 @@
 signed char g0 = 35;
 signed char g1 = 153;
+int tbox = 9;
+unsigned char tcount;
+unsigned long (*gp)(int, unsigned _BitInt(17), long, int, int *);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
 unsigned long f3(int p0, unsigned _BitInt(17) p1, long p2, int p3, int * pp) {
     unsigned int l0 = ((p0) && (((unsigned int)(p3))));
@@ -9,6 +14,10 @@ unsigned long f3(int p0, unsigned _BitInt(17) p1, long p2, int p3, int * pp) {
     l0 += rec(3, (int)(((3) + (l1))));
     return ((((3) > (p0))) - (((g0) != (l0))));
 }
+unsigned long tail_g(void) { return gp((int)177, (unsigned _BitInt(17))138, (long)200, (int)80, &tbox); }
+unsigned long tail_p(unsigned long (*f)(int, unsigned _BitInt(17), long, int, int *)) { return f((int)177, (unsigned _BitInt(17))138, (long)200, (int)80, &tbox); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 unsigned _BitInt(17) f2(const char *ps [[c6502::inline_string]], int * pp, int p0, int p1) {
     _BitInt(9) l0 = p1;
     long l1 = p1;
@@ -44,7 +53,12 @@ unsigned int f0(void) {
     return ((((3) / ((l2) | 1))) <= (l3));
 }
 int main(void) {
+    gp = f3;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0();
     r ^= (long)g0 ^ (long)g1;
+    r ^= (long)tail_g() ^ (long)tail_p(f3) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

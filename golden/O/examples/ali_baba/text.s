@@ -490,19 +490,16 @@ num_to_decimal:
    TXA
    LSR
    TAY
-   LDA   __local_num_to_decimal__packed,Y
-   STA   __local_num_to_decimal__value_1
    TXA
    LSR
+   LDA   __local_num_to_decimal__packed,Y
    BCC   .cond_else@0
-   LDA   __local_num_to_decimal__value_1
    LSR
    LSR
    LSR
    LSR
    JMP   .cond_end@1
 .cond_else@0:
-   LDA   __local_num_to_decimal__value_1
    AND   #$0F
 .cond_end@1:
    STA   __local_num_to_decimal__value_1

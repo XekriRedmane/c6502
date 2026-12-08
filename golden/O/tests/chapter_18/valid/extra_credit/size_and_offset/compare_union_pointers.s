@@ -65,12 +65,11 @@ main:
    JSR   main@run0
    LDA   #>my_union
    SBC   #>my_union
-   BCS   .if_end@5
    LDX   #$00
+   BCS   .if_end@5
    LDA   #$06
    RTS
 .if_end@5:
-   LDX   #$00
    TXA
    RTS
 

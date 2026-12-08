@@ -1171,7 +1171,6 @@ shop_buy_handler:
    ADC   LOCATION_STYLE_BITS
    JMP   .i7_loop@9_continue
 .shop_buy_handler@rot@6:
-   TYA
    SBC   #$10
 .i7_loop@9_continue:
    TAY
@@ -1183,8 +1182,8 @@ shop_buy_handler:
    AND   #$07
    STA   __local_shop_buy_handler__0
    CMP   __local_shop_buy_handler__2
-   BCS   .shop_buy_handler@rot@6
    TYA
+   BCS   .shop_buy_handler@rot@6
    LDY   #$08
    STA   (ENTITY_PTR),Y
    LDY   #$0B

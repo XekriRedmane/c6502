@@ -136,8 +136,9 @@ TEST_CASE("object_byte_view: 2-byte elements are indexed") {
   const std::string asm_text =
       suite::codegen(kPrelude + "uint16_t f(uint8_t i) { return ((uint16_t *)&S)[i]; }\n", true);
   const std::string body = function(asm_text, "f");
-  CHECK(suite::contains(body, "S,X"));
-  CHECK(suite::contains(body, "S+1,X"));
+  // The high byte of the result goes to X, so the index is in Y.
+  CHECK(suite::contains(body, "S,Y"));
+  CHECK(suite::contains(body, "S+1,Y"));
 }
 
 TEST_CASE("object_byte_view: an automatic object keeps the pointer access") {

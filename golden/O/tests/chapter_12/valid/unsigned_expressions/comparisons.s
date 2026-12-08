@@ -111,12 +111,11 @@ main:
    RTS
 .if_end@14:
    JSR   main@run0
-   BCS   .if_end@15
    LDX   #$00
+   BCS   .if_end@15
    LDA   #$10
    RTS
 .if_end@15:
-   LDX   #$00
    TXA
    RTS
 

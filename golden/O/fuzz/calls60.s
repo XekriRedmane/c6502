@@ -515,15 +515,14 @@ f0:
    ADC   __local_f0__r_2
    CLC
    ADC   __local_f0__l0
-   STA   __local_f0__l0
+   PHA
    JSR   f2
+   PLA
    BCC   .if_else@17
-   LDA   __local_f0__l0
    CLC
    ADC   #$03
    JMP   .if_end@16
 .if_else@17:
-   LDA   __local_f0__l0
    EOR   #$05
 .if_end@16:
    STA   __local_f0__l0

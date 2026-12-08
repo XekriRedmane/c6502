@@ -10,6 +10,7 @@
 #include "doctest.h"
 #include "errors.h"
 #include "passes/asm_context.h"
+#include "passes/branch_hoist.h"
 #include "passes/branch_invert.h"
 #include "passes/branch_thread.h"
 #include "passes/branch_through_jump.h"
@@ -271,6 +272,88 @@ TEST_CASE("join_sink leaves a join it can't move a copy into") {
       Mov(Reg(A) Data("s" 0) false) Jump(".end" []) Label(".x")
       Mov(Reg(A) Data("s" 0) false) Label(".end") Return(false false false))");
     CHECK(dump(apply_join_sink(in)) == dump(in));
+  }
+}
+
+TEST_CASE("branch_hoist moves the setup both ways start with above the branch") {
+  const auto in = function(R"(
+    Compare(Reg(A) Imm(3)) Branch(CC ".e") Mov(Reg(A) Reg(X) false) Push(Reg(A))
+    Mov(Data("t" 0) Reg(Y) false) Inc(Reg(X)) Pop(Reg(A)) Jump("tick" [])
+    Label(".e") Mov(Reg(A) Reg(X) false) Push(Reg(A)) Mov(Data("t" 0) Reg(Y) false)
+    Inc(Reg(X)) Pop(Reg(A)) Jump("tick_snd" []))");
+  const auto want = function(R"(
+    Compare(Reg(A) Imm(3)) Mov(Reg(A) Reg(X) false) Push(Reg(A))
+    Mov(Data("t" 0) Reg(Y) false) Inc(Reg(X)) Pop(Reg(A)) Branch(CC ".e")
+    Jump("tick" []) Label(".e") Jump("tick_snd" []))");
+  CHECK(dump(apply_branch_hoist(in)) == dump(want));
+}
+
+TEST_CASE("branch_hoist stops at an instruction that changes the branch's flag") {
+  SUBCASE("a CLC before a branch on C") {
+    const auto in = function(R"(
+      Branch(CS ".e") Mov(Data("a" 0) Reg(A) false) ClearCarry Return(false false false)
+      Label(".e") Mov(Data("a" 0) Reg(A) false) ClearCarry Call("f" [] [] None)
+      Return(false false false))");
+    const auto want = function(R"(
+      Mov(Data("a" 0) Reg(A) false) Branch(CS ".e") ClearCarry Return(false false false)
+      Label(".e") ClearCarry Call("f" [] [] None) Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(want));
+  }
+  SUBCASE("an INC of A, which is CLC; ADC #1, before a branch on C") {
+    const auto in = function(R"(
+      Branch(CC ".e") Inc(Reg(A)) Return(false false false)
+      Label(".e") Inc(Reg(A)) Call("f" [] [] None) Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(in));
+  }
+  SUBCASE("a load before a branch on Z, after a store") {
+    const auto in = function(R"(
+      Branch(EQ ".e") Mov(Reg(A) Data("s" 0) false) Mov(Data("t" 0) Reg(A) false)
+      Return(false false false) Label(".e") Mov(Reg(A) Data("s" 0) false)
+      Mov(Data("t" 0) Reg(A) false) Call("f" [] [] None) Return(false false false))");
+    const auto want = function(R"(
+      Mov(Reg(A) Data("s" 0) false) Branch(EQ ".e") Mov(Data("t" 0) Reg(A) false)
+      Return(false false false) Label(".e") Mov(Data("t" 0) Reg(A) false)
+      Call("f" [] [] None) Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(want));
+  }
+  SUBCASE("a store through a pointer, whose LDY #off sets N and Z") {
+    const auto in = function(R"(
+      Branch(NE ".e") Mov(Reg(A) Indirect(2) false) Return(false false false)
+      Label(".e") Mov(Reg(A) Indirect(2) false) Call("f" [] [] None)
+      Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(in));
+  }
+}
+
+TEST_CASE("branch_hoist leaves a way that something else enters") {
+  SUBCASE("the instruction before the target falls into it") {
+    const auto in = function(R"(
+      Branch(CC ".e") Mov(Reg(A) Data("s" 0) false) Label(".e")
+      Mov(Reg(A) Data("s" 0) false) Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(in));
+  }
+  SUBCASE("a jump also goes to the target") {
+    const auto in = function(R"(
+      Branch(CC ".e") Mov(Reg(A) Data("s" 0) false) Return(false false false)
+      Label(".e") Mov(Reg(A) Data("s" 0) false) Jump(".e" []))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(in));
+  }
+  SUBCASE("the fall-through starts with a label") {
+    const auto in = function(R"(
+      Branch(CC ".e") Label(".f") Mov(Reg(A) Data("s" 0) false) Jump(".f" [])
+      Label(".e") Mov(Reg(A) Data("s" 0) false) Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(in));
+  }
+  SUBCASE("the branch ends a loop's test at its top") {
+    // A load between the CPX and the BCS would keep rotate_loop_test
+    // from skipping the test on the way into the loop (resurrect in
+    // examples/ultima1/out_main.c).
+    const auto in = function(R"(
+      Mov(Imm(1) Reg(X) false) Label(".top") Compare(Reg(X) Imm(16)) Branch(CS ".out")
+      Mov(Imm(0) Reg(A) false) Mov(Reg(A) IndexedData("p" 0 X) false) Inc(Reg(X))
+      Jump(".top" []) Label(".out") Mov(Imm(0) Reg(A) false) Mov(Reg(A) Data("s" 0) false)
+      Return(false false false))");
+    CHECK(dump(apply_branch_hoist(in)) == dump(in));
   }
 }
 

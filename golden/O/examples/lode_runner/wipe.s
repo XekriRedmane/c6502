@@ -357,7 +357,6 @@ div_by_7:
    STA   __local_div_by_7__d_1
    BNE   .loop@0_start
 .div_by_7@rot@0:
-   TXA
    ASL
    TAX
    LDA   __local_div_by_7__n
@@ -380,8 +379,8 @@ div_by_7:
    CMP   #$07
    LDA   __local_div_by_7__d_1
    SBC   #$00
-   BCS   .div_by_7@rot@0
    TXA
+   BCS   .div_by_7@rot@0
    SEC
    SBC   #$05
    LDY   #$00
@@ -831,13 +830,9 @@ spinning_game_over:
    LDA   #$00
    STA   __local_spinning_game_over__i
 .spinning_game_over@rot@3:
-   LDX   __local_spinning_game_over__i
-   LDA   SPIN_ORDER,X
-   PHA
-   LDY   SPIN_ORDER+20,X
-   TYA
-   TAX
-   PLA
+   LDY   __local_spinning_game_over__i
+   LDA   SPIN_ORDER,Y
+   LDX   SPIN_ORDER+20,Y
    JSR   show_anim_line
    BCS   .tail@0
    INC   __local_spinning_game_over__i
@@ -850,13 +845,9 @@ spinning_game_over:
    LDA   #$00
    STA   __local_spinning_game_over__i
 .spinning_game_over@rot@4:
-   LDX   __local_spinning_game_over__i
-   LDA   SPIN_ORDER,X
-   PHA
-   LDY   SPIN_ORDER+20,X
-   TYA
-   TAX
-   PLA
+   LDY   __local_spinning_game_over__i
+   LDA   SPIN_ORDER,Y
+   LDX   SPIN_ORDER+20,Y
    JSR   show_anim_line
    BCC   .if_end@21
 .tail@0:

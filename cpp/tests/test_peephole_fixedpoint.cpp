@@ -88,7 +88,7 @@ TEST_CASE("the sweep holds c6502's passes in its order") {
       "split_mem_to_mem", "carry_halve", "carry_in_add", "carry_feed",
       "inc_peephole", "inc_low_byte_test", "carry_inc", "dec_peephole", "sub1_test_zero",
       "element_in_place", "direct_index_load", "dead_pha_pla", "cpx_cpy",
-      "memory_value_propagation", "copied_y_index", "shift_in_a", "redundant_load_after_rmw",
+      "memory_value_propagation", "copied_y_index", "index_swap", "shift_in_a", "redundant_load_after_rmw",
       "redundant_load", "redundant_store", "constant_store_order", "join_store",
       "remat", "asm_dead_store", "loop_constant_a", "dead_a_arith", "carry_compare",
       "dead_label_drop", "unreachable_drop", "branch_invert",
@@ -100,7 +100,7 @@ TEST_CASE("the sweep holds c6502's passes in its order") {
       "carry_branch_fold", "round_trip_load_drop", "and_sign_bit_branch",
       "self_store_drop", "pointer_self_store_drop", "redundant_compare",
       "cmp_through_tmp_fold", "adc_commute", "cmp_sbc_fusion",
-      "dec_inc_branch_fold", "tail_call", "tail_merge", "cross_jump",
+      "dec_inc_branch_fold", "branch_hoist", "tail_call", "tail_merge", "cross_jump",
       "via_a_store_fold", "test_before_step", "transfer_pm1_store",
   };
   CHECK(names == expected);

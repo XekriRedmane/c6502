@@ -109,6 +109,16 @@ TEST_CASE("compare_unswap: the parking stays where something else needs it") {
                                      "    Label(\".no\")\n"
                                      "    Return(true false false)\n");
   check_pass_case("compare_unswap", kArgs, kContext, a_live, a_live);
+  // A `BVS` reads the V that the `SBC` set.
+  const std::string v_live = program(kParkA +
+                                     "    Mov(Imm(0) Reg(A) false)\n"
+                                     "    RotateLeft(Reg(A))\n"
+                                     "    Branch(VS \".v\")\n"
+                                     "    Return(true false false)\n"
+                                     "    Label(\".v\")\n"
+                                     "    Mov(Imm(2) Reg(A) false)\n"
+                                     "    Return(true false false)\n");
+  check_pass_case("compare_unswap", kArgs, kContext, v_live, v_live);
 }
 
 namespace c6502::suite {

@@ -147,7 +147,10 @@ bool rewrite_one(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slo
     for (const auto& t : m->tmps) {
       dead = dead && asm_dead_store::mem_dead_after(instrs, labels, e - 1, t, ctx, fn.name, slots);
     }
-    if (!dead) {
+    // `CMP` leaves V as it was, and the 16-bit form's `SBC` subtracts
+    // the other way round, so the V the original `SBC` set must be
+    // dead.
+    if (!dead || !v_dead_at(instrs, labels, e)) {
       continue;
     }
     Instructions after;

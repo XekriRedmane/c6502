@@ -1115,7 +1115,7 @@ Abi select_abi(const tac::Program& prog, const c99::Program& c99_prog, const Typ
       }
       if (has_register_request(*fn_decl)) {
         fail("extern function `" + name + "` declares " + request_words(*fn_decl) +
-             " but isn't eligible for the ZP-passing ABI, which that requires");
+             " but isn't eligible for the ZP-passing ABI, which that requires: " + exc.what());
       }
     }
   }

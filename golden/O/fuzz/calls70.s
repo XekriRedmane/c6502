@@ -433,10 +433,9 @@ f0:
 .shift_done@13:
    LDA   __local_f0__l1_0
    EOR   #$01
-   STA   __local_f0__it_1
-   LDA   __local_f0__it_0
+   EOR   #$FF
    SEC
-   SBC   __local_f0__it_1
+   ADC   __local_f0__it_0
    STA   __local_f0__2
    LDY   #$00
    BEQ   .loop@0_start

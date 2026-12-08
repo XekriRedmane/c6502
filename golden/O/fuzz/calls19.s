@@ -451,9 +451,9 @@ f0:
    LDA   #$00
    ROL
    STA   $80
-   LDA   $81
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $81
    STA   $C3
    PHP
    SEI

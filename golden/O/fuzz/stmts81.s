@@ -275,10 +275,9 @@ f8:
 .default@6:
    DEY
    LDA   (gp7),Y
-   STA   __zpabi_mix__v_0
-   LDA   g2
+   EOR   #$FF
    SEC
-   SBC   __zpabi_mix__v_0
+   ADC   g2
    RTS
 
 main:

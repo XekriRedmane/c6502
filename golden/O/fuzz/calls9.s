@@ -576,9 +576,9 @@ f1:
    JSR   mul8
    LDA   HARGS+2
    STA   $80
-   LDA   g1
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   g1
    STA   $C0
    JSR   f5
    EOR   $C0

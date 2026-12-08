@@ -522,8 +522,8 @@ f0:
    ROL
    STA   __local_f0__8
    SEC
-   LDA   #$00
-   SBC   __local_f0__8
+   EOR   #$FF
+   ADC   #$00
    STA   __local_f0__4
    LDA   #$00
    SBC   #$00

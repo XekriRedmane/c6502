@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_multiply__0	EQU	$80
-__local_signed_char_le_char__0	EQU	$80
 __local_ternary__flag_1	EQU	$80
 __zpabi_char_lt_int__i_0	EQU	$80
 __zpabi_uchar_gt_long__l_0	EQU	$80
@@ -136,10 +135,9 @@ signed_char_le_char:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __local_signed_char_le_char__0
    CPX   __local_signed_char_le_char__s
-   LDA   #$00
-   SBC   __local_signed_char_le_char__0
+   EOR   #$FF
+   ADC   #$00
    BVC   .cmp_novf@9
    EOR   #$80
 .cmp_novf@9:

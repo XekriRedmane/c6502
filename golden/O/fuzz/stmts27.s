@@ -26,7 +26,6 @@ __local_f14__l16	EQU	$93
 __local_f14__4	EQU	$94
 __local_f14__5	EQU	$95
 __local_f14__6	EQU	$96
-__local_f7__0	EQU	$97
 __local_f7__l12	EQU	$98
 __local_mix__2	EQU	$9E
 
@@ -180,11 +179,10 @@ f7:
    LDA   __local_f7__l12
    LSR
    LSR
-   STA   __local_f7__0
    STA   __local_f7__l12
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   __local_f7__0
+   ADC   #$00
    STA   __zpabi_mix__v_0
    LDA   #$00
    SBC   #$00

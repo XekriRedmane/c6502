@@ -212,10 +212,9 @@ check:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   STA   __local_check__0
-   LDA   __zpabi_check__v5_0
+   EOR   #$FF
    CLC
-   SBC   __local_check__0
+   ADC   __zpabi_check__v5_0
    LDA   __zpabi_check__v5_1
    SBC   #$00
    LDA   #$00

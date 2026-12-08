@@ -342,10 +342,9 @@ f7:
    LDA   g2+1
    LDA   ga5
    AND   __local_f7__0
-   STA   __local_f7__0
-   LDA   z4
+   EOR   #$FF
    SEC
-   SBC   __local_f7__0
+   ADC   z4
    TAY
    LDA   z4+1
    SBC   #$00

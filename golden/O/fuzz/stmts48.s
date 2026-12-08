@@ -24,7 +24,6 @@ __zpabi_mix__v_0	EQU	$8E
 __zpabi_mix__v_1	EQU	$8F
 __zpabi_mix__v_2	EQU	$90
 __zpabi_mix__v_3	EQU	$91
-__local_f14__0	EQU	$92
 __local_f21__0	EQU	$92
 __local_f14__1	EQU	$93
 __local_f21__1	EQU	$93
@@ -363,10 +362,9 @@ f14:
    STA   gs4+12
    LDA   #$01
    AND   __local_f14__5
-   STA   __local_f14__0
-   LDA   __local_f14__4
+   EOR   #$FF
    SEC
-   SBC   __local_f14__0
+   ADC   __local_f14__4
    STA   __zpabi_mix__v_0
    LDA   __local_f14__3
    SBC   #$00

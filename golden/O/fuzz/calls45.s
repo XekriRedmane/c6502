@@ -698,10 +698,9 @@ f1:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   $80
-   LDA   $82
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $82
    STA   $C0
    LDY   #$09
    LDA   (FP),Y

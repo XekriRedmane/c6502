@@ -174,15 +174,15 @@ check:
    ASL
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   #$00
+   TAY
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   #$00
    STA   HARGS+4
    LDA   #$00
    SBC   #$00
    STA   HARGS+5
-   LDA   __local_check__0
+   TYA
    SBC   #$00
    STA   HARGS+6
    LDA   #$00

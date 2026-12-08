@@ -227,8 +227,8 @@ f3:
    ROL
    STA   $80
    SEC
-   LDA   #$00
-   SBC   $80
+   EOR   #$FF
+   ADC   #$00
    STA   $C3
    LDA   #$00
    SBC   #$00

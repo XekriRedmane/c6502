@@ -182,10 +182,9 @@ f1:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   STA   $80
-   LDA   $81
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $81
    AND   #$07
    EOR   #$04
    STA   $80

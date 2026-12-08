@@ -198,16 +198,14 @@ check:
    ASL
    TYA
    ROL
-   STA   __local_check__0
-   LDA   v5
+   EOR   #$FF
    CLC
-   SBC   __local_check__0
+   ADC   v5
    TYA
    ROL
-   STA   __local_check__0
    SEC
-   TYA
-   SBC   __local_check__0
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__1
    TYA
    SBC   #$00

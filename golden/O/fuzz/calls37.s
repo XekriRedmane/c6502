@@ -457,8 +457,8 @@ f0:
    STA   __local_f0__p2_0
    STX   __local_f0__p2_1
    SEC
-   LDA   #$00
-   SBC   __local_f0__p2_0
+   EOR   #$FF
+   ADC   #$00
    ASL
    STA   __local_f0__l1
    LDA   __zpabi_f0__p1_0

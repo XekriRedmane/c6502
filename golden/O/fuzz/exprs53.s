@@ -279,10 +279,9 @@ check:
    SBC   __zpabi_check__v5_3
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   __local_check__2
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   __local_check__2
    BCS   .carry_inc@1
    DEC   __local_check__1
 .carry_inc@1:

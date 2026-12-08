@@ -199,10 +199,9 @@ check:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __local_check__0
-   LDA   __local_check__4
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   __local_check__4
    STA   __local_check__0
    BCS   .carry_inc@1
    DEC   __local_check__5

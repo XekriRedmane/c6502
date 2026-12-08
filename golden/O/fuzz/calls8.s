@@ -466,9 +466,9 @@ f0:
 .lb_skip@1:
    LDA   g1
    STA   $88
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   $88
+   ADC   #$00
    STA   $87
    LDA   $88
    SBC   #$00

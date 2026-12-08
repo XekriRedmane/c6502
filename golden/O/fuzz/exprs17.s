@@ -167,10 +167,9 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__fail_1
-   LDA   __local_check__fail_0
+   EOR   #$FF
    SEC
-   SBC   __local_check__fail_1
+   ADC   __local_check__fail_0
    STA   __local_check__7
    LDA   #$00
    SBC   #$00
@@ -189,11 +188,10 @@ check:
    LDA   #$01
 .and_false@1:
 .and_end@2:
-   STA   __local_check__5
    LDY   #$00
-   LDA   __zpabi_check__v4_0
+   EOR   #$FF
    CLC
-   SBC   __local_check__5
+   ADC   __zpabi_check__v4_0
    LDA   __zpabi_check__v4_1
    SBC   #$00
    LDA   __zpabi_check__v4_2
@@ -210,10 +208,9 @@ check:
    SBC   #$00
    TYA
    ROL
-   STA   __local_check__fail_1
-   LDA   __local_check__7
+   EOR   #$FF
    SEC
-   SBC   __local_check__fail_1
+   ADC   __local_check__7
    BCS   .carry_inc@0
    DEC   __local_check__6
 .carry_inc@0:
@@ -337,10 +334,9 @@ check:
    SBC   #$00
    TYA
    ROL
-   STA   __local_check__7
-   LDA   __zpabi_check__v5_0
+   EOR   #$FF
    CLC
-   SBC   __local_check__7
+   ADC   __zpabi_check__v5_0
    LDA   __zpabi_check__v5_1
    SBC   #$00
    LDA   __zpabi_check__v5_2

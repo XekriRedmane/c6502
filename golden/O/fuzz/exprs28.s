@@ -125,10 +125,9 @@ check:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   STA   __local_check__0
-   LDA   __local_check__1
+   EOR   #$FF
    CLC
-   SBC   __local_check__0
+   ADC   __local_check__1
    LDA   #$00
    ROL
    CMP   #$01

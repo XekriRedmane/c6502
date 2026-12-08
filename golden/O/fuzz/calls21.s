@@ -903,10 +903,9 @@ f0:
    CMP   (FP),Y
    LDA   #$00
    ROL
-   STA   $80
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   #$00
    STA   $81
    LDA   #$00
    SBC   #$00

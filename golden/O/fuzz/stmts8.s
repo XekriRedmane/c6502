@@ -364,10 +364,9 @@ f17:
    INC   g1
    LDY   #$00
    LDA   (__local_f17__pp18),Y
-   STA   __zpabi_mix__v_1
-   LDA   __zpabi_mix__v_0
+   EOR   #$FF
    SEC
-   SBC   __zpabi_mix__v_1
+   ADC   __zpabi_mix__v_0
    STA   __zpabi_mix__v_0
    LDA   #$00
    SBC   #$00

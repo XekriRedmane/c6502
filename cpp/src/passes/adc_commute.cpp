@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/redundant_compare.h"
@@ -88,6 +89,12 @@ bool is_comm_op_with_temp(const ir::Type_instruction& instr,
                           const ir::Type_operand& temp) {
   const ir::Type_operand* src = comm_op_src(instr);
   return src != nullptr && operands_equal(*src, temp);
+}
+
+// Returns whether `instr` is a `Sub` from `Reg(A)` of `temp`.
+bool is_sub_of_temp(const ir::Type_instruction& instr, const ir::Type_operand& temp) {
+  const auto* i = as<ir::Sub>(instr);
+  return i != nullptr && is_reg_a(i->dst) && operands_equal(i->src, temp);
 }
 
 bool is_memory_kind(const ir::Type_operand& op) {
@@ -205,7 +212,8 @@ std::optional<Match> try_match(const Instructions& instrs, std::size_t i,
       return std::nullopt;
     }
   }
-  if (!is_comm_op_with_temp(instrs[k], temp)) {
+  if (!is_comm_op_with_temp(instrs[k], temp) &&
+      !is_sub_of_temp(instrs[k], temp)) {
     return std::nullopt;
   }
   std::size_t sta_mem_idx = k;
@@ -369,8 +377,64 @@ std::optional<JoinMatch> try_match_join(const Instructions& instrs, std::size_t 
                    .split = std::move(split)};
 }
 
-void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
+bool writes_reg(const ir::Type_instruction& instr, char reg);
+bool writes_memory_alias(const ir::Type_instruction& instr, const ir::Type_operand& mem,
+                         const AsmContext& ctx);
+
+// The band of a reload match is at most this long.
+constexpr std::size_t kReloadBand = 16;
+
+// Returns the match of `LDA src; STA temp; <band>; LDA mem; [CLC|SEC];
+// OP temp` with the store at `i`, where `temp` is dead after the
+// operation, as in `base + table[i]` with both bytes of the entry
+// parked first. `LDA src; [CLC|SEC]; OP mem` then gives the
+// same value, provided the band leaves `src` and its index alone, and
+// the store and the first load become dead. `src` is an indexed byte,
+// and isn't volatile. An immediate or a byte at a fixed address is left
+// to `memory_value_propagation`, which makes `OP temp` read `src`
+// itself and keeps the constant visible to the folds after it.
+std::optional<Match> try_match_reload(const Instructions& instrs, const LabelMap& labels,
+                                      std::size_t i, const AsmContext& ctx,
+                                      const std::string& fn_name, const SymbolAddrs* slots) {
+  if (i == 0 || !is_sta(instrs[i]) || !is_lda_compat(instrs[i - 1])) {
+    return std::nullopt;
+  }
+  const ir::Type_operand& src = std::get<ir::Mov>(instrs[i - 1]).src;
+  const auto* indexed = as<ir::IndexedData>(src);
+  if (indexed == nullptr) {
+    return std::nullopt;
+  }
+  const char reg = isa<ir::X>(indexed->index) ? 'X' : 'Y';
+  const ir::Type_operand& temp = std::get<ir::Mov>(instrs[i]).dst;
+  for (std::size_t j = i + 1; j < instrs.size() && j <= i + kReloadBand; ++j) {
+    const ir::Type_instruction& ins = instrs[j];
+    if (is_lda_compat(ins)) {
+      std::size_t k = j + 1;
+      if (k < instrs.size() && is_clc_or_sec(instrs[k])) {
+        ++k;
+      }
+      if (k < instrs.size() && is_comm_op_with_temp(instrs[k], temp) &&
+          asm_dead_store::mem_dead_after(instrs, labels, k, temp, ctx, fn_name, slots)) {
+        return Match{j, k, k, std::get<ir::Mov>(ins).src};
+      }
+    }
+    bool reads_temp = false;
+    for_each_operand<false>(ins, [&](const ir::Type_operand& op) {
+      reads_temp = reads_temp || maybe_aliases(op, temp, ctx);
+    });
+    if (!isa<ir::Mov, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::ClearCarry,
+             ir::SetCarry, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight,
+             ir::RotateLeft, ir::RotateRight, ir::Compare, ir::BitTest>(ins) ||
+        reads_temp || writes_memory_alias(ins, src, ctx) || writes_reg(ins, reg)) {
+      return std::nullopt;
+    }
+  }
+  return std::nullopt;
+}
+
+void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slots) {
   const Instructions& instrs = fn.instructions;
+  const LabelMap labels(instrs);
   const std::size_t n = instrs.size();
   const redundant_compare::LabelRefs refs = redundant_compare::refs_with_tables(instrs);
   std::set<std::size_t> drop;
@@ -396,11 +460,28 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
     }
     const auto match = try_match(instrs, i, ctx);
     if (!match) {
+      if (const auto reload = try_match_reload(instrs, labels, i, ctx, fn.name, slots)) {
+        rewrite[reload->lda_idx] = ir::Mov{
+            .src = std::get<ir::Mov>(instrs[i - 1]).src, .dst = ir::Reg{ir::A{}}, .is_volatile = false};
+        rewrite[reload->op_idx] = replace_src(instrs[reload->op_idx], reload->mem);
+        i = reload->op_idx + 1;
+        continue;
+      }
       ++i;
       continue;
     }
-    drop.insert(match->lda_idx);
-    rewrite[match->op_idx] = replace_src(instrs[match->op_idx], match->mem);
+    if (isa<ir::Sub>(instrs[match->op_idx])) {
+      // The 6502's SBC adds the operand's complement, so `mem - temp`
+      // with carry c is `~temp + mem + c`, which `EOR #$FF` of A, still
+      // `temp`, and `ADC mem` compute with the same flags.
+      const ir::Type_operand reg_a = ir::Reg{ir::A{}};
+      rewrite[match->lda_idx] =
+          ir::Xor{.src1 = reg_a, .src2 = ir::Imm{.value = 0xFF}, .dst = reg_a};
+      rewrite[match->op_idx] = ir::Add{.src = match->mem, .dst = reg_a};
+    } else {
+      drop.insert(match->lda_idx);
+      rewrite[match->op_idx] = replace_src(instrs[match->op_idx], match->mem);
+    }
     i = match->sta_mem_idx + 1;
   }
   if (drop.empty() && rewrite.empty()) {
@@ -555,10 +636,11 @@ void register_copy_function(ir::Function& fn, const AsmContext& ctx) {
 
 }  // namespace
 
-asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx) {
+asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx,
+                                   const SymbolAddrs* zp_slot_symbols) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, ctx);
+      rewrite_function(*fn, ctx, zp_slot_symbols);
     }
   }
   return apply_register_copy_commute(std::move(prog), ctx);

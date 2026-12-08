@@ -174,10 +174,9 @@ f4:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f4__0
-   LDA   __local_f4__1
+   EOR   #$FF
    CLC
-   SBC   __local_f4__0
+   ADC   __local_f4__1
    RTS
 
 f3:
@@ -202,10 +201,9 @@ f3:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __local_f3__0
-   LDA   __local_f3__1
+   EOR   #$FF
    CLC
-   SBC   __local_f3__0
+   ADC   __local_f3__1
    LDA   #$00
    ROL
    STA   __local_f3__2

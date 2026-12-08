@@ -437,10 +437,9 @@ f3:
 .cmp_true@16:
    LDA   #$01
 .cmp_end@17:
-   STA   __local_f3__0
-   LDA   __local_f3__1
+   EOR   #$FF
    CLC
-   SBC   __local_f3__0
+   ADC   __local_f3__1
    LDA   #$00
    ROL
    STA   __local_f3__8

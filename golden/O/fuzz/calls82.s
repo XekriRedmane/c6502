@@ -219,10 +219,9 @@ f3:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f3__r_2
    SEC
-   LDA   #$00
-   SBC   __local_f3__r_2
+   EOR   #$FF
+   ADC   #$00
    STA   __local_f3__r_1
    BMI   .sx_neg@2
    LDA   #$00

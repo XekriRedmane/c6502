@@ -372,10 +372,9 @@ f3:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   $80
-   LDA   $82
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $82
    STA   $81
    LDA   #$00
    SBC   #$00

@@ -982,10 +982,9 @@ f2:
    ADC   g1
    STA   g1
    LDA   g0
-   STA   $87
    SEC
-   LDA   #$00
-   SBC   $87
+   EOR   #$FF
+   ADC   #$00
    STA   $88
    LDA   #$00
    SBC   #$00

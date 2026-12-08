@@ -190,10 +190,9 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_check__r_3
    SEC
-   LDA   #$00
-   SBC   __local_check__r_3
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__r_2
    LDA   #$00
    SBC   #$00

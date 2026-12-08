@@ -170,10 +170,9 @@ f2:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   $80
    SEC
-   LDA   #$00
-   SBC   $80
+   EOR   #$FF
+   ADC   #$00
    STA   $83
    LDA   #$00
    SBC   #$00

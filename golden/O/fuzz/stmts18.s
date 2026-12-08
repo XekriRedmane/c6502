@@ -601,9 +601,9 @@ f26:
    LDA   g2
    EOR   #$05
    STA   g2
-   LDA   g1
+   EOR   #$FF
    SEC
-   SBC   g2
+   ADC   g1
    STA   ga7+2
    TYA
    SBC   g2+1

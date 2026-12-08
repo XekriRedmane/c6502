@@ -85,11 +85,10 @@ main:
    DEC   __local_main__5
 .carry_inc@2:
    JSR   get_call_count
-   STA   __local_main__0
    STX   __local_main__2
    SEC
-   LDA   #$00
-   SBC   __local_main__0
+   EOR   #$FF
+   ADC   #$00
    STA   __local_main__0
    LDA   #$00
    SBC   __local_main__2

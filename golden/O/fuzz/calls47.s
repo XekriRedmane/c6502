@@ -499,8 +499,8 @@ f0:
    STA   __local_f0__p0_0
    STX   __local_f0__p0_1
    SEC
-   LDA   #$00
-   SBC   __local_f0__p0_0
+   EOR   #$FF
+   ADC   #$00
    STA   __local_f0__9
    AND   #$07
    TAX

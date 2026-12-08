@@ -353,9 +353,9 @@ f4:
    CLC
    ADC   g0
    STA   g0
-   LDA   $80
+   EOR   #$FF
    CLC
-   SBC   g0
+   ADC   $80
    LDA   #$00
    ROL
    LDX   #$00
@@ -862,9 +862,9 @@ f1:
    STA   $C6
    LDA   g0
    STA   $80
-   LDA   $C7
+   EOR   #$FF
    CLC
-   SBC   $80
+   ADC   $C7
    LDA   #$00
    ROL
    STA   $C2

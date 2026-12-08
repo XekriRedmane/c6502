@@ -28,6 +28,7 @@ __local_main__5	EQU	$8B
 __zpabi_f1__p3_1	EQU	$8B
 __local_f1__0	EQU	$8C
 __local_main__6	EQU	$8C
+__local_f1__1	EQU	$8D
 __local_main__7	EQU	$8D
 __local_main__8	EQU	$8E
 __local_main__9	EQU	$8F
@@ -293,13 +294,12 @@ f1:
    SBC   __zpabi_f1__p1_1
    LDA   #$00
    ROL
-   TAX
+   STA   __local_f1__1
    LDA   __zpabi_f1__p1_0
    EOR   __local_f1__3
-   STA   __local_f1__0
-   TXA
+   EOR   #$FF
    SEC
-   SBC   __local_f1__0
+   ADC   __local_f1__1
    TAX
    TYA
    RTS

@@ -26,6 +26,7 @@ __local_f20__l24	EQU	$8C
 __local_main__3	EQU	$8C
 __local_main__l27_1	EQU	$8D
 __local_main__l27_0	EQU	$8E
+__local_f16__0	EQU	$8F
 __local_f16__1	EQU	$90
 __local_f16__2	EQU	$91
 __local_f10__l11	EQU	$97
@@ -424,7 +425,7 @@ f16:
    PHA
    STA   __local_f16__2
    STA   __local_f16__1
-   STA   __zpabi_mix__v_0
+   STA   __local_f16__0
    LDA   z5
    CMP   g4
    LDA   z5+1
@@ -439,19 +440,11 @@ f16:
    SBC   g4+5
    LDA   __local_f16__1
    SBC   g4+6
-   LDA   __zpabi_mix__v_0
+   LDA   __local_f16__0
    SBC   g4+7
    LDA   #$00
    ROL
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
-   JSR   fin0@run1@run5
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   mix
+   JSR   fin0@run1
    INC   z6
    BNE   .inc_done@0
    INC   z6+1
@@ -462,12 +455,12 @@ f16:
 .inc_done@0:
    JSR   f10
    LDA   @7.s19
-   BMI   .sx_neg@19
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@20:
+.sx_done@18:
    TAX
    LDA   @7.s19
    RTS
@@ -522,12 +515,12 @@ f20:
 .if_else@1:
    JSR   f10
    STA   __local_f20__l24
-   BMI   .sx_neg@21
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@22:
+.sx_done@20:
    STA   __local_f20__l24+1
    LDA   __zpabi_f20__p22_0
    CLC
@@ -588,11 +581,11 @@ main:
    LDA   gs9+10
    STA   __local_main__1
    LDX   #$06
-.shift_loop@23:
+.shift_loop@21:
    ASL   z5
    ROL   z5+1
    DEX
-   BNE   .shift_loop@23
+   BNE   .shift_loop@21
    LDA   __local_main__2
    SEC
    SBC   z5

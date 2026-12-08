@@ -10,7 +10,6 @@ __zpabi_target__i_4	EQU	$84
 __zpabi_target__i_5	EQU	$85
 __zpabi_target__i_6	EQU	$86
 __zpabi_target__i_7	EQU	$87
-__local_main__0	EQU	$88
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
@@ -93,19 +92,14 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   STA   __local_main__0
-   LDA   #$00
-   BPL   .sx_done@4
-   LDA   #$FF
-.sx_done@4:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_main__0
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
+   LDY   #$00
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
    RTS

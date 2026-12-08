@@ -32,6 +32,8 @@ check@run0:
 
    LDA   #$00
    SBC   #$00
+   LDA   #$00
+   SBC   #$00
    RTS
 
 main:
@@ -70,7 +72,8 @@ check:
    SEC
    SBC   __local_check__v2
    STA   HARGS
-   JSR   check@run0
+   LDA   #$00
+   SBC   #$00
    STA   HARGS+1
    LDA   #$FF
    STA   HARGS+2
@@ -82,8 +85,6 @@ check:
    SBC   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
-   JSR   check@run0
-   JSR   check@run0
    JSR   check@run0
    JSR   check@run0
    LDA   #$00
@@ -126,19 +127,13 @@ check:
    STA   __local_check__4
    LDA   __zpabi_check__v5_1
    AND   __local_check__0
-   STA   __local_check__3
+   TAY
    LDA   #$01
    CMP   __local_check__v2
-   JSR   check@run0
-   BVC   .cmp_novf@8
-   EOR   #$80
-.cmp_novf@8:
-   ASL
    LDA   #$00
    ROL
-   EOR   #$01
    STA   __local_check__0
-   LDA   __local_check__3
+   TYA
    BNE   .if_end@3
    LDA   __local_check__4
    CMP   __local_check__0
@@ -148,11 +143,11 @@ check:
    STA   __local_check__fail_0
 .if_end@3:
    LDA   __zpabi_check__v5_1
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@8
    LDA   __zpabi_check__v5_0
    CMP   #$01
    BEQ   .if_end@4
-.jcmp_skip@9:
+.jcmp_skip@8:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
@@ -170,22 +165,20 @@ check:
    LDA   __zpabi_check__v1_1
    STA   __local_check__1
    LDX   __zpabi_check__v5_0
-   BEQ   .shift_done@11
-.shift_loop@10:
+   BEQ   .shift_done@10
+.shift_loop@9:
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
-   BNE   .shift_loop@10
-.shift_done@11:
+   BNE   .shift_loop@9
+.shift_done@10:
    LDA   __local_check__0
    ORA   __local_check__1
    BEQ   .and_false@7
    LDA   #$01
 .and_false@7:
 .and_end@8:
-   STA   __local_check__1
-   LDA   __local_check__3
-   AND   __local_check__1
+   AND   __local_check__3
    LDY   #$00
    ORA   #$00
    BEQ   .if_end@9
@@ -195,22 +188,22 @@ check:
 .if_end@9:
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
-   BEQ   .lnot_true@12
+   BEQ   .lnot_true@11
    TYA
-   JMP   .lnot_end@13
-.lnot_true@12:
+   JMP   .lnot_end@12
+.lnot_true@11:
    LDA   #$01
-.lnot_end@13:
+.lnot_end@12:
    STA   __local_check__1
    LDA   #$00
    STA   __local_check__0
    LDX   __local_check__v2
-   BEQ   .shift_done@15
-.shift_loop@14:
+   BEQ   .shift_done@14
+.shift_loop@13:
    LSR   __local_check__0
    DEX
-   BNE   .shift_loop@14
-.shift_done@15:
+   BNE   .shift_loop@13
+.shift_done@14:
    LDA   __local_check__1
    EOR   __local_check__0
    CMP   #$01

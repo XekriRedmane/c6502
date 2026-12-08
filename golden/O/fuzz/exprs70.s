@@ -211,22 +211,10 @@ check:
    STA   __local_check__0
    LDA   #$00
    CMP   __zpabi_check__v4_1
-   BNE   .cmp_true@10
+   BNE   .if_end@14
    LDA   __local_check__0
    CMP   __zpabi_check__v4_0
-   BNE   .cmp_true@10
-   LDA   #$00
-   BEQ   .cmp_end@11
-.cmp_true@10:
-   LDA   #$01
-.cmp_end@11:
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@13
-   LDA   __local_check__0
-   CMP   #$01
-   BEQ   .if_end@14
-.jcmp_skip@13:
+   BNE   .if_end@14
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

@@ -576,9 +576,8 @@ f3:
    LDY   #$00
    BEQ   .loop@0_start
 .f3@rot@0:
-   LDA   __local_f3__l0_0
    CLC
-   ADC   __local_f3__r_2
+   ADC   __local_f3__l0_0
    STA   __local_f3__l0_0
    BCC   .carry_inc@1
    INC   __local_f3__l0_1
@@ -592,7 +591,6 @@ f3:
    LDA   __local_f3__it_0
    STA   DPTR+1
    LDA   (__local_f3__it_1),Y
-   STA   __local_f3__r_2
    BNE   .f3@rot@0
    STA   __local_f3__it_0
    STY   __local_f3__it_1
@@ -845,9 +843,8 @@ f0:
    LDY   #$00
    BEQ   .loop@2_start
 .f0@rot@2:
-   LDA   __local_f0__l0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0
    AND   #$03
    EOR   #$02
    SEC
@@ -858,7 +855,6 @@ f0:
    INC   __local_f0__ps_1
 .loop@2_start:
    LDA   (__local_f0__ps_0),Y
-   STA   __local_f0__0
    BNE   .f0@rot@2
    LDA   g0
    LSR
@@ -1008,9 +1004,7 @@ f0:
    JSR   f5
    LDA   #$00
    ROL
-   STA   __local_f0__0
-   LDA   __local_f0__l0
-   EOR   __local_f0__0
+   EOR   __local_f0__l0
    JSR   f3@run0
    CLC
    ADC   __local_f0__box5

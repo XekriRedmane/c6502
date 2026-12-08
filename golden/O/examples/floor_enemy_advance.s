@@ -66,10 +66,8 @@ floor_enemy_advance:
    LDA   #$05
 .if_end@15:
 .if_end@13:
-   STA   __local_floor_enemy_advance__step
-   LDA   enemy_col,X
    CLC
-   ADC   __local_floor_enemy_advance__step
+   ADC   enemy_col,X
    STA   enemy_col,X
    CMP   #$8F
    BCC   .sink@0

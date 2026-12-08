@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
 g1	EQU	$28
-__local_f4__0	EQU	$80
 __zpabi_f0__p0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
 __local_f4__1	EQU	$81
@@ -121,28 +120,12 @@ f5:
    LDA   #$01
 .lnot_end@9:
    EOR   #$01
-   STA   __local_f5__p0
-   BMI   .sx_neg@10
-   LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
-   LDA   #$FF
-.sx_done@11:
    STA   __local_f5__1
-   LDA   __local_f5__p0
-   STA   __local_f5__0
-   LDX   #$03
-.shift_loop@12:
-   LDA   __local_f5__1
-   ASL
-   ROR   __local_f5__1
-   ROR   __local_f5__0
-   DEX
-   BNE   .shift_loop@12
-   LDA   __local_f5__0
-   ORA   __local_f5__1
+   LSR
+   LSR
+   LSR
    BEQ   .and_false@2
-   LDA   __local_f5__p0
+   LDA   __local_f5__1
    BNE   .and_false@2
    SEC
    RTS
@@ -163,13 +146,13 @@ f4:
    LDA   __local_f4__p0_1
    STA   __local_f4__4
    CPX   #$00
-   BEQ   .shift_done@15
-.shift_loop@14:
+   BEQ   .shift_done@11
+.shift_loop@10:
    ASL   __local_f4__3
    ROL   __local_f4__4
    DEX
-   BNE   .shift_loop@14
-.shift_done@15:
+   BNE   .shift_loop@10
+.shift_done@11:
    LDA   __local_f4__3
    CLC
    ADC   g0
@@ -181,9 +164,7 @@ f4:
    JSR   f5
    LDA   #$00
    ROL
-   STA   __local_f4__0
-   LDA   __local_f4__2
-   EOR   __local_f4__0
+   EOR   __local_f4__2
    STA   __local_f4__5
    PLA
    STA   __local_f4__4
@@ -209,10 +190,10 @@ f4:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BCC   .and_false@4
-   RTS
+   BCS   .f4@rts@0
 .and_false@4:
    CLC
+.f4@rts@0:
    RTS
 
 f2:
@@ -227,12 +208,12 @@ f2:
    LDA   (__local_f2__pp),Y
    STA   __local_f2__2
    LDA   __zpabi_f2__p3
-   BMI   .sx_neg@16
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@17:
+.sx_done@13:
    STA   __local_f2__0
    LDA   __local_f2__1
    CLC
@@ -245,9 +226,9 @@ f2:
    DEY
    STA   (__local_f2__pp),Y
    LDA   __zpabi_f2__p3
-   BEQ   .cmp_end@18
+   BEQ   .cmp_end@14
    LDA   #$01
-.cmp_end@18:
+.cmp_end@14:
    STA   __local_f2__0
    JSR   inline_str_ret
    LDA   __local_f2__0
@@ -277,18 +258,18 @@ f0:
    ORA   g1
    AND   #$07
    TAX
-   BEQ   .shift_done@20
-.shift_loop@19:
+   BEQ   .shift_done@16
+.shift_loop@15:
    LSR   __local_f0__2
    DEX
-   BNE   .shift_loop@19
-.shift_done@20:
+   BNE   .shift_loop@15
+.shift_done@16:
    LDA   __local_f0__2
    CMP   #$01
-   BEQ   .cmp_true@21
+   BEQ   .cmp_true@17
    LDA   #$00
-.cmp_true@21:
-.cmp_end@22:
+.cmp_true@17:
+.cmp_end@18:
    STA   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0
@@ -315,12 +296,12 @@ main:
    ROL
    STA   __local_main__5
    LDA   g0+1
-   BMI   .sx_neg@23
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@24:
+.sx_done@20:
    STA   __local_main__1
    LDA   g0
    EOR   g1

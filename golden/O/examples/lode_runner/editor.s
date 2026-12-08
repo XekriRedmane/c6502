@@ -903,8 +903,7 @@ editor_initialize_disk:
    JSR   put_string
    JSR   editor_wait_for_key
    CMP   #$D9
-   BEQ   .if_end@15
-   RTS
+   BNE   .editor_initialize_disk@rts@0
 .if_end@15:
    LDA   DISK_LEVEL_LOC
    STA   __local_editor_initialize_disk__saved_level
@@ -959,6 +958,7 @@ editor_initialize_disk:
    JSR   access_hi_score_data_from_disk
    LDA   __local_editor_initialize_disk__saved_level
    STA   DISK_LEVEL_LOC
+.editor_initialize_disk@rts@0:
    RTS
 
 editor_clear_high_scores:

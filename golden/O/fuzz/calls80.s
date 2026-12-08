@@ -183,16 +183,16 @@ f4:
 
    TYA
    PHA
-   ; prologue: 7 arg bytes, 1 local bytes, 1 callee-saved bytes
+   ; prologue: 7 arg bytes, 8 local bytes, 8 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$03
+   SBC   #$0A
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$02
+   LDY   #$09
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -204,8 +204,29 @@ f4:
    LDA   $C0
    LDY   #$01
    STA   (FP),Y
+   LDA   $C1
+   INY
+   STA   (FP),Y
+   LDA   $C2
+   INY
+   STA   (FP),Y
+   LDA   $C3
+   INY
+   STA   (FP),Y
+   LDA   $C4
+   INY
+   STA   (FP),Y
+   LDA   $C5
+   INY
+   STA   (FP),Y
+   LDA   $C6
+   INY
+   STA   (FP),Y
+   LDA   $C7
+   INY
+   STA   (FP),Y
 
-   LDY   #$04
+   LDY   #$0B
    LDA   (FP),Y
    BMI   .sx_neg@1
    LDA   #$00
@@ -221,42 +242,26 @@ f4:
    CLC
    DEY
    ADC   (FP),Y
-   STA   $87
-   LDY   #$06
+   STA   $C7
+   LDY   #$0D
    LDA   (FP),Y
    ADC   $82
-   STA   $86
+   STA   $C6
    INY
    LDA   (FP),Y
    ADC   $81
-   STA   $85
+   STA   $C5
    INY
    LDA   (FP),Y
    ADC   $80
-   STA   $84
+   STA   $C4
    LDA   g0
-   STA   $83
+   STA   $C3
    LDA   g0+1
-   STA   $82
+   STA   $C2
    LDA   g0+2
-   STA   $81
-   LDA   $84
-   CMP   g0+3
-   BNE   .cmp_true@3
-   LDA   $85
-   CMP   $81
-   BNE   .cmp_true@3
-   LDA   $86
-   CMP   $82
-   BNE   .cmp_true@3
-   LDA   $87
-   CMP   $83
-   BNE   .cmp_true@3
-   LDA   #$00
-   BEQ   .cmp_end@4
-.cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
+   STA   $C1
+   LDA   g0+3
    STA   $C0
    INY
    LDA   (FP),Y
@@ -267,7 +272,7 @@ f4:
    LDY   #$00
    LDA   (DPTR),Y
    STA   $81
-   LDY   #$09
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -283,7 +288,7 @@ f4:
    LDA   $80
    ADC   #$7F
    STA   $80
-   LDY   #$09
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -292,7 +297,7 @@ f4:
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$09
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -320,17 +325,51 @@ f4:
    INY
    STA   (SSP),Y
    JSR   rec
-   LDA   $C0
+   LDA   $C4
+   CMP   $C0
+   BNE   .vthread@0
+   LDA   $C5
+   CMP   $C1
+   BNE   .vthread@0
+   LDA   $C6
+   CMP   $C2
+   BNE   .vthread@0
+   LDA   $C7
+   CMP   $C3
+   BNE   .vthread@0
+   LDA   #$00
    BEQ   .cmp_end@6
+.vthread@0:
    LDA   #$01
 .cmp_end@6:
    PHA
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
+   INY
+   LDA   (FP),Y
+   STA   $C6
+   INY
+   LDA   (FP),Y
+   STA   $C7
    CLC
    LDA   FP
-   ADC   #$0A
+   ADC   #$11
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -437,14 +476,7 @@ f3:
    LDA   $C0
    CMP   $80
    LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@9
-   EOR   #$80
-.cmp_novf@9:
-   ASL
-   LDA   #$00
    ROL
-   EOR   #$01
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -570,12 +602,12 @@ f2:
    STA   $C2
    DEY
    LDA   (FP),Y
-   BMI   .sx_neg@10
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@11:
+.sx_done@10:
    STA   $81
    STA   $80
    LDA   g0
@@ -588,9 +620,9 @@ f2:
    SBC   $81
    LDA   g0+3
    SBC   $80
-   BVC   .cmp_novf@12
+   BVC   .cmp_novf@11
    EOR   #$80
-.cmp_novf@12:
+.cmp_novf@11:
    ASL
    LDA   #$00
    ROL
@@ -610,18 +642,16 @@ f2:
    INY
    STA   (SSP),Y
    JSR   f3
-   STA   $80
-   LDA   $C4
-   EOR   $80
+   EOR   $C4
    STA   $81
    LDX   $C5
-   BEQ   .shift_done@14
-.shift_loop@13:
+   BEQ   .shift_done@13
+.shift_loop@12:
    ASL   $C0
    ROL   $C1
    DEX
-   BNE   .shift_loop@13
-.shift_done@14:
+   BNE   .shift_loop@12
+.shift_done@13:
    LDA   $C0
    CLC
    ADC   $C3
@@ -673,9 +703,9 @@ f2:
    LDA   (FP),Y
    DEY
    ORA   (FP),Y
-   BEQ   .cmp_end@15
+   BEQ   .cmp_end@14
    LDA   #$01
-.cmp_end@15:
+.cmp_end@14:
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -724,12 +754,12 @@ main:
 
    LDA   #$64
    CMP   g1
-   BEQ   .cmp_true@16
+   BEQ   .cmp_true@15
    LDA   #$00
-   BEQ   .cmp_end@17
-.cmp_true@16:
+   BEQ   .cmp_end@16
+.cmp_true@15:
    LDA   #$01
-.cmp_end@17:
+.cmp_end@16:
    STA   $80
    SEC
    LDA   SSP

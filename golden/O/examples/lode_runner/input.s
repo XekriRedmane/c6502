@@ -300,12 +300,12 @@ read_paddles:
 .if_end@1:
    LDA   PADDL
    ORA   PADDL+1
-   BMI   .if_end@2
-   RTS
+   BPL   .read_paddles@rts@0
 .if_end@2:
    LDA   PADDLE_VALUES
    ORA   PADDLE_VALUES+1
    BPL   .loop@0_start
+.read_paddles@rts@0:
    RTS
 
 past_threshold:
@@ -731,12 +731,12 @@ poll_for_key:
    JSR   check_joystick_or_delay
    BCC   .if_end@58
    LDA   __local_poll_for_key__joystick_ends
-   BEQ   .if_end@58
-   RTS
+   BNE   .poll_for_key@rts@0
 .if_end@58:
    DEC   __local_poll_for_key__n
    BNE   .poll_for_key@rot@6
    CLC
+.poll_for_key@rts@0:
    RTS
 
 wait_for_key:
@@ -815,8 +815,7 @@ detect_lack_of_joystick:
 .detect_lack_of_joystick@rot@7:
    LDA   PADDL
    ORA   PADDL+1
-   BMI   .if_end@65
-   RTS
+   BPL   .detect_lack_of_joystick@rts@0
 .if_end@65:
    LDA   __local_detect_lack_of_joystick__n_0
    SEC
@@ -829,6 +828,7 @@ detect_lack_of_joystick:
    BNE   .detect_lack_of_joystick@rot@7
    LDA   #$CB
    STA   INPUT_MODE
+.detect_lack_of_joystick@rts@0:
    RTS
 
 VALID_KEY_COMMANDS:

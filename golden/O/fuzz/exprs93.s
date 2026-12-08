@@ -164,7 +164,7 @@ check:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   __local_check__4
+   STA   __local_check__2
    LDA   #$FB
    SEC
    SBC   __local_check__v3
@@ -174,45 +174,39 @@ check:
    ASL
    LDA   #$00
    ROL
-   STA   __local_check__2
-   LDA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
-   STA   __local_check__1
    STA   __local_check__0
    LDA   #$00
    SEC
-   SBC   __local_check__2
+   SBC   __local_check__0
    STA   HARGS+4
    LDA   #$00
    SBC   #$00
    STA   HARGS+5
-   LDA   __local_check__2
-   SBC   __local_check__1
+   LDA   __local_check__0
+   SBC   #$00
    STA   HARGS+6
    LDA   #$00
-   SBC   __local_check__0
+   SBC   #$00
    STA   HARGS+7
    LDA   __zpabi_check__v1_0
    STA   HARGS
    LDA   __zpabi_check__v1_1
    STA   HARGS+1
-   LDA   __local_check__4
+   LDA   __local_check__2
    STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+15
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@7
    LDA   HARGS+14
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@7
    LDA   HARGS+13
    CMP   #$E2
-   BNE   .jcmp_skip@9
+   BNE   .jcmp_skip@7
    LDA   HARGS+12
    CMP   #$15
    BEQ   .if_end@10
-.jcmp_skip@9:
+.jcmp_skip@7:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

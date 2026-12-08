@@ -520,9 +520,7 @@ main:
 .cond_else@8:
    LDA   #$2E
 .cond_end@9:
-   STA   __zpabi_mix__v_0
-   LDA   __local_main__3
-   EOR   __zpabi_mix__v_0
+   EOR   __local_main__3
    STA   __zpabi_mix__v_0
    LDA   __local_main__2
    STA   __zpabi_mix__v_1

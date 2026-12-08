@@ -529,9 +529,7 @@ tune_player:
    BCC   .if_else@4
    JSR   step_prng
    AND   TUNE_PRNG_MASK
-   STA   __local_tune_player__strength
-   LDA   __local_tune_player__tune
-   EOR   __local_tune_player__strength
+   EOR   __local_tune_player__tune
    STA   __local_tune_player__strength
    INC   TUNE_PC
    BNE   .inc_done@0
@@ -655,18 +653,15 @@ tune_player:
    LDA   ATTRACT_FLAG
    BEQ   .if_end@10
    LDA   KBD
-   BPL   .if_end@11
-   RTS
+   BMI   .case@13
 .if_end@11:
    LDA   INPUT_MODE
    BEQ   .if_end@12
    LDA   BUTN
-   BPL   .if_end@13
-   RTS
+   BMI   .case@13
 .if_end@13:
    LDA   BUTN+1
-   BPL   .if_end@14
-   RTS
+   BMI   .case@13
 .if_end@14:
    LDA   #$01
    STA   __local_tune_player__x

@@ -106,9 +106,9 @@ __local_mix__2	EQU	$B6
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
 ; item fin0@run6 section=.text local=true zero=false
-; item fin0@run3 section=.text local=true zero=false into=fin0@run0
+; item fin0@run3 section=.text local=true zero=false
+; item fin0@run2 section=.text local=true zero=false into=fin0@run0
 ; item fin0@run0 section=.text local=true zero=false
-; item fin0@run2 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run4 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
@@ -147,10 +147,7 @@ fin0:
    LDA   g1+7
    JSR   mix
    LDA   g2
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   fin0@run3
+   JSR   fin0@run2
    LDA   g3
    BMI   .sx_neg@0
    LDA   #$00
@@ -159,7 +156,7 @@ fin0:
    LDA   #$FF
 .sx_done@1:
    STA   __zpabi_mix__v_1
-   JSR   fin0@run2
+   JSR   fin0@run3
    LDA   g3
    STA   __zpabi_mix__v_0
    JSR   mix
@@ -208,19 +205,22 @@ fin0@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   RTS
+
+fin0@run2:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_2
 
 fin0@run0:
    SUBROUTINE
 
    STA   __zpabi_mix__v_3
    JMP   mix
-
-fin0@run2:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   RTS
 
 fin1:
    SUBROUTINE
@@ -232,7 +232,7 @@ fin1:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   JSR   fin0@run2
+   JSR   fin0@run3
    LDA   ga5
    STA   __zpabi_mix__v_0
    LDA   ga5+1
@@ -244,7 +244,7 @@ fin1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   JSR   fin0@run2
+   JSR   fin0@run3
    LDA   ga5+2
    STA   __zpabi_mix__v_0
    LDA   ga5+3
@@ -256,7 +256,7 @@ fin1:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   JSR   fin0@run2
+   JSR   fin0@run3
    LDA   ga5+4
    STA   __zpabi_mix__v_0
    LDA   ga5+5
@@ -268,7 +268,7 @@ fin1:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   JSR   fin0@run2
+   JSR   fin0@run3
    LDA   ga5+6
    STA   __zpabi_mix__v_0
    LDA   ga5+7
@@ -299,7 +299,7 @@ fin2:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   JSR   fin0@run2
+   JSR   fin0@run3
    LDA   gs6+9
    STA   __zpabi_mix__v_0
    LDA   gs6+10
@@ -668,17 +668,7 @@ f23:
    SBC   z4+1
    LDA   #$00
    ROL
-   STA   __local_f23__0
-   LDA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
    JSR   fin0@run2
-   LDA   __local_f23__0
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   JSR   mix
    JMP   .switch@13_break
 .default@17:
    LDY   #$00
@@ -708,7 +698,8 @@ f23:
    ORA   __local_f23__0
    STA   __zpabi_mix__v_1
    LDA   #$00
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_2
+   JSR   fin0@run0
    LDX   __local_f23__p24_1
    LDA   __local_f23__p24_0
    RTS
@@ -722,12 +713,12 @@ main:
    EOR   #$03
    STA   __local_main__4
    STA   g3
-   BMI   .sx_neg@23
+   BMI   .sx_neg@21
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@22
+.sx_neg@21:
    LDA   #$FF
-.sx_done@24:
+.sx_done@22:
    LDX   __local_main__4
    STX   g1
    STA   g1+1
@@ -740,15 +731,16 @@ main:
    LDA   #$00
    STA   __zpabi_mix__v_0
    STA   __zpabi_mix__v_1
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_2
+   JSR   fin0@run0
    LDA   __local_main__l33
    STA   __local_main__12
-   BMI   .sx_neg@25
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@26:
+.sx_done@24:
    STA   __local_main__5
    JSR   fin0@run6
    STA   __local_main__4
@@ -785,25 +777,25 @@ main:
 .carry_inc@1:
    LDA   __local_main__5
    CMP   __local_main__1
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    CMP   __local_main__w35
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    CMP   __local_main__l32_3
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    CMP   __local_main__l32_0
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    CMP   __local_main__2
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    CMP   __local_main__3
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    CMP   __local_main__4
-   BNE   .jcmp_skip@27
+   BNE   .jcmp_skip@25
    LDA   __local_main__12
    CMP   __zpabi_mix__v_0
    BNE   .lb_skip@4
    JMP   .if_end@7
 .lb_skip@4:
-.jcmp_skip@27:
+.jcmp_skip@25:
    LDA   __local_main__l33
    STA   __local_main__4
    LDA   gs6+1

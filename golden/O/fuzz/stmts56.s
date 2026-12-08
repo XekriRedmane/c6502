@@ -454,10 +454,8 @@ f16:
    JSR   f9
    LDA   z3
    EOR   #$81
-   STA   __local_f16__l21
    STA   z3
-   LDA   __zpabi_f16__p18_0
-   EOR   __local_f16__l21
+   EOR   __zpabi_f16__p18_0
    RTS
 
 f26:

@@ -383,14 +383,13 @@ f23:
    SBC   __local_f23__0
    LDA   #$00
    ROL
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$07
-   STY   HARGS+2
-   STA   HARGS+3
-   JSR   sdivmod16
-   LDA   HARGS+6
+   LDX   #$FF
+   SEC
+.div_loop@12:
+   INX
+   SBC   #$07
+   BCS   .div_loop@12
+   ADC   #$07
    STA   gs8+2
    LDA   g2
    BNE   .carry_inc@1
@@ -475,13 +474,13 @@ main:
    BNE   .thread@0
    LDA   __local_main__0
    CMP   #$FF
-   BEQ   .cmp_true@12
+   BEQ   .cmp_true@13
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@13
-.cmp_true@12:
+   BEQ   .cmp_end@14
+.cmp_true@13:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@14:
    TAX
    LDA   __local_main__l32
    STA   __local_main__0
@@ -535,12 +534,12 @@ main:
    ROR
    STA   __local_main__l32.n0
    LDA   __local_main__0
-   BMI   .sx_neg@15
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@16:
+.sx_done@17:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    LDA   __local_main__l32.n0

@@ -462,10 +462,8 @@ test_non_constant:
 .cond_else@13:
    LDA   #$03
 .cond_end@14:
-   STA   __local_test_non_constant__arr_38
-   LDA   __local_test_non_constant__arr_24
    CLC
-   ADC   __local_test_non_constant__arr_38
+   ADC   __local_test_non_constant__arr_24
    STA   __local_test_non_constant__arr_24
    LDA   __local_test_non_constant__arr_25
    ADC   #$00

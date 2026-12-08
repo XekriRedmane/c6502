@@ -13,7 +13,6 @@ __local_f4__3	EQU	$83
 __zpabi_f0__p1_3	EQU	$83
 __local_f4__4	EQU	$84
 __zpabi_f0__p2	EQU	$84
-__local_f1__r	EQU	$85
 __zpabi_f2__p1_0	EQU	$85
 __zpabi_f2__p1_1	EQU	$86
 __zpabi_f2__p1_2	EQU	$87
@@ -186,13 +185,10 @@ f4:
    ROL
    JSR   sfwd
    DC.B  $00
+   EOR   __local_f4__3
    STA   __local_f4__0
-   STX   __local_f4__1
-   LDA   __local_f4__3
-   EOR   __local_f4__0
-   STA   __local_f4__0
-   LDA   __local_f4__2
-   EOR   __local_f4__1
+   TXA
+   EOR   __local_f4__2
    STA   __local_f4__1
    LDY   #$03
    LDA   (FP),Y
@@ -474,15 +470,7 @@ f1:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   STA   __local_f1__r
-   BMI   .sx_neg@12
-   LDA   #$00
-   BEQ   .sx_done@13
-.sx_neg@12:
-   LDA   #$FF
-.sx_done@13:
-   TAX
-   LDA   __local_f1__r
+   LDX   #$00
    RTS
 
 f0:
@@ -498,24 +486,24 @@ f0:
    SBC   __local_f0__p0_0
    STA   __local_f0__5
    LDA   __zpabi_f0__p2
-   BEQ   .lnot_true@14
+   BEQ   .lnot_true@12
    LDA   #$00
-   BEQ   .lnot_end@15
-.lnot_true@14:
+   BEQ   .lnot_end@13
+.lnot_true@12:
    LDA   #$01
-.lnot_end@15:
+.lnot_end@13:
    STA   __local_f0__p0_1
    LDA   #$00
    CMP   g0+1
-   BNE   .cmp_true@16
+   BNE   .cmp_true@14
    LDA   __local_f0__p0_1
    CMP   g0
-   BNE   .cmp_true@16
+   BNE   .cmp_true@14
    LDA   #$00
-   BEQ   .cmp_end@17
-.cmp_true@16:
+   BEQ   .cmp_end@15
+.cmp_true@14:
    LDA   #$01
-.cmp_end@17:
+.cmp_end@15:
    PHA
    LDA   #$01
    JSR   ssum
@@ -525,12 +513,12 @@ f0:
    TAX
    LDA   __zpabi_f0__p2
    CPX   #$00
-   BEQ   .shift_done@20
-.shift_loop@19:
+   BEQ   .shift_done@18
+.shift_loop@17:
    ASL
    DEX
-   BNE   .shift_loop@19
-.shift_done@20:
+   BNE   .shift_loop@17
+.shift_done@18:
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
    JSR   f1
@@ -541,12 +529,12 @@ f0:
    EOR   __zpabi_f0__p1_1
    STA   __local_f0__3
    LDA   __zpabi_f0__p2
-   BMI   .sx_neg@21
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@22:
+.sx_done@20:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
@@ -567,12 +555,12 @@ f0:
    LDA   __zpabi_f0__p1_0
    STA   __local_f0__p0_1
    CPX   #$00
-   BEQ   .shift_done@24
-.shift_loop@23:
+   BEQ   .shift_done@22
+.shift_loop@21:
    ASL   __local_f0__p0_1
    DEX
-   BNE   .shift_loop@23
-.shift_done@24:
+   BNE   .shift_loop@21
+.shift_done@22:
    LDA   HARGS+8
    STA   __zpabi_f2__p1_0
    LDA   HARGS+9

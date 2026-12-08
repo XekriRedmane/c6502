@@ -18,7 +18,6 @@ __zpabi_fib__count_6	EQU	$86
 __zpabi_putchar__c_6	EQU	$86
 __zpabi_fib__count_7	EQU	$87
 __zpabi_putchar__c_7	EQU	$87
-__local_main__0	EQU	$88
 __local_fib__n0_7	EQU	$90
 __local_fib__n0_6	EQU	$91
 __local_fib__n0_5	EQU	$92
@@ -294,19 +293,14 @@ main:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   STA   __local_main__0
-   LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_main__0
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
+   LDY   #$00
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
    RTS

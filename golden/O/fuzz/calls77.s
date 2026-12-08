@@ -779,9 +779,7 @@ main:
    STA   $81
    LDA   g0
    EOR   g1
-   STA   $80
-   LDA   $81
-   EOR   $80
+   EOR   $81
    LDX   #$00
    RTS
 

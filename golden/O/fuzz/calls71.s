@@ -550,18 +550,15 @@ f2:
    LDA   #$02
    JSR   ssum
    DC.B  $7F, $05, $78, $00
-   PHA
+   STA   __local_f2__3
    STX   __local_f2__2
    LDA   __zpabi_f2__p2_0
    JSR   sfwd
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
-   STA   __local_f2__1
-   STX   __local_f2__0
-   PLA
-   EOR   __local_f2__1
+   EOR   __local_f2__3
    STA   __local_f2__7
-   LDA   __local_f2__2
-   EOR   __local_f2__0
+   TXA
+   EOR   __local_f2__2
    STA   __local_f2__6
    BMI   .sx_neg@7
    LDA   #$00
@@ -767,13 +764,10 @@ f1:
    ROL
    JSR   sfwd
    DC.B  $48, $45, $4C, $4C, $4F, $00
-   STA   __local_f1__1
-   STX   __local_f1__0
-   LDA   __local_f1__5
-   EOR   __local_f1__1
+   EOR   __local_f1__5
    STA   __local_f1__7
-   LDA   __local_f1__4
-   EOR   __local_f1__0
+   TXA
+   EOR   __local_f1__4
    STA   __local_f1__6
    BMI   .sx_neg@20
    LDA   #$00

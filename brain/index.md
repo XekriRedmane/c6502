@@ -19,6 +19,8 @@
 - [[codebase/msbuild-stale-builds]]
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/new-tac-instruction]]
+- [[codebase/object-sizes]]
+- [[codebase/object-sizes]]
 - [[codebase/parallel-agents]]
 - [[codebase/partial-commits]]
 - [[codebase/peephole-convergence]]

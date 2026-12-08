@@ -10,6 +10,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/redundant_compare.h"
 #include "errors.h"
 
 namespace c6502::passes {
@@ -63,8 +64,8 @@ bool operands_equal(const ir::Type_operand& a, const ir::Type_operand& b) {
   return isa<ir::Data, ir::ZP, ir::IndexedData, ir::IndirectZp, ir::IndirectZpY>(a) && a == b;
 }
 
-// Returns the source of `instr` when it is an `Add`, `And`, or `Or`
-// into `Reg(A)`, or null.
+// Returns the source of `instr` when it is an `Add`, `And`, `Or`, or
+// `Xor` into `Reg(A)` that reads A, or null.
 const ir::Type_operand* comm_op_src(const ir::Type_instruction& instr) {
   if (const auto* i = as<ir::Add>(instr)) {
     return is_reg_a(i->dst) ? &i->src : nullptr;
@@ -74,6 +75,9 @@ const ir::Type_operand* comm_op_src(const ir::Type_instruction& instr) {
   }
   if (const auto* i = as<ir::Or>(instr)) {
     return is_reg_a(i->dst) ? &i->src : nullptr;
+  }
+  if (const auto* i = as<ir::Xor>(instr)) {
+    return is_reg_a(i->dst) && is_reg_a(i->src1) ? &i->src2 : nullptr;
   }
   return nullptr;
 }
@@ -223,18 +227,171 @@ ir::Type_instruction replace_src(const ir::Type_instruction& op,
   if (const auto* i = as<ir::Or>(op)) {
     return ir::Or{.src = new_src, .dst = i->dst};
   }
+  if (const auto* i = as<ir::Xor>(op)) {
+    return ir::Xor{.src1 = i->src1, .src2 = new_src, .dst = i->dst};
+  }
   throw InternalError("unexpected op class");
+}
+
+// Returns the index of the operation of `LDA mem; STA temp; TXA|TYA;
+// [CLC|SEC]; OP temp` that starts at `i`, with `mem`, or none. `mem` is
+// a byte in memory or an immediate. `temp` holds `mem` at the
+// operation, so `OP mem` reads the same byte, and the store and the
+// load are then left for `asm_dead_store` and `dead_a_arith`. `mem` may
+// not share a byte with `temp`, which the store would change, nor be
+// volatile, since it is read twice until the load goes.
+std::optional<std::pair<std::size_t, ir::Type_operand>> try_match_transfer(
+    const Instructions& instrs, std::size_t i, const AsmContext& ctx) {
+  if (i + 3 >= instrs.size() || !is_lda_compat(instrs[i]) || !is_sta(instrs[i + 1])) {
+    return std::nullopt;
+  }
+  const ir::Type_operand& mem = std::get<ir::Mov>(instrs[i]).src;
+  const ir::Type_operand& temp = std::get<ir::Mov>(instrs[i + 1]).dst;
+  if (maybe_aliases(mem, temp, ctx)) {
+    return std::nullopt;
+  }
+  const auto* transfer = as<ir::Mov>(instrs[i + 2]);
+  if (transfer == nullptr || !is_reg_a(transfer->dst) || !isa<ir::Reg>(transfer->src) ||
+      is_reg_a(transfer->src)) {
+    return std::nullopt;
+  }
+  std::size_t k = i + 3;
+  if (is_clc_or_sec(instrs[k])) {
+    ++k;
+  }
+  if (k >= instrs.size() || !is_comm_op_with_temp(instrs[k], temp)) {
+    return std::nullopt;
+  }
+  return std::make_pair(k, mem);
+}
+
+// Returns whether `instrs[k]` stores A to `temp`, or stores an
+// immediate there when `split` is given, in which case `k` is added to
+// `split`. The rewrite makes a store of an immediate `LDA #imm; STA
+// temp`, which changes N and Z, so callers pass `split` only for the
+// store before a jump or the fall-through.
+bool stores_to(const Instructions& instrs, std::size_t k, const ir::Type_operand& temp,
+               std::vector<std::size_t>* split) {
+  if (is_sta(instrs[k]) && std::get<ir::Mov>(instrs[k]).dst == temp) {
+    return true;
+  }
+  const auto* m = as<ir::Mov>(instrs[k]);
+  if (split == nullptr || m == nullptr || m->is_volatile || !isa<ir::Imm>(m->src) ||
+      !(m->dst == temp)) {
+    return false;
+  }
+  split->push_back(k);
+  return true;
+}
+
+// Returns whether every way into the `.` labels `instrs[first .. end)`
+// comes just after a store to `temp` of A, or of an immediate on a way
+// that isn't a branch, and gathers the stores of an immediate in `split`.
+// The ways are the fall-through, unless the instruction before the
+// labels doesn't fall through, and each branch and jump to them, of
+// which there is at least one. A label that a jump table or an operand
+// names, or any other kind of label, is reached from elsewhere.
+bool stored_on_every_way(const Instructions& instrs, std::size_t first, std::size_t end,
+                         const ir::Type_operand& temp,
+                         const redundant_compare::LabelRefs& refs,
+                         std::vector<std::size_t>& split) {
+  if (first == 0) {
+    return false;
+  }
+  if (!isa<ir::Jump, ir::Return, ir::Ret, ir::JumpTable>(instrs[first - 1]) &&
+      !stores_to(instrs, first - 1, temp, &split)) {
+    return false;
+  }
+  bool jumped = false;
+  for (std::size_t l = first; l < end; ++l) {
+    const std::string& name = std::get<ir::Label>(instrs[l]).name;
+    if (!name.starts_with(".") || refs.table_targets.contains(name)) {
+      return false;
+    }
+    if (const auto* ways = refs.get(name)) {
+      for (const long w : *ways) {
+        if (w <= 0) {
+          return false;
+        }
+        const auto at = static_cast<std::size_t>(w);
+        if (!stores_to(instrs, at - 1, temp, isa<ir::Jump>(instrs[at]) ? &split : nullptr)) {
+          return false;
+        }
+        jumped = true;
+      }
+    }
+  }
+  return jumped;
+}
+
+struct JoinMatch {
+  std::size_t lda_idx = 0;
+  std::size_t op_idx = 0;
+  ir::Type_operand mem;
+  std::vector<std::size_t> split;
+};
+
+// Returns the index of the load and of the operation of `.L: LDA mem;
+// [CLC|SEC]; OP temp`, where the labels start at `i` and every way into
+// them stores A, or an immediate that `split` lists, to `temp` just
+// before, with `mem`, or none. Once each listed store loads A first, A
+// holds `temp` at the labels, so `OP mem` there gives what `LDA mem; OP
+// temp` does, and the load goes. The stores are left for
+// `asm_dead_store`.
+std::optional<JoinMatch> try_match_join(const Instructions& instrs, std::size_t i,
+                                        const redundant_compare::LabelRefs& refs) {
+  if (!isa<ir::Label>(instrs[i]) || (i > 0 && isa<ir::Label>(instrs[i - 1]))) {
+    return std::nullopt;
+  }
+  std::size_t end = i;
+  while (end < instrs.size() && isa<ir::Label>(instrs[end])) {
+    ++end;
+  }
+  if (end >= instrs.size() || !is_lda_compat(instrs[end])) {
+    return std::nullopt;
+  }
+  std::size_t k = end + 1;
+  if (k < instrs.size() && is_clc_or_sec(instrs[k])) {
+    ++k;
+  }
+  if (k >= instrs.size()) {
+    return std::nullopt;
+  }
+  const ir::Type_operand* temp = comm_op_src(instrs[k]);
+  std::vector<std::size_t> split;
+  if (temp == nullptr || !isa<ir::ZP, ir::Data>(*temp) ||
+      !stored_on_every_way(instrs, i, end, *temp, refs, split)) {
+    return std::nullopt;
+  }
+  return JoinMatch{.lda_idx = end,
+                   .op_idx = k,
+                   .mem = std::get<ir::Mov>(instrs[end]).src,
+                   .split = std::move(split)};
 }
 
 void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
   const Instructions& instrs = fn.instructions;
   const std::size_t n = instrs.size();
+  const redundant_compare::LabelRefs refs = redundant_compare::refs_with_tables(instrs);
   std::set<std::size_t> drop;
   std::map<std::size_t, ir::Type_instruction> rewrite;
+  std::set<std::size_t> split;
   std::size_t i = 0;
   while (i < n) {
     if (drop.contains(i) || rewrite.contains(i)) {
       ++i;
+      continue;
+    }
+    if (const auto join = try_match_join(instrs, i, refs)) {
+      drop.insert(join->lda_idx);
+      rewrite[join->op_idx] = replace_src(instrs[join->op_idx], join->mem);
+      split.insert(join->split.begin(), join->split.end());
+      i = join->op_idx + 1;
+      continue;
+    }
+    if (const auto transfer = try_match_transfer(instrs, i, ctx)) {
+      rewrite[transfer->first] = replace_src(instrs[transfer->first], transfer->second);
+      i = transfer->first + 1;
       continue;
     }
     const auto match = try_match(instrs, i, ctx);
@@ -249,10 +406,17 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
   if (drop.empty() && rewrite.empty()) {
     return;
   }
+  const ir::Type_operand reg_a = ir::Reg{ir::A{}};
   Instructions out;
   out.reserve(n);
   for (std::size_t k = 0; k < n; ++k) {
     if (drop.contains(k)) {
+      continue;
+    }
+    if (split.contains(k)) {
+      const auto& m = std::get<ir::Mov>(instrs[k]);
+      out.push_back(ir::Mov{.src = m.src, .dst = reg_a, .is_volatile = false});
+      out.push_back(ir::Mov{.src = reg_a, .dst = m.dst, .is_volatile = false});
       continue;
     }
     const auto it = rewrite.find(k);

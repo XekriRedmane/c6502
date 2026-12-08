@@ -22,7 +22,6 @@ __local_main__2	EQU	$8B
 __local_f17__l21	EQU	$8D
 __local_f17__5	EQU	$8E
 __local_f14__2	EQU	$91
-__local_f14__3	EQU	$92
 __local_f14__l16	EQU	$93
 __local_f14__4	EQU	$94
 __local_f14__5	EQU	$95
@@ -281,18 +280,12 @@ f14:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
-   STA   __local_f14__3
+   STA   HARGS+16
    LDA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
-   LDX   __local_f14__3
-   STX   HARGS+16
-   LDX   #$00
-   STX   HARGS+17
-   STA   HARGS+18
-   STA   HARGS+19
-   AND   #$01
+   STA   HARGS+17
+   DEY
+   STY   HARGS+18
+   STY   HARGS+19
    STA   HARGS+20
    RTS
 
@@ -337,12 +330,12 @@ f17:
    STA   __zpabi_mix__v_2
    LDA   __local_f17__5
    STA   __local_f17__0
-   BMI   .sx_neg@9
+   BMI   .sx_neg@7
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@8
+.sx_neg@7:
    LDA   #$FF
-.sx_done@10:
+.sx_done@8:
    STA   HARGS+10
    STA   HARGS+11
    LDA   __zpabi_mix__v_2
@@ -381,12 +374,12 @@ main:
    STA   g1
    JSR   fin0@run0
    LDA   g1
-   BEQ   .lnot_true@11
+   BEQ   .lnot_true@9
    LDA   #$00
-   BEQ   .lnot_end@12
-.lnot_true@11:
+   BEQ   .lnot_end@10
+.lnot_true@9:
    LDA   #$01
-.lnot_end@12:
+.lnot_end@10:
    LDX   #$00
    STX   __zpabi_f7__p9_0
    STX   __zpabi_f7__p9_1

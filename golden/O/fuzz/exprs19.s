@@ -15,9 +15,11 @@ __local_check__0	EQU	$87
 __local_check__1	EQU	$88
 __local_check__2	EQU	$89
 __local_check__3	EQU	$8A
+__local_check__4	EQU	$8B
+__local_check__5	EQU	$8C
 
 ; @zp-link-meta-begin
-; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3 indirect=false in_cycle=false
+; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check@run1 section=.text local=true zero=false
@@ -233,13 +235,13 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   STA   __local_check__3
+   STA   __local_check__5
    LDA   HARGS+9
-   STA   __local_check__2
+   STA   __local_check__4
    LDA   HARGS+10
-   STA   __local_check__1
+   STA   __local_check__3
    LDA   HARGS+11
-   STA   __local_check__0
+   STA   __local_check__2
    LDX   #$03
 .check@reroll@0:
    LDA   v4,X
@@ -254,16 +256,12 @@ check:
    BPL   .check@reroll@1
    JSR   mul32
    LDA   HARGS+8
-   CLC
-   SBC   __local_check__3
+   STA   __local_check__1
    LDA   HARGS+9
-   SBC   __local_check__2
+   STA   __local_check__0
    LDA   HARGS+10
-   SBC   __local_check__1
+   STA   __local_check__r_0
    LDA   HARGS+11
-   SBC   __local_check__0
-   LDA   #$00
-   ROL
    STA   __local_check__r_1
    LDA   v0
    BMI   .sx_neg@13
@@ -279,13 +277,19 @@ check:
    STA   HARGS+2
    STA   HARGS+3
    JSR   mul16
+   LDA   __local_check__1
+   CLC
+   SBC   __local_check__5
+   LDA   __local_check__0
+   SBC   __local_check__4
+   LDA   __local_check__r_0
+   SBC   __local_check__3
    LDA   __local_check__r_1
+   SBC   __local_check__2
+   LDA   #$00
+   ROL
    SEC
    SBC   HARGS+4
-   STA   __local_check__r_2
-   LDA   #$00
-   SBC   HARGS+5
-   ORA   __local_check__r_2
    BEQ   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$10

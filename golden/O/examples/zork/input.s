@@ -648,13 +648,13 @@ instr_sread:
    LDA   (parse),Y
    INY
    CMP   (parse),Y
-   BNE   .if_end@45
-   RTS
+   BEQ   .instr_sread@rts@0
 .if_end@45:
    LDA   input_count
    BNE   .if_end@48
    LDA   char_count
    BNE   .vthread@0
+.instr_sread@rts@0:
    RTS
 .if_end@48:
    LDA   char_count

@@ -100,16 +100,16 @@ f2:
 f1:
    SUBROUTINE
 
-   ; prologue: 8 arg bytes, 4 local bytes, 4 callee-saved bytes
+   ; prologue: 8 arg bytes, 2 local bytes, 2 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$04
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$03
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -124,14 +124,8 @@ f1:
    LDA   $C1
    INY
    STA   (FP),Y
-   LDA   $C2
-   INY
-   STA   (FP),Y
-   LDA   $C3
-   INY
-   STA   (FP),Y
 
-   LDY   #$07
+   LDY   #$05
    LDA   (FP),Y
    CMP   (FP),Y
    INY
@@ -150,55 +144,42 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   $82
-   LDA   #$00
-   BPL   .sx_done@2
-   LDA   #$FF
-.sx_done@2:
-   STA   $81
    STA   $80
-   LDA   $82
    INY
    CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
-   LDA   $81
+   LDA   #$00
    INY
    SBC   (FP),Y
-   LDA   $80
+   LDA   #$00
    INY
    SBC   (FP),Y
-   BVC   .cmp_novf@3
+   BVC   .cmp_novf@1
    EOR   #$80
-.cmp_novf@3:
+.cmp_novf@1:
    ASL
    LDA   #$00
    ROL
    EOR   #$01
-   STA   $C3
-   LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   STA   $81
-   STA   $80
-   LDY   #$07
+   STA   $C1
+   LDY   #$05
    LDA   (FP),Y
-   CMP   $C3
+   CMP   $C1
    INY
    LDA   (FP),Y
    SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   $81
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   $80
+   SBC   #$00
    LDA   #$00
    ROL
    STA   $86
-   LDY   #$07
+   LDY   #$05
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+4
@@ -234,42 +215,27 @@ f1:
    BNE   .thread@0
    LDA   $83
    CMP   $86
-   BEQ   .cmp_true@6
+   BEQ   .cmp_true@2
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@7
-.cmp_true@6:
+   BEQ   .cmp_end@3
+.cmp_true@2:
    LDA   #$01
-.cmp_end@7:
-   STA   $C2
-   LDA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   STA   $C1
+.cmp_end@3:
    STA   $C0
    LDA   #<f2
    STA   $84
    LDA   #>f2
    STA   $85
-   LDA   $86
-   CMP   $C2
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   SBC   $C1
-   LDA   #$00
-   SBC   $C0
-   BVC   .cmp_novf@11
-   EOR   #$80
-.cmp_novf@11:
-   ASL
+   LDA   $C0
+   CLC
+   SBC   $86
    LDA   #$00
    ROL
    STA   $83
    LDA   g0
    STA   $82
-   LDY   #$07
+   LDY   #$05
    LDA   (FP),Y
    AND   #$07
    STA   HARGS+4
@@ -279,7 +245,7 @@ f1:
    LDA   (FP),Y
    INY
    LDA   (FP),Y
-   LDY   #$07
+   LDY   #$05
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -323,37 +289,28 @@ f1:
    LDA   $85
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C3
-   EOR   $80
+   EOR   $C1
    CLC
    ADC   g0
    STA   g0
-   LDA   $C2
+   LDA   $C0
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDA   $C1
-   STA   HARGS+10
-   LDA   $C0
+   LDY   #$00
+   STY   HARGS+10
    STA   HARGS+11
 
    ; epilogue
-   LDY   #$01
+   INY
    LDA   (FP),Y
    STA   $C0
    INY
    LDA   (FP),Y
    STA   $C1
-   INY
-   LDA   (FP),Y
-   STA   $C2
-   INY
-   LDA   (FP),Y
-   STA   $C3
    CLC
    LDA   FP
-   ADC   #$0E
+   ADC   #$0C
    STA   SSP
    LDA   FP+1
    ADC   #$00
@@ -399,15 +356,15 @@ f0:
    STA   __local_f0__r_1
    LDA   #$00
    CMP   __zpabi_f0__p1_1
-   BNE   .cmp_end@13
+   BNE   .cmp_end@6
    LDA   __local_f0__p0_0
    CMP   __local_f0__r_1
-   BEQ   .cmp_true@12
+   BEQ   .cmp_true@5
    LDA   #$00
-   BEQ   .cmp_end@13
-.cmp_true@12:
+   BEQ   .cmp_end@6
+.cmp_true@5:
    LDA   #$01
-.cmp_end@13:
+.cmp_end@6:
    STA   __local_f0__p0_0
    LDA   __zpabi_f0__p2_3
    BNE   .thread@2
@@ -418,13 +375,13 @@ f0:
    BNE   .thread@2
    LDA   __zpabi_f0__p2_0
    CMP   __local_f0__1
-   BEQ   .cmp_true@15
+   BEQ   .cmp_true@8
 .thread@2:
    LDA   #$00
-   BEQ   .cmp_end@16
-.cmp_true@15:
+   BEQ   .cmp_end@9
+.cmp_true@8:
    LDA   #$01
-.cmp_end@16:
+.cmp_end@9:
    STA   __local_f0__p0_1
    LDA   __zpabi_f0__p2_0
    STA   HARGS
@@ -479,12 +436,12 @@ main:
    STA   __local_main__3
    LDA   __local_main__m+2
    STA   __local_main__2
-   BMI   .sx_neg@18
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@19:
+.sx_done@12:
    STA   __local_main__1
    STA   __local_main__0
    LDA   __local_main__4

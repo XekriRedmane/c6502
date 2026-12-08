@@ -571,16 +571,10 @@ f27:
 .lnot_true@28:
    LDA   #$01
 .lnot_end@29:
-   STA   __local_f27__2
-   LDA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
-   JSR   f27@run0
-   LDA   __local_f27__2
    STA   __zpabi_f17__p19_0
    LDA   #$00
    STA   __zpabi_f17__p19_1
+   JSR   f27@run0
    JSR   f27@run3
    LDA   #$FF
    JSR   f17
@@ -624,12 +618,12 @@ main:
    INY
    LDA   (gp8),Y
    STA   __local_main__0
-   BMI   .sx_neg@32
+   BMI   .sx_neg@30
    LDA   #$00
-   BEQ   .sx_done@33
-.sx_neg@32:
+   BEQ   .sx_done@31
+.sx_neg@30:
    LDA   #$FF
-.sx_done@33:
+.sx_done@31:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    LDA   __local_main__1
@@ -675,10 +669,8 @@ main:
    LDA   gs6+5
    CLC
    ADC   #$81
-   STA   __local_main__0
    STA   gs6+5
-   LDA   ga5+1
-   EOR   __local_main__0
+   EOR   ga5+1
    STA   ga5
    LDA   #$FF
    STA   __zpabi_mix__v_0
@@ -690,9 +682,9 @@ main:
    BEQ   .if_end@9
    CMP   g2
    SBC   #$00
-   BVC   .cmp_novf@34
+   BVC   .cmp_novf@32
    EOR   #$80
-.cmp_novf@34:
+.cmp_novf@32:
    ASL
    LDA   #$00
    ROL
@@ -705,20 +697,20 @@ main:
    LDA   (gp8),Y
    STA   __zpabi_f17__p19_1
    LDX   #$06
-.shift_loop@35:
+.shift_loop@33:
    LDA   __zpabi_f17__p19_1
    ASL
    ROR   __zpabi_f17__p19_1
    ROR   __zpabi_f17__p19_0
    DEX
-   BNE   .shift_loop@35
+   BNE   .shift_loop@33
    LDA   __zpabi_f17__p19_1
-   BMI   .sx_neg@37
+   BMI   .sx_neg@35
    LDA   #$00
-   BEQ   .sx_done@38
-.sx_neg@37:
+   BEQ   .sx_done@36
+.sx_neg@35:
    LDA   #$FF
-.sx_done@38:
+.sx_done@36:
    JSR   f27@run0
    LDA   #<__local_main__l34
    STA   __zpabi_f17__pp20_0
@@ -728,12 +720,12 @@ main:
    JSR   f17
    STA   __local_main__1
    TXA
-   BMI   .sx_neg@39
+   BMI   .sx_neg@37
    LDA   #$00
-   BEQ   .sx_done@40
-.sx_neg@39:
+   BEQ   .sx_done@38
+.sx_neg@37:
    LDA   #$FF
-.sx_done@40:
+.sx_done@38:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
    LDA   __local_main__1

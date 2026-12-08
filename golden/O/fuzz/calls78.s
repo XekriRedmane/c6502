@@ -224,9 +224,7 @@ f2:
    LDA   $82
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C3
-   EOR   $80
+   EOR   $C3
    STA   $87
    LDA   $C2
    STA   $86
@@ -253,6 +251,9 @@ f2:
 .sx_done@7:
    STA   $81
    STA   $80
+   LDA   $87
+   AND   #$07
+   TAX
    LDA   $83
    CMP   $87
    LDA   $82
@@ -267,38 +268,22 @@ f2:
    ASL
    LDA   #$00
    ROL
-   STA   $80
-   LDA   $87
-   AND   #$07
-   TAX
-   LDA   #$00
-   STA   $81
    CPX   #$00
    BEQ   .shift_done@10
 .shift_loop@9:
-   LDA   $81
-   ASL
-   ROR   $81
-   ROR   $80
+   LSR
    DEX
    BNE   .shift_loop@9
 .shift_done@10:
-   LDA   $81
-   BMI   .sx_neg@11
-   LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
-   LDA   #$FF
-.sx_done@12:
-   STA   HARGS+10
-   STA   HARGS+11
-   LDA   $80
    STA   HARGS+8
-   LDA   $81
+   LDA   #$00
    STA   HARGS+9
+   LDY   #$00
+   STY   HARGS+10
+   STA   HARGS+11
 
    ; epilogue
-   LDY   #$01
+   INY
    LDA   (FP),Y
    STA   $C0
    INY
@@ -350,15 +335,15 @@ f1:
    LDA   g0+1
    STA   __local_f1__1
    CPX   #$00
-   BEQ   .shift_done@14
-.shift_loop@13:
+   BEQ   .shift_done@12
+.shift_loop@11:
    LDA   __local_f1__1
    ASL
    ROR   __local_f1__1
    ROR   __local_f1__0
    DEX
-   BNE   .shift_loop@13
-.shift_done@14:
+   BNE   .shift_loop@11
+.shift_done@12:
    LDA   #$64
    CMP   __zpabi_f1__p2_0
    LDA   #$00
@@ -418,19 +403,19 @@ f0:
    TAX
    LDA   $8C
    CPX   #$00
-   BEQ   .shift_done@16
-.shift_loop@15:
+   BEQ   .shift_done@14
+.shift_loop@13:
    LSR
    DEX
-   BNE   .shift_loop@15
-.shift_done@16:
+   BNE   .shift_loop@13
+.shift_done@14:
    STA   $89
    LDX   #$FF
    SEC
-.div_loop@17:
+.div_loop@15:
    INX
    SBC   #$65
-   BCS   .div_loop@17
+   BCS   .div_loop@15
    ADC   #$65
    STA   $C0
    ORA   #$01
@@ -472,12 +457,6 @@ f0:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   $8C
-   LDA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
-   STA   $8B
    STA   $8A
    LDA   g0
    STA   $89
@@ -485,27 +464,24 @@ f0:
    TAY
    LDA   #$00
    CMP   g0+1
-   BNE   .cmp_end@21
+   BNE   .cmp_end@17
    LDA   $C0
    CMP   g0
-   BEQ   .cmp_true@20
+   BEQ   .cmp_true@16
    LDA   #$00
-   BEQ   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@17
+.cmp_true@16:
    LDA   #$01
-.cmp_end@21:
+.cmp_end@17:
    STA   __zpabi_f1__py
-   LDA   $8C
-   STA   __zpabi_f1__p0_0
-   LDA   #$00
-   STA   __zpabi_f1__p0_1
-   LDA   $8B
-   STA   __zpabi_f1__p0_2
    LDA   $8A
-   STA   __zpabi_f1__p0_3
+   STA   __zpabi_f1__p0_0
    LDA   #$07
    STA   __zpabi_f1__p2_0
    LDA   #$00
+   STA   __zpabi_f1__p0_1
+   STA   __zpabi_f1__p0_2
+   STA   __zpabi_f1__p0_3
    STA   __zpabi_f1__p2_1
    STA   __zpabi_f1__p2_2
    STA   __zpabi_f1__p2_3
@@ -561,12 +537,12 @@ main:
    STA   $83
    LDA   g0+1
    STA   $82
-   BMI   .sx_neg@23
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@24:
+.sx_done@20:
    STA   $81
    STA   $80
    LDA   $85

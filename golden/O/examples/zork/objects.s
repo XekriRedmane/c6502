@@ -402,8 +402,7 @@ remove_obj:
    STA   __local_remove_obj__4
    LDY   #$04
    LDA   (get_object_addr@ret),Y
-   BNE   .if_end@0
-   RTS
+   BEQ   .remove_obj@rts@0
 .if_end@0:
    JSR   get_object_addr
    LDY   #$06
@@ -432,6 +431,7 @@ remove_obj:
    STA   (__local_remove_obj__3),Y
    INY
    STA   (__local_remove_obj__3),Y
+.remove_obj@rts@0:
    RTS
 
 instr_insert_obj:

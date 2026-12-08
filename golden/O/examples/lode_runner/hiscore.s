@@ -371,20 +371,19 @@ record_hi_score_data_to_disk:
    SUBROUTINE
 
    LDA   HI_SCORE_ELIGIBLE
-   BNE   .if_end@5
-   RTS
+   BEQ   .record_hi_score_data_to_disk@rts@0
 .if_end@5:
    LDA   SCORE
    ORA   SCORE+1
    ORA   SCORE+2
    ORA   SCORE+3
    BNE   .if_end@6
+.record_hi_score_data_to_disk@rts@0:
    RTS
 .if_end@6:
    LDA   #$01
    JSR   access_hi_score_data_from_disk
-   BNE   .if_end@7
-   RTS
+   BEQ   .record_hi_score_data_to_disk@rts@0
 .if_end@7:
    LDA   #$01
    STA   __local_record_hi_score_data_to_disk__n

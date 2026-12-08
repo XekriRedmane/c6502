@@ -164,12 +164,7 @@ check:
    STA   __local_check__0
    LDA   __local_check__3
    CMP   __local_check__0
-   LDA   #$00
-   SBC   #$00
-   BVC   .jcmp_novf@6
-   EOR   #$80
-.jcmp_novf@6:
-   BPL   .if_end@6
+   BCS   .if_end@6
    LDA   v2
    ORA   #$BB
    TAY
@@ -229,22 +224,10 @@ check:
    STA   __local_check__1
    LDA   v1+1
    ORA   v1+1
-   BNE   .cmp_true@7
+   BNE   .if_end@13
    LDA   __local_check__1
    CMP   #$02
-   BNE   .cmp_true@7
-   LDA   #$00
-   BEQ   .cmp_end@8
-.cmp_true@7:
-   LDA   #$01
-.cmp_end@8:
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@10
-   LDA   __local_check__0
-   CMP   #$01
-   BEQ   .if_end@13
-.jcmp_skip@10:
+   BNE   .if_end@13
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

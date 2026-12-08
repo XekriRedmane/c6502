@@ -265,13 +265,10 @@ f2:
    STA   $80
    JSR   sfwd
    DC.B  $41, $00
-   STA   $81
-   STX   $80
-   LDA   $C0
-   EOR   $81
+   EOR   $C0
    STA   $C0
-   LDA   $C1
-   EOR   $80
+   TXA
+   EOR   $C1
    STA   $88
    BMI   .sx_neg@3
    LDA   #$00
@@ -358,9 +355,7 @@ f2:
    LDA   $85
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDA   g1
    BNE   .or_true@8
@@ -556,9 +551,7 @@ f0:
    STA   __zpabi_f1__p1_3
    LDA   $88
    JSR   f1
-   STA   $84
-   LDA   $C0
-   EOR   $84
+   EOR   $C0
    STA   $C2
    CLC
    ADC   g0

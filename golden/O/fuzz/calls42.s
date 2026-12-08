@@ -247,16 +247,14 @@ f2:
    LDY   #$00
    BEQ   .loop@0_start
 .f2@rot@0:
-   LDA   __local_f2__l0
    CLC
-   ADC   __local_f2__r
+   ADC   __local_f2__l0
    STA   __local_f2__l0
    INC   __local_f2__ps
    BNE   .loop@0_start
    INC   __local_f2__4
 .loop@0_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__r
    BNE   .f2@rot@0
    LDA   __local_f2__l0
    BMI   .sx_neg@7

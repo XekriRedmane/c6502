@@ -372,8 +372,7 @@ f24:
    LDA   #$00
    ROR
    STA   z5
-   LDA   __zpabi_f24__p26_0
-   EOR   z5
+   EOR   __zpabi_f24__p26_0
    STA   __zpabi_mix__v_0
    LDA   __zpabi_f24__p26_1
    EOR   z5+1
@@ -428,9 +427,7 @@ main:
 .cond_end@3:
    LDY   #$00
    LDA   (gp8),Y
-   STA   __local_main__1
-   LDA   z5
-   EOR   __local_main__1
+   EOR   z5
    TAY
    STX   __zpabi_f24__p26_0
    LDA   #$00

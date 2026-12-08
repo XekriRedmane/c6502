@@ -407,17 +407,20 @@ TEST_CASE("reach_layout moves code that only jumps reach out of a branch's way")
   }
 }
 
+// The `.end` of each short_jumps case loads A before its return, since a
+// `JMP` to a lone `RTS` becomes the `RTS` itself.
 TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
   const auto in = function(R"(
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump(".default" []) Label(".s")
     JumpTable(".jtab@0" "Y" 0 [".a" ".default"] None) Label(".a") Mov(Imm(0) Reg(A) false)
-    Jump(".end" []) Mov(Imm(1) Reg(A) false) Label(".end") Return(false false false)
+    Jump(".end" []) Mov(Imm(1) Reg(A) false) Label(".end")
+    Mov(Data("w" 0) Reg(A) false) Return(false false false)
     Label(".default") Jump("internal_error" []))");
   const auto want = function(R"(
     Compare(Reg(A) Imm(16)) Branch(CC ".s") Jump("internal_error" []) Label(".s")
     JumpTable(".jtab@0" "Y" 0 [".a" "internal_error"] None) Label(".a")
     Mov(Imm(0) Reg(A) false) Branch(EQ ".end") Mov(Imm(1) Reg(A) false) Label(".end")
-    Return(false false false))");
+    Mov(Data("w" 0) Reg(A) false) Return(false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(want));
 }
 
@@ -429,7 +432,7 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
     Branch(EQ ".t")
     Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false) Mov(Imm(0) Reg(Y) false)
     Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-    Return(false false false))");
+    Mov(Data("w" 0) Reg(A) false) Return(false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(in));
 }
 
@@ -446,12 +449,14 @@ TEST_CASE("short_jumps keeps the JMP after an LDY #k that outline_runs makes the
     Mov(Data("c" 0) Reg(A) false) Mov(Reg(A) Data("d" 0) false))";
   const auto in = top_level(R"(Function("f" true [] [Mov(Imm(133) Reg(Y) false))" + copies + R"(
       Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
-      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false)])
+      Mov(Imm(2) Reg(A) false) Label(".end")
+      Mov(Data("w" 0) Reg(A) false) Return(false false false)])
     Function("g" true [] [)" + copies + R"( Return(false false false)]))");
   const auto want = top_level(R"(
     Function("f" true [] [Mov(Imm(133) Reg(Y) false) Call("f@run0" [] [] None)
       Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
-      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false)])
+      Mov(Imm(2) Reg(A) false) Label(".end")
+      Mov(Data("w" 0) Reg(A) false) Return(false false false)])
     Function("f@run0" false [] [)" + copies + R"( Return(false false false)])
     Function("g" true [] [Call("f@run0" [] [] None) Return(false false false)]))");
   CHECK(dump(apply_outline_runs(apply_short_jumps(in), nullptr, {}, nullptr)) == dump(want));
@@ -465,7 +470,8 @@ TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into"
   const auto in = function(R"(
     Mov(Imm(129) Reg(Y) false) Mov(Imm(0) Reg(A) false) Branch(CS ".m")
     Mov(Reg(A) Data("x" 0) false) Label(".m") Mov(Imm(129) Reg(Y) false)
-    Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false))");
+    Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end")
+    Mov(Data("w" 0) Reg(A) false) Return(false false false))");
   CHECK(dump(apply_short_jumps(in)) == dump(in));
   SUBCASE("ways with different values of Y leave the LDY in place") {
     // One way carries Y = 1 and the other Y = 2, so the `LDY #$01` stays
@@ -473,11 +479,11 @@ TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into"
     const auto differ = function(R"(
       Mov(Imm(1) Reg(Y) false) Branch(CS ".m") Mov(Imm(2) Reg(Y) false) Label(".m")
       Mov(Imm(1) Reg(Y) false) Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end")
-      Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     const auto want = function(R"(
       Mov(Imm(1) Reg(Y) false) Branch(CS ".m") Mov(Imm(2) Reg(Y) false) Label(".m")
       Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Mov(Imm(2) Reg(A) false) Label(".end")
-      Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(differ)) == dump(want));
   }
   SUBCASE("flags that already hold what the LDY would set") {
@@ -486,11 +492,13 @@ TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into"
     const auto agree = function(R"(
       Mov(Imm(0) Reg(Y) false) Branch(CS ".m") Mov(Imm(1) Reg(A) false) Label(".m")
       Mov(Imm(0) Reg(X) false) Mov(Imm(0) Reg(Y) false) Jump(".end" [])
-      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false))");
+      Mov(Imm(2) Reg(A) false) Label(".end")
+      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     const auto want = function(R"(
       Mov(Imm(0) Reg(Y) false) Branch(CS ".m") Mov(Imm(1) Reg(A) false) Label(".m")
       Mov(Imm(0) Reg(X) false) Mov(Imm(0) Reg(Y) false) Branch(EQ ".end")
-      Mov(Imm(2) Reg(A) false) Label(".end") Return(false false false))");
+      Mov(Imm(2) Reg(A) false) Label(".end")
+      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(agree)) == dump(want));
   }
 }
@@ -500,43 +508,43 @@ TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
     const auto in = function(R"(
       Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
       Jump(".end" []) Label(".t") Mov(Imm(0) Data("x" 0) false) Jump(".end" [])
-      Label(".end") Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     const auto want = function(R"(
       Branch(EQ ".t") Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("x" 0) false)
       Branch(NE ".end") Label(".t") Mov(Imm(0) Data("x" 0) false) Branch(EQ ".end")
-      Label(".end") Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(in)) == dump(want));
   }
   SUBCASE("C from a CLC reaches the JMP past loads and a label only it falls into") {
     const auto in = function(R"(
       Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
       Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-      Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     const auto want = function(R"(
       Branch(EQ ".t") ClearCarry Label(".m") Mov(Data("x" 0) Reg(A) false)
       Branch(CC ".end") Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-      Return(false false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(in)) == dump(want));
   }
   SUBCASE("the paths into a label meet, and a call forgets the flags") {
     const auto meet = function(R"(
       Branch(EQ ".m") Mov(Imm(1) Reg(A) false) Label(".m") Jump(".end" [])
-      Label(".end") Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(meet)) == dump(meet));
     const auto call = function(R"(
       Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" [])
-      Label(".end") Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(call)) == dump(call));
   }
   SUBCASE("an LDY #k counts when Y is known to hold another value") {
     const auto in = function(R"(
       Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
       Mov(Imm(1) Reg(Y) false) Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false)
-      Label(".end") Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     const auto want = function(R"(
       Branch(EQ ".t") Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false)
       Mov(Imm(1) Reg(Y) false) Branch(NE ".end") Label(".t") Mov(Imm(1) Reg(A) false)
-      Label(".end") Return(false false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(false false false))");
     CHECK(dump(apply_short_jumps(in)) == dump(want));
   }
 }
@@ -559,7 +567,7 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
     const auto from_a = function(R"(
       Mov(Data("x" 0) Reg(A) false) Branch(EQ ".a") Mov(Imm(1) Reg(A) false)
       Mov(Reg(A) Data("y" 0) false) Jump(".end" []) Label(".a") Return(true false false)
-      Label(".end") Return(true false false))");
+      Label(".end") Mov(Data("w" 0) Reg(A) false) Return(true false false))");
     const auto branched = apply_short_jumps(from_a, promised);
     CHECK(dump(branched) != dump(from_a));
     CHECK_NOTHROW(check_nz_returns(branched, promised));
@@ -567,7 +575,7 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
   SUBCASE("the N and Z a promised callee leaves aren't taken as known") {
     const auto call = function(R"(
       Mov(Imm(1) Reg(A) false) Call("g" [] [] None) Jump(".end" []) Label(".end")
-      Return(true false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(true false false))");
     CHECK(dump(apply_short_jumps(call, NameSet{"f", "g"})) == dump(call));
   }
   SUBCASE("code that the check doesn't reach stays unreached") {
@@ -578,7 +586,7 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
     const auto dead = function(R"(
       Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("y" 0) false) Jump(".end" [])
       Label(".dead") Branch(NE ".dead") Jump("g" []) Label(".end")
-      Return(true false false))");
+      Mov(Data("w" 0) Reg(A) false) Return(true false false))");
     const auto out = apply_short_jumps(dead, promised);
     CHECK(dump(out) == dump(dead));
     CHECK_NOTHROW(check_nz_returns(out, promised));

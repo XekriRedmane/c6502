@@ -255,21 +255,16 @@ f8:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f8__l10
-   LDA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
-   LDA   __local_f8__l10
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
+   LDY   #$00
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
+   STA   HARGS+23
    RTS
 
 f8@run0:
@@ -328,25 +323,25 @@ f14:
    CMP   #$02
    BCC   .loop@7_start
    LDA   z4+7
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4+6
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4+5
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4+4
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4+3
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4+2
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4+1
-   BNE   .cmp_true@13
+   BNE   .cmp_true@11
    LDA   z4
-   BNE   .cmp_true@13
-   BEQ   .cmp_end@14
-.cmp_true@13:
+   BNE   .cmp_true@11
+   BEQ   .cmp_end@12
+.cmp_true@11:
    LDA   #$01
-.cmp_end@14:
+.cmp_end@12:
    LDX   #$00
    RTS
 

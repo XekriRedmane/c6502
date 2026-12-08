@@ -568,8 +568,7 @@ update_event_list:
    STA   __local_update_event_list__pos
    LDA   __zpabi_update_event_list__value_0
    ORA   __zpabi_update_event_list__value_1
-   BNE   .if_end@2
-   RTS
+   BEQ   .update_event_list@rts@0
 .if_end@2:
    LDA   __zpabi_update_event_list__value_1
    AND   #$07
@@ -600,6 +599,7 @@ update_event_list:
    LDA   __zpabi_update_event_list__value_0
    INY
    STA   (__local_update_event_list__e),Y
+.update_event_list@rts@0:
    RTS
 .if_end@4:
    CMP   __local_update_event_list__pos
@@ -650,8 +650,7 @@ trigger_scene_event:
    LDY   #$01
    LDA   (__local_trigger_scene_event__ev),Y
    CMP   #$D3
-   BCS   .if_end@10
-   RTS
+   BCC   .trigger_scene_event@rts@0
 .if_end@10:
    LDA   #$FE
    DEY
@@ -660,6 +659,7 @@ trigger_scene_event:
    LDA   (__local_trigger_scene_event__ev),Y
    CMP   #$D3
    BNE   .if_end@11
+.trigger_scene_event@rts@0:
    RTS
 .if_end@11:
    LDA   #$0F
@@ -726,14 +726,14 @@ pickup_treasure:
    JSR   inc_stat
    LDA   #$03
    JSR   random_in_range
-   BEQ   .if_end@14
-   RTS
+   BNE   .pickup_treasure@rts@0
 .if_end@14:
    LDA   #$0C
    JSR   scene_loop
    LDA   #$FE
    LDY   #$00
    STA   (__local_pickup_treasure__ev),Y
+.pickup_treasure@rts@0:
    RTS
 .if_end@13:
    CMP   #$C9
@@ -992,8 +992,7 @@ event_spawn_mob:
    STA   __local_event_spawn_mob__index
    LDY   #$08
    LDA   (CHAR_PTR),Y
-   BEQ   .if_end@32
-   RTS
+   BNE   .event_spawn_mob@rts@0
 .event_spawn_mob@asm_ssa_split@0:
 .if_end@32:
    LDY   #$05
@@ -1001,6 +1000,7 @@ event_spawn_mob:
    AND   #$60
    JSR   find_mob_by_faction
    BCS   .if_end@33
+.event_spawn_mob@rts@0:
    RTS
 .if_end@33:
    LDA   __local_event_spawn_mob__index
@@ -1151,14 +1151,14 @@ check_scene_events:
    SUBROUTINE
 
    LDA   SCENE_HOSTILE_DONE
-   BEQ   .if_end@45
-   RTS
+   BNE   .check_scene_events@rts@0
 .if_end@45:
    LDA   #$40
    STA   SCENE_GROUP_IDX
    JSR   scan_for_hostile
    LDA   SCENE_FOUND_FLAG
    BNE   .if_end@46
+.check_scene_events@rts@0:
    RTS
 .if_end@46:
    LDA   CURRENT_PLAYER
@@ -1166,8 +1166,7 @@ check_scene_events:
    BEQ   .if_end@47
    LDA   SCENE_P3_DONE
    CMP   #$01
-   BNE   .if_end@48
-   RTS
+   BEQ   .check_scene_events@rts@0
 .if_end@48:
    LDA   #$01
    STA   SCENE_P3_DONE
@@ -1179,8 +1178,7 @@ check_scene_events:
    BEQ   .if_end@49
    LDA   SCENE_P1_DONE
    CMP   #$01
-   BNE   .if_end@50
-   RTS
+   BEQ   .check_scene_events@rts@0
 .if_end@50:
    LDA   #$01
    STA   SCENE_P1_DONE
@@ -1208,14 +1206,12 @@ check_scene_events:
    LDA   CURRENT_PLAYER
    JSR   load_char_to_fa
    LDA   SCENE_EVENT_RESULT
-   BEQ   .if_end@51
-   RTS
+   BNE   .check_scene_events@rts@0
 .if_end@51:
    LDA   #$07
    JSR   scene_loop
    LDA   SCENE_COMBAT_FLAG
-   BNE   .if_end@52
-   RTS
+   BEQ   .check_scene_events@rts@0
 .if_end@52:
    JSR   scroll_status_line
    LDA   #$08

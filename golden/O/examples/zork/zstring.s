@@ -364,10 +364,8 @@ print_zstring:
    LDY   #$0A
    BNE   .if_end@15
 .if_else@16:
-   SEC
-   SBC   #$08
    TAX
-   LDY   a2_table,X
+   LDY   a2_table-8,X
 .if_end@15:
 .if_end@13:
 .if_end@9:

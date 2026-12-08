@@ -90,9 +90,7 @@ f3:
    JSR   udivmod16
    LDA   HARGS+4
    ORA   #$01
-   STA   __local_f3__1
-   LDA   #$E8
-   EOR   __local_f3__1
+   EOR   #$E8
    STA   __local_f3__1
    LDA   #$03
    EOR   HARGS+5
@@ -210,9 +208,8 @@ f2:
    LDY   #$00
    BEQ   .loop@0_start
 .f2@rot@0:
-   LDA   __local_f2__l0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0
    STA   __local_f2__l0
    BCC   .carry_inc@0
    INX
@@ -222,7 +219,6 @@ f2:
    INC   __local_f2__7
 .loop@0_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@0
    LDA   __local_f2__7
    PHA
@@ -248,9 +244,8 @@ f1:
    LDY   #$00
    BEQ   .loop@1_start
 .f1@rot@1:
-   LDA   __local_f1__l0_0
    CLC
-   ADC   __local_f1__0
+   ADC   __local_f1__l0_0
    STA   __local_f1__l0_0
    BCC   .carry_inc@1
    INC   __zpabi_f1__p1_1
@@ -260,7 +255,6 @@ f1:
    INC   __local_f1__2
 .loop@1_start:
    LDA   (__local_f1__ps),Y
-   STA   __local_f1__0
    BNE   .f1@rot@1
    JSR   f3
    LDA   __local_f1__l0_0

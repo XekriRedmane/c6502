@@ -6,6 +6,7 @@ g1	EQU	$26
 g0	EQU	$28
 __local_main__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
+__local_f1__1	EQU	$81
 __local_main__1	EQU	$81
 __zpabi_f2__p0_1	EQU	$81
 __local_main__2	EQU	$82
@@ -86,13 +87,10 @@ f1:
    SBC   __local_f1__4
    LDA   #$00
    ROL
-   CMP   g0
-   LDA   #$00
-   SBC   #$00
-   BVC   .cmp_novf@4
-   EOR   #$80
-.cmp_novf@4:
-   ASL
+   STA   __local_f1__1
+   LDA   g0
+   CLC
+   SBC   __local_f1__1
    LDA   #$00
    ROL
    LDX   #$00
@@ -102,12 +100,12 @@ f0:
    SUBROUTINE
 
    LDA   g1+1
-   BMI   .sx_neg@5
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@6:
+.sx_done@5:
    STA   HARGS+10
    STA   HARGS+11
    LDA   g1
@@ -121,12 +119,12 @@ main:
 
    JSR   f0
    LDA   g1+1
-   BMI   .sx_neg@7
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@8:
+.sx_done@7:
    STA   __local_main__1
    STA   __local_main__0
    LDA   g0

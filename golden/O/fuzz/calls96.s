@@ -37,7 +37,7 @@ __local_main__1	EQU	$94
 __local_main__2	EQU	$95
 __local_main__3	EQU	$96
 __local_main__4	EQU	$97
-__local_main__5	EQU	$98
+__local_main__8	EQU	$9B
 __local_main__m	EQU	$9C
 __local_f0__compound_literal_2	EQU	$9F
 __local_f0__compound_literal_0	EQU	$A1
@@ -147,10 +147,8 @@ f2:
 .or_true@0:
    LDA   #$01
 .or_end@1:
-   STA   __local_f2__p2_0
-   LDA   __local_f2__1
    CLC
-   ADC   __local_f2__p2_0
+   ADC   __local_f2__1
    STA   __local_f2__p2_0
    LDA   __local_f2__0
    ADC   #$00
@@ -261,7 +259,7 @@ f0:
    LDA   __local_f0__compound_literal_0
    CLC
    ADC   __zpabi_f2__p1_0
-   PHA
+   STA   __local_f0__0
    TYA
    ADC   __local_f0__compound_literal_2
    STA   __local_f0__compound_literal_0
@@ -273,13 +271,10 @@ f0:
    STX   __zpabi_f4__p1_1
    JSR   f4
    DC.B  $C1, $FF, $00
-   STA   __zpabi_f2__p1_0
-   STX   __local_f0__compound_literal_2
-   PLA
-   EOR   __zpabi_f2__p1_0
+   EOR   __local_f0__0
    STA   __local_f0__10
-   LDA   __local_f0__compound_literal_0
-   EOR   __local_f0__compound_literal_2
+   TXA
+   EOR   __local_f0__compound_literal_0
    STA   __local_f0__9
    BMI   .sx_neg@2
    LDA   #$00
@@ -359,9 +354,7 @@ f0:
    DC.B  $C1, $FF, $00
    LDA   #$00
    ROL
-   STA   __local_f0__compound_literal_2
-   LDA   __local_f0__10
-   EOR   __local_f0__compound_literal_2
+   EOR   __local_f0__10
    CLC
    ADC   __local_f0__box2
    STA   __local_f0__8
@@ -538,29 +531,27 @@ main:
    LDA   __local_main__4
    CLC
    ADC   __local_main__3
-   TAY
+   STA   __local_main__8
    LDA   #$00
    ADC   __local_main__2
-   TAX
+   TAY
    LDA   #$00
    ADC   __local_main__1
-   PHA
+   TAX
    LDA   #$00
    ADC   __local_main__0
-   STA   __local_main__5
+   PHA
    LDA   g0
    EOR   g1
+   EOR   __local_main__8
    STA   __local_main__3
    TYA
-   EOR   __local_main__3
-   STA   __local_main__3
-   TXA
    EOR   g0+1
    STA   __local_main__2
-   PLA
+   TXA
    EOR   g0+2
    STA   HARGS+2
-   LDA   __local_main__5
+   PLA
    EOR   g0+3
    STA   HARGS+3
    LDA   __local_main__3

@@ -262,7 +262,7 @@ __local_push__value_0	EQU	$FF
 __main_size	EQU	$015F
 BUFF_AREA	EQU	$0200
 __tables_size	EQU	$0200
-__text_rest_size	EQU	$072E
+__text_rest_size	EQU	$072D
 SLOT1_SCRATCH	EQU	$0779
 __main_load	EQU	$0800
 __main_start	EQU	$0800
@@ -271,26 +271,26 @@ __main_end	EQU	$095F
 __main_load_end	EQU	$095F
 __text_load	EQU	$095F
 __text_start	EQU	$095F
-__text_size	EQU	$0F5F
-__text_end	EQU	$18BE
-__text_load_end	EQU	$18BE
+__text_size	EQU	$0F56
+__text_end	EQU	$18B5
+__text_load_end	EQU	$18B5
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
-__rodata_load	EQU	$332E
-__rodata_start	EQU	$332E
-__text_rest_end	EQU	$332E
-__text_rest_load_end	EQU	$332E
-__data_load	EQU	$3410
-__data_start	EQU	$3410
-__rodata_end	EQU	$3410
-__rodata_load_end	EQU	$3410
-__bss_load	EQU	$3455
-__bss_start	EQU	$3455
-__data_end	EQU	$3455
-__data_load_end	EQU	$3455
-__bss_end	EQU	$3456
-__bss_load_end	EQU	$3456
+__rodata_load	EQU	$332D
+__rodata_start	EQU	$332D
+__text_rest_end	EQU	$332D
+__text_rest_load_end	EQU	$332D
+__data_load	EQU	$340F
+__data_start	EQU	$340F
+__rodata_end	EQU	$340F
+__rodata_load_end	EQU	$340F
+__bss_load	EQU	$3454
+__bss_start	EQU	$3454
+__data_end	EQU	$3454
+__data_load_end	EQU	$3454
+__bss_end	EQU	$3455
+__bss_load_end	EQU	$3455
 __tables_load	EQU	$3500
 __tables_start	EQU	$3500
 __story	EQU	$3700
@@ -724,9 +724,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $D4, $0A, $DB, $0A, $EC, $10, $E1, $0A
-   DC.B  $F3, $0A, $D2, $31, $6B, $32, $FF, $2B
-   DC.B  $EA, $0A, $85, $09, $05, $2C, $F5, $11
+   DC.B  $D4, $0A, $DB, $0A, $EB, $10, $E1, $0A
+   DC.B  $F3, $0A, $D1, $31, $6A, $32, $FF, $2B
+   DC.B  $EA, $0A, $85, $09, $05, $2C, $F4, $11
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -761,9 +761,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $28, $0B, $33, $14, $F3, $14, $FF, $14
-   DC.B  $BB, $16, $7B, $0A, $96, $0A, $36, $0B
-   DC.B  $1B, $2C, $D5, $12, $3E, $0B, $43, $0B
+   DC.B  $28, $0B, $2C, $14, $EA, $14, $F6, $14
+   DC.B  $B2, $16, $7B, $0A, $96, $0A, $36, $0B
+   DC.B  $1B, $2C, $D2, $12, $3E, $0B, $43, $0B
    DC.B  $48, $0B, $53, $0B, $5B, $0B, $63, $0B
 .case@18:
    TXA
@@ -824,8 +824,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $96, $0B, $26, $0C, $53, $0C, $E5, $16
-   DC.B  $A6, $2D, $74, $0C, $79, $0C, $48, $18
+   DC.B  $96, $0B, $26, $0C, $53, $0C, $DC, $16
+   DC.B  $A6, $2D, $74, $0C, $79, $0C, $3F, $18
    DC.B  $80, $0C, $87, $0C
 .case@61:
    LDA   OPERANDS
@@ -1145,12 +1145,12 @@ do_2op:
    RTS
 .jtab@2:
    DC.B  $1B, $2C, $E4, $0D, $45, $0E, $58, $0E
-   DC.B  $64, $0E, $70, $0E, $0D, $15, $83, $0E
-   DC.B  $A0, $0E, $B0, $0E, $6C, $15, $7B, $15
-   DC.B  $8F, $15, $BD, $0E, $16, $13, $CA, $0E
-   DC.B  $E3, $0E, $E6, $15, $47, $16, $85, $16
-   DC.B  $FA, $0E, $08, $0F, $79, $17, $F2, $17
-   DC.B  $30, $18
+   DC.B  $64, $0E, $70, $0E, $04, $15, $83, $0E
+   DC.B  $A0, $0E, $B0, $0E, $63, $15, $72, $15
+   DC.B  $86, $15, $BD, $0E, $12, $13, $CA, $0E
+   DC.B  $E3, $0E, $DD, $15, $3E, $16, $7C, $16
+   DC.B  $FA, $0E, $08, $0F, $70, $17, $E9, $17
+   DC.B  $27, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1339,8 +1339,7 @@ set_page_first:
    SUBROUTINE
    TAY
    CPY   FIRST_Z_PAGE
-   BNE   .if_end@0
-   RTS
+   BEQ   .set_page_first@rts@0
 .if_end@0:
    LDA   FIRST_Z_PAGE
    STA   __local_find_index_of_page_table__page_0
@@ -1364,6 +1363,7 @@ set_page_first:
    CMP   #$FF
    BNE   .if_else@2
    STX   LAST_Z_PAGE
+.set_page_first@rts@0:
    RTS
 .if_else@2:
    TXA
@@ -1749,7 +1749,7 @@ dump_buffer_with_more:
    BCC   .if_end@11
    LDA   #$3F
    STA   INVFLG
-   LDA   #$7C
+   LDA   #$7B
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$33
    STA   __local_attr_ptr_and_mask__0
@@ -1810,8 +1810,7 @@ buffer_char:
    JMP   dump_buffer_with_more
 .if_end@0:
    CMP   #$20
-   BCS   .if_end@1
-   RTS
+   BCC   .buffer_char@rts@0
 .if_end@1:
    CMP   #$60
    BCC   .if_end@4
@@ -1826,6 +1825,7 @@ buffer_char:
    BCS   .if_end@5
    INX
    STX   BUFF_END
+.buffer_char@rts@0:
    RTS
 .if_end@5:
 .loop@0_start:
@@ -1847,8 +1847,7 @@ buffer_char:
    STA   BUFF_LINE_LEN
    LDA   WNDWDTH
    CMP   __local_branch__offset_1
-   BCS   .if_end@8
-   RTS
+   BCC   .buffer_char@rts@0
 .if_end@8:
    LDX   __local_branch__offset_1
    LDA   BUFF_AREA,X
@@ -1956,8 +1955,7 @@ remove_obj:
    STA   __local_instr_sread__1
    LDY   #$04
    LDA   (get_object_addr@ret),Y
-   BNE   .if_end@0
-   RTS
+   BEQ   .remove_obj@rts@0
 .if_end@0:
    JSR   get_object_addr
    LDY   #$06
@@ -1986,6 +1984,7 @@ remove_obj:
    STA   (__local_branch_to_offset__1),Y
    INY
    STA   (__local_branch_to_offset__1),Y
+.remove_obj@rts@0:
    RTS
 instr_insert_obj:
    SUBROUTINE
@@ -2149,10 +2148,8 @@ print_zstring:
    LDY   #$0A
    BNE   .if_end@1
 .if_else@16:
-   SEC
-   SBC   #$08
    TAX
-   LDY   a2_table,X
+   LDY   SEPARATORS_TABLE,X
 .if_end@1:
 .if_end@13:
 .if_end@15:
@@ -2216,8 +2213,7 @@ branch:
    LDA   __local_branch__hi
 .if_end@15:
    STA   __local_branch__offset_1
-   LDA   __local_branch__condition
-   ORA   __local_branch__offset_1
+   ORA   __local_branch__condition
    BNE   .if_end@18
    TAX
    TXA
@@ -2896,7 +2892,7 @@ instr_restart:
 instr_quit:
    SUBROUTINE
    JSR   dump_buffer_with_more
-   LDA   #$2E
+   LDA   #$2D
    STA   __local_dec_var__0
    LDA   #$33
    STA   __local_get_dictionary_addr__0
@@ -2910,7 +2906,7 @@ instr_quit@tail0:
 internal_error:
    SUBROUTINE
    JSR   dump_buffer_with_more
-   LDA   #$42
+   LDA   #$41
    STA   __local_dec_var__0
    LDA   #$33
    STA   __local_get_dictionary_addr__0
@@ -2935,7 +2931,7 @@ print_status_line:
    JSR   dump_buffer_to_screen
    LDA   #$19
    STA   CH
-   LDA   #$56
+   LDA   #$55
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$33
    STA   __local_attr_ptr_and_mask__0
@@ -3253,13 +3249,13 @@ instr_sread:
    LDA   (parse),Y
    INY
    CMP   (parse),Y
-   BNE   .if_end@45
-   RTS
+   BEQ   .instr_sread@rts@0
 .if_end@45:
    LDA   input_count
    BNE   .if_end@48
    LDA   char_count
    BNE   .vthread@0
+.instr_sread@rts@0:
    RTS
 .if_end@48:
    LDA   char_count
@@ -3569,7 +3565,7 @@ do_rwts_on_sector:
    ADC   SECTORS_PER_TRACK
    STA   iob+5
    LDA   #$34
-   LDY   #$10
+   LDY   #$0F
    JMP   RWTS
 read_next_sector@run0:
    SUBROUTINE
@@ -3614,7 +3610,7 @@ get_prompted_number_from_user:
    ASL
    STA   __local_do_2op__1
    CLC
-   ADC   #$25
+   ADC   #$24
    STA   __local_dec_var__0
    LDA   #$34
    ADC   #$00
@@ -3626,13 +3622,13 @@ get_prompted_number_from_user:
    STA   CH
    LDA   #$3F
    STA   INVFLG
-   LDA   #$9E
+   LDA   #$9D
    STA   __local_attr_ptr_and_mask__attr
    LDA   #$33
    STA   __local_attr_ptr_and_mask__0
    LDX   #$0A
    JSR   cout_string
-   LDA   #$34
+   LDA   #$33
    CLC
    ADC   __local_do_2op__1
    STA   __local_attr_ptr_and_mask__attr
@@ -3661,7 +3657,7 @@ please_insert_save_diskette:
    JSR   home
    JSR   dump_buffer_with_more
    JSR   dump_buffer_with_more
-   LDA   #$82
+   LDA   #$81
    STA   __local_dec_var__0
    LDA   #$33
    STA   __local_get_dictionary_addr__0
@@ -3709,7 +3705,7 @@ please_insert_save_diskette:
    JSR   buffer_char
 .loop@3_start:
    JSR   dump_buffer_with_more
-   LDA   #$A8
+   LDA   #$A7
    STA   __local_dec_var__0
    LDA   #$33
    STA   __local_get_dictionary_addr__0
@@ -3748,7 +3744,7 @@ please_reinsert_game_diskette:
    CMP   #$01
    BNE   .if_end@9
    JSR   dump_buffer_with_more
-   LDA   #$CB
+   LDA   #$CA
    STA   __local_dec_var__0
    LDA   #$33
    STA   __local_get_dictionary_addr__0
@@ -3756,7 +3752,7 @@ please_reinsert_game_diskette:
    JSR   print_ascii_string
 .loop@4_start:
    JSR   dump_buffer_with_more
-   LDA   #$EA
+   LDA   #$E9
    STA   __local_dec_var__0
    LDA   #$33
    STA   __local_get_dictionary_addr__0
@@ -3976,9 +3972,9 @@ __zp_init:
    STA   sign_bit
    RTS
 
-; Disassembly of section .rodata at $332E
+; Disassembly of section .rodata at $332D
    SEG   rodata
-   ORG   $332E
+   ORG   $332D
 sEndOfSession:
    DC.B  $2D, $2D, $20, $45, $4E, $44, $20, $4F
    DC.B  $46, $20, $53, $45, $53, $53, $49, $4F
@@ -4023,11 +4019,11 @@ sPressReturnToContinue:
    DC.B  $4F, $20, $43, $4F, $4E, $54, $49, $4E
    DC.B  $55, $45, $20, $2D, $2D, $2D
 
-; Disassembly of section .data at $3410
+; Disassembly of section .data at $340F
    SEG   data
-   ORG   $3410
+   ORG   $340F
 iob:
-   DC.B  $01, $60, $01, $00, $00, $00, $21, $34
+   DC.B  $01, $60, $01, $00, $00, $00, $20, $34
    DC.B  $00, $00, $00, $00, $00, $00, $00, $60
    DC.B  $01
 dct:
@@ -4040,9 +4036,9 @@ prompts:
    DC.B  $50, $4F, $53, $49, $54, $49, $4F, $4E
    DC.B  $20, $28, $30, $2D, $37, $29, $3A, $30
 
-; Disassembly of section .bss at $3455
+; Disassembly of section .bss at $3454
    SEG   bss
-   ORG   $3455
+   ORG   $3454
 printer_card_initialized_flag:
    DC.B  $00
 

@@ -273,33 +273,7 @@ f18:
    STA   __local_f18__i25
 .loop@1_start:
    LDA   __local_f18__i25
-   BNE   .loop@1_break
-   LDY   #$00
-   LDA   (gp8),Y
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   STA   (gp8),Y
-   LDA   #$00
-   STA   __local_f18__w26
-.loop@2_start:
-   LDA   #$00
-   STA   __zpabi_mix__v_0
-   JSR   f18@run5
-   LDA   z4
-   STA   __local_f18__0
-   LDA   g1
-   LSR
-   LDA   #$00
-   ROR
-   STA   g1
-   AND   __local_f18__0
-   STA   __local_f18__l23
-   BEQ   .cond_else@1
-   LDX   gs7+2
-   JMP   .cond_end@2
+   BEQ   .f18@reach@0
 .loop@1_break:
    LDA   z4
    STA   __zpabi_mix__v_0
@@ -329,12 +303,39 @@ f18:
    LDA   ga6+1
    LDX   #$FF
    SEC
-.div_loop@11:
+.div_loop@9:
    INX
    SBC   #$05
-   BCS   .div_loop@11
+   BCS   .div_loop@9
    TXA
    RTS
+.f18@reach@0:
+   LDY   #$00
+   LDA   (gp8),Y
+   ASL
+   ASL
+   ASL
+   ASL
+   ASL
+   STA   (gp8),Y
+   LDA   #$00
+   STA   __local_f18__w26
+.loop@2_start:
+   LDA   #$00
+   STA   __zpabi_mix__v_0
+   JSR   f18@run5
+   LDA   z4
+   STA   __local_f18__0
+   LDA   g1
+   LSR
+   LDA   #$00
+   ROR
+   STA   g1
+   AND   __local_f18__0
+   STA   __local_f18__l23
+   BEQ   .cond_else@1
+   LDX   gs7+2
+   JMP   .cond_end@2
 .cond_else@1:
    LDX   __local_f18__i25
 .cond_end@2:
@@ -363,25 +364,16 @@ f18:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __zpabi_mix__v_0
+   STA   gs7+2
    LDA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
-   LDX   __zpabi_mix__v_0
-   STX   gs7+2
-   LDX   #$00
-   STX   gs7+3
-   AND   #$01
+   STA   gs7+3
    STA   gs7+4
 .case@4:
 .switch@3_break:
    INC   __local_f18__w26
    LDA   __local_f18__w26
    CMP   #$03
-   BCS   .lb_skip@0
-   JMP   .loop@2_start
-.lb_skip@0:
+   BCC   .loop@2_start
    LDA   z4
    JSR   fin0@run1
    INC   __local_f18__i25
@@ -459,9 +451,9 @@ f27:
    LDA   gs7+4
    STA   __local_f27__4
    LDA   g1
-   BMI   .sx_neg@12
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@13
+   BEQ   .sx_done@11
 .f27@rot@0:
    LDA   g2
    SEC
@@ -497,16 +489,16 @@ f27:
    LDA   #$00
    TAX
    RTS
+.sx_neg@10:
+   LDA   #$FF
+.sx_done@11:
+   STA   __local_f27__3
+   BMI   .sx_neg@12
+   LDA   #$00
+   BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   STA   __local_f27__3
-   BMI   .sx_neg@14
-   LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
    TAY
    STA   __local_f27__1
    LDA   g1
@@ -530,21 +522,21 @@ f27:
    SBC   __local_f27__4
    LDA   __local_f27__1
    SBC   #$00
-   BVC   .jcmp_novf@16
+   BVC   .jcmp_novf@14
    EOR   #$80
-.jcmp_novf@16:
+.jcmp_novf@14:
    BPL   .vthread@1
    LDA   g1
    ASL
    ASL
    STA   __local_f27__2
    STA   g1
-   BMI   .sx_neg@17
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@18:
+.sx_done@16:
    STA   gs7+3
    LDX   __local_f27__2
    STX   gs7+2
@@ -584,10 +576,8 @@ main:
    LDA   #$01
 .or_end@9:
    AND   #$81
-   STA   __local_main__l38
    STA   ga6
-   LDA   g1
-   EOR   __local_main__l38
+   EOR   g1
    STA   gs7+1
    LDA   #$FF
    STA   __zpabi_f10__p12_0

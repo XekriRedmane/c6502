@@ -178,13 +178,8 @@ check:
    SBC   __zpabi_check__v1_3
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@3
-   LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@8
-.jcmp_skip@3:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
@@ -204,19 +199,19 @@ check:
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_true@4
+   BNE   .cmp_true@3
    CMP   __local_check__1
-   BNE   .cmp_true@4
+   BNE   .cmp_true@3
    CMP   __local_check__2
-   BNE   .cmp_true@4
+   BNE   .cmp_true@3
    LDA   #$01
    CMP   __local_check__3
-   BNE   .cmp_end@5
+   BNE   .cmp_end@4
    LDA   #$00
-   BEQ   .cmp_end@5
-.cmp_true@4:
+   BEQ   .cmp_end@4
+.cmp_true@3:
    LDA   #$01
-.cmp_end@5:
+.cmp_end@4:
    STA   __local_check__0
    LDA   __zpabi_check__v5_0
    CLC
@@ -225,27 +220,22 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   #$00
-   BNE   .jcmp_skip@7
-   LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@9
-.jcmp_skip@7:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@9:
    LDA   __zpabi_check__v4_3
    CMP   #$80
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v4_2
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v4_1
-   BNE   .jcmp_skip@8
+   BNE   .jcmp_skip@6
    LDA   __zpabi_check__v4_0
    BEQ   .if_end@10
-.jcmp_skip@8:
+.jcmp_skip@6:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0

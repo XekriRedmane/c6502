@@ -138,9 +138,10 @@ static void turn_end(void)
             turn_end();
             scene_redraw();
         }
-        switch (get_command(key)) {
-        case CMD_NONE:
+        struct command c = get_command(key);
+        if (c.none)
             continue;
+        switch (c.cmd) {
         case CMD_NORTH:
             tm_move(0, -1);
             break;

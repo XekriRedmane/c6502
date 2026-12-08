@@ -119,9 +119,9 @@ static uint8_t map_prompt(void)
             stats_values();
             uint8_t key = key_idle();
             if (key != 0) {
-                uint8_t cmd = get_command(key);
-                if (cmd != CMD_NONE)
-                    return cmd;
+                struct command c = get_command(key);
+                if (!c.none)
+                    return c.cmd;
                 break;
             }
             idle_msg = 0;

@@ -482,11 +482,11 @@ enum spa_step front_view(void)
         /* An unknown key gets get_command()'s "Huh?" without its sound. */
         uint8_t sfx_save = sfx_on;
         sfx_on = 0;
-        uint8_t cmd = get_command(key);
+        struct command c = get_command(key);
         sfx_on = sfx_save;
-        switch (cmd) {
-        case CMD_NONE:
-            break;
+        if (c.none)
+            continue;
+        switch (c.cmd) {
         case CMD_NORTH:
             pan(0, -4);
             break;

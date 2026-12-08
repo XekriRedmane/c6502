@@ -166,10 +166,10 @@ static void dispatch(uint8_t cmd)
                     continue;
                 break;
             }
-            uint8_t cmd = get_command(key);
+            struct command c = get_command(key);
             /* "Huh?" still costs a turn. */
-            if (cmd != CMD_NONE)
-                dispatch(cmd);
+            if (!c.none)
+                dispatch(c.cmd);
             turn_pass();
             break;
         }

@@ -346,13 +346,13 @@ TEST_CASE("page loops sim: a copy into the object after another fuses with it") 
   CHECK(text.find("#$04") != std::string::npos);
 }
 
-// Loops in a row that don't continue each other stay apart. `gap`'s
-// second object starts a byte after the first ends, `between` stores
-// between the loops, and `other` stores another value. `byte`'s loops
-// continue each other, but the fused loop would need a byte counter
-// past 255. The two byte loops of `walk` fill one array and fuse into
-// one of 15 passes, after which `walk` returns both counters. `keep`
-// returns a value that its second loop computes.
+// Of these loops in a row, only `walk`'s fuse. `gap`'s second object
+// starts a byte after the first ends, `between` stores between the
+// loops, and `other` stores another value. `byte`'s loops continue each
+// other, but the fused loop would need a byte counter past 255. The two
+// byte loops of `walk` fill one array and fuse into one of 15 passes,
+// after which `walk` returns both counters. `keep` returns a value that
+// its second loop computes.
 TEST_CASE("page loops sim: loops in a row that don't continue each other") {
   const auto [a, b] = finished_paths(R"c(
         #include <stdint.h>

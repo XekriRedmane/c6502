@@ -79,13 +79,13 @@ int main(void) {
   CHECK(a == b);
 }
 
-// Pointers below an object. The initializer folds to the object's address
-// plus 0x10000 less the distance, and an operand such as `ARR+65520,X`
-// gives the linker an address past 0xFFFF, which it refuses. `BUF` is
-// fixed in page 1, where `BUF-176,X` would be a `zp,X` that wraps inside
-// zero page. The simulator's own assembler takes either operand, so each
-// program goes through the linker, and gives under -O what it gives
-// without.
+// Each program writes and reads an object through a pointer below it.
+// The initializer folds to the object's address plus 0x10000 less the
+// distance, and an operand such as `ARR+65520,X` gives the linker an
+// address past 0xFFFF, which it refuses. `BUF` is fixed in page 1, where
+// `BUF-176,X` would be a `zp,X` that wraps inside zero page. The
+// simulator's own assembler takes either operand, so each program goes
+// through the linker, and gives under -O what it gives without.
 TEST_CASE("static_const_fold sim: pointers below an object, linked") {
   const char* const programs[] = {
       R"c(#include <stdint.h>

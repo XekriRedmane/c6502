@@ -413,11 +413,10 @@ int main(void) {
   CHECK_FALSE(search(R"(-240\)|-32\))", codegen(src, true)));
 }
 
-// Rows whose stepped pointer is read other than through the Phi: after
-// the loop, where a `do` loop leaves the stepped value, and in the body
-// after the step. A rebased start would leave those reads 0x1F short,
-// so each row keeps its own index. Each program gives under -O what it
-// gives without.
+// `after` reads its stepped row pointer after the `do` loop, and
+// `inside` reads it in the body after the step. A rebased start would
+// leave those reads 0x1F short, so each row keeps its own index, and the
+// program gives under -O what it gives without.
 TEST_CASE("recognize_indirect_indexed: a stepped row read past its step") {
   const char* const src = R"c(#include <stdint.h>
 uint8_t MASK[120][3];

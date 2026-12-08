@@ -195,10 +195,7 @@ class Walker {
   // Returns whether `obj+off`, written as the operand of `obj+off,X`,
   // gives the linker an address no greater than 0xFFFF, which is the
   // most it takes. `const16` gives a negative constant as 0x10000 plus
-  // the constant, so an offset from 0x8000 up is refused. Written as a
-  // negative offset instead, it could take the sum for an object outside
-  // zero page below 0x100, where the assembler or the linker makes the
-  // operand a `zp,X`, which wraps inside zero page.
+  // the constant, so an offset from 0x8000 up is refused.
   bool absolute_operand(const std::string& obj, Int off) const {
     if (off < 0 || off >= 0x8000) {
       return false;

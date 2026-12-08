@@ -5,12 +5,12 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 78;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -50,7 +50,7 @@ long f3(unsigned char p0, long p1, unsigned char py) {
     g0 += l0;
     return ((((l0) * (p1))) >= (((g0) & (p1))));
 }
-signed char f2(unsigned long p0, unsigned long p1, unsigned char p2, long p3, const char *ps [[c6502::inline_string]]) {
+signed char f2(unsigned long p0, unsigned long p1, unsigned char p2, long p3, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((g0) != (((p0) > (3))));
     unsigned long l1 = p0;
     signed char l2 = (((~p0)) == (((0) != (p3))));

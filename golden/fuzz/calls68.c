@@ -52,7 +52,7 @@ struct s1 f1(int * pp) {
     r.a = (unsigned char)(((3) & (ry)));
     return r;
 }
-static unsigned long f0(const char *ps [[c6502::inline_string]], register unsigned int p0, long p1) {
+static unsigned long f0(const char *ps [[c6502::inline_arg(text)]], register unsigned int p0, long p1) {
     int l0 = p0;
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l0 ^= f4(((p1) << ((g0) & 7)), ((p1) || (0)), ((1000) <= (p0)), ((p0) % ((3) | 1)));

@@ -1,4 +1,4 @@
-// `[[c6502::inline_string]]` (docs/attributes.md, "inline_string"): the
+// `[[c6502::inline_arg(text)]]` (docs/attributes.md, "inline_arg"): the
 // errors of each rule on the parameter, the argument, and the function,
 // and the code of the caller and the callee under -O and without it.
 // test_inline_string_sim.cpp runs the programs.
@@ -49,7 +49,7 @@ bool has_line(const std::vector<std::string>& body, const std::string& line) {
 const std::string kSay =
     "unsigned char out[16];\n"
     "unsigned char n;\n"
-    "void say(const char *s [[c6502::inline_string]]) {\n"
+    "void say(const char *s [[c6502::inline_arg(text)]]) {\n"
     "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
     "}\n";
 
@@ -59,28 +59,45 @@ const std::string kSay =
 const std::string kPut =
     "unsigned char out[16];\n"
     "unsigned char n;\n"
-    "void put(const char *s [[c6502::inline_string]]) {\n"
+    "void put(const char *s [[c6502::inline_arg(text)]]) {\n"
     "    for (; *s; ++s) out[n++] = *s;\n"
     "}\n";
 
 std::string self_contained(const std::string& body, const std::string& params = "const char *s") {
   return "unsigned char out[16];\nunsigned char n;\n[[noreturn]] void die(void);\n"
-         "void f(" + params + " [[c6502::inline_string(self_contained)]]) {\n" + body +
+         "void f(" + params + " [[c6502::inline_arg(text, self_contained)]]) {\n" + body +
          "}\nint main(void) { f(\"AB\"); return n; }\n";
 }
 
 }  // namespace
 
-TEST_CASE("inline_string: self_contained is the one argument") {
-  check_error("void f(const char *s [[c6502::inline_string(1)]]);", "ParserError",
-              "takes no argument, or `self_contained`");
-  check_error("void f(const char *s [[c6502::inline_string(helpers)]]);", "ParserError",
-              "saw helpers");
-  check_error("void f(const char *s [[c6502::inline_string(\"self_contained\")]]);", "ParserError",
-              "takes no argument, or `self_contained`");
-  // An identifier is an argument of inline_string alone.
+TEST_CASE("inline_string: inline_arg takes text and self_contained") {
+  check_error("void f(const char *s [[c6502::inline_arg(1)]]);", "ParserError",
+              "takes `text`, `self_contained`, or both; saw 1");
+  check_error("void f(const char *s [[c6502::inline_arg(text, helpers)]]);", "ParserError",
+              "saw text,helpers");
+  check_error("void f(const char *s [[c6502::inline_arg(text, text)]]);", "ParserError",
+              "each of them once");
+  check_error("void f(const char *s [[c6502::inline_arg(text self_contained)]]);", "ParserError",
+              "names separated by commas");
+  check_error("void f(const char *s [[c6502::inline_arg(\"text\")]]);", "ParserError",
+              "takes `text`, `self_contained`, or both");
+  // Names are arguments of inline_arg alone.
   check_error("[[c6502::section(text)]] void f(void);", "ParserError",
               "has to be one integer constant or one string literal");
+  // The order of the names doesn't matter.
+  CHECK(suite::contains(compiled(self_contained("    for (; *s; ++s) out[n++] = *s;\n")), "PLA"));
+  CHECK(suite::contains(
+      compiled("void f(const char *s [[c6502::inline_arg(self_contained, text)]]) {"
+               " while (*s) ++s; }\nint main(void) { f(\"A\"); return 0; }\n"),
+      "PLA"));
+}
+
+TEST_CASE("inline_string: inline_string is spelled inline_arg(text)") {
+  check_error("void f(const char *s [[c6502::inline_string]]);", "ParserError",
+              "`[[c6502::inline_string]]` is spelled `[[c6502::inline_arg(text)]]`");
+  check_error("void f(const char *s [[c6502::inline_string(self_contained)]]);", "ParserError",
+              "`inline_arg(text, self_contained)`");
 }
 
 TEST_CASE("inline_string: the self-contained form pulls the return address and pushes the NUL's") {
@@ -105,19 +122,20 @@ TEST_CASE("inline_string: -O takes the self-contained form when every function o
   // `say` steps `s` past the NUL, so the helpers are linked, and `put`
   // uses them too, since that form is smaller.
   const std::string mixed = compiled(kPut +
-                                     "void say(const char *s [[c6502::inline_string]]) {\n"
+                                     "void say(const char *s [[c6502::inline_arg(text)]]) {\n"
                                      "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
                                      "}\n"
                                      "int main(void) { put(\"AB\"); say(\"C\"); return n; }\n");
   CHECK(suite::function_body(mixed, "put").front() == "JSR inline_str_arg");
   CHECK(suite::function_body(mixed, "say").front() == "JSR inline_str_arg");
   // `self_contained` holds `put` to its form whatever `say` does.
-  std::string required = kPut + "void say(const char *s [[c6502::inline_string]]) {\n"
+  std::string required = kPut + "void say(const char *s [[c6502::inline_arg(text)]]) {\n"
                                 "    for (unsigned char c; (c = *s++) != 0;) out[n++] = c;\n"
                                 "}\n"
                                 "int main(void) { put(\"AB\"); say(\"C\"); return n; }\n";
-  required.replace(required.find("[[c6502::inline_string]]"), 24,
-                   "[[c6502::inline_string(self_contained)]]");
+  const std::string attr = "[[c6502::inline_arg(text)]]";
+  required.replace(required.find(attr), attr.size(),
+                   "[[c6502::inline_arg(text, self_contained)]]");
   const std::string held = compiled(required);
   CHECK(suite::function_body(held, "put").front() == "PLA");
   CHECK(suite::function_body(held, "say").front() == "JSR inline_str_arg");
@@ -185,18 +203,18 @@ TEST_CASE("inline_string: self_contained names the return the proof fails at") {
       }
       check_error(self_contained(c.body), "TypeCheckError", c.words, optimize);
       check_error(self_contained(c.body), "TypeCheckError",
-                  "has `[[c6502::inline_string(self_contained)]]`", optimize);
+                  "has `[[c6502::inline_arg(text, self_contained)]]`", optimize);
     }
   }
   // A function that passes the string on has to leave the return address
   // on the stack.
-  check_error(kPut + "void g(const char *s [[c6502::inline_string(self_contained)]]) {\n"
+  check_error(kPut + "void g(const char *s [[c6502::inline_arg(text, self_contained)]]) {\n"
                      "    if (*s == 'A') { put(s); return; }\n"
                      "    out[0] = *s;\n"
                      "}\n",
               "TypeCheckError", "it passes `s` on to `put`");
   // A function that only passes its string on has no form to take.
-  CHECK_NOTHROW(suite::codegen(kPut + "void g(const char *s [[c6502::inline_string(self_contained)]]) {\n"
+  CHECK_NOTHROW(suite::codegen(kPut + "void g(const char *s [[c6502::inline_arg(text, self_contained)]]) {\n"
                                       "    out[0] = 1;\n"
                                       "    put(s);\n"
                                       "}\n"
@@ -205,13 +223,13 @@ TEST_CASE("inline_string: self_contained names the return the proof fails at") {
 }
 
 TEST_CASE("inline_string: the argument on any declaration applies to the definition") {
-  check_error("void f(const char *s [[c6502::inline_string(self_contained)]]);\n"
-              "void f(const char *s [[c6502::inline_string]]) { while (*s++) {} }\n",
+  check_error("void f(const char *s [[c6502::inline_arg(text, self_contained)]]);\n"
+              "void f(const char *s [[c6502::inline_arg(text)]]) { while (*s++) {} }\n",
               "TypeCheckError", "control can reach the end of the body");
   const std::string text = compiled("unsigned char n;\n"
-                                    "void f(const char *s [[c6502::inline_string(self_contained)]]);\n"
-                                    "void f(const char *s [[c6502::inline_string]]) { while (*s) { n++; ++s; } }\n"
-                                    "void g(const char *s [[c6502::inline_string]]) { while (*s++) n++; }\n"
+                                    "void f(const char *s [[c6502::inline_arg(text, self_contained)]]);\n"
+                                    "void f(const char *s [[c6502::inline_arg(text)]]) { while (*s) { n++; ++s; } }\n"
+                                    "void g(const char *s [[c6502::inline_arg(text)]]) { while (*s++) n++; }\n"
                                     "int main(void) { f(\"A\"); g(\"B\"); return n; }\n");
   CHECK(suite::function_body(text, "f").front() == "PLA");
   CHECK(suite::function_body(text, "g").front() == "JSR inline_str_arg");
@@ -242,38 +260,38 @@ TEST_CASE("inline_string: -O chooses a static function in the self-contained for
 }
 
 TEST_CASE("inline_string: the attribute goes on a parameter alone") {
-  check_error("void f(register const char *s [[c6502::inline_string]]);", "ParserError",
+  check_error("void f(register const char *s [[c6502::inline_arg(text)]]);", "ParserError",
               "a `register` parameter arrives in a register");
-  check_error("void f(const char *s [[c6502::inline_string, c6502::in_x]]);", "ParserError",
+  check_error("void f(const char *s [[c6502::inline_arg(text), c6502::in_x]]);", "ParserError",
               "a parameter takes one attribute");
-  check_error("[[c6502::inline_string]] void f(const char *s);", "ParserError",
-              "goes on the parameter whose string follows the JSR");
-  check_error("const char *p [[c6502::inline_string]];", "ParserError",
+  check_error("[[c6502::inline_arg(text)]] void f(const char *s);", "ParserError",
+              "goes on the parameter whose argument follows the JSR");
+  check_error("const char *p [[c6502::inline_arg(text)]];", "ParserError",
               "goes on a function's parameter");
 }
 
 TEST_CASE("inline_string: the parameter is one pointer to a const character type") {
-  check_error("void f(const char *a [[c6502::inline_string]], const char *b [[c6502::inline_string]]);",
+  check_error("void f(const char *a [[c6502::inline_arg(text)]], const char *b [[c6502::inline_arg(text)]]);",
               "TypeCheckError", "only one string can follow the JSR");
-  check_error("void f(int x [[c6502::inline_string]]);", "TypeCheckError",
+  check_error("void f(int x [[c6502::inline_arg(text)]]);", "TypeCheckError",
               "has to be a pointer to const char, const signed char, or const unsigned char");
-  check_error("void f(char *s [[c6502::inline_string]]);", "TypeCheckError",
+  check_error("void f(char *s [[c6502::inline_arg(text)]]);", "TypeCheckError",
               "has to be a pointer to const char");
-  check_error("void f(const int *s [[c6502::inline_string]]);", "TypeCheckError",
+  check_error("void f(const int *s [[c6502::inline_arg(text)]]);", "TypeCheckError",
               "has to be a pointer to const char");
   // `unsigned char` and `signed char` are allowed, and a const pointer.
-  CHECK(suite::contains(compiled("void f(const unsigned char *const s [[c6502::inline_string]]) {}\n"
+  CHECK(suite::contains(compiled("void f(const unsigned char *const s [[c6502::inline_arg(text)]]) {}\n"
                                  "int main(void) { f((const unsigned char *)\"AB\"); return 0; }\n"),
                         "JSR f"));
 }
 
 TEST_CASE("inline_string: not on main, and every declaration agrees") {
-  check_error("int main(const char *s [[c6502::inline_string]]) { return 0; }", "TypeCheckError",
-              "`main` can't have an `[[c6502::inline_string]]` parameter");
-  check_error("void f(const char *s);\nvoid f(const char *s [[c6502::inline_string]]) {}\n",
-              "TypeCheckError", "disagree on `[[c6502::inline_string]]`");
-  check_error("void f(const char *s [[c6502::inline_string]]);\nvoid f(const char *s) {}\n",
-              "TypeCheckError", "disagree on `[[c6502::inline_string]]`");
+  check_error("int main(const char *s [[c6502::inline_arg(text)]]) { return 0; }", "TypeCheckError",
+              "`main` can't have an `[[c6502::inline_arg(text)]]` parameter");
+  check_error("void f(const char *s);\nvoid f(const char *s [[c6502::inline_arg(text)]]) {}\n",
+              "TypeCheckError", "disagree on `[[c6502::inline_arg(text)]]`");
+  check_error("void f(const char *s [[c6502::inline_arg(text)]]);\nvoid f(const char *s) {}\n",
+              "TypeCheckError", "disagree on `[[c6502::inline_arg(text)]]`");
 }
 
 TEST_CASE("inline_string: every argument is a string literal with no NUL before its end") {
@@ -296,28 +314,28 @@ TEST_CASE("inline_string: the function's address can't be taken") {
 
 TEST_CASE("inline_string: the function's own string passes on only as its last action") {
   check_error(kSay +
-                  "void twice(const char *s [[c6502::inline_string]]) { say(s); say(s); }\n",
+                  "void twice(const char *s [[c6502::inline_arg(text)]]) { say(s); say(s); }\n",
               "TypeCheckError", "other than as its last action");
   check_error(kSay +
-                  "void skip(const char *s [[c6502::inline_string]]) { s++; say(s); }\n",
+                  "void skip(const char *s [[c6502::inline_arg(text)]]) { s++; say(s); }\n",
               "TypeCheckError", "can't change the parameter");
   check_error(kSay +
-                  "void loop(const char *s [[c6502::inline_string]]) {\n"
+                  "void loop(const char *s [[c6502::inline_arg(text)]]) {\n"
                   "    for (int i = 0; i < 2; i++) say(s);\n"
                   "}\n",
               "TypeCheckError", "other than as its last action");
   // The string passed to an ordinary pointer parameter is fine anywhere.
   CHECK(suite::contains(compiled(kSay +
                                  "void put(const char *p) { out[0] = *p; }\n"
-                                 "void both(const char *s [[c6502::inline_string]]) { put(s); }\n"
+                                 "void both(const char *s [[c6502::inline_arg(text)]]) { put(s); }\n"
                                  "int main(void) { both(\"Q\"); return out[0]; }\n"),
                         "JSR inline_str_arg"));
 }
 
 TEST_CASE("inline_string: a call under a case or default label followed by return passes the string on") {
   const std::string text = compiled(kSay +
-                                    "void shout(const char *s [[c6502::inline_string]]) { out[1] = *s; }\n"
-                                    "void pick(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                                    "void shout(const char *s [[c6502::inline_arg(text)]]) { out[1] = *s; }\n"
+                                    "void pick(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    switch (k) {\n"
                                     "    case 1:\n"
                                     "        say(s);\n"
@@ -337,7 +355,7 @@ TEST_CASE("inline_string: a call under a case or default label followed by retur
   // dispatch goes when no case matches, comes between it and the return.
   const auto last = suite::function_body(
       compiled(kSay +
-               "void last(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+               "void last(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
                "    switch (k) {\n"
                "    case 1:\n"
                "        say(s);\n"
@@ -349,7 +367,7 @@ TEST_CASE("inline_string: a call under a case or default label followed by retur
   // A call in a case that falls through into the next one isn't the
   // function's last action.
   check_error(kSay +
-                  "void fall(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                  "void fall(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
                   "    switch (k) {\n"
                   "    case 1:\n"
                   "        say(s);\n"
@@ -364,11 +382,11 @@ TEST_CASE("inline_string: a call that ends a branch of an if at the end passes t
   // The other path reaches the return that the call's path skips, so the
   // label of that return follows the call in the TAC.
   const std::string text = compiled(kSay +
-                                    "void shout(const char *s [[c6502::inline_string]]) { out[1] = *s; }\n"
-                                    "void only(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                                    "void shout(const char *s [[c6502::inline_arg(text)]]) { out[1] = *s; }\n"
+                                    "void only(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    if (k) say(s);\n"
                                     "}\n"
-                                    "void both(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+                                    "void both(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    if (k) say(s); else shout(s);\n"
                                     "}\n"
                                     "int main(void) { only(1, \"A\"); both(0, \"B\"); return out[0]; }\n");
@@ -382,31 +400,31 @@ TEST_CASE("inline_string: a call that ends a branch of an if at the end passes t
 }
 
 TEST_CASE("inline_string: a function that can't have zp_abi under -O is an error") {
-  check_error("int down(const char *s [[c6502::inline_string]], int k) {\n"
+  check_error("int down(const char *s [[c6502::inline_arg(text)]], int k) {\n"
               "    return k == 0 ? *s : down(\"X\", k - 1);\n"
               "}\n"
               "int main(void) { return down(\"A\", 2); }\n",
-              "AbiSelectionError", "inline_string");
+              "AbiSelectionError", "declares an `inline_arg(text)` parameter");
 }
 
 TEST_CASE("inline_string: a call passing the string on that can't become a JMP is an error") {
   // The conversion of `say_n`'s byte to `int` comes between the call and
   // the return.
-  check_error("unsigned char say_n(const char *s [[c6502::inline_string]]) { return *s; }\n"
-              "int wide(const char *s [[c6502::inline_string]]) { return say_n(s); }\n"
+  check_error("unsigned char say_n(const char *s [[c6502::inline_arg(text)]]) { return *s; }\n"
+              "int wide(const char *s [[c6502::inline_arg(text)]]) { return say_n(s); }\n"
               "int main(void) { return wide(\"A\"); }\n",
               "AbiSelectionError", "couldn't become a `JMP`");
 }
 
 TEST_CASE("inline_string: a routine at a fixed address needs zp_abi") {
-  check_error("[[c6502::address(0xD200)]] void rom(const char *s [[c6502::inline_string]]);\n"
+  check_error("[[c6502::address(0xD200)]] void rom(const char *s [[c6502::inline_arg(text)]]);\n"
               "int main(void) { rom(\"A\"); return 0; }\n",
-              "AbiSelectionError", "`inline_string` parameter but no `[[c6502::zp_abi]]`");
+              "AbiSelectionError", "`inline_arg(text)` parameter but no `[[c6502::zp_abi]]`");
 }
 
 TEST_CASE("inline_string: without -O, passing the string on to a routine at a fixed address is an error") {
-  check_error("[[c6502::zp_abi, c6502::address(0xD200)]] void rom(const char *s [[c6502::inline_string]]);\n"
-              "void fwd(const char *s [[c6502::inline_string]]) { rom(s); }\n"
+  check_error("[[c6502::zp_abi, c6502::address(0xD200)]] void rom(const char *s [[c6502::inline_arg(text)]]);\n"
+              "void fwd(const char *s [[c6502::inline_arg(text)]]) { rom(s); }\n"
               "int main(void) { fwd(\"A\"); return 0; }\n",
               "AbiSelectionError", "compile with -O", false);
 }
@@ -428,7 +446,7 @@ TEST_CASE("inline_string: the caller puts the string after its JSR, and the call
 
 TEST_CASE("inline_string: the other parameters take A, X, and Y as if the string weren't there") {
   const std::string text = compiled(kSay +
-                                    "void at(unsigned char c, unsigned char r, const char *s [[c6502::inline_string]]) {\n"
+                                    "void at(unsigned char c, unsigned char r, const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    out[14] = c; out[15] = r; say(s);\n"
                                     "}\n"
                                     "int main(void) { at(3, 4, \"Z\"); return out[14]; }\n");
@@ -447,12 +465,12 @@ TEST_CASE("inline_string: the other parameters take A, X, and Y as if the string
 
 TEST_CASE("inline_string: a call before the return moves the return address first and becomes a JMP") {
   const std::string text = compiled(kSay +
-                                    "void tail(const char *s [[c6502::inline_string]]) {\n"
+                                    "void tail(const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    out[0] = *s;\n"
                                     "    say(\"T\");\n"
                                     "}\n"
                                     "void last(void) { out[1] = 1; }\n"
-                                    "void tail2(const char *s [[c6502::inline_string]]) {\n"
+                                    "void tail2(const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    out[2] = *s;\n"
                                     "    last();\n"
                                     "}\n"
@@ -467,7 +485,7 @@ TEST_CASE("inline_string: a call before the return moves the return address firs
 
 TEST_CASE("inline_string: a call of a noreturn function stays a JSR with its string") {
   const std::string text = compiled("unsigned char g;\n"
-                                    "[[noreturn]] void die(const char *s [[c6502::inline_string]]) {\n"
+                                    "[[noreturn]] void die(const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    g = *s;\n"
                                     "    for (;;) {}\n"
                                     "}\n"
@@ -491,7 +509,7 @@ TEST_CASE("inline_string: a routine at a fixed address takes its string after th
     INFO("optimize=" << optimize);
     const std::string text =
         compiled("[[c6502::zp_abi, c6502::address(0xD200)]]\n"
-                 "unsigned char rom(const char *s [[c6502::inline_string]], unsigned char k [[c6502::in_x]]);\n"
+                 "unsigned char rom(const char *s [[c6502::inline_arg(text)]], unsigned char k [[c6502::in_x]]);\n"
                  "int main(void) { return rom(\"OK\", 7); }\n",
                  optimize);
     CHECK(suite::contains(text, "JSR rom"));
@@ -538,7 +556,7 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
   for (int k = 0; k < 5; ++k) calls += "    show(\"M" + std::to_string(k) + "\");\n";
   const std::string show = "static void show(const char *s) { out[0] = s[0]; out[1] = s[1]; }\n";
   const std::string rom = "[[c6502::zp_abi, c6502::address(0xD200)]]\n"
-                          "void rom(const char *s [[c6502::inline_string]]);\n";
+                          "void rom(const char *s [[c6502::inline_arg(text)]]);\n";
   const auto chosen = [](const std::string& text) {
     return suite::function_body(text, "show").front() == "JSR inline_str_arg";
   };
@@ -548,18 +566,18 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
                               "int main(void) {\n" + calls + "    rom(\"R\");\n    return out[1];\n}\n")));
   // A function that only passes its string on calls no helper either.
   CHECK_FALSE(chosen(compiled("unsigned char out[8];\n" + rom + show +
-                              "void fwd(const char *s [[c6502::inline_string]]) { rom(s); }\n"
+                              "void fwd(const char *s [[c6502::inline_arg(text)]]) { rom(s); }\n"
                               "int main(void) {\n" + calls + "    fwd(\"F\");\n    return out[1];\n}\n")));
   // A function that reads its string calls both.
   CHECK(chosen(compiled("unsigned char out[8];\n" + show +
-                        "void say(const char *s [[c6502::inline_string]]) { out[2] = s[0]; }\n"
+                        "void say(const char *s [[c6502::inline_arg(text)]]) { out[2] = s[0]; }\n"
                         "int main(void) {\n" + calls + "    say(\"S\");\n    return out[1];\n}\n")));
   // In a function whose body ends in a `for (;;)` with no `break`, and
   // whose one return comes right after the call that passes its string
   // on, control reaches no return that calls `inline_str_ret`.
   const std::string spin =
       "unsigned char out[8];\n" + rom + show +
-      "void spin(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+      "void spin(const char *s [[c6502::inline_arg(text)]], unsigned char k) {\n"
       "    for (;;) {\n"
       "        if (k > 3) { rom(s); return; }\n"
       "        k++;\n"
@@ -574,7 +592,7 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
   // on and returns.
   CHECK_FALSE(chosen(compiled(
       "unsigned char out[8];\n" + rom + show +
-      "void spin(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+      "void spin(const char *s [[c6502::inline_arg(text)]], unsigned char k) {\n"
       "    while (1) {\n"
       "        switch (k) {\n"
       "        case 4: rom(s); return;\n"
@@ -587,7 +605,7 @@ TEST_CASE("inline_string: -O counts the helpers as linked only when a function i
 
 TEST_CASE("inline_string: -O shares a literal passed at several calls through a stub") {
   const std::string text = compiled(kSay +
-                                    "void at(unsigned char c, unsigned char r, const char *s [[c6502::inline_string]]) {\n"
+                                    "void at(unsigned char c, unsigned char r, const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    out[14] = c; out[15] = r; say(s);\n"
                                     "}\n"
                                     "void two(void) { say(\"MISS\"); out[1] = 2; say(\"MISS\"); }\n"
@@ -622,7 +640,7 @@ TEST_CASE("inline_string: -O shares a literal passed at several calls through a 
 
 TEST_CASE("inline_string: a stub of a noreturn function ends with its string") {
   const std::string text = compiled("unsigned char g;\n"
-                                    "[[noreturn]] void die(const char *s [[c6502::inline_string]]) {\n"
+                                    "[[noreturn]] void die(const char *s [[c6502::inline_arg(text)]]) {\n"
                                     "    g = *s;\n"
                                     "    for (;;) {}\n"
                                     "}\n"

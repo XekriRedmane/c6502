@@ -1,11 +1,11 @@
 int g0 = 9;
 signed char g1 = 37;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -18,7 +18,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     l3 += ssum("HELLO", (unsigned char)(((g1) % ((p1) | 1)))) ^ sfwd((unsigned char)(((unsigned char)(l0))), "\x7F\x05x");
     return ((int)(((g0) <= (l2))));
 }
-[[c6502::return_bool_in_carry]] static bool f1(const char *ps [[c6502::inline_string(self_contained)]], long p0, long p1, unsigned long p2, int * pp) {
+[[c6502::return_bool_in_carry]] static bool f1(const char *ps [[c6502::inline_arg(text, self_contained)]], long p0, long p1, unsigned long p2, int * pp) {
     unsigned long l0 = ((unsigned int)(((g0) == (p0))));
     unsigned int l1 = ((((p0) << ((l0) & 7))) > (((0) << ((p0) & 7))));
     register unsigned char ry = (unsigned char)(l0);
@@ -27,7 +27,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     if (f2(ry, ((ry) <= (p2)), ((ry) >> ((p2) & 7)), ((2) > (p1)))) l1 += 3; else l1 ^= 5;
     return (((~p0)) > (((p1) > (p1))));
 }
-unsigned long f0(const char *ps [[c6502::inline_string]], int p0, signed char p1) {
+unsigned long f0(const char *ps [[c6502::inline_arg(text)]], int p0, signed char p1) {
     long l0 = ((unsigned long)(((g1) + (p0))));
     long l1 = 1;
     register unsigned char ry = (unsigned char)(l0);

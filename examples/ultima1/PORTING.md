@@ -82,10 +82,10 @@ declare the library's and the engine's routines and the game's state.
     become a parameter, or two functions.
   - Text in the bytes after a `JSR` stays there. A routine that reads
     its text that way takes it in a parameter marked
-    `[[c6502::inline_string]]`, such as `msg_print(const char *text
-    [[c6502::inline_string]])`, and each call passes a string literal,
+    `[[c6502::inline_arg(text)]]`, such as `msg_print(const char *text
+    [[c6502::inline_arg(text)]])`, and each call passes a string literal,
     which c6502 places after the call's `JSR` as the original does
-    (docs/attributes.md, "inline_string"). That saves the 4 or more
+    (docs/attributes.md, "inline_arg"). That saves the 4 or more
     bytes of the literal's address at each of several hundred calls.
     A routine that falls into `MSG_PRINT` with its caller's text, such
     as `MSG_AT`, `PROMPT_LINE`, or `POPUP_TEXT`, takes its text the same
@@ -93,7 +93,7 @@ declare the library's and the engine's routines and the game's state.
     which c6502 makes a `JMP`. A routine that runs where the runtime
     helpers of that convention aren't in memory, such as U1.SYSTEM's
     `PRINT_INLINE` in page one, takes its text with
-    `[[c6502::inline_string(self_contained)]]` and walks it with
+    `[[c6502::inline_arg(text, self_contained)]]` and walks it with
     `for (; *text != 0; ++text)`, so that it pulls its return address
     and returns past the NUL itself, as the original does. The other
     arguments after a `JSR` (the file library's paths, the menu

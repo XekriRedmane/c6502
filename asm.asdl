@@ -137,7 +137,7 @@ module ASM {
         -- reads it.
         --
         -- `inline_string` is set on a call to a function with a
-        -- `[[c6502::inline_string]]` parameter: the bytes of the
+        -- `[[c6502::inline_arg(text)]]` parameter: the bytes of the
         -- string literal argument, its terminating NUL included, which
         -- the emitter writes right after the `JSR`, so the instruction
         -- is 3 bytes plus the string's. The callee returns to the byte

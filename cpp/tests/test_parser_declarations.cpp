@@ -81,7 +81,7 @@ const Case kCases[] = {
   VarDecl(var_decl("qp" None Pointer(Structure("q")) None None None None false))
 ])
 )~~"},
-    {R"~~([[c6502::nope]] int zf(void);)~~", false, R"~~(ParserError)~~", R"~~(unknown attribute `c6502::nope`; c6502's attributes are address, inline_string, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on)~~"},
+    {R"~~([[c6502::nope]] int zf(void);)~~", false, R"~~(ParserError)~~", R"~~(unknown attribute `c6502::nope`; c6502's attributes are address, inline_arg, keep, preserves_x, preserves_y, return_bool_in_carry, save_hardware_stack, section, unroll, zeropage, zp_abi, and the parameter registers `in_a`, `in_x`, `in_y`, `in_ay`, and so on)~~"},
     {R"~~(int f(struct s { int a; } x);)~~", false, R"~~(ParserError)~~", R"~~(struct/union definition isn't permitted in a parameter declaration)~~"},
     {R"~~(int x __attribute__((unused));)~~", false, R"~~(ParserError)~~", R"~~(Unexpected token Token('IDENTIFIER', '__attribute__') at line 1, column 7.
 Expected one of: 

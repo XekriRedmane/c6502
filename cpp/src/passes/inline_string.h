@@ -1,6 +1,6 @@
 // The parameter whose string literal argument follows the caller's JSR,
-// marked `[[c6502::inline_string]]` or chosen for a `static` function by
-// `-O` (docs/attributes.md, "inline_string", and
+// marked `[[c6502::inline_arg(text)]]` or chosen for a `static` function by
+// `-O` (docs/attributes.md, "inline_arg", and
 // docs/calling_conventions.md, "Strings after the JSR").
 //
 // The parser records the attribute as the marker `kInlineStringMarker`
@@ -24,7 +24,7 @@
 namespace c6502::passes::inline_string {
 
 // The marker of the attribute, the marker of
-// `[[c6502::inline_string(self_contained)]]`, and the marker `-O` gives
+// `[[c6502::inline_arg(text, self_contained)]]`, and the marker `-O` gives
 // the parameter of a `static` function it chooses
 // (passes/inline_string_choice.h). The inferred one differs from the
 // attribute's in what happens when the function can't have zp_abi: the

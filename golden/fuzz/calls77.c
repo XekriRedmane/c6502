@@ -7,7 +7,7 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 61;
 unsigned char g1 = 29;
 int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d) & 1023) + 1; }
-static union u2 f4(int * pp, const char *ps [[c6502::inline_string]]) {
+static union u2 f4(int * pp, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = (((~0)) <= (((g0) % ((g1) | 1))));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((unsigned int)(l0)));

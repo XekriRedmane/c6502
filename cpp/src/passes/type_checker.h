@@ -276,7 +276,7 @@ class TypeChecker {
   // its value tree in the form of `Initial.value`, which
   // `named_constant` gives the evaluator.
   std::map<std::string, NamedConstant, std::less<>> constexpr_values;
-  // The index of each function's `[[c6502::inline_string]]` parameter,
+  // The index of each function's `[[c6502::inline_arg(text)]]` parameter,
   // or none, from its first declaration, which every later one has to
   // agree with (type_checker_inline.cpp).
   std::map<std::string, std::optional<std::size_t>, std::less<>> inline_params;
@@ -350,7 +350,7 @@ class TypeChecker {
   void check_file_scope_var(c99_ast::Type_var_decl& vd);
   void check_file_scope_var_body(c99_ast::Type_var_decl& vd);
   void check_function_decl(c99_ast::Type_function_decl& fd);
-  // Checks the `[[c6502::inline_string]]` marker of a declaration: one
+  // Checks the `[[c6502::inline_arg(text)]]` marker of a declaration: one
   // parameter at most, of a pointer to a const character type, not on
   // `main`, and the same parameter as every other declaration.
   void check_inline_string_decl(const c99_ast::Type_function_decl& fd,

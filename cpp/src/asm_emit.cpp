@@ -55,7 +55,7 @@
 //   * `StackPointerToX` is `TSX`, which only two runtime helpers write,
 //     and `XToStackPointer` is `TXS`, which only a stack reset writes.
 //   * `InlineBytes` follows a `JSR` to a function with an
-//     `[[c6502::inline_string]]` parameter, and is the string's bytes as
+//     `[[c6502::inline_arg(text)]]` parameter, and is the string's bytes as
 //     `dc.b` lines, as a `StringInit` is.
 //   * `Xor(src1, src2, dst)` is `EOR <src>`, with `dst` and one source
 //     `Reg(A)`. The other source gives the addressing mode.

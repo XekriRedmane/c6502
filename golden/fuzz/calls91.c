@@ -7,12 +7,12 @@ struct s5 { long a; unsigned char b; int c; };
 int g0 = 175;
 int g1 = 102;
 unsigned _BitInt(19) g2 = 200;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -37,7 +37,7 @@ struct s2 f1(unsigned int p0, unsigned int p1, unsigned _BitInt(21) p2) {
     g2 += l2;
     return (struct s2){(unsigned char)(((((7) && (3))) == (((p2) == (p2))))), (signed char)(((((p2) / ((g2) | 1))) | (((2) != (l2)))))};
 }
-union u2 f0(const char *ps [[c6502::inline_string]], register unsigned int p0) {
+union u2 f0(const char *ps [[c6502::inline_arg(text)]], register unsigned int p0) {
     signed char l0 = ((int)(((g0) % ((3) | 1))));
     unsigned char l1 = ((((unsigned _BitInt(21))(g0))) == (((p0) && (p0))));
     unsigned char l2 = ((l0) * (((32767) != (g1))));

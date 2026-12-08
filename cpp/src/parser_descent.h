@@ -107,8 +107,8 @@ const Terminals& terminals();
 // constant as written, which gives the digits of a value too wide for
 // `integer.value`.
 struct AttributeArg {
-  // `kIdentifier` is a bare name, which only `c6502::inline_string`
-  // takes, in `spelling`.
+  // `kIdentifier` holds the names that `c6502::inline_arg` takes, joined
+  // by commas, in `spelling`.
   enum class Kind { kNone, kInt, kString, kIdentifier };
   Kind kind = Kind::kNone;
   pp_numbers::IntegerConstant integer;

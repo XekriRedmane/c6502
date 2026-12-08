@@ -7,16 +7,16 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 191;
 unsigned long g1 = 131;
 signed char g2 = 161;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
-[[c6502::return_bool_in_carry]] static bool f2(int p0, unsigned long p1, unsigned char py, const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] static bool f2(int p0, unsigned long p1, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     long l0 = ((long)(((g2) > (g0))));
     unsigned char l1 = ((unsigned long)(7));
     register unsigned char ry = (unsigned char)(l0);

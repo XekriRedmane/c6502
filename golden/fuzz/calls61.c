@@ -27,7 +27,7 @@ bool f4(register _BitInt(2) p0, unsigned long p1) {
     l0 += box5;
     return p1;
 }
-struct s4 f3(_BitInt(16) p0, unsigned char py, const char *ps [[c6502::inline_string]]) {
+struct s4 f3(_BitInt(16) p0, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = ((255) << (((~2)) & 7));
     _BitInt(2) l1 = g0;
     unsigned char l2 = ((l1) == (p0));
@@ -53,7 +53,7 @@ bool f1(unsigned long p0, unsigned char py) {
     l1 += rec(3, (int)(((l0) * (g0))));
     return ((((l0) / ((2) | 1))) ^ (l0));
 }
-[[c6502::return_bool_in_carry]] static bool f0(const char *ps [[c6502::inline_string]], unsigned long p0, unsigned long p1, register unsigned char p2) {
+[[c6502::return_bool_in_carry]] static bool f0(const char *ps [[c6502::inline_arg(text)]], unsigned long p0, unsigned long p1, register unsigned char p2) {
     _BitInt(2) l0 = ((signed char)(((p2) > (100))));
     unsigned long l1 = p1;
     long l2 = ((((p1) == (g0))) << ((((p0) - (p0))) & 7));

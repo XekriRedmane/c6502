@@ -6,7 +6,7 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 74;
 int g1 = 196;
-struct s2 f5(int * pp, unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, unsigned long p3, const char *ps [[c6502::inline_string]]) {
+struct s2 f5(int * pp, unsigned _BitInt(25) p0, register int p1, unsigned _BitInt(59) p2, unsigned long p3, const char *ps [[c6502::inline_arg(text)]]) {
     long l0 = g0;
     *pp += (int)(((p2) / ((p2) | 1)));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
@@ -15,7 +15,7 @@ struct s2 f5(int * pp, unsigned _BitInt(25) p0, register int p1, unsigned _BitIn
     r.b = (signed char)((((((*pp)) << ((p3) & 7))) && (((g1) % ((p3) | 1)))));
     return r;
 }
-[[c6502::return_bool_in_carry]] bool f4(const char *ps [[c6502::inline_string]]) {
+[[c6502::return_bool_in_carry]] bool f4(const char *ps [[c6502::inline_arg(text)]]) {
     long l0 = g1;
     signed char l1 = ((l0) || (((2) - (g0))));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
@@ -31,7 +31,7 @@ static struct s2 f3(register unsigned int p0) {
     r.b = (signed char)(p0);
     return r;
 }
-unsigned _BitInt(59) f2(register signed char p0, int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
+unsigned _BitInt(59) f2(register signed char p0, int * pp, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     long l0 = ((0) - (((0) >= (1))));
     signed char l1 = g1;
     unsigned long l2 = ((((p0) * (g1))) % ((((g1) < (p0))) | 1));

@@ -284,7 +284,7 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
       // the soft stack, and has no JSR with a string after it to pass on.
       throw CompileError("AbiSelectionError",
                          "function `" + current_fn_name.value_or("?") +
-                             "` passes its `inline_string` parameter on to `" + name +
+                             "` passes its `inline_arg(text)` parameter on to `" + name +
                              "`, whose string follows the JSR, but without -O `" +
                              current_fn_name.value_or("?") +
                              "` takes its own string as a pointer; compile with -O");

@@ -62,7 +62,7 @@ struct EnumValues {
 // them.
 const std::vector<std::string_view>& c6502_attribute_names() {
   static const std::vector<std::string_view> kNames = {
-      "address", "inline_string", "keep",    "preserves_x", "preserves_y", "return_bool_in_carry",
+      "address", "inline_arg", "keep",    "preserves_x", "preserves_y", "return_bool_in_carry",
       "save_hardware_stack", "section", "unroll",      "zeropage",    "zp_abi"};
   return kNames;
 }
@@ -1678,9 +1678,9 @@ Type Declarations::type_name() {
 std::optional<AttributeArg> attribute_argument(Descent& p, const std::string& spelled,
                                                const std::optional<std::vector<lark::Token>>& args) {
   // None without parentheses, an int for one integer constant, a str for
-  // one string literal, a name for one identifier after
-  // `c6502::inline_string`, and an error for anything else, which none
-  // of the attributes take.
+  // one string literal, the names separated by commas after
+  // `c6502::inline_arg`, and an error for anything else, which none of
+  // the attributes take.
   if (!args) {
     return AttributeArg{};
   }
@@ -1707,10 +1707,18 @@ std::optional<AttributeArg> attribute_argument(Descent& p, const std::string& sp
     arg.string = lit.substr(1, lit.size() - 2);
     return arg;
   }
-  if (tokens.size() == 1 && tokens[0].type == t.IDENTIFIER && spelled == "c6502::inline_string") {
+  if (spelled == "c6502::inline_arg" && !tokens.empty()) {
     AttributeArg arg;
     arg.kind = AttributeArg::Kind::kIdentifier;
-    arg.spelling = tokens[0].value;
+    for (std::size_t k = 0; k < tokens.size(); ++k) {
+      if (tokens.size() % 2 == 0 || tokens[k].type != (k % 2 == 0 ? t.IDENTIFIER : t.COMMA)) {
+        throw ParserError("the arguments of `c6502::inline_arg` are names separated by commas, "
+                          "such as `text` or `text, self_contained`");
+      }
+      if (k % 2 == 0) {
+        arg.spelling += (k == 0 ? "" : ",") + tokens[k].value;
+      }
+    }
     return arg;
   }
   if (!tokens.empty()) {
@@ -1814,6 +1822,13 @@ Attributes Descent::parse_attribute_specifier_seq() {
               throw ParserError(
                   "`[[c6502::packed]]` was removed. C23's fixed underlying type gives an enum its "
                   "size: `enum e : uint8_t { ... }` is one byte (C23 §6.7.3.3)");
+            }
+            if (name == "inline_string") {
+              throw ParserError(
+                  "`[[c6502::inline_string]]` is spelled `[[c6502::inline_arg(text)]]`, and "
+                  "`inline_string(self_contained)` is `inline_arg(text, self_contained)`; "
+                  "`inline_arg` is the one attribute for a parameter whose argument follows "
+                  "the JSR");
             }
             if (!is_c6502_attribute(name)) {
               std::string names;

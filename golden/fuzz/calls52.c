@@ -1,5 +1,5 @@
 _BitInt(44) g0 = 94;
-bool f4(const char *ps [[c6502::inline_string]], unsigned char py) {
+bool f4(const char *ps [[c6502::inline_arg(text)]], unsigned char py) {
     _BitInt(33) l0 = ((g0) | (((g0) >> ((g0) & 7))));
     _BitInt(33) l1 = g0;
     int l2 = ((l1) | (((l1) && (255))));
@@ -26,7 +26,7 @@ _BitInt(33) f3(unsigned char py) {
     if (f4("\xC1\xFF", (~p0))) l0 += 3; else l0 ^= 5;
     return (((((*pp)) <= (1000))) || (((p0) && (p2))));
 }
-int f0(const char *ps [[c6502::inline_string]], register int p0, unsigned long p1, _BitInt(44) p2) {
+int f0(const char *ps [[c6502::inline_arg(text)]], register int p0, unsigned long p1, _BitInt(44) p2) {
     _BitInt(33) l0 = ((p2) & (((_BitInt(44))(g0))));
     unsigned long l1 = 1000;
     long l2 = (-((p1) == (p1)));

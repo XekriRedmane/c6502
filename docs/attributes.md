@@ -74,7 +74,7 @@ arguments. Those arguments can't contain braces.
 | `preserves_x`, `preserves_y` | a function with `address` | Says the routine leaves X (Y) as it found it. |
 | `in_a`, `in_x`, `in_y`, and pairs such as `in_ay` | a parameter | Names the register (or two, low byte first) the parameter arrives in. |
 | `zeropage(addr)` | a parameter that isn't `register` | Passes the argument in zero page at `addr`. |
-| `inline_string` | a parameter that is a pointer to a const character type | Places the string literal argument in the bytes after the caller's `JSR`. |
+| `inline_arg(text)` | a parameter that is a pointer to a const character type | Places the string literal argument in the bytes after the caller's `JSR`. |
 | `section("name")` | a function, or an object with static storage | Puts it in a section of that name, for a linker script to place. |
 
 ### `zp_abi`
@@ -243,7 +243,7 @@ shares that one's bytes, and a caller that passes a local and still
 needs it afterwards can keep it in the callee's bytes when the callee
 leaves them alone.
 
-### `inline_string`
+### `inline_arg`
 
 Hand-written 6502 programs often print a message with a subroutine
 that takes its text from the bytes right after the `JSR`. The caller
@@ -254,7 +254,7 @@ the byte after the terminator. Each call then costs the 3 bytes of the
 on top. Ultima I's `MSG_PRINT`, ProDOS's MLI (with a parameter block
 in place of text), and many games' print routines work this way.
 
-`[[c6502::inline_string]]` on a parameter gives a function that
+`[[c6502::inline_arg(text)]]` on a parameter gives a function that
 convention. The parameter is a pointer to a const character type, and
 every call passes a string literal. The caller writes `JSR f` and then
 the literal's bytes, its NUL included. The function's body reads the
@@ -268,12 +268,12 @@ extern uint8_t CH [[c6502::address(0x24)]];
 extern uint8_t CV [[c6502::address(0x25)]];
 void putch(uint8_t c);
 
-void msg_print(const char *text [[c6502::inline_string]]) {
+void msg_print(const char *text [[c6502::inline_arg(text)]]) {
     for (uint8_t c; (c = (uint8_t)*text++) != 0;)
         putch(c);
 }
 
-void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_string]]) {
+void msg_at(uint8_t col, uint8_t row, const char *text [[c6502::inline_arg(text)]]) {
     CH = col;
     CV = row;
     msg_print(text);
@@ -357,7 +357,7 @@ Written so that its loop stops with `text` on the NUL, `msg_print`
 compiles to this with `-O`.
 
 ```c
-void msg_print(const char *text [[c6502::inline_string]]) {
+void msg_print(const char *text [[c6502::inline_arg(text)]]) {
     for (; *text != 0; ++text)
         putch((uint8_t)*text);
 }
@@ -448,7 +448,7 @@ test reads through `text` itself.
 
 ##### When `-O` takes the form
 
-With `[[c6502::inline_string]]` and no argument, `-O` chooses the form
+With `[[c6502::inline_arg(text)]]` and no `self_contained`, `-O` chooses the form
 for each source file as a whole. The functions the file defines that
 read their string, or that reach a return without passing the string
 on, take the self-contained form together when every one of them
@@ -471,7 +471,7 @@ stack, as "Without `-O`" below describes, and has neither form.
 
 ##### `self_contained`
 
-`[[c6502::inline_string(self_contained)]]` requires the self-contained
+`[[c6502::inline_arg(text, self_contained)]]` requires the self-contained
 form. A function with it that breaks the rule is an error that names
 the rule it breaks, or the return the proof fails at, as the `return`
 statement's place among the body's `return` statements counted from
@@ -497,8 +497,8 @@ between files.
   pointee has to be const because the bytes sit in the program's code.
   A function has at most one such parameter, since one string can
   follow a `JSR`. The attribute goes on the parameter, after its name or
-  in front of it, and takes no argument or the one argument
-  `self_contained` ("The self-contained form" above). It can't go on a
+  in front of it, and takes `text`, or `text, self_contained` ("The
+  self-contained form" above). It can't go on a
   `register` parameter or share the parameter with `in_*` or
   `zeropage(addr)`.
 - **The argument** of every call is a string literal, such as `"HI"`,
@@ -600,7 +600,7 @@ calls place the string after the `JSR` in both pipelines.
 
 ```c
 [[c6502::zp_abi, c6502::address(0xD200)]]
-uint8_t rom_sum(const char *s [[c6502::inline_string]],
+uint8_t rom_sum(const char *s [[c6502::inline_arg(text)]],
                 uint8_t k [[c6502::in_x]]);
 ```
 
@@ -1525,19 +1525,20 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | `return_bool_in_carry` on a function returning a struct that isn't one value of 1 or 2 bytes followed by one `bool` | Only that shape fits in A, X, and the carry flag. |
 | `preserves_x` on a routine that returns a struct whose value is an `int` or `unsigned int` | The high byte of the value comes back in X. |
 | `preserves_x` on a routine that returns a struct or union of 2 bytes | Its second byte comes back in X. |
-| `inline_string` with an argument other than `self_contained` | `self_contained`, which requires the self-contained form, is the one argument it takes. |
-| `inline_string` on a `register` parameter, beside `in_*` or `zeropage(addr)`, on a function, or on an object | It names a parameter whose argument follows the `JSR`, which is neither a register nor a byte in zero page. |
-| `inline_string` on two parameters of one function | One string can follow a `JSR`. |
-| `inline_string` on a parameter that isn't a pointer to `const char`, `const signed char`, or `const unsigned char` | The argument is a string literal, whose bytes sit in the code. |
-| `inline_string` on `main` | The startup code calls `main` with no string after the `JSR`. |
-| `inline_string` on some declarations of a function but not all, or on different parameters, in one unit or across units | A caller that sees one declaration places the string after its `JSR`, and a caller that sees the other passes a pointer. |
-| An argument at an `inline_string` parameter that isn't a string literal or the caller's own inline string | The bytes after the `JSR` have to be known when the call is compiled. |
+| `inline_arg` without `text`, or with an argument other than `text` and `self_contained` | `text` places a string literal after the `JSR`, and `self_contained` requires the self-contained form. |
+| `inline_string` | The attribute is spelled `inline_arg(text)`. |
+| `inline_arg(text)` on a `register` parameter, beside `in_*` or `zeropage(addr)`, on a function, or on an object | It names a parameter whose argument follows the `JSR`, which is neither a register nor a byte in zero page. |
+| `inline_arg(text)` on two parameters of one function | One string can follow a `JSR`. |
+| `inline_arg(text)` on a parameter that isn't a pointer to `const char`, `const signed char`, or `const unsigned char` | The argument is a string literal, whose bytes sit in the code. |
+| `inline_arg(text)` on `main` | The startup code calls `main` with no string after the `JSR`. |
+| `inline_arg(text)` on some declarations of a function but not all, or on different parameters, in one unit or across units | A caller that sees one declaration places the string after its `JSR`, and a caller that sees the other passes a pointer. |
+| An argument at an `inline_arg(text)` parameter that isn't a string literal or the caller's own inline string | The bytes after the `JSR` have to be known when the call is compiled. |
 | A string literal there with a NUL before its end | The function returns to the byte after the first NUL, so the rest would run as code. |
-| Taking the address of a function with an `inline_string` parameter | A call through a pointer passes a pointer. |
+| Taking the address of a function with an `inline_arg(text)` parameter | A call through a pointer passes a pointer. |
 | A function that passes its inline string on other than as its last action, or that changes the parameter or takes its address while passing it on | The function it passes the string to reads the bytes after the original `JSR` and returns past them to the original caller. |
 | A call that passes the caller's inline string on and can't become a `JMP` under `-O`, such as one whose result is converted before it's returned | Only a jump leaves the original return address on top of the hardware stack. |
-| A function with `inline_string(self_contained)` on some declaration whose body assigns to the parameter, changes it with a compound assignment, decrements it, takes its address, or passes it on to another function's inline-string parameter, or reaches a `return` or the end of the body on a path where the last thing that happened to the parameter wasn't a test that found `*text` zero, in either pipeline | The self-contained form pushes the parameter as the return address, so it has to point at the string's NUL at every return. The message names the rule broken, or the return the proof fails at by its place among the `return` statements, counted from the top of the body, or the end of the body. |
-| A function with an `inline_string` parameter that can't use `zp_abi` with `-O`, such as a recursive one, and a routine with `address` and an `inline_string` parameter but no `zp_abi` | Only `zp_abi` passes no argument on the soft stack for the string. |
+| A function with `inline_arg(text, self_contained)` on some declaration whose body assigns to the parameter, changes it with a compound assignment, decrements it, takes its address, or passes it on to another function's inline-string parameter, or reaches a `return` or the end of the body on a path where the last thing that happened to the parameter wasn't a test that found `*text` zero, in either pipeline | The self-contained form pushes the parameter as the return address, so it has to point at the string's NUL at every return. The message names the rule broken, or the return the proof fails at by its place among the `return` statements, counted from the top of the body, or the end of the body. |
+| A function with an `inline_arg(text)` parameter that can't use `zp_abi` with `-O`, such as a recursive one, and a routine with `address` and an `inline_arg(text)` parameter but no `zp_abi` | Only `zp_abi` passes no argument on the soft stack for the string. |
 | A function compiled without `-O` that passes its inline string on to a routine with `address` | Without `-O` the function takes its string as a pointer, and has no `JSR` with a string after it. |
 | `unroll` or `keep` before anything but a `for` loop, or both on one loop | They describe a `for` loop, and an unrolled loop leaves no loop to keep. |
 | `save_hardware_stack` before an `if`, a loop, or a block | It would cover the calls in the statements nested inside. |

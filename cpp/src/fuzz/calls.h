@@ -26,7 +26,7 @@
 //     back in A (and X), or a wider one, which comes back through a
 //     hidden sret pointer, built member by member or as a compound
 //     literal, and read whole into a local or one member at a time;
-//   * `[[c6502::inline_string]]` parameters on the functions that will
+//   * `[[c6502::inline_arg(text)]]` parameters on the functions that will
 //     get zp_abi, whose string literals follow each call's JSR, and the
 //     functions `ssum` and `sfwd`, the second of which passes its
 //     string on to the first. In some seeds one literal goes to most of

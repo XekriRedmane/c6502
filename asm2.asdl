@@ -48,7 +48,7 @@ module ASM2 {
         | Sub(operand src, operand dst)
         | Call(identifier name)
         -- The bytes of a string literal that follow a `JSR` to a
-        -- function with a `[[c6502::inline_string]]` parameter
+        -- function with a `[[c6502::inline_arg(text)]]` parameter
         -- (asm.asdl's `Call.inline_string`). `asm_to_asm2` puts one
         -- right after the Call, and the emitter writes them as
         -- `DC.B` lines.

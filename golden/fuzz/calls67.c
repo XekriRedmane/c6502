@@ -16,7 +16,7 @@ unsigned long f1(int * pp, register int p0) {
     *pp += (int)(((p0) && (2)));
     return ((((ry) && (l1))) && ((((*pp)) * (l0))));
 }
-struct s2 f0(const char *ps [[c6502::inline_string]], long p0, int p1, unsigned char p2) {
+struct s2 f0(const char *ps [[c6502::inline_arg(text)]], long p0, int p1, unsigned char p2) {
     long l0 = p1;
     long l1 = l0;
     register unsigned char ry = (unsigned char)(l0);

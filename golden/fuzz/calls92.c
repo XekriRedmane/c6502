@@ -17,7 +17,7 @@ long f4(int * pp, register int p0) {
     g1 += l2;
     return ((((l1) >= (3))) + ((((*pp)) / ((l0) | 1))));
 }
-static int f3(const char *ps [[c6502::inline_string(self_contained)]], unsigned char p0, _BitInt(58) p1, unsigned long p2) {
+static int f3(const char *ps [[c6502::inline_arg(text, self_contained)]], unsigned char p0, _BitInt(58) p1, unsigned long p2) {
     unsigned char l0 = ((((p2) != (3))) * (((long)(g1))));
     long l1 = 0;
     signed char l2 = l1;

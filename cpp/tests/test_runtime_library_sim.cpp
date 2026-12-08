@@ -346,7 +346,7 @@ TEST_CASE("runtime_library sim: inline_str_arg and inline_str_ret") {
   // only its NUL.
   const std::string src =
       "#include <stdint.h>\n"
-      "uint16_t len(const char *s [[c6502::inline_string]]) {\n"
+      "uint16_t len(const char *s [[c6502::inline_arg(text)]]) {\n"
       "    uint16_t n = 0;\n"
       "    while (s[n]) n++;\n"
       "    return n;\n"

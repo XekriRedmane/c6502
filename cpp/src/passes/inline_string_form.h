@@ -1,5 +1,5 @@
 // The two forms of a function that reads the string after its caller's
-// JSR (docs/attributes.md, "inline_string"). In the helper form the
+// JSR (docs/attributes.md, "inline_arg"). In the helper form the
 // function calls the runtime helper `inline_str_arg` as it starts and
 // `inline_str_ret` before each return, which scans the string a second
 // time to find its NUL. In the self-contained form the function pulls
@@ -97,12 +97,12 @@ FormBytes form_bytes(const c99_ast::Type_function_decl& fd, std::size_t index,
 long unit_form_bytes(const std::vector<FormBytes>& fns, bool* self = nullptr);
 
 // The functions declared `[[noreturn]]` in `prog`, and those that some
-// declaration marks `[[c6502::inline_string(self_contained)]]`.
+// declaration marks `[[c6502::inline_arg(text, self_contained)]]`.
 NameSet noreturn_functions(const c99_ast::Program& prog);
 NameSet required_functions(const c99_ast::Program& prog);
 
 // Throws TypeCheckError for a function that `prog` defines and that a
-// declaration marks `[[c6502::inline_string(self_contained)]]`, when
+// declaration marks `[[c6502::inline_arg(text, self_contained)]]`, when
 // `self_contained_failure` gives a reason. It runs in both pipelines,
 // so that a program the unoptimized pipeline takes is also one `-O`
 // takes.

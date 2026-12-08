@@ -6,7 +6,7 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 unsigned _BitInt(34) g0 = 52;
 unsigned char g1 = 87;
-static unsigned int f4(register unsigned char p0, int p1, const char *ps [[c6502::inline_string]]) {
+static unsigned int f4(register unsigned char p0, int p1, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned _BitInt(34) l0 = ((((g1) ^ (100))) ^ (2));
     int l1 = p1;
     int l2 = ((int)(((p1) > (0))));
@@ -21,7 +21,7 @@ bool f3(unsigned long p0, register signed char p1, int p2, register signed char 
     l1 ^= f4(((0) < (l1)), ((unsigned char)(l0)), "\xC1\xFF");
     return ((unsigned int)(2));
 }
-bool f2(const char *ps [[c6502::inline_string]], int * pp, _BitInt(9) p0, _BitInt(9) p1, register _BitInt(9) p2, unsigned long p3, unsigned char py) {
+bool f2(const char *ps [[c6502::inline_arg(text)]], int * pp, _BitInt(9) p0, _BitInt(9) p1, register _BitInt(9) p2, unsigned long p3, unsigned char py) {
     unsigned long l0 = p2;
     *pp += (int)(((g0) || (p2)));
     l0 += py + ((((*pp)) > (p2)));
@@ -38,7 +38,7 @@ bool f2(const char *ps [[c6502::inline_string]], int * pp, _BitInt(9) p0, _BitIn
     l2 += box2;
     return ((g0) < (((1) && (2))));
 }
-static struct s4 f0(unsigned _BitInt(34) p0, unsigned char py, const char *ps [[c6502::inline_string]]) {
+static struct s4 f0(unsigned _BitInt(34) p0, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = ((((p0) >> ((g0) & 7))) <= (g1));
     l0 += py + (((g1) >> ((g1) & 7)));
     l0 ^= f4(((g0) | (p0)), p0, "\xC1\xFF");

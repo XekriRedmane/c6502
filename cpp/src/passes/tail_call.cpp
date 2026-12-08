@@ -100,7 +100,7 @@ void check_inline_string_jumps(const asm_ast::Program& prog, const AbiLayouts& a
       if (call != nullptr && !call->inline_string && takes_string.contains(call->name)) {
         throw CompileError(
             "AbiSelectionError",
-            "function `" + fn->name + "` passes its `inline_string` parameter on to `" +
+            "function `" + fn->name + "` passes its `inline_arg(text)` parameter on to `" +
                 call->name + "`, and the call couldn't become a `JMP` to `" + call->name +
                 "`. The string follows the original JSR, so `" + call->name +
                 "` has to start with that JSR's return address on top of the hardware stack, "

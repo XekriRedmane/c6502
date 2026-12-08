@@ -7,14 +7,14 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 110;
 long g1 = 139;
 signed char g2 = 32;
-long f3(const char *ps [[c6502::inline_string]], unsigned int p0, int p1, unsigned char p2) {
+long f3(const char *ps [[c6502::inline_arg(text)]], unsigned int p0, int p1, unsigned char p2) {
     int l0 = ((((7) <= (g1))) - (((p0) || (g1))));
     signed char l1 = ((((g1) - (g0))) * (((p0) ^ (g2))));
     unsigned char l2 = ((((l0) <= (l1))) & (((p0) - (l1))));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return l0;
 }
-static struct s4 f2(register unsigned char p0, int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
+static struct s4 f2(register unsigned char p0, int * pp, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     unsigned char l0 = p0;
     signed char l1 = ((long)(g2));
     signed char l2 = ((((l1) / ((p0) | 1))) <= (((g0) <= (32767))));
@@ -28,7 +28,7 @@ static struct s4 f2(register unsigned char p0, int * pp, const char *ps [[c6502:
     r.b = (int)((((!(*pp))) && (l0)));
     return r;
 }
-struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2, unsigned char py, const char *ps [[c6502::inline_string]]) {
+struct s5 f1(unsigned long p0, register unsigned char p1, unsigned long p2, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned long l0 = ((((p2) != (7))) & (((p0) >> ((g1) & 7))));
     long l1 = 7;
     l0 += py + (g2);

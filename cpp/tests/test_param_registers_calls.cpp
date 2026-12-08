@@ -83,5 +83,5 @@ TEST_CASE("parse: test_param_registers.py::TestParse::test_rejected (call 4)") {
       "input-json\n"
       "\"void f(register unsigned char a [[c6502::in_x, c6502::in_y]]);\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a pair such as `c6502::in_ay`, naming the register it arrives in, `c6502::zeropage(addr)`, naming its zero-page address, or `c6502::inline_string`, for a string that follows the JSR\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"a parameter takes one attribute: `c6502::in_a`, `c6502::in_x`, `c6502::in_y`, or a pair such as `c6502::in_ay`, naming the register it arrives in, `c6502::zeropage(addr)`, naming its zero-page address, or `c6502::inline_arg`, for an argument that follows the JSR\"}\n");
 }

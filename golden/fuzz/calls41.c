@@ -46,7 +46,7 @@ bool f2(unsigned char py) {
     l0 += box4;
     return ((((l0) ^ (g1))) < (((unsigned int)(g0))));
 }
-static bool f1(int * pp, unsigned long p0, const char *ps [[c6502::inline_string]]) {
+static bool f1(int * pp, unsigned long p0, const char *ps [[c6502::inline_arg(text)]]) {
     long l0 = 7;
     long l1 = 7;
     int l2 = ((((unsigned long)(g0))) | (((1000) - (g0))));

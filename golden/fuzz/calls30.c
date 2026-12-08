@@ -14,7 +14,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3, unsigned char py, const char *ps [[c6502::inline_string]]) {
+static signed char f4(unsigned int p0, int p1, unsigned char p2, register int p3, unsigned char py, const char *ps [[c6502::inline_arg(text)]]) {
     unsigned int l0 = ((((2) & (g2))) && (((p1) >> ((p3) & 7))));
     l0 += py + (32767);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;

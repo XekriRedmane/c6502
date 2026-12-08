@@ -7,12 +7,12 @@ struct s5 { long a; unsigned char b; int c; };
 signed char g0 = 67;
 int g1 = 193;
 unsigned int g2 = 67;
-int ssum(const char *s [[c6502::inline_string]], unsigned char k) {
+int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
     return t;
 }
-int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
+int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     g0 += k;
     return ssum(s, k);
 }
@@ -23,13 +23,13 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-int f4(const char *ps [[c6502::inline_string]], unsigned long p0) {
+int f4(const char *ps [[c6502::inline_arg(text)]], unsigned long p0) {
     unsigned int l0 = ((((p0) + (g1))) < (g2));
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     l0 += rec(3, (int)(((p0) ^ (g2))));
     return g0;
 }
-struct s4 f3(const char *ps [[c6502::inline_string]], unsigned char p0, signed char p1, unsigned int p2, unsigned char py) {
+struct s4 f3(const char *ps [[c6502::inline_arg(text)]], unsigned char p0, signed char p1, unsigned int p2, unsigned char py) {
     long l0 = ((((1000) | (g0))) >= (((g2) - (0))));
     unsigned _BitInt(35) l1 = g1;
     int l2 = ((((g1) >> ((g1) & 7))) >= (((p0) < (255))));

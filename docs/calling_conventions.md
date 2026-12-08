@@ -726,9 +726,9 @@ in attributes.md.
 
 ### Strings after the JSR
 
-A parameter marked `[[c6502::inline_string]]` takes a string literal,
+A parameter marked `[[c6502::inline_arg(text)]]` takes a string literal,
 whose bytes the caller writes right after its `JSR`
-([attributes.md](attributes.md#inline_string) gives the rules). This
+([attributes.md](attributes.md#inline_arg) gives the rules). This
 section follows one call through it, with the addresses a program
 might have. `title` calls `msg_print("HI")`, and the `JSR` is at
 `$0900`.

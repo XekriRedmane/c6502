@@ -32,12 +32,12 @@ const std::vector<std::string> kStrings = {"\"\"",          "\"A\"",       "\"HE
 // Two functions that take their string after the JSR, the second of
 // which passes its own string on to the first as its last action.
 constexpr const char* kStringFns =
-    "int ssum(const char *s [[c6502::inline_string]], unsigned char k) {\n"
+    "int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {\n"
     "    int t = k;\n"
     "    while (*s) t = t * 3 + (unsigned char)*s++;\n"
     "    return t;\n"
     "}\n"
-    "int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {\n"
+    "int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {\n"
     "    g0 += k;\n"
     "    return ssum(s, k);\n"
     "}";
@@ -342,8 +342,8 @@ GeneratedProgram make_program(Int seed) {
     for (const Param& p : params) {
       if (p.type == kString) {
         decl.push_back(p.type + p.name +
-                       (requires_self.count(i) != 0 ? " [[c6502::inline_string(self_contained)]]"
-                                                    : " [[c6502::inline_string]]"));
+                       (requires_self.count(i) != 0 ? " [[c6502::inline_arg(text, self_contained)]]"
+                                                    : " [[c6502::inline_arg(text)]]"));
         continue;
       }
       std::string q;

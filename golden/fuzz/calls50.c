@@ -50,7 +50,7 @@ unsigned char f1(register signed char p0, int p1) {
     l2 ^= f2(((100) + (l0)));
     return ((unsigned int)(((p0) >= (l0))));
 }
-signed char f0(int p0, register unsigned char p1, unsigned long p2, long p3, int * pp, const char *ps [[c6502::inline_string]]) {
+signed char f0(int p0, register unsigned char p1, unsigned long p2, long p3, int * pp, const char *ps [[c6502::inline_arg(text)]]) {
     signed char l0 = ((((g0) / ((p3) | 1))) > (((p3) - (1000))));
     unsigned char l1 = (!((100) == (p3)));
     unsigned int l2 = (~((p1) | (l1)));

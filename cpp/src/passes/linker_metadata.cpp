@@ -245,7 +245,7 @@ std::string nz_conflict(std::string_view name) {
 
 std::string inline_string_conflict(std::string_view name) {
   return "`" + std::string(name) +
-         "` takes an `[[c6502::inline_string]]` parameter in one unit and not in another; a "
+         "` takes an `[[c6502::inline_arg(text)]]` parameter in one unit and not in another; a "
          "caller that sees the attribute places the string after its JSR, and one that doesn't "
          "passes a pointer, so every declaration has to agree";
 }

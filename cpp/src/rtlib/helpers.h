@@ -42,7 +42,7 @@ const std::vector<std::string>& decimal_mode_helpers();
 
 // The helpers of the inline-string convention
 // (docs/calling_conventions.md, "Strings after the JSR"). A function
-// with an `[[c6502::inline_string]]` parameter that reads the string
+// with an `[[c6502::inline_arg(text)]]` parameter that reads the string
 // calls `inline_str_arg` as it starts, which returns the string's
 // address, one more than the return address on the hardware stack, in
 // A (low) and X (high) and leaves Y alone. Every such function calls

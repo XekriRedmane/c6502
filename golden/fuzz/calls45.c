@@ -31,7 +31,7 @@ unsigned long f3(unsigned char p0) {
     l0 += box4;
     return ((l2) * (g0));
 }
-long f2(const char *ps [[c6502::inline_string]], int * pp) {
+long f2(const char *ps [[c6502::inline_arg(text)]], int * pp) {
     unsigned char l0 = ((((g0) <= (g1))) - (((g0) || (g0))));
     *pp += (int)(g1);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
@@ -51,7 +51,7 @@ signed char f1(int * pp, unsigned long p0, unsigned long p1) {
     l0 += rec(3, (int)(g1));
     return ((((l0) <= ((*pp)))) << ((p0) & 7));
 }
-struct s5 f0(const char *ps [[c6502::inline_string]]) {
+struct s5 f0(const char *ps [[c6502::inline_arg(text)]]) {
     int l0 = g0;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     int box2 = (int)(l0);

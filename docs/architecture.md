@@ -373,7 +373,7 @@ to that width (`odd_width_helper_op` in cpp/src/tac_to_asm_arith.cpp).
 `JMP (DPTR)`.
 
 `inline_str_arg` and `inline_str_ret`, which a function with an
-`[[c6502::inline_string]]` parameter calls as it starts and before each
+`[[c6502::inline_arg(text)]]` parameter calls as it starts and before each
 return, touch no byte of `HARGS`. The first returns the address of the
 string after the caller's `JSR` in A and X and leaves Y alone, and the
 second moves the function's return address past the string, using

@@ -20,7 +20,7 @@ long f1(long p0, long p1) {
     g0 += l0;
     return l3;
 }
-struct s4 f0(const char *ps [[c6502::inline_string]], register unsigned int p0, unsigned int p1, long p2, unsigned char py) {
+struct s4 f0(const char *ps [[c6502::inline_arg(text)]], register unsigned int p0, unsigned int p1, long p2, unsigned char py) {
     unsigned int l0 = p2;
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((unsigned char)(p0)));

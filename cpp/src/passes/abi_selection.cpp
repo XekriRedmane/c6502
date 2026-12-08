@@ -323,7 +323,7 @@ std::string describe_markers(const c99::Type_function_decl& fn, const Markers& m
     if (m.empty()) {
       out += "`" + pname + "`";
     } else if (inline_string::is_marker(m)) {
-      out += "`" + pname + " inline_string`";
+      out += "`" + pname + " inline_arg(text)`";
     } else if (starts_with_at(m)) {
       out += "`" + pname + " zeropage($" + hex2(marker_address(m)) + ")`";
     } else if (m == "auto") {
@@ -641,7 +641,7 @@ std::string request_words(const c99::Type_function_decl& fn_decl) {
       return "a `zeropage(addr)` parameter";
     }
     if (inline_string::is_marker(m)) {
-      return "an `inline_string` parameter";
+      return "an `inline_arg(text)` parameter";
     }
   }
   return "a `register` parameter or local";
@@ -852,7 +852,7 @@ OrderedMap<std::string, ZpLayout> fixed_address_layouts(const tac::Program& prog
     if (ann == nullptr || *ann != "zp_abi") {
       if (any_marker(fn_decl.param_registers)) {
         fail("function `" + name +
-             "` has a fixed address and a `register`, `zeropage(addr)`, or `inline_string` "
+             "` has a fixed address and a `register`, `zeropage(addr)`, or `inline_arg(text)` "
              "parameter but no `[[c6502::zp_abi]]`; without zp_abi its arguments go on the "
              "soft stack, so declare it `[[c6502::zp_abi, c6502::address(...)]]`");
       }

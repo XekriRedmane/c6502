@@ -38,7 +38,7 @@ static signed char f3(signed char p0) {
     if (f4(((1000) <= (l0)), ((l2) <= (p3)), l1, ((p1) + (p0)))) l0 += 3; else l0 ^= 5;
     return ((((g0) && (p3))) % ((((l1) && (l1))) | 1));
 }
-struct s5 f0(const char *ps [[c6502::inline_string(self_contained)]], register _BitInt(2) p0, unsigned long p1, int p2) {
+struct s5 f0(const char *ps [[c6502::inline_arg(text, self_contained)]], register _BitInt(2) p0, unsigned long p1, int p2) {
     unsigned char l0 = g0;
     _BitInt(23) l1 = ((((g0) ^ (g0))) >> ((((p0) ^ (p0))) & 7));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;

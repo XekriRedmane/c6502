@@ -16,7 +16,7 @@ signed char f3(long p0, unsigned int p1, unsigned int p2, unsigned char p3) {
     unsigned char l0 = g0;
     return (-((p1) / ((100) | 1)));
 }
-signed char f2(int * pp, const char *ps [[c6502::inline_string(self_contained)]]) {
+signed char f2(int * pp, const char *ps [[c6502::inline_arg(text, self_contained)]]) {
     unsigned long l0 = g0;
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(g0);

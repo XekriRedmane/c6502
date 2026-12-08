@@ -9,7 +9,7 @@ unsigned long f3(int p0, unsigned _BitInt(17) p1, long p2, int p3, int * pp) {
     l0 += rec(3, (int)(((3) + (l1))));
     return ((((3) > (p0))) - (((g0) != (l0))));
 }
-unsigned _BitInt(17) f2(const char *ps [[c6502::inline_string]], int * pp, int p0, int p1) {
+unsigned _BitInt(17) f2(const char *ps [[c6502::inline_arg(text)]], int * pp, int p0, int p1) {
     _BitInt(9) l0 = p1;
     long l1 = p1;
     unsigned long l2 = (-p0);

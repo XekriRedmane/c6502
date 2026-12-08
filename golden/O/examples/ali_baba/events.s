@@ -31,7 +31,6 @@ __local_flush_pending_xp__2	EQU	$82
 __local_pick_random_mob__index	EQU	$82
 __local_scan_for_hostile__2	EQU	$82
 __local_trigger_scene_event__1	EQU	$82
-__local_drop_gold_exec__1	EQU	$83
 __local_init_drop_gold__1	EQU	$83
 __local_pickup_treasure__0	EQU	$83
 __local_process_char_events__e	EQU	$83
@@ -1406,12 +1405,8 @@ drop_gold_exec:
    STA   DROP_STEP+1
    JSR   set_cursor_row21
    JSR   adj_drop_inc@run0
-   TAY
-   LDA   DROP_AMOUNT
-   STA   __local_drop_gold_exec__1
-   TYA
    BMI   .jcmp_neg@0
-   ORA   __local_drop_gold_exec__1
+   ORA   DROP_AMOUNT
    BNE   .if_else@61
 .jcmp_neg@0:
    LDA   #$2C

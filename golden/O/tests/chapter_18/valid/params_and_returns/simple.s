@@ -5,13 +5,6 @@ DPTR	EQU	$24
 __zpabi_double_members__p_0	EQU	$80
 __zpabi_double_members__p_1	EQU	$81
 __zpabi_double_members__p_2	EQU	$82
-__local_main__1	EQU	$84
-__local_main__2	EQU	$85
-__local_main__3	EQU	$86
-__local_main__4	EQU	$87
-__local_main__5	EQU	$88
-__local_main__6	EQU	$89
-__local_main__7	EQU	$8A
 __local_main__result	EQU	$8B
 __local_double_members__retval_11	EQU	$97
 __local_double_members__retval_9	EQU	$99
@@ -119,50 +112,30 @@ main:
    LDX   #>__local_main__result
    LDA   #<__local_main__result
    JSR   double_members
-   LDA   __local_main__result
-   STA   __local_main__7
-   LDA   __local_main__result+1
-   STA   __local_main__6
-   LDA   __local_main__result+2
-   STA   __local_main__5
-   LDA   __local_main__result+3
-   STA   __local_main__4
-   LDA   __local_main__result+4
-   STA   __local_main__3
-   LDA   __local_main__result+5
-   STA   __local_main__2
-   LDA   __local_main__result+6
-   STA   __local_main__1
    LDA   __local_main__result+7
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__result+6
    BNE   .main@jthread@0
-   LDA   __local_main__2
+   LDA   __local_main__result+5
    BNE   .main@jthread@0
-   LDA   __local_main__3
+   LDA   __local_main__result+4
    BNE   .main@jthread@0
-   LDA   __local_main__4
+   LDA   __local_main__result+3
    BNE   .main@jthread@0
-   LDA   __local_main__5
+   LDA   __local_main__result+2
    BNE   .main@jthread@0
-   LDA   __local_main__6
+   LDA   __local_main__result+1
    BNE   .main@jthread@0
-   LDA   __local_main__7
+   LDA   __local_main__result
    BNE   .main@jthread@0
-   LDA   __local_main__result+8
-   STA   __local_main__3
-   LDA   __local_main__result+9
-   STA   __local_main__2
-   LDA   __local_main__result+10
-   STA   __local_main__1
    LDA   __local_main__result+11
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__result+10
    BNE   .main@jthread@0
-   LDA   __local_main__2
+   LDA   __local_main__result+9
    BNE   .main@jthread@0
-   LDA   __local_main__3
+   LDA   __local_main__result+8
    CMP   #$08
    BEQ   .if_end@2
 .main@jthread@0:

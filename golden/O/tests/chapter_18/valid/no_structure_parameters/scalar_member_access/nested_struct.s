@@ -368,25 +368,19 @@ test_auto_arrow:
    STA   __local_test_auto_arrow__s+15
    LDA   __local_test_auto_arrow__3
    STA   __local_test_auto_arrow__s+16
-   LDA   __local_test_auto_arrow__s
-   STA   __local_test_auto_arrow__3
-   LDA   __local_test_auto_arrow__s+1
-   STA   __local_test_auto_arrow__1
    LDA   __local_test_auto_arrow__s+3
    CMP   #$FF
    BNE   .test_auto_arrow@jthread@0
-   LDA   __local_test_auto_arrow__1
+   LDA   __local_test_auto_arrow__s+2
    CMP   #$FF
    BNE   .test_auto_arrow@jthread@0
-   LDA   __local_test_auto_arrow__3
+   LDA   __local_test_auto_arrow__s
    CMP   #$FF
    BNE   .test_auto_arrow@jthread@0
-   LDA   __local_test_auto_arrow__s+50
-   STA   __local_test_auto_arrow__1
    LDA   __local_test_auto_arrow__s+51
    CMP   #$FF
    BNE   .test_auto_arrow@jthread@0
-   LDA   __local_test_auto_arrow__1
+   LDA   __local_test_auto_arrow__s+50
    CMP   #$FB
    BEQ   .if_end@18
 .test_auto_arrow@jthread@0:
@@ -430,9 +424,9 @@ test_auto_arrow:
    LDA   __local_test_auto_arrow__4
    BNE   .test_auto_arrow@jthread@3
    LDA   __local_test_auto_arrow__5
-   BNE   .test_auto_arrow@jthread@3
+   BNE   .tail@0
    LDA   __local_test_auto_arrow__6
-   BNE   .test_auto_arrow@jthread@3
+   BNE   .tail@0
    LDA   __local_test_auto_arrow__7
    BNE   .tail@0
    INY
@@ -472,11 +466,9 @@ test_auto_arrow:
    LDA   #$00
    INY
    STA   (__local_test_auto_arrow__0),Y
-   LDA   __local_test_auto_arrow__s+50
-   STA   __local_test_auto_arrow__1
    LDA   __local_test_auto_arrow__s+51
    BNE   .tail@0
-   LDA   __local_test_auto_arrow__1
+   LDA   __local_test_auto_arrow__s+50
    CMP   #$7B
    BNE   .tail@0
    LDA   __local_test_auto_arrow__s+4
@@ -1216,19 +1208,19 @@ test_array_of_structs:
    BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__1
    CMP   #$34
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__2
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__3
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__4
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__5
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__6
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   __local_test_array_of_structs__7
-   BNE   .test_array_of_structs@jthread@1
+   BNE   .test_array_of_structs@jthread@4
    LDA   @19.struct_array+5
    STA   __local_test_array_of_structs__1
    INY
@@ -1243,39 +1235,28 @@ test_array_of_structs:
 .test_array_of_structs@jthread@1:
    JMP   test_auto_dot@tail0
 .if_end@71:
-   LDA   @19.struct_array+80
-   STA   __local_test_array_of_structs__7
-   STA   __local_test_array_of_structs__2
-   LDA   @19.struct_array+81
-   STA   __local_test_array_of_structs__3
-   LDA   @19.struct_array+86
-   STA   __local_test_array_of_structs__1
    LDA   @19.struct_array+87
    CMP   #$40
    BNE   .test_array_of_structs@jthread@4
-   LDA   __local_test_array_of_structs__1
+   LDA   @19.struct_array+86
    CMP   #$3E
    BNE   .test_array_of_structs@jthread@4
-   LDA   __local_test_array_of_structs__2
+   LDA   @19.struct_array+85
    BNE   .test_array_of_structs@jthread@4
-   LDA   __local_test_array_of_structs__3
+   LDA   @19.struct_array+81
    BNE   .test_array_of_structs@jthread@4
-   LDA   __local_test_array_of_structs__7
+   LDA   @19.struct_array+80
    BNE   .test_array_of_structs@jthread@4
    LDA   @19.struct_array+77
    CMP   #$23
    BNE   .test_array_of_structs@jthread@4
-   LDA   @19.struct_array+178
-   STA   __local_test_array_of_structs__2
-   LDA   @19.struct_array+184
-   STA   __local_test_array_of_structs__1
    LDA   @19.struct_array+185
    CMP   #$40
    BNE   .test_array_of_structs@jthread@4
-   LDA   __local_test_array_of_structs__1
+   LDA   @19.struct_array+184
    CMP   #$44
    BNE   .test_array_of_structs@jthread@4
-   LDA   __local_test_array_of_structs__2
+   LDA   @19.struct_array+183
    BNE   .test_array_of_structs@jthread@4
    LDA   @19.struct_array+186
    CMP   #$24

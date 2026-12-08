@@ -610,20 +610,14 @@ main:
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   LDX   gs5+1
-   STX   __local_main__3
-   LDX   gs5+2
-   STX   __local_main__2
-   LDX   gs5+3
-   STX   __local_main__1
    CMP   gs5+4
    BNE   .thread@1
-   CMP   __local_main__1
+   CMP   gs5+3
    BNE   .thread@1
-   CMP   __local_main__2
+   CMP   gs5+2
    BNE   .thread@1
    LDA   __local_main__7
-   CMP   __local_main__3
+   CMP   gs5+1
    BEQ   .cmp_true@25
 .thread@1:
    LDA   #$00

@@ -82,14 +82,10 @@ __zpabi_leaf_call__d_5	EQU	$B4
 __zpabi_leaf_call__d_6	EQU	$B5
 __zpabi_leaf_call__d_7	EQU	$B6
 __local_pass_and_return_regs__0	EQU	$B7
-__local_pass_and_return_regs__1	EQU	$B8
-__local_pass_and_return_regs__2	EQU	$B9
-__local_pass_and_return_regs__3	EQU	$BA
 __local_pass_and_return_regs__6	EQU	$BD
 __local_pass_and_return_regs__7	EQU	$BE
 __local_pass_and_return_regs__retval	EQU	$BF
 __local_pass_and_return_regs__stackbytes	EQU	$D0
-__local_leaf_call__1	EQU	$D9
 
 ; @zp-link-meta-begin
 ; def leaf_call params=__zpabi_leaf_call__t_i_0,__zpabi_leaf_call__t_i_1,__zpabi_leaf_call__t_i_2,__zpabi_leaf_call__t_i_3,__zpabi_leaf_call__t_i_4,__zpabi_leaf_call__t_i_5,__zpabi_leaf_call__t_i_6,__zpabi_leaf_call__c_0,__zpabi_leaf_call__c_1,__zpabi_leaf_call__d_0,__zpabi_leaf_call__d_1,__zpabi_leaf_call__d_2,__zpabi_leaf_call__d_3,__zpabi_leaf_call__d_4,__zpabi_leaf_call__d_5,__zpabi_leaf_call__d_6,__zpabi_leaf_call__d_7 locals=__local_leaf_call__0,__local_leaf_call__1,__local_leaf_call__2,__local_leaf_call__3 indirect=false in_cycle=false changes=__zpabi_leaf_call__t_i_0,__zpabi_leaf_call__t_i_1,__zpabi_leaf_call__t_i_2,__zpabi_leaf_call__t_i_3,__zpabi_leaf_call__t_i_4,__zpabi_leaf_call__t_i_5,__zpabi_leaf_call__t_i_6
@@ -371,33 +367,22 @@ leaf_call:
 
    LDA   __zpabi_leaf_call__t_i_0
    CMP   #$5F
-   BNE   .leaf_call@jthread@2
-   LDA   __zpabi_leaf_call__t_i_0+1
-   STA   __local_leaf_call__1
+   BNE   .leaf_call@jthread@3
    LDA   __zpabi_leaf_call__t_i_0+2
    BNE   .leaf_call@jthread@3
-   LDA   __local_leaf_call__1
+   LDA   __zpabi_leaf_call__t_i_0+1
    CMP   #$05
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+3
-   STA   __local_leaf_call__1
    LDA   __zpabi_leaf_call__t_i_0+4
    BNE   .leaf_call@jthread@3
-   LDA   __local_leaf_call__1
+   LDA   __zpabi_leaf_call__t_i_0+3
    CMP   #$06
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+5
-   STA   __local_leaf_call__1
    LDA   __zpabi_leaf_call__t_i_0+6
    BNE   .leaf_call@jthread@3
-   LDA   __local_leaf_call__1
+   LDA   __zpabi_leaf_call__t_i_0+5
    CMP   #$07
-   BEQ   .if_end@6
-.leaf_call@jthread@2:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@6:
+   BNE   .leaf_call@jthread@3
    LDA   __zpabi_leaf_call__c_1
    BNE   .leaf_call@jthread@3
    LDA   __zpabi_leaf_call__c_0
@@ -607,21 +592,15 @@ pass_and_return_regs:
    LDA   #$02
    JMP   .xjump@0
 .if_end@20:
-   LDA   __zpabi_pass_and_return_regs__o_i_e_0
-   STA   __local_pass_and_return_regs__3
-   LDA   __zpabi_pass_and_return_regs__o_i_e_0+1
-   STA   __local_pass_and_return_regs__2
-   LDA   __zpabi_pass_and_return_regs__o_i_e_0+2
-   STA   __local_pass_and_return_regs__1
    LDA   __zpabi_pass_and_return_regs__o_i_e_0+3
    BNE   .jcmp_skip@0
-   LDA   __local_pass_and_return_regs__1
+   LDA   __zpabi_pass_and_return_regs__o_i_e_0+2
    CMP   #$08
    BNE   .jcmp_skip@0
-   LDA   __local_pass_and_return_regs__2
+   LDA   __zpabi_pass_and_return_regs__o_i_e_0+1
    CMP   #$AA
    BNE   .jcmp_skip@0
-   LDA   __local_pass_and_return_regs__3
+   LDA   __zpabi_pass_and_return_regs__o_i_e_0
    CMP   #$52
    BEQ   .if_end@21
 .jcmp_skip@0:

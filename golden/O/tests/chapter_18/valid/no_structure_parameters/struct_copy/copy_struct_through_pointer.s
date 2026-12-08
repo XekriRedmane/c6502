@@ -18,24 +18,18 @@ __local_test_copy_to_array_elem__0	EQU	$86
 __local_test_copy_to_pointer__y_8	EQU	$86
 __local_test_copy_array_element_with_padding__1	EQU	$87
 __local_test_copy_from_array_elem__1	EQU	$87
-__local_test_copy_from_pointer__1	EQU	$87
 __local_test_copy_to_and_from_array_elem__1	EQU	$87
 __local_test_copy_to_and_from_pointer__1	EQU	$87
-__local_test_copy_to_array_elem__1	EQU	$87
 __local_test_copy_to_pointer__y_7	EQU	$87
 __local_test_copy_array_element_with_padding__elem_4	EQU	$88
-__local_test_copy_from_array_elem__2	EQU	$88
 __local_test_copy_from_pointer__2	EQU	$88
 __local_test_copy_to_and_from_array_elem__2	EQU	$88
 __local_test_copy_to_and_from_pointer__2	EQU	$88
-__local_test_copy_to_array_elem__2	EQU	$88
 __local_test_copy_to_pointer__y_6	EQU	$88
 __local_test_copy_array_element_with_padding__elem_3	EQU	$89
-__local_test_copy_from_array_elem__3	EQU	$89
 __local_test_copy_from_pointer__3	EQU	$89
 __local_test_copy_to_and_from_array_elem__3	EQU	$89
 __local_test_copy_to_and_from_pointer__3	EQU	$89
-__local_test_copy_to_array_elem__3	EQU	$89
 __local_test_copy_to_pointer__y_5	EQU	$89
 __local_test_copy_array_element_with_padding__elem_2	EQU	$8A
 __local_test_copy_from_array_elem__x	EQU	$8A
@@ -270,26 +264,18 @@ test_copy_from_pointer:
    STX   __local_test_copy_from_pointer__0
    ORA   __local_test_copy_from_pointer__0
    BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__x+3
-   STA   __local_test_copy_from_pointer__1
    LDA   __local_test_copy_from_pointer__x+4
    BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__1
+   LDA   __local_test_copy_from_pointer__x+3
    CMP   #$4D
    BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__x+5
-   STA   __local_test_copy_from_pointer__3
-   LDA   __local_test_copy_from_pointer__x+6
-   STA   __local_test_copy_from_pointer__2
-   LDA   __local_test_copy_from_pointer__x+7
-   STA   __local_test_copy_from_pointer__1
    LDA   __local_test_copy_from_pointer__x+8
    BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__1
+   LDA   __local_test_copy_from_pointer__x+7
    BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__2
+   LDA   __local_test_copy_from_pointer__x+6
    BNE   .test_copy_from_pointer@jthread@1
-   LDA   __local_test_copy_from_pointer__3
+   LDA   __local_test_copy_from_pointer__x+5
    CMP   #$4E
    BEQ   .if_end@10
 .test_copy_from_pointer@jthread@1:
@@ -403,28 +389,20 @@ test_copy_to_array_elem:
    STX   __local_test_copy_to_array_elem__0
    ORA   __local_test_copy_to_array_elem__0
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   @12.arr+12
-   STA   __local_test_copy_to_array_elem__1
    LDA   @12.arr+13
    CMP   #$27
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   __local_test_copy_to_array_elem__1
+   LDA   @12.arr+12
    CMP   #$10
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   @12.arr+14
-   STA   __local_test_copy_to_array_elem__3
-   LDA   @12.arr+15
-   STA   __local_test_copy_to_array_elem__2
-   LDA   @12.arr+16
-   STA   __local_test_copy_to_array_elem__1
    LDA   @12.arr+17
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   __local_test_copy_to_array_elem__1
+   LDA   @12.arr+16
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   __local_test_copy_to_array_elem__2
+   LDA   @12.arr+15
    CMP   #$4E
    BNE   .test_copy_to_array_elem@jthread@4
-   LDA   __local_test_copy_to_array_elem__3
+   LDA   @12.arr+14
    CMP   #$20
    BNE   .test_copy_to_array_elem@jthread@4
    LDA   @12.arr+3
@@ -548,30 +526,22 @@ test_copy_from_array_elem:
    STX   __local_test_copy_from_array_elem__0
    ORA   __local_test_copy_from_array_elem__0
    BNE   .test_copy_from_array_elem@jthread@1
-   LDA   __local_test_copy_from_array_elem__x+3
-   STA   __local_test_copy_from_array_elem__1
    LDA   __local_test_copy_from_array_elem__x+4
    CMP   #$EC
    BNE   .test_copy_from_array_elem@jthread@1
-   LDA   __local_test_copy_from_array_elem__1
+   LDA   __local_test_copy_from_array_elem__x+3
    CMP   #$78
    BNE   .test_copy_from_array_elem@jthread@1
-   LDA   __local_test_copy_from_array_elem__x+5
-   STA   __local_test_copy_from_array_elem__3
-   LDA   __local_test_copy_from_array_elem__x+6
-   STA   __local_test_copy_from_array_elem__2
-   LDA   __local_test_copy_from_array_elem__x+7
-   STA   __local_test_copy_from_array_elem__1
    LDA   __local_test_copy_from_array_elem__x+8
    CMP   #$FF
    BNE   .test_copy_from_array_elem@jthread@1
-   LDA   __local_test_copy_from_array_elem__1
+   LDA   __local_test_copy_from_array_elem__x+7
    CMP   #$FF
    BNE   .test_copy_from_array_elem@jthread@1
-   LDA   __local_test_copy_from_array_elem__2
+   LDA   __local_test_copy_from_array_elem__x+6
    CMP   #$E8
    BNE   .test_copy_from_array_elem@jthread@1
-   LDA   __local_test_copy_from_array_elem__3
+   LDA   __local_test_copy_from_array_elem__x+5
    CMP   #$90
    BEQ   .if_end@34
 .test_copy_from_array_elem@jthread@1:
@@ -664,30 +634,22 @@ test_copy_to_and_from_array_elem:
    STX   __local_test_copy_to_and_from_array_elem__0
    ORA   __local_test_copy_to_and_from_array_elem__0
    BNE   .test_copy_to_and_from_array_elem@jthread@1
-   LDA   __local_test_copy_to_and_from_array_elem__arr+3
-   STA   __local_test_copy_to_and_from_array_elem__1
    LDA   __local_test_copy_to_and_from_array_elem__arr+4
    CMP   #$E4
    BNE   .test_copy_to_and_from_array_elem@jthread@1
-   LDA   __local_test_copy_to_and_from_array_elem__1
+   LDA   __local_test_copy_to_and_from_array_elem__arr+3
    CMP   #$A8
    BNE   .test_copy_to_and_from_array_elem@jthread@1
-   LDA   __local_test_copy_to_and_from_array_elem__arr+5
-   STA   __local_test_copy_to_and_from_array_elem__3
-   LDA   __local_test_copy_to_and_from_array_elem__arr+6
-   STA   __local_test_copy_to_and_from_array_elem__2
-   LDA   __local_test_copy_to_and_from_array_elem__arr+7
-   STA   __local_test_copy_to_and_from_array_elem__1
    LDA   __local_test_copy_to_and_from_array_elem__arr+8
    CMP   #$FF
    BNE   .test_copy_to_and_from_array_elem@jthread@1
-   LDA   __local_test_copy_to_and_from_array_elem__1
+   LDA   __local_test_copy_to_and_from_array_elem__arr+7
    CMP   #$FF
    BNE   .test_copy_to_and_from_array_elem@jthread@1
-   LDA   __local_test_copy_to_and_from_array_elem__2
+   LDA   __local_test_copy_to_and_from_array_elem__arr+6
    CMP   #$E0
    BNE   .test_copy_to_and_from_array_elem@jthread@1
-   LDA   __local_test_copy_to_and_from_array_elem__3
+   LDA   __local_test_copy_to_and_from_array_elem__arr+5
    CMP   #$C0
    BEQ   .if_end@40
 .test_copy_to_and_from_array_elem@jthread@1:
@@ -712,30 +674,22 @@ test_copy_to_and_from_array_elem:
    STX   __local_test_copy_to_and_from_array_elem__0
    ORA   __local_test_copy_to_and_from_array_elem__0
    BNE   .test_copy_to_and_from_array_elem@jthread@3
-   LDA   __local_test_copy_to_and_from_array_elem__arr+12
-   STA   __local_test_copy_to_and_from_array_elem__1
    LDA   __local_test_copy_to_and_from_array_elem__arr+13
    CMP   #$EC
    BNE   .test_copy_to_and_from_array_elem@jthread@3
-   LDA   __local_test_copy_to_and_from_array_elem__1
+   LDA   __local_test_copy_to_and_from_array_elem__arr+12
    CMP   #$78
-   BNE   .test_copy_to_and_from_array_elem@jthread@3
-   LDA   __local_test_copy_to_and_from_array_elem__arr+14
-   STA   __local_test_copy_to_and_from_array_elem__3
-   LDA   __local_test_copy_to_and_from_array_elem__arr+15
-   STA   __local_test_copy_to_and_from_array_elem__2
-   LDA   __local_test_copy_to_and_from_array_elem__arr+16
-   STA   __local_test_copy_to_and_from_array_elem__1
+   BNE   .test_copy_to_and_from_array_elem@jthread@5
    LDA   __local_test_copy_to_and_from_array_elem__arr+17
    CMP   #$FF
-   BNE   .test_copy_to_and_from_array_elem@jthread@3
-   LDA   __local_test_copy_to_and_from_array_elem__1
+   BNE   .test_copy_to_and_from_array_elem@jthread@5
+   LDA   __local_test_copy_to_and_from_array_elem__arr+16
    CMP   #$FF
-   BNE   .test_copy_to_and_from_array_elem@jthread@3
-   LDA   __local_test_copy_to_and_from_array_elem__2
+   BNE   .test_copy_to_and_from_array_elem@jthread@5
+   LDA   __local_test_copy_to_and_from_array_elem__arr+15
    CMP   #$E8
-   BNE   .test_copy_to_and_from_array_elem@jthread@3
-   LDA   __local_test_copy_to_and_from_array_elem__3
+   BNE   .test_copy_to_and_from_array_elem@jthread@5
+   LDA   __local_test_copy_to_and_from_array_elem__arr+14
    CMP   #$90
    BEQ   .if_end@45
 .test_copy_to_and_from_array_elem@jthread@3:
@@ -762,30 +716,22 @@ test_copy_to_and_from_array_elem:
    STX   __local_test_copy_to_and_from_array_elem__0
    ORA   __local_test_copy_to_and_from_array_elem__0
    BNE   .test_copy_to_and_from_array_elem@jthread@5
-   LDA   __local_test_copy_to_and_from_array_elem__arr+21
-   STA   __local_test_copy_to_and_from_array_elem__1
    LDA   __local_test_copy_to_and_from_array_elem__arr+22
    CMP   #$E4
    BNE   .test_copy_to_and_from_array_elem@jthread@5
-   LDA   __local_test_copy_to_and_from_array_elem__1
+   LDA   __local_test_copy_to_and_from_array_elem__arr+21
    CMP   #$A8
    BNE   .test_copy_to_and_from_array_elem@jthread@5
-   LDA   __local_test_copy_to_and_from_array_elem__arr+23
-   STA   __local_test_copy_to_and_from_array_elem__3
-   LDA   __local_test_copy_to_and_from_array_elem__arr+24
-   STA   __local_test_copy_to_and_from_array_elem__2
-   LDA   __local_test_copy_to_and_from_array_elem__arr+25
-   STA   __local_test_copy_to_and_from_array_elem__1
    LDA   __local_test_copy_to_and_from_array_elem__arr+26
    CMP   #$FF
    BNE   .test_copy_to_and_from_array_elem@jthread@5
-   LDA   __local_test_copy_to_and_from_array_elem__1
+   LDA   __local_test_copy_to_and_from_array_elem__arr+25
    CMP   #$FF
    BNE   .test_copy_to_and_from_array_elem@jthread@5
-   LDA   __local_test_copy_to_and_from_array_elem__2
+   LDA   __local_test_copy_to_and_from_array_elem__arr+24
    CMP   #$E0
    BNE   .test_copy_to_and_from_array_elem@jthread@5
-   LDA   __local_test_copy_to_and_from_array_elem__3
+   LDA   __local_test_copy_to_and_from_array_elem__arr+23
    CMP   #$C0
    BEQ   .if_end@50
 .test_copy_to_and_from_array_elem@jthread@5:
@@ -859,45 +805,35 @@ test_copy_array_element_with_padding:
    LDA   __local_test_copy_array_element_with_padding__arr
    ORA   __local_test_copy_array_element_with_padding__arr+1
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__arr+2
-   STA   __local_test_copy_array_element_with_padding__1
    LDA   __local_test_copy_array_element_with_padding__arr+3
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__1
+   LDA   __local_test_copy_array_element_with_padding__arr+2
    CMP   #$01
    BNE   .test_copy_array_element_with_padding@jthread@7
    LDA   __local_test_copy_array_element_with_padding__arr+4
    CMP   #$02
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__arr+5
-   STA   __local_test_copy_array_element_with_padding__1
    LDA   __local_test_copy_array_element_with_padding__arr+6
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__1
+   LDA   __local_test_copy_array_element_with_padding__arr+5
    CMP   #$09
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__arr+7
-   STA   __local_test_copy_array_element_with_padding__1
    LDA   __local_test_copy_array_element_with_padding__arr+8
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__1
+   LDA   __local_test_copy_array_element_with_padding__arr+7
    CMP   #$09
    BNE   .test_copy_array_element_with_padding@jthread@7
    LDA   __local_test_copy_array_element_with_padding__arr+9
    CMP   #$09
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__arr+10
-   STA   __local_test_copy_array_element_with_padding__1
    LDA   __local_test_copy_array_element_with_padding__arr+11
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__1
+   LDA   __local_test_copy_array_element_with_padding__arr+10
    CMP   #$06
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__arr+12
-   STA   __local_test_copy_array_element_with_padding__1
    LDA   __local_test_copy_array_element_with_padding__arr+13
    BNE   .test_copy_array_element_with_padding@jthread@7
-   LDA   __local_test_copy_array_element_with_padding__1
+   LDA   __local_test_copy_array_element_with_padding__arr+12
    CMP   #$07
    BNE   .test_copy_array_element_with_padding@jthread@7
    LDA   __local_test_copy_array_element_with_padding__arr+14

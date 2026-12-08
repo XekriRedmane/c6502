@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __zpabi_malloc__size_0	EQU	$80
 __zpabi_pass_borderline_union__i2_0	EQU	$80
 __zpabi_pass_gp_union_in_memory__two_xmm_0	EQU	$80
@@ -43,7 +42,6 @@ __zpabi_test_uneven_union_array__u_0	EQU	$80
 __zpabi_test_union_array__u_0	EQU	$80
 __zpabi_test_xmm_and_gp__u_0	EQU	$80
 __zpabi_test_xmm_and_gp_nested__u_0	EQU	$80
-__local_main__1	EQU	$81
 __zpabi_malloc__size_1	EQU	$81
 __zpabi_pass_borderline_union__i2_1	EQU	$81
 __zpabi_pass_gp_union_in_memory__two_xmm_1	EQU	$81
@@ -84,7 +82,6 @@ __zpabi_test_uneven_union_array__u_1	EQU	$81
 __zpabi_test_union_array__u_1	EQU	$81
 __zpabi_test_xmm_and_gp__u_1	EQU	$81
 __zpabi_test_xmm_and_gp_nested__u_1	EQU	$81
-__local_main__2	EQU	$82
 __zpabi_malloc__size_2	EQU	$82
 __zpabi_pass_borderline_union__i3_0	EQU	$82
 __zpabi_pass_gp_union_in_memory__two_xmm_2	EQU	$82
@@ -124,7 +121,6 @@ __zpabi_test_uneven_union_array__u_2	EQU	$82
 __zpabi_test_union_array__u_2	EQU	$82
 __zpabi_test_xmm_and_gp__u_2	EQU	$82
 __zpabi_test_xmm_and_gp_nested__u_2	EQU	$82
-__local_main__3	EQU	$83
 __zpabi_malloc__size_3	EQU	$83
 __zpabi_pass_borderline_union__i3_1	EQU	$83
 __zpabi_pass_gp_union_in_memory__two_xmm_3	EQU	$83
@@ -164,7 +160,6 @@ __zpabi_test_uneven_union_array__u_3	EQU	$83
 __zpabi_test_union_array__u_3	EQU	$83
 __zpabi_test_xmm_and_gp__u_3	EQU	$83
 __zpabi_test_xmm_and_gp_nested__u_3	EQU	$83
-__local_main__4	EQU	$84
 __zpabi_pass_borderline_union__i4_0	EQU	$84
 __zpabi_pass_gp_union_in_memory__two_xmm_4	EQU	$84
 __zpabi_pass_in_mem_first__mem_4	EQU	$84
@@ -202,7 +197,6 @@ __zpabi_test_uneven_union_array__u_4	EQU	$84
 __zpabi_test_union_array__u_4	EQU	$84
 __zpabi_test_xmm_and_gp__u_4	EQU	$84
 __zpabi_test_xmm_and_gp_nested__u_4	EQU	$84
-__local_main__5	EQU	$85
 __zpabi_pass_borderline_union__i4_1	EQU	$85
 __zpabi_pass_gp_union_in_memory__two_xmm_5	EQU	$85
 __zpabi_pass_in_mem_first__mem_5	EQU	$85
@@ -240,7 +234,6 @@ __zpabi_test_uneven_union_array__u_5	EQU	$85
 __zpabi_test_union_array__u_5	EQU	$85
 __zpabi_test_xmm_and_gp__u_5	EQU	$85
 __zpabi_test_xmm_and_gp_nested__u_5	EQU	$85
-__local_main__6	EQU	$86
 __zpabi_pass_borderline_union__i5_0	EQU	$86
 __zpabi_pass_gp_union_in_memory__two_xmm_6	EQU	$86
 __zpabi_pass_in_mem_first__mem_6	EQU	$86
@@ -278,7 +271,6 @@ __zpabi_test_uneven_union_array__u_6	EQU	$86
 __zpabi_test_union_array__u_6	EQU	$86
 __zpabi_test_xmm_and_gp__u_6	EQU	$86
 __zpabi_test_xmm_and_gp_nested__u_6	EQU	$86
-__local_main__7	EQU	$87
 __zpabi_pass_borderline_union__i5_1	EQU	$87
 __zpabi_pass_gp_union_in_memory__two_xmm_7	EQU	$87
 __zpabi_pass_in_mem_first__mem_7	EQU	$87
@@ -761,58 +753,43 @@ main:
    LDX   #>__local_main__od
    LDA   #<__local_main__od
    JSR   return_one_double
-   LDA   __local_main__od
-   STA   __local_main__7
-   LDA   __local_main__od+1
-   STA   __local_main__6
-   LDA   __local_main__od+2
-   STA   __local_main__5
-   LDA   __local_main__od+3
-   STA   __local_main__4
-   LDA   __local_main__od+4
-   STA   __local_main__3
-   LDA   __local_main__od+5
-   STA   __local_main__2
-   LDA   __local_main__od+6
-   STA   __local_main__1
    LDA   __local_main__od+7
-   STA   __local_main__0
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__od+6
    CMP   #$6E
    BNE   .main@jthread@0
-   LDA   __local_main__2
+   LDA   __local_main__od+5
    CMP   #$B0
    BNE   .main@jthread@0
-   LDA   __local_main__3
+   LDA   __local_main__od+4
    BNE   .main@jthread@0
-   LDA   __local_main__4
+   LDA   __local_main__od+3
    BNE   .main@jthread@0
-   LDA   __local_main__5
+   LDA   __local_main__od+2
    BNE   .main@jthread@0
-   LDA   __local_main__6
+   LDA   __local_main__od+1
    BNE   .main@jthread@0
-   LDA   __local_main__7
+   LDA   __local_main__od
    BNE   .main@jthread@0
-   LDA   __local_main__0
+   LDA   __local_main__od+7
    CMP   #$40
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__od+6
    CMP   #$6E
    BNE   .main@jthread@0
-   LDA   __local_main__2
+   LDA   __local_main__od+5
    CMP   #$B0
    BNE   .main@jthread@0
-   LDA   __local_main__3
+   LDA   __local_main__od+4
    BNE   .main@jthread@0
-   LDA   __local_main__4
+   LDA   __local_main__od+3
    BNE   .main@jthread@0
-   LDA   __local_main__5
+   LDA   __local_main__od+2
    BNE   .main@jthread@0
-   LDA   __local_main__6
+   LDA   __local_main__od+1
    BNE   .main@jthread@0
-   LDA   __local_main__7
+   LDA   __local_main__od
    BEQ   .if_end@2
 .main@jthread@0:
    LDX   #$00
@@ -822,39 +799,25 @@ main:
    LDX   #>__local_main__oin
    LDA   #<__local_main__oin
    JSR   return_one_int_nested
-   LDA   __local_main__oin
-   STA   __local_main__7
-   LDA   __local_main__oin+1
-   STA   __local_main__6
-   LDA   __local_main__oin+2
-   STA   __local_main__5
-   LDA   __local_main__oin+3
-   STA   __local_main__4
-   LDA   __local_main__oin+4
-   STA   __local_main__3
-   LDA   __local_main__oin+5
-   STA   __local_main__2
-   LDA   __local_main__oin+6
-   STA   __local_main__1
    LDA   __local_main__oin+7
    CMP   #$C0
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
+   LDA   __local_main__oin+6
    CMP   #$C3
    BNE   .jcmp_skip@0
-   LDA   __local_main__2
+   LDA   __local_main__oin+5
    CMP   #$4A
    BNE   .jcmp_skip@0
-   LDA   __local_main__3
+   LDA   __local_main__oin+4
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   __local_main__4
+   LDA   __local_main__oin+3
    BNE   .jcmp_skip@0
-   LDA   __local_main__5
+   LDA   __local_main__oin+2
    BNE   .jcmp_skip@0
-   LDA   __local_main__6
+   LDA   __local_main__oin+1
    BNE   .jcmp_skip@0
-   LDA   __local_main__7
+   LDA   __local_main__oin
    BEQ   .if_end@3
 .jcmp_skip@0:
    LDX   #$00
@@ -864,71 +827,43 @@ main:
    LDX   #>__local_main__two_xmm
    LDA   #<__local_main__two_xmm
    JSR   return_has_dbl_struct
-   LDA   __local_main__two_xmm
-   STA   __local_main__7
-   LDA   __local_main__two_xmm+1
-   STA   __local_main__6
-   LDA   __local_main__two_xmm+2
-   STA   __local_main__5
-   LDA   __local_main__two_xmm+3
-   STA   __local_main__4
-   LDA   __local_main__two_xmm+4
-   STA   __local_main__3
-   LDA   __local_main__two_xmm+5
-   STA   __local_main__2
-   LDA   __local_main__two_xmm+6
-   STA   __local_main__1
    LDA   __local_main__two_xmm+7
    CMP   #$40
    BNE   .main@jthread@1
-   LDA   __local_main__1
+   LDA   __local_main__two_xmm+6
    CMP   #$93
    BNE   .main@jthread@1
-   LDA   __local_main__2
+   LDA   __local_main__two_xmm+5
    CMP   #$4A
    BNE   .main@jthread@1
-   LDA   __local_main__3
+   LDA   __local_main__two_xmm+4
    BNE   .main@jthread@1
-   LDA   __local_main__4
+   LDA   __local_main__two_xmm+3
    BNE   .main@jthread@1
-   LDA   __local_main__5
+   LDA   __local_main__two_xmm+2
    BNE   .main@jthread@1
-   LDA   __local_main__6
+   LDA   __local_main__two_xmm+1
    BNE   .main@jthread@1
-   LDA   __local_main__7
+   LDA   __local_main__two_xmm
    BNE   .main@jthread@1
-   LDA   __local_main__two_xmm+8
-   STA   __local_main__7
-   LDA   __local_main__two_xmm+9
-   STA   __local_main__6
-   LDA   __local_main__two_xmm+10
-   STA   __local_main__5
-   LDA   __local_main__two_xmm+11
-   STA   __local_main__4
-   LDA   __local_main__two_xmm+12
-   STA   __local_main__3
-   LDA   __local_main__two_xmm+13
-   STA   __local_main__2
-   LDA   __local_main__two_xmm+14
-   STA   __local_main__1
    LDA   __local_main__two_xmm+15
    CMP   #$40
    BNE   .main@jthread@1
-   LDA   __local_main__1
+   LDA   __local_main__two_xmm+14
    CMP   #$BA
    BNE   .main@jthread@1
-   LDA   __local_main__2
+   LDA   __local_main__two_xmm+13
    CMP   #$85
    BNE   .main@jthread@1
-   LDA   __local_main__3
+   LDA   __local_main__two_xmm+12
    BNE   .main@jthread@1
-   LDA   __local_main__4
+   LDA   __local_main__two_xmm+11
    BNE   .main@jthread@1
-   LDA   __local_main__5
+   LDA   __local_main__two_xmm+10
    BNE   .main@jthread@1
-   LDA   __local_main__6
+   LDA   __local_main__two_xmm+9
    BNE   .main@jthread@1
-   LDA   __local_main__7
+   LDA   __local_main__two_xmm+8
    BEQ   .if_end@6
 .main@jthread@1:
    LDX   #$00

@@ -109,23 +109,17 @@ main:
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
-   LDA   x+412
-   STA   __local_main__3
-   LDA   x+413
-   STA   __local_main__2
-   LDA   x+414
-   STA   __local_main__1
    LDA   x+415
    CMP   x+415
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
-   CMP   __local_main__1
+   LDA   x+414
+   CMP   x+414
    BNE   .jcmp_skip@0
-   LDA   __local_main__2
-   CMP   __local_main__2
+   LDA   x+413
+   CMP   x+413
    BNE   .jcmp_skip@0
-   LDA   __local_main__3
-   CMP   __local_main__3
+   LDA   x+412
+   CMP   x+412
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDX   #$00

@@ -39,7 +39,6 @@ __zpabi_test_nested_double__s_4	EQU	$84
 __zpabi_test_pass_in_memory__s_4	EQU	$84
 __zpabi_test_twelve_bytes__s_4	EQU	$84
 __zpabi_test_two_eightbytes__s_4	EQU	$84
-__local_test_two_ints__1	EQU	$85
 __zpabi_test_large__s_5	EQU	$85
 __zpabi_test_nested_double__s_5	EQU	$85
 __zpabi_test_pass_in_memory__s_5	EQU	$85
@@ -59,39 +58,25 @@ __zpabi_test_large__s_8	EQU	$88
 __zpabi_test_pass_in_memory__s_8	EQU	$88
 __zpabi_test_twelve_bytes__s_8	EQU	$88
 __zpabi_test_two_eightbytes__s_8	EQU	$88
-__local_test_nested_double__1	EQU	$89
 __zpabi_test_large__s_9	EQU	$89
 __zpabi_test_pass_in_memory__s_9	EQU	$89
 __zpabi_test_twelve_bytes__s_9	EQU	$89
-__local_test_nested_double__2	EQU	$8A
-__local_test_two_eightbytes__1	EQU	$8A
 __zpabi_strcmp__s2_0	EQU	$8A
 __zpabi_test_large__s_10	EQU	$8A
 __zpabi_test_pass_in_memory__s_10	EQU	$8A
-__local_test_nested_double__3	EQU	$8B
-__local_test_two_eightbytes__2	EQU	$8B
 __zpabi_strcmp__s2_1	EQU	$8B
 __zpabi_test_large__s_11	EQU	$8B
 __zpabi_test_pass_in_memory__s_11	EQU	$8B
-__local_test_nested_double__4	EQU	$8C
 __local_test_twelve_bytes__0	EQU	$8C
-__local_test_two_eightbytes__3	EQU	$8C
 __zpabi_test_large__s_12	EQU	$8C
 __zpabi_test_pass_in_memory__s_12	EQU	$8C
-__local_test_nested_double__5	EQU	$8D
-__local_test_two_eightbytes__4	EQU	$8D
 __zpabi_test_large__s_13	EQU	$8D
 __zpabi_test_pass_in_memory__s_13	EQU	$8D
-__local_test_nested_double__6	EQU	$8E
 __local_test_twelve_bytes__2	EQU	$8E
-__local_test_two_eightbytes__5	EQU	$8E
 __zpabi_test_large__s_14	EQU	$8E
 __zpabi_test_pass_in_memory__s_14	EQU	$8E
-__local_test_nested_double__7	EQU	$8F
-__local_test_two_eightbytes__6	EQU	$8F
 __zpabi_test_large__s_15	EQU	$8F
 __zpabi_test_pass_in_memory__s_15	EQU	$8F
-__local_test_two_eightbytes__7	EQU	$90
 __zpabi_test_large__s_16	EQU	$90
 __zpabi_test_pass_in_memory__s_16	EQU	$90
 __zpabi_test_large__s_17	EQU	$91
@@ -182,20 +167,16 @@ test_large:
 test_two_ints:
    SUBROUTINE
 
-   LDA   __zpabi_test_two_ints__s_0
-   STA   __local_test_two_ints__1
    LDA   __zpabi_test_two_ints__s_0+1
    CMP   #$03
    BNE   .test_two_ints@jthread@0
-   LDA   __local_test_two_ints__1
+   LDA   __zpabi_test_two_ints__s_0
    CMP   #$E7
    BNE   .test_two_ints@jthread@0
-   LDA   __zpabi_test_two_ints__s_0+2
-   STA   __local_test_two_ints__1
    LDA   __zpabi_test_two_ints__s_0+3
    CMP   #$03
    BNE   .test_two_ints@jthread@0
-   LDA   __local_test_two_ints__1
+   LDA   __zpabi_test_two_ints__s_0+2
    CMP   #$78
    BEQ   .if_end@20
 .test_two_ints@jthread@0:
@@ -208,39 +189,25 @@ test_two_ints:
 test_nested_double:
    SUBROUTINE
 
-   LDA   __zpabi_test_nested_double__s_0
-   STA   __local_test_nested_double__7
-   LDA   __zpabi_test_nested_double__s_0+1
-   STA   __local_test_nested_double__6
-   LDA   __zpabi_test_nested_double__s_0+2
-   STA   __local_test_nested_double__5
-   LDA   __zpabi_test_nested_double__s_0+3
-   STA   __local_test_nested_double__4
-   LDA   __zpabi_test_nested_double__s_0+4
-   STA   __local_test_nested_double__3
-   LDA   __zpabi_test_nested_double__s_0+5
-   STA   __local_test_nested_double__2
-   LDA   __zpabi_test_nested_double__s_0+6
-   STA   __local_test_nested_double__1
    LDA   __zpabi_test_nested_double__s_0+7
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__1
+   LDA   __zpabi_test_nested_double__s_0+6
    CMP   #$D8
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__2
+   LDA   __zpabi_test_nested_double__s_0+5
    CMP   #$89
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__3
+   LDA   __zpabi_test_nested_double__s_0+4
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__4
+   LDA   __zpabi_test_nested_double__s_0+3
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__5
+   LDA   __zpabi_test_nested_double__s_0+2
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__6
+   LDA   __zpabi_test_nested_double__s_0+1
    BNE   .jcmp_skip@0
-   LDA   __local_test_nested_double__7
+   LDA   __zpabi_test_nested_double__s_0
    BEQ   .if_end@21
 .jcmp_skip@0:
    JMP   test_twelve_bytes@tail0
@@ -252,38 +219,24 @@ test_nested_double:
 test_two_eightbytes:
    SUBROUTINE
 
-   LDA   __zpabi_test_two_eightbytes__s_0
-   STA   __local_test_two_eightbytes__7
-   LDA   __zpabi_test_two_eightbytes__s_0+1
-   STA   __local_test_two_eightbytes__6
-   LDA   __zpabi_test_two_eightbytes__s_0+2
-   STA   __local_test_two_eightbytes__5
-   LDA   __zpabi_test_two_eightbytes__s_0+3
-   STA   __local_test_two_eightbytes__4
-   LDA   __zpabi_test_two_eightbytes__s_0+4
-   STA   __local_test_two_eightbytes__3
-   LDA   __zpabi_test_two_eightbytes__s_0+5
-   STA   __local_test_two_eightbytes__2
-   LDA   __zpabi_test_two_eightbytes__s_0+6
-   STA   __local_test_two_eightbytes__1
    LDA   __zpabi_test_two_eightbytes__s_0+7
    CMP   #$40
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__1
+   LDA   __zpabi_test_two_eightbytes__s_0+6
    CMP   #$8F
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__2
+   LDA   __zpabi_test_two_eightbytes__s_0+5
    CMP   #$40
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__3
+   LDA   __zpabi_test_two_eightbytes__s_0+4
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__4
+   LDA   __zpabi_test_two_eightbytes__s_0+3
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__5
+   LDA   __zpabi_test_two_eightbytes__s_0+2
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__6
+   LDA   __zpabi_test_two_eightbytes__s_0+1
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __local_test_two_eightbytes__7
+   LDA   __zpabi_test_two_eightbytes__s_0
    BNE   .test_two_eightbytes@jthread@0
    LDY   #$08
    LDA   __zpabi_test_two_eightbytes__s_0,Y

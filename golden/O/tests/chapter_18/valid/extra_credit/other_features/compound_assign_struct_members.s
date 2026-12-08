@@ -355,37 +355,23 @@ main:
    LDA   __local_main__0
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__si
-   STA   __local_main__7
-   LDA   __local_main__si+1
-   STA   __local_main__6
-   LDA   __local_main__si+2
-   STA   __local_main__5
-   LDA   __local_main__si+3
-   STA   __local_main__4
-   LDA   __local_main__si+4
-   STA   __local_main__3
-   LDA   __local_main__si+5
-   STA   __local_main__2
-   LDA   __local_main__si+6
-   STA   __local_main__1
    LDA   __local_main__si+7
    CMP   #$40
    BNE   .jcmp_skip@2
-   LDA   __local_main__1
+   LDA   __local_main__si+6
    CMP   #$40
    BNE   .jcmp_skip@2
-   LDA   __local_main__2
+   LDA   __local_main__si+5
    BNE   .jcmp_skip@2
-   LDA   __local_main__3
+   LDA   __local_main__si+4
    BNE   .jcmp_skip@2
-   LDA   __local_main__4
+   LDA   __local_main__si+3
    BNE   .jcmp_skip@2
-   LDA   __local_main__5
+   LDA   __local_main__si+2
    BNE   .jcmp_skip@2
-   LDA   __local_main__6
+   LDA   __local_main__si+1
    BNE   .jcmp_skip@2
-   LDA   __local_main__7
+   LDA   __local_main__si
    BEQ   .if_end@4
 .jcmp_skip@2:
    LDX   #$00

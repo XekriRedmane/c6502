@@ -62,13 +62,11 @@ beam_target_draw:
    BCS   .loop@0_continue
    CMP   #$24
    BCC   .loop@0_continue
-   LDA   enemy_y,Y
-   STA   __local_beam_target_draw__page_flag
    LDA   beam_y
-   CMP   __local_beam_target_draw__page_flag
+   CMP   enemy_y,Y
    BCS   .loop@0_continue
    ADC   #$03
-   CMP   __local_beam_target_draw__page_flag
+   CMP   enemy_y,Y
    BCC   .loop@0_continue
    LDA   #$00
    STA   enemy_flag,Y

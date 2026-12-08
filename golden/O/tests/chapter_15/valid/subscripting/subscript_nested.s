@@ -536,12 +536,10 @@ main:
    LDX   #>__local_main__nested_arr
    LDA   #<__local_main__nested_arr
    JSR   write_nested
-   LDA   __local_main__nested_arr+10
-   STA   __local_main__1
    LDA   __local_main__nested_arr+11
    CMP   #$FF
    BNE   .jcmp_skip@12
-   LDA   __local_main__1
+   LDA   __local_main__nested_arr+10
    CMP   #$FF
    BEQ   .if_end@1
 .jcmp_skip@12:

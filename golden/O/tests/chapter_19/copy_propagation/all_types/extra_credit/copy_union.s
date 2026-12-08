@@ -10,9 +10,6 @@ __zpabi_callee__b_0	EQU	$84
 __zpabi_callee__b_1	EQU	$85
 __zpabi_callee__b_2	EQU	$86
 __zpabi_callee__b_3	EQU	$87
-__local_callee__1	EQU	$8E
-__local_callee__2	EQU	$8F
-__local_callee__3	EQU	$90
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__a_0,__zpabi_callee__a_1,__zpabi_callee__a_2,__zpabi_callee__a_3,__zpabi_callee__b_0,__zpabi_callee__b_1,__zpabi_callee__b_2,__zpabi_callee__b_3 locals=__local_callee__0,__local_callee__1,__local_callee__2,__local_callee__3,__local_callee__4,__local_callee__5 indirect=false in_cycle=false changes=__zpabi_callee__a_0,__zpabi_callee__a_1,__zpabi_callee__a_2,__zpabi_callee__a_3,__zpabi_callee__b_0,__zpabi_callee__b_1,__zpabi_callee__b_2,__zpabi_callee__b_3
@@ -49,22 +46,16 @@ target:
 callee:
    SUBROUTINE
 
-   LDA   __zpabi_callee__a_0
-   STA   __local_callee__3
-   LDA   __zpabi_callee__a_0+1
-   STA   __local_callee__2
-   LDA   __zpabi_callee__a_0+2
-   STA   __local_callee__1
    LDA   __zpabi_callee__a_0+3
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_callee__1
+   LDA   __zpabi_callee__a_0+2
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_callee__2
+   LDA   __zpabi_callee__a_0+1
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_callee__3
+   LDA   __zpabi_callee__a_0
    CMP   #$9C
    BEQ   .if_end@0
 .jcmp_skip@0:
@@ -72,22 +63,16 @@ callee:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   __zpabi_callee__b_0
-   STA   __local_callee__3
-   LDA   __zpabi_callee__b_0+1
-   STA   __local_callee__2
-   LDA   __zpabi_callee__b_0+2
-   STA   __local_callee__1
    LDA   __zpabi_callee__b_0+3
    CMP   #$FF
    BNE   .jcmp_skip@1
-   LDA   __local_callee__1
+   LDA   __zpabi_callee__b_0+2
    CMP   #$FF
    BNE   .jcmp_skip@1
-   LDA   __local_callee__2
+   LDA   __zpabi_callee__b_0+1
    CMP   #$FF
    BNE   .jcmp_skip@1
-   LDA   __local_callee__3
+   LDA   __zpabi_callee__b_0
    CMP   #$9C
    BEQ   .if_end@1
 .jcmp_skip@1:

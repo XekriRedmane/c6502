@@ -1103,13 +1103,11 @@ shop_buy_handler:
 .loop@10_start:
    CPX   #$05
    BCS   .loop@10_break
-   LDA   WEAPON_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__4
    CMP   WEAPON_EFFECT_ADDRS+5,X
-   BNE   .if_else@58
+   BNE   .vthread@2
    LDA   __local_shop_buy_handler__5
-   CMP   __local_shop_buy_handler__1
+   CMP   WEAPON_EFFECT_ADDRS,X
    BNE   .if_else@58
    CPX   #$03
    BCS   .i0_cond_else@54
@@ -1134,13 +1132,12 @@ shop_buy_handler:
    LDY   __local_shop_buy_handler__3
    JMP   .if_end@57
 .if_else@58:
-   LDA   ARMOR_EFFECT_ADDRS,X
-   STA   __local_shop_buy_handler__1
    LDA   __local_shop_buy_handler__4
+.vthread@2:
    CMP   ARMOR_EFFECT_ADDRS+5,X
    BNE   .sink@1
    LDA   __local_shop_buy_handler__5
-   CMP   __local_shop_buy_handler__1
+   CMP   ARMOR_EFFECT_ADDRS,X
    BNE   .sink@1
    LDY   #$0B
    LDA   (ENTITY_PTR),Y

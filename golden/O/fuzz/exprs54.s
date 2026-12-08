@@ -23,6 +23,7 @@ __local_check__fail_0	EQU	$92
 __local_check__0	EQU	$93
 __local_check__1	EQU	$94
 __local_check__2	EQU	$95
+__local_check__3	EQU	$96
 __local_check__v0	EQU	$97
 
 ; @zp-link-meta-begin
@@ -88,10 +89,10 @@ check:
    TAX
    LDA   #$00
    EOR   __local_check__fail_0
-   PHA
+   STA   __local_check__3
    LDA   #$00
    EOR   __local_check__fail_1
-   STA   __local_check__2
+   PHA
    LDA   #$00
    EOR   #$FF
    STA   __local_check__fail_0
@@ -105,11 +106,9 @@ check:
    EOR   __local_check__fail_1
    STA   __local_check__0
    PLA
-   STA   __local_check__fail_0
-   LDA   __local_check__2
    CMP   #$73
    BNE   .jcmp_skip@0
-   LDA   __local_check__fail_0
+   LDA   __local_check__3
    CMP   #$EE
    BNE   .jcmp_skip@0
    LDA   __local_check__0

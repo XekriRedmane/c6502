@@ -24,22 +24,17 @@ __local_test_non_constant__arr_38	EQU	$8F
 __local_test_partial__1	EQU	$8F
 __local_test_type_conversion__arr_30	EQU	$8F
 __local_test_non_constant__arr_37	EQU	$90
-__local_test_partial__2	EQU	$90
 __local_test_type_conversion__arr_29	EQU	$90
 __local_test_non_constant__arr_36	EQU	$91
-__local_test_partial__3	EQU	$91
 __local_test_type_conversion__arr_28	EQU	$91
 __local_test_non_constant__arr_35	EQU	$92
 __local_test_partial__4	EQU	$92
 __local_test_type_conversion__arr_27	EQU	$92
 __local_test_non_constant__arr_34	EQU	$93
-__local_test_partial__5	EQU	$93
 __local_test_type_conversion__arr_26	EQU	$93
 __local_test_non_constant__arr_33	EQU	$94
-__local_test_partial__6	EQU	$94
 __local_test_type_conversion__arr_25	EQU	$94
 __local_test_non_constant__arr_32	EQU	$95
-__local_test_partial__7	EQU	$95
 __local_test_type_conversion__arr_24	EQU	$95
 __local_test_non_constant__arr_25	EQU	$96
 __local_test_partial__arr	EQU	$96
@@ -163,76 +158,48 @@ test_partial:
    STA   (__local_test_partial__0),Y
    LDA   __local_test_partial__4
    BNE   .clear@4
-   LDA   __local_test_partial__arr
-   STA   __local_test_partial__7
-   LDA   __local_test_partial__arr+1
-   STA   __local_test_partial__6
-   LDA   __local_test_partial__arr+2
-   STA   __local_test_partial__5
-   LDA   __local_test_partial__arr+3
-   STA   __local_test_partial__4
-   LDA   __local_test_partial__arr+4
-   STA   __local_test_partial__3
-   LDA   __local_test_partial__arr+5
-   STA   __local_test_partial__2
-   LDA   __local_test_partial__arr+6
-   STA   __local_test_partial__1
    LDA   __local_test_partial__arr+7
    CMP   #$3F
    BNE   .and_false@5
-   LDA   __local_test_partial__1
+   LDA   __local_test_partial__arr+6
    CMP   #$F0
    BNE   .and_false@5
-   LDA   __local_test_partial__2
+   LDA   __local_test_partial__arr+5
    BNE   .and_false@5
-   LDA   __local_test_partial__3
-   BNE   .and_false@5
-   LDA   __local_test_partial__4
-   BNE   .and_false@5
-   LDA   __local_test_partial__5
-   BNE   .and_false@5
-   LDA   __local_test_partial__6
+   LDA   __local_test_partial__arr+4
    BEQ   .test_partial@reach@0
 .and_false@5:
    LDA   #$00
    TAX
    RTS
 .test_partial@reach@0:
-   LDA   __local_test_partial__7
+   LDA   __local_test_partial__arr+3
    BNE   .and_false@5
-   LDA   __local_test_partial__arr+8
-   STA   __local_test_partial__7
-   LDA   __local_test_partial__arr+9
-   STA   __local_test_partial__6
-   LDA   __local_test_partial__arr+10
-   STA   __local_test_partial__5
-   LDA   __local_test_partial__arr+11
-   STA   __local_test_partial__4
-   LDA   __local_test_partial__arr+12
-   STA   __local_test_partial__3
-   LDA   __local_test_partial__arr+13
-   STA   __local_test_partial__2
-   LDA   __local_test_partial__arr+14
-   STA   __local_test_partial__1
+   LDA   __local_test_partial__arr+2
+   BNE   .and_false@5
+   LDA   __local_test_partial__arr+1
+   BNE   .and_false@5
+   LDA   __local_test_partial__arr
+   BNE   .and_false@5
    LDA   __local_test_partial__arr+15
    CMP   #$41
    BNE   .and_false@5
-   LDA   __local_test_partial__1
+   LDA   __local_test_partial__arr+14
    CMP   #$32
    BNE   .and_false@5
-   LDA   __local_test_partial__2
+   LDA   __local_test_partial__arr+13
    CMP   #$C4
    BNE   .and_false@5
-   LDA   __local_test_partial__3
+   LDA   __local_test_partial__arr+12
    CMP   #$B0
    BNE   .and_false@5
-   LDA   __local_test_partial__4
+   LDA   __local_test_partial__arr+11
    BNE   .and_false@5
-   LDA   __local_test_partial__5
+   LDA   __local_test_partial__arr+10
    BNE   .and_false@5
-   LDA   __local_test_partial__6
+   LDA   __local_test_partial__arr+9
    BNE   .and_false@5
-   LDA   __local_test_partial__7
+   LDA   __local_test_partial__arr+8
    BNE   .and_false@5
    LDA   __local_test_partial__arr+16
    ORA   __local_test_partial__arr+17
@@ -251,10 +218,7 @@ test_partial:
    ORA   __local_test_partial__arr+29
    ORA   __local_test_partial__arr+30
    ORA   __local_test_partial__arr+31
-   BEQ   .lb_skip@0
-.lb_skip@1:
-   JMP   .and_false@5
-.lb_skip@0:
+   BNE   .and_false@5
    LDA   __local_test_partial__arr+32
    ORA   __local_test_partial__arr+33
    ORA   __local_test_partial__arr+34
@@ -263,7 +227,9 @@ test_partial:
    ORA   __local_test_partial__arr+37
    ORA   __local_test_partial__arr+38
    ORA   __local_test_partial__arr+39
-   BNE   .lb_skip@1
+   BEQ   .lb_skip@0
+   JMP   .and_false@5
+.lb_skip@0:
 
 test_simple@tail0:
    SUBROUTINE
@@ -527,9 +493,9 @@ test_non_constant:
    CMP   #$02
    BNE   .and_false@15
    TYA
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .and_false@15
-.lb_skip@2:
+.lb_skip@1:
    JMP   test_simple@tail0
 
 three:

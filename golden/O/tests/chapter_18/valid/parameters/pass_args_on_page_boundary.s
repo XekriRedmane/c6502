@@ -123,10 +123,10 @@ f:
    BNE   .if_else@1
    CPY   #$02
    BNE   .if_else@1
-   LDA   __local_f__2
+   LDA   __zpabi_f__in_reg_0,Y
    CMP   #$04
    BNE   .f@jthread@0
-   LDA   __local_f__0
+   LDA   __zpabi_f__on_stack_0,Y
    CMP   #$04
    BEQ   .if_end@0
 .f@jthread@0:

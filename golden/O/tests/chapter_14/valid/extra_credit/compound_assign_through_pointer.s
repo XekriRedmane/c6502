@@ -85,15 +85,15 @@ main:
    TYA
    CLC
    ADC   __local_main__4
-   TAY
+   STA   __local_main__1
    TXA
    ADC   __local_main__5
    STA   __local_main__x+1
-   TYA
+   LDA   __local_main__1
    STA   __local_main__x
    LDA   __local_main__x+1
    BNE   .jcmp_skip@3
-   LDA   __local_main__x
+   LDA   __local_main__1
    CMP   #$12
    BEQ   .if_end@3
 .jcmp_skip@3:

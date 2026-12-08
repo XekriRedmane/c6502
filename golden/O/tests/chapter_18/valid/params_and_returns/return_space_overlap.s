@@ -4,9 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_overlap_with_pointer__ptr_0	EQU	$80
 __zpabi_overlap_with_pointer__ptr_1	EQU	$81
-__local_main__1	EQU	$83
-__local_main__2	EQU	$84
-__local_main__3	EQU	$85
 __local_main__addr_%0	EQU	$86
 __local_main__my_struct	EQU	$92
 __local_main__addr_%19	EQU	$9E
@@ -29,13 +26,10 @@ main:
    JSR   overlap_with_globvar
    LDA   __local_main__addr_%0
    STA   globvar
-   STA   __local_main__3
    LDA   __local_main__addr_%0+1
    STA   globvar+1
-   STA   __local_main__2
    LDA   __local_main__addr_%0+2
    STA   globvar+2
-   STA   __local_main__1
    LDA   __local_main__addr_%0+4
    STA   globvar+4
    LDA   __local_main__addr_%0+5
@@ -55,44 +49,32 @@ main:
    LDA   __local_main__addr_%0+3
    STA   globvar+3
    BNE   .main@jthread@1
-   LDA   __local_main__1
+   LDA   __local_main__addr_%0+2
    BNE   .main@jthread@1
-   LDA   __local_main__2
+   LDA   __local_main__addr_%0+1
    CMP   #$01
    BNE   .main@jthread@1
-   LDA   __local_main__3
+   LDA   __local_main__addr_%0
    CMP   #$90
    BNE   .main@jthread@1
-   LDA   globvar+4
-   STA   __local_main__3
-   LDA   globvar+5
-   STA   __local_main__2
-   LDA   globvar+6
-   STA   __local_main__1
    LDA   globvar+7
    BNE   .main@jthread@1
-   LDA   __local_main__1
+   LDA   globvar+6
    BNE   .main@jthread@1
-   LDA   __local_main__2
+   LDA   globvar+5
    CMP   #$01
    BNE   .main@jthread@1
-   LDA   __local_main__3
+   LDA   globvar+4
    CMP   #$F4
    BNE   .main@jthread@1
-   LDA   globvar+8
-   STA   __local_main__3
-   LDA   globvar+9
-   STA   __local_main__2
-   LDA   globvar+10
-   STA   __local_main__1
    LDA   globvar+11
    BNE   .main@jthread@1
-   LDA   __local_main__1
+   LDA   globvar+10
    BNE   .main@jthread@1
-   LDA   __local_main__2
+   LDA   globvar+9
    CMP   #$02
    BNE   .main@jthread@1
-   LDA   __local_main__3
+   LDA   globvar+8
    CMP   #$58
    BEQ   .if_end@4
 .main@jthread@1:
@@ -126,12 +108,6 @@ main:
    LDX   #>__local_main__addr_%19
    LDA   #<__local_main__addr_%19
    JSR   overlap_with_pointer
-   LDA   __local_main__addr_%19
-   STA   __local_main__3
-   LDA   __local_main__addr_%19+1
-   STA   __local_main__2
-   LDA   __local_main__addr_%19+2
-   STA   __local_main__1
    LDA   __local_main__addr_%19+4
    STA   __local_main__my_struct+4
    LDA   __local_main__addr_%19+5
@@ -150,41 +126,29 @@ main:
    STA   __local_main__my_struct+11
    LDA   __local_main__addr_%19+3
    BNE   .main@jthread@3
-   LDA   __local_main__1
+   LDA   __local_main__addr_%19+2
    BNE   .main@jthread@3
-   LDA   __local_main__2
+   LDA   __local_main__addr_%19+1
    BNE   .main@jthread@3
-   LDA   __local_main__3
+   LDA   __local_main__addr_%19
    CMP   #$14
    BNE   .main@jthread@3
-   LDA   __local_main__my_struct+4
-   STA   __local_main__3
-   LDA   __local_main__my_struct+5
-   STA   __local_main__2
-   LDA   __local_main__my_struct+6
-   STA   __local_main__1
    LDA   __local_main__my_struct+7
    BNE   .main@jthread@3
-   LDA   __local_main__1
+   LDA   __local_main__my_struct+6
    BNE   .main@jthread@3
-   LDA   __local_main__2
+   LDA   __local_main__my_struct+5
    BNE   .main@jthread@3
-   LDA   __local_main__3
+   LDA   __local_main__my_struct+4
    CMP   #$12
    BNE   .main@jthread@3
-   LDA   __local_main__my_struct+8
-   STA   __local_main__3
-   LDA   __local_main__my_struct+9
-   STA   __local_main__2
-   LDA   __local_main__my_struct+10
-   STA   __local_main__1
    LDA   __local_main__my_struct+11
    BNE   .main@jthread@3
-   LDA   __local_main__1
+   LDA   __local_main__my_struct+10
    BNE   .main@jthread@3
-   LDA   __local_main__2
+   LDA   __local_main__my_struct+9
    BNE   .main@jthread@3
-   LDA   __local_main__3
+   LDA   __local_main__my_struct+8
    CMP   #$10
    BEQ   .if_end@9
 .main@jthread@3:

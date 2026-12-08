@@ -693,9 +693,12 @@ std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
                                              const std::string& local_name) const {
   std::vector<std::size_t> uses;
   const auto* indexed = as<ir::IndexedData>(recomp);
+  // A branch out of the block leaves the reads after it reachable only
+  // from the store, so the search goes on past it. Whether the store is
+  // still read on the way the branch goes is for `mem_dead_after`.
   for (std::size_t j = i + 1; j < out.size(); ++j) {
     const ir::Type_instruction& cur = out[j];
-    if (is_block_boundary(cur) || writes_local(cur, local_name)) {
+    if ((is_block_boundary(cur) && !isa<ir::Branch>(cur)) || writes_local(cur, local_name)) {
       break;
     }
     ir::Type_instruction probe = cur;

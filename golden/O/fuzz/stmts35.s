@@ -43,9 +43,6 @@ __zpabi_mix__v_3	EQU	$A1
 __local_main__0	EQU	$A2
 __local_main__1	EQU	$A3
 __local_main__2	EQU	$A4
-__local_main__3	EQU	$A5
-__local_main__4	EQU	$A6
-__local_main__5	EQU	$A7
 __local_main__6	EQU	$A8
 __local_main__7	EQU	$A9
 __local_main__l31	EQU	$AA
@@ -553,19 +550,13 @@ main:
    STA   __local_main__l31+3
    LDA   #$00
    STA   __local_main__l32+1
-   LDA   gs4+2
-   STA   __local_main__3
-   LDA   gs4+3
-   STA   __local_main__2
-   LDA   gs4+4
-   STA   __local_main__1
    LDA   gs4+5
    BNE   .cmp_true@12
-   LDA   __local_main__1
+   LDA   gs4+4
    BNE   .cmp_true@12
-   LDA   __local_main__2
+   LDA   gs4+3
    BNE   .cmp_true@12
-   LDA   __local_main__3
+   LDA   gs4+2
    CMP   #$FF
    BNE   .cmp_true@12
    LDA   #$00
@@ -630,26 +621,16 @@ main:
    BNE   .lb_skip@0
    JMP   .if_end@5
 .lb_skip@0:
-   LDA   __local_main__l32
-   STA   __local_main__5
-   LDA   __local_main__l32+1
-   STA   __local_main__4
-   LDA   gs4+2
-   STA   __local_main__3
-   LDA   gs4+3
-   STA   __local_main__2
-   LDA   gs4+4
-   STA   __local_main__1
    LDA   #$00
    CMP   gs4+5
    BNE   .cmp_true@17
-   CMP   __local_main__1
+   CMP   gs4+4
    BNE   .cmp_true@17
-   LDA   __local_main__4
-   CMP   __local_main__2
+   LDA   __local_main__l32+1
+   CMP   gs4+3
    BNE   .cmp_true@17
-   LDA   __local_main__5
-   CMP   __local_main__3
+   LDA   __local_main__l32
+   CMP   gs4+2
    BNE   .cmp_true@17
    LDA   #$00
    BEQ   .cmp_end@18

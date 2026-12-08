@@ -1048,13 +1048,12 @@ resolve_attack:
 .if_else@59:
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_resolve_attack__m
    AND   #$1F
    TAX
    LDA   (ENTITY_PTR),Y
    AND   #$20
    BEQ   .if_end@60
-   LDA   __local_resolve_attack__m
+   LDA   (ENTITY_PTR),Y
    AND   #$EF
    STA   (ENTITY_PTR),Y
    TXA

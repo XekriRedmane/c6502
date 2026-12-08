@@ -249,7 +249,7 @@ main:
    LDA   __local_main__i+1
    CMP   #$FF
    BNE   .jcmp_skip@5
-   LDA   __local_main__i
+   LDA   #$F6
    CMP   #$F7
    BEQ   .if_end@3
 .jcmp_skip@5:

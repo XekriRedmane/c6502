@@ -13,15 +13,9 @@ __local_test_auto__x_8	EQU	$84
 __local_test_conditional__y_8	EQU	$84
 __local_test_static__0	EQU	$84
 __local_test_wonky_size__x_6	EQU	$84
-__local_test_auto__x_7	EQU	$85
 __local_test_conditional__y_7	EQU	$85
-__local_test_static__1	EQU	$85
-__local_test_auto__x_6	EQU	$86
 __local_test_conditional__y_6	EQU	$86
-__local_test_static__2	EQU	$86
-__local_test_auto__x_5	EQU	$87
 __local_test_conditional__y_5	EQU	$87
-__local_test_static__3	EQU	$87
 __local_test_auto__x_4	EQU	$88
 __local_test_conditional__y_4	EQU	$88
 __local_test_auto__x_3	EQU	$89
@@ -100,27 +94,19 @@ test_auto:
    STX   __local_test_auto__x_8
    ORA   __local_test_auto__x_8
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__y+3
-   STA   __local_test_auto__x_7
    LDA   __local_test_auto__y+4
    CMP   #$FF
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__x_7
+   LDA   __local_test_auto__y+3
    CMP   #$FF
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__y+5
-   STA   __local_test_auto__x_5
-   LDA   __local_test_auto__y+6
-   STA   __local_test_auto__x_6
-   LDA   __local_test_auto__y+7
-   STA   __local_test_auto__x_7
    LDA   __local_test_auto__y+8
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__x_7
+   LDA   __local_test_auto__y+7
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__x_6
+   LDA   __local_test_auto__y+6
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__x_5
+   LDA   __local_test_auto__y+5
    CMP   #$02
    BNE   .test_auto@jthread@2
    LDY   #$00
@@ -165,26 +151,18 @@ test_static:
    STX   __local_test_static__0
    ORA   __local_test_static__0
    BNE   .test_static@jthread@1
-   LDA   @6.y+3
-   STA   __local_test_static__1
    LDA   @6.y+4
    BNE   .test_static@jthread@1
-   LDA   __local_test_static__1
+   LDA   @6.y+3
    CMP   #$01
    BNE   .test_static@jthread@1
-   LDA   @6.y+5
-   STA   __local_test_static__3
-   LDA   @6.y+6
-   STA   __local_test_static__2
-   LDA   @6.y+7
-   STA   __local_test_static__1
    LDA   @6.y+8
    BNE   .test_static@jthread@1
-   LDA   __local_test_static__1
+   LDA   @6.y+7
    BNE   .test_static@jthread@1
-   LDA   __local_test_static__2
+   LDA   @6.y+6
    BNE   .test_static@jthread@1
-   LDA   __local_test_static__3
+   LDA   @6.y+5
    CMP   #$02
    BEQ   .if_end@13
 .test_static@jthread@1:
@@ -298,28 +276,20 @@ test_conditional:
    STX   __local_test_conditional__y_8
    ORA   __local_test_conditional__y_8
    BNE   .test_conditional@jthread@1
-   LDA   __local_test_conditional__z+3
-   STA   __local_test_conditional__y_7
    LDA   __local_test_conditional__z+4
    CMP   #$04
    BNE   .test_conditional@jthread@1
-   LDA   __local_test_conditional__y_7
+   LDA   __local_test_conditional__z+3
    CMP   #$D2
    BNE   .test_conditional@jthread@1
-   LDA   __local_test_conditional__z+5
-   STA   __local_test_conditional__y_5
-   LDA   __local_test_conditional__z+6
-   STA   __local_test_conditional__y_6
-   LDA   __local_test_conditional__z+7
-   STA   __local_test_conditional__y_7
    LDA   __local_test_conditional__z+8
    BNE   .test_conditional@jthread@1
-   LDA   __local_test_conditional__y_7
+   LDA   __local_test_conditional__z+7
    BNE   .test_conditional@jthread@1
-   LDA   __local_test_conditional__y_6
+   LDA   __local_test_conditional__z+6
    CMP   #$16
    BNE   .test_conditional@jthread@1
-   LDA   __local_test_conditional__y_5
+   LDA   __local_test_conditional__z+5
    CMP   #$2E
    BEQ   .if_end@21
 .test_conditional@jthread@1:

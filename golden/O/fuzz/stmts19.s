@@ -42,11 +42,6 @@ __local_f17__w20	EQU	$A3
 __local_f17__l19	EQU	$A4
 __local_f9__l14	EQU	$AA
 __local_f9__0	EQU	$AB
-__local_f9__1	EQU	$AC
-__local_f9__2	EQU	$AD
-__local_f9__3	EQU	$AE
-__local_f9__4	EQU	$AF
-__local_f9__5	EQU	$B0
 __local_f9__p11	EQU	$B8
 __local_mix__2	EQU	$BB
 
@@ -339,33 +334,21 @@ f9:
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   LDX   gs7+1
-   STX   __local_f9__5
-   LDX   gs7+2
-   STX   __local_f9__4
-   LDX   gs7+3
-   STX   __local_f9__3
-   LDX   gs7+4
-   STX   __local_f9__2
-   LDX   gs7+5
-   STX   __local_f9__1
-   LDX   gs7+6
-   STX   __local_f9__0
    CMP   gs7+7
    BNE   .thread@0
-   CMP   __local_f9__0
+   CMP   gs7+6
    BNE   .thread@0
-   CMP   __local_f9__1
+   CMP   gs7+5
    BNE   .thread@0
-   CMP   __local_f9__2
+   CMP   gs7+4
    BNE   .thread@0
-   CMP   __local_f9__3
+   CMP   gs7+3
    BNE   .thread@0
    LDA   ga6+5
-   CMP   __local_f9__4
+   CMP   gs7+2
    BNE   .thread@0
    LDA   ga6+4
-   CMP   __local_f9__5
+   CMP   gs7+1
    BEQ   .cmp_true@18
 .thread@0:
    LDA   #$00

@@ -29,15 +29,13 @@ main:
    LDA   #$61
    STA   __local_main__i
    LDA   #$00
-   LDY   #$80
-   STY   __local_main__4
    LDY   #$00
    STY   __local_main__1
    CMP   #$00
    BNE   .jcmp_skip@0
    TYA
    BNE   .jcmp_skip@0
-   LDA   __local_main__4
+   LDA   #$80
    CMP   #$80
    BNE   .jcmp_skip@0
    TYA

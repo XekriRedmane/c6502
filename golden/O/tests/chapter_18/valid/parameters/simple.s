@@ -12,13 +12,6 @@ __zpabi_test_struct_param__p_6	EQU	$86
 __zpabi_test_struct_param__p_7	EQU	$87
 __zpabi_test_struct_param__p_8	EQU	$88
 __zpabi_test_struct_param__p_9	EQU	$89
-__local_test_struct_param__1	EQU	$93
-__local_test_struct_param__2	EQU	$94
-__local_test_struct_param__3	EQU	$95
-__local_test_struct_param__4	EQU	$96
-__local_test_struct_param__5	EQU	$97
-__local_test_struct_param__6	EQU	$98
-__local_test_struct_param__7	EQU	$99
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
@@ -33,43 +26,27 @@ __local_test_struct_param__7	EQU	$99
 test_struct_param:
    SUBROUTINE
 
-   LDA   __zpabi_test_struct_param__p_0
-   STA   __local_test_struct_param__1
    LDA   __zpabi_test_struct_param__p_0+1
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__1
+   LDA   __zpabi_test_struct_param__p_0
    CMP   #$01
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+2
-   STA   __local_test_struct_param__7
-   LDA   __zpabi_test_struct_param__p_0+3
-   STA   __local_test_struct_param__6
-   LDA   __zpabi_test_struct_param__p_0+4
-   STA   __local_test_struct_param__5
-   LDA   __zpabi_test_struct_param__p_0+5
-   STA   __local_test_struct_param__4
-   LDA   __zpabi_test_struct_param__p_0+6
-   STA   __local_test_struct_param__3
-   LDA   __zpabi_test_struct_param__p_0+7
-   STA   __local_test_struct_param__2
-   LDA   __zpabi_test_struct_param__p_0+8
-   STA   __local_test_struct_param__1
    LDA   __zpabi_test_struct_param__p_0+9
    CMP   #$40
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__1
+   LDA   __zpabi_test_struct_param__p_0+8
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__2
+   LDA   __zpabi_test_struct_param__p_0+7
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__3
+   LDA   __zpabi_test_struct_param__p_0+6
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__4
+   LDA   __zpabi_test_struct_param__p_0+5
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__5
+   LDA   __zpabi_test_struct_param__p_0+4
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__6
+   LDA   __zpabi_test_struct_param__p_0+3
    BNE   .test_struct_param@jthread@0
-   LDA   __local_test_struct_param__7
+   LDA   __zpabi_test_struct_param__p_0+2
    BEQ   .if_end@2
 .test_struct_param@jthread@0:
    LDA   #$00

@@ -152,7 +152,6 @@ __zpabi_take_struct_in_mem__s_20	EQU	$94
 __local_pass_double__bytes_4	EQU	$95
 __local_pass_twelve_bytes__bytes_8	EQU	$95
 __local_take_irregular_struct__0	EQU	$95
-__local_take_longword__1	EQU	$95
 __zpabi_take_irregular_memory_struct__s_21	EQU	$95
 __zpabi_take_struct_in_mem__s_21	EQU	$95
 __local_pass_double__bytes_3	EQU	$96
@@ -161,40 +160,30 @@ __zpabi_take_irregular_memory_struct__s_22	EQU	$96
 __zpabi_take_struct_in_mem__s_22	EQU	$96
 __local_pass_double__bytes_2	EQU	$97
 __local_pass_twelve_bytes__bytes_6	EQU	$97
-__local_take_quadword__1	EQU	$97
 __zpabi_take_irregular_memory_struct__s_23	EQU	$97
 __zpabi_take_struct_in_mem__s_23	EQU	$97
 __local_pass_double__bytes_1	EQU	$98
 __local_pass_twelve_bytes__bytes_5	EQU	$98
-__local_take_quadword__2	EQU	$98
 __zpabi_take_irregular_memory_struct__s_24	EQU	$98
 __zpabi_take_struct_in_mem__s_24	EQU	$98
 __local_pass_twelve_bytes__bytes_4	EQU	$99
-__local_take_quadword__3	EQU	$99
 __zpabi_take_irregular_memory_struct__s_25	EQU	$99
 __zpabi_take_struct_in_mem__s_25	EQU	$99
 __local_pass_twelve_bytes__bytes_3	EQU	$9A
 __zpabi_take_irregular_memory_struct__s_26	EQU	$9A
 __zpabi_take_struct_in_mem__s_26	EQU	$9A
 __local_pass_twelve_bytes__bytes_2	EQU	$9B
-__local_take_double__1	EQU	$9B
 __zpabi_take_irregular_memory_struct__code_0	EQU	$9B
 __zpabi_take_struct_in_mem__s_27	EQU	$9B
 __local_pass_twelve_bytes__bytes_1	EQU	$9C
-__local_take_double__2	EQU	$9C
 __zpabi_take_irregular_memory_struct__code_1	EQU	$9C
 __zpabi_take_struct_in_mem__s_28	EQU	$9C
-__local_take_double__3	EQU	$9D
 __local_take_irregular_memory_struct__0	EQU	$9D
 __zpabi_take_struct_in_mem__s_29	EQU	$9D
-__local_take_double__4	EQU	$9E
 __local_take_twelve_bytes__0	EQU	$9E
 __zpabi_take_struct_in_mem__s_30	EQU	$9E
-__local_take_double__5	EQU	$9F
 __zpabi_take_struct_in_mem__s_31	EQU	$9F
-__local_take_double__6	EQU	$A0
 __zpabi_take_struct_in_mem__code_0	EQU	$A0
-__local_take_double__7	EQU	$A1
 __zpabi_take_struct_in_mem__code_1	EQU	$A1
 __zpabi_strcmp__s2_0	EQU	$A2
 __zpabi_strcmp__s2_1	EQU	$A3
@@ -341,11 +330,9 @@ validate_stack_bytes:
 take_longword:
    SUBROUTINE
 
-   LDA   __zpabi_take_longword__s_0
-   STA   __local_take_longword__1
    LDA   __zpabi_take_longword__s_0+1
    BNE   .jcmp_skip@0
-   LDA   __local_take_longword__1
+   LDA   __zpabi_take_longword__s_0
    CMP   #$0A
    BEQ   .if_end@1
 .jcmp_skip@0:
@@ -451,19 +438,13 @@ pass_longword@run0:
 take_quadword:
    SUBROUTINE
 
-   LDA   __zpabi_take_quadword__s_0
-   STA   __local_take_quadword__3
-   LDA   __zpabi_take_quadword__s_0+1
-   STA   __local_take_quadword__2
-   LDA   __zpabi_take_quadword__s_0+2
-   STA   __local_take_quadword__1
    LDA   __zpabi_take_quadword__s_0+3
    BNE   .jcmp_skip@1
-   LDA   __local_take_quadword__1
+   LDA   __zpabi_take_quadword__s_0+2
    BNE   .jcmp_skip@1
-   LDA   __local_take_quadword__2
+   LDA   __zpabi_take_quadword__s_0+1
    BNE   .jcmp_skip@1
-   LDA   __local_take_quadword__3
+   LDA   __zpabi_take_quadword__s_0
    CMP   #$0A
    BEQ   .if_end@2
 .jcmp_skip@1:
@@ -559,37 +540,23 @@ pass_quadword:
 take_double:
    SUBROUTINE
 
-   LDA   __zpabi_take_double__s_0
-   STA   __local_take_double__7
-   LDA   __zpabi_take_double__s_0+1
-   STA   __local_take_double__6
-   LDA   __zpabi_take_double__s_0+2
-   STA   __local_take_double__5
-   LDA   __zpabi_take_double__s_0+3
-   STA   __local_take_double__4
-   LDA   __zpabi_take_double__s_0+4
-   STA   __local_take_double__3
-   LDA   __zpabi_take_double__s_0+5
-   STA   __local_take_double__2
-   LDA   __zpabi_take_double__s_0+6
-   STA   __local_take_double__1
    LDA   __zpabi_take_double__s_0+7
    CMP   #$40
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__1
+   LDA   __zpabi_take_double__s_0+6
    CMP   #$24
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__2
+   LDA   __zpabi_take_double__s_0+5
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__3
+   LDA   __zpabi_take_double__s_0+4
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__4
+   LDA   __zpabi_take_double__s_0+3
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__5
+   LDA   __zpabi_take_double__s_0+2
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__6
+   LDA   __zpabi_take_double__s_0+1
    BNE   .jcmp_skip@2
-   LDA   __local_take_double__7
+   LDA   __zpabi_take_double__s_0
    BEQ   .if_end@3
 .jcmp_skip@2:
    LDX   __zpabi_take_double__code_1

@@ -5,7 +5,6 @@ DPTR	EQU	$24
 __local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
-__local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__6	EQU	$86
@@ -110,20 +109,14 @@ main:
    ASL
    ASL
    TAX
-   LDA   unsigned_arr,X
-   STA   __local_main__3
-   LDA   unsigned_arr+1,X
-   STA   __local_main__2
-   LDA   unsigned_arr+2,X
-   STA   __local_main__1
    LDA   unsigned_arr+3,X
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
+   LDA   unsigned_arr+2,X
    BNE   .jcmp_skip@0
-   LDA   __local_main__2
+   LDA   unsigned_arr+1,X
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_main__3
+   LDA   unsigned_arr,X
    CMP   #$F3
    BEQ   .if_end@1
 .jcmp_skip@0:
@@ -181,20 +174,14 @@ main:
    LDA   __local_main__0
    INY
    STA   (__local_main__4),Y
-   LDA   unsigned_arr+12
-   STA   __local_main__3
-   LDA   unsigned_arr+13
-   STA   __local_main__2
-   LDA   unsigned_arr+14
-   STA   __local_main__1
    LDA   unsigned_arr+15
    BNE   .jcmp_skip@1
-   LDA   __local_main__1
+   LDA   unsigned_arr+14
    BNE   .jcmp_skip@1
-   LDA   __local_main__2
+   LDA   unsigned_arr+13
    CMP   #$19
    BNE   .jcmp_skip@1
-   LDA   __local_main__3
+   LDA   unsigned_arr+12
    CMP   #$99
    BEQ   .if_end@2
 .jcmp_skip@1:
@@ -268,19 +255,13 @@ main:
    LDA   __local_main__0
    INY
    STA   (__local_main__4),Y
-   LDA   unsigned_arr+8
-   STA   __local_main__3
-   LDA   unsigned_arr+9
-   STA   __local_main__2
-   LDA   unsigned_arr+10
-   STA   __local_main__1
    LDA   unsigned_arr+11
    BNE   .jcmp_skip@2
-   LDA   __local_main__1
+   LDA   unsigned_arr+10
    BNE   .jcmp_skip@2
-   LDA   __local_main__2
+   LDA   unsigned_arr+9
    BNE   .jcmp_skip@2
-   LDA   __local_main__3
+   LDA   unsigned_arr+8
    CMP   #$0D
    BEQ   .vthread@0
 .jcmp_skip@2:
@@ -313,19 +294,13 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
-   LDA   unsigned_arr
-   STA   __local_main__3
-   LDA   unsigned_arr+1
-   STA   __local_main__2
-   LDA   unsigned_arr+2
-   STA   __local_main__1
    LDA   unsigned_arr+3
    BNE   .jcmp_skip@5
-   LDA   __local_main__1
+   LDA   unsigned_arr+2
    BNE   .jcmp_skip@5
-   LDA   __local_main__2
+   LDA   unsigned_arr+1
    BNE   .jcmp_skip@5
-   LDA   __local_main__3
+   LDA   unsigned_arr
    CMP   #$05
    BEQ   .if_end@5
 .jcmp_skip@5:
@@ -340,19 +315,13 @@ main:
    LDA   #$07
    RTS
 .if_end@6:
-   LDA   unsigned_arr+8
-   STA   __local_main__3
-   LDA   unsigned_arr+9
-   STA   __local_main__2
-   LDA   unsigned_arr+10
-   STA   __local_main__1
    LDA   unsigned_arr+11
    BNE   .jcmp_skip@6
-   LDA   __local_main__1
+   LDA   unsigned_arr+10
    BNE   .jcmp_skip@6
-   LDA   __local_main__2
+   LDA   unsigned_arr+9
    BNE   .jcmp_skip@6
-   LDA   __local_main__3
+   LDA   unsigned_arr+8
    CMP   #$0D
    BEQ   .if_end@7
 .jcmp_skip@6:
@@ -360,20 +329,14 @@ main:
    LDA   #$08
    RTS
 .if_end@7:
-   LDA   unsigned_arr+12
-   STA   __local_main__3
-   LDA   unsigned_arr+13
-   STA   __local_main__2
-   LDA   unsigned_arr+14
-   STA   __local_main__1
    LDA   unsigned_arr+15
    BNE   .jcmp_skip@7
-   LDA   __local_main__1
+   LDA   unsigned_arr+14
    BNE   .jcmp_skip@7
-   LDA   __local_main__2
+   LDA   unsigned_arr+13
    CMP   #$19
    BNE   .jcmp_skip@7
-   LDA   __local_main__3
+   LDA   unsigned_arr+12
    CMP   #$99
    BEQ   .if_end@8
 .jcmp_skip@7:

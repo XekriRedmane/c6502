@@ -452,7 +452,7 @@ f0:
    STA   __local_f0__it_1
    LDA   __local_f0__l0_0
    BEQ   .cond_else@6
-   LDA   __local_f0__0
+   LDA   HARGS+8
    JMP   .cond_end@7
 .cond_else@6:
    LDA   #$03

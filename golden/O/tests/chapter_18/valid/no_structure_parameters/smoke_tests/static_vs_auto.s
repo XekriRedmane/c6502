@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__autom_0	EQU	$81
 __local_main__0	EQU	$82
 __local_main__1	EQU	$83
 __local_main__autom_3	EQU	$84
@@ -57,18 +56,14 @@ main:
    BNE   .if_end@0
    CPY   #$09
    BNE   .if_end@0
-   LDA   @2.stat
-   STA   __local_main__autom_0
    LDA   @2.stat+1
    BNE   .main@jthread@0
-   LDA   __local_main__autom_0
+   LDA   @2.stat
    CMP   #$0B
    BNE   .main@jthread@0
-   LDA   @2.stat+2
-   STA   __local_main__autom_0
    LDA   @2.stat+3
    BNE   .main@jthread@0
-   LDA   __local_main__autom_0
+   LDA   @2.stat+2
    CMP   #$0C
    BEQ   .if_end@3
 .main@jthread@0:

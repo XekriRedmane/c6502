@@ -104,28 +104,22 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDA   __local_main__arr
-   STA   __local_main__1
    LDA   __local_main__arr+1
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__arr
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__arr+2
-   STA   __local_main__1
    LDA   __local_main__arr+3
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__arr+2
    CMP   #$FE
    BNE   .main@jthread@2
-   LDA   __local_main__arr+4
-   STA   __local_main__1
    LDA   __local_main__arr+5
    CMP   #$FF
    BNE   .main@jthread@2
-   LDA   __local_main__1
+   LDA   __local_main__arr+4
    CMP   #$F7
    BNE   .main@jthread@2
    LDA   __local_main__arr+6

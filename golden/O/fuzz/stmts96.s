@@ -453,14 +453,10 @@ f18:
    STA   gs4+3
    JMP   .loop@3_start
 .loop@3_break:
-   LDA   gs4+2
-   STA   __local_f18__p20_0
-   LDA   gs4+1
-   STA   __local_f18__l22
    LDA   gs4+3
    BNE   .cmp_true@17
-   LDA   __local_f18__p20_0
-   CMP   __local_f18__l22
+   LDA   gs4+2
+   CMP   gs4+1
    BNE   .cmp_true@17
    LDA   #$00
    BEQ   .cmp_end@18

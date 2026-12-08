@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_missing_return_value__i_0	EQU	$80
 __zpabi_missing_return_value__i_1	EQU	$81
-__local_main__1	EQU	$83
 __local_main__array	EQU	$84
 __local_main__addr_%7	EQU	$8C
 
@@ -39,11 +38,9 @@ main:
    LDX   #>__local_main__addr_%7
    LDA   #<__local_main__addr_%7
    JSR   missing_return_value
-   LDA   __local_main__array+4
-   STA   __local_main__1
    LDA   __local_main__array+5
    BNE   .thread@0
-   LDA   __local_main__1
+   LDA   __local_main__array+4
    CMP   #$0A
    BEQ   .cmp_true@0
 .thread@0:

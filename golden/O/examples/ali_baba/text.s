@@ -495,7 +495,7 @@ num_to_decimal:
    TXA
    LSR
    BCC   .cond_else@0
-   LDA   __local_num_to_decimal__value_1
+   LDA   __local_num_to_decimal__packed,Y
    LSR
    LSR
    LSR

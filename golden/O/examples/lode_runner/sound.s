@@ -23,7 +23,6 @@ GUARD_GOLD_TIMER_START_VALUE	EQU	$5F
 GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
-__local_play_sound__0	EQU	$80
 __local_load_sound_data__notes_0	EQU	$81
 __local_play_sound__i	EQU	$81
 __local_load_sound_data__notes_1	EQU	$82
@@ -356,24 +355,23 @@ play_sound:
    LDA   NOTE_INDEX
    STA   __local_play_sound__i
    BEQ   .if_end@5
-   LDX   __local_play_sound__i
+   TAX
    LDA   SOUND_PITCH,X
    PHA
    LDY   SOUND_DURATION,X
    TYA
    TAX
-   LDY   __local_play_sound__i
+   LDY   NOTE_INDEX
    PLA
    JSR   play_note
    DEC   NOTE_INDEX
    LDX   __local_play_sound__i
    LDA   SOUND_DURATION,X
-   STA   __local_play_sound__0
    CMP   FRAME_PERIOD
    BCS   .if_end@6
    LDA   FRAME_PERIOD
    SEC
-   SBC   __local_play_sound__0
+   SBC   SOUND_DURATION,X
    JSR   sound_delay1
    SEC
 .if_end@6:

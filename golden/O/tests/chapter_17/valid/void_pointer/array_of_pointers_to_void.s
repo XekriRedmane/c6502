@@ -80,11 +80,9 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   __local_main__i
-   STA   __local_main__1
    LDA   __local_main__i+1
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
+   LDA   __local_main__i
    CMP   #$0A
    BEQ   .if_end@2
 .jcmp_skip@0:

@@ -6,7 +6,6 @@ __zpabi_increment_struct__param_0	EQU	$80
 __zpabi_increment_struct__param_1	EQU	$81
 __zpabi_increment_struct__param_2	EQU	$82
 __zpabi_increment_struct__param_3	EQU	$83
-__local_main__1	EQU	$85
 __local_main__val	EQU	$86
 __local_increment_struct__3	EQU	$8D
 __local_increment_struct__4	EQU	$8E
@@ -34,18 +33,14 @@ main:
    LDX   #>__local_main__val
    LDA   #<__local_main__val
    JSR   increment_struct
-   LDA   __local_main__val
-   STA   __local_main__1
    LDA   __local_main__val+1
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__val
    CMP   #$02
    BNE   .main@jthread@0
-   LDA   __local_main__val+2
-   STA   __local_main__1
    LDA   __local_main__val+3
    BNE   .main@jthread@0
-   LDA   __local_main__1
+   LDA   __local_main__val+2
    CMP   #$03
    BEQ   .if_end@2
 .main@jthread@0:

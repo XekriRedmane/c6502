@@ -3,8 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__1	EQU	$81
-__local_main__2	EQU	$82
-__local_main__3	EQU	$83
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
 __local_main__6	EQU	$86
@@ -59,12 +57,6 @@ main:
    STY   HARGS+6
    STA   HARGS+7
    JSR   mul32
-   LDA   HARGS+8
-   STA   __local_main__3
-   LDA   HARGS+9
-   STA   __local_main__2
-   LDA   HARGS+10
-   STA   __local_main__1
    LDX   __local_main__4
    LDA   HARGS+8
    STA   long_nested_arr+12,X
@@ -76,13 +68,13 @@ main:
    STA   long_nested_arr+15,X
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
+   LDA   HARGS+10
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_main__2
+   LDA   HARGS+9
    CMP   #$FF
    BNE   .jcmp_skip@0
-   LDA   __local_main__3
+   LDA   HARGS+8
    CMP   #$FA
    BEQ   .if_end@0
 .jcmp_skip@0:
@@ -90,22 +82,16 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   long_nested_arr+20
-   STA   __local_main__3
-   LDA   long_nested_arr+21
-   STA   __local_main__2
-   LDA   long_nested_arr+22
-   STA   __local_main__1
    LDA   long_nested_arr+23
    CMP   #$FF
    BNE   .jcmp_skip@1
-   LDA   __local_main__1
+   LDA   long_nested_arr+22
    CMP   #$FF
    BNE   .jcmp_skip@1
-   LDA   __local_main__2
+   LDA   long_nested_arr+21
    CMP   #$FF
    BNE   .jcmp_skip@1
-   LDA   __local_main__3
+   LDA   long_nested_arr+20
    CMP   #$FA
    BEQ   .if_end@1
 .jcmp_skip@1:
@@ -207,22 +193,16 @@ main:
    CLC
    ADC   __local_main__8
    TAX
-   LDA   long_nested_arr,X
-   STA   __local_main__3
-   LDA   long_nested_arr+1,X
-   STA   __local_main__2
-   LDA   long_nested_arr+2,X
-   STA   __local_main__1
    LDA   long_nested_arr+3,X
    CMP   __local_main__4
    BNE   .jcmp_skip@6
-   LDA   __local_main__1
+   LDA   long_nested_arr+2,X
    CMP   __local_main__5
    BNE   .jcmp_skip@6
-   LDA   __local_main__2
+   LDA   long_nested_arr+1,X
    CMP   __local_main__7
    BNE   .jcmp_skip@6
-   LDA   __local_main__3
+   LDA   long_nested_arr,X
    CMP   __local_main__6
    BEQ   .if_end@5
 .jcmp_skip@6:

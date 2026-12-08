@@ -188,11 +188,9 @@ main:
    LDX   #>__local_main__nested_arr
    LDA   #<__local_main__nested_arr
    JSR   nested_array_param
-   LDA   __local_main__nested_arr+8
-   STA   __local_main__1
    LDA   __local_main__nested_arr+9
    BNE   .jcmp_skip@3
-   LDA   __local_main__1
+   LDA   __local_main__nested_arr+8
    CMP   #$01
    BEQ   .if_end@4
 .jcmp_skip@3:

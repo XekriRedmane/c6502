@@ -30,6 +30,7 @@ RunFn run_branch_value_thread;
 RunFn run_tail_call;
 RunFn run_tail_merge;
 RunFn run_cross_jump;
+RunFn run_select_constant;
 RunFn run_slot_coalescing;
 RunFn run_ret_slot_coalescing;
 RunFn run_jump_tables;

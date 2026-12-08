@@ -92,6 +92,7 @@
 #include "passes/redundant_load_after_rmw.h"
 #include "passes/redundant_store.h"
 #include "passes/round_trip_load.h"
+#include "passes/select_constant.h"
 #include "passes/self_store_drop.h"
 #include "passes/shift_in_a.h"
 #include "passes/split_mem_to_mem.h"
@@ -209,6 +210,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"tail_call", [ctx](P p) { return apply_tail_call(std::move(p), ctx); }},
       {"tail_merge", [](P p) { return apply_tail_merge(std::move(p)); }},
       {"cross_jump", [](P p) { return apply_cross_jump(std::move(p)); }},
+      {"select_constant", [](P p) { return apply_select_constant(std::move(p)); }},
       {"via_a_store_fold", [](P p) { return apply_via_a_store_fold(std::move(p)); }},
       {"test_before_step",
        [zp_cells, zp_addrs](P p) { return apply_test_before_step(std::move(p), zp_addrs); }},

@@ -18,6 +18,16 @@ using EK = c99::Kind_exp;
 const char kSaveThroughPointer[] =
     "`[[c6502::save_hardware_stack]]` can't apply to a call through a function pointer";
 
+// Returns whether `exp` is `a < b` of unsigned operands.
+bool is_unsigned_less(const c99::Type_exp& exp) {
+  const auto* b = std::get_if<c99::Binary>(&exp);
+  if (b == nullptr || !std::holds_alternative<c99::LessThan>(b->op)) {
+    return false;
+  }
+  const std::optional<Type>& t = data_type_of(*b->left);
+  return t && is_unsigned_integer(*t);
+}
+
 // Returns the unsigned type of the switch's promoted control when the
 // switch can compare the control's low byte with each case, after one
 // test that the bytes above it are zero. That takes two cases or more,
@@ -702,6 +712,20 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // is a single Var. When both values are `void` (C99 §6.5.15p5),
       // there's no value and no copies.
       const auto& c = std::get<c99::Conditional>(*exp);
+      // `c ? 1 : 0` of a condition that is 0 or 1 is the condition,
+      // which the back end computes without a branch (a compare's carry
+      // rotated into A). `c ? 0 : 1` stays, since `!c` of a compare's
+      // value takes a branch for the value and another for the `!`. So
+      // does an unsigned `<`, whose value the back end computes as `k >
+      // x` with the operands swapped through memory, 1 to 3 bytes more
+      // than the branches.
+      if (c.data_type && is_integer_type(*c.data_type) &&
+          is_zero_or_one(*c.condition) && !is_unsigned_less(*c.condition) &&
+          data_type_of(*c.condition) == c.data_type &&
+          const_int_or_none(&*c.true_clause) == asdl::Int(1) &&
+          const_int_or_none(&*c.false_clause) == asdl::Int(0)) {
+        return translate_value(*c.condition, instrs);
+      }
       const Val cond_val = translate_value(*c.condition, instrs);
       const std::string else_label = make_label("cond_else");
       const std::string end_label = make_label("cond_end");

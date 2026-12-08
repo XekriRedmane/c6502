@@ -532,15 +532,13 @@ hrcg_clear_from:
    SUBROUTINE
 
    STA   __local_hrcg_clear_from__row
-   JMP   .loop@2_start
-.hrcg_clear_from@rot@1:
-   LDX   #$00
 .loop@2_start:
    JSR   hrcg_fill_line
    INC   __local_hrcg_clear_from__row
    LDA   __local_hrcg_clear_from__row
    CMP   WNDBTM
-   BCC   .hrcg_clear_from@rot@1
+   LDX   #$00
+   BCC   .loop@2_start
    RTS
 
 hrcg_line_feed:
@@ -562,7 +560,7 @@ hrcg_line_feed:
    LDA   WNDTOP
    STA   __local_hrcg_line_feed__row
    BCS   .i5_loop@3_start
-.hrcg_line_feed@rot@4:
+.hrcg_line_feed@rot@3:
    LDX   #$00
    LDA   __local_hrcg_line_feed__row
    JSR   hrcg_row_address
@@ -575,16 +573,16 @@ hrcg_line_feed:
    LDA   __local_hrcg_line_feed__row
    JSR   hrcg_row_address
    LDX   #$08
-.hrcg_line_feed@rot@3:
+.hrcg_line_feed@rot@2:
    LDY   #$00
    BEQ   .i5_loop@5_start
-.hrcg_line_feed@rot@2:
+.hrcg_line_feed@rot@1:
    LDA   (hrcg_row_address@ret),Y
    STA   (__local_hrcg_line_feed__dst),Y
    INY
 .i5_loop@5_start:
    CPY   WNDWDTH
-   BCC   .hrcg_line_feed@rot@2
+   BCC   .hrcg_line_feed@rot@1
    LDA   __local_hrcg_line_feed__2
    CLC
    ADC   #$04
@@ -594,7 +592,7 @@ hrcg_line_feed:
    ADC   #$04
    STA   hrcg_row_address@ret+1
    DEX
-   BNE   .hrcg_line_feed@rot@3
+   BNE   .hrcg_line_feed@rot@2
 .i5_loop@3_start:
    LDA   __local_hrcg_line_feed__row
    CLC
@@ -607,7 +605,7 @@ hrcg_line_feed:
    CMP   WNDBTM
    LDA   hrcg_row_address@ret
    SBC   #$00
-   BCC   .hrcg_line_feed@rot@4
+   BCC   .hrcg_line_feed@rot@3
    LDA   WNDBTM
    SBC   #$01
    LDX   #$00
@@ -720,7 +718,7 @@ hrcg_cout:
    STA   (BASL),Y
    LDX   #$00
    CLC
-.hrcg_cout@rot@5:
+.hrcg_cout@rot@4:
    TXA
    TAY
    LDA   (__local_hrcg_cout__2),Y
@@ -732,7 +730,7 @@ hrcg_cout:
    STA   hrcg_row_address@ret+1
    INX
    CPX   #$08
-   BCC   .hrcg_cout@rot@5
+   BCC   .hrcg_cout@rot@4
    INC   TEXT_COL
    LDA   TEXT_COL
    CMP   WNDWDTH

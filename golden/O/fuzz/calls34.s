@@ -252,10 +252,8 @@ f3:
    SBC   __local_f3__r_1
    LDA   g2+3
    SBC   __local_f3__r_2
-   BCC   .lnot_true@12
    LDA   #$00
-   BEQ   .lnot_end@13
-.lnot_true@12:
+   BCS   .lnot_end@13
    LDA   #$01
 .lnot_end@13:
    AND   #$07

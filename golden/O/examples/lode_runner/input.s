@@ -648,10 +648,8 @@ check_for_input:
    CMP   #$14
    BCS   .i4_loop@22_continue
    CMP   #$0B
-   BCC   .i4_cond_else@47
    LDA   #$39
-   BNE   .i4_cond_end@48
-.i4_cond_else@47:
+   BCS   .i4_cond_end@48
    LDA   #$3A
 .i4_cond_end@48:
    JSR   draw_sprite_page2

@@ -287,9 +287,8 @@ f3:
    CMP   g1
    TYA
    SBC   g1+1
-   BCC   .or_true@5
    LDA   #$00
-   BEQ   .or_end@6
+   BCS   .or_end@6
 .or_true@5:
    LDA   #$01
 .or_end@6:

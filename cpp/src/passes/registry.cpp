@@ -419,6 +419,7 @@ const std::vector<RegisteredPass>& registered_passes() {
       {"tail_call", registry::run_tail_call},
       {"tail_merge", registry::run_tail_merge},
       {"cross_jump", registry::run_cross_jump},
+      {"select_constant", registry::run_select_constant},
       {"slot_coalescing", registry::run_slot_coalescing, true},
       {"ret_slot_coalescing", registry::run_ret_slot_coalescing},
       {"jump_tables", registry::run_jump_tables},

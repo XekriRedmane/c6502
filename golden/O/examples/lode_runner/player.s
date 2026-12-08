@@ -888,20 +888,16 @@ keep_digging:
    BEQ   .if_else@61
    LDA   __local_keep_digging__state
    CMP   #$12
-   BCS   .cond_else@62
    LDA   #$0E
-   BNE   .cond_end@63
-.cond_else@62:
+   BCC   .cond_end@63
    LDA   #$08
 .cond_end@63:
    BNE   .if_end@60
 .if_else@61:
    LDA   __local_keep_digging__state
    CMP   #$06
-   BCS   .cond_else@64
    LDA   #$06
-   BNE   .cond_end@65
-.cond_else@64:
+   BCC   .cond_end@65
    LDA   #$00
 .cond_end@65:
 .if_end@60:

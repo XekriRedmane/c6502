@@ -269,9 +269,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `find_entity_at_pos`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_ATTACK_TARGET=0x9000", "--defsym=S_MISSES=0x9002", "--defsym=anim_tick_and_wait=0x9004", "--defsym=appearance_to_fontchar=0x9006", "--defsym=classify_entity_type=0x9008", "--defsym=clear_restricted=0x900A", "--defsym=colrow_to_pos=0x900C", "--defsym=commit_move=0x900E", "--defsym=delay_with_animation=0x9010", "--defsym=dispatch_on_mode=0x9012", "--defsym=display_message=0x9014", "--defsym=draw_char_at_pos=0x9016", "--defsym=find_entity_at_pos=0x9018", "--defsym=first_group_member=0x901A", "--defsym=get_entity_fontchar=0x901C", "--defsym=get_mob_data=0x901E", "--defsym=manhattan_distance=0x9020", "--defsym=next_group_member=0x9022", "--defsym=pos_to_colrow=0x9024", "--defsym=print_bottom_centered=0x9026", "--defsym=print_entity_name=0x9028", "--defsym=print_member_name=0x902A", "--defsym=print_mob_name=0x902C", "--defsym=random_in_range=0x902E", "--defsym=render_font_char=0x9030", "--defsym=reorder_char=0x9032", "--defsym=reorder_current_char=0x9034", "--defsym=reset_turn_pos=0x9036", "--defsym=scene_loop=0x9038", "--defsym=scroll_status_line=0x903A", "--defsym=set_blink_target=0x903C", "--defsym=set_char_state=0x903E", "--defsym=set_cursor_row21=0x9040", "--defsym=set_restricted=0x9042", "--defsym=step_prng=0x9044", "--defsym=timed_wait=0x9046", "--defsym=tune_player=0x9048", "--defsym=update_event_list=0x904A", "-o", "prog_t"]
 status 0
-file prog_t sha256 3740df4fc5f51ed115c99d5a987268cdbeee88e22f7581dd74bcfce78d87bccd 41996
+file prog_t sha256 3a76fd8dd3f05a692f994860b1fbc631a6cd2ecfc6508eac083f73f4aae98a8d 41936
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d16de3248080d6cb4c414b53e076efc2c78d0ee82d94ac19d2fc261e941aff49 115812
+file unit.o sha256 9170a1cb90e07fa142d7c03db5a8bac5819a82f4b2639c8efab54670fd5c8556 115676
 end
 job examples/ali_baba/display.c
 run ["c6502", "examples/ali_baba/display.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -295,9 +295,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `setup_text_pos_col20`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=BLINK_ALT_CHAR=0x9000", "--defsym=DEFAULT_CHAR=0x9002", "--defsym=check_at_boundary=0x9004", "--defsym=get_char_record=0x9006", "--defsym=get_mob_data=0x9008", "--defsym=pos_to_colrow=0x900A", "--defsym=print_bottom_centered=0x900C", "--defsym=print_ctrl_n=0x900E", "--defsym=print_string=0x9010", "--defsym=scroll_status_line=0x9012", "--defsym=set_cursor_row21=0x9014", "--defsym=setup_text_pos_col20=0x9016", "--defsym=step_prng=0x9018", "-o", "prog_t"]
 status 0
-file prog_t sha256 e663905abb9de4c6cc95d6205c632696385769b084fcb1a1b2d17ac4c842ef8e 27956
+file prog_t sha256 892d97c2a773cddc29a97f2afd0e507da0d9e89eca5ad6ee20adf91dac7fd067 27868
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0c16c6eca122035716d09555f012a188f61638102074c044efad02de5daaa35d 66268
+file unit.o sha256 a0c47d0c2759a66243c36e57e08a5f1891c27fea74bac1e34d2d5b697bf95e5d 66076
 end
 job examples/ali_baba/events.c
 run ["c6502", "examples/ali_baba/events.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -320,10 +320,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 28151c1c3e016427122a7543150becee07cbe1bd02d4a2293c97a7c5a2c49e7e 23088
-file prog_t sha256 e3b10626b8274ea403c1021536160cc653189d65551b1b9fbc4cb237aa35afb9 24800
+file prog sha256 88f66368fd89d08e113f382b45924548eff8d99549a2565718eab30696727b1d 23048
+file prog_t sha256 78891cfcc74c75e79e02df3afbc9fa40cbc4d21e58a81b5ec74937192b1fbd22 24756
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 22afe1c5adaccdb3dcda4ac676ddc58aab32534ab12a9cad5e1e5f98fba00b60 55324
+file unit.o sha256 e41174238e5c4dd8fbeb6ff1580258de04bbd66352e76a07c43cd90fb111d6fb 55212
 end
 job examples/ali_baba/init.c
 run ["c6502", "examples/ali_baba/init.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -477,9 +477,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `put_status_lives`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=clear_hgr2=0x9000", "--defsym=draw_sprite_page1=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=hi_score_screen=0x9006", "--defsym=put_status_lives=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 def7a184bfac76e7cc777abb1fde9bcb02ad427ae95124db48c482118745d3e4 19236
+file prog_t sha256 9d66ec5fd9d70153ca2991a3158d5b87cc71f906375ab37cdcfcb96ded02547d 19204
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c7903db7aaf5f2d31ba51307866241194cc6819b5049b4302ceaaff2e96ae2d1 44076
+file unit.o sha256 da9be9ac835c225c56bd11bca42c88a5ce4706bce22fcad422d695fe9f4c00b8 43996
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -516,9 +516,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `half_screen_col_for`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=append_note=0x9002", "--defsym=check_for_input=0x9004", "--defsym=draw_sprite_at_pixel_coords=0x9006", "--defsym=draw_sprite_page1=0x9008", "--defsym=draw_sprite_page2=0x900A", "--defsym=erase_sprite_at_pixel_coords=0x900C", "--defsym=half_screen_col_for=0x900E", "--defsym=load_sound_data=0x9010", "--defsym=play_note=0x9012", "--defsym=screen_row_for=0x9014", "-o", "prog_t"]
 status 0
-file prog_t sha256 af73c959dd6040ca7a3bb6c9ca600c6c9b8ad4dc12a218f0db0932431bb0a923 23660
+file prog_t sha256 254933801e7b96170dc0b61946890ff1ff9df48648b87852d877769b099dbd43 23596
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1f2d1c350f6be419786f3ad6eba4e83be779faf033fe207c0668ad63c656d757 60692
+file unit.o sha256 51ff4768a8945573fb0ef3b2b6e5e297719f5681a7df229b9d186ed65f5392f3 60552
 end
 job examples/lode_runner/screen.c
 run ["c6502", "examples/lode_runner/screen.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -4195,10 +4195,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 9d0462394c90735eee242bd54ec55bb29b8b8b24bc702d1d05811960338c9028 10184
-file prog_t sha256 d19f41ed9b7b9c436f63a78b4d6c643b85de9e4d15714faf125a5672598b82ec 11952
+file prog sha256 2490b342c125fcae4f9cdf11c3790805aa10a20696500fad3a50638537ec25c9 10216
+file prog_t sha256 2825386db2b4a74071f5a582d82f5cb3e277733ec5d9420e4ab6d58645d1deff 11988
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e4ea493c9d57c42df409d960b06b39c3e79870c92651745c84b4ee8031d5b914 31108
+file unit.o sha256 faa61455e6d60fdca76e67445d6f97311a3a50145db4a151f2866c3c89cc7bd4 31184
 end
 job tests/chapter_16/valid/chars/explicit_casts.c
 run ["c6502", "tests/chapter_16/valid/chars/explicit_casts.c", "-c", "-O", "-o", "unit.o"]
@@ -15619,7 +15619,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f1']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4069be068de2e96bd4217336dc523313b6e3d8a6c65fe30cce062cb351411fef 19596
+file unit.o sha256 7d49dff0477f5dcbc32753979f9cad51d9da7807916f240f579af08e97f5e799 19576
 end
 job golden/fuzz/calls5.c
 run ["c6502", "golden/fuzz/calls5.c", "-c", "-O", "-o", "unit.o"]
@@ -15918,7 +15918,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f4']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 dcc710d57910275bb01a4214bc2aaf12e36ebeb063222cb6a3dcb722efa92d4e 16112
+file unit.o sha256 365babd5cc7c92952c55da183df27151e3ecea1c7725023022e98ce7a741cfe9 16036
 end
 job golden/fuzz/calls28.c
 run ["c6502", "golden/fuzz/calls28.c", "-c", "-O", "-o", "unit.o"]
@@ -16006,10 +16006,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 74dd546c309b5e4391333eecb0856a862f1d0cd1d8633320fd16535caac32e21 11912
-file prog_t sha256 e9559185e325b6a27126b8d7562d9c9a61382989d5d188ffe770b42ec14a9036 12260
+file prog sha256 7316ecd4534b007ade2126deebdffb9076a475ac4604fbcf33112fac081526d1 11880
+file prog_t sha256 adc1223d950d55c78cb028dcac9e7bd171eb262c8ef326ff3cb0ba0afa10e696 12228
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 76a61cdf44a7a5a0ac4b921a4b590436f8d3a0cde01372b277a5d8e612ce48a5 32020
+file unit.o sha256 992293aaca0f9f68c236e66d79f9c86c327717f55ccf5a5a47f8a080c71b31f3 31948
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "-c", "-O", "-o", "unit.o"]
@@ -16061,7 +16061,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) contain IndirectCall and can't be linked under the private-pool model: ['f2', 'f4']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d1e0f48196a5d023e8a104095e8e94a712a243309cdaf804f86228d71a059d90 42624
+file unit.o sha256 1936ff1cbe7f66a4dbb130057751864a1c583cd0856865d9ced6e6ac6da4a84c 42556
 end
 job golden/fuzz/calls39.c
 run ["c6502", "golden/fuzz/calls39.c", "-c", "-O", "-o", "unit.o"]

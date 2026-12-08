@@ -500,10 +500,8 @@ main:
    INY
    STA   (SSP),Y
    JSR   f4
-   BCC   .i0_if_else@11
    LDA   #$AB
-   BNE   .i0_if_end@10
-.i0_if_else@11:
+   BCS   .i0_if_end@10
    LDA   #$A5
 .i0_if_end@10:
    CLC

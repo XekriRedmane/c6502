@@ -677,11 +677,9 @@ check_encounter:
    STA   __local_check_encounter__ref_1
    JSR   find_mob_at_same_pos
    BEQ   .xjump@0
+   LDX   #$01
    CMP   #$01
-   BNE   .if_end@2
-   TAX
-   JMP   .loop@0_break
-.if_end@2:
+   BEQ   .loop@0_break
    LDY   #$06
    LDA   (MOB_PTR),Y
    AND   #$3F
@@ -1681,10 +1679,8 @@ apply_damage:
    BNE   .cond_end@36
 .cond_else@35:
    CMP   #$08
-   BCS   .cond_else@37
    LDA   #$0A
-   BNE   .cond_end@38
-.cond_else@37:
+   BCC   .cond_end@38
    LDA   #$0B
 .cond_end@38:
 .cond_end@36:

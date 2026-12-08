@@ -687,11 +687,9 @@ get_entity_fontchar:
    LDX   #$1B
    BNE   .if_end@8
 .if_else@9:
-   CMP   #$40
-   BNE   .if_else@11
    LDX   #$1C
-   BNE   .if_end@10
-.if_else@11:
+   CMP   #$40
+   BEQ   .if_end@10
    CMP   #$80
    BEQ   .xjump@0
    LDA   __local_get_entity_fontchar__1
@@ -706,15 +704,11 @@ get_entity_fontchar:
    JMP   .if_end@14
 .if_else@15:
    CMP   #$D5
-   BCC   .if_else@18
    LDX   #$1D
-   BNE   .if_end@17
-.if_else@18:
+   BCS   .if_end@17
    CMP   #$D2
-   BCC   .if_else@20
    LDX   #$18
-   BNE   .if_end@19
-.if_else@20:
+   BCS   .if_end@19
    LDX   #$1A
 .if_end@19:
 .if_end@17:

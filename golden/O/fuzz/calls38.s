@@ -722,10 +722,8 @@ f4:
    INY
    LDA   (FP),Y
    SBC   g0+3
-   BCS   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
-.and_false@0:
+   BCC   .and_end@1
    LDA   #$00
 .and_end@1:
    CMP   #$01

@@ -645,9 +645,7 @@ f3:
    INY
    STA   (SSP),Y
    JSR   f5
-   STA   $87
-   LDA   $C9
-   EOR   $87
+   EOR   $C9
    STA   $87
    CLC
    ADC   g0
@@ -960,9 +958,7 @@ f2:
    INY
    STA   (SSP),Y
    JSR   f5
-   STA   $87
-   LDA   $C1
-   EOR   $87
+   EOR   $C1
    CLC
    ADC   g1
    STA   g1
@@ -1224,8 +1220,7 @@ f0:
    STA   (SSP),Y
    JSR   f3
    STA   $87
-   LDA   $C0
-   EOR   $87
+   EOR   $C0
    STA   $C0
    LDA   #$00
    CMP   $C0
@@ -1338,9 +1333,7 @@ main:
    STA   $81
    LDA   g0
    EOR   g1
-   STA   $80
-   LDA   $81
-   EOR   $80
+   EOR   $81
    LDX   #$00
    RTS
 

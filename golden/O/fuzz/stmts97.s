@@ -462,10 +462,8 @@ f20:
    ORA   __local_f20__l22
    BEQ   .if_end@3
    LDA   z5
-   STA   __local_f20__l22
    INC   z5
-   LDA   #$00
-   EOR   __local_f20__l22
+   EOR   #$00
    LDY   #$00
    STA   (gp8),Y
    LDA   #$01

@@ -223,9 +223,7 @@ f8:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f8__0
-   LDA   __local_f8__4
-   EOR   __local_f8__0
+   EOR   __local_f8__4
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1

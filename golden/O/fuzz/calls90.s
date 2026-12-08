@@ -355,9 +355,8 @@ f1:
    LDY   #$00
    BEQ   .loop@1_start
 .f1@rot@1:
-   LDA   __local_f1__l0_0
    CLC
-   ADC   __local_f1__0
+   ADC   __local_f1__l0_0
    STA   __local_f1__l0_0
    BCC   .carry_inc@1
    INC   __local_f1__l0_1
@@ -367,7 +366,6 @@ f1:
    INC   __local_f1__3
 .loop@1_start:
    LDA   (__local_f1__ps),Y
-   STA   __local_f1__0
    BNE   .f1@rot@1
    LDA   #$01
    JSR   ssum
@@ -461,18 +459,15 @@ f0:
    ROL
    JSR   ssum
    DC.B  $41, $00
-   PHA
+   STA   __local_f0__l0_0
    STX   __local_f0__l0_1
    LDA   g0
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
+   EOR   __local_f0__l0_0
    STA   __local_f0__it_0
-   STX   __local_f0__it_1
-   PLA
-   EOR   __local_f0__it_0
-   STA   __local_f0__it_0
-   LDA   __local_f0__l0_1
-   EOR   __local_f0__it_1
+   TXA
+   EOR   __local_f0__l0_1
    STA   __local_f0__it_1
    LDA   __local_f0__3
    CLC

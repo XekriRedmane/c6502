@@ -574,10 +574,8 @@ f1:
    LDA   $C0
    EOR   #$05
 .if_end@5:
-   STA   $80
-   LDA   g0
    CLC
-   ADC   $80
+   ADC   g0
    STA   $80
    AND   #$3F
    STA   g0
@@ -689,8 +687,7 @@ f0:
    LDA   #$00
    ROL
    STA   $80
-   LDA   $C5
-   EOR   $80
+   EOR   $C5
    STA   $C6
    LDA   #$00
    STA   $C4

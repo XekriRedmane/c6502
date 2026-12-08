@@ -450,9 +450,7 @@ f0:
 .or_true@9:
    LDA   #$01
 .or_end@10:
-   STA   __local_f0__1
-   LDA   HARGS+8
-   AND   __local_f0__1
+   AND   HARGS+8
    STA   __local_f0__5
    LDA   #$00
    STA   __local_f0__4
@@ -572,9 +570,7 @@ f0:
    LDA   __local_f0__2
    LDY   __local_f0__l2
    JSR   f2
-   STA   __local_f0__0
-   LDA   __zpabi_f0__p1_0
-   EOR   __local_f0__0
+   EOR   __zpabi_f0__p1_0
    STA   __local_f0__1
    CLC
    ADC   __local_f0__box2

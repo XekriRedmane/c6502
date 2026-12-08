@@ -119,9 +119,7 @@ check:
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   STA   __local_check__0
-   LDA   __local_check__2
-   EOR   __local_check__0
+   EOR   __local_check__2
    STA   __local_check__3
    LDA   __local_check__1
    STA   __local_check__2

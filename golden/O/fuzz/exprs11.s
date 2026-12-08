@@ -165,9 +165,7 @@ check:
    BNE   .cmp_end@15
    LDA   #$01
 .cmp_end@15:
-   STA   __local_check__r
-   LDA   __local_check__0
-   EOR   __local_check__r
+   EOR   __local_check__0
    BEQ   .check@ssa_block@9
    LDA   v2
    BNE   .if_end@8

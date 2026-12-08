@@ -574,9 +574,7 @@ f1:
    LDA   $89
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    BMI   .sx_neg@18
    LDA   #$00
@@ -732,16 +730,14 @@ f0:
    DEY
    JMP   .loop@1_start
 .f0@rot@1:
-   LDA   __local_f0__l0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0
    STA   __local_f0__l0
    INC   __local_f0__ps
    BNE   .loop@1_start
    INC   __local_f0__10
 .loop@1_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__0
    BNE   .f0@rot@1
    LDA   __local_f0__l0
    SEC

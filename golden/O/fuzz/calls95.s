@@ -521,10 +521,8 @@ f2:
 .or_true@3:
    LDA   #$01
 .or_end@4:
-   STA   __local_f2__1
-   LDA   __local_f2__3
    CLC
-   ADC   __local_f2__1
+   ADC   __local_f2__3
    STA   __local_f2__1
    LDA   __local_f2__2
    ADC   #$00
@@ -534,9 +532,8 @@ f2:
    STA   (__local_f2__pp),Y
    JMP   .loop@0_start
 .f2@rot@0:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    BCC   .carry_inc@0
    INC   __local_f2__l0_1
 .carry_inc@0:
@@ -552,7 +549,6 @@ f2:
    INC   __local_f2__7
 .loop@0_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@0
    LDA   (__local_f2__pp),Y
    STA   __local_f2__1

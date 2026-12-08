@@ -145,10 +145,8 @@ f1:
 .and_false@0:
    LDA   #$00
 .and_end@1:
-   STA   __local_f1__1
-   LDA   __local_f1__3
    CLC
-   ADC   __local_f1__1
+   ADC   __local_f1__3
    STA   __local_f1__1
    LDA   __local_f1__2
    ADC   #$00
@@ -233,9 +231,8 @@ f0:
    LDY   #$00
    BEQ   .loop@0_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__compound_literal
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@0
    INC   __local_f0__l0_1
@@ -249,7 +246,6 @@ f0:
    INC   __local_f0__5
 .loop@0_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__compound_literal
    BNE   .f0@rot@0
    LDA   __local_f0__l0_0
    STA   __local_f0__box1

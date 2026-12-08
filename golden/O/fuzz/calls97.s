@@ -180,9 +180,8 @@ f2:
    LDY   #$00
    BEQ   .loop@0_start
 .f2@rot@0:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    STA   __local_f2__l0_0
    BCC   .carry_inc@0
    INX
@@ -196,7 +195,6 @@ f2:
    INC   __local_f2__1
 .loop@0_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@0
    LDA   __local_f2__p0_1
    ORA   __local_f2__p0_0

@@ -348,9 +348,7 @@ check:
    SBC   v2+3
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   v4
-   EOR   __local_check__0
+   EOR   v4
    STA   __local_check__1
    TYA
    STA   __local_check__0

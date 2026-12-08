@@ -541,8 +541,7 @@ main:
    STA   $81
    LDA   g0
    STA   $80
-   LDA   $84
-   EOR   $80
+   EOR   $84
    STA   $C1
    STA   HARGS
    LDA   $83

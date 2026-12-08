@@ -220,9 +220,7 @@ check:
 .and_false@6:
    LDA   #$00
 .and_end@7:
-   STA   __local_check__1
-   LDA   __local_check__3
-   EOR   __local_check__1
+   EOR   __local_check__3
    STA   __local_check__3
    LDA   __local_check__5
    STA   __local_check__1

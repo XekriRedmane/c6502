@@ -480,9 +480,7 @@ f2:
    LDY   #$01
    STA   (SSP),Y
    JSR   f3
-   STA   $80
-   LDA   $C4
-   EOR   $80
+   EOR   $C4
    STA   $89
    LDA   $C3
    STA   $88

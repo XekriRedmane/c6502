@@ -226,9 +226,7 @@ f4:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   $80
-   LDA   $82
-   EOR   $80
+   EOR   $82
    STA   $84
    ORA   $81
    BEQ   .and_false@0
@@ -358,9 +356,7 @@ f4:
    LDA   $83
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $86
    CLC
    ADC   g1
@@ -509,9 +505,7 @@ f2:
    INY
    STA   (SSP),Y
    JSR   f4
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDY   #$02
    LDA   (FP),Y

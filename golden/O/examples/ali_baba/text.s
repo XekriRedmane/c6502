@@ -17,7 +17,6 @@ MONITOR_GBAS	EQU	$26
 BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
-__local_display_message__0	EQU	$80
 __local_text_renderer__stream_1	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
@@ -641,16 +640,14 @@ display_message:
    STA   MSG_LINE_COUNT
    BEQ   .loop@3_start
 .display_message@rot@3:
-   LDA   __local_display_message__msg_0
    SEC
-   ADC   __local_display_message__0
+   ADC   __local_display_message__msg_0
    STA   __local_display_message__msg_0
    BCC   .loop@4_continue
    INC   __local_display_message__msg_1
 .loop@4_continue:
    LDY   #$00
    LDA   (__local_display_message__msg_0),Y
-   STA   __local_display_message__0
    BNE   .display_message@rot@3
    INC   __local_display_message__msg_0
    BNE   .inc_done@1

@@ -271,9 +271,9 @@ __main_end	EQU	$0960
 __main_load_end	EQU	$0960
 __text_load	EQU	$0960
 __text_start	EQU	$0960
-__text_size	EQU	$0F5C
-__text_end	EQU	$18BC
-__text_load_end	EQU	$18BC
+__text_size	EQU	$0F5A
+__text_end	EQU	$18BA
+__text_load_end	EQU	$18BA
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -763,8 +763,8 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $29, $0B, $32, $14, $F1, $14, $FD, $14
-   DC.B  $B9, $16, $80, $0A, $9B, $0A, $37, $0B
+   DC.B  $29, $0B, $32, $14, $EF, $14, $FB, $14
+   DC.B  $B7, $16, $80, $0A, $9B, $0A, $37, $0B
    DC.B  $1B, $2C, $D5, $12, $3F, $0B, $44, $0B
    DC.B  $49, $0B, $54, $0B, $5C, $0B, $64, $0B
 .case@18:
@@ -826,8 +826,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $97, $0B, $29, $0C, $56, $0C, $E3, $16
-   DC.B  $A6, $2D, $77, $0C, $7C, $0C, $46, $18
+   DC.B  $97, $0B, $29, $0C, $56, $0C, $E1, $16
+   DC.B  $A6, $2D, $77, $0C, $7C, $0C, $44, $18
    DC.B  $83, $0C, $8A, $0C
 .case@61:
    LDA   OPERANDS
@@ -1147,12 +1147,12 @@ do_2op:
    RTS
 .jtab@2:
    DC.B  $1B, $2C, $E7, $0D, $48, $0E, $5B, $0E
-   DC.B  $67, $0E, $73, $0E, $0B, $15, $86, $0E
-   DC.B  $A3, $0E, $B3, $0E, $6A, $15, $79, $15
-   DC.B  $8D, $15, $C0, $0E, $15, $13, $CD, $0E
-   DC.B  $E6, $0E, $E4, $15, $45, $16, $83, $16
-   DC.B  $FD, $0E, $0B, $0F, $77, $17, $F0, $17
-   DC.B  $2E, $18
+   DC.B  $67, $0E, $73, $0E, $09, $15, $86, $0E
+   DC.B  $A3, $0E, $B3, $0E, $68, $15, $77, $15
+   DC.B  $8B, $15, $C0, $0E, $15, $13, $CD, $0E
+   DC.B  $E6, $0E, $E2, $15, $43, $16, $81, $16
+   DC.B  $FD, $0E, $0B, $0F, $75, $17, $EE, $17
+   DC.B  $2C, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -2217,8 +2217,7 @@ branch:
    LDA   __local_branch__hi
 .if_end@15:
    STA   __local_branch__offset_1
-   LDA   __local_branch__condition
-   ORA   __local_branch__offset_1
+   ORA   __local_branch__condition
    BNE   .if_end@18
    LDX   #$00
    TXA

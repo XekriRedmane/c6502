@@ -28,7 +28,6 @@ __zpabi_f5__p3_0	EQU	$8C
 __zpabi_f5__p3_1	EQU	$8D
 __local_f0__1	EQU	$8E
 __zpabi_f5__py	EQU	$8E
-__local_f2__0	EQU	$8F
 __local_f0__7	EQU	$94
 __local_f2__it_1	EQU	$94
 __local_f0__8	EQU	$95
@@ -360,9 +359,8 @@ f5:
    LDY   #$00
    BEQ   .loop@1_start
 .f5@rot@1:
-   LDA   __local_f5__l0_0
    CLC
-   ADC   __local_f5__0
+   ADC   __local_f5__l0_0
    STA   __local_f5__l0_0
    BCC   .carry_inc@2
    INC   __local_f5__l0_1
@@ -376,7 +374,6 @@ f5:
    LDA   __local_f5__ps_1
    STA   DPTR+1
    LDA   (DPTR),Y
-   STA   __local_f5__0
    BNE   .f5@rot@1
    LDA   g0
    JSR   ssum
@@ -393,13 +390,10 @@ f5:
 .lnot_end@2:
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
+   EOR   __local_f5__1
    STA   __local_f5__q
-   STX   __local_f5__0
-   LDA   __local_f5__1
-   EOR   __local_f5__q
-   STA   __local_f5__q
-   LDA   __local_f5__ps_1
-   EOR   __local_f5__0
+   TXA
+   EOR   __local_f5__ps_1
    STA   __local_f5__0
    LDA   __local_f5__l0_0
    CLC
@@ -548,14 +542,12 @@ f4:
 .and_end@2:
    JSR   ssum
    DC.B  $00
-   PHA
+   STA   __local_f4__l1
    LDA   g0
    EOR   #$FF
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
-   STA   __local_f4__compound_literal_1
-   PLA
-   EOR   __local_f4__compound_literal_1
+   EOR   __local_f4__l1
    CLC
    ADC   #$FF
    STA   __local_f4__l1
@@ -753,9 +745,7 @@ f2:
    DC.B  $00
    LDA   #$00
    ROL
-   STA   __local_f2__0
-   LDA   __local_f2__13
-   EOR   __local_f2__0
+   EOR   __local_f2__13
    STA   __local_f2__box4
    LDA   #$00
    STA   __local_f2__box4+1

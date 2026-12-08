@@ -264,10 +264,8 @@ f5:
 .or_true@1:
    LDA   #$01
 .or_end@2:
-   STA   $81
-   LDA   $83
    CLC
-   ADC   $81
+   ADC   $83
    STA   $81
    LDA   $82
    ADC   #$00
@@ -606,9 +604,7 @@ main:
 .carry_inc@1:
    LDA   g0
    EOR   g1
-   STA   __local_main__m_0
-   LDA   __local_main__0
-   EOR   __local_main__m_0
+   EOR   __local_main__0
    STA   __local_main__1
    LDA   __local_main__3
    STA   HARGS+2

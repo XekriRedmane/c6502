@@ -269,16 +269,14 @@ f0:
    LDY   #$00
    BEQ   .loop@0_start
 .f0@rot@0:
-   LDA   __local_f0__l0
    CLC
-   ADC   __local_f0__r_6
+   ADC   __local_f0__l0
    STA   __local_f0__l0
    INC   __local_f0__ps
    BNE   .loop@0_start
    INC   __local_f0__1
 .loop@0_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__r_6
    BNE   .f0@rot@0
    LDA   __local_f0__p0
    BMI   .sx_neg@27
@@ -304,9 +302,7 @@ f0:
 .shift_done@30:
    LDA   __local_f0__r_6
    JSR   f3
-   STA   __local_f0__r_4
-   LDA   __local_f0__r_3
-   EOR   __local_f0__r_4
+   EOR   __local_f0__r_3
    CLC
    ADC   g0
    SEC

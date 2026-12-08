@@ -309,9 +309,8 @@ f3:
    TAX
    JMP   .loop@1_start
 .f3@rot@1:
-   LDA   __local_f3__l0
    CLC
-   ADC   __local_f3__r
+   ADC   __local_f3__l0
    STA   __local_f3__l0
    BCC   .carry_inc@3
    INX
@@ -321,7 +320,6 @@ f3:
    INC   __local_f3__2
 .loop@1_start:
    LDA   (__local_f3__ps),Y
-   STA   __local_f3__r
    BNE   .f3@rot@1
    LDA   #$00
    STA   __local_f3__l2_2
@@ -630,20 +628,17 @@ f1:
    LDA   (__zpabi_f1__pp_0),Y
    JSR   ssum
    DC.B  $00
-   PHA
+   STA   __local_f1__2
    STX   __local_f1__1
    SEC
    LDA   #$00
    SBC   __local_f1__py
    JSR   sfwd
    DC.B  $00
+   EOR   __local_f1__2
    STA   __local_f1__r
-   STX   __local_f1__0
-   PLA
-   EOR   __local_f1__r
-   STA   __local_f1__r
-   LDA   __local_f1__1
-   EOR   __local_f1__0
+   TXA
+   EOR   __local_f1__1
    STA   __local_f1__5
    BMI   .sx_neg@26
    LDA   #$00
@@ -743,18 +738,15 @@ f0:
    LDA   #$E8
    JSR   ssum
    DC.B  $41, $00
-   PHA
+   STA   __local_f0__2
    STX   __local_f0__1
    LDA   #$07
    JSR   sfwd
    DC.B  $41, $00
-   STA   __local_f0__0
-   STX   __local_f0__r
-   PLA
-   EOR   __local_f0__0
+   EOR   __local_f0__2
    STA   __local_f0__2
-   LDA   __local_f0__1
-   EOR   __local_f0__r
+   TXA
+   EOR   __local_f0__1
    STA   __local_f0__1
    BMI   .sx_neg@28
    LDA   #$00
@@ -812,9 +804,7 @@ f0:
    LDA   __local_f0__6
    JSR   f3
    DC.B  $41, $00
-   STA   __local_f0__r
-   LDA   __local_f0__6
-   EOR   __local_f0__r
+   EOR   __local_f0__6
    STA   __local_f0__6
    LDA   __local_f0__box3
    STA   __local_f0__2

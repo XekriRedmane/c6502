@@ -452,9 +452,8 @@ f2:
    LDY   #$00
    BEQ   .loop@1_start
 .f2@rot@0:
-   LDA   __local_f2__r_1
    CLC
-   ADC   __local_f2__r_2
+   ADC   __local_f2__r_1
    STA   __local_f2__r_1
    BCC   .carry_inc@0
    INX
@@ -464,7 +463,6 @@ f2:
    INC   __local_f2__2
 .loop@1_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__r_2
    BNE   .f2@rot@0
    LDA   g2
    CLC
@@ -756,9 +754,7 @@ f0:
 .and_false@12:
    LDA   #$00
 .and_end@13:
-   STA   __local_f0__r_5
-   LDA   g0
-   AND   __local_f0__r_5
+   AND   g0
    STA   __local_f0__r_0
    LDA   #$00
    STA   __local_f0__r_1

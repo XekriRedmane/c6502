@@ -265,9 +265,7 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   __local_check__v5
-   EOR   __local_check__0
+   EOR   __local_check__v5
    LDY   #$00
    CMP   __local_check__5
    TYA

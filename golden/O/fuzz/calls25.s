@@ -338,9 +338,7 @@ f4:
    LDA   $86
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDY   #$02
    LDA   (FP),Y
@@ -532,9 +530,7 @@ f3:
    LDA   $85
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDY   #$02
    LDA   (FP),Y
@@ -672,9 +668,8 @@ f2:
    LDY   #$00
    BEQ   .loop@1_start
 .f2@rot@1:
-   LDA   __local_f2__l0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0
    STA   __local_f2__l0
    BCC   .carry_inc@1
    INX
@@ -684,7 +679,6 @@ f2:
    INC   __local_f2__1
 .loop@1_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@1
    LDA   __zpabi_f2__p0_0
    ORA   #$01
@@ -819,13 +813,10 @@ f1:
    LDA   #$FF
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
+   EOR   $C1
    STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
-   STA   $81
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $80
    LDA   $C2
    CLC
@@ -1146,13 +1137,10 @@ main:
    LDA   $C2
    JSR   sfwd
    DC.B  $00
+   EOR   $C1
    STA   $8D
-   STX   $8C
-   LDA   $C1
-   EOR   $8D
-   STA   $8D
-   LDA   $C0
-   EOR   $8C
+   TXA
+   EOR   $C0
    STA   $8C
    LDA   $C2
    CLC
@@ -1282,8 +1270,7 @@ main:
    STA   $8D
    LDA   g0
    STA   $8C
-   LDA   $90
-   EOR   $8C
+   EOR   $90
    STA   $C1
    LDA   $8F
    STA   $C0

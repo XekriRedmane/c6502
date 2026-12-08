@@ -853,9 +853,7 @@ f0:
    ADC   $80
    STA   $C1
    JSR   f3
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $C0
    LDA   $C3
    STA   $80

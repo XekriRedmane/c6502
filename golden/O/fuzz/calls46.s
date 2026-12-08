@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
-__local_f2__0	EQU	$80
 __local_f2__1	EQU	$81
 __local_f2__2	EQU	$82
 
@@ -71,9 +70,7 @@ f2:
    LDA   #$FF
    LDY   #$03
    ORA   (FP),Y
-   STA   __local_f2__0
-   LDA   __local_f2__1
-   EOR   __local_f2__0
+   EOR   __local_f2__1
 
    ; epilogue
    PHA
@@ -532,10 +529,8 @@ f0:
 .and_false@2:
    LDA   #$00
 .and_end@3:
-   STA   $81
-   LDA   $83
    CLC
-   ADC   $81
+   ADC   $83
    STA   $81
    LDA   $82
    ADC   #$00

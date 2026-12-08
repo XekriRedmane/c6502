@@ -81,9 +81,7 @@ check:
    JSR   udivmod16
    LDA   #$01
    AND   v3
-   STA   __local_check__r
-   LDA   HARGS+4
-   EOR   __local_check__r
+   EOR   HARGS+4
    CMP   #$01
    BEQ   .if_end@1
    LDA   __local_check__fail_0

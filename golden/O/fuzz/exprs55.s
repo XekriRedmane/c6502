@@ -36,9 +36,7 @@ check:
 
    LDA   v3
    ORA   v2
-   STA   __local_check__fail_1
-   LDA   v1
-   EOR   __local_check__fail_1
+   EOR   v1
    STA   __local_check__r
    LDA   v1+1
    BMI   .sx_neg@0

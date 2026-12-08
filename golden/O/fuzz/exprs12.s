@@ -134,12 +134,10 @@ check:
    LDA   __zpabi_check__v3_0
 .vthread@0:
    EOR   __zpabi_check__v3_0
-   TAY
+   STA   __local_check__1
    LDA   #$00
    AND   __local_check__v2
-   STA   __local_check__0
-   TYA
-   EOR   __local_check__0
+   EOR   __local_check__1
    BEQ   .if_end@6
    LDA   __local_check__fail_0
    ORA   #$10

@@ -701,12 +701,10 @@ f3:
    LDA   $82
    JSR   f4
    STA   $83
-   STX   $82
-   LDA   $C6
-   EOR   $83
+   EOR   $C6
    STA   $C9
-   LDA   $C1
-   EOR   $82
+   TXA
+   EOR   $C1
    STA   $C8
    LDA   g2
    CLC
@@ -1500,8 +1498,7 @@ f0:
    LDY   #$0C
    EOR   (FP),Y
    STA   $80
-   LDA   #$FF
-   EOR   $80
+   EOR   #$FF
    STA   $C0
    DEY
    LDA   (FP),Y

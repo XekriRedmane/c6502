@@ -175,9 +175,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   STA   __local_check__1
-   LDA   #$01
-   EOR   __local_check__1
+   EOR   #$01
    TAX
    LDA   #$00
    STA   __local_check__0

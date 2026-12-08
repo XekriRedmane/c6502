@@ -504,9 +504,7 @@ f3:
    LDA   $83
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $80
    CLC
    ADC   g0
@@ -923,9 +921,7 @@ f2:
    LDA   $81
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $CB
-   EOR   $80
+   EOR   $CB
    STA   $80
    CLC
    ADC   g0
@@ -1093,10 +1089,8 @@ f1:
 .or_true@7:
    LDA   #$01
 .or_end@8:
-   STA   $81
-   LDA   $83
    CLC
-   ADC   $81
+   ADC   $83
    STA   $81
    LDA   $82
    ADC   #$00
@@ -1178,9 +1172,7 @@ f1:
    LDA   (FP),Y
    EOR   $81
    STA   $C4
-   LDA   #$00
-   EOR   $80
-   STA   $C3
+   STX   $C3
    LDA   #$00
    STA   $C2
    LDY   #$00
@@ -1539,9 +1531,7 @@ f0:
    INY
    STA   (SSP),Y
    JSR   f2
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDY   #$04
    LDA   (FP),Y

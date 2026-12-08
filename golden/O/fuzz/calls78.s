@@ -216,9 +216,7 @@ f2:
    LDA   $82
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C3
-   EOR   $80
+   EOR   $C3
    STA   $87
    LDA   $C2
    STA   $86

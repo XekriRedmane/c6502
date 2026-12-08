@@ -587,13 +587,10 @@ f4:
    LDA   (FP),Y
    JSR   sfwd
    DC.B  $41, $00
-   STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
+   EOR   $C1
    STA   $83
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $80
    BMI   .sx_neg@19
    LDA   #$00
@@ -712,9 +709,7 @@ f4:
    LDA   $82
    CLC
    ADC   $80
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    CLC
    ADC   $81
    CLC
@@ -850,13 +845,10 @@ f2:
    STA   $80
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
-   STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
+   EOR   $C1
    STA   $83
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $82
    BMI   .sx_neg@29
    LDA   #$00
@@ -998,9 +990,7 @@ f2:
    JSR   icall
    LDY   #$07
    LDA   (FP),Y
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $8B
    LDA   $C3
    STA   $8A

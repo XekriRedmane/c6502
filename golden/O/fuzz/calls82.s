@@ -271,10 +271,8 @@ f3:
 .and_false@3:
    LDA   #$00
 .and_end@4:
-   STA   __local_f3__r_1
-   LDA   __local_f3__1
    CLC
-   ADC   __local_f3__r_1
+   ADC   __local_f3__1
    STA   __local_f3__r_1
    LDA   __local_f3__0
    ADC   #$00

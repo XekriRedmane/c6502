@@ -630,9 +630,7 @@ f2:
    INY
    STA   (SSP),Y
    JSR   f3
-   STA   $80
-   LDA   $C4
-   EOR   $80
+   EOR   $C4
    STA   $81
    LDX   $C5
    BEQ   .shift_done@13

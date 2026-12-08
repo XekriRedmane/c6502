@@ -157,9 +157,8 @@ f3:
    LDY   #$00
    BEQ   .loop@0_start
 .f3@rot@0:
-   LDA   __local_f3__l0
    CLC
-   ADC   __local_f3__p0_1
+   ADC   __local_f3__l0
    STA   __local_f3__l0
    BCC   .carry_inc@0
    INX
@@ -169,7 +168,6 @@ f3:
    INC   __local_f3__1
 .loop@0_start:
    LDA   (__local_f3__ps),Y
-   STA   __local_f3__p0_1
    BNE   .f3@rot@0
    TXA
    BMI   .sx_neg@2
@@ -262,16 +260,14 @@ f2:
    DEY
    JMP   .loop@1_start
 .f2@rot@1:
-   LDA   __local_f2__l0
    CLC
-   ADC   __local_f2__r_2
+   ADC   __local_f2__l0
    STA   __local_f2__l0
    INC   __local_f2__ps
    BNE   .loop@1_start
    INC   __local_f2__1
 .loop@1_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__r_2
    BNE   .f2@rot@1
    LDA   g0
    ORA   #$01
@@ -428,9 +424,8 @@ f1:
    LDY   #$00
    BEQ   .loop@2_start
 .f1@rot@2:
-   LDA   __local_f1__l0_0
    CLC
-   ADC   __local_f1__r_5
+   ADC   __local_f1__l0_0
    STA   __local_f1__l0_0
    BCC   .carry_inc@2
    INC   __local_f1__l0_1
@@ -444,7 +439,6 @@ f1:
    INC   __local_f1__1
 .loop@2_start:
    LDA   (__local_f1__ps),Y
-   STA   __local_f1__r_5
    BNE   .f1@rot@2
    LDA   __local_f1__l0_0
    STA   __local_f1__box2

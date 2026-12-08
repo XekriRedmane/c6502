@@ -101,9 +101,7 @@ check:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@0:
-   STA   __local_check__v2
-   LDA   __local_check__v1
-   EOR   __local_check__v2
+   EOR   __local_check__v1
    CMP   #$31
    BEQ   .if_end@8
    LDA   __local_check__fail

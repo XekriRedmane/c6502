@@ -211,7 +211,7 @@ f3:
    ADC   __local_f3__py
    CLC
    ADC   #$01
-   PHA
+   STA   __local_f3__1
    LDA   __local_f3__p0
    AND   #$64
    STA   __zpabi_f4__p0_0
@@ -231,9 +231,7 @@ f3:
    JSR   f4
    LDA   #$00
    ROL
-   STA   __local_f3__0
-   PLA
-   EOR   __local_f3__0
+   EOR   __local_f3__1
    CLC
    ADC   g1
    STA   g1
@@ -679,9 +677,8 @@ f0:
    LDY   #$00
    BEQ   .loop@1_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@0
    INC   __local_f0__l0_1
@@ -691,7 +688,6 @@ f0:
    INC   __local_f0__ps_1
 .loop@1_start:
    LDA   (__local_f0__q),Y
-   STA   __local_f0__0
    BNE   .f0@rot@0
    LDA   g0
    AND   #$07
@@ -757,9 +753,7 @@ f0:
    JSR   f4
    LDA   #$00
    ROL
-   STA   __local_f0__0
-   LDA   __local_f0__l0_0
-   EOR   __local_f0__0
+   EOR   __local_f0__l0_0
    STA   __local_f0__1
    LDA   __local_f0__l0_1
    STA   __local_f0__ps_1

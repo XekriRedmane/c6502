@@ -442,16 +442,14 @@ f0:
    LDY   #$00
    BEQ   .loop@0_start
 .f0@rot@0:
-   LDA   __local_f0__l0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0
    STA   __local_f0__l0
    INC   __local_f0__ps
    BNE   .loop@0_start
    INC   __local_f0__6
 .loop@0_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__0
    BNE   .f0@rot@0
    LDA   g0
    CMP   __zpabi_f1__p1_1
@@ -490,13 +488,10 @@ f0:
    STA   __zpabi_f1__p3_1
    LDA   __local_f0__3
    JSR   f1
+   EOR   __local_f0__5
    STA   __local_f0__0
-   STX   __local_f0__l0
-   LDA   __local_f0__5
-   EOR   __local_f0__0
-   STA   __local_f0__0
-   LDA   __local_f0__4
-   EOR   __local_f0__l0
+   TXA
+   EOR   __local_f0__4
    STA   __zpabi_f1__p1_1
    LDA   __local_f0__0
    LSR

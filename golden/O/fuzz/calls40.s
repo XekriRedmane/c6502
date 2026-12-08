@@ -283,9 +283,7 @@ f4:
    LDA   $84
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    CLC
    ADC   g2
    STA   g2
@@ -812,13 +810,10 @@ f1:
    LDA   $C2
    JSR   sfwd
    DC.B  $41, $00
-   STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
+   EOR   $C1
    STA   $C1
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $C0
    LDA   #<f5
    STA   $82

@@ -417,9 +417,8 @@ f4:
    INC   __local_f4__l0_3
    BCS   .loop@0_start
 .f4@rot@0:
-   LDA   __local_f4__l0_0
    CLC
-   ADC   __local_f4__0
+   ADC   __local_f4__l0_0
    STA   __local_f4__l0_0
    BCC   .carry_inc@2
    INX
@@ -434,7 +433,6 @@ f4:
 .loop@0_start:
    LDY   #$00
    LDA   (__local_f4__ps),Y
-   STA   __local_f4__0
    BNE   .f4@rot@0
    LDA   g0
    AND   #$07
@@ -1305,9 +1303,7 @@ f0:
    INY
    STA   (SSP),Y
    JSR   f3
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $83
    BMI   .sx_neg@37
    LDA   #$00

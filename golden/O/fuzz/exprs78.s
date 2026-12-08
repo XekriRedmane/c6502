@@ -45,7 +45,7 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   TAX
+   STA   __local_check__r_1
    LDA   v4
    CLC
    SBC   v3
@@ -57,9 +57,7 @@ check:
    SBC   #$00
    LDA   #$00
    ROL
-   STA   __local_check__fail
-   TXA
-   EOR   __local_check__fail
+   EOR   __local_check__r_1
    STA   __local_check__fail
    TYA
    CMP   __local_check__fail

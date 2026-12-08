@@ -39,6 +39,7 @@ __local_f0__2	EQU	$9B
 __local_f0__3	EQU	$9C
 __local_f0__6	EQU	$9F
 __local_f0__7	EQU	$A0
+__local_f0__8	EQU	$A1
 __local_f0__box1	EQU	$A4
 __local_f1__1	EQU	$A7
 __local_f1__2	EQU	$A8
@@ -189,7 +190,7 @@ f0:
    ADC   HARGS+12
    STA   __local_f0__2
    LDA   g2
-   PHA
+   STA   __local_f0__8
    LDA   g2+1
    AND   #$7F
    STA   __local_f0__7
@@ -225,9 +226,7 @@ f0:
    JSR   f1
    LDA   #$00
    ROL
-   STA   __zpabi_f2__p0_1
-   PLA
-   EOR   __zpabi_f2__p0_1
+   EOR   __local_f0__8
    TAY
    LDA   __local_f0__7
    AND   #$7F
@@ -279,9 +278,7 @@ f0:
    LDX   #$FC
    LDA   #$18
    JSR   f2
-   STA   __zpabi_f2__p0_1
-   LDA   #$E8
-   EOR   __zpabi_f2__p0_1
+   EOR   #$E8
    STA   __local_f0__1
    BMI   .sx_neg@12
    LDA   #$00

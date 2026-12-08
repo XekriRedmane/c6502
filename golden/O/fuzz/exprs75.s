@@ -240,9 +240,7 @@ check:
    SBC   v2+3
    TXA
    ROL
-   STA   __local_check__r_3
-   LDA   #$FF
-   EOR   __local_check__r_3
+   EOR   #$FF
    STA   __local_check__r_0
    TYA
    CMP   __local_check__r_0

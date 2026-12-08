@@ -499,9 +499,7 @@ f1:
    INY
    STA   (SSP),Y
    JSR   f2
-   STA   $85
-   LDA   #$E8
-   EOR   $85
+   EOR   #$E8
    STA   $C0
    CLC
    ADC   g1

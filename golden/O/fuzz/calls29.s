@@ -233,12 +233,10 @@ f1:
    LDA   #$00
    ROL
    EOR   #$01
-   TAY
+   STA   __local_f1__1
    LDA   __local_f1__2
    EOR   #$E8
-   STA   __local_f1__0
-   TYA
-   EOR   __local_f1__0
+   EOR   __local_f1__1
    RTS
 
 f0:
@@ -338,9 +336,7 @@ f0:
    LDA   $83
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    CLC
    ADC   g0
    STA   g0

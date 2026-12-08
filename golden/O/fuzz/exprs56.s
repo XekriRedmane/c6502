@@ -153,16 +153,14 @@ check:
    SBC   __zpabi_check__v5_1
    TYA
    ROL
-   TAX
+   STA   __local_check__1
    LDA   #$0E
    CMP   __zpabi_check__v1_0
    LDA   #$0C
    SBC   __zpabi_check__v1_1
    TYA
    ROL
-   STA   __local_check__0
-   TXA
-   EOR   __local_check__0
+   EOR   __local_check__1
    STA   __local_check__0
    LDA   #$07
    SEC

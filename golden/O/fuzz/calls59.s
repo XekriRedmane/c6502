@@ -1426,13 +1426,10 @@ f0:
    INY
    STA   (SSP),Y
    JSR   f2
+   EOR   $C6
    STA   $81
-   STX   $80
-   LDA   $C6
-   EOR   $81
-   STA   $81
-   LDA   $C5
-   EOR   $80
+   TXA
+   EOR   $C5
    STA   $80
    LDA   g0
    CLC

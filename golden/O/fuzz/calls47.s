@@ -185,13 +185,10 @@ f4:
    ROL
    JSR   sfwd
    DC.B  $00
+   EOR   __local_f4__3
    STA   __local_f4__0
-   STX   __local_f4__1
-   LDA   __local_f4__3
-   EOR   __local_f4__0
-   STA   __local_f4__0
-   LDA   __local_f4__2
-   EOR   __local_f4__1
+   TXA
+   EOR   __local_f4__2
    STA   __local_f4__1
    LDY   #$03
    LDA   (FP),Y

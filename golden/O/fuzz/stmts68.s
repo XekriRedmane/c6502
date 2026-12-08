@@ -670,10 +670,8 @@ main:
    LDA   gs6+5
    CLC
    ADC   #$81
-   STA   __local_main__0
    STA   gs6+5
-   LDA   ga5+1
-   EOR   __local_main__0
+   EOR   ga5+1
    STA   ga5
    LDA   #$FF
    STA   __zpabi_mix__v_0

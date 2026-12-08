@@ -52,7 +52,6 @@ __local_f1__l1	EQU	$98
 __local_f1__10	EQU	$9A
 __local_f1__11	EQU	$9B
 __local_f2__0	EQU	$9C
-__local_f3__0	EQU	$9C
 __local_f2__1	EQU	$9D
 __local_f3__l0	EQU	$9D
 __local_f3__ps	EQU	$9E
@@ -141,9 +140,7 @@ f4:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   STA   __local_f4__0
-   LDA   __local_f4__2
-   EOR   __local_f4__0
+   EOR   __local_f4__2
    STA   __local_f4__10
    LDA   __local_f4__1
    STA   __local_f4__9
@@ -368,16 +365,14 @@ f3:
    LDY   #$00
    BEQ   .loop@0_start
 .f3@rot@0:
-   LDA   __local_f3__l0
    CLC
-   ADC   __local_f3__0
+   ADC   __local_f3__l0
    STA   __local_f3__l0
    INC   __local_f3__ps
    BNE   .loop@0_start
    INC   __local_f3__1
 .loop@0_start:
    LDA   (__local_f3__ps),Y
-   STA   __local_f3__0
    BNE   .f3@rot@0
    LDX   g0+1
    LDA   __local_f3__1
@@ -695,9 +690,7 @@ f1:
    LDX   #$00
    TYA
    JSR   f2
-   STA   __local_f1__0
-   LDA   __local_f1__11
-   EOR   __local_f1__0
+   EOR   __local_f1__11
    JSR   f4@run6
    SEC
    LDA   #$00
@@ -876,9 +869,7 @@ f0:
    LDA   HARGS+3
    LDX   #$00
    JSR   f5
-   STA   __local_f0__0
-   LDA   __local_f0__9
-   EOR   __local_f0__0
+   EOR   __local_f0__9
    JSR   f4@run6
    LDA   __local_f0__8
    BEQ   .cmp_end@48

@@ -111,9 +111,7 @@ check:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   STA   __local_check__0
-   LDA   __local_check__1
-   EOR   __local_check__0
+   EOR   __local_check__1
    LDX   #$00
    CMP   __zpabi_check__v5_0
    TXA

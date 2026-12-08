@@ -323,9 +323,8 @@ f4:
    STA   __local_f4__l0_3
    BEQ   .loop@0_start
 .f4@rot@0:
-   LDA   __local_f4__l0_0
    CLC
-   ADC   __local_f4__0
+   ADC   __local_f4__l0_0
    STA   __local_f4__l0_0
    BCC   .carry_inc@1
    INC   __local_f4__l0_1
@@ -339,7 +338,6 @@ f4:
    INC   __local_f4__ps_1
 .loop@0_start:
    LDA   (__local_f4__q),Y
-   STA   __local_f4__0
    BNE   .f4@rot@0
    LDA   __zpabi_f4__p0
    BMI   .sx_neg@1
@@ -520,16 +518,14 @@ f3:
    LDY   #$00
    BEQ   .loop@1_start
 .f3@rot@1:
-   LDA   __local_f3__l0
    CLC
-   ADC   __local_f3__compound_literal
+   ADC   __local_f3__l0
    STA   __local_f3__l0
    INC   __local_f3__ps
    BNE   .loop@1_start
    INC   __local_f3__4
 .loop@1_start:
    LDA   (__local_f3__ps),Y
-   STA   __local_f3__compound_literal
    BNE   .f3@rot@1
    LDA   __local_f3__l0
    STA   __local_f3__box4
@@ -699,9 +695,7 @@ f2:
    DC.B  $41, $00
    LDA   #$00
    ROL
-   STA   __local_f2__0
-   LDA   __local_f2__3
-   EOR   __local_f2__0
+   EOR   __local_f2__3
    CLC
    ADC   __local_f2__box4
    STA   HARGS
@@ -1011,9 +1005,8 @@ f0:
    LDY   #$00
    BEQ   .loop@2_start
 .f0@rot@2:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __zpabi_f4__p2_0
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@4
    INC   __local_f0__l0_1
@@ -1094,9 +1087,7 @@ f0:
    DC.B  $7F, $05, $78, $00
    LDA   #$00
    ROL
-   STA   __zpabi_f4__p2_0
-   LDA   __local_f0__l0_0
-   EOR   __zpabi_f4__p2_0
+   EOR   __local_f0__l0_0
    STA   __zpabi_f4__p0
    LDA   __local_f0__box4
    STA   __local_f0__q

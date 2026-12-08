@@ -180,9 +180,7 @@ check:
 .and_false@7:
    LDA   #$00
 .and_end@8:
-   STA   __local_check__1
-   LDA   __local_check__3
-   AND   __local_check__1
+   AND   __local_check__3
    LDY   #$00
    ORA   #$00
    BEQ   .if_end@9

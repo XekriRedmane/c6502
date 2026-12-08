@@ -523,9 +523,7 @@ tune_player:
    BCC   .if_else@4
    JSR   step_prng
    AND   TUNE_PRNG_MASK
-   STA   __local_tune_player__strength
-   LDA   __local_tune_player__tune
-   EOR   __local_tune_player__strength
+   EOR   __local_tune_player__tune
    STA   __local_tune_player__strength
    INC   TUNE_PC
    BNE   .inc_done@0

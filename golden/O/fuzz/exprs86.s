@@ -135,9 +135,7 @@ check:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   STA   __local_check__0
-   LDA   __local_check__v0
-   EOR   __local_check__0
+   EOR   __local_check__v0
    ORA   __local_check__2
    BNE   .if_end@8
 .check@ssa_block@9:
@@ -162,9 +160,7 @@ check:
    SBC   __zpabi_check__v2_5
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   __zpabi_check__v5_0
-   EOR   __local_check__0
+   EOR   __zpabi_check__v5_0
    STA   __local_check__9
    LDA   __zpabi_check__v5_1
    STA   __local_check__8

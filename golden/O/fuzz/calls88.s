@@ -592,20 +592,12 @@ f3:
    LDX   __local_f3__6
    LDY   #$07
    JSR   f4
-   STA   __local_f3__1
-   STX   __local_f3__0
-   LDA   __local_f3__8
-   EOR   __local_f3__1
-   STA   __local_f3__3
-   LDA   #$00
-   EOR   __local_f3__0
-   STA   __local_f3__2
-   LDA   g0
+   EOR   __local_f3__8
    CLC
-   ADC   __local_f3__3
+   ADC   g0
    STA   g0
-   LDA   g0+1
-   ADC   __local_f3__2
+   TXA
+   ADC   g0+1
    STA   g0+1
    BCC   .carry_inc@5
    INC   g0+2
@@ -723,9 +715,8 @@ f0:
    STA   (__zpabi_f0__pp_0),Y
    JMP   .loop@4_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@3
    INC   __local_f0__l0_1
@@ -735,7 +726,6 @@ f0:
    INC   __local_f0__ps_1
 .loop@4_start:
    LDA   (__local_f0__q),Y
-   STA   __local_f0__0
    BNE   .f0@rot@0
    LDA   __local_f0__l0_0
    STA   __local_f0__box3

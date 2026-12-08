@@ -252,9 +252,8 @@ f4:
    STA   __local_f4__6
    BNE   .loop@1_start
 .f4@rot@0:
-   LDA   __local_f4__l0_0
    CLC
-   ADC   __local_f4__0
+   ADC   __local_f4__l0_0
    STA   __local_f4__l0_0
    BCC   .carry_inc@0
    INC   __local_f4__l0_1
@@ -269,7 +268,6 @@ f4:
 .loop@1_start:
    LDY   #$00
    LDA   (__local_f4__q),Y
-   STA   __local_f4__0
    BNE   .f4@rot@0
    LDA   __local_f4__l0_0
    STA   __local_f4__box5
@@ -343,9 +341,7 @@ f4:
    LDA   __local_f4__q
    JSR   f5
    DC.B  $48, $45, $4C, $4C, $4F, $00
-   STA   __local_f4__0
-   LDA   __local_f4__l0_0
-   EOR   __local_f4__0
+   EOR   __local_f4__l0_0
    STA   __local_f4__5
    LDA   __local_f4__l0_1
    STA   __local_f4__4
@@ -452,9 +448,8 @@ f2:
    STA   __local_f2__l0_3
    BEQ   .loop@2_start
 .f2@rot@1:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    STA   __local_f2__l0_0
    BCC   .carry_inc@1
    INC   __local_f2__l0_1
@@ -468,7 +463,6 @@ f2:
    INC   __local_f2__9
 .loop@2_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@1
    JSR   f4
    DC.B  $48, $45, $4C, $4C, $4F, $00

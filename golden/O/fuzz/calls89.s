@@ -695,9 +695,7 @@ f0:
 .or_true@3:
    LDA   #$01
 .or_end@4:
-   STA   $81
-   LDA   $85
-   ORA   $81
+   ORA   $85
    STA   $C3
    LDA   $84
    STA   $C2

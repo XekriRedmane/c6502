@@ -310,9 +310,7 @@ f4:
    LDA   $C1
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   #$07
-   EOR   $80
+   EOR   #$07
    CLC
    ADC   g2
    STA   g2

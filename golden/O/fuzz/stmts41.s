@@ -353,10 +353,8 @@ f20:
    STY   gs5+6
    LDA   gs5+7
    EOR   #$03
-   STA   __local_f20__0
    STA   gs5+7
-   LDA   gs5+1
-   EOR   __local_f20__0
+   EOR   gs5+1
    AND   #$07
    CMP   #$06
    BEQ   .case@3

@@ -271,9 +271,8 @@ f2:
    LDY   #$00
    BEQ   .loop@1_start
 .f2@rot@0:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    BCC   .carry_inc@0
    INC   __local_f2__l0_1
    BNE   .carry_inc@0
@@ -299,7 +298,6 @@ f2:
    INC   __local_f2__ps_1
 .loop@1_start:
    LDA   (__local_f2__ps_0),Y
-   STA   __local_f2__0
    BNE   .f2@rot@0
    LDA   __local_f2__p2
    BMI   .sx_neg@14

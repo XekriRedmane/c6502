@@ -445,10 +445,8 @@ f2:
 .or_true@7:
    LDA   #$01
 .or_end@8:
-   STA   $81
-   LDA   $83
    CLC
-   ADC   $81
+   ADC   $83
    STA   $81
    LDA   $82
    ADC   #$00
@@ -577,14 +575,9 @@ f1:
    SBC   $80
    STA   $C0
    JSR   f5
-   STA   $81
-   STX   $80
-   LDA   $C0
-   EOR   $81
+   EOR   $C0
    STA   $C1
-   LDA   #$00
-   EOR   $80
-   STA   $C0
+   STX   $C0
    LDA   g0
    STA   $81
    LDA   g0+1
@@ -593,8 +586,8 @@ f1:
    CLC
    ADC   $C1
    STA   g0
-   LDA   $80
-   ADC   $C0
+   TXA
+   ADC   $80
    STA   g0+1
    LDA   g2
    STA   $81
@@ -604,8 +597,8 @@ f1:
    CLC
    ADC   $C1
    STA   $81
-   LDA   $80
-   ADC   $C0
+   TXA
+   ADC   $80
    STA   $80
    SEC
    LDA   SSP

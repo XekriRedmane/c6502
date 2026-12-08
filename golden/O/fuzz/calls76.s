@@ -1108,9 +1108,8 @@ f0:
    LDY   #$00
    BEQ   .loop@0_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__r
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@0
    INX
@@ -1124,7 +1123,6 @@ f0:
    INC   __local_f0__2
 .loop@0_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__r
    BNE   .f0@rot@0
    LDX   __zpabi_f0__p0_1
    LDA   __local_f0__2

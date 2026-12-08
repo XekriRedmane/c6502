@@ -453,16 +453,14 @@ f0:
    LDY   #$00
    BEQ   .loop@1_start
 .f0@rot@1:
-   LDA   __local_f0__l0
    CLC
-   ADC   __local_f0__r
+   ADC   __local_f0__l0
    STA   __local_f0__l0
    INC   __local_f0__ps
    BNE   .loop@1_start
    INC   __local_f0__2
 .loop@1_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__r
    BNE   .f0@rot@1
    LDA   #$FF
    JSR   ssum

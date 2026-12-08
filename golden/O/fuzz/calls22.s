@@ -488,9 +488,7 @@ f2:
    LDA   $C7
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C9
-   EOR   $80
+   EOR   $C9
    STA   $81
    LDY   #$0B
    LDA   (FP),Y

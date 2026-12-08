@@ -523,13 +523,10 @@ f2:
    LDA   $80
    JSR   sfwd
    DC.B  $C1, $FF, $00
+   EOR   $C1
    STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
-   STA   $81
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $80
    LDA   $C3
    CLC
@@ -549,11 +546,10 @@ f2:
    JSR   icall
    STA   $81
    STX   $80
-   LDA   $C5
-   EOR   $81
+   EOR   $C5
    STA   $C3
-   LDA   $C4
-   EOR   $80
+   TXA
+   EOR   $C4
    STA   $C2
    LDA   g1
    CLC

@@ -578,10 +578,8 @@ main:
    LDA   #$01
 .or_end@9:
    AND   #$81
-   STA   __local_main__l38
    STA   ga6
-   LDA   g1
-   EOR   __local_main__l38
+   EOR   g1
    STA   gs7+1
    LDA   #$FF
    STA   __zpabi_f10__p12_0

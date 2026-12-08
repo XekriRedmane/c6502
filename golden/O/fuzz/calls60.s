@@ -318,13 +318,10 @@ f1:
 .or_end@9:
    JSR   sfwd
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   EOR   __local_f1__it_1
    STA   __zpabi_f4__p0_2
-   STX   __local_f1__t0_0
-   LDA   __local_f1__it_1
-   EOR   __zpabi_f4__p0_2
-   STA   __zpabi_f4__p0_2
-   LDA   __local_f1__t0_1
-   EOR   __local_f1__t0_0
+   TXA
+   EOR   __local_f1__t0_1
    STA   __local_f1__t0_0
    LDA   __local_f1__l0_1
    CLC

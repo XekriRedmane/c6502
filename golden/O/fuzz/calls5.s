@@ -288,9 +288,7 @@ f2:
    STA   __zpabi_f3__p1
    LDA   __local_f2__t0
    JSR   f3
-   STA   __local_f2__t0
-   LDA   __local_f2__it_0
-   EOR   __local_f2__t0
+   EOR   __local_f2__it_0
    STA   __local_f2__l1_1
    LDA   __local_f2__it_1
    STA   __local_f2__l1_2
@@ -413,9 +411,8 @@ f0:
    INC   __local_f0__l0_3
    BCS   .loop@2_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__r
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@3
    INC   __local_f0__l0_1
@@ -430,7 +427,6 @@ f0:
 .loop@2_start:
    LDY   #$00
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__r
    BNE   .f0@rot@0
    LDA   g1+3
    CMP   __local_f0__l0_3

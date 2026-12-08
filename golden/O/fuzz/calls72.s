@@ -358,9 +358,7 @@ f1:
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
-   STA   $80
-   LDA   $82
-   EOR   $80
+   EOR   $82
    STA   $D0
    LDA   $81
    STA   $CF
@@ -481,13 +479,10 @@ f1:
    LDA   HARGS+2
    STA   $80
    JSR   sfwd@str0
-   STA   $81
-   STX   $80
-   LDA   $C1
-   EOR   $81
+   EOR   $C1
    STA   $87
-   LDA   $C0
-   EOR   $80
+   TXA
+   EOR   $C0
    STA   $86
    BMI   .sx_neg@23
    LDA   #$00

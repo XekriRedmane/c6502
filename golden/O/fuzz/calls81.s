@@ -32,7 +32,6 @@ __local_main__3	EQU	$8B
 __zpabi_f4__p1_3	EQU	$8B
 __zpabi_f4__p2_0	EQU	$8C
 __zpabi_f4__p2_1	EQU	$8D
-__local_f2__0	EQU	$8E
 __local_f0__0	EQU	$8F
 __local_f0__l0_3	EQU	$90
 __local_f0__l0_2	EQU	$91
@@ -247,9 +246,8 @@ f2:
    LDY   #$00
    BEQ   .loop@2_start
 .f2@rot@0:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    STA   __local_f2__l0_0
    BCC   .carry_inc@0
    INC   __local_f2__l0_1
@@ -263,7 +261,6 @@ f2:
    INC   __local_f2__ps_1
 .loop@2_start:
    LDA   (__local_f2__q),Y
-   STA   __local_f2__0
    BNE   .f2@rot@0
    LDA   __local_f2__l0_0
    STA   __local_f2__box4
@@ -399,10 +396,8 @@ f1:
 .or_true@4:
    LDA   #$01
 .or_end@5:
-   STA   $81
-   LDA   g0
    CLC
-   ADC   $81
+   ADC   g0
    STA   $C0
    LDY   #$0B
    LDA   (FP),Y
@@ -657,9 +652,8 @@ f0:
    LDY   #$00
    BEQ   .loop@3_start
 .f0@rot@1:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@1
    INX
@@ -673,7 +667,6 @@ f0:
    INC   __local_f0__ps_1
 .loop@3_start:
    LDA   (__local_f0__q),Y
-   STA   __local_f0__0
    BNE   .f0@rot@1
    LDA   g0
    ORA   #$01

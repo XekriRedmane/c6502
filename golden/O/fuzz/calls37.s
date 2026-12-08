@@ -241,9 +241,8 @@ f2:
    LDY   #$00
    BEQ   .loop@1_start
 .f2@rot@1:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    STA   __local_f2__l0_0
    BCC   .carry_inc@2
    INX
@@ -257,7 +256,6 @@ f2:
    INC   __local_f2__2
 .loop@1_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@1
    LDA   g1
    CMP   #$07
@@ -306,10 +304,8 @@ f2:
 .or_true@0:
    LDA   #$01
 .or_end@1:
-   STA   __local_f2__l0_3
-   LDA   g1
    CLC
-   ADC   __local_f2__l0_3
+   ADC   g1
    STA   __local_f2__l0_0
    LDA   g1+1
    ADC   #$00
@@ -343,9 +339,7 @@ f1:
    LDA   #$00
    SEC
    SBC   __local_f1__p1
-   STA   __local_f1__l1
-   LDA   __zpabi_f1__p2
-   EOR   __local_f1__l1
+   EOR   __zpabi_f1__p2
    STA   __local_f1__2
    TXA
    BEQ   .lnot_true@13
@@ -421,9 +415,7 @@ f1:
    LDA   __local_f1__3
    EOR   #$05
 .if_end@2:
-   STA   __local_f1__l1
-   LDA   #$07
-   EOR   __local_f1__l1
+   EOR   #$07
    STA   __local_f1__2
    LDX   #$03
 .f1@reroll@0:

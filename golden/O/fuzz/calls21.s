@@ -591,9 +591,7 @@ f1:
    JSR   f2
    LDA   #$00
    ROL
-   STA   $80
-   LDA   $C0
-   EOR   $80
+   EOR   $C0
    STA   $81
    LDY   #$03
    LDA   (FP),Y

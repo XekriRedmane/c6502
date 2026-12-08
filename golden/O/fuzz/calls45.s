@@ -906,9 +906,7 @@ f1:
    LDA   $C5
    STA   DPTR+1
    JSR   icall
-   STA   $80
-   LDA   $C6
-   EOR   $80
+   EOR   $C6
    STA   $81
    LDY   #$0A
    LDA   (FP),Y
@@ -1054,9 +1052,8 @@ f0:
    LDY   #$00
    BEQ   .loop@1_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__r_6
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@1
    INC   __local_f0__l0_1
@@ -1066,7 +1063,6 @@ f0:
    INC   __local_f0__r_3
 .loop@1_start:
    LDA   (__local_f0__ps_0),Y
-   STA   __local_f0__r_6
    BNE   .f0@rot@0
    LDA   __local_f0__l0_0
    STA   __local_f0__box2

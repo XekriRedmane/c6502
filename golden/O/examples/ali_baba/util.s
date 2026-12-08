@@ -948,8 +948,7 @@ compute_checksum:
    CLC
    ADC   __local_compute_checksum__0
    STA   __local_compute_checksum__hi
-   LDA   __local_compute_checksum__lo
-   EOR   __local_compute_checksum__hi
+   EOR   __local_compute_checksum__lo
    STA   __local_compute_checksum__lo
    LDA   __local_compute_checksum__p_1
    CMP   __zpabi_compute_checksum__end_1

@@ -53,7 +53,6 @@ __local_f3__5	EQU	$92
 __local_f3__it_1	EQU	$93
 __local_f3__it_0	EQU	$94
 __local_main__8	EQU	$94
-__local_f0__0	EQU	$97
 __local_f3__l0	EQU	$99
 __local_f3__ps	EQU	$9A
 __local_f3__6	EQU	$9B
@@ -332,9 +331,8 @@ f4:
    LDY   #$00
    BEQ   .loop@1_start
 .f4@rot@1:
-   LDA   __local_f4__l0_0
    CLC
-   ADC   __local_f4__compound_literal_2
+   ADC   __local_f4__l0_0
    STA   __local_f4__l0_0
    BCC   .carry_inc@1
    INC   __local_f4__l0_1
@@ -348,7 +346,6 @@ f4:
    INC   __local_f4__3
 .loop@1_start:
    LDA   (__local_f4__ps),Y
-   STA   __local_f4__compound_literal_2
    BNE   .f4@rot@1
    LDA   #$00
    STA   __local_f4__it_0
@@ -621,16 +618,14 @@ f3:
    CMP   #$01
    RTS
 .f3@rot@2:
-   LDA   __local_f3__l0
    CLC
-   ADC   __local_f3__0
+   ADC   __local_f3__l0
    STA   __local_f3__l0
    INC   __local_f3__ps
    BNE   .loop@3_start
    INC   __local_f3__6
 .loop@3_start:
    LDA   (__local_f3__ps),Y
-   STA   __local_f3__0
    BNE   .f3@rot@2
    LDA   #$00
    STA   __local_f3__it_0
@@ -774,9 +769,7 @@ f0:
    STA   __zpabi_f1__p2_0
    LDY   #$00
    JSR   f1
-   STA   __local_f0__0
-   LDA   __local_f0__p0_0
-   EOR   __local_f0__0
+   EOR   __local_f0__p0_0
    PHA
    LDX   #>__local_f0__addr_%170
    LDA   #<__local_f0__addr_%170

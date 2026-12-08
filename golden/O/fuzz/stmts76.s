@@ -259,9 +259,7 @@ f9:
    SBC   g2+1
    LDA   #$00
    ROL
-   STA   __local_f9__p12
-   LDA   __local_f9__1
-   EOR   __local_f9__p12
+   EOR   __local_f9__1
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_2

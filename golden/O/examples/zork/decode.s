@@ -550,8 +550,7 @@ branch:
    LDA   __local_branch__hi
 .if_end@15:
    STA   __local_branch__offset_1
-   LDA   __local_branch__condition
-   ORA   __local_branch__offset_1
+   ORA   __local_branch__condition
    BNE   .if_end@18
    LDX   #$00
    TXA

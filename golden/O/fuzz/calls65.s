@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
 g1	EQU	$28
-__local_f4__0	EQU	$80
 __zpabi_f0__p0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
 __local_f4__1	EQU	$81
@@ -165,9 +164,7 @@ f4:
    JSR   f5
    LDA   #$00
    ROL
-   STA   __local_f4__0
-   LDA   __local_f4__2
-   EOR   __local_f4__0
+   EOR   __local_f4__2
    STA   __local_f4__5
    PLA
    STA   __local_f4__4

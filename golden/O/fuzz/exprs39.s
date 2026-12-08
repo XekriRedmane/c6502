@@ -212,9 +212,7 @@ check:
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
-   STA   __local_check__0
-   LDA   __local_check__v0_0
-   EOR   __local_check__0
+   EOR   __local_check__v0_0
    CLC
    SBC   #$00
    LDA   __local_check__v0_1

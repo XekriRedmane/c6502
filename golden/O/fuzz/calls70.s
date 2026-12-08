@@ -441,9 +441,8 @@ f0:
    LDY   #$00
    BEQ   .loop@0_start
 .f0@rot@0:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__t0_0
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@1
    INC   __local_f0__l0_1
@@ -457,7 +456,6 @@ f0:
    LDA   __local_f0__t0_1
    STA   DPTR+1
    LDA   (__local_f0__q),Y
-   STA   __local_f0__t0_0
    BNE   .f0@rot@0
    LDA   __local_f0__l0_1
    BMI   .sx_neg@14

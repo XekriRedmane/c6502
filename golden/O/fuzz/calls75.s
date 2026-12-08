@@ -39,7 +39,6 @@ __zpabi_f2__p1_3	EQU	$8D
 __zpabi_f4__p2_3	EQU	$8D
 __zpabi_f5__p0_0	EQU	$8E
 __zpabi_f5__p0_1	EQU	$8F
-__local_f0__0	EQU	$90
 __zpabi_f5__p1_0	EQU	$90
 __local_f0__l0_3	EQU	$91
 __zpabi_f5__p1_1	EQU	$91
@@ -437,9 +436,8 @@ f2:
    LDY   #$00
    BEQ   .loop@1_start
 .f2@rot@1:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    STA   __local_f2__l0_0
    BCC   .carry_inc@2
    INC   __local_f2__l0_1
@@ -453,7 +451,6 @@ f2:
    INC   __local_f2__3
 .loop@1_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@1
    LDA   __local_f2__l0_0
    STA   __local_f2__box4
@@ -566,9 +563,8 @@ f0:
    LDY   #$00
    BEQ   .loop@2_start
 .f0@rot@2:
-   LDA   __local_f0__l0_0
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__l0_0
    STA   __local_f0__l0_0
    BCC   .carry_inc@3
    INX
@@ -582,7 +578,6 @@ f0:
    INC   __local_f0__4
 .loop@2_start:
    LDA   (__local_f0__ps),Y
-   STA   __local_f0__0
    BNE   .f0@rot@2
    LDA   g1
    CMP   g1

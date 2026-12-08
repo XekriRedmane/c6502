@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 g0	EQU	$26
-__local_f2__0	EQU	$80
 __zpabi_f0__pp_0	EQU	$80
 __zpabi_f3__p0_0	EQU	$80
 __zpabi_f5__p0_0	EQU	$80
@@ -194,9 +193,8 @@ f2:
    DEY
    BEQ   .loop@0_start
 .f2@rot@0:
-   LDA   __local_f2__l0_0
    CLC
-   ADC   __local_f2__0
+   ADC   __local_f2__l0_0
    STA   __local_f2__l0_0
    BCC   .carry_inc@1
    INX
@@ -210,7 +208,6 @@ f2:
    INC   __local_f2__1
 .loop@0_start:
    LDA   (__local_f2__ps),Y
-   STA   __local_f2__0
    BNE   .f2@rot@0
    LDA   __local_f2__1
    PHA

@@ -133,9 +133,7 @@ f4:
 .and_false@0:
    LDA   #$00
 .and_end@1:
-   STA   __local_f4__l0_3
-   LDA   g0
-   ORA   __local_f4__l0_3
+   ORA   g0
    ORA   g0+1
    BNE   .or_true@2
    LDA   #$00
@@ -143,10 +141,8 @@ f4:
 .or_true@2:
    LDA   #$01
 .or_end@3:
-   STA   __local_f4__l0_3
-   LDA   __local_f4__py
    CLC
-   ADC   __local_f4__l0_3
+   ADC   __local_f4__py
    STA   __local_f4__l0_3
    LDA   #$00
    ADC   #$00
@@ -179,9 +175,8 @@ f4:
    LDY   #$00
    BEQ   .loop@0_start
 .f4@rot@0:
-   LDA   __local_f4__l0_0
    CLC
-   ADC   __local_f4__0
+   ADC   __local_f4__l0_0
    BCC   .carry_inc@1
    INC   __local_f4__l0_1
    BNE   .carry_inc@1
@@ -203,7 +198,6 @@ f4:
    INC   __local_f4__ps_1
 .loop@0_start:
    LDA   (__local_f4__q),Y
-   STA   __local_f4__0
    BNE   .f4@rot@0
    SEC
    LDA   #$00

@@ -316,7 +316,7 @@ f2:
    ORA   __local_f2__3
    JSR   ssum
    DC.B  $7F, $05, $78, $00
-   PHA
+   STA   __local_f2__1
    LDA   g0
    STA   HARGS+1
    LDA   __local_f2__p1_0
@@ -325,9 +325,7 @@ f2:
    LDA   HARGS+2
    JSR   sfwd
    DC.B  $00
-   STA   __local_f2__0
-   PLA
-   EOR   __local_f2__0
+   EOR   __local_f2__1
    CLC
    ADC   __local_f2__3
    STA   __local_f2__box3
@@ -582,9 +580,7 @@ f0:
    LDX   #$00
    TYA
    JSR   f2
-   STA   __local_f0__0
-   LDA   __local_f0__4
-   EOR   __local_f0__0
+   EOR   __local_f0__4
    STA   __local_f0__2
    LDA   __local_f0__3
    STA   __local_f0__1

@@ -60,7 +60,6 @@ __local_f1__0	EQU	$9C
 __local_f1__p0	EQU	$A2
 __local_f1__addr_%175	EQU	$A3
 __local_f2__0	EQU	$AA
-__local_f3__compound_literal_6	EQU	$AA
 __local_f2__1	EQU	$AB
 __local_f3__compound_literal_5	EQU	$AB
 __local_f3__compound_literal_4	EQU	$AC
@@ -231,9 +230,7 @@ f3:
    LDX   #$00
    LDA   __local_f3__compound_literal_2
    JSR   f5
-   STA   __local_f3__compound_literal_6
-   LDA   __local_f3__compound_literal_2
-   EOR   __local_f3__compound_literal_6
+   EOR   __local_f3__compound_literal_2
    STA   __local_f3__compound_literal_3
    STA   __local_f3__box4
    LDA   #$00
@@ -265,9 +262,7 @@ f3:
    LDX   #$00
    LDA   __local_f3__compound_literal_2
    JSR   f4
-   STA   __local_f3__compound_literal_6
-   LDA   __local_f3__compound_literal_3
-   EOR   __local_f3__compound_literal_6
+   EOR   __local_f3__compound_literal_3
    CLC
    ADC   __local_f3__box4
    STA   __local_f3__compound_literal_4

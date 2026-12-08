@@ -132,10 +132,8 @@ check:
    SBC   __local_check__0
    TYA
    ROL
-   STA   __local_check__7
    LDX   #$00
-   LDA   #$FE
-   EOR   __local_check__7
+   EOR   #$FE
    STA   __local_check__15
    LDA   #$01
    CLC

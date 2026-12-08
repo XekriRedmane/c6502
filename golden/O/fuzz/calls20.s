@@ -185,20 +185,17 @@ f2:
    JSR   f2@run0
    LDA   HARGS+6
    JSR   ssum@str0
-   PHA
+   STA   __local_f2__3
    STX   __local_f2__2
    LDA   g1
    CLC
    ADC   __local_f2__p0
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
+   EOR   __local_f2__3
    STA   __local_f2__1
-   STX   __local_f2__0
-   PLA
-   EOR   __local_f2__1
-   STA   __local_f2__1
-   LDA   __local_f2__2
-   EOR   __local_f2__0
+   TXA
+   EOR   __local_f2__2
    STA   __local_f2__0
    PLA
    CLC
@@ -241,9 +238,7 @@ f2:
    JSR   f3
    LDA   #$00
    ROL
-   STA   __local_f2__0
-   LDA   __local_f2__4
-   EOR   __local_f2__0
+   EOR   __local_f2__4
    CLC
    ADC   __local_f2__box3
    TAY
@@ -313,13 +308,11 @@ f1:
    LDA   #$01
 .lnot_end@6:
    JSR   ssum@str0
-   PHA
+   STA   __local_f1__1
    LDA   #$07
    JSR   sfwd
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
-   STA   __local_f1__0
-   PLA
-   EOR   __local_f1__0
+   EOR   __local_f1__1
    CLC
    ADC   __local_f1__2
    AND   #$3F

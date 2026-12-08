@@ -451,10 +451,8 @@ main:
    LDX   #$01
 .or_end@8:
    LDY   gs6+3
-   LDA   gs6+4
-   STA   __local_main__0
    TYA
-   ORA   __local_main__0
+   ORA   gs6+4
    BNE   .cond_end@10
    LDY   z3
 .cond_end@10:

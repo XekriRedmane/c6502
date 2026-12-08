@@ -53,7 +53,7 @@ __local_f4__1	EQU	$A4
 ; def f0 params=__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__r,__local_f0__l0_3,__local_f0__l0_2,__local_f0__l0_1,__local_f0__l0_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__ps,__local_f0__4 indirect=false in_cycle=false param_regs=A,S,S
 ; def f2 params=__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__p3 locals=__local_f2__t0,__local_f2__0,__local_f2__1,__local_f2__it_1,__local_f2__it_0,__local_f2__l1_3,__local_f2__l1_2,__local_f2__l1_1,__local_f2__l1_0,__local_f2__box4,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8 indirect=false in_cycle=false param_regs=,A,,,,,
 ; def f3 params=__zpabi_f3__p0,__zpabi_f3__p1,__zpabi_f3__p2 locals=__local_f3__compound_literal,__local_f3__0,__local_f3__1,__local_f3__p2,__local_f3__2,__local_f3__p0,__local_f3__box4,__local_f3__4,__local_f3__5 indirect=false in_cycle=false param_regs=A,,X changes=__zpabi_f3__p1
-; def f4 params=__zpabi_f4__p0,__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__py locals=__local_f4__0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,,
+; def f4 params=__zpabi_f4__p0,__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__py locals=__local_f4__0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,, preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m_1,__local_main__m_0 indirect=false in_cycle=false
 ; call f2 -> f3
 ; call f2 -> f4
@@ -74,6 +74,8 @@ __local_f4__1	EQU	$A4
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    LDY   #$01
    LDA   (__zpabi_f4__pp_0),Y
    STA   __local_f4__1
@@ -98,6 +100,10 @@ f4:
    STA   (__zpabi_f4__pp_0),Y
    LDA   g0
    LDX   g0+1
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f3:
@@ -289,8 +295,8 @@ f2:
    LDA   __local_f2__box4+1
    STA   __local_f2__1
    BMI   .sx_neg@17
-   LDA   #$00
-   BEQ   .sx_done@18
+   TYA
+   JMP   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
@@ -315,21 +321,21 @@ f2:
    LDA   g0
    CMP   g0
    BNE   .cmp_true@19
-   LDA   #$00
-   BEQ   .cmp_end@20
+   TYA
+   JMP   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:
    STA   __local_f2__t0
    LDA   __zpabi_f2__p0
    CMP   g0
-   LDA   #$00
+   TYA
    SBC   g0+1
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
    ASL
-   LDA   #$00
+   TYA
    ROL
    TAX
    LDA   #$07

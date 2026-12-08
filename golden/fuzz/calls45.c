@@ -13,7 +13,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-static union u2 f4(int * pp, signed char p0, long p1, unsigned int p2) {
+[[c6502::preserves_y]] static union u2 f4(int * pp, signed char p0, long p1, unsigned int p2) {
     long l0 = ((((p0) >= (g1))) % ((g0) | 1));
     long l1 = ((int)(((p0) && (g1))));
     int l2 = ((((signed char)(1))) << ((((p2) < (p1))) & 7));

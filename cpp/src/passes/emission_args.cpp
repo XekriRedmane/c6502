@@ -125,6 +125,8 @@ LinkMetadata link_metadata(const Value& v) {
         .changes = strings(field(df, "changes")),
         .carry = field(df, "carry").boolean,
         .nz = df.get("nz") != nullptr && df.get("nz")->boolean,
+        .preserves = df.get("preserves") != nullptr ? strings(*df.get("preserves"))
+                                                    : std::vector<std::string>{},
     });
   }
   for (const auto& e : items_of(field(f, "externs"))) {
@@ -136,6 +138,8 @@ LinkMetadata link_metadata(const Value& v) {
         .pinned = pinned_of(field(ef, "pinned")),
         .carry = field(ef, "carry").boolean,
         .nz = ef.get("nz") != nullptr && ef.get("nz")->boolean,
+        .preserves = ef.get("preserves") != nullptr ? strings(*ef.get("preserves"))
+                                                    : std::vector<std::string>{},
     });
   }
   meta.calls = string_pairs(field(f, "calls"));

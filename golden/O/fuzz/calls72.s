@@ -32,7 +32,7 @@ __local_ssum__3	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f1 params= locals= indirect=true in_cycle=false carry=true
-; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8 indirect=false in_cycle=false
+; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8 indirect=false in_cycle=false preserves=X,Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
@@ -126,6 +126,10 @@ ssum:
 f2:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 18 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -229,8 +233,6 @@ f2:
    LDA   __local_f2__2
    EOR   g1
    ORA   __local_f2__1
-
-   ; epilogue
    PHA
    CLC
    LDA   FP
@@ -248,6 +250,12 @@ f2:
    TXA
    STA   FP
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   PLA
+   TAX
+   LDA   DPTR
    RTS
 
 ssum@str0:

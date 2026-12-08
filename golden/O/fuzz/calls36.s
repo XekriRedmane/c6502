@@ -67,9 +67,9 @@ __local_ssum__3	EQU	$AD
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__it_1,__local_f0__it_0,__local_f0__l1_1,__local_f0__l1_0,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__p0,__local_f0__6,__local_f0__7 indirect=false in_cycle=false param_regs=A
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3,__zpabi_f1__p2_0,__zpabi_f1__p2_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__p0_1,__local_f1__p0_0,__local_f1__4 indirect=false in_cycle=false param_regs=A,X,,,,,,
-; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__p1_1,__local_f2__p1_0,__local_f2__box3,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8 indirect=false in_cycle=false param_regs=,,A,X,,
+; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__p1_1,__local_f2__p1_0,__local_f2__box3,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8 indirect=false in_cycle=false param_regs=,,A,X,, preserves=Y
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1,__zpabi_f3__py locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__p0_1,__local_f3__3,__local_f3__p0_0 indirect=false in_cycle=false param_regs=A,X,,, carry=true
-; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3 locals=__local_f4__p1 indirect=false in_cycle=false param_regs=,,,,Y,,,,
+; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3 locals=__local_f4__p1 indirect=false in_cycle=false param_regs=,,,,Y,,,, preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
@@ -84,10 +84,10 @@ __local_ssum__3	EQU	$AD
 ; call sfwd -> ssum
 ; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
-; item f4 section=.text local=false zero=false into=f4@tail0
-; item f4@tail0 section=.text local=true zero=false
+; item f4 section=.text local=false zero=false
+; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
-; item f3@run0 section=.text local=true zero=false
+; item f3@run1 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
@@ -161,9 +161,15 @@ ssum:
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    STY   HARGS+8
+   JSR   f4@run0
+   PLA
+   TAY
+   RTS
 
-f4@tail0:
+f4@run0:
    SUBROUTINE
 
    LDA   #$00
@@ -243,7 +249,7 @@ f3:
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
-   JSR   f3@run0
+   JSR   f3@run1
    STA   __local_f3__1
    LDA   __local_f3__p0_1
    CMP   #$02
@@ -259,7 +265,7 @@ f3:
    CMP   #$01
    RTS
 
-f3@run0:
+f3@run1:
    SUBROUTINE
 
    ASL
@@ -271,6 +277,10 @@ f3@run0:
 f2:
    SUBROUTINE
 
+   STA   DPTR
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f2__p1_0
    STX   __local_f2__p1_1
    LDA   g0
@@ -371,6 +381,10 @@ f2:
    TYA
    JSR   f3
    LDA   __local_f2__p1_0
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f1:
@@ -405,7 +419,7 @@ f1:
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
-   JSR   f3@run0
+   JSR   f3@run1
    CMP   __local_f1__p0_0
    LDA   #$00
    SBC   __local_f1__p0_1
@@ -452,7 +466,7 @@ f1:
    BVC   .cmp_novf@28
    EOR   #$80
 .cmp_novf@28:
-   JSR   f3@run0
+   JSR   f3@run1
    STA   __local_f1__p0_1
    LDA   #$00
    BPL   .sx_done@30
@@ -708,7 +722,8 @@ f0:
    LDA   #$01
 .or_end@9:
    STA   HARGS+8
-   JMP   f4@tail0
+   JSR   f4@run0
+   RTS
 
 main:
    SUBROUTINE

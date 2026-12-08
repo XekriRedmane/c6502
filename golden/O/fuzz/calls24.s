@@ -48,10 +48,10 @@ __local_f3__ps_1	EQU	$AE
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1 locals=__local_f0__p1,__local_f0__0,__local_f0__1,__local_f0__l0,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__ps,__local_f0__6,__local_f0__t0,__local_f0__8,__local_f0__9 indirect=false in_cycle=false param_regs=S,S,,,,,Y nz=true
-; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__py locals=__local_f2__r_2,__local_f2__r_1,__local_f2__r_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y
+; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__py locals=__local_f2__r_2,__local_f2__r_1,__local_f2__r_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y preserves=Y
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__py,__zpabi_f3__ps_0,__zpabi_f3__ps_1 locals=__local_f3__0,__local_f3__l0,__local_f3__q,__local_f3__ps_1,__local_f3__1,__local_f3__2 indirect=false in_cycle=false param_regs=,,,,,,S,S
 ; def f4 params=__zpabi_f4__py,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals= indirect=false in_cycle=false param_regs=A,S,S
-; def f5 params= locals=__local_f5__0 indirect=false in_cycle=false
+; def f5 params= locals=__local_f5__0 indirect=false in_cycle=false preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; call f0 -> f2
 ; call f2 -> f3
@@ -188,6 +188,10 @@ f3@run0:
 f2:
    SUBROUTINE
 
+   STA   DPTR
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f2__2
    STX   __local_f2__3
    SEC
@@ -286,6 +290,8 @@ f2:
    LDA   __local_f2__r_2
    INY
    STA   (__local_f2__2),Y
+   PLA
+   TAY
    RTS
 
 f0:

@@ -24,7 +24,7 @@ unsigned char f4(unsigned char py, const char *ps [[c6502::inline_string]]) {
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((l0) << ((g0) & 7))) && (((l1) >> ((g1) & 7))));
 }
-bool f3(signed char p0, unsigned char py) {
+[[c6502::preserves_x, c6502::preserves_y]] bool f3(signed char p0, unsigned char py) {
     signed char l0 = ((255) - (g0));
     long l1 = ((((l0) | (l0))) + (((l0) % ((p0) | 1))));
     signed char l2 = ((((p0) >> ((g0) & 7))) != (l1));

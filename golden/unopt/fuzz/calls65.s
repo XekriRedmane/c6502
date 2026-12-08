@@ -1765,6 +1765,8 @@ f2:
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 10 arg bytes, 106 local bytes
    SEC
    LDA   SSP
@@ -2355,8 +2357,6 @@ f1:
 .cmp_end@80:
    LDY   #$6A
    STA   (FP),Y
-
-   ; epilogue
    PHA
    CLC
    LDA   FP
@@ -2374,6 +2374,10 @@ f1:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f0:

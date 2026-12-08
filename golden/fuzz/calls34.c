@@ -16,7 +16,7 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_string]]) {
     g0 += k;
     return ssum(s, k);
 }
-int f4(_BitInt(12) p0, _BitInt(12) p1, unsigned int p2, unsigned int p3) {
+[[c6502::preserves_y]] int f4(_BitInt(12) p0, _BitInt(12) p1, unsigned int p2, unsigned int p3) {
     unsigned _BitInt(18) l0 = ((int)(((p3) << ((p3) & 7))));
     unsigned int l1 = g0;
     unsigned char l2 = ((((32767) == (100))) >= (g1));
@@ -30,7 +30,7 @@ struct s4 f3(unsigned _BitInt(18) p0) {
     r.b = (int)(((p0) ^ ((-g2))));
     return r;
 }
-struct s3 f2(int p0, long p1, long p2) {
+[[c6502::preserves_y]] struct s3 f2(int p0, long p1, long p2) {
     signed char l0 = ((((g1) / ((100) | 1))) < (((p2) - (p2))));
     long l1 = ((((_BitInt(12))(g1))) == (((l0) & (0))));
     _BitInt(12) l2 = g1;

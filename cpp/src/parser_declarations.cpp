@@ -1323,13 +1323,6 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
                         " has `[[c6502::address(...)]]`, which names code that's already at that "
                         "address, so it can't have a body");
     }
-    if (!fa.preserves.empty()) {
-      throw ParserError("function " + repr(a.name) +
-                        " is defined here, so it can't have `preserves_x` or `preserves_y`. "
-                        "Those describe a routine at a fixed address "
-                        "(`[[c6502::address(...)]]`), whose code the compiler doesn't compile "
-                        "and so can't check");
-    }
     ir::Type_function_decl fd;
     fd.name = a.name;
     for (const auto& n : *a.params) {
@@ -1342,6 +1335,7 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
     fd.param_registers =
         a.registers ? *a.registers : std::vector<std::string>(a.params->size(), "");
     fd.carry_return = fa.carry_return;
+    fd.preserves = fa.preserves;
     fd.section = extract_section(attr_specs, where);
     fd.noreturn = is_noreturn(def_attrs);
     out.decls.push_back(ir::FunctionDecl{.function_decl = std::move(fd)});

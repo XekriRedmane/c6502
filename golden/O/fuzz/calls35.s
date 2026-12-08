@@ -55,8 +55,8 @@ __local_rec__4	EQU	$B7
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__p3_0,__zpabi_f0__p3_1,__zpabi_f0__p3_2,__zpabi_f0__p3_3,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__it_1,__local_f0__it_0,__local_f0__l0_3,__local_f0__l0_2,__local_f0__l0_1,__local_f0__l0_0,__local_f0__p2,__local_f0__box4,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,,,,, carry=true
-; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__it_1,__local_f1__it_0,__local_f1__l0,__local_f1__box4,__local_f1__3,__local_f1__4,__local_f1__5 indirect=false in_cycle=false carry=true
-; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__py locals=__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4,__local_f4__5,__local_f4__6,__local_f4__7,__local_f4__pp,__local_f4__8 indirect=false in_cycle=false param_regs=A,X,Y
+; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__it_1,__local_f1__it_0,__local_f1__l0,__local_f1__box4,__local_f1__3,__local_f1__4,__local_f1__5 indirect=false in_cycle=false carry=true preserves=X
+; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__py locals=__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4,__local_f4__5,__local_f4__6,__local_f4__7,__local_f4__pp,__local_f4__8 indirect=false in_cycle=false param_regs=A,X,Y preserves=X
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__mbox,__local_main__6 indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
 ; call f0 -> f4
@@ -66,8 +66,7 @@ __local_rec__4	EQU	$B7
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f1 section=.text local=false zero=false into=f1@tail0
-; item f1@tail0 section=.text local=true zero=false
+; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -262,6 +261,10 @@ rec:
 f4:
    SUBROUTINE
 
+   TAY
+   TXA
+   PHA
+   TYA
    STA   __local_f4__pp
    STX   __local_f4__8
    LDA   g0+3
@@ -352,11 +355,15 @@ f4:
    LDA   #$00
    STA   HARGS+10
    STA   HARGS+11
+   PLA
+   TAX
    RTS
 
 f1:
    SUBROUTINE
 
+   TXA
+   PHA
    LDA   g0
    AND   #$07
    TAX
@@ -446,15 +453,15 @@ f1:
    ORA   g0+2
    ORA   g0+1
    ORA   g0
-
-f1@tail0:
-   SUBROUTINE
-
    BEQ   .cmp_end@14
    SEC
+   PLA
+   TAX
    RTS
 .cmp_end@14:
    CMP   #$01
+   PLA
+   TAX
    RTS
 
 f0:
@@ -636,7 +643,12 @@ f0:
    ADC   __local_f0__0
    STA   g0+3
    LDA   __local_f0__p2
-   JMP   f1@tail0
+   BEQ   .cmp_end@22
+   SEC
+   RTS
+.cmp_end@22:
+   CMP   #$01
+   RTS
 
 main:
    SUBROUTINE

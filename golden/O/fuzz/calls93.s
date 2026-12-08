@@ -16,10 +16,10 @@ __local_ssum__3	EQU	$87
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
-; def f1 params= locals= indirect=true in_cycle=false carry=true
+; def f1 params= locals= indirect=true in_cycle=false carry=true preserves=X,Y
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals= indirect=true in_cycle=false
-; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__py locals= indirect=false in_cycle=false param_regs=,A,X,
+; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__py locals= indirect=false in_cycle=false param_regs=,A,X, preserves=Y
 ; def f5 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -1155,6 +1155,10 @@ f2:
 f1:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 11 local bytes, 9 callee-saved bytes
    SEC
    LDA   SSP
@@ -1374,9 +1378,9 @@ f1:
    LDA   #$01
 .cmp_end@45:
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -1419,7 +1423,12 @@ f1:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
+   PLA
+   TAX
    RTS
 
 f0:

@@ -29,7 +29,7 @@ long f3(long p0, register unsigned int p1, int * pp) {
     l3 += box4;
     return ((((1000) || (l0))) + (g1));
 }
-static unsigned char f2(int * pp, unsigned int p0, unsigned char p1, int p2, int p3) {
+[[c6502::preserves_x]] static unsigned char f2(int * pp, unsigned int p0, unsigned char p1, int p2, int p3) {
     signed char l0 = p0;
     signed char l1 = (-p3);
     signed char l2 = ((((l0) << ((l0) & 7))) && (1));
@@ -45,7 +45,7 @@ static unsigned char f2(int * pp, unsigned int p0, unsigned char p1, int p2, int
     l0 += rec(3, (int)((((*pp)) - (p0))));
     return ((((p1) - (p1))) << (((!7)) & 7));
 }
-struct s5 f1(signed char p0, int p1, signed char p2, unsigned int p3, int * pp, unsigned char py) {
+[[c6502::preserves_y]] struct s5 f1(signed char p0, int p1, signed char p2, unsigned int p3, int * pp, unsigned char py) {
     long l0 = ((long)(255));
     unsigned long l1 = p1;
     *pp += (int)(((l1) >= (l1)));
@@ -57,7 +57,7 @@ struct s5 f1(signed char p0, int p1, signed char p2, unsigned int p3, int * pp, 
     r.c = (int)((*pp));
     return r;
 }
-static bool f0(unsigned char p0) {
+[[c6502::preserves_x]] static bool f0(unsigned char p0) {
     unsigned int l0 = 1000;
     long l1 = ((g1) || (((l0) == (p0))));
     int l2 = ((((255) + (g1))) <= (((l1) * (0))));

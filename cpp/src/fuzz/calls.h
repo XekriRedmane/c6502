@@ -33,7 +33,10 @@
 //     the calls, so that -O shares it among a function's calls through
 //     a stub. Half the functions walk their string to its NUL in the
 //     shape of the self-contained form (passes/inline_string_form.h),
-//     and half of those require that form with `self_contained`.
+//     and half of those require that form with `self_contained`;
+//   * `[[c6502::preserves_x]]`, `preserves_y`, or both on functions
+//     without an inline string, X only where the result has no byte in
+//     X, so that callers keep values in the registers across the calls.
 // The bodies compute random integer expressions over parameters, locals,
 // and call results, and keep earlier locals live across the calls.
 //

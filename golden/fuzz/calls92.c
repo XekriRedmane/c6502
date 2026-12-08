@@ -24,7 +24,7 @@ static int f3(const char *ps [[c6502::inline_string(self_contained)]], unsigned 
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return g0;
 }
-static int f2(_BitInt(40) p0, register int p1, unsigned char p2) {
+[[c6502::preserves_y]] static int f2(_BitInt(40) p0, register int p1, unsigned char p2) {
     signed char l0 = g1;
     signed char l1 = ((((g1) == (p0))) | (g0));
     unsigned int l2 = ((((100) || (l0))) ^ (((l1) && (p2))));

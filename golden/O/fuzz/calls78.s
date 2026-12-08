@@ -22,7 +22,7 @@ __local_f1__r	EQU	$8C
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3,__zpabi_f1__py locals=__local_f1__p1,__local_f1__0,__local_f1__1,__local_f1__r indirect=false in_cycle=false param_regs=,,,,Y,,,,,
 ; def f2 params= locals= indirect=true in_cycle=false
-; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false
+; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false preserves=X,Y
 ; def main params= locals= indirect=false in_cycle=false
 ; call f0 -> f1
 ; call f0 -> f2
@@ -41,6 +41,10 @@ __local_f1__r	EQU	$8C
 f3:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 3 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -109,8 +113,6 @@ f3:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12
-
-   ; epilogue
    PHA
    CLC
    LDA   FP
@@ -128,6 +130,12 @@ f3:
    TXA
    STA   FP
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   PLA
+   TAX
+   LDA   DPTR
    RTS
 
 f2:

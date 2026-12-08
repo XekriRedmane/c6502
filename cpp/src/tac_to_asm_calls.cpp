@@ -22,6 +22,9 @@ void append(Instrs& out, Instrs more) {
 
 // Returns the registers ("X", "Y") the function `fn_name` leaves
 // unchanged, from `[[c6502::preserves_x]]` and `preserves_y`, sorted.
+// Without `-O`, only a routine at a fixed address counts, because the
+// link checks that units agree on a C function's promise only for
+// units compiled with `-O`.
 std::vector<std::string> preserved_registers(const Translator& t, const std::string& fn_name) {
   if (t.symbols == nullptr) {
     return {};
@@ -31,7 +34,7 @@ std::vector<std::string> preserved_registers(const Translator& t, const std::str
     return {};
   }
   const auto* fun = std::get_if<passes::FunAttr>(&sym->attrs);
-  if (fun == nullptr) {
+  if (fun == nullptr || (!fun->address && !t.bare_exit)) {
     return {};
   }
   return {fun->preserves.begin(), fun->preserves.end()};

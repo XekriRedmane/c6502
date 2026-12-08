@@ -19,7 +19,7 @@ struct s3 f2(unsigned long p0, unsigned char p1, unsigned char p2, unsigned _Bit
     int l1 = ((((l0) | (g0))) >= (((7) > (3))));
     return (struct s3){(int)(7)};
 }
-int f1(signed char p0, unsigned int p1, int p2, unsigned char py) {
+[[c6502::preserves_y]] int f1(signed char p0, unsigned int p1, int p2, unsigned char py) {
     unsigned long l0 = ((long)(g1));
     unsigned char l1 = ((((1000) % ((p0) | 1))) == (((g0) - (32767))));
     l0 += py + (((unsigned int)(p1)));

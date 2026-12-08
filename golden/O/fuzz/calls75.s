@@ -76,7 +76,7 @@ __local_f5__2	EQU	$AD
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p1_0,__zpabi_f1__p1_1 locals=__local_f1__0 indirect=false in_cycle=false param_regs=,,A,X carry=true
 ; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3 locals=__local_f2__0,__local_f2__l0_3,__local_f2__1,__local_f2__2,__local_f2__l0_2,__local_f2__l0_1,__local_f2__l0_0,__local_f2__ps,__local_f2__3,__local_f2__box4,__local_f2__5 indirect=false in_cycle=false param_regs=S,S,,,,,,,, carry=true
 ; def f3 params= locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__box5,__local_f3__7 indirect=false in_cycle=false
-; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3,__zpabi_f4__p3 locals=__local_f4__t0,__local_f4__0,__local_f4__1,__local_f4__pp,__local_f4__2,__local_f4__it_1,__local_f4__it_0,__local_f4__l3,__local_f4__box5,__local_f4__4 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y
+; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3,__zpabi_f4__p3 locals=__local_f4__t0,__local_f4__0,__local_f4__1,__local_f4__pp,__local_f4__2,__local_f4__it_1,__local_f4__it_0,__local_f4__l3,__local_f4__box5,__local_f4__4 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y preserves=X,Y
 ; def f5 params=__zpabi_f5__pp_0,__zpabi_f5__pp_1,__zpabi_f5__p0_0,__zpabi_f5__p0_1,__zpabi_f5__p1_0,__zpabi_f5__p1_1,__zpabi_f5__p1_2,__zpabi_f5__p1_3 locals=__local_f5__r,__local_f5__0,__local_f5__1,__local_f5__pp,__local_f5__2 indirect=false in_cycle=false param_regs=A,X,,,,,,
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9 indirect=false in_cycle=false
 ; call f2 -> f4
@@ -172,6 +172,12 @@ f5:
 f4:
    SUBROUTINE
 
+   STA   DPTR
+   TXA
+   PHA
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f4__pp
    STX   __local_f4__2
    LDA   #$64
@@ -291,6 +297,10 @@ f4:
    STA   HARGS+8,X
    DEX
    BPL   .f4@reroll@0
+   PLA
+   TAY
+   PLA
+   TAX
    RTS
 
 f3:

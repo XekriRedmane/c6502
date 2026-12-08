@@ -13,7 +13,7 @@ unsigned long f5(_BitInt(57) p0, unsigned long p1, _BitInt(57) p2, int * pp) {
     l0 += rec(3, (int)(((g0) / ((l0) | 1))));
     return ((p1) * (l0));
 }
-static _BitInt(57) f4(unsigned _BitInt(7) p0, int p1) {
+[[c6502::preserves_x]] static _BitInt(57) f4(unsigned _BitInt(7) p0, int p1) {
     signed char l0 = (-((g0) * (p1)));
     unsigned char l1 = ((((g0) / ((g1) | 1))) >= (((unsigned _BitInt(7))(l0))));
     unsigned char l2 = ((((p1) == (p1))) == (((100) == (g0))));

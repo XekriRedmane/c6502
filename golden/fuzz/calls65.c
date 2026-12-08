@@ -30,7 +30,7 @@ bool f2(const char *ps [[c6502::inline_string]], int * pp, unsigned long p0, uns
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return p3;
 }
-static bool f1(long p0, unsigned long p1, signed char p2, unsigned char py) {
+[[c6502::preserves_y]] static bool f1(long p0, unsigned long p1, signed char p2, unsigned char py) {
     unsigned char l0 = ((((unsigned int)(1000))) >> ((((p0) + (p2))) & 7));
     unsigned char l1 = ((((p0) % ((g0) | 1))) / ((7) | 1));
     unsigned long l2 = ((g1) > ((-g1)));

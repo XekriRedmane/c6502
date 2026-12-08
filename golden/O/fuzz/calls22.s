@@ -12,9 +12,9 @@ __local_ssum__s	EQU	$86
 __local_ssum__3	EQU	$87
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=true in_cycle=false
-; def f1 params= locals= indirect=true in_cycle=false
-; def f2 params= locals= indirect=true in_cycle=false
+; def f0 params= locals= indirect=true in_cycle=false preserves=X
+; def f1 params= locals= indirect=true in_cycle=false preserves=Y
+; def f2 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
@@ -187,6 +187,8 @@ f3:
 f2:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 15 arg bytes, 4 local bytes, 2 callee-saved bytes
    SEC
    LDA   SSP
@@ -487,8 +489,6 @@ f2:
    LDY   #$08
    LDA   (FP),Y
    ORA   $80
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -516,11 +516,17 @@ f2:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 2 local bytes
    SEC
    LDA   SSP
@@ -692,8 +698,6 @@ f1:
    SBC   (FP),Y
    LDA   #$00
    ROL
-
-   ; epilogue
    PHA
    CLC
    LDA   FP
@@ -711,11 +715,17 @@ f1:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f0:
    SUBROUTINE
 
+   TXA
+   PHA
    ; prologue: 3 arg bytes, 6 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
@@ -983,8 +993,6 @@ f0:
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+12
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -1014,6 +1022,10 @@ f0:
    TXA
    STA   FP
    PLA
+   TAY
+   PLA
+   TAX
+   TYA
    RTS
 
 main:

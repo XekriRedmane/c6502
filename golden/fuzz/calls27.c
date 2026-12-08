@@ -8,7 +8,7 @@ signed char f5(unsigned char p0, int p1, unsigned _BitInt(29) p2, int p3, unsign
     l0 += py + (((l2) != (g1)));
     return ((p3) - (p1));
 }
-[[c6502::return_bool_in_carry]] static bool f4(int p0, unsigned char p1, unsigned _BitInt(33) p2, long p3) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x]] static bool f4(int p0, unsigned char p1, unsigned _BitInt(33) p2, long p3) {
     unsigned _BitInt(33) l0 = ((100) * (((p1) <= (100))));
     unsigned long l1 = ((int)(p3));
     unsigned _BitInt(29) l2 = ((g0) || (g0));
@@ -18,7 +18,7 @@ signed char f5(unsigned char p0, int p1, unsigned _BitInt(29) p2, int p3, unsign
     g2 += l3;
     return l1;
 }
-unsigned _BitInt(29) f3(int p0, unsigned long p1) {
+[[c6502::preserves_x]] unsigned _BitInt(29) f3(int p0, unsigned long p1) {
     unsigned long l0 = ((((p1) <= (g0))) % ((((signed char)(g2))) | 1));
     signed char l1 = ((((p1) != (g2))) != (((g2) * (g0))));
     unsigned long l2 = ((((l0) || (g2))) <= (((g0) & (l0))));
@@ -37,7 +37,7 @@ static unsigned char f1(register unsigned char p0, unsigned _BitInt(33) p1, unsi
     register unsigned char ry = (unsigned char)(l0);
     return ((g2) & (((255) >= (255))));
 }
-static unsigned long f0(int p0, unsigned int p1, unsigned int p2) {
+[[c6502::preserves_x]] static unsigned long f0(int p0, unsigned int p1, unsigned int p2) {
     unsigned char l0 = p1;
     if (f4((!g1), ((p2) * (l0)), ((32767) + (l0)), ((g0) >> ((0) & 7)))) l0 += 3; else l0 ^= 5;
     return ((((l0) + (p1))) + (((unsigned _BitInt(29))(g2))));

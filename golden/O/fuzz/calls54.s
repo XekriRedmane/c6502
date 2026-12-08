@@ -49,9 +49,9 @@ __local_f3__p0_1	EQU	$B2
 __local_f3__p0_0	EQU	$B3
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__l2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__p2,__local_f0__p0,__local_f0__box2,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10 indirect=false in_cycle=false param_regs=A,,,,,Y,,,
+; def f0 params=__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2,__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__l2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__p2,__local_f0__p0,__local_f0__box2,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10 indirect=false in_cycle=false param_regs=A,,,,,Y,,, preserves=Y
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__py locals=__local_f2__p2,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=A,X,,,,,Y,,,
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__p0_1,__local_f3__p0_0 indirect=false in_cycle=false param_regs=A,X,, carry=true
+; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__p0_1,__local_f3__p0_0 indirect=false in_cycle=false param_regs=A,X,, carry=true preserves=X,Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__mbox,__local_main__9 indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
 ; call f0 -> f2
@@ -258,6 +258,12 @@ rec:
 f3:
    SUBROUTINE
 
+   STA   DPTR
+   TXA
+   PHA
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f3__p0_0
    STX   __local_f3__p0_1
    LDA   __zpabi_f3__p1_0
@@ -360,9 +366,17 @@ f3:
    ORA   HARGS+7
    BNE   .or_true@1
    CLC
+   PLA
+   TAY
+   PLA
+   TAX
    RTS
 .or_true@1:
    SEC
+   PLA
+   TAY
+   PLA
+   TAX
    RTS
 
 f2:
@@ -444,6 +458,10 @@ f2:
 f0:
    SUBROUTINE
 
+   TAX
+   TYA
+   PHA
+   TXA
    STA   __local_f0__p0
    STY   __local_f0__p2
    LDA   __zpabi_f0__p1_0
@@ -631,6 +649,8 @@ f0:
    LDY   #$00
    STY   HARGS+10
    STA   HARGS+11
+   PLA
+   TAY
    RTS
 
 main:

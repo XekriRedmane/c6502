@@ -45,10 +45,13 @@ NameSet choose_nz_returns(const tac_ast::Program& prog, const c99_ast::Program& 
 // Returns `prog` with every return of each function of `promised` that
 // it defines leaving N and Z from A, by a `TAX` before a return that
 // doesn't, and by `JSR f; TAX; RTS` in place of a tail call `JMP f` of
-// a function that doesn't. A call or a jump to a function of `noreturn`
-// ends its path.
+// a function that doesn't. A function of `keeps_x`, which gives X back
+// to its caller (register_promises.h), gets `TAY` in place of `TAX`, and
+// one of `keeps_x` and `keeps_y` gets `ORA #0`. A call or a jump to a
+// function of `noreturn` ends its path.
 asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised,
-                                  const NameSet& noreturn = {});
+                                  const NameSet& noreturn = {}, const NameSet& keeps_x = {},
+                                  const NameSet& keeps_y = {});
 
 // For each instruction of a function, whether N and Z were set from A
 // before it, by the walks of `check_nz_returns`: entered with them set

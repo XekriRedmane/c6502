@@ -5,7 +5,7 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 _BitInt(2) g0 = 1;
-[[c6502::return_bool_in_carry]] bool f4(register unsigned char p0, signed char p1, unsigned int p2, unsigned int p3) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] bool f4(register unsigned char p0, signed char p1, unsigned int p2, unsigned int p3) {
     signed char l0 = ((g0) >> (((!p2)) & 7));
     int l1 = ((((0) + (1))) && (((p0) >= (p1))));
     _BitInt(23) l2 = ((((p2) >> ((l1) & 7))) <= (((p2) ^ (g0))));

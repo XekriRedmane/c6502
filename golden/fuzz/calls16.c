@@ -26,7 +26,7 @@ static int f1(int * pp, int p0, unsigned long p1) {
     l1 ^= f2(((p1) >= (ry)), g1, ((l1) | (p1)), ((g1) - (l1)));
     return ((p0) | (((p0) & (p0))));
 }
-unsigned long f0(int * pp, unsigned char p0, unsigned long p1, unsigned char py) {
+[[c6502::preserves_y]] unsigned long f0(int * pp, unsigned char p0, unsigned long p1, unsigned char py) {
     long l0 = ((((unsigned char)(p0))) >= (((g0) >> ((g1) & 7))));
     long l1 = p1;
     long l2 = l1;

@@ -307,26 +307,10 @@ void check_unowned_object(const std::string& name, const InitialValue& initial,
   }
 }
 
-void check_preserves(const std::string& name, const Type& ftype,
-                     const std::optional<Int>& address, const NameSet& preserves,
+void check_preserves(const std::string& name, const Type& ftype, const NameSet& preserves,
                      const TypeTable* types) {
   if (preserves.empty()) {
     return;
-  }
-  if (!address) {
-    std::string regs;
-    for (const std::string& r : preserves) {
-      if (!regs.empty()) {
-        regs += " / ";
-      }
-      std::string lower = r;
-      std::transform(lower.begin(), lower.end(), lower.begin(),
-                     [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-      regs += "preserves_" + lower;
-    }
-    fail("function " + pyrepr::string(name) + " has `" + regs +
-         "` but no `[[c6502::address(...)]]`; only a routine at a fixed address, whose code "
-         "the compiler doesn't compile, can declare which registers it preserves");
   }
   const auto* fun = std::get_if<ir::FunType>(&ftype);
   if (fun == nullptr) {
@@ -337,6 +321,11 @@ void check_preserves(const std::string& name, const Type& ftype,
   if (has_x && asdl::isa<ir::Int, ir::UInt>(ret)) {
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns an " +
          (asdl::isa<ir::Int>(ret) ? "int" : "unsigned int") + ", whose high byte comes back in X");
+  }
+  if (has_x && (asdl::isa<ir::Pointer>(ret) ||
+                (asdl::isa<ir::BitInt>(ret) && sizeof_type(ret, types) == 2))) {
+    fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +
+         "`, a 2-byte value whose high byte may come back in X");
   }
   if (has_x && carry_struct_value_bytes(ret, types) == 2) {
     fail("function " + pyrepr::string(name) + " has `preserves_x` but returns `" + c_type(ret) +

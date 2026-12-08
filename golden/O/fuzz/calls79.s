@@ -23,7 +23,7 @@ __local_f3__3	EQU	$88
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__py,__zpabi_f0__ps_0,__zpabi_f0__ps_1 locals=__local_f0__0 indirect=false in_cycle=false param_regs=A,S,S carry=true
 ; def f1 params= locals= indirect=false in_cycle=false carry=true
-; def f2 params= locals= indirect=false in_cycle=false
+; def f2 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__py,__zpabi_f3__ps_0,__zpabi_f3__ps_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3 indirect=false in_cycle=false param_regs=,,,,A,,S,S
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -268,6 +268,8 @@ f3:
 f2:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 3 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
@@ -419,8 +421,6 @@ f2:
    LDA   #$00
    ROL
    LDX   #$00
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -445,6 +445,10 @@ f2:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f1:

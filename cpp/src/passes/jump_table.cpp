@@ -694,7 +694,7 @@ struct Resumed {
 // `JSR` gave it (A and the flags are dead at every case), and returns
 // to the same place in the same state.
 std::optional<Instructions> resume_through_table(const Instructions& instrs, std::size_t t,
-                                                 bool promised, asdl::Int& counter,
+                                                 bool promised, bool keeps, asdl::Int& counter,
                                                  long& saving_out) {
   const auto& table = std::get<ir::JumpTable>(instrs[t]);
   const LabelMap labels(instrs);
@@ -815,7 +815,8 @@ std::optional<Instructions> resume_through_table(const Instructions& instrs, std
       }
       r.instrs.push_back(instrs[k]);
     }
-    if (const auto kept = keep_pushed_address(r.instrs, r.table_at, promised)) {
+    if (const auto kept = keeps ? std::optional<KeptTable>{}
+                                : keep_pushed_address(r.instrs, r.table_at, promised)) {
       r.saving += kept->saving;
     }
     if (r.saving > (best ? best->saving : 0)) {
@@ -830,7 +831,7 @@ std::optional<Instructions> resume_through_table(const Instructions& instrs, std
   return std::move(best->instrs);
 }
 
-void rewrite_function(ir::Function& fn, bool promised, asdl::Int& counter) {
+void rewrite_function(ir::Function& fn, bool promised, bool keeps, asdl::Int& counter) {
   Instructions instrs = fn.instructions;
   bool changed = false;
   std::size_t i = 0;
@@ -855,7 +856,7 @@ void rewrite_function(ir::Function& fn, bool promised, asdl::Int& counter) {
       t += 1;
     }
     long saving = 0;
-    auto resumed = resume_through_table(*replaced, t, promised, counter, saving);
+    auto resumed = resume_through_table(*replaced, t, promised, keeps, counter, saving);
     if (excess >= 0 && !(resumed && asdl::Int(saving) > excess)) {
       counter = counter_before;
       i += length;
@@ -872,20 +873,22 @@ void rewrite_function(ir::Function& fn, bool promised, asdl::Int& counter) {
 
 }  // namespace
 
-asm_ast::Program apply_jump_tables(asm_ast::Program prog, const NameSet& promised) {
+asm_ast::Program apply_jump_tables(asm_ast::Program prog, const NameSet& promised,
+                                   const NameSet& keeps) {
   asdl::Int counter = next_label_number(prog, {".jtab@", ".jtdef@", ".jtpop@"});
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, promised.contains(fn->name), counter);
+      rewrite_function(*fn, promised.contains(fn->name), keeps.contains(fn->name), counter);
     }
   }
   return prog;
 }
 
-asm_ast::Program apply_jump_table_returns(asm_ast::Program prog, const NameSet& promised) {
+asm_ast::Program apply_jump_table_returns(asm_ast::Program prog, const NameSet& promised,
+                                          const NameSet& keeps) {
   for (auto& tl : prog.top_level) {
     auto* fn = as<ir::Function>(tl);
-    if (fn == nullptr) {
+    if (fn == nullptr || keeps.contains(fn->name)) {
       continue;
     }
     for (std::size_t t = 0; t < fn->instructions.size(); ++t) {

@@ -6,8 +6,8 @@ g0	EQU	$26
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
-; def f1 params= locals= indirect=false in_cycle=false
-; def f2 params= locals= indirect=false in_cycle=false
+; def f1 params= locals= indirect=false in_cycle=false preserves=Y
+; def f2 params= locals= indirect=false in_cycle=false preserves=Y
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f0 -> f1
@@ -181,6 +181,8 @@ rec:
 f2:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 10 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -237,8 +239,6 @@ f2:
    STA   HARGS+21
    LDA   $80
    STA   HARGS+16
-
-   ; epilogue
    CLC
    LDA   FP
    ADC   #$0C
@@ -254,11 +254,15 @@ f2:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
    RTS
 
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 21 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -389,8 +393,6 @@ f1:
    JSR   f2
    LDA   g1
    LDX   g1+1
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -412,6 +414,10 @@ f1:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f0:

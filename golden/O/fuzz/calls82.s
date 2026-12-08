@@ -23,9 +23,9 @@ __local_f3__10	EQU	$8F
 __local_f3__11	EQU	$90
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=false in_cycle=false carry=true
-; def f1 params= locals= indirect=false in_cycle=false
-; def f2 params= locals= indirect=false in_cycle=false
+; def f0 params= locals= indirect=false in_cycle=false carry=true preserves=Y
+; def f1 params= locals= indirect=false in_cycle=false preserves=Y
+; def f2 params= locals= indirect=false in_cycle=false preserves=X,Y
 ; def f3 params=__zpabi_f3__0_0,__zpabi_f3__0_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__r_2,__local_f3__r_1,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__r_0,__local_f3__6,__local_f3__7,__local_f3__8,__local_f3__9,__local_f3__10,__local_f3__11 indirect=false in_cycle=false param_regs=A,X,,
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -355,6 +355,10 @@ f3:
 f2:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 9 arg bytes, 9 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
@@ -622,8 +626,6 @@ f2:
    BEQ   .cmp_end@22
    LDA   #$01
 .cmp_end@22:
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -653,11 +655,19 @@ f2:
    TXA
    STA   FP
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   PLA
+   TAX
+   LDA   DPTR
    RTS
 
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 0 arg bytes, 13 local bytes, 8 callee-saved bytes
    SEC
    LDA   SSP
@@ -924,8 +934,6 @@ f1:
    BEQ   .cmp_end@31
    LDA   #$01
 .cmp_end@31:
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -967,11 +975,17 @@ f1:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 12 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
@@ -1106,9 +1120,9 @@ f0:
    LDA   #$01
 .cmp_end@35:
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -1127,7 +1141,10 @@ f0:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
    RTS
 
 main:

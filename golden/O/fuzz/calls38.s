@@ -52,8 +52,8 @@ __local_f0__1	EQU	$A5
 __local_f0__2	EQU	$A6
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__l0_0,__local_f0__0,__local_f0__r_4,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__l0_1,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,X,,,,
-; def f1 params= locals= indirect=false in_cycle=false
+; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p0_2,__zpabi_f0__p0_3 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__l0_0,__local_f0__0,__local_f0__r_4,__local_f0__r_3,__local_f0__r_2,__local_f0__r_1,__local_f0__r_0,__local_f0__l0_1,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,X,,,, preserves=Y
+; def f1 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f2 params= locals= indirect=true in_cycle=false carry=true
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__p2 locals= indirect=false in_cycle=false param_regs=,,,,A,X carry=true
 ; def f4 params= locals= indirect=true in_cycle=false carry=true
@@ -1116,6 +1116,8 @@ f2:
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 9 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -1225,8 +1227,6 @@ f1:
 .cmp_end@40:
    AND   $81
    LDX   #$00
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -1248,11 +1248,19 @@ f1:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f0:
    SUBROUTINE
 
+   STA   DPTR
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f0__1
    STX   __local_f0__2
    LDA   g1
@@ -1404,6 +1412,8 @@ f0:
    LDA   __local_f0__r_6
    INY
    STA   (__local_f0__1),Y
+   PLA
+   TAY
    RTS
 
 main:

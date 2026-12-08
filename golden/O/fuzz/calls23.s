@@ -5,10 +5,10 @@ DPTR	EQU	$24
 g0	EQU	$26
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=false in_cycle=false
+; def f0 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
-; def f3 params= locals= indirect=true in_cycle=false
+; def f3 params= locals= indirect=true in_cycle=false preserves=X,Y
 ; def f4 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -427,6 +427,10 @@ f4:
 f3:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 7 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
@@ -574,8 +578,6 @@ f3:
    LDA   #$00
    STA   HARGS+10
    STA   HARGS+11
-
-   ; epilogue
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -594,6 +596,10 @@ f3:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
    RTS
 
 f2:
@@ -1367,6 +1373,8 @@ f1:
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 7 local bytes, 3 callee-saved bytes
    SEC
    LDA   SSP
@@ -1692,8 +1700,6 @@ f0:
    ASL
    LDA   #$00
    ROL
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -1720,6 +1726,10 @@ f0:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 main:

@@ -399,6 +399,8 @@ rec:
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 9 arg bytes, 77 local bytes
    SEC
    LDA   SSP
@@ -899,8 +901,6 @@ f4:
    TAX
    DEY
    LDA   (FP),Y
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -922,6 +922,10 @@ f4:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f3:

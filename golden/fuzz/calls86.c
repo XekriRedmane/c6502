@@ -20,7 +20,7 @@ unsigned char f1(int * pp, _BitInt(58) p0, signed char p1, unsigned int p2) {
     g1 += l0;
     return ((l0) + (((p1) >= (p1))));
 }
-bool f0(void) {
+[[c6502::preserves_x]] bool f0(void) {
     signed char l0 = ((((3) % ((7) | 1))) & (((g0) > (g2))));
     unsigned long l1 = 32767;
     signed char l2 = g2;

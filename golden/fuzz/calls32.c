@@ -5,12 +5,12 @@ unsigned int f2(long p0, signed char p1, unsigned char py) {
     l0 += py + (((l0) > (l0)));
     return ((p1) == (((p0) & (p0))));
 }
-[[c6502::return_bool_in_carry]] bool f1(register signed char p0, long p1, unsigned char py) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] bool f1(register signed char p0, long p1, unsigned char py) {
     signed char l0 = g0;
     l0 += py + (l0);
     return ((g0) <= (((3) ^ (p1))));
 }
-signed char f0(int * pp) {
+[[c6502::preserves_x]] signed char f0(int * pp) {
     long l0 = ((((g0) ^ (g0))) >= (((g0) < (g0))));
     unsigned char l1 = ((long)((!g0)));
     unsigned char l2 = l0;

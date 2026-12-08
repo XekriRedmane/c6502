@@ -5,7 +5,7 @@ union u2 { int a; unsigned char b; };
 struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 int g0 = 170;
-unsigned char f3(int p0, unsigned char py) {
+[[c6502::preserves_x, c6502::preserves_y]] unsigned char f3(int p0, unsigned char py) {
     unsigned char l0 = (((!g0)) * ((!g0)));
     l0 += py + (((p0) ^ (p0)));
     return ((p0) % ((((unsigned long)(l0))) | 1));

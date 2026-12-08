@@ -15,7 +15,7 @@ long f2(long p0, unsigned int p1, unsigned char p2) {
     unsigned long l2 = ((((l1) + (g0))) | (g0));
     return l0;
 }
-static signed char f1(int * pp) {
+[[c6502::preserves_x]] static signed char f1(int * pp) {
     int l0 = ((g1) & (((g1) >> ((1) & 7))));
     long l1 = ((((int)(l0))) | (((unsigned long)(g1))));
     register unsigned char ry = (unsigned char)(l0);

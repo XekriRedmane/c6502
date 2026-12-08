@@ -5,9 +5,9 @@ DPTR	EQU	$24
 g1	EQU	$26
 
 ; @zp-link-meta-begin
-; def f2 params= locals= indirect=false in_cycle=false
-; def f3 params= locals= indirect=false in_cycle=false
-; def f4 params= locals= indirect=false in_cycle=false
+; def f2 params= locals= indirect=false in_cycle=false preserves=X,Y
+; def f3 params= locals= indirect=false in_cycle=false preserves=Y
+; def f4 params= locals= indirect=false in_cycle=false preserves=Y
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f2 -> f3
@@ -181,6 +181,8 @@ rec:
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 7 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
@@ -322,8 +324,6 @@ f4:
    BEQ   .cmp_end@6
    LDA   #$01
 .cmp_end@6:
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -344,11 +344,17 @@ f4:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f3:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 2 arg bytes, 1 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
@@ -439,8 +445,6 @@ f3:
    LDA   #$00
    ROL
    EOR   #$01
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -461,11 +465,19 @@ f3:
    TXA
    STA   FP
    PLA
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f2:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 3 arg bytes, 8 local bytes, 6 callee-saved bytes
    SEC
    LDA   SSP
@@ -664,8 +676,6 @@ f2:
    BEQ   .cmp_end@15
    LDA   #$01
 .cmp_end@15:
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -701,6 +711,12 @@ f2:
    TXA
    STA   FP
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   PLA
+   TAX
+   LDA   DPTR
    RTS
 
 main:

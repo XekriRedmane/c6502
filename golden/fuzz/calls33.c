@@ -27,7 +27,7 @@ unsigned long f1(const char *ps [[c6502::inline_string]]) {
     l0 += rec(3, (int)(((g0) & (g2))));
     return ((((l0) << ((g2) & 7))) <= (g1));
 }
-long f0(int p0, unsigned long p1, long p2, register unsigned int p3) {
+[[c6502::preserves_x]] long f0(int p0, unsigned long p1, long p2, register unsigned int p3) {
     unsigned char l0 = ((((p1) && (p1))) != (1));
     register unsigned char ry = (unsigned char)(l0);
     return 255;

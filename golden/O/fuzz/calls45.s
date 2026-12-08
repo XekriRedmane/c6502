@@ -48,7 +48,7 @@ __local_f2__4	EQU	$A5
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__pp,__local_f2__4 indirect=false in_cycle=false param_regs=S,S,A,X
 ; def f3 params= locals= indirect=true in_cycle=false
-; def f4 params= locals=__local_f4__compound_literal,__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4 indirect=false in_cycle=false
+; def f4 params= locals=__local_f4__compound_literal,__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4 indirect=false in_cycle=false preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16 indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
 ; call f0 -> f2
@@ -258,6 +258,8 @@ rec:
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 9 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -379,8 +381,6 @@ f4:
    ROL
    EOR   #$01
    LDX   #$00
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -401,6 +401,10 @@ f4:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f3:

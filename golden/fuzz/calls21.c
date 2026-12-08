@@ -13,7 +13,7 @@ static unsigned long f3(long p0, unsigned int p1, signed char p2) {
     g0 += l0;
     return ((((2) >= (l0))) >= (((0) - (7))));
 }
-bool f1(long p0, unsigned int p1, int * pp) {
+[[c6502::preserves_x]] bool f1(long p0, unsigned int p1, int * pp) {
     unsigned char l0 = (((-g1)) != (32767));
     signed char l1 = (((~g1)) <= (((l0) + (p1))));
     *pp += (int)(((l0) >= (p1)));

@@ -9,7 +9,7 @@ static unsigned int f4(signed char p0, unsigned char p1, unsigned char py) {
     l2 += rec(3, (int)(l1));
     return ((((p1) < (1000))) ^ (((l1) * (l0))));
 }
-unsigned long f3(unsigned int p0, signed char p1, long p2) {
+[[c6502::preserves_x, c6502::preserves_y]] unsigned long f3(unsigned int p0, signed char p1, long p2) {
     unsigned int l0 = ((((1) < (p1))) || (((p1) < (1))));
     unsigned long l1 = ((((p2) + (g0))) + ((!3)));
     unsigned char l2 = ((((l0) || (l0))) * (p2));
@@ -41,7 +41,7 @@ unsigned int f1(int * pp, unsigned char py) {
     for (int it = 0; it < 3; it++) l0 += (f3((!g0), ((l0) * ((*pp))), ((l0) && (0)))) + it;
     return (((((*pp)) % (((*pp)) | 1))) % ((g0) | 1));
 }
-bool f0(int * pp, unsigned long p0) {
+[[c6502::preserves_y]] bool f0(int * pp, unsigned long p0) {
     signed char l0 = ((g0) != (((p0) + (g0))));
     signed char l1 = ((((signed char)(g0))) / ((l0) | 1));
     long l2 = ((g0) * (((g0) > (l1))));

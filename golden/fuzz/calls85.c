@@ -27,7 +27,7 @@ long f2(int * pp, long p0, register unsigned int p1, signed char p2) {
     *pp += (int)(((signed char)(g0)));
     return ((((p0) / ((g1) | 1))) & (((p1) != (g1))));
 }
-struct s1 f1(unsigned long p0, unsigned char py) {
+[[c6502::preserves_y]] struct s1 f1(unsigned long p0, unsigned char py) {
     signed char l0 = ((((g2) >= (g0))) < (((g0) <= (g2))));
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((p0) / ((g2) | 1)));

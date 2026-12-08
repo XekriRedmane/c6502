@@ -30,7 +30,7 @@ __local_f2__1	EQU	$8F
 ; @zp-link-meta-begin
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params=__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2,__zpabi_f2__p3_0,__zpabi_f2__p3_1,__zpabi_f2__p3_2,__zpabi_f2__p3_3,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__0,__local_f2__l0,__local_f2__ps,__local_f2__1 indirect=false in_cycle=false param_regs=,,,,,,,,Y,,,,,S,S nz=true
-; def f3 params= locals= indirect=true in_cycle=false
+; def f3 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f4 params= locals= indirect=true in_cycle=false
 ; def f5 params= locals=__local_f5__0,__local_f5__1 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -387,6 +387,8 @@ f4:
 f3:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 3 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
@@ -627,8 +629,6 @@ f3:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-
-   ; epilogue
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -647,6 +647,8 @@ f3:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
    RTS
 
 f2:

@@ -968,6 +968,12 @@ std::optional<ir::Type_operand> label_pointer_operand(const ir::Type_operand& op
         lo->second.name == hi->second.name && lo->second.offset == hi->second.offset)) {
     return std::nullopt;
   }
+  // An offset from 0x8000 up is most often a negative one taken modulo
+  // 2^16, such as `BUF - 0xB0` folded to `BUF+65360`. In an absolute
+  // operand it gives the linker an address past 0xFFFF, which it refuses.
+  if (lo->second.offset >= 0x8000) {
+    return std::nullopt;
+  }
   if (y_form) {
     return ir::IndexedData{.name = lo->second.name, .offset = lo->second.offset,
                            .index = ir::Y{}};

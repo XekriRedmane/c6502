@@ -1,5 +1,6 @@
 #include "passes/optimization/recognize_indirect_indexed.h"
 
+#include <algorithm>
 #include <set>
 #include <tuple>
 
@@ -8,6 +9,8 @@
 #include "passes/optimization/licm.h"
 #include "passes/optimization/narrow_widened_arith.h"
 #include "passes/optimization/split_tables.h"
+#include "passes/optimization/value_range.h"
+#include "passes/optimization/var_visit.h"
 
 namespace c6502::passes {
 
@@ -538,6 +541,196 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
   return finish(m, ctx, ptr, index, std::move(drop), {}, env);
 }
 
+// A byte `dst = x + c` with a constant `c` from 1 to 255.
+struct PlusConstant {
+  std::string dst;
+  Int c = 0;
+  std::size_t at = 0;
+};
+
+std::optional<std::pair<std::string, PlusConstant>> plus_constant(const ir::Type_instruction& instr,
+                                                                  std::size_t at,
+                                                                  const SymbolTable* symbols) {
+  const auto* b = std::get_if<ir::Binary>(&instr);
+  if (b == nullptr || !std::holds_alternative<ir::Add>(b->op) ||
+      !is_1_byte_dst(b->dst, symbols)) {
+    return std::nullopt;
+  }
+  for (const auto& [xv, cv] : {std::pair{&b->src1, &b->src2}, std::pair{&b->src2, &b->src1}}) {
+    const auto* x = std::get_if<ir::Var>(xv);
+    const auto c = int_constant(*cv);
+    if (x != nullptr && c && 0 < *c && *c <= 0xFF && is_1_byte_var(*x, symbols)) {
+      return std::pair{x->name,
+                       PlusConstant{.dst = std::get<ir::Var>(b->dst).name, .c = *c, .at = at}};
+    }
+  }
+  return std::nullopt;
+}
+
+// Returns the pointer and the index of an indirect indexed access.
+std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> indirect_access(
+    const ir::Type_instruction& instr) {
+  if (const auto* l = std::get_if<ir::IndirectIndexedLoad>(&instr)) {
+    return std::pair{&l->ptr, &l->index};
+  }
+  if (const auto* s = std::get_if<ir::IndirectIndexedStore>(&instr)) {
+    return std::pair{&s->ptr, &s->index};
+  }
+  return std::nullopt;
+}
+
+// Rebases a pointer that a loop steps by a constant, so that its
+// accesses `p[x]` read `(p - c)[x + c]` and share the index `x + c`
+// that another access in the block already reads. A loop that reads
+// `line[0x1F + k]` and two table rows at `row[k]`, as Ultima I's
+// sky_wipe does, then indexes all three with one Y.
+//
+// The pointer `p` is a Phi whose one source other than its steps is a
+// `GetAddress`, so that the rebased start `&obj - c` is an immediate.
+// The rebase lowers each step's value by c as well, so the Phi is the
+// only reader of a step. Every read of `p` is a step or the pointer of
+// an access whose index `x` has an `x + c` before it in the access's
+// block, and the jumps that guard the access bound `x` so that `x + c`
+// doesn't pass 0xFF.
+// `(p - c) + (x + c)` is then `p + x` on every pass, since the step
+// keeps the difference.
+ir::Function share_rebased_indexes(ir::Function fn, const PassContext& ctx) {
+  if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
+    return fn;
+  }
+  auto& ins = fn.instructions;
+  std::map<std::string, std::size_t, std::less<>> def;
+  std::map<std::string, std::vector<std::size_t>, std::less<>> reads;
+  std::map<std::string, std::vector<PlusConstant>, std::less<>> plus;
+  std::set<std::string, std::less<>> indexes;
+  for (std::size_t i = 0; i < ins.size(); ++i) {
+    for (const auto d : defs_in(ins[i])) {
+      def.emplace(std::string(d), i);
+    }
+    for (const auto u : uses_in(ins[i])) {
+      reads[std::string(u)].push_back(i);
+    }
+    if (auto p = plus_constant(ins[i], i, ctx.symbols)) {
+      plus[p->first].push_back(std::move(p->second));
+    }
+    if (const auto a = indirect_access(ins[i])) {
+      if (const auto* x = std::get_if<ir::Var>(a->second)) {
+        indexes.insert(x->name);
+      }
+    }
+  }
+  const auto def_of = [&](const ir::Var& v) -> const ir::Type_instruction* {
+    const auto it = def.find(v.name);
+    return it == def.end() ? nullptr : &ins[it->second];
+  };
+  const value_range::Guards guards(
+      ins.size(), [&](std::size_t i) { return &ins[i]; }, ctx.symbols, ctx.ssa_dsts);
+  // The rebased starts to insert after the instruction at each index.
+  std::map<std::size_t, Instrs> after;
+  std::map<std::pair<std::string, Int>, std::string> rebased;
+  for (std::size_t h = 0; h < ins.size(); ++h) {
+    const auto* phi = std::get_if<ir::Phi>(&ins[h]);
+    const auto* p = phi != nullptr ? std::get_if<ir::Var>(&phi->dst) : nullptr;
+    if (p == nullptr || !ctx.is_ssa(p->name) || !is_pointer_var(*p, ctx.symbols)) {
+      continue;
+    }
+    std::optional<std::size_t> start_arg;
+    std::set<std::size_t> steps;
+    bool ok = true;
+    for (std::size_t a = 0; a < phi->args.size() && ok; ++a) {
+      const auto& src = std::get<ir::PhiArg>(phi->args[a]).source;
+      const auto* sv = std::get_if<ir::Var>(&src);
+      const ir::Type_instruction* d = sv != nullptr ? def_of(*sv) : nullptr;
+      const auto* step = d != nullptr ? std::get_if<ir::Binary>(d) : nullptr;
+      if (step != nullptr &&
+          (std::holds_alternative<ir::Add>(step->op) ||
+           std::holds_alternative<ir::Subtract>(step->op)) &&
+          is_var(step->src1, *p) && std::holds_alternative<ir::Constant>(step->src2)) {
+        const auto& step_reads = reads[sv->name];
+        ok = std::all_of(step_reads.begin(), step_reads.end(),
+                         [&](std::size_t r) { return r == h; });
+        steps.insert(def.at(sv->name));
+      } else if (d != nullptr && std::holds_alternative<ir::GetAddress>(*d) && !start_arg) {
+        start_arg = a;
+      } else {
+        ok = false;
+      }
+    }
+    if (!ok || !start_arg || steps.empty()) {
+      continue;
+    }
+    std::optional<Int> c;
+    std::vector<std::pair<std::size_t, std::string>> moves;
+    for (const std::size_t j : reads[p->name]) {
+      if (steps.contains(j)) {
+        continue;
+      }
+      const auto a = indirect_access(ins[j]);
+      const auto* x = a ? std::get_if<ir::Var>(a->second) : nullptr;
+      if (x == nullptr || !is_var(*a->first, *p) || reads_of(ins[j], p->name) != 1) {
+        ok = false;
+        break;
+      }
+      const PlusConstant* found = nullptr;
+      for (const PlusConstant& pc : plus[x->name]) {
+        if (pc.at < j && guards.block_at(pc.at) == guards.block_at(j) &&
+            indexes.contains(pc.dst) && (!c || *c == pc.c)) {
+          found = &pc;
+          break;
+        }
+      }
+      const value_range::Site site{.guards = &guards, .at = j};
+      const auto r =
+          found != nullptr
+              ? value_range::range(*x, def_of, ctx.symbols, ctx.ssa_dsts, &site)
+              : std::nullopt;
+      if (!r || r->lo < 0 || r->hi + found->c > 0xFF) {
+        ok = false;
+        break;
+      }
+      c = found->c;
+      moves.emplace_back(j, found->dst);
+    }
+    if (!ok || moves.empty()) {
+      continue;
+    }
+    auto& start = std::get<ir::PhiArg>(std::get<ir::Phi>(ins[h]).args[*start_arg]).source;
+    const std::string start_name = std::get<ir::Var>(start).name;
+    auto [it, fresh] = rebased.try_emplace({start_name, *c}, start_name + ".rb" + asdl::int_to_string(*c));
+    if (fresh) {
+      narrow_widened_arith::register_temp(ctx, start_name, it->second);
+      after[def.at(start_name)].push_back(
+          ir::Binary{.op = ir::Subtract{},
+                     .src1 = start,
+                     .src2 = ir::Constant{.const_ = ir::ConstInt{.value = *c}},
+                     .dst = ir::Var{.name = it->second}});
+    }
+    start = ir::Var{.name = it->second};
+    for (const auto& [j, u] : moves) {
+      if (auto* l = std::get_if<ir::IndirectIndexedLoad>(&ins[j])) {
+        l->index = ir::Var{.name = u};
+      } else {
+        std::get<ir::IndirectIndexedStore>(ins[j]).index = ir::Var{.name = u};
+      }
+    }
+  }
+  if (after.empty()) {
+    return fn;
+  }
+  Instrs out;
+  out.reserve(ins.size() + after.size());
+  for (std::size_t i = 0; i < ins.size(); ++i) {
+    out.push_back(std::move(ins[i]));
+    if (const auto it = after.find(i); it != after.end()) {
+      for (auto& extra : it->second) {
+        out.push_back(std::move(extra));
+      }
+    }
+  }
+  ins = std::move(out);
+  return fn;
+}
+
 }  // namespace
 
 ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx) {
@@ -568,10 +761,10 @@ ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx)
   // `offset_from_extend_chain` puts each `<addr>.base = p + k` just
   // before its access, which is often inside a loop that doesn't change
   // `p`. LICM has already run, so the pass moves those adds itself.
-  if (bases.empty()) {
-    return out;
+  if (!bases.empty()) {
+    out = hoist_loop_invariants_of(std::move(out), ctx, bases);
   }
-  return hoist_loop_invariants_of(std::move(out), ctx, bases);
+  return share_rebased_indexes(std::move(out), ctx);
 }
 
 }  // namespace c6502::passes

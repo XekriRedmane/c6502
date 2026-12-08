@@ -23,7 +23,7 @@ __local_delay_with_animation__n	EQU	$80
 __local_find_prev_pc__prev	EQU	$80
 __local_get_char_record__0	EQU	$80
 __local_random_in_range__0	EQU	$80
-__zpabi_compute_checksum__end_0	EQU	$80
+__local_verify_integrity__lo	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
 __zpabi_update_event_list__value_0	EQU	$80
 __local_clamp_char_field__1	EQU	$81
@@ -32,21 +32,19 @@ __local_colrow_to_pos__0	EQU	$81
 __local_find_prev_pc__start	EQU	$81
 __local_get_char_record__1	EQU	$81
 __local_random_in_range__1	EQU	$81
-__zpabi_compute_checksum__end_1	EQU	$81
+__local_verify_integrity__hi	EQU	$81
 __zpabi_num_to_decimal__out_1	EQU	$81
 __zpabi_update_event_list__value_1	EQU	$81
 __local_colrow_to_pos__col	EQU	$82
 __local_get_char_record__index	EQU	$82
 __local_random_in_range__2	EQU	$82
+__local_verify_integrity__0	EQU	$82
 __local_random_in_range__shift	EQU	$83
-__local_compute_checksum__lo	EQU	$84
+__local_verify_integrity__p	EQU	$83
 __local_random_in_range__limit	EQU	$84
-__local_compute_checksum__hi	EQU	$85
-__local_compute_checksum__0	EQU	$86
+__local_verify_integrity__1	EQU	$84
 __local_find_first_pc__1	EQU	$86
-__local_compute_checksum__p_0	EQU	$87
 __local_find_first_pc__2	EQU	$87
-__local_compute_checksum__p_1	EQU	$88
 __local_copy_pc_name_to_buf__m	EQU	$88
 __local_copy_pc_name_to_buf__i	EQU	$89
 __local_get_mob_data__0	EQU	$89
@@ -230,7 +228,6 @@ WAIT	EQU	$FCA8
 ; def clamp_char_field params= locals=__local_clamp_char_field__0,__local_clamp_char_field__1 indirect=false in_cycle=false
 ; def cold_restart params= locals=__local_cold_restart__p,__local_cold_restart__0 indirect=false in_cycle=false
 ; def colrow_to_pos params=__zpabi_colrow_to_pos__col,__zpabi_colrow_to_pos__row locals=__local_colrow_to_pos__row,__local_colrow_to_pos__0,__local_colrow_to_pos__col indirect=false in_cycle=false param_regs=A,X nz=true
-; def compute_checksum params=__zpabi_compute_checksum__p_0,__zpabi_compute_checksum__p_1,__zpabi_compute_checksum__end_0,__zpabi_compute_checksum__end_1 locals=__local_compute_checksum__lo,__local_compute_checksum__hi,__local_compute_checksum__0,__local_compute_checksum__p_0,__local_compute_checksum__p_1 indirect=false in_cycle=false param_regs=A,X,,
 ; def copy_pc_name_to_buf params=__zpabi_copy_pc_name_to_buf__m_0,__zpabi_copy_pc_name_to_buf__m_1 locals=__local_copy_pc_name_to_buf__m,__local_copy_pc_name_to_buf__i,__local_copy_pc_name_to_buf__0,__local_copy_pc_name_to_buf__1 indirect=false in_cycle=false param_regs=A,X
 ; def delay_with_animation params= locals=__local_delay_with_animation__n indirect=false in_cycle=false
 ; def dispatch_on_mode params= locals= indirect=false in_cycle=false
@@ -248,7 +245,7 @@ WAIT	EQU	$FCA8
 ; def tick_anim_counter params= locals= indirect=false in_cycle=false
 ; def timed_wait params= locals= indirect=false in_cycle=false
 ; def verify_disk_io params= locals= indirect=false in_cycle=false
-; def verify_integrity params= locals=__local_verify_integrity__0,__local_verify_integrity__1 indirect=false in_cycle=false
+; def verify_integrity params= locals=__local_verify_integrity__lo,__local_verify_integrity__hi,__local_verify_integrity__0,__local_verify_integrity__p,__local_verify_integrity__1,__local_verify_integrity__2,__local_verify_integrity__3 indirect=false in_cycle=false
 ; ext CLREOL params=
 ; ext CLREOP params=
 ; ext DISK_BOOT_ROM params=
@@ -435,7 +432,6 @@ WAIT	EQU	$FCA8
 ; call random_in_range -> step_prng
 ; call tick_anim_counter -> draw_blink_alt
 ; call timed_wait -> WAIT
-; call verify_integrity -> compute_checksum
 ; call verify_integrity -> integrity_fail
 ; item tick_anim_counter section=.text local=false zero=false
 ; item timed_wait section=.text local=false zero=false
@@ -457,7 +453,6 @@ WAIT	EQU	$FCA8
 ; item init_char_select section=.text local=false zero=false
 ; item step_prng section=.text local=false zero=false
 ; item random_in_range section=.text local=false zero=false
-; item compute_checksum section=.text.integrity local=true zero=false
 ; item verify_integrity section=.text.integrity local=false zero=false
 ; item verify_disk_io section=.text.integrity local=false zero=false
 ; item cold_restart section=.cold_restart local=false zero=false
@@ -907,68 +902,57 @@ random_in_range:
    LDA   __local_random_in_range__1
    RTS
 
-compute_checksum:
-   SUBROUTINE
-
-   STA   __local_compute_checksum__p_0
-   STX   __local_compute_checksum__p_1
-   LDA   #$00
-   STA   __local_compute_checksum__lo
-   STA   __local_compute_checksum__hi
-   LDY   #$00
-.loop@9_start:
-   LDA   (__local_compute_checksum__p_0),Y
-   STA   __local_compute_checksum__0
-   INC   __local_compute_checksum__p_0
-   BNE   .inc_done@0
-   INC   __local_compute_checksum__p_1
-.inc_done@0:
-   LDA   __local_compute_checksum__lo
-   CLC
-   ADC   __local_compute_checksum__0
-   STA   __local_compute_checksum__lo
-   LDA   __local_compute_checksum__p_1
-   CMP   __zpabi_compute_checksum__end_1
-   BNE   .if_end@19
-   LDA   __local_compute_checksum__p_0
-   CMP   __zpabi_compute_checksum__end_0
-   BEQ   .loop@9_break
-.if_end@19:
-   LDA   (__local_compute_checksum__p_0),Y
-   STA   __local_compute_checksum__0
-   INC   __local_compute_checksum__p_0
-   BNE   .inc_done@1
-   INC   __local_compute_checksum__p_1
-.inc_done@1:
-   LDA   __local_compute_checksum__hi
-   CLC
-   ADC   __local_compute_checksum__0
-   STA   __local_compute_checksum__hi
-   EOR   __local_compute_checksum__lo
-   STA   __local_compute_checksum__lo
-   LDA   __local_compute_checksum__p_1
-   CMP   __zpabi_compute_checksum__end_1
-   BNE   .loop@9_start
-   LDA   __local_compute_checksum__p_0
-   CMP   __zpabi_compute_checksum__end_0
-   BNE   .loop@9_start
-.loop@9_break:
-   LDA   __local_compute_checksum__lo
-   LDX   __local_compute_checksum__hi
-   RTS
-
 verify_integrity:
    SUBROUTINE
 
-   LDA   #$43
-   STA   __zpabi_compute_checksum__end_0
-   LDA   #>(DISK_IO_CODE+256)
-   STA   __zpabi_compute_checksum__end_1
-   LDX   #>DISK_IO_CODE
+   LDA   #>DISK_IO_CODE
+   STA   __local_verify_integrity__1
    LDA   #$00
-   JSR   compute_checksum
-   CPX   #$7A
+   STA   __local_verify_integrity__p
+   STA   __local_verify_integrity__lo
+   STA   __local_verify_integrity__hi
+   LDY   #$00
+.i0_loop@9_start:
+   LDA   (__local_verify_integrity__p),Y
+   STA   __local_verify_integrity__0
+   INC   __local_verify_integrity__p
+   BNE   .inc_done@0
+   INC   __local_verify_integrity__1
+.inc_done@0:
+   LDA   __local_verify_integrity__lo
+   CLC
+   ADC   __local_verify_integrity__0
+   STA   __local_verify_integrity__lo
+   LDA   __local_verify_integrity__1
+   CMP   #>(DISK_IO_CODE+256)
+   BNE   .i0_if_end@19
+   LDA   __local_verify_integrity__p
+   CMP   #$43
+   BEQ   .i0_loop@9_break
+.i0_if_end@19:
+   LDA   (__local_verify_integrity__p),Y
+   STA   __local_verify_integrity__0
+   INC   __local_verify_integrity__p
+   BNE   .inc_done@1
+   INC   __local_verify_integrity__1
+.inc_done@1:
+   LDA   __local_verify_integrity__hi
+   CLC
+   ADC   __local_verify_integrity__0
+   STA   __local_verify_integrity__hi
+   EOR   __local_verify_integrity__lo
+   STA   __local_verify_integrity__lo
+   LDA   __local_verify_integrity__1
+   CMP   #>(DISK_IO_CODE+256)
+   BNE   .i0_loop@9_start
+   LDA   __local_verify_integrity__p
+   CMP   #$43
+   BNE   .i0_loop@9_start
+.i0_loop@9_break:
+   LDA   __local_verify_integrity__hi
+   CMP   #$7A
    BNE   .jcmp_skip@13
+   LDA   __local_verify_integrity__lo
    CMP   #$AE
    BEQ   .if_end@21
 .jcmp_skip@13:

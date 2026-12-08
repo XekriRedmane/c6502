@@ -10,14 +10,13 @@ __local_validate_struct_array__4	EQU	$84
 __local_validate_struct_array__5	EQU	$85
 __local_validate_struct_array__6	EQU	$86
 __local_validate_struct_array__7	EQU	$87
-__local_validate_struct_array__8	EQU	$88
-__local_validate_struct_array__9	EQU	$89
-__local_validate_struct_array__i_1	EQU	$8A
-__local_validate_struct_array__i_0	EQU	$8B
-__local_validate_struct_array__struct_array_0	EQU	$8D
+__local_validate_struct_array__i_1	EQU	$88
+__local_validate_struct_array__i_0	EQU	$89
+__local_validate_struct_array__struct_array_0	EQU	$8A
+__local_validate_struct_array__struct_array_1	EQU	$8B
 
 ; @zp-link-meta-begin
-; def validate_struct_array params=__zpabi_validate_struct_array__struct_array_0,__zpabi_validate_struct_array__struct_array_1 locals=__local_validate_struct_array__0,__local_validate_struct_array__1,__local_validate_struct_array__2,__local_validate_struct_array__3,__local_validate_struct_array__4,__local_validate_struct_array__5,__local_validate_struct_array__6,__local_validate_struct_array__7,__local_validate_struct_array__8,__local_validate_struct_array__9,__local_validate_struct_array__i_1,__local_validate_struct_array__i_0,__local_validate_struct_array__struct_array_1,__local_validate_struct_array__struct_array_0 indirect=false in_cycle=false param_regs=A,X
+; def validate_struct_array params=__zpabi_validate_struct_array__struct_array_0,__zpabi_validate_struct_array__struct_array_1 locals=__local_validate_struct_array__0,__local_validate_struct_array__1,__local_validate_struct_array__2,__local_validate_struct_array__3,__local_validate_struct_array__4,__local_validate_struct_array__5,__local_validate_struct_array__6,__local_validate_struct_array__7,__local_validate_struct_array__i_1,__local_validate_struct_array__i_0,__local_validate_struct_array__struct_array_0,__local_validate_struct_array__struct_array_1 indirect=false in_cycle=false param_regs=A,X
 ; item validate_struct_array section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -26,6 +25,7 @@ validate_struct_array:
    SUBROUTINE
 
    STA   __local_validate_struct_array__struct_array_0
+   STX   __local_validate_struct_array__struct_array_1
    LDA   #$00
    STA   __local_validate_struct_array__i_0
    STA   __local_validate_struct_array__i_1
@@ -38,32 +38,8 @@ validate_struct_array:
    EOR   #$80
 .jcmp_novf@0:
    BPL   .loop@0_break
-   LDA   __local_validate_struct_array__i_0
-   ASL
-   STA   __local_validate_struct_array__2
-   LDA   __local_validate_struct_array__i_1
-   ROL
-   ASL   __local_validate_struct_array__2
-   ROL
-   ASL   __local_validate_struct_array__2
-   ROL
-   TAY
-   LDA   __local_validate_struct_array__2
-   SEC
-   SBC   __local_validate_struct_array__i_0
-   STA   __local_validate_struct_array__1
-   TYA
-   SBC   __local_validate_struct_array__i_1
-   STA   __local_validate_struct_array__0
-   LDA   __local_validate_struct_array__struct_array_0
-   CLC
-   ADC   __local_validate_struct_array__1
-   STA   __local_validate_struct_array__8
-   TXA
-   ADC   __local_validate_struct_array__0
-   STA   __local_validate_struct_array__9
    LDY   #$00
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    STA   __local_validate_struct_array__2
    LDA   __local_validate_struct_array__i_0
    ASL
@@ -83,25 +59,32 @@ validate_struct_array:
    RTS
 .if_end@3:
    INC   __local_validate_struct_array__i_0
-   BNE   .loop@0_start
+   BNE   .inc_done@0
    INC   __local_validate_struct_array__i_1
-   JMP   .loop@0_start
+.inc_done@0:
+   LDA   __local_validate_struct_array__struct_array_0
+   CLC
+   ADC   #$07
+   STA   __local_validate_struct_array__struct_array_0
+   BCC   .loop@0_start
+   INC   __local_validate_struct_array__struct_array_1
+   BCS   .loop@0_start
 .loop@0_break:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:
    INY
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    STA   __local_validate_struct_array__7
    INY
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    STA   __local_validate_struct_array__6
    INY
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    STA   __local_validate_struct_array__5
    INY
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    STA   __local_validate_struct_array__4
    LDA   __local_validate_struct_array__0
    CLC
@@ -142,7 +125,7 @@ validate_struct_array:
    LDA   #$00
    CMP   __local_validate_struct_array__4
    BNE   .jcmp_skip@6
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    CMP   __local_validate_struct_array__3
    BNE   .jcmp_skip@6
    INY
@@ -156,7 +139,7 @@ validate_struct_array:
    LDA   #$00
    CMP   __local_validate_struct_array__0
    BNE   .jcmp_skip@6
-   LDA   (__local_validate_struct_array__8),Y
+   LDA   (__local_validate_struct_array__struct_array_0),Y
    CMP   __local_validate_struct_array__1
    BNE   .lb_skip@0
    JMP   .if_end@3

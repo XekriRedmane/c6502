@@ -343,6 +343,22 @@ class PageLoops {
   void one_page(const Counted& loop);
   bool page_loop(int header, const PyIntSet& body);
   bool merge_nest(int header, const PyIntSet& body);
+  // A byte that a fusable loop reads or writes on each pass. A store
+  // writes either `value`, which is invariant, or the byte that the
+  // access numbered `loaded` read earlier in the same pass.
+  struct Access {
+    std::pair<int, std::size_t> at;
+    bool store = false;
+    Form address;
+    std::optional<ir::Type_val> value;
+    std::optional<std::size_t> loaded;
+  };
+  void enter_counted(const Counted& loop, const PyIntSet& body);
+  std::optional<std::vector<Access>> fusable_accesses(const Counted& loop, const PyIntSet& body,
+                                                      std::set<std::string, std::less<>>& derived);
+  std::optional<std::int64_t> fixed_address(const std::string& obj) const;
+  Form resolved(Form f) const;
+  bool fuse_next(int header, const PyIntSet& body);
 
   const ir::Function& fn_;
   const PassContext& ctx_;
@@ -1526,12 +1542,346 @@ bool PageLoops::merge_nest(int header, const PyIntSet& body) {
   return true;
 }
 
+// Returns the accesses of the counted loop `loop`, in the order each
+// pass makes them, when the loop is fusable, or none otherwise. A
+// fusable loop's body runs straight through from the header to the
+// latch, and does nothing but read and write bytes at the counter plus
+// a base and compute values. Each value stored is a constant, an
+// invariant, or a byte the same pass read, and nothing outside the body
+// reads a value the body computes. Fills `derived` with the counter and
+// the values computed from it. The forms are those of the loop that
+// `enter_counted` last made the current one, which has to be `loop`.
+std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
+    const Counted& loop, const PyIntSet& body, std::set<std::string, std::less<>>& derived) {
+  const std::set<std::pair<int, std::size_t>> skip = control_of(loop);
+  std::vector<int> chain{loop.header};
+  for (int b = *(std::find(cfg_.block_order.begin(), cfg_.block_order.end(), loop.header) + 1);;) {
+    chain.push_back(b);
+    if (b == loop.latch) {
+      break;
+    }
+    const BasicBlock& blk = cfg_.blocks.at(b);
+    if (blk.successors.size() != 1 || chain.size() > body.size()) {
+      return std::nullopt;
+    }
+    b = blk.successors.front();
+  }
+  if (chain.size() != body.size()) {
+    return std::nullopt;
+  }
+  std::vector<Access> accesses;
+  std::map<std::string, std::size_t, std::less<>> loads;
+  // The values the body computes, which no instruction outside the body
+  // may read. The counter is read after the loop as its trip count
+  // (`replace_after`), and a loaded byte only by the body's stores.
+  std::set<std::string, std::less<>> defined;
+  derived = {loop.iv};
+  const auto reads_derived = [&](const ir::Type_instruction& ins) {
+    for (const std::string_view u : uses_in(ins)) {
+      if (derived.contains(u)) {
+        return true;
+      }
+    }
+    return false;
+  };
+  // The form of the counter plus a base, or none for any other address.
+  const auto stepped = [&](std::optional<Form> f) -> std::optional<Form> {
+    if (!f || f->ivs.size() != 1 || f->ivs.begin()->second != 1) {
+      return std::nullopt;
+    }
+    return f;
+  };
+  const auto indexed = [&](const std::string& obj, const ir::Type_val& index, asdl::Int offset) {
+    std::optional<Form> f = form_of(index);
+    if (f) {
+      f->add(Form{.constant = static_cast<std::int64_t>(offset), .terms = {{"&" + obj, 1}}}, 1);
+    }
+    return stepped(f);
+  };
+  // Records in `a` the value that its store writes, and returns false
+  // when `src` is neither invariant nor a byte that an earlier load of
+  // the pass read.
+  const auto stored = [&](Access& a, const ir::Type_val& src) {
+    if (const auto* v = std::get_if<ir::Var>(&src); v != nullptr && loads.contains(v->name)) {
+      a.loaded = loads.at(v->name);
+      return true;
+    }
+    if (!invariant(src)) {
+      return false;
+    }
+    a.value = src;
+    return true;
+  };
+  for (const int b : chain) {
+    const auto& instrs = cfg_.blocks.at(b).instructions;
+    for (std::size_t i = 0; i < instrs.size(); ++i) {
+      if (skip.contains({b, i})) {
+        continue;
+      }
+      const auto& ins = instrs[i];
+      Access a{.at = {b, i}};
+      if (asdl::isa<ir::Label, ir::Jump>(ins)) {
+        continue;
+      }
+      if (pure(ins)) {
+        const std::string d(*framework::dst_name(ins));
+        defined.insert(d);
+        if (reads_derived(ins)) {
+          derived.insert(d);
+        }
+        continue;
+      }
+      if (const auto* l = std::get_if<ir::Load>(&ins)) {
+        std::optional<Form> f = stepped(form_of(l->src_ptr));
+        if (l->is_volatile || width(l->dst) != 1 || !f) {
+          return std::nullopt;
+        }
+        a.address = *f;
+        loads.insert_or_assign(std::get<ir::Var>(l->dst).name, accesses.size());
+      } else if (const auto* il = std::get_if<ir::IndexedLoad>(&ins)) {
+        std::optional<Form> f = indexed(il->name, il->index, il->offset);
+        if (il->is_volatile || il->plane != 0 || width(il->dst) != 1 || !f) {
+          return std::nullopt;
+        }
+        a.address = *f;
+        loads.insert_or_assign(std::get<ir::Var>(il->dst).name, accesses.size());
+      } else if (const auto* s = std::get_if<ir::Store>(&ins)) {
+        std::optional<Form> f = stepped(form_of(s->dst_ptr));
+        if (s->is_volatile || width(s->src) != 1 || !f || !stored(a, s->src)) {
+          return std::nullopt;
+        }
+        a.store = true;
+        a.address = *f;
+      } else if (const auto* is = std::get_if<ir::IndexedSymbolStore>(&ins)) {
+        std::optional<Form> f = indexed(is->name, is->index, is->offset);
+        if (is->is_volatile || width(is->src) != 1 || !f || !stored(a, is->src)) {
+          return std::nullopt;
+        }
+        a.store = true;
+        a.address = *f;
+      } else {
+        return std::nullopt;
+      }
+      accesses.push_back(std::move(a));
+    }
+  }
+  for (const auto& [name, _] : loads) {
+    for (const auto& [ub, pos] : uses(name)) {
+      const auto& ins = cfg_.blocks.at(ub).instructions[pos];
+      if (!body.contains(ub) || !asdl::isa<ir::Store, ir::IndexedSymbolStore>(ins)) {
+        return std::nullopt;
+      }
+    }
+  }
+  for (const auto& n : defined) {
+    for (const auto& [ub, _] : uses(n)) {
+      if (!body.contains(ub)) {
+        return std::nullopt;
+      }
+    }
+  }
+  if (accesses.empty()) {
+    return std::nullopt;
+  }
+  return accesses;
+}
+
+// Makes the counted loop `loop` the loop being rewritten, with its
+// counter running from 0 to one less than its trip count.
+void PageLoops::enter_counted(const Counted& loop, const PyIntSet& body) {
+  start_loop(body);
+  ranges_.emplace(loop.iv, std::pair<std::int64_t, std::int64_t>{0, *loop.trips - 1});
+}
+
+std::optional<std::int64_t> PageLoops::fixed_address(const std::string& obj) const {
+  const Symbol* sym = symbols_.find(obj);
+  const auto* attr = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+  return attr != nullptr && attr->address ? std::optional<std::int64_t>(*attr->address) : std::nullopt;
+}
+
+// Returns `f` with the address of each object at a fixed address
+// (`[[c6502::address]]`) added into its constant.
+Form PageLoops::resolved(Form f) const {
+  for (auto it = f.terms.begin(); it != f.terms.end();) {
+    const std::optional<std::int64_t> at =
+        it->first.front() == '&' ? fixed_address(it->first.substr(1)) : std::nullopt;
+    if (at) {
+      f.constant += it->second * *at;
+      it = f.terms.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  return f;
+}
+
+// Fuses the counted loop with `header` with the counted loop that
+// follows it, when the second makes the accesses the first would make
+// if it ran on. Where N1 and N2 are the two loops' trip counts, pass j
+// of the second reads and writes, in the same order and with the same
+// values, the bytes that pass N1 + j of the first would. The first loop
+// then runs N1 + N2 passes, and the second loop is removed. Between the
+// loops there may be only code whose one effect is the values it
+// computes.
+//
+// The bases of the two loops are compared as numbers where an object
+// has a fixed address, so `MAP_PACKED[i]` for 13 pages at 0xA900 and
+// then `OBJ_HP[j]` for one page at 0xB600 fuse into one walk from
+// 0xA900 to 0xB6FF. Where the two loops' bases name different objects,
+// the fused loop's base is the number, so that no later pass treats an
+// access past the first object's end as an access of that object.
+bool PageLoops::fuse_next(int header, const PyIntSet& body) {
+  const std::optional<Counted> first = counted(header, body);
+  if (!first || !first->trips) {
+    return false;
+  }
+  std::optional<Counted> second;
+  const PyIntSet* second_body = nullptr;
+  const std::vector<std::pair<int, PyIntSet>> loops = tac_cfg::natural_loops(cfg_);
+  for (const auto& [h, b] : loops) {
+    if (h == header || body.contains(h) || b.contains(header)) {
+      continue;
+    }
+    std::optional<Counted> c = counted(h, b);
+    if (c && c->trips && c->pre == first->exit) {
+      second = std::move(c);
+      second_body = &b;
+      break;
+    }
+  }
+  if (!second) {
+    return false;
+  }
+  for (const auto& ins : cfg_.blocks.at(first->exit).instructions) {
+    if (!pure(ins) && !asdl::isa<ir::Label, ir::Jump>(ins)) {
+      return false;
+    }
+  }
+  const std::int64_t n1 = *first->trips;
+  const std::int64_t total = n1 + *second->trips;
+  const bool iv_unsigned = is_unsigned(ir::Var{.name = first->iv}, &symbols_).value_or(false);
+  const int bits = 8 * first->iv_width;
+  if (total > (iv_unsigned ? (std::int64_t{1} << bits) - 1 : (std::int64_t{1} << (bits - 1)) - 1)) {
+    return false;
+  }
+  std::set<std::string, std::less<>> later_derived;
+  enter_counted(*second, *second_body);
+  const std::optional<std::vector<Access>> later = fusable_accesses(*second, *second_body, later_derived);
+  if (!later) {
+    return false;
+  }
+  // The rewrite below reads the first loop's forms, so it stays the
+  // current loop from here on.
+  std::set<std::string, std::less<>> earlier_derived;
+  enter_counted(*first, body);
+  const std::optional<std::vector<Access>> earlier = fusable_accesses(*first, body, earlier_derived);
+  if (!earlier || earlier->size() != later->size()) {
+    return false;
+  }
+  std::vector<Form> bases;
+  for (std::size_t k = 0; k < earlier->size(); ++k) {
+    const Access& a = (*earlier)[k];
+    const Access& b = (*later)[k];
+    if (a.store != b.store || a.loaded != b.loaded || a.value != b.value) {
+      return false;
+    }
+    Form base_a = a.address;
+    base_a.ivs.clear();
+    Form base_b = b.address;
+    base_b.ivs.clear();
+    Form diff = resolved(base_b);
+    diff.add(resolved(base_a), -1);
+    if (!diff.terms.empty() || ((diff.constant - n1) & 0xFFFF) != 0) {
+      return false;
+    }
+    bases.push_back(base_a.terms != base_b.terms ? resolved(base_a) : base_a);
+  }
+
+  const c99::Type_data_type ptr = c99::Pointer{.referenced_type = c99::UChar{}};
+  Instrs init;
+  std::vector<ir::Type_val> base_vals;
+  for (const Form& f : bases) {
+    const std::optional<ir::Type_val> v = emit_sum(f, ptr, first->iv, init);
+    if (!v) {
+      return false;
+    }
+    base_vals.push_back(*v);
+  }
+  std::map<std::pair<int, std::size_t>, std::size_t> access_at;
+  for (std::size_t k = 0; k < earlier->size(); ++k) {
+    access_at.emplace((*earlier)[k].at, k);
+  }
+  for (const auto bid : body.items()) {
+    BasicBlock& blk = *cfg_.blocks.find(static_cast<int>(bid));
+    Instrs out;
+    for (std::size_t i = 0; i < blk.instructions.size(); ++i) {
+      const auto it = access_at.find({static_cast<int>(bid), i});
+      if (it == access_at.end()) {
+        out.push_back(std::move(blk.instructions[i]));
+        continue;
+      }
+      ir::Type_val index = ir::Var{.name = first->iv};
+      if (first->iv_width == 1) {
+        const ir::Var z{.name = fresh(first->iv + ".fz", c99::UInt{})};
+        out.push_back(ir::ZeroExtend{.src = index, .dst = z});
+        index = z;
+      }
+      const ir::Var p{.name = fresh(first->iv + ".fp", ptr)};
+      out.push_back(ir::Binary{.op = ir::Add{}, .src1 = base_vals[it->second], .src2 = index, .dst = p});
+      const auto& ins = blk.instructions[i];
+      if (const auto* l = std::get_if<ir::Load>(&ins)) {
+        out.push_back(ir::Load{.src_ptr = p, .dst = l->dst});
+      } else if (const auto* il = std::get_if<ir::IndexedLoad>(&ins)) {
+        out.push_back(ir::Load{.src_ptr = p, .dst = il->dst});
+      } else if (const auto* s = std::get_if<ir::Store>(&ins)) {
+        out.push_back(ir::Store{.src = s->src, .dst_ptr = p});
+      } else {
+        out.push_back(ir::Store{.src = std::get<ir::IndexedSymbolStore>(ins).src, .dst_ptr = p});
+      }
+    }
+    blk.instructions = std::move(out);
+  }
+  BasicBlock& pre = *cfg_.blocks.find(first->pre);
+  const bool jumps = !pre.instructions.empty() && tac_cfg::is_terminator(pre.instructions.back());
+  pre.instructions.insert(pre.instructions.end() - (jumps ? 1 : 0), init.begin(), init.end());
+  const ir::Type_instruction phi = cfg_.blocks.at(header).instructions[1];
+  rebuild_header(*first, {phi}, {});
+  cfg_.blocks.find(header)->instructions.push_back(ir::JumpIfCmp{
+      .op = ir::GreaterOrEqual{},
+      .src1 = ir::Var{.name = first->iv},
+      .src2 = *narrow_constant(ir::Constant{.const_ = ir::ConstInt{total}}, first->iv_width, iv_unsigned),
+      .target = first->exit_label});
+  const auto trip_value = [&](const Counted& loop) {
+    const bool u = is_unsigned(ir::Var{.name = loop.iv}, &symbols_).value_or(true);
+    return ir::Type_val{*narrow_constant(ir::Constant{.const_ = ir::ConstInt{*loop.trips}}, loop.iv_width, u)};
+  };
+  replace_after(first->iv, trip_value(*first));
+
+  region_ = second_body;
+  replace_after(second->iv, trip_value(*second));
+  rebuild_header(*second, {}, later_derived);
+  cfg_.blocks.find(second->header)->instructions.push_back(ir::Jump{.target = second->exit_label});
+  auto& order = cfg_.block_order;
+  for (const auto bid : second_body->items()) {
+    if (static_cast<int>(bid) != second->header) {
+      order.erase(std::find(order.begin(), order.end(), static_cast<int>(bid)));
+    }
+  }
+  return true;
+}
+
 // Merges a nest of loops first, since a merged loop of more than 255
-// passes is a loop for `page_loop` on the next round.
+// passes is a loop for `page_loop` on the next round. Fuses two loops in
+// a row next, so that `page_loop` takes the fused loop.
 std::optional<ir::Function> PageLoops::run() {
   const std::vector<std::pair<int, PyIntSet>> loops = tac_cfg::natural_loops(cfg_);
   for (const auto& [header, body] : loops) {
     if (merge_nest(header, body)) {
+      return tac_cfg::cfg_to_function(fn_, cfg_);
+    }
+  }
+  for (const auto& [header, body] : loops) {
+    if (fuse_next(header, body)) {
       return tac_cfg::cfg_to_function(fn_, cfg_);
     }
   }

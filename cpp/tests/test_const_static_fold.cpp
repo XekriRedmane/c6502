@@ -121,7 +121,7 @@ int main(void) {
 }
 )", true);
   const std::string at = between(text, "\nat:", "\nptr:");
-  CHECK(suite::contains(at, "buf+3,Y"));
+  CHECK((suite::contains(at, "buf+3,X") || suite::contains(at, "buf+3,Y")));
   CHECK_FALSE(suite::contains(at, "DPTR"));
   CHECK_FALSE(suite::contains(text, "\nB:"));
 }

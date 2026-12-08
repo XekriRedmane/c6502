@@ -237,4 +237,74 @@ TEST_CASE("induction sim: a global copied into itself in a loop") {
   CHECK(a == 8);
 }
 
+// Rows of 3 bytes in tables of more than 256, as Ultima I's sky_wipe
+// reads them. Strength reduction makes `i * 3` into `(i << 1) + i`
+// before induction runs, and the sum of the two forms of `i` steps each
+// row's address by 3, past the `continue` as well. Computing both rows
+// from `i` takes more than the 155 cycles that the test allows a pass of
+// the outer loop.
+const char* const kRowsOfThree = R"c(
+    #include <stdint.h>
+    uint8_t MASK[120][3];
+    uint8_t PIX[120][3];
+    uint8_t SCREEN[120][3];
+    uint8_t start;
+    void wipe(void) {
+        for (uint8_t i = 0; i < N; i++) {
+            uint8_t line = (uint8_t)(start + i);
+            if (line < 4)
+                continue;
+            for (uint8_t k = 0; k < 3; k++)
+                SCREEN[i][k] = (SCREEN[i][k] & MASK[i][k]) | PIX[i][k];
+        }
+    }
+    int main(void) {
+        for (uint8_t r = 0; r < 120; r++)
+            for (uint8_t k = 0; k < 3; k++) {
+                MASK[r][k] = (uint8_t)(r * 5 + k);
+                PIX[r][k] = (uint8_t)(r ^ (k << 4));
+                SCREEN[r][k] = (uint8_t)(r + k * 9);
+            }
+        start = 1;
+        wipe();
+        uint16_t sum = 0;
+        for (uint8_t r = 0; r < 120; r++)
+            for (uint8_t k = 0; k < 3; k++) sum = (uint16_t)(sum * 3 + SCREEN[r][k]);
+        return (int)(sum & 0x7FFF);
+    }
+    )c";
+
+TEST_CASE("induction sim: rows of three bytes past a continue") {
+  const auto [a, b] = both_paths(with_n(kRowsOfThree, 110));
+  CHECK(a == b);
+  CHECK(cycles_per_pass(kRowsOfThree) < 155);
+}
+
+// Sums of forms that don't share one induction variable stay unreduced.
+// `i * 3 + j` adds the forms of two counters, and `i * 3 - i * 3` has no
+// stride. Each program gives under -O what it gives without.
+TEST_CASE("induction sim: sums of forms that don't step one variable") {
+  const auto [a, b] = both_paths(R"c(
+        #include <stdint.h>
+        uint8_t T[500];
+        uint16_t sum;
+        void two(void) {
+            uint8_t j = 3;
+            for (uint8_t i = 0; i < 100; i++, j += 2)
+                sum = (uint16_t)(sum * 3 + T[(uint16_t)i * 3 + j]);
+        }
+        void none(uint16_t base) {
+            for (uint8_t i = 0; i < 50; i++)
+                sum = (uint16_t)(sum * 5 + T[base + (uint16_t)i * 3 - (uint16_t)i * 3 + i]);
+        }
+        int main(void) {
+            for (uint16_t k = 0; k < 500; k++) T[k] = (uint8_t)(k * 11 + (k >> 4));
+            two();
+            none(7);
+            return (int)(sum & 0x7FFF);
+        }
+        )c");
+  CHECK(a == b);
+}
+
 }  // namespace c6502::suite

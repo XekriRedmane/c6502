@@ -53,6 +53,8 @@ struct Affine {
   std::map<std::string, std::uint16_t, std::less<>> terms;
   // The value of each term that isn't an address.
   std::map<std::string, ir::Type_val, std::less<>> values;
+  // Whether the form is the sum or difference of two forms of `iv`.
+  bool summed = false;
 
   void times(std::uint16_t k) {
     scale = static_cast<std::uint16_t>(scale * k);
@@ -393,16 +395,40 @@ std::optional<Affine> Reducer::affine(const std::string& name) {
   } else if (const auto* b = std::get_if<ir::Binary>(def); b != nullptr && w == 2) {
     const std::optional<Affine> a1 = width(b->src1) == 2 ? affine_val(b->src1) : std::nullopt;
     const std::optional<Affine> a2 = width(b->src2) == 2 ? affine_val(b->src2) : std::nullopt;
+    // The sum or difference of two forms of one induction variable, such
+    // as the `(x << 1) + x` that strength reduction makes of `x * 3`.
+    const auto combine = [&](std::uint16_t sign) -> std::optional<Affine> {
+      if (a1->iv != a2->iv || a1->extended != a2->extended) {
+        return std::nullopt;
+      }
+      Affine r = *a1;
+      Affine o = *a2;
+      o.times(sign);
+      r.scale = static_cast<std::uint16_t>(r.scale + o.scale);
+      r.constant = static_cast<std::uint16_t>(r.constant + o.constant);
+      for (const auto& [key, k] : o.terms) {
+        r.terms[key] = static_cast<std::uint16_t>(r.terms[key] + k);
+      }
+      for (const auto& [key, v] : o.values) {
+        r.values.insert_or_assign(key, v);
+      }
+      r.summed = true;
+      return r;
+    };
     switch (ir::kind(b->op)) {
       case BK::Add:
-        if (a1 && !a2 && invariant(b->src2) && width(b->src2) != 1) {
+        if (a1 && a2) {
+          result = combine(1);
+        } else if (a1 && !a2 && invariant(b->src2) && width(b->src2) != 1) {
           result = add_term(*a1, b->src2, 1);
         } else if (a2 && !a1 && invariant(b->src1) && width(b->src1) != 1) {
           result = add_term(*a2, b->src1, 1);
         }
         break;
       case BK::Subtract:
-        if (a1 && !a2 && invariant(b->src2) && width(b->src2) != 1) {
+        if (a1 && a2) {
+          result = combine(0xFFFF);
+        } else if (a1 && !a2 && invariant(b->src2) && width(b->src2) != 1) {
           result = add_term(*a1, b->src2, 0xFFFF);
         } else if (a2 && !a1 && invariant(b->src1) && width(b->src1) != 1) {
           Affine negated_form = *a2;
@@ -854,10 +880,12 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
       // narrowing passes compute in a byte, and a multiply by a power of
       // two is a few shifts, so only a pointer, or an integer with a
       // multiply that takes a helper or several shifts and adds, gains
-      // from a variable of its own.
+      // from a variable of its own. An integer that the loop already
+      // sums from shifts of `iv` gains nothing either, since its shifts
+      // and adds cost less than a stepped 16-bit variable.
       const Symbol* sym = symbols_.find(*d);
       const bool pointer = sym != nullptr && type_checking::is_pointer_type(sym->type);
-      if (!pointer && (a->scale & (a->scale - 1)) == 0) {
+      if (!pointer && ((a->scale & (a->scale - 1)) == 0 || a->summed)) {
         continue;
       }
       const Induction& iv = ivs_.at(a->iv);

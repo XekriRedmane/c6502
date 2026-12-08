@@ -314,4 +314,107 @@ TEST_CASE("page loops sim: a nest over a small array is one loop") {
   CHECK(text.find("#$79") != std::string::npos);
 }
 
+// Two copies in a row whose second continues the first. MAP at 0x6000
+// is three pages and HP at 0x6300 follows it, as MAP_PACKED and OBJ_HP
+// do in Ultima I's out_entry. The fused loop copies four pages, so no
+// access of `HP,X` is left.
+const char* const kAdjacentCopies = R"c(
+    #include <stdint.h>
+    extern uint8_t MAP [[c6502::address(0x6000)]][0x300];
+    extern uint8_t HP [[c6502::address(0x6300)]][0x100];
+    uint8_t src[0x400];
+    void save(void) {
+        for (uint16_t i = 0; i < sizeof MAP; i++)
+            MAP[i] = src[i];
+        for (uint16_t i = 0; i < sizeof HP; i++)
+            HP[i] = src[sizeof MAP + i];
+    }
+    int main(void) {
+        for (uint16_t k = 0; k < sizeof src; k++) src[k] = (uint8_t)(k * 7 + (k >> 8));
+        save();
+        uint16_t sum = 0;
+        for (uint16_t k = 0; k < 0x400; k++) sum = (uint16_t)(sum * 3 + *(uint8_t *)(0x6000 + k));
+        return (int)(sum & 0x7FFF);
+    }
+    )c";
+
+TEST_CASE("page loops sim: a copy into the object after another fuses with it") {
+  const auto [a, b] = finished_paths(kAdjacentCopies);
+  CHECK(a == b);
+  const std::string text = codegen(kAdjacentCopies, true);
+  CHECK(text.find("HP,X") == std::string::npos);
+  CHECK(text.find("#$04") != std::string::npos);
+}
+
+// Of these loops in a row, only `walk`'s fuse. `gap`'s second object
+// starts a byte after the first ends, `between` stores between the
+// loops, and `other` stores another value. `byte`'s loops continue each
+// other, but the fused loop would need a byte counter past 255. The two
+// byte loops of `walk` fill one array and fuse into one of 15 passes,
+// after which `walk` returns both counters. `keep` returns a value that
+// its second loop computes.
+TEST_CASE("page loops sim: loops in a row that don't continue each other") {
+  const auto [a, b] = finished_paths(R"c(
+        #include <stdint.h>
+        extern uint8_t A [[c6502::address(0x6000)]][0x100];
+        extern uint8_t B [[c6502::address(0x6101)]][0x10];
+        uint8_t src[0x200];
+        uint8_t arr[0x140];
+        volatile uint8_t mark;
+        void gap(void) {
+            for (uint16_t i = 0; i < sizeof A; i++) A[i] = src[i];
+            for (uint16_t i = 0; i < sizeof B; i++) B[i] = src[sizeof A + i];
+        }
+        void between(void) {
+            for (uint8_t i = 0; i < 10; i++) arr[i] = src[i];
+            mark = arr[3];
+            for (uint8_t i = 0; i < 5; i++) arr[10 + i] = src[10 + i];
+        }
+        void other(void) {
+            for (uint8_t i = 0; i < 10; i++) arr[i] = 1;
+            for (uint8_t i = 0; i < 5; i++) arr[10 + i] = 2;
+        }
+        void byte(void) {
+            for (uint8_t i = 0; i < 200; i++) arr[i] = src[i];
+            for (uint8_t i = 0; i < 100; i++) arr[200 + i] = src[200 + i];
+        }
+        uint8_t keep(uint8_t x) {
+            uint8_t t = 0;
+            for (uint8_t i = 0; i < 10; i++) arr[i] = x;
+            for (uint8_t j = 0; j < 5; j++) {
+                t = (uint8_t)(x * 3 + 1);
+                arr[10 + j] = x;
+            }
+            return t;
+        }
+        uint8_t walk(void) {
+            uint8_t i, j;
+            for (i = 0; i < 10; i++) arr[i] = 7;
+            for (j = 0; j < 5; j++) arr[10 + j] = 7;
+            return (uint8_t)(i + j);
+        }
+        uint16_t check(uint16_t sum) {
+            for (uint16_t k = 0; k < sizeof arr; k++) { sum = (uint16_t)(sum * 3 + arr[k]); arr[k] = 0; }
+            for (uint16_t k = 0; k < 0x111; k++) sum = (uint16_t)(sum * 5 + *(uint8_t *)(0x6000 + k));
+            return sum;
+        }
+        int main(void) {
+            for (uint16_t k = 0; k < sizeof src; k++) src[k] = (uint8_t)(k ^ (k >> 3));
+            uint16_t sum = 0;
+            gap();
+            sum = check(sum);
+            between();
+            sum = check(sum + mark);
+            other();
+            sum = check(sum);
+            byte();
+            sum = check(sum);
+            sum = check(sum + walk());
+            sum = check(sum + keep(9));
+            return (int)(sum & 0x7FFF);
+        }
+        )c");
+  CHECK(a == b);
+}
+
 }  // namespace c6502::suite

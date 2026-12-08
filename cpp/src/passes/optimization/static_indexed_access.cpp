@@ -58,6 +58,8 @@ struct StaticBase {
   ir::Type_val index;
   ir::Type_val g;
   ir::Type_val z;
+  // The constant that `g` adds to `obj`'s address, from 0 to 0x7FFF.
+  Int offset = 0;
 };
 
 // Returns the size in bytes of `t`, a scalar type that
@@ -137,21 +139,77 @@ class Walker {
     const std::pair<const ir::Type_val*, const ir::Type_val*> orders[] = {
         {&add->src1, &add->src2}, {&add->src2, &add->src1}};
     for (const auto& [g, z] : orders) {
-      const ir::Type_instruction* gd = def_of(*g);
       const ir::Type_instruction* zd = def_of(*z);
-      const auto* ga = gd != nullptr ? std::get_if<ir::GetAddress>(gd) : nullptr;
       const auto* ze = zd != nullptr ? std::get_if<ir::ZeroExtend>(zd) : nullptr;
-      if (ga == nullptr || !std::holds_alternative<ir::Var>(ga->operand) || ze == nullptr ||
-          !one_byte(ze->src)) {
+      if (ze == nullptr || !one_byte(ze->src)) {
         continue;
       }
-      const std::string& obj = std::get<ir::Var>(ga->operand).name;
-      const Symbol* sym = symbols_.find(obj);
-      if (sym != nullptr && std::holds_alternative<StaticAttr>(sym->attrs)) {
-        return StaticBase{obj, ze->src, *g, *z};
+      if (auto base = constant_address(*g)) {
+        base->index = ze->src;
+        base->g = *g;
+        base->z = *z;
+        return base;
       }
     }
     return std::nullopt;
+  }
+
+  // Returns `v` as a static object's address plus a constant, with
+  // `index`, `g`, and `z` set to `v` for the caller to replace. A nonzero
+  // constant is taken only for an object outside zero page, since
+  // `obj+k,X` adds the index in 16 bits there, as `(p),Y` does, where
+  // `zp,X` wraps inside zero page.
+  std::optional<StaticBase> constant_address(const ir::Type_val& v) const {
+    const ir::Type_instruction* d = def_of(v);
+    Int offset = 0;
+    if (const auto* add = d != nullptr ? std::get_if<ir::Binary>(d) : nullptr;
+        add != nullptr && std::holds_alternative<ir::Add>(add->op)) {
+      const std::pair<const ir::Type_val*, const ir::Type_val*> orders[] = {
+          {&add->src1, &add->src2}, {&add->src2, &add->src1}};
+      for (const auto& [a, k] : orders) {
+        const auto off = const16(*k);
+        if (off && *off != 0) {
+          auto base = constant_address(*a);
+          if (!base || base->offset != 0 || !outside_zero_page(base->obj) ||
+              !absolute_operand(base->obj, *off)) {
+            return std::nullopt;
+          }
+          base->offset = *off;
+          return base;
+        }
+      }
+      return std::nullopt;
+    }
+    const auto* ga = d != nullptr ? std::get_if<ir::GetAddress>(d) : nullptr;
+    if (ga == nullptr || !std::holds_alternative<ir::Var>(ga->operand)) {
+      return std::nullopt;
+    }
+    const std::string& obj = std::get<ir::Var>(ga->operand).name;
+    const Symbol* sym = symbols_.find(obj);
+    if (sym == nullptr || !std::holds_alternative<StaticAttr>(sym->attrs)) {
+      return std::nullopt;
+    }
+    return StaticBase{.obj = obj, .index = v, .g = v, .z = v, .offset = offset};
+  }
+
+  // Returns whether `obj+off`, written as the operand of `obj+off,X`,
+  // gives the linker an address no greater than 0xFFFF, which is the
+  // most it takes. `const16` gives a negative constant as 0x10000 plus
+  // the constant, so an offset from 0x8000 up is refused.
+  bool absolute_operand(const std::string& obj, Int off) const {
+    if (off < 0 || off >= 0x8000) {
+      return false;
+    }
+    const Symbol* sym = symbols_.find(obj);
+    const auto* attr = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+    return attr == nullptr || !attr->address || *attr->address + off <= 0xFFFF;
+  }
+
+  bool outside_zero_page(const std::string& obj) const {
+    const Symbol* sym = symbols_.find(obj);
+    const auto* attr = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+    return attr != nullptr && !attr->zeropage && !attr->zp_address && !attr->planes &&
+           !(attr->address && *attr->address < 0x100);
   }
 
   // Returns `v` as `GetAddress(o) + ZeroExtend(b1) + ... + ZeroExtend(bn)`
@@ -195,12 +253,15 @@ class Walker {
       }
       const Symbol* sym = symbols_.find(base->obj);
       const auto size = sym != nullptr ? scalar_array_bytes(sym->type) : std::nullopt;
-      if (!size || *size > 256) {
+      // A base past the object's first 256 bytes, or before its start,
+      // leaves no bound on the terms' sum in a byte.
+      if (!size || *size > 256 || base->offset > 0xFF) {
         return std::nullopt;
       }
       terms.push_back(base->index);
       Address out{.obj = std::move(base->obj),
                   .index = ir::Constant{.const_ = ir::ConstUChar{.value = 0}},
+                  .offset = base->offset,
                   .byte_sum = true};
       bool have_index = false;
       for (auto& t : terms) {
@@ -222,7 +283,7 @@ class Walker {
 
   std::optional<Address> address(const ir::Type_val& v) const {
     if (auto base = static_base(v)) {
-      return Address{std::move(base->obj), std::move(base->index), 0};
+      return Address{std::move(base->obj), std::move(base->index), base->offset};
     }
     if (auto s = summed(v)) {
       return s;
@@ -238,7 +299,11 @@ class Walker {
           continue;
         }
         if (auto base = static_base(*a)) {
-          return Address{std::move(base->obj), std::move(base->index), *off};
+          const Int total = asdl::floor_mod(base->offset + *off, 0x10000);
+          if (!absolute_operand(base->obj, total)) {
+            return std::nullopt;
+          }
+          return Address{std::move(base->obj), std::move(base->index), total};
         }
         // A constant added after the terms is taken only from 0 to 255, as
         // `Address::byte_sum` explains. `const16` gives a negative k as

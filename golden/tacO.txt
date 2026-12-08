@@ -163,7 +163,7 @@ end
 job examples/ali_baba/util.c
 run ["c6502", "examples/ali_baba/util.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 5c69a895d7f471320ac6c66fde9b38e51caec144493c329ef51ad9a36d77e090 50843
+file out.txt sha256 5c7d540c14df54d61e61e4e3d63fdd422913238fc22af7ff39f69bf068ee18cd 50288
 end
 job examples/lode_runner/editor.c
 run ["c6502", "examples/lode_runner/editor.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -188,7 +188,7 @@ end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 f042e0576b89eac00afba3396df3cc8cb26cab8abc6ce788af5195033f067f5c 67946
+file out.txt sha256 a21f40fa93ff3a75acb3850a2c4b19478a78a39785e7b21892b37f3690178014 67096
 end
 job examples/lode_runner/main.c
 run ["c6502", "examples/lode_runner/main.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
@@ -223,7 +223,7 @@ end
 job examples/lode_runner/wipe.c
 run ["c6502", "examples/lode_runner/wipe.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 6e55f80b72af20bec9fd7edb41a376c99221db31b24f2a2a1190a14ed8c0b3ac 58908
+file out.txt sha256 1f19d60ebc187852f60f2e63c153e5656e36e5667b75cc216a31f48752e126dc 62135
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -1903,7 +1903,7 @@ end
 job tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c
 run ["c6502", "tests/chapter_15/valid/subscripting/addition_subscript_equivalence.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 1f10027c7015ddba6c5b4698a19ab2e76493b2bc897b247dbfb7fa7692b515c5 13671
+file out.txt sha256 46d3a6dac0e2f41784992b1b573f6687fd9b0a75bf59a00b908374a50c267794 13389
 end
 job tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c
 run ["c6502", "tests/chapter_15/valid/subscripting/array_of_pointers_to_arrays.c", "--tac", "-O", "-o", "out.txt"]
@@ -4038,7 +4038,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/libraries/array_of_structs.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/array_of_structs.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 30eb2d27c33e9962d7a3b20623a004b09f2aa21d0cd3cd0d1c3b7f07669a0b21 6237
+file out.txt sha256 014d7dec62348e4b587a9224fd9fd3a299e60cb5805516d2b4127ee377cf4263 6232
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/array_of_structs_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/array_of_structs_client.c", "--tac", "-O", "-o", "out.txt"]

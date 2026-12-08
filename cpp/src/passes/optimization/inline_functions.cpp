@@ -37,6 +37,14 @@ struct Shape {
   bool operator==(const Shape&) const = default;
 };
 
+// What a call's argument is known to be, which is a constant or the
+// address of the object that `address_of` names.
+struct Known {
+  std::optional<ir::Type_const> constant;
+  std::optional<std::string> address_of;
+  bool operator==(const Known&) const = default;
+};
+
 const c99::Type_data_type& unqualified(const c99::Type_data_type& type) {
   const c99::Type_data_type* t = &type;
   while (true) {
@@ -398,7 +406,7 @@ class Inliner {
     if (a == nullptr) {
       return false;
     }
-    if (a->carry_return || a->address || a->section || a->noreturn ||
+    if (a->carry_return || a->address || a->noreturn ||
         std::any_of(a->param_zeropage.begin(), a->param_zeropage.end(),
                     [](const auto& z) { return z.has_value(); })) {
       return false;
@@ -503,6 +511,20 @@ class Inliner {
     return true;
   }
 
+  std::optional<std::string> section_of(const std::string& name) const {
+    const Symbol* sym = symbols_.find(name);
+    const auto* a = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;
+    return a != nullptr ? a->section : std::nullopt;
+  }
+
+  // Returns whether a copy of `callee` may go into `caller`. A function
+  // placed in a section is inlined only into callers in the same
+  // section, so that its code stays where the section puts it.
+  bool same_section(const ir::Function& caller, const ir::Function& callee) const {
+    const std::optional<std::string> section = section_of(callee.name);
+    return !section || section_of(caller.name) == section;
+  }
+
   bool caller_ok(const ir::Function& caller) const {
     const c99::Type_function_decl* decl = decl_of(caller.name);
     return decl == nullptr || !abi_selection::has_register_local(*decl);
@@ -510,7 +532,7 @@ class Inliner {
 
   bool inline_all(const std::string& name) {
     const ir::Function callee = functions_.at(name);
-    std::vector<ir::FunctionCall> sites;
+    std::vector<std::vector<Known>> sites;
     int tails = 0;
     bool ok = true;
     for (const auto& [cname, caller] : functions_) {
@@ -518,17 +540,29 @@ class Inliner {
         continue;
       }
       const Instrs& body = caller.instructions;
+      const std::map<std::string, std::string, std::less<>> addresses = address_values(caller);
       for (std::size_t idx = 0; idx < body.size(); ++idx) {
         const auto* call = std::get_if<ir::FunctionCall>(&body[idx]);
         if (call == nullptr || call->name != name) {
           continue;
         }
-        sites.push_back(*call);
+        std::vector<Known> known;
+        for (const auto& a : call->args) {
+          Known k;
+          if (const auto* c = std::get_if<ir::Constant>(&a)) {
+            k.constant = c->const_;
+          } else if (const auto it = addresses.find(std::get<ir::Var>(a).name);
+                     it != addresses.end()) {
+            k.address_of = it->second;
+          }
+          known.push_back(std::move(k));
+        }
+        sites.push_back(std::move(known));
         const ir::Type_instruction* nxt = idx + 1 < body.size() ? &body[idx + 1] : nullptr;
         if (returns_result(*call, nxt)) {
           ++tails;
         }
-        if (!(caller_ok(caller) && site_ok(*call, callee))) {
+        if (!(caller_ok(caller) && same_section(caller, callee) && site_ok(*call, callee))) {
           ok = false;
         }
       }
@@ -580,7 +614,27 @@ class Inliner {
     return true;
   }
 
-  bool pays(const ir::Function& callee, const std::vector<ir::FunctionCall>& calls, int tails) {
+  // Returns each name in `fn` defined once, by a `GetAddress` of an
+  // object, with the object's name.
+  std::map<std::string, std::string, std::less<>> address_values(const ir::Function& fn) const {
+    std::map<std::string, int, std::less<>> defs;
+    std::map<std::string, std::string, std::less<>> out;
+    for (const auto& ins : fn.instructions) {
+      for (const std::string_view d : defs_in(ins)) {
+        ++defs[std::string(d)];
+      }
+      const auto* g = std::get_if<ir::GetAddress>(&ins);
+      const auto* obj = g != nullptr ? std::get_if<ir::Var>(&g->operand) : nullptr;
+      const Symbol* sym = obj != nullptr ? symbols_.find(obj->name) : nullptr;
+      if (sym != nullptr && !std::holds_alternative<FunAttr>(sym->attrs)) {
+        out.insert_or_assign(std::get<ir::Var>(g->dst).name, obj->name);
+      }
+    }
+    std::erase_if(out, [&](const auto& e) { return defs.at(e.first) != 1; });
+    return out;
+  }
+
+  bool pays(const ir::Function& callee, const std::vector<std::vector<Known>>& calls, int tails) {
     const long long sites = static_cast<long long>(calls.size());
     const auto& ftype = std::get<c99::FunType>(symbols_.at(callee.name).type);
     long long arg_bytes = 0;
@@ -603,25 +657,22 @@ class Inliner {
       // callee's own body. A copy is costed with its call's constant
       // arguments, since the caller's optimization folds them into the
       // copy. `swap(0x69, 0xC9)` on two bytes of an array is then costed
-      // as the four absolute loads and stores it becomes.
+      // as the four absolute loads and stores it becomes. An argument
+      // that is an object's address is costed the same way, since the
+      // copy's accesses through it become accesses of the object.
       const int body = optimized_cost(callee, {});
-      std::vector<std::pair<std::vector<std::optional<ir::Type_const>>, int>> costs;
+      std::vector<std::pair<std::vector<Known>, int>> costs;
       long long copies = 0;
-      for (const auto& c : calls) {
-        std::vector<std::optional<ir::Type_const>> consts;
-        for (const auto& a : c.args) {
-          const auto* k = std::get_if<ir::Constant>(&a);
-          consts.push_back(k == nullptr ? std::nullopt : std::optional(k->const_));
-        }
+      for (const auto& known : calls) {
         const auto seen = std::find_if(costs.begin(), costs.end(),
-                                       [&](const auto& e) { return e.first == consts; });
+                                       [&](const auto& e) { return e.first == known; });
         if (seen != costs.end()) {
           copies += seen->second;
-        } else if (std::all_of(consts.begin(), consts.end(), [](const auto& k) { return !k; })) {
+        } else if (std::all_of(known.begin(), known.end(), [](const Known& k) { return !k.constant && !k.address_of; })) {
           copies += body;
         } else {
-          const int cost = optimized_cost(callee, consts);
-          costs.emplace_back(std::move(consts), cost);
+          const int cost = optimized_cost(callee, known);
+          costs.emplace_back(known, cost);
           copies += cost;
         }
       }
@@ -631,16 +682,23 @@ class Inliner {
   }
 
   // Returns the cost of the callee's body once optimized, with each
-  // parameter that has a value in `consts` set to that value at the entry.
-  int optimized_cost(const ir::Function& callee,
-                     const std::vector<std::optional<ir::Type_const>>& consts) const {
+  // parameter that `known` gives a constant set to it at the entry, and
+  // each one that `known` gives an object's address set to the address
+  // of a static of the object's type. A static's accesses cost what the
+  // accesses of a local in the caller do, which are absolute too.
+  int optimized_cost(const ir::Function& callee, const std::vector<Known>& known) const {
     SymbolTable table = symbols_;
     ir::Function fn = callee;
     Instrs entry;
-    for (std::size_t i = 0; i < consts.size() && i < fn.params.size(); ++i) {
-      if (consts[i]) {
-        entry.push_back(ir::Copy{.src = ir::Constant{.const_ = *consts[i]},
+    for (std::size_t i = 0; i < known.size() && i < fn.params.size(); ++i) {
+      if (known[i].constant) {
+        entry.push_back(ir::Copy{.src = ir::Constant{.const_ = *known[i].constant},
                                  .dst = ir::Var{.name = fn.params[i]}});
+      } else if (known[i].address_of) {
+        std::string obj = "__c6502_inline_cost_object" + std::to_string(i);
+        table.insert_or_assign(obj, Symbol{.type = symbols_.at(*known[i].address_of).type, .attrs = StaticAttr{}});
+        entry.push_back(ir::GetAddress{.operand = ir::Var{.name = std::move(obj)},
+                                       .dst = ir::Var{.name = fn.params[i]}});
       }
     }
     fn.instructions.insert(fn.instructions.begin(), entry.begin(), entry.end());

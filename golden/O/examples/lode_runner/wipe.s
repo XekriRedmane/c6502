@@ -29,16 +29,11 @@ GUARD_GOLD_TIMER_START_VALUE	EQU	$5F
 GUARD_PATTERNS	EQU	$60
 GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
-__local_step_left__0	EQU	$80
 __zpabi_div_by_7__c_0	EQU	$80
 __zpabi_draw_wipe_row__west_0	EQU	$80
 __local_spinning_game_over__i	EQU	$81
-__local_step_left__c	EQU	$81
-__local_step_right__c	EQU	$81
 __zpabi_div_by_7__c_1	EQU	$81
 __zpabi_draw_wipe_row__west_1	EQU	$81
-__local_step_left__1	EQU	$82
-__local_step_right__1	EQU	$82
 __zpabi_draw_wipe_block__c_0	EQU	$82
 __zpabi_draw_wipe_row__east_0	EQU	$82
 __zpabi_draw_wipe_block__c_1	EQU	$83
@@ -168,8 +163,6 @@ DISK_IO	EQU	$C088
 ; def iris_wipe_step params=__zpabi_iris_wipe_step__r locals=__local_iris_wipe_step__0,__local_iris_wipe_step__1,__local_iris_wipe_step__2,__local_iris_wipe_step__3,__local_iris_wipe_step__d_1,__local_iris_wipe_step__d_0,__local_iris_wipe_step__y,__local_iris_wipe_step__x indirect=false in_cycle=false param_regs=A
 ; def show_anim_line params=__zpabi_show_anim_line__rows_0,__zpabi_show_anim_line__rows_1 locals=__local_show_anim_line__0,__local_show_anim_line__1,__local_show_anim_line__2,__local_show_anim_line__3,__local_show_anim_line__rows_0,__local_show_anim_line__rows_1 indirect=false in_cycle=false param_regs=A,X carry=true
 ; def spinning_game_over params= locals=__local_spinning_game_over__0,__local_spinning_game_over__i indirect=false in_cycle=false carry=true
-; def step_left params=__zpabi_step_left__c_0,__zpabi_step_left__c_1 locals=__local_step_left__0,__local_step_left__c,__local_step_left__1 indirect=false in_cycle=false param_regs=A,X
-; def step_right params=__zpabi_step_right__c_0,__zpabi_step_right__c_1 locals=__local_step_right__0,__local_step_right__c,__local_step_right__1 indirect=false in_cycle=false param_regs=A,X
 ; ext DSKFORM params=
 ; ext RWTS params=__zpabi_RWTS__iob_0,__zpabi_RWTS__iob_1 param_regs=Y,A carry=true
 ; ext SEEKABS params=__zpabi_SEEKABS__track param_regs=A
@@ -235,14 +228,10 @@ DISK_IO	EQU	$C088
 ; call iris_wipe -> put_status_lives
 ; call iris_wipe_step -> div_by_7
 ; call iris_wipe_step -> draw_wipe_row
-; call iris_wipe_step -> step_left
-; call iris_wipe_step -> step_right
 ; call show_anim_line -> row_to_addr
 ; call spinning_game_over -> show_anim_line
 ; share member=draw_wipe_block:__zpabi_draw_wipe_block__c_0,__zpabi_draw_wipe_block__c_1 member=draw_wipe_row:__zpabi_draw_wipe_row__east_0,__zpabi_draw_wipe_row__east_1 live=draw_wipe_row:row_to_addr
 ; item div_by_7 section=.text local=true zero=false
-; item step_right section=.text local=true zero=false
-; item step_left section=.text local=true zero=false
 ; item draw_wipe_row section=.text local=true zero=false into=draw_wipe_block
 ; item draw_wipe_block section=.text local=true zero=false
 ; item iris_wipe_step section=.text local=true zero=false
@@ -388,51 +377,6 @@ div_by_7:
    LDA   __local_div_by_7__n
    INY
    STA   (__zpabi_div_by_7__c_0),Y
-   RTS
-
-step_right:
-   SUBROUTINE
-
-   STA   __local_step_right__c
-   STX   __local_step_right__1
-   LDY   #$01
-   LDA   (__local_step_right__c),Y
-   CLC
-   ADC   #$01
-   STA   (__local_step_right__c),Y
-   CMP   #$07
-   BNE   .if_end@1
-   LDA   #$00
-   STA   (__local_step_right__c),Y
-   DEY
-   LDA   (__local_step_right__c),Y
-   CLC
-   ADC   #$01
-   STA   (__local_step_right__c),Y
-.if_end@1:
-   RTS
-
-step_left:
-   SUBROUTINE
-
-   STA   __local_step_left__c
-   STX   __local_step_left__1
-   LDY   #$01
-   LDA   (__local_step_left__c),Y
-   STA   __local_step_left__0
-   BNE   .if_else@3
-   LDA   #$06
-   STA   (__local_step_left__c),Y
-   DEY
-   LDA   (__local_step_left__c),Y
-   SEC
-   SBC   #$01
-   STA   (__local_step_left__c),Y
-   RTS
-.if_else@3:
-   DEC   __local_step_left__0
-   LDA   __local_step_left__0
-   STA   (__local_step_left__c),Y
    RTS
 
 draw_wipe_row:
@@ -622,9 +566,10 @@ iris_wipe_step:
    CLC
    ADC   #$06
    STA   __local_iris_wipe_step__d_0
-   BCC   .if_end@10
+   BCC   .lb_skip@0
    INC   __local_iris_wipe_step__d_1
-   BCS   .if_end@10
+.lb_skip@0:
+   JMP   .if_end@10
 .if_else@11:
    LDA   __local_iris_wipe_step__x
    SEC
@@ -656,12 +601,25 @@ iris_wipe_step:
    BNE   .inc_done@0
    INC   row_minus_x+1
 .inc_done@0:
-   LDX   #>col_plus_x
-   LDA   #<col_plus_x
-   JSR   step_left
-   LDX   #>col_minus_x
-   LDA   #<col_minus_x
-   JSR   step_right
+   LDA   col_plus_x+1
+   BNE   .i0_if_else@3
+   LDA   #$06
+   STA   col_plus_x+1
+   DEC   col_plus_x
+   JMP   .i0_if_end@2
+.i0_if_else@3:
+   SEC
+   SBC   #$01
+   STA   col_plus_x+1
+.i0_if_end@2:
+   INC   col_minus_x+1
+   LDA   col_minus_x+1
+   CMP   #$07
+   BNE   .i2_if_end@1
+   LDA   #$00
+   STA   col_minus_x+1
+   INC   col_minus_x
+.i2_if_end@1:
    LDA   row_plus_x
    BNE   .carry_inc@2
    DEC   row_plus_x+1
@@ -669,9 +627,14 @@ iris_wipe_step:
    DEC   row_plus_x
 .if_end@10:
    INC   __local_iris_wipe_step__y
-   LDX   #>col_plus_y
-   LDA   #<col_plus_y
-   JSR   step_right
+   INC   col_plus_y+1
+   LDA   col_plus_y+1
+   CMP   #$07
+   BNE   .i3_if_end@1
+   LDA   #$00
+   STA   col_plus_y+1
+   INC   col_plus_y
+.i3_if_end@1:
    LDA   row_minus_y
    SEC
    SBC   #$01
@@ -683,9 +646,16 @@ iris_wipe_step:
    BNE   .inc_done@1
    INC   row_plus_y+1
 .inc_done@1:
-   LDX   #>col_minus_y
-   LDA   #<col_minus_y
-   JSR   step_left
+   LDA   col_minus_y+1
+   BNE   .i1_if_else@3
+   LDA   #$06
+   STA   col_minus_y+1
+   DEC   col_minus_y
+   JMP   .loop@1_start
+.i1_if_else@3:
+   SEC
+   SBC   #$01
+   STA   col_minus_y+1
    JMP   .loop@1_start
 
 iris_wipe_step@run1:

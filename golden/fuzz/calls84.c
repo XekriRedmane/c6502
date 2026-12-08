@@ -13,11 +13,12 @@ _BitInt(2) g0 = 1;
     register unsigned char ry = (unsigned char)(l0);
     return l2;
 }
-static signed char f3(signed char p0) {
+static signed char f3(bool pc [[c6502::in_carry]], signed char p0) {
     long l0 = p0;
     int l1 = ((((p0) / ((1000) | 1))) + (((g0) || (g0))));
     long l2 = (!l0);
     unsigned long l3 = ((((0) == (l0))) ^ (((l0) << ((l0) & 7))));
+    l0 += pc ? (((32767) >= (l0))) : 4;
     l3 ^= f4((!100), ((1000) >> ((1000) & 7)), 0, l3);
     return l2;
 }
@@ -30,13 +31,14 @@ static signed char f3(signed char p0) {
     __c6502_plp();
     return ((((l2) != (g0))) % ((l2) | 1));
 }
-[[c6502::return_bool_in_carry]] static bool f1(int * pp, register _BitInt(2) p0, _BitInt(23) p1, unsigned long p2, unsigned int p3) {
+[[c6502::return_bool_in_carry]] static bool f1(int * pp, bool pc [[c6502::in_carry]], register _BitInt(2) p0, _BitInt(23) p1, unsigned long p2, unsigned int p3) {
     _BitInt(23) l0 = ((int)(p2));
     signed char l1 = ((((p0) && (l0))) ^ (((p1) & (g0))));
     unsigned long l2 = ((((l1) < (l0))) <= (((p0) / ((l0) | 1))));
     *pp += (int)(((7) >= (p2)));
+    l0 += pc ? (p1) : 5;
     __c6502_php(); __c6502_sei();
-    l0 ^= f3(7);
+    l0 ^= f3((((p3) % (((*pp)) | 1))) > 6, 7);
     __c6502_plp();
     g0 += l0;
     __c6502_php(); __c6502_sei();
@@ -48,7 +50,7 @@ struct s5 f0(const char *ps [[c6502::inline_string(self_contained)]], register _
     unsigned char l0 = g0;
     _BitInt(23) l1 = ((((g0) ^ (g0))) >> ((((p0) ^ (p0))) & 7));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
-    l1 ^= f3(((p0) >> ((p0) & 7)));
+    l1 ^= f3(false, ((p0) >> ((p0) & 7)));
     g0 += l1;
     struct s5 r;
     r.a = (long)(p2);

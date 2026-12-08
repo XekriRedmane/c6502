@@ -40,9 +40,10 @@ struct s4 f3(_BitInt(16) p0, unsigned char py, const char *ps [[c6502::inline_st
     r.b = (int)(((255) + (l1)));
     return r;
 }
-bool f2(int * pp, unsigned long p0) {
+bool f2(int * pp, unsigned long p0, bool pc [[c6502::in_carry]]) {
     signed char l0 = ((255) & (((p0) * (g0))));
     *pp += (int)(((255) + (7)));
+    l0 += pc ? (((_BitInt(16))(3))) : 4;
     l0 += rec(3, (int)(((p0) + (100))));
     return ((p0) ^ (((p0) & (0))));
 }

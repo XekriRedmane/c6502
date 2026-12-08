@@ -51,7 +51,7 @@ __local_f3__ps_1	EQU	$B0
 ; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p0_2,__zpabi_f2__p0_3,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3,__zpabi_f2__py locals=__local_f2__r_2,__local_f2__r_1,__local_f2__r_0,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,Y
 ; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1,__zpabi_f3__py,__zpabi_f3__ps_0,__zpabi_f3__ps_1 locals=__local_f3__0,__local_f3__l0,__local_f3__q,__local_f3__ps_1,__local_f3__1,__local_f3__2 indirect=false in_cycle=false param_regs=,,,,,,S,S
 ; def f4 params=__zpabi_f4__py,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals= indirect=false in_cycle=false param_regs=A,S,S
-; def f5 params= locals=__local_f5__0 indirect=false in_cycle=false
+; def f5 params=__zpabi_f5__pc locals=__local_f5__0 indirect=false in_cycle=false param_regs=C
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; call f0 -> f2
 ; call f2 -> f3
@@ -248,6 +248,7 @@ f2:
    STA   __zpabi_f3__p0_3
    JSR   f3
    DC.B  $00
+   SEC
    JSR   f5
    STA   __local_f2__r_2
    LDA   __local_f2__1
@@ -262,20 +263,20 @@ f2:
    STA   __local_f2__r_0
    LDA   __zpabi_f2__p1_0
    ORA   __zpabi_f2__p1_1
-   BEQ   .and_false@0
+   BEQ   .and_false@4
    LDA   __zpabi_f2__p0_0
    ORA   __zpabi_f2__p0_1
    ORA   __zpabi_f2__p0_2
    ORA   __zpabi_f2__p0_3
-   BEQ   .and_false@0
+   BEQ   .and_false@4
    LDA   #$01
    STA   __local_f2__r_1
    LDA   #$00
-   BEQ   .and_end@1
-.and_false@0:
+   BEQ   .and_end@5
+.and_false@4:
    LDA   #$00
    STA   __local_f2__r_1
-.and_end@1:
+.and_end@5:
    STA   __local_f2__r_2
    LDA   __local_f2__r_0
    LDY   #$00
@@ -425,7 +426,7 @@ f0:
    ADC   g0
    STA   g0
    LDA   __local_f0__2
-   BNE   .or_true@8
+   BNE   .or_true@12
    LDA   __local_f0__l0
    ORA   #$01
    STA   HARGS+2
@@ -438,12 +439,12 @@ f0:
    JSR   sdivmod16
    LDA   HARGS+6
    ORA   HARGS+7
-   BNE   .or_true@8
+   BNE   .or_true@12
    LDA   #$00
-   BEQ   .or_end@9
-.or_true@8:
+   BEQ   .or_end@13
+.or_true@12:
    LDA   #$01
-.or_end@9:
+.or_end@13:
    STA   __local_f0__p1
    LDA   __local_f0__6
    PHA

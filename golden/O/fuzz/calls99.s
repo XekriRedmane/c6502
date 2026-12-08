@@ -22,7 +22,7 @@ __local_ssum__3	EQU	$8E
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f2 params= locals= indirect=false in_cycle=false
 ; def f3 params= locals= indirect=false in_cycle=false
-; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals= indirect=false in_cycle=false param_regs=,,,,,A,X,,
+; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__pc,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals= indirect=false in_cycle=false param_regs=,,,,,C,A,X,,
 ; def f5 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -54,8 +54,8 @@ __local_ssum__3	EQU	$8E
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g1 size=1 at=auto def=true init=$3A weight=24
-; zp g0 size=1 at=auto def=true init=$99 weight=23
+; zp g1 size=1 at=auto def=true init=$3A weight=32
+; zp g0 size=1 at=auto def=true init=$99 weight=24
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack
 ; @zp-link-meta-end
@@ -549,18 +549,18 @@ f3:
    BVC   .jcmp_novf@10
    EOR   #$80
 .jcmp_novf@10:
-   BPL   .or_true@1
+   BPL   .or_true@3
    LDA   g0
    CMP   #$FF
-   BCS   .or_true@1
+   BCS   .or_true@3
    LDA   #$00
    STA   $C8
-   BEQ   .or_end@2
-.or_true@1:
+   BEQ   .or_end@4
+.or_true@3:
    LDA   #$01
    STA   $C8
    LDA   #$00
-.or_end@2:
+.or_end@4:
    STA   $C7
    LDA   g1
    STA   $C5
@@ -615,6 +615,12 @@ f3:
    LDA   $C8
    AND   g1
    STA   __zpabi_f4__p1
+   LDA   g1
+   CLC
+   SBC   #$02
+   LDA   #$00
+   ROL
+   STA   $88
    LDA   g0
    STA   $87
    LDY   #$0D
@@ -633,6 +639,8 @@ f3:
    STA   __zpabi_f4__p3_0
    LDA   #$00
    STA   __zpabi_f4__p3_1
+   LDA   $88
+   LSR
    LDX   #$00
    LDA   #$FF
    JSR   f4
@@ -973,6 +981,7 @@ f2:
    STA   __zpabi_f4__p3_1
    LDX   #$00
    LDA   $87
+   CLC
    JSR   f4
    LDA   $C2
    EOR   HARGS+8
@@ -1337,6 +1346,7 @@ f0:
    STA   __zpabi_f4__p3_1
    LDX   #$00
    LDA   #$64
+   CLC
    JSR   f4
    LDA   HARGS+8
    STA   $87

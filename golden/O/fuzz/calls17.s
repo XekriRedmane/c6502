@@ -30,9 +30,13 @@ __local_f0__2	EQU	$90
 __zpabi_f5__p3_0	EQU	$90
 __local_f0__3	EQU	$91
 __zpabi_f5__p3_1	EQU	$91
+__local_f0__4	EQU	$92
 __zpabi_f5__p3_2	EQU	$92
+__local_f0__5	EQU	$93
 __zpabi_f5__p3_3	EQU	$93
+__local_f0__6	EQU	$94
 __local_f2__0	EQU	$94
+__local_f0__7	EQU	$95
 __local_f2__1	EQU	$95
 __local_f0__8	EQU	$96
 __local_f2__2	EQU	$96
@@ -41,8 +45,9 @@ __local_f2__t1_1	EQU	$97
 __local_f0__10	EQU	$98
 __local_f2__t1_0	EQU	$98
 __local_f0__11	EQU	$99
-__local_f0__py	EQU	$9A
+__local_f0__pc	EQU	$9A
 __local_f2__4	EQU	$9A
+__local_f0__py	EQU	$9B
 __local_f2__6	EQU	$9C
 __local_f2__l0_3	EQU	$9F
 __local_f2__l0_2	EQU	$A0
@@ -72,7 +77,7 @@ __local_f5__1	EQU	$BF
 __local_f5__r_0	EQU	$C1
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__py indirect=false in_cycle=false param_regs=A
+; def f0 params=__zpabi_f0__py,__zpabi_f0__pc locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9,__local_f0__10,__local_f0__11,__local_f0__pc,__local_f0__py,__local_f0__12,__local_f0__13,__local_f0__14,__local_f0__15 indirect=false in_cycle=false param_regs=A,C
 ; def f2 params=__zpabi_f2__p0,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__t1_1,__local_f2__t1_0,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8,__local_f2__l0_3,__local_f2__l0_2,__local_f2__l0_1,__local_f2__l0_0,__local_f2__ps,__local_f2__9,__local_f2__p0,__local_f2__box5,__local_f2__11 indirect=false in_cycle=false param_regs=A,,,S,S
 ; def f4 params=__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals=__local_f4__0,__local_f4__q,__local_f4__ps_1,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4,__local_f4__5,__local_f4__6,__local_f4__7,__local_f4__8,__local_f4__9,__local_f4__10,__local_f4__11,__local_f4__l0_3,__local_f4__l0_2,__local_f4__l0_1,__local_f4__l0_0,__local_f4__12,__local_f4__box5,__local_f4__14 indirect=false in_cycle=false param_regs=S,S carry=true
 ; def f5 params=__zpabi_f5__pp_0,__zpabi_f5__pp_1,__zpabi_f5__p0_0,__zpabi_f5__p0_1,__zpabi_f5__p0_2,__zpabi_f5__p0_3,__zpabi_f5__p1_0,__zpabi_f5__p1_1,__zpabi_f5__p2_0,__zpabi_f5__p2_1,__zpabi_f5__p2_2,__zpabi_f5__p2_3,__zpabi_f5__p2_4,__zpabi_f5__p2_5,__zpabi_f5__p2_6,__zpabi_f5__p2_7,__zpabi_f5__p3_0,__zpabi_f5__p3_1,__zpabi_f5__p3_2,__zpabi_f5__p3_3,__zpabi_f5__ps_0,__zpabi_f5__ps_1 locals=__local_f5__r_1,__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__r_0,__local_f5__3 indirect=false in_cycle=false param_regs=,,,,,,A,X,,,,,,,,,,,,,S,S
@@ -89,7 +94,7 @@ __local_f5__r_0	EQU	$C1
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g1 size=2 at=auto def=true init=$C4,$00 weight=14
-; zp g0 size=4 at=auto def=true init=$4A,$00,$00,$00 weight=13
+; zp g0 size=4 at=auto def=true init=$4A,$00,$00,$00 weight=14
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 
@@ -645,6 +650,9 @@ f0:
    SUBROUTINE
 
    STA   __local_f0__py
+   LDA   #$00
+   ROL
+   STA   __local_f0__pc
    LDA   g0
    ORA   g0
    TAY
@@ -733,6 +741,57 @@ f0:
    STA   __local_f0__1
    LDA   __local_f0__8
    ADC   __local_f0__0
+   LDX   __local_f0__3
+   STX   __local_f0__7
+   LDX   __local_f0__2
+   STX   __local_f0__6
+   LDX   __local_f0__1
+   STX   __local_f0__5
+   AND   #$01
+   STA   __local_f0__4
+   LDA   __local_f0__pc
+   BEQ   .cond_else@6
+   LDX   #$03
+.f0@reroll@0:
+   LDA   g0,X
+   STA   HARGS,X
+   DEX
+   BPL   .f0@reroll@0
+   LDA   #$00
+   STA   HARGS+4
+   LDY   #$00
+   STY   HARGS+5
+   STY   HARGS+6
+   STA   HARGS+7
+   JSR   mul32
+   LDA   HARGS+8
+   STA   __local_f0__3
+   LDA   HARGS+9
+   STA   __local_f0__2
+   LDA   HARGS+10
+   STA   __local_f0__1
+   LDA   HARGS+11
+   JMP   .cond_end@7
+.cond_else@6:
+   LDA   #$05
+   STA   __local_f0__3
+   LDA   #$00
+   STA   __local_f0__2
+   STA   __local_f0__1
+.cond_end@7:
+   STA   __local_f0__0
+   LDA   __local_f0__7
+   CLC
+   ADC   __local_f0__3
+   STA   __local_f0__3
+   LDA   __local_f0__6
+   ADC   __local_f0__2
+   STA   __local_f0__2
+   LDA   __local_f0__5
+   ADC   __local_f0__1
+   STA   __local_f0__1
+   LDA   __local_f0__4
+   ADC   __local_f0__0
    AND   #$01
    STA   __local_f0__0
    LDA   #$00
@@ -774,6 +833,7 @@ main:
    SUBROUTINE
 
    LDA   #$FC
+   CLC
    JSR   f0
    LDA   g1+1
    BMI   .sx_neg@36

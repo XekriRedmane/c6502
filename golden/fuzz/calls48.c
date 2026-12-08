@@ -46,19 +46,21 @@ unsigned long f2(unsigned char p0, unsigned char py) {
     l0 ^= f4(((ry) >> ((p0) & 7)), ((3) << ((l2) & 7)));
     return l0;
 }
-union u2 f1(unsigned long p0, int * pp, unsigned char py) {
+union u2 f1(bool pc [[c6502::in_carry]], unsigned long p0, int * pp, unsigned char py) {
     long l0 = ((((g0) | (g0))) & ((-p0)));
     *pp += (int)(((p0) != (g0)));
     l0 += py + (g0);
+    l0 += pc ? (((l0) >> ((g0) & 7))) : 3;
     l0 += ssum("", (unsigned char)((*pp))) ^ sfwd((unsigned char)((-l0)), "");
     union u2 r;
     r.a = (int)(((((p0) >> ((1) & 7))) < (((l0) << ((2) & 7)))));
     return r;
 }
-static union u2 f0(unsigned long p0, unsigned char py) {
+static union u2 f0(bool pc [[c6502::in_carry]], unsigned long p0, unsigned char py) {
     long l0 = ((p0) >= (100));
     long l1 = 7;
     l0 += py + (((0) | (p0)));
+    l0 += pc ? (1) : 3;
     l0 += ssum("A", (unsigned char)(1000)) ^ sfwd((unsigned char)(l1), "A");
     int box3 = (int)(l0);
     l0 ^= (f3(l0, ((long)(g0)), ((l0) > (l0)), l1, &box3, (~g0), "A")).a;
@@ -69,7 +71,7 @@ static union u2 f0(unsigned long p0, unsigned char py) {
     return r;
 }
 int main(void) {
-    union u2 m = f0(189, 71);
+    union u2 m = f0(true, 189, 71);
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));

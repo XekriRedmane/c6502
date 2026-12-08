@@ -26,12 +26,13 @@ int rec(int d, int x) { if (d <= 0) return x & 255; return rec(d - 1, (x * 3 + d
     l0 += ssum("\x7F\x05x", (unsigned char)(g0)) ^ sfwd((unsigned char)((!p3)), "\x7F\x05x");
     return ((l0) > (((unsigned _BitInt(55))(ry))));
 }
-struct s4 f4(int * pp, unsigned int p0, register unsigned char p1, signed char p2) {
+struct s4 f4(int * pp, unsigned int p0, register unsigned char p1, signed char p2, bool pc [[c6502::in_carry]]) {
     long l0 = 32767;
     unsigned char l1 = ((((g1) - (g0))) <= (((g0) == (l0))));
     unsigned char l2 = g1;
     unsigned long l3 = 255;
     *pp += (int)(((g0) << ((0) & 7)));
+    l0 += pc ? (g1) : 1;
     l0 += ssum("", (unsigned char)(((g1) && (p1)))) ^ sfwd((unsigned char)((~g0)), "\x7F\x05x");
     __c6502_php(); __c6502_sei();
     if (f5(((p0) <= (p1)), (-l0), 0, l1, p0, "HELLO")) l1 += 3; else l1 ^= 5;
@@ -53,7 +54,7 @@ signed char f2(void) {
     register unsigned char ry = (unsigned char)(l0);
     l0 ^= f5(((unsigned _BitInt(51))(l0)), ((l0) / ((ry) | 1)), ((g0) >= (g1)), ((0) >= (ry)), g0, "");
     int box4 = (int)(l0);
-    for (int it = 0; it < 3; it++) { struct s4 t0 = f4(&box4, l1, (~2), ((l1) && (g0))); l2 += ((long)t0.a + (long)t0.b) + it; }
+    for (int it = 0; it < 3; it++) { struct s4 t0 = f4(&box4, l1, (~2), ((l1) && (g0)), false); l2 += ((long)t0.a + (long)t0.b) + it; }
     l2 += box4;
     return l1;
 }

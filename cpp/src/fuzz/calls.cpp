@@ -336,6 +336,25 @@ GeneratedProgram make_program(Int seed) {
       with_string.insert(i);
     }
   }
+  // Some functions take a `bool` in the carry flag, `pc`, at a place in
+  // their parameters that a stream of its own picks, as do its arguments.
+  py_random::Random cprng(seed * 86028121 + 53);
+  Generator cgen(cprng, types);
+  std::set<int> with_carry;
+  for (int i = 0; i < n; ++i) {
+    if (reg_ok(i) && !pointer_called(i) && cprng.random() < 0.3) {
+      std::vector<Param>& params = sigs[i].params;
+      const auto at = static_cast<std::ptrdiff_t>(cprng.randint(0, static_cast<Int>(params.size())));
+      params.insert(params.begin() + at, Param{"bool", "pc"});
+      with_carry.insert(i);
+    }
+  }
+  auto carry_arg = [&](const std::vector<std::string>& vars) -> std::string {
+    const double r = cprng.random();
+    if (r < 0.25) return "true";
+    if (r < 0.5) return "false";
+    return "(" + cgen.expr(vars, 1) + ") > " + decimal(cprng.randint(0, 100));
+  };
 
   std::vector<std::string> lines;
   if (use_string_fns) lines.push_back(kStringFns);
@@ -351,6 +370,10 @@ GeneratedProgram make_program(Int seed) {
                                                     : " [[c6502::inline_string]]"));
         continue;
       }
+      if (p.name == "pc") {
+        decl.push_back("bool pc [[c6502::in_carry]]");
+        continue;
+      }
       std::string q;
       if (reg_ok(i) && p.type != kPointer && p.name != "py" && reg_bytes + size.at(p.type) <= 2 &&
           rng.random() < 0.4) {
@@ -362,7 +385,9 @@ GeneratedProgram make_program(Int seed) {
     std::vector<std::string> body;
     std::vector<std::string> vars;
     for (const Param& p : params) {
-      if (p.type != kPointer && p.type != kString && p.name != "py") vars.push_back(p.name);
+      if (p.type != kPointer && p.type != kString && p.name != "py" && p.name != "pc") {
+        vars.push_back(p.name);
+      }
     }
     vars.insert(vars.end(), globals.begin(), globals.end());
     const int n_locals = static_cast<int>(rng.randint(1, 4));
@@ -381,6 +406,9 @@ GeneratedProgram make_program(Int seed) {
     }
     if (with_py.count(i) != 0) {
       body.push_back("    l0 += py + (" + ygen.expr(vars, 1) + ");");
+    }
+    if (with_carry.count(i) != 0) {
+      body.push_back("    l0 += pc ? (" + cgen.expr(vars, 1) + ") : " + decimal(cprng.randint(0, 9)) + ";");
     }
     // A function that doesn't read its string still moves its return
     // address past it.
@@ -408,6 +436,7 @@ GeneratedProgram make_program(Int seed) {
         args.push_back(p.type == kPointer  ? "&" + box
                        : p.type == kString ? literal()
                        : p.name == "py"    ? ygen.expr(vars, 1)
+                       : p.name == "pc"    ? carry_arg(vars)
                                            : gen.expr(vars, 1));
       }
       std::string call = fj + "(" + join(args, ", ") + ")";
@@ -495,6 +524,8 @@ GeneratedProgram make_program(Int seed) {
       margs.push_back(literal());
     } else if (p.name == "py") {
       margs.push_back(decimal(yrng.randint(0, 300)));
+    } else if (p.name == "pc") {
+      margs.push_back(cprng.random() < 0.5 ? "true" : "false");
     } else {
       margs.push_back(decimal(rng.randint(0, 300)));
     }

@@ -22,14 +22,15 @@ int f1(unsigned int p0) {
     int l3 = ((((7) - (3))) * (p0));
     return ((((l0) < (g1))) < (((unsigned char)(g0))));
 }
-unsigned long f0(void) {
+unsigned long f0(bool pc [[c6502::in_carry]]) {
     signed char l0 = g1;
     signed char l1 = ((((3) * (g1))) ^ ((-l0)));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((0) || (g0))) : 7;
     return g1;
 }
 int main(void) {
-    long r = (long)f0();
+    long r = (long)f0(true);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

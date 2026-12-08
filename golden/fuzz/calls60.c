@@ -37,11 +37,12 @@ bool f2(void) {
     g1 += l1;
     return g1;
 }
-signed char f1(register unsigned char p0) {
+signed char f1(bool pc [[c6502::in_carry]], register unsigned char p0) {
     int l0 = (~((g1) >= (g1)));
     unsigned char l1 = p0;
     long l2 = g0;
     unsigned char l3 = ((((l1) != (l2))) / ((((g0) + (p0))) | 1));
+    l0 += pc ? (((l1) + (l2))) : 8;
     l0 += ssum("A", (unsigned char)(((int)(g0)))) ^ sfwd((unsigned char)(((p0) || (g0))), "ab cd ef gh");
     for (int it = 0; it < 3; it++) { union u2 t0 = f3(((l1) <= (g0)), l0); l0 += ((long)t0.a + (long)t0.b) + it; }
     g0 += l0;

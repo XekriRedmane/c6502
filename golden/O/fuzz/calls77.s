@@ -10,18 +10,21 @@ __zpabi_f3__p0_2	EQU	$82
 __zpabi_f3__p0_3	EQU	$83
 __zpabi_f3__pp_0	EQU	$84
 __zpabi_f3__pp_1	EQU	$85
-__local_f3__1	EQU	$87
-__local_f3__2	EQU	$88
-__local_f3__box4	EQU	$89
-__local_f4__r_1	EQU	$8B
-__local_f4__r_0	EQU	$8C
-__local_f4__pp	EQU	$8D
-__local_f4__0	EQU	$8E
+__local_f3__p1_1	EQU	$86
+__local_f3__p1_0	EQU	$87
+__local_f3__1	EQU	$89
+__local_f3__2	EQU	$8A
+__local_f3__pc	EQU	$8B
+__local_f3__box4	EQU	$8C
+__local_f4__r_1	EQU	$8E
+__local_f4__r_0	EQU	$8F
+__local_f4__pp	EQU	$90
+__local_f4__0	EQU	$91
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params= locals= indirect=false in_cycle=false
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__box4,__local_f3__4 indirect=false in_cycle=false param_regs=,,,,A,X,,
+; def f3 params=__zpabi_f3__pc,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__pp_0,__zpabi_f3__pp_1 locals=__local_f3__p1_1,__local_f3__p1_0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__pc,__local_f3__box4,__local_f3__4 indirect=false in_cycle=false param_regs=C,,,,,A,X,,
 ; def f4 params=__zpabi_f4__pp_0,__zpabi_f4__pp_1,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals=__local_f4__r_1,__local_f4__r_0,__local_f4__pp,__local_f4__0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,X,S,S
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
@@ -228,6 +231,11 @@ f4:
 f3:
    SUBROUTINE
 
+   STA   __local_f3__p1_0
+   STX   __local_f3__p1_1
+   LDA   #$00
+   ROL
+   STA   __local_f3__pc
    LDA   g0
    BEQ   .lnot_true@1
    LDA   #$00
@@ -250,9 +258,19 @@ f3:
    LDA   __local_f3__1
    INY
    STA   (__zpabi_f3__pp_0),Y
+   LDA   __local_f3__pc
+   BNE   .cond_end@2
+   LDA   #$04
+   STA   __local_f3__p1_0
+   LDA   #$00
+   STA   __local_f3__p1_1
+.cond_end@2:
    LDA   __local_f3__2
+   CLC
+   ADC   __local_f3__p1_0
    STA   __local_f3__box4
    LDA   #$00
+   ADC   __local_f3__p1_1
    STA   __local_f3__box4+1
    LDX   #>__local_f3__box4
    LDA   #<__local_f3__box4
@@ -545,15 +563,15 @@ f0:
    STA   (FP),Y
 
    LDA   g1
-   BNE   .or_true@5
+   BNE   .or_true@7
    LDA   #$00
    STA   $C1
-   BEQ   .or_end@6
-.or_true@5:
+   BEQ   .or_end@8
+.or_true@7:
    LDA   #$01
    STA   $C1
    LDA   #$00
-.or_end@6:
+.or_end@8:
    STA   $C0
    LDA   #$E8
    INY

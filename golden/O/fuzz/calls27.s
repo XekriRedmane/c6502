@@ -16,7 +16,7 @@ __local_f2__l0_0	EQU	$89
 
 ; @zp-link-meta-begin
 ; def f2 params=__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__it_1,__local_f2__it_0,__local_f2__l0_1,__local_f2__l0_0,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=A carry=true
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3 locals= indirect=false in_cycle=false param_regs=A,X,,,,
+; def f3 params=__zpabi_f3__pc,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3 locals= indirect=false in_cycle=false param_regs=C,A,X,,,,
 ; def f4 params= locals= indirect=true in_cycle=false carry=true
 ; def f5 params= locals=__local_f5__0 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -479,6 +479,7 @@ f2:
    STA   __zpabi_f3__p1_1
    LDX   #$00
    LDA   g2
+   SEC
    JSR   f3
    LDA   HARGS+8
    CLC
@@ -596,12 +597,12 @@ main:
    INY
    STA   (SSP),Y
    JSR   f4
-   BCC   .i0_if_else@9
+   BCC   .i0_if_else@11
    LDA   #$AB
-   BNE   .i0_if_end@8
-.i0_if_else@9:
+   BNE   .i0_if_end@10
+.i0_if_else@11:
    LDA   #$A5
-.i0_if_end@8:
+.i0_if_end@10:
    CLC
    ADC   g2
    STA   $83

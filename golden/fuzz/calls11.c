@@ -64,11 +64,12 @@ static struct s4 f2(unsigned char py, const char *ps [[c6502::inline_string(self
     g1 += l3;
     return ((((32767) != (1000))) & (((l0) || (g2))));
 }
-struct s5 f0(signed char p0) {
+struct s5 f0(bool pc [[c6502::in_carry]], signed char p0) {
     int l0 = ((((g0) << ((32767) & 7))) - (((p0) || (p0))));
     long l1 = (((-g0)) % ((((255) != (g2))) | 1));
     int l2 = ((((g0) << ((p0) & 7))) - (p0));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (p0) : 9;
     for (int it = 0; it < 3; it++) l0 += (f4()) + it;
     g2 += l0;
     struct s5 r;
@@ -78,7 +79,7 @@ struct s5 f0(signed char p0) {
     return r;
 }
 int main(void) {
-    struct s5 m = f0(275);
+    struct s5 m = f0(true, 275);
     long r = ((long)m.a + (long)m.b + (long)m.c);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
     return (int)(r ^ (r >> 16));

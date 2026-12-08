@@ -57,15 +57,16 @@ static bool f1(unsigned _BitInt(59) p0, long p1, unsigned long p2, unsigned char
     __c6502_plp();
     return 0;
 }
-long f0(unsigned char py) {
+long f0(unsigned char py, bool pc [[c6502::in_carry]]) {
     unsigned _BitInt(25) l0 = ((((g0) | (g0))) ^ (g0));
     unsigned _BitInt(59) l1 = g1;
     int l2 = ((((l1) <= (g1))) & (((3) | (l1))));
     l0 += py + (((l0) <= (l1)));
+    l0 += pc ? (((g0) * (0))) : 5;
     return ((((2) != (l0))) - (g1));
 }
 int main(void) {
-    long r = (long)f0(252);
+    long r = (long)f0(252, false);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));
 }

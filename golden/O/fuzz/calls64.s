@@ -51,9 +51,9 @@ __local_f5__pp	EQU	$91
 __local_f5__4	EQU	$92
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__p0_1,__local_f0__p0_0 indirect=false in_cycle=false param_regs=A,X,, carry=true
+; def f0 params=__zpabi_f0__pc,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__pp_0,__zpabi_f0__pp_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__p0_1,__local_f0__p0_0 indirect=false in_cycle=false param_regs=C,A,X,, carry=true
 ; def f2 params=__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__ps_0,__zpabi_f2__ps_1 locals=__local_f2__0,__local_f2__l0_3,__local_f2__l0_2,__local_f2__l0_0,__local_f2__ps,__local_f2__1,__local_f2__pp,__local_f2__2 indirect=false in_cycle=false param_regs=A,X,S,S nz=true
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p3 locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,,,,,,Y nz=true
+; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__pc,__zpabi_f3__p3 locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false param_regs=,,,,,,,,C,Y
 ; def f5 params=__zpabi_f5__pp_0,__zpabi_f5__pp_1,__zpabi_f5__p0_0,__zpabi_f5__p0_1,__zpabi_f5__p0_2,__zpabi_f5__p0_3,__zpabi_f5__p1_0,__zpabi_f5__p1_1,__zpabi_f5__p1_2,__zpabi_f5__p1_3,__zpabi_f5__p2_0,__zpabi_f5__p2_1,__zpabi_f5__p2_2,__zpabi_f5__p3_0,__zpabi_f5__p3_1,__zpabi_f5__py locals=__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__3,__local_f5__pp,__local_f5__4 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__mbox,__local_main__3 indirect=false in_cycle=false
 ; call main -> f0
@@ -63,7 +63,7 @@ __local_f5__4	EQU	$92
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g0 size=1 at=auto def=true init=$09 weight=8
+; zp g0 size=1 at=auto def=true init=$09 weight=9
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end
 
@@ -265,14 +265,14 @@ f0:
 .cmp_end@9:
    STA   __local_f0__2
    LDA   g0
-   BNE   .or_true@6
+   BNE   .or_true@10
    LDA   __local_f0__5
    ORA   __local_f0__6
-   BNE   .or_true@6
+   BNE   .or_true@10
    LDA   #$00
    STA   __local_f0__1
    BEQ   .vthread@0
-.or_true@6:
+.or_true@10:
    LDA   #$01
    STA   __local_f0__1
    LDA   #$00
@@ -328,6 +328,7 @@ main:
    STA   __zpabi_f0__pp_1
    LDX   #$01
    LDA   #$09
+   CLC
    JSR   f0
    LDA   #$00
    ROL

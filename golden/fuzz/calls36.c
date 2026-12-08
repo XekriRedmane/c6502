@@ -45,18 +45,19 @@ unsigned long f1(register int p0, long p1, int p2) {
     l2 += ssum("\x7F\x05x", (unsigned char)(((l2) % ((p2) | 1)))) ^ sfwd((unsigned char)(((p1) / ((p1) | 1))), "ab cd ef gh");
     return l0;
 }
-unsigned long f0(register unsigned char p0) {
+unsigned long f0(register unsigned char p0, bool pc [[c6502::in_carry]]) {
     int l0 = (((-p0)) != (g0));
     int l1 = (~l0);
     int l2 = ((((signed char)(g0))) ^ (((l1) - (l0))));
     signed char l3 = ((((l0) / ((7) | 1))) != (l1));
     register unsigned char ry = (unsigned char)(l0);
+    l0 += pc ? (((l0) <= (7))) : 3;
     for (int it = 0; it < 3; it++) l1 += (f1(((g0) / ((l2) | 1)), ((long)(255)), ((p0) + (g0)))) + it;
     l2 ^= (f2(((unsigned char)(l1)), ((p0) | (p0)), ((ry) == (100)))).a;
     return ((((3) * (l0))) || (((l0) / ((l2) | 1))));
 }
 int main(void) {
-    long r = (long)f0(117);
+    long r = (long)f0(117, true);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

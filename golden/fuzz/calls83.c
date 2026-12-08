@@ -67,17 +67,18 @@ static bool f1(int p0, unsigned long p1, long p2) {
     l1 += rec(3, (int)(((p2) || (l2))));
     return ((((g0) * (l1))) > (((p0) >= (p0))));
 }
-static union u2 f0(int * pp, long p0) {
+static union u2 f0(int * pp, bool pc [[c6502::in_carry]], long p0) {
     unsigned _BitInt(7) l0 = ((((g1) >= (p0))) / ((((unsigned long)(g1))) | 1));
     int l1 = ((((g1) || (g0))) && (((l0) + (1000))));
     _BitInt(57) l2 = ((l0) == (((p0) / ((l1) | 1))));
     _BitInt(57) l3 = 7;
     *pp += (int)(l2);
+    l0 += pc ? (((l1) || (p0))) : 0;
     return (union u2){(int)(((unsigned int)(g0)))};
 }
 int main(void) {
     int mbox = 5;
-    union u2 m = f0(&mbox, 257);
+    union u2 m = f0(&mbox, false, 257);
     long r = ((long)m.a + (long)m.b);
     r ^= (long)g0 ^ (long)g1;
     return (int)(r ^ (r >> 16));

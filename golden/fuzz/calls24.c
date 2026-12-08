@@ -7,11 +7,12 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned char g0 = 55;
 unsigned char g1 = 49;
 unsigned char g2 = 171;
-int f5(void) {
+int f5(bool pc [[c6502::in_carry]]) {
     unsigned char l0 = ((g0) % ((((g0) * (g0))) | 1));
     int l1 = ((g2) ^ (((7) < (l0))));
     int l2 = 100;
     unsigned int l3 = ((255) >> ((((l0) >> ((3) & 7))) & 7));
+    l0 += pc ? (((32767) || (l3))) : 4;
     return g0;
 }
 int f4(unsigned char py, const char *ps [[c6502::inline_string]]) {
@@ -35,7 +36,7 @@ struct s4 f2(unsigned long p0, unsigned int p1, unsigned long p2, unsigned char 
     register unsigned char ry = (unsigned char)(l0);
     l0 += py + (((l1) | (g0)));
     l1 ^= f3(g1, ((l3) > (g0)), ((l2) & (g1)), "");
-    l3 ^= f5();
+    l3 ^= f5((255) > 93);
     g1 += l3;
     struct s4 r;
     r.a = (unsigned char)(((((p0) + (l2))) | (((l2) | (100)))));

@@ -45,7 +45,7 @@ __local_ssum__s	EQU	$9A
 __local_ssum__3	EQU	$9B
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__pp,__local_f0__7 indirect=false in_cycle=false param_regs=A,X,Y carry=true
+; def f0 params=__zpabi_f0__pp_0,__zpabi_f0__pp_1,__zpabi_f0__py,__zpabi_f0__pc locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__5,__local_f0__6,__local_f0__pp,__local_f0__7 indirect=false in_cycle=false param_regs=A,X,Y,C carry=true
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p1_2,__zpabi_f1__p1_3 locals=__local_f1__0 indirect=false in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f4 params= locals= indirect=true in_cycle=false
@@ -74,7 +74,7 @@ __local_ssum__3	EQU	$9B
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; zp g2 size=2 at=auto def=true init=$39,$00 weight=18
+; zp g2 size=2 at=auto def=true init=$39,$00 weight=19
 ; zp g1 size=1 at=auto def=true init=$2D weight=6
 ; runtime hargs_size=32 hargs_need=12
 ; soft_stack
@@ -902,6 +902,7 @@ main:
    LDA   #<__local_main__mbox
    LDX   #>__local_main__mbox
    LDY   #$45
+   SEC
    JSR   f0
    LDA   #$00
    ROL

@@ -56,12 +56,13 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     g0 += l0;
     return g0;
 }
-[[c6502::return_bool_in_carry]] bool f0(long p0, unsigned long p1, unsigned char p2, unsigned long p3, int * pp, unsigned char py) {
+[[c6502::return_bool_in_carry]] bool f0(long p0, unsigned long p1, unsigned char p2, unsigned long p3, int * pp, unsigned char py, bool pc [[c6502::in_carry]]) {
     unsigned long l0 = ((((p1) + (p1))) >> ((((int)(1000))) & 7));
     unsigned long l1 = ((p2) > (g0));
     register unsigned char ry = (unsigned char)(l0);
     *pp += (int)(((2) | (3)));
     l0 += py + (((p2) | (l1)));
+    l0 += pc ? (((unsigned int)(l0))) : 3;
     int box4 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f4(&box4, (((*pp)) ^ (p3)))) + it;
     l0 += box4;
@@ -70,7 +71,7 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
 }
 int main(void) {
     int mbox = 5;
-    long r = (long)f0(175, 103, 300, 5, &mbox, 177);
+    long r = (long)f0(175, 103, 300, 5, &mbox, 177, false);
     r ^= (long)g0;
     return (int)(r ^ (r >> 16));
 }

@@ -1196,7 +1196,10 @@ extern uint8_t hits [[c6502::zeropage]];
 uint8_t hits [[c6502::zeropage]] = 0;
 ```
 
-A file that only declares `hits` doesn't give it an address. The linker
+A file that only declares `hits` doesn't give it an address, but its
+code still reaches `hits` with the 2-byte zero-page instructions, and
+under `-O` it reads through a pointer declared this way with `(p),Y`,
+as the file that defines it does. The linker
 places every file's bare `zeropage` objects for the whole program,
 keeps each `zeropage(addr)` object where it was declared, and writes
 one `__zp_init` that stores them all. It's an error to define the

@@ -259,7 +259,6 @@ ZpGlobals allocate_zp_globals(const SymbolTable& symbols, const TypeTable* types
     if (!attrs->zp_address) {
       if (!defined) {
         external.insert_or_assign(name, size);
-        continue;
       }
       autos.emplace_back(name, size);
     } else {

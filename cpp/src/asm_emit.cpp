@@ -1500,6 +1500,9 @@ std::string emit_program(const asm2_ast::Program& prog, const passes::RuntimeLay
       addr_to_syms[addr].push_back(name);
     }
   }
+  for (const auto& [name, addr] : options.unlisted_zp_symbols) {
+    addr_to_syms[addr].push_back(name);
+  }
   Emitter emitter(std::move(addr_to_syms), options.preferred_symbols);
   Lines joined;
   if (!options.zp_slot_symbols.empty()) {

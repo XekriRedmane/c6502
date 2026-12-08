@@ -30,6 +30,9 @@ struct EmitArgs {
   // bindings under `-O`, and without it the whole block, the pinned
   // parameter slots and then the unit's EQU bindings.
   OrderedSymbolAddrs equs;
+  // The `extern` zero-page objects at their provisional addresses, which
+  // name `(zp),Y` bases with no `EQU` line.
+  OrderedSymbolAddrs extern_zp;
   // The link metadata that `build_metadata` (under `-O`) or the
   // `ExternMeta` records (with `-c`) give, without the items, the
   // zero-page records, and the HARGS need, which come from the finished

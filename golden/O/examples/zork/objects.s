@@ -2,10 +2,10 @@ HARGS	EQU	$00
 SSP	EQU	$01
 FP	EQU	$03
 DPTR	EQU	$05
-get_object_addr@ret	EQU	$07
-props	EQU	$09
-attr_ptr	EQU	$0B
-attr_mask	EQU	$0D
+get_object_addr@ret	EQU	$0B
+props	EQU	$0D
+attr_ptr	EQU	$0F
+attr_mask	EQU	$11
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21

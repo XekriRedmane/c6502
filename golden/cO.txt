@@ -596,7 +596,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=buffer_char
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 76159657eb2618793a4a9a5d04dfddfc5e6cab8147df974d9e386e16f82d90d9 65832
+file unit.o sha256 5dd2d50eab6aa9f4a35def4baacad96c41e40c74fa871e2ca657c16048d797bb 65832
 end
 job examples/zork/disk.c
 run ["c6502", "examples/zork/disk.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -622,7 +622,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=A_mod_3=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a60fbeb60161fdc4844718fc78cf7bf1b9e6a53e71948458b0981e242e1b6184 44588
+file unit.o sha256 976b6e274d970fd2c6507fd2c30a4d3066cb9755c3a1c0ff1e4dc8d3283f0daf 44588
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -635,7 +635,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=__story=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 617415cc41f31b468c43dbc85cf347831f0573b1b9854e900e6f239a3dc1fe0e 26344
+file unit.o sha256 14a877877b9302faa0cb5d7806dc64ce4010e6f1b62b17171d603868caa42309 26336
 end
 job examples/zork/numbers.c
 run ["c6502", "examples/zork/numbers.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -648,7 +648,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=buffer_char
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 cd426948f0a8dc724197918cf84d5fe7760ddb0c0671b790d2be19c8ac4bad27 31692
+file unit.o sha256 ab20110b94390a4481c6b4927447e671463a27191573aa0dc9c3a456e5ce335c 31692
 end
 job examples/zork/objects.c
 run ["c6502", "examples/zork/objects.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -661,7 +661,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=branch=0x90
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5a7e9f0a5385e7a3fe5391d68bf40a56dce69d14bc73bfc181a095e6540deeba 49492
+file unit.o sha256 4d257cf5c120a20cc36e01339037e680eddfbac914bdde3bec1f2092e8d0e61b 49492
 end
 job examples/zork/output.c
 run ["c6502", "examples/zork/output.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -687,7 +687,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=read_from_s
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a01b34514d60877498d728afe8d9304bf49ba20975f941a423d3ccb2ea808262 28328
+file unit.o sha256 d5c807dc0b3de4d36e3074ddd970a858e27b714d82516932b1ab679952f9d05d 28320
 end
 job examples/zork/prompts.c
 run ["c6502", "examples/zork/prompts.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -713,7 +713,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=branch=0x90
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6a86cf32d360db58be91fa086e0674116316a2297b1d0150581ed84f946c816f 25796
+file unit.o sha256 6e6d35e0906293c55bfd1d5a16c4019ee2cb5aee91901000af91bca83a7cd30d 25564
 end
 job examples/zork/zstring.c
 run ["c6502", "examples/zork/zstring.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]

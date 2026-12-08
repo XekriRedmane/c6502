@@ -130,6 +130,7 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
   }
   asm_emit::EmitOptions options;
   options.zp_slot_symbols = merged_symbol_addrs(emit_slot_symbols, args.equs);
+  options.unlisted_zp_symbols = args.extern_zp;
   options.link_metadata_lines = format_metadata(meta);
   options.preferred_symbols = args.preferred_symbols;
   out.text = asm_emit::emit_program(out.asm2_prog, ctx.layout, options);
@@ -149,6 +150,7 @@ EmitResult unoptimized_text(asm_ast::Program prog, const AsmContext& ctx,
   std::vector<KeepMeta> keeps = keep_loops::mark(out.asm2_prog);
   asm_emit::EmitOptions options;
   options.zp_slot_symbols = args.equs;
+  options.unlisted_zp_symbols = args.extern_zp;
   if (args.meta) {
     LinkMetadata meta = *args.meta;
     meta.keeps = std::move(keeps);

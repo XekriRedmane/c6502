@@ -504,9 +504,18 @@ TEST_CASE("binutils: the assembler gives dasm's bytes for every example's -S -O 
       }
     }
     std::string source = "   PROCESSOR 6502\n   ORG $0800\n" + text;
+    // An `extern` zero-page object of the link metadata goes in zero
+    // page, where the linker puts it, and any other name above it.
+    std::set<std::string> zero_page;
+    for (std::size_t at = text.find("\n; zp "); at != std::string::npos;
+         at = text.find("\n; zp ", at + 1)) {
+      const std::size_t start = at + 6;
+      zero_page.insert(text.substr(start, text.find(' ', start) - start));
+    }
     std::int64_t k = 0;
+    std::int64_t z = 0;
     for (const std::string& n : undefined) {
-      const std::int64_t v = 0x3000 + 16 * k++;
+      const std::int64_t v = zero_page.count(n) != 0 ? 0x40 + 4 * z++ : 0x3000 + 16 * k++;
       symbols[n] = v;
       source += "\n" + n + "\tEQU\t$" + hex4(v);
     }

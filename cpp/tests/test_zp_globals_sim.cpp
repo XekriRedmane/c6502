@@ -144,8 +144,9 @@ uint8_t buf[4] = {1, 2, 3, 4};
 int main(void) { src = buf; return sum(4) + big; }
 )c";
 // Defines `count`, which it places at $26 on its own, where unit A
-// puts `src`; and reads and writes A's objects.
-const auto kUnitB = kHeader + R"c(uint8_t count [[c6502::zeropage]] = 2;
+// puts `src`, since `count` comes before the externs; and reads and
+// writes A's objects.
+const auto kUnitB = "unsigned char count [[c6502::zeropage]] = 2;\n" + kHeader + R"c(
 uint8_t sum(uint8_t n) {
     for (uint8_t i = 0; i < n; i++) total += src[i] * count;
     big += total;
@@ -171,6 +172,16 @@ std::int64_t link_and_run(const std::vector<std::string>& sources) {
 TEST_CASE("zp_globals: a linked program runs") {
   // total = 5 + (1+2+3+4) * 2 = 25, big = 1000 + 25.
   CHECK(link_and_run({kUnitA, kUnitB}) == 25 + 1025);
+}
+
+TEST_CASE("zp_globals: a unit indexes through an extern zero-page pointer in place") {
+  // Under -O, unit B has a provisional address for `src`, which unit A
+  // defines, so it reads `src[i]` with `(src),Y` and copies nothing into
+  // DPTR. The linker gives `src` its address.
+  const std::string text = codegen(kUnitB, true);
+  CHECK(contains(text, "(src),Y"));
+  CHECK_FALSE(contains(text, "DPTR)"));
+  CHECK_FALSE(contains(text, "src\tEQU"));
 }
 
 // Unit A leaves 4 bytes below $80; unit B promotes three busy

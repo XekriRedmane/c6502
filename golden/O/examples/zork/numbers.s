@@ -2,8 +2,8 @@ HARGS	EQU	$00
 SSP	EQU	$01
 FP	EQU	$03
 DPTR	EQU	$05
-remainder	EQU	$07
-sign_bit	EQU	$09
+remainder	EQU	$0B
+sign_bit	EQU	$0D
 __monitor_zp_1f	EQU	$1F
 WNDLFT	EQU	$20
 WNDWDTH	EQU	$21

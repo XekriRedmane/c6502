@@ -547,13 +547,12 @@ f0:
    STA   __zpabi_f3__p1_0
    LDA   g0
    JSR   f3
-   BCC   .if_else@12
    LDA   __local_f0__l2
+   BCC   .if_else@12
    CLC
    ADC   #$03
    JMP   .if_end@11
 .if_else@12:
-   LDA   __local_f0__l2
    EOR   #$05
 .if_end@11:
    STA   __local_f0__l2

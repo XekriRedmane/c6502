@@ -1158,8 +1158,8 @@ guard_take_move:
    BNE   .i18_if_end@183
    TYA
    CMP   PLAYER_COL
-   BCS   .i18_i15_if_end@177
    STA   __local_guard_take_move__col
+   BCS   .i18_i15_if_end@177
 .i18_i15_loop@10_start:
    INC   __local_guard_take_move__col
    LDX   __local_guard_take_move__col
@@ -1171,7 +1171,6 @@ guard_take_move:
    BNE   .i18_i15_loop@10_start
    JMP   try_guard_move_right
 .i18_i15_if_end@177:
-   STA   __local_guard_take_move__col
 .i18_i15_loop@11_start:
    DEC   __local_guard_take_move__col
    LDX   __local_guard_take_move__col

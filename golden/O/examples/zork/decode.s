@@ -596,15 +596,13 @@ branch:
    RTS
 .if_end@13:
    BIT   __local_branch__offset_1
-   BVC   .if_else@16
    LDA   __local_branch__offset_1
    AND   #$3F
+   BVC   .if_else@16
    STA   __local_branch__condition
    LDA   #$00
    BEQ   .if_end@15
 .if_else@16:
-   LDA   __local_branch__offset_1
-   AND   #$3F
    STA   __local_branch__hi
    JSR   get_next_code_byte
    STA   __local_branch__condition

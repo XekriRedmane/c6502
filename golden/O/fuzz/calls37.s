@@ -44,7 +44,6 @@ __local_f1__p1	EQU	$A9
 __local_f1__0	EQU	$AA
 __local_f1__1	EQU	$AB
 __local_f1__2	EQU	$AC
-__local_f1__3	EQU	$AD
 __local_f2__0	EQU	$B0
 __local_f2__l0_3	EQU	$B1
 __local_f2__l0_2	EQU	$B2
@@ -332,8 +331,6 @@ f1:
    SUBROUTINE
 
    STX   __local_f1__p1
-   LDA   g1
-   STA   __local_f1__3
    LDA   #$00
    SEC
    SBC   __local_f1__p1
@@ -384,7 +381,7 @@ f1:
    STA   __local_f1__0
    STA   __local_f1__p1
    STA   __local_f1__l1
-   LDA   __local_f1__3
+   LDA   g1
    SEC
    SBC   __local_f1__2
    STA   __zpabi_f2__p1_0
@@ -404,13 +401,12 @@ f1:
    LDX   #$00
    LDA   __local_f1__1
    JSR   f2@str0
+   LDA   g1
    BCC   .if_else@3
-   LDA   __local_f1__3
    CLC
    ADC   #$03
    JMP   .if_end@2
 .if_else@3:
-   LDA   __local_f1__3
    EOR   #$05
 .if_end@2:
    EOR   #$07

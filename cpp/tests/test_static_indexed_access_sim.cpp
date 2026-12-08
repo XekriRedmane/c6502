@@ -103,9 +103,9 @@ TEST_CASE("static_indexed_access: index types and sizes") {
 }
 
 TEST_CASE("static_indexed_access: constant added to index") {
-  // `t[x + 1]` reads `t+1,X`, and `w[x + 1]` reads `w+2,X` and
-  // `w+3,X`. `(uint8_t)(x + 1)` wraps at 255, so `u` keeps the
-  // add.
+  // `t[x + 1]` reads `t+1,X`, and `w[x + 1]` reads `w+2,Y` and
+  // `w+3,Y`, since the high byte of the result goes to X.
+  // `(uint8_t)(x + 1)` wraps at 255, so `u` keeps the add.
   std::string src = R"c(
         unsigned char t[8] = {1, 2, 3, 4, 5, 6, 7, 8};
         unsigned int w[4] = {100, 200, 300, 400};
@@ -127,8 +127,8 @@ TEST_CASE("static_indexed_access: constant added to index") {
   CHECK(contains(f, "t+1,X"));
   CHECK(contains(f, "t+2,"));
   auto g = between(asm_of, "\ng:\n", "\nh:\n");
-  CHECK(contains(g, "w+2,X"));
-  CHECK(contains(g, "w+3,X"));
+  CHECK(contains(g, "w+2,Y"));
+  CHECK(contains(g, "w+3,Y"));
   auto h = between(asm_of, "\nh:\n", "\nu:\n");
   CHECK(contains(h, "s+1,X"));
   auto u = between(asm_of, "\nu:\n", "\nmain:\n");

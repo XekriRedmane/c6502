@@ -881,8 +881,8 @@ f2:
    STA   __zpabi_f3__p0_3
    LDA   $C0
    JSR   f3
-   BCC   .if_else@7
    LDA   $C0
+   BCC   .if_else@7
    CLC
    ADC   #$03
    STA   $C0
@@ -894,7 +894,6 @@ f2:
    INC   $C1
    BCS   .if_end@6
 .if_else@7:
-   LDA   $C0
    EOR   #$05
    STA   $C0
 .if_end@6:
@@ -1305,8 +1304,8 @@ f0:
    STA   __zpabi_f3__p0_3
    LDA   HARGS+8
    JSR   f3
-   BCC   .if_else@9
    LDA   __local_f0__r_5
+   BCC   .if_else@9
    CLC
    ADC   #$03
    STA   __local_f0__l0_0
@@ -1314,7 +1313,6 @@ f0:
    INC   __local_f0__l0_1
    BCS   .if_end@8
 .if_else@9:
-   LDA   __local_f0__r_5
    EOR   #$05
    STA   __local_f0__l0_0
 .if_end@8:

@@ -28,11 +28,10 @@ main:
    CMP   __local_main__2
    LDA   #>__local_main__arr
    SBC   __local_main__4
-   BCS   .if_end@0
    LDX   #$00
+   BCS   .if_end@0
    TXA
    RTS
 .if_end@0:
-   LDX   #$00
    LDA   #$01
    RTS

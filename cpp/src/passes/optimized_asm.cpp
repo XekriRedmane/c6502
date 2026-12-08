@@ -18,6 +18,7 @@
 
 #include "pass_order.h"
 #include "passes/asm_licm.h"
+#include "passes/bcd_in_place.h"
 #include "passes/branch_known_a.h"
 #include "passes/carry_known.h"
 #include "passes/copy_through_index.h"
@@ -123,6 +124,11 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_jump_tables(std::move(prog), nz, keeps);
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
+  // bcd_in_place puts the first `IndexedData` operands in a
+  // `DecimalArith`, so it runs after the passes that rewrite operands,
+  // and before jump_table_returns, since it reads the slots' liveness.
+  pass_order::ran("bcd_in_place");
+  prog = apply_bcd_in_place(std::move(prog), ctx, args.slot_symbols);
   // jump_table_returns runs after the last passes that read liveness,
   // park_slot and register_promises.
   pass_order::ran("park_slot");

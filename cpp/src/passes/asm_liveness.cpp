@@ -234,6 +234,13 @@ bool reads_index_reg(const ir::Type_instruction& instr, R reg) {
       return operand_indexes_with(std::get<ir::RotateRight>(instr).dst, reg);
     case ir::Kind_instruction::BitTest:
       return operand_indexes_with(std::get<ir::BitTest>(instr).src, reg);
+    case ir::Kind_instruction::DecimalArith:
+      for (const auto& op : decimal_arith::operands(std::get<ir::DecimalArith>(instr))) {
+        if (operand_indexes_with(op, reg)) {
+          return true;
+        }
+      }
+      return false;
     case ir::Kind_instruction::Phi:
       for (const auto& arg : std::get<ir::Phi>(instr).args) {
         if (is_reg(std::get<ir::AsmPhiArg>(arg).source, reg)) {

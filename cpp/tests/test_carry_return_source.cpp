@@ -184,7 +184,9 @@ TEST_CASE("carry_return: the caller branches on C after storing the value") {
                                               true);
   const std::string main_text = function_text(asm_text, "main");
   CHECK_FALSE(suite::contains(main_text, "ROL"));
-  CHECK(suite::search("JSR\\s+f\\s+STA\\s+out\\s+BC[CS]", main_text));
+  // `branch_hoist` moves the `LDX #$00` that both returns start with
+  // above the branch.
+  CHECK(suite::search("JSR\\s+f\\s+STA\\s+out\\s+(LDX\\s+#\\$00\\s+)?BC[CS]", main_text));
 }
 
 TEST_CASE("carry_return: a function returning a struct in the carry is zp_abi eligible") {

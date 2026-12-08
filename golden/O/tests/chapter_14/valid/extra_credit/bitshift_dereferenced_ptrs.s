@@ -10,7 +10,7 @@ __local_main__5	EQU	$85
 
 ; @zp-link-meta-begin
 ; def get_ui_ptr params= locals= indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5 indirect=false in_cycle=false
 ; call main -> get_ui_ptr
 ; item get_ui_ptr section=.text local=false zero=false
 ; item main section=.text local=false zero=false

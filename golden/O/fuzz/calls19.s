@@ -23,6 +23,7 @@ __local_f2__0	EQU	$80
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=1 at=auto def=true init=$82 weight=14
 ; zp g2 size=4 at=auto def=true init=$87,$00,$00,$00 weight=18
@@ -586,9 +587,9 @@ f0:
    ADC   $80
    STA   g1+1
    LDA   #<f2
-   STA   $C0
+   STA   $83
    LDA   #>f2
-   STA   $C1
+   STA   $84
    LDA   g0
    STA   $80
    LDA   g2
@@ -648,9 +649,9 @@ f0:
    LDA   #$01
    INY
    STA   (SSP),Y
-   LDA   $C0
+   LDA   $83
    STA   DPTR
-   LDA   $C1
+   LDA   $84
    STA   DPTR+1
    JSR   icall
    STA   $80
@@ -739,31 +740,6 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes, 2 callee-saved bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-
    JSR   f0
    STA   $88
    LDA   g0
@@ -793,29 +769,23 @@ main:
    EOR   $83
    STA   $83
    LDA   $86
-   EOR   $82
-   STA   $82
-   LDA   #$00
-   EOR   $81
+   JSR   main@run0
    STA   $81
    LDA   #$00
    EOR   $80
    STA   $80
    LDA   $88
    EOR   $83
-   STA   $C1
+   STA   $83
    LDA   #$00
-   EOR   $82
-   STA   $C0
-   LDA   #$00
-   EOR   $81
+   JSR   main@run0
    STA   HARGS+2
    LDA   #$00
    EOR   $80
    STA   HARGS+3
-   LDA   $C1
+   LDA   $83
    STA   HARGS
-   LDA   $C0
+   LDA   $82
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -824,42 +794,22 @@ main:
    STA   $80
    LDA   HARGS+6
    STA   $81
-   LDA   $C1
+   LDA   $83
    EOR   $80
    STA   $80
-   LDA   $C0
+   LDA   $82
    EOR   $81
    TAX
    LDA   $80
+   RTS
 
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
+main@run0:
+   SUBROUTINE
+
+   EOR   $82
+   STA   $82
+   LDA   #$00
+   EOR   $81
    RTS
 
 __zp_init:

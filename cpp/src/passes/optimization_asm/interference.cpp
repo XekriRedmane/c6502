@@ -20,7 +20,9 @@
 //
 // `lives_across_call` is set on a node when its value is live right
 // before a `Call`, with the call's own definitions removed. The coloring
-// reads it to prefer callee-saved bytes for such a value.
+// reads it to prefer callee-saved bytes for such a value. A call of a
+// name in `pool_safe_callees` doesn't set it, since such a callee writes
+// no byte of the pool.
 #include "passes/optimization_asm/interference.h"
 
 #include <map>
@@ -100,7 +102,7 @@ std::pair<NameSet, std::map<std::string, asdl::Int, std::less<>>> categorize_nam
 }  // namespace
 
 InterferenceGraph build_interference(const ir::Function& fn, const Liveness& liveness,
-                                     const NameSet& statics) {
+                                     const NameSet& statics, const NameSet& pool_safe_callees) {
   // Named references, since Clang 14 doesn't let a lambda capture a
   // structured binding.
   auto categories = categorize_names(fn, statics);
@@ -174,7 +176,8 @@ InterferenceGraph build_interference(const ir::Function& fn, const Liveness& liv
       // only uses are in a block the walk hasn't reached, so it gets
       // one here, or its value could take a caller-saved byte that the
       // callee overwrites.
-      if (asdl::isa<ir::Call>(instr)) {
+      if (const auto* call = asdl::as<ir::Call>(instr);
+          call != nullptr && !pool_safe_callees.contains(call->name)) {
         for (const auto& n : live) {
           ensure_node(n);
           graph.nodes.at(n).lives_across_call = true;

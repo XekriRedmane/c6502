@@ -43,12 +43,12 @@ __local_main__12	EQU	$A4
 __local_main__13	EQU	$A5
 __local_main__14	EQU	$A6
 __local_main__15	EQU	$A7
-__local_check_12_ints__a_1	EQU	$B5
-__local_check_12_ints__a_0	EQU	$B6
+__local_check_12_ints__a_1	EQU	$A9
+__local_check_12_ints__a_0	EQU	$AA
 
 ; @zp-link-meta-begin
 ; def check_12_ints params=__zpabi_check_12_ints__a_0,__zpabi_check_12_ints__a_1,__zpabi_check_12_ints__b_0,__zpabi_check_12_ints__b_1,__zpabi_check_12_ints__c_0,__zpabi_check_12_ints__c_1,__zpabi_check_12_ints__d_0,__zpabi_check_12_ints__d_1,__zpabi_check_12_ints__e_0,__zpabi_check_12_ints__e_1,__zpabi_check_12_ints__f_0,__zpabi_check_12_ints__f_1,__zpabi_check_12_ints__g_0,__zpabi_check_12_ints__g_1,__zpabi_check_12_ints__h_0,__zpabi_check_12_ints__h_1,__zpabi_check_12_ints__i_0,__zpabi_check_12_ints__i_1,__zpabi_check_12_ints__j_0,__zpabi_check_12_ints__j_1,__zpabi_check_12_ints__k_0,__zpabi_check_12_ints__k_1,__zpabi_check_12_ints__l_0,__zpabi_check_12_ints__l_1,__zpabi_check_12_ints__start_0,__zpabi_check_12_ints__start_1 locals=__local_check_12_ints__a_1,__local_check_12_ints__a_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16 indirect=false in_cycle=false
 ; call main -> check_12_ints
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false

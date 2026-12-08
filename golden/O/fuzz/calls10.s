@@ -11,61 +11,61 @@ __local_main__7	EQU	$88
 __local_main__8	EQU	$89
 __local_main__9	EQU	$8A
 __local_main__m_1	EQU	$8B
-__local_f0__r	EQU	$8E
-__local_f0__l0_3	EQU	$8F
-__local_f0__l0_2	EQU	$90
-__local_f0__l0_1	EQU	$91
-__local_f0__it_1	EQU	$92
-__local_f0__it_0	EQU	$93
-__local_f0__0	EQU	$94
-__local_f0__1	EQU	$95
-__local_f0__2	EQU	$96
-__local_f0__l0_0	EQU	$97
-__local_f0__3	EQU	$98
-__local_f0__ps	EQU	$99
-__local_f0__4	EQU	$9A
-__local_f0__p0	EQU	$9B
-__local_f0__box1	EQU	$9C
-__local_f1__0	EQU	$A1
-__local_f1__1	EQU	$A2
-__local_f1__l0_3	EQU	$A3
-__local_f1__l0_2	EQU	$A4
-__local_f1__l0_1	EQU	$A5
-__local_f1__l0_0	EQU	$A6
-__local_f1__2	EQU	$A7
-__local_f1__3	EQU	$A8
-__local_f1__4	EQU	$A9
-__local_f1__5	EQU	$AA
-__local_f1__6	EQU	$AB
-__local_f1__7	EQU	$AC
-__local_f1__8	EQU	$AD
-__local_f1__ps	EQU	$AE
-__local_f1__9	EQU	$AF
-__local_f1__pp	EQU	$B0
-__local_f1__10	EQU	$B1
-__local_f2__0	EQU	$B4
-__local_sfwd__1	EQU	$B4
-__local_sfwd__2	EQU	$B5
-__local_sfwd__3	EQU	$B6
-__local_sfwd__4	EQU	$B7
-__local_f2__4	EQU	$B8
-__local_sfwd__5	EQU	$B8
-__local_f2__5	EQU	$B9
-__local_sfwd__6	EQU	$B9
-__local_f2__6	EQU	$BA
-__local_ssum__t_1	EQU	$BB
-__local_ssum__t_0	EQU	$BC
-__local_ssum__2	EQU	$BF
-__local_ssum__s	EQU	$C0
-__local_f2__13	EQU	$C1
-__local_ssum__3	EQU	$C1
-__local_f2__22	EQU	$CA
+__local_f0__r	EQU	$8C
+__local_f0__l0_3	EQU	$8D
+__local_f0__l0_2	EQU	$8E
+__local_f0__l0_1	EQU	$8F
+__local_f0__it_1	EQU	$90
+__local_f0__it_0	EQU	$91
+__local_f0__0	EQU	$92
+__local_f0__1	EQU	$93
+__local_f0__2	EQU	$94
+__local_f0__l0_0	EQU	$95
+__local_f0__3	EQU	$96
+__local_f0__ps	EQU	$97
+__local_f0__4	EQU	$98
+__local_f0__p0	EQU	$99
+__local_f0__box1	EQU	$9A
+__local_f1__0	EQU	$9F
+__local_f1__1	EQU	$A0
+__local_f1__l0_3	EQU	$A1
+__local_f1__l0_2	EQU	$A2
+__local_f1__l0_1	EQU	$A3
+__local_f1__l0_0	EQU	$A4
+__local_f1__2	EQU	$A5
+__local_f1__3	EQU	$A6
+__local_f1__4	EQU	$A7
+__local_f1__5	EQU	$A8
+__local_f1__6	EQU	$A9
+__local_f1__7	EQU	$AA
+__local_f1__8	EQU	$AB
+__local_f1__ps	EQU	$AC
+__local_f1__9	EQU	$AD
+__local_f1__pp	EQU	$AE
+__local_f1__10	EQU	$AF
+__local_f2__0	EQU	$B2
+__local_sfwd__1	EQU	$B2
+__local_sfwd__2	EQU	$B3
+__local_sfwd__3	EQU	$B4
+__local_sfwd__4	EQU	$B5
+__local_f2__4	EQU	$B6
+__local_sfwd__5	EQU	$B6
+__local_f2__5	EQU	$B7
+__local_sfwd__6	EQU	$B7
+__local_f2__6	EQU	$B8
+__local_ssum__t_1	EQU	$B9
+__local_ssum__t_0	EQU	$BA
+__local_ssum__2	EQU	$BD
+__local_ssum__s	EQU	$BE
+__local_f2__13	EQU	$BF
+__local_ssum__3	EQU	$BF
+__local_f2__22	EQU	$C8
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0 locals=__local_f0__r,__local_f0__l0_3,__local_f0__l0_2,__local_f0__l0_1,__local_f0__it_1,__local_f0__it_0,__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__l0_0,__local_f0__3,__local_f0__ps,__local_f0__4,__local_f0__p0,__local_f0__box1,__local_f0__6,__local_f0__7,__local_f0__8,__local_f0__9 indirect=false in_cycle=false param_regs=S,S,A
 ; def f1 params=__zpabi_f1__ps_0,__zpabi_f1__ps_1,__zpabi_f1__pp_0,__zpabi_f1__pp_1 locals=__local_f1__0,__local_f1__1,__local_f1__l0_3,__local_f1__l0_2,__local_f1__l0_1,__local_f1__l0_0,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__8,__local_f1__ps,__local_f1__9,__local_f1__pp,__local_f1__10,__local_f1__11 indirect=false in_cycle=false param_regs=S,S,A,X carry=true
-; def f2 params= locals=__local_f2__r,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8,__local_f2__9,__local_f2__10,__local_f2__11,__local_f2__12,__local_f2__13,__local_f2__14,__local_f2__15,__local_f2__16,__local_f2__17,__local_f2__18,__local_f2__19,__local_f2__20,__local_f2__21,__local_f2__22,__local_f2__23 indirect=false in_cycle=false
-; def main params= locals=__local_main__m_0,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m_1,__local_main__10,__local_main__11 indirect=false in_cycle=false
+; def f2 params= locals=__local_f2__r,__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__7,__local_f2__8,__local_f2__9,__local_f2__10,__local_f2__11,__local_f2__12,__local_f2__13,__local_f2__14,__local_f2__15,__local_f2__16,__local_f2__17,__local_f2__18,__local_f2__19,__local_f2__20,__local_f2__21,__local_f2__22 indirect=false in_cycle=false
+; def main params= locals=__local_main__m_0,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__m_1 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__0,__local_sfwd__1,__local_sfwd__2,__local_sfwd__3,__local_sfwd__4,__local_sfwd__5,__local_sfwd__6,__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
 ; call f0 -> f1

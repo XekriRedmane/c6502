@@ -36,20 +36,20 @@ __local_f29__w38	EQU	$97
 __local_f29__w37	EQU	$98
 __local_f29__l34	EQU	$99
 __local_f29__l35	EQU	$9B
-__local_f17__1	EQU	$9F
-__local_f17__l24	EQU	$A0
-__local_f17__2	EQU	$A1
-__local_f17__l25	EQU	$A2
-__local_f10__0	EQU	$A3
-__local_f10__1	EQU	$A4
-__local_f10__pp11	EQU	$A5
-__local_f10__2	EQU	$A6
-__local_mix__2	EQU	$A9
+__local_f17__1	EQU	$9E
+__local_f17__l24	EQU	$9F
+__local_f17__2	EQU	$A0
+__local_f17__l25	EQU	$A1
+__local_f10__0	EQU	$A2
+__local_f10__1	EQU	$A3
+__local_f10__pp11	EQU	$A4
+__local_f10__2	EQU	$A5
+__local_mix__2	EQU	$A8
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__pp11_0,__zpabi_f10__pp11_1 locals=__local_f10__0,__local_f10__1,__local_f10__pp11,__local_f10__2 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def f17 params=__zpabi_f17__p18,__zpabi_f17__p19_0,__zpabi_f17__p19_1,__zpabi_f17__p19_2,__zpabi_f17__p19_3,__zpabi_f17__p20,__zpabi_f17__pp21_0,__zpabi_f17__pp21_1 locals=__local_f17__0,__local_f17__1,__local_f17__l24,__local_f17__2,__local_f17__l25 indirect=false in_cycle=false param_regs=A,,,,,Y,, nz=true
-; def f29 params=__zpabi_f29__p30_0,__zpabi_f29__p30_1,__zpabi_f29__p30_2,__zpabi_f29__p30_3,__zpabi_f29__p31_0,__zpabi_f29__p31_1,__zpabi_f29__p31_2,__zpabi_f29__p31_3,__zpabi_f29__pp32_0,__zpabi_f29__pp32_1 locals=__local_f29__0,__local_f29__1,__local_f29__2,__local_f29__w38,__local_f29__w37,__local_f29__l34,__local_f29__4,__local_f29__l35,__local_f29__6,__local_f29__7 indirect=false in_cycle=false
+; def f29 params=__zpabi_f29__p30_0,__zpabi_f29__p30_1,__zpabi_f29__p30_2,__zpabi_f29__p30_3,__zpabi_f29__p31_0,__zpabi_f29__p31_1,__zpabi_f29__p31_2,__zpabi_f29__p31_3,__zpabi_f29__pp32_0,__zpabi_f29__pp32_1 locals=__local_f29__0,__local_f29__1,__local_f29__2,__local_f29__w38,__local_f29__w37,__local_f29__l34,__local_f29__4,__local_f29__l35,__local_f29__6 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1 indirect=false in_cycle=false

@@ -13,8 +13,11 @@ namespace c6502::passes {
 // nodes are 1 byte wide. A `LoadAddress` destination is a node of
 // width 2, and a name read or written at several byte offsets a node as
 // wide as its highest offset plus one, since the allocator has to find
-// contiguous bytes for each.
+// contiguous bytes for each. A value live across a call sets its node's
+// `lives_across_call` unless the callee is in `pool_safe_callees`
+// (`optimizer::pool_safe_callees`).
 InterferenceGraph build_interference(const asm_ast::Function& fn, const Liveness& liveness,
-                                     const NameSet& statics = {});
+                                     const NameSet& statics = {},
+                                     const NameSet& pool_safe_callees = {});
 
 }  // namespace c6502::passes

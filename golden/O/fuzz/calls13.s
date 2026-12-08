@@ -36,16 +36,16 @@ __local_f3__2	EQU	$95
 __local_f3__3	EQU	$96
 __local_f3__p1_1	EQU	$97
 __local_f3__p1_0	EQU	$98
-__local_rec__0	EQU	$9D
-__local_rec__1	EQU	$9E
-__local_rec__2	EQU	$9F
-__local_rec__3	EQU	$A0
-__local_rec__4	EQU	$A1
+__local_rec__0	EQU	$9A
+__local_rec__1	EQU	$9B
+__local_rec__2	EQU	$9C
+__local_rec__3	EQU	$9D
+__local_rec__4	EQU	$9E
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false
 ; def f1 params= locals= indirect=true in_cycle=false
-; def f3 params=__zpabi_f3__0_0,__zpabi_f3__0_1,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p0_4,__zpabi_f3__p0_5,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p2_2,__zpabi_f3__p2_3 locals=__local_f3__r_6,__local_f3__r_5,__local_f3__r_4,__local_f3__r_3,__local_f3__r_2,__local_f3__r_1,__local_f3__r_0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__p1_1,__local_f3__p1_0,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7 indirect=false in_cycle=false param_regs=,,,,,,,,A,X,,,,
+; def f3 params=__zpabi_f3__0_0,__zpabi_f3__0_1,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p0_4,__zpabi_f3__p0_5,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p2_2,__zpabi_f3__p2_3 locals=__local_f3__r_6,__local_f3__r_5,__local_f3__r_4,__local_f3__r_3,__local_f3__r_2,__local_f3__r_1,__local_f3__r_0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__p1_1,__local_f3__p1_0,__local_f3__4 indirect=false in_cycle=false param_regs=,,,,,,,,A,X,,,,
 ; def f4 params= locals=__local_f4__r_6,__local_f4__r_5,__local_f4__r_4,__local_f4__r_3,__local_f4__r_2,__local_f4__r_1,__local_f4__r_0,__local_f4__0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
@@ -641,16 +641,16 @@ f3:
 f1:
    SUBROUTINE
 
-   ; prologue: 12 arg bytes, 12 local bytes, 5 callee-saved bytes
+   ; prologue: 12 arg bytes, 11 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$0E
+   SBC   #$0D
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$0D
+   LDY   #$0C
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -671,9 +671,6 @@ f1:
    LDA   $C3
    INY
    STA   (FP),Y
-   LDA   $C4
-   INY
-   STA   (FP),Y
 
    SEC
    LDA   #$00
@@ -690,7 +687,7 @@ f1:
 .sx_done@27:
    STA   $C1
    STA   $C0
-   LDY   #$11
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -699,7 +696,7 @@ f1:
    LDY   #$00
    LDA   (DPTR),Y
    STA   $82
-   LDY   #$11
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -708,7 +705,7 @@ f1:
    LDY   #$01
    LDA   (DPTR),Y
    STA   $81
-   LDY   #$19
+   LDY   #$18
    LDA   (FP),Y
    CMP   (FP),Y
    BNE   .thread@0
@@ -744,7 +741,7 @@ f1:
    BCC   .carry_inc@1
    INC   $81
 .carry_inc@1:
-   LDY   #$11
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -753,7 +750,7 @@ f1:
    LDA   $80
    LDY   #$00
    STA   (DPTR),Y
-   LDY   #$11
+   LDY   #$10
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -762,7 +759,7 @@ f1:
    LDA   $81
    LDY   #$01
    STA   (DPTR),Y
-   LDY   #$1A
+   LDY   #$19
    LDA   (FP),Y
    CLC
    ADC   #$FF
@@ -770,7 +767,7 @@ f1:
    LDA   #$00
    ADC   #$00
    STA   $80
-   LDY   #$14
+   LDY   #$13
    LDA   (FP),Y
    CLC
    ADC   $81
@@ -831,7 +828,7 @@ f1:
    STA   $87
    STA   $86
    STA   $85
-   LDY   #$13
+   LDY   #$12
    LDA   (FP),Y
    BMI   .sx_neg@35
    LDA   #$00
@@ -844,7 +841,7 @@ f1:
    STA   $82
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$05
    STA   $80
    LDA   FP+1
    ADC   #$00
@@ -880,7 +877,7 @@ f1:
    LDA   $85
    INY
    STA   (SSP),Y
-   LDY   #$13
+   LDY   #$12
    LDA   (FP),Y
    LDY   #$09
    STA   (SSP),Y
@@ -913,7 +910,7 @@ f1:
    LDA   $8B
    STA   DPTR+1
    JSR   icall
-   LDY   #$06
+   LDY   #$05
    LDA   (FP),Y
    STA   $81
    INY
@@ -976,7 +973,7 @@ f1:
    LDA   $C0
    EOR   $80
    STA   $83
-   LDY   #$13
+   LDY   #$12
    LDA   (FP),Y
    BMI   .sx_neg@39
    LDA   #$00
@@ -1036,17 +1033,17 @@ f1:
    ASL
    LDA   #$00
    ROL
-   STA   $C4
+   STA   $86
    LDA   #$00
    BPL   .sx_done@47
    LDA   #$FF
 .sx_done@47:
-   STA   $C3
-   STA   $C2
+   STA   $85
+   STA   $84
    LDA   #$00
-   STA   $C1
+   STA   $83
    LDA   #$64
-   STA   $C0
+   STA   $82
    LDA   (FP),Y
    STA   HARGS
    LDA   $88
@@ -1069,25 +1066,25 @@ f1:
    STA   $81
    LDA   HARGS+5
    STA   $80
-   LDY   #$0F
+   LDY   #$0E
    LDA   (FP),Y
    STA   DPTR
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   $C4
+   LDA   $86
    LDY   #$00
    STA   (DPTR),Y
-   LDA   $C1
+   LDA   $83
    INY
    STA   (DPTR),Y
-   LDA   $C3
+   LDA   $85
    INY
    STA   (DPTR),Y
-   LDA   $C2
+   LDA   $84
    INY
    STA   (DPTR),Y
-   LDA   $C0
+   LDA   $82
    INY
    STA   (DPTR),Y
    LDA   $81
@@ -1110,17 +1107,14 @@ f1:
    INY
    LDA   (FP),Y
    STA   $C3
-   INY
-   LDA   (FP),Y
-   STA   $C4
    CLC
    LDA   FP
-   ADC   #$1A
+   ADC   #$19
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   LDY   #$0C
    LDA   (FP),Y
    TAX
    INY
@@ -1672,31 +1666,6 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes, 2 callee-saved bytes
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   FP
-   LDY   #$03
-   STA   (SSP),Y
-   LDA   FP+1
-   INY
-   STA   (SSP),Y
-   LDA   SSP
-   STA   FP
-   LDA   SSP+1
-   STA   FP+1
-   LDA   $C0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   $C1
-   INY
-   STA   (FP),Y
-
    SEC
    LDA   SSP
    SBC   #$01
@@ -1705,7 +1674,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   #$17
-   DEY
+   LDY   #$01
    STA   (SSP),Y
    JSR   f0
    STA   $89
@@ -1746,19 +1715,19 @@ main:
    STA   $80
    LDA   $89
    EOR   $83
-   STA   $C1
+   STA   $83
    TXA
    EOR   $82
-   STA   $C0
+   STA   $82
    LDA   $87
    EOR   $81
    STA   HARGS+2
    LDA   $86
    EOR   $80
    STA   HARGS+3
-   LDA   $C1
+   LDA   $83
    STA   HARGS
-   LDA   $C0
+   LDA   $82
    STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
@@ -1767,42 +1736,13 @@ main:
    STA   $80
    LDA   HARGS+6
    STA   $81
-   LDA   $C1
+   LDA   $83
    EOR   $80
    STA   $80
-   LDA   $C0
+   LDA   $82
    EOR   $81
    TAX
    LDA   $80
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   LDY   #$01
-   LDA   (FP),Y
-   STA   $C0
-   INY
-   LDA   (FP),Y
-   STA   $C1
-   CLC
-   LDA   FP
-   ADC   #$04
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
    RTS
 
 __zp_init:

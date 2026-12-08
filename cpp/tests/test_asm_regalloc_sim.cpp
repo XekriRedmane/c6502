@@ -29,6 +29,39 @@ int main(void) { return f0(236); }
   }
 }
 
+TEST_CASE("asm_regalloc sim: a value stays in a caller-saved byte across helper calls") {
+  // `f` calls through a pointer, so it's a soft-stack function without a
+  // pool of its own. `c` is live across the calls of `sdivmod16` and
+  // `mul16` only, which write HARGS and nothing of the pool, so it takes
+  // a caller-saved byte, in $80-$BF, and `f` saves no callee-saved byte.
+  const char* src = R"c(unsigned char h(unsigned char x) { return x + 1; }
+unsigned char (*volatile gp)(unsigned char) = h;
+int f(unsigned char a, unsigned char b, int n) {
+    unsigned char c = gp(a);
+    int q = n / b;
+    int r = q * a;
+    return r + c;
+}
+int main(void) { return f(7, 3, 1000); }
+)c";
+  const std::string asm_text = codegen(src, true);
+  std::string body;
+  for (const auto& line : function_body(asm_text, "f")) {
+    body += line + "\n";
+  }
+  CAPTURE(body);
+  CHECK(contains(body, "JSR sdivmod16"));
+  CHECK(contains(body, "JSR mul16"));
+  CHECK(search(R"(ADC \$[89AB][0-9A-F]\n)", body));
+  // The prologue's comment counts the callee-saved bytes it saves.
+  CHECK_FALSE(contains(asm_text, "callee-saved"));
+  // (1000 / 3) * 7 + (7 + 1)
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int_signed() == 2339);
+  }
+}
+
 TEST_CASE("asm_regalloc sim: an index survives the reads of spilled values") {
   // Eighteen 8-byte values live at once are more than the 128 bytes of
   // the default pool, so some are spilled to `f`'s frame. The index `c2`

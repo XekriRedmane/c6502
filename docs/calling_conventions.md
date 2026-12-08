@@ -443,7 +443,10 @@ working values in zero page. The compiler's pool is split in two.
 `$80`-`$BF` is *caller-saved*, so a value there has to be saved by a
 function that reads it again after a call, and `$C0`-`$FF` is
 *callee-saved*, so a function that uses one of those bytes saves the
-caller's value in its prologue and restores it at the end. The frame
+caller's value in its prologue and restores it at the end. A call of
+one of the runtime's helpers, such as `mul16` or `sdivmod32`, writes
+only `HARGS`, `DPTR`, the hardware stack, and the registers, so a value
+can stay in a caller-saved byte across it. The frame
 holds the arguments, the saved bytes, and anything whose address is
 taken. In this recursive function, `n` is at `FP+3`.
 

@@ -79,6 +79,35 @@ TEST_CASE("no helper reaches memory through a zero-page pointer named by its add
   }
 }
 
+// The register allocation keeps a value in a caller-saved byte of the
+// pool across a helper's call (optimizer::pool_safe_callees). That is
+// safe only while no helper reaches memory other than HARGS, DPTR, and
+// the stack page, none of which is in the pool at $80-$FF, and no helper
+// stores through DPTR.
+TEST_CASE("a helper touches only HARGS, DPTR, the stack page, and the registers") {
+  using namespace asm_ast;
+  for (const auto& f : rtlib::all_helper_functions()) {
+    for (const auto& instr : f.instructions) {
+      CAPTURE(f.name);
+      passes::for_each_operand<true>(instr, [&](const Type_operand& op) {
+        if (const auto* d = asdl::as<Data>(op)) {
+          CHECK((d->name == "HARGS" || d->name == "DPTR"));
+        } else if (const auto* x = asdl::as<IndexedData>(op)) {
+          CHECK(x->name.empty());
+          CHECK((0x100 <= x->offset && x->offset < 0x200));
+        } else if (asdl::isa<IndirectY>(op)) {
+          // A load through DPTR, the one kind of access through it that
+          // a helper makes.
+          const auto* mov = asdl::as<Mov>(instr);
+          CHECK((mov != nullptr && asdl::isa<IndirectY>(mov->src) && asdl::isa<Reg>(mov->dst)));
+        } else {
+          CHECK(asdl::isa<Reg, Imm>(op));
+        }
+      });
+    }
+  }
+}
+
 asm_ast::Function fn(const std::string& name, std::vector<asm_ast::Type_instruction> instrs) {
   return asm_ast::Function{
       .name = name, .is_global = true, .params = {}, .instructions = std::move(instrs)};

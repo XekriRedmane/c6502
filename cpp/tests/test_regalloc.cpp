@@ -16,6 +16,7 @@
 #include "passes/optimization_asm/hwreg_eligibility.h"
 #include "passes/optimization_asm/interference.h"
 #include "passes/optimization_asm/liveness.h"
+#include "passes/optimization_asm/optimizer.h"
 #include "passes/optimization_asm/regalloc.h"
 #include "passes/optimization_asm/regalloc_stage.h"
 #include "json.h"
@@ -595,6 +596,43 @@ TEST_CASE("regalloc: a value stays in Y across a call that preserves Y") {
   // A call that clobbers Y sends the value to a callee-saved byte.
   CHECK(with("[]") ==
         R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": [["i", 192]]}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": []}}})");
+}
+
+TEST_CASE("regalloc: a value stays in a caller-saved byte across a helper's call") {
+  const auto fn = function(R"(Mov(Imm(5) Pseudo("v" 0) false) Call("mul8" [] [] None)
+    Mov(Pseudo("v" 0) Reg(A) false) Return(true false false))");
+  const auto live = passes::compute_liveness(fn);
+  // With `mul8` not marked pool-safe, `v` takes the first callee-saved
+  // byte, $C0.
+  const auto unknown = passes::build_interference(fn, live);
+  CHECK(unknown.nodes.at("v").lives_across_call);
+  CHECK(*passes::color_graph(fn, unknown).assignments.find("v") == 0xC0);
+  const auto helper = passes::build_interference(fn, live, {}, NameSet{"mul8"});
+  CHECK_FALSE(helper.nodes.at("v").lives_across_call);
+  CHECK(*passes::color_graph(fn, helper).assignments.find("v") == 0x80);
+}
+
+TEST_CASE("regalloc: a helper's name that the program uses for a function isn't pool-safe") {
+  const NameSet all = passes::optimizer::pool_safe_callees({}, nullptr);
+  CHECK(all.contains("mul8"));
+  CHECK(all.contains("sdivmod32"));
+  CHECK(all.contains("umul8x8"));
+  // `mul64` runs only as a simulator hook, so it has no 6502 code to
+  // measure, and `icall` jumps through DPTR to a function that may write
+  // the pool.
+  CHECK_FALSE(all.contains("mul64"));
+  CHECK_FALSE(all.contains("icall"));
+  asm_ast::Program prog;
+  prog.top_level.emplace_back(function(R"(Return(false false false))"));
+  std::get<asm_ast::Function>(prog.top_level[0]).name = "mul8";
+  passes::SymbolTable symbols;
+  symbols.insert_or_assign(
+      "mul16", passes::Symbol{.type = c99_ast::FunType{.params = {}, .ret = c99_ast::Int{}},
+                              .attrs = passes::FunAttr{.defined = false, .is_global = true}});
+  const NameSet safe = passes::optimizer::pool_safe_callees(prog, &symbols);
+  CHECK_FALSE(safe.contains("mul8"));
+  CHECK_FALSE(safe.contains("mul16"));
+  CHECK(safe.contains("mul32"));
 }
 
 TEST_CASE("regalloc: a read of a frame slot loads Y") {

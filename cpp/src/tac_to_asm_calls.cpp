@@ -292,6 +292,11 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   if (builtin_functions::is_status_builtin(name)) {
     return {ir::Call{.name = name, .preserves = {"X", "Y"}}};
   }
+  // `unreachable()` has no code. Under -O the TAC optimizer has already
+  // dropped it, and the `Ret` after it ends the path.
+  if (name == builtin_functions::kUnreachable) {
+    return {};
+  }
   const passes::ParamLayout* layout = abi.find(name);
   const auto* zp = layout != nullptr ? std::get_if<passes::ZpLayout>(layout) : nullptr;
   Instrs emitted;

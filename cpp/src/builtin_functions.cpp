@@ -105,7 +105,7 @@ std::optional<int> builtin_arity(std::string_view name) {
   if (name == kBinToBcd || find_stdbit_builtin(name) != nullptr) {
     return 1;
   }
-  if (name == kResetStack || is_status_builtin(name)) {
+  if (name == kResetStack || name == kUnreachable || is_status_builtin(name)) {
     return 0;
   }
   return std::nullopt;

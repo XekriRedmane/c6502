@@ -747,7 +747,7 @@ Type TypeChecker::check_builtin_call(ir::FunctionCall& exp) {
   if (bf::find_stdbit_builtin(exp.name) != nullptr) {
     return check_stdbit_call(exp);
   }
-  if (bf::is_status_builtin(exp.name)) {
+  if (bf::is_status_builtin(exp.name) || exp.name == bf::kUnreachable) {
     exp.data_type = ir::Void{};
     return ir::Void{};
   }

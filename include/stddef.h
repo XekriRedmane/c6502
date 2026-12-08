@@ -28,8 +28,11 @@
  * use it, since the parser folds those before it knows any struct's
  * layout, as it does for `sizeof(struct s)`.
  *
- * `unreachable()` expands to `((void)0)`. Reaching it is undefined
- * behavior (§7.21.1), and c6502 doesn't use it to optimize.
+ * `unreachable()` is a void expression that generates no code.
+ * Reaching it is undefined behavior (§7.21.1), so the optimizer drops
+ * the branch into it, and the test that guards it bounds the values
+ * that the paths past it read. After `if (x > 99) unreachable();`, `x`
+ * is at most 99.
  */
 #ifndef _STDDEF_H
 #define _STDDEF_H
@@ -43,7 +46,7 @@ typedef int wchar_t;
 typedef typeof_unqual(nullptr) nullptr_t;
 
 #define NULL ((void *)0)
-#define unreachable() ((void)0)
+#define unreachable() __c6502_unreachable()
 #define offsetof(type, member) ((size_t)&((type *)0)->member)
 
 #endif /* _STDDEF_H */

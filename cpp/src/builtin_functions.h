@@ -23,6 +23,12 @@ inline constexpr std::string_view kBcdCkdAdd = "__c6502_bcd_ckd_add";
 inline constexpr std::string_view kBcdCkdSub = "__c6502_bcd_ckd_sub";
 inline constexpr std::string_view kBinToBcd = "__c6502_bin_to_bcd";
 inline constexpr std::string_view kResetStack = "__c6502_reset_stack";
+// C23's `unreachable()` (§7.21.1), which <stddef.h> defines as a call
+// of it. c99_to_tac lowers it to a `FunctionCall` of its own name and a
+// `Ret`, so that the block it ends has no successor, and the TAC
+// optimizer drops the paths into it once the value ranges have read
+// their jumps (passes/optimization/unreachable_paths.h).
+inline constexpr std::string_view kUnreachable = "__c6502_unreachable";
 
 // The builtins that compile to one instruction on the status register:
 // SEI, CLI, PHP, and PLP. Each lowers to a TAC `FunctionCall` and an asm

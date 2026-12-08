@@ -252,4 +252,11 @@ TEST_CASE("carry_feed compares a 9-bit sum with a byte by its carry") {
     const std::string text = add + compare + R"(Branch(EQ ".no") )" + ge + no + kRet;
     CHECK(run(text) == expect(text));
   }
+  SUBCASE("not when the compare is indexed by the register that holds t") {
+    const std::string indexed = R"(IndexedData("d" 0 X))";
+    const std::string text = add + kCarryByteAdc + mov(kA, "Reg(X)") + mov(kM, kA) +
+                             cmp(indexed) + mov("Reg(X)", kA) + sbc("Imm(0)") +
+                             R"(Branch(CC ".no") )" + ge + no + kRet;
+    CHECK(run(text) == expect(text));
+  }
 }

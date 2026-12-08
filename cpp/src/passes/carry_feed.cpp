@@ -753,6 +753,13 @@ bool nine_bit_compare(ir::Function& fn, std::size_t i, const AsmContext& ctx,
   // (`volatile_void_read_cmp`), which the rewrite skips when the carry
   // is set.
   if (through_pointer(cmp->right)) return false;
+  // The rewrite drops the load of t, so a compare indexed by the
+  // register t names would read with the index it held before.
+  if (const auto* x = as<ir::IndexedData>(cmp->right); x != nullptr) {
+    if (const auto* t_reg = as<ir::Reg>(hi->dst); t_reg != nullptr && t_reg->reg == x->index) {
+      return false;
+    }
+  }
   const std::size_t b = p + 3;
   const LabelMap labels(v);
   const long target = labels.find(br->target);

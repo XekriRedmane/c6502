@@ -66,12 +66,13 @@ __local_mix__2	EQU	$A2
 ; call main -> mix
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run3 section=.text local=true zero=false
+; item fin0@run4 section=.text local=true zero=false
 ; item fin0@run1 section=.text local=true zero=false into=fin0@run0
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run2 section=.text local=true zero=false
 ; item f6 section=.text local=false zero=false
+; item f6@run3 section=.text local=true zero=false
 ; item f14 section=.text local=false zero=false
 ; item f21 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -109,7 +110,7 @@ fin0:
    JSR   fin0@run1
    LDA   ga3+1
    STA   __zpabi_mix__v_0
-   JSR   fin0@run3
+   JSR   fin0@run4
 
 mix:
    SUBROUTINE
@@ -136,7 +137,7 @@ mix:
    STA   acc+1
    RTS
 
-fin0@run3:
+fin0@run4:
    SUBROUTINE
 
    LDA   #$00
@@ -153,7 +154,7 @@ fin0@run1:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run3
+   JSR   fin0@run4
    JMP   mix
 
 fin1:
@@ -249,12 +250,17 @@ f6:
    STA   __local_f6__l11
    STA   gs4+9
    LDA   #$00
-   STA   gs4+10
-   LDY   #$00
-   STY   gs4+11
-   STA   gs4+12
+   JSR   f6@run3
    LDA   gs4+1
    LDX   gs4+2
+   RTS
+
+f6@run3:
+   SUBROUTINE
+
+   STA   gs4+10
+   STA   gs4+11
+   STA   gs4+12
    RTS
 
 f14:
@@ -619,9 +625,7 @@ main:
 .loop@15_start:
    LDA   #$00
    STA   gs4+9
-   STA   gs4+10
-   STA   gs4+11
-   STA   gs4+12
+   JSR   f6@run3
    LDA   g1
    ADC   __local_main__w31
    STA   g2

@@ -132,7 +132,7 @@ f4:
    TAY
    RTS
 .cmp_end@7:
-   CMP   #$01
+   CLC
    PLA
    TAY
    RTS
@@ -195,8 +195,7 @@ f3:
    STA   __zpabi_f4__p1
    LDA   #$00
    STA   __zpabi_f4__p2_0
-   LDY   #$00
-   STY   __zpabi_f4__p2_1
+   STA   __zpabi_f4__p2_1
    JSR   f4
    LDA   __local_f3__2
    RTS
@@ -212,8 +211,7 @@ f2:
    STA   __zpabi_f4__p3_0
    BNE   .and_end@9
 .and_false@8:
-   LDY   #$00
-   STY   __zpabi_f4__p3_0
+   STA   __zpabi_f4__p3_0
 .and_end@9:
    LDA   g0
    STA   __zpabi_f4__p1
@@ -244,7 +242,7 @@ f2:
    SEC
    RTS
 .cmp_end@21:
-   CMP   #$01
+   CLC
    RTS
 
 f0:

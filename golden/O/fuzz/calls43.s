@@ -109,8 +109,7 @@ f2:
    STA   (DPTR),Y
    LDA   #$00
    STA   HARGS+8
-   DEY
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
 
    ; epilogue
@@ -121,7 +120,6 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY

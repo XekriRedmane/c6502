@@ -516,8 +516,7 @@ f2:
    LDA   #$00
    STA   $C2
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@1_start:
    LDA   $C1
    CMP   #$03
@@ -1064,8 +1063,7 @@ f0:
    STA   $C2
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@2_start:
    LDA   $C1
    CMP   #$03
@@ -1150,8 +1148,7 @@ f0:
    STA   g1+3
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@3_start:
    LDA   $C1
    CMP   #$03

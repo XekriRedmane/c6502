@@ -174,8 +174,7 @@ f4@run0:
 
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -475,8 +474,7 @@ f1:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __local_f1__1
    STA   HARGS+4
@@ -585,8 +583,7 @@ f0:
    STA   __local_f0__pc
    LDA   #$00
    STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
    CMP   #$03

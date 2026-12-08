@@ -212,8 +212,7 @@ f8:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 .if_end@2:
@@ -328,7 +327,7 @@ main:
    STA   g1
    LDA   #$00
    STA   g1+1
-   STY   g1+2
+   STA   g1+2
    STA   g1+3
    BEQ   .if_end@4
 .if_else@5:

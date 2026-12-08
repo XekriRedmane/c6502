@@ -307,7 +307,7 @@ f2:
    SEC
    RTS
 .cmp_end@3:
-   CMP   #$01
+   CLC
    RTS
 
 f2@run0:
@@ -479,8 +479,7 @@ f1@tail0:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

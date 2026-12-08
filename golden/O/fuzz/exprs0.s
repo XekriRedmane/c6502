@@ -47,8 +47,6 @@ check@run0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
    RTS
 
 main:
@@ -182,6 +180,8 @@ check:
    LDA   __local_check__1
    CMP   __local_check__0
    JSR   check@run0
+   LDY   #$00
+   STY   HARGS+2
    STY   HARGS+3
    STA   HARGS+4
    LDA   __zpabi_check__v0_0
@@ -250,6 +250,7 @@ check:
    LDA   __zpabi_check__v0_3
    SBC   __zpabi_check__v2_3
    JSR   check@run0
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __zpabi_check__v0_0
    STA   HARGS+4

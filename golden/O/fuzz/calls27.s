@@ -130,8 +130,7 @@ f4:
    STA   $91
    LDA   #$00
    STA   $8F
-   LDY   #$00
-   STY   $8E
+   STA   $8E
    STA   $8D
    LDY   #$0E
    LDA   (FP),Y
@@ -336,8 +335,7 @@ f3:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -382,8 +380,7 @@ f2:
    STA   __local_f2__l0_1
    LDA   #$00
    STA   __local_f2__it_0
-   LDY   #$00
-   STY   __local_f2__it_1
+   STA   __local_f2__it_1
 .loop@0_start:
    LDA   __local_f2__it_0
    CMP   #$03
@@ -437,7 +434,7 @@ f2:
    SEC
    RTS
 .cmp_end@15:
-   CMP   #$01
+   CLC
    RTS
 
 main:

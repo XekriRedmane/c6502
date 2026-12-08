@@ -104,8 +104,7 @@ main:
    STA   __local_main__my_struct
    LDA   #$00
    STA   __local_main__my_struct+1
-   LDY   #$00
-   STY   __local_main__my_struct+2
+   STA   __local_main__my_struct+2
    STA   __local_main__my_struct+3
    LDY   #$09
    STY   __local_main__my_struct+4

@@ -612,10 +612,9 @@ f3:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    CLC
@@ -963,8 +962,7 @@ f1:
    STA   $C5
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@2_start:
    LDA   $C1
    CMP   #$03

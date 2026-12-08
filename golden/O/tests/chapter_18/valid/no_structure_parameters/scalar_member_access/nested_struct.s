@@ -881,8 +881,7 @@ test_mixed:
    STA   __local_test_mixed__out_0
    LDA   #$00
    STA   __local_test_mixed__out_1
-   LDY   #$00
-   STY   __local_test_mixed__out_2
+   STA   __local_test_mixed__out_2
    STA   __local_test_mixed__out_3
    LDY   #$14
    STY   __local_test_mixed__out_50

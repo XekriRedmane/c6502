@@ -363,12 +363,11 @@ f3:
    BPL   .f3@reroll@0
    LDA   #$00
    STA   HARGS+20
-   LDY   #$00
-   STY   HARGS+21
+   STA   HARGS+21
    STA   HARGS+22
 
    ; epilogue
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY
@@ -647,8 +646,7 @@ f1:
 .and_false@4:
    LDA   #$00
    STA   $81
-   LDY   #$00
-   STY   $80
+   STA   $80
 .and_end@5:
    STA   $C8
    STA   $C7
@@ -927,8 +925,7 @@ f1:
    STA   $8A
    LDA   #$00
    STA   $89
-   LDY   #$00
-   STY   $88
+   STA   $88
 .if_end@8:
    STA   $87
    LDA   g0
@@ -997,12 +994,11 @@ f1:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY
@@ -1076,8 +1072,7 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod32
    LDA   __zpabi_f0__p1_0

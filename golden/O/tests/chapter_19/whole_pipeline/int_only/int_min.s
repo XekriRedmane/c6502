@@ -25,14 +25,13 @@ target:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
+   STA   HARGS+17
    STA   HARGS+18
    LDA   #$80
    STA   HARGS+19
    LDA   #$FF
    STA   HARGS+20
-   DEY
+   LDY   #$FF
 
 target@tail0:
    SUBROUTINE

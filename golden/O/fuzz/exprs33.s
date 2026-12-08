@@ -180,8 +180,7 @@ check:
    STA   HARGS
    LDY   #$01
    STY   HARGS+1
-   DEY
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __zpabi_check__v0_0
    STA   HARGS+4

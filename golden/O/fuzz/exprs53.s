@@ -257,8 +257,7 @@ check:
    BEQ   .and_end@11
 .and_false@10:
    STA   __local_check__2
-   LDY   #$00
-   STY   __local_check__1
+   STA   __local_check__1
 .and_end@11:
    CMP   __zpabi_check__v1_1
    BNE   .cmp_true@6
@@ -303,8 +302,7 @@ check:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12

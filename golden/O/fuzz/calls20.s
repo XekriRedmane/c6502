@@ -400,7 +400,7 @@ f1:
    TAY
    RTS
 .cmp_end@7:
-   CMP   #$01
+   CLC
    PLA
    TAY
    RTS

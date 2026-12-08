@@ -80,8 +80,7 @@ check:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    PLA
@@ -113,8 +112,7 @@ check:
    STA   HARGS
    LDA   #$FF
    STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __zpabi_check__v3_0
    STA   HARGS+4

@@ -95,8 +95,7 @@ check:
    STA   __local_check__0
    BNE   .and_end@2
 .and_false@1:
-   LDY   #$00
-   STY   __local_check__0
+   STA   __local_check__0
 .and_end@2:
    CMP   #$FF
    LDA   __local_check__0

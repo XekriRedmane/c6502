@@ -29,8 +29,7 @@ main:
    STY   __local_main__i+4
    STA   __local_main__i+5
    STA   __local_main__counter_0
-   LDY   #$00
-   STY   __local_main__counter_1
+   STA   __local_main__counter_1
 .loop@0_start:
    LDA   __local_main__counter_0
    CMP   #$03

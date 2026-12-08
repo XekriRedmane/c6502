@@ -38,8 +38,7 @@ callee:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -80,8 +79,7 @@ target:
    STA   __local_target__i_4
    STA   __local_target__i_5
    STA   __local_target__i_6
-   LDY   #$00
-   STY   __local_target__i_7
+   STA   __local_target__i_7
 .loop@0_start:
    LDA   __local_target__i_0
    CMP   #$64

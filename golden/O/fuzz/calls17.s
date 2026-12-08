@@ -380,8 +380,7 @@ f4:
    PHA
    LDA   #$00
    STA   __local_f4__4
-   LDY   #$00
-   STY   __local_f4__3
+   STA   __local_f4__3
    STA   __local_f4__2
    LDA   g1
    AND   #$07

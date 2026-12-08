@@ -78,8 +78,7 @@ check:
    STA   HARGS+1
    LDA   #$FF
    STA   HARGS+2
-   LDY   #$FF
-   STY   HARGS+3
+   STA   HARGS+3
    STA   HARGS+4
    ASL
    LDA   #$00
@@ -274,8 +273,7 @@ check:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   mul32
    LDX   #$02

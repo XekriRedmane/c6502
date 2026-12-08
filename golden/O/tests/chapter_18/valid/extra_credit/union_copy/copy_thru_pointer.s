@@ -63,8 +63,7 @@ test_copy_to_pointer:
    PHA
    LDA   #$FF
    STA   __local_test_copy_to_pointer__y_1
-   LDY   #$FF
-   STY   __local_test_copy_to_pointer__y_2
+   STA   __local_test_copy_to_pointer__y_2
    STA   __local_test_copy_to_pointer__y_3
    LDA   #$04
    STA   __zpabi_malloc__size_0

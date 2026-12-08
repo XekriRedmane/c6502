@@ -312,7 +312,7 @@ f3:
    STA   __local_f3__l0_2
    STA   __local_f3__l0_3
    STA   __local_f3__it_0
-   STY   __local_f3__it_1
+   STA   __local_f3__it_1
 .loop@0_start:
    LDA   __local_f3__it_0
    CMP   #$03

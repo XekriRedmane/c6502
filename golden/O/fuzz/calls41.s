@@ -841,8 +841,7 @@ f0:
    STA   $C5
    STA   $C4
    STA   $C3
-   LDY   #$00
-   STY   $C2
+   STA   $C2
 .loop@2_start:
    LDA   $C3
    CMP   #$03

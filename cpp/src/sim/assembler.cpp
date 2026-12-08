@@ -506,6 +506,8 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
     }
     case ir::Kind_instruction::Jump:
       return 3;  // JMP abs
+    case ir::Kind_instruction::JumpIndirect:
+      return 3;  // JMP (abs)
     case ir::Kind_instruction::JumpTable:
       return jump_table_size(std::get<ir::JumpTable>(instr));
     case ir::Kind_instruction::Branch:
@@ -1332,6 +1334,22 @@ void Emitter::instr(const ir::Type_instruction& instr, std::int64_t addr, Bytes&
       const std::int64_t to = lookup(std::get<ir::Jump>(instr).target);
       out.push_back(op_code("JMP", Mode::kAbs));
       abs_word(to, out);
+      return;
+    }
+    case ir::Kind_instruction::JumpIndirect: {
+      const auto& src = std::get<ir::JumpIndirect>(instr).src;
+      reject_pseudo(src);
+      if (!is_data_or_zp(src)) {
+        fail("JumpIndirect src must be Data / ZP; got " + repr(src));
+      }
+      const std::int64_t at = resolve_abs(src);
+      if ((at & 0xFF) == 0xFF) {
+        fail("JMP (" + repr(src) + ") would read its target from " + hex_alt(Int(at)) +
+             " and the start of its page, as the NMOS 6502 does when the pointer's low byte "
+             "is $FF");
+      }
+      out.push_back(op_code("JMP", Mode::kInd));
+      abs_word(at, out);
       return;
     }
     case ir::Kind_instruction::JumpTable:

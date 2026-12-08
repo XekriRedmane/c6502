@@ -67,6 +67,8 @@
 //     A. The runtime helpers shift their HARGS bytes in place.
 //   * `Add(src, Reg(A))` is `ADC <src>` and `Sub` is `SBC`. The carry is
 //     set up by the `ClearCarry` or `SetCarry` before it.
+//   * `JumpIndirect(src)` is `JMP (src)`, with `src` written as for
+//     `BitTest`.
 //   * `Call` is `JSR`, `Jump` is `JMP`, and `Branch(cond, target)` is
 //     `B<cond>`, whose displacement the assembler computes from the
 //     label.
@@ -1125,6 +1127,13 @@ Lines Emitter::instruction(const ir::Type_instruction& instr) const {
       return {instr_line("JSR", std::get<ir::Call>(instr).name)};
     case ir::Kind_instruction::Jump:
       return {instr_line("JMP", std::get<ir::Jump>(instr).target)};
+    case ir::Kind_instruction::JumpIndirect: {
+      const auto& src = std::get<ir::JumpIndirect>(instr).src;
+      if (!is_data_or_zp(src)) {
+        value_error("JumpIndirect src must be Data or ZP; got " + repr(src));
+      }
+      return {instr_line("JMP", "(" + abs_addr(src) + ")")};
+    }
     case ir::Kind_instruction::JumpTable:
       return jump_table(std::get<ir::JumpTable>(instr));
     case ir::Kind_instruction::Branch: {
@@ -1222,6 +1231,9 @@ passes::NameSet operand_names(const std::vector<ir::Type_instruction>& instrs) {
         break;
       case ir::Kind_instruction::BitTest:
         add(std::get<ir::BitTest>(instr).src);
+        break;
+      case ir::Kind_instruction::JumpIndirect:
+        add(std::get<ir::JumpIndirect>(instr).src);
         break;
       case ir::Kind_instruction::LoadAddress:
         add(std::get<ir::LoadAddress>(instr).src);

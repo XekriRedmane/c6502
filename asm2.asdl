@@ -78,6 +78,8 @@ module ASM2 {
         | RotateRight(operand dst)
         | Label(identifier name)
         | Jump(identifier target)
+        -- `JMP (src)`; see asm.asdl.
+        | JumpIndirect(operand src)
         | Branch(condition cond, identifier target)
         -- A dispatch on A through a table of target addresses; see
         -- asm.asdl.

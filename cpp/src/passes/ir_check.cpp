@@ -396,6 +396,13 @@ std::vector<std::string> asm_problems(const asm1::Function& fn, bool pseudos, bo
         }
         break;
       }
+      case asm1::Kind_instruction::JumpIndirect:
+        if (const auto& src = std::get<asm1::JumpIndirect>(instr).src;
+            !isa<asm1::Data, asm1::ZP>(src)) {
+          problems.push_back("JumpIndirect through " + asdl::py_repr(src) +
+                             ", which is neither Data nor ZP");
+        }
+        break;
       case asm1::Kind_instruction::JumpTable:
         for (const auto& t : table_labels(std::get<asm1::JumpTable>(instr))) {
           if (t.starts_with('.') && !labels.contains(t)) {

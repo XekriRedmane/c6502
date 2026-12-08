@@ -169,6 +169,14 @@ module ASM {
         -- transfer. Empty for in-function gotos / branch-jump fan-out
         -- — those have no reg-arg semantics.
         | Jump(identifier target, string* reg_args)
+        -- JumpIndirect(src) is `JMP (src)`, a tail call through the
+        -- pointer in the two bytes at `src`, a `Data` or `ZP` operand.
+        -- `passes/indirect_jump.h` makes it of a `Jump` to the `icall`
+        -- trampoline, as the region's last step, so no other asm pass
+        -- meets one. The linker keeps `src` off an address whose low
+        -- byte is $FF, where the NMOS 6502 reads the target's high byte
+        -- from the start of the page.
+        | JumpIndirect(operand src)
         | Branch(condition cond, identifier target)
         -- JumpTable(table, index, base, targets) — a dispatch on the
         -- value in A, which must be between `base` and `base +

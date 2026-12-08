@@ -21,6 +21,7 @@
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
+#include "passes/indirect_jump.h"
 #include "passes/join_sink.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
@@ -147,6 +148,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
     }
   };
   place_new_functions();
+  pass_order::ran("indirect_jumps");
+  prog = apply_indirect_jumps(std::move(prog), ctx);
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions, &sections);

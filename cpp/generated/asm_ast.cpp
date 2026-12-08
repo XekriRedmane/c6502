@@ -2453,6 +2453,42 @@ Jump read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Jump>) {
   return read_body_Jump(r);
 }
 
+void write(::c6502::asdl::Writer& w, const JumpIndirect& v) {
+  w.write_name("JumpIndirect");
+  w.open();
+  write(w, v.src);
+  w.close();
+}
+
+static JumpIndirect read_body_JumpIndirect(::c6502::asdl::Reader& r) {
+  r.open();
+  Type_operand f0 = read(r, ::c6502::asdl::Tag<Type_operand>{});
+  r.close();
+  return JumpIndirect{std::move(f0)};
+}
+
+void repr(std::string& out, const JumpIndirect& v) {
+  out += "JumpIndirect(";
+  out += "src=";
+  repr(out, v.src);
+  out += ")";
+}
+
+void pretty(std::string& out, const JumpIndirect& v, int depth) {
+  out += "JumpIndirect(";
+  newline(out, depth + 1);
+  out += "src=";
+  pretty(out, v.src, depth + 1);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+JumpIndirect read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<JumpIndirect>) {
+  r.expect_name("JumpIndirect");
+  return read_body_JumpIndirect(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Branch& v) {
   w.write_name("Branch");
   w.open();
@@ -3173,6 +3209,9 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
     case 33:
       write(w, *std::get_if<33>(&v));
       return;
+    case 34:
+      write(w, *std::get_if<34>(&v));
+      return;
   }
 }
 
@@ -3280,6 +3319,9 @@ void repr(std::string& out, const Type_instruction& v) {
     case 33:
       repr(out, *std::get_if<33>(&v));
       return;
+    case 34:
+      repr(out, *std::get_if<34>(&v));
+      return;
   }
 }
 
@@ -3386,6 +3428,9 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 33:
       pretty(out, *std::get_if<33>(&v), depth);
+      return;
+    case 34:
+      pretty(out, *std::get_if<34>(&v), depth);
       return;
   }
 }
@@ -3495,6 +3540,9 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
       }
       break;
     case 12:
+      if (name == "JumpIndirect") {
+        return read_body_JumpIndirect(r);
+      }
       if (name == "DecimalArith") {
         return read_body_DecimalArith(r);
       }

@@ -580,18 +580,17 @@ std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> indirect_acce
 
 // Rebases a pointer that a loop steps by a constant, so that its
 // accesses `p[x]` read `(p - c)[x + c]` and share the index `x + c`
-// that another access in the block already reads. sky_wipe in
-// examples/ultima1/intro_actors.c reads the screen at `line[0x1F + k]`
-// and two tables at `row[k]`. With the tables' rows based 0x1F lower,
-// one Y indexes all three, and `k` is left only for the loop's test.
+// that another access in the block already reads. A loop that reads
+// `line[0x1F + k]` and two table rows at `row[k]`, as Ultima I's
+// sky_wipe does, then indexes all three with one Y.
 //
-// The pointer `p` is a Phi whose one other source is a `GetAddress`, so
-// that the rebased start `&obj - c` is an immediate. Every read of `p`
-// is its step or the pointer of an access whose index `x` has an
-// `x + c` before it in the access's block, and the jumps that guard the
-// access bound `x` so that `x + c` doesn't pass 0xFF. `(p - c) + (x +
-// c)` is then `p + x` on every pass, since the step keeps the
-// difference.
+// The pointer `p` is a Phi whose one source other than its steps is a
+// `GetAddress`, so that the rebased start `&obj - c` is an immediate.
+// Every read of `p` is its step or the pointer of an access whose index
+// `x` has an `x + c` before it in the access's block, and the jumps
+// that guard the access bound `x` so that `x + c` doesn't pass 0xFF.
+// `(p - c) + (x + c)` is then `p + x` on every pass, since the step
+// keeps the difference.
 ir::Function share_rebased_indexes(ir::Function fn, const PassContext& ctx) {
   if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
     return fn;

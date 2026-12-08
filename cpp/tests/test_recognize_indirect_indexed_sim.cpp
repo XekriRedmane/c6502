@@ -326,7 +326,7 @@ int main(void) { return first(data); }
 
 namespace shared_index {
 
-// Ultima I's sky_wipe, cut down. Each line reads the screen at
+// This is Ultima I's sky_wipe, cut down. Each line reads the screen at
 // `line[0x1F + k]` and two tables' rows at `row[k]`, where the rows are
 // pointers stepped by 3 past a `continue`. Based 0x1F lower, the rows
 // take the screen's index, so no access swaps Y for `k`.

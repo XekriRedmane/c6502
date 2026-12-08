@@ -155,10 +155,10 @@ class Walker {
   }
 
   // Returns `v` as a static object's address plus a constant, with
-  // `index`, `g`, and `z` left for the caller. A nonzero constant is
-  // taken only for an object outside zero page, since `obj+k,X` adds the
-  // index in 16 bits there, as `(p),Y` does, where `zp,X` wraps inside
-  // zero page.
+  // `index`, `g`, and `z` set to `v` for the caller to replace. A nonzero
+  // constant is taken only for an object outside zero page, since
+  // `obj+k,X` adds the index in 16 bits there, as `(p),Y` does, where
+  // `zp,X` wraps inside zero page.
   std::optional<StaticBase> constant_address(const ir::Type_val& v) const {
     const ir::Type_instruction* d = def_of(v);
     Int offset = 0;

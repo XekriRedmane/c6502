@@ -37,8 +37,8 @@ struct Shape {
   bool operator==(const Shape&) const = default;
 };
 
-// What a call's argument is known to be: a constant, or the address of
-// the object `address_of` names.
+// What a call's argument is known to be, which is a constant or the
+// address of the object that `address_of` names.
 struct Known {
   std::optional<ir::Type_const> constant;
   std::optional<std::string> address_of;
@@ -659,8 +659,7 @@ class Inliner {
       // copy. `swap(0x69, 0xC9)` on two bytes of an array is then costed
       // as the four absolute loads and stores it becomes. An argument
       // that is an object's address is costed the same way, since the
-      // copy's accesses through it become accesses of the object, as
-      // `cell_rand(&at)`'s stores into `at` do.
+      // copy's accesses through it become accesses of the object.
       const int body = optimized_cost(callee, {});
       std::vector<std::pair<std::vector<Known>, int>> costs;
       long long copies = 0;

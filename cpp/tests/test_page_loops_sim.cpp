@@ -314,10 +314,10 @@ TEST_CASE("page loops sim: a nest over a small array is one loop") {
   CHECK(text.find("#$79") != std::string::npos);
 }
 
-// Two copies in a row whose second continues the first: MAP at $6000
-// is three pages and HP at $6300 follows it, as out_entry's MAP_PACKED
-// and OBJ_HP do in Ultima I. The fused loop copies four pages, so the
-// second loop's `HP,X` is gone.
+// Two copies in a row whose second continues the first. MAP at 0x6000
+// is three pages and HP at 0x6300 follows it, as MAP_PACKED and OBJ_HP
+// do in Ultima I's out_entry. The fused loop copies four pages, so no
+// access of `HP,X` is left.
 const char* const kAdjacentCopies = R"c(
     #include <stdint.h>
     extern uint8_t MAP [[c6502::address(0x6000)]][0x300];
@@ -346,11 +346,12 @@ TEST_CASE("page loops sim: a copy into the object after another fuses with it") 
   CHECK(text.find("#$04") != std::string::npos);
 }
 
-// Loops in a row that don't continue each other stay apart: `gap`'s
+// Loops in a row that don't continue each other stay apart. `gap`'s
 // second object starts a byte after the first ends, `between` stores
-// between the loops, `other` stores another value, `byte` would need a
-// byte counter past 255, and `walk` fills one array in two byte loops,
-// which fuse into one of 15 passes.
+// between the loops, `other` stores another value, and `byte` would
+// need a byte counter past 255. The two byte loops of `walk` fill one
+// array and fuse into one of 15 passes, after which `walk` returns both
+// counters.
 TEST_CASE("page loops sim: loops in a row that don't continue each other") {
   const auto [a, b] = finished_paths(R"c(
         #include <stdint.h>

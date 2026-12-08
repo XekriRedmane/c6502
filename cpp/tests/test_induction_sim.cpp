@@ -240,8 +240,9 @@ TEST_CASE("induction sim: a global copied into itself in a loop") {
 // Rows of 3 bytes in tables of more than 256, as Ultima I's sky_wipe
 // reads them. Strength reduction makes `i * 3` into `(i << 1) + i`
 // before induction runs, and the sum of the two forms of `i` steps each
-// row's address by 3, past the `continue` as well. A pass of the outer
-// loop takes 146 cycles, against 168 when it computes both rows from `i`.
+// row's address by 3, past the `continue` as well. Computing both rows
+// from `i` takes more than the 155 cycles that the test allows a pass of
+// the outer loop.
 const char* const kRowsOfThree = R"c(
     #include <stdint.h>
     uint8_t MASK[120][3];
@@ -279,8 +280,8 @@ TEST_CASE("induction sim: rows of three bytes past a continue") {
   CHECK(cycles_per_pass(kRowsOfThree) < 155);
 }
 
-// Sums of forms that don't share one induction variable stay unreduced:
-// `i * 2 + j` adds the forms of two counters, and `i * 3 - i * 3` has no
+// Sums of forms that don't share one induction variable stay unreduced.
+// `i * 3 + j` adds the forms of two counters, and `i * 3 - i * 3` has no
 // stride. Each program gives under -O what it gives without.
 TEST_CASE("induction sim: sums of forms that don't step one variable") {
   const auto [a, b] = both_paths(R"c(

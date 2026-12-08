@@ -65,8 +65,8 @@ TEST_CASE("static_const_fold: a read through a const pointer static is absolute"
 
 // Ultima I's load_cached copies a name to `ram_path + 5` through a local
 // pointer that it passes to a call afterwards. The copy writes
-// `ram_path+5,X` or `,Y` with the index, where it wrote through the
-// pointer in zero page.
+// `ram_path+5,X` or `,Y` with the index, and no pointer is built in
+// zero page for `(p),Y`.
 TEST_CASE("static_const_fold: a pointer to a static plus a constant indexes it absolutely") {
   const std::string text = suite::codegen(
       "#include <stdint.h>\n"

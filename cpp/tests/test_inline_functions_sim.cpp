@@ -191,8 +191,7 @@ TEST_CASE("inline_functions: a function in a section inlines only into its secti
 // of an object, so that the callee's reads and writes through it are
 // absolute accesses of the local, as in Ultima I's `cell_rand(&at)`.
 // Costed through an unknown pointer, the two copies of `place` cost more
-// than the calls. Inlined, the program's code is 126 bytes against 158
-// with the calls.
+// than the calls.
 const char* const kPlace = R"c(
     #include <stdint.h>
     struct cell { uint8_t x; uint8_t y; };

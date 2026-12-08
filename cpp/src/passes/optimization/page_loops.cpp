@@ -343,10 +343,9 @@ class PageLoops {
   void one_page(const Counted& loop);
   bool page_loop(int header, const PyIntSet& body);
   bool merge_nest(int header, const PyIntSet& body);
-  // A byte that a fusable loop reads or writes on each pass: the access's
-  // position, its kind, its address's form, and for a store the value it
-  // writes, as a constant, an invariant, or the number of the load in
-  // the same pass that read it.
+  // A byte that a fusable loop reads or writes on each pass. A store
+  // writes either `value`, which is invariant, or the byte that the
+  // access numbered `loaded` read earlier in the same pass.
   struct Access {
     std::pair<int, std::size_t> at;
     bool store = false;
@@ -1543,9 +1542,10 @@ bool PageLoops::merge_nest(int header, const PyIntSet& body) {
 }
 
 // Returns the accesses of the counted loop `loop`, in the order each
-// pass makes them, when the loop is fusable: its body runs straight
-// through from the header to the latch, and does nothing but read and
-// write bytes at the counter plus a base and compute values. Each value
+// pass makes them, when the loop is fusable, or none otherwise. A
+// fusable loop's body runs straight through from the header to the
+// latch, and does nothing but read and write bytes at the counter plus
+// a base and compute values. Each value
 // stored is a constant, an invariant, or a byte the same pass read, and
 // nothing outside the body reads a value the body computes. Fills
 // `derived` with the counter and the values computed from it, and leaves
@@ -1595,8 +1595,9 @@ std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
     }
     return stepped(f);
   };
-  // The value a store writes, or none when it isn't a constant, an
-  // invariant, or a byte that an earlier load of the pass read.
+  // Records in `a` the value that its store writes, and returns false
+  // when `src` is neither invariant nor a byte that an earlier load of
+  // the pass read.
   const auto stored = [&](Access& a, const ir::Type_val& src) {
     if (const auto* v = std::get_if<ir::Var>(&src); v != nullptr && loads.contains(v->name)) {
       a.loaded = loads.at(v->name);
@@ -1659,8 +1660,6 @@ std::optional<std::vector<PageLoops::Access>> PageLoops::fusable_accesses(
       accesses.push_back(std::move(a));
     }
   }
-  // A store reads only invariants and loaded bytes, so a loaded byte has
-  // no other reader in the body, and none outside it.
   for (const auto& [name, _] : loads) {
     for (const auto& [ub, pos] : uses(name)) {
       const auto& ins = cfg_.blocks.at(ub).instructions[pos];
@@ -1706,20 +1705,19 @@ std::optional<Form> PageLoops::resolved(Form f) const {
 
 // Fuses the counted loop with `header` with the counted loop that
 // follows it, when the second makes the accesses the first would make
-// if it ran on: pass j of the second reads and writes, in the same
-// order and with the same values, the bytes that pass N1 + j of the
-// first would, where N1 is the first loop's trip count. The first loop
-// then runs N1 + N2 passes and makes every access of both in the same
-// order, and the second goes. Between the loops there may be only code
-// whose one effect is the values it computes.
+// if it ran on. Where N1 and N2 are the two loops' trip counts, pass j
+// of the second reads and writes, in the same order and with the same
+// values, the bytes that pass N1 + j of the first would. The first loop
+// then runs N1 + N2 passes, and the second loop is removed. Between the
+// loops there may be only code whose one effect is the values it
+// computes.
 //
 // The bases of the two loops are compared as numbers where an object
-// has a fixed address, as two objects declared next to each other at
-// $A900 and $B600 are: `MAP_PACKED[i]` for 13 pages and then `OBJ_HP[j]`
-// for one page walk $A900 to $B6FF. Where the fused loop's base names an
-// object that the second loop's didn't, the base is the number, so that
-// no later pass takes the accesses past the object's end for accesses
-// of that object alone.
+// has a fixed address, so `MAP_PACKED[i]` for 13 pages at 0xA900 and
+// then `OBJ_HP[j]` for one page at 0xB600 fuse into one walk from
+// 0xA900 to 0xB6FF. Where the two loops' bases name different objects,
+// the fused loop's base is the number, so that no later pass treats an
+// access past the first object's end as an access of that object.
 bool PageLoops::fuse_next(int header, const PyIntSet& body) {
   const std::optional<Counted> first = counted(header, body);
   if (!first || !first->trips) {
@@ -1764,8 +1762,6 @@ bool PageLoops::fuse_next(int header, const PyIntSet& body) {
   if (!earlier || earlier->size() != later->size()) {
     return false;
   }
-  // The base of each of the first loop's accesses, and whether it has to
-  // be the number.
   std::vector<std::pair<Form, bool>> bases;
   for (std::size_t k = 0; k < earlier->size(); ++k) {
     const Access& a = (*earlier)[k];
@@ -1786,8 +1782,6 @@ bool PageLoops::fuse_next(int header, const PyIntSet& body) {
     bases.emplace_back(numeric ? *resolved(base_a) : base_a, numeric);
   }
 
-  // The first loop's state is set (`fusable_accesses`), so its invariants
-  // are cloned into its preheader.
   const c99::Type_data_type ptr = c99::Pointer{.referenced_type = c99::UChar{}};
   Instrs init;
   std::vector<ir::Type_val> base_vals;
@@ -1848,8 +1842,6 @@ bool PageLoops::fuse_next(int header, const PyIntSet& body) {
   };
   replace_after(first->iv, trip_value(*first));
 
-  // The second loop's header goes straight to its exit, and its other
-  // blocks go.
   region_ = second_body;
   replace_after(second->iv, trip_value(*second));
   rebuild_header(*second, {}, later_derived);

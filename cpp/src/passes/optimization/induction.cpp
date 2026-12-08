@@ -53,8 +53,7 @@ struct Affine {
   std::map<std::string, std::uint16_t, std::less<>> terms;
   // The value of each term that isn't an address.
   std::map<std::string, ir::Type_val, std::less<>> values;
-  // Whether the form adds two forms of `iv`, which computes the multiple
-  // with shifts and adds that already cost less than a multiply.
+  // Whether the form is the sum or difference of two forms of `iv`.
   bool summed = false;
 
   void times(std::uint16_t k) {
@@ -882,7 +881,8 @@ bool Reducer::reduce_loop(int header, const PyIntSet& body) {
       // two is a few shifts, so only a pointer, or an integer with a
       // multiply that takes a helper or several shifts and adds, gains
       // from a variable of its own. An integer that the loop already
-      // sums from shifts of `iv` is one such index.
+      // sums from shifts of `iv` gains nothing either, since its shifts
+      // and adds cost less than a stepped 16-bit variable.
       const Symbol* sym = symbols_.find(*d);
       const bool pointer = sym != nullptr && type_checking::is_pointer_type(sym->type);
       if (!pointer && ((a->scale & (a->scale - 1)) == 0 || a->summed)) {

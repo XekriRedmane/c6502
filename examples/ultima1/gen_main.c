@@ -332,7 +332,12 @@ static uint8_t pick_key(uint8_t last)
 
 /* Asks for the race, prints it, and adds its bonus: 5 intelligence
  * for a human, 5 agility for an elf, 5 strength for a dwarf, and 10
- * wisdom less 5 strength for a bobbit. */
+ * wisdom less 5 strength for a bobbit.
+ *
+ * An attribute stays from 10 to 99 while a character is made, so the
+ * original adds and subtracts the bonuses in the low byte alone. The
+ * unreachable() before each bonus states that range, which lets the
+ * compiler do the same. */
 static void pick_race(void)
 {
     cursor_idx = 0;
@@ -346,16 +351,26 @@ static void pick_race(void)
     clear_lines();
     switch (player.race) {
     case 1:
+        if (player.stats[STAT_INT] > 99)
+            unreachable();
         player.stats[STAT_INT] += 5;
         break;
     case 2:
+        if (player.stats[STAT_AGI] > 99)
+            unreachable();
         player.stats[STAT_AGI] += 5;
         break;
     case 3:
+        if (player.stats[STAT_STR] > 99)
+            unreachable();
         player.stats[STAT_STR] += 5;
         break;
     default:
+        if (player.stats[STAT_WIS] > 99)
+            unreachable();
         player.stats[STAT_WIS] += 10;
+        if (player.stats[STAT_STR] < 10 || player.stats[STAT_STR] > 99)
+            unreachable();
         player.stats[STAT_STR] -= 5;
         break;
     }
@@ -374,7 +389,8 @@ static void pick_sex(void)
 
 /* Asks for the class, prints it, and adds its bonus: 10 strength and
  * 10 agility for a fighter, 10 wisdom for a cleric, 10 intelligence
- * for a wizard, and 10 agility for a thief. */
+ * for a wizard, and 10 agility for a thief. As in pick_race(), each
+ * attribute is under 100. */
 static void pick_class(void)
 {
     clear_lines();
@@ -385,16 +401,26 @@ static void pick_class(void)
     str_nth_cap(STR_CLASSES, player.class);
     switch (player.class) {
     case 1:
+        if (player.stats[STAT_STR] > 99)
+            unreachable();
         player.stats[STAT_STR] += 10;
+        if (player.stats[STAT_AGI] > 99)
+            unreachable();
         player.stats[STAT_AGI] += 10;
         break;
     case 2:
+        if (player.stats[STAT_WIS] > 99)
+            unreachable();
         player.stats[STAT_WIS] += 10;
         break;
     case 3:
+        if (player.stats[STAT_INT] > 99)
+            unreachable();
         player.stats[STAT_INT] += 10;
         break;
     default:
+        if (player.stats[STAT_AGI] > 99)
+            unreachable();
         player.stats[STAT_AGI] += 10;
         break;
     }

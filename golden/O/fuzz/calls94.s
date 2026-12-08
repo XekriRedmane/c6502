@@ -15,7 +15,8 @@ __zpabi_f1__p3_2	EQU	$86
 __zpabi_f1__p3_3	EQU	$87
 __local_main__0	EQU	$88
 __local_main__1	EQU	$89
-__local_main__4	EQU	$8C
+__local_main__2	EQU	$8A
+__local_main__3	EQU	$8B
 __local_main__5	EQU	$8D
 __local_f0__0	EQU	$8E
 __local_f0__p0_0	EQU	$8F
@@ -552,7 +553,6 @@ main:
    JSR   f0
    DC.B  $00
    STA   __local_main__5
-   STX   __local_main__4
    LDA   g0+1
    BMI   .sx_neg@17
    LDA   #$00
@@ -564,29 +564,27 @@ main:
    STA   __local_main__0
    LDA   __local_main__5
    EOR   g0
-   STA   HARGS
+   STA   __local_main__3
    TXA
    EOR   g0+1
-   STA   HARGS+1
+   STA   __local_main__2
    LDA   #$00
    EOR   __local_main__1
    STA   HARGS+2
    LDA   #$00
    EOR   __local_main__0
    STA   HARGS+3
+   LDA   __local_main__3
+   STA   HARGS
+   LDA   __local_main__2
+   STA   HARGS+1
    LDA   #$10
    STA   HARGS+4
    JSR   asr32
-   LDA   __local_main__5
-   EOR   g0
-   TAY
-   LDA   __local_main__4
-   EOR   g0+1
-   TAX
-   TYA
+   LDA   __local_main__3
    EOR   HARGS+5
    TAY
-   TXA
+   LDA   __local_main__2
    EOR   HARGS+6
    TAX
    TYA

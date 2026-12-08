@@ -21,7 +21,8 @@ bool var_unchanged(const tac_ast::Var& var, std::size_t start, std::size_t end,
                    const framework::DefUseEnv& env, const framework::PassContext& ctx);
 
 // Returns `fn` with each `Truncate` of a wide Binary on promoted
-// operands replaced by the Binary at the Truncate's width, and each
+// operands that nothing else reads replaced by the Binary at the
+// Truncate's width, and each
 // `(x >> s) & M` with a mask of one byte computed from the bytes of x
 // that the mask keeps, or `fn` itself when nothing changes. Outside SSA
 // form, or without a symbol table, it returns `fn`. A wide operand read

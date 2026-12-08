@@ -561,6 +561,8 @@ hrcg_line_feed:
    STA   __local_hrcg_line_feed__row
    BCS   .i5_loop@3_start
 .hrcg_line_feed@rot@3:
+   CMP   WNDBTM
+   BCS   .i5_loop@3_break
    LDX   #$00
    LDA   __local_hrcg_line_feed__row
    JSR   hrcg_row_address
@@ -597,15 +599,8 @@ hrcg_line_feed:
    LDA   __local_hrcg_line_feed__row
    CLC
    ADC   #$01
-   STA   hrcg_row_address@ret+1
-   LDA   #$00
-   ADC   #$00
-   STA   hrcg_row_address@ret
-   LDA   hrcg_row_address@ret+1
-   CMP   WNDBTM
-   LDA   hrcg_row_address@ret
-   SBC   #$00
    BCC   .hrcg_line_feed@rot@3
+.i5_loop@3_break:
    LDA   WNDBTM
    SBC   #$01
    LDX   #$00

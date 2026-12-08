@@ -37,7 +37,8 @@
 // `ADC` too, with the slot shifted into the carry (`zero_one_add`).
 // When a loop carries such a slot from one pass to the next,
 // `loop_carry` keeps the slot's value in the flag across the branch
-// back.
+// back. A 16-bit compare of such a sum with a byte branches on the
+// carry before the low byte's compare (`nine_bit_compare`).
 #include "passes/carry_feed.h"
 
 #include <algorithm>
@@ -50,6 +51,7 @@
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/label_numbers.h"
 #include "passes/slot_prefix.h"
 
 namespace c6502::passes {
@@ -685,14 +687,113 @@ class FunctionRewriter {
   }
 };
 
+// Returns whether the value in `t`, a register or a byte of memory,
+// is read on no path forward from `instrs[idx]`, before or after it.
+bool dead_at_or_after(const ir::Function& fn, std::size_t idx, const ir::Type_operand& t,
+                      const AsmContext& ctx, const SymbolAddrs* slots) {
+  if (const auto* r = as<ir::Reg>(t)) {
+    if (isa<ir::X>(r->reg)) return x_dead_at(fn.instructions, idx + 1);
+    if (isa<ir::Y>(r->reg)) return y_dead_at(fn.instructions, idx + 1);
+    return false;
+  }
+  return asm_dead_store::mem_dead_after(fn.instructions, idx, t, ctx, fn.name, slots);
+}
+
+// The carry out of a byte add is the high byte of the 9-bit sum, so the
+// sum is at least a byte d when the carry is set or the low byte is at
+// least d.
+//
+//   CLC; ADC n; STA m        CLC; ADC n; STA m
+//   LDA #0; ADC #0; STA t    STA e
+//   LDA m; STA e       ->    BCS .ninebit@N
+//   CMP d                    CMP d
+//   LDA t; SBC #0            BCC L
+//   BCC L                  .ninebit@N:
+//
+// m may be X or Y, and there may be any number of stores like `STA m`
+// and `STA e`, which stay. The way past the branch and L see the carry
+// as before, and A, t, N, Z, and V have to be dead at both. A `BCS L`
+// becomes `BCS L; CMP d; BCS L`. `i` is the index of the `ADC n`.
+bool nine_bit_compare(ir::Function& fn, std::size_t i, const AsmContext& ctx,
+                      const SymbolAddrs* slots, asdl::Int& counter) {
+  auto& v = fn.instructions;
+  if (add_at(v, i) == nullptr) return false;
+  std::size_t j = i + 1;
+  std::vector<ir::Type_operand> stored;
+  for (; const auto* st = mov_at(v, j); ++j) {
+    if (st->src != kA || !isa<ir::Data, ir::ZP, ir::Reg>(st->dst) || st->dst == kA) break;
+    stored.push_back(st->dst);
+  }
+  const std::optional<std::size_t> k = carry_byte(v, j);
+  if (!k || *k + 1 >= v.size()) return false;
+  const auto* hi = mov_at(v, *k);
+  const auto* lo = mov_at(v, *k + 1);
+  if (hi == nullptr || hi->src != kA || !isa<ir::Data, ir::ZP, ir::Reg>(hi->dst) ||
+      hi->dst == kA || lo == nullptr || lo->dst != kA ||
+      std::find(stored.begin(), stored.end(), lo->src) == stored.end() || lo->src == hi->dst) {
+    return false;
+  }
+  std::vector<ir::Type_instruction> with;
+  std::size_t p = *k + 2;
+  for (; const auto* st = mov_at(v, p); ++p) {
+    if (st->src != kA || !isa<ir::Data, ir::ZP>(st->dst) || st->dst == hi->dst) break;
+    with.push_back(*st);
+  }
+  if (p + 3 >= v.size()) return false;
+  const auto* cmp = as<ir::Compare>(v[p]);
+  const auto* reload = mov_at(v, p + 1);
+  const auto* sub = sub_at(v, p + 2);
+  const auto* br = as<ir::Branch>(v[p + 3]);
+  if (cmp == nullptr || cmp->left != kA || cmp->right == hi->dst || isa<ir::Reg>(cmp->right) ||
+      reload == nullptr || reload->src != hi->dst || reload->dst != kA || sub == nullptr ||
+      !is_imm(sub->src, 0) || br == nullptr || !isa<ir::CC, ir::CS>(br->cond)) {
+    return false;
+  }
+  // A compare through a pointer may be a volatile read
+  // (`volatile_void_read_cmp`), which the rewrite skips when the carry
+  // is set.
+  if (through_pointer(cmp->right)) return false;
+  const std::size_t b = p + 3;
+  const LabelMap labels(v);
+  const long target = labels.find(br->target);
+  if (target < 0) return false;
+  for (const std::size_t at : {b + 1, static_cast<std::size_t>(target)}) {
+    if (!a_dead_at(v, labels, at) || !flags_dead_at(v, labels, at) || !v_dead_at(v, labels, at)) {
+      return false;
+    }
+  }
+  if (!dead_at_or_after(fn, p + 2, hi->dst, ctx, slots)) return false;
+  const ir::Type_operand right = cmp->right;
+  const std::string target_name = br->target;
+  if (isa<ir::CS>(br->cond)) {
+    with.insert(with.end(), {ir::Branch{.cond = ir::CS{}, .target = target_name},
+                             ir::Compare{.left = kA, .right = right},
+                             ir::Branch{.cond = ir::CS{}, .target = target_name}});
+  } else {
+    const std::string ge = ".ninebit@" + asdl::int_to_string(counter);
+    counter += 1;
+    with.insert(with.end(), {ir::Branch{.cond = ir::CS{}, .target = ge},
+                             ir::Compare{.left = kA, .right = right},
+                             ir::Branch{.cond = ir::CC{}, .target = target_name},
+                             ir::Label{.name = ge}});
+  }
+  v.erase(v.begin() + static_cast<long>(j), v.begin() + static_cast<long>(b) + 1);
+  v.insert(v.begin() + static_cast<long>(j), with.begin(), with.end());
+  return true;
+}
+
 }  // namespace
 
 asm_ast::Program apply_carry_feed(asm_ast::Program prog, const AsmContext& ctx,
                                   const SymbolAddrs* zp_slot_symbols) {
+  asdl::Int counter = next_label_number(prog, {".ninebit@"});
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       FunctionRewriter rewriter(*fn, ctx, zp_slot_symbols);
       while (rewriter.step()) {
+      }
+      for (std::size_t i = 0; i < fn->instructions.size(); ++i) {
+        nine_bit_compare(*fn, i, ctx, zp_slot_symbols, counter);
       }
     }
   }

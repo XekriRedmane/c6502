@@ -689,6 +689,9 @@ f3:
    CLC
    ADC   $C5
    STA   g1
+   PHP
+   SEI
+   LDA   g1
    STA   $87
    SEC
    LDA   SSP
@@ -716,9 +719,10 @@ f3:
    INY
    STA   (SSP),Y
    JSR   f5
-   STA   $87
+   STA   $C0
+   PLP
    LDA   $C9
-   EOR   $87
+   EOR   $C0
    STA   $87
    CLC
    ADC   g0
@@ -1305,6 +1309,8 @@ f0:
    LDA   $C0
    EOR   $87
    STA   $C0
+   PHP
+   SEI
    LDA   #$00
    CMP   $C0
    ROL
@@ -1332,10 +1338,15 @@ f0:
    LDX   #$00
    LDA   #$64
    JSR   f4
+   LDA   HARGS+8
+   STA   $87
    LDA   $C0
-   EOR   HARGS+8
+   EOR   $87
+   STA   $C0
+   PLP
+   LDA   g0
    CLC
-   ADC   g0
+   ADC   $C0
    STA   g0
    LDY   #$0F
    LDA   (FP),Y

@@ -208,6 +208,8 @@ f3:
 f2:
    SUBROUTINE
 
+   PHP
+   SEI
    LDA   g0
    BEQ   .and_false@6
    LDA   #$01
@@ -226,6 +228,7 @@ f2:
    STA   __zpabi_f4__p3_1
    LDA   #$01
    JSR   f4
+   PLP
    LDA   #$04
    CMP   g0
    BNE   .cmp_true@20

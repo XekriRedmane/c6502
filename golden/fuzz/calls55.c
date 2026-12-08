@@ -22,7 +22,9 @@ static bool f0(unsigned char p0, unsigned long p1) {
     long l3 = ((signed char)(((unsigned char)(32767))));
     _BitInt(61) (*fp)(signed char, long, signed char, unsigned int) = f2;
     l3 ^= fp(((p1) != (1)), ((p0) * (255)), (~p0), ((p0) / ((l3) | 1)));
+    __c6502_php(); __c6502_sei();
     l3 ^= f1(l3, ((p1) != (g0)), ((g0) && (l1)), ((p0) < (l1)), ((l1) == (l0)));
+    __c6502_plp();
     l2 += rec(3, (int)(((l3) / ((p0) | 1))));
     return l0;
 }

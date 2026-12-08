@@ -32,7 +32,9 @@ unsigned long f0(int * pp, unsigned char p0, unsigned long p1, unsigned char py)
     long l2 = l1;
     *pp += (int)(((l2) <= (7)));
     l0 += py + (((g0) <= (l0)));
+    __c6502_php(); __c6502_sei();
     l0 ^= f3(((1000) < (p1)), ((1000) << ((g1) & 7)), ((g1) % ((255) | 1)), ((255) << ((p1) & 7)));
+    __c6502_plp();
     g1 += l0;
     return ((p0) / ((((p1) | (7))) | 1));
 }

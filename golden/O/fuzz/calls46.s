@@ -249,6 +249,7 @@ f1:
    LDA   (FP),Y
    CLC
    ADC   $80
+   STA   $80
    CLC
    ADC   $C4
    STA   $C9
@@ -256,6 +257,8 @@ f1:
    STA   $C7
    LDA   #>f2
    STA   $C8
+   PHP
+   SEI
    LDA   $C9
    BMI   .sx_neg@11
    LDA   #$00
@@ -363,6 +366,7 @@ f1:
 .lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDA   g0
    STA   $81
    BMI   .sx_neg@14
@@ -569,6 +573,8 @@ f0:
    STA   $C5
    LDA   #>f2
    STA   $C6
+   PHP
+   SEI
    LDA   $C7
    BMI   .sx_neg@17
    LDA   #$00
@@ -688,6 +694,7 @@ f0:
    JSR   icall
    CLC
    ADC   $C1
+   STA   $80
    CLC
    ADC   $C2
    STA   $C2
@@ -697,6 +704,7 @@ f0:
 .lb_skip@2:
    JMP   .loop@1_start
 .loop@1_break:
+   PLP
    LDY   #$0C
    LDA   (FP),Y
    STA   DPTR

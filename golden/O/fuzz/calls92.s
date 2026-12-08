@@ -104,9 +104,8 @@ __local_f4__p0_0	EQU	$B7
 ; call main -> f0
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
-; item f4@run6 section=.text local=true zero=false into=f4@run1
+; item f4@run5 section=.text local=true zero=false into=f4@run1
 ; item f4@run1 section=.text local=true zero=false
-; item f4@run5 section=.text local=true zero=false
 ; item f4@run2 section=.text local=true zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
@@ -276,7 +275,9 @@ f4:
    JSR   mul8
    LDA   HARGS+2
    EOR   __local_f4__1
-   JSR   f4@run5
+   CLC
+   ADC   g1
+   STA   g1
    LDA   __local_f4__7
    CMP   #$03
    LDA   #$00
@@ -325,7 +326,7 @@ f4:
    TYA
    JSR   f4@run0
    LDA   __local_f4__8
-   JSR   f4@run6
+   JSR   f4@run5
    LDA   __local_f4__p0_1
    CLC
    ADC   HARGS+16
@@ -341,7 +342,7 @@ f4:
    STA   HARGS+11
    RTS
 
-f4@run6:
+f4@run5:
    SUBROUTINE
 
    STA   HARGS+12
@@ -357,14 +358,6 @@ f4@run1:
    STA   HARGS+14
    STA   HARGS+15
    JMP   sdivmod64
-
-f4@run5:
-   SUBROUTINE
-
-   CLC
-   ADC   g1
-   STA   g1
-   RTS
 
 f4@run2:
    SUBROUTINE
@@ -556,7 +549,9 @@ f2:
    LDA   __local_f2__l3_0
    CLC
    ADC   __local_f2__box4
-   JSR   f4@run5
+   CLC
+   ADC   g1
+   STA   g1
    LDA   __local_f2__5
    CLC
    SBC   __zpabi_f2__p2
@@ -664,6 +659,8 @@ f1:
    CLC
    ADC   __local_f1__5
    STA   __local_f1__10
+   PHP
+   SEI
    LDA   #$00
    STA   __local_f1__it_0
    LDY   #$00
@@ -688,6 +685,9 @@ f1:
    LDA   #$00
    BEQ   .sx_done@39
 .loop@2_break:
+   PLP
+   PHP
+   SEI
    LDA   g1
    EOR   #$FF
    STA   __local_f1__5
@@ -725,7 +725,12 @@ f1:
    STA   __local_f1__0
    LDA   __local_f1__11
    EOR   __local_f1__0
-   JSR   f4@run5
+   STA   __local_f1__0
+   PLP
+   LDA   g1
+   CLC
+   ADC   __local_f1__0
+   STA   g1
    SEC
    LDA   #$00
    SBC   __local_f1__10
@@ -902,7 +907,7 @@ f0:
    LDA   #$00
    STA   HARGS+9
    TYA
-   JSR   f4@run6
+   JSR   f4@run5
    LDY   #$00
    LDA   (__local_f0__pp),Y
    CLC
@@ -947,7 +952,9 @@ f0:
    STA   __local_f0__0
    LDA   __local_f0__13
    EOR   __local_f0__0
-   JSR   f4@run5
+   CLC
+   ADC   g1
+   STA   g1
    LDA   __local_f0__10
    BEQ   .cmp_end@58
    SEC

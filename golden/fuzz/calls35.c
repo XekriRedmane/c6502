@@ -35,8 +35,10 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     register unsigned char ry = (unsigned char)(l0);
     for (const char *q = ps; *q; q++) l0 += (unsigned char)*q;
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l2 ^= f4(&box4, ((32767) >> ((g0) & 7)));
     l2 += box4;
+    __c6502_plp();
     int box3 = (int)(l0);
     l2 ^= (f3(&box3)).a;
     l2 += box3;

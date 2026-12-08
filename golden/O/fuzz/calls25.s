@@ -849,6 +849,8 @@ f1:
    LDA   #$00
    ADC   $80
    STA   $C0
+   PHP
+   SEI
    LDA   $C7
    AND   #$07
    TAX
@@ -914,6 +916,7 @@ f1:
    LDA   $C0
    EOR   $80
    STA   $C2
+   PLP
    LDA   g0
    CLC
    ADC   $C3

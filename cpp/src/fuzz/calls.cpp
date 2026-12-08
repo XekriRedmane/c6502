@@ -312,6 +312,11 @@ GeneratedProgram make_program(Int seed) {
     return s;
   };
   py_random::Random wrng(seed * 15485863 + 41);
+  // Some calls run between `__c6502_php(); __c6502_sei();` and
+  // `__c6502_plp();`, so that the callee's return address sits on a
+  // pushed status register and the caller's values live across the
+  // builtins. Those choices come from a stream of their own.
+  py_random::Random prng(seed * 32452843 + 47);
   std::set<int> with_string;
   std::set<int> walks;
   std::set<int> requires_self;
@@ -413,6 +418,8 @@ GeneratedProgram make_program(Int seed) {
         call = "fp(" + join(args, ", ") + ")";
       }
       const std::string dst = rng.choice(locals_of(vars));
+      const bool masked = prng.random() < 0.15;
+      if (masked) body.push_back("    __c6502_php(); __c6502_sei();");
       if (const Aggregate* agg = aggregate_of(sigs[j].ret)) {
         // The draw from `rng` is the one a scalar call makes here, so the
         // rest of the program is the same as with a scalar return.
@@ -434,6 +441,7 @@ GeneratedProgram make_program(Int seed) {
         body.push_back("    " + dst + " ^= " + call + ";");
       }
       if (needs_box) body.push_back("    " + dst + " += " + box + ";");
+      if (masked) body.push_back("    __c6502_plp();");
       if (!globals.empty() && rng.random() < 0.5) {
         body.push_back("    " + rng.choice(globals) + " += " + dst + ";");
       }

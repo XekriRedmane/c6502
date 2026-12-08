@@ -2008,6 +2008,8 @@ f1:
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
+   PHP
+   SEI
    LDA   #$00
    INY
    STA   (FP),Y
@@ -2246,6 +2248,7 @@ f1:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   PLP
    LDY   #$68
    LDA   (FP),Y
    LDY   #$46

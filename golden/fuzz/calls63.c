@@ -33,7 +33,9 @@ struct s4 f4(int * pp, unsigned int p0, register unsigned char p1, signed char p
     unsigned long l3 = 255;
     *pp += (int)(((g0) << ((0) & 7)));
     l0 += ssum("", (unsigned char)(((g1) && (p1)))) ^ sfwd((unsigned char)((~g0)), "\x7F\x05x");
+    __c6502_php(); __c6502_sei();
     if (f5(((p0) <= (p1)), (-l0), 0, l1, p0, "HELLO")) l1 += 3; else l1 ^= 5;
+    __c6502_plp();
     return (struct s4){(unsigned char)((((((*pp)) == ((*pp)))) && (p0))), (int)(((((l1) >= (1))) != (l1)))};
 }
 static bool f3(unsigned _BitInt(51) p0) {
@@ -59,7 +61,9 @@ bool f1(signed char p0, unsigned int p1, int p2, unsigned long p3, int * pp) {
     unsigned _BitInt(51) l0 = p1;
     signed char l1 = ((g1) >= (((2) / ((p1) | 1))));
     *pp += (int)(((p2) < (7)));
+    __c6502_php(); __c6502_sei();
     if (f5(((3) << ((g0) & 7)), ((g0) == (p2)), ((p3) || (p3)), (*pp), ((p1) == (p3)), "HELLO")) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     l1 += rec(3, (int)(((l0) / ((g1) | 1))));
     return ((p3) | (p2));
 }

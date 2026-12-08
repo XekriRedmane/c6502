@@ -201,10 +201,13 @@ f4:
    LDA   #$FF
 .sx_done@2:
    STA   __local_f4__box5+1
+   PHP
+   SEI
    LDX   #>__local_f4__box5
    LDA   #<__local_f4__box5
    JSR   f5
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
+   PLP
    LDA   #$00
    STA   HARGS+8
    LDY   #$00

@@ -191,6 +191,8 @@ f0:
    LDA   #$00
    ADC   #$00
    STA   __local_f0__8
+   PHP
+   SEI
    LDA   __zpabi_f0__p1_0
    CLC
    SBC   #$E8
@@ -278,6 +280,7 @@ f0:
    LDA   #$00
    ROL
    STA   __local_f0__2
+   PLP
    LDA   __local_f0__10
    CLC
    ADC   __local_f0__9

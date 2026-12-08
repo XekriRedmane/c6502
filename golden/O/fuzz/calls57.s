@@ -287,6 +287,9 @@ f1:
    SEC
    SBC   $80
    STA   $C0
+   PHP
+   SEI
+   LDA   $C0
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -390,6 +393,7 @@ f1:
    INY
    STA   (SSP),Y
    JSR   f2
+   PLP
    LDA   g1
    LDX   g1+1
 
@@ -631,6 +635,8 @@ f0:
    LDA   $C0
    EOR   $80
    STA   $C2
+   PHP
+   SEI
    LDA   #$00
    STA   $C1
    LDY   #$00
@@ -754,6 +760,7 @@ f0:
    STA   $C3
    LDA   $80
    EOR   #$01
+   STA   $80
    SEC
    SBC   #$01
    STA   $C2
@@ -763,6 +770,7 @@ f0:
 .lb_skip@0:
    JMP   .loop@0_start
 .loop@0_break:
+   PLP
    LDA   g1
    STA   $83
    LDA   g1+1

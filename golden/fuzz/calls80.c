@@ -30,8 +30,10 @@ static unsigned char f1(long p0, signed char p1, unsigned char p2, unsigned int 
     signed char l0 = ((p2) >> ((((g1) + (p1))) & 7));
     l0 += py + (((g1) < (l0)));
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l0 += (f4(((g1) > (p2)), 32767, &box4)) + it;
     l0 += box4;
+    __c6502_plp();
     return ((((p2) != (p1))) << ((((g0) % ((2) | 1))) & 7));
 }
 static signed char f0(unsigned int p0, unsigned char p1, long p2, signed char p3, unsigned char py) {

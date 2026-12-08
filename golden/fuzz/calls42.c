@@ -20,8 +20,10 @@ static signed char f1(unsigned int p0, unsigned _BitInt(43) p1, unsigned int p2,
     unsigned _BitInt(25) l1 = p0;
     int l2 = ((((long)(p3))) < (((l0) << ((g0) & 7))));
     unsigned char l3 = p0;
+    __c6502_php(); __c6502_sei();
     union u2 t0 = f2(((l3) / ((l3) | 1)), "\xC1\xFF");
     l2 ^= ((long)t0.a + (long)t0.b);
+    __c6502_plp();
     l1 += rec(3, (int)(l3));
     return ((((p1) ^ (7))) * (1));
 }

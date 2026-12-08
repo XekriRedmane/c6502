@@ -891,31 +891,32 @@ f0:
    LDA   $86
    CLC
    ADC   $83
-   STA   $C0
+   STA   $C1
    LDA   #$00
    ADC   $82
-   STA   $C3
+   STA   $C0
    LDA   $85
    ADC   $81
-   STA   $C2
+   STA   $C3
    LDA   $84
    ADC   $80
-   STA   $C1
+   STA   $C2
+   PHP
+   SEI
    JSR   f3
    STA   $80
-   LDA   $C0
+   LDA   $C1
    EOR   $80
-   STA   $C0
-   LDA   $C3
-   STA   $80
+   STA   $C1
+   PLP
    LDA   g0
    CLC
-   ADC   $C0
+   ADC   $C1
    STA   g0
-   LDA   $C0
+   LDA   $C1
    LDY   #$05
    STA   (FP),Y
-   LDA   $80
+   LDA   $C0
    INY
    STA   (FP),Y
    CLC
@@ -945,7 +946,7 @@ f0:
    STA   $81
    INY
    LDA   (FP),Y
-   LDA   $C0
+   LDA   $C1
    EOR   $80
    CLC
    ADC   $81

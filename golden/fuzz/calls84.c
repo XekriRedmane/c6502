@@ -25,7 +25,9 @@ static signed char f3(signed char p0) {
     _BitInt(2) l0 = ((((g0) + (g0))) <= (100));
     unsigned long l1 = ((((long)(l0))) / ((g0) | 1));
     long l2 = (((!0)) || (((l1) == (l0))));
+    __c6502_php(); __c6502_sei();
     if (f4(((_BitInt(23))(l2)), g0, ((7) / ((l2) | 1)), ((255) && (g0)))) l2 += 3; else l2 ^= 5;
+    __c6502_plp();
     return ((((l2) != (g0))) % ((l2) | 1));
 }
 [[c6502::return_bool_in_carry]] static bool f1(int * pp, register _BitInt(2) p0, _BitInt(23) p1, unsigned long p2, unsigned int p3) {
@@ -33,9 +35,13 @@ static signed char f3(signed char p0) {
     signed char l1 = ((((p0) && (l0))) ^ (((p1) & (g0))));
     unsigned long l2 = ((((l1) < (l0))) <= (((p0) / ((l0) | 1))));
     *pp += (int)(((7) >= (p2)));
+    __c6502_php(); __c6502_sei();
     l0 ^= f3(7);
+    __c6502_plp();
     g0 += l0;
+    __c6502_php(); __c6502_sei();
     if (f4(((1000) <= (l0)), ((l2) <= (p3)), l1, ((p1) + (p0)))) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     return ((((g0) && (p3))) % ((((l1) && (l1))) | 1));
 }
 struct s5 f0(const char *ps [[c6502::inline_string(self_contained)]], register _BitInt(2) p0, unsigned long p1, int p2) {

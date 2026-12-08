@@ -1111,6 +1111,8 @@ f4:
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$63
    LDA   (FP),Y
    STA   DPTR
@@ -1196,6 +1198,8 @@ f4:
    STA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
+   PLP
+   LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
    LDA   #$00
@@ -1849,6 +1853,8 @@ f3:
    LDA   (FP),Y
    LDY   #$54
    STA   (FP),Y
+   PHP
+   SEI
    LDA   #$00
    INY
    STA   (FP),Y
@@ -2193,6 +2199,7 @@ f3:
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   PLP
    DEY
    LDA   (FP),Y
    LDY   #$90

@@ -27,8 +27,10 @@ unsigned long f3(unsigned char p0) {
     signed char l3 = ((((32767) - (255))) ^ (((l2) <= (0))));
     int box4 = (int)(l0);
     union u2 (*fp)(int *, signed char, long, unsigned int) = f4;
+    __c6502_php(); __c6502_sei();
     l0 ^= (fp(&box4, ((int)(l2)), l0, ((unsigned long)(g0)))).b;
     l0 += box4;
+    __c6502_plp();
     return ((l2) * (g0));
 }
 long f2(const char *ps [[c6502::inline_string]], int * pp) {

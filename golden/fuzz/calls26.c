@@ -48,9 +48,11 @@ signed char f0(long p0, register unsigned char p1, unsigned long p2, unsigned in
     int l0 = g1;
     l0 += py + (((0) << ((p2) & 7)));
     int box2 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     struct s4 t1 = f2(((p3) & (p1)), &box2, "ab cd ef gh");
     l0 ^= ((long)t1.a + (long)t1.b);
     l0 += box2;
+    __c6502_plp();
     g1 += l0;
     l0 ^= f3("", ((p2) != (g0)), ((signed char)(32767)), (!g1));
     return ((((unsigned long)(g2))) & (100));

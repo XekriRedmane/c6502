@@ -41,8 +41,12 @@ signed char f1(int p0, unsigned char py) {
     long l2 = ((((7) != (p0))) != (((g1) ^ (1))));
     signed char l3 = g2;
     l0 += py + (g2);
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l1 += (f3("\xC1\xFF", l1, (-g1), ((l3) && (g2)))) + it;
+    __c6502_plp();
+    __c6502_php(); __c6502_sei();
     l3 ^= f2((~g1), ((l3) > (2)), ((l1) ^ (g2)));
+    __c6502_plp();
     g1 += l3;
     return (-l0);
 }

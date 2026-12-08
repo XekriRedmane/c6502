@@ -654,10 +654,12 @@ f0:
    STA   __local_f0__6
    LDA   __local_f0__4
    ADC   __local_f0__0
-   PHA
+   STA   __local_f0__5
    STA   __local_f0__box2+1
    LDA   __local_f0__6
    STA   __local_f0__box2
+   PHP
+   SEI
    LDA   __zpabi_f0__p3_0
    AND   __local_f0__p1
    LDX   #<__local_f0__t1
@@ -682,17 +684,19 @@ f0:
    STA   __local_f0__0
    LDA   __local_f0__6
    EOR   __local_f0__1
-   STA   __local_f0__1
-   PLA
-   EOR   __local_f0__0
    TAY
-   LDA   __local_f0__1
+   LDA   __local_f0__5
+   EOR   __local_f0__0
+   TAX
+   TYA
    CLC
    ADC   __local_f0__box2
    STA   __local_f0__3
-   TYA
+   TXA
    ADC   __local_f0__box2+1
    STA   __local_f0__2
+   PLP
+   LDA   __local_f0__2
    BMI   .sx_neg@35
    LDA   #$00
    BEQ   .sx_done@36

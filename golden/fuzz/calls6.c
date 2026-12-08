@@ -33,7 +33,9 @@ unsigned long f0(const char *ps [[c6502::inline_string]], int p0, signed char p1
     register unsigned char ry = (unsigned char)(l0);
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     l1 += ssum("\xC1\xFF", (unsigned char)(((g1) && (g0)))) ^ sfwd((unsigned char)(((p0) <= (l0))), "\xC1\xFF");
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l1 += (f2(((1000) % ((p0) | 1)), ((1000) || (g1)), p0, ((g0) && (1)))) + it;
+    __c6502_plp();
     return ((ry) - (((l1) - (g0))));
 }
 int main(void) {

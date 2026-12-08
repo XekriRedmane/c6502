@@ -1177,6 +1177,9 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   PHP
+   SEI
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1464,6 +1467,7 @@ f1:
    LDA   (FP),Y
    LDY   #$5C
    STA   (FP),Y
+   PLP
    LDY   #$5E
    LDA   (FP),Y
    LDY   #$94

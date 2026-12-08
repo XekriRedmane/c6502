@@ -37,7 +37,9 @@ unsigned int f1(int * pp, unsigned char py) {
     *pp += (int)(((g0) || (g0)));
     l0 += py + (((2) >= (100)));
     unsigned int (*fp)(signed char, unsigned char, unsigned char) = f4;
+    __c6502_php(); __c6502_sei();
     l0 ^= fp(((l0) >= (l0)), ((l0) + ((*pp))), 1000);
+    __c6502_plp();
     for (int it = 0; it < 3; it++) l0 += (f3((!g0), ((l0) * ((*pp))), ((l0) && (0)))) + it;
     return (((((*pp)) % (((*pp)) | 1))) % ((g0) | 1));
 }

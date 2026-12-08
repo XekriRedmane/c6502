@@ -47,7 +47,9 @@ unsigned char f1(register signed char p0, int p1) {
     unsigned char l2 = ((((l1) != (g1))) ^ (((l1) > (g1))));
     unsigned long l3 = ((((p1) || (p1))) && (((7) <= (l1))));
     l2 ^= (f3(p1, (-p0), p1, ((l0) || (p0)))).a;
+    __c6502_php(); __c6502_sei();
     l2 ^= f2(((100) + (l0)));
+    __c6502_plp();
     return ((unsigned int)(((p0) >= (l0))));
 }
 signed char f0(int p0, register unsigned char p1, unsigned long p2, long p3, int * pp, const char *ps [[c6502::inline_string]]) {

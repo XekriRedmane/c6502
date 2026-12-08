@@ -264,6 +264,8 @@ f1:
    STA   $C2
    LDA   #>f2
    STA   $C3
+   PHP
+   SEI
    LDA   $C0
    CMP   $C6
    LDA   #$00
@@ -335,9 +337,10 @@ f1:
    LDA   $C3
    STA   DPTR+1
    JSR   icall
-   STA   $80
+   STA   $C0
+   PLP
    LDA   $C7
-   EOR   $80
+   EOR   $C0
    CLC
    ADC   g0
    STA   g0

@@ -20,7 +20,9 @@ unsigned _BitInt(6) f2(void) {
 }
 [[c6502::return_bool_in_carry]] bool f1(signed char p0, unsigned char p1) {
     int l0 = ((((1) / ((p0) | 1))) >> ((p1) & 7));
+    __c6502_php(); __c6502_sei();
     if (f3(((32767) - (p1)), ((l0) << ((p1) & 7)))) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     g0 += l0;
     l0 ^= f2();
     return ((((p1) == (p1))) >= (((1000) + (p0))));

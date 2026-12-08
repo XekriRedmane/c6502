@@ -331,6 +331,8 @@ f0:
    JSR   udivmod16
    LDA   HARGS+6
    STA   __local_f0__l1
+   PHP
+   SEI
    LDA   #$00
    STA   __local_f0__it_0
    LDY   #$00
@@ -356,6 +358,7 @@ f0:
    INC   __local_f0__it_1
    JMP   .loop@2_start
 .loop@2_break:
+   PLP
    LDA   g1
    CLC
    ADC   __local_f0__l1

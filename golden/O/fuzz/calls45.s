@@ -406,16 +406,16 @@ f4:
 f3:
    SUBROUTINE
 
-   ; prologue: 1 arg bytes, 2 local bytes
+   ; prologue: 1 arg bytes, 4 local bytes, 2 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$04
+   SBC   #$06
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$03
+   LDY   #$05
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -424,21 +424,29 @@ f3:
    STA   FP
    LDA   SSP+1
    STA   FP+1
-
-   INY
-   LDA   (FP),Y
+   LDA   $C0
    LDY   #$01
+   STA   (FP),Y
+   LDA   $C1
+   INY
+   STA   (FP),Y
+
+   LDY   #$07
+   LDA   (FP),Y
+   LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #<f4
-   STA   $84
+   STA   $C0
    LDA   #>f4
-   STA   $85
+   STA   $C1
+   PHP
+   SEI
    CLC
    LDA   FP
-   ADC   #$01
+   ADC   #$03
    STA   $82
    LDA   FP+1
    ADC   #$00
@@ -455,12 +463,12 @@ f3:
    SBC   #$00
    STA   SSP+1
    LDA   $82
-   DEY
+   LDY   #$01
    STA   (SSP),Y
    LDA   $83
    INY
    STA   (SSP),Y
-   LDY   #$05
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
@@ -479,16 +487,17 @@ f3:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $84
+   LDA   $C0
    STA   DPTR
-   LDA   $85
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
+   PLP
    LDA   g0
    STA   $81
    LDA   g0+1
    STA   $80
-   LDY   #$05
+   LDY   #$07
    LDA   (FP),Y
    STA   HARGS
    LDA   #$00
@@ -506,14 +515,20 @@ f3:
    JSR   mul32
 
    ; epilogue
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
    CLC
    LDA   FP
-   ADC   #$05
+   ADC   #$07
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY

@@ -21,7 +21,9 @@ static int f3(const char *ps [[c6502::inline_string]], long p0, unsigned long p1
     unsigned char l3 = ((unsigned char)(((100) + (p1))));
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     if (f5(((g1) >= (l2)))) l3 += 3; else l3 ^= 5;
+    __c6502_php(); __c6502_sei();
     if (f4(p1)) l0 += 3; else l0 ^= 5;
+    __c6502_plp();
     return ((l0) | (((p1) >= (p1))));
 }
 bool f2(const char *ps [[c6502::inline_string]], int * pp, unsigned long p0, unsigned char p1, unsigned long p2, signed char p3) {

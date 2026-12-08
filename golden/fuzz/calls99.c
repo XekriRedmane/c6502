@@ -38,7 +38,9 @@ unsigned int f3(long p0) {
     unsigned int l3 = ((((1000) != (l2))) != (((l0) < (p0))));
     for (int it = 0; it < 3; it++) l2 += (f4(p0, ((l1) & (g1)), 255, g0)) + it;
     g1 += l2;
+    __c6502_php(); __c6502_sei();
     l0 ^= f5(l0, g1, 32767, l3);
+    __c6502_plp();
     g0 += l0;
     l1 += rec(3, (int)(l3));
     return ((((l1) & (l1))) | (((unsigned int)(l2))));
@@ -67,7 +69,9 @@ struct s3 f1(unsigned char p0, unsigned int p1, unsigned long p2) {
 bool f0(long p0, unsigned long p1, unsigned long p2) {
     unsigned char l0 = (~((p0) * (p1)));
     l0 ^= f3(255);
+    __c6502_php(); __c6502_sei();
     l0 ^= f4(p1, ((0) >= (l0)), 100, ((g1) < (7)));
+    __c6502_plp();
     g0 += l0;
     return p2;
 }

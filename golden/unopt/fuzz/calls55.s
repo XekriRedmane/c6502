@@ -2459,6 +2459,8 @@ f0:
    LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$45
    LDA   (FP),Y
    LDY   #$91
@@ -2935,6 +2937,7 @@ f0:
    LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
+   PLP
    LDY   #$E9
    LDA   (FP),Y
    LDY   #$D1

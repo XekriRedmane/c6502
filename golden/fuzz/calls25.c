@@ -63,7 +63,9 @@ unsigned int f1(void) {
     int l1 = (((-l0)) || (l0));
     int l2 = ((((32767) & (g0))) < (l1));
     l2 += ssum("HELLO", (unsigned char)(g0)) ^ sfwd((unsigned char)(((unsigned long)(32767))), "\x7F\x05x");
+    __c6502_php(); __c6502_sei();
     l2 ^= f3(((l1) << ((l1) & 7)), ((l2) > (l0)), l1);
+    __c6502_plp();
     g0 += l2;
     int box5 = (int)(l0);
     int (*fp)(int, unsigned char, unsigned long, int *, unsigned char) = f5;

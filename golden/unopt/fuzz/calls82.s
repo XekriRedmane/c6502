@@ -2012,6 +2012,8 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   PHP
+   SEI
    LDA   g0
    INY
    STA   (FP),Y
@@ -2237,6 +2239,7 @@ f1:
    LDY   #$09
    STA   (FP),Y
 .if_end@7:
+   PLP
    LDA   g0
    LDY   #$6C
    STA   (FP),Y

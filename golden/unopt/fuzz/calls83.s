@@ -3149,6 +3149,8 @@ f1:
    LDA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$24
    LDA   (FP),Y
    EOR   #$FF
@@ -3212,7 +3214,9 @@ f1:
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
-   INY
+   LDY   #$27
+   LDA   (FP),Y
+   LDY   #$3B
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -3432,6 +3436,8 @@ f1:
    STA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   PLP
+   LDA   (FP),Y
    LDY   #$5A
    STA   (FP),Y
    LDA   #$00

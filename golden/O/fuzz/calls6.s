@@ -343,6 +343,8 @@ f0:
    LDA   #$00
    ADC   __local_f0__0
    STA   __local_f0__l1_3
+   PHP
+   SEI
    LDA   __local_f0__p0_0
    ORA   #$01
    STA   HARGS+2
@@ -360,7 +362,31 @@ f0:
    BMI   .sx_neg@19
    LDA   #$00
    BEQ   .sx_done@20
+.sx_neg@19:
+   LDA   #$FF
+.sx_done@20:
+   STA   __zpabi_f2__p0_2
+   STA   __zpabi_f2__p0_3
+   LDA   #$00
+   STA   __local_f0__it_0
+   LDY   #$00
+   STY   __local_f0__it_1
+.loop@3_start:
+   LDA   __local_f0__it_0
+   CMP   #$03
+   LDA   __local_f0__it_1
+   SBC   #$00
+   BVC   .jcmp_novf@21
+   EOR   #$80
+.jcmp_novf@21:
+   BPL   .loop@3_break
+   LDA   g0
+   ORA   g0+1
+   BEQ   .and_false@8
+   LDA   #$01
+   BNE   .and_end@9
 .loop@3_break:
+   PLP
    LDA   g0+1
    BMI   .sx_neg@24
    LDA   #$00
@@ -401,51 +427,6 @@ f0:
    LDA   __local_f0__ps
    PHA
    RTS
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
-   STA   __zpabi_f2__p0_2
-   STA   __zpabi_f2__p0_3
-   LDA   #$00
-   STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
-.loop@3_start:
-   LDA   __local_f0__it_0
-   CMP   #$03
-   LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@21
-   EOR   #$80
-.jcmp_novf@21:
-   BPL   .loop@3_break
-   LDA   g0
-   ORA   g0+1
-   BEQ   .and_false@8
-   LDA   #$01
-   BNE   .and_end@9
-.sx_neg@22:
-   LDA   #$FF
-.sx_done@23:
-   STA   __local_f0__1
-   STA   __local_f0__0
-   LDA   __local_f0__l1_0
-   CLC
-   ADC   __local_f0__3
-   STA   __local_f0__l1_0
-   LDA   __local_f0__l1_1
-   ADC   __local_f0__2
-   STA   __local_f0__l1_1
-   LDA   __local_f0__l1_2
-   ADC   __local_f0__1
-   STA   __local_f0__l1_2
-   LDA   __local_f0__l1_3
-   ADC   __local_f0__0
-   STA   __local_f0__l1_3
-   INC   __local_f0__it_0
-   BNE   .loop@3_start
-   INC   __local_f0__it_1
-   JMP   .loop@3_start
 .and_false@8:
    LDA   #$00
 .and_end@9:
@@ -471,6 +452,29 @@ f0:
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
+.sx_neg@22:
+   LDA   #$FF
+.sx_done@23:
+   STA   __local_f0__1
+   STA   __local_f0__0
+   LDA   __local_f0__l1_0
+   CLC
+   ADC   __local_f0__3
+   STA   __local_f0__l1_0
+   LDA   __local_f0__l1_1
+   ADC   __local_f0__2
+   STA   __local_f0__l1_1
+   LDA   __local_f0__l1_2
+   ADC   __local_f0__1
+   STA   __local_f0__l1_2
+   LDA   __local_f0__l1_3
+   ADC   __local_f0__0
+   STA   __local_f0__l1_3
+   INC   __local_f0__it_0
+   BNE   .lb_skip@0
+   INC   __local_f0__it_1
+.lb_skip@0:
+   JMP   .loop@3_start
 
 main:
    SUBROUTINE

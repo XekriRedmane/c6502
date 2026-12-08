@@ -30,7 +30,9 @@ signed char f2(int * pp, signed char p0, signed char p1, unsigned char py, const
 signed char f0(signed char p0, unsigned int p1, unsigned int p2) {
     signed char l0 = ((unsigned int)(((g0) && (p1))));
     unsigned char l1 = ((unsigned char)(((g0) % ((p2) | 1))));
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l1 += (f3()) + it;
+    __c6502_plp();
     g1 += l1;
     return ((p0) | (((1000) <= (p0))));
 }

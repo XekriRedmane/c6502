@@ -133,16 +133,16 @@ f3:
 f2:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 4 local bytes, 4 callee-saved bytes
+   ; prologue: 0 arg bytes, 6 local bytes, 6 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$06
+   SBC   #$08
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$05
+   LDY   #$07
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -161,6 +161,12 @@ f2:
    INY
    STA   (FP),Y
    LDA   $C3
+   INY
+   STA   (FP),Y
+   LDA   $C4
+   INY
+   STA   (FP),Y
+   LDA   $C5
    INY
    STA   (FP),Y
 
@@ -187,12 +193,14 @@ f2:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   $C1
-   STA   $C0
+   STA   $C5
+   STA   $C4
    LDA   #<f3
-   STA   $81
+   STA   $C0
    LDA   #>f3
-   STA   $82
+   STA   $C1
+   PHP
+   SEI
    LDA   g0
    STA   $80
    SEC
@@ -211,27 +219,26 @@ f2:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $81
+   LDA   $C0
    STA   DPTR
-   LDA   $82
+   LDA   $C1
    STA   DPTR+1
    JSR   icall
    STA   $80
    LDA   $C3
    EOR   $80
-   STA   $87
-   LDA   $C2
-   STA   $86
-   LDA   $C1
-   STA   $85
-   LDA   $C0
-   STA   $84
+   STA   $C3
+   LDA   $C5
+   STA   $C1
+   LDA   $C4
+   STA   $C0
+   PLP
    LDA   g0
    CLC
-   ADC   $87
+   ADC   $C3
    STA   g0
    LDA   g0+1
-   ADC   $86
+   ADC   $C2
    STA   g0+1
    STA   $82
    LDA   g0
@@ -246,13 +253,13 @@ f2:
    STA   $81
    STA   $80
    LDA   $83
-   CMP   $87
+   CMP   $C3
    LDA   $82
-   SBC   $86
+   SBC   $C2
    LDA   $81
-   SBC   $85
+   SBC   $C1
    LDA   $80
-   SBC   $84
+   SBC   $C0
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
@@ -260,7 +267,7 @@ f2:
    LDA   #$00
    ROL
    STA   $80
-   LDA   $87
+   LDA   $C3
    AND   #$07
    TAX
    LDA   #$00
@@ -302,9 +309,15 @@ f2:
    INY
    LDA   (FP),Y
    STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
    CLC
    LDA   FP
-   ADC   #$06
+   ADC   #$08
    STA   SSP
    LDA   FP+1
    ADC   #$00

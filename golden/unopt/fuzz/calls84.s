@@ -1299,6 +1299,8 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$34
    LDA   (FP),Y
    LDY   #$38
@@ -1627,6 +1629,7 @@ f2:
    LDY   #$37
    STA   (FP),Y
 .if_end@8:
+   PLP
    LDA   g0
    LDY   #$6C
    STA   (FP),Y
@@ -2301,6 +2304,8 @@ f1:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
+   PHP
+   SEI
    LDA   #$07
    LDY   #$49
    STA   (FP),Y
@@ -2360,6 +2365,7 @@ f1:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
+   PLP
    LDA   g0
    LDY   #$51
    STA   (FP),Y
@@ -2448,6 +2454,8 @@ f1:
    INY
    STA   (FP),Y
    STA   g0
+   PHP
+   SEI
    LDY   #$06
    LDA   (FP),Y
    CMP   #$E8
@@ -2744,6 +2752,7 @@ f1:
    LDY   #$08
    STA   (FP),Y
 .if_end@12:
+   PLP
    LDA   g0
    BEQ   .and_false@14
    LDY   #$A8

@@ -760,6 +760,8 @@ f4:
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
+   PHP
+   SEI
    CLC
    LDA   FP
    ADC   #$21
@@ -845,6 +847,7 @@ f4:
    LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   PLP
    LDA   #$03
    BEQ   .lnot_true@23
    LDA   #$00

@@ -1234,6 +1234,8 @@ f3:
    LDY   #$36
    STA   (FP),Y
 .if_end@6:
+   PHP
+   SEI
    LDY   #$7E
    LDA   (FP),Y
    LDY   #$57
@@ -1374,6 +1376,7 @@ f3:
    LDY   #$16
    STA   (FP),Y
 .if_end@8:
+   PLP
    LDY   #$7E
    LDA   (FP),Y
    CMP   (FP),Y

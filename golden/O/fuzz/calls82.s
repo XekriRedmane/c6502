@@ -718,6 +718,16 @@ f1:
    LDA   $82
    AND   #$03
    STA   $C4
+   PHP
+   SEI
+   LDA   g0
+   STA   $85
+   LDA   g0+1
+   STA   $84
+   LDA   g0+2
+   STA   $83
+   LDA   g0+3
+   STA   $82
    LDA   $85
    CLC
    ADC   #$FF
@@ -763,6 +773,7 @@ f1:
    INY
    STA   (SSP),Y
    JSR   f2
+   STA   $82
    ORA   #$00
    BEQ   .if_else@8
    LDA   #$02
@@ -777,6 +788,7 @@ f1:
    STA   $C2
    STA   $C1
    STA   $C0
+   PLP
    LDA   g0
    STA   $85
    LDA   g0+1

@@ -816,6 +816,9 @@ f0:
    LDA   #$FF
    EOR   $80
    STA   $C0
+   PHP
+   SEI
+   LDA   $C0
    BMI   .sx_neg@21
    LDA   #$00
    BEQ   .sx_done@22
@@ -1005,19 +1008,26 @@ f0:
    STA   $80
    LDA   $C3
    EOR   $82
-   STA   HARGS
+   STA   $C3
    LDA   $C2
    EOR   $81
-   STA   HARGS+1
+   STA   $C2
    LDA   $C1
    EOR   $80
-   STA   HARGS+2
-   LDA   $C0
-   STA   HARGS+3
+   STA   $C1
+   PLP
    LDY   #$0E
    LDA   (FP),Y
    ORA   #$01
    STA   HARGS+4
+   LDA   $C3
+   STA   HARGS
+   LDA   $C2
+   STA   HARGS+1
+   LDA   $C1
+   STA   HARGS+2
+   LDA   $C0
+   STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
    LDY   #$00

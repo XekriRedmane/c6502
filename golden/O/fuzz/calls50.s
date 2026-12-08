@@ -611,8 +611,11 @@ f1:
    LDX   #>__local_f1__addr_%175
    LDY   #$01
    JSR   f3
+   PHP
+   SEI
    LDA   #$63
    JSR   f2
+   PLP
    LDA   __local_f1__p0
    SEC
    SBC   #$FF

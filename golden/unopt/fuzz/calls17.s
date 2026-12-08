@@ -2345,6 +2345,8 @@ f2:
    LDA   (FP),Y
    LDY   #$55
    STA   (FP),Y
+   PHP
+   SEI
    CLC
    LDA   FP
    ADC   #$54
@@ -2791,6 +2793,7 @@ f2:
    LDA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
+   PLP
    LDY   #$09
    LDA   (FP),Y
    LDY   #$9C
@@ -3159,6 +3162,8 @@ f1:
    LDA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
+   PHP
+   SEI
    SEC
    LDA   SSP
    SBC   #$02
@@ -3218,6 +3223,7 @@ f1:
    LDY   #$0C
    STA   (FP),Y
 .if_end@4:
+   PLP
    LDA   #$00
 
    ; epilogue

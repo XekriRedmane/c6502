@@ -1295,6 +1295,8 @@ f1:
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$41
    LDA   (FP),Y
    LDY   #$0F
@@ -1469,6 +1471,7 @@ f1:
    LDY   #$0E
    STA   (FP),Y
 .if_end@5:
+   PLP
    LDA   g0
    LDY   #$26
    STA   (FP),Y

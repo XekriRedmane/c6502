@@ -23,8 +23,10 @@ long f4(void) {
     long l2 = l1;
     register unsigned char ry = (unsigned char)(l0);
     int box5 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l1 ^= f5(&box5, "ab cd ef gh");
     l1 += box5;
+    __c6502_plp();
     return (!3);
 }
 unsigned int f3(const char *ps [[c6502::inline_string]], unsigned long p0, unsigned long p1, long p2) {

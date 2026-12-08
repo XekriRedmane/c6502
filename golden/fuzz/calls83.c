@@ -55,8 +55,10 @@ static bool f1(int p0, unsigned long p1, long p2) {
     signed char l1 = ((((p2) >= (p2))) != (((g0) || (g1))));
     long l2 = ((l0) <= (((g1) / ((p0) | 1))));
     int box5 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     l0 ^= f5((~l2), l2, (-1000), &box5);
     l0 += box5;
+    __c6502_plp();
     g0 += l0;
     int box2 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f2(((p1) << ((3) & 7)), ((l0) <= (l0)), ((3) < (l2)), &box2, ((l0) << ((1000) & 7)))) + it;

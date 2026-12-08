@@ -2623,6 +2623,8 @@ f0:
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$82
    LDA   (FP),Y
    LDY   #$17
@@ -2904,6 +2906,7 @@ f0:
    LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   PLP
    DEY
    LDA   (FP),Y
    LDY   #$49

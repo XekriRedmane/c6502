@@ -13,7 +13,9 @@ unsigned char f3(int p0, unsigned char py) {
 long f2(void) {
     long l0 = ((((g0) + (g0))) % ((g0) | 1));
     unsigned char (*fp)(int, unsigned char) = f3;
+    __c6502_php(); __c6502_sei();
     l0 ^= fp(l0, g0);
+    __c6502_plp();
     g0 += l0;
     return ((((g0) < (l0))) >> ((l0) & 7));
 }

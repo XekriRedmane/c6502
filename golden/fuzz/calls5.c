@@ -37,8 +37,10 @@ static struct s3 f1(register unsigned int p0, unsigned char p1) {
     unsigned long l0 = ((((g1) << ((g2) & 7))) & (((long)(g1))));
     register unsigned char ry = (unsigned char)(l0);
     int box4 = (int)(l0);
+    __c6502_php(); __c6502_sei();
     for (int it = 0; it < 3; it++) l0 += (f4(((g1) - (2)), &box4, ((100) * (1)))) + it;
     l0 += box4;
+    __c6502_plp();
     struct s3 r;
     r.a = (int)(((((p0) > (p1))) >= (g0)));
     return r;

@@ -1508,6 +1508,8 @@ f4:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
+   PHP
+   SEI
    LDY   #$A3
    LDA   (FP),Y
    LDY   #$65
@@ -1701,6 +1703,7 @@ f4:
    LDY   #$38
    STA   (FP),Y
 .if_end@3:
+   PLP
    LDY   #$9F
    LDA   (FP),Y
    STA   DPTR
@@ -4173,6 +4176,8 @@ f1:
    LDA   (FP),Y
    LDY   #$01
    STA   (DPTR),Y
+   PHP
+   SEI
    LDA   #$07
    LDY   #$24
    STA   (FP),Y
@@ -4602,6 +4607,7 @@ f1:
    LDY   #$0E
    STA   (FP),Y
 .if_end@15:
+   PLP
    LDA   g1
    ORA   #$01
    LDY   #$5B

@@ -538,6 +538,8 @@ f3:
    LDA   #$FF
 .sx_done@21:
    STA   __local_f3__box4+1
+   PHP
+   SEI
    LDA   #<__local_f3__box4
    STA   __local_f3__p0
    LDA   #>__local_f3__box4
@@ -593,6 +595,7 @@ f3:
    LDA   __local_f3__3
    JSR   f4
    DC.B  $48, $45, $4C, $4C, $4F, $00
+   PLP
    LDA   __local_f3__l0
    BMI   .sx_neg@25
    LDA   #$00
@@ -660,6 +663,8 @@ f2:
    STA   __local_f2__box4
    LDA   #$80
    STA   __local_f2__box4+1
+   PHP
+   SEI
    LDA   #<__local_f2__box4
    STA   __local_f2__1
    LDA   #>__local_f2__box4
@@ -700,7 +705,10 @@ f2:
    EOR   __local_f2__0
    CLC
    ADC   __local_f2__box4
-   STA   HARGS
+   STA   __local_f2__2
+   PLP
+   PHP
+   SEI
    LDY   #$00
    LDA   (__local_f2__pp),Y
    ORA   #$01
@@ -708,6 +716,8 @@ f2:
    INY
    LDA   (__local_f2__pp),Y
    STA   HARGS+3
+   LDA   __local_f2__2
+   STA   HARGS
    LDA   #$00
    STA   HARGS+1
    JSR   sdivmod16
@@ -729,8 +739,11 @@ f2:
    LDA   #$00
    JSR   f3
    DC.B  $00
+   STA   __local_f2__0
+   PLP
+   LDA   g0
    CLC
-   ADC   g0
+   ADC   __local_f2__0
    STA   g0
    BCC   .carry_inc@2
    INC   g0+1

@@ -42,13 +42,13 @@ __local_f0__l0_1	EQU	$A1
 __local_f0__l0_0	EQU	$A2
 __local_f0__p0_1	EQU	$A3
 __local_f0__p0_0	EQU	$A4
-__local_f4__0	EQU	$A9
-__local_f4__1	EQU	$AA
-__local_f4__2	EQU	$AB
-__local_f4__3	EQU	$AC
+__local_f4__0	EQU	$A8
+__local_f4__1	EQU	$A9
+__local_f4__2	EQU	$AA
+__local_f4__3	EQU	$AB
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3 locals=__local_f0__0,__local_f0__q,__local_f0__ps_1,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__l0_1,__local_f0__l0_0,__local_f0__p0_1,__local_f0__p0_0,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8 indirect=false in_cycle=false param_regs=S,S,A,X,,,,
+; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3 locals=__local_f0__0,__local_f0__q,__local_f0__ps_1,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__l0_1,__local_f0__l0_0,__local_f0__p0_1,__local_f0__p0_0,__local_f0__5,__local_f0__6,__local_f0__7 indirect=false in_cycle=false param_regs=S,S,A,X,,,,
 ; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1 locals=__local_f1__r,__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__pp,__local_f1__3 indirect=false in_cycle=false param_regs=A,X
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params=__zpabi_f3__p0,__zpabi_f3__py locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__py,__local_f3__3,__local_f3__p0,__local_f3__4,__local_f3__5 indirect=false in_cycle=false param_regs=A,X
@@ -237,7 +237,9 @@ f3:
    ADC   __local_f3__py
    CLC
    ADC   #$01
-   PHA
+   STA   __local_f3__1
+   PHP
+   SEI
    LDA   __local_f3__p0
    AND   #$64
    STA   __zpabi_f4__p0_0
@@ -258,10 +260,13 @@ f3:
    LDA   #$00
    ROL
    STA   __local_f3__0
-   PLA
+   LDA   __local_f3__1
    EOR   __local_f3__0
+   STA   __local_f3__0
+   PLP
+   LDA   g1
    CLC
-   ADC   g1
+   ADC   __local_f3__0
    STA   g1
    LDA   g0
    SEC
@@ -740,6 +745,8 @@ f0:
    LDA   (__local_f0__q),Y
    STA   __local_f0__0
    BNE   .f0@rot@0
+   PHP
+   SEI
    LDA   g0
    AND   #$07
    TAX
@@ -818,6 +825,8 @@ f0:
    STA   __local_f0__1
    LDA   __local_f0__l0_1
    STA   __local_f0__ps_1
+   PLP
+   LDA   __local_f0__ps_1
    BMI   .sx_neg@43
    LDA   #$00
    BEQ   .sx_done@44

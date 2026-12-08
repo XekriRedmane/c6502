@@ -32,6 +32,7 @@ __local_f0__3	EQU	$91
 __zpabi_f5__p3_1	EQU	$91
 __zpabi_f5__p3_2	EQU	$92
 __zpabi_f5__p3_3	EQU	$93
+__local_f2__0	EQU	$94
 __local_f2__1	EQU	$95
 __local_f0__8	EQU	$96
 __local_f2__2	EQU	$96
@@ -432,7 +433,7 @@ f2:
    STA   __local_f2__1
    LDA   g0+1
    AND   g0+1
-   STA   __zpabi_f5__p2_7
+   STA   __local_f2__0
    LDY   #$00
    LDA   (__zpabi_f2__pp_0),Y
    CLC
@@ -440,7 +441,7 @@ f2:
    STA   __local_f2__1
    INY
    LDA   (__zpabi_f2__pp_0),Y
-   ADC   __zpabi_f5__p2_7
+   ADC   __local_f2__0
    STA   (__zpabi_f2__pp_0),Y
    LDA   __local_f2__1
    DEY
@@ -454,7 +455,7 @@ f2:
 .f2@rot@1:
    LDA   __local_f2__l0_0
    CLC
-   ADC   __zpabi_f5__p2_7
+   ADC   __local_f2__0
    STA   __local_f2__l0_0
    BCC   .carry_inc@1
    INC   __local_f2__l0_1
@@ -468,7 +469,7 @@ f2:
    INC   __local_f2__9
 .loop@2_start:
    LDA   (__local_f2__ps),Y
-   STA   __zpabi_f5__p2_7
+   STA   __local_f2__0
    BNE   .f2@rot@1
    JSR   f4
    DC.B  $48, $45, $4C, $4C, $4F, $00
@@ -476,6 +477,8 @@ f2:
    STA   __local_f2__box5
    LDA   __local_f2__l0_1
    STA   __local_f2__box5+1
+   PHP
+   SEI
    LDA   __local_f2__l0_0
    EOR   #$FF
    STA   __local_f2__6
@@ -514,7 +517,7 @@ f2:
    STA   __zpabi_f5__p2_0
    LDA   __zpabi_f5__p2_2
    AND   #$07
-   STA   __zpabi_f5__p2_7
+   STA   __local_f2__0
    LDA   __local_f2__p0
    BMI   .sx_neg@21
    LDA   #$00
@@ -538,6 +541,8 @@ f2:
    STA   __zpabi_f5__p2_1
    LDA   __zpabi_f5__p2_2
    JSR   f4@run0
+   LDA   __local_f2__0
+   STA   __zpabi_f5__p2_7
    LDA   __local_f2__p0
    STA   __zpabi_f5__p3_0
    LDA   __local_f2__6
@@ -554,7 +559,7 @@ f2:
 .sx_done@24:
    STA   __local_f2__2
    STA   __local_f2__1
-   STA   __zpabi_f5__p2_7
+   STA   __local_f2__0
    LDA   __local_f2__t1_0
    CLC
    ADC   __local_f2__t1_1
@@ -566,8 +571,8 @@ f2:
    ADC   __local_f2__1
    STA   __local_f2__1
    LDA   #$00
-   ADC   __zpabi_f5__p2_7
-   STA   __zpabi_f5__p2_7
+   ADC   __local_f2__0
+   STA   __local_f2__0
    LDA   __local_f2__l0_0
    EOR   __local_f2__t1_1
    STA   __zpabi_f5__p2_0
@@ -578,7 +583,7 @@ f2:
    EOR   __local_f2__1
    STA   __zpabi_f5__p2_2
    LDA   __local_f2__l0_3
-   EOR   __zpabi_f5__p2_7
+   EOR   __local_f2__0
    STA   __local_f2__t1_0
    LDA   __local_f2__box5
    STA   __local_f2__t1_1
@@ -591,7 +596,7 @@ f2:
    LDA   #$FF
 .sx_done@26:
    STA   __local_f2__1
-   STA   __zpabi_f5__p2_7
+   STA   __local_f2__0
    LDA   __zpabi_f5__p2_0
    CLC
    ADC   __local_f2__t1_1
@@ -603,8 +608,9 @@ f2:
    ADC   __local_f2__1
    STA   __local_f2__1
    LDA   __local_f2__t1_0
-   ADC   __zpabi_f5__p2_7
-   STA   __zpabi_f5__p2_7
+   ADC   __local_f2__0
+   STA   __local_f2__0
+   PLP
    LDA   g0
    CLC
    ADC   __local_f2__t1_1
@@ -616,7 +622,7 @@ f2:
    ADC   __local_f2__1
    STA   g0+2
    LDA   g0+3
-   ADC   __zpabi_f5__p2_7
+   ADC   __local_f2__0
    STA   g0+3
    LDA   __local_f2__9
    PHA

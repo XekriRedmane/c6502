@@ -29,7 +29,9 @@ static unsigned char f1(int * pp) {
 unsigned char f0(unsigned char p0, unsigned char p1, signed char p2, int p3, unsigned char py) {
     unsigned long l0 = ((p3) != (((signed char)(p0))));
     l0 += py + (p3);
+    __c6502_php(); __c6502_sei();
     l0 ^= f3();
+    __c6502_plp();
     g0 += l0;
     int box1 = (int)(l0);
     l0 ^= f1(&box1);

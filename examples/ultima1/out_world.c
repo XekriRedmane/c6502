@@ -28,7 +28,8 @@
       CMP. Both are ordinary arithmetic here.
     - CELL_TYPE keeps the row in the operand of an LDY, so that it
       returns with Y unchanged. cell_type() takes the row as a
-      parameter.
+      parameter, and doesn't promise to give Y back, because its
+      callers would be no smaller for it.
     - OBJ_REMOVE returns the removed cell byte, which no caller uses,
       and obj_remove() returns nothing.
     - The four movement commands share POS_LOAD's position and branch

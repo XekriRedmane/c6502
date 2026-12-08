@@ -48,6 +48,8 @@
     - GET_COMMAND tests only the high byte of DIR_STR_PTR, and the
       overlays clear only that byte. get_command() tests dir_str_ptr
       against nullptr.
+    - NEWLINE saves X and Y only around its call of TEXT_SCROLL, and
+      newline() saves them on every call.
 */
 #include "engine.h"
 

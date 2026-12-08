@@ -24,7 +24,9 @@
     Departures from the original:
 
     - KEY_GET and KEY_GET_ANIM save and restore the caller's X and Y in
-      KEY_XSAV and KEY_YSAV, which C has no use for.
+      KEY_XSAV and KEY_YSAV. key_get() and key_get_anim() don't promise
+      to give X and Y back, because the saves would cost 13 bytes more
+      than their callers would gain.
     - The 38 glyph codes of a band are in zero page from MAPROW_BUF
       ($81) in the original, and in the local array codes here.
     - CURSOR_FLASH keeps its frame in the operand of an LDA, which is

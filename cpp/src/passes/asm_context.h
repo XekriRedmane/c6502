@@ -42,6 +42,16 @@ struct RuntimeLayout {
 struct UserZpGlobals {
   SymbolAddrs addrs;
   std::set<asdl::Int> bytes;
+  // The objects declared with an address, which the linker keeps. The
+  // linker places the others again for the whole program, so their
+  // addresses in `addrs` hold only within the unit's own text.
+  NameSet pinned;
+  // The objects that `-O` moved into zero page, which the linker can put
+  // back in the data segment.
+  NameSet promoted;
+  // The `extern` objects without an address, which another unit, or the
+  // file that an assembler takes with the unit's `-S` text, places.
+  NameSet external;
 };
 
 // The context of an asm pass. The tables it holds are shared and never
@@ -67,8 +77,18 @@ struct AsmContext {
   std::shared_ptr<const RegisterPromises> promises;
 
   bool is_user_zp_global(std::string_view name) const;
-  // Returns the address of the user zero-page global `name`, or null.
+  // Returns the address of the user zero-page global `name` in the
+  // unit, or null. A linked program has it at that address only when
+  // `final_zp_address` gives one.
   const asdl::Int* user_zp_address(std::string_view name) const;
+  // Returns the address of the user zero-page global `name` when its
+  // declaration gives one, which is its address in every program, or
+  // null.
+  const asdl::Int* final_zp_address(std::string_view name) const;
+  // Returns whether `name` is a user zero-page global that lies in
+  // $00-$7F wherever the unit or the linker places it. That is one that
+  // the unit defines without an address, and that `-O` didn't promote.
+  bool always_below_0x80(std::string_view name) const;
   bool is_user_zp_byte(asdl::Int addr) const;
   bool in_pointer_proof(std::string_view name) const;
   // Returns whether `name` returns with N and Z set from its byte in A.

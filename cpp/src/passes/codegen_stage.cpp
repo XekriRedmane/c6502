@@ -84,6 +84,13 @@ AsmContext context_of(const ZpGlobals& zp, const SymbolTable& symbols) {
   auto user = std::make_shared<UserZpGlobals>();
   user->addrs = map_of(zp.addrs);
   user->bytes = zp.reserved;
+  user->pinned = zp.pinned;
+  for (const auto& [name, weight] : zp.promoted) {
+    user->promoted.insert(name);
+  }
+  for (const auto& [name, size] : zp.external) {
+    user->external.insert(name);
+  }
   ctx.user_zp = std::move(user);
   if (!zp.fixed.empty()) {
     ctx.fixed = std::make_shared<const SymbolAddrs>(map_of(zp.fixed));

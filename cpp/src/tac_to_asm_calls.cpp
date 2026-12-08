@@ -133,6 +133,8 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
   // Each register byte's register and source. The register decides the
   // order (X and Y before A), so the Movs are made after.
   std::vector<std::pair<std::string, ir::Type_operand>> reg_writes;
+  // The source of an `in_carry` argument, a `bool`.
+  std::optional<ir::Type_operand> carry;
   std::size_t flat_idx = 0;
   for (const auto& arg : args) {
     std::vector<ir::Type_operand> bytes = t.arg_bytes(arg);
@@ -157,6 +159,8 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
           continue;
         }
         slot_movs.push_back(ir::Mov{.src = std::move(src), .dst = ir::Data{sym, 0}});
+      } else if (*target_reg == "C") {
+        carry = std::move(src);
       } else {
         reg_writes.emplace_back(*target_reg, std::move(src));
       }
@@ -173,6 +177,14 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
            std::move(slot_movs), "argwrite_" + std::to_string(t.zp_call_site_counter),
            cycle_counter)) {
     out.push_back(std::move(m));
+  }
+  // A `bool` in memory goes into C with `LSR A`, before the register
+  // arguments, since their loads and transfers leave C alone. A constant
+  // is a `CLC` or `SEC` after them.
+  const ir::Imm* carry_imm = carry ? as<ir::Imm>(*carry) : nullptr;
+  if (carry && carry_imm == nullptr) {
+    out.push_back(ir::Mov{.src = *carry, .dst = reg_a()});
+    out.push_back(ir::LogicalShiftRight{.dst = reg_a()});
   }
   // The register arguments, ordered so A's load is last. TAX and TAY
   // leave A alone, but the LDA before each transfer overwrites it.
@@ -224,6 +236,13 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
   }
   if (park_a) {
     out.push_back(ir::Pop{.dst = reg_a()});
+  }
+  if (carry_imm != nullptr) {
+    if (carry_imm->value != 0) {
+      out.push_back(ir::SetCarry{});
+    } else {
+      out.push_back(ir::ClearCarry{});
+    }
   }
   return out;
 }

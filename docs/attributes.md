@@ -73,6 +73,7 @@ arguments. Those arguments can't contain braces.
 | `address(addr)` | a function, or an `extern` object | Names code or memory that's already at `addr`. |
 | `preserves_x`, `preserves_y` | a function with `address` | Says the routine leaves X (Y) as it found it. |
 | `in_a`, `in_x`, `in_y`, and pairs such as `in_ay` | a parameter | Names the register (or two, low byte first) the parameter arrives in. |
+| `in_carry` | a `bool` parameter | Passes the argument in the carry flag. |
 | `zeropage(addr)` | a parameter that isn't `register` | Passes the argument in zero page at `addr`. |
 | `inline_string` | a parameter that is a pointer to a const character type | Places the string literal argument in the bytes after the caller's `JSR`. |
 | `section("name")` | a function, or an object with static storage | Puts it in a section of that name, for a linker script to place. |
@@ -157,6 +158,68 @@ and is in its zero-page pool otherwise, so a register parameter takes
 no zero-page byte of its own. A pointer always goes in the pool, as
 two adjacent bytes, since the 6502 reads through a pointer only in
 zero page.
+
+### `in_carry`
+
+This goes on a `bool` parameter, after its name, and passes the
+argument in the carry flag, set for `true` and clear for `false`.
+Assembly routines often take a flag this way, since setting or
+clearing the carry takes one byte and loads and stores leave it
+alone. Ultima I's TICK charges a turn and makes the step's sound when
+it's entered with the carry set.
+
+```c
+void tick(uint8_t food_cost, uint8_t moves, bool thump [[c6502::in_carry]]);
+
+void rest(void) { tick(0x05, 0x50, false); }
+
+volatile bool loud;
+void step(void) { tick(0x01, 0x10, loud); }
+```
+
+```
+rest:
+   LDX   #$50
+   LDA   #$05
+   CLC
+   JMP   tick
+
+step:
+   LDA   loud
+   LSR
+   LDX   #$10
+   LDA   #$01
+   JMP   tick
+```
+
+The caller puts a constant argument in the carry with `SEC` or `CLC`
+after it has loaded the other arguments, right before the `JSR`. Any
+other argument is a `bool`, which holds 0 or 1, and the caller shifts
+it into the carry with `LSR` before it loads the others. An argument
+that a subtraction decides can arrive in the carry from that
+subtraction. Ultima I passes `t < 3` as `LDA #3; CLC; SBC t`, whose
+carry is set when `t` is less than 3.
+
+The function reads the flag as it starts, into a local or the
+hardware stack, and a test of the parameter before anything changes
+the carry becomes a `BCC` or `BCS`.
+
+The parameter takes no register, so the function's other parameters
+arrive where they would without it. `tick` takes `food_cost` in A and
+`moves` in X. One parameter of a function can have the attribute, in
+any position.
+
+The attribute gives the function the `zp_abi` convention, as a
+parameter that names a register does. With `-O`, a function that
+can't use it, such as a recursive one or one whose address is taken,
+is an error. Without `-O`, a function the compiler compiles takes
+every argument on the soft stack, this one too, so the attribute
+changes the code only for a routine at a fixed address.
+
+Every declaration of the function has to carry the attribute on the
+same parameter, since a caller that sees a declaration without it
+would put the argument in a register or in zero page. The linker
+checks this across source files too.
 
 ### `zeropage(addr)` on a parameter
 
@@ -1515,6 +1578,10 @@ rom.c: error: function 'f' has `preserves_x` but returns an int, whose high byte
 | Two parameters that name the same register | A register holds one value. |
 | A pair on a 1-byte parameter, or one register on a 2-byte one | Each byte needs its own register. |
 | `in_*` on a struct, a union, or an array | Only an integer or a pointer is passed in registers. |
+| `in_carry` on a parameter that isn't a `bool` | The carry flag holds one bit. |
+| `in_carry` on two parameters of one function | There's one carry flag. |
+| `in_carry` on some declarations of a function but not all, or on different parameters, in one unit or across units | A caller that sees a declaration without it puts the argument in a register or in zero page. |
+| `in_carry` on a function that can't use `zp_abi` with `-O`, such as a recursive one or one whose address is taken | Only `zp_abi` passes an argument in a flag. |
 | A pointer declared `register` without `in_*` | A `register` parameter by position takes A, then X, for numbers; name the registers for a pointer. |
 | A `zp_abi` routine with `address` that returns more than 2 bytes | Those come back in `HARGS`, where the routine doesn't put them. A pointer comes back in A and X, as a 2-byte integer does. |
 | A `zp_abi` routine with `address` that returns a struct or union of more than 2 bytes | It would come back through a hidden pointer to the caller's storage, which the routine doesn't read. |

@@ -463,6 +463,16 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
   const bool require_ret_complete = defined && asdl::isa<ir::Structure, ir::Union>(ret_t);
   check_well_formed(ret_t, "return type of function " + pyrepr::string(fd.name),
                     require_ret_complete);
+  // A caller sets the carry from the declaration it sees, so an
+  // `in_carry` parameter is checked on every declaration.
+  for (std::size_t i = 0; i < std::min(fd.param_registers.size(), ftype.params.size()); ++i) {
+    if (fd.param_registers[i] == "C") {
+      const std::string p_name = i < fd.params.size() ? fd.params[i] : std::string();
+      check_named_register_param(ftype.params[i], "C",
+                                 "parameter " + pyrepr::string(display_name(p_name)) +
+                                     " of function " + pyrepr::string(fd.name));
+    }
+  }
   if (!defined) {
     return;
   }

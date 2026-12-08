@@ -145,7 +145,7 @@ std::vector<std::optional<std::string>> assign_param_registers(
     for (const char r : marker) {
       if (const std::string* other = taken.find(r)) {
         fail("function `" + where + "`: parameters `" + *other + "` and `" + pname +
-             "` both arrive in " + std::string(1, r));
+             "` both arrive in " + (r == 'C' ? std::string("the carry flag") : std::string(1, r)));
       }
       taken.insert_or_assign(r, pname);
     }
@@ -237,17 +237,20 @@ bool any_marker(const Markers& markers) {
 
 // Returns whether some marker names a register or an address for its
 // parameter, which leaves the others to the zero-page slots. An
-// inline-string marker names neither, so beside one alone the other
+// inline-string marker names neither, and `in_carry` names the carry,
+// which no other parameter can take, so beside those alone the other
 // parameters still take A, X, and Y by position.
 bool any_arrival_marker(const Markers& markers) {
-  return std::any_of(markers.begin(), markers.end(),
-                     [](const std::string& m) { return inline_string::names_arrival(m); });
+  return std::any_of(markers.begin(), markers.end(), [](const std::string& m) {
+    return inline_string::names_arrival(m) && m != "C";
+  });
 }
 
-// Returns whether `r` is a register a parameter byte arrives in, which
-// the inline-string bytes' `S` isn't.
+// Returns whether `r` is one of A, X, and Y, a register a parameter byte
+// arrives in, which the inline-string bytes' `S` and an `in_carry`
+// parameter's `C` aren't.
 bool is_arrival_register(const std::optional<std::string>& r) {
-  return r.has_value() && !r->empty() && !inline_string::is_register(r);
+  return r.has_value() && !r->empty() && !inline_string::is_register(r) && *r != "C";
 }
 
 // Gives Y to the first one-byte integer parameter of `ft` that has no
@@ -290,7 +293,7 @@ std::vector<std::optional<std::string>> default_param_registers(
     const auto& t = strip_quals(ft->params[i]);
     const bool scalar = isa<c99::Pointer>(t) || is_integer_type(t);
     const auto bytes = static_cast<std::size_t>(per_param_bytes[i]);
-    if (bytes != 0 && inline_string::is_register(per_byte.at(flat))) {
+    if (bytes != 0 && per_byte.at(flat).has_value() && !is_arrival_register(per_byte.at(flat))) {
       flat += bytes;
       continue;
     }
@@ -328,6 +331,8 @@ std::string describe_markers(const c99::Type_function_decl& fn, const Markers& m
       out += "`" + pname + " zeropage($" + hex2(marker_address(m)) + ")`";
     } else if (m == "auto") {
       out += "`register " + pname + "`";
+    } else if (m == "C") {
+      out += "`" + pname + " in_carry`";
     } else {
       out += "`" + pname + " in_" + lower(m) + "`";
     }
@@ -639,6 +644,9 @@ std::string request_words(const c99::Type_function_decl& fn_decl) {
   for (const auto& m : fn_decl.param_registers) {
     if (starts_with_at(m)) {
       return "a `zeropage(addr)` parameter";
+    }
+    if (m == "C") {
+      return "an `in_carry` parameter";
     }
     if (inline_string::is_marker(m)) {
       return "an `inline_string` parameter";

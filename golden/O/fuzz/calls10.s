@@ -49,6 +49,7 @@ __local_sfwd__6	EQU	$B2
 __local_ssum__t_1	EQU	$B4
 __local_ssum__t_0	EQU	$B5
 __local_ssum__2	EQU	$B8
+__local_f2__12	EQU	$B9
 __local_ssum__s	EQU	$B9
 __local_f2__13	EQU	$BA
 __local_ssum__3	EQU	$BA
@@ -224,15 +225,14 @@ f2:
    SBC   __local_f2__13
    LDA   #$00
    ROL
-   PHA
+   STA   __local_f2__12
    LDA   #$00
    LDY   #$00
    SEC
    SBC   g0
-   STA   __local_f2__2
-   PLA
+   EOR   #$FF
    SEC
-   SBC   __local_f2__2
+   ADC   __local_f2__12
    STA   __local_f2__2
    TXA
    CMP   g0+6
@@ -592,8 +592,7 @@ f0:
    STA   __local_f0__box1+1
    LDA   #$00
    STA   __local_f0__it_0
-   LDY   #$00
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@3_start:
    LDA   __local_f0__it_0
    CMP   #$03

@@ -164,8 +164,7 @@ test_zero_extend:
 .test_zero_extend@ssa_block@1:
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
+   STA   HARGS+9
 .if_end@1:
    LDA   #$00
    STA   HARGS+10
@@ -402,8 +401,7 @@ test_copytooffset:
    BEQ   .if_end@11
    LDA   #$FF
    STA   __zpabi_test_copytooffset__arg_0
-   LDY   #$FF
-   STY   __zpabi_test_copytooffset__arg_1
+   STA   __zpabi_test_copytooffset__arg_1
 .if_end@11:
    LDA   #$65
    LDY   #$00

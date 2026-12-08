@@ -7,6 +7,11 @@ struct s5 { long a; unsigned char b; int c; };
 long g0 = 41;
 unsigned char g1 = 59;
 long g2 = 65;
+int tbox = 9;
+unsigned char tcount;
+signed char (*gp)(unsigned long, unsigned char, int, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 int ssum(const char *s [[c6502::inline_arg(text)]], unsigned char k) {
     int t = k;
     while (*s) t = t * 3 + (unsigned char)*s++;
@@ -24,6 +29,10 @@ int sfwd(unsigned char k, const char *s [[c6502::inline_arg(text)]]) {
     l0 += py + (((signed char)(p0)));
     return ((0) && ((!p1)));
 }
+signed char tail_g(void) { return gp((unsigned long)297, (unsigned char)36, (int)206, (unsigned char)117); }
+signed char tail_p(signed char (*f)(unsigned long, unsigned char, int, unsigned char)) { return f((unsigned long)297, (unsigned char)36, (int)206, (unsigned char)117); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 struct s4 f2(void) {
     long l0 = ((((g2) <= (g2))) || (((g1) < (g2))));
     unsigned int l1 = ((((g1) >= (g1))) - (g2));
@@ -51,7 +60,12 @@ struct s4 f2(void) {
     return ((int)(((l0) >= (p1))));
 }
 int main(void) {
+    gp = f3;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0(256, 62, 13, 90, 174);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
+    r ^= (long)tail_g() ^ (long)tail_p(f3) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

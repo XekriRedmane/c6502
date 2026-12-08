@@ -410,8 +410,7 @@ f1:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -526,8 +525,8 @@ f0:
    ROL
    STA   __local_f0__8
    SEC
-   LDA   #$00
-   SBC   __local_f0__8
+   EOR   #$FF
+   ADC   #$00
    STA   __local_f0__4
    LDA   #$00
    SBC   #$00

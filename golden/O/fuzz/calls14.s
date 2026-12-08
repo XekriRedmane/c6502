@@ -137,7 +137,7 @@ f2:
    SEC
    RTS
 .cmp_end@2:
-   CMP   #$01
+   CLC
    RTS
 
 f1:
@@ -172,7 +172,7 @@ f1:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   STA   __local_f1__0
+   PHA
    LDA   __zpabi_f1__p0_0
    STA   __local_f1__box2
    LDA   #$00
@@ -181,13 +181,12 @@ f1:
    LDA   #<__local_f1__box2
    JSR   f2@in
    DC.B  $1E, $43, $0B, $00
+   PLA
    BCC   .if_else@3
-   LDA   __local_f1__0
    CLC
    ADC   #$03
    JMP   .if_end@2
 .if_else@3:
-   LDA   __local_f1__0
    EOR   #$05
 .if_end@2:
    CLC

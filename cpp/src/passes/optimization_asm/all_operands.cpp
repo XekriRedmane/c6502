@@ -85,6 +85,9 @@ std::vector<const ir::Type_operand*> all_operands_in(const ir::Type_instruction&
       out = {&l.src, &l.dst};
       break;
     }
+    case K::JumpIndirect:
+      out = {&std::get<ir::JumpIndirect>(instr).src};
+      break;
     case K::Phi: {
       const auto& p = std::get<ir::Phi>(instr);
       out.push_back(&p.dst);

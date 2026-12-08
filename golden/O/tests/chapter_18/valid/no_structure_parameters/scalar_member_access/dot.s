@@ -85,7 +85,6 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; item test_auto@tail0 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
 ; item test_auto@run2 section=.text local=true zero=false
-; item test_auto@run2@run4 section=.text local=true zero=false
 ; item test_auto@run1 section=.text local=true zero=false
 ; item test_auto@run0 section=.text local=true zero=false
 ; item test_static section=.text local=false zero=false
@@ -101,8 +100,7 @@ get_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
+   STA   HARGS+17
    STA   HARGS+18
    LDA   #$A2
    STA   HARGS+19
@@ -430,15 +428,17 @@ test_auto@run3:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JMP   sdivmod32
 
 test_auto@run2:
    SUBROUTINE
 
-   JSR   test_auto@run2@run4
+   LDA   #$00
+   STA   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
    STY   HARGS+10
    STY   HARGS+11
    STY   HARGS+12
@@ -447,15 +447,6 @@ test_auto@run2:
    LDA   #$40
    STA   HARGS+15
    JMP   dmul
-
-test_auto@run2@run4:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   RTS
 
 test_auto@run1:
    SUBROUTINE
@@ -483,7 +474,9 @@ test_auto@run0:
    SUBROUTINE
 
    STA   HARGS+7
-   JSR   test_auto@run2@run4
+   LDA   #$00
+   STA   HARGS+8
+   STA   HARGS+9
    STA   HARGS+10
    LDA   #$20
    STA   HARGS+11

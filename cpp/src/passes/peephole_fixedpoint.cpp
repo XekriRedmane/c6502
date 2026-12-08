@@ -49,6 +49,7 @@
 #include "passes/and_sign_bit_branch.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_remat.h"
+#include "passes/branch_hoist.h"
 #include "passes/branch_invert.h"
 #include "passes/branch_thread.h"
 #include "passes/branch_through_jump.h"
@@ -81,6 +82,7 @@
 #include "passes/inc_low_byte_test.h"
 #include "passes/inc_peephole.h"
 #include "passes/index_inc_cmp_y.h"
+#include "passes/index_swap.h"
 #include "passes/ir_check.h"
 #include "passes/join_store.h"
 #include "passes/label_offset_fold.h"
@@ -152,6 +154,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        }},
       {"copied_y_index",
        [zp_cells, zp_addrs](P p) { return apply_copied_y_index(std::move(p), zp_addrs); }},
+      {"index_swap",
+       [zp_cells, zp_addrs](P p) { return apply_index_swap(std::move(p), zp_addrs); }},
       {"shift_in_a", [](P p) { return apply_shift_in_a(std::move(p)); }},
       {"redundant_load_after_rmw",
        [](P p) { return apply_redundant_load_after_rmw(std::move(p)); }},
@@ -207,9 +211,11 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        [ctx](P p) { return apply_redundant_compare(std::move(p), ctx); }},
       {"cmp_through_tmp_fold",
        [ctx, slots](P p) { return apply_cmp_through_tmp_fold(std::move(p), ctx, slots); }},
-      {"adc_commute", [ctx](P p) { return apply_adc_commute(std::move(p), ctx); }},
+      {"adc_commute",
+       [ctx, slots](P p) { return apply_adc_commute(std::move(p), ctx, slots); }},
       {"cmp_sbc_fusion", [](P p) { return apply_cmp_sbc_fusion(std::move(p)); }},
       {"dec_inc_branch_fold", [](P p) { return apply_dec_inc_branch_fold(std::move(p)); }},
+      {"branch_hoist", [](P p) { return apply_branch_hoist(std::move(p)); }},
       {"tail_call", [ctx](P p) { return apply_tail_call(std::move(p), ctx); }},
       {"tail_merge", [](P p) { return apply_tail_merge(std::move(p)); }},
       {"cross_jump", [](P p) { return apply_cross_jump(std::move(p)); }},

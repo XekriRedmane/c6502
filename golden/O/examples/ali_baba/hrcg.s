@@ -619,8 +619,7 @@ hrcg_init:
    LDA   HIRES
    LDA   #$00
    STA   hrcg
-   LDY   #$00
-   STY   hrcg+1
+   STA   hrcg+1
    STA   hrcg+2
    STA   hrcg_saved_valid
    STA   hrcg_saved_ch

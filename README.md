@@ -34,13 +34,19 @@ for call. Those runs use files that aren't in this repository (see
   routines (`mul16`, `udivmod16`, `asl16`, and so on), and so does
   `__c6502_bin_to_bcd` (`bin16_to_bcd`). The linker adds the ones a
   program calls from the runtime library
-  (cpp/src/passes/runtime_library.h). Every floating-point operation,
-  the 64-bit integer operations, and calling through a function
-  pointer call helpers (`fadd`, `mul64`, `icall`, and so on) that have
-  no 6502 code yet. A program that uses them links only when
-  `--defsym` gives each such helper's address, so you have to write
-  those helpers. The simulator runs its own versions of them, written
-  in C++, which is how the tests run such programs.
+  (cpp/src/passes/runtime_library.h). Every floating-point operation
+  and the 64-bit integer operations call helpers (`fadd`, `mul64`, and
+  so on) that have no 6502 code yet. A program that uses them links
+  only when `--defsym` gives each such helper's address, so you have
+  to write those helpers. The simulator runs its own versions of them,
+  written in C++, which is how the tests run such programs.
+- The linker can't link a unit compiled with `-O` in which a function
+  calls through a function pointer. Under `-O` the linker gives every
+  function a private pool of zero-page bytes, shared with the functions
+  that can't be running at the same time, and it can't tell which
+  functions a call through a pointer reaches. Such a program links
+  when its units are compiled without `-O`, or when another assembler
+  takes the `-S` text.
 - There's no startup code. Something has to set the soft stack
   pointer `SSP`, call `__zp_init`, and then call `main` (see
   [Zero page](#zero-page) below).

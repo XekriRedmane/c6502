@@ -24,8 +24,7 @@ target:
 
    LDA   #$00
    STA   __local_target__counter_0
-   LDY   #$00
-   STY   __local_target__counter_1
+   STA   __local_target__counter_1
 .loop@0_start:
    LDA   __local_target__counter_0
    CMP   #$0A

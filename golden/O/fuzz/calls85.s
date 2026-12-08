@@ -245,8 +245,7 @@ f2:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -291,8 +290,7 @@ f1:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   __local_f1__it_1
@@ -303,8 +301,7 @@ f1:
    STA   __local_f1__l0
    LDA   #$00
    STA   __local_f1__it_0
-   LDY   #$00
-   STY   __local_f1__it_1
+   STA   __local_f1__it_1
 .loop@0_start:
    LDA   __local_f1__it_0
    CMP   #$03

@@ -135,10 +135,9 @@ check:
    CMP   __local_check__v1
    LDA   #$00
    ROL
-   STA   __local_check__0
-   LDA   __local_check__v1
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   __local_check__v1
    STA   HARGS+4
    LDA   #$00
    SBC   #$00

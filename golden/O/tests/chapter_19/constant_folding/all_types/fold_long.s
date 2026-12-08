@@ -21,9 +21,9 @@ DPTR	EQU	$24
 ; def target_sub params= locals= indirect=false in_cycle=false
 ; call main -> target_add
 ; item target_add section=.text local=false zero=false
-; item target_sub section=.text local=false zero=false
-; item target_mult section=.text local=false zero=false into=target_mult@tail1
-; item target_mult@tail1 section=.text local=true zero=false
+; item target_sub section=.text local=false zero=false into=target_sub@tail1
+; item target_sub@tail1 section=.text local=true zero=false
+; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
 ; item target_complement section=.text local=false zero=false
@@ -64,6 +64,10 @@ target_sub:
    LDA   #$0B
    STA   HARGS+9
    LDA   #$00
+
+target_sub@tail1:
+   SUBROUTINE
+
    STA   HARGS+10
    STA   HARGS+11
    RTS
@@ -75,10 +79,6 @@ target_mult:
    STA   HARGS+8
    LDY   #$00
    STY   HARGS+9
-
-target_mult@tail1:
-   SUBROUTINE
-
    STY   HARGS+10
    STA   HARGS+11
    RTS
@@ -116,8 +116,7 @@ target_complement:
    STA   HARGS+8
    LDA   #$AA
    STA   HARGS+9
-   LDY   #$AA
-   JMP   target_mult@tail1
+   JMP   target_sub@tail1
 
 target_neg:
    SUBROUTINE
@@ -126,8 +125,7 @@ target_neg:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   JMP   target_mult@tail1
+   JMP   target_sub@tail1
 
 target_not:
    SUBROUTINE

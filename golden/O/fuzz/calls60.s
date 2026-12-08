@@ -160,8 +160,7 @@ f4:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    PLA
    TAY
@@ -260,7 +259,7 @@ f2:
    SEC
    RTS
 .cmp_end@6:
-   CMP   #$01
+   CLC
    RTS
 .sx_neg@2:
    LDA   #$FF
@@ -515,15 +514,14 @@ f0:
    ADC   __local_f0__r_2
    CLC
    ADC   __local_f0__l0
-   STA   __local_f0__l0
+   PHA
    JSR   f2
+   PLA
    BCC   .if_else@17
-   LDA   __local_f0__l0
    CLC
    ADC   #$03
    JMP   .if_end@16
 .if_else@17:
-   LDA   __local_f0__l0
    EOR   #$05
 .if_end@16:
    STA   __local_f0__l0

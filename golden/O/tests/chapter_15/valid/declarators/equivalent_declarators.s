@@ -191,8 +191,7 @@ test_array_of_pointers:
 .if_end@4:
    LDA   #$00
    STA   __local_test_array_of_pointers__2
-   DEY
-   STY   __local_test_array_of_pointers__i_1
+   STA   __local_test_array_of_pointers__i_1
 .loop@2_start:
    LDA   __local_test_array_of_pointers__2
    CMP   #$03

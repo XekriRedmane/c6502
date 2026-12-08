@@ -412,8 +412,7 @@ f16:
    TAX
    LDA   #$00
    STA   gs7+4
-   DEY
-   STY   gs7+5
+   STA   gs7+5
    STA   gs7+6
    TXA
    STA   gs7+3
@@ -441,7 +440,7 @@ f16:
 .carry_inc@0:
 .default@10:
 .switch@5_break:
-   LDY   #$00
+   DEY
    LDA   (gp8),Y
    CLC
    ADC   z4

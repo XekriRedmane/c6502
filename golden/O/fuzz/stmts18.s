@@ -566,9 +566,9 @@ f26:
    LDA   __zpabi_f26__p29_0
    EOR   #$81
    STA   __local_f26__p29
-   LDA   g2
+   EOR   #$FF
    SEC
-   SBC   __local_f26__p29
+   ADC   g2
    STA   __zpabi_mix__v_0
    LDA   g2+1
    SBC   __zpabi_f26__p29_1
@@ -588,9 +588,9 @@ f26:
    LDA   g2
    EOR   #$05
    STA   g2
-   LDA   g1
+   EOR   #$FF
    SEC
-   SBC   g2
+   ADC   g1
    STA   ga7+2
    TYA
    SBC   g2+1
@@ -744,8 +744,7 @@ main:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDY   #$7F
    STY   HARGS+4

@@ -343,8 +343,10 @@ std::string run_pointer_self_store_drop(asm_ast::Program input,
 }
 
 std::string run_adc_commute(asm_ast::Program input, const AsmContext& ctx,
-                            const json::Value&, const json::Value&) {
-  return asdl::dump(apply_adc_commute(std::move(input), ctx));
+                            const json::Value&, const json::Value& kwargs) {
+  const auto slots =
+      capture_args::symbol_addrs(capture_args::kwarg(kwargs, "zp_slot_symbols"));
+  return asdl::dump(apply_adc_commute(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_cmp_sbc_fusion(asm_ast::Program input, const AsmContext&,

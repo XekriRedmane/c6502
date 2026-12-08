@@ -39,7 +39,6 @@ const std::set<std::string, std::less<>>& helper_names() {
     for (const char* op : {"mul", "udivmod", "sdivmod", "asl", "asr", "lsr"}) {
       for (const char* width : {"8", "16", "32", "64"}) out.insert(std::string(op) + width);
     }
-    out.insert("icall");
     for (const char* t : {"f", "d"}) {
       for (const char* op : {"add", "sub", "mul", "div", "lt", "le"})
         out.insert(std::string(t) + op);
@@ -52,6 +51,47 @@ const std::set<std::string, std::less<>>& helper_names() {
     return out;
   }();
   return names;
+}
+
+struct Instr {
+  std::int64_t off;
+  const opcodes::Entry* entry;
+};
+
+// Returns the instructions of code section `sec`, in order. A byte that
+// is no opcode is stepped over, and so are the bytes from a `$d` mapping
+// symbol to the next `$c`, which hold a jump table. `symbols` may hold
+// the symbols of other sections too.
+std::vector<Instr> decode(const elf::Section& sec, const std::vector<elf::SymbolPtr>& symbols) {
+  std::vector<std::pair<std::int64_t, std::string>> mapping;
+  for (const elf::SymbolPtr& s : symbols) {
+    if (s->section.get() == &sec && (s->name == "$c" || s->name == "$d")) {
+      mapping.emplace_back(s->value, s->name);
+    }
+  }
+  std::sort(mapping.begin(), mapping.end());
+  const auto in_data = [&](std::int64_t off) {
+    std::string_view state = "$c";
+    for (const auto& [at, name] : mapping) {
+      if (at > off) break;
+      state = name;
+    }
+    return state == "$d";
+  };
+  std::vector<Instr> instrs;
+  const auto len = static_cast<std::int64_t>(sec.data.size());
+  std::int64_t off = 0;
+  while (off < len) {
+    const auto byte = static_cast<std::uint8_t>(sec.data[static_cast<std::size_t>(off)]);
+    const opcodes::Entry* entry = in_data(off) ? nullptr : opcodes::decode(byte);
+    if (entry == nullptr) {
+      ++off;
+      continue;
+    }
+    instrs.push_back({off, entry});
+    off += opcodes::size(entry->mode);
+  }
+  return instrs;
 }
 
 std::string undefined_hint(const std::string& name) {
@@ -151,50 +191,24 @@ std::int64_t relax(const elf::SectionPtr& sec, const std::vector<elf::SymbolPtr>
   for (const elf::SymbolPtr& s : symbols) {
     if (s->section == sec) own.push_back(s);
   }
-  std::vector<std::pair<std::int64_t, std::string>> mapping;
-  for (const elf::SymbolPtr& s : own) {
-    if (s->name == "$c" || s->name == "$d") mapping.emplace_back(s->value, s->name);
-  }
-  std::sort(mapping.begin(), mapping.end());
   std::unordered_map<std::int64_t, elf::Reloc*> relocs;
   for (elf::Reloc& r : sec->relocs) relocs[r.offset] = &r;
   const auto reloc_at = [&](std::int64_t off) -> elf::Reloc* {
     const auto it = relocs.find(off);
     return it == relocs.end() ? nullptr : it->second;
   };
-  const auto in_data = [&](std::int64_t off) {
-    std::string_view state = "$c";
-    for (const auto& [at, name] : mapping) {
-      if (at > off) break;
-      state = name;
-    }
-    return state == "$d";
-  };
 
-  struct Instr {
-    std::int64_t off;
-    const opcodes::Entry* entry;
-  };
-  std::vector<Instr> instrs;
+  const std::vector<Instr> instrs = decode(*sec, own);
   std::set<std::int64_t> shorten;
   const auto len = static_cast<std::int64_t>(data.size());
-  std::int64_t off = 0;
-  while (off < len) {
-    const auto byte = static_cast<std::uint8_t>(data[static_cast<std::size_t>(off)]);
-    const opcodes::Entry* entry = in_data(off) ? nullptr : opcodes::decode(byte);
-    if (entry == nullptr) {
-      ++off;
-      continue;
-    }
-    instrs.push_back({off, entry});
-    const elf::Reloc* r = reloc_at(off + 1);
-    const std::optional<opcodes::Mode> zp_mode = opcodes::zp_form(entry->mode);
+  for (const Instr& in : instrs) {
+    const elf::Reloc* r = reloc_at(in.off + 1);
+    const std::optional<opcodes::Mode> zp_mode = opcodes::zp_form(in.entry->mode);
     if (r != nullptr && r->type == elf::R_MOS_ADDR16 && zp_mode &&
-        opcodes::opcode(entry->mnemonic, *zp_mode)) {
+        opcodes::opcode(in.entry->mnemonic, *zp_mode)) {
       const std::optional<std::int64_t> v = value_of(r->symbol);
-      if (v && 0 <= *v + r->addend && *v + r->addend <= 0xFF) shorten.insert(off);
+      if (v && 0 <= *v + r->addend && *v + r->addend <= 0xFF) shorten.insert(in.off);
     }
-    off += opcodes::size(entry->mode);
   }
   if (shorten.empty()) return 0;
   std::vector<std::int64_t> deleted;
@@ -243,9 +257,30 @@ std::int64_t relax(const elf::SectionPtr& sec, const std::vector<elf::SymbolPtr>
   return static_cast<std::int64_t>(deleted.size());
 }
 
+std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
+                                              const std::vector<elf::SymbolPtr>& symbols) {
+  std::vector<const elf::Reloc*> out;
+  if (sec.type == elf::SHT_NOBITS || (sec.flags & elf::SHF_EXECINSTR) == 0) return out;
+  std::unordered_map<std::int64_t, const elf::Reloc*> relocs;
+  for (const elf::Reloc& r : sec.relocs) relocs[r.offset] = &r;
+  for (const Instr& in : decode(sec, symbols)) {
+    if (in.entry->mnemonic != std::string_view("JMP") || in.entry->mode != opcodes::Mode::kInd) {
+      continue;
+    }
+    const auto it = relocs.find(in.off + 1);
+    if (it != relocs.end() && it->second->type == elf::R_MOS_ADDR16) out.push_back(it->second);
+  }
+  return out;
+}
+
 std::string relocate(const Placed& p, const Resolver& resolver, const std::string& path) {
   const elf::Section& sec = *p.section;
   std::string data = sec.type != elf::SHT_NOBITS ? prefix(sec.data, p.size) : std::string();
+  std::set<const elf::Reloc*> jumps;
+  for (const elf::Reloc* r :
+       indirect_jumps(sec, resolver.objects().at(static_cast<std::size_t>(p.unit)).second.symbols)) {
+    jumps.insert(r);
+  }
   for (const elf::Reloc& r : sec.relocs) {
     if (r.offset >= p.size) {
       continue;
@@ -258,6 +293,17 @@ std::string relocate(const Placed& p, const Resolver& resolver, const std::strin
         if (!(0 <= v && v <= 0xFFFF)) {
           throw link_error(where() + ": address $" + pyrepr::hex(v, 0) + " of `" + r.symbol->name +
                            "` is out of range");
+        }
+        if (jumps.contains(&r) && (v & 0xFF) == 0xFF) {
+          const std::string operand =
+              r.symbol->name + (r.addend != 0 ? (r.addend > 0 ? "+" : "") + pyrepr::integer(r.addend) : "");
+          throw link_error(where() + ": `JMP (" + operand + ")` reads its target from $" +
+                           pyrepr::hex(v, 4) + ", and the NMOS 6502 takes the high byte of a "
+                           "`JMP (addr)` target from the start of the page when addr's low byte is "
+                           "$FF, here from $" + pyrepr::hex(v & 0xFF00, 4) +
+                           ". The linker moves the objects it places off such addresses, but `" +
+                           r.symbol->name + "` is at a fixed address or where the layout can't "
+                           "move it, so give it an address whose low byte isn't $FF");
         }
         const auto u = static_cast<unsigned>(v);
         overwrite(data, r.offset,

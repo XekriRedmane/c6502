@@ -309,8 +309,7 @@ f20:
    STA   HARGS+8
    LDA   #$FF
    STA   HARGS+9
-   LDY   #$FF
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

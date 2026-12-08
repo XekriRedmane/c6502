@@ -126,8 +126,7 @@ __local_rec__4	EQU	$A6
 ; item rec section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
-; item f2 section=.text local=false zero=false into=f2@tail0
-; item f2@tail0 section=.text local=true zero=false
+; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -685,15 +684,11 @@ f2:
    ORA   HARGS+11
    ORA   HARGS+10
    ORA   HARGS+9
-
-f2@tail0:
-   SUBROUTINE
-
    BEQ   .cmp_end@9
    SEC
    RTS
 .cmp_end@9:
-   CMP   #$01
+   CLC
    RTS
 
 f1:
@@ -981,7 +976,12 @@ f0:
    LDA   g1+1
    SBC   __local_f0__0
    ORA   __local_f0__pc
-   JMP   f2@tail0
+   BEQ   .cmp_end@34
+   SEC
+   RTS
+.cmp_end@34:
+   CLC
+   RTS
 
 main:
    SUBROUTINE

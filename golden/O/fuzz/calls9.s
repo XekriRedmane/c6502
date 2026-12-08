@@ -312,7 +312,7 @@ f3:
    STA   __local_f3__l0_2
    STA   __local_f3__l0_3
    STA   __local_f3__it_0
-   STY   __local_f3__it_1
+   STA   __local_f3__it_1
 .loop@0_start:
    LDA   __local_f3__it_0
    CMP   #$03
@@ -576,9 +576,9 @@ f1:
    JSR   mul8
    LDA   HARGS+2
    STA   $80
-   LDA   g1
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   g1
    STA   $C0
    JSR   f5
    EOR   $C0

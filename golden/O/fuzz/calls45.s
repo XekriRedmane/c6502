@@ -606,8 +606,7 @@ f2:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -698,10 +697,9 @@ f1:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   $80
-   LDA   $82
+   EOR   #$FF
    SEC
-   SBC   $80
+   ADC   $82
    STA   $C0
    LDY   #$09
    LDA   (FP),Y

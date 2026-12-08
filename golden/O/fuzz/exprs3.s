@@ -9,7 +9,7 @@ __local_check__r_2	EQU	$83
 __local_check__r_1	EQU	$84
 __local_check__r_0	EQU	$85
 __local_check__0	EQU	$86
-__local_check__1	EQU	$87
+__local_check__3	EQU	$89
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4 indirect=false in_cycle=false
@@ -112,10 +112,9 @@ check:
    ASL
    TYA
    ROL
-   STA   __local_check__r_3
-   LDA   v0
+   EOR   #$FF
    CLC
-   SBC   __local_check__r_3
+   ADC   v0
    LDA   v0+1
    SBC   #$00
    TYA
@@ -171,25 +170,24 @@ check:
    LDA   v2
    SEC
    SBC   __local_check__r_0
-   TAX
+   STA   __local_check__3
    TYA
    SBC   __local_check__r_1
-   PHA
+   TAX
    TYA
    SBC   __local_check__r_2
-   STA   __local_check__1
+   PHA
    TYA
    SBC   __local_check__r_3
    STA   __local_check__0
    LDA   v4
    AND   v2
-   STA   __local_check__r_0
-   TXA
+   EOR   #$FF
    CLC
-   SBC   __local_check__r_0
-   PLA
+   ADC   __local_check__3
+   TXA
    SBC   #$00
-   LDA   __local_check__1
+   PLA
    SBC   #$00
    LDA   __local_check__0
    SBC   #$00

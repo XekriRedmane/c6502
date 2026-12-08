@@ -623,10 +623,9 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    STA   HARGS+4
    INY
@@ -726,12 +725,11 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
-   DEY
+   LDY   #$FF
    STY   HARGS+5
    STY   HARGS+6
    STA   HARGS+7
@@ -985,8 +983,7 @@ f0:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8

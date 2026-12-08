@@ -63,6 +63,60 @@ TEST_CASE("branch_known_a drops a load of the 0 that Z=1 says A holds") {
   }
 }
 
+TEST_CASE("branch_known_a stores A where a register loaded with A's value is stored") {
+  // `resurrect`'s `LDA #0; STA m; LDY #0; STY n` after a loop.
+  const std::string head = kLda0 + kStaY;
+  const std::string kStaZ = R"(Mov(Reg(A) Data("z" 0) false) )";
+  SUBCASE("LDY #k; STY m") {
+    CHECK(run(head + R"(Mov(Imm(0) Reg(Y) false) Mov(Reg(Y) Data("z" 0) false) )" + kRet) ==
+          expect(head + kStaZ + kRet));
+  }
+  SUBCASE("LDX #k; STX m") {
+    CHECK(run(head + R"(Mov(Imm(0) Reg(X) false) Mov(Reg(X) Data("z" 0) false) )" + kRet) ==
+          expect(head + kStaZ + kRet));
+  }
+  SUBCASE("kept where Y is read after the store") {
+    const std::string text = head + R"(Mov(Imm(0) Reg(Y) false) Mov(Reg(Y) Data("z" 0) false) )" +
+                             R"(Mov(Reg(Y) Data("w" 0) false) )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept for another value") {
+    const std::string text =
+        head + R"(Mov(Imm(1) Reg(Y) false) Mov(Reg(Y) Data("z" 0) false) )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept where a branch reads the load's flags and A's are other") {
+    // A holds 3 after `CMP #3; BNE`, but N and Z come from the compare.
+    const std::string text = kLdaX + R"(Compare(Reg(A) Imm(3)) Branch(NE ".t") )" +
+                             R"(Mov(Imm(3) Reg(Y) false) Mov(Reg(Y) Data("z" 0) false) )" +
+                             R"(Branch(MI ".t") Label(".t") )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("branch_known_a sets the carry of a CMP #k of a known A whose N and Z are dead") {
+  // `return --cnt != 0` in a function that returns in carry, as
+  // `sfx_drain` does. With the CMP a CLC, the LDA after the DEC goes.
+  const std::string kRetC = "Return(false false true) ";
+  const std::string dec = R"(Dec(Data("c" 0)) Mov(Data("c" 0) Reg(A) false) Branch(EQ ".z") )";
+  SUBCASE("CLC where A < k, and the load after the DEC dropped") {
+    CHECK(run(dec + "SetCarry " + kRetC + R"(Label(".z") Compare(Reg(A) Imm(1)) )" + kRetC) ==
+          expect(R"(Dec(Data("c" 0)) Branch(EQ ".z") SetCarry )" + kRetC +
+                 R"(Label(".z") ClearCarry )" + kRetC));
+  }
+  SUBCASE("SEC where A >= k") {
+    CHECK(run(dec + "SetCarry " + kRetC + R"(Label(".z") Compare(Reg(A) Imm(0)) )" + kRetC) ==
+          expect(R"(Dec(Data("c" 0)) Branch(EQ ".z") SetCarry )" + kRetC +
+                 R"(Label(".z") SetCarry )" + kRetC));
+  }
+  SUBCASE("kept where a branch reads its Z") {
+    const std::string text = dec + "SetCarry " + kRetC +
+                             R"(Label(".z") Compare(Reg(A) Imm(1)) Branch(EQ ".u") Label(".u") )" +
+                             kRetC;
+    CHECK(run(text) == expect(text));
+  }
+}
+
 TEST_CASE("branch_known_a uses the k of a CMP #k only where N and Z are dead") {
   const std::string cmp = kLdaX + R"(Compare(Reg(A) Imm(3)) Branch(EQ ".t") )" + kRet +
                           R"(Label(".t") Mov(Imm(3) Reg(A) false) )" + kStaY;

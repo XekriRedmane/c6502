@@ -222,6 +222,7 @@ struct RotateLeft;
 struct RotateRight;
 struct Label;
 struct Jump;
+struct JumpIndirect;
 struct Branch;
 struct JumpTable;
 struct Compare;
@@ -230,7 +231,7 @@ struct LoadAddress;
 struct Comment;
 struct Blank;
 struct XToStackPointer;
-using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, InlineValues, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, SetInterruptDisable, ClearInterruptDisable, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
+using Type_instruction = std::variant<Mov, Return, Add, Sub, Call, InlineBytes, InlineValues, StackPointerToX, ClearCarry, SetCarry, Inc, Dec, Push, Pop, SetDecimal, ClearDecimal, PushStatus, PullStatus, SetInterruptDisable, ClearInterruptDisable, Xor, And, Or, ArithmeticShiftLeft, LogicalShiftRight, RotateLeft, RotateRight, Label, Jump, JumpIndirect, Branch, JumpTable, Compare, BitTest, LoadAddress, Comment, Blank, XToStackPointer>;
 struct Mov {
   Type_operand src;
   Type_operand dst;
@@ -343,6 +344,10 @@ struct Label {
 struct Jump {
   std::string target;
   bool operator==(const Jump& other) const;
+};
+struct JumpIndirect {
+  Type_operand src;
+  bool operator==(const JumpIndirect& other) const;
 };
 struct Branch {
   Type_condition cond;
@@ -468,6 +473,7 @@ enum class Kind_instruction : std::uint8_t {
   RotateRight,
   Label,
   Jump,
+  JumpIndirect,
   Branch,
   JumpTable,
   Compare,
@@ -727,6 +733,9 @@ inline bool Label::operator==(const Label& other) const {
 inline bool Jump::operator==(const Jump& other) const {
   return target == other.target;
 }
+inline bool JumpIndirect::operator==(const JumpIndirect& other) const {
+  return src == other.src;
+}
 inline bool Branch::operator==(const Branch& other) const {
   return cond == other.cond
       && target == other.target;
@@ -867,6 +876,8 @@ void write(::c6502::asdl::Writer& w, const Label& v);
 Label read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Label>);
 void write(::c6502::asdl::Writer& w, const Jump& v);
 Jump read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Jump>);
+void write(::c6502::asdl::Writer& w, const JumpIndirect& v);
+JumpIndirect read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<JumpIndirect>);
 void write(::c6502::asdl::Writer& w, const Branch& v);
 Branch read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Branch>);
 void write(::c6502::asdl::Writer& w, const JumpTable& v);
@@ -986,6 +997,7 @@ void repr(std::string& out, const RotateLeft& v);
 void repr(std::string& out, const RotateRight& v);
 void repr(std::string& out, const Label& v);
 void repr(std::string& out, const Jump& v);
+void repr(std::string& out, const JumpIndirect& v);
 void repr(std::string& out, const Branch& v);
 void repr(std::string& out, const JumpTable& v);
 void repr(std::string& out, const Compare& v);
@@ -1072,6 +1084,7 @@ void pretty(std::string& out, const RotateLeft& v, int depth);
 void pretty(std::string& out, const RotateRight& v, int depth);
 void pretty(std::string& out, const Label& v, int depth);
 void pretty(std::string& out, const Jump& v, int depth);
+void pretty(std::string& out, const JumpIndirect& v, int depth);
 void pretty(std::string& out, const Branch& v, int depth);
 void pretty(std::string& out, const JumpTable& v, int depth);
 void pretty(std::string& out, const Compare& v, int depth);

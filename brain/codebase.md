@@ -22,6 +22,7 @@
 - [[codebase/object-sizes]]
 - [[codebase/parallel-agents]]
 - [[codebase/partial-commits]]
+- [[codebase/placement-of-statics]]
 - [[codebase/peephole-convergence]]
 - [[codebase/pointer-loads]]
 - [[codebase/reducing-ir-check-failures]]

@@ -80,8 +80,7 @@ get_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
+   STA   HARGS+17
    STA   HARGS+18
    LDA   #$A2
    STA   HARGS+19

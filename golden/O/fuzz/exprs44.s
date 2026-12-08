@@ -62,9 +62,9 @@ check:
 
    STA   __local_check__v0_0
    STX   __local_check__v0_1
-   LDA   __zpabi_check__v2_0
+   EOR   #$FF
    CLC
-   SBC   __local_check__v0_0
+   ADC   __zpabi_check__v2_0
    LDA   __zpabi_check__v2_1
    SBC   __local_check__v0_1
    LDA   #$00

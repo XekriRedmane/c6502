@@ -183,8 +183,7 @@ main:
    STA   __local_main__9
    LDA   #$00
    STA   __local_main__8
-   LDY   #$00
-   STY   __local_main__j_1
+   STA   __local_main__j_1
 .loop@3_start:
    LDA   __local_main__8
    CMP   #$05

@@ -624,8 +624,7 @@ pass_and_return_regs:
    STA   __local_pass_and_return_regs__retval+11
    LDA   #$00
    STA   __local_pass_and_return_regs__retval+12
-   LDY   #$00
-   STY   __local_pass_and_return_regs__retval+13
+   STA   __local_pass_and_return_regs__retval+13
    STA   __local_pass_and_return_regs__retval+14
    JMP   .xjump@1
 

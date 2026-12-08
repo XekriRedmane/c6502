@@ -349,10 +349,9 @@ main:
 .carry_inc@1:
    LDY   #$00
    LDA   (gp8),Y
-   STA   __local_main__0
-   LDA   #$80
+   EOR   #$FF
    SEC
-   SBC   __local_main__0
+   ADC   #$80
    STA   __local_main__1
    LDA   #$00
    SBC   #$00

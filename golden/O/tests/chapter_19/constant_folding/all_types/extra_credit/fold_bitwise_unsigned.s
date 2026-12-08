@@ -106,8 +106,7 @@ target_shift_ulong_right:
    STA   HARGS+8
    LDY   #$08
    STY   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

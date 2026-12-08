@@ -181,10 +181,9 @@ check:
    SBC   __local_check__r_1
    TYA
    ADC   #$00
-   STA   __local_check__r_1
    SEC
-   LDA   #$00
-   SBC   __local_check__r_1
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__r_0
    LDA   #$00
    SBC   #$00

@@ -18,7 +18,6 @@ __zpabi_mix__v_0	EQU	$84
 __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
-__local_main__1	EQU	$89
 __local_main__l34	EQU	$8B
 __local_f24__2	EQU	$8E
 __local_f24__3	EQU	$8F
@@ -448,10 +447,9 @@ main:
    JSR   fin1@run1
    LDY   #$00
    LDA   (gp8),Y
-   STA   __local_main__1
    SEC
-   LDA   #$00
-   SBC   __local_main__1
+   EOR   #$FF
+   ADC   #$00
    STA   gs7+1
    LDX   #$07
 .main@reroll@0:

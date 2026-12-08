@@ -52,8 +52,7 @@ main:
    STA   __local_main__3
    LDA   #$00
    STA   __local_main__2
-   TAX
-   STX   __local_main__j_0
+   STA   __local_main__j_0
 .loop@1_start:
    LDA   __local_main__2
    CMP   #$04
@@ -102,8 +101,7 @@ main:
 .loop@0_break:
    LDA   #$00
    STA   __local_main__4
-   LDY   #$00
-   STY   __local_main__i_1
+   STA   __local_main__i_1
 .loop@2_start:
    LDA   __local_main__4
    CMP   #$02
@@ -126,8 +124,7 @@ main:
    STA   __local_main__3
    LDA   #$00
    STA   __local_main__j_0
-   LDY   #$00
-   STY   __local_main__j_1
+   STA   __local_main__j_1
 .loop@3_start:
    LDA   __local_main__j_0
    CMP   #$03

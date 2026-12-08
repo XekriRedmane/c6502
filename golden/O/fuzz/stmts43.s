@@ -228,8 +228,7 @@ f12:
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   LDY   #$00
-   STY   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_2
    JSR   fin0@run1
    JMP   .if_end@3
 .if_else@4:

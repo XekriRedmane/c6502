@@ -7,6 +7,11 @@ struct s5 { long a; unsigned char b; int c; };
 unsigned long g0 = 128;
 signed char g1 = 155;
 long g2 = 62;
+int tbox = 9;
+unsigned char tcount;
+unsigned long (*gp)(signed char, long, unsigned long, unsigned char, unsigned char);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 [[c6502::preserves_x]] unsigned long f5(signed char p0, long p1, unsigned long p2, unsigned char p3, unsigned char py) {
     unsigned int l0 = p0;
     unsigned int l1 = (!100);
@@ -14,6 +19,10 @@ long g2 = 62;
     l0 += py + (((g2) >> ((p2) & 7)));
     return p1;
 }
+unsigned long tail_g(void) { return gp((signed char)176, (long)17, (unsigned long)58, (unsigned char)51, (unsigned char)285); }
+unsigned long tail_p(unsigned long (*f)(signed char, long, unsigned long, unsigned char, unsigned char)) { return f((signed char)176, (long)17, (unsigned long)58, (unsigned char)51, (unsigned char)285); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 bool f4(unsigned int p0, register unsigned int p1, long p2, unsigned int p3 [[c6502::inline_arg(self_contained)]]) {
     long l0 = ((((g2) << ((g0) & 7))) >= (((0) == (g0))));
     long l1 = ((((g1) | (p2))) > (((3) != (g2))));
@@ -65,7 +74,12 @@ static unsigned long f0(const char *ps [[c6502::inline_arg(text)]], register uns
     return p1;
 }
 int main(void) {
+    gp = f5;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0("\xC1\xFF", 91, true, 29);
     r ^= (long)g0 ^ (long)g1 ^ (long)g2;
+    r ^= (long)tail_g() ^ (long)tail_p(f5) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

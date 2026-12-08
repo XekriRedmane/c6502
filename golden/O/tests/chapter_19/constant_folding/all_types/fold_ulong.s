@@ -22,19 +22,20 @@ DPTR	EQU	$24
 ; def target_sub params= locals= indirect=false in_cycle=false
 ; call main -> target_add
 ; call main -> target_sub
-; item target_add section=.text local=false zero=false into=target_add@tail1
-; item target_add@tail1 section=.text local=true zero=false into=target_add@tail1@tail3
-; item target_add@tail1@tail3 section=.text local=true zero=false
-; item target_sub section=.text local=false zero=false into=target_sub@tail0
-; item target_sub@tail0 section=.text local=true zero=false
-; item target_mult section=.text local=false zero=false
+; item target_add section=.text local=false zero=false into=target_add@tail3
+; item target_add@tail3 section=.text local=true zero=false into=target_add@tail0
+; item target_add@tail0 section=.text local=true zero=false
+; item target_sub section=.text local=false zero=false into=target_sub@tail2
+; item target_sub@tail2 section=.text local=true zero=false
+; item target_mult section=.text local=false zero=false into=target_mult@tail4
+; item target_mult@tail4 section=.text local=true zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
 ; item target_complement section=.text local=false zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
-; item target_eq section=.text local=false zero=false into=target_eq@tail2
-; item target_eq@tail2 section=.text local=true zero=false
+; item target_eq section=.text local=false zero=false into=target_eq@tail1
+; item target_eq@tail1 section=.text local=true zero=false
 ; item target_neq section=.text local=false zero=false
 ; item target_gt section=.text local=false zero=false
 ; item target_ge section=.text local=false zero=false
@@ -50,18 +51,17 @@ target_add:
 
    LDA   #$09
 
-target_add@tail1:
+target_add@tail3:
    SUBROUTINE
 
    STA   HARGS+8
    LDA   #$00
-   STA   HARGS+9
-   LDY   #$00
 
-target_add@tail1@tail3:
+target_add@tail0:
    SUBROUTINE
 
-   STY   HARGS+10
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -70,14 +70,12 @@ target_sub:
 
    LDA   #$FE
 
-target_sub@tail0:
+target_sub@tail2:
    SUBROUTINE
 
    STA   HARGS+8
    LDA   #$FF
-   STA   HARGS+9
-   LDY   #$FF
-   JMP   target_add@tail1@tail3
+   JMP   target_add@tail0
 
 target_mult:
    SUBROUTINE
@@ -85,8 +83,14 @@ target_mult:
    LDA   #$00
    STA   HARGS+8
    LDY   #$00
+
+target_mult@tail4:
+   SUBROUTINE
+
    STY   HARGS+9
-   JMP   target_add@tail1@tail3
+   STY   HARGS+10
+   STA   HARGS+11
+   RTS
 
 target_div:
    SUBROUTINE
@@ -94,26 +98,25 @@ target_div:
    LDA   #$99
    STA   HARGS+8
    LDY   #$99
-   STY   HARGS+9
-   JMP   target_add@tail1@tail3
+   JMP   target_mult@tail4
 
 target_rem:
    SUBROUTINE
 
    LDA   #$04
-   JMP   target_add@tail1
+   JMP   target_add@tail3
 
 target_complement:
    SUBROUTINE
 
    LDA   #$FE
-   JMP   target_sub@tail0
+   JMP   target_sub@tail2
 
 target_neg:
    SUBROUTINE
 
    LDA   #$A4
-   JMP   target_sub@tail0
+   JMP   target_sub@tail2
 
 target_not:
    SUBROUTINE
@@ -125,7 +128,7 @@ target_not:
 target_eq:
    SUBROUTINE
 
-target_eq@tail2:
+target_eq@tail1:
    SUBROUTINE
 
    LDX   #$00
@@ -135,17 +138,17 @@ target_eq@tail2:
 target_neq:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail1
 
 target_gt:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail1
 
 target_ge:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail1
 
 target_lt:
    SUBROUTINE
@@ -164,7 +167,7 @@ target_le:
 target_le2:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail1
 
 main:
    SUBROUTINE
@@ -180,7 +183,7 @@ main:
    CMP   #$09
    BEQ   .if_end@0
 .jcmp_skip@0:
-   JMP   target_eq@tail2
+   JMP   target_eq@tail1
 .if_end@0:
    JSR   target_sub
    LDX   #$00

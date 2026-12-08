@@ -93,11 +93,10 @@ main:
    CMP   __local_main__1
    TXA
    SBC   __local_main__0
-   BCC   .if_end@4
    LDX   #$00
+   BCC   .if_end@4
    LDA   #$05
    RTS
 .if_end@4:
-   LDX   #$00
    TXA
    RTS

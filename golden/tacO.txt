@@ -7983,7 +7983,7 @@ end
 job golden/fuzz/calls8.c
 run ["c6502", "golden/fuzz/calls8.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 6d79d06600242a710a2609b7142c78829a12f73a3fd5950d6bff720fbf5e0598 21241
+file out.txt sha256 0dea902ad27a308921da47e4ae1d0da2367003e0601129a4ea58dd034aec774d 26323
 end
 job golden/fuzz/calls9.c
 run ["c6502", "golden/fuzz/calls9.c", "--tac", "-O", "-o", "out.txt"]
@@ -8038,7 +8038,7 @@ end
 job golden/fuzz/calls19.c
 run ["c6502", "golden/fuzz/calls19.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 ac10830261611d5d45d58841190ec1e64c26aff986a63fa088d99ae1d8780251 21306
+file out.txt sha256 18eef9af0550655cf33f1167723133306299ecc1f1e8d0a15bc9bcc2c3677e77 27072
 end
 job golden/fuzz/calls20.c
 run ["c6502", "golden/fuzz/calls20.c", "--tac", "-O", "-o", "out.txt"]
@@ -8048,7 +8048,7 @@ end
 job golden/fuzz/calls21.c
 run ["c6502", "golden/fuzz/calls21.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 10926701de4902ae00291bacc534ae5441701b4d9ce0a688048a7d1402b9a80f 20930
+file out.txt sha256 34887aa0fd124c79f28d5c50eb5f89045d87cbec5d13543e26f0f43d1a7b3895 25946
 end
 job golden/fuzz/calls22.c
 run ["c6502", "golden/fuzz/calls22.c", "--tac", "-O", "-o", "out.txt"]
@@ -8058,7 +8058,7 @@ end
 job golden/fuzz/calls23.c
 run ["c6502", "golden/fuzz/calls23.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 53971b0ad99dad8c72668895aadf75efd1a660dc8765ae7c88f422d69fd80132 43440
+file out.txt sha256 2a37b686022d0a1f6f4bea0cf93bb62e344aba566bff7d7ee4d6e53c62c2efc5 48746
 end
 job golden/fuzz/calls24.c
 run ["c6502", "golden/fuzz/calls24.c", "--tac", "-O", "-o", "out.txt"]
@@ -8068,7 +8068,7 @@ end
 job golden/fuzz/calls25.c
 run ["c6502", "golden/fuzz/calls25.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 21797b9da9f398aa98f0fbe7a4477e1f39c435b48e0af392591e1bb809d66218 45489
+file out.txt sha256 b0afbe2fdca27eba223c771c3723a80db89c7ce874e90df710386b66c4eaaa5a 51445
 end
 job golden/fuzz/calls26.c
 run ["c6502", "golden/fuzz/calls26.c", "--tac", "-O", "-o", "out.txt"]
@@ -8078,7 +8078,7 @@ end
 job golden/fuzz/calls27.c
 run ["c6502", "golden/fuzz/calls27.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 8d024eae5dda43b54f08bad56042b98cf52cb0b3e074c036829605917d828187 17241
+file out.txt sha256 e70eb495fc0a1af8276c0da0bebf87a21739cdd53c636967cc028490b30d928d 22995
 end
 job golden/fuzz/calls28.c
 run ["c6502", "golden/fuzz/calls28.c", "--tac", "-O", "-o", "out.txt"]
@@ -8098,12 +8098,12 @@ end
 job golden/fuzz/calls31.c
 run ["c6502", "golden/fuzz/calls31.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 fb901b5362f617db044fbf78beb540a9917c2ec5ddfffe9ed1c902fa56425f20 8688
+file out.txt sha256 edd62227c24a7e639386082d133f1a40f8065b62cbbf6bc8346024685d7b97db 13693
 end
 job golden/fuzz/calls32.c
 run ["c6502", "golden/fuzz/calls32.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 768a29824e0938fdddc02072f1216b08a45b4b0128efe5d07cf752ff6db68022 12017
+file out.txt sha256 de895fa0f53a1eafbd21b373eb7e3cec5cca77ec0480fdb28995f483d8e1f421 17332
 end
 job golden/fuzz/calls33.c
 run ["c6502", "golden/fuzz/calls33.c", "--tac", "-O", "-o", "out.txt"]
@@ -8113,7 +8113,7 @@ end
 job golden/fuzz/calls34.c
 run ["c6502", "golden/fuzz/calls34.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 5fef669a707f329f4614d71e7bf069845f4a4f7748c2b2d7cae1903be9a70f10 34677
+file out.txt sha256 ae323e38003a92a414fbac0e450808e3b199438d9df42fe50c23848e6df827e8 40203
 end
 job golden/fuzz/calls35.c
 run ["c6502", "golden/fuzz/calls35.c", "--tac", "-O", "-o", "out.txt"]
@@ -8123,7 +8123,7 @@ end
 job golden/fuzz/calls36.c
 run ["c6502", "golden/fuzz/calls36.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 ea90fb60b2e84c92ca5be617c78d624eba43228cf305ca528627bd0e6ac4d68a 32100
+file out.txt sha256 3f51057337b356130e33046d9be7729e81d973ade1564d2ef6cf5133d04ea7e8 37102
 end
 job golden/fuzz/calls37.c
 run ["c6502", "golden/fuzz/calls37.c", "--tac", "-O", "-o", "out.txt"]
@@ -8148,7 +8148,7 @@ end
 job golden/fuzz/calls41.c
 run ["c6502", "golden/fuzz/calls41.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 95d107a28862ac85c5a9904d3ae1d64d6f59237d50eca4411d0158296ab78389 24647
+file out.txt sha256 481b94df41c051760ef1eb891c7098bee881deb1db69267b977ef384e4353eae 29723
 end
 job golden/fuzz/calls42.c
 run ["c6502", "golden/fuzz/calls42.c", "--tac", "-O", "-o", "out.txt"]
@@ -8163,7 +8163,7 @@ end
 job golden/fuzz/calls44.c
 run ["c6502", "golden/fuzz/calls44.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 b15dce0947d96c5340af5868da66ac4ce2f90a0356ae4c3e9fa1462d76b0f095 31627
+file out.txt sha256 55187c7086e9a0901ac0f4af153bb4305a985b7bb6f7a900b785a2ff7b9550c3 36241
 end
 job golden/fuzz/calls45.c
 run ["c6502", "golden/fuzz/calls45.c", "--tac", "-O", "-o", "out.txt"]
@@ -8173,12 +8173,12 @@ end
 job golden/fuzz/calls46.c
 run ["c6502", "golden/fuzz/calls46.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 97926abd0ab48278d28ca4aa5aba50fc42cdd0527d8309e8f891040aa766f6fb 18440
+file out.txt sha256 97bdd266171d80c598583284ff6562af84852f42dbc4f88543fe1fa49f8500be 23812
 end
 job golden/fuzz/calls47.c
 run ["c6502", "golden/fuzz/calls47.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 4e15a712343e7da9b2835fa0c5199e986c42a45fe5323286bd43c01060788bc1 25122
+file out.txt sha256 20e402b97b7b5f657e3054e0e641b82fbec84a03bbdb58cff54c9e25c44b9d33 29976
 end
 job golden/fuzz/calls48.c
 run ["c6502", "golden/fuzz/calls48.c", "--tac", "-O", "-o", "out.txt"]
@@ -8198,7 +8198,7 @@ end
 job golden/fuzz/calls51.c
 run ["c6502", "golden/fuzz/calls51.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 99ba03aed5626390ba1a98b06e1ca5a0c458b20757b40c420969afc28a55da74 24717
+file out.txt sha256 3b0a830340ad14c368fa26de3b356523dc18f36604a65ae1cb74c64764216bb6 30247
 end
 job golden/fuzz/calls52.c
 run ["c6502", "golden/fuzz/calls52.c", "--tac", "-O", "-o", "out.txt"]
@@ -8233,7 +8233,7 @@ end
 job golden/fuzz/calls58.c
 run ["c6502", "golden/fuzz/calls58.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 56c2887e462888bb349b6bad3bca443424701470bb8da5aa3e861b4c954d330e 15171
+file out.txt sha256 b9a997626ad31daeb8f835800350219224c98845d322520214a653725fb3ddee 19780
 end
 job golden/fuzz/calls59.c
 run ["c6502", "golden/fuzz/calls59.c", "--tac", "-O", "-o", "out.txt"]
@@ -8263,7 +8263,7 @@ end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 605a22d53a94ff2070fbfb5b750cb14cfcd2c3cb60fa9a9886976391a48fe561 12563
+file out.txt sha256 dfc6aed9725c9055482fed6c54329f8c5998916c4e19ddc24f54539fcaa8bf43 19276
 end
 job golden/fuzz/calls65.c
 run ["c6502", "golden/fuzz/calls65.c", "--tac", "-O", "-o", "out.txt"]
@@ -8283,12 +8283,12 @@ end
 job golden/fuzz/calls68.c
 run ["c6502", "golden/fuzz/calls68.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 a514a2580be740e39da4ac020fca9a3b89a1c936a7376ed77fb7025301454ca7 28112
+file out.txt sha256 3ba4e8aa97c94332c9a2fe4ee1b6f35a0924f8e2fb08eb7b2607b315f35e59b5 33585
 end
 job golden/fuzz/calls69.c
 run ["c6502", "golden/fuzz/calls69.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 77ea730f8b2becda724176f6b8cf6fa03988017c1ad8d889c79b34361774faaa 14926
+file out.txt sha256 bc583cf81ce270c10a60ddc359f226767e0f7034e2cc50ec0e0770633cd83c3a 20094
 end
 job golden/fuzz/calls70.c
 run ["c6502", "golden/fuzz/calls70.c", "--tac", "-O", "-o", "out.txt"]
@@ -8333,7 +8333,7 @@ end
 job golden/fuzz/calls78.c
 run ["c6502", "golden/fuzz/calls78.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 79f950938ac1c0a97a676eb5886f13c62d8582ba7c970db7ddc0b26105bf6c05 17280
+file out.txt sha256 45f86f230184533b17d9c673e9d4eb25c11984d9b4af4888875b3f89cb20e695 22129
 end
 job golden/fuzz/calls79.c
 run ["c6502", "golden/fuzz/calls79.c", "--tac", "-O", "-o", "out.txt"]
@@ -8418,7 +8418,7 @@ end
 job golden/fuzz/calls95.c
 run ["c6502", "golden/fuzz/calls95.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 d3752aeabd023ffb9cbe302930275c247e81238c8dccaf5721757d5fea2a3afc 34259
+file out.txt sha256 02c99d996ebd82ad3a0575ddb0cc8d38fd0437dae30428b42eac472ea0cc3b3c 39922
 end
 job golden/fuzz/calls96.c
 run ["c6502", "golden/fuzz/calls96.c", "--tac", "-O", "-o", "out.txt"]

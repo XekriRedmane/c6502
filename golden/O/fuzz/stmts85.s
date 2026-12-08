@@ -171,10 +171,9 @@ f9:
    JSR   fin0@run0
    LDY   #$00
    LDA   (gp7),Y
-   STA   __local_f9__0
    SEC
-   LDA   #$00
-   SBC   __local_f9__0
+   EOR   #$FF
+   ADC   #$00
    STA   __local_f9__1
    LDA   #$00
    SBC   #$00

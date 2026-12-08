@@ -159,7 +159,7 @@ f4:
    TAY
    RTS
 .cmp_end@7:
-   CMP   #$01
+   CLC
    PLA
    TAY
    RTS
@@ -231,7 +231,7 @@ f2:
    SEC
    RTS
 .cmp_end@15:
-   CMP   #$01
+   CLC
    RTS
 
 f0:

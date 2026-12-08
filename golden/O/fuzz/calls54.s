@@ -457,8 +457,7 @@ f0:
    STY   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   __local_f0__p0
@@ -547,13 +546,12 @@ f0:
    STA   __zpabi_f3__p1_0
    LDA   g0
    JSR   f3
-   BCC   .if_else@12
    LDA   __local_f0__l2
+   BCC   .if_else@12
    CLC
    ADC   #$03
    JMP   .if_end@11
 .if_else@12:
-   LDA   __local_f0__l2
    EOR   #$05
 .if_end@11:
    STA   __local_f0__l2
@@ -620,8 +618,7 @@ f0:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    PLA
    TAY

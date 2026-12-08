@@ -1,9 +1,11 @@
 #include <string>
 
 #include "asm_text.h"
+#include "compile_case.h"
 #include "doctest.h"
 #include "passes/adc_commute.h"
 #include "passes/asm_context.h"
+#include "sim_case.h"
 
 namespace {
 
@@ -109,6 +111,57 @@ TEST_CASE("adc_commute reads mem in the operation and drops the load") {
   }
 }
 
+TEST_CASE("adc_commute adds mem to the complement where it subtracts the spill") {
+  // `0x7F - x`, whose SBC is an ADC of the complement of x.
+  const string eor = "Xor(Reg(A) Imm(255) Reg(A)) ";
+  SUBCASE("SEC between the load and the SBC") {
+    CHECK(run(sta(zp(0x80)) + lda("Imm(127)") + kSec + "Sub(ZP(128 0) Reg(A)) " + kRtsA) ==
+          expect(sta(zp(0x80)) + eor + kSec + adc("Imm(127)") + kRtsA));
+  }
+  SUBCASE("SEC in the band, and mem in memory") {
+    CHECK(run(sta(zp(0x80)) + kSec + lda(data("M")) + "Sub(ZP(128 0) Reg(A)) " + kRtsA) ==
+          expect(sta(zp(0x80)) + kSec + eor + adc(data("M")) + kRtsA));
+  }
+}
+
+TEST_CASE("adc_commute reloads a parked byte from where it came when A changes between") {
+  // `&MAP[lo[i] | hi[i] << 8]`, with the high byte parked in a slot.
+  const string t = data("__local_f__t");
+  const c6502::passes::SymbolAddrs slots{{"__local_f__t", 0x90}};
+  auto run_slots = [&](const string& text) {
+    return instructions(c6502::passes::apply_adc_commute(
+        program(text), c6502::passes::AsmContext{}, &slots));
+  };
+  const string head =
+      lda(ix("hi", "X")) + sta(t) + lda(ix("lo", "X")) + sta(data("__local_f__p"));
+  SUBCASE("rewritten where the slot is dead after") {
+    CHECK(run_slots(head + lda("Imm(169)") + kClc + adc(t) + sta("Data(\"p\" 1)") + kRtsA) ==
+          expect(head + lda(ix("hi", "X")) + kClc + adc("Imm(169)") + sta("Data(\"p\" 1)") +
+                 kRtsA));
+  }
+  SUBCASE("kept where the slot is read after") {
+    const string text =
+        head + lda("Imm(169)") + kClc + adc(t) + sta("Data(\"p\" 1)") + lda(t) + kRtsA;
+    CHECK(run_slots(text) == expect(text));
+  }
+  SUBCASE("kept where X changes between") {
+    const string text = lda(ix("hi", "X")) + sta(t) + ldx(data("j")) +
+                        lda(ix("lo", "X")) + sta(data("__local_f__p")) + lda("Imm(169)") + kClc +
+                        adc(t) + kRtsA;
+    CHECK(run_slots(text) == expect(text));
+  }
+  SUBCASE("kept where the source is written between") {
+    const string text = lda(ix("hi", "X")) + sta(t) + lda(data("q")) +
+                        sta(ix("hi", "Y")) + lda("Imm(169)") + kClc + adc(t) + kRtsA;
+    CHECK(run_slots(text) == expect(text));
+  }
+  SUBCASE("kept where the source is at a fixed address") {
+    const string text = lda(data("q")) + sta(t) + lda(data("r")) + sta(data("__local_f__p")) +
+                        lda("Imm(169)") + kClc + adc(t) + kRtsA;
+    CHECK(run_slots(text) == expect(text));
+  }
+}
+
 TEST_CASE("adc_commute leaves other shapes alone") {
   const string shapes[] = {
       // A load of A between: the first load is taken as the window's,
@@ -118,8 +171,8 @@ TEST_CASE("adc_commute leaves other shapes alone") {
       sta(zp(0x80)) + "Mov(Data(\"M\" 0) Reg(A) true) " + adc(zp(0x80)) + sta(data("M")),
       // A volatile spill.
       "Mov(Reg(A) ZP(128 0) true) " + lda(data("M")) + adc(zp(0x80)) + sta(data("M")),
-      // SBC isn't commutative.
-      sta(zp(0x80)) + lda(data("M")) + kSec + "Sub(ZP(128 0) Reg(A)) " + sta(data("M")),
+      // An SBC of a byte other than the spill.
+      sta(zp(0x80)) + lda(data("M")) + kSec + "Sub(ZP(129 0) Reg(A)) " + sta(data("M")),
       // A label in the band would need an analysis across blocks.
       sta(zp(0x80)) + "Label(\".L1\") " + lda(data("M")) + adc(zp(0x80)) + sta(data("M")),
       // A call in the band.
@@ -220,5 +273,68 @@ TEST_CASE("adc_commute reads mem at a join that every way stores to the temporar
     const string text = lda(data("d")) + sta(t) + "Branch(EQ \".j\") " + lda(data("e")) +
                         "Label(\".j\") " + lda(data("slot")) + kClc + adc(t) + tail;
     CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("adc_commute: a constant minus a byte, as an add of its complement") {
+  using namespace c6502::suite;
+  const std::string src = R"c(
+#include <stdint.h>
+uint8_t rev(uint8_t x) { return 0x7F - x; }
+uint16_t rev16(uint16_t x) { return 0x1234 - x; }
+int main(void) {
+    int bad = 0;
+    for (uint16_t i = 0; i < 256; i++) {
+        if ((uint8_t)(rev((uint8_t)i) + i) != 0x7F)
+            bad++;
+        uint16_t w = i * 257u;
+        if ((uint16_t)(rev16(w) + w) != 0x1234)
+            bad++;
+    }
+    return bad;
+}
+)c";
+  // Without inlining, so that the loop calls the function.
+  for (const bool optimize : {false, true}) {
+    CAPTURE(optimize);
+    auto s = build_sim(src, SimOptions{.optimize = optimize, .inline_calls = false});
+    const auto r = s.run(4'000'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
+  }
+  Options options;
+  options.optimize = true;
+  options.inline_calls = false;
+  const std::string text = codegen(src, options);
+  const std::size_t start = text.find("\nrev:");
+  const std::size_t end = text.find("\nrev16:");
+  REQUIRE(start != std::string::npos);
+  REQUIRE(end != std::string::npos);
+  CHECK(contains(text.substr(start, end - start), "EOR   #$FF"));
+  CHECK_FALSE(contains(text.substr(start, end - start), "SBC"));
+}
+
+TEST_CASE("adc_commute: a constant base plus a table's 16-bit entry") {
+  using namespace c6502::suite;
+  const std::string src = R"c(
+#include <stdint.h>
+uint8_t lo[4] = {0x02, 0xFF, 0x80, 0x34};
+uint8_t hi[4] = {0x01, 0xFF, 0x7F, 0x12};
+uint16_t at(uint8_t i) { return 0x5678 + (lo[i] | hi[i] << 8); }
+int main(void) {
+    uint16_t want[4] = {0x577A, 0x5677, 0xD5F8, 0x68AC};
+    int bad = 0;
+    for (uint8_t i = 0; i < 4; i++)
+        if (at(i) != want[i])
+            bad++;
+    return bad;
+}
+)c";
+  for (const bool optimize : {false, true}) {
+    CAPTURE(optimize);
+    auto s = build_sim(src, SimOptions{.optimize = optimize, .inline_calls = false});
+    const auto r = s.run(400'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
   }
 }

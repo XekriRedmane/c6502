@@ -2,9 +2,12 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-g0	EQU	$26
+gv	EQU	$26
+g0	EQU	$28
+tcount	EQU	$29
 
 ; @zp-link-meta-begin
+; def bump_v params= locals= indirect=false in_cycle=false
 ; def f0 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
@@ -12,6 +15,9 @@ g0	EQU	$26
 ; def f4 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
+; def tail_g params= locals= indirect=true in_cycle=false
+; def tail_p params= locals= indirect=true in_cycle=false
+; def tail_v params= locals= indirect=true in_cycle=false
 ; call f0 -> f1
 ; call f0 -> f2
 ; call f1 -> f3
@@ -19,16 +25,27 @@ g0	EQU	$26
 ; call f3 -> rec
 ; call f4 -> rec
 ; call main -> f0
+; call main -> tail_g
+; call main -> tail_p
+; call main -> tail_v
 ; call rec -> rec
 ; item rec section=.text local=false zero=false
 ; item f4 section=.text local=true zero=false
+; item tail_g section=.text local=false zero=false
+; item tail_p section=.text local=false zero=false
+; item bump_v section=.text local=false zero=false
+; item tail_v section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; item tbox section=.data local=false zero=false
+; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=1 at=auto def=true init=$97 weight=42
+; zp tcount size=1 at=auto def=true init=$00 weight=3
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack
 ; @zp-link-meta-end
@@ -261,8 +278,7 @@ f4:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   $81
    STA   HARGS+4
@@ -409,6 +425,114 @@ f4:
    TAX
    PLA
    RTS
+
+tail_g:
+   SUBROUTINE
+
+   SEC
+   LDA   SSP
+   SBC   #$03
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$09
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #$FE
+   INY
+   STA   (SSP),Y
+   LDA   #$36
+   INY
+   STA   (SSP),Y
+   LDA   gp
+   STA   DPTR
+   LDA   gp+1
+   STA   DPTR+1
+   JMP   (DPTR)
+
+tail_p:
+   SUBROUTINE
+
+   ; prologue: 2 arg bytes, 0 local bytes
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   FP
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   FP+1
+   INY
+   STA   (SSP),Y
+   LDA   SSP
+   STA   FP
+   LDA   SSP+1
+   STA   FP+1
+
+   SEC
+   LDA   SSP
+   SBC   #$03
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #$09
+   DEY
+   STA   (SSP),Y
+   LDA   #$FE
+   INY
+   STA   (SSP),Y
+   LDA   #$36
+   INY
+   STA   (SSP),Y
+   LDA   (FP),Y
+   STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
+   JSR   icall
+
+   ; epilogue
+   PHA
+   TXA
+   PHA
+   CLC
+   LDA   FP
+   ADC   #$04
+   STA   SSP
+   LDA   FP+1
+   ADC   #$00
+   STA   SSP+1
+   LDY   #$01
+   LDA   (FP),Y
+   TAX
+   INY
+   LDA   (FP),Y
+   STA   FP+1
+   TXA
+   STA   FP
+   PLA
+   TAX
+   PLA
+   RTS
+
+bump_v:
+   SUBROUTINE
+
+   LDA   tcount
+   CLC
+   ADC   #$07
+   STA   tcount
+   RTS
+
+tail_v:
+   SUBROUTINE
+
+   JMP   (gv)
 
 f3:
    SUBROUTINE
@@ -760,8 +884,7 @@ f2:
    STA   $C4
    LDA   #$00
    STA   $C1
-   DEY
-   STY   $C0
+   STA   $C0
 .loop@0_start:
    LDA   $C1
    CMP   #$03
@@ -1167,8 +1290,7 @@ f1:
    PLP
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@1_start:
    LDA   $C1
    CMP   #$03
@@ -1548,8 +1670,7 @@ f0:
    STA   (FP),Y
    LDA   #$00
    STA   $C1
-   LDY   #$00
-   STY   $C0
+   STA   $C0
 .loop@2_start:
    LDA   $C1
    CMP   #$03
@@ -1702,16 +1823,16 @@ f0:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 2 local bytes
+   ; prologue: 0 arg bytes, 8 local bytes, 6 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$04
+   SBC   #$0A
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$03
+   LDY   #$09
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -1720,16 +1841,44 @@ main:
    STA   FP
    LDA   SSP+1
    STA   FP+1
-
-   LDA   #$05
+   LDA   $C0
    LDY   #$01
+   STA   (FP),Y
+   LDA   $C1
+   INY
+   STA   (FP),Y
+   LDA   $C2
+   INY
+   STA   (FP),Y
+   LDA   $C3
+   INY
+   STA   (FP),Y
+   LDA   $C4
+   INY
+   STA   (FP),Y
+   LDA   $C5
+   INY
+   STA   (FP),Y
+
+   LDA   #<f4
+   STA   gp
+   LDA   #>f4
+   STA   gp+1
+   LDA   #<bump_v
+   STA   gv
+   LDA   #>bump_v
+   STA   gv+1
+   JSR   tail_v
+   JSR   tail_v
+   LDA   #$05
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    CLC
    LDA   FP
-   ADC   #$01
+   ADC   #$07
    STA   $80
    LDA   FP+1
    ADC   #$00
@@ -1742,7 +1891,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   $80
-   DEY
+   LDY   #$01
    STA   (SSP),Y
    LDA   $81
    INY
@@ -1772,15 +1921,55 @@ main:
    STA   $80
    LDA   $84
    EOR   $83
-   STA   $83
+   STA   $C5
    LDA   #$00
    EOR   $82
-   STA   $82
+   STA   $C4
    LDA   #$00
    EOR   $81
-   STA   HARGS+2
+   STA   $C3
    LDA   #$00
    EOR   $80
+   STA   $C2
+   JSR   tail_g
+   STA   $C1
+   STX   $C0
+   SEC
+   LDA   SSP
+   SBC   #$02
+   STA   SSP
+   LDA   SSP+1
+   SBC   #$00
+   STA   SSP+1
+   LDA   #<f4
+   LDY   #$01
+   STA   (SSP),Y
+   LDA   #>f4
+   INY
+   STA   (SSP),Y
+   JSR   tail_p
+   EOR   $C1
+   STA   $83
+   TXA
+   EOR   $C0
+   STA   $82
+   LDA   #$00
+   STA   $84
+   LDA   $83
+   EOR   tcount
+   STA   $83
+   LDA   #$00
+   STA   $81
+   STA   $80
+   LDA   $C5
+   EOR   $83
+   STA   $83
+   LDA   $C4
+   EOR   $82
+   STA   $82
+   LDA   $C3
+   STA   HARGS+2
+   LDA   $C2
    STA   HARGS+3
    LDA   $83
    STA   HARGS
@@ -1805,14 +1994,32 @@ main:
    PHA
    TXA
    PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
+   INY
+   LDA   (FP),Y
+   STA   $C1
+   INY
+   LDA   (FP),Y
+   STA   $C2
+   INY
+   LDA   (FP),Y
+   STA   $C3
+   INY
+   LDA   (FP),Y
+   STA   $C4
+   INY
+   LDA   (FP),Y
+   STA   $C5
    CLC
    LDA   FP
-   ADC   #$04
+   ADC   #$0A
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -1825,9 +2032,19 @@ main:
    PLA
    RTS
 
+tbox:
+   DC.W  $0009
+
+gp:
+   DS.B  2
+
 __zp_init:
    SUBROUTINE
 
+   LDA   #$00
+   STA   tcount
+   STA   gv
+   STA   gv+1
    LDA   #$97
    STA   g0
    RTS

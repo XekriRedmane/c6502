@@ -161,10 +161,9 @@ check:
    TYA
    ROL
    EOR   __local_check__1
-   STA   __local_check__0
-   LDA   #$07
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   #$07
    CMP   #$07
    BEQ   .if_end@10
    LDA   __local_check__fail

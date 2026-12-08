@@ -134,8 +134,7 @@ main:
 .if_end@4:
    LDA   #$00
    STA   __local_main__i_0
-   LDY   #$00
-   STY   __local_main__i_1
+   STA   __local_main__i_1
 .loop@0_start:
    LDA   __local_main__i_0
    CMP   #$04

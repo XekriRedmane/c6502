@@ -39,10 +39,8 @@ __local_check__v0_0	EQU	$98
 check@run0:
    SUBROUTINE
 
-   LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    RTS
 
@@ -125,6 +123,7 @@ check:
    STA   HARGS+7
    LDA   #$7F
    STA   HARGS
+   LDA   #$00
    JSR   check@run0
    LDA   __local_check__v0_0
    STA   HARGS+4
@@ -301,6 +300,7 @@ check:
    LDA   __local_check__0
    ADC   #$00
    STA   HARGS+7
+   LDA   #$00
    JSR   check@run0
    JSR   udivmod32
    LDA   HARGS+12
@@ -329,9 +329,7 @@ check:
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:
-   STA   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
+   JSR   check@run0
    LDA   __zpabi_check__v5
    STA   HARGS
    LDA   __zpabi_check__v1_0

@@ -475,8 +475,7 @@ f3:
    STA   __local_f3__l3_4
    STA   __local_f3__l3_5
    STA   __local_f3__it_0
-   DEY
-   STY   __local_f3__it_1
+   STA   __local_f3__it_1
 .loop@2_start:
    LDA   __local_f3__it_0
    CMP   #$03
@@ -658,8 +657,7 @@ f3:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

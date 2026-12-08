@@ -129,6 +129,39 @@ static_assert(sizeof(struct anim_state) == 19);
 
 extern struct anim_state anim;
 
+/*
+    Page $09 of the original, from the end of HGR_LINE_HI to the first
+    26 bytes of STRIP_DRAW's code. SCORE_BEAT reads the page's bytes as
+    its rhythm track, and score_beat and the actors also read
+    FLASH_POS, BIRD_PTRS, and STRIP_SEQ from it as tables, as the
+    original does. The fields the C reads only as the track keep the
+    original's bytes.
+*/
+struct intro_tables {
+    uint8_t hgr_line_hi_end[0x87];
+    /* The caption panels, ART_BASE's rows. */
+    const void *step_img_ptrs[5];
+    /* The screen spots the score flashes, a column and a line each. */
+    uint8_t flash_pos[7][2];
+    /* The horse's frames, ART_STRIPS's rows. */
+    const void *strip_ptrs[7];
+    /* The bird's frames in ART_BIRD. Only the first two are ever
+     * drawn. */
+    const uint8_t *bird_ptrs[5];
+    /* The original's addresses of BANNER_ROWS0 and BANNER_ROWS1. */
+    uint16_t banner_ptrs[2];
+    /* The order of the horse's frames. $FF ends the list, and the next
+     * frame is the first again. */
+    uint8_t strip_seq[24];
+    /* The V_ variables, which score_beat reads from anim, so these
+     * zeros are never read. */
+    uint8_t v_vars[sizeof(struct anim_state)];
+    uint8_t strip_draw_code[26];
+};
+static_assert(sizeof(struct intro_tables) == 256);
+
+extern const struct intro_tables INTRO_TABLES;
+
 /* True while SPARKLE is in ANIM_RUN's list of actors, where the
  * original stores a JSR or an RTS over SPARKLE's first byte. */
 extern bool sparkle_on;

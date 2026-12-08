@@ -378,8 +378,7 @@ f14:
    TAX
    LDA   #$00
    STA   @8.s21+1
-   LDY   #$00
-   STY   ga7+13
+   STA   ga7+13
    STA   ga7+14
    STA   ga7+15
    TXA

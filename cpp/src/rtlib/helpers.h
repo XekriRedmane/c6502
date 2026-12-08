@@ -1,10 +1,10 @@
 // The runtime helpers, the 6502 routines that compiled code calls to
-// multiply, divide, shift by a variable count, and convert to packed
-// BCD. helpers.cpp builds each one as an `asm_ast::Function`. The linker
-// adds the ones a program calls (passes/runtime_library.h), the HARGS
-// footprints are measured on them (passes::helper_footprints), and the
-// simulator assembles all of them at $E000, reading them through
-// `c6502cpp helper-dump`.
+// multiply, divide, shift by a variable count, convert to packed BCD,
+// and call through a function pointer. helpers.cpp builds each one as
+// an `asm_ast::Function`. The linker adds the ones a program calls
+// (passes/runtime_library.h), the HARGS footprints are measured on them
+// (passes::helper_footprints), and the simulator assembles all of them
+// at $E000, reading them through `c6502cpp helper-dump`.
 //
 // Each helper reads its inputs at the low offsets of HARGS and writes
 // its outputs at higher offsets, as `tac_to_asm` passes them, and the
@@ -39,6 +39,12 @@ std::string helper_dump();
 // them in place of the rule for compiled code, which allows `SED` only
 // at the start of a packed BCD chain.
 const std::vector<std::string>& decimal_mode_helpers();
+
+// The trampoline of a call through a function pointer, `JMP (DPTR)`.
+// Unlike the other helpers, it runs the program's own code, so a call
+// of it is a call of an unknown function to every pass that tracks what
+// a callee touches.
+inline constexpr const char* kIcall = "icall";
 
 // The helpers of the inline-string convention
 // (docs/calling_conventions.md, "Strings after the JSR"). A function

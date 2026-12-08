@@ -411,7 +411,7 @@ f5@tail0:
    SEC
    RTS
 .cmp_end@1:
-   CMP   #$01
+   CLC
    RTS
 
 f4@in:
@@ -884,8 +884,8 @@ f0:
    STA   __zpabi_f4__p1_3
    LDA   __local_f0__1
    JSR   f4
-   BCC   .if_else@6
    LDA   __zpabi_f0__p1_0
+   BCC   .if_else@6
    CLC
    ADC   #$03
    STA   __local_f0__l1_0
@@ -899,7 +899,6 @@ f0:
    ADC   #$00
    JMP   .if_end@5
 .if_else@6:
-   LDA   __zpabi_f0__p1_0
    EOR   #$05
    STA   __local_f0__l1_0
    LDA   __zpabi_f0__p1_1
@@ -966,8 +965,7 @@ f0:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12

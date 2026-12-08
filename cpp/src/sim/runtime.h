@@ -1,13 +1,13 @@
 // The simulator's runtime: the boot stub at $0600, the runtime helpers
-// with 6502 code assembled at $E000 with `icall` after them, and the
-// hooks of the helpers with no 6502 code at trap addresses after that,
-// which the harness runs in place of the instructions there.
+// with 6502 code assembled at $E000, and the hooks of the helpers with
+// no 6502 code at trap addresses after that, which the harness runs in
+// place of the instructions there.
 //
 //     $0000-$0025  SSP, FP, HARGS, and DPTR in the classic layout
 //     $0100-$01FF  the hardware stack
 //     $0600        the boot stub
 //     $0800-       the program
-//     $E000-       the helpers, `icall`, and the trap addresses
+//     $E000-       the helpers and the trap addresses
 //     $FFFC-$FFFD  the reset vector, pointing at the boot stub
 //
 // SSP starts at $7FFF and grows down.
@@ -49,10 +49,10 @@ class HookError : public std::runtime_error {
 using Hook = std::function<void(std::vector<std::uint8_t>& memory)>;
 
 struct Runtime {
-  // The address of every helper, `icall` included.
+  // The address of every helper.
   std::map<std::string, std::int64_t> symbols;
   std::map<std::uint16_t, Hook> hooks;
-  // The bytes of the helpers and `icall`, laid down at `helper_origin`.
+  // The bytes of the helpers, laid down at `helper_origin`.
   std::vector<std::uint8_t> helper_image;
   std::uint16_t helper_origin = kHelperOrigin;
   std::uint16_t boot_addr = kBootAddr;
@@ -70,9 +70,9 @@ const std::vector<std::string>& hooked_helpers();
 Hook make_hook(std::string_view name, std::uint16_t hargs);
 
 // Returns the runtime for `layout`: the helpers assembled at $E000 with
-// the layout's addresses, `icall` (`JMP (DPTR)`) after them, and a trap
-// address for each of `hooked_helpers`, 16 bytes apart from the next
-// multiple of 16. The addresses are the same for every layout.
+// the layout's addresses, and a trap address for each of
+// `hooked_helpers`, 16 bytes apart from the next multiple of 16. The
+// addresses are the same for every layout.
 Runtime build_runtime(const passes::RuntimeLayout& layout = {});
 
 // Returns the boot stub, `LDA #$FF; STA SSP; LDA #$7F; STA SSP+1;

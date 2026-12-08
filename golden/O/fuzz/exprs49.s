@@ -93,8 +93,7 @@ check:
    LDA   #$FF
 .sx_done@5:
    STA   __local_check__7
-   CLC
-   ADC   #$80
+   EOR   #$80
    STA   __local_check__6
    LDA   v3+1
    BMI   .sx_neg@6
@@ -203,10 +202,9 @@ check:
    TYA
    ROL
    EOR   #$01
-   STA   __local_check__0
    SEC
-   TYA
-   SBC   __local_check__0
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__1
    TYA
    SBC   #$00

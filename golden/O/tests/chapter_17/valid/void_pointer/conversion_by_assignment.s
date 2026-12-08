@@ -157,8 +157,7 @@ set_doubles:
    STA   __local_set_doubles__i_0
    TAX
    STA   __local_set_doubles__i_2
-   LDY   #$00
-   STY   __local_set_doubles__i_3
+   STA   __local_set_doubles__i_3
 .loop@0_start:
    LDA   __local_set_doubles__i_0
    CMP   __zpabi_set_doubles__n_0
@@ -394,8 +393,7 @@ main:
 .if_end@10:
    LDA   #$00
    STA   __local_main__some_other_ptr
-   LDY   #$00
-   STY   __local_main__some_other_ptr+1
+   STA   __local_main__some_other_ptr+1
    ORA   #$00
    BEQ   .if_end@11
    LDX   #$00
@@ -523,8 +521,7 @@ main:
    STA   __local_main__arr1
    LDA   #$00
    STA   __local_main__arr1+1
-   LDY   #$00
-   STY   __local_main__arr1+2
+   STA   __local_main__arr1+2
    STA   __local_main__arr1+3
    LDY   #$02
    STY   __local_main__arr1+4

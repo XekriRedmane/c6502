@@ -10,6 +10,7 @@
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/slot_prefix.h"
+#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -79,7 +80,7 @@ bool tmp_dead_after(const Instructions& instrs, const LabelMap& labels, std::siz
       }
     };
     if (const auto* call = as<ir::Call>(nxt);
-        call != nullptr && call->name != "icall" && is_private) {
+        call != nullptr && call->name != rtlib::kIcall && is_private) {
       push_successors();
       continue;
     }

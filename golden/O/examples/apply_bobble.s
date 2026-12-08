@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_apply_bobble__1	EQU	$81
 __local_apply_bobble__slot	EQU	$82
 
 ; @zp-link-meta-begin
@@ -25,10 +24,9 @@ apply_bobble:
    RTS
 .if_else@1:
    AND   #$7F
-   STA   __local_apply_bobble__1
    LDX   __local_apply_bobble__slot
-   LDA   entity_floor_pos,X
+   EOR   #$FF
    SEC
-   SBC   __local_apply_bobble__1
+   ADC   entity_floor_pos,X
    STA   entity_floor_pos,X
    RTS

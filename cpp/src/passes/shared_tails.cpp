@@ -88,7 +88,7 @@ using Shape = std::string;
 using Form = std::vector<std::string>;
 
 bool is_end(const ir::Type_instruction& ins) {
-  return isa<ir::Jump, ir::Return>(ins);
+  return isa<ir::Jump, ir::JumpIndirect, ir::Return>(ins);
 }
 
 // Returns `text` with the character `tag` in front. GCC 12 reports a

@@ -465,8 +465,7 @@ f3:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -477,7 +476,7 @@ f3:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$01
    LDA   (FP),Y
    TAX
    INY
@@ -1272,8 +1271,7 @@ f0:
    BEQ   .and_end@10
 .and_false@9:
    STA   $81
-   LDY   #$00
-   STY   $80
+   STA   $80
 .and_end@10:
    STA   $C3
    STA   $C2

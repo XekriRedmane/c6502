@@ -247,8 +247,7 @@ f2:
    PHA
    LDA   #$00
    STA   __local_f2__r_1
-   LDY   #$00
-   STY   __local_f2__r_2
+   STA   __local_f2__r_2
    STA   __local_f2__r_3
    LDA   g1
    CLC

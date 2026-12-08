@@ -28,8 +28,7 @@ validate_struct_array:
    STA   __local_validate_struct_array__struct_array_0
    LDA   #$00
    STA   __local_validate_struct_array__i_0
-   LDY   #$00
-   STY   __local_validate_struct_array__i_1
+   STA   __local_validate_struct_array__i_1
 .loop@0_start:
    LDA   __local_validate_struct_array__i_0
    CMP   #$03

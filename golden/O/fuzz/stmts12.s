@@ -293,10 +293,9 @@ f15:
 .carry_inc@2:
    LDA   __local_f15__6
    EOR   #$81
-   STA   __zpabi_mix__v_0
-   LDA   @10.s21
+   EOR   #$FF
    SEC
-   SBC   __zpabi_mix__v_0
+   ADC   @10.s21
    TAY
    LDA   @10.s21+1
    SBC   #$00

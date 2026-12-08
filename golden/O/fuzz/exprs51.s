@@ -128,8 +128,7 @@ check:
    STA   HARGS+4
    LDY   #$01
    STY   HARGS+5
-   DEY
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   #$7F

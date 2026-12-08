@@ -102,8 +102,7 @@ main:
    RTS
 .if_end@0:
    STA   __local_main__i_0
-   LDY   #$00
-   STY   __local_main__j
+   STA   __local_main__j
 .loop@0_start:
    LDA   __local_main__i_0
    CMP   #$08

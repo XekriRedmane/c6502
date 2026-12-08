@@ -19,10 +19,6 @@ __local_get_long_ptr_diff__ptr1_1	EQU	$B1
 __local_get_multidim_ptr_diff_2__ptr1_1	EQU	$B1
 __local_get_multidim_ptr_diff__ptr1_1	EQU	$B1
 __local_get_ptr_diff__ptr1_1	EQU	$B1
-__local_get_long_ptr_diff__ptr1_0	EQU	$B2
-__local_get_multidim_ptr_diff_2__ptr1_0	EQU	$B2
-__local_get_multidim_ptr_diff__ptr1_0	EQU	$B2
-__local_get_ptr_diff__ptr1_0	EQU	$B2
 
 ; @zp-link-meta-begin
 ; def get_long_ptr_diff params=__zpabi_get_long_ptr_diff__ptr1_0,__zpabi_get_long_ptr_diff__ptr1_1,__zpabi_get_long_ptr_diff__ptr2_0,__zpabi_get_long_ptr_diff__ptr2_1 locals=__local_get_long_ptr_diff__ptr1_1,__local_get_long_ptr_diff__ptr1_0 indirect=false in_cycle=false param_regs=A,X,,
@@ -47,11 +43,10 @@ __local_get_ptr_diff__ptr1_0	EQU	$B2
 get_ptr_diff:
    SUBROUTINE
 
-   STA   __local_get_ptr_diff__ptr1_0
    STX   __local_get_ptr_diff__ptr1_1
-   LDA   __zpabi_get_ptr_diff__ptr2_0
+   EOR   #$FF
    SEC
-   SBC   __local_get_ptr_diff__ptr1_0
+   ADC   __zpabi_get_ptr_diff__ptr2_0
    STA   HARGS
    LDA   __zpabi_get_ptr_diff__ptr2_1
    SBC   __local_get_ptr_diff__ptr1_1
@@ -72,11 +67,10 @@ get_ptr_diff@tail0:
 get_long_ptr_diff:
    SUBROUTINE
 
-   STA   __local_get_long_ptr_diff__ptr1_0
    STX   __local_get_long_ptr_diff__ptr1_1
-   LDA   __zpabi_get_long_ptr_diff__ptr2_0
+   EOR   #$FF
    SEC
-   SBC   __local_get_long_ptr_diff__ptr1_0
+   ADC   __zpabi_get_long_ptr_diff__ptr2_0
    STA   HARGS
    LDA   __zpabi_get_long_ptr_diff__ptr2_1
    SBC   __local_get_long_ptr_diff__ptr1_1
@@ -87,11 +81,10 @@ get_long_ptr_diff:
 get_multidim_ptr_diff:
    SUBROUTINE
 
-   STA   __local_get_multidim_ptr_diff__ptr1_0
    STX   __local_get_multidim_ptr_diff__ptr1_1
-   LDA   __zpabi_get_multidim_ptr_diff__ptr2_0
+   EOR   #$FF
    SEC
-   SBC   __local_get_multidim_ptr_diff__ptr1_0
+   ADC   __zpabi_get_multidim_ptr_diff__ptr2_0
    STA   HARGS
    LDA   __zpabi_get_multidim_ptr_diff__ptr2_1
    SBC   __local_get_multidim_ptr_diff__ptr1_1
@@ -102,11 +95,10 @@ get_multidim_ptr_diff:
 get_multidim_ptr_diff_2:
    SUBROUTINE
 
-   STA   __local_get_multidim_ptr_diff_2__ptr1_0
    STX   __local_get_multidim_ptr_diff_2__ptr1_1
-   LDA   __zpabi_get_multidim_ptr_diff_2__ptr2_0
+   EOR   #$FF
    SEC
-   SBC   __local_get_multidim_ptr_diff_2__ptr1_0
+   ADC   __zpabi_get_multidim_ptr_diff_2__ptr2_0
    STA   HARGS
    LDA   __zpabi_get_multidim_ptr_diff_2__ptr2_1
    SBC   __local_get_multidim_ptr_diff_2__ptr1_1

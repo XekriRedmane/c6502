@@ -76,6 +76,7 @@ __local_mix__2	EQU	$AF
 ; item fin1@run2 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
+; item f8@run5 section=.text local=true zero=false
 ; item f8@run4 section=.text local=true zero=false
 ; item f15 section=.text local=false zero=false
 ; item f15@run3 section=.text local=true zero=false
@@ -252,8 +253,7 @@ f8:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   gs6+6
-   STA   gs6+7
+   JSR   f8@run4
    LDY   #$00
    LDA   (__zpabi_f8__pp10_0),Y
    AND   #$03
@@ -262,7 +262,7 @@ f8:
    LDA   #$00
    INY
    STA   (__zpabi_f8__pp10_0),Y
-   JSR   f8@run4
+   JSR   f8@run5
    LDY   #$01
    LDA   (__zpabi_f8__pp10_0),Y
    DEY
@@ -296,12 +296,19 @@ f8:
    LDA   __zpabi_f8__p9_0
    RTS
 
-f8@run4:
+f8@run5:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JMP   fin0@run0
+
+f8@run4:
+   SUBROUTINE
+
+   STA   gs6+6
+   STA   gs6+7
+   RTS
 
 f15:
    SUBROUTINE
@@ -322,8 +329,7 @@ f15:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   STA   gs6+6
-   STA   gs6+7
+   JSR   f8@run4
    LDA   #$FD
    STA   __zpabi_f8__p9_0
    LDA   #$FF
@@ -411,15 +417,13 @@ f22:
    JSR   f15
    LDA   #$00
    STA   __zpabi_mix__v_0
-   JSR   f8@run4
+   JSR   f8@run5
    LDA   #$0C
    STA   gs6+4
    LDA   #$00
    STA   gs6+5
-   LDY   #$00
-   STY   gs6+6
-   STA   gs6+7
-   INY
+   JSR   f8@run4
+   LDY   #$01
    LDA   (gp7),Y
    STA   __local_f22__2
    INY

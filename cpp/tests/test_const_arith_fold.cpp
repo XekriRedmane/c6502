@@ -2,8 +2,10 @@
 #include <string>
 
 #include "asm_text.h"
+#include "compile_case.h"
 #include "doctest.h"
 #include "passes/const_arith_fold.h"
+#include "sim_case.h"
 
 namespace {
 
@@ -175,4 +177,67 @@ TEST_CASE("const_arith_fold folds two adds of constants into one") {
   SUBCASE("kept with the wrong carry, since SEC; ADC #1 adds 2") {
     check_kept(two_adds("Add", "SetCarry", "Add", ""));
   }
+}
+
+TEST_CASE("const_arith_fold makes an add of $80 with C and V dead an EOR") {
+  // `player.str + 128` compared after a call.
+  auto half = [](const std::string& flag, const std::string& op, int k,
+                 const std::string& after) {
+    return kLdaM + flag + " " + op + "(" + imm(k) + R"( Reg(A)) Mov(Reg(A) Data("d" 0) false) )" +
+           after + " " + kRet;
+  };
+  const std::string eor = kLdaM + "Xor(Reg(A) " + imm(0x80) + R"( Reg(A)) Mov(Reg(A) Data("d" 0) false) )";
+  SUBCASE("CLC; ADC #$80") {
+    CHECK(run(half("ClearCarry", "Add", 0x80, "")) == expect(eor + " " + kRet));
+  }
+  SUBCASE("SEC; SBC #$80") {
+    CHECK(run(half("SetCarry", "Sub", 0x80, "")) == expect(eor + " " + kRet));
+  }
+  SUBCASE("kept when C is read") {
+    check_kept(half("ClearCarry", "Add", 0x80, R"(Branch(CS ".t") Label(".t"))"));
+  }
+  SUBCASE("kept when V is read") {
+    check_kept(half("ClearCarry", "Add", 0x80, R"(Branch(VS ".t") Label(".t"))"));
+  }
+  SUBCASE("kept with the carry that adds one more") {
+    check_kept(half("SetCarry", "Add", 0x80, ""));
+  }
+  SUBCASE("kept for another constant") {
+    check_kept(half("ClearCarry", "Add", 0x40, ""));
+  }
+}
+
+TEST_CASE("const_arith_fold: an add of $80 as EOR gives every byte's sum") {
+  using namespace c6502::suite;
+  const std::string src = R"c(
+#include <stdint.h>
+uint8_t bias(uint8_t x) { return x + 0x80; }
+int main(void) {
+    int bad = 0;
+    for (uint16_t i = 0; i < 256; i++) {
+        uint8_t r = bias((uint8_t)i);
+        if ((uint8_t)(r - 0x40) != (uint8_t)(i + 0x40))
+            bad++;
+    }
+    return bad;
+}
+)c";
+  // Without inlining, so that the loop calls the function.
+  for (const bool optimize : {false, true}) {
+    CAPTURE(optimize);
+    auto s = build_sim(src, SimOptions{.optimize = optimize, .inline_calls = false});
+    const auto r = s.run(2'000'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
+  }
+  Options options;
+  options.optimize = true;
+  options.inline_calls = false;
+  const std::string text = codegen(src, options);
+  const std::size_t start = text.find("\nbias:");
+  const std::size_t end = text.find("\nmain:");
+  REQUIRE(start != std::string::npos);
+  REQUIRE(end != std::string::npos);
+  CHECK(contains(text.substr(start, end - start), "EOR   #$80"));
+  CHECK_FALSE(contains(text.substr(start, end - start), "ADC"));
 }

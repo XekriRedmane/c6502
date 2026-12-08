@@ -24,7 +24,6 @@ __local_check__fail_0	EQU	$93
 __local_check__0	EQU	$94
 __local_check__1	EQU	$95
 __local_check__2	EQU	$96
-__local_check__6	EQU	$9A
 __local_check__7	EQU	$9B
 __local_check__8	EQU	$9C
 __local_check__9	EQU	$9D
@@ -35,7 +34,7 @@ __local_check__14	EQU	$A3
 __local_check__v1	EQU	$A4
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v2_4,__zpabi_check__v2_5,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3,__zpabi_check__v5_4,__zpabi_check__v5_5,__zpabi_check__v5_6,__zpabi_check__v5_7 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__v0,__local_check__10,__local_check__11,__local_check__12,__local_check__13,__local_check__14,__local_check__v1 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,Y,,,,,,,, changes=__zpabi_check__v5_4,__zpabi_check__v5_5,__zpabi_check__v5_6
+; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v2_4,__zpabi_check__v2_5,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3,__zpabi_check__v5_4,__zpabi_check__v5_5,__zpabi_check__v5_6,__zpabi_check__v5_7 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__v0,__local_check__10,__local_check__11,__local_check__12,__local_check__13,__local_check__14,__local_check__v1 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,Y,,,,,,,, changes=__zpabi_check__v5_3,__zpabi_check__v5_4,__zpabi_check__v5_5,__zpabi_check__v5_6
 ; def main params= locals=__local_main__0 indirect=false in_cycle=false
 ; call main -> check
 ; item check@run0 section=.text local=true zero=false
@@ -162,8 +161,6 @@ check:
    STA   __local_check__8
    LDA   __zpabi_check__v5_2
    STA   __local_check__7
-   LDA   __zpabi_check__v5_3
-   STA   __local_check__6
    LDA   __zpabi_check__v5_7
    STA   __local_check__2
    LDA   __local_check__v0
@@ -197,7 +194,7 @@ check:
    SBC   #$00
    LDA   __local_check__7
    SBC   #$00
-   LDA   __local_check__6
+   LDA   __zpabi_check__v5_3
    SBC   #$00
    LDA   __zpabi_check__v5_4
    SBC   #$00
@@ -247,10 +244,9 @@ check:
    STA   __local_check__7
    LDA   #$7F
    ORA   __local_check__13
-   STA   __local_check__6
    CPX   __local_check__7
-   LDA   __local_check__13
-   SBC   __local_check__6
+   EOR   #$FF
+   ADC   __local_check__13
    LDA   __local_check__12
    SBC   __local_check__12
    TYA

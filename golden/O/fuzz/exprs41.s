@@ -347,10 +347,9 @@ check:
    LDA   #$00
    ROL
    EOR   v4
-   STA   __local_check__1
    SEC
-   LDA   #$00
-   SBC   __local_check__1
+   EOR   #$FF
+   ADC   #$00
    STA   __local_check__1
    LDA   #$00
    SBC   __local_check__2

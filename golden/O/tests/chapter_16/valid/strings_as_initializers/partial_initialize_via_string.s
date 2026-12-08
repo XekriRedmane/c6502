@@ -85,8 +85,7 @@ test_static_nested:
    STA   __local_test_static_nested__1
    LDA   #$00
    STA   __local_test_static_nested__j_0
-   TAX
-   STX   __local_test_static_nested__j_1
+   STA   __local_test_static_nested__j_1
 .loop@1_start:
    LDA   __local_test_static_nested__j_0
    CMP   #$04
@@ -110,6 +109,15 @@ test_static_nested:
    BNE   .test_static_nested@cthread@0
    LDA   #$62
    BNE   .if_end@10
+.test_static_nested@cthread@0:
+   LDA   __local_test_static_nested__j_1
+   BNE   .and_false@12
+   LDA   __local_test_static_nested__j_0
+   CMP   #$01
+   BEQ   .test_static_nested@ssa_block@8
+.and_false@12:
+   LDA   #$00
+   BEQ   .if_end@14
 .test_static_nested@ssa_block@8:
    LDA   #$63
 .if_end@14:
@@ -135,15 +143,6 @@ test_static_nested:
    LDX   #$00
    LDA   #$01
    RTS
-.test_static_nested@cthread@0:
-   LDA   __local_test_static_nested__j_1
-   BNE   .and_false@12
-   LDA   __local_test_static_nested__j_0
-   CMP   #$01
-   BEQ   .test_static_nested@ssa_block@8
-.and_false@12:
-   LDA   #$00
-   BEQ   .if_end@14
 
 test_automatic:
    SUBROUTINE
@@ -217,8 +216,7 @@ test_automatic_nested:
 .carry_inc@0:
    LDA   #$00
    STA   __local_test_automatic_nested__j_0
-   LDY   #$00
-   STY   __local_test_automatic_nested__j_1
+   STA   __local_test_automatic_nested__j_1
 .loop@3_start:
    LDA   __local_test_automatic_nested__j_0
    CMP   #$02

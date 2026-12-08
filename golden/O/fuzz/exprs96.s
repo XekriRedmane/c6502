@@ -100,8 +100,7 @@ check:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __zpabi_check__v5_0
    STA   HARGS+4
@@ -323,8 +322,7 @@ check:
    BPL   .check@reroll@0
    LDA   __local_check__4
    JSR   check@run0
-   LDY   #$00
-   STY   HARGS+12
+   STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15

@@ -269,9 +269,9 @@ __main_end	EQU	$095F
 __main_load_end	EQU	$095F
 __text_load	EQU	$095F
 __text_start	EQU	$095F
-__text_size	EQU	$0F46
-__text_end	EQU	$18A5
-__text_load_end	EQU	$18A5
+__text_size	EQU	$0F41
+__text_end	EQU	$18A0
+__text_load_end	EQU	$18A0
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -720,9 +720,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $D2, $0A, $D9, $0A, $E9, $10, $DF, $0A
+   DC.B  $D2, $0A, $D9, $0A, $E8, $10, $DF, $0A
    DC.B  $F1, $0A, $D1, $31, $6A, $32, $FF, $2B
-   DC.B  $E8, $0A, $85, $09, $05, $2C, $F2, $11
+   DC.B  $E8, $0A, $85, $09, $05, $2C, $F1, $11
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -757,9 +757,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $26, $0B, $23, $14, $E1, $14, $ED, $14
-   DC.B  $A2, $16, $79, $0A, $94, $0A, $34, $0B
-   DC.B  $1B, $2C, $D0, $12, $3C, $0B, $41, $0B
+   DC.B  $26, $0B, $22, $14, $DC, $14, $E8, $14
+   DC.B  $9D, $16, $79, $0A, $94, $0A, $34, $0B
+   DC.B  $1B, $2C, $CF, $12, $3C, $0B, $41, $0B
    DC.B  $46, $0B, $51, $0B, $59, $0B, $61, $0B
 .case@18:
    TXA
@@ -820,8 +820,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $94, $0B, $24, $0C, $51, $0C, $CC, $16
-   DC.B  $A6, $2D, $72, $0C, $77, $0C, $2F, $18
+   DC.B  $94, $0B, $24, $0C, $51, $0C, $C7, $16
+   DC.B  $A6, $2D, $72, $0C, $77, $0C, $2A, $18
    DC.B  $7E, $0C, $85, $0C
 .case@61:
    LDA   OPERANDS
@@ -1141,12 +1141,12 @@ do_2op:
    RTS
 .jtab@2:
    DC.B  $1B, $2C, $E2, $0D, $43, $0E, $56, $0E
-   DC.B  $62, $0E, $6E, $0E, $FB, $14, $81, $0E
-   DC.B  $9E, $0E, $AE, $0E, $57, $15, $66, $15
-   DC.B  $7A, $15, $BB, $0E, $10, $13, $C8, $0E
-   DC.B  $E1, $0E, $D1, $15, $2E, $16, $6C, $16
-   DC.B  $F8, $0E, $06, $0F, $60, $17, $D9, $17
-   DC.B  $17, $18
+   DC.B  $62, $0E, $6E, $0E, $F6, $14, $81, $0E
+   DC.B  $9E, $0E, $AE, $0E, $52, $15, $61, $15
+   DC.B  $75, $15, $BB, $0E, $0F, $13, $C8, $0E
+   DC.B  $E1, $0E, $CC, $15, $29, $16, $67, $16
+   DC.B  $F8, $0E, $06, $0F, $5B, $17, $D4, $17
+   DC.B  $12, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1570,13 +1570,12 @@ A_mod_3:
    SUBROUTINE
    JMP   .loop@1_continue
 .A_mod_3@rot@1:
-   TXA
    SBC   #$03
 .loop@1_continue:
    TAX
    CPX   #$03
-   BCS   .A_mod_3@rot@1
    TXA
+   BCS   .A_mod_3@rot@1
    RTS
 get_alphabet:
    SUBROUTINE
@@ -2184,15 +2183,13 @@ branch:
    RTS
 .if_end@13:
    BIT   __local_branch__offset_1
-   BVC   .if_else@16
    LDA   __local_branch__offset_1
    AND   #$3F
+   BVC   .if_else@16
    STA   __local_branch__condition
    LDA   #$00
    BEQ   .if_end@15
 .if_else@16:
-   LDA   __local_branch__offset_1
-   AND   #$3F
    STA   __local_branch__hi
    JSR   get_next_code_byte
    STA   __local_branch__condition

@@ -101,8 +101,7 @@ test_simple:
    STY   __local_test_simple__arr+16
    STA   __local_test_simple__arr+17
    STA   __local_test_simple__i_0
-   LDY   #$00
-   STY   __local_test_simple__i_1
+   STA   __local_test_simple__i_1
 .loop@0_start:
    LDA   __local_test_simple__i_0
    CMP   #$03
@@ -151,8 +150,7 @@ test_simple:
    STA   __local_test_simple__4
    LDA   #$00
    STA   __local_test_simple__j_0
-   LDY   #$00
-   STY   __local_test_simple__j_1
+   STA   __local_test_simple__j_1
 .loop@1_start:
    LDA   __local_test_simple__j_0
    CMP   #$03
@@ -261,8 +259,7 @@ test_partial:
    LDA   #$00
    STA   __local_test_partial__expected_1
    STA   __local_test_partial__i_0
-   LDY   #$00
-   STY   __local_test_partial__i_1
+   STA   __local_test_partial__i_1
 .loop@2_start:
    LDA   __local_test_partial__i_0
    CMP   #$04
@@ -330,8 +327,7 @@ test_partial:
    STA   __local_test_partial__4
    LDA   #$00
    STA   __local_test_partial__k_0
-   LDY   #$00
-   STY   __local_test_partial__k_1
+   STA   __local_test_partial__k_1
 .loop@4_start:
    LDA   __local_test_partial__k_0
    CMP   #$06
@@ -610,8 +606,7 @@ three:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

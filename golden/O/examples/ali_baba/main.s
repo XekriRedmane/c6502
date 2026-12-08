@@ -443,8 +443,7 @@ main:
    BNE   .if_end@0
    LDA   #$01
    STA   ACTIVE_CHAR
-   LDY   #$01
-   STY   SCENE_EVENT_RESULT
+   STA   SCENE_EVENT_RESULT
    JSR   get_mob_data
    STA   MOB_PTR
    STX   MOB_PTR+1
@@ -582,8 +581,7 @@ settings_display_init:
 
    LDA   #$20
    STA   S_DANGER+9
-   LDY   #$20
-   STY   S_DANGER+10
+   STA   S_DANGER+10
    STA   S_DANGER+11
    LDA   #<(S_DANGER+7)
    STA   __zpabi_num_to_decimal__out_0

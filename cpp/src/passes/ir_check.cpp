@@ -270,10 +270,10 @@ std::vector<std::string> temp_problems(const tac::Function& fn, const Names& use
 
 bool chain_operand(const asm2::Type_operand& op, bool dest) {
   if (dest) {
-    return isa<asm2::Data, asm2::ZP, asm2::Frame, asm2::Stack>(op);
+    return isa<asm2::Data, asm2::ZP, asm2::Frame, asm2::Stack, asm2::IndexedData>(op);
   }
   return isa<asm2::Imm, asm2::ImmLabelLow, asm2::ImmLabelHigh, asm2::Data, asm2::ZP, asm2::Frame,
-             asm2::Stack>(op);
+             asm2::Stack, asm2::IndexedData>(op);
 }
 
 bool is_a(const asm2::Type_operand& op) {
@@ -396,6 +396,13 @@ std::vector<std::string> asm_problems(const asm1::Function& fn, bool pseudos, bo
         }
         break;
       }
+      case asm1::Kind_instruction::JumpIndirect:
+        if (const auto& src = std::get<asm1::JumpIndirect>(instr).src;
+            !isa<asm1::Data, asm1::ZP>(src)) {
+          problems.push_back("JumpIndirect through " + asdl::py_repr(src) +
+                             ", which is neither Data nor ZP");
+        }
+        break;
       case asm1::Kind_instruction::JumpTable:
         for (const auto& t : table_labels(std::get<asm1::JumpTable>(instr))) {
           if (t.starts_with('.') && !labels.contains(t)) {

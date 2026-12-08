@@ -269,8 +269,7 @@ check_subscript_inception:
    STA   __local_check_subscript_inception__arr
    LDA   #$00
    STA   __local_check_subscript_inception__arr+1
-   LDY   #$00
-   STY   __local_check_subscript_inception__arr+2
+   STA   __local_check_subscript_inception__arr+2
    STA   __local_check_subscript_inception__arr+3
    LDY   #$03
    STY   __local_check_subscript_inception__arr+4

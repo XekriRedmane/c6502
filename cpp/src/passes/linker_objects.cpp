@@ -21,8 +21,10 @@
 //    defines from the other. It runs after `reassemble`, since
 //    `reassemble` rebuilds a unit from its text and would drop a
 //    section that `make_split_tables` added.
-// 7. `unit` builds the layout's unit of each object, and after the
-//    layout `output_symbols` gives the executable's symbol table, which
+// 7. `unit` builds the layout's unit of each object, and `jump_targets`
+//    gives the layout the pointers that `JMP (addr)` instructions read,
+//    which the layout keeps off $xxFF. After the layout
+//    `output_symbols` gives the executable's symbol table, which
 //    `ld::executable` writes.
 #include "passes/linker_objects.h"
 
@@ -231,6 +233,27 @@ NameSet pointer_names(const ld::Objects& objects) {
         if (op != nullptr && (op->mode == binutils::opcodes::Mode::kIndx ||
                               op->mode == binutils::opcodes::Mode::kIndy)) {
           out.insert(r.symbol->name);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+JumpTargets jump_targets(const ld::Objects& objects) {
+  JumpTargets out;
+  const ld::Definitions definitions = ld::global_definitions(objects);
+  for (const auto& [_, obj] : objects) {
+    for (const elf::SectionPtr& sec : obj.sections) {
+      for (const elf::Reloc* r : ld::indirect_jumps(*sec, obj.symbols)) {
+        const elf::Symbol* sym = r->symbol.get();
+        if (!sym->defined()) {
+          if (const auto* d = definitions.defs.find(sym->name)) sym = d->second.get();
+        }
+        if (!sym->defined()) {
+          out.names.emplace_back(sym->name, r->addend);
+        } else if (!sym->is_absolute() && sym->section) {
+          out.sections[sym->section.get()].insert(sym->value + r->addend);
         }
       }
     }

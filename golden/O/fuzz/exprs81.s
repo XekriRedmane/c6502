@@ -79,8 +79,7 @@ check:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
@@ -199,10 +198,9 @@ check:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   STA   __local_check__0
-   LDA   __local_check__4
+   EOR   #$FF
    SEC
-   SBC   __local_check__0
+   ADC   __local_check__4
    STA   __local_check__0
    BCS   .carry_inc@1
    DEC   __local_check__5

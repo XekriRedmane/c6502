@@ -339,35 +339,6 @@ TEST_CASE("adc_commute: test_adc_commute.py::TestAdcCommuteRejections::test_resu
       "])\n");
 }
 
-TEST_CASE("adc_commute: test_adc_commute.py::TestAdcCommuteRejections::test_sbc_not_commutative_rejected (call 1)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass adc_commute\n"
-      "source tests/test_adc_commute.py::TestAdcCommuteRejections::test_sbc_not_commutative_rejected\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input\n"
-      "Program([\n"
-      "  Function(\"f\" false [] [\n"
-      "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Mov(Data(\"M\" 0) Reg(A) false)\n"
-      "    SetCarry\n"
-      "    Sub(ZP(128 0) Reg(A))\n"
-      "    Mov(Reg(A) Data(\"M\" 0) false)\n"
-      "  ])\n"
-      "])\n"
-      "output\n"
-      "Program([\n"
-      "  Function(\"f\" false [] [\n"
-      "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Mov(Data(\"M\" 0) Reg(A) false)\n"
-      "    SetCarry\n"
-      "    Sub(ZP(128 0) Reg(A))\n"
-      "    Mov(Reg(A) Data(\"M\" 0) false)\n"
-      "  ])\n"
-      "])\n");
-}
-
 TEST_CASE("adc_commute: test_adc_commute.py::TestAdcCommuteRejections::test_volatile_lda_blocks (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

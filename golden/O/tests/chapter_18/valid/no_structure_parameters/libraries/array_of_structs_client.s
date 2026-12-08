@@ -43,8 +43,7 @@ main:
    STA   __local_main__auto_array+15
    LDA   #$00
    STA   __local_main__auto_array+16
-   LDY   #$00
-   STY   __local_main__auto_array+17
+   STA   __local_main__auto_array+17
    STA   __local_main__auto_array+18
    LDA   #$08
    STA   __local_main__auto_array+19

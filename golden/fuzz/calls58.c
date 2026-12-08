@@ -1,9 +1,18 @@
 unsigned long g0 = 164;
+int tbox = 9;
+unsigned char tcount;
+unsigned int (*gp)(void);
+typedef void (*tail_fn)(void);
+tail_fn gv [[c6502::zeropage]];
 unsigned int f3(void) {
     int l0 = 7;
     unsigned char l1 = ((((l0) ^ (g0))) != (1));
     return ((100) ^ ((-l0)));
 }
+unsigned int tail_g(void) { return gp(); }
+unsigned int tail_p(unsigned int (*f)(void)) { return f(); }
+void bump_v(void) { tcount += 7; }
+void tail_v(void) { gv(); }
 signed char f2(unsigned char py, bool pc [[c6502::in_carry]]) {
     long l0 = ((((g0) % ((g0) | 1))) - (((g0) >> ((g0) & 7))));
     signed char l1 = g0;
@@ -35,7 +44,12 @@ bool f1(const char *ps [[c6502::inline_arg(text)]], long p0, register unsigned i
     return ((((unsigned int)(p1))) >= (((p2) <= (g0))));
 }
 int main(void) {
+    gp = f3;
+    gv = bump_v;
+    tail_v();
+    tail_v();
     long r = (long)f0(true, "HELLO", 56, 143, 5, 274);
     r ^= (long)g0;
+    r ^= (long)tail_g() ^ (long)tail_p(f3) ^ tcount;
     return (int)(r ^ (r >> 16));
 }

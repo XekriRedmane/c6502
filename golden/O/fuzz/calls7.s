@@ -487,10 +487,9 @@ f3:
 .cmp_true@14:
    LDA   #$01
 .cmp_end@15:
-   STA   __local_f3__compound_literal
-   LDA   __local_f3__0
+   EOR   #$FF
    SEC
-   SBC   __local_f3__compound_literal
+   ADC   __local_f3__0
    STA   __local_f3__l0
    LDA   __zpabi_f3__p1_0
    ORA   __zpabi_f3__p1_1
@@ -851,8 +850,8 @@ f1:
    LDA   #$FE
    JSR   f4
    DC.B  $7F, $05, $78, $00
-   BCC   .if_else@10
    LDA   __local_f1__7
+   BCC   .if_else@10
    CLC
    ADC   #$03
    STA   __local_f1__3
@@ -866,7 +865,6 @@ f1:
    ADC   #$00
    JMP   .if_end@9
 .if_else@10:
-   LDA   __local_f1__7
    EOR   #$05
    STA   __local_f1__3
    LDA   __local_f1__6
@@ -914,8 +912,8 @@ f1:
    LDX   #>__local_f1__box2
    LDA   #<__local_f1__box2
    JSR   f2
-   BCC   .if_else@12
    LDA   __local_f1__1
+   BCC   .if_else@12
    CLC
    ADC   #$03
    STA   __local_f1__l2_0
@@ -927,7 +925,6 @@ f1:
    INC   __local_f1__3
    BCS   .if_end@11
 .if_else@12:
-   LDA   __local_f1__1
    EOR   #$05
    STA   __local_f1__l2_0
 .if_end@11:

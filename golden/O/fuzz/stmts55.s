@@ -213,7 +213,6 @@ f8:
    STA   __local_f8__l10
    STA   __local_f8__0
    JSR   f8@run0
-   STA   z4+7
    LDA   gs6+1
    BMI   .sx_neg@6
    LDA   #$00
@@ -278,6 +277,7 @@ f8@run0:
    STA   z4+4
    STA   z4+5
    STA   z4+6
+   STA   z4+7
    RTS
 
 f14:
@@ -349,8 +349,6 @@ main:
    SUBROUTINE
 
    JSR   f8@run0
-   LDY   #$00
-   STY   z4+7
    TAX
    JSR   f14
    LDA   g3

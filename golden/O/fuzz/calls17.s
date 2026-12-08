@@ -146,10 +146,9 @@ f5:
    DEY
    STA   (__zpabi_f5__pp_0),Y
    LDA   (__zpabi_f5__pp_0),Y
-   STA   __local_f5__0
-   LDA   g1
+   EOR   #$FF
    SEC
-   SBC   __local_f5__0
+   ADC   g1
    STA   __local_f5__r_0
    LDA   (__zpabi_f5__pp_0),Y
    STA   __local_f5__r_1
@@ -381,8 +380,7 @@ f4:
    PHA
    LDA   #$00
    STA   __local_f4__4
-   LDY   #$00
-   STY   __local_f4__3
+   STA   __local_f4__3
    STA   __local_f4__2
    LDA   g1
    AND   #$07

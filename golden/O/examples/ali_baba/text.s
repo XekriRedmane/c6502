@@ -33,7 +33,6 @@ __local_num_to_decimal__out	EQU	$85
 __local_render_stream__i	EQU	$85
 __local_num_to_decimal__0	EQU	$86
 __local_num_to_decimal__packed	EQU	$87
-__local_print_centered_plus_col__0	EQU	$87
 __local_print_centered_plus_col__s	EQU	$89
 __local_print_centered_plus_col__2	EQU	$8A
 __local_print_string__i	EQU	$8C
@@ -490,19 +489,16 @@ num_to_decimal:
    TXA
    LSR
    TAY
-   LDA   __local_num_to_decimal__packed,Y
-   STA   __local_num_to_decimal__value_1
    TXA
    LSR
+   LDA   __local_num_to_decimal__packed,Y
    BCC   .cond_else@0
-   LDA   __local_num_to_decimal__value_1
    LSR
    LSR
    LSR
    LSR
    JMP   .cond_end@1
 .cond_else@0:
-   LDA   __local_num_to_decimal__value_1
    AND   #$0F
 .cond_end@1:
    STA   __local_num_to_decimal__value_1
@@ -783,10 +779,9 @@ print_centered_plus_col:
    STX   __local_print_centered_plus_col__2
    LDY   #$00
    LDA   (__local_print_centered_plus_col__s),Y
-   STA   __local_print_centered_plus_col__0
-   LDA   #$28
+   EOR   #$FF
    SEC
-   SBC   __local_print_centered_plus_col__0
+   ADC   #$28
    CLC
    ADC   #$01
    ROR

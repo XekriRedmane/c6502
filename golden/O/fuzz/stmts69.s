@@ -363,8 +363,7 @@ main:
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   gs5+6
-   TAX
-   STX   gs5+7
+   STA   gs5+7
    STA   gs5+8
    LDA   __zpabi_mix__v_1
    STA   gs5+5

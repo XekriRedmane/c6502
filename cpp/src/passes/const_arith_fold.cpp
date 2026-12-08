@@ -196,6 +196,33 @@ std::optional<std::vector<ir::Type_instruction>> shift_in_one(const InstrList& i
   return std::vector<ir::Type_instruction>{ir::SetCarry{}, ir::RotateLeft{.dst = shift->dst}};
 }
 
+// Adding or subtracting $80 changes only bit 7, since the carry out of
+// bit 7 leaves the byte. So `CLC; ADC #$80` and `SEC; SBC #$80` with C
+// and V dead are `EOR #$80`, which sets N and Z the same way.
+std::optional<ir::Type_instruction> half_turn(const InstrList& instrs, const LabelMap& labels,
+                                              std::size_t i) {
+  if (i + 1 >= instrs.size()) {
+    return std::nullopt;
+  }
+  const ir::Type_operand* src = nullptr;
+  const ir::Type_operand* dst = nullptr;
+  if (const auto* x = as<ir::Add>(instrs[i + 1]); x && isa<ir::ClearCarry>(instrs[i])) {
+    src = &x->src;
+    dst = &x->dst;
+  } else if (const auto* y = as<ir::Sub>(instrs[i + 1]); y && isa<ir::SetCarry>(instrs[i])) {
+    src = &y->src;
+    dst = &y->dst;
+  }
+  if (src == nullptr || !isa<ir::Imm>(*src) || imm_byte(*src) != asdl::Int(0x80) ||
+      !is_reg_a(*dst)) {
+    return std::nullopt;
+  }
+  if (!(c_dead_at(instrs, labels, i + 2) && v_dead_at(instrs, labels, i + 2))) {
+    return std::nullopt;
+  }
+  return ir::Xor{.src1 = *dst, .src2 = ir::Imm{.value = 0x80}, .dst = *dst};
+}
+
 bool is_carry_free_zero_add(const InstrList& instrs, const LabelMap& labels, std::size_t i,
                             const AsmContext& ctx) {
   if (i + 1 >= instrs.size()) {
@@ -327,6 +354,11 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
         out.push_back(std::move(x));
       }
       i += 3;
+      continue;
+    }
+    if (auto eor = half_turn(instrs, labels, i)) {
+      out.push_back(std::move(*eor));
+      i += 2;
       continue;
     }
     if (is_carry_free_zero_add(instrs, labels, i, ctx)) {

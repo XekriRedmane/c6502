@@ -258,8 +258,7 @@ f8:
    STA   gs6+1
    LDA   #$00
    STA   gs6+2
-   LDY   #$00
-   STY   gs6+3
+   STA   gs6+3
    STA   gs6+4
 .switch@0_break:
    LDA   z4

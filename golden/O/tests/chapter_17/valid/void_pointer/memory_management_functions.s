@@ -149,8 +149,7 @@ main:
    STX   __local_main__9
    LDA   #$00
    STA   __local_main__7
-   LDY   #$00
-   STY   __local_main__6
+   STA   __local_main__6
 .loop@2_start:
    LDA   __local_main__7
    CMP   #$0A

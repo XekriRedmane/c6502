@@ -51,6 +51,14 @@ can't each lie in a page at once. The padding counts in the section's
 size, and a message about a section that runs past its region or a `.
 = ...` that moves back gives it.
 
+The same padding moves an item that some unit's `JMP (name+k)` reads
+its target from, when `name+k` would have the low byte $FF, since the
+NMOS 6502 reads the target's high byte from the start of that page.
+The fewest zero bytes that meet both rules go in front of the chain,
+or, when no number of bytes meets both, the fewest that keep the loops
+in their pages. An item the script fixes stays where it is, and `ld::relocate` rejects
+the jump if its pointer lands on $xxFF.
+
 A section that runs past the end of its region, or whose load bytes
 run past the end of its load region, is an error, and so is one whose
 run or load bytes lie outside the 6502's 64K of address space
@@ -272,12 +280,15 @@ const char* const kPageRule =
 
 // Returns the number of zero bytes to put in front of a chain of
 // functions that would start at `pc`, so that each of its `keep` loops
-// lies in one page: the fewest, from 0 to 255. `pinned` says the chain
+// lies in one page and no offset of `jumps` lands on an address whose
+// low byte is $FF. That's the fewest, from 0 to 255, that meet both
+// rules, else the fewest that meet the first. `pinned` says the chain
 // starts where the script fixes an address, at the start of output
 // section `section` or after an assignment, and `first` names its first
-// item.
-std::int64_t keep_padding(asdl::Int pc, const std::vector<ChainSpan>& spans, bool pinned,
-                          const std::string& section, const std::string& first) {
+// item. A pinned chain moves for neither rule.
+std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
+                           const std::set<std::int64_t>& jumps, bool pinned,
+                           const std::string& section, const std::string& first) {
   for (const ChainSpan& s : spans) {
     if (s.hi - s.lo >= kPage) {
       layout_error(named(s) + " takes " + pyrepr::integer(s.hi - s.lo) +
@@ -291,7 +302,13 @@ std::int64_t keep_padding(asdl::Int pc, const std::vector<ChainSpan>& spans, boo
     }
     return true;
   };
-  if (fits(0)) return 0;
+  const auto clear = [&](std::int64_t p) {
+    for (const std::int64_t o : jumps) {
+      if (((pc + p + o) & 0xFF) == 0xFF) return false;
+    }
+    return true;
+  };
+  if (fits(0) && (pinned || clear(0))) return 0;
   if (pinned) {
     for (const ChainSpan& s : spans) {
       if (((pc + s.lo) >> 8) == ((pc + s.hi) >> 8)) continue;
@@ -303,6 +320,9 @@ std::int64_t keep_padding(asdl::Int pc, const std::vector<ChainSpan>& spans, boo
     }
   }
   for (std::int64_t p = 1; p < kPage; ++p) {
+    if (fits(p) && clear(p)) return p;
+  }
+  for (std::int64_t p = 0; p < kPage; ++p) {
     if (fits(p)) return p;
   }
   std::string loops;
@@ -473,7 +493,7 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 }
 
 Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units,
-               const Lookup& lookup) {
+               const Lookup& lookup, const JumpOperands& jumps) {
   Layout layout;
   auto& sym = layout.symbols;
   const Evaluator ev(script, sym, lookup);
@@ -529,6 +549,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     std::vector<std::pair<const Unit*, elf::SectionPtr>> payloads;
 
     std::int64_t padding = 0;
+    bool jump_padding = false;
     const auto flush = [&]() {
       const std::vector<std::pair<Entry, bool>> ordered = fall_through(run, sec.reorder);
       // Each chain of functions that run into one another moves as one,
@@ -537,6 +558,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
         std::size_t j = i;
         while (j + 1 < ordered.size() && (ordered[j].second || ordered[j].first.into)) ++j;
         std::vector<ChainSpan> spans;
+        std::set<std::int64_t> jump_offsets;
         std::int64_t offset = 0;
         for (std::size_t k = i; k <= j; ++k) {
           const auto& [unit, it_section] = payloads[ordered[k].first.payload];
@@ -545,13 +567,18 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
               spans.push_back(ChainSpan{offset + keep.lo, offset + keep.hi, &keep, unit});
             }
           }
+          if (const auto it = jumps.find(it_section.get()); it != jumps.end()) {
+            for (const std::int64_t o : it->second) jump_offsets.insert(offset + o);
+          }
           offset += it_section->size() - (ordered[k].second ? 3 : 0);
         }
-        const std::int64_t pad = spans.empty() ? 0
-                                               : keep_padding(pc, spans, i == 0, sec.name,
-                                                              ordered[i].first.name);
+        const std::int64_t pad =
+            spans.empty() && jump_offsets.empty()
+                ? 0
+                : chain_padding(pc, spans, jump_offsets, i == 0, sec.name, ordered[i].first.name);
         pc = bounded(pc + pad);
         padding += pad;
+        if (pad != 0 && !jump_offsets.empty()) jump_padding = true;
         for (std::size_t k = i; k <= j; ++k) {
           const auto& [entry, dropped] = ordered[k];
           const auto& [unit, it_section] = payloads[entry.payload];
@@ -570,7 +597,8 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     const auto padded = [&]() {
       return padding == 0 ? std::string()
                           : ", with " + pyrepr::integer(padding) +
-                                " bytes of padding that keep `keep` loops in one page";
+                                " bytes of padding that keep `keep` loops in one page" +
+                                (jump_padding ? " or `JMP (addr)` pointers off $xxFF" : "");
     };
 
     for (const link_script::Content& c : sec.contents) {

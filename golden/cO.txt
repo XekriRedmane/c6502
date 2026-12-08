@@ -2490,9 +2490,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `ddiv` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=ddiv=0x9000", "--defsym=dle=0x9002", "--defsym=dlt=0x9004", "--defsym=dmul=0x9006", "--defsym=double_isnan=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 4828bdc78a65e086d967d0c4f1d11dfaf2ca36b31b2f207d95fa78bf71c264c2 6408
+file prog_t sha256 008d5dc79df9d5625ee55499b1a086a54415f5c887b8a6846f086cfccb703439 6376
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 31c092299176180a3d27caa1ebb366ffb1f3cdb7d0c8479951267422e3444c6d 23372
+file unit.o sha256 d0aeb8193808c69d6f5ed5149b6051f3d282be1c0029cfaad1c07ed763f4ade0 23220
 end
 job tests/chapter_13/valid/extra_credit/nan_compound_assign.c
 run ["c6502", "tests/chapter_13/valid/extra_credit/nan_compound_assign.c", "-c", "-O", "-o", "unit.o"]
@@ -14264,10 +14264,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 4dbe58341a1c35a1ce065ef53c3fad00be43d4688b82d71d37926e66b4d29f42 4116
-file prog_t sha256 c8c6cd2b87ea94798800ed8e7b7fbf13765014f856af6c97a9a20ec202f3d39a 5832
+file prog sha256 f59eee68793b45b748df9412bffc3c7dcb02059f16cde6c0ec14e389431cadbd 4108
+file prog_t sha256 b950bc1d8642caa0ca26133aa7ba3180a64c2cb42cd7edd9c3d764cb42aa64e4 5828
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 91081f6ae077ece3a45fae0048cbdb57480f47f1b11d836013ef604d0bcff100 15740
+file unit.o sha256 d5b88ea71bc147eda145c0849a889881f90cce8749588d625284ff03f87d7b88 15676
 end
 job golden/fuzz/stmts1.c
 run ["c6502", "golden/fuzz/stmts1.c", "-c", "-O", "-o", "unit.o"]
@@ -14317,9 +14317,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `lsr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=lsr64=0x9000", "--defsym=mul64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 08a30fe694aff47dfab3c76788c5f15b27bb65c5dd42edd485b0aea9567c784b 7092
+file prog_t sha256 6fba70ee8a2de04746c98f0bd0b37bc6fcd4b6bcf4b2dbd9725d1847e05308cb 7060
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 daa9941fb97796edb11abeee53f3efc055cb5714eb663a8829060762b11bb58f 19924
+file unit.o sha256 6469ab98807cfce0f5d4801283f8249b8dedfd9a426d0e54fdeda7f13cf6ecfd 19620
 end
 job golden/fuzz/stmts5.c
 run ["c6502", "golden/fuzz/stmts5.c", "-c", "-O", "-o", "unit.o"]
@@ -15096,10 +15096,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 494a3b5a1742f64b0b6c946717e0454e57107493d07d5b879a4678ce56589947 5120
-file prog_t sha256 a5e288399a40cd7ced80eeeed7d022705db09e551e4c2c3f5f008044812bcb79 6836
+file prog sha256 dea0b3d61c789e818c8981df084bfafb6dbebc7b4cc49b1d8d43d947ca463494 5088
+file prog_t sha256 594bbad722e8c80e9258b0cd6618d843cf8febaa0fd0e2d1b9bd48a9db548f41 6804
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4df8f4e7ba26bedf0a23934eae59ce87c6afa213413d51e994cb1d88428df34c 18748
+file unit.o sha256 8a25cb774402819de5738eb4c34e9efd827cfea5bdd30a2b5b538d05e8f02860 18624
 end
 job golden/fuzz/stmts65.c
 run ["c6502", "golden/fuzz/stmts65.c", "-c", "-O", "-o", "unit.o"]

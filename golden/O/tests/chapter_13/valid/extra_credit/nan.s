@@ -487,11 +487,8 @@ main:
    STA   __local_main__nan_is_nonzero_1
 .loop@2_start:
    INC   __local_main__nan_is_nonzero_0
-   BNE   .inc_done@0
+   BNE   .if_end@30
    INC   __local_main__nan_is_nonzero_1
-.inc_done@0:
-   LDA   __local_main__nan_is_nonzero_0
-   ORA   __local_main__nan_is_nonzero_1
    BNE   .if_end@30
    LDA   __local_main__7
    ORA   __local_main__6

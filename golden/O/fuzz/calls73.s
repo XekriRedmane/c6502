@@ -5,7 +5,7 @@ DPTR	EQU	$24
 
 ; @zp-link-meta-begin
 ; def f2 params= locals= indirect=false in_cycle=false
-; def f4 params= locals= indirect=false in_cycle=false
+; def f4 params= locals= indirect=false in_cycle=false preserves=X,Y
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals= indirect=false in_cycle=true
 ; call f2 -> rec
@@ -174,6 +174,10 @@ rec:
 f4:
    SUBROUTINE
 
+   TXA
+   PHA
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 4 local bytes, 4 callee-saved bytes
    SEC
    LDA   SSP
@@ -370,8 +374,6 @@ f4:
    LDY   #$00
    STY   HARGS+10
    STA   HARGS+11
-
-   ; epilogue
    INY
    LDA   (FP),Y
    STA   $C0
@@ -399,6 +401,10 @@ f4:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
+   PLA
+   TAX
    RTS
 
 f2:

@@ -30,7 +30,7 @@ static unsigned _BitInt(7) f1(unsigned int p0, signed char p1, unsigned char p2)
     register unsigned char ry = (unsigned char)(l0);
     return ((((int)(p0))) && (((p0) && (l0))));
 }
-[[c6502::return_bool_in_carry]] bool f0(register int p0, int * pp) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x, c6502::preserves_y]] bool f0(register int p0, int * pp) {
     unsigned int l0 = ((((p0) % ((32767) | 1))) << ((((p0) ^ (g0))) & 7));
     int l1 = ((((g0) != (p0))) == (((g0) || (l0))));
     *pp += (int)(((l0) + (p0)));

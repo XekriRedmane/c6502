@@ -99,12 +99,12 @@ __local_ssum__s	EQU	$C8
 __local_ssum__3	EQU	$C9
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__p0_1,__local_f0__p0_0,__local_f0__addr_%170,__local_f0__6,__local_f0__7 indirect=false in_cycle=false param_regs=A,X,, carry=true
+; def f0 params=__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__p0_1,__local_f0__p0_0,__local_f0__addr_%170,__local_f0__6,__local_f0__7 indirect=false in_cycle=false param_regs=A,X,, carry=true preserves=Y
 ; def f1 params=__zpabi_f1__p0_0,__zpabi_f1__p0_1,__zpabi_f1__p0_2,__zpabi_f1__p0_3,__zpabi_f1__p1_0,__zpabi_f1__p1_1,__zpabi_f1__p2_0,__zpabi_f1__p2_1,__zpabi_f1__p2_2,__zpabi_f1__p2_3,__zpabi_f1__p3 locals= indirect=false in_cycle=false param_regs=,,,,,,,,,,Y nz=true
 ; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0,__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3,__zpabi_f2__p2_0,__zpabi_f2__p2_1,__zpabi_f2__p2_2,__zpabi_f2__p2_3 locals=__local_f2__compound_literal_4,__local_f2__compound_literal_1,__local_f2__compound_literal_3,__local_f2__compound_literal_2,__local_f2__compound_literal_0,__local_f2__compound_literal_6,__local_f2__compound_literal_5,__local_f2__0,__local_f2__1 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,,
 ; def f3 params=__zpabi_f3__ps_0,__zpabi_f3__ps_1,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p2_2,__zpabi_f3__p2_3,__zpabi_f3__p3,__zpabi_f3__py locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__it_1,__local_f3__it_0,__local_f3__l1_3,__local_f3__l1_2,__local_f3__l1_1,__local_f3__l1_0,__local_f3__l0,__local_f3__ps,__local_f3__6,__local_f3__p3,__local_f3__t1,__local_f3__8,__local_f3__9 indirect=false in_cycle=false param_regs=S,S,,,,,,,,,,,,,Y, changes=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3 carry=true
 ; def f4 params=__zpabi_f4__0_0,__zpabi_f4__0_1,__zpabi_f4__ps_0,__zpabi_f4__ps_1 locals=__local_f4__compound_literal_2,__local_f4__compound_literal_1,__local_f4__0,__local_f4__compound_literal_0,__local_f4__1,__local_f4__2,__local_f4__it_1,__local_f4__it_0,__local_f4__l0_3,__local_f4__l0_2,__local_f4__l0_1,__local_f4__l0_0,__local_f4__ps,__local_f4__3,__local_f4__4,__local_f4__5,__local_f4__t0,__local_f4__7,__local_f4__8 indirect=false in_cycle=false param_regs=A,X,S,S
-; def f5 params=__zpabi_f5__0_0,__zpabi_f5__0_1,__zpabi_f5__py locals=__local_f5__compound_literal_2,__local_f5__compound_literal_1,__local_f5__compound_literal_0,__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__3,__local_f5__4,__local_f5__5,__local_f5__py,__local_f5__6,__local_f5__7,__local_f5__8,__local_f5__9 indirect=false in_cycle=false param_regs=A,X,Y
+; def f5 params=__zpabi_f5__0_0,__zpabi_f5__0_1,__zpabi_f5__py locals=__local_f5__compound_literal_2,__local_f5__compound_literal_1,__local_f5__compound_literal_0,__local_f5__0,__local_f5__1,__local_f5__2,__local_f5__3,__local_f5__4,__local_f5__5,__local_f5__py,__local_f5__6,__local_f5__7,__local_f5__8,__local_f5__9 indirect=false in_cycle=false param_regs=A,X,Y preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10 indirect=false in_cycle=false
 ; def sfwd params=__zpabi_sfwd__k,__zpabi_sfwd__s_0,__zpabi_sfwd__s_1 locals=__local_sfwd__k indirect=false in_cycle=false param_regs=A,S,S
 ; def ssum params=__zpabi_ssum__s_0,__zpabi_ssum__s_1,__zpabi_ssum__k locals=__local_ssum__t_1,__local_ssum__t_0,__local_ssum__0,__local_ssum__1,__local_ssum__2,__local_ssum__s,__local_ssum__3 indirect=false in_cycle=false param_regs=S,S,A
@@ -195,6 +195,10 @@ ssum:
 f5:
    SUBROUTINE
 
+   STA   DPTR
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f5__6
    STX   __local_f5__7
    STY   __local_f5__py
@@ -350,6 +354,8 @@ f5:
    LDA   __local_f5__compound_literal_2
    INY
    STA   (__local_f5__6),Y
+   PLA
+   TAY
    RTS
 
 f4:
@@ -840,6 +846,10 @@ f1:
 f0:
    SUBROUTINE
 
+   STA   DPTR
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f0__p0_0
    LDA   g0
    BMI   .sx_neg@53
@@ -886,9 +896,13 @@ f0:
    STA   g0
    BEQ   .cmp_end@57
    SEC
+   PLA
+   TAY
    RTS
 .cmp_end@57:
    CMP   #$01
+   PLA
+   TAY
    RTS
 
 main:

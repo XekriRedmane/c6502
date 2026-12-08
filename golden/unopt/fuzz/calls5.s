@@ -6,6 +6,8 @@ DPTR	EQU	$24
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 4 arg bytes, 30 local bytes
    SEC
    LDA   SSP
@@ -216,8 +218,6 @@ f4:
    TAX
    DEY
    LDA   (FP),Y
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -239,6 +239,10 @@ f4:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f3:

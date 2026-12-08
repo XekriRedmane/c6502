@@ -25,7 +25,7 @@ unsigned _BitInt(6) f2(void) {
     l0 ^= f2();
     return ((((p1) == (p1))) >= (((1000) + (p0))));
 }
-[[c6502::return_bool_in_carry]] bool f0(int p0, signed char p1, unsigned char py) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_y]] bool f0(int p0, signed char p1, unsigned char py) {
     unsigned long l0 = ((((g1) && (g0))) > (((_BitInt(56))(p1))));
     long l1 = ((2) * (((g1) <= (2))));
     signed char l2 = l1;

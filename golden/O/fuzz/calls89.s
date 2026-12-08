@@ -12,7 +12,7 @@ __local_rec__4	EQU	$84
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false carry=true
-; def f1 params= locals= indirect=true in_cycle=false
+; def f1 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f2 params= locals=__local_f2__compound_literal indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def rec params= locals=__local_rec__0,__local_rec__1,__local_rec__2,__local_rec__3,__local_rec__4 indirect=false in_cycle=true
@@ -268,6 +268,8 @@ f2:
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 9 local bytes, 9 callee-saved bytes
    SEC
    LDA   SSP
@@ -574,8 +576,6 @@ f1:
 .and_end@2:
    ORA   $C2
    LDX   #$00
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -624,6 +624,10 @@ f1:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f0:

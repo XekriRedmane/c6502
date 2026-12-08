@@ -7,7 +7,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-[[c6502::return_bool_in_carry]] static bool f3(register int p0, unsigned int p1) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x, c6502::preserves_y]] static bool f3(register int p0, unsigned int p1) {
     signed char l0 = ((((p0) < (p1))) >> ((((g0) == (g1))) & 7));
     unsigned char l1 = ((l0) < (((1000) >> ((l0) & 7))));
     register unsigned char ry = (unsigned char)(l0);
@@ -23,7 +23,7 @@ static int f2(int p0, long p1, unsigned char p2, int * pp, unsigned char py) {
     l2 ^= f3(g1, ((l0) - (3)));
     return (*pp);
 }
-[[c6502::return_bool_in_carry]] static bool f1(long p0, register signed char p1, long p2, unsigned char py) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x]] static bool f1(long p0, register signed char p1, long p2, unsigned char py) {
     int l0 = ((signed char)(((g0) + (255))));
     unsigned char l1 = ((((p0) / ((7) | 1))) | (((32767) * (p1))));
     l0 += py + (p2);
@@ -32,7 +32,7 @@ static int f2(int p0, long p1, unsigned char p2, int * pp, unsigned char py) {
     l1 += rec(3, (int)(g0));
     return ((100) << ((((p2) > (p2))) & 7));
 }
-long f0(unsigned char p0, unsigned long p1, unsigned char p2, int * pp, unsigned char py) {
+[[c6502::preserves_y]] long f0(unsigned char p0, unsigned long p1, unsigned char p2, int * pp, unsigned char py) {
     int l0 = ((((p2) / ((p1) | 1))) & (((p0) || (p0))));
     signed char l1 = ((unsigned char)(((long)(p1))));
     unsigned int l2 = ((((p1) * (7))) - (((unsigned long)(g1))));

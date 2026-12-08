@@ -17,7 +17,7 @@ struct s1 f5(int * pp, unsigned int p0, long p1) {
     r.a = (unsigned char)(((((l0) > (1))) != (g2)));
     return r;
 }
-long f4(int * pp, unsigned long p0, unsigned int p1, unsigned long p2, unsigned char p3) {
+[[c6502::preserves_x, c6502::preserves_y]] long f4(int * pp, unsigned long p0, unsigned int p1, unsigned long p2, unsigned char p3) {
     unsigned char l0 = (!((0) && (100)));
     unsigned int l1 = 100;
     unsigned char l2 = ((((p3) - (g0))) < (p3));

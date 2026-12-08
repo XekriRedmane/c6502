@@ -26,7 +26,7 @@ __local_ssum__s	EQU	$98
 __local_ssum__3	EQU	$99
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=false in_cycle=false
+; def f0 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f1 params= locals= indirect=true in_cycle=false
 ; def f2 params= locals= indirect=true in_cycle=false
 ; def f3 params= locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7,__local_f3__8,__local_f3__9,__local_f3__10,__local_f3__11,__local_f3__12 indirect=false in_cycle=false
@@ -1148,6 +1148,8 @@ f1:
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 12 arg bytes, 13 local bytes, 13 callee-saved bytes
    SEC
    LDA   SSP
@@ -1527,8 +1529,6 @@ f0:
    ADC   $CC
    TAX
    LDA   $80
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -1589,6 +1589,10 @@ f0:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 main:

@@ -37,7 +37,7 @@ struct s3 f4(signed char p0, unsigned long p1, unsigned long p2, signed char p3)
     r.a = (int)(((l0) > (((unsigned char)(g0)))));
     return r;
 }
-long f3(unsigned char p0, long p1, unsigned char py) {
+[[c6502::preserves_y]] long f3(unsigned char p0, long p1, unsigned char py) {
     signed char l0 = p0;
     long l1 = ((long)((~g0)));
     signed char l2 = p0;

@@ -6,6 +6,8 @@ DPTR	EQU	$24
 f4:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 66 local bytes
    SEC
    LDA   SSP
@@ -436,9 +438,9 @@ f4:
    LDY   #$42
    STA   (FP),Y
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    CLC
    LDA   FP
    ADC   #$4A
@@ -454,7 +456,10 @@ f4:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
    RTS
 
 f3:

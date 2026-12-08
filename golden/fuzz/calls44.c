@@ -28,7 +28,7 @@ static int f5(void) {
     long l1 = 3;
     return ((g0) >> ((((l0) + (g1))) & 7));
 }
-struct s1 f4(signed char p0, unsigned long p1, unsigned char py) {
+[[c6502::preserves_y]] struct s1 f4(signed char p0, unsigned long p1, unsigned char py) {
     int l0 = p1;
     l0 += py + (((p0) % ((p0) | 1)));
     int (*fp)() = f5;

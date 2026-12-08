@@ -6,7 +6,7 @@ g0	EQU	$26
 g1	EQU	$27
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=false in_cycle=false carry=true
+; def f0 params= locals= indirect=false in_cycle=false carry=true preserves=Y
 ; def f1 params= locals= indirect=false in_cycle=false carry=true
 ; def f2 params= locals= indirect=false in_cycle=false
 ; def f3 params= locals= indirect=false in_cycle=false carry=true
@@ -648,6 +648,8 @@ f1:
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 4 arg bytes, 7 local bytes, 7 callee-saved bytes
    SEC
    LDA   SSP
@@ -822,9 +824,9 @@ f0:
    LDA   #$01
 .cmp_end@22:
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -861,7 +863,10 @@ f0:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
    RTS
 
 main:

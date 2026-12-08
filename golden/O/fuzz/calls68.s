@@ -49,11 +49,11 @@ __local_f4__3	EQU	$AC
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0_0,__zpabi_f0__p0_1,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3 locals=__local_f0__0,__local_f0__q,__local_f0__ps_1,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__4,__local_f0__l0_1,__local_f0__l0_0,__local_f0__p0_1,__local_f0__p0_0,__local_f0__5,__local_f0__6,__local_f0__7,__local_f0__8 indirect=false in_cycle=false param_regs=S,S,A,X,,,,
-; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1 locals=__local_f1__r,__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__pp,__local_f1__3 indirect=false in_cycle=false param_regs=A,X
-; def f2 params= locals= indirect=true in_cycle=false
+; def f1 params=__zpabi_f1__pp_0,__zpabi_f1__pp_1 locals=__local_f1__r,__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__pp,__local_f1__3 indirect=false in_cycle=false param_regs=A,X preserves=Y
+; def f2 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f3 params=__zpabi_f3__p0,__zpabi_f3__py locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__py,__local_f3__3,__local_f3__p0,__local_f3__4,__local_f3__5 indirect=false in_cycle=false param_regs=A,X
 ; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p1_0,__zpabi_f4__p1_1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals=__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4,__local_f4__5,__local_f4__6,__local_f4__7 indirect=false in_cycle=false param_regs=,,A,X,,,,,, carry=true
-; def f5 params= locals= indirect=false in_cycle=false
+; def f5 params= locals= indirect=false in_cycle=false preserves=X
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13 indirect=false in_cycle=false
 ; call f0 -> f4
 ; call f3 -> f4
@@ -76,6 +76,8 @@ __local_f4__3	EQU	$AC
 f5:
    SUBROUTINE
 
+   TXA
+   PHA
    ; prologue: 11 arg bytes, 0 local bytes
    SEC
    LDA   SSP
@@ -107,8 +109,6 @@ f5:
    INY
    LDA   (FP),Y
    STA   HARGS+11
-
-   ; epilogue
    CLC
    LDA   FP
    ADC   #$0D
@@ -124,6 +124,8 @@ f5:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAX
    RTS
 
 f4:
@@ -308,6 +310,8 @@ f3:
 f2:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 7 local bytes, 7 callee-saved bytes
    SEC
    LDA   SSP
@@ -543,8 +547,6 @@ f2:
    LDA   (FP),Y
    TAX
    LDA   $80
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -587,6 +589,10 @@ f2:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 .sx_neg@30:
    LDA   #$FF
@@ -674,6 +680,10 @@ f2:
 f1:
    SUBROUTINE
 
+   STA   DPTR
+   TYA
+   PHA
+   LDA   DPTR
    STA   __local_f1__pp
    STX   __local_f1__3
    LDA   g0
@@ -709,6 +719,10 @@ f1:
    DEY
    STA   (__local_f1__pp),Y
    LDA   #$00
+   TAX
+   PLA
+   TAY
+   TXA
    RTS
 
 f0:

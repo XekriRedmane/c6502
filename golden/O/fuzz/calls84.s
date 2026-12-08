@@ -50,14 +50,13 @@ __local_f4__2	EQU	$B7
 ; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__r_4,__local_f0__r_1,__local_f0__r_0,__local_f0__r_3,__local_f0__r_2,__local_f0__0,__local_f0__l0,__local_f0__ps,__local_f0__1,__local_f0__p0,__local_f0__2,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=,,S,S,A,,,,,, changes=__zpabi_f0__p2_0,__zpabi_f0__p2_1
 ; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__2,__local_f2__3 indirect=false in_cycle=false carry=true
 ; def f3 params=__zpabi_f3__p0 locals=__local_f3__p0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__4 indirect=false in_cycle=false param_regs=A
-; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals=__local_f4__0,__local_f4__p0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,,,, carry=true
+; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals=__local_f4__0,__local_f4__p0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,,,, carry=true preserves=Y
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__m,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17 indirect=false in_cycle=false
 ; call f0 -> f3
 ; call f2 -> f4
 ; call f3 -> f4
 ; call main -> f0
-; item f4 section=.text local=false zero=false into=f4@tail0
-; item f4@tail0 section=.text local=true zero=false
+; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
@@ -70,6 +69,10 @@ __local_f4__2	EQU	$B7
 f4:
    SUBROUTINE
 
+   TAX
+   TYA
+   PHA
+   TXA
    STA   __local_f4__p0
    LDA   __zpabi_f4__p1
    BMI   .sx_neg@0
@@ -130,15 +133,15 @@ f4:
    LDA   #$FF
 .sx_done@8:
    ORA   __local_f4__p0
-
-f4@tail0:
-   SUBROUTINE
-
    BEQ   .cmp_end@9
    SEC
+   PLA
+   TAY
    RTS
 .cmp_end@9:
    CMP   #$01
+   PLA
+   TAY
    RTS
 
 f3:
@@ -256,7 +259,12 @@ f2:
    ORA   HARGS+14
    ORA   HARGS+13
    ORA   HARGS+12
-   JMP   f4@tail0
+   BEQ   .cmp_end@24
+   SEC
+   RTS
+.cmp_end@24:
+   CMP   #$01
+   RTS
 
 f0:
    SUBROUTINE

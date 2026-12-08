@@ -49,7 +49,7 @@ static struct s3 f1(void) {
     r.a = (int)(((signed char)(l2)));
     return r;
 }
-static long f0(register unsigned int p0, long p1, signed char p2) {
+[[c6502::preserves_x]] static long f0(register unsigned int p0, long p1, signed char p2) {
     unsigned long l0 = (-((long)(p0)));
     unsigned long l1 = ((((g0) < (p1))) / ((((int)(1000))) | 1));
     int l2 = ((((long)(p0))) << ((l0) & 7));

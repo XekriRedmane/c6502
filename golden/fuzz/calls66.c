@@ -13,7 +13,7 @@ static bool f2(signed char p0, unsigned char p1, unsigned _BitInt(44) p2, regist
     l0 += py + (((g1) && (p3)));
     return ((((g1) & (p3))) + (g0));
 }
-bool f1(register int p0, unsigned _BitInt(44) p1) {
+[[c6502::preserves_x]] bool f1(register int p0, unsigned _BitInt(44) p1) {
     unsigned _BitInt(27) l0 = ((((p0) / ((g0) | 1))) || (p1));
     int l1 = (!((g1) * (3)));
     signed char l2 = ((g0) >= (g0));

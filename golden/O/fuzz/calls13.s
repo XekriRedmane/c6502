@@ -44,7 +44,7 @@ __local_rec__4	EQU	$A1
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=true in_cycle=false
-; def f1 params= locals= indirect=true in_cycle=false
+; def f1 params= locals= indirect=true in_cycle=false preserves=Y
 ; def f3 params=__zpabi_f3__0_0,__zpabi_f3__0_1,__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p0_2,__zpabi_f3__p0_3,__zpabi_f3__p0_4,__zpabi_f3__p0_5,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p2_0,__zpabi_f3__p2_1,__zpabi_f3__p2_2,__zpabi_f3__p2_3 locals=__local_f3__r_6,__local_f3__r_5,__local_f3__r_4,__local_f3__r_3,__local_f3__r_2,__local_f3__r_1,__local_f3__r_0,__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__3,__local_f3__p1_1,__local_f3__p1_0,__local_f3__4,__local_f3__5,__local_f3__6,__local_f3__7 indirect=false in_cycle=false param_regs=,,,,,,,,A,X,,,,
 ; def f4 params= locals=__local_f4__r_6,__local_f4__r_5,__local_f4__r_4,__local_f4__r_3,__local_f4__r_2,__local_f4__r_1,__local_f4__r_0,__local_f4__0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -641,6 +641,8 @@ f3:
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 12 arg bytes, 12 local bytes, 5 callee-saved bytes
    SEC
    LDA   SSP
@@ -1096,8 +1098,6 @@ f1:
    LDA   $80
    INY
    STA   (DPTR),Y
-
-   ; epilogue
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -1128,6 +1128,8 @@ f1:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
    RTS
 
 f0:

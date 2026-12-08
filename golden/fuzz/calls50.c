@@ -6,7 +6,7 @@ struct s4 { unsigned char a; int b; };
 struct s5 { long a; unsigned char b; int c; };
 int g0 = 163;
 unsigned char g1 = 177;
-static bool f5(unsigned int p0, unsigned long p1) {
+[[c6502::preserves_x]] static bool f5(unsigned int p0, unsigned long p1) {
     unsigned int l0 = ((p1) != (g1));
     unsigned long l1 = ((p0) * (((100) - (l0))));
     return ((((g1) / ((g1) | 1))) >> ((((g1) + (l0))) & 7));
@@ -19,7 +19,7 @@ static signed char f4(int * pp, register int p0, unsigned long p1, unsigned long
     l1 ^= f5(p1, ((g0) ^ ((*pp))));
     return ((((unsigned char)(p2))) + (l0));
 }
-struct s5 f3(long p0, unsigned int p1, unsigned long p2, signed char p3) {
+[[c6502::preserves_y]] struct s5 f3(long p0, unsigned int p1, unsigned long p2, signed char p3) {
     unsigned char l0 = ((((32767) & (p0))) | (g0));
     register unsigned char ry = (unsigned char)(l0);
     l0 ^= f5(ry, ((1) > (p0)));
@@ -41,7 +41,7 @@ unsigned char f2(unsigned char py) {
     g1 += l1;
     return ((int)(((g0) - (l0))));
 }
-unsigned char f1(register signed char p0, int p1) {
+[[c6502::preserves_x]] unsigned char f1(register signed char p0, int p1) {
     signed char l0 = (((~2)) >> (((-2)) & 7));
     signed char l1 = ((unsigned long)(((g1) & (p0))));
     unsigned char l2 = ((((l1) != (g1))) ^ (((l1) > (g1))));

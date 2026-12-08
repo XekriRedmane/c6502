@@ -29,7 +29,7 @@ bool f2(const char *ps [[c6502::inline_string]], int * pp, _BitInt(9) p0, _BitIn
     l0 ^= f4((-p1), (((*pp)) % ((255) | 1)), "ab cd ef gh");
     return ((((long)(g0))) >= (((p3) << ((p3) & 7))));
 }
-[[c6502::return_bool_in_carry]] static bool f1(unsigned long p0, unsigned long p1) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x, c6502::preserves_y]] static bool f1(unsigned long p0, unsigned long p1) {
     int l0 = (((~p0)) > (3));
     unsigned _BitInt(34) l1 = p1;
     unsigned _BitInt(34) l2 = l0;

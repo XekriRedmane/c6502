@@ -17,7 +17,7 @@ static signed char f5(int * pp, const char *ps [[c6502::inline_string]]) {
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ry;
 }
-long f4(void) {
+[[c6502::preserves_y]] long f4(void) {
     signed char l0 = ((g0) > (g0));
     int l1 = (-((l0) >> ((g1) & 7)));
     long l2 = l1;
@@ -62,7 +62,7 @@ static struct s4 f2(unsigned char py, const char *ps [[c6502::inline_string(self
     g1 += l3;
     return ((((32767) != (1000))) & (((l0) || (g2))));
 }
-struct s5 f0(signed char p0) {
+[[c6502::preserves_y]] struct s5 f0(signed char p0) {
     int l0 = ((((g0) << ((32767) & 7))) - (((p0) || (p0))));
     long l1 = (((-g0)) % ((((255) != (g2))) | 1));
     int l2 = ((((g0) << ((p0) & 7))) - (p0));

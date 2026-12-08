@@ -23,7 +23,7 @@ static bool f2(int p0, unsigned int p1, int * pp) {
     *pp += (int)(((int)(g0)));
     return ((l2) * (((1000) ^ (p1))));
 }
-static long f1(long p0) {
+[[c6502::preserves_x, c6502::preserves_y]] static long f1(long p0) {
     unsigned long l0 = 1;
     unsigned int l1 = ((((255) == (7))) * (((3) + (p0))));
     _BitInt(22) l2 = ((g0) + (l0));

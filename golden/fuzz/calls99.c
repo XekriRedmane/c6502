@@ -31,7 +31,7 @@ unsigned long f4(unsigned long p0, signed char p1, register unsigned int p2, int
     l2 += ssum("", (unsigned char)((~0))) ^ sfwd((unsigned char)(p1), "ab cd ef gh");
     return 255;
 }
-unsigned int f3(long p0) {
+[[c6502::preserves_y]] unsigned int f3(long p0) {
     long l0 = ((((p0) >> ((p0) & 7))) >= (p0));
     int l1 = ((((p0) <= (255))) || (((g0) >= (255))));
     unsigned long l2 = g1;

@@ -26,8 +26,8 @@ __local_f2__pp	EQU	$99
 __local_f2__8	EQU	$9A
 
 ; @zp-link-meta-begin
-; def f0 params= locals= indirect=true in_cycle=false
-; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__box2,__local_f1__9 indirect=false in_cycle=false
+; def f0 params= locals= indirect=true in_cycle=false preserves=Y
+; def f1 params= locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4,__local_f1__5,__local_f1__6,__local_f1__7,__local_f1__box2,__local_f1__9 indirect=false in_cycle=false preserves=Y
 ; def f2 params=__zpabi_f2__ps_0,__zpabi_f2__ps_1,__zpabi_f2__pp_0,__zpabi_f2__pp_1,__zpabi_f2__p0_0,__zpabi_f2__p0_1,__zpabi_f2__p1_0,__zpabi_f2__p1_1 locals=__local_f2__0,__local_f2__l0_0,__local_f2__l0_1,__local_f2__1,__local_f2__2,__local_f2__3,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__ps,__local_f2__7,__local_f2__pp,__local_f2__8,__local_f2__9,__local_f2__10,__local_f2__11,__local_f2__12 indirect=false in_cycle=false param_regs=S,S,A,X,,,,
 ; def f3 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -607,6 +607,8 @@ f2:
 f1:
    SUBROUTINE
 
+   TYA
+   PHA
    LDA   g1
    BMI   .sx_neg@25
    LDA   #$00
@@ -689,15 +691,25 @@ f1:
    BEQ   .and_false@7
    LDA   #$01
    LDX   #$00
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 .and_false@7:
    LDA   #$00
    LDX   #$00
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 0 arg bytes, 15 local bytes, 11 callee-saved bytes
    SEC
    LDA   SSP
@@ -1072,8 +1084,6 @@ f0:
    ROL
    EOR   #$01
    LDX   #$00
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -1128,6 +1138,10 @@ f0:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 main:

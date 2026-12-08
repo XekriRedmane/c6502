@@ -16,8 +16,8 @@ __local_f2__l0_0	EQU	$89
 
 ; @zp-link-meta-begin
 ; def f2 params=__zpabi_f2__py locals=__local_f2__0,__local_f2__1,__local_f2__it_1,__local_f2__it_0,__local_f2__l0_1,__local_f2__l0_0,__local_f2__2,__local_f2__3 indirect=false in_cycle=false param_regs=A carry=true
-; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3 locals= indirect=false in_cycle=false param_regs=A,X,,,,
-; def f4 params= locals= indirect=true in_cycle=false carry=true
+; def f3 params=__zpabi_f3__p0_0,__zpabi_f3__p0_1,__zpabi_f3__p1_0,__zpabi_f3__p1_1,__zpabi_f3__p1_2,__zpabi_f3__p1_3 locals= indirect=false in_cycle=false param_regs=A,X,,,, preserves=X
+; def f4 params= locals= indirect=true in_cycle=false carry=true preserves=X
 ; def f5 params= locals=__local_f5__0 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; call f2 -> f3
@@ -86,6 +86,8 @@ f5:
 f4:
    SUBROUTINE
 
+   TXA
+   PHA
    ; prologue: 12 arg bytes, 11 local bytes, 11 callee-saved bytes
    SEC
    LDA   SSP
@@ -340,9 +342,9 @@ f4:
    LDA   #$01
 .cmp_end@10:
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    LDY   #$01
    LDA   (FP),Y
    STA   $C0
@@ -391,7 +393,10 @@ f4:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAX
    RTS
 
 f3:

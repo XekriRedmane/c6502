@@ -1581,6 +1581,8 @@ f4:
 f3:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 6 arg bytes, 108 local bytes
    SEC
    LDA   SSP
@@ -2253,8 +2255,6 @@ f3:
    INY
    LDA   (FP),Y
    STA   HARGS+11
-
-   ; epilogue
    CLC
    LDA   FP
    ADC   #$74
@@ -2270,6 +2270,8 @@ f3:
    STA   FP+1
    TXA
    STA   FP
+   PLA
+   TAY
    RTS
 
 f2:

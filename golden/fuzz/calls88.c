@@ -12,7 +12,7 @@ unsigned long g0 = 47;
     for (; *ps; ++ps) l0 += (unsigned char)*ps;
     return ((((1000) - (p0))) && ((~p2)));
 }
-unsigned int f4(unsigned int p0, unsigned int p1, int p2, unsigned char py) {
+[[c6502::preserves_y]] unsigned int f4(unsigned int p0, unsigned int p1, int p2, unsigned char py) {
     unsigned int l0 = ((((255) <= (g0))) | (((100) >> ((p1) & 7))));
     unsigned long l1 = ((((l0) + (3))) == ((!p0)));
     _BitInt(46) l2 = ((((l1) >> ((p1) & 7))) && (l1));

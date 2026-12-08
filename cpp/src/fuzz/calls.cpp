@@ -332,6 +332,25 @@ GeneratedProgram make_program(Int seed) {
     }
   }
 
+  // So do `preserves_x` and `preserves_y`. X is left out for a 2-byte
+  // result, whose high byte comes back in X, and both are left out for a
+  // function with an inline string, which can't save a register.
+  py_random::Random prng(seed * 86028121 + 31);
+  std::vector<std::string> promises(n);
+  for (int i = 0; i < n; ++i) {
+    if (with_string.count(i) != 0 || prng.random() >= 0.3) continue;
+    const std::string& ret = sigs[i].ret;
+    const bool x_ok = aggregate_of(ret) == nullptr && (ret == "bool" || size.at(ret) != 2);
+    const double pick = prng.random();
+    if (!x_ok || pick < 0.4) {
+      promises[i] = "[[c6502::preserves_y]] ";
+    } else if (pick < 0.7) {
+      promises[i] = "[[c6502::preserves_x]] ";
+    } else {
+      promises[i] = "[[c6502::preserves_x, c6502::preserves_y]] ";
+    }
+  }
+
   std::vector<std::string> lines;
   if (use_string_fns) lines.push_back(kStringFns);
   if (use_rec) lines.push_back(saved_rec ? kRecSaved : kRec);
@@ -468,7 +487,8 @@ GeneratedProgram make_program(Int seed) {
     } else {
       body.push_back("    return " + value + ";");
     }
-    const std::string attr = marked.count(i) != 0 ? "[[c6502::return_bool_in_carry]] " : "";
+    const std::string attr =
+        (marked.count(i) != 0 ? "[[c6502::return_bool_in_carry]] " : "") + promises[i];
     const std::string params_text = decl.empty() ? "void" : join(decl, ", ");
     const std::string linkage = internal.count(i) != 0 ? "static " : "";
     lines.push_back(attr + linkage + sigs[i].ret + " f" + std::to_string(i) + "(" + params_text +

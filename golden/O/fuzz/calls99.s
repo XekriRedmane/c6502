@@ -21,7 +21,7 @@ __local_ssum__3	EQU	$8E
 ; def f0 params= locals= indirect=false in_cycle=false
 ; def f1 params= locals= indirect=false in_cycle=false
 ; def f2 params= locals= indirect=false in_cycle=false
-; def f3 params= locals= indirect=false in_cycle=false
+; def f3 params= locals= indirect=false in_cycle=false preserves=Y
 ; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals= indirect=false in_cycle=false param_regs=,,,,,A,X,,
 ; def f5 params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -428,6 +428,8 @@ f4:
 f3:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 4 arg bytes, 10 local bytes, 10 callee-saved bytes
    SEC
    LDA   SSP
@@ -762,8 +764,6 @@ f3:
    ORA   $C4
    TAX
    LDA   $87
-
-   ; epilogue
    PHA
    TXA
    PHA
@@ -815,6 +815,10 @@ f3:
    PLA
    TAX
    PLA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
    RTS
 
 f2:

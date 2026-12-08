@@ -12,7 +12,7 @@ int rec(int d, int x) {
     [[c6502::save_hardware_stack]] int r = rec(d - 1, (x * 3 + d) & 1023);
     return (r + a + (int)(b & 15)) & 1023;
 }
-unsigned long f4(int * pp, unsigned char py) {
+[[c6502::preserves_x]] unsigned long f4(int * pp, unsigned char py) {
     _BitInt(33) l0 = g0;
     signed char l1 = ((((l0) == (g0))) & (((unsigned int)(3))));
     signed char l2 = ((int)(g0));
@@ -46,7 +46,7 @@ static struct s4 f2(const char *ps [[c6502::inline_string]]) {
     r.b = (int)(((unsigned int)(((l3) >= (l1)))));
     return r;
 }
-[[c6502::return_bool_in_carry]] bool f1(void) {
+[[c6502::return_bool_in_carry]] [[c6502::preserves_x]] bool f1(void) {
     signed char l0 = ((7) << ((((int)(g0))) & 7));
     int box4 = (int)(l0);
     for (int it = 0; it < 3; it++) l0 += (f4(&box4, ((l0) || (g0)))) + it;

@@ -1225,6 +1225,8 @@ f1:
 f0:
    SUBROUTINE
 
+   TYA
+   PHA
    ; prologue: 2 arg bytes, 148 local bytes
    SEC
    LDA   SSP
@@ -2129,9 +2131,9 @@ f0:
    LDY   #$94
    STA   (FP),Y
    CMP   #$01
-
-   ; epilogue
-   PHP
+   LDA   #$00
+   ROL
+   PHA
    CLC
    LDA   FP
    ADC   #$98
@@ -2147,7 +2149,10 @@ f0:
    STA   FP+1
    TXA
    STA   FP
-   PLP
+   PLA
+   LSR
+   PLA
+   TAY
    RTS
 
 main:

@@ -8,7 +8,7 @@ __local_f3__1	EQU	$81
 
 ; @zp-link-meta-begin
 ; def f0 params= locals= indirect=false in_cycle=false carry=true
-; def f1 params= locals= indirect=true in_cycle=false
+; def f1 params= locals= indirect=true in_cycle=false preserves=X
 ; def f2 params= locals= indirect=true in_cycle=false carry=true
 ; def f3 params= locals=__local_f3__0,__local_f3__1 indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
@@ -378,6 +378,8 @@ f2:
 f1:
    SUBROUTINE
 
+   TXA
+   PHA
    ; prologue: 8 arg bytes, 4 local bytes, 2 callee-saved bytes
    SEC
    LDA   SSP
@@ -663,8 +665,6 @@ f1:
    ADC   $80
    STA   g0+3
    LDA   #$01
-
-   ; epilogue
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -688,6 +688,10 @@ f1:
    TXA
    STA   FP
    PLA
+   TAY
+   PLA
+   TAX
+   TYA
    RTS
 
 f0:

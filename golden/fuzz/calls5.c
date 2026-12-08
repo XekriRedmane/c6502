@@ -7,7 +7,7 @@ struct s5 { long a; unsigned char b; int c; };
 int g0 = 176;
 unsigned long g1 = 166;
 long g2 = 7;
-static unsigned int f4(register unsigned char p0, int * pp, unsigned char py) {
+[[c6502::preserves_y]] static unsigned int f4(register unsigned char p0, int * pp, unsigned char py) {
     unsigned int l0 = g0;
     unsigned char l1 = l0;
     *pp += (int)(((g1) < (1000)));

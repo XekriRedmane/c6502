@@ -292,8 +292,7 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
   if (builtin_functions::is_status_builtin(name)) {
     return {ir::Call{.name = name, .preserves = {"X", "Y"}}};
   }
-  // `unreachable()` has no code. Under -O the TAC optimizer has already
-  // dropped it, and the `Ret` after it ends the path.
+  // The `Ret` that c99_to_tac puts after the call ends the path.
   if (name == builtin_functions::kUnreachable) {
     return {};
   }

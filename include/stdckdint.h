@@ -9,17 +9,9 @@
  *
  * Each type is an integer type other than plain `char`, `bool`, and a
  * bit-precise type, and the compiler rejects those. C23 also rules out
- * an enumerated type, which c6502 can't tell from its underlying
- * integer type, so it takes one as that type.
- *
- * When `*result`'s type holds every value of both operands, an add or a
- * subtract is the 6502's own chain of ADC or SBC, and the result is its
- * carry for an unsigned type and its overflow flag for a signed one.
- * An operand counts as fitting when its type does, or when it's a
- * constant, a comparison, or a sum or difference of such that the type
- * holds, so `ckd_add(&r8, x8, 9 + (x8 >= 10))` is one byte's chain.
- * Any other call computes the result in a type wide enough to hold it
- * exactly and compares it with the limits of `*result`'s type.
+ * an enumerated type, and c6502 takes one as its underlying integer
+ * type, since the type checker doesn't keep the two apart.
+ * docs/language.md describes the code each call compiles to.
  */
 #ifndef _STDCKDINT_H
 #define _STDCKDINT_H

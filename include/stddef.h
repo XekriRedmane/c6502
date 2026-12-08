@@ -28,8 +28,8 @@
  * use it, since the parser folds those before it knows any struct's
  * layout, as it does for `sizeof(struct s)`.
  *
- * `unreachable()` is a void expression that generates no code.
- * Reaching it is undefined behavior (§7.21.1), so the optimizer drops
+ * `unreachable()` is a void expression. Reaching it is undefined
+ * behavior (§7.21.1), so the optimizer drops
  * the branch into it, and the test that guards it bounds the values
  * that the paths past it read. After `if (x > 99) unreachable();`, `x`
  * is at most 99.

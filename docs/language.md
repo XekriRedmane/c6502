@@ -112,8 +112,8 @@ expression, and writes a short loop in place for any other call.
 ## `unreachable()`
 
 `<stddef.h>` defines C23's `unreachable()` (§7.21.1) as the builtin
-`__c6502_unreachable()`, which generates no code. Reaching it is
-undefined behavior, so `-O` drops the branch into it, and the
+`__c6502_unreachable()`. Reaching it is undefined behavior, so `-O`
+drops the branch into it, and the
 conditions on the way to it bound the values that the code past it
 reads. After `if (x > 99) unreachable();`, `x` is at most 99, and a
 `+= 5` of an `unsigned int` that holds at most 99 adds and stores its

@@ -1423,8 +1423,9 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
     }
     case K::BcdAddCarry:
     case K::BcdSubtractBorrow: {
-      // The chain writes where `checked_sum_operand` says. The carry out
-      // of the top byte survives the `CLD`, and the capture reads it.
+      // The chain writes to the operand that `checked_sum_operand`
+      // returns. The carry out of the top byte survives the `CLD`, and
+      // the capture reads it.
       const bool subtract = k == K::BcdSubtractBorrow;
       const ir::Type_operand sum_op = checked_sum_operand(src1, src2, dst);
       ir::DecimalArith d{.subtract = subtract};
@@ -1445,8 +1446,9 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
     case K::SubtractBorrow:
     case K::AddOverflow:
     case K::SubtractOverflow: {
-      // The chain writes where `checked_sum_operand` says, and leaves the
-      // carry out of its top byte in C and the signed overflow in V. Only
+      // The chain writes to the operand that `checked_sum_operand`
+      // returns, and leaves the carry out of its top byte in C and the
+      // signed overflow in V. Only
       // the capture comes between the chain and the flag it reads, since
       // `LDA #0` changes neither.
       const bool subtract = k == K::SubtractBorrow || k == K::SubtractOverflow;

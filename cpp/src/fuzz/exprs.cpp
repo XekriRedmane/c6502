@@ -91,8 +91,8 @@ class Generator {
     }
     // Each checked operation is a function of its own, which takes only
     // the variables its operands read, and `ckd` calls them apart from
-    // `check`. In `check`, an 8-byte result or the temporaries of the
-    // calls took the unoptimized frame past its limit for some seeds.
+    // `check`, since an 8-byte result or the temporaries of the calls
+    // take `check`'s unoptimized frame past its limit for some seeds.
     std::string ckd_calls;
     const int first_ckd = static_cast<int>(exprs.size());
     for (int i = first_ckd; i < first_ckd + 4 && i < 15; ++i) {
@@ -353,7 +353,8 @@ class Generator {
 
   py_random::Random& rng_;
   // The stream of the checked operations, apart from `rng_`, so that
-  // each seed's expressions stay as they were before those were added.
+  // the checked operations leave each seed's other expressions as they
+  // are.
   py_random::Random krng_;
   // The variables that the operands of the current checked operation
   // read, in the order they were picked.

@@ -125,7 +125,7 @@ TEST_CASE("compile: --dump-asm writes a function's asm after each pass") {
   CHECK(err.find("after split_mem_to_mem: no change\n") != std::string::npos);
   CHECK(err.find("after short_jumps") != std::string::npos);
   CHECK(err.find("    MOV #$01 -> g\n") != std::string::npos);
-  // Only `f` is dumped.
+  // `h` stores #$02, and only `f` is dumped.
   CHECK(err.find("#$02") == std::string::npos);
   CHECK(o.out().find("f:") != std::string::npos);
 }

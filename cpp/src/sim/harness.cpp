@@ -109,8 +109,8 @@ Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbo
   AssembledProgram assembled = assemble(program, origin, extra);
   const auto main = assembled.symbols.find("main");
   if (main == assembled.symbols.end()) throw std::invalid_argument("program has no `main` function");
-  // The soft stack grows down from `kSspInit`, so a program that runs
-  // past it would have its own bytes overwritten by the first frame.
+  // The soft stack grows down from `kSspInit`, so the first frame would
+  // overwrite a program that covers that address.
   if (assembled.origin <= kSspInit && assembled.code_end > kSspInit) {
     throw std::invalid_argument("the program runs from $" + hex4(assembled.origin) + " to $" +
                                 hex4(assembled.code_end - 1) +

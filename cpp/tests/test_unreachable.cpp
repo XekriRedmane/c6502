@@ -77,8 +77,9 @@ TEST_CASE("unreachable: the guarded adds are byte adds that store one byte") {
 }
 
 TEST_CASE("unreachable: a high byte is written when a store comes between") {
-  // The store to `other` could change `player` for all the rule knows,
-  // so the add's high byte is written, though it's still one byte's add.
+  // kept_high_store counts the store through `other` as a possible
+  // write to `player`, so the add's high byte is written, though the add
+  // is still one byte's add.
   const std::string text = function_text(codegen(R"(
 struct player { unsigned char race; unsigned int stats[7]; } player;
 unsigned char *other;

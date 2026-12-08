@@ -519,8 +519,9 @@ bool no_write_between(const DefUseEnv& env, std::string_view name, std::size_t f
   return true;
 }
 
-// A store of the zero extend of a byte to an element whose bytes above
-// the first already hold zero writes only the byte. That is so when an
+// A store of a constant from 0 to 255, or of the zero extend of a byte,
+// to an element whose bytes above the first already hold zero writes
+// only the low byte. That is so when an
 // earlier load of the same element gave a value from 0 to 255, as a
 // test that `unreachable()` guards can prove, and no path from the load
 // to the store writes memory or the variable the store names. A scalar

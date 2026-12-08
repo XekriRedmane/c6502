@@ -881,8 +881,7 @@ FoldResult fold(const ir::Type_instruction& instr, const SymbolTable* symbols) {
       }
       if (k == BK::AddCarry || k == BK::SubtractBorrow || k == BK::AddOverflow ||
           k == BK::SubtractOverflow) {
-        // The dst is a bool, so the operands' constants give the width
-        // and the signedness.
+        // The dst is a bool, so the operands' constants give the width.
         const auto l1 = bit_precise::integer_const_layout(*c1);
         const auto l2 = bit_precise::integer_const_layout(*c2);
         if (!l1 || !l2) {

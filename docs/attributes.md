@@ -1031,10 +1031,10 @@ first that works.
    mirror image, and both registers cost the sum of the two.
 
 A call at the end of the function stays a `JMP` when the callee makes
-the same promise and takes no argument in the register, since the
-callee then returns the register to the original caller unchanged.
-Any other call at the end becomes a `JSR`, followed by the restore and
-an `RTS`.
+the same promise and takes no argument in the register, or when the
+function keeps its promise the first way, since the callee then
+returns the register to the original caller unchanged. Any other call
+at the end becomes a `JSR`, followed by the restore and an `RTS`.
 
 Every unit that declares the function has to give it the same
 attributes. The link fails when the unit that defines the function

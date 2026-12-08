@@ -9,6 +9,7 @@
 
 #include "errors.h"
 #include "passes/asm_liveness.h"
+#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -302,6 +303,35 @@ std::string promise_names(const std::vector<std::string_view>& rs) {
   return out;
 }
 
+// Turns each `JSR g ; RTS` of a function that keeps its promise without
+// a save into `JMP g`. Every callee of such a function gives the
+// promised registers back, so apply_tail_call refused these calls only
+// because it can't tell that from a callee's declaration. An `RTS` that
+// a label also reaches stays for the branches to it.
+void restore_tail_calls(ir::Function& fn) {
+  Instructions& instrs = fn.instructions;
+  Instructions out;
+  out.reserve(instrs.size());
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    auto* call = as<ir::Call>(instrs[i]);
+    std::size_t k = i + 1;
+    while (k < instrs.size() && isa<ir::Label>(instrs[k])) {
+      k += 1;
+    }
+    if (call != nullptr && k < instrs.size() && isa<ir::Return>(instrs[k]) &&
+        !call->inline_string && !rtlib::reads_return_address(call->name)) {
+      out.push_back(
+          ir::Jump{.target = std::move(call->name), .reg_args = std::move(call->reg_args)});
+      if (k == i + 1) {
+        i += 1;
+      }
+      continue;
+    }
+    out.push_back(std::move(instrs[i]));
+  }
+  instrs = std::move(out);
+}
+
 void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& analysis,
                   bool takes_string) {
   std::vector<std::string_view> rs;
@@ -311,6 +341,7 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
     }
   }
   if (rs.empty()) {
+    restore_tail_calls(fn);
     return;
   }
   if (takes_string) {

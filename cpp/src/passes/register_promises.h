@@ -29,8 +29,10 @@
 // error. Every tail call in a promising function goes to a callee that
 // keeps the registers it promises and takes none of them as an argument,
 // since `apply_tail_call` leaves any other call a `JSR`, and the pass
-// pulls the register back before the `JMP`. No jump-table case of a
-// promising function goes on at the table's `return_to` through an
+// pulls the register back before the `JMP`. A function that needs no
+// save gets a `JMP` back in place of each `JSR g ; RTS`, since each of
+// its callees keeps the registers by the first test. No jump-table case
+// of a promising function goes on at the table's `return_to` through an
 // `RTS` (`apply_jump_table_returns`), so every `RTS` of the function is
 // an exit.
 #pragma once

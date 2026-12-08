@@ -140,14 +140,23 @@ int main(void) {
 TEST_CASE("register_promises: a tail call keeps the promise only to a function that makes it") {
   // `outer` ends by calling `inner`, which gives X back too, so the call
   // stays a tail call. `other` ends by calling `plain`, which writes X,
-  // so the call becomes a JSR followed by the restore.
+  // so the call becomes a JSR followed by the restore. `third` ends by
+  // calling `quiet`, which makes no promise but never writes X, so the
+  // call stays a tail call, and so does the call in `fourth`, whose RTS
+  // a branch reaches as well.
   const std::string src = R"c(unsigned char t[4];
 unsigned char k = 2;
 unsigned char g;
 [[c6502::preserves_x]] void inner(void) { t[k] = 5; }
 void plain(void) { t[k] = 6; }
+void quiet(void) { t[0] = 7; }
 [[c6502::preserves_x]] void outer(void) { g++; inner(); }
 [[c6502::preserves_x]] void other(void) { g++; plain(); }
+[[c6502::preserves_x]] void third(void) { g++; quiet(); }
+[[c6502::preserves_x]] void fourth(void) {
+    g++;
+    if (k == 2) quiet();
+}
 int main(void) { probe(); return g; }
 )c";
   // The JMP may fall through into `inner`, which follows `outer`.
@@ -157,12 +166,19 @@ int main(void) { probe(); return g; }
   const auto other = body(src, true, "other");
   CHECK(has(other, "JSR plain"));
   CHECK_FALSE(has(other, "JMP plain"));
+  for (const char* fn : {"third", "fourth"}) {
+    INFO(fn);
+    const auto lines = body(src, true, fn);
+    CHECK_FALSE(has(lines, "JSR quiet"));
+    CHECK_FALSE(has(lines, "PHA"));
+  }
   for (bool optimize : {false, true}) {
     INFO("optimize=" << optimize);
-    const auto r = run_probe(src, optimize, {"outer", "other"});
-    CHECK(r.memory[kOut] == kX);
-    CHECK(r.memory[kOut + 2] == kX);
-    CHECK(r.return_int() == 2);
+    const auto r = run_probe(src, optimize, {"outer", "other", "third", "fourth"});
+    for (int i = 0; i != 4; ++i) {
+      CHECK(r.memory[kOut + 2 * i] == kX);
+    }
+    CHECK(r.return_int() == 4);
   }
 }
 

@@ -1,7 +1,9 @@
 // Functions of a unit that end alike, whose shared tail
 // src/passes/shared_tails.h puts in a function of its own, run in both
 // pipelines and compiled on their own and linked.
+#include <cstdint>
 #include <string>
+#include <vector>
 
 #include "compile_case.h"
 #include "doctest.h"
@@ -53,6 +55,56 @@ TEST_CASE("shared_tails sim: a tail is shared and the program runs") {
   for (const bool optimize : {false, true}) {
     INFO("optimize=" << optimize);
     CHECK(build_sim(kSource, optimize).run().return_int() == kExpected);
+  }
+}
+
+// Window setters store constants to the same bytes in different orders.
+// `win_text` and `win_stats` store four of the same constants, which go
+// last in each and are shared, and `win_full` shares the last two.
+const char* const kWindows = R"c(
+#include <stdint.h>
+uint8_t wdth, lft, btm, top, cv, ch;
+void win_text(void) { wdth = 30; lft = 0; btm = 24; top = 20; cv = 20; ch = 0; }
+void win_stats(void) { wdth = 9; lft = 31; btm = 24; top = 20; cv = 20; ch = 0; }
+void win_full(void) { wdth = 40; btm = 24; lft = 0; top = 0; cv = 0; ch = 0; }
+void win_view(void) { wdth = 38; btm = 19; lft = 1; top = 1; cv = 1; ch = 0; }
+static uint16_t sum;
+static void take(void) {
+    sum = (uint16_t)(sum * 7 + wdth + 2 * lft + 3 * btm + 5 * top + 11 * cv + 13 * ch);
+    ch = 9;
+}
+int main(void) {
+    win_text(); take();
+    win_stats(); take();
+    win_full(); take();
+    win_view(); take();
+    return sum & 0x7FFF;
+}
+)c";
+
+std::int64_t windows_expected() {
+  const int sets[4][6] = {{30, 0, 24, 20, 20, 0}, {9, 31, 24, 20, 20, 0},
+                          {40, 0, 24, 0, 0, 0}, {38, 1, 19, 1, 1, 0}};
+  std::uint16_t sum = 0;
+  for (const auto& s : sets) {
+    sum = static_cast<std::uint16_t>(sum * 7 + s[0] + 2 * s[1] + 3 * s[2] + 5 * s[3] +
+                                     11 * s[4] + 13 * s[5]);
+  }
+  return sum & 0x7FFF;
+}
+
+TEST_CASE("shared_tails sim: constant stores are ordered so that more of them are shared") {
+  const std::string text = codegen(kWindows, Pipeline::kOptimized);
+  // `win_text` keeps the two stores `win_stats` doesn't have and jumps
+  // to the shared rest, or runs on into it, which stores 24 ($18).
+  const std::vector<std::string> body = function_body(text, "win_text");
+  CHECK(body.size() <= 5);
+  for (const std::string& line : body) {
+    CHECK_FALSE(contains(line, "#$18"));
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(kWindows, optimize).run().return_int() == windows_expected());
   }
 }
 

@@ -88,7 +88,7 @@ struct AsmContext {
   // Returns whether `name` is a user zero-page global that stays in zero
   // page wherever the unit or the linker places it. That is one that the
   // unit defines without an address, and that `-O` didn't promote.
-  bool always_below_0x80(std::string_view name) const;
+  bool always_in_zero_page(std::string_view name) const;
   bool is_user_zp_byte(asdl::Int addr) const;
   bool in_pointer_proof(std::string_view name) const;
   // Returns whether `name` returns with N and Z set from its byte in A.

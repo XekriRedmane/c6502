@@ -95,7 +95,7 @@ bool known_clear_of_page_end(const Operand& op, const AsmContext& ctx) {
       addr = *a + d.offset;
     } else if (const asdl::Int* zp = ctx.final_zp_address(d.name)) {
       addr = *zp + d.offset;
-    } else if (ctx.always_below_0x80(d.name)) {
+    } else if (ctx.always_in_zero_page(d.name)) {
       return true;
     }
   }

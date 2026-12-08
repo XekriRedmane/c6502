@@ -265,10 +265,11 @@ std::optional<std::pair<std::size_t, ir::Type_operand>> try_match_transfer(
   return std::make_pair(k, mem);
 }
 
-// Returns whether `instrs[k]` stores A to `temp`, or an immediate when
-// `split` is given, which then takes `k`. A store of an immediate becomes
-// `LDA #k; STA temp`, which changes N and Z, so it is taken only before
-// a jump or the fall-through.
+// Returns whether `instrs[k]` stores A to `temp`, or stores an
+// immediate there when `split` is given, in which case `k` is added to
+// `split`. The rewrite makes a store of an immediate `LDA #imm; STA
+// temp`, which changes N and Z, so callers pass `split` only for the
+// store before a jump or the fall-through.
 bool stores_to(const Instructions& instrs, std::size_t k, const ir::Type_operand& temp,
                std::vector<std::size_t>* split) {
   if (is_sta(instrs[k]) && std::get<ir::Mov>(instrs[k]).dst == temp) {
@@ -332,11 +333,11 @@ struct JoinMatch {
 
 // Returns the index of the load and of the operation of `.L: LDA mem;
 // [CLC|SEC]; OP temp`, where the labels start at `i` and every way into
-// them stores A to `temp` just before, with `mem`, or none. A holds
-// `temp` at the labels, so `OP mem` there gives what `LDA mem; OP temp`
-// does, and the load goes. The stores are left for `asm_dead_store`.
-// A two-way `?:` whose result is then added to a byte comes out this
-// way, with a store of its result at the end of each arm.
+// them stores A, or an immediate that `split` lists, to `temp` just
+// before, with `mem`, or none. Once each listed store loads A first, A
+// holds `temp` at the labels, so `OP mem` there gives what `LDA mem; OP
+// temp` does, and the load goes. The stores are left for
+// `asm_dead_store`.
 std::optional<JoinMatch> try_match_join(const Instructions& instrs, std::size_t i,
                                         const redundant_compare::LabelRefs& refs) {
   if (!isa<ir::Label>(instrs[i]) || (i > 0 && isa<ir::Label>(instrs[i - 1]))) {

@@ -27,7 +27,6 @@ TEST_CASE("index_offset sim: indexes plus and minus a constant") {
             return r & 0x7FFF;
         }
         )c");
-  // buf after the shift is {2, 3, 4, 5, 6, 7, 8, 8}.
   const int shifted[8] = {2, 3, 4, 5, 6, 7, 8, 8};
   int want = 0;
   for (const int v : shifted) want = want * 2 + v;

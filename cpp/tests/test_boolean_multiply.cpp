@@ -33,7 +33,8 @@ TEST_CASE("boolean multiply: a compare times a constant masks in place of shifts
 }
 
 TEST_CASE("boolean multiply: a constant made of two shifts is left to them") {
-  // 3 * b is `b + 2 * b`, no larger than the mask.
+  // Three times the compare's result b is `b + 2 * b`, which takes no
+  // more bytes than the mask.
   const std::string text = codegen(R"c(
         #include <stdint.h>
         uint8_t flip, out;

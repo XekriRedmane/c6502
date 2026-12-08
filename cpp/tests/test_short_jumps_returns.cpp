@@ -4,7 +4,7 @@
 #include "record_case.h"
 
 // `BEQ .a; RTS; .a:` becomes `BNE` to the other `RTS`, which gets a
-// label of its own, and is 1 byte shorter.
+// label of its own, so the function is 1 byte shorter.
 TEST_CASE("short_jumps: a branch around a return goes to another return") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

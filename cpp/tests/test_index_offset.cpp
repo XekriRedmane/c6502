@@ -35,8 +35,7 @@ TEST_CASE("index_offset: `a[i - 1]` reads `a-1,X` with i in X") {
 }
 
 TEST_CASE("index_offset: an index that something else reads stays") {
-  // The fold would keep both `i` and `i + 2` live, since `out` reads the
-  // sum.
+  // The fold would keep both `n` and `j` live, since `out` reads `j`.
   const std::string text = codegen(R"c(
         #include <stdint.h>
         uint8_t buf[8], out, n;
@@ -66,8 +65,8 @@ TEST_CASE("index_offset: `a[n - 1]` folds past an array of known length only") {
 }
 
 TEST_CASE("index_offset: an index that another instruction also computes stays") {
-  // A later pass shares `i - 1` between `a[i - 1]` and `--i`, and the
-  // fold would leave both computed.
+  // A later pass shares `i - 1` between `dst[i - 1]` and `--i`, so the
+  // fold would keep both `i` and `i - 1` live.
   const std::string text = codegen(R"c(
         #include <stdint.h>
         uint8_t src[9], dst[8];

@@ -709,7 +709,6 @@ Instructions branches_to_returns(Instructions instrs, const std::string& fn_name
     if (j > k && std::all_of(instrs.begin() + static_cast<std::ptrdiff_t>(k + 2),
                              instrs.begin() + static_cast<std::ptrdiff_t>(j),
                              [](const auto& ins) { return isa<ir::Label>(ins); })) {
-      // The branch goes to the same return as the way past it, so both go.
       instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(k),
                    instrs.begin() + static_cast<std::ptrdiff_t>(k + 2));
       continue;

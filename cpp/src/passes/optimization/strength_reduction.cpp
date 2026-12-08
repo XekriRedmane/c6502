@@ -246,8 +246,8 @@ bool zero_or_one(const ir::Type_val& val, RuleEnv& env, std::size_t at, const Pa
   return r && r->lo >= 0 && r->hi <= 1;
 }
 
-// Returns a byte `x` that is 0 or 1 times a constant `k` as `((x - 1) &
-// k) ^ k`. `x - 1` is 0xFF or 0, the AND keeps `k` or nothing, and the
+// Returns the byte product of `x`, which is 0 or 1, and a constant `k`
+// as `((x - 1) & k) ^ k`. `x - 1` is 0xFF or 0, the AND keeps `k` or nothing, and the
 // XOR gives 0 or `k`. On `x` in A that is `SEC; SBC #1; AND #k; EOR #k`,
 // 7 bytes, and the shifts and adds of `two_term_multiply` and
 // `three_term_byte_multiply` park `x` in a slot and take more. The sums

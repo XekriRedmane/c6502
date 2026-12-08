@@ -670,7 +670,20 @@ const std::vector<ReturnCase> kCases = {
             return r != 0;
         }
     )c",
-     0}};
+     0},
+    // value_range took the test `w != 0` of an unsigned `w` for `x >= 1`,
+    // through the sign extend that makes `w` of the signed char `x`, and
+    // narrow_byte_range then made `(int)x` a zero extend, so f returned
+    // 181 for -75. Found by fuzz.yarpgen, seed 7233.
+    {"test_of_an_unsigned_sign_extend", R"c(
+        signed char g = -75;
+        int f(signed char x) {
+            unsigned long long w = x;
+            return w ? (int)x : 7;
+        }
+        int main(void) { return f(g); }
+    )c",
+     -75}};
 TEST_CASE("sim_miscompile_regressions: asm sim") {
   for (const auto& [name, src, expected] : kCases) {
     for (bool optimize : {false, true}) {

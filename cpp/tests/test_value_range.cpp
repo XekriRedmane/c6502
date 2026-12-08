@@ -169,6 +169,19 @@ TEST_CASE("value_range: a jump on a compare's result bounds the source of an ext
   CHECK(guarded(fn, "t") == Iv{0, 127});
 }
 
+// `unsigned long w = s; if (w) ...`, from YARPGen's seed 7233. A
+// negative `s` extends to a value near 0xFFFFFFFF, which is nonzero too,
+// so the test bounds nothing of `s`, and the extend after it is no zero
+// extend.
+TEST_CASE("value_range: a test of an unsigned sign extend doesn't bound its source") {
+  const auto fn = fn_of(
+      "  SignExtend(Var(\"s\") Var(\"ul\"))\n"
+      "  JumpIfFalse(Var(\"ul\") \"out\")\n"
+      "  SignExtend(Var(\"s\") Var(\"t\"))\n"
+      "  Label(\"out\")\n");
+  CHECK(guarded(fn, "t") == Iv{-128, 127});
+}
+
 // A Phi's argument may have been defined again by a later pass of a
 // loop before the block is reached, so the block's bound on `b` doesn't
 // carry into the Phi.

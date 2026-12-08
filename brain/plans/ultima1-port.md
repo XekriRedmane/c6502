@@ -447,6 +447,29 @@ test_page_loops_sim.cpp doesn't reach the check on the `defined` set,
 because its value leaves through a non-counter Phi that already
 stops the fusion.
 
+Open from the round 8 merges (8 Dec 2026, through 794322be), none in
+TODO.md. Ultima I's code is 48,870 bytes, +0.3% with data, and 11
+units are still over 5% (out_main 21.6%, intro_show 20.7%, out_world
+19.9%, stuph_machine 12.3%, stuph_draw 11.5%, makeindata 11.4%,
+out_combat 11.2%, tm_attack 8.4%, engine_popups 7.2%, out_places
+6.7%, twn_main 6.5%). The `ckd_add` port of `mon_spawn` (ad213a98)
+costs 4 bytes, because `9 + (px >= 10)` is computed apart from the
+add, the sum reaches `right` through X, and the two `EOR #1`s of
+`!ckd_sub` stay with a move through X between them. The `a - k - !c`
+fold into one `SBC` wasn't built. The jump table writes its own
+`CMP`/`BCS` range check and doesn't read the TAC ranges, so
+`unreachable()` after `get_command()` can't remove it. An extern
+function's pointer returned in zero page cost 419 golden bytes when
+each unit chose it from the declaration alone (side branch
+`t3/extern-zero-page-returns-experiment`, 38538727). The design that
+could cost nothing marks the callee's stores to the slot removable
+and has the linker delete them where no unit reads the slot
+(brain/codebase/zero-page-returns.md), and it waits on Robert. The
+simulator refuses a program whose bytes cover $7FFF, but a program
+that ends just below it can still be overwritten by deep frames.
+Hand-written `.asm` and unoptimized `-S` text carry no link metadata,
+so the mixed -O link check can't see them.
+
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
 the parameter sits on its NUL at every return), chosen by -O where it

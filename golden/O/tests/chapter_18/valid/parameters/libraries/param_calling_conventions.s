@@ -649,7 +649,7 @@ structs_and_scalars:
    TXA
    RTS
 .if_end@38:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -1295,7 +1295,7 @@ struct_in_mem:
    PLA
    RTS
 .if_end@55:
-   LDX   #$00
+   TAX
    LDA   #$01
 
    ; epilogue

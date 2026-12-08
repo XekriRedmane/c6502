@@ -739,9 +739,7 @@ f1:
    JSR   f1@run4
    BEQ   .and_false@12
    LDA   #$01
-   BNE   .and_end@13
 .and_false@12:
-   LDA   #$00
 .and_end@13:
    STA   __local_f1__1
    LDA   __local_f1__py

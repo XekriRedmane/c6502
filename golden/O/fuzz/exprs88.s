@@ -86,7 +86,6 @@ check:
    LDA   #$01
    BNE   .check@ssa_block@3
 .vthread@0:
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@2
 .check@ssa_block@3:

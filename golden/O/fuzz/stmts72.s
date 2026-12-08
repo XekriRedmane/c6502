@@ -328,7 +328,6 @@ f8:
    LDA   #$00
    BEQ   .switch@0_break
 .case@1:
-   LDA   #$00
    STA   __local_f8__w13
 .loop@2_start:
    LDA   g3
@@ -638,9 +637,7 @@ f23:
    LDA   __local_f23__l26
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    LDX   #$00
    CLC

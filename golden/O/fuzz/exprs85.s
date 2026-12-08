@@ -109,7 +109,6 @@ check:
    EOR   #$01
    AND   __local_check__5
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:

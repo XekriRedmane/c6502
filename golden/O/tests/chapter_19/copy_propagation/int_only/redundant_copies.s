@@ -26,7 +26,7 @@ main:
    LDA   #$00
    STA   __zpabi_target__flag2_1
    STA   __zpabi_target__y_1
-   LDX   #$00
+   TAX
 
 target:
    SUBROUTINE

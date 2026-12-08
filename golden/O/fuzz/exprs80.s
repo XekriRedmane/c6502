@@ -55,7 +55,7 @@ main:
    STA   __zpabi_check__v5_1
    STA   __zpabi_check__v5_2
    STA   __zpabi_check__v5_3
-   LDX   #$00
+   TAX
    LDY   #$03
 
 check:

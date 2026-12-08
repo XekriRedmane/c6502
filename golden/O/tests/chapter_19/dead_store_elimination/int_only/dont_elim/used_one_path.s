@@ -32,7 +32,7 @@ f:
    LDA   __local_f__arg_0
    RTS
 .if_end@0:
-   LDX   #$00
+   TAX
    TXA
    RTS
 
@@ -43,7 +43,7 @@ main:
    STA   __zpabi_f__flag_0
    LDA   #$00
    STA   __zpabi_f__flag_1
-   LDX   #$00
+   TAX
    LDA   #$14
    JSR   f
    STA   __local_main__1
@@ -60,7 +60,7 @@ main:
    LDA   #$00
    STA   __zpabi_f__flag_0
    STA   __zpabi_f__flag_1
-   LDX   #$00
+   TAX
    LDA   #$03
    JSR   f
    STX   __local_main__0
@@ -70,6 +70,6 @@ main:
    LDA   #$02
    RTS
 .if_end@2:
-   LDX   #$00
+   TAX
    TXA
    RTS

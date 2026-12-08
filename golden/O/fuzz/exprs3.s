@@ -136,7 +136,6 @@ check:
    LDA   #$00
    BEQ   .and_end@5
 .and_false@4:
-   LDA   #$00
    STA   __local_check__r_1
 .and_end@5:
    STA   __local_check__r_2

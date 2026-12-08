@@ -222,7 +222,6 @@ smc_body_draw:
    STA   __local_smc_body_draw__lo
    LDA   __zpabi_smc_body_draw__state
    BNE   .if_else@15
-   LDA   #$00
    STA   __local_smc_body_draw__pose
    BEQ   .if_end@14
 .if_else@15:

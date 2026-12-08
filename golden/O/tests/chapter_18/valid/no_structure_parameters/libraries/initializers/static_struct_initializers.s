@@ -15,8 +15,7 @@ __local_test_partially_initialized__0	EQU	$82
 ; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
 ; call test_partial_inner_init -> strcmp
 ; call test_partially_initialized -> strcmp
-; item test_uninitialized section=.text local=false zero=false into=test_uninitialized@tail0
-; item test_uninitialized@tail0 section=.text local=true zero=false
+; item test_uninitialized section=.text local=false zero=false
 ; item test_partially_initialized section=.text local=false zero=false
 ; item test_partial_inner_init section=.text local=false zero=false
 ; item test_implicit_conversion section=.text local=false zero=false
@@ -54,11 +53,7 @@ test_uninitialized:
    TXA
    RTS
 .if_end@10:
-
-test_uninitialized@tail0:
-   SUBROUTINE
-
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -107,7 +102,9 @@ test_partially_initialized:
    TXA
    RTS
 .if_end@20:
-   JMP   test_uninitialized@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 test_partial_inner_init:
    SUBROUTINE
@@ -157,7 +154,9 @@ test_partial_inner_init:
    TXA
    RTS
 .if_end@30:
-   JMP   test_uninitialized@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 test_implicit_conversion:
    SUBROUTINE
@@ -202,7 +201,9 @@ test_implicit_conversion:
    TXA
    RTS
 .if_end@41:
-   JMP   test_uninitialized@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 str@0:
    DC.B  $48, $65, $6C, $6C, $6F, $00

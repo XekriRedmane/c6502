@@ -96,9 +96,7 @@ check:
    ORA   __zpabi_check__v1_1
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   __local_check__fail_0
    LDA   __local_check__0
@@ -221,7 +219,6 @@ check:
    BNE   .cmp_true@10
    LDA   __zpabi_check__v4_0
    BNE   .cmp_true@10
-   LDA   #$00
    BEQ   .cmp_end@11
 .cmp_true@10:
    LDA   #$01

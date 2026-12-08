@@ -122,7 +122,7 @@ main:
    LDA   #$01
    RTS
 .if_end@20:
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   target
    STX   __local_main__0
@@ -132,6 +132,6 @@ main:
    LDA   #$02
    RTS
 .if_end@21:
-   LDX   #$00
+   TAX
    TXA
    RTS

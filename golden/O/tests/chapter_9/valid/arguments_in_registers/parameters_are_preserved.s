@@ -126,7 +126,7 @@ f:
    RTS
 .and_false@7:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 main:
@@ -142,7 +142,7 @@ main:
    STA   __zpabi_f__b_1
    STA   __zpabi_f__c_1
    STA   __zpabi_f__d_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   f
    STA   __local_main__1
@@ -153,9 +153,7 @@ main:
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
 .cmp_end@1:
    EOR   #$01
    LDX   #$00

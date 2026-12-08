@@ -448,7 +448,9 @@ test_copy_to_array_elem:
 .test_copy_to_array_elem@jthread@4:
    JMP   test_copy_to_pointer@tail1
 .if_end@28:
-   JMP   test_copy_to_pointer@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 test_copy_from_array_elem:
    SUBROUTINE
@@ -919,13 +921,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@68
-   JMP   test_copy_to_pointer@tail0
+   TAX
+   LDA   #$01
+   RTS
 .if_end@68:
    JSR   test_copy_from_pointer
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@69
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@69:
@@ -933,7 +937,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@70
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@70:
@@ -941,7 +945,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@71
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@71:
@@ -949,7 +953,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@72
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@72:
@@ -957,7 +961,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@73
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@73:
@@ -965,7 +969,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@74
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@74:

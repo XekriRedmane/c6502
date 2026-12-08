@@ -459,7 +459,7 @@ f19:
    STA   __zpabi_f11__p13_1
    STA   __zpabi_f11__p13_2
    STA   __zpabi_f11__p13_3
-   LDX   #$00
+   TAX
    TYA
    JSR   f11
    STA   __local_f19__0
@@ -707,7 +707,7 @@ main:
    STA   __zpabi_f11__p13_1
    STA   __zpabi_f11__p13_2
    STA   __zpabi_f11__p13_3
-   LDX   #$00
+   TAX
    LDA   #$7F
    JSR   f11
    JMP   .sink@0

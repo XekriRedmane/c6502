@@ -1557,7 +1557,6 @@ guard_find_candidate_row_below:
    INC   __local_guard_find_candidate_row_below__row
    JMP   .loop@7_start
 .loop@7_break:
-   LDA   #$0F
    RTS
 .guard_find_candidate_row_below@asm_ssa_block@5:
    DEY

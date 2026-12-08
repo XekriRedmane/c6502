@@ -54,7 +54,7 @@ main:
    STA   __zpabi_foo__f_1
    STA   __zpabi_foo__g_1
    STA   __zpabi_foo__h_1
-   LDX   #$00
+   TAX
    LDA   #$01
 
 foo:

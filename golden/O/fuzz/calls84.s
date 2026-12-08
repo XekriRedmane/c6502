@@ -366,7 +366,6 @@ f0:
    BNE   .or_true@18
    LDA   __local_f0__p0
    BNE   .or_true@18
-   LDA   #$00
    STA   __local_f0__r_5
    STA   __local_f0__r_6
    BEQ   .or_end@19

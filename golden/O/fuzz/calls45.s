@@ -569,9 +569,7 @@ f2:
    ORA   (__local_f2__pp),Y
    BEQ   .and_false@5
    LDA   #$01
-   BNE   .and_end@6
 .and_false@5:
-   LDA   #$00
 .and_end@6:
    STA   __local_f2__0
    LDA   HARGS+6

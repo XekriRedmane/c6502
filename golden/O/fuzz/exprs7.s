@@ -129,9 +129,7 @@ check:
    ORA   HARGS+11
    BEQ   .and_false@2
    LDA   #$01
-   BNE   .and_end@3
 .and_false@2:
-   LDA   #$00
 .and_end@3:
    STA   __local_check__1
    LDA   __zpabi_check__v1_0
@@ -329,7 +327,6 @@ check:
 .if_end@7:
    LDA   __zpabi_check__v5
    BNE   .or_true@8
-   LDA   #$00
    STA   __local_check__3
    STA   __local_check__2
    BEQ   .sx_done@24

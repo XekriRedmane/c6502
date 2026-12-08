@@ -371,7 +371,6 @@ f2:
    LDA   $C7
    ORA   $C6
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

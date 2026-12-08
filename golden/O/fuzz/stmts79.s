@@ -280,7 +280,6 @@ f7:
    STA   HARGS+11
    RTS
 .if_end@0:
-   LDA   #$00
    STA   HARGS+8
    LDY   #$00
    STY   HARGS+9

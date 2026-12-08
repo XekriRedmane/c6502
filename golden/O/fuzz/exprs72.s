@@ -277,7 +277,6 @@ check:
    BNE   .cmp_true@16
    LDA   __zpabi_check__v1_0
    BNE   .cmp_true@16
-   LDA   #$00
    BEQ   .cmp_end@17
 .cmp_true@16:
    LDA   #$01

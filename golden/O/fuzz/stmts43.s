@@ -547,8 +547,8 @@ f18:
    STA   HARGS+17
    RTS
 .if_end@6:
-   LDX   #$00
-   BEQ   .loop@2_continue
+   TAX
+   JMP   .loop@2_continue
 .f18@rot@0:
    TAX
 .loop@2_continue:
@@ -623,7 +623,6 @@ main:
    STA   g2+6
    STA   g2+7
 .if_end@7:
-   LDA   #$00
    STA   __local_main__w29
 .loop@8_start:
    LDA   __local_main__l27

@@ -195,7 +195,6 @@ f2:
    LDA   #$00
    BEQ   .and_end@3
 .and_false@2:
-   LDA   #$00
    STA   $81
 .and_end@3:
    STA   $80
@@ -323,9 +322,7 @@ f2:
    LDA   $C1
    BEQ   .and_false@4
    LDA   #$01
-   BNE   .and_end@5
 .and_false@4:
-   LDA   #$00
 .and_end@5:
    LDX   #$00
 
@@ -426,7 +423,6 @@ f0:
    LDA   __local_f0__p0_0
    ORA   __local_f0__p0_1
    BNE   .or_true@6
-   LDA   #$00
    STA   __local_f0__l0
    BEQ   .vthread@0
 .or_true@6:
@@ -551,7 +547,7 @@ main:
    STA   __zpabi_f0__p1_0
    LDA   #$00
    STA   __zpabi_f0__p1_1
-   LDX   #$00
+   TAX
    LDA   #$41
    JSR   f0
    DC.B  $00

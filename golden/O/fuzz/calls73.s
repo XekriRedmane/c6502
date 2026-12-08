@@ -360,9 +360,7 @@ f4:
    ORA   $C0
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    STA   HARGS+8
    LDA   #$00

@@ -77,7 +77,7 @@ main:
    STA   __zpabi_target__flag2_0
    LDA   #$00
    STA   __zpabi_target__flag2_1
-   LDX   #$00
+   TAX
    JSR   target
    LDA   HARGS+23
    CMP   #$40

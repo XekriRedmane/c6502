@@ -182,9 +182,7 @@ f5:
    ORA   __local_f5__0
    BEQ   .and_false@2
    LDA   #$01
-   BNE   .and_end@3
 .and_false@2:
-   LDA   #$00
 .and_end@3:
    STA   __local_f5__0
    JSR   inline_str_ret
@@ -275,7 +273,6 @@ f4:
    LDA   #$00
    BEQ   .and_end@5
 .and_false@4:
-   LDA   #$00
    STA   __local_f4__15
 .and_end@5:
    STA   __local_f4__14
@@ -798,9 +795,7 @@ f3:
    JSR   f3@run1
    BEQ   .and_false@6
    LDA   #$01
-   BNE   .and_end@7
 .and_false@6:
-   LDA   #$00
 .and_end@7:
    STA   __local_f3__1
    LDA   __local_f3__2
@@ -879,7 +874,6 @@ f0:
    LDA   #$00
    BEQ   .and_end@19
 .and_false@18:
-   LDA   #$00
    STA   __local_f0__l0_0
 .and_end@19:
    STA   __local_f0__l0_1

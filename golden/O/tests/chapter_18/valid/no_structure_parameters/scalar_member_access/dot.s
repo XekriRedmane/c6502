@@ -82,8 +82,7 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; call test_static -> accept_params
 ; call test_static -> get_double
 ; item get_double section=.text local=false zero=false
-; item accept_params section=.text local=false zero=false into=accept_params@tail2
-; item accept_params@tail2 section=.text local=true zero=false
+; item accept_params section=.text local=false zero=false
 ; item test_auto section=.text local=false zero=false into=test_auto@tail0
 ; item test_auto@tail0 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
@@ -92,8 +91,7 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; item test_auto@run1 section=.text local=true zero=false
 ; item test_auto@run0 section=.text local=true zero=false
 ; item test_static section=.text local=false zero=false
-; item main section=.text local=false zero=false into=accept_params@tail1
-; item accept_params@tail1 section=.text local=true zero=false
+; item main section=.text local=false zero=false
 ; item l section=.data local=true zero=false
 ; item @12.stat section=.bss local=true zero=true
 ; item @13.chr section=.data local=true zero=false
@@ -223,12 +221,10 @@ accept_params:
    CMP   #$64
    BEQ   .if_end@14
 .accept_params@jthread@6:
-   JMP   accept_params@tail1
+   LDX   #$00
+   TXA
+   RTS
 .if_end@14:
-
-accept_params@tail2:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -325,7 +321,9 @@ test_auto:
    CMP   #<__local_test_auto__chr
    BEQ   .if_end@25
 .test_auto@jthread@2:
-   JMP   accept_params@tail1
+   LDX   #$00
+   TXA
+   RTS
 .if_end@25:
    LDA   __local_test_auto__autom_0
    STA   HARGS
@@ -419,9 +417,13 @@ test_auto@tail0:
    SUBROUTINE
 
    BNE   .if_end@26
-   JMP   accept_params@tail1
+   TAX
+   TXA
+   RTS
 .if_end@26:
-   JMP   accept_params@tail2
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 test_auto@run3:
    SUBROUTINE
@@ -601,7 +603,9 @@ test_static:
    CMP   #<@13.chr
    BEQ   .if_end@33
 .test_static@jthread@2:
-   JMP   accept_params@tail1
+   LDX   #$00
+   TXA
+   RTS
 .if_end@33:
    LDA   __local_test_static__4
    CMP   #$42
@@ -735,20 +739,18 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@39
-   JMP   accept_params@tail2
+   TAX
+   LDA   #$01
+   RTS
 .if_end@39:
    JSR   test_static
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@40
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@40:
-
-accept_params@tail1:
-   SUBROUTINE
-
    LDX   #$00
    TXA
    RTS

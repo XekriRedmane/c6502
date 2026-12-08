@@ -492,7 +492,7 @@ handle_timers:
    STA   GUARD_X_ADJS,X
    LDA   #$00
    STA   GUARD_ANIM_STATES,X
-   LDX   #$00
+   TAX
    LDA   #$75
    JSR   add_and_update_score
    JMP   .loop@3_continue

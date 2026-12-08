@@ -123,7 +123,6 @@ main:
    STA   (__local_main__0),Y
    LDA   __local_main__4
    BNE   .clear@0
-   LDA   #$00
    STA   __local_main__o+43
    LDY   #$00
    STY   __local_main__o+44
@@ -630,7 +629,7 @@ main:
    LDA   #$09
    RTS
 .if_end@12:
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 

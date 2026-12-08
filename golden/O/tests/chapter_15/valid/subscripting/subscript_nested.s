@@ -519,7 +519,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:
@@ -573,7 +573,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -593,7 +593,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@3
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@3:
@@ -606,13 +606,13 @@ main:
    STA   __zpabi_read_static_nested__k_0
    STA   __zpabi_read_static_nested__k_1
    STA   __zpabi_read_static_nested__expected_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   read_static_nested
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:
@@ -626,7 +626,7 @@ main:
    STA   __zpabi_write_nested_complex__j_1
    STA   __zpabi_write_nested_complex__k_1
    STA   __zpabi_write_nested_complex__val_1
-   LDX   #$00
+   TAX
    JSR   write_nested_complex
    JSR   get_array
    STA   __local_main__2

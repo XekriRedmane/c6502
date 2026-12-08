@@ -309,9 +309,7 @@ f5:
    ORA   __local_f5__compound_literal_2
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   __local_f5__compound_literal_0
    LDA   #$FF
@@ -405,7 +403,6 @@ f4:
    SBC   __local_f4__compound_literal_2
    ORA   __local_f4__compound_literal_1
    BNE   .or_true@2
-   LDA   #$00
    STA   __local_f4__l0_0
    BEQ   .or_end@3
 .or_true@2:
@@ -437,7 +434,6 @@ f4:
    LDA   (__local_f4__ps),Y
    STA   __local_f4__compound_literal_2
    BNE   .f4@rot@1
-   LDA   #$00
    STA   __local_f4__it_0
    STY   __local_f4__it_1
 .loop@2_start:
@@ -471,7 +467,6 @@ f4:
    STA   __local_f4__compound_literal_1
    LDA   g0
    BNE   .or_true@4
-   LDA   #$00
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01
@@ -719,7 +714,6 @@ f3:
    LDA   (__local_f3__ps),Y
    STA   __local_f3__0
    BNE   .f3@rot@2
-   LDA   #$00
    STA   __local_f3__it_0
    STY   __local_f3__it_1
 .loop@4_start:
@@ -898,7 +892,7 @@ main:
    STA   __zpabi_f0__p1_0
    LDA   #$00
    STA   __zpabi_f0__p1_1
-   LDX   #$00
+   TAX
    LDA   #$2F
    JSR   f0
    LDA   #$00

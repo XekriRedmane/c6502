@@ -448,7 +448,6 @@ f1:
    DEY
    LDA   (FP),Y
    BNE   .cmp_true@19
-   LDA   #$00
    BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
@@ -784,7 +783,6 @@ f1:
    INY
    ORA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
@@ -976,9 +974,7 @@ main:
    JSR   main@run0
    BEQ   .i0_and_false@2
    LDA   #$01
-   BNE   .i0_and_end@3
 .i0_and_false@2:
-   LDA   #$00
 .i0_and_end@3:
    CMP   __local_main__2
    LDA   #$00

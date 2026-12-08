@@ -114,8 +114,7 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; item test_add_constant_to_pointer section=.text local=false zero=false
 ; item test_add_negative_index section=.text local=false zero=false
 ; item test_add_pointer_to_int section=.text local=false zero=false
-; item test_add_different_index_types section=.text local=false zero=false into=test_add_different_index_types@tail1
-; item test_add_different_index_types@tail1 section=.text local=true zero=false
+; item test_add_different_index_types section=.text local=false zero=false
 ; item test_add_different_index_types@run0 section=.text local=true zero=false
 ; item test_add_complex_expressions section=.text local=false zero=false
 ; item return_one section=.text local=false zero=false
@@ -161,7 +160,6 @@ test_add_constant_to_pointer:
    STA   (__local_test_add_constant_to_pointer__0),Y
    LDA   __local_test_add_constant_to_pointer__4
    BNE   .clear@0
-   LDA   #$00
    INY
    STY   __local_test_add_constant_to_pointer__3
    LDY   #$00
@@ -378,12 +376,8 @@ test_add_different_index_types:
    BNE   .and_false@6
    JMP   test_add_pointer_to_int@tail0
 .and_false@6:
-
-test_add_different_index_types@tail1:
-   SUBROUTINE
-
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 test_add_different_index_types@run0:
@@ -440,7 +434,9 @@ test_add_complex_expressions:
    BNE   .and_false@14
    JMP   test_add_pointer_to_int@tail0
 .and_false@14:
-   JMP   test_add_different_index_types@tail1
+   LDA   #$00
+   TAX
+   RTS
 
 return_one:
    SUBROUTINE
@@ -761,7 +757,9 @@ test_subtract_different_index_types:
    CMP   __local_test_subtract_different_index_types__8
    BEQ   .test_subtract_different_index_types@reach@0
 .and_false@18:
-   JMP   test_add_different_index_types@tail1
+   LDA   #$00
+   TAX
+   RTS
 .test_subtract_different_index_types@reach@0:
    LDA   __local_test_subtract_different_index_types__9
    CMP   __local_test_subtract_different_index_types__9
@@ -973,7 +971,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@26
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@26:
@@ -981,7 +979,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@27
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@27:
@@ -989,7 +987,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@28
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@28:
@@ -997,7 +995,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@29
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@29:
@@ -1005,7 +1003,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@30
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@30:
@@ -1013,7 +1011,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@31
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@31:
@@ -1021,7 +1019,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@32
-   LDX   #$00
+   TAX
    LDA   #$07
    RTS
 .if_end@32:
@@ -1029,7 +1027,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@33
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@33:
@@ -1037,7 +1035,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@34
-   LDX   #$00
+   TAX
    LDA   #$09
    RTS
 .if_end@34:
@@ -1045,7 +1043,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@35
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@35:
@@ -1053,7 +1051,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@36
-   LDX   #$00
+   TAX
    LDA   #$0B
    RTS
 .if_end@36:

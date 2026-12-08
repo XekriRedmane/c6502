@@ -352,7 +352,7 @@ f10:
    STA   z6+1
    STA   z6+2
    STA   z6+3
-   LDX   #$00
+   TAX
 .loop@0_continue:
    TXA
    CLC

@@ -36,7 +36,7 @@ target:
    LDA   #$00
    STA   @0.i
    STA   @0.i+1
-   LDX   #$00
+   TAX
    RTS
 
 main:

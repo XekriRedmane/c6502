@@ -51,7 +51,7 @@ main:
    STA   __zpabi_check__v2_0
    STA   __zpabi_check__v4
    STA   __zpabi_check__v5_1
-   LDX   #$00
+   TAX
    LDY   #$00
    LDA   #$01
 
@@ -70,7 +70,6 @@ check:
    STA   __local_check__fail_1
    BNE   .vthread@0
 .and_false@0:
-   LDA   #$00
    STA   __local_check__fail_1
    LDA   #$01
 .vthread@0:

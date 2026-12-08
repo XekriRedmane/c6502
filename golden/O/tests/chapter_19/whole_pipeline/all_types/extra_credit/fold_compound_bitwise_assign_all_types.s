@@ -43,7 +43,7 @@ target_chars:
    LDA   #$08
    RTS
 .if_end@7:
-   LDX   #$00
+   TAX
    TXA
    RTS
 
@@ -115,6 +115,6 @@ main:
    LDA   #$05
    RTS
 .if_end@32:
-   LDX   #$00
+   TAX
    TXA
    RTS

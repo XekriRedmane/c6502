@@ -208,7 +208,6 @@ f3:
    STA   $80
    EOR   $80
    BNE   .or_true@1
-   LDA   #$00
    STA   $85
    BEQ   .or_end@2
 .or_true@1:

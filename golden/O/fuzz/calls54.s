@@ -464,7 +464,6 @@ f0:
    JSR   udivmod32
    LDA   __local_f0__p0
    BNE   .or_true@9
-   LDA   #$00
    BEQ   .or_end@10
 .or_true@9:
    LDA   #$01
@@ -569,9 +568,7 @@ f0:
    ORA   g1+1
    BEQ   .and_false@13
    LDA   #$01
-   BNE   .and_end@14
 .and_false@13:
-   LDA   #$00
 .and_end@14:
    STA   __local_f0__2
    LDX   #$00

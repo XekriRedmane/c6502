@@ -143,7 +143,6 @@ f2:
    TXA
    ORA   __local_f2__p2_0
    BNE   .or_true@0
-   LDA   #$00
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01
@@ -447,7 +446,6 @@ f0:
    ORA   HARGS+19
    ORA   HARGS+20
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

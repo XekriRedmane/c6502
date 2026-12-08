@@ -464,9 +464,7 @@ f4:
    JSR   f4@run0
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    STA   __local_f4__0
    LDA   __local_f4__5
@@ -1150,7 +1148,6 @@ f2:
    LDA   #$00
    BEQ   .and_end@6
 .and_false@5:
-   LDA   #$00
    STA   $C1
 .and_end@6:
    STA   $C0

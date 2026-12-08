@@ -830,7 +830,6 @@ random_in_range:
    STA   __local_random_in_range__limit
    ORA   #$00
    BNE   .if_end@16
-   LDA   #$00
    RTS
 .if_end@16:
    CMP   #$82

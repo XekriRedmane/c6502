@@ -437,7 +437,6 @@ f11:
    LDA   #$00
    BEQ   .and_end@1
 .and_false@0:
-   LDA   #$00
    STA   __zpabi_mix__v_0
 .and_end@1:
    STA   __zpabi_mix__v_1

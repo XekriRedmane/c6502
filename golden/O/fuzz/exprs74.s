@@ -80,7 +80,6 @@ check:
    ORA   __local_check__fail_0
    ORA   __local_check__fail_1
    BNE   .or_true@0
-   LDA   #$00
    STA   __local_check__0
    BEQ   .or_end@1
 .or_true@0:

@@ -1222,7 +1222,6 @@ f0:
    ORA   g1+2
    ORA   g1+3
    BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

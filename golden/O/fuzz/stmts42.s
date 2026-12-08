@@ -330,7 +330,7 @@ f11:
    STA   z5
    LDA   #$00
    STA   z5+1
-   LDX   #$00
+   TAX
 .loop@5_start:
    LDA   __local_f11__p14
    EOR   #$03

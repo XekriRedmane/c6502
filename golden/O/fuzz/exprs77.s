@@ -128,7 +128,6 @@ check:
    LDA   #$00
    BEQ   .and_end@4
 .and_false@3:
-   LDA   #$00
    STA   HARGS
 .and_end@4:
    STA   HARGS+1
@@ -166,7 +165,6 @@ check:
    BNE   .cmp_true@6
    LDA   v4
    BNE   .cmp_true@6
-   LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01

@@ -143,8 +143,7 @@ and_char:
    LDX   #$00
    RTS
 .and_false@0:
-   LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 or_char:
@@ -154,8 +153,7 @@ or_char:
    BNE   .or_true@2
    TXA
    BNE   .or_true@2
-   LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .or_true@2:
    LDA   #$01
@@ -238,7 +236,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@7:
@@ -305,7 +303,7 @@ main:
    LDA   #$08
    RTS
 .if_end@11:
-   LDX   #$00
+   TAX
    TXA
    JSR   or_char
    STX   __local_main__0
@@ -319,7 +317,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@13
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@13:

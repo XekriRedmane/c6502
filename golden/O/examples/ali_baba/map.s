@@ -772,7 +772,7 @@ setup_scene_display:
    LDA   #$00
    BEQ   .if_end@28
 .setup_scene_display@ssa_block@1:
-   LDX   #$00
+   TAX
    LDA   #$08
    JSR   tune_player
    LDA   #$14

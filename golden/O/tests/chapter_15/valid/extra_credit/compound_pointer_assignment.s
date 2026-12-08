@@ -624,7 +624,7 @@ double_array:
    LDA   #$0C
    RTS
 .if_end@23:
-   LDX   #$00
+   TAX
    TXA
    RTS
 
@@ -653,7 +653,7 @@ main:
    LDX   __local_main__1
    RTS
 .if_end@25:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

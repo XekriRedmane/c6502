@@ -472,9 +472,7 @@ f0:
    LDA   g0
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    STA   $81
    LDA   g1
@@ -540,7 +538,6 @@ f0:
    BNE   .or_true@3
    LDA   g0
    BNE   .or_true@3
-   LDA   #$00
    STA   $82
    BEQ   .or_end@4
 .or_true@3:
@@ -552,7 +549,6 @@ f0:
    LDA   $C0
    CMP   #$00
    BNE   .cmp_true@16
-   LDA   #$00
    CMP   #$00
    BNE   .cmp_true@16
    LDA   $C4

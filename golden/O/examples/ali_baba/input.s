@@ -1122,7 +1122,7 @@ configure_input:
    LDX   MOVE_POINTS
    JMP   .cond_end@40
 .cond_else@39:
-   LDX   #$00
+   TAX
 .cond_end@40:
    STX   GAME_INPUT_OPTIONS
    TXA

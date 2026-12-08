@@ -420,7 +420,6 @@ f0:
    STA   $8F
    BNE   .vthread@0
 .and_false@5:
-   LDA   #$00
    STA   $8F
    LDA   #$01
 .vthread@0:
@@ -553,7 +552,6 @@ f0:
    BNE   .or_true@9
    LDA   $C2
    BNE   .or_true@9
-   LDA   #$00
    STA   $C1
    BEQ   .or_end@10
 .or_true@9:
@@ -658,7 +656,6 @@ f0:
    STA   $89
    BEQ   .and_end@14
 .and_false@13:
-   LDA   #$00
    STA   $8A
    LDY   #$00
    STY   $89

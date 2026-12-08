@@ -107,7 +107,6 @@ check:
    BPL   .if_end@2
    LDA   #$FF
    BNE   .if_end@2
-   LDA   #$00
    CMP   #$01
    BNE   .if_end@2
    LDA   __local_check__1

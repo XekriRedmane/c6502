@@ -56,8 +56,7 @@ __local_validate_mixed_initialization__10	EQU	$8D
 ; call validate_full_initialization -> strcmp
 ; call validate_mixed_initialization -> strcmp
 ; call validate_partial_initialization -> strcmp
-; item validate_full_initialization section=.text local=false zero=false into=validate_full_initialization@tail0
-; item validate_full_initialization@tail0 section=.text local=true zero=false
+; item validate_full_initialization section=.text local=false zero=false
 ; item validate_partial_initialization section=.text local=false zero=false
 ; item validate_mixed_initialization section=.text local=false zero=false
 ; item validate_array_of_structs section=.text local=false zero=false
@@ -212,10 +211,6 @@ validate_full_initialization:
    TXA
    RTS
 .if_end@18:
-
-validate_full_initialization@tail0:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -341,7 +336,9 @@ validate_partial_initialization:
    TXA
    RTS
 .if_end@36:
-   JMP   validate_full_initialization@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 validate_mixed_initialization:
    SUBROUTINE
@@ -491,7 +488,9 @@ validate_mixed_initialization:
    TXA
    RTS
 .if_end@54:
-   JMP   validate_full_initialization@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 validate_array_of_structs:
    SUBROUTINE
@@ -980,7 +979,9 @@ validate_array_of_structs:
    TXA
    RTS
 .if_end@130:
-   JMP   validate_full_initialization@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 str@0:
    DC.B  $49, $6D, $70, $6F, $72, $74, $61, $6E, $74, $20, $6D, $65, $73, $73, $61, $67

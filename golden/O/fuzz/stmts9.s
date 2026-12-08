@@ -452,7 +452,6 @@ main:
    BNE   .cond_end@8
 .cond_else@7:
    LDX   g1
-   LDA   #$00
 .cond_end@8:
    STA   HARGS+2
    STX   HARGS

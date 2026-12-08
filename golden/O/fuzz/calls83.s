@@ -259,7 +259,6 @@ f5:
    INY
    ORA   (FP),Y
    BNE   .or_true@1
-   LDA   #$00
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01

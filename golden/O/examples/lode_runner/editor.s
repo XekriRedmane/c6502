@@ -555,8 +555,8 @@ get_level_from_keyboard:
    LDY   DIGITS
    LDA   #$00
    STA   __local_get_level_from_keyboard__level
-   LDX   #$00
-   BEQ   .loop@7_start
+   TAX
+   JMP   .loop@7_start
 .get_level_from_keyboard@rot@4:
    LDA   __local_get_level_from_keyboard__level
    CLC

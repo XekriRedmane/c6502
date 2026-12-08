@@ -73,7 +73,7 @@ test_auto_dot:
    SUBROUTINE
 
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 test_static_dot:
@@ -87,7 +87,7 @@ test_static_dot:
    STA   @8.x+2
    LDA   #$00
    STA   @8.x+3
-   LDX   #$00
+   TAX
    RTS
 
 test_auto_arrow:
@@ -372,7 +372,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@43
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@43:
@@ -380,7 +380,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@44
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@44:
@@ -388,7 +388,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@45
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@45:
@@ -396,7 +396,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@46
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@46:
@@ -404,7 +404,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@47
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@47:
@@ -412,7 +412,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@48
-   LDX   #$00
+   TAX
    LDA   #$06
    RTS
 .if_end@48:

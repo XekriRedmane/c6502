@@ -84,7 +84,6 @@ f2:
    LDA   #$00
    BEQ   .and_end@1
 .and_false@0:
-   LDA   #$00
    STA   __local_f2__0
 .and_end@1:
    STA   __local_f2__1
@@ -201,7 +200,7 @@ main:
    STA   __zpabi_f0__p1_1
    STA   __zpabi_f0__p1_2
    STA   __zpabi_f0__p1_3
-   LDX   #$00
+   TAX
    LDA   #$11
    JSR   f0
    STA   __local_main__8

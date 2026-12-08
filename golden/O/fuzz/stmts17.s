@@ -343,7 +343,6 @@ f7:
    LDA   __zpabi_mix__v_0
    RTS
 .loop@0_break:
-   LDA   #$00
    STA   __local_f7__w12
 .loop@1_start:
    LDX   #$05

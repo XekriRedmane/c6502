@@ -115,8 +115,6 @@ __local_test_double_to_uint__arg_7	EQU	$90
 ; item test_store section=.text local=false zero=false
 ; item test_load section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
-; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -501,7 +499,11 @@ test_load:
 main:
    SUBROUTINE
 
-   JSR   main@run3
+   LDA   #$FB
+   STA   __zpabi_test_sign_extend__arg_0
+   LDA   #$FF
+   STA   __zpabi_test_sign_extend__arg_1
+   LDX   #$00
    TXA
    JSR   test_sign_extend
    LDA   HARGS+11
@@ -521,7 +523,10 @@ main:
    LDA   #$01
    RTS
 .if_end@15:
-   JSR   main@run3
+   STA   __zpabi_test_sign_extend__arg_0
+   LDA   #$FF
+   STA   __zpabi_test_sign_extend__arg_1
+   LDX   #$00
    LDA   #$01
    JSR   test_sign_extend
    LDA   HARGS+11
@@ -541,7 +546,11 @@ main:
    LDA   #$02
    RTS
 .if_end@16:
-   JSR   main@run4
+   LDA   #$A0
+   STA   __zpabi_test_zero_extend__arg_0
+   LDA   #$86
+   STA   __zpabi_test_zero_extend__arg_1
+   LDX   #$00
    TXA
    JSR   test_zero_extend
    LDA   HARGS+11
@@ -560,7 +569,10 @@ main:
    LDA   #$03
    RTS
 .if_end@17:
-   JSR   main@run4
+   STA   __zpabi_test_zero_extend__arg_0
+   LDA   #$86
+   STA   __zpabi_test_zero_extend__arg_1
+   LDX   #$00
    LDA   #$01
    JSR   test_zero_extend
    LDA   HARGS+11
@@ -685,26 +697,6 @@ main:
    LDA   #$0A
    RTS
 
-main@run4:
-   SUBROUTINE
-
-   LDA   #$A0
-   STA   __zpabi_test_zero_extend__arg_0
-   LDA   #$86
-   STA   __zpabi_test_zero_extend__arg_1
-   LDX   #$00
-   RTS
-
-main@run3:
-   SUBROUTINE
-
-   LDA   #$FB
-   STA   __zpabi_test_sign_extend__arg_0
-   LDA   #$FF
-   STA   __zpabi_test_sign_extend__arg_1
-   LDX   #$00
-   RTS
-
 main@run2:
    SUBROUTINE
 
@@ -714,7 +706,7 @@ main@run2:
    STA   __zpabi_test_int_to_double__arg_1
    STA   __zpabi_test_int_to_double__arg_2
    STA   __zpabi_test_int_to_double__arg_3
-   LDX   #$00
+   TAX
    RTS
 
 main@run1:

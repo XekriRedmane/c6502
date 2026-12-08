@@ -58,8 +58,7 @@ __local_check_ulong_arr__8	EQU	$A5
 ; call test_local -> check_long_arr
 ; call test_local -> check_uint_arr
 ; call test_local -> check_ulong_arr
-; item check_double_arr section=.text local=false zero=false into=check_double_arr@tail0
-; item check_double_arr@tail0 section=.text local=true zero=false
+; item check_double_arr section=.text local=false zero=false
 ; item check_uint_arr section=.text local=false zero=false
 ; item check_long_arr section=.text local=false zero=false
 ; item check_ulong_arr section=.text local=false zero=false
@@ -215,11 +214,7 @@ check_double_arr:
    LDA   #$03
    RTS
 .if_end@2:
-
-check_double_arr@tail0:
-   SUBROUTINE
-
-   LDX   #$00
+   TAX
    TXA
    RTS
 
@@ -331,7 +326,9 @@ check_uint_arr:
    LDA   #$07
    RTS
 .if_end@8:
-   JMP   check_double_arr@tail0
+   TAX
+   TXA
+   RTS
 
 check_long_arr:
    SUBROUTINE
@@ -340,7 +337,7 @@ check_long_arr:
    STX   __local_check_long_arr__arr_1
    LDA   #$00
    STA   __local_check_long_arr__i
-   LDX   #$00
+   TAX
 .loop@0_start:
    LDA   __local_check_long_arr__i
    CMP   #$64
@@ -381,7 +378,9 @@ check_long_arr:
    INC   __local_check_long_arr__arr_1
    BCS   .loop@0_start
 .loop@0_break:
-   JMP   check_double_arr@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 check_ulong_arr:
    SUBROUTINE
@@ -566,7 +565,9 @@ check_ulong_arr:
    LDA   #$0C
    RTS
 .if_end@13:
-   JMP   check_double_arr@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 test_global:
    SUBROUTINE
@@ -603,7 +604,9 @@ test_global:
    LDA   __local_test_global__1
    RTS
 .if_end@17:
-   JMP   check_double_arr@tail0
+   TAX
+   TXA
+   RTS
 
 main:
    SUBROUTINE
@@ -690,7 +693,9 @@ test_local:
 .carry_inc@1:
    RTS
 .if_end@21:
-   JMP   check_double_arr@tail0
+   TAX
+   TXA
+   RTS
 
 double_arr:
    DC.L  $00000000

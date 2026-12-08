@@ -495,7 +495,7 @@ f27:
    BCC   .f27@rot@0
 .vthread@1:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .sx_neg@12:
    LDA   #$FF
@@ -560,7 +560,6 @@ f27:
    LDA   #$00
    BEQ   .and_end@5
 .and_false@4:
-   LDA   #$00
    STA   __zpabi_mix__v_0
 .and_end@5:
    JSR   f18@run5
@@ -580,7 +579,6 @@ main:
    STA   __local_main__l39
    LDA   g1
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

@@ -32,7 +32,7 @@ main:
    STX   __local_main__2
    LDA   #$00
    STA   __local_main__i
-   LDX   #$00
+   TAX
    LDY   #$00
 .loop@0_start:
    LDA   __local_main__i
@@ -71,7 +71,7 @@ main:
    STA   __local_main__2
    LDA   #$00
    STA   __local_main__i
-   LDX   #$00
+   TAX
    LDY   #$00
 .loop@1_start:
    LDA   __local_main__i

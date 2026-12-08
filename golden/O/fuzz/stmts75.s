@@ -463,7 +463,6 @@ f12:
    LDA   #$00
    BEQ   .and_end@1
 .and_false@0:
-   LDA   #$00
    STA   __zpabi_mix__v_0
 .and_end@1:
    JSR   fin1@run2
@@ -610,7 +609,6 @@ f19:
    LDX   #$00
    RTS
 .case@3:
-   LDA   #$00
    STA   __zpabi_mix__v_0
    LDA   #$FD
    STA   __zpabi_mix__v_1
@@ -696,7 +694,6 @@ main:
    LDY   g4+1
    JMP   .cond_end@3
 .cond_else@2:
-   LDA   #$00
    SEC
    SBC   __local_main__w33
    TAX

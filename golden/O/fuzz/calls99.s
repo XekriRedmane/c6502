@@ -633,7 +633,7 @@ f3:
    STA   __zpabi_f4__p3_0
    LDA   #$00
    STA   __zpabi_f4__p3_1
-   LDX   #$00
+   TAX
    LDA   #$FF
    JSR   f4
    LDA   HARGS+8
@@ -967,7 +967,7 @@ f2:
    STA   __zpabi_f4__p3_0
    LDA   #$00
    STA   __zpabi_f4__p3_1
-   LDX   #$00
+   TAX
    LDA   $87
    JSR   f4
    LDA   $C2
@@ -1329,7 +1329,7 @@ f0:
    STA   __zpabi_f4__p0_3
    LDA   #$00
    STA   __zpabi_f4__p3_1
-   LDX   #$00
+   TAX
    LDA   #$64
    JSR   f4
    LDA   $C0

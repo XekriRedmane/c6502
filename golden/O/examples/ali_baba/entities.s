@@ -904,8 +904,8 @@ follow_link:
    ORA   #$00
    BNE   .cond_else@51
    LDY   #$00
-   LDX   #$00
-   BEQ   .cond_end@52
+   TAX
+   JMP   .cond_end@52
 .cond_else@51:
    JSR   get_mob_data
    TAY

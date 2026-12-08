@@ -260,7 +260,7 @@ main:
    STA   PAGE_TABLE_INDEX
    STA   PAGE_TABLE_INDEX2
    STA   BUFF_END
-   LDX   #$00
+   TAX
 .main@rot@0:
    STA   LOCAL_ZVARS,X
    INX

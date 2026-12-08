@@ -694,9 +694,7 @@ f0:
    ORA   g1+5
    BEQ   .and_false@4
    LDA   #$01
-   BNE   .and_end@5
 .and_false@4:
-   LDA   #$00
 .and_end@5:
    STA   __local_f0__0
    LDA   __local_f0__2

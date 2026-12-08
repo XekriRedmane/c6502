@@ -330,7 +330,6 @@ f3:
    LDA   (__local_f3__ps),Y
    STA   __local_f3__r
    BNE   .f3@rot@1
-   LDA   #$00
    STA   __local_f3__l2_2
    STA   __local_f3__l2_3
    STA   __local_f3__it_0

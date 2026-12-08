@@ -441,7 +441,6 @@ main:
    LDA   #$00
    BEQ   .and_end@1
 .and_false@0:
-   LDA   #$00
    STA   __zpabi_f17__p20_0
 .and_end@1:
    STA   __zpabi_f17__p20_1

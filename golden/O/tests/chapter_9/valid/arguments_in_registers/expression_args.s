@@ -34,7 +34,7 @@ main:
    STA   __zpabi_sub__b_0
    LDA   #$00
    STA   __zpabi_sub__b_1
-   LDX   #$00
+   TAX
    LDA   #$03
    JSR   sub
    STA   __local_main__1

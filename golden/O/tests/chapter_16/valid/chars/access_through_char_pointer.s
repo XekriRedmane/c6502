@@ -43,7 +43,6 @@ main:
    LDA   #$02
    RTS
 .if_end@5:
-   LDA   #$00
    STA   __local_main__d
    STA   __local_main__d+1
    STA   __local_main__d+2
@@ -67,7 +66,7 @@ main:
    STA   __local_main__array_16
    LDA   #$00
    STA   __local_main__array_18
-   LDX   #$00
+   TAX
    LDY   #$00
 .loop@0_start:
    LDA   __local_main__array_18

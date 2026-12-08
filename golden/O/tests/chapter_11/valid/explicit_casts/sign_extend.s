@@ -83,12 +83,11 @@ main:
    LDA   #$00
    STA   __zpabi_sign_extend__expected_1
    JSR   main@run1
-   LDX   #$00
    LDA   #$0A
    JSR   sign_extend
    JSR   main@run0
    BNE   .if_end@0
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@0:
@@ -97,12 +96,11 @@ main:
    LDA   #$FF
    STA   __zpabi_sign_extend__expected_1
    JSR   main@run1
-   LDX   #$FF
    LDA   #$F6
    JSR   sign_extend
    JSR   main@run0
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -119,6 +117,7 @@ main@run1:
    STA   __zpabi_sign_extend__expected_5
    STA   __zpabi_sign_extend__expected_6
    STA   __zpabi_sign_extend__expected_7
+   TAX
    RTS
 
 main@run0:

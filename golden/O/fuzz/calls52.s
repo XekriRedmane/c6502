@@ -131,16 +131,13 @@ f4:
    ORA   __local_f4__1
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   __local_f4__l0_3
    LDA   g0
    ORA   __local_f4__l0_3
    ORA   g0+1
    BNE   .or_true@2
-   LDA   #$00
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
@@ -208,7 +205,6 @@ f4:
    STA   __local_f4__0
    BNE   .f4@rot@0
    SEC
-   LDA   #$00
    SBC   __local_f4__l0_0
    STA   __local_f4__l0_3
    LDA   #$00
@@ -395,7 +391,7 @@ main:
    STA   __zpabi_f0__p2_3
    STA   __zpabi_f0__p2_4
    STA   __zpabi_f0__p2_5
-   LDX   #$00
+   TAX
    LDA   #$12
    JSR   f0
    DC.B  $41, $00

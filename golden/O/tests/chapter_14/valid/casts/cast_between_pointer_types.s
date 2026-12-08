@@ -46,7 +46,7 @@ check_null_ptr_cast:
    LDA   #$04
    RTS
 .if_end@3:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

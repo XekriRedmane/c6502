@@ -270,7 +270,6 @@ f3:
    BNE   .or_true@3
    LDA   $C4
    BNE   .or_true@3
-   LDA   #$00
    BEQ   .or_end@4
 .or_true@3:
    LDA   #$01
@@ -567,9 +566,7 @@ f1:
    ORA   $C4
    BEQ   .i0_and_false@5
    LDA   #$01
-   BNE   .i0_and_end@6
 .i0_and_false@5:
-   LDA   #$00
 .i0_and_end@6:
    STA   $81
    LDA   $85
@@ -579,9 +576,7 @@ f1:
    LDA   $86
    BEQ   .i0_and_false@7
    LDA   #$01
-   BNE   .i0_and_end@8
 .i0_and_false@7:
-   LDA   #$00
 .i0_and_end@8:
    STA   $80
    LDA   $81

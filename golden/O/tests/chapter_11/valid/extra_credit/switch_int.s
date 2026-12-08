@@ -41,7 +41,7 @@ switch_on_int:
    TXA
    RTS
 .case@2:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .case@3:
@@ -66,7 +66,7 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDX   #$00
+   TAX
    TXA
    JSR   switch_on_int
    STA   __local_main__1

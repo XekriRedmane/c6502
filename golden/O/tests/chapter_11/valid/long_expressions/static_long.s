@@ -79,7 +79,7 @@ main:
    BNE   .if_end@1
    LDA   foo+2
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@1:

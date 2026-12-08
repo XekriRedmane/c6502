@@ -321,9 +321,7 @@ main:
    ORA   g2+1
    BEQ   .and_false@5
    LDA   #$01
-   BNE   .and_end@6
 .and_false@5:
-   LDA   #$00
 .and_end@6:
    STA   __local_main__0
    LDA   __local_main__2

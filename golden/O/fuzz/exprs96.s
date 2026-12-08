@@ -122,7 +122,6 @@ check:
    ORA   HARGS+10
    ORA   HARGS+11
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:
@@ -301,9 +300,7 @@ check:
    ORA   __zpabi_check__v3_1
    BEQ   .and_false@6
    LDA   #$01
-   BNE   .and_end@7
 .and_false@6:
-   LDA   #$00
 .and_end@7:
    STA   __local_check__3
    LDA   __zpabi_check__v5_0
@@ -382,7 +379,6 @@ check:
    BEQ   .lb_skip@0
    JMP   .if_end@12
 .lb_skip@0:
-   LDA   #$00
    CMP   __zpabi_check__v1_4
    BNE   .cmp_end@14
    CMP   __zpabi_check__v1_3

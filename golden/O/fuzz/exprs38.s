@@ -65,7 +65,6 @@ check:
    LDA   #$00
    BEQ   .and_end@1
 .and_false@0:
-   LDA   #$00
    STA   HARGS
 .and_end@1:
    STA   HARGS+1
@@ -283,7 +282,6 @@ check:
    ORA   v5+3
    BNE   .or_true@17
 .check@ssa_block@21:
-   LDA   #$00
    BEQ   .or_end@18
 .or_true@17:
    LDA   #$01
@@ -309,9 +307,7 @@ check:
    ORA   v2+1
    BEQ   .and_false@21
    LDA   #$01
-   BNE   .and_end@22
 .and_false@21:
-   LDA   #$00
 .and_end@22:
    STA   __local_check__r_0
    LDA   __local_check__1

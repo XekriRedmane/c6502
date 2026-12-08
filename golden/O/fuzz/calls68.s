@@ -760,7 +760,6 @@ f0:
    ORA   __zpabi_f0__p1_2
    ORA   __zpabi_f0__p1_3
    BNE   .or_true@2
-   LDA   #$00
    STA   __local_f0__2
    BEQ   .or_end@3
 .or_true@2:
@@ -859,7 +858,7 @@ main:
    STA   __zpabi_f0__p1_1
    STA   __zpabi_f0__p1_2
    STA   __zpabi_f0__p1_3
-   LDX   #$00
+   TAX
    LDA   #$5B
    JSR   f0
    DC.B  $C1, $FF, $00

@@ -439,7 +439,6 @@ f22:
    LDA   __local_f22__l25
    ORA   __local_f22__l25+1
    BNE   .or_true@1
-   LDA   #$00
    STA   __zpabi_f8__p9_0
    BEQ   .vthread@0
 .or_true@1:

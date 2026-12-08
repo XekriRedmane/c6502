@@ -426,7 +426,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@7:
@@ -434,7 +434,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@8
-   LDX   #$00
+   TAX
    LDA   #$09
    RTS
 .if_end@8:
@@ -442,7 +442,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@9
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@9:
@@ -450,7 +450,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@10
-   LDX   #$00
+   TAX
    LDA   #$0B
    RTS
 .if_end@10:
@@ -498,7 +498,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@14
-   LDX   #$00
+   TAX
    LDA   #$0F
    RTS
 .if_end@14:
@@ -541,7 +541,7 @@ main:
    JSR   dlt
    LDA   HARGS+16
    BNE   .if_end@15
-   LDX   #$00
+   TAX
    LDA   #$10
    RTS
 .if_end@15:

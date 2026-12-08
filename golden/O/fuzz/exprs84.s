@@ -208,9 +208,7 @@ check:
    ORA   v2+3
    BEQ   .and_false@7
    LDA   #$01
-   BNE   .and_end@8
 .and_false@7:
-   LDA   #$00
 .and_end@8:
    EOR   v2
    STA   __local_check__2

@@ -589,7 +589,7 @@ f3:
    STA   __zpabi_f4__p0
    LDA   #$00
    STA   __zpabi_f4__p1_1
-   LDX   #$00
+   TAX
    LDA   __local_f3__3
    JSR   f4
    DC.B  $48, $45, $4C, $4C, $4F, $00
@@ -635,9 +635,7 @@ f2:
    ORA   g0+1
    BEQ   .and_false@1
    LDA   #$01
-   BNE   .and_end@2
 .and_false@1:
-   LDA   #$00
 .and_end@2:
    STA   __local_f2__3
    LDY   #$00
@@ -689,7 +687,7 @@ f2:
    STA   __zpabi_f4__p0
    LDA   #$01
    JSR   f2@run0
-   LDX   #$00
+   TAX
    LDA   #$FF
    JSR   f4
    DC.B  $41, $00
@@ -1040,9 +1038,7 @@ f0:
    ORA   __zpabi_f0__p0_3
    BEQ   .and_false@13
    LDA   #$01
-   BNE   .and_end@14
 .and_false@13:
-   LDA   #$00
 .and_end@14:
    STA   __zpabi_f4__p0
    LDA   __local_f0__p1

@@ -471,7 +471,6 @@ main:
    ORA   __local_main__0
    BNE   .tail@0
    LDY   #$14
-   LDA   #$00
 .clear@23:
    DEY
    STA   __local_main__int_arr,Y
@@ -499,7 +498,9 @@ main:
    LDA   __local_main__1
    RTS
 .if_end@25:
-   JMP   integer_types@tail0
+   TAX
+   TXA
+   RTS
 
 static_array:
    DC.L  $9999999A

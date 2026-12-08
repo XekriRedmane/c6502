@@ -72,6 +72,7 @@ test_struct_param:
    LDA   __local_test_struct_param__7
    BEQ   .if_end@2
 .test_struct_param@jthread@0:
+   LDA   #$00
    JSR   test_struct_param@run0
    STY   HARGS+21
    STY   HARGS+22
@@ -89,7 +90,6 @@ test_struct_param:
 test_struct_param@run0:
    SUBROUTINE
 
-   LDA   #$00
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
@@ -125,7 +125,7 @@ main:
    ORA   HARGS+22
    ORA   HARGS+23
    BNE   .if_end@3
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@3:

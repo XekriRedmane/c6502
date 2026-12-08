@@ -216,9 +216,7 @@ check:
    LDA   __local_check__v1
    BEQ   .and_false@6
    LDA   #$01
-   BNE   .and_end@7
 .and_false@6:
-   LDA   #$00
 .and_end@7:
    STA   __local_check__1
    LDA   __local_check__3

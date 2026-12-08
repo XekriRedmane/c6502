@@ -440,7 +440,7 @@ f14:
    STA   __zpabi_f8__p10_0
    LDA   #$00
    STA   __zpabi_f8__p10_1
-   LDX   #$00
+   TAX
    LDA   z5
    JSR   f8
    LDA   g2
@@ -450,7 +450,7 @@ f14:
    LDA   g2+3
    LDA   #$00
    STA   __zpabi_f8__p10_1
-   LDX   #$00
+   TAX
    LDA   #$FF
    JSR   f8
    LDA   @9.s20

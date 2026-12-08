@@ -386,7 +386,6 @@ f18:
 .sx_done@3:
    JMP   .cond_end@9
 .cond_else@8:
-   LDA   #$00
    STA   __local_f18__p20
 .cond_end@9:
    STA   __local_f18__2
@@ -520,7 +519,17 @@ main:
    LDA   (gp7),Y
    DEY
    ORA   (gp7),Y
-   BEQ   .main@asm_ssa_split@0
+   BNE   .main@reach@0
+.main@asm_ssa_split@0:
+   LDA   #$A7
+   STA   __zpabi_mix__v_0
+   LDA   #$86
+   STA   __zpabi_mix__v_1
+   LDA   #$63
+   STA   __zpabi_mix__v_2
+   LDA   #$0D
+   JMP   .if_end@10
+.main@reach@0:
    LDA   #$00
    STA   __zpabi_mix__v_2
    STY   gs6+8
@@ -537,18 +546,7 @@ main:
    BEQ   .cmp_true@8
 .thread@0:
    TYA
-   JMP   .cmp_end@9
-.main@asm_ssa_split@0:
-   LDA   #$A7
-   STA   __zpabi_mix__v_0
-   LDA   #$86
-   STA   __zpabi_mix__v_1
-   LDA   #$63
-   STA   __zpabi_mix__v_2
-   LDA   #$0D
-   JMP   .if_end@10
 .cmp_true@8:
-   LDA   #$01
 .cmp_end@9:
    STA   __zpabi_mix__v_3
    TYA

@@ -677,9 +677,8 @@ instr_sread:
 .if_end@49:
    LDA   char_count
    BNE   .if_end@50
-   LDX   #$00
+   TAX
 .instr_sread@rot@3:
-   LDA   #$00
    STA   ZCHAR_SCRATCH1,X
    INX
    CPX   #$06
@@ -736,7 +735,7 @@ instr_sread:
    STA   (parse),Y
    LDA   #$00
    STA   LOCKED_ALPHABET
-   LDX   #$00
+   TAX
 .instr_sread@rot@4:
    LDA   #$05
    STA   ZCHAR_SCRATCH2,X

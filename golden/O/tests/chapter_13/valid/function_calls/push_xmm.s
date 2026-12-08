@@ -130,7 +130,7 @@ main:
    STA   __zpabi_target__c_1
    STA   __zpabi_target__d_1
    STA   __zpabi_target__e_1
-   LDX   #$00
+   TAX
    LDA   #$01
 
 target:
@@ -1090,7 +1090,7 @@ callee:
    PLA
    RTS
 .if_end@10:
-   LDX   #$00
+   TAX
    TXA
 
    ; epilogue

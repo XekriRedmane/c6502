@@ -214,7 +214,7 @@ test_partial:
    BEQ   .test_partial@reach@0
 .and_false@5:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .test_partial@reach@0:
    LDA   __local_test_partial__1
@@ -720,7 +720,7 @@ test_preserve_stack:
    JMP   test_simple@tail0
 .and_false@31:
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 main:
@@ -730,7 +730,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@35
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 .if_end@35:
@@ -738,7 +738,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@36
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@36:
@@ -765,7 +765,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@37
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@37:
@@ -775,7 +775,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@38
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@38:
@@ -783,7 +783,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@39
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@39:

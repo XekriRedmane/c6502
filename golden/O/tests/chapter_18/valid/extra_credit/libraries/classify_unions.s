@@ -1020,7 +1020,7 @@ test_one_double@tail1:
    SUBROUTINE
 
    LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 
 test_has_union_with_double:
@@ -1869,9 +1869,7 @@ test_two_eightbyte_has_struct:
    BNE   .and_false@50
    LDA   __local_test_two_eightbyte_has_struct__7
    CMP   #$64
-   BEQ   .lb_skip@5
-   JMP   .and_false@50
-.lb_skip@5:
+   BNE   .and_false@50
    JMP   test_one_double@tail0
 
 test_two_structs:
@@ -2238,7 +2236,7 @@ test_has_two_unions:
 .jcmp_skip@0:
    JMP   test_char_int_mixed@tail2
 .if_end@94:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -2512,9 +2510,9 @@ test_lotsa_doubles:
    LDA   __local_test_lotsa_doubles__6
    BNE   .and_false@101
    LDA   __local_test_lotsa_doubles__7
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@5
    JMP   .and_false@101
-.lb_skip@6:
+.lb_skip@5:
    JMP   test_one_double@tail0
 
 test_lotsa_chars:
@@ -2601,9 +2599,9 @@ test_contains_large_struct:
    JSR   strcmp
    STX   __local_test_contains_large_struct__0
    ORA   __local_test_contains_large_struct__0
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@6
    JMP   .and_false@105
-.lb_skip@7:
+.lb_skip@6:
    JMP   test_one_double@tail0
 
 test_contains_union_array:
@@ -2741,7 +2739,7 @@ test_contains_union_array:
    TXA
    RTS
 .if_end@114:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 

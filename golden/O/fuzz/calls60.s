@@ -315,7 +315,6 @@ f1:
    BNE   .or_true@8
    JSR   f1@run1
    BNE   .or_true@8
-   LDA   #$00
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
@@ -449,9 +448,7 @@ f0:
    JSR   f1@run1
    BEQ   .and_false@10
    LDA   #$01
-   BNE   .and_end@11
 .and_false@10:
-   LDA   #$00
 .and_end@11:
    SEC
    SBC   g1
@@ -485,7 +482,6 @@ f0:
    ORA   __local_f0__2
    ORA   __local_f0__1
    BNE   .or_true@12
-   LDA   #$00
    BEQ   .or_end@13
 .or_true@12:
    LDA   #$01

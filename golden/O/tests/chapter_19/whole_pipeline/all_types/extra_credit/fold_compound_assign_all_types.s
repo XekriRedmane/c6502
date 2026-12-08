@@ -117,6 +117,6 @@ main:
    LDA   #$06
    RTS
 .if_end@23:
-   LDX   #$00
+   TAX
    TXA
    RTS

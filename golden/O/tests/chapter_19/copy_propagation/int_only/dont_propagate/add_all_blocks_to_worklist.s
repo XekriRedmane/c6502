@@ -21,7 +21,7 @@ f:
    STA   global
    LDA   #$00
    STA   global+1
-   LDX   #$00
+   TAX
    RTS
 
 main:

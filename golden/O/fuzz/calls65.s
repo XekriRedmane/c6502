@@ -287,9 +287,7 @@ f0:
    CMP   #$01
    BEQ   .cmp_true@21
    LDA   #$00
-   BEQ   .cmp_end@22
 .cmp_true@21:
-   LDA   #$01
 .cmp_end@22:
    STA   __local_f0__0
    JSR   inline_str_ret

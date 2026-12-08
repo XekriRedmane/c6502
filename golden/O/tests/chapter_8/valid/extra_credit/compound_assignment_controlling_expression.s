@@ -19,7 +19,7 @@ main:
    LDA   #$00
    STA   __local_main__i_1
    LDY   #$00
-   LDX   #$00
+   TAX
 .loop@0_start:
    TYA
    CLC
@@ -45,6 +45,5 @@ main:
    LDX   #$00
    RTS
 .and_false@0:
-   LDA   #$00
-   LDX   #$00
+   TAX
    RTS

@@ -200,7 +200,6 @@ is_positive_zero@tail2:
 is_positive_zero@run2:
    SUBROUTINE
 
-   LDA   #$00
    STA   __zpabi_copysign__x_0
    STA   __zpabi_copysign__x_1
    STA   __zpabi_copysign__x_2
@@ -395,13 +394,15 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@3
-   JMP   target_infinity_equal@tail4
+   TAX
+   LDA   #$01
+   RTS
 .if_end@3:
    JSR   target_infinity_gt
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@4:
@@ -409,7 +410,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@5
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@5:
@@ -781,7 +782,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@17
-   LDX   #$00
+   TAX
    LDA   #$0F
    RTS
 .if_end@17:
@@ -790,7 +791,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@18
-   LDX   #$00
+   TAX
    LDA   #$10
    RTS
 .if_end@18:
@@ -799,7 +800,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@19
-   LDX   #$00
+   TAX
    LDA   #$11
    RTS
 .if_end@19:

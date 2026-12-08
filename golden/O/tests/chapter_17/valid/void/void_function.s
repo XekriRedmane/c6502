@@ -48,7 +48,7 @@ main:
    LDA   #$01
    RTS
 .if_end@1:
-   LDX   #$00
+   TAX
    LDA   #$0C
    JSR   set_foo_to_positive_num
    LDA   foo+1

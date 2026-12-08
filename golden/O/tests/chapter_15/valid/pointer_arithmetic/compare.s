@@ -223,7 +223,7 @@ main:
    JSR   lt
    JSR   main@run0
    BNE   .if_end@1
-   LDX   #$00
+   TAX
    LDA   #$02
    RTS
 .if_end@1:
@@ -232,7 +232,7 @@ main:
    JSR   ge
    JSR   main@run0
    BNE   .if_end@2
-   LDX   #$00
+   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -262,7 +262,7 @@ main:
    JSR   gt
    JSR   main@run0
    BNE   .if_end@4
-   LDX   #$00
+   TAX
    LDA   #$05
    RTS
 .if_end@4:
@@ -308,7 +308,7 @@ main:
    JSR   ge
    JSR   main@run0
    BNE   .if_end@7
-   LDX   #$00
+   TAX
    LDA   #$08
    RTS
 .if_end@7:
@@ -348,7 +348,7 @@ main:
    JSR   gt_nested
    JSR   main@run0
    BNE   .if_end@9
-   LDX   #$00
+   TAX
    LDA   #$0A
    RTS
 .if_end@9:

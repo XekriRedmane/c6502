@@ -691,7 +691,6 @@ run_chain:
    JSR   select_combat_target
    CMP   #$02
    BNE   .i1_if_else@2
-   LDA   #$02
    JMP   enter_combat_state
 .i1_if_else@2:
    BCS   .i1_if_else@4
@@ -763,7 +762,6 @@ move_loop:
    LDA   __local_move_loop__dir
    CMP   #$07
    BNE   .if_else@27
-   LDA   #$07
    JSR   enter_combat_state
    JMP   .tail@0
 .if_else@27:
@@ -833,7 +831,6 @@ move_loop:
    JSR   commit_move
    JSR   check_threats_here
    BNE   .lb_skip@0
-   LDA   #$00
    STA   MOVE_POINTS
    STA   TURN_ACTIVE
 .lb_skip@0:
@@ -845,7 +842,7 @@ move_loop:
    RTS
 .if_end@43:
    BNE   .if_end@46
-   LDX   #$00
+   TAX
    LDA   #$07
    JSR   tune_player
    JSR   show_locked_msg

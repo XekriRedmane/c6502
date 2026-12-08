@@ -1213,7 +1213,7 @@ main:
    LDA   #$18
    RTS
 .if_end@23:
-   LDX   #$00
+   TAX
    TXA
    RTS
 

@@ -317,9 +317,7 @@ f2:
    ORA   $C2
    BEQ   .and_false@3
    LDA   #$01
-   BNE   .and_end@4
 .and_false@3:
-   LDA   #$00
 .and_end@4:
    CMP   $C3
    BNE   .cmp_true@2

@@ -681,9 +681,7 @@ f1:
    LDA   $C7
    BEQ   .and_false@2
    LDA   #$01
-   BNE   .and_end@3
 .and_false@2:
-   LDA   #$00
 .and_end@3:
    STA   $80
    SEC
@@ -875,9 +873,7 @@ f0:
    ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   BNE   .and_end@5
 .and_false@4:
-   LDA   #$00
 .and_end@5:
    STA   $C0
    LDY   #$09
@@ -909,7 +905,6 @@ f0:
    INY
    ORA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01

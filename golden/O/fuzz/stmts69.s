@@ -231,7 +231,6 @@ f6:
    LDA   gs5+5
    RTS
 .if_else@1:
-   LDA   #$00
    STA   __zpabi_mix__v_0
    STA   __zpabi_mix__v_1
    JSR   fin0@run1
@@ -301,8 +300,7 @@ f14:
    LDX   __zpabi_f14__p16_1
    RTS
 .cond_else@2:
-   LDA   #$00
-   LDX   #$00
+   TAX
    RTS
 .switch@12_break:
    LDA   g2
@@ -366,7 +364,7 @@ main:
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   gs5+6
-   LDX   #$00
+   TAX
    STX   gs5+7
    STA   gs5+8
    LDA   __zpabi_mix__v_1

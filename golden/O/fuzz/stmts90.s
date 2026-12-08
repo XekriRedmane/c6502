@@ -578,7 +578,6 @@ f20:
    LDA   #$00
    BEQ   .and_end@4
 .and_false@3:
-   LDA   #$00
    STA   HARGS+8
 .and_end@4:
    STA   HARGS+9

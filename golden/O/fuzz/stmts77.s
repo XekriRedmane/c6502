@@ -438,7 +438,6 @@ main:
    LDA   acc
    RTS
 .and_false@2:
-   LDA   #$00
    STA   g2
 .and_end@3:
    STA   g2+1
@@ -446,7 +445,7 @@ main:
    STA   __local_main__l32
    LDA   #$00
    STA   __local_main__l32+1
-   LDX   #$00
+   TAX
 .loop@17_continue:
    TXA
    CLC

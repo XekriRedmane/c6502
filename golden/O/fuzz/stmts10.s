@@ -402,7 +402,7 @@ main:
    LDA   #$00
    STA   __zpabi_f12__p14_0
    STA   __zpabi_f12__p14_1
-   LDX   #$00
+   TAX
    TYA
    JSR   f12
    JMP   .if_end@1

@@ -233,9 +233,7 @@ f4:
    ORA   $81
    BEQ   .and_false@0
    LDA   #$01
-   BNE   .and_end@1
 .and_false@0:
-   LDA   #$00
 .and_end@1:
    STA   $83
    LDA   g0

@@ -286,13 +286,13 @@ load_level:
    STA   GUARD_COUNT
    STA   GUARD_NUM
    STA   DIG_ANIM_STATE
-   LDX   #$00
+   TAX
 .load_level@rot@0:
    STA   BRICK_FILL_TIMERS,X
    INX
    CPX   #$1F
    BCC   .load_level@rot@0
-   LDX   #$00
+   TAX
 .load_level@rot@1:
    STA   GUARD_RESURRECTION_TIMERS,X
    INX
@@ -464,7 +464,6 @@ load_level:
 .lb_skip@1:
    LDA   VERBATIM
    BNE   .i0_if_end@4
-   LDA   #$00
    STA   __local_load_level__src
    STA   __local_load_level__dst
    LDA   #>HGR2
@@ -647,7 +646,7 @@ access_hi_score_data_from_disk:
 .if_end@18:
    LDA   #$00
    STA   __local_access_hi_score_data_from_disk__differ
-   LDX   #$00
+   TAX
 .access_hi_score_data_from_disk@rot@7:
    LDA   HI_SCORE_MARKER,X
    EOR   HI_SCORE_DATA_MARKER,X

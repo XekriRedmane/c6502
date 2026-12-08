@@ -423,31 +423,7 @@ f0:
    ORA   g0+1
    BEQ   .and_false@8
    LDA   #$01
-   BNE   .and_end@9
-.sx_neg@22:
-   LDA   #$FF
-.sx_done@23:
-   STA   __local_f0__1
-   STA   __local_f0__0
-   LDA   __local_f0__l1_0
-   CLC
-   ADC   __local_f0__3
-   STA   __local_f0__l1_0
-   LDA   __local_f0__l1_1
-   ADC   __local_f0__2
-   STA   __local_f0__l1_1
-   LDA   __local_f0__l1_2
-   ADC   __local_f0__1
-   STA   __local_f0__l1_2
-   LDA   __local_f0__l1_3
-   ADC   __local_f0__0
-   STA   __local_f0__l1_3
-   INC   __local_f0__it_0
-   BNE   .loop@3_start
-   INC   __local_f0__it_1
-   JMP   .loop@3_start
 .and_false@8:
-   LDA   #$00
 .and_end@9:
    STA   __zpabi_f2__p3_0
    LDA   #$01
@@ -471,6 +447,29 @@ f0:
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23
+.sx_neg@22:
+   LDA   #$FF
+.sx_done@23:
+   STA   __local_f0__1
+   STA   __local_f0__0
+   LDA   __local_f0__l1_0
+   CLC
+   ADC   __local_f0__3
+   STA   __local_f0__l1_0
+   LDA   __local_f0__l1_1
+   ADC   __local_f0__2
+   STA   __local_f0__l1_1
+   LDA   __local_f0__l1_2
+   ADC   __local_f0__1
+   STA   __local_f0__l1_2
+   LDA   __local_f0__l1_3
+   ADC   __local_f0__0
+   STA   __local_f0__l1_3
+   INC   __local_f0__it_0
+   BNE   .lb_skip@0
+   INC   __local_f0__it_1
+.lb_skip@0:
+   JMP   .loop@3_start
 
 main:
    SUBROUTINE

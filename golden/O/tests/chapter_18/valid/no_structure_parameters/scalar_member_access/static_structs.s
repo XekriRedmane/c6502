@@ -57,8 +57,6 @@ __local_test_static_local_pointer__a_0	EQU	$88
 ; item f4 section=.text local=false zero=false
 ; item test_global_struct_pointer@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run3 section=.text local=true zero=false
-; item main@run2 section=.text local=true zero=false
 ; item str@0 section=.rodata local=true zero=false
 ; item @6.static_struct section=.bss local=true zero=true
 ; item g section=.bss local=false zero=true
@@ -271,54 +269,50 @@ main:
 
    LDA   #$6E
    STA   __zpabi_test_static_local__b_0
-   JSR   main@run2
+   LDA   #$00
+   STA   __zpabi_test_static_local__b_1
+   TAX
    LDA   #$6D
    JSR   test_static_local
    LDA   #$70
    STA   __zpabi_test_static_local__b_0
-   JSR   main@run2
+   LDA   #$00
+   STA   __zpabi_test_static_local__b_1
+   TAX
    LDA   #$6F
    JSR   test_static_local
    LDA   #$21
    STA   __zpabi_test_static_local__b_0
-   JSR   main@run2
+   LDA   #$00
+   STA   __zpabi_test_static_local__b_1
+   TAX
    LDA   #$21
    JSR   test_static_local
    LDA   #$78
    STA   __zpabi_test_static_local_pointer__b_0
-   JSR   main@run3
+   LDA   #$00
+   STA   __zpabi_test_static_local_pointer__b_1
+   TAX
    LDA   #$77
    JSR   test_static_local_pointer
    LDA   #$7A
    STA   __zpabi_test_static_local_pointer__b_0
-   JSR   main@run3
+   LDA   #$00
+   STA   __zpabi_test_static_local_pointer__b_1
+   TAX
    LDA   #$79
    JSR   test_static_local_pointer
    LDA   #$21
    STA   __zpabi_test_static_local_pointer__b_0
-   JSR   main@run3
+   LDA   #$00
+   STA   __zpabi_test_static_local_pointer__b_1
+   TAX
    LDA   #$21
    JSR   test_static_local_pointer
    JSR   test_global_struct
    JSR   test_global_struct_pointer
    LDX   #$00
    TXA
-   RTS
-
-main@run3:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_test_static_local_pointer__b_1
-   LDX   #$00
-   RTS
-
-main@run2:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_test_static_local__b_1
-   LDX   #$00
    RTS
 
 str@0:

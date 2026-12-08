@@ -61,7 +61,6 @@ target:
    STA   HARGS+23
    RTS
 .target@asm_ssa_split@0:
-   LDA   #$00
    STA   __local_target__result_7
    BEQ   .if_end@0
 

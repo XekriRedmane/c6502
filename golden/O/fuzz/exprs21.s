@@ -83,7 +83,6 @@ check:
 .cmp_end@1:
    AND   #$02
    BNE   .check@ssa_block@1
-   LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@0
 .check@ssa_block@1:

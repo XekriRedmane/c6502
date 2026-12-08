@@ -521,7 +521,7 @@ read_next_sector:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<BUFF_AREA
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>BUFF_AREA
@@ -810,7 +810,7 @@ write_next_sector:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<BUFF_AREA
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>BUFF_AREA

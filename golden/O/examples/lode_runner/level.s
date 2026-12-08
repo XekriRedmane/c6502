@@ -464,12 +464,11 @@ load_level:
 .lb_skip@1:
    LDA   VERBATIM
    BNE   .i0_if_end@4
-   LDA   #<HGR2
+   LDA   #$00
    STA   __local_load_level__src
+   STA   __local_load_level__dst
    LDA   #>HGR2
    STA   __local_load_level__index
-   LDA   #<HGR1
-   STA   __local_load_level__dst
    LDA   #>HGR1
    STA   __local_load_level__0
    LDY   #$00
@@ -478,7 +477,6 @@ load_level:
    CMP   #>(HGR1+8192)
    BNE   .jcmp_skip@0
    LDA   __local_load_level__dst
-   CMP   #<HGR1
    BEQ   .load_level@jthread@1
 .jcmp_skip@0:
    LDA   (__local_load_level__src),Y
@@ -581,7 +579,7 @@ access_compressed_level_data:
    LDA   GAME_MODE
    CMP   #$02
    BCS   .if_end@16
-   LDA   #<DEMO_LEVELS
+   LDA   #$00
    STA   __local_access_compressed_level_data__1
    LDA   #>DEMO_LEVELS
    ADC   LEVELNUM
@@ -606,11 +604,10 @@ access_compressed_level_data:
    STA   DOS_IOB+4
    LDA   DISK_LEVEL_LOC
    AND   #$0F
-   STA   DOS_IOB+5
-   LDA   #<DISK_BUFFER
-   STA   DOS_IOB+8
-   LDA   #>DISK_BUFFER
    JSR   access_compressed_level_data@run0
+   LDY   #>DISK_BUFFER
+   STY   DOS_IOB+9
+   STA   DOS_IOB+3
 
 access_disk_or_reset_game:
    SUBROUTINE
@@ -626,9 +623,9 @@ access_disk_or_reset_game:
 access_compressed_level_data@run0:
    SUBROUTINE
 
-   STA   DOS_IOB+9
+   STA   DOS_IOB+5
    LDA   #$00
-   STA   DOS_IOB+3
+   STA   DOS_IOB+8
    RTS
 
 access_hi_score_data_from_disk:
@@ -638,11 +635,10 @@ access_hi_score_data_from_disk:
    LDA   #$0C
    STA   DOS_IOB+4
    LDA   #$0F
-   STA   DOS_IOB+5
-   LDA   #<HI_SCORES
-   STA   DOS_IOB+8
-   LDA   #>HI_SCORES
    JSR   access_compressed_level_data@run0
+   LDY   #>HI_SCORES
+   STY   DOS_IOB+9
+   STA   DOS_IOB+3
    LDA   #>DOS_IOB
    LDY   #<DOS_IOB
    JSR   RWTS

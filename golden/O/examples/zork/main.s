@@ -350,9 +350,9 @@ main:
    LDA   #$00
    STA   disk_sector+1
    LDA   Z_HEADER_ADDR
-   CLC
    STA   disk_buffer
    LDA   Z_HEADER_ADDR+1
+   CLC
    ADC   __local_main__sector
    STA   disk_buffer+1
    JSR   read_from_sector
@@ -402,9 +402,9 @@ main:
    ADC   __local_main__0
    STA   Z_ABBREV_TABLE+1
    LDA   Z_HEADER_ADDR
-   CLC
    STA   HIGH_MEM_ADDR
    LDA   Z_HEADER_ADDR+1
+   CLC
    ADC   NUM_IMAGE_PAGES
    STA   HIGH_MEM_ADDR+1
    STA   __local_main__3

@@ -768,7 +768,6 @@ adjust_pc_count:
    CMP   #>LOCATIONS
    BNE   .jcmp_skip@1
    LDA   __local_adjust_pc_count__loc
-   CMP   #<LOCATIONS
    BEQ   .if_end@26
 .jcmp_skip@1:
    LDY   #$04

@@ -309,7 +309,7 @@ hi_score_screen:
    LDY   #$02
    STA   (SSP),Y
    JSR   put_string
-   LDA   #<HI_SCORES
+   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    LDA   #>HI_SCORES
@@ -1435,7 +1435,7 @@ record_hi_score_data_to_disk:
    INY
    STA   (FP),Y
 .loop@3_continue:
-   LDA   #<HI_SCORES
+   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    LDA   #>HI_SCORES
@@ -1735,7 +1735,7 @@ record_hi_score_data_to_disk:
    STA   HI_SCORES+8,X
    JMP   .loop@4_start
 .loop@4_break:
-   LDA   #<HI_SCORES
+   LDA   #$00
    LDY   #$42
    STA   (FP),Y
    LDA   #>HI_SCORES

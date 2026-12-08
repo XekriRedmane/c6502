@@ -25,6 +25,23 @@
 // tests it, for one). Dropping that `ORA #0` here would lose the flags
 // read after the join. Folding only the load leaves a `Mov(X, A)` with the
 // flags the `LDA #0; ORA X` pair set, which is safe whatever the joins.
+//
+// It also folds the low byte of an add whose operand's low byte is 0,
+// which the address of an object at a fixed address such as $2000
+// gives (`translate_get_address`):
+//
+//     Mov(Imm(0), Reg(A))      # LDA #0
+//     ClearCarry               # CLC
+//     Add(X, Reg(A))           # ADC X
+//     Mov(Reg(A), lo)          # STA lo
+//     Mov(hi1, Reg(A))         # LDA hi1
+//     Add(hi2, Reg(A))         # ADC hi2
+//
+// The low add leaves A holding X and C clear, so it becomes `Mov(X, A)`
+// and the `ClearCarry` moves down to the next `Add`. Only `Mov`s may
+// come between, since they keep C and read no flag, and the next
+// `Add` sets N, Z, C, and V as before. `Mov(X, A); ClearCarry;
+// Add(Imm(0), A)` folds the same way.
 #include "passes/optimization_asm/or_zero_absorb.h"
 
 #include <optional>
@@ -62,6 +79,44 @@ std::optional<ir::Mov> try_absorb(const ir::Type_instruction& a, const ir::Type_
   return ir::Mov{.src = orr->src, .dst = mov->dst, .is_volatile = false};
 }
 
+bool is_zero(const ir::Type_operand& op) {
+  const auto* imm = as<ir::Imm>(op);
+  return imm != nullptr && (imm->value & 0xFF) == 0;
+}
+
+// Returns the `Mov` into A that an add of 0 with the carry clear at
+// `instrs[i]` leaves, when an `Add` into A follows it after nothing but
+// `Mov`s, and the index of that `Add`.
+std::optional<std::pair<ir::Mov, std::size_t>> try_zero_add(
+    const std::vector<ir::Type_instruction>& instrs, std::size_t i) {
+  if (i + 3 >= instrs.size() || !isa<ir::ClearCarry>(instrs[i + 1])) {
+    return std::nullopt;
+  }
+  const auto* mov = as<ir::Mov>(instrs[i]);
+  const auto* add = as<ir::Add>(instrs[i + 2]);
+  if (mov == nullptr || add == nullptr || !is_reg_a(mov->dst) || !is_reg_a(add->dst) ||
+      is_reg_a(mov->src) || is_reg_a(add->src)) {
+    return std::nullopt;
+  }
+  std::optional<ir::Mov> load;
+  if (!mov->is_volatile && is_zero(mov->src)) {
+    load = ir::Mov{.src = add->src, .dst = mov->dst, .is_volatile = false};
+  } else if (is_zero(add->src)) {
+    load = *mov;
+  } else {
+    return std::nullopt;
+  }
+  std::size_t j = i + 3;
+  while (j < instrs.size() && isa<ir::Mov>(instrs[j])) {
+    ++j;
+  }
+  const ir::Add* next = j < instrs.size() ? as<ir::Add>(instrs[j]) : nullptr;
+  if (next == nullptr || !is_reg_a(next->dst)) {
+    return std::nullopt;
+  }
+  return std::make_pair(std::move(*load), j);
+}
+
 }  // namespace
 
 ir::Function absorb_zero_load(ir::Function fn) {
@@ -70,6 +125,16 @@ ir::Function absorb_zero_load(ir::Function fn) {
   out.reserve(instrs.size());
   std::size_t i = 0;
   while (i + 1 < instrs.size()) {
+    if (auto zero_add = try_zero_add(instrs, i)) {
+      auto& [load, next] = *zero_add;
+      out.push_back(std::move(load));
+      for (std::size_t k = i + 3; k < next; ++k) {
+        out.push_back(std::move(instrs[k]));
+      }
+      out.push_back(ir::ClearCarry{});
+      i = next;
+      continue;
+    }
     if (auto folded = try_absorb(instrs[i], instrs[i + 1])) {
       out.push_back(std::move(*folded));
       i += 2;

@@ -301,7 +301,7 @@ compute_shifted_sprite:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #<PIXEL_SHIFT_TABLE
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    LDA   #>PIXEL_SHIFT_TABLE
@@ -352,7 +352,7 @@ compute_shifted_sprite:
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDA   #<SPRITE_DATA
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #>SPRITE_DATA

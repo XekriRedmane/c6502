@@ -300,7 +300,7 @@ do_rwts_on_sector:
 read_next_sector@run0:
    SUBROUTINE
 
-   LDA   #<BUFF_AREA
+   LDA   #$00
    STA   disk_buffer
    LDA   #>BUFF_AREA
    STA   disk_buffer+1

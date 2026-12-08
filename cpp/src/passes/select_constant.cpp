@@ -1,8 +1,8 @@
-// The load that ends the taken arm of a branch moves above the branch,
-// and the arm's jump becomes the branch, inverted:
+// The load that ends the fall-through arm of a branch moves above the
+// branch, and the arm's jump becomes the branch, inverted.
 //
-//   CMP #4                LDX #0
-//   BCS .else             CMP #4
+//   CMP #4                CMP #4
+//   BCS .else             LDX #0
 //   LDX #0        ->      BCC .end
 //   JMP .end            .else:
 // .else:                  ...
@@ -10,15 +10,15 @@
 //
 // The way into `.else` then carries the constant in X, which X being
 // dead at `.else` allows. A load changes N and Z and leaves C and V. A
-// branch on C or V takes the load right before it, so the flags reach
+// branch on C or V takes the load right before it, so C and V reach
 // `.end` as before, and `.else` sees the load's N and Z, which have to
 // be dead there. A branch on N or Z takes the load above the `CMP` it
 // reads, which mustn't touch X, so `.else` sees the compare's flags as
 // before, and `.end` sees them in place of the load's. N and Z have to
-// be dead at `.end` in both cases. In the second case the reason is
-// correctness. In the first it's size, since a test of the constant at
-// `.end` is one that branch_value_thread decides on each arm, and
-// the rewritten arms leave it a `LDA #0; BEQ` it can't remove.
+// be dead at `.end` in both cases, in the second for correctness, and
+// in the first because branch_value_thread decides a test of the
+// constant at `.end` on each arm only while the arms keep their loads
+// and the jump.
 #include "passes/select_constant.h"
 
 #include <cstddef>
@@ -72,8 +72,8 @@ bool reads_n_or_z(const ir::Type_condition& cond) {
   return isa<ir::EQ, ir::NE, ir::MI, ir::PL>(cond);
 }
 
-// Returns whether `instrs[at]` is a `Label` named `name`, after any
-// other labels from `at` on.
+// Returns whether the run of labels that starts at `instrs[at]` holds
+// one named `name`.
 bool label_at(const Instructions& instrs, std::size_t at, const std::string& name) {
   for (std::size_t k = at; k < instrs.size(); ++k) {
     const auto* label = as<ir::Label>(instrs[k]);

@@ -438,8 +438,8 @@ struct Run {
 };
 
 // Returns the run of constant stores that ends at `instrs[end]`, when
-// it has two stores or more to distinct bytes and none of it is inside a
-// `[[c6502::keep]]` loop.
+// it has two stores or more, each to a different byte, and none of it
+// is inside a `[[c6502::keep]]` loop.
 std::optional<Run> store_run(const Instructions& instrs, long end,
                              const std::vector<bool>& kept) {
   if (!frees_a_and_flags(instrs[end])) {
@@ -483,9 +483,9 @@ bool has(const Run& run, const Pair& p) {
   return std::find(run.pairs.begin(), run.pairs.end(), p) != run.pairs.end();
 }
 
-// Picks, for each group of runs, the store the most of them have, and
-// moves it to the end of each run that has it, as the comment at the top
-// describes.
+// Picks, for each group of runs, the store the most of them have, adds
+// it to the `chosen` stores of each run that has it, and repeats within
+// the runs that have it and within those that don't.
 void choose_last_stores(std::vector<Run*> all) {
   struct Work {
     std::vector<Run*> group;
@@ -554,9 +554,10 @@ void choose_last_stores(std::vector<Run*> all) {
   }
 }
 
-// Returns the instructions of `run` in its new order: the stores not
-// chosen, in their old order but with those of the first chosen store's
-// constant last, and then the chosen stores.
+// Returns the instructions of `run` in its new order. The stores not
+// chosen come first, in their old order except that those of the same
+// constant as the earliest chosen store come last, and the chosen
+// stores follow.
 Instructions reordered(const Run& run) {
   std::vector<Pair> order;
   const std::string join = run.chosen.empty() ? "" : run.chosen.back().value;
@@ -570,8 +571,8 @@ Instructions reordered(const Run& run) {
   order.insert(order.end(), run.chosen.rbegin(), run.chosen.rend());
   Instructions out;
   std::string held;
-  // The first store of each constant is a store of the constant, which
-  // is emitted as its load and its store, and the others store A.
+  // A store whose constant differs from the one before it stores the
+  // constant, and the others store A.
   for (const Pair& p : order) {
     ir::Type_operand src = ir::Reg{.reg = ir::A{}};
     if (p.value != held) {

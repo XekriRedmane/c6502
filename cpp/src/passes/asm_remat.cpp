@@ -146,8 +146,8 @@ bool matches_local(const ir::Type_operand& op, const std::string& name) {
   return d != nullptr && d->name == name && d->offset == 0;
 }
 
-// Returns whether `src` is a byte through a zero-page pointer at the Y
-// that the code before it loaded, `(zp),Y`, which only A can load.
+// Returns whether `src` reads a byte through a zero-page pointer indexed
+// by Y, `(zp),Y`, which only A can load.
 bool is_pointer_read(const ir::Type_operand& src) {
   return isa<ir::IndirectY, ir::IndirectZpY>(src);
 }
@@ -157,9 +157,10 @@ bool is_recomputable_shape(const ir::Type_operand& src) {
          is_pointer_read(src);
 }
 
-// Returns the operand of `instr` that reads `name` alongside A, when
-// `instr` is an `ADC`, `SBC`, `AND`, `ORA`, `EOR`, or `CMP` with A,
-// which take every operand a load into A takes.
+// Returns the operand of `instr` that reads the slot `name`, when
+// `instr` is an `ADC`, `SBC`, `AND`, `ORA`, `EOR`, or `CMP` of A, or
+// null otherwise. Each of these takes every addressing mode that `LDA`
+// takes.
 ir::Type_operand* alu_read(ir::Type_instruction& instr, const std::string& name) {
   const auto slot = [&](ir::Type_operand& op) { return matches_local(op, name) ? &op : nullptr; };
   using K = ir::Kind_instruction;
@@ -600,11 +601,9 @@ bool writes_same_byte(const ir::Type_operand& dst, const ir::Type_operand& recom
 }
 
 // Returns whether the byte `recomp` reads through a pointer is the same
-// at `use_idx` as at `def_idx`. Nothing in between may write Y or the
-// pointer, and nothing may write memory but the function's own slots,
-// whose addresses the code never takes, so no pointer reaches them. A
-// slot may still hold the pointer itself, which the check of its
-// address covers.
+// at `use_idx` as at `def_idx`. Nothing in between may call, write Y, or
+// write either byte of the pointer, and the only memory it may write is
+// a `ZP` cell or a slot of the function whose address doesn't escape.
 bool Pass::pointer_unchanged(const ir::Type_operand& recomp, const InstrVec& instrs,
                              std::size_t def_idx, std::size_t use_idx) const {
   long long base = -1;
@@ -711,7 +710,6 @@ std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
       if (mov == nullptr || mov->is_volatile || !matches_local(mov->src, local_name)) {
         continue;
       }
-      // Only A loads through a pointer.
       if (is_pointer_read(recomp) && !is_reg_a(mov->dst)) {
         continue;
       }
@@ -774,9 +772,9 @@ void Pass::rewrite_uses(InstrVec& out, const std::string& fn_name) const {
     // Other reads of the slot remain, so the rewrite stands only when no
     // path from the store reads the slot before storing to it again, and
     // the store is then dropped. An operation that reads the slot is
-    // rewritten only then too: with the store kept, `CMP slot` and `CMP
-    // (p),Y` cost the same, and a later pass that folds a chain of
-    // compares of the slot no longer finds them all alike.
+    // rewritten only then too. With the store kept, `CMP slot` and `CMP
+    // (p),Y` cost the same, and a later fold of a chain of compares of
+    // the slot finds them alike only while each one reads the slot.
     if (asm_dead_store::mem_dead_after(out, i, ir::Data{.name = local_name, .offset = 0}, ctx_,
                                        fn_name, &slots_)) {
       dead.insert(i);

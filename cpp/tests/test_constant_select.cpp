@@ -1,5 +1,6 @@
 // A `?:` that picks one of several integer constants, and `c ? 1 : 0`
-// of a condition that is 0 or 1 (src/c99_to_tac_exp.cpp).
+// of a condition that is 0 or 1 (src/passes/select_constant.h and
+// src/c99_to_tac_exp.cpp).
 #include <string>
 #include <vector>
 
@@ -28,7 +29,6 @@ uint8_t ge10(uint8_t s) { return s >= 10 ? 1 : 0; }
 uint8_t lt10(uint8_t s) { return s < 10 ? 0 : 1; }
 uint8_t not_eq(uint8_t s) { return s == 3 ? 0 : 1; }
 int16_t wide(int16_t x) { return x < -5 ? -300 : x > 5 ? 300 : 7; }
-// The condition calls, so it keeps its branches.
 uint8_t called(void) { return next() < 3 ? 5 : 6; }
 int main(void) {
     uint16_t sum = 0;
@@ -77,8 +77,8 @@ TEST_CASE("constant select: `c ? 1 : 0` of a compare takes no branch") {
 }
 
 TEST_CASE("constant select: the arms of a choice among constants end in no jump") {
-  // Each constant is stored before its compare, which branches past the
-  // rest, so neither arm jumps over the other.
+  // Each constant is loaded before the branch past the rest, so no arm
+  // jumps over another.
   const std::string text = codegen(kSource, Pipeline::kOptimized);
   for (const std::string& line : function_body(text, "sel3")) {
     CHECK_FALSE(line.starts_with("JMP"));

@@ -84,9 +84,9 @@ Destination destination(const std::vector<ir::Type_instruction>& instrs,
   return Destination{.here = true, .at = at};
 }
 
-// Returns whether the run of `n` instructions before the jump or return
-// at `instrs[at]` sits right after a branch to the label after it, so
-// that only a run of the branch's fall-through reaches the copy.
+// Returns whether the `n` instructions before the jump or return at
+// `instrs[at]` follow a branch to a label right after it, so that only
+// the branch's fall-through reaches them.
 bool skipped(const std::vector<ir::Type_instruction>& instrs, const LabelMap& labels,
              std::size_t at, std::size_t n) {
   if (at < n + 1) {
@@ -111,8 +111,7 @@ bool skipped(const std::vector<ir::Type_instruction>& instrs, const LabelMap& la
 // The most bytes the skip form puts between its branch and the copy the
 // branch goes to. A branch reaches 127 bytes forward and 128 back, and
 // the margin covers what later passes add, such as a `Ret`'s expansion.
-// A branch out of reach becomes `B!cc +3; JMP`, 3 bytes more, which
-// costs more than one instruction and its jump save.
+// A branch out of reach becomes `B!cc +3; JMP`, 3 bytes more.
 constexpr long kMaxSkipReach = 100;
 
 // Returns whether the branch at `instrs[from]` reaches `instrs[to]`
@@ -173,8 +172,6 @@ bool share_one(ir::Function& fn, asdl::Int& counter) {
       if (n == 0) {
         continue;
       }
-      // A copy skipped by a branch goes with its jump, which saves bytes
-      // and adds no `JMP`, whatever the run's length.
       std::optional<Pick> pick;
       if (skipped(instrs, labels, j, n) && within_reach(instrs, j - n - 1, i - n, j, n)) {
         pick = Pick{.keep = i, .drop = j, .n = n, .skip = true};

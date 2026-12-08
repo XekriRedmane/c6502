@@ -712,13 +712,10 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
       // is a single Var. When both values are `void` (C99 §6.5.15p5),
       // there's no value and no copies.
       const auto& c = std::get<c99::Conditional>(*exp);
-      // `c ? 1 : 0` of a condition that is 0 or 1 is the condition,
-      // which the back end computes without a branch (a compare's carry
-      // rotated into A). `c ? 0 : 1` stays, since `!c` of a compare's
-      // value takes a branch for the value and another for the `!`. So
-      // does an unsigned `<`, whose value the back end computes as `k >
-      // x` with the operands swapped through memory, 1 to 3 bytes more
-      // than the branches.
+      // `c ? 1 : 0` of a condition that is 0 or 1 is the condition, which
+      // the back end computes without a branch. An unsigned `<` keeps its
+      // branches, since the back end computes its value as `k > x` with
+      // the operands swapped through memory, 1 to 3 bytes more.
       if (c.data_type && is_integer_type(*c.data_type) &&
           is_zero_or_one(*c.condition) && !is_unsigned_less(*c.condition) &&
           data_type_of(*c.condition) == c.data_type &&

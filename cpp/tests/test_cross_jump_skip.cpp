@@ -21,8 +21,8 @@ constexpr const char* kContext =
 }  // namespace
 
 TEST_CASE("cross_jump: a load skipped by a branch goes, and the branch goes to the other") {
-  // The second `LDA t` sits right after `BNE .e2` over it, so `BEQ`
-  // takes its runs to the first copy.
+  // The second `LDA t` sits right after `BNE .e2`, which branches over
+  // it, so the copy and its jump go, and `BEQ` goes to the first copy.
   check_pass_case("cross_jump", kArgs, kContext,
                   "Program([\n"
                   "  Function(\"f\" false [] [\n"
@@ -56,10 +56,9 @@ TEST_CASE("cross_jump: a load skipped by a branch goes, and the branch goes to t
 }
 
 TEST_CASE("cross_jump: the first copy goes when only it is skipped") {
-  // The second copy follows an `INC`, which runs on its way in, so the
-  // first copy is the one that goes. Its returns leave the same
-  // registers live, and a single instruction before a return is shared
-  // only this way.
+  // The `INC` falls into the second copy, so only the first copy follows
+  // a branch over it, and the first copy goes. A single instruction
+  // before a return is shared only this way.
   check_pass_case("cross_jump", kArgs, kContext,
                   "Program([\n"
                   "  Function(\"f\" false [] [\n"
@@ -85,9 +84,8 @@ TEST_CASE("cross_jump: the first copy goes when only it is skipped") {
 }
 
 TEST_CASE("cross_jump: a copy after a branch elsewhere stays") {
-  // `BNE .e2` goes past `.e1`, not to the label right after the jump,
-  // so the copy isn't skipped by it, and one instruction is too short
-  // for a `JMP`.
+  // `BNE .e2` goes past the `INC` after `.e1` as well as the first copy,
+  // and a single instruction is too short to share by a `JMP`.
   const char* program =
       "Program([\n"
       "  Function(\"f\" false [] [\n"

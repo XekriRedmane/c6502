@@ -59,8 +59,9 @@ TEST_CASE("remat: a slot read after a branch reads its source, and its store goe
 }
 
 TEST_CASE("remat: a slot read on the way a branch goes keeps its store and its reads") {
-  // The slot is in zero page, so reading `cls` in its place costs a byte
-  // more, which only the store's going pays for.
+  // The slot is in zero page and `cls` isn't, so reading `cls` in the
+  // slot's place costs a byte more, which pays off only when the store
+  // goes.
   const std::string read = compare16("    Mov(Data(\"__local_f__1\" 0) Reg(X) false)\n");
   check_pass_case("remat", kArgs, kContext, read, read);
 }

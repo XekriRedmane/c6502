@@ -59,8 +59,8 @@ TEST_CASE("shared_tails sim: a tail is shared and the program runs") {
 }
 
 // Window setters store constants to the same bytes in different orders.
-// `win_text` and `win_stats` store four of the same constants, which go
-// last in each and are shared, and `win_full` shares the last two.
+// `win_text` and `win_stats` store four of the same constants to the
+// same bytes, and those four stores go last in each and are shared.
 const char* const kWindows = R"c(
 #include <stdint.h>
 uint8_t wdth, lft, btm, top, cv, ch;

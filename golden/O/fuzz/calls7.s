@@ -542,10 +542,9 @@ f3:
    LDA   #>__local_f3__box4
    STA   __local_f3__2
    LDA   __local_f3__3
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   __local_f3__3
-   STA   HARGS
    JSR   udivmod8
    LDA   g0
    CMP   __zpabi_f3__p1_0

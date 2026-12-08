@@ -201,7 +201,6 @@ f7:
    BNE   .or_true@0
    LDA   @3.s13
    ORA   @3.s13+1
-   BNE   .or_true@0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01

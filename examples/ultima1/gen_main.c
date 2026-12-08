@@ -342,7 +342,7 @@ static void pick_race(void)
     msg_at(2, 16, "Select thy race: ");
     player.race = pick_key('E') - '@';
     msg_at(13, 12, "Race  ");
-    str_nth_cap(STR_RACES, (uint8_t)player.race);
+    str_nth_cap(STR_RACES, player.race);
     clear_lines();
     switch (player.race) {
     case 1:
@@ -382,7 +382,7 @@ static void pick_class(void)
     msg_at(2, 16, "Select thy class: ");
     player.class = pick_key('E') - '@';
     msg_at(12, 14, "Class  ");
-    str_nth_cap(STR_CLASSES, (uint8_t)player.class);
+    str_nth_cap(STR_CLASSES, player.class);
     switch (player.class) {
     case 1:
         player.stats[STAT_STR] += 10;

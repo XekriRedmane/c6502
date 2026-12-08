@@ -389,7 +389,6 @@ f1:
    ORA   (FP),Y
    BNE   .or_true@6
    LDA   $88
-   BNE   .or_true@6
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01

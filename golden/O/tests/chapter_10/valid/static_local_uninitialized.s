@@ -34,22 +34,20 @@ main:
    STA   __local_main__i_1
    LDY   #$00
    TAX
-.loop@0_start:
-   LDA   __local_main__i_0
-   CMP   #$04
-   LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   JMP   .loop@0_start
+.main@rot@0:
    JSR   foo
    TAY
    INC   __local_main__i_0
    BNE   .loop@0_start
    INC   __local_main__i_1
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_main__i_0
+   CMP   #$04
+   LDA   __local_main__i_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    TYA
    RTS
 

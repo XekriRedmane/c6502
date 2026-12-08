@@ -5,7 +5,6 @@ DPTR	EQU	$24
 v2	EQU	$26
 __local_check__fail_1	EQU	$81
 __local_check__fail_0	EQU	$82
-__local_check__r_1	EQU	$83
 __local_check__r_0	EQU	$84
 
 ; @zp-link-meta-begin
@@ -142,15 +141,12 @@ check:
    ROL
    TAX
    LDA   #$02
-   STA   __local_check__r_1
    CPX   #$00
-   BEQ   .shift_done@2
+   BEQ   .if_end@9
 .shift_loop@1:
-   LSR   __local_check__r_1
+   LSR
    DEX
    BNE   .shift_loop@1
-.shift_done@2:
-   LDA   __local_check__r_1
    CMP   #$02
    BEQ   .if_end@9
    LDA   __local_check__fail_0

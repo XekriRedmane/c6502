@@ -209,7 +209,6 @@ f6:
    AND   #$07
    BEQ   .case@1
    CMP   #$03
-   BEQ   .case@2
    BNE   .default@3
 .case@1:
 .case@2:
@@ -314,7 +313,7 @@ f14:
    LDA   __local_f14__5
    AND   #$03
    STA   __local_f14__2
-   LDX   __local_f14__2
+   TAX
    LDA   __local_f14__l15
    STA   HARGS
    LDA   ga3,X
@@ -482,7 +481,6 @@ f21:
    CMP   #$06
    BEQ   .case@11
    CMP   #$07
-   BEQ   .case@12
    BNE   .default@13
 .case@11:
 .case@12:

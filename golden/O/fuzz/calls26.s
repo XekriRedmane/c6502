@@ -141,7 +141,6 @@ f3:
    ORA   __local_f3__p0_1
    BNE   .or_true@0
    JSR   f3@run0
-   BNE   .or_true@0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01

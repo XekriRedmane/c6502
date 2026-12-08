@@ -39,7 +39,6 @@ check:
    ORA   v3+1
    BNE   .or_true@0
    LDA   v5
-   BNE   .or_true@0
    BEQ   .or_end@1
 .or_true@0:
    LDA   #$01

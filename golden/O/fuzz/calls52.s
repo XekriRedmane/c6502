@@ -68,10 +68,9 @@ f4:
    STA   __local_f4__q
    STX   __local_f4__ps_1
    LDA   g0
+   STA   HARGS
    AND   #$07
    STA   HARGS+8
-   LDA   g0
-   STA   HARGS
    LDA   g0+1
    STA   HARGS+1
    LDA   g0+2
@@ -133,7 +132,6 @@ f4:
 .and_end@1:
    ORA   g0
    ORA   g0+1
-   BNE   .or_true@2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01

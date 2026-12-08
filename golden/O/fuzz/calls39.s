@@ -297,11 +297,9 @@ f2:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@1
    EOR   #$80
-.jcmp_novf@1:
-   BMI   .f2@reach@0
+   SBC   #$80
+   BCC   .f2@reach@0
 .loop@0_break:
    LDA   g1
    CLC
@@ -319,12 +317,12 @@ f2:
 .and_false@3:
 .and_end@4:
    CMP   $C3
-   BNE   .cmp_true@2
+   BNE   .cmp_true@1
    LDA   #$00
-   BEQ   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@2
+.cmp_true@1:
    LDA   #$01
-.cmp_end@3:
+.cmp_end@2:
    AND   #$3F
 
    ; epilogue
@@ -468,12 +466,12 @@ f1:
 
    LDY   #$06
    LDA   (FP),Y
-   BMI   .sx_neg@4
+   BMI   .sx_neg@3
    LDA   #$00
-   BEQ   .sx_done@5
-.sx_neg@4:
+   BEQ   .sx_done@4
+.sx_neg@3:
    LDA   #$FF
-.sx_done@5:
+.sx_done@4:
    STA   $80
    LDA   (FP),Y
    ORA   #$01
@@ -493,16 +491,16 @@ f1:
    LDA   (FP),Y
    AND   #$07
    STA   $C0
-   LDX   $C0
-   BEQ   .shift_done@7
-.shift_loop@6:
+   TAX
+   BEQ   .shift_done@6
+.shift_loop@5:
    LDA   $C2
    ASL
    ROR   $C2
    ROR   $C1
    DEX
-   BNE   .shift_loop@6
-.shift_done@7:
+   BNE   .shift_loop@5
+.shift_done@6:
    PHP
    SEI
    LDA   #$FF
@@ -516,20 +514,20 @@ f1:
    STA   $86
    LDX   $C0
    CPX   #$00
-   BEQ   .shift_done@9
-.shift_loop@8:
+   BEQ   .shift_done@8
+.shift_loop@7:
    ASL   $85
    ROL   $86
    DEX
-   BNE   .shift_loop@8
-.shift_done@9:
+   BNE   .shift_loop@7
+.shift_done@8:
    LDA   $86
-   BMI   .sx_neg@10
+   BMI   .sx_neg@9
    LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
+   BEQ   .sx_done@10
+.sx_neg@9:
    LDA   #$FF
-.sx_done@11:
+.sx_done@10:
    STA   $84
    STA   $83
    STA   $82
@@ -708,15 +706,8 @@ f0:
    STA   $C2
    STA   $C1
    STA   $C0
-.loop@1_start:
-   LDA   $C1
-   CMP   #$03
-   LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@12
-   EOR   #$80
-.jcmp_novf@12:
-   BPL   .loop@1_break
+   BEQ   .loop@1_start
+.f0@rot@0:
    JSR   f2
    CLC
    ADC   $C1
@@ -724,12 +715,12 @@ f0:
    LDA   #$00
    ADC   $C0
    STA   $82
-   BMI   .sx_neg@13
+   BMI   .sx_neg@11
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@12
+.sx_neg@11:
    LDA   #$FF
-.sx_done@14:
+.sx_done@12:
    STA   $81
    STA   $80
    LDA   $C5
@@ -748,8 +739,13 @@ f0:
    INC   $C1
    BNE   .loop@1_start
    INC   $C0
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   $C1
+   CMP   #$03
+   LDA   $C0
+   EOR   #$80
+   SBC   #$80
+   BCC   .f0@rot@0
    LDA   g1
    CLC
    ADC   $C5
@@ -758,12 +754,12 @@ f0:
    ADC   $C4
    STA   g1+1
    LDA   $C6
-   BMI   .sx_neg@15
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@16:
+.sx_done@14:
    STA   HARGS+1
    LDY   #$0A
    LDA   (FP),Y
@@ -785,9 +781,9 @@ f0:
    LDA   $80
    EOR   #$FF
    ORA   $81
-   BEQ   .cmp_end@17
+   BEQ   .cmp_end@15
    LDA   #$01
-.cmp_end@17:
+.cmp_end@15:
    CMP   #$01
    LDA   #$00
    ROL

@@ -464,10 +464,9 @@ f0:
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
    LDA   __local_f0__0
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   __local_f0__0
-   STA   HARGS
    JSR   udivmod8
    LDA   HARGS+2
    BNE   .or_true@8
@@ -485,7 +484,6 @@ f0:
    LDA   #$00
    EOR   __local_f0__r
    ORA   __local_f0__l0
-   BNE   .or_true@8
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

@@ -22,6 +22,7 @@
 #include "passes/compare_unswap.h"
 #include "passes/const_arith_fold.h"
 #include "passes/constant_store_order.h"
+#include "passes/copy_first.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/cpx_cpy_peephole.h"
 #include "passes/dead_a_arith.h"
@@ -359,6 +360,11 @@ std::string run_transfer_pm1_store(asm_ast::Program input, const AsmContext& ctx
   return asdl::dump(apply_transfer_pm1_store(std::move(input), ctx));
 }
 
+std::string run_copy_first(asm_ast::Program input, const AsmContext& ctx,
+                           const json::Value&, const json::Value&) {
+  return asdl::dump(apply_copy_first(std::move(input), ctx));
+}
+
 std::string run_join_store(asm_ast::Program input, const AsmContext& ctx,
                            const json::Value&, const json::Value& kwargs) {
   const auto slots =
@@ -459,6 +465,7 @@ const std::vector<RegisteredPass>& registered_passes() {
       {"shift_in_a", run_shift_in_a},
       {"redundant_load_after_rmw", run_redundant_load_after_rmw},
       {"constant_store_order", run_constant_store_order},
+      {"copy_first", run_copy_first},
       {"join_store", run_join_store},
       {"dead_a_arith", run_dead_a_arith},
       {"transfer_past_branch", run_transfer_past_branch},

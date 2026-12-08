@@ -590,15 +590,8 @@ f3:
    BNE   .f3@rot@0
    STA   __local_f3__it_0
    STY   __local_f3__it_1
-.loop@1_start:
-   LDA   __local_f3__it_0
-   CMP   #$03
-   LDA   __local_f3__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@14
-   EOR   #$80
-.jcmp_novf@14:
-   BPL   .loop@1_break
+   BEQ   .loop@1_start
+.f3@rot@1:
    LDA   __zpabi_f3__p0_0
    AND   #$03
    EOR   #$02
@@ -612,8 +605,13 @@ f3:
    INC   __local_f3__it_0
    BNE   .loop@1_start
    INC   __local_f3__it_1
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_f3__it_0
+   CMP   #$03
+   LDA   __local_f3__it_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .f3@rot@1
    LDA   __local_f3__l2
    ORA   __local_f3__l0_0
    STA   __local_f3__r_2
@@ -743,12 +741,12 @@ f1:
 
    STA   __local_f1__py
    LDA   __zpabi_f1__p0_0
-   BMI   .sx_neg@16
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@17:
+.sx_done@16:
    STA   __local_f1__0
    LDA   __zpabi_f1__p0_0
    CLC
@@ -861,12 +859,12 @@ f0:
    JSR   f3@run0
    STA   __local_f0__1
    LDA   __local_f0__l0
-   BMI   .sx_neg@19
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@20:
+.sx_done@19:
    STA   __local_f0__ps_1
    STA   __local_f0__ps_0
    STA   __local_f0__0
@@ -917,12 +915,12 @@ f0:
    STA   g0+1
    LDA   __local_f0__l0
    STA   __local_f0__box5
-   BMI   .sx_neg@21
+   BMI   .sx_neg@20
    LDA   #$00
-   BEQ   .sx_done@22
-.sx_neg@21:
+   BEQ   .sx_done@21
+.sx_neg@20:
    LDA   #$FF
-.sx_done@22:
+.sx_done@21:
    STA   __local_f0__box5+1
    LDA   #$00
    SEC
@@ -997,12 +995,12 @@ f0:
    ADC   __local_f0__box5
    JSR   f3@run0
    STA   __local_f0__ps_0
-   BMI   .sx_neg@23
+   BMI   .sx_neg@22
    LDA   #$00
-   BEQ   .sx_done@24
-.sx_neg@23:
+   BEQ   .sx_done@23
+.sx_neg@22:
    LDA   #$FF
-.sx_done@24:
+.sx_done@23:
    STA   __local_f0__0
    LDA   g0
    CLC
@@ -1035,9 +1033,9 @@ f0:
    ORA   __zpabi_f0__p1_2
    ORA   __zpabi_f0__p1_1
    ORA   __zpabi_f0__p1_0
-   BEQ   .cmp_end@25
+   BEQ   .cmp_end@24
    LDA   #$01
-.cmp_end@25:
+.cmp_end@24:
    STA   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0

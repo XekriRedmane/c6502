@@ -152,7 +152,36 @@ TEST_CASE("shift_in_a moves a loop of one-bit shifts onto A") {
                       kStaM, kRtsA})));
   }
   SUBCASE("the flags are read after the load") {
-    check_kept(loop(variable, R"(Branch(EQ ".z") Label(".z"))", true));
+    CHECK(run(loop(variable, R"(Branch(EQ ".z") Label(".z"))", true)) ==
+          expect(seq({kStaM, variable, R"(Label(".l") LogicalShiftRight(Reg(A)) Dec(Reg(X)))",
+                      R"(Branch(NE ".l") Label(".d"))", kStaM, kLdaM,
+                      R"(Branch(EQ ".z") Label(".z"))", kRtsA})));
+  }
+  SUBCASE("no load after the loop, and A dead there") {
+    const std::string after = "Mov(Imm(7) Reg(A) false) Mov(Reg(A) ZP(129 0) false)";
+    const std::string in =
+        seq({kStaM, variable, R"(Label(".l") LogicalShiftRight(ZP(128 0)) Dec(Reg(X)))",
+             R"(Branch(NE ".l") Label(".d"))", after, kRts});
+    CHECK(run(in) ==
+          expect(seq({kStaM, variable, R"(Label(".l") LogicalShiftRight(Reg(A)) Dec(Reg(X)))",
+                      R"(Branch(NE ".l") Label(".d"))", kStaM, after, kRts})));
+  }
+  SUBCASE("a constant stored before the loop") {
+    // `0x80 >> n`, as `dissolve` in examples/ultima1/intro_show.c builds
+    // its bit.
+    const std::string body =
+        std::string(R"(Label(".l") LogicalShiftRight(ZP(128 0)) Dec(Reg(X)) Branch(NE ".l") )") +
+        R"(Label(".d") )";
+    const std::string eor = "Xor(Reg(A) Imm(255) Reg(A))";
+    CHECK(run(seq({"Mov(Imm(128) ZP(128 0) false)", variable, body, kLdaM, eor, kRtsA})) ==
+          expect(seq({"Mov(Imm(128) Reg(A) false)", kStaM, variable,
+                      R"(Label(".l") LogicalShiftRight(Reg(A)) Dec(Reg(X)) Branch(NE ".l"))",
+                      R"(Label(".d"))", kStaM, eor, kRtsA})));
+    check_kept(seq({"Mov(Imm(128) ZP(128 0) true)", variable, body, kLdaM, eor, kRtsA}));
+  }
+  SUBCASE("no load after the loop, and A read there") {
+    check_kept(seq({kStaM, variable, R"(Label(".l") LogicalShiftRight(ZP(128 0)) Dec(Reg(X)))",
+                    R"(Branch(NE ".l") Label(".d"))", kRtsA}));
   }
   SUBCASE("the setup writes A") {
     check_kept(loop(std::string("Mov(ZP(129 0) Reg(A) false) Mov(Reg(A) Reg(X) false) ") +

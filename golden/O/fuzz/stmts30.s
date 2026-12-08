@@ -549,7 +549,7 @@ main:
 .lb_skip@1:
    AND   #$03
    STA   __local_main__16
-   LDX   __local_main__16
+   TAX
    LDA   ga6,X
    SEC
    SBC   #$03

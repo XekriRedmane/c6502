@@ -540,25 +540,18 @@ f2:
    LDA   #$00
    STA   __local_f2__it_0
    STA   __local_f2__it_1
-.loop@0_start:
-   LDA   __local_f2__it_0
-   CMP   #$03
-   LDA   __local_f2__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@12
-   EOR   #$80
-.jcmp_novf@12:
-   BPL   .loop@0_break
+   BEQ   .loop@0_start
+.f2@rot@0:
    LDA   g0
    ORA   g0+1
    ORA   g0+2
    ORA   g0+3
-   BEQ   .lnot_true@13
+   BEQ   .lnot_true@12
    LDA   #$00
-   BEQ   .lnot_end@14
-.lnot_true@13:
+   BEQ   .lnot_end@13
+.lnot_true@12:
    LDA   #$01
-.lnot_end@14:
+.lnot_end@13:
    STA   __zpabi_f3__p1_0
    LDA   #$00
    STA   __zpabi_f3__p1_1
@@ -585,15 +578,19 @@ f2:
    INC   __local_f2__it_0
    BNE   .loop@0_start
    INC   __local_f2__it_1
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_f2__it_0
+   CMP   #$03
+   LDA   __local_f2__it_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .f2@rot@0
    LDA   g2
    AND   #$02
-   BEQ   .cmp_end@15
-   SEC
-   RTS
-.cmp_end@15:
+   BNE   .f2@rts@0
+.cmp_end@14:
    CLC
+.f2@rts@0:
    RTS
 
 main:
@@ -654,12 +651,12 @@ main:
    JSR   tail_v
    LDA   g1
    ORA   g1+1
-   BEQ   .lnot_true@16
+   BEQ   .lnot_true@15
    LDA   #$00
-   BEQ   .lnot_end@17
-.lnot_true@16:
+   BEQ   .lnot_end@16
+.lnot_true@15:
    LDA   #$01
-.lnot_end@17:
+.lnot_end@16:
    STA   $84
    LDA   g0
    STA   $83
@@ -771,12 +768,12 @@ main:
    JSR   tail_g
    STA   $C3
    ORA   #$00
-   BMI   .sx_neg@18
+   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@19
-.sx_neg@18:
+   BEQ   .sx_done@18
+.sx_neg@17:
    LDA   #$FF
-.sx_done@19:
+.sx_done@18:
    STA   $C2
    STA   $C1
    STA   $C0
@@ -796,12 +793,12 @@ main:
    JSR   tail_p
    STA   $83
    ORA   #$00
-   BMI   .sx_neg@20
+   BMI   .sx_neg@19
    LDA   #$00
-   BEQ   .sx_done@21
-.sx_neg@20:
+   BEQ   .sx_done@20
+.sx_neg@19:
    LDA   #$FF
-.sx_done@21:
+.sx_done@20:
    STA   $82
    STA   $81
    STA   $80

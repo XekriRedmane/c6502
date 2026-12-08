@@ -315,16 +315,44 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
                                 span_len, fn_name, ctx)) {
       continue;
     }
+    // A jump from outside the loop to the header would skip the hoisted
+    // code, so it goes to a new label in front of that code. The source
+    // isn't written in the loop, so the store writes the same value on
+    // every way in.
+    std::string pre = header_name + "@licm";
+    for (int n = 1; labels.find(pre) >= 0; ++n) {
+      pre = header_name + "@licm" + std::to_string(n);
+    }
+    bool retargeted = false;
+    const auto retarget = [&](ir::Type_instruction inst) {
+      if (auto* j = std::get_if<ir::Jump>(&inst); j != nullptr && j->target == header_name) {
+        j->target = pre;
+        retargeted = true;
+      } else if (auto* br = std::get_if<ir::Branch>(&inst);
+                 br != nullptr && br->target == header_name) {
+        br->target = pre;
+        retargeted = true;
+      }
+      return inst;
+    };
     InstrVec out;
-    out.reserve(instrs.size());
-    out.insert(out.end(), instrs.begin(),
-               instrs.begin() + static_cast<std::ptrdiff_t>(header_idx));
+    out.reserve(instrs.size() + 1);
+    for (std::size_t p = 0; p < header_idx; ++p) {
+      out.push_back(retarget(instrs[p]));
+    }
+    const std::size_t pre_at = out.size();
     out.insert(out.end(), instrs.begin() + static_cast<std::ptrdiff_t>(k),
                instrs.begin() + static_cast<std::ptrdiff_t>(k + span_len));
     out.insert(out.end(), instrs.begin() + static_cast<std::ptrdiff_t>(header_idx),
                instrs.begin() + static_cast<std::ptrdiff_t>(k));
     out.insert(out.end(), instrs.begin() + static_cast<std::ptrdiff_t>(k + span_len),
-               instrs.end());
+               instrs.begin() + static_cast<std::ptrdiff_t>(back_edge_idx + 1));
+    for (std::size_t p = back_edge_idx + 1; p < instrs.size(); ++p) {
+      out.push_back(retarget(instrs[p]));
+    }
+    if (retargeted) {
+      out.insert(out.begin() + static_cast<std::ptrdiff_t>(pre_at), ir::Label{.name = pre});
+    }
     return out;
   }
   return std::nullopt;

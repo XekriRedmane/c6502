@@ -337,7 +337,6 @@ f14:
    LDA   z4+1
    BNE   .cmp_true@11
    LDA   z4
-   BNE   .cmp_true@11
    BEQ   .cmp_end@12
 .cmp_true@11:
    LDA   #$01

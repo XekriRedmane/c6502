@@ -142,7 +142,6 @@ f2:
    BNE   .or_true@2
    TXA
    ORA   __local_f2__p2_0
-   BNE   .or_true@2
    BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
@@ -194,10 +193,9 @@ f2:
    LDA   g0+3
    STA   __local_f2__p2_1
    LDA   __zpabi_f2__p3_0
+   STA   HARGS
    AND   #$07
    STA   HARGS+4
-   LDA   __zpabi_f2__p3_0
-   STA   HARGS
    LDA   __zpabi_f2__p3_1
    STA   HARGS+1
    LDA   __zpabi_f2__p3_2
@@ -249,17 +247,15 @@ f0:
    AND   #$07
    TAX
    LDA   g1
-   STA   __local_f0__compound_literal_2
    CPX   #$00
    BEQ   .shift_done@2
 .shift_loop@1:
-   LSR   __local_f0__compound_literal_2
+   LSR
    DEX
    BNE   .shift_loop@1
 .shift_done@2:
-   LDA   __zpabi_f0__py
    CLC
-   ADC   __local_f0__compound_literal_2
+   ADC   __zpabi_f0__py
    STA   __zpabi_f2__p1_0
    TYA
    ADC   #$00
@@ -468,7 +464,6 @@ f0:
    ORA   HARGS+18
    ORA   HARGS+19
    ORA   HARGS+20
-   BNE   .or_true@16
    BEQ   .or_end@17
 .or_true@16:
    LDA   #$01
@@ -478,16 +473,14 @@ f0:
    AND   #$07
    TAX
    LDA   #$64
-   STA   __local_f0__compound_literal_2
    CPX   #$00
    BEQ   .shift_done@10
 .shift_loop@9:
-   LSR   __local_f0__compound_literal_2
+   LSR
    DEX
    BNE   .shift_loop@9
 .shift_done@10:
-   LDA   g1
-   AND   __local_f0__compound_literal_2
+   AND   g1
    LDY   #$01
    STA   (__local_f0__11),Y
    LDA   __local_f0__compound_literal_0

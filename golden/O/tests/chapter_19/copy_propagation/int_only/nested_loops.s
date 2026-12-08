@@ -430,7 +430,8 @@ target@run0:
    LDA   inner_flag
    CMP   #$04
    LDA   inner_flag+1
-   SBC   #$00
+   EOR   #$80
+   SBC   #$80
    RTS
 
 main:
@@ -461,33 +462,50 @@ target:
    LDA   outer_flag
    CMP   #$02
    LDA   outer_flag+1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
-.loop@1_continue:
-   LDA   inner_flag
-   CMP   #$01
-   LDA   inner_flag+1
-   SBC   #$00
-   BVC   .jcmp_novf@1
-   EOR   #$80
-.jcmp_novf@1:
-   BPL   .loop@1_break
-   LDA   #$64
-   STA   __zpabi_inner_loop1__f_0
+   SBC   #$80
+   BCS   .loop@0_break
+   JMP   .loop@1_continue
+.target@rot@3:
+   LDA   __zpabi_inner_loop1__b_0
+   STA   __zpabi_inner_loop4__b_0
    LDA   #$00
-   STA   __zpabi_inner_loop1__f_1
+   STA   __zpabi_inner_loop4__b_1
+   STA   __zpabi_inner_loop4__c_1
+   LDA   __zpabi_inner_loop1__c_0
+   STA   __zpabi_inner_loop4__c_0
+   LDA   __zpabi_inner_loop1__d_0
+   STA   __zpabi_inner_loop4__d_0
+   LDA   #$00
+   STA   __zpabi_inner_loop4__d_1
+   STA   __zpabi_inner_loop4__e_1
+   LDA   __zpabi_inner_loop1__e_0
+   STA   __zpabi_inner_loop4__e_0
+   LDA   #$64
+   STA   __zpabi_inner_loop4__f_0
+   LDA   #$00
+   STA   __zpabi_inner_loop4__f_1
    TAX
    LDA   __local_target__a_0
-   JSR   inner_loop1
-   STX   __local_target__0
-   ORA   __local_target__0
-   BNE   .if_end@83
-   TAX
-   LDA   #$01
-   RTS
+   JSR   inner_loop4
+   LDA   #$0D
+   STA   __zpabi_inner_loop1__d_0
+   LDA   #$00
+   STA   __zpabi_inner_loop1__d_1
+.loop@4_continue:
+   JSR   target@run0
+   BCC   .target@rot@3
+   INC   outer_flag
+   BNE   .inc_done@1
+   INC   outer_flag+1
+.inc_done@1:
+   LDA   #$14
+   STA   __zpabi_inner_loop1__e_0
+   LDA   #$00
+   STA   inner_flag
+   STA   inner_flag+1
+   STA   __zpabi_inner_loop1__e_1
+   BEQ   .loop@0_continue
 .loop@0_break:
    LDA   __zpabi_inner_loop1__b_0
    STA   __zpabi_validate__b_0
@@ -518,6 +536,20 @@ target:
    RTS
 .if_end@86:
    JMP   inner_loop1@tail1
+.target@rot@0:
+   LDA   #$64
+   STA   __zpabi_inner_loop1__f_0
+   LDA   #$00
+   STA   __zpabi_inner_loop1__f_1
+   TAX
+   LDA   __local_target__a_0
+   JSR   inner_loop1
+   STX   __local_target__0
+   ORA   __local_target__0
+   BNE   .if_end@83
+   TAX
+   LDA   #$01
+   RTS
 .if_end@83:
    LDA   #$01
    STA   inner_flag
@@ -525,17 +557,15 @@ target:
    STA   __local_target__a_0
    LDA   #$00
    STA   inner_flag+1
-   JMP   .loop@1_continue
-.loop@1_break:
-.loop@2_continue:
+.loop@1_continue:
    LDA   inner_flag
-   CMP   #$02
+   CMP   #$01
    LDA   inner_flag+1
-   SBC   #$00
-   BVC   .jcmp_novf@2
    EOR   #$80
-.jcmp_novf@2:
-   BPL   .loop@2_break
+   SBC   #$80
+   BCC   .target@rot@0
+   BCS   .loop@2_continue
+.target@rot@1:
    LDA   __zpabi_inner_loop1__b_0
    STA   __zpabi_inner_loop2__b_0
    LDA   #$00
@@ -571,14 +601,15 @@ target:
    LDA   #$00
    STA   inner_flag+1
    STA   __zpabi_inner_loop1__b_1
-   BEQ   .loop@2_continue
-.loop@2_break:
-.loop@3_continue:
-   JSR   target@run0
-   BVC   .jcmp_novf@3
+.loop@2_continue:
+   LDA   inner_flag
+   CMP   #$02
+   LDA   inner_flag+1
    EOR   #$80
-.jcmp_novf@3:
-   BPL   .loop@3_break
+   SBC   #$80
+   BCC   .target@rot@1
+   BCS   .loop@3_continue
+.target@rot@2:
    LDA   __zpabi_inner_loop1__b_0
    STA   __zpabi_inner_loop3__b_0
    LDA   #$00
@@ -615,52 +646,10 @@ target:
    STA   __zpabi_inner_loop1__c_0
    LDA   #$00
    STA   __zpabi_inner_loop1__c_1
-   BEQ   .loop@3_continue
-.loop@3_break:
-.loop@4_continue:
+.loop@3_continue:
    JSR   target@run0
-   BVC   .jcmp_novf@4
-   EOR   #$80
-.jcmp_novf@4:
-   BPL   .loop@4_break
-   LDA   __zpabi_inner_loop1__b_0
-   STA   __zpabi_inner_loop4__b_0
-   LDA   #$00
-   STA   __zpabi_inner_loop4__b_1
-   STA   __zpabi_inner_loop4__c_1
-   LDA   __zpabi_inner_loop1__c_0
-   STA   __zpabi_inner_loop4__c_0
-   LDA   __zpabi_inner_loop1__d_0
-   STA   __zpabi_inner_loop4__d_0
-   LDA   #$00
-   STA   __zpabi_inner_loop4__d_1
-   STA   __zpabi_inner_loop4__e_1
-   LDA   __zpabi_inner_loop1__e_0
-   STA   __zpabi_inner_loop4__e_0
-   LDA   #$64
-   STA   __zpabi_inner_loop4__f_0
-   LDA   #$00
-   STA   __zpabi_inner_loop4__f_1
-   TAX
-   LDA   __local_target__a_0
-   JSR   inner_loop4
-   LDA   #$0D
-   STA   __zpabi_inner_loop1__d_0
-   LDA   #$00
-   STA   __zpabi_inner_loop1__d_1
-   BEQ   .loop@4_continue
-.loop@4_break:
-   INC   outer_flag
-   BNE   .inc_done@1
-   INC   outer_flag+1
-.inc_done@1:
-   LDA   #$14
-   STA   __zpabi_inner_loop1__e_0
-   LDA   #$00
-   STA   inner_flag
-   STA   inner_flag+1
-   STA   __zpabi_inner_loop1__e_1
-   JMP   .loop@0_continue
+   BCC   .target@rot@2
+   JMP   .loop@4_continue
 
 __zp_init:
    SUBROUTINE

@@ -570,7 +570,6 @@ main:
    LDA   #$FF
    STA   __local_main__l39
    LDA   g1
-   BNE   .or_true@8
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01

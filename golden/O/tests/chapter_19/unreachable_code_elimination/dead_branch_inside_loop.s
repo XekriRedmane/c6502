@@ -96,11 +96,9 @@ target:
    LDA   __local_target__i_6
    SBC   #$00
    LDA   __local_target__i_7
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   SBC   #$80
+   BCS   .loop@0_break
    LDA   __local_target__result_0
    SEC
    SBC   __local_target__i_0
@@ -129,7 +127,7 @@ target:
    INC   __local_target__i_0
    BNE   .loop@0_start
    INC   __local_target__i_1
-   BNE   .lb_skip@0
+   BNE   .loop@0_start
    INC   __local_target__i_2
    BNE   .lb_skip@0
    INC   __local_target__i_3
@@ -168,29 +166,29 @@ main:
    JSR   target
    LDA   HARGS+23
    CMP   #$FF
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+22
    CMP   #$FF
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+21
    CMP   #$FF
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+20
    CMP   #$FF
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+19
    CMP   #$FF
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+18
    CMP   #$FF
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+17
    CMP   #$ED
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   HARGS+16
    CMP   #$13
    BEQ   .if_end@1
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDA   #$01
    STA   HARGS+16
    LDA   #$00

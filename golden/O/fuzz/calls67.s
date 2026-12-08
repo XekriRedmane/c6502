@@ -282,22 +282,20 @@ f0:
    LDA   __local_f0__it_0
    CMP   #$03
    LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@12
    EOR   #$80
-.jcmp_novf@12:
-   BPL   .loop@1_break
+   SBC   #$80
+   BCS   .loop@1_break
    LDX   #>__local_f0__box1
    LDA   #<__local_f0__box1
    JSR   f1@in
    DC.B  $A6, $7D
    LDA   __local_f0__it_1
-   BMI   .sx_neg@13
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@14:
+.sx_done@13:
    STA   __local_f0__0
    STA   __local_f0__compound_literal
    LDA   HARGS+8
@@ -351,12 +349,12 @@ f0:
    STA   __local_f0__0
    LDA   __zpabi_f0__p1_1
    STA   __local_f0__compound_literal
-   BMI   .sx_neg@17
+   BMI   .sx_neg@16
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
+   BEQ   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
-.sx_done@18:
+.sx_done@17:
    STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_f0__p0_0
@@ -407,12 +405,12 @@ main:
    STA   __local_main__m_0
    STX   __local_main__m_1
    TXA
-   BMI   .sx_neg@19
+   BMI   .sx_neg@18
    LDA   #$00
-   BEQ   .sx_done@20
-.sx_neg@19:
+   BEQ   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
-.sx_done@20:
+.sx_done@19:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0

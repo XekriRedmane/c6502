@@ -421,7 +421,6 @@ f0:
    BNE   .or_true@6
    LDA   __local_f0__p0_0
    ORA   __local_f0__p0_1
-   BNE   .or_true@6
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01

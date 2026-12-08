@@ -1202,7 +1202,7 @@ guard_take_move:
    SEC
    SBC   #$01
    STA   __local_guard_take_move__0
-   LDY   __local_guard_take_move__0
+   TAY
    LDA   (__local_guard_take_move__1),Y
    CMP   #$01
    BEQ   .i18_loop@12_start
@@ -1254,7 +1254,7 @@ guard_take_move:
    CLC
    ADC   #$01
    STA   __local_guard_take_move__0
-   LDY   __local_guard_take_move__0
+   TAY
    LDA   (__local_guard_take_move__1),Y
    CMP   #$01
    BEQ   .i18_loop@13_start
@@ -1420,7 +1420,7 @@ guard_find_candidate_row_above:
    SEC
    SBC   #$01
    STA   __local_guard_find_candidate_row_above__2
-   LDY   __local_guard_find_candidate_row_above__2
+   TAY
    LDA   (__local_guard_find_candidate_row_above__4),Y
    JSR   is_floor
    BCS   .guard_find_candidate_row_above@jthread@0
@@ -1451,7 +1451,7 @@ guard_find_candidate_row_above:
    CLC
    ADC   #$01
    STA   __local_guard_find_candidate_row_above__2
-   LDY   __local_guard_find_candidate_row_above__2
+   TAY
    LDA   (__local_guard_find_candidate_row_above__0),Y
    JSR   is_floor
    BCS   .guard_find_candidate_row_above@jthread@1

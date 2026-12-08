@@ -23,11 +23,12 @@ using ::c6502::asdl::isa;
 
 using Instructions = std::vector<ir::Type_instruction>;
 
-// What is known before an instruction: A's value, whether N and Z were
-// set from A's value, and the k of a `CMP #k` that set Z with A
-// unchanged since.
+// What is known before an instruction: A's value, as an `Imm` of the
+// byte or as the `ImmLabelLow` or `ImmLabelHigh` of a symbol's byte,
+// whether N and Z were set from A's value, and the k of a `CMP #k` that
+// set Z with A unchanged since.
 struct State {
-  std::optional<int> a;
+  std::optional<ir::Type_operand> a;
   bool nz_from_a = false;
   std::optional<int> cmp;
   bool operator==(const State&) const = default;
@@ -55,6 +56,22 @@ std::optional<int> imm_byte(const ir::Type_operand& op) {
   return std::nullopt;
 }
 
+ir::Type_operand imm_of(int k) { return ir::Imm{.value = k}; }
+
+// Returns the value that `op` puts in a register, when it's a constant
+// byte or a symbol's byte. A symbol's byte is followed only because this
+// pass runs after the last peephole sweep, whose passes fold the stores
+// of `#<sym` and `#>sym` that they see spelled out.
+std::optional<ir::Type_operand> known_value(const ir::Type_operand& op) {
+  if (const std::optional<int> k = imm_byte(op)) {
+    return imm_of(*k);
+  }
+  if (isa<ir::ImmLabelLow, ir::ImmLabelHigh>(op)) {
+    return op;
+  }
+  return std::nullopt;
+}
+
 bool is_plain_memory(const ir::Type_operand& op) {
   return isa<ir::Data, ir::ZP>(op);
 }
@@ -62,9 +79,9 @@ bool is_plain_memory(const ir::Type_operand& op) {
 // Returns the state where Z=1 after a branch on Z in the state `s`.
 State zero_set(State s) {
   if (s.nz_from_a) {
-    s.a = 0;
+    s.a = imm_of(0);
   } else if (s.cmp) {
-    s.a = s.cmp;
+    s.a = imm_of(*s.cmp);
     s.nz_from_a = *s.cmp == 0;
   }
   return s;
@@ -85,7 +102,7 @@ State transfer(const ir::Type_instruction& ins, const State& s, const NameSet& p
   const State a_kept{.a = s.a};
   const bool y_setup = sets_up_y(ins);
   if (const auto* m = as<ir::Mov>(ins)) {
-    const std::optional<int> k = imm_byte(m->src);
+    const std::optional<ir::Type_operand> k = known_value(m->src);
     if (is_reg_a(m->dst)) {
       if (is_reg_a(m->src)) {
         return s;
@@ -261,8 +278,9 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
       c != nullptr && s.a && is_reg_a(c->left)) {
     // With N and Z dead, `CMP #k` only sets C to A >= k.
     const std::optional<int> k = imm_byte(c->right);
-    if (k && flags_may_change && flags_dead_at(instrs, labels, i + 1)) {
-      if (*s.a >= *k) {
+    const std::optional<int> a = imm_byte(*s.a);
+    if (k && a && flags_may_change && flags_dead_at(instrs, labels, i + 1)) {
+      if (*a >= *k) {
         return Rewrite{.replacement = ir::SetCarry{}};
       }
       return Rewrite{.replacement = ir::ClearCarry{}};
@@ -273,7 +291,7 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
   if (m == nullptr || !s.a) {
     return std::nullopt;
   }
-  const std::optional<int> k = imm_byte(m->src);
+  const std::optional<ir::Type_operand> k = known_value(m->src);
   if (!k || *k != *s.a) {
     return std::nullopt;
   }

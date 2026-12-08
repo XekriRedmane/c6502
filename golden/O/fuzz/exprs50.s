@@ -175,15 +175,14 @@ check:
    STA   __local_check__fail_0
 .if_end@1:
    LDA   #$00
-   STA   __local_check__0
    LDX   __zpabi_check__v1_0
    BEQ   .shift_done@10
 .shift_loop@9:
-   LSR   __local_check__0
+   LSR
    DEX
    BNE   .shift_loop@9
 .shift_done@10:
-   LDA   __local_check__0
+   ORA   #$00
    BEQ   .if_end@2
    LDA   __local_check__fail_0
    ORA   #$04

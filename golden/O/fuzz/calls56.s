@@ -504,10 +504,9 @@ f1:
    LDA   #>f2
    STA   $89
    LDA   g0
+   STA   $86
    EOR   #$FF
    STA   $87
-   LDA   g0
-   STA   $86
    LDA   g0+1
    STA   $85
    LDA   g0+2

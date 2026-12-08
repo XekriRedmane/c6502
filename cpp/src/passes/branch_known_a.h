@@ -9,7 +9,8 @@ namespace c6502::passes {
 // there into `TAX`, each `LDA #k; STA m` into `STA m`, each `LDX #k;
 // STX m` or `LDY #k; STY m` whose register is dead after it into `STA
 // m`, and each `CMP #k` of a known A whose N and Z are dead into `SEC`
-// or `CLC`, in every function. A's value is followed along each path,
+// or `CLC`, in every function. Each k is a constant or a symbol's low or
+// high byte, except in `CMP #k`. A's value is followed along each path,
 // and a branch on Z adds what Z=1 says of A: after an instruction that
 // sets N and Z from A, or a call of a function of `promised`, A is 0,
 // and after `CMP #k`, A is k. The rewrites keep N and Z, or are made

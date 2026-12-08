@@ -20,17 +20,8 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDY   #$00
-.loop@0_start:
-   LDA   __local_main__i
-   CMP   #$0A
-   TYA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
-   LDA   __local_main__product
-   CLC
+   BEQ   .loop@0_start
+.main@rot@0:
    ADC   #$02
    STA   __local_main__product
    BCC   .carry_inc@0
@@ -39,7 +30,12 @@ main:
    INC   __local_main__i
    BNE   .loop@0_start
    INY
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_main__i
+   CMP   #$0A
+   TYA
+   EOR   #$80
+   SBC   #$80
    LDA   __local_main__product
+   BCC   .main@rot@0
    RTS

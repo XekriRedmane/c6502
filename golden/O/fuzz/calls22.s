@@ -815,7 +815,6 @@ f0:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@6
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01

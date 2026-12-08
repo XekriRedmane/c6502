@@ -24,13 +24,10 @@ f:
    STX   __local_f__arg_1
    CMP   #$0A
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BMI   .f@ssa_block@1
+   SBC   #$80
    LDA   #$4C
-   BNE   .if_end@0
+   BCS   .if_end@0
 .f@ssa_block@1:
    LDA   #$4D
 .if_end@0:

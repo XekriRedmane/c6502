@@ -68,15 +68,8 @@ main:
    STA   __local_main__array_18
    TAX
    LDY   #$00
-.loop@0_start:
-   LDA   __local_main__array_18
-   CMP   #$07
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .if_end@12
+   JMP   .loop@0_start
+.main@rot@0:
    LDA   (__local_main__array_17),Y
    BEQ   .if_end@7
    LDX   #$00
@@ -87,11 +80,16 @@ main:
    BNE   .inc_done@0
    INX
 .inc_done@0:
-   INC   __local_main__array_17
+   INY
    BNE   .loop@0_start
    INC   __local_main__array_16
-   JMP   .loop@0_start
-.if_end@12:
+.loop@0_start:
+   LDA   __local_main__array_18
+   CMP   #$07
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDX   #$00
    TXA
    RTS

@@ -193,15 +193,8 @@ main:
    LDA   #$00
    STA   __local_main__i
    TAX
-.loop@1_start:
-   LDA   __local_main__i
-   CMP   #$04
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@1
-   EOR   #$80
-.jcmp_novf@1:
-   BPL   .loop@1_break
+   JMP   .loop@1_start
+.main@rot@0:
    LDA   __local_main__i
    ASL
    CLC
@@ -222,11 +215,11 @@ main:
    INY
    LDA   (__local_main__elem),Y
    CMP   __local_main__2
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@1
    LDA   __local_main__1
    CMP   __local_main__3
    BEQ   .if_end@0
-.jcmp_skip@2:
+.jcmp_skip@1:
    LDA   __local_main__i
    CLC
    ADC   #$01
@@ -247,8 +240,13 @@ main:
 .inc_done@1:
    LDA   __local_main__0
    STA   __local_main__elem
-   JMP   .loop@1_start
-.loop@1_break:
+.loop@1_start:
+   LDA   __local_main__i
+   CMP   #$04
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDX   #$00
    TXA
    RTS

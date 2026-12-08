@@ -572,49 +572,6 @@ TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_constant_count
       "])\n");
 }
 
-TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_kept_when_flags_are_read (call 1)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass shift_in_a\n"
-      "source tests/test_shift_in_a.py::TestShiftLoopInA::test_kept_when_flags_are_read\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input\n"
-      "Program([\n"
-      "  Function(\"f\" true [] [\n"
-      "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Compare(Reg(X) Imm(0))\n"
-      "    Branch(EQ \".d\")\n"
-      "    Label(\".l\")\n"
-      "    LogicalShiftRight(ZP(128 0))\n"
-      "    Dec(Reg(X))\n"
-      "    Branch(NE \".l\")\n"
-      "    Label(\".d\")\n"
-      "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Branch(EQ \".z\")\n"
-      "    Label(\".z\")\n"
-      "    Return(true false false)\n"
-      "  ])\n"
-      "])\n"
-      "output\n"
-      "Program([\n"
-      "  Function(\"f\" true [] [\n"
-      "    Mov(Reg(A) ZP(128 0) false)\n"
-      "    Compare(Reg(X) Imm(0))\n"
-      "    Branch(EQ \".d\")\n"
-      "    Label(\".l\")\n"
-      "    LogicalShiftRight(ZP(128 0))\n"
-      "    Dec(Reg(X))\n"
-      "    Branch(NE \".l\")\n"
-      "    Label(\".d\")\n"
-      "    Mov(ZP(128 0) Reg(A) false)\n"
-      "    Branch(EQ \".z\")\n"
-      "    Label(\".z\")\n"
-      "    Return(true false false)\n"
-      "  ])\n"
-      "])\n");
-}
-
 TEST_CASE("shift_in_a: test_shift_in_a.py::TestShiftLoopInA::test_kept_when_loop_label_has_another_way_in (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

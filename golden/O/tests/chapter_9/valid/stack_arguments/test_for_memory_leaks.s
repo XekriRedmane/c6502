@@ -67,22 +67,20 @@ main:
    LDA   __local_main__i_0
    CMP   #$08
    LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BMI   .main@reach@0
+   SBC   #$80
+   BCC   .main@reach@0
 .loop@0_break:
    CPX   #$00
    BNE   .thread@0
    CPY   #$78
-   BEQ   .cmp_true@1
+   BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   BEQ   .cmp_end@2
-.cmp_true@1:
+   BEQ   .cmp_end@1
+.cmp_true@0:
    LDA   #$01
-.cmp_end@2:
+.cmp_end@1:
    EOR   #$01
    LDX   #$00
    RTS

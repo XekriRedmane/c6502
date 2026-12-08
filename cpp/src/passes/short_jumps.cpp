@@ -25,6 +25,10 @@
 //   kind in reach, which gets a label when it has none. The branch
 //   changes no register, flag, or memory, so the other return runs
 //   from the state the dropped one would have.
+// - `Bxx .L1; B!xx .L2; .L1:` becomes `B!xx .L2`.
+// - `STA n; JMP .L` into a loop's test `.L: LDA n; Bxx .T`, with `.T`
+//   right after the `JMP` and N and Z from A, becomes `B!xx` to the
+//   instruction after the test (`jumps_into_tests`).
 //
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
@@ -631,6 +635,147 @@ Instructions known_flag_jumps_to_branches(Instructions instrs, const NzStates* n
   return instrs;
 }
 
+// Returns whether `ins` sets N and Z from the value it leaves in A: a
+// load into A or an operation on A. A load's operand may be written
+// with an `LDY #off` first, which the load's own flags then replace.
+bool sets_nz_from_a(const ir::Type_instruction& ins) {
+  using K = ir::Kind_instruction;
+  switch (ir::kind(ins)) {
+    case K::Mov: {
+      const auto& m = std::get<ir::Mov>(ins);
+      return is_reg_a(m.dst) && !is_reg_a(m.src);
+    }
+    case K::Pop:
+      return is_reg_a(std::get<ir::Pop>(ins).dst);
+    case K::Xor:
+      return is_reg_a(std::get<ir::Xor>(ins).dst);
+    case K::Add:
+      return is_reg_a(std::get<ir::Add>(ins).dst);
+    case K::Sub:
+      return is_reg_a(std::get<ir::Sub>(ins).dst);
+    case K::And:
+      return is_reg_a(std::get<ir::And>(ins).dst);
+    case K::Or:
+      return is_reg_a(std::get<ir::Or>(ins).dst);
+    case K::ArithmeticShiftLeft:
+      return is_reg_a(std::get<ir::ArithmeticShiftLeft>(ins).dst);
+    case K::LogicalShiftRight:
+      return is_reg_a(std::get<ir::LogicalShiftRight>(ins).dst);
+    case K::RotateLeft:
+      return is_reg_a(std::get<ir::RotateLeft>(ins).dst);
+    case K::RotateRight:
+      return is_reg_a(std::get<ir::RotateRight>(ins).dst);
+    default:
+      return false;
+  }
+}
+
+// Returns the byte that `ins` stores A to, when it's a `Data` or `ZP`
+// byte, or null. Such a store changes no flag.
+const ir::Type_operand* plain_store_of_a(const ir::Type_instruction& ins) {
+  const auto* m = as<ir::Mov>(ins);
+  if (m == nullptr || !is_reg_a(m->src) || !isa<ir::Data, ir::ZP>(m->dst)) {
+    return nullptr;
+  }
+  return &m->dst;
+}
+
+// Rewrites each `STA n; JMP .L`, where `.L: LDA n; Bxx .T` is a loop's
+// test, `.T` is the label right after the `JMP`, and N and Z at the
+// `JMP` come from A, as `B!xx .E` to the instruction after `Bxx .T`.
+// A holds n on both ways, as the load would leave it, and N and Z are
+// the load's, so the test goes the same way it went. The branch is a
+// byte shorter than the `JMP` and saves the load and the test. `.E`
+// gets a label when it has none, and the rewrite takes only a branch
+// that reaches it with a byte to spare each way, so the bytes the
+// rewrites remove keep every branch in reach.
+Instructions jumps_into_tests(Instructions instrs, const std::string& fn_name) {
+  std::unordered_set<std::string> names;
+  for (const auto& ins : instrs) {
+    if (const auto* label = as<ir::Label>(ins)) {
+      names.insert(label->name);
+    }
+  }
+  int counter = 0;
+  for (std::size_t k = 1; k < instrs.size(); ++k) {
+    const auto* jump = as<ir::Jump>(instrs[k]);
+    const ir::Type_operand* n = plain_store_of_a(instrs[k - 1]);
+    if (jump == nullptr || !jump->reg_args.empty() || n == nullptr) {
+      continue;
+    }
+    std::size_t setter = k - 1;
+    while (setter > 0 && plain_store_of_a(instrs[setter]) != nullptr) {
+      --setter;
+    }
+    if (!sets_nz_from_a(instrs[setter])) {
+      continue;
+    }
+    const LabelMap labels(instrs);
+    const long at = labels.find(jump->target);
+    if (at < 0) {
+      continue;
+    }
+    std::size_t load = static_cast<std::size_t>(at);
+    while (load < instrs.size() && isa<ir::Label>(instrs[load])) {
+      ++load;
+    }
+    if (load + 1 >= instrs.size()) {
+      continue;
+    }
+    const auto* lda = as<ir::Mov>(instrs[load]);
+    const auto* test = as<ir::Branch>(instrs[load + 1]);
+    if (lda == nullptr || lda->is_volatile || !is_reg_a(lda->dst) || !(lda->src == *n) ||
+        test == nullptr || !isa<ir::EQ, ir::NE, ir::MI, ir::PL>(test->cond)) {
+      continue;
+    }
+    bool falls_to_target = false;
+    for (std::size_t j = k + 1; j < instrs.size() && isa<ir::Label>(instrs[j]); ++j) {
+      falls_to_target = falls_to_target || std::get<ir::Label>(instrs[j]).name == test->target;
+    }
+    if (!falls_to_target) {
+      continue;
+    }
+    const std::size_t exit = load + 2;
+    if (exit >= instrs.size()) {
+      continue;
+    }
+    const ir::Type_condition cond = long_branches::invert(test->cond);
+    std::string target;
+    long exit_addr = 0;
+    long jump_addr = 0;
+    long addr = 0;
+    for (std::size_t j = 0; j < instrs.size(); ++j) {
+      if (j == exit) {
+        exit_addr = addr;
+      }
+      if (j == k) {
+        jump_addr = addr;
+      }
+      if (!isa<ir::Label>(instrs[j])) {
+        addr += sim::instruction_size(instrs[j]);
+      }
+    }
+    const long disp = exit_addr - (jump_addr + 2);
+    if (disp < -127 || disp > 126) {
+      continue;
+    }
+    if (const auto* label = as<ir::Label>(instrs[exit])) {
+      target = label->name;
+    } else {
+      do {
+        target = "." + fn_name + "@test@" + std::to_string(counter++);
+      } while (names.contains(target));
+      names.insert(target);
+      instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(exit), ir::Label{.name = target});
+      if (exit < k) {
+        k += 1;
+      }
+    }
+    instrs[k] = ir::Branch{.cond = cond, .target = target};
+  }
+  return instrs;
+}
+
 // Returns the index of the first `Bxx .L; <return>; .L:` in `instrs`
 // whose branch reaches another return of the same kind, with that
 // return's index, or none. Of the returns in reach, one with a label
@@ -733,11 +878,38 @@ Instructions branches_to_returns(Instructions instrs, const std::string& fn_name
   return instrs;
 }
 
-// Applies `branches_to_returns` to every function of `prog`.
+// Drops the first branch of each `Bxx .L1; B!xx .L2; .L1:`. When xx
+// holds, the second branch falls through to `.L1`, where the first
+// went, so every path is the one it was. The pair comes from a `JMP`
+// that `known_flag_jumps_to_branches` made a branch, after the jump
+// layout had put `Bxx .L1` around it.
+Instructions drop_branches_over_inverse(Instructions instrs) {
+  for (std::size_t k = 0; k + 2 < instrs.size();) {
+    const auto* first = as<ir::Branch>(instrs[k]);
+    const auto* second = as<ir::Branch>(instrs[k + 1]);
+    bool lands = false;
+    if (first != nullptr && second != nullptr &&
+        second->cond == long_branches::invert(first->cond)) {
+      for (std::size_t j = k + 2; j < instrs.size() && isa<ir::Label>(instrs[j]); ++j) {
+        lands = lands || std::get<ir::Label>(instrs[j]).name == first->target;
+      }
+    }
+    if (lands) {
+      instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(k));
+      continue;
+    }
+    ++k;
+  }
+  return instrs;
+}
+
+// Applies `branches_to_returns` and `drop_branches_over_inverse` to
+// every function of `prog`.
 asm_ast::Program returns_in_reach(asm_ast::Program prog) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      fn->instructions = branches_to_returns(std::move(fn->instructions), fn->name);
+      fn->instructions = drop_branches_over_inverse(
+          branches_to_returns(std::move(fn->instructions), fn->name));
     }
   }
   return prog;
@@ -755,7 +927,8 @@ asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promise
   asm_ast::Program all = prog;
   for (auto& tl : all.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      fn->instructions = known_flag_jumps_to_branches(std::move(fn->instructions), nullptr);
+      fn->instructions = jumps_into_tests(
+          known_flag_jumps_to_branches(std::move(fn->instructions), nullptr), fn->name);
     }
   }
   if (promised.empty() || !broken_nz_return(all, promised, noreturn)) {

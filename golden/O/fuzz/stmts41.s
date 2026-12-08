@@ -490,7 +490,6 @@ main:
    LDA   __local_main__2
    BNE   .cmp_true@8
    LDA   __local_main__3
-   BNE   .cmp_true@8
    BEQ   .cmp_end@9
 .cmp_true@8:
    LDA   #$01

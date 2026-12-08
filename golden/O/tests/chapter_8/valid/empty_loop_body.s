@@ -24,10 +24,8 @@ main:
 .carry_inc@0:
    CPY   #$32
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_start
+   SBC   #$80
+   BCS   .loop@0_start
    TYA
    RTS

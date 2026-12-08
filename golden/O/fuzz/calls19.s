@@ -609,11 +609,9 @@ f0:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@6
    EOR   #$80
-.jcmp_novf@6:
-   BMI   .lb_skip@1
+   SBC   #$80
+   BCC   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
    LDA   $C3
@@ -692,12 +690,12 @@ f0:
 .loop@0_break:
    PLP
    LDA   $C2
-   BMI   .sx_neg@7
+   BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@7
+.sx_neg@6:
    LDA   #$FF
-.sx_done@8:
+.sx_done@7:
    STA   $80
    LDA   g1
    CLC
@@ -733,12 +731,12 @@ f0:
    LDA   HARGS+13
    STA   $81
    LDA   $C2
-   BEQ   .cmp_true@10
+   BEQ   .cmp_true@9
    LDA   #$00
-   BEQ   .cmp_end@9
-.cmp_true@10:
+   BEQ   .cmp_end@8
+.cmp_true@9:
    LDA   #$01
-.cmp_end@9:
+.cmp_end@8:
    STA   $80
    SEC
    LDA   SSP
@@ -775,12 +773,12 @@ f0:
    JSR   icall
    EOR   $C2
    STA   $81
-   BMI   .sx_neg@11
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@12
-.sx_neg@11:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@12:
+.sx_done@11:
    STA   $80
    SEC
    LDA   SSP
@@ -818,9 +816,9 @@ f0:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   BEQ   .cmp_end@13
+   BEQ   .cmp_end@12
    LDA   #$01
-.cmp_end@13:
+.cmp_end@12:
 
    ; epilogue
    PHA
@@ -962,12 +960,12 @@ main:
    JSR   tail_g
    STA   $C3
    ORA   #$00
-   BMI   .sx_neg@14
+   BMI   .sx_neg@13
    LDA   #$00
-   BEQ   .sx_done@15
-.sx_neg@14:
+   BEQ   .sx_done@14
+.sx_neg@13:
    LDA   #$FF
-.sx_done@15:
+.sx_done@14:
    STA   $C2
    STA   $C1
    STA   $C0
@@ -987,12 +985,12 @@ main:
    JSR   tail_p
    STA   $83
    ORA   #$00
-   BMI   .sx_neg@16
+   BMI   .sx_neg@15
    LDA   #$00
-   BEQ   .sx_done@17
-.sx_neg@16:
+   BEQ   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@17:
+.sx_done@16:
    STA   $82
    STA   $81
    STA   $80

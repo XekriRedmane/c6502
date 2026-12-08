@@ -188,15 +188,12 @@ check:
    ROL
    TAX
    LDA   #$07
-   STA   __local_check__0
    CPX   #$00
-   BEQ   .shift_done@4
+   BEQ   .if_end@7
 .shift_loop@3:
-   LSR   __local_check__0
+   LSR
    DEX
    BNE   .shift_loop@3
-.shift_done@4:
-   LDA   __local_check__0
    CMP   #$07
    BEQ   .if_end@7
    LDA   __local_check__fail_0

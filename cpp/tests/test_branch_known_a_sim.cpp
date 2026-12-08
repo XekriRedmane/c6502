@@ -157,6 +157,39 @@ TEST_CASE("branch_known_a leaves a load whose value isn't known") {
   }
 }
 
+// `bootstrap` in examples/ultima1/engine_boot.c stores `#>quit` and then
+// loads it again to compute the power-up byte.
+TEST_CASE("branch_known_a follows a symbol's byte in A") {
+  const std::string hi = R"(Mov(ImmLabelHigh("quit" 0) Reg(A) false) )";
+  const std::string sta_vec = R"(Mov(Reg(A) Data("vec" 1) false) )";
+  const std::string eor = "Xor(Reg(A) Imm(165) Reg(A)) ";
+  SUBCASE("a load of the byte A holds goes") {
+    CHECK(run(hi + sta_vec + hi + eor + kStaY + kRet) == expect(hi + sta_vec + eor + kStaY + kRet));
+  }
+  SUBCASE("a store of the byte A holds goes through A") {
+    CHECK(run(hi + sta_vec + R"(Mov(ImmLabelHigh("quit" 0) Data("vec" 2) false) )" + kRet) ==
+          expect(hi + sta_vec + R"(Mov(Reg(A) Data("vec" 2) false) )" + kRet));
+  }
+  SUBCASE("a load of the low byte, another offset, or another symbol stays") {
+    for (const char* other : {R"(Mov(ImmLabelLow("quit" 0) Reg(A) false) )",
+                              R"(Mov(ImmLabelHigh("quit" 1) Reg(A) false) )",
+                              R"(Mov(ImmLabelHigh("other" 0) Reg(A) false) )",
+                              "Mov(Imm(0) Reg(A) false) "}) {
+      const std::string text = hi + sta_vec + other + kStaY + kRet;
+      CHECK(run(text) == expect(text));
+    }
+  }
+  SUBCASE("a constant byte isn't taken for a symbol's") {
+    const std::string text = kLda0 + kStaY + hi + kStaY + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a join where one way holds another byte keeps the load") {
+    const std::string text = kLdaX + R"(Branch(EQ ".t") )" + hi + sta_vec + R"(Label(".t") )" +
+                             hi + kStaY + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
 TEST_CASE("branch_known_a: the programs run as before") {
   const std::string src = R"c(
 #include <stdint.h>

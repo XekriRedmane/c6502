@@ -95,11 +95,9 @@ main:
    LDA   __local_main__i
    CMP   #$0A
    TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BMI   .if_end@14
+   SBC   #$80
+   BCC   .if_end@14
    LDA   #$00
    STA   __local_main__ptr_0
    STA   __local_main__ptr_1
@@ -113,11 +111,11 @@ main:
    ORA   __local_main__ptr_1
    BNE   .main@rot@1
    CPX   #$00
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   __local_main__i
    CMP   #$0A
    BEQ   .if_end@15
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDX   #$00
    LDA   #$07
    RTS

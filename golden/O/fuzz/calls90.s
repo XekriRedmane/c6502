@@ -584,19 +584,17 @@ f0:
    LDA   __local_f0__it_0
    CMP   #$03
    LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@23
    EOR   #$80
-.jcmp_novf@23:
-   BMI   .f0@reach@0
+   SBC   #$80
+   BCC   .f0@reach@0
 .loop@2_break:
    LDA   __local_f0__l0_1
-   BMI   .sx_neg@24
+   BMI   .sx_neg@23
    LDA   #$00
-   BEQ   .sx_done@25
-.sx_neg@24:
+   BEQ   .sx_done@24
+.sx_neg@23:
    LDA   #$FF
-.sx_done@25:
+.sx_done@24:
    STA   __zpabi_f2__p0_1
    STA   __local_f0__0
    LDA   g2
@@ -614,15 +612,14 @@ f0:
    STA   g2+3
    LDA   #$02
    EOR   __local_f0__l0_0
-   BEQ   .cmp_end@26
+   BEQ   .cmp_end@25
    SEC
    RTS
-.cmp_end@26:
+.cmp_end@25:
    CLC
    RTS
 .f0@reach@0:
    LDA   g2
-   CLC
    ADC   g2
    TAY
    LDA   g2+1

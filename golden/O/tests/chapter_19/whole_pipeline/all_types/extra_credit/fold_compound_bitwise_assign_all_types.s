@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_target_chars__0	EQU	$82
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -31,13 +30,12 @@ target_chars:
    SUBROUTINE
 
    LDA   #$FA
-   STA   __local_target_chars__0
    LDX   #$1F
 .shift_loop@0:
-   LSR   __local_target_chars__0
+   LSR
    DEX
    BNE   .shift_loop@0
-   LDA   __local_target_chars__0
+   ORA   #$00
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08

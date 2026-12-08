@@ -810,24 +810,23 @@ f2:
    STA   $81
    INY
    LDA   (FP),Y
-   STA   $C2
    LDX   $81
    BEQ   .shift_done@26
 .shift_loop@25:
-   LSR   $C2
+   LSR
    DEX
    BNE   .shift_loop@25
 .shift_done@26:
+   STA   $C2
    LDA   #$02
-   STA   $80
    LDX   $81
    BEQ   .shift_done@28
 .shift_loop@27:
-   LSR   $80
+   LSR
    DEX
    BNE   .shift_loop@27
 .shift_done@28:
-   LDA   $80
+   STA   $80
    JSR   ssum
    DC.B  $C1, $FF, $00
    STA   $C1

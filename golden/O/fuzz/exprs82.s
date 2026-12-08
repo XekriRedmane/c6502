@@ -150,7 +150,6 @@ check:
    BNE   .jcmp_skip@7
    LDA   __local_check__4
    CMP   #$01
-   BNE   .jcmp_skip@7
    BEQ   .if_end@0
 .jcmp_skip@7:
    LDA   #$01

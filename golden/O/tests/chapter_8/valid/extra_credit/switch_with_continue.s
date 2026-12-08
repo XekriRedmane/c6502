@@ -21,15 +21,8 @@ main:
    TAX
    STA   __local_main__i_0
    STA   __local_main__i_1
-.loop@3_start:
-   LDA   __local_main__i_0
-   CMP   #$0A
-   LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@3_break
+   JMP   .loop@3_start
+.main@rot@0:
    LDA   __local_main__i_0
    STA   HARGS
    LDA   __local_main__i_1
@@ -52,7 +45,12 @@ main:
    INC   __local_main__i_0
    BNE   .loop@3_start
    INC   __local_main__i_1
-   JMP   .loop@3_start
-.loop@3_break:
+.loop@3_start:
+   LDA   __local_main__i_0
+   CMP   #$0A
+   LDA   __local_main__i_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDA   __local_main__acc_0
    RTS

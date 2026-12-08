@@ -215,17 +215,15 @@ check:
    JSR   udivmod16
    LDX   HARGS+6
    LDA   #$80
-   STA   __local_check__0
    CPX   #$00
-   BEQ   .shift_done@15
+   BEQ   .check@ssa_block@8
 .shift_loop@14:
-   LSR   __local_check__0
+   LSR
    DEX
    BNE   .shift_loop@14
-.shift_done@15:
-   LDA   __local_check__0
    CMP   #$40
    BEQ   .if_end@7
+.check@ssa_block@8:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0

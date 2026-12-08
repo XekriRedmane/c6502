@@ -14,21 +14,17 @@ main:
 
    LDY   #$00
    LDX   #$00
-.loop@0_continue:
-   CPY   #$05
-   TXA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
-   TYA
-   CLC
+   BEQ   .loop@0_continue
+.main@rot@0:
    ADC   #$02
    TAY
    BCC   .loop@0_continue
    INX
-   BCS   .loop@0_continue
-.loop@0_break:
+.loop@0_continue:
+   CPY   #$05
+   TXA
+   EOR   #$80
+   SBC   #$80
    TYA
+   BCC   .main@rot@0
    RTS

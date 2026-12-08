@@ -567,7 +567,6 @@ main:
    CMP   #$02
    BEQ   .case@17
    CMP   #$04
-   BEQ   .case@18
    BNE   .default@19
 .case@17:
 .case@18:

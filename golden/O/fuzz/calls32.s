@@ -414,10 +414,9 @@ f0:
    STA   $88
    STA   $87
    LDA   g0
+   STA   HARGS
    ORA   #$01
    STA   HARGS+1
-   LDA   g0
-   STA   HARGS
    JSR   udivmod8
    LDA   HARGS+2
    STA   $86
@@ -502,7 +501,6 @@ f0:
    ORA   $86
    BNE   .or_true@4
    LDA   g0
-   BNE   .or_true@4
    BEQ   .or_end@5
 .or_true@4:
    LDA   #$01

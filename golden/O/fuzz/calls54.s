@@ -461,7 +461,6 @@ f0:
    STA   HARGS+3
    JSR   udivmod32
    LDA   __local_f0__p0
-   BNE   .or_true@9
    BEQ   .or_end@10
 .or_true@9:
    LDA   #$01
@@ -489,17 +488,15 @@ f0:
    AND   #$07
    TAX
    LDA   #$FF
-   STA   __local_f0__0
    CPX   #$00
    BEQ   .shift_done@11
 .shift_loop@10:
-   LSR   __local_f0__0
+   LSR
    DEX
    BNE   .shift_loop@10
 .shift_done@11:
-   LDA   __local_f0__2
    CLC
-   ADC   __local_f0__0
+   ADC   __local_f0__2
    BCC   .carry_inc@2
    INC   __local_f0__1
 .carry_inc@2:

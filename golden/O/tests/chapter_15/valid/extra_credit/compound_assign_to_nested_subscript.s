@@ -41,7 +41,7 @@ main:
    ASL
    ASL
    STA   __local_main__4
-   LDX   __local_main__4
+   TAX
    LDA   long_nested_arr+12,X
    STA   HARGS
    LDA   long_nested_arr+13,X
@@ -107,11 +107,9 @@ main:
    LDA   __local_main__i_0
    CMP   #$02
    LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@2
    EOR   #$80
-.jcmp_novf@2:
-   BMI   .lb_skip@2
+   SBC   #$80
+   BCC   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
    LDA   __local_main__i_0
@@ -142,11 +140,9 @@ main:
    LDA   __local_main__j_0
    CMP   #$03
    LDA   __local_main__j_1
-   SBC   #$00
-   BVC   .jcmp_novf@3
    EOR   #$80
-.jcmp_novf@3:
-   BMI   .main@reach@0
+   SBC   #$80
+   BCC   .main@reach@0
 .loop@1_break:
    INC   __local_main__i_0
    BNE   .loop@0_start
@@ -179,12 +175,12 @@ main:
    INC   __local_main__7
 .carry_inc@0:
    LDA   __local_main__7
-   BMI   .sx_neg@4
+   BMI   .sx_neg@2
    TYA
-   JMP   .sx_done@5
-.sx_neg@4:
+   JMP   .sx_done@3
+.sx_neg@2:
    LDA   #$FF
-.sx_done@5:
+.sx_done@3:
    STA   __local_main__5
    STA   __local_main__4
    LDA   __local_main__j_0
@@ -195,17 +191,17 @@ main:
    TAX
    LDA   long_nested_arr+3,X
    CMP   __local_main__4
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@4
    LDA   long_nested_arr+2,X
    CMP   __local_main__5
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@4
    LDA   long_nested_arr+1,X
    CMP   __local_main__7
-   BNE   .jcmp_skip@6
+   BNE   .jcmp_skip@4
    LDA   long_nested_arr,X
    CMP   __local_main__6
    BEQ   .if_end@5
-.jcmp_skip@6:
+.jcmp_skip@4:
    LDX   #$00
    LDA   #$03
    RTS
@@ -251,24 +247,24 @@ main:
    LDA   HARGS+23
    STA   dbl_nested_arr+31
    CMP   #$40
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+22
    CMP   #$69
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+21
    CMP   #$60
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+20
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+19
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+18
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+17
-   BNE   .jcmp_skip@7
+   BNE   .jcmp_skip@5
    LDA   HARGS+16
    BEQ   .if_end@6
-.jcmp_skip@7:
+.jcmp_skip@5:
    LDX   #$00
    LDA   #$04
    RTS
@@ -282,7 +278,7 @@ main:
    INC   __local_main__18
    BNE   .loop@2_start
    INC   __local_main__17
-   JMP   .loop@2_start
+   BCS   .loop@2_start
 .loop@2_break:
    LDX   #$00
    TXA
@@ -294,11 +290,9 @@ main:
    LDA   __local_main__18
    CMP   #$03
    LDA   __local_main__17
-   SBC   #$00
-   BVC   .jcmp_novf@8
    EOR   #$80
-.jcmp_novf@8:
-   BPL   .loop@2_break
+   SBC   #$80
+   BCS   .loop@2_break
    LDA   __local_main__18
    ASL
    STA   __local_main__15
@@ -318,11 +312,9 @@ main:
    LDA   __local_main__13
    CMP   #$02
    LDA   __local_main__12
-   SBC   #$00
-   BVC   .jcmp_novf@9
    EOR   #$80
-.jcmp_novf@9:
-   BPL   .loop@3_break
+   SBC   #$80
+   BCS   .loop@3_break
    LDA   __local_main__17
    BNE   .if_end@9
    LDA   __local_main__18
@@ -374,31 +366,31 @@ main:
    JSR   i2d
    PLA
    CMP   HARGS+9
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__j_0
    CMP   HARGS+8
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__8
    CMP   HARGS+7
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__9
    CMP   HARGS+6
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__10
    CMP   HARGS+5
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__i_1
    CMP   HARGS+4
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__i_0
    CMP   HARGS+3
-   BNE   .jcmp_skip@10
+   BNE   .jcmp_skip@6
    LDA   __local_main__11
    CMP   HARGS+2
    BNE   .lb_skip@1
    JMP   .if_end@10
 .lb_skip@1:
-.jcmp_skip@10:
+.jcmp_skip@6:
    LDX   #$00
    LDA   #$05
    RTS

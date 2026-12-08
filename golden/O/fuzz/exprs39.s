@@ -202,7 +202,6 @@ check:
    LDA   __zpabi_check__v4_1
    BNE   .cmp_true@7
    LDA   __zpabi_check__v4_0
-   BNE   .cmp_true@7
    BEQ   .cmp_end@8
 .cmp_true@7:
    LDA   #$01
@@ -241,14 +240,14 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
-   STA   __local_check__0
    LDX   __zpabi_check__v1_0
    BEQ   .shift_done@11
 .shift_loop@10:
-   LSR   __local_check__0
+   LSR
    DEX
    BNE   .shift_loop@10
 .shift_done@11:
+   STA   __local_check__0
    LDA   #$02
    CMP   __local_check__0
    JSR   check@run0

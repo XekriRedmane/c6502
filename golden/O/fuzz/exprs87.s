@@ -263,7 +263,6 @@ check:
    BNE   .or_true@7
    LDA   v0
    ORA   v0+1
-   BNE   .or_true@7
    BEQ   .or_end@8
 .or_true@7:
    LDA   #$01

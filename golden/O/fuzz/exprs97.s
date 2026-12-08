@@ -78,7 +78,6 @@ check:
    STA   HARGS+1
    JSR   udivmod8
    LDA   HARGS+3
-   BNE   .check@ssa_block@8
    BEQ   .if_end@7
 .check@ssa_block@8:
    LDA   #$08

@@ -700,7 +700,7 @@ main:
    SEC
    SBC   __local_main__1
    STA   __local_main__9
-   LDX   __local_main__9
+   TAX
    LDA   ga4,X
    STA   HARGS
    LDA   ga4+1,X

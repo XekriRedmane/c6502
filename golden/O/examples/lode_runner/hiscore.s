@@ -313,7 +313,7 @@ hi_score_screen:
    ASL
    ASL
    STA   __local_hi_score_screen__3
-   LDX   __local_hi_score_screen__3
+   TAX
    LDA   HI_SCORES+3,X
    BEQ   .if_end@2
    LDA   HI_SCORES,X

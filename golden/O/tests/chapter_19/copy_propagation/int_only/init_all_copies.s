@@ -38,11 +38,9 @@ target:
    LDA   counter
    CMP   #$05
    LDA   counter+1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BMI   .loop@0_start
+   SBC   #$80
+   BCC   .loop@0_start
    LDX   #$00
    LDA   #$03
    RTS
@@ -53,21 +51,21 @@ main:
    JSR   target
    STA   __local_main__1
    TXA
-   BNE   .jcmp_skip@1
+   BNE   .jcmp_skip@0
    LDA   __local_main__1
    CMP   #$03
    BEQ   .if_end@0
-.jcmp_skip@1:
+.jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:
    LDA   counter+1
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@1
    LDA   counter
    CMP   #$05
    BEQ   .if_end@1
-.jcmp_skip@2:
+.jcmp_skip@1:
    LDX   #$00
    LDA   #$02
    RTS

@@ -1054,7 +1054,9 @@ TEST_CASE("translate_instruction: test_tac_to_asm.py::TestSignExtendAndTruncate:
       });
 }
 
-TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateJumpIfCmp::test_int_lt_uses_signed_v_corrected_sequence (call 1)") {
+// The top byte's sign bit is flipped on both sides, so C after its `SBC`
+// gives the signed order.
+TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateJumpIfCmp::test_int_lt_const_flips_the_top_sign_bits (call 1)") {
   c6502::testing::check_translator_session(
       "{\"object\": \"passes.type_checking.SymbolTable\", \"fields\": {\"_table\": {\"dict\": [[\"%a\", {\"object\": \"passes.type_checking.Symbol\", \"fields\": {\"type\": {\"asdl\": \"c99_ast\", \"dump\": \"Int\\n\"}, \"attrs\": {\"object\": \"passes.type_checking.LocalAttr\", \"fields\": {\"register\": false, \"was_bool\": false}}}}]]}}}",
       {
@@ -1067,11 +1069,9 @@ TEST_CASE("asm_session: test_tac_to_asm.py::TestTranslateJumpIfCmp::test_int_lt_
             "SetCarry\n",
             "Sub(Imm(100) Reg(A))\n",
             "Mov(Pseudo(\"%a\" 1) Reg(A) false)\n",
-            "Sub(Imm(0) Reg(A))\n",
-            "Branch(VC \".jcmp_novf@0\")\n",
             "Xor(Reg(A) Imm(128) Reg(A))\n",
-            "Label(\".jcmp_novf@0\")\n",
-            "Branch(MI \".end\")\n"},
+            "Sub(Imm(128) Reg(A))\n",
+            "Branch(CC \".end\")\n"},
         }
       });
 }

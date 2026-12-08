@@ -1391,11 +1391,9 @@ f0:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@46
    EOR   #$80
-.jcmp_novf@46:
-   BMI   .f0@reach@0
+   SBC   #$80
+   BCC   .f0@reach@0
 .loop@0_break:
    SEC
    LDA   SSP
@@ -1530,12 +1528,12 @@ f0:
    INY
    LDA   (FP),Y
    STA   $8E
-   BMI   .sx_neg@47
+   BMI   .sx_neg@46
    LDA   #$00
-   BEQ   .sx_done@48
-.sx_neg@47:
+   BEQ   .sx_done@47
+.sx_neg@46:
    LDA   #$FF
-.sx_done@48:
+.sx_done@47:
    STA   $8D
    STA   $8C
    LDA   $90
@@ -1552,12 +1550,12 @@ f0:
    ADC   $8C
    STA   $90
    LDA   $C0
-   BMI   .sx_neg@49
+   BMI   .sx_neg@48
    LDA   #$00
-   BEQ   .sx_done@50
-.sx_neg@49:
+   BEQ   .sx_done@49
+.sx_neg@48:
    LDA   #$FF
-.sx_done@50:
+.sx_done@49:
    STA   $8D
    STA   $8C
    LDA   $8F
@@ -1609,24 +1607,24 @@ main:
    STA   $89
    STX   $88
    TXA
-   BMI   .sx_neg@51
+   BMI   .sx_neg@50
    LDA   #$00
-   BEQ   .sx_done@52
-.sx_neg@51:
+   BEQ   .sx_done@51
+.sx_neg@50:
    LDA   #$FF
-.sx_done@52:
+.sx_done@51:
    STA   $87
    STA   $86
    LDA   g0
    STA   $83
    LDA   g0+1
    STA   $82
-   BMI   .sx_neg@53
+   BMI   .sx_neg@52
    LDA   #$00
-   BEQ   .sx_done@54
-.sx_neg@53:
+   BEQ   .sx_done@53
+.sx_neg@52:
    LDA   #$FF
-.sx_done@54:
+.sx_done@53:
    STA   $85
    STA   $84
    LDA   g1

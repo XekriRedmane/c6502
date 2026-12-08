@@ -480,7 +480,6 @@ test_sixteen_bytes:
    TXA
    RTS
 .if_end@24:
-   LDA   #<(@20.s+5)
    SEC
    SBC   #<@20.s
    STA   __local_test_sixteen_bytes__3

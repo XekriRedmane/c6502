@@ -962,11 +962,9 @@ f0:
    LDA   $C3
    CMP   #$03
    LDA   $C2
-   SBC   #$00
-   BVC   .jcmp_novf@24
    EOR   #$80
-.jcmp_novf@24:
-   BMI   .lb_skip@1
+   SBC   #$80
+   BCC   .lb_skip@1
    JMP   .loop@2_break
 .lb_skip@1:
    LDA   $D6
@@ -1011,12 +1009,12 @@ f0:
    TXA
    ADC   $C2
    STA   $82
-   BMI   .sx_neg@25
+   BMI   .sx_neg@24
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
+   BEQ   .sx_done@25
+.sx_neg@24:
    LDA   #$FF
-.sx_done@26:
+.sx_done@25:
    STA   $81
    STA   $80
    LDA   $C7
@@ -1047,20 +1045,20 @@ f0:
    LDA   (FP),Y
    STA   $C0
    CPX   #$00
-   BEQ   .shift_done@28
-.shift_loop@27:
+   BEQ   .shift_done@27
+.shift_loop@26:
    LDA   $C1
    ASL
    ROR   $C1
    ROR   $C0
    DEX
-   BNE   .shift_loop@27
-.shift_done@28:
+   BNE   .shift_loop@26
+.shift_done@27:
    LDA   $C1
    ORA   $C0
-   BEQ   .cmp_end@29
+   BEQ   .cmp_end@28
    LDA   #$01
-.cmp_end@29:
+.cmp_end@28:
    PHA
    LDY   #$01
    LDA   (FP),Y
@@ -1270,12 +1268,12 @@ main:
    STA   $C3
    STX   $C2
    TXA
-   BMI   .sx_neg@30
+   BMI   .sx_neg@29
    LDA   #$00
-   BEQ   .sx_done@31
-.sx_neg@30:
+   BEQ   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
-.sx_done@31:
+.sx_done@30:
    STA   $C1
    STA   $C0
    SEC
@@ -1295,12 +1293,12 @@ main:
    STA   $83
    STX   $82
    TXA
-   BMI   .sx_neg@32
+   BMI   .sx_neg@31
    LDA   #$00
-   BEQ   .sx_done@33
-.sx_neg@32:
+   BEQ   .sx_done@32
+.sx_neg@31:
    LDA   #$FF
-.sx_done@33:
+.sx_done@32:
    STA   $81
    STA   $80
    LDA   $C3

@@ -776,7 +776,6 @@ f0:
    JSR   sdivmod16
    LDA   HARGS+4
    ORA   HARGS+5
-   BNE   .or_true@10
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
@@ -795,18 +794,16 @@ f0:
    LDA   __local_f0__it_0
    CMP   #$03
    LDA   __local_f0__it_1
-   SBC   #$00
-   BVC   .jcmp_novf@37
    EOR   #$80
-.jcmp_novf@37:
-   BPL   .loop@1_break
+   SBC   #$80
+   BCS   .loop@1_break
    LDA   g0
-   BMI   .sx_neg@38
+   BMI   .sx_neg@37
    LDA   #$00
-   BEQ   .sx_done@39
-.sx_neg@40:
+   BEQ   .sx_done@38
+.sx_neg@39:
    LDA   #$FF
-.sx_done@41:
+.sx_done@40:
    STA   __local_f0__0
    LDA   __local_f0__p0
    CLC
@@ -841,9 +838,9 @@ f0:
    BNE   .loop@1_start
    INC   __local_f0__it_1
    JMP   .loop@1_start
-.sx_neg@38:
+.sx_neg@37:
    LDA   #$FF
-.sx_done@39:
+.sx_done@38:
    STA   HARGS+1
    LDA   __local_f0__4
    ORA   #$01
@@ -855,9 +852,9 @@ f0:
    JSR   sdivmod16
    LDX   HARGS+5
    LDA   g0
-   BMI   .sx_neg@40
+   BMI   .sx_neg@39
    LDA   #$00
-   BEQ   .sx_done@41
+   BEQ   .sx_done@40
 
 main:
    SUBROUTINE
@@ -928,12 +925,12 @@ main:
    STA   $84
    LDA   g0
    STA   $83
-   BMI   .sx_neg@42
+   BMI   .sx_neg@41
    LDA   #$00
-   BEQ   .sx_done@43
-.sx_neg@42:
+   BEQ   .sx_done@42
+.sx_neg@41:
    LDA   #$FF
-.sx_done@43:
+.sx_done@42:
    STA   $82
    STA   $81
    STA   $80

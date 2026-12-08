@@ -59,7 +59,6 @@ main:
    ASL
    ASL
    STA   __local_main__4
-   LDX   __local_main__4
    JSR   main@run0
    JSR   ul2d
    LDA   HARGS+4
@@ -275,7 +274,6 @@ main:
    ASL
    ASL
    STA   __local_main__4
-   LDX   __local_main__4
    JSR   main@run0
    JSR   main@run1
    LDX   __local_main__4
@@ -370,6 +368,7 @@ main@run1:
 main@run0:
    SUBROUTINE
 
+   TAX
    LDA   unsigned_arr,X
    STA   HARGS
    LDA   unsigned_arr+1,X

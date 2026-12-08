@@ -310,7 +310,7 @@ int Sizer::accum_arith_size(const ir::Type_operand& src) const {
   if (isa<ir::IndirectZp>(src)) {
     return 4;
   }
-  if (isa<ir::IndirectZpY>(src)) {
+  if (isa<ir::IndirectY, ir::IndirectZpY>(src)) {
     return 2;
   }
   fail("unsupported accum-arith src: " + repr(src));
@@ -928,6 +928,8 @@ void Emitter::accum_arith(std::string_view mn, const ir::Type_operand& src, Byte
     indexed(mn, *d, out);
   } else if (const auto* z = as<ir::IndirectZp>(src)) {
     indy_zp(mn, z->address, z->offset, out);
+  } else if (isa<ir::IndirectY>(src)) {
+    indy_no_y_setup(mn, out);
   } else if (const auto* zy = as<ir::IndirectZpY>(src)) {
     indy_zp_no_y_setup(mn, zy->address, out);
   } else {

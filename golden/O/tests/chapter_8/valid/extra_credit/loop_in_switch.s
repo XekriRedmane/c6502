@@ -20,15 +20,8 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDY   #$00
-.loop@3_start:
-   LDA   __local_main__i
-   CMP   #$05
-   TYA
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@3_break
+   BEQ   .loop@3_start
+.main@rot@0:
    LDA   __local_main__cond
    SEC
    SBC   #$01
@@ -44,7 +37,13 @@ main:
    INC   __local_main__i
    BNE   .loop@3_start
    INY
-   JMP   .loop@3_start
+.loop@3_start:
+   LDA   __local_main__i
+   CMP   #$05
+   TYA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
 .loop@3_break:
    LDX   #$00
    LDA   #$7B

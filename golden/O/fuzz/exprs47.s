@@ -88,7 +88,6 @@ check:
    ORA   __zpabi_check__v2_1
    ORA   __zpabi_check__v2_2
    ORA   __zpabi_check__v2_3
-   BNE   .or_true@1
    BEQ   .or_end@2
 .or_true@1:
    LDA   #$01

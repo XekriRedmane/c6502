@@ -58,10 +58,12 @@
 //
 // A loop of one-bit shifts
 //
-// `STA m`, a count put in X, a loop of `ASL m; DEX; BNE`, and `LDA m`
-// after it become the loop on A and `STA m` after it
-// (`shift_loop_in_a`), when the flags are dead after the load, since N
-// and Z then come from `DEX`.
+// `STA m` or a store of a constant into m, a count put in X, a loop of
+// `ASL m; DEX; BNE`, and `LDA m` after it become the loop on A and `STA
+// m` after it (`shift_loop_in_a`), when the flags are dead after the
+// load, since N and Z then come from `DEX`. Without such a load, the
+// loop still runs on A when A is dead after it, and `STA m` goes after
+// it, which makes the `STA m` before the loop dead.
 #include "passes/shift_in_a.h"
 
 #include <cstddef>
@@ -410,11 +412,12 @@ bool shift_loop_in_a(InstrList& instrs) {
   bool changed = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
     const auto* store = as<ir::Mov>(instrs[i]);
-    if (!(store != nullptr && is_reg_a_op(store->src) && is_mem(store->dst) &&
-          !store->is_volatile)) {
+    if (!(store != nullptr && (is_reg_a_op(store->src) || is_imm(store->src)) &&
+          is_mem(store->dst) && !store->is_volatile)) {
       continue;
     }
     const ir::Type_operand m = store->dst;
+    const ir::Type_operand stored = store->src;
     std::size_t j = i + 1;
     std::optional<std::string> done;
     while (j < instrs.size()) {
@@ -460,12 +463,27 @@ bool shift_loop_in_a(InstrList& instrs) {
       continue;
     }
     const auto* load = as<ir::Mov>(instrs[k]);
-    if (!(load != nullptr && is_reg_a_op(load->dst) && load->src == m &&
-          !load->is_volatile && flags_dead_at(instrs, k + 1))) {
+    if (load != nullptr && is_reg_a_op(load->dst) && load->src == m && !load->is_volatile &&
+        flags_dead_at(instrs, k + 1)) {
+      instrs[j + 1] = with_dst(instrs[j + 1], kRegA);
+      instrs[k] = ir::Mov{.src = kRegA, .dst = m, .is_volatile = false};
+    } else if (a_dead_at(instrs, k)) {
+      // A load whose flags are read stays after the new `STA m`. A ends
+      // the loop with m's shifted value in place of the one stored
+      // before it, and the flags are the loop's either way.
+      instrs[j + 1] = with_dst(instrs[j + 1], kRegA);
+      instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(k),
+                    ir::Mov{.src = kRegA, .dst = m, .is_volatile = false});
+    } else {
       continue;
     }
-    instrs[j + 1] = with_dst(instrs[j + 1], kRegA);
-    instrs[k] = ir::Mov{.src = kRegA, .dst = m, .is_volatile = false};
+    if (is_imm(stored)) {
+      // The store of a constant is emitted as `LDA #k; STA m` already, so
+      // spelling it out changes nothing before the loop.
+      instrs[i] = ir::Mov{.src = kRegA, .dst = m, .is_volatile = false};
+      instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(i),
+                    ir::Mov{.src = stored, .dst = kRegA, .is_volatile = false});
+    }
     changed = true;
   }
   return changed;

@@ -62,17 +62,9 @@ validate_has_union_array:
    STA   __local_validate_has_union_array__i_0
    LDY   #$00
    STY   __local_validate_has_union_array__i_1
-.loop@0_start:
-   LDA   __local_validate_has_union_array__i_0
-   CMP   #$03
-   LDA   __local_validate_has_union_array__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BPL   .loop@0_break
+   BEQ   .loop@0_start
+.validate_has_union_array@rot@0:
    LDA   #$61
-   CLC
    ADC   __local_validate_has_union_array__i_0
    STA   __local_validate_has_union_array__3
    TYA
@@ -101,8 +93,13 @@ validate_has_union_array:
    INC   __local_validate_has_union_array__i_0
    BNE   .loop@0_start
    INC   __local_validate_has_union_array__i_1
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   __local_validate_has_union_array__i_0
+   CMP   #$03
+   LDA   __local_validate_has_union_array__i_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .validate_has_union_array@rot@0
    LDA   my_struct+24
    ORA   my_struct+25
    ORA   my_struct+26

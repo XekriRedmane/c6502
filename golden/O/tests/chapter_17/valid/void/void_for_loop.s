@@ -43,15 +43,8 @@ main:
    SUBROUTINE
 
    JSR   initialize_letter
-.loop@0_start:
-   LDA   letter
-   CMP   #$41
-   LDA   letter+1
-   SBC   #$00
-   BVC   .jcmp_novf@0
-   EOR   #$80
-.jcmp_novf@0:
-   BMI   .loop@0_break
+   JMP   .loop@0_start
+.main@rot@0:
    LDX   letter+1
    LDA   letter
    JSR   putchar
@@ -60,8 +53,13 @@ main:
    DEC   letter+1
 .carry_inc@1:
    DEC   letter
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   LDA   letter
+   CMP   #$41
+   LDA   letter+1
+   EOR   #$80
+   SBC   #$80
+   BCS   .main@rot@0
    LDA   #$41
    STA   letter
    LDA   #$00
@@ -71,9 +69,9 @@ main:
    CMP   letter
    LDA   #$00
    SBC   letter+1
-   BVC   .jcmp_novf@1
+   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@1:
+.jcmp_novf@0:
    BMI   .loop@1_break
    LDX   letter+1
    LDA   letter
@@ -84,21 +82,19 @@ main:
    JMP   .loop@1_start
 .loop@1_break:
    JSR   initialize_letter
-.loop@2_start:
-   LDA   letter
-   CMP   #$41
-   LDA   letter+1
-   SBC   #$00
-   BVC   .jcmp_novf@2
-   EOR   #$80
-.jcmp_novf@2:
-   BMI   .loop@2_break
+   JMP   .loop@2_start
+.main@rot@2:
    LDX   letter+1
    LDA   letter
    JSR   putchar
    JSR   decrement_letter
-   JMP   .loop@2_start
-.loop@2_break:
+.loop@2_start:
+   LDA   letter
+   CMP   #$41
+   LDA   letter+1
+   EOR   #$80
+   SBC   #$80
+   BCS   .main@rot@2
    LDX   #$00
    TXA
    RTS

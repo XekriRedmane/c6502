@@ -24,11 +24,9 @@ main:
    LDA   __local_main__a_0
    CMP   #$0B
    LDA   __local_main__a_1
-   SBC   #$00
-   BVC   .jcmp_novf@0
    EOR   #$80
-.jcmp_novf@0:
-   BMI   .loop@0_start
+   SBC   #$80
+   BCC   .loop@0_start
    LDX   __local_main__a_1
    LDA   __local_main__a_0
    RTS

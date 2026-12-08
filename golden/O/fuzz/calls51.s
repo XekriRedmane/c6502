@@ -511,7 +511,6 @@ f2:
    BNE   .or_true@8
    LDA   $C3
    ORA   $C2
-   BNE   .or_true@8
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
@@ -724,11 +723,9 @@ f0:
    LDA   $C1
    CMP   #$03
    LDA   $C0
-   SBC   #$00
-   BVC   .jcmp_novf@11
    EOR   #$80
-.jcmp_novf@11:
-   BMI   .f0@reach@0
+   SBC   #$80
+   BCC   .f0@reach@0
 .loop@1_break:
    LDA   g0
    CLC
@@ -755,9 +752,9 @@ f0:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   BEQ   .cmp_end@12
+   BEQ   .cmp_end@11
    LDA   #$01
-.cmp_end@12:
+.cmp_end@11:
    CMP   #$01
 
    ; epilogue
@@ -1003,12 +1000,12 @@ main:
    JSR   tail_g
    STA   $C3
    ORA   #$00
-   BMI   .sx_neg@13
+   BMI   .sx_neg@12
    LDA   #$00
-   BEQ   .sx_done@14
-.sx_neg@13:
+   BEQ   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@14:
+.sx_done@13:
    STA   $C2
    STA   $C1
    STA   $C0
@@ -1028,12 +1025,12 @@ main:
    JSR   tail_p
    STA   $83
    ORA   #$00
-   BMI   .sx_neg@15
+   BMI   .sx_neg@14
    LDA   #$00
-   BEQ   .sx_done@16
-.sx_neg@15:
+   BEQ   .sx_done@15
+.sx_neg@14:
    LDA   #$FF
-.sx_done@16:
+.sx_done@15:
    STA   $82
    STA   $81
    STA   $80

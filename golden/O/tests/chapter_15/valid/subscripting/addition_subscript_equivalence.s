@@ -168,14 +168,14 @@ main:
    LDA   #$00
    STA   x+1518
    STA   x+1519
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@3
    LDA   #$55
    CMP   #$55
-   BNE   .jcmp_skip@5
+   BNE   .jcmp_skip@3
    LDA   #$F0
    CMP   #$F0
    BEQ   .if_end@3
-.jcmp_skip@5:
+.jcmp_skip@3:
    LDX   #$00
    LDA   #$04
    RTS
@@ -194,11 +194,9 @@ main:
    LDA   __local_main__12
    CMP   #$64
    LDA   __local_main__i_1
-   SBC   #$00
-   BVC   .jcmp_novf@2
    EOR   #$80
-.jcmp_novf@2:
-   BPL   .loop@2_break
+   SBC   #$80
+   BCS   .loop@2_break
    LDA   __local_main__11
    STA   __local_main__9
    STX   __local_main__10
@@ -209,11 +207,9 @@ main:
    LDA   __local_main__8
    CMP   #$05
    LDA   __local_main__j_1
-   SBC   #$00
-   BVC   .jcmp_novf@3
    EOR   #$80
-.jcmp_novf@3:
-   BPL   .loop@3_break
+   SBC   #$80
+   BCS   .loop@3_break
    LDY   #$00
    LDA   (__local_main__9),Y
    STA   __local_main__i_0
@@ -246,19 +242,19 @@ main:
    STA   __local_main__0
    LDA   (__local_main__9),Y
    CMP   __local_main__0
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   __local_main__6
    CMP   __local_main__1
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   __local_main__7
    CMP   __local_main__2
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@2
    LDA   __local_main__i_0
    CMP   __local_main__3
    BNE   .lb_skip@0
    JMP   .if_end@2
 .lb_skip@0:
-.jcmp_skip@4:
+.jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS

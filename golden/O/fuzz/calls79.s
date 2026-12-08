@@ -522,14 +522,14 @@ f1:
    AND   #$07
    TAX
    LDA   #$01
-   STA   $89
    CPX   #$00
    BEQ   .shift_done@19
 .shift_loop@18:
-   LSR   $89
+   LSR
    DEX
    BNE   .shift_loop@18
 .shift_done@19:
+   STA   $89
    LDA   g0
    STA   $88
    LDA   g0+1

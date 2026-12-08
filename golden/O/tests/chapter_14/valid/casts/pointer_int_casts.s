@@ -52,7 +52,6 @@ pointer_to_int:
    LDA   #>@2.l
    BNE   .cmp_true@3
    LDA   #<@2.l
-   BNE   .cmp_true@3
    BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01

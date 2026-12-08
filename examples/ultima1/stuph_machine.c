@@ -19,15 +19,13 @@
 
     Departures from the original:
 
-    - C has no way to mask interrupts or to save and restore the flags,
-      and a call through a function pointer can't pass arguments in A,
-      X, and Y, which the mouse firmware's entry points take.
-      CODE_STUBS holds the original's instructions for these as bytes,
-      at a fixed address that resident.ld gives it ($1583, where the
-      vector table was), and the functions declared with that address
-      call them. TODO: c6502 has no intrinsic for SEI, CLI, or PHP/PLP,
-      and no call through a pointer with register arguments. With them
-      the stubs go away.
+    - A call through a function pointer can't pass arguments in A, X,
+      and Y, which the mouse firmware's entry points take. CODE_STUBS
+      holds the two jumps the original makes to them as bytes, at a
+      fixed address that resident.ld gives it ($1583, where the vector
+      table was), and the functions declared with those addresses call
+      them. TODO: c6502 has no call through a pointer with register
+      arguments. With one the stubs go away.
     - ProDOS takes the interrupt handler's address in INT_PARM, and the
       handler has to return with the carry clear. c6502 can't take the
       address of a function that returns its result in the carry, so
@@ -58,28 +56,18 @@
 
 /* ---- The code stubs ---------------------------------------------------- */
 
-uint8_t CODE_STUBS [[c6502::section(".code_stubs")]][17] = {
-    0x78, 0x60,             /* $1583 cpu_sei:      SEI; RTS */
-    0x58, 0x60,             /* $1585 cpu_cli:      CLI; RTS */
-    0x08, 0x78, 0x68, 0x60, /* $1587 cpu_mask_irq: PHP; SEI; PLA; RTS */
-    0x48, 0x28, 0x60,       /* $158B cpu_restore:  PHA; PLP; RTS */
-    0x6C, 0x2A, 0x00,       /* $158E mouse_fw_jump: JMP (ZP_FW_PTR) */
-    0x4C, 0x00, 0xC4,       /* $1591 serve_mouse:  JMP $C400 (patched) */
+uint8_t CODE_STUBS [[c6502::section(".code_stubs")]][6] = {
+    0x6C, 0x2A, 0x00,       /* $1583 mouse_fw_jump: JMP (ZP_FW_PTR) */
+    0x4C, 0x00, 0xC4,       /* $1586 serve_mouse:  JMP $C400 (patched) */
 };
-[[c6502::zp_abi, c6502::address(0x1583)]] void cpu_sei(void);
-[[c6502::zp_abi, c6502::address(0x1585)]] void cpu_cli(void);
-/* Masks interrupts and returns the flags from before, which
- * cpu_restore() puts back. */
-[[c6502::zp_abi, c6502::address(0x1587)]] uint8_t cpu_mask_irq(void);
-[[c6502::zp_abi, c6502::address(0x158B)]] void cpu_restore(uint8_t flags [[c6502::in_a]]);
 /* Jumps to the mouse firmware's entry at ZP_FW_PTR with the firmware's
  * registers: arg in A, $Cn in X, and $n0 in Y. */
-[[c6502::zp_abi, c6502::address(0x158E)]]
+[[c6502::zp_abi, c6502::address(0x1583)]]
 void mouse_fw_jump(uint8_t arg [[c6502::in_a]], uint8_t cn [[c6502::in_x]], uint8_t n0 [[c6502::in_y]]);
 /* Calls the firmware's SERVEMOUSE, whose address mouse_hook() writes
  * into the stub's operand. */
-[[c6502::zp_abi, c6502::address(0x1591)]] void serve_mouse(void);
-constexpr uint8_t SERVE_MOUSE_OPERAND = 15;
+[[c6502::zp_abi, c6502::address(0x1586)]] void serve_mouse(void);
+constexpr uint8_t SERVE_MOUSE_OPERAND = 4;
 
 /* The firmware entry mouse_fw_jump() jumps through. */
 extern uint16_t ZP_FW_PTR [[c6502::address(0x2A)]];
@@ -263,7 +251,7 @@ static uint8_t fw_byte(uint8_t offset)
  * offset of its page, with arg in A, and interrupts masked. */
 static void mouse_call(uint8_t offset, uint8_t arg)
 {
-    cpu_sei();
+    __c6502_sei();
     ZP_FW_PTR = fw_byte(offset) | mouse_cn << 8;
     mouse_fw_jump(arg, mouse_cn, mouse_n0);
 }
@@ -301,7 +289,7 @@ static void speed_restore(void)
 
 void lib_init(void)
 {
-    cpu_sei();
+    __c6502_sei();
     speed_restore();
     has_vbl = 0;
     ZP_INVERSE = 0;
@@ -328,7 +316,7 @@ void lib_init(void)
     ZP_SFX_CNT = 0;
     ZP_PAGE_XOR = 0;
     ZP_PAGE_TGL = 0;
-    cpu_cli();
+    __c6502_cli();
     (void)HIRES;
     (void)TXTPAGE2;
     (void)MIXCLR;
@@ -462,7 +450,8 @@ static void sfx_hiss(uint8_t count, bool nudge)
  * interrupt can't change its pitch. */
 static void sfx_raw(uint8_t effect)
 {
-    uint8_t flags = cpu_mask_irq();
+    __c6502_php();
+    __c6502_sei();
     switch (effect) {
     case SFX_THUD:
         sfx_hiss(0x08, false);
@@ -492,7 +481,7 @@ static void sfx_raw(uint8_t effect)
         sfx_clicks(0x32, 0x17);
         break;
     }
-    cpu_restore(flags);
+    __c6502_plp();
 }
 
 void sfx_play(uint8_t effect)

@@ -204,15 +204,14 @@ f0:
    LDA   __local_f0__1
    JSR   f1
    DC.B  $C1, $FF, $00
-   BCC   .if_else@5
    LDA   __local_f0__l1_1
+   BCC   .if_else@5
    CLC
    ADC   #$03
    STA   __local_f0__l1_0
    LDA   #$00
    BEQ   .if_end@4
 .if_else@5:
-   LDA   __local_f0__l1_1
    EOR   #$05
    STA   __local_f0__l1_0
    LDA   __local_f0__it_0

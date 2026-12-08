@@ -653,14 +653,16 @@ try_moving_up:
    CMP   #$03
    BCS   .if_end@35
    LDA   PLAYER_ROW
-   BEQ   .tail@0
    SEC
+   BEQ   .try_moving_up@rts@0
+.if_end@38:
    SBC   #$01
    JSR   map_row
    LDY   PLAYER_COL
    LDA   (map_row@ret),Y
    JSR   blocks_player
    BCC   .if_end@35
+.try_moving_up@rts@0:
    RTS
 .if_else@36:
    LDA   PLAYER_Y_ADJ

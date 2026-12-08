@@ -162,13 +162,12 @@ f1:
    LDA   #>__local_f1__box2
    STA   __zpabi_f2__pp_1
    JSR   f2
-   BCC   .if_else@3
    LDA   __local_f1__0
+   BCC   .if_else@3
    CLC
    ADC   #$03
    JMP   .if_end@2
 .if_else@3:
-   LDA   __local_f1__0
    EOR   #$05
 .if_end@2:
    CLC

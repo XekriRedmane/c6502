@@ -284,13 +284,12 @@ f1:
    LDX   #>__local_f1__box2
    LDA   #<__local_f1__box2
    JSR   f2
-   BCC   .if_else@5
    LDA   __local_f1__4
+   BCC   .if_else@5
    CLC
    ADC   #$03
    JMP   .if_end@4
 .if_else@5:
-   LDA   __local_f1__4
    EOR   #$05
 .if_end@4:
    CLC
@@ -439,15 +438,14 @@ f0:
    LDX   #>__local_f0__box2
    LDA   #<__local_f0__box2
    JSR   f2
-   BCC   .if_else@9
    LDA   __local_f0__0
+   BCC   .if_else@9
    CLC
    ADC   #$03
    BCC   .if_end@8
    INC   __local_f0__l1_1
    BCS   .if_end@8
 .if_else@9:
-   LDA   __local_f0__0
    EOR   #$05
 .if_end@8:
    CLC

@@ -379,13 +379,12 @@ A_mod_3:
 
    JMP   .loop@1_continue
 .A_mod_3@rot@0:
-   TXA
    SBC   #$03
 .loop@1_continue:
    TAX
    CPX   #$03
-   BCS   .A_mod_3@rot@0
    TXA
+   BCS   .A_mod_3@rot@0
    RTS
 
 get_alphabet:

@@ -591,13 +591,12 @@ f4:
    STA   __zpabi_f5__py
    LDA   #$00
    JSR   f5@str0
-   BCC   .if_else@6
    LDA   __local_f4__4
+   BCC   .if_else@6
    CLC
    ADC   #$03
    JMP   .if_end@5
 .if_else@6:
-   LDA   __local_f4__4
    EOR   #$05
 .if_end@5:
    STA   __local_f4__l1

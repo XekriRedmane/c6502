@@ -310,8 +310,8 @@ load_level:
    LDX   __local_load_level__index
    TYA
    LSR
-   BCC   .if_else@10
    LDA   DISK_BUFFER,X
+   BCC   .if_else@10
    LSR
    LSR
    LSR
@@ -320,7 +320,6 @@ load_level:
    INC   __local_load_level__index
    JMP   .if_end@9
 .if_else@10:
-   LDA   DISK_BUFFER,X
    AND   #$0F
    STA   __local_load_level__0
 .if_end@9:
@@ -544,11 +543,11 @@ compress_and_save_level_data:
    LDA   LEVEL_MAP@hi,X
    STA   __local_compress_and_save_level_data__1
    LDA   (__local_compress_and_save_level_data__0),Y
-   STA   __local_compress_and_save_level_data__0
+   TAX
    TYA
    LSR
+   TXA
    BCC   .if_else@15
-   LDA   __local_compress_and_save_level_data__0
    ASL
    ASL
    ASL
@@ -559,7 +558,6 @@ compress_and_save_level_data:
    INC   __local_compress_and_save_level_data__index
    JMP   .if_end@14
 .if_else@15:
-   LDA   __local_compress_and_save_level_data__0
    STA   __local_compress_and_save_level_data__low
 .if_end@14:
    INY

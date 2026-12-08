@@ -49,6 +49,7 @@
 #include "passes/and_sign_bit_branch.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_remat.h"
+#include "passes/branch_hoist.h"
 #include "passes/branch_invert.h"
 #include "passes/branch_thread.h"
 #include "passes/branch_through_jump.h"
@@ -206,6 +207,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"adc_commute", [ctx](P p) { return apply_adc_commute(std::move(p), ctx); }},
       {"cmp_sbc_fusion", [](P p) { return apply_cmp_sbc_fusion(std::move(p)); }},
       {"dec_inc_branch_fold", [](P p) { return apply_dec_inc_branch_fold(std::move(p)); }},
+      {"branch_hoist", [](P p) { return apply_branch_hoist(std::move(p)); }},
       {"tail_call", [ctx](P p) { return apply_tail_call(std::move(p), ctx); }},
       {"tail_merge", [](P p) { return apply_tail_merge(std::move(p)); }},
       {"cross_jump", [](P p) { return apply_cross_jump(std::move(p)); }},

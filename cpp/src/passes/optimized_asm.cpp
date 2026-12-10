@@ -25,6 +25,7 @@
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
+#include "passes/eor_cancel.h"
 #include "passes/indirect_jump.h"
 #include "passes/inline_args.h"
 #include "passes/inline_string.h"
@@ -148,6 +149,12 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("copy_through_index");
   prog = apply_copy_through_index(std::move(prog), ctx, &args.slot_symbols);
   asm_dump::after("copy_through_index", prog);
+  // copy_through_index moves the copies that went through A to X or Y,
+  // which can leave nothing that touches A between the `EOR #1` of a
+  // borrow and the `EOR #1` of its `!`.
+  pass_order::ran("eor_cancel");
+  prog = apply_eor_cancel(std::move(prog));
+  asm_dump::after("eor_cancel", prog);
   // bcd_in_place puts the first `IndexedData` operands in a
   // `DecimalArith`, so it runs after the passes that rewrite operands,
   // and before jump_table_returns, since it reads the slots' liveness.

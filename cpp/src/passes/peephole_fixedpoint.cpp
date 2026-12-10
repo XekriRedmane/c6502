@@ -81,6 +81,7 @@
 #include "passes/dec_register_peephole.h"
 #include "passes/direct_index_load.h"
 #include "passes/element_in_place.h"
+#include "passes/eor_cancel.h"
 #include "passes/inc_low_byte_test.h"
 #include "passes/inc_peephole.h"
 #include "passes/index_inc_cmp_y.h"
@@ -195,6 +196,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
        [](P p) { return apply_dec_branch_indirect_y_fold(std::move(p)); }},
       {"mem_const_prop", [](P p) { return apply_mem_const_prop(std::move(p)); }},
       {"const_arith_fold", [ctx](P p) { return apply_const_arith_fold(std::move(p), ctx); }},
+      {"eor_cancel", [](P p) { return apply_eor_cancel(std::move(p)); }},
       {"label_offset_fold", [](P p) { return apply_label_offset_fold(std::move(p)); }},
       {"carry_recompute_drop", [](P p) { return apply_carry_recompute_drop(std::move(p)); }},
       {"carry_return_tails", [](P p) { return apply_carry_return_tails(std::move(p)); }},

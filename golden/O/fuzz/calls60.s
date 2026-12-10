@@ -299,8 +299,7 @@ f1:
    ASL
    LDA   #$00
    ROL
-   EOR   #$01
-   EOR   #$FF
+   EOR   #$FE
    STA   __local_f1__l0_1
    LDA   #$00
    EOR   #$FF

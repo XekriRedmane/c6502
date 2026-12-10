@@ -488,9 +488,8 @@ check:
    CMP   v5
    TYA
    ROL
-   EOR   #$01
    SEC
-   EOR   #$FF
+   EOR   #$FE
    ADC   #$00
    STA   __local_check__1
    TYA

@@ -95,7 +95,7 @@ TEST_CASE("the sweep holds c6502's passes in its order") {
       "branch_to_next_drop", "branch_through_jump", "branch_thread",
       "branch_value_thread", "dec_register_peephole", "transfer_past_branch",
       "index_inc_cmp_y", "volatile_void_read_cmp", "dec_branch_indirect_y_fold",
-      "mem_const_prop", "const_arith_fold", "label_offset_fold",
+      "mem_const_prop", "const_arith_fold", "eor_cancel", "label_offset_fold",
       "carry_recompute_drop", "carry_return_tails", "carry_const_fold",
       "carry_branch_fold", "compare_unswap", "round_trip_load_drop", "and_sign_bit_branch",
       "self_store_drop", "pointer_self_store_drop", "redundant_compare",

@@ -432,8 +432,7 @@ f0:
    BNE   .shift_loop@12
 .shift_done@13:
    LDA   __local_f0__l1_0
-   EOR   #$01
-   EOR   #$FF
+   EOR   #$FE
    SEC
    ADC   __local_f0__it_0
    STA   __local_f0__2

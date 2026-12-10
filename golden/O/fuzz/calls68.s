@@ -354,8 +354,7 @@ f4:
    ASL
    LDA   #$00
    ROL
-   EOR   #$01
-   EOR   #$FF
+   EOR   #$FE
    CLC
    ADC   __local_f4__1
    RTS

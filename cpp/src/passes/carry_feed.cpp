@@ -473,9 +473,7 @@ class FunctionRewriter {
   // `ADC m` differ only when `ADC #0` carries or overflows, so they must
   // be dead after unless an `LDA #k` just before rules that out. `ADC #0`
   // carries only from k = $FF and overflows only from $7F, and `SBC #0`
-  // borrows only from 0 and overflows only from $80. That
-  // keeps a `ckd_add(&r, x, 9 + (x >= 10))`, whose carry out is read, to
-  // one `ADC x`.
+  // borrows only from 0 and overflows only from $80.
   bool fold_adc0(std::size_t i) {
     std::optional<long long> k;
     if (const auto* ld = i > 0 ? mov_at(v_, i - 1) : nullptr; ld != nullptr && ld->dst == kA) {

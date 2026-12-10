@@ -206,7 +206,7 @@ TEST_CASE("carry_feed folds ADC #0 into the next add") {
   CHECK(run(live) == expect(live));
 }
 
-// `ckd_add(&r, y, 9 + c)`, with the carry out of the add read: `LDA #9;
+// `ckd_add(&r, y, 9 + c)`, with the carry out of the add read. `LDA #9;
 // ADC #0` can't carry, so one `ADC y` leaves the same carry.
 TEST_CASE("carry_feed folds ADC #0 after a constant into an add whose carry is read") {
   const std::string tail = mov(kA, kR) + mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;

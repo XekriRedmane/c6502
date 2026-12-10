@@ -188,9 +188,9 @@ bool is_lda(const ir::Type_instruction& instr) {
 
 // Returns the match of the pattern starting at `instrs[i]`, with the
 // spill at `i`. A load `LDA temp` there leaves A holding `temp` as the
-// spill does, and starts a window only when the band reads A, as the
-// `CMP` of `LDA x; CMP #10; LDA #9; ADC x` does. A load that nothing
-// reads would otherwise be dropped later, and the rewrite would keep it.
+// spill does, and starts a window only when the band reads A. A load
+// that nothing reads would otherwise be dropped later, and the rewrite
+// would keep it.
 std::optional<Match> try_match(const Instructions& instrs, std::size_t i,
                                const AsmContext& ctx) {
   const std::size_t n = instrs.size();

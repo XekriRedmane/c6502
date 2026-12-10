@@ -1,16 +1,15 @@
-// Merges two `EOR #imm` of A.
-//
 // A `ckd_sub` lowers its borrow as the carry inverted (`LDA #0; ROL;
 // EOR #1`), and `!` of a 0 or 1 lowers as another `EOR #1`, so
 // `!ckd_sub(...)` gives two `EOR #1`s, often with other moves between
 // them. The value of A after the second `EOR` is A before the first one
 // XORed with both immediates, so one `EOR` of the two XORed together at
-// the second one's place leaves A as it was. What lies between can't
-// read A, since A no longer holds the first `EOR`'s result there, and
-// can't branch, since a branch could read the first `EOR`'s N and Z,
-// and the other way into its target would skip the first `EOR`. EOR
-// leaves C and V alone, and the second `EOR` sets N and Z as before. An
-// `EOR #0` changes only N and Z, so it goes when they're dead after it.
+// the second one's place gives A the same value. What lies between
+// can't read A, since A no longer holds the first `EOR`'s result there.
+// It can't branch or be a label either, since a path that leaves or
+// enters between the two `EOR`s would get a different A, and a branch
+// could read the first `EOR`'s N and Z. EOR leaves C and V alone, and
+// the second `EOR` sets N and Z as before. An `EOR #0` changes only N
+// and Z, so it goes when they're dead after it.
 #include "passes/eor_cancel.h"
 
 #include <cstddef>

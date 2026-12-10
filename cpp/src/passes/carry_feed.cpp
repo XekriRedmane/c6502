@@ -29,7 +29,8 @@
 // compare `CLC; SBC #$FF; LDA t; SBC #0`, is dropped. Every byte the
 // carry was copied to must be dead after the consumer, and nothing
 // between the two may read or write the carry. The walk stays in one
-// block.
+// block, apart from a forward branch over code that keeps the carry to
+// a label that only the branch reaches.
 //
 // A byte plus the carry, widened to two bytes, plus another byte is one
 // `ADC` with the carry in, since the sum is at most 511 and its high
@@ -306,11 +307,53 @@ class FunctionRewriter {
           }
           return finish(c, drops, Rewrite{.first = j, .last = j + 1, .with = {}});
         }
+        case ir::Kind_instruction::Branch: {
+          const auto label = branch_over(j, end, c, drops);
+          if (!label) return false;
+          j = *label;
+          break;
+        }
         default:
           if (!track(j, c, drops)) return false;
       }
     }
     return false;
+  }
+
+  // Follows the forward branch at `j` over code that keeps the carry, as
+  // in `if (top < 0) top = 0;`, to a label that only the branch reaches.
+  // Returns the label's index, with `c` the copies that both ways into
+  // it leave, or none. The branch must read N or Z from an instruction
+  // that stays, since a dropped one sets them from the carry's byte.
+  std::optional<std::size_t> branch_over(std::size_t j, std::size_t end, Copies& c,
+                                         std::vector<std::size_t>& drops) const {
+    const auto& br = std::get<ir::Branch>(v_[j]);
+    if (!isa<ir::EQ, ir::NE, ir::MI, ir::PL>(br.cond) || j == 0) return std::nullopt;
+    const auto* test = as<ir::Mov>(v_[j - 1]);
+    if (test == nullptr || !isa<ir::Reg>(test->dst) ||
+        std::find(drops.begin(), drops.end(), j - 1) != drops.end()) {
+      return std::nullopt;
+    }
+    Copies skipped = c;
+    std::size_t p = j + 1;
+    for (; p < v_.size() && p < end && !isa<ir::Label>(v_[p]); ++p) {
+      if (!track(p, skipped, drops)) return std::nullopt;
+    }
+    if (p >= v_.size() || p >= end || std::get<ir::Label>(v_[p]).name != br.target ||
+        label_uses(br.target) != 1 || skipped.slots.size() != c.slots.size()) {
+      return std::nullopt;
+    }
+    // A slot whose copy the two ways leave differently would hold the
+    // wrong byte on one of them, since its store is dropped.
+    for (const auto& [slot, held] : c.slots) {
+      const auto* s = skipped.find(slot);
+      if (s == nullptr || *s != held) return std::nullopt;
+    }
+    if (skipped.a != c.a) {
+      if (!a_dead_at(v_, p + 1)) return std::nullopt;
+      c.a.reset();
+    }
+    return p;
   }
 
   // Follows an instruction that neither reads nor writes the carry

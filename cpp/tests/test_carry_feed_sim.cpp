@@ -330,6 +330,7 @@ uint16_t main(void) {
   const std::string box = text.substr(at, text.find("RTS", at) - at);
   CHECK(box.find("SBC   #$04") != std::string::npos);
   CHECK(box.find("ADC   #$04") != std::string::npos);
+  CHECK(box.find("ROL") == std::string::npos);
 }
 
 }  // namespace c6502::suite

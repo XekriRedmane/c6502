@@ -338,3 +338,34 @@ TEST_CASE("carry_feed adds a constant plus the carry as ADC #k") {
               mov(kY, kA) + kClc + adc(kLo) + mov(kA, kR) + kRet) == expect(folded));
   }
 }
+
+// `if (top < 0) top = 0;` between the carry and its consumer, as in
+// mon_spawn, where the carry out of the `SBC` is added after the clamp.
+TEST_CASE("carry_feed follows the carry over a forward branch") {
+  const std::string skipped = mov("Imm(0)", kA) + mov(kA, kM) + R"(Label(".l") )";
+  const std::string bpl = R"(Branch(PL ".l") )";
+  const std::string use = mov(kT, kA) + kClc + adc(kY) + mov(kA, kR) + kRet;
+  SUBCASE("when the code it skips keeps the carry") {
+    CHECK(run(kCarryByte + mov(kA, kT) + mov(kM, kA) + bpl + skipped + use) ==
+          expect(mov(kM, kA) + bpl + skipped + mov(kY, kA) + adc("Imm(0)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("not when the branch reads the carry") {
+    const std::string text =
+        kCarryByte + mov(kA, kT) + mov(kM, kA) + R"(Branch(CC ".l") )" + skipped + use;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when another branch reaches the label") {
+    const std::string text = mov(kM, kA) + R"(Branch(NE ".l") )" + kCarryByte + mov(kA, kT) +
+                             mov(kM, kA) + bpl + skipped + use;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the skipped code stores another byte into the slot") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kM, kA) + bpl + mov("Imm(1)", kA) +
+                             mov(kA, kT) + R"(Label(".l") )" + use;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the branch tests a load that the rewrite drops") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kT, kA) + bpl + skipped + use;
+    CHECK(run(text) == expect(text));
+  }
+}

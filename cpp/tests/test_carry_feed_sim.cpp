@@ -211,10 +211,11 @@ int main(void) {
 }
 
 // A constant plus a carry, or plus its complement, added to or
-// subtracted from a byte, with the carry out of an add. -O compiles each
-// byte-wide one to one `ADC #k` or `SBC #k` with the carry in, and
-// `box` is Ultima I's mon_spawn, whose carry also passes over the clamp
-// of `top`. The operands give both values of the carry.
+// subtracted from a byte, with the carry out of an add. The functions
+// with k = 255 or 127 read the borrow or overflow that a fold to
+// `SBC #k` or `ADC #k` would change, and `box` is Ultima I's mon_spawn,
+// whose carry also passes over the clamp of `top`. The operands give
+// both values of the carry.
 TEST_CASE("carry_feed sim: a constant plus a carry is added or subtracted with the carry in") {
   const std::string source = R"c(
 #include <stdckdint.h>
@@ -292,7 +293,6 @@ uint16_t main(void) {
   const auto pair = [](bool flag, int value) {
     return static_cast<unsigned>((flag ? 0x100 : 0) | (value & 0xFF));
   };
-  // Whether a value is out of the range of an int8_t.
   const auto out_of_int8 = [](int v) { return v < -128 || v > 127; };
   std::uint16_t h = 0;
   const auto mix = [&h](unsigned v) { h = static_cast<std::uint16_t>(h * 31 + v); };

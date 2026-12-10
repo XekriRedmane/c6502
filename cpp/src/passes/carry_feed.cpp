@@ -443,9 +443,7 @@ class FunctionRewriter {
     return j + 2;
   }
 
-  // Tries the consumers that start with the `CLC` or `SEC` at `j`. A
-  // copy that holds k plus the carry is added as `ADC #k`, and one that
-  // holds k plus its complement is subtracted as `SBC #k`.
+  // Tries the consumers that start with the `CLC` or `SEC` at `j`.
   bool consume(std::size_t j, const Copies& c, const std::vector<std::size_t>& drops) {
     const bool clc = isa<ir::ClearCarry>(v_[j]);
     if (clc) {

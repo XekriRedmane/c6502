@@ -590,9 +590,8 @@ f1:
    STA   __local_f1__l1
    LDA   g2
    STA   __local_f1__11
-   LDA   __local_f1__py
    CLC
-   ADC   g2
+   ADC   __local_f1__py
    CLC
    ADC   __local_f1__5
    STA   __local_f1__10

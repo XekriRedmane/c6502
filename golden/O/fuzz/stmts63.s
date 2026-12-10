@@ -228,8 +228,7 @@ f7:
    STA   g1
    LDA   __zpabi_mix__v_1
    STA   g1+1
-   LDA   __zpabi_mix__v_0
-   ORA   __zpabi_mix__v_1
+   ORA   __zpabi_mix__v_0
    BEQ   .if_else@3
    LDY   #$01
    LDA   (__zpabi_f7__pp9_0),Y

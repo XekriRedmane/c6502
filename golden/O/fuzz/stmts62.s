@@ -399,13 +399,10 @@ f18:
    ROL
    ASL   __local_f18__0
    ROL
-   STA   __local_f18__1
-   LDA   __local_f18__0
-   STA   g4
-   LDA   __local_f18__1
+   LDX   __local_f18__0
+   STX   g4
    STA   g4+1
-   LDA   __local_f18__0
-   ORA   __local_f18__1
+   ORA   __local_f18__0
    BEQ   .if_end@3
    LDA   z5
    BMI   .sx_neg@14

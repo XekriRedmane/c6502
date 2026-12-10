@@ -462,8 +462,7 @@ f2:
    STA   __local_f2__box4
    LDA   __local_f2__l0_1
    STA   __local_f2__box4+1
-   LDA   __local_f2__l0_0
-   ORA   __local_f2__l0_1
+   ORA   __local_f2__l0_0
    ORA   __local_f2__l0_2
    ORA   __local_f2__l0_3
    BEQ   .and_false@16

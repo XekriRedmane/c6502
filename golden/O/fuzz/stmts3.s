@@ -465,9 +465,9 @@ f29:
    JSR   mul8
    LDA   HARGS+2
    STA   g3
-   LDA   z6
+   EOR   #$FF
    SEC
-   SBC   HARGS+2
+   ADC   z6
    STA   __zpabi_mix__v_0
    LDA   z6+1
    SBC   #$00

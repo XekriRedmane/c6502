@@ -449,8 +449,7 @@ f2:
    STA   __local_f2__9
    LDA   g0
    STA   __local_f2__8
-   LDA   __local_f2__p0
-   EOR   g0
+   EOR   __local_f2__p0
    PHA
    LDA   __local_f2__9
    ORA   #$01

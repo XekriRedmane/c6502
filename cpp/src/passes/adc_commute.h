@@ -7,7 +7,9 @@ namespace c6502::passes {
 
 // Drops the `LDA mem` of each `STA temp; ...; LDA mem; [CLC|SEC]; ADC
 // temp; [STA mem]` in the program's functions, rewriting the `ADC temp`
-// (or `AND temp`, `ORA temp`, `EOR temp`) to read `mem`, rewrites the
+// (or `AND temp`, `ORA temp`, `EOR temp`) to read `mem`, and the same
+// with `LDA temp` for `STA temp`, as in `LDA x; CMP #10; LDA #9; ADC x`
+// from `ckd_add(&r, x, 9 + (x >= 10))`. It rewrites the
 // operation of each `LDA mem; STA temp; TXA|TYA; [CLC|SEC]; ADC temp`
 // to read `mem` as well, drops the `LDA mem` of each `.L: LDA mem;
 // [CLC|SEC]; ADC temp` that every way into `.L` reaches just after a

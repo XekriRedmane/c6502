@@ -766,8 +766,7 @@ f1:
    STA   __local_f1__l2_3
    LDA   g0+1
    STA   __local_f1__2
-   LDA   g0
-   ORA   g0+1
+   ORA   g0
    BEQ   .lnot_true@28
    LDA   #$00
    BEQ   .lnot_end@29

@@ -169,9 +169,9 @@ f7:
    PHA
    LDA   g2
    PHA
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   g2
+   ADC   #$00
    STA   g2
    PLA
    SBC   g2+1

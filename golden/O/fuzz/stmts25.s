@@ -461,8 +461,7 @@ main:
    STA   z3
    LDA   __zpabi_mix__v_0
    STA   z3+1
-   LDA   __zpabi_mix__v_1
-   ORA   __zpabi_mix__v_0
+   ORA   __zpabi_mix__v_1
    BEQ   .if_else@7
    JSR   fin0@run3
    STA   __zpabi_mix__v_1

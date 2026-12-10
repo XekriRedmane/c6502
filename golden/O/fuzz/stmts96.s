@@ -542,8 +542,7 @@ main:
    STA   gs4+2
    LDA   __zpabi_mix__v_0
    STA   gs4+3
-   LDA   __zpabi_mix__v_1
-   ORA   __zpabi_mix__v_0
+   ORA   __zpabi_mix__v_1
    BEQ   .if_else@11
    LDX   #>__local_main__l27
    LDA   #<__local_main__l27

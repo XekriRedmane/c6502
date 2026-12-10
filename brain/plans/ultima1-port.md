@@ -472,10 +472,14 @@ so the mixed -O link check can't see them.
 
 On 9 Dec 2026 Robert asked for four optimizations of `mon_spawn`'s
 `ckd_` chain, made one at a time: the fold of `x + (k + cmp)` into
-one ADC's carry-in (merged in 4b4270a5), the store of a `ckd_` result
-straight into its destination, the cancelling of two `EOR #1`s with
-instructions between them that leave A and the flags alone, and the
-fold of `a - k - !c` into one `SBC`. `ckd_add(&sr, x, -128 + (y >=
+one ADC's carry-in (4b4270a5), the store of a `ckd_` result straight
+into its destination (bc631b0b), `eor_cancel` for two `EOR #imm`s with
+nothing between them that touches A (24a37b9a), and the fold of `a -
+(k + !c)` into one `SBC` with the carry walk passing a forward branch
+(dfc71b89). `mon_spawn` went from 249 to 212 bytes and out_world.c
+from 1,581 to 1,544, and its box now matches the original's code.
+`x - (k + (y >= n))` still isn't one `SBC #k`, because that needs the
+compare reversed so that C holds `y < n`. `ckd_add(&sr, x, -128 + (y >=
 10))` takes the 32-bit path although its operand fits in `int8_t`,
 which suggests `form_range` doesn't handle a negative constant. The
 same function's `cell_rand` loop shuffles A, X, and Y through the

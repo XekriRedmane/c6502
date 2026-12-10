@@ -224,9 +224,18 @@ struct Translator {
   void translate_var_init(const c99::Type_var_decl& vd, Instrs& instrs);
   Val translate_builtin(const c99::FunctionCall& exp, Instrs& instrs);
   Val translate_ckd(const c99::FunctionCall& exp, Instrs& instrs);
+  // Where a checked builtin writes its result: the variable `var`, or
+  // else the address in `ptr` (`result_place`).
+  struct ResultPlace {
+    std::optional<std::string> var;
+    std::optional<Val> ptr;
+    bool is_volatile = false;
+  };
+  ResultPlace result_place(const Exp& ptr_exp, Instrs& instrs);
+  void store_result(const ResultPlace& place, const Val& v, Instrs& instrs);
   Val translate_wide_ckd(std::string_view name, const Val& a, const Type& a_t, const Val& b,
-                         const Type& b_t, const Type& r_t, const Val& result_ptr,
-                         bool result_volatile, Instrs& instrs);
+                         const Type& b_t, const Type& r_t, const ResultPlace& place,
+                         Instrs& instrs);
   Val translate_stdbit(const c99::FunctionCall& exp, std::string_view operation, Instrs& instrs);
   Val stdbit_count_result(const tac::Var& n, const Type& result_t, Instrs& instrs);
 

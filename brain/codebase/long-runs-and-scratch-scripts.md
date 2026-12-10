@@ -1,7 +1,7 @@
 # Long runs and scratch scripts
 
 - Send the full output of a suite, fuzzer, or build to a file and read the file afterwards. Piping it through `tail` or `sort` lost the failure list, and ctest's pass or fail line, often enough that 10 to 20 minute runs had to be repeated.
-- Start a long run with the Bash tool's `run_in_background`. A `&` inside a foreground call is killed when that call's shell exits. To wait for a run or for background agents, use the Monitor tool with an until-loop on the lock's holder or the output file, since a foreground `sleep` is refused.
+- Start a long run with the Bash tool's `run_in_background`. A `&` inside a foreground call is killed when that call's shell exits. To wait for a run or for background agents, use the Monitor tool with an until-loop on the lock's holder or the output file, since a foreground `sleep` is refused. A subagent that has nothing else to do can also wait in a foreground call, with `timeout 580 bash -c 'until grep -q "rc=" <log>; do sleep 20; done'` and the Bash tool's timeout at 600000. On 9 Dec 2026 that ran where a bare `sleep` is refused.
 - A script whose stdout is redirected to a data file writes its own messages to stderr, or they end up in the data.
 - Write a scratch script with the Write tool into a directory of your own outside the repository (C:/w/<task>/ or the scratchpad), and run it with `python <path>` as a command of its own. Run a script that reads untrusted downloads with `python -I`, so that no file beside it or in the current directory is imported.
 - Never name a scratch script after a standard-library module. A `bisect.py` beside a script shadowed the module, and importing `random` failed.

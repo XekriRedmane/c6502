@@ -224,8 +224,8 @@ struct Translator {
   void translate_var_init(const c99::Type_var_decl& vd, Instrs& instrs);
   Val translate_builtin(const c99::FunctionCall& exp, Instrs& instrs);
   Val translate_ckd(const c99::FunctionCall& exp, Instrs& instrs);
-  // Where a checked builtin writes its result: the variable `var`, or
-  // else the address in `ptr` (`result_place`).
+  // Where a checked builtin writes its result. Exactly one of `var` and
+  // `ptr` is set.
   struct ResultPlace {
     std::optional<std::string> var;
     std::optional<Val> ptr;

@@ -216,10 +216,7 @@ int main(void) {
 }
 
 TEST_CASE("ckd: a result for a variable's address is written to the variable") {
-  // `&r` takes no address, so a local result stays out of memory and
-  // isn't stored through a pointer. `corner` is the shape of mon_spawn in
-  // examples/ultima1/out_world.c, whose two sums went to a temporary and
-  // then to `right` and `top`.
+  // `corner` has the shape of mon_spawn in examples/ultima1/out_world.c.
   const std::string source = R"(
 #include <stdckdint.h>
 volatile unsigned char x = 250, y = 9, h = 0x45;

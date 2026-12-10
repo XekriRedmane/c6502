@@ -2660,8 +2660,7 @@ Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) 
 // points. For `&x` of a variable, that's `x` itself, so that the call
 // doesn't take x's address. No TAC pass turns a store through the
 // address of a scalar local back into a copy, so a local whose address
-// is taken stays in memory, and the result reaches it through a
-// temporary.
+// is taken stays in memory.
 Translator::ResultPlace Translator::result_place(const Exp& ptr_exp, Instrs& instrs) {
   const Type& pointee =
       *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(ptr_exp)))).referenced_type;

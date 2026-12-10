@@ -66,8 +66,6 @@ ckd8:
    LDA   v2
    CMP   #$11
    LDA   #$11
-   ADC   #$00
-   CLC
    ADC   v0
    STA   __local_ckd8__4
    LDA   #$00

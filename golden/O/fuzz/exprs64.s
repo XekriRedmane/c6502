@@ -250,8 +250,6 @@ ckd9:
    TXA
    SBC   #$00
    LDA   #$02
-   ADC   #$00
-   CLC
    ADC   __local_ckd9__v3_0
    STA   __local_ckd9__v3_0
    TXA

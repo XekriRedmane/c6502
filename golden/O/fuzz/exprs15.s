@@ -117,8 +117,6 @@ ckd8:
    LDA   __zpabi_ckd8__v4_1
    SBC   #$00
    LDA   #$13
-   ADC   #$00
-   CLC
    ADC   __local_ckd8__v0_0
    STA   __local_ckd8__6
    TXA

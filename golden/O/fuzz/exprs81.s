@@ -195,8 +195,6 @@ ckd9:
    LDA   __zpabi_ckd9__v5_3
    SBC   #$00
    LDA   #$13
-   ADC   #$00
-   CLC
    ADC   __local_ckd9__v4
    STA   __local_ckd9__v4
    BVC   .vthread@0

@@ -97,8 +97,6 @@ ckd8:
    CMP   #$03
    JSR   ckd8@run0
    LDA   #$0C
-   ADC   #$00
-   CLC
    ADC   v4
    STA   __local_ckd8__7
    LDA   #$00

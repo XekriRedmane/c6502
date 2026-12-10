@@ -261,8 +261,6 @@ ckd10:
    LDA   __zpabi_ckd10__v5_3
    SBC   #$00
    LDA   #$12
-   ADC   #$00
-   CLC
    ADC   __local_ckd10__v0_0
    STA   __local_ckd10__1
    TXA

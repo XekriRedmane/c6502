@@ -285,8 +285,6 @@ ckd10:
    LDA   v2+1
    SBC   #$00
    LDA   #$09
-   ADC   #$00
-   CLC
    ADC   #$03
    STA   __local_ckd10__2
    LDA   #$B8

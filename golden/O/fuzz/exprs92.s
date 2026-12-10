@@ -130,8 +130,6 @@ ckd8:
 
    CMP   #$01
    LDA   #$0A
-   ADC   #$00
-   CLC
    ADC   #$F8
    STA   __local_ckd8__0
    LDA   #$00
@@ -156,12 +154,8 @@ ckd8@tail0:
 ckd9:
    SUBROUTINE
 
-   STA   __local_ckd9__v2
    CMP   #$0E
-   LDA   #$09
-   ADC   #$00
-   CLC
-   ADC   __local_ckd9__v2
+   ADC   #$09
    STA   __local_ckd9__3
    LDA   #$00
    ADC   #$00

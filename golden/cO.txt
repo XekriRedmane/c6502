@@ -16904,9 +16904,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 23c41de9a8853cd46e314c93402514d25e1fec77316d7694485dcdb608e53692 7700
+file prog_t sha256 8938af651616e69ae9a27b781b173b446ff427154b46e42658ba9208c85e9103 7696
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 94ecceed2a486f2844e8ab9d4f348305fa4640d35d84e7f15577728146af837a 19464
+file unit.o sha256 020d172487aeb77089056204fbbcf29e479029d42fefde64709e2a8b2027617e 19440
 end
 job golden/fuzz/exprs4.c
 run ["c6502", "golden/fuzz/exprs4.c", "-c", "-O", "-o", "unit.o"]
@@ -16942,10 +16942,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 f6d9cbb63b1e285aacb301738c82c6309ffdb718bcafc1e4b62941ec6d84dadd 10532
-file prog_t sha256 1a8b10909cff01bb287b824dc99ebc331440e2170f4ae595292293fedf315dfb 11992
+file prog sha256 d563895e7750e8acf0b221c5367169b32588d45a27a7f70e97d05a254ca980e5 10528
+file prog_t sha256 ad2dfc4c8877a9a93afd18dd7113a15ba828cd61b68c31cbfb3e7f77091f8fab 11988
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 29eee032b335e898f7e57999c15b72db0888158dcecd65b2c22d86c35fc0d710 30192
+file unit.o sha256 9deeb475b630d7d5da67dc527ead30c1d727e9060d1dc7c2407936f85639ea9e 30168
 end
 job golden/fuzz/exprs7.c
 run ["c6502", "golden/fuzz/exprs7.c", "-c", "-O", "-o", "unit.o"]
@@ -16968,10 +16968,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 7fdaba6ed0013621cac1b4a9151dd7c2ac488aa7f86390f471413c3fb1bf4139 6356
-file prog_t sha256 b6c34c5aa8bba772a3d9c1c5227e0a2f171a90f180b4ed808c12e75fc1ed82ed 7936
+file prog sha256 9fafe482939952ce9064bc7243a875949e62684c746b4d09751f6dc3242d2277 6352
+file prog_t sha256 0503899346f980e9c729c0dedf4de11ab3645d63acf3df72ad7b0c6f92465758 7928
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 66283848eb2b6954cc7e69013b467211f3fb3f41f3aa3e28d63deb863c6c1b4f 18028
+file unit.o sha256 afc6e4da949544b317cf01dc5daf5ea957e79de23507215b7569c4e95b0516b7 17920
 end
 job golden/fuzz/exprs9.c
 run ["c6502", "golden/fuzz/exprs9.c", "-c", "-O", "-o", "unit.o"]
@@ -17060,9 +17060,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 bf317038f1323baf427844dd58b56840fea95e4cc5329344c8ca714616dbe90d 12220
+file prog_t sha256 f712620f93534af637baf6e274b0169f5609340cd6f5f9fb29ae8928c8438844 12216
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4a34b905f8342859f421de331cb7b3178d84d1b22060a4db0acc2a7b73c64dff 33016
+file unit.o sha256 17c1b8d69cdf406ed210614f338f29323a8c5c4f3b45763e2d913a7e2934ebe4 32992
 end
 job golden/fuzz/exprs16.c
 run ["c6502", "golden/fuzz/exprs16.c", "-c", "-O", "-o", "unit.o"]
@@ -17086,9 +17086,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=udivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 7428ea0974f2c222bf645b3ec7ffdef3b7fc71ece378612e5d435885c6e69808 13212
+file prog_t sha256 453a0ba6db1ad5b80a8fee82462abcd805b388a465dbcba13c6d093b435e01c0 13208
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 48c494df78e219362b238818121cc03551c1600d425d6ff28ead3ee9b456d7ea 37904
+file unit.o sha256 d00d8d76455d5b853253856358e571b79f8487c9c8fa3e68abe45b941153088b 37880
 end
 job golden/fuzz/exprs18.c
 run ["c6502", "golden/fuzz/exprs18.c", "-c", "-O", "-o", "unit.o"]
@@ -17125,9 +17125,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 e5298e286cc094361455e5d77b527628b63ccdf500f4b347b76dcf045195fc1f 9428
+file prog_t sha256 551fa185990aee7941f4e353879d7ab39f9bffb473f66001e6830d991b9e6645 9424
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7aa507fa785e51526a5f5e73c80e05fd2b0e79fb77c7be24259f14b6cfc044c4 23556
+file unit.o sha256 98ee236fdd7b2b506410f4f4a3376b9ac33542e835957f8adea484a97b1df5f0 23448
 end
 job golden/fuzz/exprs21.c
 run ["c6502", "golden/fuzz/exprs21.c", "-c", "-O", "-o", "unit.o"]
@@ -17176,10 +17176,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 9eddffc8e440ea53ec3315c6055759fb5b58471a99562d1b1f318ac1877b7408 6172
-file prog_t sha256 d956623feca57092ec688aad431020c2a8ee83841a5eb139f536cf84600331b5 7576
+file prog sha256 fe50c62e2bc694912edf0a9fdf3049066d4289a9eeda904db5601fc6625c1447 6168
+file prog_t sha256 701b10d127b2f93b8ed81433c903012cb819441b04863069ea7a789c09bd5261 7576
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4ffb043e7691824999c8827ef9b1f6c6dd3776b97dd9cd1d77477c4062c734a5 17412
+file unit.o sha256 39562c9e0ba17314664166a5620cf0ad0eb73287eede3b57fac88d5e50efee9b 17388
 end
 job golden/fuzz/exprs25.c
 run ["c6502", "golden/fuzz/exprs25.c", "-c", "-O", "-o", "unit.o"]
@@ -17242,9 +17242,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 52ba4f5ca1d3a7a816ca21dd2ea06131a0107edbd09933c74fdb9a1301107317 12276
+file prog_t sha256 291ca2d994bdaa3d7a00089d7f8febb86eabbaf956037450cc1556a67a4a61dc 12276
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9d83577fc24e70a71fa0da3eaaef04de7280e4b4a3f5ceac5079df83dd8427a0 33208
+file unit.o sha256 ef7b5c88a04fbebf8d006da66716c54e4e914746c7431aa4d508f9f26fde3dbd 33184
 end
 job golden/fuzz/exprs30.c
 run ["c6502", "golden/fuzz/exprs30.c", "-c", "-O", "-o", "unit.o"]
@@ -17358,10 +17358,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 f831eb424a8e3e0cbf035f87acddcb63fd1dc3a22a6cedcd3fbb0a6ef0a5f31d 7412
-file prog_t sha256 8df175f689d58de8704c5902e268f1825a2c021839a5b958500b84c016223cf3 8736
+file prog sha256 98e2ff3475ef133eab4614178678817e6848a1aaeefa3272137cace5e4b1c9cd 7412
+file prog_t sha256 eb97e7d18c3a28a84d6df518ee87d41acd6acaaee8e6fe8cdf5b8d88a8e354d6 8736
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b6569335e6f7af98eba1c345acdc846ed75424482fb793b0f23a7d2927d3c06e 26484
+file unit.o sha256 34ced48ebdeef5fa2979b3b28ed496f9935f1456a31827d0fed978852bc4f0bf 26460
 end
 job golden/fuzz/exprs39.c
 run ["c6502", "golden/fuzz/exprs39.c", "-c", "-O", "-o", "unit.o"]
@@ -17514,10 +17514,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a5e412dce428c60faf48a085c5b7e6a3a6ff536c0d243d39b209f1f5bae3660f 8752
-file prog_t sha256 64e8199c70a6f5a6e22ea94cabb0b89782419a295c4eee101cbbc9370fc3578e 9808
+file prog sha256 f0539317564fb39cd1c31115c3b035faf5be7cbbb9cec8d311271a437766462c 8748
+file prog_t sha256 e8eb162142ea7baaf852068f23f1c5aa7a75039fd231098ff398fe4f2a98f3a9 9808
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bbc0085818cf974e1d6d1eca92d64a40c18474c03969a545eba50ef880dd9399 24076
+file unit.o sha256 707b5925f728066ea856e3dde9ae5f600b6584d6d5c0d9016eb3a96a43f0f604 24052
 end
 job golden/fuzz/exprs51.c
 run ["c6502", "golden/fuzz/exprs51.c", "-c", "-O", "-o", "unit.o"]
@@ -17592,10 +17592,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 d3200eda6b317d79be7ca5f9e5194a52c3ec84b3e6a0acaa87239172f28ee647 7280
-file prog_t sha256 be3e0ea5f2456ed93c3e032575b4d6f4c09417626effa87b736be32c73c48678 8792
+file prog sha256 a776f71db03d7f084e5b965d2a2126fc39bc998088fa068be8c111b9ba83d9dc 7280
+file prog_t sha256 c66aa6fdbd4ef7d0a389f104e5d2572d0332fe0ee6fb6591fd381f47be6052f8 8792
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ccf1a9f16e8abeaf9f35293149826b2e09367c2e44cfc56f32cfa1b3a15cf888 21260
+file unit.o sha256 19364d818ed78b1cdd1632088141ded7b37234b26affee9439f6e52a2657832a 21236
 end
 job golden/fuzz/exprs57.c
 run ["c6502", "golden/fuzz/exprs57.c", "-c", "-O", "-o", "unit.o"]
@@ -17697,9 +17697,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 c36a7d25cb95e8ac578af1d6bc765c92595d29ab2013486d953d3dd402028ca7 10660
+file prog_t sha256 8c7d7aff9a705c699a152581bad969e3daac70f7fceccdcbc6077cbd3a15f490 10660
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2187335a14583788d917ba1d6c735c9c418bf0124d88a9387223ee4ccac90b13 29708
+file unit.o sha256 f63f1fecce3274bb7c7a5f7bd98a5adf712ef9e5b92a824f2d6ba9a89c930480 29684
 end
 job golden/fuzz/exprs65.c
 run ["c6502", "golden/fuzz/exprs65.c", "-c", "-O", "-o", "unit.o"]
@@ -17723,9 +17723,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=udivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 32c18119d331005354814d76486511a7d62df60d3c47c1bfbf09d18a9df7b6f3 7656
+file prog_t sha256 fb3e6711db66ec463eeaf8c0c90bf63efd56f13547199bc92e67824ba2da36d8 7656
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5774c98501b28ef5b415b124e8a92db9f14180967ace5854fa0f85732cead961 18636
+file unit.o sha256 a2c50a578a5721f37fbfa0de73748d930d8d5875b9183bfd2b3af94988845fec 18612
 end
 job golden/fuzz/exprs67.c
 run ["c6502", "golden/fuzz/exprs67.c", "-c", "-O", "-o", "unit.o"]
@@ -17762,9 +17762,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 4dc9a94feb16182327c589cc7554a587341307e9441204d47ccd00f0c34e6ee4 10500
+file prog_t sha256 9124a204136dc3e58b3f33ee83ab9dcc0b72121d02e42b9198d490a59426ae2f 10496
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3732c188c9aed677d6fa93d4ddfa3ab79929609bf954cc813f4bfeb1ed4d4177 28860
+file unit.o sha256 048b9f526fc03d0d74e4bceafacbd7c258da70c31aabd094a524b2f628f40a64 28836
 end
 job golden/fuzz/exprs70.c
 run ["c6502", "golden/fuzz/exprs70.c", "-c", "-O", "-o", "unit.o"]
@@ -17878,10 +17878,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 591e1e048da486832017237030fcd42dbf5936b2148c50c16560de38b2d0bd94 5900
-file prog_t sha256 fd4dae610d727f24cf1d0af8d5d9856eec2c4114d82520ba17a2c89c69d733b3 7500
+file prog sha256 425adb3e561deea40edd72596b6e082983ae2c3578d5e919f2fbb931b4fa125a 5896
+file prog_t sha256 f479348db383f9004ce525f0796771c3976fb706becc26d6d1a83baa681797fa 7496
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 10fc57e681e062ad3e991d1a4ea0da2685404db6ea40f91f200454c917dee21c 17488
+file unit.o sha256 bad8502118aad79251420374765c5470439f418a7c5f3e5074c172523ac8a8b4 17464
 end
 job golden/fuzz/exprs79.c
 run ["c6502", "golden/fuzz/exprs79.c", "-c", "-O", "-o", "unit.o"]
@@ -17918,9 +17918,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 9f00c653b34230177c112c09970a650504647a36c179220366103a03c6ec9c5b 12452
+file prog_t sha256 1ca56c234618a3cfcc9f80f4519b188d274ba435ae529b0f49f04908a22f0447 12452
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 430b99b8bb775f70d980913d220e853f0cf2730555f5ff55a65370ed3262f36c 30436
+file unit.o sha256 630f915fbe2589aa88dc59e3ac1a74f5a1589347a467552560b742a0e95c1f02 30412
 end
 job golden/fuzz/exprs82.c
 run ["c6502", "golden/fuzz/exprs82.c", "-c", "-O", "-o", "unit.o"]
@@ -17957,9 +17957,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog_t sha256 6ee21b6c2656164aa282a22bc17537bee1b9eb9b218b52d5864723b7a9d02a97 10492
+file prog_t sha256 1e4651f0e32faa461696cbcdb5bd9adf6986e4cfdf199357f583a1d84ca647c8 10488
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4b5ba37bfc74bed1e802f97a0b74e7e3bff6b69f2d47226974cce8448b7a0a2f 30148
+file unit.o sha256 926005e77a0368e5a7a38f4bd6b79c23a35ef1cc25539add4b2ba382da26a2e4 30124
 end
 job golden/fuzz/exprs85.c
 run ["c6502", "golden/fuzz/exprs85.c", "-c", "-O", "-o", "unit.o"]
@@ -17995,10 +17995,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 86c1c18b5374d5008332b83085e27e7f79846f86dd6da0b61e960c76e9b674cc 7588
-file prog_t sha256 43c3df269ef10eaa5efb9a625b222a542c1f9711b61378986137d8e754e53699 7732
+file prog sha256 21bdf77254f78fa396027d4fa51492c778f47f130bcfa41dc0e97957a5bc5a79 7584
+file prog_t sha256 9d45582762a363b97bbce1a8d5b50e2ecdc3eeaf9cd0b7c291a38a6e92114b77 7728
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 67fd0a4a20d9d9e67b836b8016b4bc1f099491ce2baa7878dabfddefff800f11 20548
+file unit.o sha256 5a2750743ffef2e03b89f382d58642f815643393bdd01d614cae99c93b2d38ea 20524
 end
 job golden/fuzz/exprs88.c
 run ["c6502", "golden/fuzz/exprs88.c", "-c", "-O", "-o", "unit.o"]
@@ -18061,9 +18061,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `mul64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=sdivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 e442154cac1b73dd99f43c05cd238d3652e298351e501f7c709b952a476badef 12292
+file prog_t sha256 30da65e8efb522a088f0b01a4f7ea85798e5d70dd54dd27978402a8a2f4c603b 12284
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5de6ff40e5e07662f98761c9e2aec542a29374c9fd19acb926391c84416468d8 34360
+file unit.o sha256 890965dfba297ab02781fd7cea0a48c43230b3446c0873558650c68f36d7ea95 34232
 end
 job golden/fuzz/exprs93.c
 run ["c6502", "golden/fuzz/exprs93.c", "-c", "-O", "-o", "unit.o"]
@@ -18073,10 +18073,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 64e2f99b566b368c38bed2d95d6e8ac17fefa950a78a20056aa7833a037287bc 9480
-file prog_t sha256 1dc4da98f93991391c62a4bb94753846ed815f588b7892e135b3edadca300d99 10536
+file prog sha256 40715b7e439985c4283566cdb0e86755d1825c4e8404fad397fca3f1ecef75ac 9476
+file prog_t sha256 f718b710df2d20b717a2f81eb05c174973d771ae7a3c2afe7a98ba174879f63b 10532
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f7b262377b5012b2a8fd535585d541a0b01e9d0771e82ba00c949ea26425dd58 25928
+file unit.o sha256 e346834a2fe96f215b0f416e1903df6a724393ae61da14878547c8aad22b7112 25904
 end
 job golden/fuzz/exprs94.c
 run ["c6502", "golden/fuzz/exprs94.c", "-c", "-O", "-o", "unit.o"]
@@ -18125,10 +18125,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 60a1651852be1aed5ea7a99e54651663ef020b0c67746b0b634ef5acd2f63d29 7428
-file prog_t sha256 26961fb74008cc74ae9b11e4048bf3986fdec61caaea1be57d7d8ca28f44fc5e 9084
+file prog sha256 a7c44ca917cd805c7bc0f2d366fb9b0160215e1135b14422e8afa723c240afc0 7428
+file prog_t sha256 d9701de92d0518d10397c72c77619ce76824edf316f11d69fdee5bd8c95d6716 9084
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c8dd85f0808b9aaa0bf54941c9f7c1be202872dd88659353182e4a5e5f6d3ad2 20656
+file unit.o sha256 11ab6a1acba946c76b8826f20b0a53dccafacbe66ef0e64158f10b86ac093823 20632
 end
 job golden/fuzz/exprs98.c
 run ["c6502", "golden/fuzz/exprs98.c", "-c", "-O", "-o", "unit.o"]
@@ -18139,9 +18139,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `sdivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x9000", "--defsym=sdivmod64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 1555d141f2f981ea67da9e94331d04c32c217be94f171e678cd997cbd2ca6762 9984
+file prog_t sha256 7d9822a6a66b6e9b5949e2dd5dc418e6afffffdb249ce5557767562989f89c24 9984
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 832c517e207c1b8c0369edad1b86e1a646b6359950af209cd58624f0969354d3 28336
+file unit.o sha256 8b4ebd8058044cdd796bb61e6c77ea1606b273712baf2de0d8f749b3d5b03e1f 28312
 end
 job golden/fuzz/exprs99.c
 run ["c6502", "golden/fuzz/exprs99.c", "-c", "-O", "-o", "unit.o"]

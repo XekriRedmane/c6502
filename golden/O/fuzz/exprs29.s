@@ -443,8 +443,6 @@ ckd11:
    LDA   __zpabi_ckd11__v4_3
    SBC   #$00
    LDA   #$05
-   ADC   #$00
-   CLC
    ADC   __zpabi_ckd11__v4_0
    STA   __local_ckd11__7
    LDA   #$00

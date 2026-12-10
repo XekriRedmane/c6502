@@ -133,8 +133,6 @@ ckd9:
    LDA   __zpabi_ckd9__v4_3
    SBC   #$00
    LDA   #$0A
-   ADC   #$00
-   CLC
    ADC   __zpabi_ckd9__v4_0
    STA   __local_ckd9__2
    LDA   __zpabi_ckd9__v4_1

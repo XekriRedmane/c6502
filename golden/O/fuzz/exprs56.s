@@ -180,8 +180,6 @@ ckd11:
    TXA
    SBC   #$00
    LDA   #$03
-   ADC   #$00
-   CLC
    ADC   #$FF
    STA   __local_ckd11__2
    LDA   #$00

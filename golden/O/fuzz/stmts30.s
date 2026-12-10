@@ -624,9 +624,9 @@ main:
    JSR   f8
    LDX   __local_main__16
    INC   ga6,X
-   LDA   __local_main__17
+   LDA   ga6,X
    CLC
-   ADC   ga6,X
+   ADC   __local_main__17
    STA   g1
    LDA   __local_main__17
    ORA   __local_main__17

@@ -61,7 +61,6 @@ __local_mix__2	EQU	$9B
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
-; item fin2@run2 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
 ; item f13 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -222,17 +221,11 @@ fin2:
 .sx_done@7:
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   JSR   fin2@run2
-   STA   __zpabi_mix__v_1
-   JMP   mix
-
-fin2@run2:
-   SUBROUTINE
-
    LDA   gs6+2
    STA   __zpabi_mix__v_0
    LDA   gs6+3
-   RTS
+   STA   __zpabi_mix__v_1
+   JMP   mix
 
 f7:
    SUBROUTINE
@@ -386,7 +379,9 @@ f7:
    LDA   __zpabi_mix__v_0
    RTS
 .case@3:
-   JSR   fin2@run2
+   LDA   gs6+2
+   STA   __zpabi_mix__v_0
+   LDA   gs6+3
    STA   __local_f7__1
    INC   __zpabi_mix__v_0
    BNE   .inc_done@0
@@ -396,8 +391,7 @@ f7:
    STA   gs6+2
    LDA   __local_f7__1
    STA   gs6+3
-   LDA   __zpabi_mix__v_0
-   ORA   __local_f7__1
+   ORA   __zpabi_mix__v_0
    BNE   .switch@2_break
    LDA   ga5+4
    SEC

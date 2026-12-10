@@ -327,9 +327,8 @@ main:
    STA   __local_main__7
    STA   __local_main__8
    LDY   #$00
-.loop@22_start:
-   CPY   #$03
-   BCS   .loop@22_break
+   CLC
+.main@rot@1:
    LDA   __local_main__l21
    LDX   __local_main__6
    STX   __zpabi_mix__v_0
@@ -367,13 +366,12 @@ main:
    STA   gs5+8
    LDA   __zpabi_mix__v_1
    STA   gs5+5
-   LDA   #$E4
    CLC
-   ADC   __zpabi_mix__v_1
+   ADC   #$E4
    STA   g2
    INY
-   JMP   .loop@22_start
-.loop@22_break:
+   CPY   #$03
+   BCC   .main@rot@1
    LDA   __local_main__l21
    STA   __zpabi_mix__v_0
    LDA   __local_main__6
@@ -391,7 +389,7 @@ main:
    ADC   g1
    STA   __zpabi_mix__v_0
    LDA   #$00
-   ADC   g1+1
+   ADC   #$00
    STA   __zpabi_mix__v_1
    LDA   gs5+1
    CMP   __zpabi_mix__v_0
@@ -408,7 +406,7 @@ main:
    SEC
    SBC   #$81
    STA   __zpabi_mix__v_0
-   LDA   g1+1
+   LDA   #$00
    SBC   #$00
    STA   __zpabi_mix__v_1
    STA   g1+1

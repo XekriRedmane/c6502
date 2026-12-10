@@ -444,8 +444,6 @@ ckd11:
    LDA   v0+3
    SBC   #$00
    LDA   #$0F
-   ADC   #$00
-   CLC
    ADC   v4
    STA   __local_ckd11__2
    LDA   v4+1

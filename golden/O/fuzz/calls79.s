@@ -449,8 +449,7 @@ f1:
 
    LDA   g1
    STA   $86
-   LDA   #$E8
-   ORA   g1
+   ORA   #$E8
    STA   $85
    CLC
    SBC   $86

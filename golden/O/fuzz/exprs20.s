@@ -212,12 +212,8 @@ ckd10:
 ckd11:
    SUBROUTINE
 
-   STA   __local_ckd11__v1
    CPX   #$0B
-   LDA   #$0F
-   ADC   #$00
-   CLC
-   ADC   __local_ckd11__v1
+   ADC   #$0F
    STA   __local_ckd11__0
    LDA   #$00
    ADC   #$00

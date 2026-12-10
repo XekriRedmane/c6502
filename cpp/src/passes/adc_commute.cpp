@@ -179,15 +179,28 @@ struct Match {
   ir::Type_operand mem;
 };
 
+// Returns whether `instr` is `Mov(<ZP|Data>, Reg(A))` and isn't
+// volatile.
+bool is_lda(const ir::Type_instruction& instr) {
+  const auto* m = as<ir::Mov>(instr);
+  return m != nullptr && !m->is_volatile && is_reg_a(m->dst) && isa<ir::ZP, ir::Data>(m->src);
+}
+
 // Returns the match of the pattern starting at `instrs[i]`, with the
-// spill at `i`.
+// spill at `i`. A load `LDA temp` there leaves A holding `temp` as the
+// spill does, and starts a window only when the band reads A. A load
+// that nothing reads would otherwise be dropped later, and the rewrite
+// would keep it.
 std::optional<Match> try_match(const Instructions& instrs, std::size_t i,
                                const AsmContext& ctx) {
   const std::size_t n = instrs.size();
-  if (!is_sta(instrs[i])) {
+  const bool load = is_lda(instrs[i]);
+  if (!is_sta(instrs[i]) && !load) {
     return std::nullopt;
   }
-  const ir::Type_operand& temp = std::get<ir::Mov>(instrs[i]).dst;
+  const auto& spill = std::get<ir::Mov>(instrs[i]);
+  const ir::Type_operand& temp = load ? spill.src : spill.dst;
+  bool band_reads_a = false;
   std::size_t j = i + 1;
   while (true) {
     if (j >= n) {
@@ -199,7 +212,11 @@ std::optional<Match> try_match(const Instructions& instrs, std::size_t i,
     if (!is_preserving(instrs[j], temp, ctx)) {
       return std::nullopt;
     }
+    band_reads_a = band_reads_a || reads_a(instrs[j]);
     ++j;
+  }
+  if (load && !band_reads_a) {
+    return std::nullopt;
   }
   const ir::Type_operand& mem = std::get<ir::Mov>(instrs[j]).src;
   std::size_t k = j + 1;

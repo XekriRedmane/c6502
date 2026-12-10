@@ -282,8 +282,7 @@ f15:
    STA   ga6+4
    LDA   __local_f15__1
    STA   ga6+5
-   LDA   __local_f15__0
-   ORA   __local_f15__1
+   ORA   __local_f15__0
    BEQ   .if_end@2
    LDA   __zpabi_f15__p17_0
    EOR   #$FF

@@ -120,8 +120,6 @@ ckd9:
    LDA   v5+1
    SBC   #$00
    LDA   #$0E
-   ADC   #$00
-   CLC
    ADC   v4
    STA   __local_ckd9__4
    LDA   #$00

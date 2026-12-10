@@ -194,12 +194,8 @@ ckd10:
 ckd11:
    SUBROUTINE
 
-   STA   __local_ckd11__v3
    CMP   #$01
-   LDA   #$12
-   ADC   #$00
-   CLC
-   ADC   __local_ckd11__v3
+   ADC   #$12
    STA   __local_ckd11__7
    JSR   ckd11@run0
    STA   __local_ckd11__6

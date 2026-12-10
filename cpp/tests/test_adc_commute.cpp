@@ -100,6 +100,12 @@ TEST_CASE("adc_commute reads mem in the operation and drops the load") {
     CHECK(run(sta(zp(0x80)) + lda("Imm(16)") + kClc + adc(zp(0x80)) + sta(data("r"))) ==
           expect(sta(zp(0x80)) + kClc + adc("Imm(16)") + sta(data("r"))));
   }
+  SUBCASE("a load of the byte in place of the spill, with a compare between") {
+    // `ckd_add(&r, x, 9 + (x >= 10))`, whose compare leaves A alone.
+    const string cmp = "Compare(Reg(A) Imm(10)) ";
+    CHECK(run(lda(data("x")) + cmp + lda("Imm(9)") + adc(data("x")) + sta(data("r"))) ==
+          expect(lda(data("x")) + cmp + adc("Imm(9)") + sta(data("r"))));
+  }
   SUBCASE("a constant on the left of ORA") {
     CHECK(run(sta(zp(0x80)) + lda("Imm(128)") + or_(zp(0x80)) + sta(data("r"))) ==
           expect(sta(zp(0x80)) + or_("Imm(128)") + sta(data("r"))));
@@ -171,6 +177,11 @@ TEST_CASE("adc_commute leaves other shapes alone") {
       sta(zp(0x80)) + "Mov(Data(\"M\" 0) Reg(A) true) " + adc(zp(0x80)) + sta(data("M")),
       // A volatile spill.
       "Mov(Reg(A) ZP(128 0) true) " + lda(data("M")) + adc(zp(0x80)) + sta(data("M")),
+      // A volatile load in place of the spill.
+      "Mov(ZP(128 0) Reg(A) true) " + lda("Imm(9)") + adc(zp(0x80)) + sta(data("M")),
+      // A load in place of the spill that nothing reads, which a later
+      // pass drops, as before `-dy`'s `LDA #0; SEC; SBC dy`.
+      lda(data("dy")) + lda("Imm(0)") + kSec + "Sub(Data(\"dy\" 0) Reg(A)) " + sta(data("dy")),
       // An SBC of a byte other than the spill.
       sta(zp(0x80)) + lda(data("M")) + kSec + "Sub(ZP(129 0) Reg(A)) " + sta(data("M")),
       // A label in the band would need an analysis across blocks.

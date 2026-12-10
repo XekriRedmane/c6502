@@ -292,8 +292,6 @@ ckd11:
    LDA   __zpabi_ckd11__v1_3
    SBC   #$00
    LDA   #$11
-   ADC   #$00
-   CLC
    ADC   __zpabi_ckd11__v1_0
    STA   __local_ckd11__7
    LDA   __zpabi_ckd11__v1_1

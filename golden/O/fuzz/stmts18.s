@@ -660,14 +660,13 @@ main:
    LDA   gs8+1
    SEC
    SBC   #$01
-   STA   __local_main__0
    BCS   .carry_inc@1
    DEC   gs8+2
 .carry_inc@1:
    STA   gs8+1
-   LDA   #$00
+   EOR   #$FF
    SEC
-   SBC   __local_main__0
+   ADC   #$00
    AND   #$07
    CMP   #$01
    BEQ   .sink@0

@@ -104,6 +104,59 @@ TEST_CASE("carry_feed sim: each sum with its carry kept in the flag gives its va
   }
 }
 
+// A `ckd_add` whose second operand is a constant plus a compare, which
+// -O compiles to the compare and one `ADC` of the constant. The carry
+// or overflow out of that `ADC` is the result of `ckd_add`.
+TEST_CASE("carry_feed sim: ckd_add of a constant plus a compare reports its overflow") {
+  const std::string source = R"c(
+#include <stdckdint.h>
+#include <stdint.h>
+#include <stdbool.h>
+uint8_t r;
+int8_t sr;
+uint16_t add9(uint8_t x) { bool c = ckd_add(&r, x, 9 + (x >= 10)); return c << 8 | r; }
+uint16_t add254(uint8_t x, uint8_t y) { bool c = ckd_add(&r, x, (y >= 10) + 254); return c << 8 | r; }
+uint16_t add126(int8_t x, uint8_t y) {
+    bool c = ckd_add(&sr, x, 126 + (y >= 10));
+    return c << 8 | (uint8_t)sr;
+}
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 9, 10, 11, 0x7E, 0x7F, 0x80, 0x81, 0xF5, 0xF6, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 13; i++) {
+        h = h * 31 + add9(vs[i]);
+        for (uint8_t j = 0; j < 13; j++) {
+            h = h * 7 + add254(vs[i], vs[j]);
+            h = h * 3 + add126((int8_t)vs[i], vs[j]);
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0, 1, 9, 10, 11, 0x7E, 0x7F, 0x80, 0x81, 0xF5, 0xF6, 0xFE, 0xFF};
+  std::uint16_t h = 0;
+  for (const std::uint8_t x : vs) {
+    const unsigned s9 = x + 9u + (x >= 10 ? 1u : 0u);
+    h = static_cast<std::uint16_t>(h * 31 + ((s9 > 0xFF ? 1u : 0u) << 8 | (s9 & 0xFF)));
+    for (const std::uint8_t y : vs) {
+      const unsigned s254 = x + 254u + (y >= 10 ? 1u : 0u);
+      h = static_cast<std::uint16_t>(h * 7 + ((s254 > 0xFF ? 1u : 0u) << 8 | (s254 & 0xFF)));
+      const int s126 = static_cast<std::int8_t>(x) + 126 + (y >= 10 ? 1 : 0);
+      const unsigned over = s126 > 127 ? 1u : 0u;
+      h = static_cast<std::uint16_t>(h * 3 + (over << 8 | (static_cast<unsigned>(s126) & 0xFF)));
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+  const std::string text = codegen(source, Pipeline::kOptimized);
+  CHECK(text.find("ADC   #$09") != std::string::npos);
+  CHECK(text.find("ADC   #$FE") != std::string::npos);
+  CHECK(text.find("ADC   #$7E") != std::string::npos);
+  CHECK(text.find("ADC   #$00") == std::string::npos);
+}
+
 // The shallow loop of a Bresenham line, whose 9-bit `err + dy` is
 // compared with `dx` by the add's carry, run for slopes whose sums
 // cross 255.

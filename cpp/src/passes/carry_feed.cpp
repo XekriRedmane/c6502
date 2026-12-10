@@ -468,13 +468,25 @@ class FunctionRewriter {
     return n;
   }
 
-  // `ADC #0; CLC; ADC m` => `ADC m`, and `SBC #0; SEC; SBC m` => `SBC m`,
-  // when the carry and overflow are dead after.
+  // `ADC #0; CLC; ADC m` => `ADC m`, and `SBC #0; SEC; SBC m` => `SBC m`.
+  // The two give the same A, N, and Z. The carry and overflow out of
+  // `ADC m` differ only when `ADC #0` carries or overflows, so they must
+  // be dead after unless an `LDA #k` just before rules that out. `ADC #0`
+  // carries only from k = $FF and overflows only from $7F, and `SBC #0`
+  // borrows only from 0 and overflows only from $80.
   bool fold_adc0(std::size_t i) {
+    std::optional<long long> k;
+    if (const auto* ld = i > 0 ? mov_at(v_, i - 1) : nullptr; ld != nullptr && ld->dst == kA) {
+      if (const auto* imm = as<ir::Imm>(ld->src)) k = static_cast<long long>(imm->value & 0xFF);
+    }
+    const auto folds = [&](long long carry_from, long long overflow_from) {
+      const bool c_kept = k && *k != carry_from;
+      const bool v_kept = k && *k != overflow_from;
+      return (c_kept || c_dead_at(v_, i + 3)) && (v_kept || v_dead_at(v_, i + 3));
+    };
     if (const auto* a0 = add_at(v_, i); a0 != nullptr && is_imm(a0->src, 0)) {
       if (clc_at(v_, i + 1)) {
-        if (const auto* a = add_at(v_, i + 2);
-            a != nullptr && c_dead_at(v_, i + 3) && v_dead_at(v_, i + 3)) {
+        if (const auto* a = add_at(v_, i + 2); a != nullptr && folds(0xFF, 0x7F)) {
           apply({}, Rewrite{i, i + 3, {ir::Add{.src = a->src, .dst = kA}}});
           return true;
         }
@@ -482,8 +494,7 @@ class FunctionRewriter {
     }
     if (const auto* s0 = sub_at(v_, i); s0 != nullptr && is_imm(s0->src, 0)) {
       if (sec_at(v_, i + 1)) {
-        if (const auto* s = sub_at(v_, i + 2);
-            s != nullptr && c_dead_at(v_, i + 3) && v_dead_at(v_, i + 3)) {
+        if (const auto* s = sub_at(v_, i + 2); s != nullptr && folds(0x00, 0x80)) {
           apply({}, Rewrite{i, i + 3, {ir::Sub{.src = s->src, .dst = kA}}});
           return true;
         }

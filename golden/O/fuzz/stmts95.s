@@ -504,8 +504,7 @@ main:
    STA   z3
    LDA   __local_main__0
    STA   z3+1
-   LDA   __local_main__2
-   ORA   __local_main__0
+   ORA   __local_main__2
    BEQ   .if_end@3
    LDA   z4
    BNE   .carry_inc@2

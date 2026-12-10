@@ -206,6 +206,35 @@ TEST_CASE("carry_feed folds ADC #0 into the next add") {
   CHECK(run(live) == expect(live));
 }
 
+// `ckd_add(&r, y, 9 + c)`, with the carry out of the add read. `LDA #9;
+// ADC #0` can't carry, so one `ADC y` leaves the same carry.
+TEST_CASE("carry_feed folds ADC #0 after a constant into an add whose carry is read") {
+  const std::string tail = mov(kA, kR) + mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
+  SUBCASE("an add") {
+    CHECK(run(mov("Imm(9)", kA) + adc("Imm(0)") + kClc + adc(kY) + tail) ==
+          expect(mov("Imm(9)", kA) + adc(kY) + tail));
+  }
+  SUBCASE("a subtract") {
+    CHECK(run(mov("Imm(9)", kA) + sbc("Imm(0)") + kSec + sbc(kY) + tail) ==
+          expect(mov("Imm(9)", kA) + sbc(kY) + tail));
+  }
+  SUBCASE("a constant that the first ADC or SBC can carry out of stays") {
+    for (const std::string& k : {"Imm(255)", "Imm(0)"}) {
+      const std::string op = k == "Imm(255)" ? adc("Imm(0)") + kClc + adc(kY)
+                                             : sbc("Imm(0)") + kSec + sbc(kY);
+      CHECK(run(mov(k, kA) + op + tail) == expect(mov(k, kA) + op + tail));
+    }
+  }
+  SUBCASE("the overflow stays unless the first add can't overflow") {
+    const std::string bvc = "Branch(VC \"L\") " + mov("Imm(1)", kM) + "Label(\"L\") " + kRet;
+    for (const std::string& k : {"Imm(127)", "Imm(9)"}) {
+      const std::string in = mov(k, kA) + adc("Imm(0)") + kClc + adc(kY) + mov(kA, kR) + bvc;
+      const std::string out = k == "Imm(9)" ? mov(k, kA) + adc(kY) + mov(kA, kR) + bvc : in;
+      CHECK(run(in) == expect(out));
+    }
+  }
+}
+
 // `m = m + y` and `(m + y) >= d` as 9 bits: the carry out of the add
 // is the sum's high byte, kept in t.
 TEST_CASE("carry_feed compares a 9-bit sum with a byte by its carry") {

@@ -224,8 +224,6 @@ ckd11:
    TXA
    SBC   #$00
    LDA   #$06
-   ADC   #$00
-   CLC
    ADC   #$01
    BCS   .or_true@6
    CMP   #$08

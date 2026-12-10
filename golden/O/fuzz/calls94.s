@@ -171,9 +171,8 @@ f2:
    ASL
    LDA   #$00
    ROL
-   EOR   #$01
    SEC
-   EOR   #$FF
+   EOR   #$FE
    ADC   #$00
    STA   $83
    LDA   #$00

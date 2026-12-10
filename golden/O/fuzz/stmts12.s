@@ -292,8 +292,7 @@ f15:
    INC   ga4+31
 .carry_inc@2:
    LDA   __local_f15__6
-   EOR   #$81
-   EOR   #$FF
+   EOR   #$7E
    SEC
    ADC   @10.s21
    TAY

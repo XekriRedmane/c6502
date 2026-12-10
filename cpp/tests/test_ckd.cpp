@@ -268,6 +268,41 @@ int main(void) {
   check_runs(source, 0);
 }
 
+TEST_CASE("ckd: the not of a borrow is the carry, with no EOR") {
+  // The borrow is the carry inverted, and the `!` inverts it again. In
+  // `apart`, the stores of `zz` and `ww` come between the two.
+  const std::string source = R"(
+#include <stdckdint.h>
+unsigned char py = 7, zz, ww, got_t, got_nb;
+unsigned char next(unsigned char q) {
+    unsigned char top;
+    return !ckd_sub(&top, py, q) + top * 2;
+}
+void use(unsigned char t, unsigned char nb) { got_t = t; got_nb = nb; }
+void apart(unsigned char q) {
+    unsigned char t;
+    bool b = ckd_sub(&t, py, q);
+    zz = q;
+    ww = t;
+    use(t, !b);
+}
+int main(void) {
+    int out = 0;
+    if (next(3) != 9) out |= 1;
+    if (next(9) != 252) out |= 2;
+    apart(2);
+    if (got_t != 5 || got_nb != 1 || zz != 2 || ww != 5) out |= 4;
+    apart(8);
+    if (got_t != 255 || got_nb != 0 || ww != 255) out |= 8;
+    return out;
+}
+)";
+  const std::string text = codegen(source, Pipeline::kOptimized);
+  CHECK_FALSE(contains(function_text(text, "next"), "EOR   #$01"));
+  CHECK_FALSE(contains(function_text(text, "apart"), "EOR   #$01"));
+  check_runs(source, 0);
+}
+
 TEST_CASE("ckd: the operand and result types are checked") {
   const auto message = [](const std::string& body) {
     return compile_error(Stage::kTac, "#include <stdckdint.h>\n" + body).message;

@@ -34,6 +34,7 @@
 #include "passes/direct_index_load.h"
 #include "passes/dual_index_promotion.h"
 #include "passes/element_in_place.h"
+#include "passes/eor_cancel.h"
 #include "passes/inc_low_byte_test.h"
 #include "passes/inc_peephole.h"
 #include "passes/index_inc_cmp_y.h"
@@ -271,6 +272,11 @@ std::string run_const_arith_fold(asm_ast::Program input, const AsmContext& ctx,
   return asdl::dump(apply_const_arith_fold(std::move(input), ctx));
 }
 
+std::string run_eor_cancel(asm_ast::Program input, const AsmContext&, const json::Value&,
+                           const json::Value&) {
+  return asdl::dump(apply_eor_cancel(std::move(input)));
+}
+
 std::string run_carry_return_tails(asm_ast::Program input, const AsmContext&,
                                    const json::Value&, const json::Value&) {
   return asdl::dump(apply_carry_return_tails(std::move(input)));
@@ -472,6 +478,7 @@ const std::vector<RegisteredPass>& registered_passes() {
       {"volatile_void_read_cmp", run_volatile_void_read_cmp},
       {"dec_branch_indirect_y_fold", run_dec_branch_indirect_y_fold},
       {"const_arith_fold", run_const_arith_fold},
+      {"eor_cancel", run_eor_cancel},
       {"label_offset_fold", run_label_offset_fold},
       {"carry_recompute_drop", run_carry_recompute_drop},
       {"carry_return_tails", run_carry_return_tails},

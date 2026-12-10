@@ -624,8 +624,6 @@ check:
    EOR   #$80
 .cmp_novf@20:
    JSR   ckd8@run1
-   EOR   #$01
-   EOR   #$01
    CMP   #$01
    BEQ   .if_end@18
    LDA   __local_check__fail_0

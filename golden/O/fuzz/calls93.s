@@ -1015,8 +1015,6 @@ f2:
    ASL
    LDA   #$00
    ROL
-   EOR   #$01
-   EOR   #$01
    STA   $C2
    INY
    STA   (FP),Y

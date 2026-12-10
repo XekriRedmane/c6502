@@ -293,8 +293,9 @@ check:
 .sx_done@7:
    STA   __local_check__6
    LDA   __zpabi_check__v5_1
-   JSR   ckd8@run0
-   EOR   #$01
+   ASL
+   LDA   #$00
+   ROL
    STA   __local_check__fail_0
    TYA
    EOR   __local_check__fail_0

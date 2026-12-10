@@ -59,7 +59,6 @@ __local_ckd11__24	EQU	$A0
 ; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
-; item ckd10@run1 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
@@ -201,7 +200,10 @@ ckd10:
    BVC   .cmp_novf@3
    EOR   #$80
 .cmp_novf@3:
-   JSR   ckd10@run1
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    CLC
    ADC   #$0C
    STA   __local_ckd10__0
@@ -227,15 +229,6 @@ ckd10:
    RTS
 .or_true@4:
    JMP   ckd8@tail0
-
-ckd10@run1:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   RTS
 
 ckd11:
    SUBROUTINE
@@ -269,7 +262,10 @@ ckd11:
    BVC   .cmp_novf@7
    EOR   #$80
 .cmp_novf@7:
-   JSR   ckd10@run1
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    CLC
    ADC   #$02
    STA   __local_ckd11__17
@@ -624,9 +620,11 @@ check:
    BVC   .cmp_novf@21
    EOR   #$80
 .cmp_novf@21:
-   JSR   ckd10@run1
+   ASL
+   LDA   #$00
+   ROL
    SEC
-   EOR   #$FF
+   EOR   #$FE
    ADC   #$00
    STA   __local_check__r_2
    LDA   #$00

@@ -137,7 +137,11 @@ an unsigned result and its overflow flag for a signed one. So
 `ADC` and a branch on the carry. Any other call computes the result in
 a type wide enough to hold it and compares it with the result type's
 limits, and a result that needs more than 64 bits is checked from the
-carry or the product of the 64-bit magnitudes.
+carry or the product of the 64-bit magnitudes. When the first argument
+is `&x` of a variable, the result is written to `x` as an assignment
+would write it, and the call doesn't take the address of `x`, so a
+local `x` can stay out of memory. The checked BCD builtins of
+[builtins.md](builtins.md) treat their first argument the same way.
 
 ## Packed BCD
 

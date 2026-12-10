@@ -2586,14 +2586,12 @@ Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) 
   }
   const bool checked = name == builtin_functions::kBcdCkdAdd || name == builtin_functions::kBcdCkdSub;
   const bool add = name == builtin_functions::kBcdAdd || name == builtin_functions::kBcdCkdAdd;
-  std::optional<Val> result_ptr;
-  bool result_volatile = false;
+  std::optional<ResultPlace> place;
   Type t;
   if (checked) {
-    result_ptr = translate_value(exp.args.at(0), instrs);
+    place = result_place(exp.args.at(0), instrs);
     const Type pointee =
         *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(exp.args.at(0))))).referenced_type;
-    result_volatile = is_volatile_quals(pointee);
     t = strip_quals(pointee);
   } else {
     t = strip_quals(need_type(exp.data_type));
@@ -2654,8 +2652,36 @@ Val Translator::translate_builtin(const c99::FunctionCall& exp, Instrs& instrs) 
   if (!checked) {
     return sum;
   }
-  instrs.push_back(tac::Store{.src = sum, .dst_ptr = *result_ptr, .is_volatile = result_volatile});
+  store_result(*place, sum, instrs);
   return *carry;
+}
+
+// Returns where the result pointer `ptr_exp` of a checked builtin
+// points. For `&x` of a variable, that's `x` itself, so that the call
+// doesn't take x's address. No TAC pass turns a store through the
+// address of a scalar local back into a copy, so a local whose address
+// is taken stays in memory.
+Translator::ResultPlace Translator::result_place(const Exp& ptr_exp, Instrs& instrs) {
+  const Type& pointee =
+      *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(ptr_exp)))).referenced_type;
+  const bool is_vol = is_volatile_quals(pointee);
+  if (const auto* a = std::get_if<c99::AddressOf>(&ptr_exp)) {
+    if (const auto* v = std::get_if<c99::Var>(&*a->exp)) {
+      return ResultPlace{.var = v->name, .is_volatile = is_vol};
+    }
+  }
+  return ResultPlace{.ptr = translate_value(ptr_exp, instrs), .is_volatile = is_vol};
+}
+
+// Writes `v` to `place` as an assignment would.
+void Translator::store_result(const ResultPlace& place, const Val& v, Instrs& instrs) {
+  if (!place.var) {
+    instrs.push_back(tac::Store{.src = v, .dst_ptr = *place.ptr, .is_volatile = place.is_volatile});
+  } else if (volatile_scalar(c99::Var{.name = *place.var})) {
+    write_volatile_var(*place.var, v, instrs);
+  } else {
+    instrs.push_back(tac::Copy{.src = v, .dst = tac::Var{.name = *place.var}});
+  }
 }
 
 namespace {
@@ -2773,11 +2799,9 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   const std::string& name = exp.name;
   const bool add = name == builtin_functions::kCkdAdd;
   const bool mul = name == builtin_functions::kCkdMul;
-  const Val result_ptr = translate_value(exp.args.at(0), instrs);
-  const Type pointee =
-      *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(exp.args.at(0))))).referenced_type;
-  const bool result_volatile = is_volatile_quals(pointee);
-  const Type r_t = strip_quals(pointee);
+  const ResultPlace place = result_place(exp.args.at(0), instrs);
+  const Type r_t = strip_quals(
+      *std::get<c99::Pointer>(strip_quals(need_type(data_type_of(exp.args.at(0))))).referenced_type);
   const Type a_t = strip_quals(need_type(data_type_of(exp.args.at(1))));
   const Type b_t = strip_quals(need_type(data_type_of(exp.args.at(2))));
   const Val a = translate_value(exp.args.at(1), instrs);
@@ -2785,9 +2809,7 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   const Range r_range = *int_range(r_t);
   const bool r_signed = r_range.first < 0;
   const Type bool_t = c99::Bool{};
-  const auto store = [&](const Val& v) {
-    instrs.push_back(tac::Store{.src = v, .dst_ptr = result_ptr, .is_volatile = result_volatile});
-  };
+  const auto store = [&](const Val& v) { store_result(place, v, instrs); };
 
   if (std::holds_alternative<tac::Constant>(a) && std::holds_alternative<tac::Constant>(b)) {
     const asdl::Int x =
@@ -2893,7 +2915,7 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
     }
     return over ? *over : tac_const_val(bool_t, 0);
   }
-  return translate_wide_ckd(name, a, a_t, b, b_t, r_t, result_ptr, result_volatile, instrs);
+  return translate_wide_ckd(name, a, a_t, b, b_t, r_t, place, instrs);
 }
 
 // Lowers a `ckd_add`, `ckd_sub`, or `ckd_mul` whose exact result can
@@ -2915,7 +2937,7 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
 // magnitude of R's minimum.
 Val Translator::translate_wide_ckd(std::string_view name, const Val& a, const Type& a_t,
                                    const Val& b, const Type& b_t, const Type& r_t,
-                                   const Val& result_ptr, bool result_volatile, Instrs& instrs) {
+                                   const ResultPlace& place, Instrs& instrs) {
   const Type u64 = c99::ULongLong{};
   const Type s64 = c99::LongLong{};
   const Type int_t = c99::Int{};
@@ -2935,9 +2957,7 @@ Val Translator::translate_wide_ckd(std::string_view name, const Val& a, const Ty
     return binary(tac::LessThan{}, v, tac_const_val(t, 0), bool_t);
   };
   const auto store = [&](const Val& v) {
-    instrs.push_back(tac::Store{.src = emit_widen_or_narrow(v, u64, r_t, instrs),
-                                .dst_ptr = result_ptr,
-                                .is_volatile = result_volatile});
+    store_result(place, emit_widen_or_narrow(v, u64, r_t, instrs), instrs);
   };
   const std::optional<Val> na = negative(a, a_t);
   const std::optional<Val> nb = negative(b, b_t);

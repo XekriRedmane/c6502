@@ -215,6 +215,59 @@ int main(void) {
   check_runs(source, 0);
 }
 
+TEST_CASE("ckd: a result for a variable's address is written to the variable") {
+  // `corner` has the shape of mon_spawn in examples/ultima1/out_world.c.
+  const std::string source = R"(
+#include <stdckdint.h>
+volatile unsigned char x = 250, y = 9, h = 0x45;
+volatile unsigned int p = 60000, q = 6000;
+static unsigned char st;
+unsigned char clamp_add(unsigned char a, unsigned char b) {
+    unsigned char r;
+    return ckd_add(&r, a, b) ? 255 : r;
+}
+unsigned char clamp_mul(unsigned char a, unsigned char b) {
+    unsigned char r;
+    return ckd_mul(&r, a, b) ? 255 : r;
+}
+int corner(unsigned char px, unsigned char py) {
+    unsigned char right;
+    bool carry = ckd_add(&right, px, 9 + (px >= 10));
+    unsigned char top;
+    carry = !ckd_sub(&top, py, 4 + !carry);
+    return right * 512 + top * 2 + carry;
+}
+int main(void) {
+    unsigned int d;
+    long w;
+    volatile unsigned char v;
+    unsigned char b;
+    int out = 0;
+    if (clamp_add(x, y) != 255 || clamp_add(y, y) != 18) out |= 1;
+    if (clamp_mul(x, y) != 255 || clamp_mul(y, y) != 81) out |= 2;
+    if (ckd_sub(&d, p, q) || d != 54000) out |= 4;
+    if (!ckd_sub(&d, q, p) || d != 11536) out |= 8;
+    if (ckd_add(&w, p, q) || w != 66000) out |= 16;
+    if (!ckd_sub(&v, y, x) || v != 15) out |= 32;
+    if (!ckd_mul(&st, x, x) || st != 36) out |= 64;
+    if (!__c6502_bcd_ckd_add(&b, h, 0x67) || b != 0x12) out |= 128;
+    if (corner(y, y) != 18 * 512 + 4 * 2 + 1) out |= 256;
+    if (corner(250, 2) != 4 * 512 + 254 * 2 + 0) out |= 512;
+    return out;
+}
+)";
+  for (const auto& tl : tac_program(source).program.top_level) {
+    if (const auto* fn = std::get_if<tac_ast::Function>(&tl)) {
+      INFO(fn->name);
+      for (const auto& instr : fn->instructions) {
+        CHECK_FALSE(std::holds_alternative<tac_ast::GetAddress>(instr));
+      }
+    }
+  }
+  CHECK_FALSE(contains(function_text(codegen(source, Pipeline::kOptimized), "clamp_mul"), "),Y"));
+  check_runs(source, 0);
+}
+
 TEST_CASE("ckd: the operand and result types are checked") {
   const auto message = [](const std::string& body) {
     return compile_error(Stage::kTac, "#include <stdckdint.h>\n" + body).message;

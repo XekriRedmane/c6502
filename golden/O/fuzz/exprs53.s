@@ -68,23 +68,19 @@ __local_check__4	EQU	$9A
 __local_ckd11__2	EQU	$9A
 __local_ckd8__2	EQU	$9A
 __local_check__v4	EQU	$9B
-__local_ckd11__3	EQU	$9B
 __local_ckd8__3	EQU	$9B
 __local_ckd8__4	EQU	$9C
-__local_ckd10__6	EQU	$9E
+__local_ckd11__6	EQU	$9E
 __local_ckd10__7	EQU	$9F
 __local_ckd11__7	EQU	$9F
-__local_ckd8__r	EQU	$9F
-__local_ckd10__r	EQU	$A2
-__local_ckd11__r	EQU	$A2
 
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v2_2,__zpabi_check__v2_3,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1,__zpabi_check__v5_2,__zpabi_check__v5_3 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__v4 indirect=false in_cycle=false param_regs=,,,,,,,,,,,,Y,,,,
 ; def ckd params=__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v0_2,__zpabi_ckd__v0_3,__zpabi_ckd__v1_0,__zpabi_ckd__v1_1,__zpabi_ckd__v2_0,__zpabi_ckd__v2_1,__zpabi_ckd__v2_2,__zpabi_ckd__v2_3,__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v4,__zpabi_ckd__v5_0,__zpabi_ckd__v5_1,__zpabi_ckd__v5_2,__zpabi_ckd__v5_3 locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false param_regs=,,,,,,,,,,,,Y,,,,
-; def ckd10 params=__zpabi_ckd10__v0_0,__zpabi_ckd10__v0_1,__zpabi_ckd10__v0_2,__zpabi_ckd10__v0_3 locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3,__local_ckd10__4,__local_ckd10__5,__local_ckd10__6,__local_ckd10__7,__local_ckd10__8,__local_ckd10__9,__local_ckd10__r,__local_ckd10__11,__local_ckd10__12,__local_ckd10__13,__local_ckd10__14,__local_ckd10__15,__local_ckd10__16,__local_ckd10__17 indirect=false in_cycle=false
-; def ckd11 params=__zpabi_ckd11__v2_0,__zpabi_ckd11__v2_1,__zpabi_ckd11__v2_2,__zpabi_ckd11__v2_3 locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3,__local_ckd11__4,__local_ckd11__5,__local_ckd11__6,__local_ckd11__7,__local_ckd11__8,__local_ckd11__9,__local_ckd11__r,__local_ckd11__11 indirect=false in_cycle=false
-; def ckd8 params=__zpabi_ckd8__v5_0,__zpabi_ckd8__v5_1,__zpabi_ckd8__v5_2,__zpabi_ckd8__v5_3 locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2,__local_ckd8__3,__local_ckd8__4,__local_ckd8__5,__local_ckd8__6,__local_ckd8__r,__local_ckd8__8,__local_ckd8__9,__local_ckd8__10 indirect=false in_cycle=false
-; def ckd9 params=__zpabi_ckd9__v0_0,__zpabi_ckd9__v0_1,__zpabi_ckd9__v0_2,__zpabi_ckd9__v0_3 locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__r indirect=false in_cycle=false
+; def ckd10 params=__zpabi_ckd10__v0_0,__zpabi_ckd10__v0_1,__zpabi_ckd10__v0_2,__zpabi_ckd10__v0_3 locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3,__local_ckd10__4,__local_ckd10__5,__local_ckd10__6,__local_ckd10__7 indirect=false in_cycle=false
+; def ckd11 params=__zpabi_ckd11__v2_0,__zpabi_ckd11__v2_1,__zpabi_ckd11__v2_2,__zpabi_ckd11__v2_3 locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3,__local_ckd11__4,__local_ckd11__5,__local_ckd11__6,__local_ckd11__7 indirect=false in_cycle=false
+; def ckd8 params=__zpabi_ckd8__v5_0,__zpabi_ckd8__v5_1,__zpabi_ckd8__v5_2,__zpabi_ckd8__v5_3 locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2,__local_ckd8__3,__local_ckd8__4 indirect=false in_cycle=false
+; def ckd9 params=__zpabi_ckd9__v0_0,__zpabi_ckd9__v0_1,__zpabi_ckd9__v0_2,__zpabi_ckd9__v0_3 locals=__local_ckd9__0,__local_ckd9__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
 ; call ckd -> ckd11
@@ -95,8 +91,7 @@ __local_ckd11__r	EQU	$A2
 ; share member=ckd:__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v0_2,__zpabi_ckd__v0_3 member=ckd10:__zpabi_ckd10__v0_0,__zpabi_ckd10__v0_1,__zpabi_ckd10__v0_2,__zpabi_ckd10__v0_3 member=ckd9:__zpabi_ckd9__v0_0,__zpabi_ckd9__v0_1,__zpabi_ckd9__v0_2,__zpabi_ckd9__v0_3 live=ckd:ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd9
 ; share member=ckd:__zpabi_ckd__v2_0,__zpabi_ckd__v2_1,__zpabi_ckd__v2_2,__zpabi_ckd__v2_3 member=ckd11:__zpabi_ckd11__v2_0,__zpabi_ckd11__v2_1,__zpabi_ckd11__v2_2,__zpabi_ckd11__v2_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11
 ; share member=ckd:__zpabi_ckd__v5_0,__zpabi_ckd__v5_1,__zpabi_ckd__v5_2,__zpabi_ckd__v5_3 member=ckd8:__zpabi_ckd8__v5_0,__zpabi_ckd8__v5_1,__zpabi_ckd8__v5_2,__zpabi_ckd8__v5_3 forward=ckd>ckd8
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd9@run1 section=.text local=true zero=false
 ; item ckd9@run0 section=.text local=true zero=false
@@ -124,26 +119,17 @@ ckd8:
    LDA   #$FF
    SBC   #$00
    STA   __local_ckd8__1
-   LDA   #$00
-   BVC   .ckd_novf@0
+   BVC   .vthread@1
    LDA   #$01
-.ckd_novf@0:
-   TAY
-   LDA   __local_ckd8__3
-   STA   __local_ckd8__r+1
-   LDA   __local_ckd8__2
-   STA   __local_ckd8__r+2
+   BNE   .vthread@3
+.vthread@1:
    LDA   __local_ckd8__1
-   STA   __local_ckd8__r+3
-   TYA
-   BNE   .or_true@0
-   LDA   __local_ckd8__r+3
    CMP   #$FF
    BNE   .or_true@0
-   LDA   __local_ckd8__r+2
+   LDA   __local_ckd8__2
    CMP   #$FF
    BNE   .or_true@0
-   LDA   __local_ckd8__r+1
+   LDA   __local_ckd8__3
    CMP   #$80
    BNE   .or_true@0
    LDA   __local_ckd8__4
@@ -153,11 +139,8 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
+.vthread@3:
    LDX   #$00
    RTS
 
@@ -184,10 +167,10 @@ ckd9:
    CLC
    ADC   __local_ckd9__1
    STA   __local_ckd9__1
-   BVC   .vthread@0
+   BVC   .vthread@2
    LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
+   BNE   .vthread@4
+.vthread@2:
    LDA   __local_ckd9__1
    CMP   #$1E
    BNE   .or_true@2
@@ -196,7 +179,7 @@ ckd9:
    RTS
 .or_true@2:
    LDA   #$01
-.vthread@1:
+.vthread@4:
    LDX   #$00
    RTS
 
@@ -240,18 +223,7 @@ ckd10:
    STA   __local_ckd10__7
    LDA   #$FF
    ADC   #$00
-   STA   __local_ckd10__6
-   BMI   .sx_neg@5
-   LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
-   LDA   #$FF
-.sx_done@6:
-   LDX   __local_ckd10__6
-   STX   __local_ckd10__r+1
-   CMP   #$FF
-   BNE   .or_true@4
-   LDA   __local_ckd10__r+1
+   BPL   .or_true@4
    CMP   #$FF
    BNE   .or_true@4
    LDA   __local_ckd10__7
@@ -261,7 +233,9 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -272,16 +246,16 @@ ckd11:
    STA   __local_ckd11__7
    LDA   #$00
    ADC   __zpabi_ckd11__v2_1
-   TAY
+   STA   __local_ckd11__6
    LDA   #$00
    ADC   __zpabi_ckd11__v2_2
-   TAX
+   TAY
    LDA   #$00
    ADC   __zpabi_ckd11__v2_3
-   PHA
+   TAX
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd11__3
+   PHA
    LDA   #$00
    ADC   #$00
    STA   __local_ckd11__2
@@ -291,14 +265,12 @@ ckd11:
    LDA   #$00
    ADC   #$00
    STA   __local_ckd11__0
-   TYA
-   STA   __local_ckd11__r+1
    SEC
-   TXA
+   TYA
    SBC   #$01
-   PLA
+   TXA
    SBC   #$00
-   LDA   __local_ckd11__3
+   PLA
    SBC   #$00
    LDA   __local_ckd11__2
    SBC   #$00
@@ -308,12 +280,14 @@ ckd11:
    SBC   #$00
    BCS   .or_true@6
    LDA   __local_ckd11__7
-   ORA   __local_ckd11__r+1
+   ORA   __local_ckd11__6
    BNE   .or_true@6
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE

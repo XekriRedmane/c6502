@@ -73,8 +73,8 @@ ckd8:
    LDA   v5
    CMP   #$0D
    JSR   ckd8@run0
-   LDA   #$0C
-   ADC   #$FF
+   LDA   #$FF
+   ADC   #$0C
    STA   __local_ckd8__8
    LDA   #$00
    ADC   #$FF

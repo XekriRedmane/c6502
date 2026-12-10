@@ -116,8 +116,8 @@ ckd8:
    SUBROUTINE
 
    CMP   #$01
-   LDA   #$0A
-   ADC   #$F8
+   LDA   #$F8
+   ADC   #$0A
    STA   __local_ckd8__0
    LDA   #$00
    ROL

@@ -102,7 +102,6 @@ __local_ckd10__v4	EQU	$9D
 ; share member=ckd:__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v3_2,__zpabi_ckd__v3_3 member=ckd8:__zpabi_ckd8__v3_0,__zpabi_ckd8__v3_1,__zpabi_ckd8__v3_2,__zpabi_ckd8__v3_3 forward=ckd>ckd8
 ; share member=ckd:__zpabi_ckd__v5_0,__zpabi_ckd__v5_1,__zpabi_ckd__v5_2,__zpabi_ckd__v5_3 member=ckd9:__zpabi_ckd9__v5_0,__zpabi_ckd9__v5_1,__zpabi_ckd9__v5_2,__zpabi_ckd9__v5_3 live=ckd:ckd8 forward=ckd>ckd9
 ; item ckd8 section=.text local=false zero=false
-; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -126,10 +125,9 @@ ckd8:
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
-   JSR   ckd8@run0
-   EOR   #$FF
-   SEC
-   ADC   __zpabi_ckd8__v3_0
+   ASL
+   LDA   __zpabi_ckd8__v3_0
+   SBC   #$04
    STA   __local_ckd8__2
    LDA   #$00
    SBC   #$00
@@ -153,21 +151,10 @@ ckd8:
    LDX   #$00
    RTS
 
-ckd8@run0:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   CLC
-   ADC   #$04
-   RTS
-
 ckd9:
    SUBROUTINE
 
-   STA   __local_ckd9__v4
+   TAY
    LDA   __zpabi_ckd9__v5_0
    CMP   #$0A
    LDA   __zpabi_ckd9__v5_1
@@ -176,8 +163,8 @@ ckd9:
    SBC   #$00
    LDA   __zpabi_ckd9__v5_3
    SBC   #$00
-   LDA   #$13
-   ADC   __local_ckd9__v4
+   TYA
+   ADC   #$13
    STA   __local_ckd9__v4
    BVC   .vthread@1
    LDA   #$01
@@ -210,7 +197,12 @@ ckd10:
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:
-   JSR   ckd8@run0
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
+   CLC
+   ADC   #$04
    STA   __local_ckd10__3
    TYA
    BMI   .sx_neg@3

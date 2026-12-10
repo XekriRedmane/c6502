@@ -210,4 +210,126 @@ int main(void) {
   CHECK(codegen(source, Pipeline::kOptimized).find(".ninebit@") != std::string::npos);
 }
 
+// A constant plus a carry, or plus its complement, added to or
+// subtracted from a byte, with the carry out of an add. -O compiles each
+// byte-wide one to one `ADC #k` or `SBC #k` with the carry in, and
+// `box` is Ultima I's mon_spawn, whose carry also passes over the clamp
+// of `top`. The operands give both values of the carry.
+TEST_CASE("carry_feed sim: a constant plus a carry is added or subtracted with the carry in") {
+  const std::string source = R"c(
+#include <stdckdint.h>
+#include <stdint.h>
+#include <stdbool.h>
+uint8_t r, r2;
+int8_t sr;
+uint16_t sub_k(uint8_t x, uint8_t y) { bool c = ckd_add(&r, x, y); return (uint8_t)(y - (4 + !c)); }
+uint16_t sub_k_c(uint8_t x, uint8_t y) { bool c = ckd_add(&r, x, y); return (uint8_t)(y - 4 - !c); }
+uint16_t ckd_k(uint8_t x, uint8_t y) {
+    bool c = ckd_add(&r, x, y);
+    bool b = ckd_sub(&r2, y, 4 + !c);
+    return b << 8 | r2;
+}
+uint16_t ckd_255(uint8_t x, uint8_t y) {
+    bool c = ckd_add(&r, x, y);
+    bool b = ckd_sub(&r2, y, 255 + !c);
+    return b << 8 | r2;
+}
+uint16_t ckd_s127(uint8_t x, uint8_t y) {
+    bool c = ckd_add(&r, x, y);
+    bool v = ckd_sub(&sr, (int8_t)y, 127 + !c);
+    return v << 8 | (uint8_t)sr;
+}
+uint16_t ckd_s126(uint8_t x, uint8_t y) {
+    bool c = ckd_add(&r, x, y);
+    bool v = ckd_sub(&sr, (int8_t)y, 126 + !c);
+    return v << 8 | (uint8_t)sr;
+}
+uint16_t add_k(uint8_t x, uint8_t y) { bool c = ckd_add(&r, x, y); return (uint8_t)(y + 4 + c); }
+uint16_t ckd_add_s127(uint8_t x, uint8_t y) {
+    bool c = ckd_add(&r, x, y);
+    bool v = ckd_add(&sr, (int8_t)y, 127 + c);
+    return v << 8 | (uint8_t)sr;
+}
+uint16_t sub_wide(uint8_t x, uint16_t y) {
+    bool c = ckd_add(&r, x, (uint8_t)y);
+    return y - (4 + !c);
+}
+uint16_t box(uint8_t px, uint8_t py) {
+    uint8_t right;
+    bool carry = ckd_add(&right, px, 9 + (px >= 10));
+    uint8_t top;
+    carry = !ckd_sub(&top, py, 4 + !carry);
+    if ((int8_t)top < 0)
+        top = 0;
+    uint8_t bottom = py + 4 + carry;
+    return (bottom << 8 | top) ^ right;
+}
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 3, 4, 5, 9, 10, 0x7E, 0x7F, 0x80, 0x81, 0x83, 0x84,
+                                 0xFB, 0xFC, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 17; i++) {
+        for (uint8_t j = 0; j < 17; j++) {
+            uint8_t x = vs[i], y = vs[j];
+            h = h * 31 + sub_k(x, y);
+            h = h * 31 + sub_k_c(x, y);
+            h = h * 31 + ckd_k(x, y);
+            h = h * 31 + ckd_255(x, y);
+            h = h * 31 + ckd_s127(x, y);
+            h = h * 31 + ckd_s126(x, y);
+            h = h * 31 + add_k(x, y);
+            h = h * 31 + ckd_add_s127(x, y);
+            h = h * 31 + sub_wide(x, (uint16_t)(y << 8 | x));
+            h = h * 31 + box(x, y);
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0,    1,    3,    4,    5,    9,    10,   0x7E, 0x7F,
+                             0x80, 0x81, 0x83, 0x84, 0xFB, 0xFC, 0xFE, 0xFF};
+  // A byte and a flag as the functions return them.
+  const auto pair = [](bool flag, int value) {
+    return static_cast<unsigned>((flag ? 0x100 : 0) | (value & 0xFF));
+  };
+  // Whether a value is out of the range of an int8_t.
+  const auto out_of_int8 = [](int v) { return v < -128 || v > 127; };
+  std::uint16_t h = 0;
+  const auto mix = [&h](unsigned v) { h = static_cast<std::uint16_t>(h * 31 + v); };
+  for (const std::uint8_t x : vs) {
+    for (const std::uint8_t y : vs) {
+      const int c = x + y > 0xFF ? 1 : 0;
+      const int sy = static_cast<std::int8_t>(y);
+      mix((y - 4 - (1 - c)) & 0xFF);
+      mix((y - 4 - (1 - c)) & 0xFF);
+      mix(pair(y - (4 + 1 - c) < 0, y - (4 + 1 - c)));
+      mix(pair(y - (255 + 1 - c) < 0, y - (255 + 1 - c)));
+      mix(pair(out_of_int8(sy - (127 + 1 - c)), sy - (127 + 1 - c)));
+      mix(pair(out_of_int8(sy - (126 + 1 - c)), sy - (126 + 1 - c)));
+      mix((y + 4 + c) & 0xFF);
+      mix(pair(out_of_int8(sy + 127 + c), sy + 127 + c));
+      const unsigned w = static_cast<unsigned>(y << 8 | x);
+      const int cw = x + (w & 0xFF) > 0xFF ? 1 : 0;
+      mix((w - (4 + 1 - cw)) & 0xFFFF);
+      const int sum = x + 9 + (x >= 10 ? 1 : 0);
+      const int diff = y - (4 + (sum > 0xFF ? 0 : 1));
+      int top = diff & 0xFF;
+      if (top >= 0x80) top = 0;
+      const int bottom = (y + 4 + (diff < 0 ? 0 : 1)) & 0xFF;
+      mix(static_cast<unsigned>((bottom << 8 | top) ^ (sum & 0xFF)));
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+  const std::string text = codegen(source, Pipeline::kOptimized);
+  CHECK(text.find("SBC   #$7E") != std::string::npos);
+  const std::size_t at = text.find("\nbox:");
+  REQUIRE(at != std::string::npos);
+  const std::string box = text.substr(at, text.find("RTS", at) - at);
+  CHECK(box.find("SBC   #$04") != std::string::npos);
+  CHECK(box.find("ADC   #$04") != std::string::npos);
+}
+
 }  // namespace c6502::suite

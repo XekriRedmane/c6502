@@ -149,8 +149,8 @@ ckd11:
    CMP   #$05
    TXA
    SBC   #$00
-   LDA   #$03
-   ADC   #$FF
+   LDA   #$FF
+   ADC   #$03
    STA   __local_ckd11__2
    LDA   #$00
    ADC   #$00

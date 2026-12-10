@@ -96,13 +96,13 @@ __local_ckd8__6	EQU	$9A
 ckd8:
    SUBROUTINE
 
-   STA   __local_ckd8__v0_0
+   TAY
    LDA   __zpabi_ckd8__v4_0
    CMP   #$0E
    LDA   __zpabi_ckd8__v4_1
    SBC   #$00
-   LDA   #$13
-   ADC   __local_ckd8__v0_0
+   TYA
+   ADC   #$13
    STA   __local_ckd8__6
    TXA
    ADC   #$00

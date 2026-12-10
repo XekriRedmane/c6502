@@ -470,6 +470,19 @@ that ends just below it can still be overwritten by deep frames.
 Hand-written `.asm` and unoptimized `-S` text carry no link metadata,
 so the mixed -O link check can't see them.
 
+On 9 Dec 2026 Robert asked for four optimizations of `mon_spawn`'s
+`ckd_` chain, made one at a time: the fold of `x + (k + cmp)` into
+one ADC's carry-in (merged in 4b4270a5), the store of a `ckd_` result
+straight into its destination, the cancelling of two `EOR #1`s with
+instructions between them that leave A and the flags alone, and the
+fold of `a - k - !c` into one `SBC`. `ckd_add(&sr, x, -128 + (y >=
+10))` takes the 32-bit path although its operand fits in `int8_t`,
+which suggests `form_range` doesn't handle a negative constant. The
+same function's `cell_rand` loop shuffles A, X, and Y through the
+stack after each call, because the `static` callee returns its 3-byte
+struct in A/X/Y by field order where its one caller wants them
+rotated.
+
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves
 the parameter sits on its NUL at every return), chosen by -O where it

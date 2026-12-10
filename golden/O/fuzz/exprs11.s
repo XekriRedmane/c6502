@@ -81,13 +81,7 @@ ckd9:
 .cmp_novf@0:
    ASL
    LDA   #$00
-   ROL
-   EOR   #$01
-   CLC
-   ADC   #$10
-   EOR   #$FF
-   SEC
-   ADC   #$00
+   SBC   #$10
    STA   __local_ckd9__8
    JSR   ckd9@run0
    STA   __local_ckd9__7

@@ -150,14 +150,8 @@ ckd9:
    EOR   #$80
 .cmp_novf@0:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   CLC
-   ADC   #$09
-   EOR   #$FF
-   SEC
-   ADC   __local_ckd9__1
+   LDA   __local_ckd9__1
+   SBC   #$09
    STA   __local_ckd9__v1_1
    LDA   #$00
    SBC   #$00

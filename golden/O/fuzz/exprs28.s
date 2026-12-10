@@ -158,12 +158,8 @@ ckd10:
    EOR   #$80
 .cmp_novf@4:
    ASL
-   JSR   ckd8@run0
-   CLC
-   ADC   #$11
-   EOR   #$FF
-   SEC
-   ADC   #$00
+   LDA   #$00
+   SBC   #$11
    STA   __local_ckd10__v4_0
    JSR   ckd8@run0
    CMP   #$01

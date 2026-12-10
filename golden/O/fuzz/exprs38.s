@@ -272,8 +272,8 @@ ckd10:
    CMP   #$0E
    LDA   v2+1
    SBC   #$00
-   LDA   #$09
-   ADC   #$03
+   LDA   #$03
+   ADC   #$09
    STA   __local_ckd10__2
    LDA   #$B8
    ADC   #$00

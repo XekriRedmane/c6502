@@ -132,8 +132,8 @@ ckd9:
 
    LDA   v3
    CMP   #$13
-   LDA   #$12
-   ADC   v4
+   LDA   v4
+   ADC   #$12
    STA   __local_ckd9__7
    LDA   #$00
    ADC   v4+1

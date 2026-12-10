@@ -289,3 +289,83 @@ TEST_CASE("carry_feed compares a 9-bit sum with a byte by its carry") {
     CHECK(run(text) == expect(text));
   }
 }
+
+// `y - (k + !c)`, as `ckd_sub(&top, py, 4 + !carry)` in Ultima I's
+// mon_spawn, is one `SBC #k` with c in the carry.
+TEST_CASE("carry_feed subtracts a constant plus the complement as SBC #k") {
+  const std::string folded = mov(kY, kA) + sbc("Imm(4)");
+  SUBCASE("with the sum through slots") {
+    CHECK(run(kCarryByte + kEor1 + mov(kA, kT) + mov("Imm(4)", kA) + kClc + adc(kT) +
+              mov(kA, kLo) + mov(kY, kA) + kSec + sbc(kLo) + mov(kA, kR) + kRet) ==
+          expect(folded + mov(kA, kR) + kRet));
+  }
+  SUBCASE("with the sum in A") {
+    CHECK(run(kCarryByte + kEor1 + kClc + adc("Imm(4)") + mov(kA, kT) + mov(kY, kA) + kSec +
+              sbc(kT) + mov(kA, kR) + kRet) == expect(folded + mov(kA, kR) + kRet));
+  }
+  const auto sub = [](const std::string& k) {
+    return kCarryByte + kEor1 + kClc + adc(k) + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) +
+           mov(kA, kR);
+  };
+  SUBCASE("the borrow out stays unless k + !c can wrap to 0") {
+    const std::string borrow = mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
+    CHECK(run(sub("Imm(4)") + borrow) == expect(folded + mov(kA, kR) + borrow));
+    CHECK(run(sub("Imm(255)") + borrow) == expect(sub("Imm(255)") + borrow));
+    CHECK(run(sub("Imm(255)") + kRet) ==
+          expect(mov(kY, kA) + sbc("Imm(255)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("the overflow stays unless k + !c can't wrap from $7F to $80") {
+    const std::string bvc = R"(Branch(VC ".l") )" + mov("Imm(1)", kM) + R"(Label(".l") )" + kRet;
+    CHECK(run(sub("Imm(126)") + bvc) ==
+          expect(mov(kY, kA) + sbc("Imm(126)") + mov(kA, kR) + bvc));
+    CHECK(run(sub("Imm(127)") + bvc) == expect(sub("Imm(127)") + bvc));
+  }
+  SUBCASE("not a constant plus the complement added") {
+    const std::string text = kCarryByte + kEor1 + kClc + adc("Imm(4)") + mov(kA, kT) +
+                             mov(kY, kA) + kClc + adc(kT) + mov(kA, kR) + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("carry_feed adds a constant plus the carry as ADC #k") {
+  const std::string folded = mov(kY, kA) + adc("Imm(4)") + mov(kA, kR) + kRet;
+  SUBCASE("with the sum in A") {
+    CHECK(run(kCarryByte + kClc + adc("Imm(4)") + mov(kA, kT) + mov(kY, kA) + kClc + adc(kT) +
+              mov(kA, kR) + kRet) == expect(folded));
+  }
+  SUBCASE("with the sum through slots") {
+    CHECK(run(kCarryByte + mov(kA, kT) + mov("Imm(4)", kA) + kClc + adc(kT) + mov(kA, kLo) +
+              mov(kY, kA) + kClc + adc(kLo) + mov(kA, kR) + kRet) == expect(folded));
+  }
+}
+
+// `if (top < 0) top = 0;` between the carry and its consumer, as in
+// mon_spawn, where the carry out of the `SBC` is added after the clamp.
+TEST_CASE("carry_feed follows the carry over a forward branch") {
+  const std::string skipped = mov("Imm(0)", kA) + mov(kA, kM) + R"(Label(".l") )";
+  const std::string bpl = R"(Branch(PL ".l") )";
+  const std::string use = mov(kT, kA) + kClc + adc(kY) + mov(kA, kR) + kRet;
+  SUBCASE("when the code it skips keeps the carry") {
+    CHECK(run(kCarryByte + mov(kA, kT) + mov(kM, kA) + bpl + skipped + use) ==
+          expect(mov(kM, kA) + bpl + skipped + mov(kY, kA) + adc("Imm(0)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("not when the branch reads the carry") {
+    const std::string text =
+        kCarryByte + mov(kA, kT) + mov(kM, kA) + R"(Branch(CC ".l") )" + skipped + use;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when another branch reaches the label") {
+    const std::string text = mov(kM, kA) + R"(Branch(NE ".l") )" + kCarryByte + mov(kA, kT) +
+                             mov(kM, kA) + bpl + skipped + use;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the skipped code stores another byte into the slot") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kM, kA) + bpl + mov("Imm(1)", kA) +
+                             mov(kA, kT) + R"(Label(".l") )" + use;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("not when the branch tests a load that the rewrite drops") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kT, kA) + bpl + skipped + use;
+    CHECK(run(text) == expect(text));
+  }
+}

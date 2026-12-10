@@ -221,12 +221,12 @@ ckd8@run1:
 ckd9:
    SUBROUTINE
 
-   STA   __local_ckd9__v3_0
+   TAY
    CMP   #$0A
    TXA
    SBC   #$00
-   LDA   #$02
-   ADC   __local_ckd9__v3_0
+   TYA
+   ADC   #$02
    STA   __local_ckd9__v3_0
    TXA
    ADC   #$00

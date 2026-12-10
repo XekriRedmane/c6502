@@ -223,8 +223,8 @@ ckd11:
 
    LDA   v4
    CMP   #$0A
-   LDA   #$07
-   ADC   v2
+   LDA   v2
+   ADC   #$07
    STA   __local_ckd11__4
    LDA   #$00
    ADC   #$00

@@ -388,8 +388,8 @@ ckd11:
    SBC   #$00
    LDA   v0+3
    SBC   #$00
-   LDA   #$0F
-   ADC   v4
+   LDA   v4
+   ADC   #$0F
    STA   __local_ckd11__2
    LDA   v4+1
    ADC   #$00

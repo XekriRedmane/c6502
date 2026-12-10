@@ -217,8 +217,8 @@ ckd11:
    CMP   #$04
    TXA
    SBC   #$00
-   LDA   #$06
-   ADC   #$01
+   LDA   #$01
+   ADC   #$06
    BCS   .or_true@6
    CMP   #$08
    BNE   .or_true@6

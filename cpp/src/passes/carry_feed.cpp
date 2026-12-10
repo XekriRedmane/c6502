@@ -15,14 +15,22 @@
 //
 // `SBC` subtracts the complement of the carry, so a byte that holds the
 // carry itself can't be subtracted this way, and only its complement
-// (the `EOR #1` form) is. An `ADC` or `SBC` of another operand may sit
-// just before the consumer, when the carry and overflow it leaves are
-// dead (`CLC; ADC m; CLC; ADC t` => `ADC m`). A test that sets the
+// (the `EOR #1` form) is. A constant k added to the byte goes into the
+// consumer's operand, so `y - (k + !c)` is `SBC #k` and `y + (k + c)`
+// is `ADC #k`, as in `ckd_sub(&top, py, 4 + !carry)`:
+//
+//   LDA #0; ROL; EOR #1; CLC; ADC #4; STA t; LDA py; SEC; SBC t
+//     =>  LDA py; SBC #4
+//
+// An `ADC` or `SBC` of another operand may sit just before the
+// consumer, when the carry and overflow it leaves are dead (`CLC;
+// ADC m; CLC; ADC t` => `ADC m`). A test that sets the
 // carry from the byte again, `LDA t; LSR` or the 16-bit `> 255`
 // compare `CLC; SBC #$FF; LDA t; SBC #0`, is dropped. Every byte the
 // carry was copied to must be dead after the consumer, and nothing
 // between the two may read or write the carry. The walk stays in one
-// block.
+// block, apart from a forward branch over code that keeps the carry to
+// a label that only the branch reaches.
 //
 // A byte plus the carry, widened to two bytes, plus another byte is one
 // `ADC` with the carry in, since the sum is at most 511 and its high
@@ -197,28 +205,48 @@ class FunctionRewriter {
     v_ = std::move(out);
   }
 
-  // The byte locations that hold the carry (true) or its complement
-  // (false) during the walk of `feed`. `a` is none when A holds
-  // anything else.
-  struct Copies {
-    std::optional<bool> a;
-    std::vector<std::pair<ir::Type_operand, bool>> slots;
+  // A byte that holds k plus the carry c (`carry`) or plus its
+  // complement !c, mod 256.
+  struct Held {
+    bool carry = true;
+    int k = 0;
+    bool operator==(const Held&) const = default;
+  };
 
-    const std::pair<ir::Type_operand, bool>* find(const ir::Type_operand& op) const {
+  // The byte locations that hold the carry, or a constant plus the carry
+  // or its complement, during the walk of `feed`. `a` is none when A
+  // holds anything else.
+  struct Copies {
+    std::optional<Held> a;
+    std::vector<std::pair<ir::Type_operand, Held>> slots;
+
+    const Held* find(const ir::Type_operand& op) const {
       for (const auto& s : slots) {
-        if (s.first == op) return &s;
+        if (s.first == op) return &s.second;
       }
       return nullptr;
     }
     void erase(const ir::Type_operand& op) {
       std::erase_if(slots, [&](const auto& s) { return s.first == op; });
     }
-    void set(const ir::Type_operand& op, bool carry) {
+    void set(const ir::Type_operand& op, Held h) {
       erase(op);
-      slots.emplace_back(op, carry);
+      slots.emplace_back(op, h);
     }
     bool holds(const ir::Type_operand& op) const { return find(op) != nullptr; }
   };
+
+  static constexpr Held kCarry{.carry = true, .k = 0};
+  static constexpr Held kNotCarry{.carry = false, .k = 0};
+
+  // Returns whether an `ADC #k` or `SBC #k` with the carry in leaves the
+  // flags that the add or subtract of the byte k + c (or k + !c) left
+  // in their place, where they're read at `at`. They give the same A, N,
+  // and Z. C differs only when that byte wraps to 0, from k = $FF, and V
+  // only when it wraps from $7F to $80, from k = $7F.
+  bool keeps_flags(std::size_t at, int k) const {
+    return (k != 0xFF || c_dead_at(v_, at)) && (k != 0x7F || v_dead_at(v_, at));
+  }
 
   // Returns whether the instruction reads a byte in `c.slots` in a way
   // the walk doesn't follow.
@@ -249,79 +277,170 @@ class FunctionRewriter {
     const auto start = carry_byte(v_, i);
     if (!start) return false;
     Copies c;
-    c.a = true;
-    std::vector<std::size_t> drops = {i, i + 1};
-    for (std::size_t j = *start; j < v_.size() && j < *start + kMaxWalk; ++j) {
+    c.a = kCarry;
+    return walk(*start, *start + kMaxWalk, c, {i, i + 1});
+  }
+
+  // Walks from `from` up to `end` with the copies `c`, the instructions
+  // at `drops` to be removed when a consumer is found.
+  bool walk(std::size_t from, std::size_t end, Copies c, std::vector<std::size_t> drops) {
+    for (std::size_t j = from; j < v_.size() && j < end; ++j) {
       const auto& ins = v_[j];
       switch (ir::kind(ins)) {
         case ir::Kind_instruction::ClearCarry:
-        case ir::Kind_instruction::SetCarry:
+        case ir::Kind_instruction::SetCarry: {
+          // An add of a constant goes on as a copy with a new k, unless
+          // no consumer follows, and the add is then a consumer itself.
+          Copies next = c;
+          auto more = drops;
+          if (const auto at = add_constant(j, next, more); at && walk(*at, end, next, more)) {
+            return true;
+          }
           return consume(j, c, drops);
+        }
         case ir::Kind_instruction::LogicalShiftRight: {
           // With A holding the carry, as after `LDA t`, `LSR` sets C to
           // the carry again and leaves 0 in A.
-          if (std::get<ir::LogicalShiftRight>(ins).dst != kA || c.a != std::optional(true) ||
+          if (std::get<ir::LogicalShiftRight>(ins).dst != kA || c.a != kCarry ||
               !a_dead_at(v_, j + 1) || !flags_dead_at(v_, j + 1) || !v_dead_at(v_, j + 1)) {
             return false;
           }
           return finish(c, drops, Rewrite{.first = j, .last = j + 1, .with = {}});
         }
-        case ir::Kind_instruction::Mov: {
-          const auto& m = std::get<ir::Mov>(ins);
-          if (m.is_volatile) {
-            if (c.holds(m.src) || c.holds(m.dst) || (m.src == kA && c.a)) return false;
-            if (kills_a(ins)) c.a.reset();
-            break;
-          }
-          if (m.src == kA) {
-            if (is_slot(m.dst)) {
-              if (c.a) {
-                c.set(m.dst, *c.a);
-                drops.push_back(j);
-              } else {
-                c.erase(m.dst);
-              }
-              break;
-            }
-            if (c.a) return false;
-            if (through_pointer(m.dst) && !c.slots.empty()) return false;
-            break;
-          }
-          if (m.dst == kA) {
-            if (const auto* s = c.find(m.src)) {
-              c.a = s->second;
-              drops.push_back(j);
-            } else {
-              c.a.reset();
-            }
-            break;
-          }
-          if (c.holds(m.src)) return false;
-          if (through_pointer(m.dst) && !c.slots.empty()) return false;
-          c.erase(m.dst);
-          if (kills_a(ins)) c.a.reset();
+        case ir::Kind_instruction::Branch: {
+          const auto label = branch_over(j, end, c, drops);
+          if (!label) return false;
+          j = *label;
           break;
         }
-        case ir::Kind_instruction::Xor:
-          if (c.a && is_eor_1(ins)) {
-            c.a = !*c.a;
-            drops.push_back(j);
-            break;
-          }
-          [[fallthrough]];
-        case ir::Kind_instruction::And:
-        case ir::Kind_instruction::Or:
-        case ir::Kind_instruction::Inc:
-        case ir::Kind_instruction::Dec:
-        case ir::Kind_instruction::BitTest:
-          if (reads_copy(ins, c) || (c.a && reads_a(ins))) return false;
-          if (kills_a(ins) || isa<ir::And, ir::Or, ir::Xor>(ins)) c.a.reset();
-          break;
         default:
-          return false;
+          if (!track(j, c, drops)) return false;
       }
     }
     return false;
+  }
+
+  // Follows the forward branch at `j` over code that keeps the carry, as
+  // in `if (top < 0) top = 0;`, to a label that only the branch reaches.
+  // Returns the label's index, with `c` the copies that both ways into
+  // it leave, or none. The branch must read N or Z from an instruction
+  // that stays, since a dropped one sets them from the carry's byte.
+  std::optional<std::size_t> branch_over(std::size_t j, std::size_t end, Copies& c,
+                                         std::vector<std::size_t>& drops) const {
+    const auto& br = std::get<ir::Branch>(v_[j]);
+    if (!isa<ir::EQ, ir::NE, ir::MI, ir::PL>(br.cond) || j == 0) return std::nullopt;
+    const auto* test = as<ir::Mov>(v_[j - 1]);
+    if (test == nullptr || !isa<ir::Reg>(test->dst) ||
+        std::find(drops.begin(), drops.end(), j - 1) != drops.end()) {
+      return std::nullopt;
+    }
+    Copies skipped = c;
+    std::size_t p = j + 1;
+    for (; p < v_.size() && p < end && !isa<ir::Label>(v_[p]); ++p) {
+      if (!track(p, skipped, drops)) return std::nullopt;
+    }
+    if (p >= v_.size() || p >= end || std::get<ir::Label>(v_[p]).name != br.target ||
+        label_uses(br.target) != 1 || skipped.slots.size() != c.slots.size()) {
+      return std::nullopt;
+    }
+    // A slot whose copy the two ways leave differently would hold the
+    // wrong byte on one of them, since its store is dropped.
+    for (const auto& [slot, held] : c.slots) {
+      const auto* s = skipped.find(slot);
+      if (s == nullptr || *s != held) return std::nullopt;
+    }
+    if (skipped.a != c.a) {
+      if (!a_dead_at(v_, p + 1)) return std::nullopt;
+      c.a.reset();
+    }
+    return p;
+  }
+
+  // Follows an instruction that neither reads nor writes the carry
+  // through the copies `c`, or returns false when it reads a copy in a
+  // way the walk doesn't follow, or isn't such an instruction.
+  bool track(std::size_t j, Copies& c, std::vector<std::size_t>& drops) const {
+    const auto& ins = v_[j];
+    switch (ir::kind(ins)) {
+      case ir::Kind_instruction::Mov: {
+        const auto& m = std::get<ir::Mov>(ins);
+        if (m.is_volatile) {
+          if (c.holds(m.src) || c.holds(m.dst) || (m.src == kA && c.a)) return false;
+          if (kills_a(ins)) c.a.reset();
+          return true;
+        }
+        if (m.src == kA) {
+          if (is_slot(m.dst)) {
+            if (c.a) {
+              c.set(m.dst, *c.a);
+              drops.push_back(j);
+            } else {
+              c.erase(m.dst);
+            }
+            return true;
+          }
+          if (c.a) return false;
+          return !through_pointer(m.dst) || c.slots.empty();
+        }
+        if (m.dst == kA) {
+          if (const auto* s = c.find(m.src)) {
+            c.a = *s;
+            drops.push_back(j);
+          } else {
+            c.a.reset();
+          }
+          return true;
+        }
+        if (c.holds(m.src)) return false;
+        if (through_pointer(m.dst) && !c.slots.empty()) return false;
+        c.erase(m.dst);
+        if (kills_a(ins)) c.a.reset();
+        return true;
+      }
+      case ir::Kind_instruction::Xor:
+        if (c.a && c.a->k == 0 && is_eor_1(ins)) {
+          c.a->carry = !c.a->carry;
+          drops.push_back(j);
+          return true;
+        }
+        [[fallthrough]];
+      case ir::Kind_instruction::And:
+      case ir::Kind_instruction::Or:
+      case ir::Kind_instruction::Inc:
+      case ir::Kind_instruction::Dec:
+      case ir::Kind_instruction::BitTest:
+        if (reads_copy(ins, c) || (c.a && reads_a(ins))) return false;
+        if (kills_a(ins) || isa<ir::And, ir::Or, ir::Xor>(ins)) c.a.reset();
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  // Returns the index after the add of a constant to a copy at the `CLC`
+  // at `j`, `CLC; ADC #n` with A a copy or `LDA #n; CLC; ADC t` with `t`
+  // a copy, which leaves A a copy with k + n, or none. The add's flags
+  // are dropped, and nothing in the walk reads them.
+  std::optional<std::size_t> add_constant(std::size_t j, Copies& c,
+                                          std::vector<std::size_t>& drops) const {
+    if (!clc_at(v_, j)) return std::nullopt;
+    const auto* a = add_at(v_, j + 1);
+    if (a == nullptr) return std::nullopt;
+    const auto plus = [](int k, const ir::Imm& n) {
+      return (k + static_cast<int>(static_cast<long long>(n.value & 0xFF))) & 0xFF;
+    };
+    if (const auto* n = as<ir::Imm>(a->src); n != nullptr && c.a) {
+      c.a->k = plus(c.a->k, *n);
+      drops.insert(drops.end(), {j, j + 1});
+      return j + 2;
+    }
+    const auto* s = c.find(a->src);
+    const auto* ld = j > 0 ? mov_at(v_, j - 1) : nullptr;
+    const auto* n = ld != nullptr && ld->dst == kA ? as<ir::Imm>(ld->src) : nullptr;
+    if (s == nullptr || c.a || n == nullptr) return std::nullopt;
+    c.a = Held{.carry = s->carry, .k = plus(s->k, *n)};
+    drops.insert(drops.end(), {j - 1, j, j + 1});
+    return j + 2;
   }
 
   // Tries the consumers that start with the `CLC` or `SEC` at `j`.
@@ -330,20 +449,22 @@ class FunctionRewriter {
     if (clc) {
       if (const auto* a = add_at(v_, j + 1)) {
         const auto* s = c.find(a->src);
-        if (s != nullptr && s->second && !c.a) {
-          return finish(c, drops, Rewrite{j, j + 2, {ir::Add{.src = kZero, .dst = kA}}});
+        if (s != nullptr && s->carry && !c.a && keeps_flags(j + 2, s->k)) {
+          return finish(c, drops,
+                        Rewrite{j, j + 2, {ir::Add{.src = ir::Imm{.value = s->k}, .dst = kA}}});
         }
-        if (s == nullptr && c.a == std::optional(true) && !isa<ir::Reg>(a->src)) {
+        if (s == nullptr && c.a && c.a->carry && !isa<ir::Reg>(a->src) &&
+            keeps_flags(j + 2, c.a->k)) {
           return finish(c, drops,
                         Rewrite{j,
                                 j + 2,
                                 {ir::Mov{.src = a->src, .dst = kA, .is_volatile = false},
-                                 ir::Add{.src = kZero, .dst = kA}}});
+                                 ir::Add{.src = ir::Imm{.value = c.a->k}, .dst = kA}}});
         }
         if (s == nullptr && !c.a && clc_at(v_, j + 2)) {
           if (const auto* a2 = add_at(v_, j + 3)) {
             const auto* s2 = c.find(a2->src);
-            if (s2 != nullptr && s2->second && c_dead_at(v_, j + 4) && v_dead_at(v_, j + 4)) {
+            if (s2 != nullptr && *s2 == kCarry && c_dead_at(v_, j + 4) && v_dead_at(v_, j + 4)) {
               return finish(c, drops, Rewrite{j, j + 4, {ir::Add{.src = a->src, .dst = kA}}});
             }
           }
@@ -357,7 +478,7 @@ class FunctionRewriter {
         const auto* s2 = sub_at(v_, j + 3);
         if (m != nullptr && m->dst == kA && s2 != nullptr && is_imm(s2->src, 0)) {
           const auto* s = c.find(m->src);
-          if (s != nullptr && s->second && a_dead_at(v_, j + 4) && v_dead_at(v_, j + 4) &&
+          if (s != nullptr && *s == kCarry && a_dead_at(v_, j + 4) && v_dead_at(v_, j + 4) &&
               flags_dead_at(v_, j + 4)) {
             return finish(c, drops, Rewrite{j, j + 4, {}});
           }
@@ -368,13 +489,14 @@ class FunctionRewriter {
     const auto* sb = sub_at(v_, j + 1);
     if (sb == nullptr) return false;
     const auto* s = c.find(sb->src);
-    if (s != nullptr && !s->second && !c.a) {
-      return finish(c, drops, Rewrite{j, j + 2, {ir::Sub{.src = kZero, .dst = kA}}});
+    if (s != nullptr && !s->carry && !c.a && keeps_flags(j + 2, s->k)) {
+      return finish(c, drops,
+                    Rewrite{j, j + 2, {ir::Sub{.src = ir::Imm{.value = s->k}, .dst = kA}}});
     }
     if (s == nullptr && !c.a && sec_at(v_, j + 2)) {
       if (const auto* sb2 = sub_at(v_, j + 3)) {
         const auto* s2 = c.find(sb2->src);
-        if (s2 != nullptr && !s2->second && c_dead_at(v_, j + 4) && v_dead_at(v_, j + 4)) {
+        if (s2 != nullptr && *s2 == kNotCarry && c_dead_at(v_, j + 4) && v_dead_at(v_, j + 4)) {
           return finish(c, drops, Rewrite{j, j + 4, {ir::Sub{.src = sb->src, .dst = kA}}});
         }
       }

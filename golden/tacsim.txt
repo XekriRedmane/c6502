@@ -3818,7 +3818,7 @@ found null
 end
 job tests/chapter_18/valid/extra_credit/union_copy/copy_non_scalar_members.c
 tacsim ["tests/chapter_18/valid/extra_credit/union_copy/copy_non_scalar_members.c"]
-result {"error": {"type": "TacSimError", "message": "unsupported type in simulator: Union"}}
+result {"error": {"type": "TacSimError", "message": "unknown function: 'calloc'"}}
 found null
 end
 job tests/chapter_18/valid/extra_credit/union_copy/copy_thru_pointer.c
@@ -4046,12 +4046,14 @@ found null
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_dot_operator.c
 tacsim ["tests/chapter_18/valid/no_structure_parameters/struct_copy/copy_struct_with_dot_operator.c"]
-result {"error": {"type": "TacSimError", "message": "unsupported type in simulator: Structure"}}
+result {"value": 0}
+optimized {"value": 0}
 found null
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c
 tacsim ["tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c"]
-result {"error": {"type": "TacSimError", "message": "unsupported type in simulator: Structure"}}
+result {"value": 0}
+optimized {"value": 0}
 found null
 end
 job tests/chapter_18/valid/parameters/incomplete_param_type.c

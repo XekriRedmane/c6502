@@ -1300,6 +1300,13 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
     case K::Load: {
       const auto& l = std::get<ir::Load>(ins);
       const Read p = read(frame, l.src_ptr);
+      if (is_aggregate_var(l.dst)) {
+        // A struct member that's a struct itself, such as `c.at` in
+        // `return c.at;`.
+        memcpy(address_of(frame, l.dst), static_cast<std::int64_t>(p.value),
+               size_of(symbol(std::get<ir::Var>(l.dst).name).type));
+        return std::nullopt;
+      }
       const int w = dst_width(l.dst);
       write(frame, l.dst, memory_.load(static_cast<std::int64_t>(p.value), w));
       return std::nullopt;

@@ -2693,10 +2693,13 @@ using Range = std::pair<asdl::Int, asdl::Int>;
 // operator, which is 0 or 1, a cast that keeps every value of its
 // operand, a sum or difference whose bounds its type holds, an `&` with
 // a nonnegative operand, and a `?:`. Otherwise it's the range of the
-// type, or none for a type that isn't an integer.
+// type, or none for a type that isn't an integer, which includes a
+// pointer.
 std::optional<Range> form_range(const Exp& exp) {
   const std::optional<Type>& t = data_type_of(exp);
-  if (!t) {
+  // Pointer arithmetic scales by the element size, so a pointer has no
+  // range here, and neither has an integer made from one.
+  if (!t || std::holds_alternative<c99::Pointer>(strip_quals(*t))) {
     return std::nullopt;
   }
   const std::optional<Range> own = int_range(strip_quals(*t));

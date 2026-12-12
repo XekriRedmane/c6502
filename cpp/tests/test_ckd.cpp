@@ -303,6 +303,26 @@ int main(void) {
   check_runs(source, 0);
 }
 
+TEST_CASE("ckd: an operand made by pointer arithmetic is bounded by its type") {
+  // The sum adds 200 ints, 400 bytes, so the first operand is 296, and
+  // the difference counts ints, so the second is 128 - 200 = -72.
+  // Reading either as integer arithmetic on the addresses gave 96 and
+  // 56, which an unsigned char holds, and the add was done in a byte
+  // with no carry.
+  const std::string source = R"(
+#include <stdckdint.h>
+volatile unsigned char x = 0;
+unsigned char r;
+int main(void) {
+    int out = 0;
+    if (!ckd_add(&r, x, (unsigned)((int *)0x1000 + 200) - 4200u) || r != 40) out |= 1;
+    if (!ckd_add(&r, x, (int)((int *)0x1100 - (int *)0x1000) - 200) || r != 184) out |= 2;
+    return out;
+}
+)";
+  check_runs(source, 0);
+}
+
 TEST_CASE("ckd: the operand and result types are checked") {
   const auto message = [](const std::string& body) {
     return compile_error(Stage::kTac, "#include <stdckdint.h>\n" + body).message;

@@ -253,21 +253,16 @@ ckd9:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
+   STA   HARGS+3
    LDA   #$FF
    STA   HARGS
-   LDY   #$FF
-   STY   HARGS+1
-   STY   HARGS+2
-   STA   HARGS+3
+   STA   HARGS+1
    LDA   __zpabi_ckd9__v0_0
-   STA   HARGS+4
-   JSR   mul32
-   LDA   HARGS+11
+   STA   HARGS+2
+   JSR   mul16
+   LDA   HARGS+5
    BMI   .or_true@2
-   LDA   HARGS+8
+   LDA   HARGS+4
    BNE   .or_true@2
    TAX
    RTS

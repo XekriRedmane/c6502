@@ -56,7 +56,7 @@ __local_ckd9__v2	EQU	$A0
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__v1,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,, changes=__zpabi_check__v4
 ; def ckd params=__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v1,__zpabi_ckd__v2,__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v3_2,__zpabi_ckd__v3_3,__zpabi_ckd__v4,__zpabi_ckd__v5 locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1,__local_ckd__v1 indirect=false in_cycle=false param_regs=A,X,Y,,,,,,,
 ; def ckd10 params=__zpabi_ckd10__v1,__zpabi_ckd10__v2 locals=__local_ckd10__v1,__local_ckd10__v2 indirect=false in_cycle=false param_regs=A,X
-; def ckd11 params=__zpabi_ckd11__v1 locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3 indirect=false in_cycle=false param_regs=A
+; def ckd11 params=__zpabi_ckd11__v1 locals=__local_ckd11__0,__local_ckd11__1 indirect=false in_cycle=false param_regs=A
 ; def ckd8 params=__zpabi_ckd8__v2,__zpabi_ckd8__v4 locals=__local_ckd8__v4,__local_ckd8__v2 indirect=false in_cycle=false param_regs=A,X
 ; def ckd9 params=__zpabi_ckd9__v2,__zpabi_ckd9__v4 locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4,__local_ckd9__5,__local_ckd9__6,__local_ckd9__7,__local_ckd9__8,__local_ckd9__v4,__local_ckd9__9,__local_ckd9__10,__local_ckd9__11,__local_ckd9__12,__local_ckd9__13,__local_ckd9__14,__local_ckd9__v2 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
@@ -77,7 +77,7 @@ __local_ckd9__v2	EQU	$A0
 ; item check@run2 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; runtime hargs_size=32 hargs_need=20
+; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 
 ckd8:
@@ -257,26 +257,17 @@ ckd11:
    SUBROUTINE
 
    JSR   ckd11@run1
+   LDA   #$FF
    STA   HARGS+2
    STA   HARGS+3
-   LDA   #$FF
-   STA   HARGS+4
-   LDY   #$FF
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
-   JSR   mul32
-   LDA   HARGS+8
+   JSR   mul16
+   LDA   HARGS+4
    CMP   #$80
-   LDA   HARGS+9
-   SBC   #$FF
-   LDA   HARGS+10
-   SBC   #$FF
-   LDA   HARGS+11
+   LDA   HARGS+5
    EOR   #$80
    SBC   #$7F
    BCC   .or_true@6
-   LDA   HARGS+8
+   LDA   HARGS+4
    CMP   #$FD
    BNE   .or_true@6
    LDA   #$00

@@ -50,7 +50,6 @@ __local_check__0	EQU	$99
 __local_ckd__0	EQU	$99
 __local_check__1	EQU	$9A
 __local_check__2	EQU	$9B
-__local_ckd8__v4	EQU	$9B
 __local_ckd9__v5_0	EQU	$9B
 __local_check__3	EQU	$9C
 __local_ckd11__v4	EQU	$9C
@@ -67,7 +66,7 @@ __local_check__v3	EQU	$A0
 ; def ckd params=__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v0_2,__zpabi_ckd__v0_3,__zpabi_ckd__v0_4,__zpabi_ckd__v0_5,__zpabi_ckd__v0_6,__zpabi_ckd__v1_0,__zpabi_ckd__v1_1,__zpabi_ckd__v1_2,__zpabi_ckd__v1_3,__zpabi_ckd__v1_4,__zpabi_ckd__v1_5,__zpabi_ckd__v1_6,__zpabi_ckd__v2_0,__zpabi_ckd__v2_1,__zpabi_ckd__v3,__zpabi_ckd__v4,__zpabi_ckd__v5_0,__zpabi_ckd__v5_1 locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false param_regs=,,,,,,,,,,,,,,,,Y,,,
 ; def ckd10 params=__zpabi_ckd10__v5_0,__zpabi_ckd10__v5_1 locals=__local_ckd10__v5_1,__local_ckd10__0,__local_ckd10__1,__local_ckd10__2 indirect=false in_cycle=false param_regs=A,X
 ; def ckd11 params=__zpabi_ckd11__v4 locals=__local_ckd11__0,__local_ckd11__v4,__local_ckd11__1 indirect=false in_cycle=false param_regs=A
-; def ckd8 params=__zpabi_ckd8__v3,__zpabi_ckd8__v4 locals=__local_ckd8__v4,__local_ckd8__0 indirect=false in_cycle=false param_regs=A,X
+; def ckd8 params=__zpabi_ckd8__v3,__zpabi_ckd8__v4 locals=__local_ckd8__v4 indirect=false in_cycle=false param_regs=A,X
 ; def ckd9 params=__zpabi_ckd9__v5_0,__zpabi_ckd9__v5_1 locals=__local_ckd9__v5_0,__local_ckd9__0,__local_ckd9__1,__local_ckd9__v5_1 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
@@ -101,25 +100,7 @@ ckd8:
    ROL
    EOR   #$01
    CLC
-   ADC   #$05
-   TAY
-   CMP   #$F2
-   LDA   #$00
-   ADC   #$00
-   LDA   #$00
-   ADC   #$00
-   LDA   #$00
-   ADC   #$00
-   LDA   #$00
-   ROL
-   TAX
-   TYA
-   CLC
-   ADC   #$0E
-   STA   __local_ckd8__v4
-   TXA
-   BNE   .or_true@0
-   LDA   __local_ckd8__v4
+   ADC   #$13
    CMP   #$13
    BNE   .or_true@0
    LDA   #$00

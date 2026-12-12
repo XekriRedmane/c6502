@@ -25,7 +25,6 @@ __local_ckd9__2	EQU	$8A
 __local_check__r_0	EQU	$8B
 __local_ckd9__3	EQU	$8B
 __local_check__0	EQU	$8C
-__local_ckd9__4	EQU	$8C
 __local_check__1	EQU	$8D
 __local_check__2	EQU	$8E
 __local_check__3	EQU	$8F
@@ -39,7 +38,7 @@ __local_check__6	EQU	$92
 ; def ckd10 params= locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3 indirect=false in_cycle=false
 ; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3 indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1 indirect=false in_cycle=false
-; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4 indirect=false in_cycle=false
+; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
 ; call ckd -> ckd11
@@ -110,46 +109,26 @@ ckd9:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   TAY
-   TAX
-   PHA
+   STA   __local_ckd9__3
    LDA   v2
    CLC
    ADC   __local_ckd9__1
-   STA   __local_ckd9__1
-   TYA
-   ADC   #$00
-   STA   __local_ckd9__4
-   TXA
-   ADC   #$00
-   STA   __local_ckd9__3
-   PLA
-   ADC   #$00
    STA   __local_ckd9__2
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@1:
-   LDA   __local_ckd9__2
-   CMP   #$FF
-   BNE   .or_true@2
+   BCC   .carry_inc@0
+   INC   __local_ckd9__3
+.carry_inc@0:
    LDA   __local_ckd9__3
+   BPL   .or_true@2
    CMP   #$FF
    BNE   .or_true@2
-   LDA   __local_ckd9__4
-   CMP   #$FF
-   BNE   .or_true@2
-   LDA   __local_ckd9__1
+   LDA   __local_ckd9__2
    CMP   #$91
    BNE   .or_true@2
    LDA   #$00
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -160,12 +139,12 @@ ckd10:
    ADC   #$00
    STA   __local_ckd10__1
    LDA   v2
-   BMI   .sx_neg@3
+   BMI   .sx_neg@4
    LDA   #$00
-   BEQ   .sx_done@4
-.sx_neg@3:
+   BEQ   .sx_done@5
+.sx_neg@4:
    LDA   #$FF
-.sx_done@4:
+.sx_done@5:
    STA   HARGS+3
    LDA   __local_ckd10__1
    STA   HARGS
@@ -189,20 +168,20 @@ ckd11:
    SUBROUTINE
 
    LDA   v2
-   BMI   .sx_neg@7
+   BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@8
-.sx_neg@7:
+   BEQ   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
-.sx_done@8:
+.sx_done@9:
    STA   __local_ckd11__2
    LDA   v2
-   BMI   .sx_neg@9
+   BMI   .sx_neg@10
    LDA   #$00
-   BEQ   .sx_done@10
-.sx_neg@9:
+   BEQ   .sx_done@11
+.sx_neg@10:
    LDA   #$FF
-.sx_done@10:
+.sx_done@11:
    TAY
    LDA   v2
    SEC
@@ -332,12 +311,12 @@ check:
    STA   __local_check__fail
    LDX   #$00
    LDA   v4+1
-   BMI   .sx_neg@11
+   BMI   .sx_neg@12
    TXA
-   JMP   .sx_done@12
-.sx_neg@11:
+   JMP   .sx_done@13
+.sx_neg@12:
    LDA   #$FF
-.sx_done@12:
+.sx_done@13:
    STA   __local_check__r_4
    STA   __local_check__r_5
    LDA   v3
@@ -361,32 +340,32 @@ check:
    STA   __local_check__fail
 .if_end@16:
    LDA   v5+6
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@14
    LDA   v5+5
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@14
    LDA   v5+4
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@14
    LDA   v5+3
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@14
    LDA   v5+2
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@14
    LDA   v5+1
-   BNE   .jcmp_skip@13
+   BNE   .jcmp_skip@14
    LDA   v5
    CMP   #$0A
    BEQ   .if_end@17
-.jcmp_skip@13:
+.jcmp_skip@14:
    LDA   __local_check__fail
    ORA   #$08
    STA   __local_check__fail
 .if_end@17:
    LDA   v0
-   BMI   .sx_neg@14
+   BMI   .sx_neg@15
    TXA
-   JMP   .sx_done@15
-.sx_neg@14:
+   JMP   .sx_done@16
+.sx_neg@15:
    LDA   #$FF
-.sx_done@15:
+.sx_done@16:
    STA   __local_check__r_6
    TAY
    PHA
@@ -445,26 +424,26 @@ check:
    STA   __local_check__r_6
    TYA
    CMP   #$7F
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@17
    LDA   __local_check__r_4
    CMP   #$FF
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@17
    LDA   __local_check__r_3
    CMP   #$FF
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@17
    LDA   __local_check__r_2
    CMP   #$FF
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@17
    LDA   __local_check__r_1
    CMP   #$FF
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@17
    LDA   __local_check__r_0
    CMP   #$FE
-   BNE   .jcmp_skip@16
+   BNE   .jcmp_skip@17
    LDA   __local_check__r_6
    CMP   #$F5
    BEQ   .if_end@18
-.jcmp_skip@16:
+.jcmp_skip@17:
    LDA   __local_check__fail
    ORA   #$10
    STA   __local_check__fail
@@ -484,39 +463,39 @@ check:
    STA   __local_check__fail
 .if_end@19:
    LDA   v2
-   BMI   .sx_neg@20
+   BMI   .sx_neg@21
    TXA
-   JMP   .sx_done@21
-.sx_neg@20:
+   JMP   .sx_done@22
+.sx_neg@21:
    LDA   #$FF
-.sx_done@21:
+.sx_done@22:
    TAY
    LDA   v2
    CMP   v4
    TYA
    SBC   v4+1
-   BVC   .cmp_novf@22
+   BVC   .cmp_novf@23
    EOR   #$80
-.cmp_novf@22:
+.cmp_novf@23:
    ASL
    TXA
    ROL
    STA   __local_check__r_4
    LDA   v2
-   BMI   .sx_neg@23
+   BMI   .sx_neg@24
    TXA
-   JMP   .sx_done@24
-.sx_neg@23:
+   JMP   .sx_done@25
+.sx_neg@24:
    LDA   #$FF
-.sx_done@24:
+.sx_done@25:
    TAY
    LDA   v2
    CMP   __local_check__r_4
    TYA
    SBC   #$00
-   BVC   .cmp_novf@25
+   BVC   .cmp_novf@26
    EOR   #$80
-.cmp_novf@25:
+.cmp_novf@26:
    ASL
    TXA
    ROL
@@ -527,11 +506,11 @@ check:
    LDA   v4+1
    ADC   #$00
    CMP   #$55
-   BNE   .jcmp_skip@26
+   BNE   .jcmp_skip@27
    LDA   __local_check__r_5
    CMP   #$AB
    BEQ   .if_end@20
-.jcmp_skip@26:
+.jcmp_skip@27:
    LDA   __local_check__fail
    ORA   #$40
    STA   __local_check__fail
@@ -572,20 +551,20 @@ check:
    AND   #$7F
    STA   __local_check__0
    LDA   v0
-   BMI   .sx_neg@27
+   BMI   .sx_neg@28
    TXA
-   JMP   .sx_done@28
-.sx_neg@27:
+   JMP   .sx_done@29
+.sx_neg@28:
    LDA   #$FF
-.sx_done@28:
+.sx_done@29:
    STA   __local_check__r_6
    LDA   v4
    CMP   v0
    LDA   v4+1
    SBC   __local_check__r_6
-   BVC   .cmp_novf@29
+   BVC   .cmp_novf@30
    EOR   #$80
-.cmp_novf@29:
+.cmp_novf@30:
    ASL
    TXA
    ROL

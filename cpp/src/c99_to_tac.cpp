@@ -2690,13 +2690,22 @@ using Range = std::pair<asdl::Int, asdl::Int>;
 
 // Returns the values `exp` can have, from its form where that bounds it
 // more tightly than its type: a constant, a comparison or a logical
-// operator, which is 0 or 1, a cast that keeps every value of its
-// operand, a sum or difference whose bounds its type holds, an `&` with
-// a nonnegative operand, and a `?:`. Otherwise it's the range of the
-// type, or none for a type that isn't an integer.
+// operator, which is 0 or 1, a cast, a unary `-`, `+`, or `~`, a sum or
+// difference, an `&` with a nonnegative operand, and a `?:`. Otherwise
+// it's the range of the type, or none for a type that isn't an integer,
+// which includes a pointer.
+//
+// A cast to an integer type other than `bool`, and an arithmetic
+// operator, give the exact value modulo 2^N in the N-bit type, so the
+// exact values' range, wrapped into the type, is the result's range
+// whenever the wrap doesn't split it. The parser writes `-128` as the
+// negation of 128, so the rule for `-` is what bounds a negative
+// constant.
 std::optional<Range> form_range(const Exp& exp) {
   const std::optional<Type>& t = data_type_of(exp);
-  if (!t) {
+  // Pointer arithmetic scales by the element size, so a pointer has no
+  // range here, and neither has an integer made from one.
+  if (!t || std::holds_alternative<c99::Pointer>(strip_quals(*t))) {
     return std::nullopt;
   }
   const std::optional<Range> own = int_range(strip_quals(*t));
@@ -2706,6 +2715,21 @@ std::optional<Range> form_range(const Exp& exp) {
   const auto inside = [&](const Range& r) -> Range {
     return own->first <= r.first && r.second <= own->second ? r : *own;
   };
+  // A cast to `bool` compares with 0 and doesn't wrap.
+  const bool wraps = !std::holds_alternative<c99::Bool>(strip_quals(*t));
+  const auto wrapped = [&](const Range& r) -> Range {
+    const asdl::Int span = own->second - own->first + 1;
+    if (!wraps || r.second - r.first >= span) {
+      return inside(r);
+    }
+    asdl::Int lo = (r.first - own->first) % span;
+    if (lo < 0) {
+      lo += span;
+    }
+    lo += own->first;
+    const asdl::Int hi = lo + (r.second - r.first);
+    return hi <= own->second ? Range{lo, hi} : *own;
+  };
   switch (c99::kind(exp)) {
     case EK::Constant: {
       const std::optional<asdl::Int> v = const_int_or_none(&exp);
@@ -2713,12 +2737,26 @@ std::optional<Range> form_range(const Exp& exp) {
     }
     case EK::Cast: {
       const std::optional<Range> r = form_range(*std::get<c99::Cast>(exp).exp);
-      return r ? inside(*r) : *own;
+      return r ? wrapped(*r) : *own;
     }
-    case EK::Unary:
-      return std::holds_alternative<c99::LogicalNot>(std::get<c99::Unary>(exp).op)
-                 ? inside(Range{0, 1})
-                 : *own;
+    case EK::Unary: {
+      const auto& u = std::get<c99::Unary>(exp);
+      if (std::holds_alternative<c99::LogicalNot>(u.op)) {
+        return inside(Range{0, 1});
+      }
+      const std::optional<Range> r = form_range(*u.exp);
+      if (!r) {
+        return *own;
+      }
+      if (std::holds_alternative<c99::Negate>(u.op)) {
+        return wrapped(Range{-r->second, -r->first});
+      }
+      if (std::holds_alternative<c99::Complement>(u.op)) {
+        // ~x is -x - 1 in two's complement.
+        return wrapped(Range{-r->second - 1, -r->first - 1});
+      }
+      return inside(*r);
+    }
     case EK::Conditional: {
       const auto& c = std::get<c99::Conditional>(exp);
       const std::optional<Range> a = form_range(*c.true_clause);
@@ -2750,10 +2788,10 @@ std::optional<Range> form_range(const Exp& exp) {
             return *own;
           }
           if (c99::kind(b.op) == BK::Add) {
-            return inside(Range{l->first + r->first, l->second + r->second});
+            return wrapped(Range{l->first + r->first, l->second + r->second});
           }
           if (c99::kind(b.op) == BK::Subtract) {
-            return inside(Range{l->first - r->second, l->second - r->first});
+            return wrapped(Range{l->first - r->second, l->second - r->first});
           }
           // x & y is from 0 to x when x is nonnegative, whatever y is.
           if (l->first >= 0 && r->first >= 0) {
@@ -2789,6 +2827,11 @@ std::optional<Range> form_range(const Exp& exp) {
 //   one chain and a capture of its flag. For an unsigned R the exact
 //   result fits when the chain doesn't carry or borrow, and for a
 //   signed R when it doesn't overflow.
+// - For an unsigned R, an operand from -max to 0 is negated, so that
+//   x + b is x - (-b), and x - b is x + (-b), with both operands of the
+//   new operation in R's range.
+// - Neither of those is done when one of the types of the next case is
+//   narrower than R and holds every exact result.
 // - Otherwise, when one of `int`, `unsigned int`, `long`, `unsigned
 //   long`, `long long`, and `unsigned long long` holds every exact
 //   result, the operation is done in the first of them that does, and
@@ -2845,24 +2888,38 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   const tac::Type_binary_operator arith = mul   ? tac::Type_binary_operator{tac::Multiply{}}
                                           : add ? tac::Type_binary_operator{tac::Add{}}
                                                 : tac::Type_binary_operator{tac::Subtract{}};
-  if (!mul && within_r(ra) && within_r(rb)) {
-    const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
-    const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
+  const auto negated_within_r = [&](const std::optional<Range>& r) {
+    return !r_signed && r && -r_range.second <= r->first && r->second <= 0;
+  };
+  const auto narrow = [&](bool sum_op, const Val& ar, const Val& br) {
     tac::Type_binary_operator flag_op = tac::AddCarry{};
     if (r_signed) {
-      flag_op = add ? tac::Type_binary_operator{tac::AddOverflow{}}
-                    : tac::Type_binary_operator{tac::SubtractOverflow{}};
-    } else if (!add) {
+      flag_op = sum_op ? tac::Type_binary_operator{tac::AddOverflow{}}
+                       : tac::Type_binary_operator{tac::SubtractOverflow{}};
+    } else if (!sum_op) {
       flag_op = tac::SubtractBorrow{};
     }
     tac::Var flag = temp_var(bool_t);
     instrs.push_back(tac::Binary{.op = flag_op, .src1 = ar, .src2 = br, .dst = flag});
     tac::Var sum = temp_var(r_t);
-    instrs.push_back(tac::Binary{.op = arith, .src1 = ar, .src2 = br, .dst = sum});
+    instrs.push_back(tac::Binary{.op = sum_op ? tac::Type_binary_operator{tac::Add{}}
+                                              : tac::Type_binary_operator{tac::Subtract{}},
+                                 .src1 = ar,
+                                 .src2 = br,
+                                 .dst = sum});
     store(sum);
     return flag;
-  }
-
+  };
+  // Returns -v in R, for a v of type `t` from -max to 0.
+  const auto negated = [&](const Val& v, const Type& t) -> Val {
+    const Val vr = emit_widen_or_narrow(v, t, r_t, instrs);
+    if (std::holds_alternative<tac::Constant>(vr)) {
+      return tac_const_val(r_t, reinterpret_int(-const_raw_value(vr), byte_width_of(r_t), false));
+    }
+    tac::Var d = temp_var(r_t);
+    instrs.push_back(tac::Unary{.op = tac::Negate{}, .src = vr, .dst = d});
+    return d;
+  };
   // The range of the exact results.
   const Range xa = ra ? *ra : *int_range(a_t);
   const Range xb = rb ? *rb : *int_range(b_t);
@@ -2879,11 +2936,32 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   }
   const Type wide[] = {c99::Int{},  c99::UInt{},     c99::Long{},
                        c99::ULong{}, c99::LongLong{}, c99::ULongLong{}};
+  const Type* fit = nullptr;
   for (const Type& w : wide) {
     const Range wr = *int_range(w);
-    if (e.first < wr.first || wr.second < e.second) {
-      continue;
+    if (wr.first <= e.first && e.second <= wr.second) {
+      fit = &w;
+      break;
     }
+  }
+  // A wide type narrower than R makes a shorter chain than R's, and its
+  // compares with R's limits are left out where they can't be true.
+  const bool in_r = !mul && !(fit != nullptr && byte_width_of(*fit) < byte_width_of(r_t));
+  if (in_r && within_r(ra) && within_r(rb)) {
+    const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
+    const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
+    return narrow(add, ar, br);
+  }
+  if (in_r && within_r(ra) && negated_within_r(rb)) {
+    const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
+    return narrow(!add, ar, negated(b, b_t));
+  }
+  if (in_r && add && negated_within_r(ra) && within_r(rb)) {
+    const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
+    return narrow(false, br, negated(a, a_t));
+  }
+  if (fit != nullptr) {
+    const Type& w = *fit;
     const Val aw = emit_widen_or_narrow(a, a_t, w, instrs);
     const Val bw = emit_widen_or_narrow(b, b_t, w, instrs);
     tac::Var t = temp_var(w);

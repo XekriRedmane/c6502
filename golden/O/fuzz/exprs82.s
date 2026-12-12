@@ -37,12 +37,9 @@ __local_ckd10__v4	EQU	$92
 __local_ckd8__v3	EQU	$92
 __local_ckd9__0	EQU	$92
 __local_check__4	EQU	$93
-__local_ckd10__1	EQU	$93
 __local_ckd8__v2_0	EQU	$93
 __local_check__5	EQU	$94
-__local_ckd10__2	EQU	$94
 __local_check__6	EQU	$95
-__local_ckd10__3	EQU	$95
 __local_check__7	EQU	$96
 __local_check__8	EQU	$97
 __local_check__9	EQU	$98
@@ -54,7 +51,7 @@ __local_check__v0_0	EQU	$9C
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v1_0,__zpabi_check__v1_1,__zpabi_check__v1_2,__zpabi_check__v1_3,__zpabi_check__v2_0,__zpabi_check__v2_1,__zpabi_check__v3,__zpabi_check__v4,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__v3,__local_check__v0_1,__local_check__v0_0 indirect=false in_cycle=false param_regs=A,X,,,,,,,Y,,,
 ; def ckd params=__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v1_0,__zpabi_ckd__v1_1,__zpabi_ckd__v1_2,__zpabi_ckd__v1_3,__zpabi_ckd__v2_0,__zpabi_ckd__v2_1,__zpabi_ckd__v3,__zpabi_ckd__v4,__zpabi_ckd__v5_0,__zpabi_ckd__v5_1 locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false param_regs=A,X,,,,,,,Y,,,
-; def ckd10 params=__zpabi_ckd10__v4,__zpabi_ckd10__v5_0,__zpabi_ckd10__v5_1 locals=__local_ckd10__0,__local_ckd10__v4,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3 indirect=false in_cycle=false param_regs=A,,
+; def ckd10 params=__zpabi_ckd10__v4,__zpabi_ckd10__v5_0,__zpabi_ckd10__v5_1 locals=__local_ckd10__0,__local_ckd10__v4 indirect=false in_cycle=false param_regs=A,,
 ; def ckd11 params= locals= indirect=false in_cycle=false
 ; def ckd8 params=__zpabi_ckd8__v2_0,__zpabi_ckd8__v2_1,__zpabi_ckd8__v3 locals=__local_ckd8__v2_1,__local_ckd8__v3,__local_ckd8__v2_0 indirect=false in_cycle=false param_regs=A,X,Y
 ; def ckd9 params=__zpabi_ckd9__v4 locals=__local_ckd9__v4,__local_ckd9__0 indirect=false in_cycle=false param_regs=A
@@ -165,22 +162,11 @@ ckd10:
    ADC   #$0E
    CLC
    ADC   __local_ckd10__v4
-   STA   __local_ckd10__3
+   STA   __local_ckd10__v4
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd10__2
-   LDA   #$00
-   ADC   #$00
-   STA   __local_ckd10__1
-   LDA   #$00
-   ADC   #$00
-   BCS   .or_true@4
    BNE   .or_true@4
-   LDA   __local_ckd10__1
-   BNE   .or_true@4
-   LDA   __local_ckd10__2
-   BNE   .or_true@4
-   LDA   __local_ckd10__3
+   LDA   __local_ckd10__v4
    CMP   #$10
    BNE   .or_true@4
    LDA   #$00

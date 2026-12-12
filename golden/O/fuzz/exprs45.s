@@ -17,13 +17,11 @@ __local_check__1	EQU	$88
 __local_check__2	EQU	$89
 __local_ckd10__1	EQU	$89
 __local_ckd11__1	EQU	$89
+__local_ckd8__1	EQU	$89
 __local_check__3	EQU	$8A
 __local_ckd10__2	EQU	$8A
-__local_ckd8__2	EQU	$8A
 __local_ckd10__3	EQU	$8B
-__local_ckd8__3	EQU	$8B
 __local_ckd10__4	EQU	$8C
-__local_ckd8__4	EQU	$8C
 __local_ckd10__5	EQU	$8D
 __local_ckd10__6	EQU	$8E
 __local_ckd10__7	EQU	$8F
@@ -38,7 +36,7 @@ __local_ckd10__12	EQU	$94
 ; def ckd params= locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false
 ; def ckd10 params= locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3,__local_ckd10__4,__local_ckd10__5,__local_ckd10__6,__local_ckd10__7,__local_ckd10__8,__local_ckd10__9,__local_ckd10__10,__local_ckd10__11,__local_ckd10__12 indirect=false in_cycle=false
 ; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1 indirect=false in_cycle=false
-; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2,__local_ckd8__3,__local_ckd8__4 indirect=false in_cycle=false
+; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1 indirect=false in_cycle=false
 ; def ckd9 params= locals= indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
@@ -82,22 +80,11 @@ ckd8:
    ADC   #$04
    CLC
    ADC   v4
-   STA   __local_ckd8__4
+   STA   __local_ckd8__1
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd8__3
-   LDA   #$00
-   ADC   #$00
-   STA   __local_ckd8__2
-   LDA   #$00
-   ADC   #$00
-   BCS   .or_true@0
    BNE   .or_true@0
-   LDA   __local_ckd8__2
-   BNE   .or_true@0
-   LDA   __local_ckd8__3
-   BNE   .or_true@0
-   LDA   __local_ckd8__4
+   LDA   __local_ckd8__1
    CMP   #$05
    BNE   .or_true@0
    LDA   #$00

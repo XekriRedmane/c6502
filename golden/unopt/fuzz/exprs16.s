@@ -192,16 +192,16 @@ ckd8:
 ckd9:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 47 local bytes
+   ; prologue: 0 arg bytes, 42 local bytes
    SEC
    LDA   SSP
-   SBC   #$31
+   SBC   #$2C
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$30
+   LDY   #$2B
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -257,21 +257,13 @@ ckd9:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   LDY   #$0F
+   LDY   #$0B
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$10
+   LDY   #$0C
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@8
@@ -284,115 +276,98 @@ ckd9:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    CLC
-   LDY   #$0F
+   LDY   #$0B
    ADC   (FP),Y
-   LDY   #$17
+   LDY   #$0F
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$10
+   LDY   #$0C
    ADC   (FP),Y
-   LDY   #$18
+   LDY   #$10
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   LDY   #$11
+   LDY   #$0D
    ADC   (FP),Y
-   LDY   #$19
+   LDY   #$11
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$12
+   LDY   #$0E
    ADC   (FP),Y
-   LDY   #$1A
+   LDY   #$12
    STA   (FP),Y
-   LDY   #$0B
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$13
-   ADC   (FP),Y
-   LDY   #$1B
    STA   (FP),Y
-   LDY   #$0C
+   LDY   #$10
    LDA   (FP),Y
    LDY   #$14
-   ADC   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
-   LDY   #$0D
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$15
-   ADC   (FP),Y
-   LDY   #$1D
    STA   (FP),Y
-   LDY   #$0E
+   LDY   #$12
    LDA   (FP),Y
    LDY   #$16
-   ADC   (FP),Y
-   LDY   #$1E
    STA   (FP),Y
+   ORA   #$00
+   BMI   .sx_neg@10
    LDA   #$00
-   ROL
+   JMP   .sx_done@11
+.sx_neg@10:
+   LDA   #$FF
+.sx_done@11:
    INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$13
+   LDA   (FP),Y
+   LDY   #$1B
+   STA   (FP),Y
+   LDY   #$14
+   LDA   (FP),Y
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$15
+   LDA   (FP),Y
+   LDY   #$1D
+   STA   (FP),Y
+   LDY   #$16
+   LDA   (FP),Y
+   LDY   #$1E
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$20
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$25
-   STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$26
-   STA   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
    LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$28
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@10
-   LDA   #$00
-   JMP   .cmp_end@11
-.cmp_true@10:
+   INY
+   STA   (FP),Y
+   CMP   #$00
+   BEQ   .cmp_end@13
    LDA   #$01
-.cmp_end@11:
-   LDY   #$2A
+.cmp_end@13:
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -402,37 +377,37 @@ ckd9:
    INY
    ORA   (FP),Y
    BNE   .or_true@2
-   LDY   #$27
+   LDY   #$22
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
    CMP   #$1C
-   BNE   .cmp_true@12
+   BNE   .cmp_true@14
    LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   JMP   .cmp_end@15
+.cmp_true@14:
    LDA   #$01
-.cmp_end@13:
-   LDY   #$2C
+.cmp_end@15:
+   LDY   #$27
    STA   (FP),Y
    LDA   #$00
    INY
@@ -450,7 +425,7 @@ ckd9:
    JMP   .or_end@3
 .or_true@2:
    LDA   #$01
-   LDY   #$2E
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
@@ -466,12 +441,12 @@ ckd9:
    PHA
    CLC
    LDA   FP
-   ADC   #$31
+   ADC   #$2C
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$30
+   LDY   #$2B
    LDA   (FP),Y
    TAX
    INY
@@ -604,9 +579,9 @@ ckd10:
    LDY   #$1A
    STA   (FP),Y
    LDA   #$00
-   BVC   .ckd_novf@15
+   BVC   .ckd_novf@17
    LDA   #$01
-.ckd_novf@15:
+.ckd_novf@17:
    INY
    STA   (FP),Y
    LDY   #$13
@@ -650,12 +625,12 @@ ckd10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@16
+   BNE   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@17
-.cmp_true@16:
+   JMP   .cmp_end@19
+.cmp_true@18:
    LDA   #$01
-.cmp_end@17:
+.cmp_end@19:
    LDY   #$26
    STA   (FP),Y
    LDA   #$00
@@ -668,33 +643,33 @@ ckd10:
    BNE   .or_true@4
    LDY   #$23
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
+   BNE   .cmp_true@20
    LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   JMP   .cmp_end@21
+.cmp_true@20:
    LDA   #$01
-.cmp_end@19:
+.cmp_end@21:
    LDY   #$28
    STA   (FP),Y
    LDA   #$00
@@ -795,9 +770,9 @@ ckd11:
    INY
    STA   (FP),Y
    ORA   #$00
-   BPL   .sx_done@22
+   BPL   .sx_done@24
    LDA   #$FF
-.sx_done@22:
+.sx_done@24:
    INY
    STA   (FP),Y
    INY
@@ -883,12 +858,12 @@ ckd11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@23
+   BNE   .cmp_true@25
    LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
+   JMP   .cmp_end@26
+.cmp_true@25:
    LDA   #$01
-.cmp_end@24:
+.cmp_end@26:
    LDY   #$1C
    STA   (FP),Y
    LDA   #$00
@@ -909,17 +884,17 @@ ckd11:
    LDA   (FP),Y
    LDY   #$1F
    CMP   (FP),Y
-   BNE   .cmp_true@25
+   BNE   .cmp_true@27
    LDY   #$18
    LDA   (FP),Y
    LDY   #$1E
    CMP   (FP),Y
-   BNE   .cmp_true@25
+   BNE   .cmp_true@27
    LDA   #$00
-   JMP   .cmp_end@26
-.cmp_true@25:
+   JMP   .cmp_end@28
+.cmp_true@27:
    LDA   #$01
-.cmp_end@26:
+.cmp_end@28:
    LDY   #$20
    STA   (FP),Y
    LDA   #$00
@@ -1192,12 +1167,12 @@ check:
    LDA   (FP),Y
    LDY   #$08
    CMP   (FP),Y
-   BNE   .cmp_true@28
+   BNE   .cmp_true@30
    LDA   #$00
-   JMP   .cmp_end@29
-.cmp_true@28:
+   JMP   .cmp_end@31
+.cmp_true@30:
    LDA   #$01
-.cmp_end@29:
+.cmp_end@31:
    LDY   #$0A
    STA   (FP),Y
    LDA   #$00
@@ -1284,17 +1259,17 @@ check:
    LDA   (FP),Y
    LDY   #$17
    CMP   (FP),Y
-   BNE   .cmp_true@30
+   BNE   .cmp_true@32
    LDY   #$14
    LDA   (FP),Y
    LDY   #$16
    CMP   (FP),Y
-   BNE   .cmp_true@30
+   BNE   .cmp_true@32
    LDA   #$00
-   JMP   .cmp_end@31
-.cmp_true@30:
+   JMP   .cmp_end@33
+.cmp_true@32:
    LDA   #$01
-.cmp_end@31:
+.cmp_end@33:
    LDY   #$18
    STA   (FP),Y
    LDA   #$00
@@ -1330,16 +1305,16 @@ check:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@33
+   BNE   .cmp_true@35
    DEY
    LDA   (FP),Y
    CMP   #$0A
-   BNE   .cmp_true@33
+   BNE   .cmp_true@35
    LDA   #$00
-   JMP   .cmp_end@34
-.cmp_true@33:
+   JMP   .cmp_end@36
+.cmp_true@35:
    LDA   #$01
-.cmp_end@34:
+.cmp_end@36:
    LDY   #$1E
    STA   (FP),Y
    LDA   #$00
@@ -1381,21 +1356,21 @@ check:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@36
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
+   BNE   .cmp_true@38
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
+   BNE   .cmp_true@38
    LDA   #$00
-   JMP   .cmp_end@37
-.cmp_true@36:
+   JMP   .cmp_end@39
+.cmp_true@38:
    LDA   #$01
-.cmp_end@37:
+.cmp_end@39:
    LDY   #$26
    STA   (FP),Y
    LDA   #$00
@@ -1469,8 +1444,8 @@ check:
    LDY   #$30
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@40
-.shift_loop@39:
+   BEQ   .shift_done@42
+.shift_loop@41:
    LDY   #$32
    LDA   (FP),Y
    ASL
@@ -1480,8 +1455,8 @@ check:
    ROL
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@39
-.shift_done@40:
+   BNE   .shift_loop@41
+.shift_done@42:
    LDY   #$32
    LDA   (FP),Y
    LDY   #$34
@@ -1491,16 +1466,16 @@ check:
    LDY   #$35
    STA   (FP),Y
    CMP   #$3A
-   BNE   .cmp_true@41
+   BNE   .cmp_true@43
    DEY
    LDA   (FP),Y
    CMP   #$05
-   BNE   .cmp_true@41
+   BNE   .cmp_true@43
    LDA   #$00
-   JMP   .cmp_end@42
-.cmp_true@41:
+   JMP   .cmp_end@44
+.cmp_true@43:
    LDA   #$01
-.cmp_end@42:
+.cmp_end@44:
    LDY   #$36
    STA   (FP),Y
    LDA   #$00
@@ -1588,16 +1563,16 @@ check:
    LDY   #$45
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@44
+   BNE   .cmp_true@46
    DEY
    LDA   (FP),Y
    CMP   #$0B
-   BNE   .cmp_true@44
+   BNE   .cmp_true@46
    LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
+   JMP   .cmp_end@47
+.cmp_true@46:
    LDA   #$01
-.cmp_end@45:
+.cmp_end@47:
    LDY   #$46
    STA   (FP),Y
    LDA   #$00
@@ -1633,33 +1608,33 @@ check:
    INY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@47
+   BMI   .sx_neg@49
    LDA   #$00
-   JMP   .sx_done@48
-.sx_neg@47:
+   JMP   .sx_done@50
+.sx_neg@49:
    LDA   #$FF
-.sx_done@48:
+.sx_done@50:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    CMP   v5+3
-   BNE   .cmp_true@49
+   BNE   .cmp_true@51
    CMP   v5+2
-   BNE   .cmp_true@49
+   BNE   .cmp_true@51
    LDY   #$4B
    LDA   (FP),Y
    CMP   v5+1
-   BNE   .cmp_true@49
+   BNE   .cmp_true@51
    DEY
    LDA   (FP),Y
    CMP   v5
-   BNE   .cmp_true@49
+   BNE   .cmp_true@51
    LDA   #$00
-   JMP   .cmp_end@50
-.cmp_true@49:
+   JMP   .cmp_end@52
+.cmp_true@51:
    LDA   #$01
-.cmp_end@50:
+.cmp_end@52:
    LDY   #$4E
    STA   (FP),Y
    LDA   #$00
@@ -1674,16 +1649,16 @@ check:
    LDY   #$51
    STA   (FP),Y
    CMP   v1+1
-   BNE   .cmp_true@52
+   BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
    CMP   v1
-   BNE   .cmp_true@52
+   BNE   .cmp_true@54
    LDA   #$00
-   JMP   .cmp_end@53
-.cmp_true@52:
+   JMP   .cmp_end@55
+.cmp_true@54:
    LDA   #$01
-.cmp_end@53:
+.cmp_end@55:
    LDY   #$52
    STA   (FP),Y
    LDA   #$00
@@ -1725,9 +1700,9 @@ check:
    LDA   (FP),Y
    LDY   #$57
    SBC   (FP),Y
-   BVC   .cmp_novf@55
+   BVC   .cmp_novf@57
    EOR   #$80
-.cmp_novf@55:
+.cmp_novf@57:
    ASL
    LDA   #$00
    ROL
@@ -1745,15 +1720,15 @@ check:
    LDY   #$5B
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@56
+   BNE   .cmp_true@58
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@56
+   BNE   .cmp_true@58
    LDA   #$00
-   JMP   .cmp_end@57
-.cmp_true@56:
+   JMP   .cmp_end@59
+.cmp_true@58:
    LDA   #$01
-.cmp_end@57:
+.cmp_end@59:
    LDY   #$5C
    STA   (FP),Y
    LDA   #$00
@@ -1857,21 +1832,21 @@ check:
    LDY   #$6F
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@59
+   BNE   .cmp_true@61
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@59
+   BNE   .cmp_true@61
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@59
+   BNE   .cmp_true@61
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@59
+   BNE   .cmp_true@61
    LDA   #$00
-   JMP   .cmp_end@60
-.cmp_true@59:
+   JMP   .cmp_end@62
+.cmp_true@61:
    LDA   #$01
-.cmp_end@60:
+.cmp_end@62:
    LDY   #$70
    STA   (FP),Y
    LDA   #$00

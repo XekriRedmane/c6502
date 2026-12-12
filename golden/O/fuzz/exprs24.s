@@ -16,12 +16,10 @@ __local_ckd__0	EQU	$86
 __local_check__0	EQU	$87
 __local_check__1	EQU	$88
 __local_check__2	EQU	$89
+__local_ckd9__1	EQU	$89
 __local_check__3	EQU	$8A
 __local_ckd8__2	EQU	$8A
-__local_ckd9__2	EQU	$8A
 __local_check__4	EQU	$8B
-__local_ckd9__3	EQU	$8B
-__local_ckd9__4	EQU	$8C
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4 indirect=false in_cycle=false
@@ -29,7 +27,7 @@ __local_ckd9__4	EQU	$8C
 ; def ckd10 params= locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3 indirect=false in_cycle=false
 ; def ckd11 params= locals= indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2 indirect=false in_cycle=false
-; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4 indirect=false in_cycle=false
+; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
 ; call ckd -> ckd11
@@ -108,22 +106,11 @@ ckd9:
    SBC   #$00
    LDA   v4
    ADC   #$0E
-   STA   __local_ckd9__4
+   STA   __local_ckd9__1
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd9__3
-   LDA   #$00
-   ADC   #$00
-   STA   __local_ckd9__2
-   LDA   #$00
-   ADC   #$00
-   BCS   .or_true@2
    BNE   .or_true@2
-   LDA   __local_ckd9__2
-   BNE   .or_true@2
-   LDA   __local_ckd9__3
-   BNE   .or_true@2
-   LDA   __local_ckd9__4
+   LDA   __local_ckd9__1
    CMP   #$BA
    BNE   .or_true@2
    LDA   #$00

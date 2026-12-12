@@ -118,7 +118,6 @@ LabelRefs refs_with_tables(Instrs instrs) {
 
 namespace {
 
-// Returns the bit `asm_effects` gives the register of `reg`.
 Locs loc_of(const ir::Reg& reg) {
   switch (ir::kind(reg.reg)) {
     case ir::Kind_reg::A:

@@ -519,7 +519,7 @@ void transfer_mov(const ir::Mov& instr, State& state, const Ctx& ctx) {
   }
   const bool src_is_reg = isa<ir::Reg>(src);
   if (src == dst && !instr.is_volatile) {
-    // `asm_emit` writes nothing for it.
+    // `asm_emit` writes no code for a move to itself.
     return;
   }
   if (!isa<ir::Reg>(dst)) {

@@ -5,7 +5,7 @@
 // goes through A (`LDA #k; STA m`), a store of X or Y to the soft stack
 // or through a pointer through A (`TXA; STA (zp),Y`), a move between X
 // and Y through A (`TXA; TAY`), and an operand with an `LDY #off` setup
-// through Y. A pass that asks what an instruction changes asks here.
+// through Y.
 #pragma once
 
 #include <cstdint>
@@ -38,15 +38,14 @@ struct Effects {
   // `Return`, and a `Ret` write none, since control leaves the function
   // at them or goes to a label.
   Locs writes = 0;
-  // The registers whose final values N and Z are set from: the register
-  // an `LDA`, `LDX`, `LDY`, `PLA`, transfer, ALU operation, shift of A,
-  // `INX` / `INY` / `DEX` / `DEY`, or compare with 0 sets them from,
-  // with the registers a transfer copied that value to. Empty when the
-  // code sets N and Z from anything else (a compare, `BIT`, a step or
-  // shift of memory, or a call), and when the last writer of N and Z
-  // is the `LDY #off` of an operand's setup, which `y_peephole` drops
-  // when Y already holds the offset and which then leaves N and Z as
-  // the code before it set them.
+  // The registers that hold the value N and Z were last set from, such
+  // as the register of a load, an ALU operation, or a compare with 0,
+  // and every register a transfer copied that value to. Empty when N
+  // and Z come from anything else, such as another compare, `BIT`, a
+  // step or shift of memory, or a call, and when their last writer is
+  // the `LDY #off` of an operand's setup. `y_peephole` drops that `LDY`
+  // when Y already holds the offset, and N and Z then keep what the
+  // code before it set.
   Locs nz = 0;
 };
 
@@ -56,7 +55,7 @@ struct Effects {
 // writing everything.
 Effects effects(const asm_ast::Type_instruction& instr);
 
-// Return whether the code for `instr` may write A, X, or Y.
+// Returns whether the code for `instr` may write A, X, or Y.
 bool writes_a(const asm_ast::Type_instruction& instr);
 bool writes_x(const asm_ast::Type_instruction& instr);
 bool writes_y(const asm_ast::Type_instruction& instr);

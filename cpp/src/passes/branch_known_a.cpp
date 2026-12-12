@@ -105,7 +105,7 @@ State transfer(const ir::Type_instruction& ins, const State& s, const NameSet& p
   if ((e.writes & kLocA) == 0) {
     out.a = s.a;
   } else if (const auto* m = as<ir::Mov>(ins); m != nullptr && !isa<ir::Reg>(m->src)) {
-    // A constant goes into a register or memory through `LDA #k`.
+    // A constant goes into A or into memory through `LDA #k`.
     out.a = known_value(m->src);
   }
   out.nz_from_a = nz_from_after(ins, kLocA, s.nz_from_a);

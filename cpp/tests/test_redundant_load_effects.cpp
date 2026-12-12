@@ -45,7 +45,7 @@ TEST_CASE("redundant_load keeps a load of A after a move that goes through A") {
 }
 
 TEST_CASE("redundant_load still drops a load of A after a move that leaves A") {
-  // `STX b` leaves A alone.
+  // `STX c` leaves A alone.
   CHECK(run(kLda5 + R"(Mov(Reg(X) Data("c" 0) false) )" + kLda5 + kStaB + kRet) ==
         expect(kLda5 + R"(Mov(Reg(X) Data("c" 0) false) )" + kStaB + kRet));
 }

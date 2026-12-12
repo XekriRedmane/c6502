@@ -178,8 +178,6 @@ std::optional<std::string> code_of(const ir::Type_instruction& instr) {
   }
 }
 
-// A starting state: A, X, Y, the flags N, Z, C, and V, and the bytes
-// from $0000 to $07FF.
 struct State {
   std::uint8_t a = 0;
   std::uint8_t x = 0;
@@ -214,7 +212,6 @@ State random_state(std::mt19937& rng) {
   return s;
 }
 
-// Runs `code` from `s` and returns the state it ends in.
 State run(Cpu& cpu, const std::string& code, const State& s) {
   std::copy(s.memory.begin(), s.memory.end(), cpu.memory.begin());
   for (std::size_t i = 0; i < code.size(); ++i) {
@@ -258,7 +255,6 @@ std::uint8_t reg_value(const State& s, Locs loc) {
   return loc == kLocA ? s.a : loc == kLocX ? s.x : s.y;
 }
 
-// Returns the registers and flags whose values differ between `s` and `t`.
 Locs changed(const State& s, const State& t) {
   Locs out = 0;
   for (const Locs loc : {kLocA, kLocX, kLocY}) {
@@ -274,7 +270,6 @@ Locs changed(const State& s, const State& t) {
   return out;
 }
 
-// `s` with a different value of `loc`.
 State flipped(State s, Locs loc, std::mt19937& rng) {
   if (std::uint8_t* r = reg(s, loc)) {
     *r ^= static_cast<std::uint8_t>(std::uniform_int_distribution<int>(1, 255)(rng));
@@ -284,7 +279,6 @@ State flipped(State s, Locs loc, std::mt19937& rng) {
   return s;
 }
 
-// `t` with the value of `loc` in `from`.
 State with_loc(State t, Locs loc, const State& from) {
   if (std::uint8_t* r = reg(t, loc)) {
     *r = reg_value(from, loc);

@@ -48,7 +48,8 @@ Locs names_loc(const std::vector<std::string>& names) {
   return out;
 }
 
-// Whether the emitter writes an `LDY #off` before the access of `op`.
+// Returns whether the emitter writes an `LDY #off` before the access of
+// `op`.
 bool has_setup(const ir::Type_operand& op) {
   return isa<ir::Indirect, ir::IndirectZp, ir::Frame, ir::Stack>(op);
 }
@@ -93,8 +94,8 @@ class Code {
     e_.writes |= writes;
     e_.nz = (writes & kLocNZ) != 0 ? nz : (e_.nz & ~writes);
   }
-  // `TXA`, `TAY`, and the rest. N and Z then hold the value, which every
-  // register that held it before still holds.
+  // Adds a transfer such as `TXA` or `TAY`. N and Z then come from the
+  // copied value, which every register that held it before still holds.
   void transfer(Locs from, Locs to) {
     const Locs same = (e_.nz & from) != 0 ? e_.nz : from;
     op(from, to | kLocNZ, 0);
@@ -210,7 +211,7 @@ void mov(Code& code, const ir::Type_operand& src, const ir::Type_operand& dst) {
   code.invalid();
 }
 
-// `Emitter::acc_shift`. A rotate reads C.
+// `Emitter::acc_shift`.
 void shift(Code& code, const ir::Type_operand& dst, bool rotate) {
   const Locs c = rotate ? kLocC : 0;
   if (reg_of(dst) == kLocA) {
@@ -266,8 +267,7 @@ void compare(Code& code, const ir::Type_operand& left, const ir::Type_operand& r
 
 // `Emitter::load_address`: the address's low byte, then its high byte.
 void load_address(Code& code, const ir::Type_operand& src, const ir::Type_operand& dst) {
-  // `shift_offset` in asm_emit.cpp names the high byte of these forms
-  // only.
+  // `shift_offset` in asm_emit.cpp names the high byte of these forms only.
   if (!isa<ir::Data, ir::ZP, ir::Frame, ir::Stack, ir::Pseudo>(dst)) {
     code.invalid();
     return;

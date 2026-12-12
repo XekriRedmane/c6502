@@ -253,9 +253,7 @@ bool reads_index_reg(const ir::Type_instruction& instr, R reg) {
   }
 }
 
-// The walk of `all_flags_dead_at`, which follows N and Z apart from C,
-// since `CLC` and `SEC` write C alone. Returns false as soon as a path
-// reaches a branch while either is live, or a reader of C while C is.
+// The walk of `all_flags_dead_at`.
 bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
   std::set<std::tuple<std::size_t, bool, bool>> visited;
   std::vector<std::tuple<std::size_t, bool, bool>> stack{{idx, true, true}};
@@ -301,9 +299,7 @@ bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx)
   return true;
 }
 
-// The walk of `flags_dead_at`, for N and Z. Returns false as soon as a
-// path reaches a reader of N or Z before an instruction that overwrites
-// them.
+// The walk of `flags_dead_at`.
 bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack{idx};
@@ -555,7 +551,7 @@ bool reads_a(const ir::Type_instruction& instr) {
 
 // Returns whether `instr` writes `loc` without reading it first. A call
 // counts even when it passes an argument in the register, since the
-// walks ask whether an instruction reads a register before they ask
+// walks test whether an instruction reads a register before they test
 // whether it kills it.
 bool kills(const ir::Type_instruction& instr, Locs loc) {
   const Effects e = effects(instr);

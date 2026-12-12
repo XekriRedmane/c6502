@@ -1,16 +1,14 @@
 #include "passes/carry_return.h"
 
-#include <concepts>
 #include <cstddef>
 #include <optional>
 #include <string>
-#include <type_traits>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 
@@ -113,29 +111,12 @@ std::optional<asdl::Int> known_constant(const InstrList& instrs, std::size_t i,
                                         ir::Type_operand reg) {
   for (std::size_t k = i; k-- > 0;) {
     const auto& ins = instrs[k];
-    if (isa<ir::Label, ir::Call, ir::Return, ir::Ret, ir::Jump, ir::FunctionPrologue,
-            ir::AllocateStack, ir::Pop>(ins)) {
+    if (isa<ir::Label, ir::Return, ir::Ret, ir::Jump, ir::JumpIndirect, ir::JumpTable>(ins)) {
       return std::nullopt;
     }
-    const auto& r = std::get<ir::Reg>(reg).reg;
-    if (isa<ir::Y>(r) && sets_up_y(ins)) {
-      return std::nullopt;
-    }
-    const ir::Type_operand* dst = std::visit(
-        [](const auto& x) -> const ir::Type_operand* {
-          using T = std::remove_cvref_t<decltype(x)>;
-          if constexpr (requires(const T& t) {
-                          { t.dst } -> std::same_as<const ir::Type_operand&>;
-                        }) {
-            return &x.dst;
-          } else {
-            return nullptr;
-          }
-        },
-        ins);
+    const ir::Type_operand* dst = dst_operand(ins);
     if (dst == nullptr || *dst != reg) {
-      if ((isa<ir::A>(r) && kills_a(ins)) || (isa<ir::X>(r) && kills_x(ins)) ||
-          (isa<ir::Y>(r) && kills_y(ins))) {
+      if ((effects(ins).writes & loc_of(reg)) != 0) {
         return std::nullopt;
       }
       continue;
@@ -208,8 +189,12 @@ bool is_capture(const InstrList& instrs, std::size_t i) {
   return rol != nullptr && rol->dst == kA;
 }
 
+// Returns whether the walk from a stored capture to its reload can pass
+// `instr`: it falls through, it writes no memory but its operands, and
+// its code leaves C alone.
 bool leaves_c(const ir::Type_instruction& instr) {
-  return isa<ir::Mov, ir::Inc, ir::Dec, ir::And, ir::Or, ir::Xor, ir::BitTest>(instr);
+  return isa<ir::Mov, ir::Inc, ir::Dec, ir::And, ir::Or, ir::Xor, ir::BitTest>(instr) &&
+         (effects(instr).writes & kLocC) == 0;
 }
 
 bool dead_after_branch(const InstrList& instrs, std::size_t idx) {

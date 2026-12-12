@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/operand_rewrite.h"
@@ -82,20 +83,6 @@ bool swappable(const ir::Type_instruction& ins, const SymbolAddrs* zp_symbols) {
   return ok;
 }
 
-bool writes(const ir::Type_instruction& ins, R reg) {
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* mov = as<ir::Mov>(ins)) {
-    dst = &mov->dst;
-  } else if (const auto* inc = as<ir::Inc>(ins)) {
-    dst = &inc->dst;
-  } else if (const auto* dec = as<ir::Dec>(ins)) {
-    dst = &dec->dst;
-  } else if (const auto* pop = as<ir::Pop>(ins)) {
-    dst = &pop->dst;
-  }
-  return dst != nullptr && reg_of(*dst) == reg;
-}
-
 // Returns whether `ins` loads `reg` without reading X or Y.
 bool fresh_load(const ir::Type_instruction& ins, R reg) {
   const auto* mov = as<ir::Mov>(ins);
@@ -163,7 +150,7 @@ bool swap_one(ir::Function& fn, const SymbolAddrs* zp_symbols) {
       if (!swappable(instrs[k], zp_symbols)) {
         break;
       }
-      if (writes(instrs[k], *to)) {
+      if (*to == R::X ? writes_x(instrs[k]) : writes_y(instrs[k])) {
         if (fresh_load(instrs[k], *to)) {
           start = k;
         }

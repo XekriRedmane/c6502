@@ -172,7 +172,6 @@ int flag_width(const std::string& call) {
        {"AddCarry 1 ", "SubtractBorrow 1 ", "AddOverflow 1 ", "SubtractOverflow 1 "}) {
     const std::size_t at = widths.find(flag);
     if (at != std::string::npos) {
-      // The add or subtract right after the flag gives the width.
       const std::size_t space = widths.find(' ', at + flag.size());
       return std::stoi(widths.substr(space + 1));
     }
@@ -484,9 +483,8 @@ TEST_CASE("ckd: the narrowed operations give the exact result and flag for every
 TEST_CASE("ckd: an operand made by pointer arithmetic is bounded by its type") {
   // The sum adds 200 ints, 400 bytes, so the first operand is 296, and
   // the difference counts ints, so the second is 128 - 200 = -72.
-  // Reading either as integer arithmetic on the addresses gave 96 and
-  // 56, which an unsigned char holds, and the add was done in a byte
-  // with no carry.
+  // Integer arithmetic on the addresses would give 96 and 56, which an
+  // unsigned char holds, so the add would carry nothing.
   const std::string source = R"(
 #include <stdckdint.h>
 volatile unsigned char x = 0;

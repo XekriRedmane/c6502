@@ -2888,8 +2888,6 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   const tac::Type_binary_operator arith = mul   ? tac::Type_binary_operator{tac::Multiply{}}
                                           : add ? tac::Type_binary_operator{tac::Add{}}
                                                 : tac::Type_binary_operator{tac::Subtract{}};
-  // For an unsigned R, an operand from -max to 0 is negated into R's
-  // range, and the add becomes a subtract or the subtract an add.
   const auto negated_within_r = [&](const std::optional<Range>& r) {
     return !r_signed && r && -r_range.second <= r->first && r->second <= 0;
   };
@@ -2922,8 +2920,7 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
     instrs.push_back(tac::Unary{.op = tac::Negate{}, .src = vr, .dst = d});
     return d;
   };
-  // The range of the exact results, and the first wide type that holds
-  // it.
+  // The range of the exact results.
   const Range xa = ra ? *ra : *int_range(a_t);
   const Range xb = rb ? *rb : *int_range(b_t);
   Range e;

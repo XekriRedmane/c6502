@@ -8,6 +8,7 @@
 #include <variant>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -91,20 +92,6 @@ Kind shift_kind(const ir::Type_instruction& ins) {
 bool keeps_c(const ir::Type_instruction& ins) {
   return isa<ir::Mov, ir::Inc, ir::Dec, ir::And, ir::Or, ir::Xor, ir::Push,
              ir::Pop, ir::BitTest, ir::Branch>(ins);
-}
-
-bool writes_a(const ir::Type_instruction& ins) {
-  if (const auto* m = as<ir::Mov>(ins)) {
-    return !isa<ir::Reg>(m->src);
-  }
-  if (const auto* x = as<ir::Add>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Sub>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::And>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Or>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Xor>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Pop>(ins)) return is_reg_a(x->dst);
-  return isa<ir::Call, ir::FunctionPrologue, ir::Ret, ir::AllocateStack,
-             ir::LoadAddress, ir::DecimalArith>(ins);
 }
 
 void rewrite_function(ir::Function& fn) {

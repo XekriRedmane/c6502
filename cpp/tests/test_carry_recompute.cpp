@@ -55,3 +55,13 @@ TEST_CASE("carry_recompute_drop keeps the shift") {
     CHECK(run(text) == expect(text));
   }
 }
+
+TEST_CASE("carry_recompute_drop keeps the shift when C came from something else") {
+  SUBCASE("A changed before the first shift") {
+    // `TXA; TAY` between the load and the shift, so C holds bit 7 of X.
+    const std::string text = R"(Mov(Data("S" 0) Reg(A) false) Mov(Reg(X) Reg(Y) false)
+        ArithmeticShiftLeft(Reg(A)) Mov(Reg(A) Data("L" 0) false) )" +
+                             kRecompute + kTail;
+    CHECK(run(text) == expect(text));
+  }
+}

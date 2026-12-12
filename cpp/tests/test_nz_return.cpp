@@ -203,6 +203,19 @@ TEST_CASE("nz_return: check_nz_returns names a function whose return leaves othe
   CHECK(error_of(fixed, {"f"}) == "no error");
 }
 
+TEST_CASE("nz_return: a move of a register to itself leaves the flags") {
+  // `Mov(X, X)` emits nothing, so the flags at the return are the
+  // `CMP #5`'s.
+  const ir::Program prog = program({ir::Mov{.src = ir::Data{.name = "v", .offset = 0}, .dst = reg('A')},
+                                    ir::Compare{.left = reg('A'), .right = ir::Imm{.value = 5}},
+                                    ir::Mov{.src = reg('X'), .dst = reg('X')},
+                                    ir::Return{.save_a = true}});
+  CHECK(error_of(prog, {"f"}) != "no error");
+  const ir::Program fixed = passes::apply_nz_returns(prog, {"f"});
+  CHECK(error_of(fixed, {"f"}) == "no error");
+  CHECK(fixed != prog);
+}
+
 TEST_CASE("nz_return: a store through a pointer and a label are followed") {
   // `STA (p),Y` with its `LDY #0` sets the flags from Y, and the path
   // that skips it doesn't, so the return after the label needs a `TAX`.

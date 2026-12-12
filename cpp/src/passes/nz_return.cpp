@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "errors.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_operands.h"
 #include "passes/inline_string.h"
 #include "passes/replace_pseudoregisters.h"
@@ -36,20 +37,6 @@ using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
 namespace {
-
-bool is_reg(const ir::Type_operand& op, char r) {
-  const auto* reg = as<ir::Reg>(op);
-  if (reg == nullptr) {
-    return false;
-  }
-  return r == 'A' ? isa<ir::A>(reg->reg) : r == 'X' ? isa<ir::X>(reg->reg) : isa<ir::Y>(reg->reg);
-}
-
-// Returns whether `asm_emit` reaches `op` with an `LDY #off` first, or
-// may, as for a `Pseudo` that the allocator hasn't placed.
-bool ldy_setup(const ir::Type_operand& op) {
-  return isa<ir::Indirect, ir::IndirectZp, ir::Frame, ir::Stack, ir::Pseudo>(op);
-}
 
 // The state before an instruction: whether N and Z were set from A's
 // value, with none for a point no path reaches.
@@ -70,71 +57,10 @@ State meet(State a, State b) {
 // entered in the state `in` returns with N and Z from A.
 template <typename CalleeOk>
 bool transfer(const ir::Type_instruction& ins, bool in, const CalleeOk& callee_ok) {
-  if (const auto* m = as<ir::Mov>(ins)) {
-    if (is_reg(m->dst, 'A')) {
-      return is_reg(m->src, 'A') ? in : true;
-    }
-    if (isa<ir::Reg>(m->dst)) {
-      // TAX / TAY set the flags from the copy of A, and a move between X
-      // and Y goes through A (`TXA; TAY`).
-      return isa<ir::Reg>(m->src);
-    }
-    if (ldy_setup(m->dst)) {
-      return false;
-    }
-    if (is_reg(m->src, 'A')) {
-      return in;
-    }
-    if (isa<ir::Reg>(m->src)) {
-      return in;
-    }
-    // Memory to memory, through A.
-    return true;
-  }
-  if (const auto* a = as<ir::Add>(ins)) {
-    return is_reg(a->dst, 'A');
-  }
-  if (const auto* s = as<ir::Sub>(ins)) {
-    return is_reg(s->dst, 'A');
-  }
-  if (const auto* a = as<ir::And>(ins)) {
-    return is_reg(a->dst, 'A');
-  }
-  if (const auto* o = as<ir::Or>(ins)) {
-    return is_reg(o->dst, 'A');
-  }
-  if (const auto* x = as<ir::Xor>(ins)) {
-    return is_reg(x->dst, 'A');
-  }
-  if (const auto* s = as<ir::ArithmeticShiftLeft>(ins)) {
-    return is_reg(s->dst, 'A');
-  }
-  if (const auto* s = as<ir::LogicalShiftRight>(ins)) {
-    return is_reg(s->dst, 'A');
-  }
-  if (const auto* s = as<ir::RotateLeft>(ins)) {
-    return is_reg(s->dst, 'A');
-  }
-  if (const auto* s = as<ir::RotateRight>(ins)) {
-    return is_reg(s->dst, 'A');
-  }
-  if (const auto* p = as<ir::Push>(ins)) {
-    return is_reg(p->src, 'A') && in;
-  }
-  if (const auto* p = as<ir::Pop>(ins)) {
-    return is_reg(p->dst, 'A');
-  }
-  if (isa<ir::ClearCarry, ir::SetCarry, ir::Branch>(ins)) {
-    return in;
-  }
-  if (const auto* c = as<ir::Compare>(ins)) {
-    const auto* imm = as<ir::Imm>(c->right);
-    return is_reg(c->left, 'A') && imm != nullptr && (imm->value & 0xFF) == 0;
-  }
   if (const auto* c = as<ir::Call>(ins)) {
     return callee_ok(c->name, in);
   }
-  return false;
+  return nz_from_after(ins, kLocA, in);
 }
 
 // What a walk of one function finds: whether every return leaves N and

@@ -277,6 +277,7 @@ const passes::Cycles kNoCycles;
 const passes::Bindings kNoBindings;
 const PinnedCopies kNoPinnedCopies;
 const SlotAliases kNoSlotAliases;
+const ReturnOrders kNoReturnOrders;
 const OrderedMap<std::string, std::vector<std::string>> kNoFunctionBindings;
 const passes::SymbolTable kNoSymbols;
 
@@ -584,7 +585,9 @@ Translator::Translator(passes::SymbolTable* symbols_, const passes::TypeTable* t
       recursion_saves(options.recursion_saves != nullptr ? *options.recursion_saves : kNoCycles),
       bindings(options.bindings != nullptr ? *options.bindings : kNoBindings),
       pinned_copies(options.pinned_copies != nullptr ? *options.pinned_copies : kNoPinnedCopies),
-      slot_aliases(options.slot_aliases != nullptr ? *options.slot_aliases : kNoSlotAliases) {}
+      slot_aliases(options.slot_aliases != nullptr ? *options.slot_aliases : kNoSlotAliases),
+      return_orders(options.return_orders != nullptr ? *options.return_orders
+                                                     : kNoReturnOrders) {}
 
 int Translator::size_of(const tac::Type_val& val) const {
   if (const auto* var = as<tac::Var>(val)) {
@@ -739,48 +742,69 @@ const c99::Type_data_type* Translator::type_of_val(const tac::Type_val& val) con
   return sym == nullptr ? nullptr : &sym->type;
 }
 
-// Captures a register return into `dst_op`: the low byte from A, and
-// the high byte of a 2-byte return from X.
+// Captures a register return into `dst_op`, each byte from the register
+// `order` gives it: by default the low byte from A, the high byte of a
+// 2-byte return from X, and the third byte of a 3-byte one from Y.
 //
 // Under `-O` (`bare_exit`) the temporary that holds the result colors to
-// a zero-page byte, so the high byte is stored with a direct `STX`, with
-// no staging through A. The unoptimized pipeline puts the temporary in a
-// Frame slot, which `STX` can't address (there's no `STX (zp),Y`), so the
-// high byte goes through A (`TXA; STA`), with the low byte stored first
-// to free A. Keeping the `TXA` out of the optimized path keeps the
+// a zero-page byte, so X's byte is stored with a direct `STX`, with no
+// staging through A. The unoptimized pipeline puts the temporary in a
+// Frame slot, which `STX` can't address (there's no `STX (zp),Y`), so
+// X's byte goes through A (`TXA; STA`), with A's byte stored first to
+// free A. Keeping the `TXA` out of the optimized path keeps the
 // peepholes that follow X (`via_a_store_fold`, `x_save_slot_load`) from
 // seeing two values in X.
 //
-// The third byte of a 3-byte struct or union comes back in Y, which a
-// store to the soft stack (`LDY #off; STA (FP),Y`) overwrites, so Y and X
-// are stored first while A waits on the hardware stack. `dead_pha_pla`
-// drops the `PHA` / `PLA` when the stores of Y and X leave A alone.
-Instrs Translator::capture_reg_return(const ir::Type_operand& dst_op, int reg_bytes) const {
-  if (reg_bytes == 3) {
-    Instrs out{ir::Push{.src = reg_a()}};
+// A 3-byte value has a byte in Y, which a store to the soft stack (`LDY
+// #off; STA (FP),Y`) overwrites, so Y and X are stored first while A
+// waits on the hardware stack. `dead_pha_pla` drops the `PHA` / `PLA`
+// when the stores of Y and X leave A alone.
+Instrs Translator::capture_reg_return(const ir::Type_operand& dst_op,
+                                      const std::string& order) const {
+  const auto byte_in = [&](char r) {
+    return byte_at(dst_op, static_cast<asdl::Int>(order.find(r)));
+  };
+  const auto store_index = [&](char r, Instrs& out) {
+    const ir::Type_operand reg = r == 'X' ? reg_x() : reg_y();
     if (bare_exit) {
-      out.push_back(ir::Mov{.src = reg_y(), .dst = byte_at(dst_op, 2)});
-      out.push_back(ir::Mov{.src = reg_x(), .dst = byte_at(dst_op, 1)});
+      out.push_back(ir::Mov{.src = reg, .dst = byte_in(r)});
     } else {
-      out.push_back(ir::Mov{.src = reg_y(), .dst = reg_a()});
-      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 2)});
-      out.push_back(ir::Mov{.src = reg_x(), .dst = reg_a()});
-      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)});
+      out.push_back(ir::Mov{.src = reg, .dst = reg_a()});
+      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_in(r)});
     }
+  };
+  if (order.size() == 3) {
+    Instrs out{ir::Push{.src = reg_a()}};
+    store_index('Y', out);
+    store_index('X', out);
     out.push_back(ir::Pop{.dst = reg_a()});
-    out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)});
+    out.push_back(ir::Mov{.src = reg_a(), .dst = byte_in('A')});
     return out;
   }
-  Instrs out{ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 0)}};
-  if (reg_bytes >= 2) {
-    if (bare_exit) {
-      out.push_back(ir::Mov{.src = reg_x(), .dst = byte_at(dst_op, 1)});
-    } else {
-      out.push_back(ir::Mov{.src = reg_x(), .dst = reg_a()});
-      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, 1)});
-    }
+  Instrs out{ir::Mov{.src = reg_a(), .dst = byte_in('A')}};
+  if (order.size() == 2) {
+    store_index('X', out);
   }
   return out;
+}
+
+std::string Translator::return_order(const std::optional<std::string>& fn_name,
+                                     int reg_bytes) const {
+  const std::string field_order =
+      std::string("AXY").substr(0, static_cast<std::size_t>(reg_bytes));
+  if (!fn_name || returns_carry(fn_name)) {
+    return field_order;
+  }
+  const std::string* chosen = return_orders.find(*fn_name);
+  if (chosen == nullptr) {
+    return field_order;
+  }
+  if (!std::is_permutation(chosen->begin(), chosen->end(), field_order.begin(),
+                           field_order.end())) {
+    throw InternalError("tac_to_asm: the return order " + *chosen + " of " + *fn_name +
+                        " isn't a permutation of " + field_order);
+  }
+  return *chosen;
 }
 
 // Returns the number of return bytes carried in registers, the
@@ -795,24 +819,15 @@ int Translator::reg_return_bytes(const c99::Type_data_type* ret_type, int size) 
 }
 
 // Returns the number of bytes a return of type `ret_type` passes in the
-// 6502's registers: 1 (the low byte in A) for a 1-byte integer, and 2
-// (low in A, high in X) for `int`, `unsigned int`, and a pointer. A
-// struct or union of 1 to 3 bytes comes back the same way, its first
-// byte in A, its second in X, and its third in Y. A wider type, void,
-// and anything else come back in HARGS.
+// 6502's registers (`register_return_bytes`). By default the first is in
+// A, the second in X, and the third in Y, and `return_order` gives the
+// order of a function that returns them otherwise.
 // A pointer comes back as an `unsigned int` does. The rule against a
 // positional `register` parameter that's a pointer is about passing
 // arguments, and the caller stores the result in memory anyway, as a
 // `(zp),Y` base takes it.
 int Translator::return_reg_bytes(const c99::Type_data_type& ret_type) const {
-  const auto& t = strip_qualifiers(&ret_type);
-  if (isa<c99::Char, c99::SChar, c99::UChar>(t)) {
-    return 1;
-  }
-  if (isa<c99::Int, c99::UInt, c99::Pointer>(t)) {
-    return 2;
-  }
-  return passes::type_checking::register_aggregate_bytes(t, types);
+  return passes::type_checking::register_return_bytes(ret_type, types);
 }
 
 // Returns the compound `Ret`, whose frame sizes `replace_pseudoregisters`
@@ -900,7 +915,9 @@ bool Translator::same_return(const std::string& name) const {
   return mine != nullptr && theirs != nullptr &&
          passes::type_checking::strip_quals(*mine) == passes::type_checking::strip_quals(*theirs) &&
          returns_carry(current_fn_name) == returns_carry(name) &&
-         returns_carry_struct(current_fn_name) == returns_carry_struct(name);
+         returns_carry_struct(current_fn_name) == returns_carry_struct(name) &&
+         return_order(current_fn_name, return_reg_bytes(*mine)) ==
+             return_order(name, return_reg_bytes(*mine));
 }
 
 ir::Type_instruction Translator::result_exit(int size) const {
@@ -1569,17 +1586,21 @@ Instrs Translator::translate_ret(const std::optional<tac::Type_val>& val) {
   // pointer function) and the caller's capture agree. The type checker
   // has converted the value to the return type, so its width matches.
   const int reg_bytes = reg_return_bytes(fn_return_type(current_fn_name), size);
+  const std::string order = return_order(current_fn_name, reg_bytes);
+  const auto byte_in = [&](char r) {
+    return byte_at(src_op, static_cast<asdl::Int>(order.find(r)));
+  };
   if (reg_bytes == 3) {
     // A load of a byte from the soft stack is `LDY #off; LDA (FP),Y`, so
-    // the first byte waits on the hardware stack while X and then Y are
+    // A's byte waits on the hardware stack while X and then Y are
     // loaded, as a call's A argument does beside a Y argument.
     // `dead_pha_pla` drops the `PHA` / `PLA` when the loads of X and Y
     // become `LDX` / `LDY`.
-    return {ir::Mov{.src = byte_at(src_op, 0), .dst = reg_a()},
+    return {ir::Mov{.src = byte_in('A'), .dst = reg_a()},
             ir::Push{.src = reg_a()},
-            ir::Mov{.src = byte_at(src_op, 1), .dst = reg_a()},
+            ir::Mov{.src = byte_in('X'), .dst = reg_a()},
             ir::Mov{.src = reg_a(), .dst = reg_x()},
-            ir::Mov{.src = byte_at(src_op, 2), .dst = reg_a()},
+            ir::Mov{.src = byte_in('Y'), .dst = reg_a()},
             ir::Mov{.src = reg_a(), .dst = reg_y()},
             ir::Pop{.dst = reg_a()},
             exit(true, true, false, true)};
@@ -1587,15 +1608,15 @@ Instrs Translator::translate_ret(const std::optional<tac::Type_val>& val) {
   if (reg_bytes != 0) {
     Instrs seq;
     if (reg_bytes >= 2) {
-      // The high byte goes to X through A (`LDA hi; TAX`) first, so the
-      // `LDA lo` after it leaves the low byte in A. There's no `LDX
-      // (zp),Y`, so a high byte in the frame has to go through A, and
-      // the `direct_index_load` peephole makes `LDA M; TAX` an `LDX M`
-      // when M can be read with X.
-      seq.push_back(ir::Mov{.src = byte_at(src_op, 1), .dst = reg_a()});
+      // X's byte goes to X through A (`LDA M; TAX`) first, so the `LDA`
+      // after it leaves A's byte in A. There's no `LDX (zp),Y`, so a
+      // byte in the frame has to go through A, and the
+      // `direct_index_load` peephole makes `LDA M; TAX` an `LDX M` when M
+      // can be read with X.
+      seq.push_back(ir::Mov{.src = byte_in('X'), .dst = reg_a()});
       seq.push_back(ir::Mov{.src = reg_a(), .dst = reg_x()});
     }
-    seq.push_back(ir::Mov{.src = byte_at(src_op, 0), .dst = reg_a()});
+    seq.push_back(ir::Mov{.src = byte_in('A'), .dst = reg_a()});
     seq.push_back(exit(true, reg_bytes >= 2));
     return seq;
   }

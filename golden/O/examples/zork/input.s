@@ -528,11 +528,9 @@ match_dictionary_word:
    BNE   .match_dictionary_word@asm_ssa_split@3
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
-   TAY
+   TAX
    LDA   __local_match_dictionary_word__entry_1
    SBC   Z_HEADER_ADDR+1
-   TAX
-   TYA
    RTS
 .match_dictionary_word@asm_ssa_split@3:
 .if_end@43:
@@ -906,12 +904,10 @@ instr_sread:
    ORA   #$80
    STA   ZCHAR_SCRATCH2+3
    JSR   match_dictionary_word
-   STA   __local_instr_sread__dest
-   TXA
    LDY   token_idx
    STA   (parse),Y
    INY
-   LDA   __local_instr_sread__dest
+   TXA
    STA   (parse),Y
    LDA   token_idx
    CLC

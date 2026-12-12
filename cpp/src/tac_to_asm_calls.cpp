@@ -251,11 +251,13 @@ Instrs zp_arg_writes(Translator& t, const std::vector<tac::Type_val>& args,
 }
 
 // Returns the capture of a return value of `dst_size` bytes that comes
-// back in registers or in the HARGS slot of its width.
+// back in registers or in the HARGS slot of its width. `callee` is
+// none for a call through a pointer, whose callee's address is taken
+// and so returns its bytes in the default order.
 Instrs capture_return(const Translator& t, const ir::Type_operand& dst_op, int dst_size,
-                      int reg_bytes) {
+                      int reg_bytes, const std::optional<std::string>& callee) {
   if (reg_bytes != 0) {
-    return t.capture_reg_return(dst_op, reg_bytes);
+    return t.capture_reg_return(dst_op, t.return_order(callee, reg_bytes));
   }
   // A wider return is read back a byte at a time through A from the
   // HARGS slot of its width: 2 bytes at +0..1, 4 at +8..11, and 8 at
@@ -401,7 +403,7 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
     // X), which leaves C alone, and then C is captured into the flag, the
     // struct's last byte.
     const int n = size_of(*call.dst) - 1;
-    append(emitted, capture_reg_return(dst_op, n));
+    append(emitted, capture_reg_return(dst_op, return_order(name, n)));
     emitted.push_back(ir::Mov{.src = ir::Imm{0}, .dst = reg_a()});
     emitted.push_back(ir::RotateLeft{.dst = reg_a()});
     emitted.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(dst_op, n)});
@@ -421,7 +423,7 @@ Instrs Translator::translate_function_call(const tac::FunctionCall& call) {
     // The convention is keyed by the callee's declared return type, as
     // the callee's `translate_ret` decides where to put the value.
     const int reg_bytes = reg_return_bytes(fn_return_type(name), dst_size);
-    append(emitted, capture_return(*this, dst_op, dst_size, reg_bytes));
+    append(emitted, capture_return(*this, dst_op, dst_size, reg_bytes, name));
   }
   return emitted;
 }
@@ -445,7 +447,7 @@ Instrs Translator::translate_indirect_call(const tac::IndirectCall& call) {
     const ir::Type_operand dst_op = translate_val(*call.dst);
     const int dst_size = size_of(*call.dst);
     const int reg_bytes = reg_return_bytes(type_of_val(*call.dst), dst_size);
-    append(emitted, capture_return(*this, dst_op, dst_size, reg_bytes));
+    append(emitted, capture_return(*this, dst_op, dst_size, reg_bytes, std::nullopt));
   }
   return emitted;
 }

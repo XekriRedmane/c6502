@@ -111,7 +111,8 @@ OrderedMap<std::string, asdl::Int> merged(OrderedMap<std::string, asdl::Int> fir
 
 OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Program& c99,
                                SymbolTable& symbols, const TypeTable& types, const ZpGlobals& zp,
-                               const NameSet& statics, const AsmContext& ctx) {
+                               const NameSet& statics, const AsmContext& ctx,
+                               const tac_to_asm::ReturnOrders& return_orders) {
   OptimizedFront out;
   for (const auto& [name, sym] : symbols) {
     const auto* fun = std::get_if<FunAttr>(&sym.attrs);
@@ -164,7 +165,8 @@ OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Progr
                                      .recursion_saves = &recursion,
                                      .bindings = &bindings,
                                      .pinned_copies = &pinned_copies,
-                                     .slot_aliases = &aliases};
+                                     .slot_aliases = &aliases,
+                                     .return_orders = &return_orders};
   asm_ast::Program asm0 = tac_to_asm::translate_program(tac, &symbols, &types, ctx, lowering);
   ir_check::check_asm(asm0, "tac_to_asm", /*pseudos=*/true);
   asm_dump::section("tac_to_asm", asm0);

@@ -107,6 +107,11 @@ std::optional<int> carry_struct_value_bytes(const Type& ret, const TypeTable* ty
 // which its callers check first. `types` may be null, and then the
 // result is 0.
 int register_aggregate_bytes(const Type& ret, const TypeTable* types);
+// Returns the number of bytes of a return of type `ret` that come back
+// in A, X, and Y: 1 for a 1-byte integer, 2 for `int`, `unsigned int`,
+// and a pointer, `register_aggregate_bytes` for a struct or union, and 0
+// for anything else, which comes back in HARGS. `types` may be null.
+int register_return_bytes(const Type& ret, const TypeTable* types);
 // Returns whether a function of type `fun_type` returns a struct or
 // union through a hidden sret pointer, its first TAC parameter. A
 // function without `return_bool_in_carry` (`carry_return`) returns that

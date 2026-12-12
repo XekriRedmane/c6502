@@ -388,6 +388,17 @@ int register_aggregate_bytes(const Type& ret_type, const TypeTable* types) {
   return size >= 1 && size <= 3 ? static_cast<int>(size) : 0;
 }
 
+int register_return_bytes(const Type& ret_type, const TypeTable* types) {
+  const Type& ret = strip_quals(ret_type);
+  if (asdl::isa<ir::Char, ir::SChar, ir::UChar>(ret)) {
+    return 1;
+  }
+  if (asdl::isa<ir::Int, ir::UInt, ir::Pointer>(ret)) {
+    return 2;
+  }
+  return register_aggregate_bytes(ret, types);
+}
+
 bool returns_through_sret(const Type& fun_type, bool carry_return, const TypeTable* types) {
   const auto* ft = std::get_if<ir::FunType>(&fun_type);
   return ft != nullptr && !carry_return && asdl::isa<ir::Structure, ir::Union>(strip_quals(*ft->ret)) &&

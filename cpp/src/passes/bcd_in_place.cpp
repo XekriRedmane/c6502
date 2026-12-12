@@ -7,6 +7,7 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
@@ -95,21 +96,6 @@ bool passable(const ir::Type_instruction& ins) {
              ir::Compare, ir::BitTest, ir::Inc, ir::Dec, ir::Push, ir::Pop>(ins);
 }
 
-bool writes_reg(const ir::Type_instruction& ins, ir::Kind_reg reg) {
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* mov = as<ir::Mov>(ins)) {
-    dst = &mov->dst;
-  } else if (const auto* inc = as<ir::Inc>(ins)) {
-    dst = &inc->dst;
-  } else if (const auto* dec = as<ir::Dec>(ins)) {
-    dst = &dec->dst;
-  } else if (const auto* pop = as<ir::Pop>(ins)) {
-    dst = &pop->dst;
-  }
-  const auto* r = dst != nullptr ? as<ir::Reg>(*dst) : nullptr;
-  return (r != nullptr && ir::kind(r->reg) == reg) || (reg == ir::Kind_reg::Y && sets_up_y(ins));
-}
-
 class Folder {
  public:
   Folder(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs& slot_symbols)
@@ -188,9 +174,10 @@ class Folder {
         copy->last + 1 >= instrs.size()) {
       return false;
     }
-    const auto index = index_of(copy->mem);
+    const auto* indexed = as<ir::IndexedData>(copy->mem);
+    const Locs index = indexed != nullptr ? loc_of(indexed->index) : 0;
     for (std::size_t k = i + 1; k < j; ++k) {
-      if (touches(instrs[k], copy->mem) || (index && writes_reg(instrs[k], *index))) {
+      if (touches(instrs[k], copy->mem) || (effects(instrs[k]).writes & index) != 0) {
         return false;
       }
     }

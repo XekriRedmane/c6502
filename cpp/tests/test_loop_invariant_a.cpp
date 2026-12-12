@@ -66,6 +66,42 @@ Instrs search_loop(const Instrs& extra = {}) {
   return out;
 }
 
+// Returns a search for one key byte, with `extra` at the start of
+// `.next`. A still holds the key at `.next` after the rewrite, so the
+// back edge skips the reload unless `extra` writes A.
+Instrs one_key_loop(const Instrs& extra) {
+  Instrs out = {
+      ir::Mov{.src = ir::Imm{.value = 0}, .dst = kY, .is_volatile = false},
+      label(".loop"),
+      lda(tab(0x2200)),
+      ir::Compare{.left = kA, .right = kKey},
+      ir::Branch{.cond = ir::NE{}, .target = ".next"},
+      ir::Mov{.src = kY, .dst = kA, .is_volatile = false},
+      ir::Return{.save_a = true},
+      label(".next"),
+  };
+  out.insert(out.end(), extra.begin(), extra.end());
+  const Instrs tail = {
+      ir::Inc{.dst = kY},
+      ir::Dec{.dst = kCount},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Mov{.src = ir::Imm{.value = 0xFF}, .dst = kA, .is_volatile = false},
+      ir::Return{.save_a = true},
+  };
+  out.insert(out.end(), tail.begin(), tail.end());
+  return out;
+}
+
+// Returns the target of the loop's back edge, the `BNE` after `DEC count`.
+std::string back_edge(const Instrs& instrs) {
+  for (std::size_t i = 0; i + 1 < instrs.size(); ++i) {
+    if (instrs[i] == ir::Type_instruction{ir::Dec{.dst = kCount}}) {
+      return std::get<ir::Branch>(instrs[i + 1]).target;
+    }
+  }
+  return "";
+}
+
 long index_of(const Instrs& instrs, const ir::Type_instruction& ins) {
   for (std::size_t i = 0; i < instrs.size(); ++i) {
     if (instrs[i] == ins) {
@@ -96,6 +132,27 @@ TEST_CASE("loop_invariant_a hoists the key with a reload on the clobbering path"
         ir::Type_instruction{ir::Branch{.cond = ir::NE{}, .target = stub->name}});
   // The fast path, the low byte's mismatch, has no load.
   CHECK(out[loop + 2] == ir::Type_instruction{ir::Branch{.cond = ir::NE{}, .target = ".next"}});
+}
+
+TEST_CASE("loop_invariant_a reloads the key after the moves asm_emit writes through A") {
+  const ir::Type_operand m = ir::Data{.name = "m", .offset = 0};
+  const ir::Type_operand frame = ir::Frame{.offset = 2};
+  const Instrs out = run(one_key_loop({}));
+  REQUIRE(out != one_key_loop({}));
+  CHECK(back_edge(out) == ".loop");
+  for (const Instrs& extra : {
+           Instrs{ir::Mov{.src = ir::Imm{.value = 7}, .dst = m, .is_volatile = false}},
+           Instrs{ir::Mov{.src = kCount, .dst = m, .is_volatile = false}},
+           Instrs{ir::Mov{.src = kY, .dst = frame, .is_volatile = false}},
+           Instrs{ir::LoadAddress{.src = kCount, .dst = m}},
+           Instrs{ir::ArithmeticShiftLeft{.dst = frame}},
+       }) {
+    CAPTURE(c6502::asdl::dump(extra.front()));
+    // The `Frame` forms set up Y, the loop's index, and the pass leaves
+    // the loop alone.
+    const Instrs got = run(one_key_loop(extra));
+    CHECK((got == one_key_loop(extra) || back_edge(got) != ".loop"));
+  }
 }
 
 TEST_CASE("loop_invariant_a leaves loops it can't rewrite") {

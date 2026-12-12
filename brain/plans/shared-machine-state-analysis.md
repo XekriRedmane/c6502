@@ -38,6 +38,30 @@ analysis missing a case.
    `carry_return`, `branch_known_a`, `carry_known`, and `short_jumps`
    onto it, one commit each.
 
+## Progress
+
+Steps 1 and part of 2 and 3 are in main (7b622d2d).
+cpp/src/passes/asm_effects.h gives the registers and flags an IR
+instruction's emitted code reads and writes, and which register N and
+Z reflect. `kills_*`, `sets_flags`, `writes_*`, and `nz_from_after`
+are built on it. cpp/tests/test_asm_effects.cpp runs 362 forms in
+`sim::Cpu` from 48 random states each and checks the effects exactly.
+`loop_invariant_a`, `promote_loop_carried_to_a`, `redundant_load`,
+`redundant_compare`, `carry_recompute`, `branch_known_a`, `nz_return`,
+`test_before_step`, `memory_value_propagation`, `dual_index_promotion`,
+and `index_swap` use it.
+
+Still to do in steps 2 and 3:
+- Memory effects, and C and V in the transfer functions.
+- A stage for forms before register allocation, such as
+  `Compare(Pseudo, Pseudo)`, which the emitter rejects. Without it the
+  register allocator can't use the table.
+- A proof of the table for all starting states. The doctest samples 48
+  states, which Robert counts as no better than fuzzing.
+- The carry predicates in `loop_invariant_a` (`is_c_writer`,
+  `is_c_reader`) and `carry_recompute` (`keeps_c`), and the rest of
+  the N/Z and X/Y groups in the survey.
+
 `y_peephole` and the register allocator's liveness keep their own
 analyses, and only their questions about instruction effects go to
 the table.

@@ -572,15 +572,14 @@ f3:
    BMI   .or_true@1
    BEQ   .or_true@1
    LDA   #$00
-   BEQ   .or_end@2
+   STA   $84
+   BEQ   .vthread@0
 .or_true@1:
    LDA   #$01
-.or_end@2:
    STA   $84
-   ORA   #$00
-   BEQ   .or_end@4
+   BNE   .or_true@3
+.vthread@0:
 .or_true@3:
-   LDA   #$01
 .or_end@4:
    STA   $80
    STA   HARGS

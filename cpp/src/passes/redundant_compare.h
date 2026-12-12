@@ -58,7 +58,8 @@ LabelRefs refs_with_tables(Instrs instrs);
 
 // Returns whether N and Z at `instrs[c]` were set from the current
 // value of `reg`, a `Reg` operand, by the instruction that last wrote
-// it, with only stores in between.
+// it, with only instructions that leave N, Z, and `reg` alone in
+// between (asm_effects.h).
 //
 // With `refs`, the walk also passes over conditional branches, which
 // leave registers and flags alone, and follows a label to every way

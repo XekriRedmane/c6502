@@ -404,14 +404,13 @@ f2:
    BNE   .or_true@9
    LDA   #$FF
    STA   $85
-   BNE   .or_end@10
+   STA   $84
+   BNE   .sx_neg@5
 .or_true@9:
    LDA   #$FE
    STA   $85
    LDA   #$FF
-.or_end@10:
    STA   $84
-   ORA   #$00
    BMI   .sx_neg@5
    LDA   #$00
 .sx_neg@5:

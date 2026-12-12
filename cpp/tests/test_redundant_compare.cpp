@@ -99,6 +99,38 @@ TEST_CASE("redundant_compare drops a compare with zero after the register's writ
                              kRet + label("L") + kRet;
     CHECK(run(text) == expect(text));
   }
+  SUBCASE("kept after a store of Y through (zp),Y") {
+    // `TYA; STA ($90),Y` sets N and Z from Y.
+    const std::string text = "Mov(ZP(128 0) Reg(X) false) Mov(Reg(Y) IndirectZpY(144) false) " +
+                             std::string("Compare(Reg(X) Imm(0)) ") + branch("NE", "L") + kRet +
+                             label("L") + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept after a store of X through (zp),Y") {
+    // `TXA; STA ($90),Y` sets N and Z from X.
+    const std::string text = "Mov(ZP(128 0) Reg(Y) false) Mov(Reg(X) IndirectZpY(144) false) " +
+                             std::string("Compare(Reg(Y) Imm(0)) ") + branch("NE", "L") + kRet +
+                             label("L") + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("kept after a store of X to a frame slot") {
+    // `TXA; LDY #3; STA (FP),Y` sets N and Z from X, then from Y.
+    const std::string text = "Mov(ZP(128 0) Reg(Y) false) Mov(Reg(X) Frame(3) false) " +
+                             std::string("Compare(Reg(Y) Imm(0)) ") + branch("NE", "L") + kRet +
+                             label("L") + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("after a store of A through (zp),Y") {
+    const std::string sta = "Mov(Reg(A) IndirectZpY(144) false) ";
+    const std::string tail = branch("NE", "L") + kRet + label("L") + kRet;
+    CHECK(run(kLda + sta + kZero + tail) == expect(kLda + sta + tail));
+  }
+  SUBCASE("after a move of A to itself") {
+    // `Mov(A, A)` emits nothing.
+    const std::string self = "Mov(Reg(A) Reg(A) false) ";
+    const std::string tail = branch("NE", "L") + kRet + label("L") + kRet;
+    CHECK(run(kLda + self + kZero + tail) == expect(kLda + self + tail));
+  }
   SUBCASE("kept after a label") {
     const std::string text = kLda + label("M") + kZero + branch("NE", "L") + kRet + label("L") +
                              "Jump(\"M\" []) ";

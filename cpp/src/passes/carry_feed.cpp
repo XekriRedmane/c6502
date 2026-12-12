@@ -31,13 +31,15 @@
 //
 // An `ADC` or `SBC` of another operand may sit just before the
 // consumer, when the carry and overflow it leaves are dead (`CLC;
-// ADC m; CLC; ADC t` => `ADC m`). A test that sets the
-// carry from the byte again, `LDA t; LSR` or the 16-bit `> 255`
-// compare `CLC; SBC #$FF; LDA t; SBC #0`, is dropped. Every byte the
-// carry was copied to must be dead after the consumer, and nothing
-// between the two may read or write the carry. The walk stays in one
-// block, apart from a forward branch over code that keeps the carry to
-// a label that only the branch reaches.
+// ADC m; CLC; ADC t` => `ADC m`), and an add or subtract of a constant
+// after the consumer goes into its operand under the same condition
+// (`fold_constants`). A test that sets the carry from the byte again,
+// `LDA t; LSR` or the 16-bit `> 255` compare
+// `CLC; SBC #$FF; LDA t; SBC #0`, is dropped. Every byte the carry was
+// copied to must be dead after the consumer, and nothing between the
+// two may read or write the carry. The walk stays in one block, apart
+// from a forward branch over code that keeps the carry to a label that
+// only the branch reaches.
 //
 // A byte plus the carry, widened to two bytes, plus another byte is one
 // `ADC` with the carry in, since the sum is at most 511 and its high
@@ -165,7 +167,8 @@ class FunctionRewriter {
   bool step() {
     bool changed = false;
     for (std::size_t i = 0; i < v_.size();) {
-      if (feed(i) || widened_add(i) || zero_one_add(i) || loop_carry(i) || fold_adc0(i)) {
+      if (feed(i) || widened_add(i) || zero_one_add(i) || loop_carry(i) || fold_adc0(i) ||
+          fold_constants(i)) {
         changed = true;
       } else {
         ++i;
@@ -786,6 +789,60 @@ class FunctionRewriter {
       }
     }
     return false;
+  }
+
+  // `ADC #k; CLC; ADC #n` => `ADC #k+n`, and the same for each mix of
+  // `ADC` and `SBC`, where a mix takes n from k. `EOR #$FF; ADC #k; EOR
+  // #$FF` subtracts k and the complement of the carry, as `SBC #k` does
+  // (`feed`), and takes n the same way. The two give the same A, N, and
+  // Z, so the carry and overflow must be dead after.
+  bool fold_constants(std::size_t i) {
+    const auto imm = [](const ir::Type_operand& op) -> std::optional<int> {
+      if (const auto* n = as<ir::Imm>(op)) return static_cast<int>(n->value & 0xFF);
+      return std::nullopt;
+    };
+    const auto is_eor_ff = [&](std::size_t at) {
+      const auto* x = at < v_.size() ? as<ir::Xor>(v_[at]) : nullptr;
+      return x != nullptr && x->dst == kA &&
+             ((x->src1 == kA && is_imm(x->src2, 0xFF)) || (x->src2 == kA && is_imm(x->src1, 0xFF)));
+    };
+    std::optional<int> k;
+    bool sbc = false;
+    std::size_t len = 1;
+    if (const auto* a = add_at(v_, i)) {
+      k = imm(a->src);
+    } else if (const auto* s = sub_at(v_, i)) {
+      k = imm(s->src);
+      sbc = true;
+    } else if (is_eor_ff(i) && is_eor_ff(i + 2)) {
+      if (const auto* a2 = add_at(v_, i + 1)) k = imm(a2->src);
+      sbc = true;
+      len = 3;
+    }
+    if (!k) return false;
+    const std::size_t t = i + len;
+    std::optional<int> n;
+    bool then_sbc = false;
+    if (clc_at(v_, t)) {
+      if (const auto* a = add_at(v_, t + 1)) n = imm(a->src);
+    } else if (sec_at(v_, t)) {
+      if (const auto* s = sub_at(v_, t + 1)) n = imm(s->src);
+      then_sbc = true;
+    }
+    if (!n || !c_dead_at(v_, t + 2) || !v_dead_at(v_, t + 2)) return false;
+    const ir::Type_operand sum = ir::Imm{.value = (*k + (sbc == then_sbc ? *n : -*n)) & 0xFF};
+    Rewrite r{.first = i, .last = t + 2, .with = {}};
+    if (len == 3) {
+      const ir::Type_operand ff = ir::Imm{.value = 0xFF};
+      r.with = {ir::Xor{.src1 = kA, .src2 = ff, .dst = kA}, ir::Add{.src = sum, .dst = kA},
+                ir::Xor{.src1 = kA, .src2 = ff, .dst = kA}};
+    } else if (sbc) {
+      r.with = {ir::Sub{.src = sum, .dst = kA}};
+    } else {
+      r.with = {ir::Add{.src = sum, .dst = kA}};
+    }
+    apply({}, r);
+    return true;
   }
 
   // Returns whether `op` names a byte of the symbol `name`, or its

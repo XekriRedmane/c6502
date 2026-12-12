@@ -406,6 +406,52 @@ TEST_CASE("carry_feed adds a constant plus the carry as ADC #k") {
   }
 }
 
+// `(y - c) - n` and its kin, which is how the TAC writes `y - n - c`
+// (reassoc_offset.h).
+TEST_CASE("carry_feed folds a constant added or subtracted after the consumer into its operand") {
+  const auto then = [](const std::string& consumer, const std::string& constant) {
+    return mov(kA, kT) + mov(kY, kA) + consumer + constant + mov(kA, kR);
+  };
+  const auto folded = [](const std::string& op) { return mov(kY, kA) + op + mov(kA, kR) + kRet; };
+  const std::string sbc_t = kSec + sbc(kT);
+  const std::string adc_t = kClc + adc(kT);
+  const std::string sbc9 = kSec + sbc("Imm(9)");
+  const std::string adc9 = kClc + adc("Imm(9)");
+  SUBCASE("SBC of the complement, then SBC #n") {
+    CHECK(run(kCarryByte + kEor1 + then(sbc_t, sbc9) + kRet) == expect(folded(sbc("Imm(9)"))));
+  }
+  SUBCASE("SBC of the complement, then ADC #n") {
+    CHECK(run(kCarryByte + kEor1 + then(sbc_t, adc9) + kRet) == expect(folded(sbc("Imm(247)"))));
+  }
+  SUBCASE("ADC of the carry, then ADC #n") {
+    CHECK(run(kCarryByte + then(adc_t, adc9) + kRet) == expect(folded(adc("Imm(9)"))));
+  }
+  SUBCASE("ADC of the carry, then SBC #n") {
+    CHECK(run(kCarryByte + then(adc_t, sbc9) + kRet) == expect(folded(adc("Imm(247)"))));
+  }
+  SUBCASE("SBC of the carry, with its compare turned around") {
+    CHECK(run(mov(kM, kA) + kSec + sbc("Imm(10)") + kCarryByte + then(sbc_t, sbc9) + kRet) ==
+          expect(mov("Imm(9)", kA) + kSec + sbc(kM) + folded(sbc("Imm(9)"))));
+  }
+  SUBCASE("SBC of the carry of a compare on a copy of X, with EOR #$FF around ADC #k") {
+    const std::string eor = "Xor(Reg(A) Imm(255) Reg(A)) ";
+    const std::string compare = mov("Reg(X)", kM) + mov(kM, kA) + kSec + sbc("Imm(10)");
+    CHECK(run(compare + kCarryByte + then(sbc_t, sbc9) + kRet) ==
+          expect(compare + folded(eor + adc("Imm(9)") + eor)));
+  }
+  SUBCASE("two constants with the carry in") {
+    CHECK(run(mov(kM, kA) + adc("Imm(3)") + adc9 + mov(kA, kR) + kRet) ==
+          expect(mov(kM, kA) + adc("Imm(12)") + mov(kA, kR) + kRet));
+    CHECK(run(mov(kM, kA) + sbc("Imm(3)") + adc9 + mov(kA, kR) + kRet) ==
+          expect(mov(kM, kA) + sbc("Imm(250)") + mov(kA, kR) + kRet));
+  }
+  SUBCASE("not when the carry the constant leaves is read") {
+    const std::string borrow = mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
+    CHECK(run(kCarryByte + kEor1 + then(sbc_t, sbc9) + borrow) ==
+          expect(mov(kY, kA) + sbc("Imm(0)") + sbc9 + mov(kA, kR) + borrow));
+  }
+}
+
 // `if (top < 0) top = 0;` between the carry and its consumer, as in
 // mon_spawn, where the carry out of the `SBC` is added after the clamp.
 TEST_CASE("carry_feed follows the carry over a forward branch") {

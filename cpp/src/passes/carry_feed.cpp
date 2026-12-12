@@ -795,7 +795,9 @@ class FunctionRewriter {
   // `ADC` and `SBC`, where a mix takes n from k. `EOR #$FF; ADC #k; EOR
   // #$FF` subtracts k and the complement of the carry, as `SBC #k` does
   // (`feed`), and takes n the same way. The two give the same A, N, and
-  // Z, so the carry and overflow must be dead after.
+  // Z, so the carry and overflow must be dead after. The TAC writes `x -
+  // 9 - (y >= 10)` as `(x - c) - 9` (reassoc_offset.h), so the `SBC #9`
+  // comes after the consumer of the compare's carry and folds into it.
   bool fold_constants(std::size_t i) {
     const auto imm = [](const ir::Type_operand& op) -> std::optional<int> {
       if (const auto* n = as<ir::Imm>(op)) return static_cast<int>(n->value & 0xFF);

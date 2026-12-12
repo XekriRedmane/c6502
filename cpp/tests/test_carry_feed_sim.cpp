@@ -373,6 +373,15 @@ TEST_CASE("carry_feed sim: a constant plus a compare is subtracted with the carr
       {"bool v = ckd_sub(&sr, (int8_t)$x, $k + ($y >= $n)); return v << 8 | (uint8_t)sr;", 126,
        10},
       {"return (uint8_t)($x + ($k + ($y < $n)));", 9, 10},
+      {"return (uint8_t)($x - $k - ($y < $n));", 9, 10},
+      {"return (uint8_t)($x - $k - ($y >= $n));", 0, 1},
+      {"return (uint8_t)($x - $k - ($y >= $n));", 255, 10},
+      {"return (uint8_t)($x - $k - ($y >= $n));", 127, 255},
+      {"return (uint8_t)($x - $k - ($y > $n));", 128, 0},
+      {"return (uint8_t)($x + $k - ($y >= $n));", 9, 10},
+      {"return (uint8_t)($x - $k + ($y >= $n));", 9, 10},
+      {"return (uint8_t)($x + $k + ($y >= $n));", 9, 10},
+      {"return (uint8_t)($x - $k + ($y < $n));", 1, 10},
   };
   const auto subst = [](std::string s, const std::string& x, const std::string& y, int k, int n) {
     const std::pair<std::string, std::string> subs[] = {
@@ -442,8 +451,12 @@ uint16_t main(void) {
       const int sx = static_cast<std::int8_t>(x);
       return pair(out_of_int8(sx - (k + c)), sx - (k + c));
     }
-    if (body.find("$x +") != std::string::npos) return (x + k + c) & 0xFF;
-    return (x - k - c) & 0xFF;
+    if (body.find("$x + ($k") != std::string::npos) return (x + k + c) & 0xFF;
+    if (body.find("$x - ($k") != std::string::npos) return (x - k - c) & 0xFF;
+    // `$x ± $k ± (...)`.
+    const int sk = body.find("$x + $k") != std::string::npos ? 1 : -1;
+    const int sc = body.find("$k + (") != std::string::npos ? 1 : -1;
+    return (x + sk * k + sc * c) & 0xFF;
   };
   std::uint16_t h = 0;
   for (const std::uint8_t x : vs) {
@@ -462,6 +475,38 @@ uint16_t main(void) {
   const std::string text = codegen(source, Pipeline::kOptimized);
   CHECK(text.find("CMP   gy") != std::string::npos);
   CHECK(text.find("EOR   #$FF") != std::string::npos);
+}
+
+// `x - k - (y >= n)` subtracts k after the compare's carry
+// (reassoc_offset.h), so -O compiles it as `x - (k + (y >= n))`, with
+// y in X or in Y. In a loop, `x - k` stays hoisted.
+TEST_CASE("carry_feed sim: a constant subtracted before a compare's carry is one SBC") {
+  const std::string text = codegen(R"c(
+#include <stdint.h>
+uint8_t t[16];
+uint8_t lt_x(uint8_t x, uint8_t y) { return x - 9 - (y < 10); }
+uint8_t ge_x(uint8_t x, uint8_t y) { return x - 9 - (y >= 10); }
+uint8_t lt_y(uint8_t z, uint8_t x, uint8_t y) { return (uint8_t)(x - 9 - (y < 10)) ^ z; }
+uint8_t in_loop(uint8_t x) {
+    uint8_t r = 0;
+    for (uint8_t i = 0; i < 16; i++) r += x - 3 - (t[i] >= 10);
+    return r;
+}
+)c",
+                                   Pipeline::kOptimized);
+  const auto body = [&](const std::string& name) {
+    const std::size_t at = text.find("\n" + name + ":");
+    REQUIRE(at != std::string::npos);
+    return text.substr(at, text.find("RTS", at) - at);
+  };
+  CHECK(body("lt_x").find("CPX   #$0A\n   SBC   #$09\n") != std::string::npos);
+  CHECK(body("ge_x").find("CPX   #$0A\n   EOR   #$FF\n   ADC   #$09\n   EOR   #$FF\n") !=
+        std::string::npos);
+  CHECK(body("lt_y").find("CPY   #$0A\n   TXA\n   SBC   #$09\n") != std::string::npos);
+  const std::string loop = body("in_loop");
+  const std::size_t head = loop.find("rot@0:");
+  REQUIRE(head != std::string::npos);
+  CHECK(loop.find("SBC   #$03") < head);
 }
 
 }  // namespace c6502::suite

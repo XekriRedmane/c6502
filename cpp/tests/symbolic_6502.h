@@ -55,6 +55,11 @@ class Bdd {
   Node or_(Node f, Node g) { return ite(f, kTrue, g); }
   Node xor_(Node f, Node g) { return ite(f, not_(g), g); }
 
+  // Returns `f` with each variable `v` for which `values[v]` is 0 or 1
+  // set to that value, where -1 leaves `v` free. `memo` holds the
+  // results for the nodes done so far with the same `values`.
+  Node restrict(Node f, const std::vector<std::int8_t>& values, std::unordered_map<Node, Node>& memo);
+
   // Adds the variables `f` depends on to `out`.
   void support(Node f, std::vector<bool>& out) const;
   // Returns the value of `f` when each variable `v` has the value

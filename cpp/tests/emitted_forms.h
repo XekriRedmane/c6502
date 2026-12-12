@@ -1,0 +1,35 @@
+// The asm instruction forms whose emitted code the proofs of
+// asm_effects.h (test_asm_effects.cpp) and known_state.h
+// (test_known_state.cpp) run, and the bytes the emitter writes for
+// each.
+#pragma once
+
+#include <cstdint>
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "asm_ast.h"
+
+namespace c6502::emitted_forms {
+
+// The addresses the code gives its symbols. FP, SSP, DPTR, and the
+// pointer at $80 point into $0500-$07FF in the states the tests make,
+// so every access of the operands below stays under the code at $0800.
+extern const std::map<std::string, std::int64_t> kAddresses;
+inline constexpr std::uint16_t kCode = 0x0800;
+
+// One operand of each form the IR has, apart from `Pseudo`, which
+// `effects` takes as a `Data` byte and the emitter rejects.
+std::vector<asm_ast::Type_operand> operands();
+
+// Every instruction kind that runs straight through, with every operand
+// form in each operand position.
+std::vector<asm_ast::Type_instruction> instructions();
+
+// Returns the bytes `asm_emit` writes for `instr`, to run at `kCode`,
+// or none when the lowering, the emitter, or the assembler rejects it.
+std::optional<std::string> code_of(const asm_ast::Type_instruction& instr);
+
+}  // namespace c6502::emitted_forms

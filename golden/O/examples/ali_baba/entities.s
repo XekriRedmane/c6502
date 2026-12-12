@@ -619,7 +619,6 @@ find_entity_at_pos:
    LDA   (__local_find_entity_at_pos__ev),Y
 .loop@0_start:
    TAX
-   TXA
    BNE   .find_entity_at_pos@rot@0
    LDY   #$06
    LDA   (CHAR_PTR),Y

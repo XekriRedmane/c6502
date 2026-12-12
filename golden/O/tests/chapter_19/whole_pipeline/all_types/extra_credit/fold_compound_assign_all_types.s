@@ -118,5 +118,4 @@ main:
    RTS
 .if_end@23:
    TAX
-   TXA
    RTS

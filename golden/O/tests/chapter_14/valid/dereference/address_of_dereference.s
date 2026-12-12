@@ -18,7 +18,6 @@ main:
    ORA   #$00
 .if_end@0:
    STY   __local_main__1
-   TYA
    ORA   __local_main__1
    BEQ   .if_end@1
    LDX   #$00
@@ -26,5 +25,4 @@ main:
    RTS
 .if_end@1:
    TAX
-   TXA
    RTS

@@ -67,7 +67,6 @@ main:
    RTS
 .if_end@0:
    TAX
-   TXA
    JSR   switch_on_int
    STA   __local_main__1
    TXA

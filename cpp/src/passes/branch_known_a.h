@@ -9,9 +9,11 @@ namespace c6502::passes {
 // there into `TAX`, each `LDA #k; STA m` into `STA m`, each `LDX #k;
 // STX m` or `LDY #k; STY m` whose register is dead after it into `STA
 // m`, and each `CMP #k` of a known A whose N and Z are dead into `SEC`
-// or `CLC`, in every function. Each k is a constant or a symbol's low or
-// high byte, except in `CMP #k`. A's value comes from
-// `KnownStateAnalysis` (known_state.h), which takes N and Z to hold A's
+// or `CLC`, and drops each `TAX`, `TAY`, `TXA`, or `TYA` whose two
+// registers already hold the same value, in every function. Each k is a
+// constant or a symbol's low or high byte, except in `CMP #k`. The
+// values come from `KnownStateAnalysis` (known_state.h), which takes N
+// and Z to hold A's
 // value after a call of a function of `promised`. The rewrites keep N
 // and Z, or are made only where N and Z are dead and the function
 // doesn't promise them. Before those rewrites it drops each branch that

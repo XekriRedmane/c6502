@@ -677,9 +677,7 @@ f2:
    JSR   f4@run0
    BNE   .or_true@11
    JSR   f2@run1
-   BNE   .or_true@11
-   TYA
-   JMP   .or_end@12
+   BEQ   .or_end@12
 .or_true@11:
    LDA   #$01
 .or_end@12:

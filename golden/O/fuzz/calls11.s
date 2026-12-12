@@ -753,9 +753,7 @@ f0:
    ORA   __local_f0__r_2
    BEQ   .and_false@14
    LDA   #$01
-   BNE   .and_end@15
 .and_false@14:
-   TYA
 .and_end@15:
    AND   g0
    STA   __local_f0__r_0

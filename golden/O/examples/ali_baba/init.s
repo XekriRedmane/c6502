@@ -506,9 +506,7 @@ move_border_icons:
    TYA
    BEQ   .if_else@1
    LDX   __local_move_border_icons__cell
-   TYA
    STA   border_glyph,X
-   TYA
    TAX
    LDA   __local_move_border_icons__cell
    JSR   draw_border_cell

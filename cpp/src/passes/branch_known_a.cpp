@@ -89,6 +89,16 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
     return std::nullopt;
   }
   const auto* m = as<ir::Mov>(instrs[i]);
+  if (m != nullptr && isa<ir::Reg>(m->src) && isa<ir::Reg>(m->dst) && m->src != m->dst &&
+      (is_reg_a(m->src) || is_reg_a(m->dst)) && known.holds(s, loc_of(m->dst), m->src)) {
+    // A `TAX` or `TXA` where both registers already hold the same value
+    // changes only N and Z, which it sets from that value.
+    if ((s.nz & loc_of(m->dst)) != 0 ||
+        (flags_may_change && flags_dead_at(instrs, labels, i + 1))) {
+      return Rewrite{};
+    }
+    return std::nullopt;
+  }
   if (m == nullptr || !is_known_value(m->src) || !known.holds(s, kLocA, m->src)) {
     return std::nullopt;
   }

@@ -39,7 +39,6 @@ main:
    JSR   main@run0
    LDA   __local_main__2
    BNE   .jcmp_skip@2
-   TYA
    LDA   __local_main__7
    BEQ   .if_end@2
 .jcmp_skip@2:
@@ -47,13 +46,11 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   TYA
    STA   __local_main__7
    STA   __local_main__2
    JSR   main@run0
    LDA   __local_main__2
    BNE   .jcmp_skip@3
-   TYA
    LDA   __local_main__7
    BEQ   .if_end@3
 .jcmp_skip@3:
@@ -339,7 +336,6 @@ main:
    RTS
 .if_end@17:
    TAX
-   TXA
    RTS
 
 main@run0:

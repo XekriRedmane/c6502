@@ -617,7 +617,6 @@ branch:
    ORA   __local_branch__condition
    BNE   .if_end@18
    TAX
-   TXA
    JMP   return_value
 .if_end@18:
    LDA   __local_branch__offset_1
@@ -874,7 +873,6 @@ do_var:
    ORA   OPERANDS+1
    BNE   .i0_if_end@20
    TAX
-   TXA
    JMP   store_result
 .i0_if_end@20:
    LDX   Z_PC

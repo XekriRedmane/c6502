@@ -415,7 +415,6 @@ remove_obj:
    BNE   .if_end@1
 .remove_obj@asm_ssa_split@0:
 .if_else@2:
-   TXA
    JSR   get_object_addr
    LDY   #$05
    LDA   (get_object_addr@ret),Y

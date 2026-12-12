@@ -723,7 +723,6 @@ check:
    JSR   check@run0
    STA   HARGS+5
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+6
@@ -739,7 +738,6 @@ check:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14

@@ -280,7 +280,6 @@ f7:
 .f7@rot@0:
    TXA
    AND   #$81
-   TAX
    LDY   __local_f7__l12
 .loop@2_continue:
    TYA

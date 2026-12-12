@@ -439,7 +439,6 @@ test_auto_arrow:
    SEC
    LDA   __local_test_auto_arrow__2
    BNE   .tail@0
-   TYA
    LDA   __local_test_auto_arrow__7
    BEQ   .if_end@25
 .test_auto_arrow@jthread@3:

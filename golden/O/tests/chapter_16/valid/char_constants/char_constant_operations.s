@@ -37,7 +37,6 @@ main:
    RTS
 .if_end@0:
    LDY   #$00
-   TYA
    LDA   #$61
    SEC
 .if_end@1:

@@ -551,7 +551,6 @@ f18:
 .f18@rot@0:
    TAX
 .loop@2_continue:
-   TXA
    CLC
    ADC   #$01
    CPX   #$02

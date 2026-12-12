@@ -311,7 +311,6 @@ main:
    RTS
 .if_end@5:
    TAX
-   TXA
    RTS
 
 __zp_init:

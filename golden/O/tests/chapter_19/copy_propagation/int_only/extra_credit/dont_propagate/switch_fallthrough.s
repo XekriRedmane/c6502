@@ -35,7 +35,6 @@ target:
    RTS
 .case@1:
    LDA   #$00
-   TAX
    RTS
 .default@3:
    LDX   #$FF

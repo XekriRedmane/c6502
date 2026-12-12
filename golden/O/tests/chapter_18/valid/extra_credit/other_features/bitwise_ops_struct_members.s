@@ -32,7 +32,6 @@ main:
    LDY   #$00
    STY   __local_main__1
    SEC
-   TYA
    LDA   #$80
    SEC
    TYA
@@ -47,7 +46,6 @@ main:
    STA   __local_main__10
    STA   __local_main__9
    STA   __local_main__8
-   TYA
    STA   __local_main__4
    STA   __local_main__0
    LDA   #$64
@@ -159,7 +157,6 @@ main:
    RTS
 .if_end@4:
    TAX
-   TXA
    RTS
 
 main@run0:

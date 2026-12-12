@@ -864,7 +864,6 @@ f1:
    DEY
    STA   (__local_f1__pp),Y
    LDA   #$00
-   TAX
    PLA
    TAY
    TXA

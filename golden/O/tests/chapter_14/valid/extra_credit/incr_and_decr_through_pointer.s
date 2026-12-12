@@ -321,7 +321,6 @@ main:
    RTS
 .if_end@11:
    TAX
-   TXA
    RTS
 
 main@run0:

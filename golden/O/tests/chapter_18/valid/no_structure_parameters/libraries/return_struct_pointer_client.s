@@ -316,7 +316,6 @@ test_get_struct_pointer_member:
    LDA   __local_test_get_struct_pointer_member__7
    BNE   .tail@0
    TAX
-   TXA
    JSR   make_struct_outermost
    STA   __local_test_get_struct_pointer_member__2
    STX   __local_test_get_struct_pointer_member__3

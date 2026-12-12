@@ -200,6 +200,29 @@ TEST_CASE("branch_known_a follows a symbol's byte in A") {
   }
 }
 
+// `instr_sread` in examples/zork/input.c leaves `LDA char_count; BNE;
+// TAX; TXA` once the `LDX #0` is a `TAX`.
+TEST_CASE("branch_known_a drops a transfer between registers that hold the same value") {
+  const std::string tax = "Mov(Reg(A) Reg(X) false) ";
+  const std::string txa = "Mov(Reg(X) Reg(A) false) ";
+  const std::string sta_x = R"(Mov(Reg(A) IndexedData("t" 0 X) false) )";
+  SUBCASE("TXA after TAX") {
+    CHECK(run(kLdaX + tax + txa + sta_x + kRetA, {"f"}) == expect(kLdaX + tax + sta_x + kRetA));
+  }
+  SUBCASE("kept where N and Z come from elsewhere and a promise reads them") {
+    const std::string text = kLdaX + tax + "Inc(Reg(Y)) " + txa + kRetA;
+    CHECK(run(text, {"f"}) == expect(text));
+  }
+  SUBCASE("dropped where N and Z are dead") {
+    CHECK(run(kLdaX + tax + "Inc(Reg(Y)) " + txa + sta_x + kRet) ==
+          expect(kLdaX + tax + "Inc(Reg(Y)) " + sta_x + kRet));
+  }
+  SUBCASE("kept where the registers may differ") {
+    const std::string text = kLdaX + tax + "Inc(Reg(X)) " + txa + sta_x + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
 TEST_CASE("branch_known_a settles a branch that the known flags decide") {
   const std::string lda_ff = "Mov(Imm(255) Reg(A) false) ";
   SUBCASE("a branch never taken goes, with the code only it reaches") {

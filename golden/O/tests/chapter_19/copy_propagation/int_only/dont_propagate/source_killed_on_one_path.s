@@ -62,7 +62,6 @@ main:
    STA   __zpabi_f__flag_0
    LDA   #$00
    STA   __zpabi_f__flag_1
-   TAX
    LDA   #$46
    JSR   f
    STA   __local_main__1

@@ -37,7 +37,6 @@ callee:
    STA   called_counter
    LDA   #$00
    STA   called_counter+1
-   TAX
    LDA   #$01
    RTS
 .if_end@2:
@@ -54,7 +53,6 @@ callee:
    LDA   #$02
    STA   called_counter
    LDA   #$00
-   TAX
    RTS
 .if_end@5:
    LDA   #$FF

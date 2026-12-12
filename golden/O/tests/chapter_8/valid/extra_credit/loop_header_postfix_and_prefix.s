@@ -72,6 +72,5 @@ main:
    TXA
    RTS
 .if_end@1:
-   TAX
    LDA   #$01
    RTS

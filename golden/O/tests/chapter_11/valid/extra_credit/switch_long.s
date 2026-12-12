@@ -115,7 +115,6 @@ switch_on_long:
    BNE   .default@4
 .case@1:
    TAX
-   TXA
    RTS
 .case@2:
    LDX   #$00

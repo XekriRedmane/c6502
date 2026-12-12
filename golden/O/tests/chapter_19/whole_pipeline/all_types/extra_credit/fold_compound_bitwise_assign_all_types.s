@@ -41,8 +41,6 @@ target_chars:
    LDA   #$08
    RTS
 .if_end@7:
-   TAX
-   TXA
    RTS
 
 target_long_bitwise:
@@ -114,5 +112,4 @@ main:
    RTS
 .if_end@32:
    TAX
-   TXA
    RTS

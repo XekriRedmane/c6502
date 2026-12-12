@@ -152,12 +152,11 @@ or_char:
    ORA   #$00
    BNE   .or_true@2
    TXA
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .or_char@rts@0
 .or_true@2:
    LDA   #$01
    LDX   #$00
+.or_char@rts@0:
    RTS
 
 test_for_loop_char:
@@ -304,7 +303,6 @@ main:
    RTS
 .if_end@11:
    TAX
-   TXA
    JSR   or_char
    STX   __local_main__0
    ORA   __local_main__0

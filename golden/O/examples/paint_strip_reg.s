@@ -21,9 +21,7 @@ paint_strip_reg:
    TXA
    TAY
    LDX   __local_paint_strip_reg__x_pixel
-   TYA
    STA   hud_buf,X
-   TYA
    RTS
 
 main:

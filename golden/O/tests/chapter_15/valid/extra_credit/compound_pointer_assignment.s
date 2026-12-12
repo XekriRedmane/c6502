@@ -619,7 +619,6 @@ double_array:
    RTS
 .if_end@23:
    TAX
-   TXA
    RTS
 
 main:
@@ -648,7 +647,6 @@ main:
    RTS
 .if_end@25:
    TAX
-   TXA
    RTS
 
 i:

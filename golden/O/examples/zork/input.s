@@ -676,7 +676,6 @@ instr_sread:
    LDA   char_count
    BNE   .if_end@50
    TAX
-   TXA
 .instr_sread@rot@3:
    STA   ZCHAR_SCRATCH1,X
    INX

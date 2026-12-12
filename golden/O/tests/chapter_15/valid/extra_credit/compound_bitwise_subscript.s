@@ -28,7 +28,6 @@ main:
    LDY   #$00
    AND   #$0F
    STA   __local_main__7
-   TYA
    AND   #$0F
    STA   __local_main__6
    LDA   #$0F
@@ -42,9 +41,7 @@ main:
    LDA   #$0F
    SEC
    LDA   __local_main__6
-   BNE   .jcmp_skip@0
-   TYA
-   BCS   .if_end@0
+   BEQ   .if_end@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
@@ -78,7 +75,6 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   TYA
    EOR   #$0F
    STA   __local_main__arr_8
    TYA
@@ -188,5 +184,4 @@ main:
    RTS
 .if_end@4:
    TAX
-   TXA
    RTS

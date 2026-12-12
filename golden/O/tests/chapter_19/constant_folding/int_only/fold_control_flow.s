@@ -223,5 +223,4 @@ main:
    JMP   target_do_loop@tail1
 .if_end@18:
    TAX
-   TXA
    RTS

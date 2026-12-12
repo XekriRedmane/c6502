@@ -288,7 +288,6 @@ main:
    RTS
 .if_end@9:
    TAX
-   TXA
    RTS
 
 main@run1:

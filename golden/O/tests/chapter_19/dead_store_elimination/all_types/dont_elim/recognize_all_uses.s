@@ -641,6 +641,7 @@ main:
    RTS
 .if_end@21:
    JSR   main@run2
+   TAX
    LDA   #$01
    JSR   test_int_to_double
    LDA   HARGS+23
@@ -703,7 +704,6 @@ main@run2:
    STA   __zpabi_test_int_to_double__arg_1
    STA   __zpabi_test_int_to_double__arg_2
    STA   __zpabi_test_int_to_double__arg_3
-   TAX
    RTS
 
 main@run1:

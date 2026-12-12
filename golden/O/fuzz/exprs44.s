@@ -584,9 +584,7 @@ check:
    LDA   __local_check__1
    BNE   .cmp_true@22
    CPY   __local_check__0
-   BNE   .cmp_true@22
-   TXA
-   JMP   .cmp_end@23
+   BEQ   .cmp_end@23
 .cmp_true@22:
    LDA   #$01
 .cmp_end@23:

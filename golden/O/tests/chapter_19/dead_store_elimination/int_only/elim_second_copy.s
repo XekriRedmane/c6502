@@ -82,7 +82,6 @@ main:
    STA   __zpabi_target__flag_0
    LDA   #$00
    STA   __zpabi_target__flag_1
-   TAX
    LDA   #$03
    JSR   target
    STA   __local_main__1

@@ -47,7 +47,6 @@ check_null_ptr_cast:
    RTS
 .if_end@3:
    TAX
-   TXA
    RTS
 
 check_null_ptr_cast@run0:

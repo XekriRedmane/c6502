@@ -45,7 +45,6 @@ main:
    LDA   #<__local_main__x
    ORA   #>__local_main__x
    BNE   .if_end@2
-   TAX
    LDA   #$03
    RTS
 .if_end@2:
@@ -57,6 +56,4 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   TAX
-   TXA
    RTS

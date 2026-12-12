@@ -531,7 +531,6 @@ main:
 .if_end@29:
    LDY   #$00
 .if_end@34:
-   TYA
    LDA   #$FA
    SEC
 .if_end@39:
@@ -560,7 +559,6 @@ main:
    RTS
 .if_end@41:
    TAX
-   TXA
    RTS
 
 @32.uc_static:

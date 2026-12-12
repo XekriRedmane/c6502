@@ -444,7 +444,6 @@ f1:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14
@@ -788,7 +787,6 @@ f0:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14

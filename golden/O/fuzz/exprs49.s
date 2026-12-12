@@ -448,9 +448,7 @@ check:
    LDA   v3
    BEQ   .and_false@16
    LDX   #$01
-   BNE   .and_end@17
 .and_false@16:
-   TAX
 .and_end@17:
    BEQ   .shift_done@28
 .shift_loop@27:
@@ -527,7 +525,6 @@ check:
    STA   __local_check__fail
 .if_end@20:
    TYA
-   TAX
    LDA   __local_check__fail
    RTS
 

@@ -687,7 +687,6 @@ find_first_pc:
    JMP   .loop@4_continue
 .find_first_pc@rot@4:
    STX   BROWSE_CHAR_INDEX
-   TXA
    JSR   get_mob_data
    STA   __local_find_first_pc__1
    STX   __local_find_first_pc__2

@@ -160,7 +160,6 @@ test_add_constant_to_pointer:
    BNE   .clear@0
    LDY   #$00
    SEC
-   TYA
    LDA   #$0D
    SEC
 .cmp_true@0:

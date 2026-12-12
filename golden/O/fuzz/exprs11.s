@@ -368,7 +368,6 @@ check:
    STA   __local_check__fail
 .if_end@20:
    TYA
-   TAX
    LDA   __local_check__fail
    RTS
 

@@ -210,7 +210,6 @@ ckd10:
    CMP   #$0A
    BNE   .or_true@4
    LDA   #$00
-   TAX
    RTS
 .or_true@4:
    JMP   ckd8@tail0

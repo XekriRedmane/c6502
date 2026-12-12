@@ -91,7 +91,6 @@ main:
    SEC
    LDA   __local_main__2
    BNE   .jcmp_skip@1
-   TYA
    LDA   __local_main__7
    BEQ   .if_end@1
 .jcmp_skip@1:
@@ -151,7 +150,6 @@ main:
    SEC
    LDA   __local_main__1
    BNE   .jcmp_skip@4
-   TYA
    LDA   __local_main__7
    BEQ   .if_end@4
 .jcmp_skip@4:

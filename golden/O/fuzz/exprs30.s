@@ -259,9 +259,7 @@ check:
    LDA   v5
    BEQ   .and_false@12
    LDX   #$01
-   BNE   .and_end@13
 .and_false@12:
-   TAX
 .and_end@13:
    BEQ   .shift_done@13
 .shift_loop@12:

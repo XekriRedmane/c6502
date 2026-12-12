@@ -343,9 +343,7 @@ f14:
    ORA   __local_f14__p15_1
    BEQ   .cond_else@2
    LDA   __local_f14__8
-   BCC   .cond_end@3
 .cond_else@2:
-   TXA
 .cond_end@3:
    STA   (__zpabi_f14__pp17_0),Y
 .if_else@1:

@@ -295,9 +295,7 @@ f0:
    ORA   g0+1
    BEQ   .and_false@8
    LDA   #$01
-   BNE   .and_end@9
 .and_false@8:
-   TYA
 .and_end@9:
    JSR   ssum
    DC.B  $C1, $FF, $00

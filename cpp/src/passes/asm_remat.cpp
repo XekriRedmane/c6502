@@ -9,6 +9,7 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
@@ -209,85 +210,25 @@ bool writes_local(const ir::Type_instruction& instr, const std::string& name) {
   return false;
 }
 
-// Returns whether `instr`, which isn't a `Mov`, writes A. The caller
-// decides a `Mov` itself.
-bool non_mov_writes_a(const ir::Type_instruction& instr) {
-  using K = ir::Kind_instruction;
-  switch (ir::kind(instr)) {
-    case K::DecimalArith:
-      return true;
-    case K::Add:
-      return is_reg_a(std::get<ir::Add>(instr).dst);
-    case K::Sub:
-      return is_reg_a(std::get<ir::Sub>(instr).dst);
-    case K::And:
-      return is_reg_a(std::get<ir::And>(instr).dst);
-    case K::Or:
-      return is_reg_a(std::get<ir::Or>(instr).dst);
-    case K::Xor:
-      return is_reg_a(std::get<ir::Xor>(instr).dst);
-    case K::Pop:
-      return is_reg_a(std::get<ir::Pop>(instr).dst);
-    default: {
-      const ir::Type_operand* dst = rmw_dst(instr);
-      return dst != nullptr && !isa<ir::Inc, ir::Dec>(instr) && is_reg_a(*dst);
-    }
-  }
-}
-
-bool writes_reg(const ir::Type_instruction& instr, const ir::Type_reg& reg) {
-  if (isa<ir::Y>(reg) && sets_up_y(instr)) {
-    return true;
-  }
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    dst = &mov->dst;
-  } else if (const auto* inc = as<ir::Inc>(instr)) {
-    dst = &inc->dst;
-  } else if (const auto* dec = as<ir::Dec>(instr)) {
-    dst = &dec->dst;
-  } else if (const auto* pop = as<ir::Pop>(instr)) {
-    dst = &pop->dst;
-  }
-  if (dst == nullptr) {
-    return false;
-  }
-  const auto* r = as<ir::Reg>(*dst);
-  return r != nullptr && r->reg.index() == reg.index();
-}
-
 long find_a_producer(const InstrVec& instrs, std::size_t i) {
   for (long k = static_cast<long>(i) - 1; k >= 0; --k) {
     const ir::Type_instruction& instr = instrs[static_cast<std::size_t>(k)];
     if (is_block_boundary(instr)) {
       return -1;
     }
-    if (const auto* mov = as<ir::Mov>(instr)) {
-      if (is_reg_a(mov->dst)) {
-        return k;
-      }
-      const auto* src_reg = as<ir::Reg>(mov->src);
-      if (src_reg != nullptr || isa<ir::Reg>(mov->dst)) {
-        // The 6502 has no `STX (zp),Y`, so a store of X or Y to the
-        // soft stack or through a pointer is a `TXA` or `TYA` and an
-        // `STA`, which writes A.
-        if (src_reg != nullptr && !isa<ir::A>(src_reg->reg) &&
-            !isa<ir::Data, ir::ZP>(mov->dst)) {
-          return -1;
-        }
-        continue;
-      }
-      if (mov->src == mov->dst) {
-        continue;
-      }
-      // The 6502 has no memory-to-memory move, so `Mov(#k, M)` and
-      // `Mov(M, N)` emit as `LDA src; STA dst`, and A ends up holding
-      // `src`.
-      return k;
+    if (!writes_a(instr)) {
+      continue;
     }
-    if (non_mov_writes_a(instr)) {
+    // A `Mov` whose code writes A leaves it holding the source, except
+    // a move from X or Y that goes through A to somewhere else, such as
+    // `TXA; STA (zp),Y` or `TXA; TAY`. The 6502 has no memory-to-memory
+    // move, so `Mov(#k, M)` and `Mov(M, N)` emit as `LDA src; STA dst`,
+    // and so does a volatile `Mov(v, v)`.
+    const auto* mov = as<ir::Mov>(instr);
+    if (mov == nullptr || (isa<ir::Reg>(mov->src) && !is_reg_a(mov->dst))) {
       return -1;
     }
+    return k;
   }
   return -1;
 }
@@ -307,7 +248,7 @@ long find_index_producer(const InstrVec& instrs, std::size_t i, const ir::Type_r
         return isa<ir::Reg>(mov->src) ? -1 : k;
       }
     }
-    if (writes_reg(instr, reg) || (isa<ir::X>(reg) ? kills_x(instr) : kills_y(instr))) {
+    if ((effects(instr).writes & loc_of(reg)) != 0) {
       return -1;
     }
   }
@@ -618,8 +559,7 @@ bool Pass::pointer_unchanged(const ir::Type_operand& recomp, const InstrVec& ins
   std::optional<NameSet> escaped;
   for (std::size_t k = def_idx + 1; k < use_idx; ++k) {
     const ir::Type_instruction& instr = instrs[k];
-    if (isa<ir::Call>(instr) || writes_reg(instr, ir::Y{}) || kills_y(instr) ||
-        sets_up_y(instr)) {
+    if (isa<ir::Call>(instr) || writes_y(instr)) {
       return false;
     }
     for (const auto& dst : dsts_of(instr)) {
@@ -677,7 +617,7 @@ bool Pass::can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
     return false;
   }
   for (std::size_t k = def_idx + 1; k < use_idx; ++k) {
-    if (writes_reg(instrs[k], indexed->index)) {
+    if ((effects(instrs[k]).writes & loc_of(indexed->index)) != 0) {
       return false;
     }
   }

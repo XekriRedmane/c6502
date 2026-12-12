@@ -2826,9 +2826,12 @@ std::optional<Range> form_range(const Exp& exp) {
 //   right before their `Add` or `Subtract`, which tac_to_asm lowers as
 //   one chain and a capture of its flag. For an unsigned R the exact
 //   result fits when the chain doesn't carry or borrow, and for a
-//   signed R when it doesn't overflow. That isn't done when one of the
-//   types of the next case is narrower than R and holds every exact
-//   result.
+//   signed R when it doesn't overflow.
+// - For an unsigned R, an operand from -max to 0 is negated, so that
+//   x + b is x - (-b), and x - b is x + (-b), with both operands of the
+//   new operation in R's range.
+// - Neither of those is done when one of the types of the next case is
+//   narrower than R and holds every exact result.
 // - Otherwise, when one of `int`, `unsigned int`, `long`, `unsigned
 //   long`, `long long`, and `unsigned long long` holds every exact
 //   result, the operation is done in the first of them that does, and
@@ -2885,6 +2888,40 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   const tac::Type_binary_operator arith = mul   ? tac::Type_binary_operator{tac::Multiply{}}
                                           : add ? tac::Type_binary_operator{tac::Add{}}
                                                 : tac::Type_binary_operator{tac::Subtract{}};
+  // For an unsigned R, an operand from -max to 0 is negated into R's
+  // range, and the add becomes a subtract or the subtract an add.
+  const auto negated_within_r = [&](const std::optional<Range>& r) {
+    return !r_signed && r && -r_range.second <= r->first && r->second <= 0;
+  };
+  const auto narrow = [&](bool sum_op, const Val& ar, const Val& br) {
+    tac::Type_binary_operator flag_op = tac::AddCarry{};
+    if (r_signed) {
+      flag_op = sum_op ? tac::Type_binary_operator{tac::AddOverflow{}}
+                       : tac::Type_binary_operator{tac::SubtractOverflow{}};
+    } else if (!sum_op) {
+      flag_op = tac::SubtractBorrow{};
+    }
+    tac::Var flag = temp_var(bool_t);
+    instrs.push_back(tac::Binary{.op = flag_op, .src1 = ar, .src2 = br, .dst = flag});
+    tac::Var sum = temp_var(r_t);
+    instrs.push_back(tac::Binary{.op = sum_op ? tac::Type_binary_operator{tac::Add{}}
+                                              : tac::Type_binary_operator{tac::Subtract{}},
+                                 .src1 = ar,
+                                 .src2 = br,
+                                 .dst = sum});
+    store(sum);
+    return flag;
+  };
+  // Returns -v in R, for a v of type `t` from -max to 0.
+  const auto negated = [&](const Val& v, const Type& t) -> Val {
+    const Val vr = emit_widen_or_narrow(v, t, r_t, instrs);
+    if (std::holds_alternative<tac::Constant>(vr)) {
+      return tac_const_val(r_t, reinterpret_int(-const_raw_value(vr), byte_width_of(r_t), false));
+    }
+    tac::Var d = temp_var(r_t);
+    instrs.push_back(tac::Unary{.op = tac::Negate{}, .src = vr, .dst = d});
+    return d;
+  };
   // The range of the exact results, and the first wide type that holds
   // it.
   const Range xa = ra ? *ra : *int_range(a_t);
@@ -2916,19 +2953,15 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   if (in_r && within_r(ra) && within_r(rb)) {
     const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
     const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
-    tac::Type_binary_operator flag_op = tac::AddCarry{};
-    if (r_signed) {
-      flag_op = add ? tac::Type_binary_operator{tac::AddOverflow{}}
-                    : tac::Type_binary_operator{tac::SubtractOverflow{}};
-    } else if (!add) {
-      flag_op = tac::SubtractBorrow{};
-    }
-    tac::Var flag = temp_var(bool_t);
-    instrs.push_back(tac::Binary{.op = flag_op, .src1 = ar, .src2 = br, .dst = flag});
-    tac::Var sum = temp_var(r_t);
-    instrs.push_back(tac::Binary{.op = arith, .src1 = ar, .src2 = br, .dst = sum});
-    store(sum);
-    return flag;
+    return narrow(add, ar, br);
+  }
+  if (in_r && within_r(ra) && negated_within_r(rb)) {
+    const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
+    return narrow(!add, ar, negated(b, b_t));
+  }
+  if (in_r && add && negated_within_r(ra) && within_r(rb)) {
+    const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
+    return narrow(false, br, negated(a, a_t));
   }
   if (fit != nullptr) {
     const Type& w = *fit;

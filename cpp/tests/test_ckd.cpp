@@ -378,6 +378,25 @@ TEST_CASE("ckd: an operand with negative values takes the narrow path when R hol
   CHECK(flag_width("ckd_add(&s8, x, (short)(32700 + (y & 127)))") == 0);
 }
 
+TEST_CASE("ckd: an unsigned R adds the negation of a negative operand as a subtract") {
+  // x + b is x - (-b) and x - b is x + (-b), with -b from 0 to R's
+  // maximum, so the borrow or the carry is the flag.
+  CHECK(binary_widths("ckd_add(&u8, ux, -1)") == "SubtractBorrow 1 Subtract 1");
+  CHECK(binary_widths("ckd_sub(&u8, ux, -3)") == "AddCarry 1 Add 1");
+  CHECK(flag_width("ckd_add(&u8, ux, -1 - (y >= 10))") == 1);
+  CHECK(flag_width("ckd_sub(&u8, ux, -255 + (y >= 10))") == 1);
+  CHECK(flag_width("ckd_add(&u8, -(y >= 10) - 3, ux)") == 1);
+  CHECK(flag_width("ckd_add(&u8, ux, (y >= 10) - 1)") == 1);
+  CHECK(flag_width("ckd_add(&u16, w, -1000 - (y >= 10))") == 2);
+  // -256 is past the negation of R's maximum.
+  CHECK(flag_width("ckd_add(&u8, ux, -256 + (y >= 10))") == 0);
+  // A negative minuend gives a negative or zero difference, which only
+  // the zero case fits.
+  CHECK(flag_width("ckd_sub(&u8, -(y >= 10), ux)") == 0);
+  // x is signed, so its range isn't R's.
+  CHECK(flag_width("ckd_add(&u8, x, -1)") == 0);
+}
+
 TEST_CASE("ckd: an int that holds every exact result is used before a wider R") {
   // -111 + 13 to -111 + 14 fits an int, so the add is two bytes and a
   // compare with 0, where R would take eight.

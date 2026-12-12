@@ -798,15 +798,12 @@ main:
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y

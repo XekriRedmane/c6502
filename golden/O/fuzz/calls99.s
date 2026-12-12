@@ -294,9 +294,8 @@ f5:
    STA   FP+1
 
    LDA   #$64
-   SEC
    LDY   #$06
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    ROL
    STA   $80

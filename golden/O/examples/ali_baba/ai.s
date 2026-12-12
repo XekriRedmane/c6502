@@ -1015,8 +1015,8 @@ show_item:
    LDA   HARGS+1
    STA   SHOP_PRICE
    LDX   #$00
-.show_item@rot@4:
    LDA   #$20
+.show_item@rot@4:
    STA   S_PAY_FOR+5,X
    INX
    CPX   #$05

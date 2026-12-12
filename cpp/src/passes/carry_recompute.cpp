@@ -1,16 +1,14 @@
 #include "passes/carry_recompute.h"
 
-#include <concepts>
 #include <cstddef>
 #include <optional>
-#include <type_traits>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 
 namespace c6502::passes {
 
@@ -36,27 +34,12 @@ struct Written {
   ir::Type_operand op;
 };
 
-const ir::Type_operand* dst_of(const ir::Type_instruction& ins) {
-  return std::visit(
-      [](const auto& x) -> const ir::Type_operand* {
-        using T = std::remove_cvref_t<decltype(x)>;
-        if constexpr (requires(const T& t) {
-                        { t.dst } -> std::same_as<const ir::Type_operand&>;
-                      }) {
-          return &x.dst;
-        } else {
-          return nullptr;
-        }
-      },
-      ins);
-}
-
 Written writes(const ir::Type_instruction& ins) {
   if (isa<ir::Call, ir::FunctionPrologue, ir::AllocateStack, ir::LoadAddress,
           ir::DecimalArith>(ins)) {
     return {Written::kUnknown, {}};
   }
-  const ir::Type_operand* dst = dst_of(ins);
+  const ir::Type_operand* dst = dst_operand(ins);
   if (dst == nullptr || isa<ir::Reg>(*dst)) {
     return {};
   }
@@ -81,11 +64,6 @@ Kind shift_kind(const ir::Type_instruction& ins) {
     return Kind::kBit0;
   }
   return Kind::kNone;
-}
-
-bool keeps_c(const ir::Type_instruction& ins) {
-  return isa<ir::Mov, ir::Inc, ir::Dec, ir::And, ir::Or, ir::Xor, ir::Push,
-             ir::Pop, ir::BitTest, ir::Branch>(ins);
 }
 
 void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slots) {
@@ -121,7 +99,7 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
       }
       a_src.reset();
     } else {
-      if (!keeps_c(ins)) {
+      if ((effects(ins).writes & kLocC) != 0) {
         fact.reset();
       }
       const Written written = writes(ins);

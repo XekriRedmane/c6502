@@ -7,6 +7,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -28,11 +29,6 @@ struct Edge {
   Carry c = Carry::kUnknown;
 };
 
-bool keeps_c(const ir::Type_instruction& instr) {
-  return isa<ir::Mov, ir::Inc, ir::Dec, ir::And, ir::Or, ir::Xor, ir::Push, ir::Pop,
-             ir::BitTest, ir::Label, ir::Branch, ir::Jump>(instr);
-}
-
 Carry after(const ir::Type_instruction& instr, Carry c) {
   if (isa<ir::SetCarry>(instr)) {
     return Carry::kSet;
@@ -40,14 +36,14 @@ Carry after(const ir::Type_instruction& instr, Carry c) {
   if (isa<ir::ClearCarry>(instr)) {
     return Carry::kClear;
   }
-  return keeps_c(instr) ? c : Carry::kUnknown;
+  return (effects(instr).writes & kLocC) == 0 ? c : Carry::kUnknown;
 }
 
 std::vector<std::pair<std::size_t, Carry>> edges(const InstrList& instrs,
                                                  const LabelMap& labels, std::size_t i,
                                                  Carry c) {
   const auto& ins = instrs[i];
-  if (isa<ir::Return, ir::Ret>(ins)) {
+  if (isa<ir::Return, ir::Ret, ir::JumpIndirect>(ins)) {
     return {};
   }
   if (const auto* j = as<ir::Jump>(ins)) {

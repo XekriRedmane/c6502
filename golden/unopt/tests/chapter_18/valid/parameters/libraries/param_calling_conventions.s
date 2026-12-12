@@ -106,23 +106,18 @@ pass_small_structs:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -529,23 +524,18 @@ pass_small_structs:
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    LDA   #$00
    JMP   .cmp_end@14
@@ -1077,11 +1067,9 @@ a_bunch_of_arguments:
 
    LDY   #$2E
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    LDA   #$00
    JMP   .cmp_end@26
@@ -1100,7 +1088,6 @@ a_bunch_of_arguments:
    BNE   .or_true@22
    LDY   #$30
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    DEY
    LDA   (FP),Y
@@ -1142,7 +1129,6 @@ a_bunch_of_arguments:
    BNE   .or_true@20
    LDY   #$32
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
@@ -1184,7 +1170,6 @@ a_bunch_of_arguments:
    BNE   .or_true@18
    LDY   #$34
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@34
    DEY
    LDA   (FP),Y
@@ -1226,7 +1211,6 @@ a_bunch_of_arguments:
    BNE   .or_true@16
    LDY   #$36
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@37
    DEY
    LDA   (FP),Y
@@ -1268,7 +1252,6 @@ a_bunch_of_arguments:
    BNE   .or_true@14
    LDY   #$40
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
@@ -1649,27 +1632,21 @@ structs_and_scalars:
    BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@54
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@54
    LDA   #$00
    JMP   .cmp_end@55
@@ -1910,23 +1887,18 @@ structs_and_scalars:
    BNE   .cmp_true@57
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@57
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@57
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@57
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@57
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@57
    LDA   #$00
    JMP   .cmp_end@58
@@ -2351,27 +2323,21 @@ struct_in_mem:
    BNE   .cmp_true@71
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@71
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@71
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@71
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@71
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@71
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@71
    LDA   #$00
    JMP   .cmp_end@72
@@ -2402,23 +2368,18 @@ struct_in_mem:
    BNE   .cmp_true@74
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@74
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@74
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@74
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@74
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@74
    LDA   #$00
    JMP   .cmp_end@75
@@ -2464,27 +2425,21 @@ struct_in_mem:
    BNE   .cmp_true@77
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@77
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@77
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@77
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@77
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@77
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@77
    LDA   #$00
    JMP   .cmp_end@78
@@ -2757,27 +2712,21 @@ struct_in_mem:
    BNE   .cmp_true@83
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@83
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@83
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@83
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@83
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@83
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@83
    LDA   #$00
    JMP   .cmp_end@84
@@ -2902,23 +2851,18 @@ struct_in_mem:
    BNE   .cmp_true@86
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@86
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@86
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@86
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@86
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@86
    LDA   #$00
    JMP   .cmp_end@87
@@ -3855,7 +3799,6 @@ pass_borderline_struct_in_memory:
 .if_end@62:
    LDY   #$85
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@111
    DEY
    LDA   (FP),Y
@@ -6149,15 +6092,12 @@ pass_uneven_struct_in_mem:
    BNE   .cmp_true@182
    LDY   #$C7
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@182
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@182
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@182
    DEY
    LDA   (FP),Y
@@ -6839,15 +6779,12 @@ pass_later_structs_in_regs:
    BNE   .cmp_true@202
    LDY   #$43
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@202
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@202
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@202
    DEY
    LDA   (FP),Y

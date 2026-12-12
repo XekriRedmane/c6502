@@ -1871,7 +1871,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21
@@ -2181,7 +2180,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@24
    LDA   #$00
    JMP   .cmp_end@25
@@ -3186,7 +3184,6 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@37
    LDA   #$00
    JMP   .cmp_end@38
@@ -3250,7 +3247,6 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@39
    LDA   #$00
    JMP   .cmp_end@40
@@ -3409,7 +3405,6 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@46
    LDA   #$00
    JMP   .cmp_end@47
@@ -3879,7 +3874,6 @@ find_mob_by_faction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@52
    LDA   #$00
    JMP   .cmp_end@53
@@ -5695,7 +5689,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@88
    LDA   #$00
    JMP   .cmp_end@89

@@ -821,8 +821,8 @@ pickup_treasure:
    CMP   #$15
    BCS   .if_end@20
    LDX   #$00
-.pickup_treasure@rot@1:
    LDA   #$20
+.pickup_treasure@rot@1:
    STA   S_CHEST_MESSAGE+39,X
    STA   S_CHEST_MESSAGE+72,X
    INX
@@ -1301,8 +1301,8 @@ init_drop_display:
    SUBROUTINE
 
    LDX   #$00
-.init_drop_display@rot@7:
    LDA   #$20
+.init_drop_display@rot@7:
    STA   S_DUCATS_TO_DROP+18,X
    INX
    CPX   #$05

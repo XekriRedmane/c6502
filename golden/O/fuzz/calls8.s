@@ -603,9 +603,10 @@ f0:
    SEC
    ADC   #$00
    STA   $87
+   BCS   .carry_inc@1
+   DEC   $88
+.carry_inc@1:
    LDA   $88
-   SBC   #$00
-   STA   $88
    BMI   .sx_neg@11
    LDA   #$00
    BEQ   .sx_done@12

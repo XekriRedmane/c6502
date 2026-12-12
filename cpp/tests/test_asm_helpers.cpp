@@ -141,9 +141,12 @@ TEST_CASE("c_dead_at and v_dead_at follow one flag") {
   const List tail = {ir::Jump{.target = "f"}};
   CHECK(c_dead_at(tail, 0));
   CHECK(v_dead_at(tail, 0));
-  // The compound atoms read every flag.
-  const List prologue = {ir::FunctionPrologue{.arg_bytes = 1}};
-  CHECK_FALSE(c_dead_at(prologue, 0));
+  // The prologue's frame arithmetic starts with `CLC`, so it writes C and
+  // V without reading them.
+  const List prologue = {ir::FunctionPrologue{.arg_bytes = 1}, ir::Add{.src = imm(1), .dst = kA},
+                         ret()};
+  CHECK(c_dead_at(prologue, 0));
+  CHECK(v_dead_at(prologue, 0));
 }
 
 TEST_CASE("c_dead_at: test_carry_return.py::TestCarryLiveAtReturn::test_liveness") {
@@ -518,9 +521,13 @@ TEST_CASE("dead_a_arith's flag tests") {
   CHECK(dead_a_arith::flags_reflect_src_reg(instrs, 2));
   const List after_label = {mov(data("m"), kX), label(".l"), mov(kX, kA)};
   CHECK_FALSE(dead_a_arith::flags_reflect_src_reg(after_label, 2));
-  CHECK(dead_a_arith::writes_reg_setting_n_z(ir::Add{.src = imm(1), .dst = kA}, ir::A{}));
-  CHECK_FALSE(dead_a_arith::writes_reg_setting_n_z(mov(kA, data("m")), ir::A{}));
-  CHECK(dead_a_arith::writes_reg_setting_n_z(ir::Dec{.dst = kY}, ir::Y{}));
+  // `asm_emit` writes nothing for `Mov(X, X)`, so N/Z still come from
+  // the `LDY`.
+  const List self_move = {mov(data("m"), kY), mov(kX, kX), mov(kX, kA)};
+  CHECK_FALSE(dead_a_arith::flags_reflect_src_reg(self_move, 2));
+  // `LDX m; INY; TXA` sets N/Z from Y last.
+  const List iny = {mov(data("m"), kX), ir::Inc{.dst = kY}, mov(kX, kA)};
+  CHECK_FALSE(dead_a_arith::flags_reflect_src_reg(iny, 2));
 }
 
 TEST_CASE("build_cfg partitions and links blocks") {

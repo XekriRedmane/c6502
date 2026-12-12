@@ -436,7 +436,7 @@ bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::si
         path_done = true;
         continue;
       }
-      if (r == 'X' ? reads_x(ins) : reads_y(ins)) {
+      if (operands_read_index_reg(ins, r)) {
         return false;
       }
       if (r == 'X' ? kills_x(ins) : kills_y(ins)) {

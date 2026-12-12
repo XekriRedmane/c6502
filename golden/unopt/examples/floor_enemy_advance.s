@@ -169,7 +169,6 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@4
    LDA   #$00
    JMP   .cmp_end@5

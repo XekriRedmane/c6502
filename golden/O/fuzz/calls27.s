@@ -359,16 +359,12 @@ f4:
    LDA   #$FF
 .sx_done@5:
    STA   $84
-   STA   $81
    DEY
    LDA   (FP),Y
    STA   $83
    INY
    LDA   (FP),Y
    STA   $82
-   LDA   $84
-   AND   #$01
-   STA   $80
    LDA   $83
    SEC
    SBC   $91
@@ -379,10 +375,6 @@ f4:
    LDA   $84
    SBC   $8F
    STA   $84
-   LDA   $81
-   SBC   $8E
-   LDA   $80
-   SBC   $8D
    LDY   #$10
    LDA   (FP),Y
    BMI   .sx_neg@6

@@ -410,11 +410,9 @@ use_union_pointers:
 
    LDY   #$0A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@9
 .thread@0:
    LDA   #$00

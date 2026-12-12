@@ -2646,7 +2646,6 @@ game_turn_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@134
    LDA   #$00
    JMP   .cmp_end@135
@@ -3683,7 +3682,6 @@ move_loop:
    BNE   .cmp_true@173
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@173
    LDA   #$00
    JMP   .cmp_end@174

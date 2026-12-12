@@ -911,15 +911,12 @@ test_auto:
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    LDA   #$00
    JMP   .cmp_end@26
@@ -1320,15 +1317,12 @@ test_auto:
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    LDA   #$00
    JMP   .cmp_end@37

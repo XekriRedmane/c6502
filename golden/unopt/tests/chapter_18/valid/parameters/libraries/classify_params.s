@@ -52,7 +52,6 @@ test_twelve_bytes:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -996,23 +995,18 @@ test_large:
    BNE   .cmp_true@28
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    LDA   #$00
    JMP   .cmp_end@29
@@ -1644,23 +1638,18 @@ test_two_eightbytes:
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    LDA   #$00
    JMP   .cmp_end@41

@@ -601,9 +601,9 @@ f15:
    STA   __local_f15__18
 .if_end@2:
    LDX   #$00
+   LDA   #$FF
    LDY   #$00
 .loop@12_start:
-   LDA   #$FF
    STA   g3
    STA   (__zpabi_f15__pp17_0),Y
    INX

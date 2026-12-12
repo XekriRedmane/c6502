@@ -26,9 +26,7 @@
 //   * `a_value` is the immediate A holds when that is known. A
 //     `Mov(Imm, A)` sets it, and so does a `Mov(Imm, <mem>)`, which
 //     `asm_emit` writes as `LDA #imm; STA mem`. Any other write of A
-//     clears it, including the `LDA src` of a move from memory to
-//     memory, the `TXA` of a move from X or Y that `STX` / `STY` can't
-//     make, and a `PLA`.
+//     in the code `asm_emit` writes (asm_effects.h) clears it.
 //   * `mem_value` maps each tracked byte to the immediate it holds. A
 //     `Mov(Reg(A), <mem>)` records A's value when it is known, a
 //     `Mov(Imm(c), <mem>)` records `c`, and a write of a byte that may
@@ -88,6 +86,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 
 namespace c6502::passes {
 
@@ -235,16 +234,6 @@ const ir::Type_operand* written_dst(const ir::Type_instruction& instr) {
   }
 }
 
-bool writes_a_through_move(const ir::Mov& mov) {
-  if (!isa<ir::Reg>(mov.src)) {
-    return !isa<ir::Reg>(mov.dst);
-  }
-  if (is_reg_a(mov.src) || mov.src == mov.dst) {
-    return false;
-  }
-  return !isa<ir::Data, ir::ZP>(mov.dst);
-}
-
 void update_state(const ir::Type_instruction& instr, BlockState& state) {
   if (const auto* pop = as<ir::Pop>(instr)) {
     if (is_reg_a(pop->dst)) {
@@ -272,7 +261,7 @@ void update_state(const ir::Type_instruction& instr, BlockState& state) {
     }
     if (const auto* imm = as<ir::Imm>(mov->src); imm != nullptr && !isa<ir::Reg>(mov->dst)) {
       state.a_value = low_byte(imm->value);
-    } else if (writes_a_through_move(*mov)) {
+    } else if (writes_a(instr)) {
       state.a_value.reset();
     }
     const auto key = mem_key(mov->dst);

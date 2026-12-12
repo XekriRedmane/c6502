@@ -27,7 +27,6 @@ check_pointers:
 
    LDY   #$14
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
@@ -50,7 +49,6 @@ check_pointers:
    BNE   .or_true@0
    LDY   #$16
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y

@@ -1588,9 +1588,9 @@ f0:
    CLC
    ADC   $C0
    STA   $80
-   LDA   $81
-   ADC   #$00
-   STA   $81
+   BCC   .carry_inc@0
+   INC   $81
+.carry_inc@0:
    LDY   #$0A
    LDA   (FP),Y
    STA   DPTR

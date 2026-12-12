@@ -27,7 +27,6 @@ pass_unions_and_structs:
 
    LDY   #$78
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
@@ -51,7 +50,6 @@ pass_unions_and_structs:
    BEQ   .and_false@8
    LDY   #$7A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@1
    DEY
    LDA   (FP),Y
@@ -102,27 +100,21 @@ pass_unions_and_structs:
    BNE   .thread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@6
 .thread@2:
    LDA   #$00
@@ -161,7 +153,6 @@ pass_unions_and_structs:
    BEQ   .and_false@4
    LDY   #$A0
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
@@ -204,7 +195,6 @@ pass_unions_and_structs:
    BEQ   .and_false@2
    LDY   #$A2
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@4
    DEY
    LDA   (FP),Y
@@ -247,7 +237,6 @@ pass_unions_and_structs:
    BEQ   .and_false@0
    LDY   #$A4
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@5
    DEY
    LDA   (FP),Y
@@ -2169,27 +2158,21 @@ pass_xmm_union_in_memory:
    BNE   .thread@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@86
 .thread@22:
    LDA   #$00
@@ -2213,31 +2196,24 @@ pass_xmm_union_in_memory:
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@23
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@89
 .thread@23:
    LDA   #$00
@@ -2284,27 +2260,21 @@ pass_xmm_union_in_memory:
    BNE   .thread@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@92
 .thread@24:
    LDA   #$00
@@ -2351,27 +2321,21 @@ pass_xmm_union_in_memory:
    BNE   .thread@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@95
 .thread@25:
    LDA   #$00
@@ -3241,19 +3205,15 @@ pass_xmm_union_in_memory:
    BNE   .thread@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@116
 .thread@30:
    LDA   #$00
@@ -3496,7 +3456,6 @@ pass_borderline_union:
 
    LDY   #$20
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@32
    DEY
    LDA   (FP),Y
@@ -3520,7 +3479,6 @@ pass_borderline_union:
    BEQ   .and_false@58
    LDY   #$22
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@33
    DEY
    LDA   (FP),Y
@@ -3563,7 +3521,6 @@ pass_borderline_union:
    BEQ   .and_false@56
    LDY   #$24
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@34
    DEY
    LDA   (FP),Y
@@ -3606,7 +3563,6 @@ pass_borderline_union:
    BEQ   .and_false@54
    LDY   #$26
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@35
    DEY
    LDA   (FP),Y
@@ -3649,7 +3605,6 @@ pass_borderline_union:
    BEQ   .and_false@52
    LDY   #$28
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@36
    DEY
    LDA   (FP),Y
@@ -3882,27 +3837,21 @@ pass_borderline_xmm_union:
    BNE   .thread@37
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@37
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@37
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@37
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@37
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@37
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@144
 .thread@37:
    LDA   #$00
@@ -3930,27 +3879,21 @@ pass_borderline_xmm_union:
    BNE   .thread@38
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@38
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@38
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@38
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@38
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@38
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@147
 .thread@38:
    LDA   #$00
@@ -3997,27 +3940,21 @@ pass_borderline_xmm_union:
    BNE   .thread@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@150
 .thread@39:
    LDA   #$00
@@ -4064,27 +4001,21 @@ pass_borderline_xmm_union:
    BNE   .thread@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@40
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@153
 .thread@40:
    LDA   #$00
@@ -4131,27 +4062,21 @@ pass_borderline_xmm_union:
    BNE   .thread@41
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@41
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@41
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@41
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@41
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@41
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@156
 .thread@41:
    LDA   #$00
@@ -4668,19 +4593,15 @@ pass_borderline_xmm_union:
    BNE   .thread@44
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@44
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@44
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@44
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@169
 .thread@44:
    LDA   #$00
@@ -5117,23 +5038,18 @@ pass_mixed_reg_in_memory:
    BNE   .thread@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@186
 .thread@49:
    LDA   #$00
@@ -5172,7 +5088,6 @@ pass_mixed_reg_in_memory:
    BEQ   .and_false@87
    LDY   #$70
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@50
    DEY
    LDA   (FP),Y
@@ -5215,7 +5130,6 @@ pass_mixed_reg_in_memory:
    BEQ   .and_false@85
    LDY   #$72
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@51
    DEY
    LDA   (FP),Y
@@ -5258,7 +5172,6 @@ pass_mixed_reg_in_memory:
    BEQ   .and_false@83
    LDY   #$74
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@52
    DEY
    LDA   (FP),Y
@@ -5301,7 +5214,6 @@ pass_mixed_reg_in_memory:
    BEQ   .and_false@81
    LDY   #$76
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@53
    DEY
    LDA   (FP),Y
@@ -5344,7 +5256,6 @@ pass_mixed_reg_in_memory:
    BEQ   .and_false@79
    LDY   #$78
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@54
    DEY
    LDA   (FP),Y
@@ -5387,7 +5298,6 @@ pass_mixed_reg_in_memory:
    BEQ   .and_false@77
    LDY   #$7A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@55
    DEY
    LDA   (FP),Y
@@ -5543,31 +5453,24 @@ pass_mixed_reg_in_memory:
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@56
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@209
 .thread@56:
    LDA   #$00
@@ -6118,31 +6021,24 @@ pass_uneven_union_in_memory:
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@63
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@234
 .thread@63:
    LDA   #$00
@@ -6243,23 +6139,18 @@ pass_uneven_union_in_memory:
    BNE   .thread@64
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@64
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@64
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@64
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@64
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@237
 .thread@64:
    LDA   #$00
@@ -6393,27 +6284,21 @@ pass_uneven_union_in_memory:
    BNE   .thread@65
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@65
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@65
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@65
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@65
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@65
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@242
 .thread@65:
    LDA   #$00
@@ -6694,23 +6579,18 @@ pass_in_mem_first:
    BNE   .thread@66
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@66
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@66
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@66
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@66
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@250
 .thread@66:
    LDA   #$00
@@ -6811,23 +6691,18 @@ pass_in_mem_first:
    BNE   .thread@67
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@67
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@67
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@67
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@67
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@253
 .thread@67:
    LDA   #$00
@@ -6943,27 +6818,21 @@ pass_in_mem_first:
    BNE   .thread@68
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@68
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@68
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@68
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@68
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@68
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@256
 .thread@68:
    LDA   #$00
@@ -7115,31 +6984,24 @@ pass_in_mem_first:
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@69
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@261
 .thread@69:
    LDA   #$00
@@ -7240,23 +7102,18 @@ pass_in_mem_first:
    BNE   .thread@70
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@70
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@70
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@70
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@70
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@264
 .thread@70:
    LDA   #$00
@@ -7383,7 +7240,6 @@ pass_in_mem_first:
    BNE   .cmp_true@269
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@269
    LDA   #$00
    JMP   .cmp_end@270

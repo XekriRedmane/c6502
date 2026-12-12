@@ -95,10 +95,8 @@ main:
    STA   FP+1
 
    LDA   i+1
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   i
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -223,7 +221,6 @@ main:
    RTS
 .if_end@3:
    LDA   i+1
-   CMP   #$00
    BNE   .cmp_true@6
    LDA   i
    CMP   #$0A
@@ -351,7 +348,6 @@ main:
    RTS
 .if_end@5:
    LDA   i+1
-   CMP   #$00
    BNE   .cmp_true@12
    LDA   i
    CMP   #$0A

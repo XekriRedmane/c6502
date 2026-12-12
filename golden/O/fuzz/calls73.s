@@ -285,9 +285,9 @@ f4:
    LDA   $82
    ADC   #$00
    STA   $80
-   LDA   $81
-   ADC   #$00
-   STA   $81
+   BCC   .carry_inc@0
+   INC   $81
+.carry_inc@0:
    LDY   #$07
    LDA   (FP),Y
    STA   DPTR
@@ -536,12 +536,13 @@ main:
    CLC
    ADC   #$28
    STA   $80
-   LDA   $81
-   ADC   #$00
-   STA   $81
-   STA   ($82),Y
-   LDA   $80
+   BCC   .carry_inc@1
+   INC   $81
+.carry_inc@1:
    DEY
+   STA   ($82),Y
+   LDA   $81
+   INY
    STA   ($82),Y
    SEC
    LDA   SSP
@@ -551,7 +552,6 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   #$03
-   INY
    STA   (SSP),Y
    LDA   #$00
    INY

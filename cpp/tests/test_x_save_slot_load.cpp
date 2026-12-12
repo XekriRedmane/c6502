@@ -102,6 +102,11 @@ TEST_CASE("x_save_slot_load needs X to equal M wherever it rewrites") {
                            mov(data("color"), kA), ir::Return{.save_a = true}};
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a TSX blocks the rewrite") {
+    const Instrs instrs = {mov(kX, data()), ir::StackPointerToX{}, mov(data(), kA),
+                           ir::Return{.save_a = true}};
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("a call with the restore still rewrites") {
     const Instrs instrs = {mov(kX, data()), ir::Call{.name = "f"}, mov(data(), kX),
                            ir::Dec{.dst = kX}, mov(data(), kA), ir::Return{.save_a = true}};

@@ -311,7 +311,6 @@ main:
 .if_end@2:
    LDY   #$02
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
@@ -456,11 +455,9 @@ main:
 .if_end@4:
    LDY   #$02
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    LDA   #$00
    JMP   .cmp_end@10
@@ -595,7 +592,6 @@ main:
 .if_end@6:
    LDY   #$02
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y

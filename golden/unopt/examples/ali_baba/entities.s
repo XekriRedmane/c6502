@@ -432,7 +432,6 @@ find_entity_at_pos:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -2359,7 +2358,6 @@ reorder_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@42
    LDA   #$00
    JMP   .cmp_end@43
@@ -3909,7 +3907,6 @@ follow_link:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@74
    LDA   #$00
    JMP   .cmp_end@75
@@ -4034,7 +4031,6 @@ first_group_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@76
    LDA   #$00
    JMP   .cmp_end@77

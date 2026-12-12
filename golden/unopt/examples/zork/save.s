@@ -583,9 +583,7 @@ instr_save:
    LDA   #$80
    INY
    STA   (FP),Y
-   LDA   #$02
-   CLC
-   ADC   #$01
+   LDA   #$03
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1096,9 +1094,7 @@ instr_restore:
    LDA   #$80
    INY
    STA   (FP),Y
-   LDA   #$02
-   CLC
-   ADC   #$01
+   LDA   #$03
    INY
    STA   (FP),Y
    LDA   #$00

@@ -5754,7 +5754,6 @@ move_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@85
    LDA   #$00
    JMP   .cmp_end@86
@@ -6087,7 +6086,6 @@ move_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@98
    LDA   #$00
    JMP   .cmp_end@99

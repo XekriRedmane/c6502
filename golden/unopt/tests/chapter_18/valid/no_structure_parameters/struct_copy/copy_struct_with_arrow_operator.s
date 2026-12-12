@@ -367,23 +367,18 @@ test_copy_from_member_pointer:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -1775,23 +1770,18 @@ test_copy_from_nested_member_pointer:
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    LDA   #$00
    JMP   .cmp_end@23
@@ -4047,19 +4037,15 @@ test_mixed_nested_access:
    BNE   .cmp_true@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@49
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@49
    LDA   #$00
    JMP   .cmp_end@50

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "errors.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "rtlib/helpers.h"
 
@@ -36,10 +37,6 @@ ir::Type_operand data(const char* name, asdl::Int offset) {
   return ir::Data{.name = name, .offset = offset};
 }
 
-bool is_reg(const ir::Type_operand& op, std::string_view r) {
-  return r == "X" ? is_reg_x(op) : is_reg_y(op);
-}
-
 bool contains(const std::vector<std::string>& names, std::string_view name) {
   for (const auto& n : names) {
     if (n == name) {
@@ -52,6 +49,8 @@ bool contains(const std::vector<std::string>& names, std::string_view name) {
 bool has_frame(const ir::Ret& r) { return r.arg_bytes + r.local_bytes != 0; }
 
 // Returns whether `ins`, which isn't a call or a jump, may write `r`.
+// `effects` gives a `Ret` no writes, so the writes of its teardown are
+// counted here.
 bool writes_itself(const ir::Type_instruction& ins, std::string_view r) {
   const bool x = r == "X";
   if (const auto* ret = as<ir::Ret>(ins)) {
@@ -60,22 +59,7 @@ bool writes_itself(const ir::Type_instruction& ins, std::string_view r) {
     // byte.
     return has_frame(*ret) && (!x || !ret->save_x);
   }
-  if (const auto* p = as<ir::FunctionPrologue>(ins)) {
-    return !x && p->arg_bytes + p->local_bytes != 0;
-  }
-  if (const auto* inc = as<ir::Inc>(ins); inc != nullptr && is_reg(inc->dst, r)) {
-    return true;
-  }
-  if (const auto* dec = as<ir::Dec>(ins); dec != nullptr && is_reg(dec->dst, r)) {
-    return true;
-  }
-  if (const auto* t = as<ir::JumpTable>(ins)) {
-    return t->index == r;
-  }
-  if (isa<ir::StackPointerToX>(ins)) {
-    return x;
-  }
-  return x ? kills_x(ins) : kills_y(ins) || sets_up_y(ins);
+  return (effects(ins).writes & (x ? kLocX : kLocY)) != 0;
 }
 
 // Whether each function the unit defines may write X and Y by the time

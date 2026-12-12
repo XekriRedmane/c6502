@@ -8,13 +8,11 @@
 
 namespace c6502::passes {
 
-namespace {
-
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-Locs reg_loc(const ir::Type_reg& reg) {
+Locs loc_of(const ir::Type_reg& reg) {
   switch (ir::kind(reg)) {
     case ir::Kind_reg::A:
       return kLocA;
@@ -26,11 +24,12 @@ Locs reg_loc(const ir::Type_reg& reg) {
   return 0;
 }
 
-// Returns the register `op` names, or 0 when it isn't a register.
-Locs reg_of(const ir::Type_operand& op) {
+Locs loc_of(const ir::Type_operand& op) {
   const auto* r = as<ir::Reg>(op);
-  return r == nullptr ? 0 : reg_loc(r->reg);
+  return r == nullptr ? 0 : loc_of(r->reg);
 }
+
+namespace {
 
 Locs names_loc(const std::vector<std::string>& names) {
   Locs out = 0;
@@ -57,7 +56,7 @@ bool has_setup(const ir::Type_operand& op) {
 // The index register the access of `op` reads.
 Locs index_of(const ir::Type_operand& op) {
   if (const auto* d = as<ir::IndexedData>(op)) {
-    return reg_loc(d->index);
+    return loc_of(d->index);
   }
   return isa<ir::IndirectY, ir::IndirectZpY>(op) ? kLocY : 0;
 }
@@ -144,8 +143,8 @@ void mov(Code& code, const ir::Type_operand& src, const ir::Type_operand& dst) {
   if (src == dst) {
     return;
   }
-  const Locs s = reg_of(src);
-  const Locs d = reg_of(dst);
+  const Locs s = loc_of(src);
+  const Locs d = loc_of(dst);
   if (is_imm(src) && d != 0) {
     code.op(0, d | kLocNZ, d);
     return;
@@ -214,7 +213,7 @@ void mov(Code& code, const ir::Type_operand& src, const ir::Type_operand& dst) {
 // `Emitter::acc_shift`.
 void shift(Code& code, const ir::Type_operand& dst, bool rotate) {
   const Locs c = rotate ? kLocC : 0;
-  if (reg_of(dst) == kLocA) {
+  if (loc_of(dst) == kLocA) {
     code.op(kLocA | c, kLocA | kLocNZ | kLocC, kLocA);
   } else if (is_absolute(dst) || is_x_indexed(dst)) {
     code.op(c | index_of(dst), kLocNZ | kLocC, 0);
@@ -229,7 +228,7 @@ void shift(Code& code, const ir::Type_operand& dst, bool rotate) {
 
 // `Emitter::step`.
 void step(Code& code, const ir::Type_operand& dst) {
-  const Locs r = reg_of(dst);
+  const Locs r = loc_of(dst);
   if (r == kLocX || r == kLocY) {
     code.op(r, r | kLocNZ, r);
   } else if (is_absolute(dst) || is_x_indexed(dst)) {
@@ -242,8 +241,8 @@ void step(Code& code, const ir::Type_operand& dst) {
 // `Emitter::compare`. `CPX` and `CPY` have only immediate and absolute
 // modes. A compare with 0 sets N and Z from the register.
 void compare(Code& code, const ir::Type_operand& left, const ir::Type_operand& right) {
-  const Locs r = reg_of(left);
-  if (r == 0 || reg_of(right) != 0) {
+  const Locs r = loc_of(left);
+  if (r == 0 || loc_of(right) != 0) {
     code.invalid();
     return;
   }
@@ -356,7 +355,7 @@ Effects effects(const ir::Type_instruction& instr) {
       const auto* add = as<ir::Add>(instr);
       const auto& src = add != nullptr ? add->src : std::get<ir::Sub>(instr).src;
       const auto& dst = add != nullptr ? add->dst : std::get<ir::Sub>(instr).dst;
-      if (reg_of(dst) != kLocA) {
+      if (loc_of(dst) != kLocA) {
         code.invalid();
         break;
       }
@@ -368,7 +367,7 @@ Effects effects(const ir::Type_instruction& instr) {
       const auto* a = as<ir::And>(instr);
       const auto& src = a != nullptr ? a->src : std::get<ir::Or>(instr).src;
       const auto& dst = a != nullptr ? a->dst : std::get<ir::Or>(instr).dst;
-      if (reg_of(dst) != kLocA) {
+      if (loc_of(dst) != kLocA) {
         code.invalid();
         break;
       }
@@ -377,11 +376,11 @@ Effects effects(const ir::Type_instruction& instr) {
     }
     case K::Xor: {
       const auto& x = std::get<ir::Xor>(instr);
-      if (reg_of(x.dst) != kLocA || (reg_of(x.src1) != kLocA && reg_of(x.src2) != kLocA)) {
+      if (loc_of(x.dst) != kLocA || (loc_of(x.src1) != kLocA && loc_of(x.src2) != kLocA)) {
         code.invalid();
         break;
       }
-      code.acc(reg_of(x.src1) == kLocA ? x.src2 : x.src1, kLocA, kLocA | kLocNZ, kLocA);
+      code.acc(loc_of(x.src1) == kLocA ? x.src2 : x.src1, kLocA, kLocA | kLocNZ, kLocA);
       break;
     }
     case K::Compare: {
@@ -415,14 +414,14 @@ Effects effects(const ir::Type_instruction& instr) {
       shift(code, std::get<ir::RotateRight>(instr).dst, true);
       break;
     case K::Push:
-      if (reg_of(std::get<ir::Push>(instr).src) == kLocA) {
+      if (loc_of(std::get<ir::Push>(instr).src) == kLocA) {
         code.op(kLocA, 0, 0);
       } else {
         code.invalid();
       }
       break;
     case K::Pop:
-      if (reg_of(std::get<ir::Pop>(instr).dst) == kLocA) {
+      if (loc_of(std::get<ir::Pop>(instr).dst) == kLocA) {
         code.op(0, kLocA | kLocNZ, kLocA);
       } else {
         code.invalid();
@@ -489,9 +488,9 @@ Effects effects(const ir::Type_instruction& instr) {
       const auto& p = std::get<ir::Phi>(instr);
       Locs reads = 0;
       for (const auto& arg : p.args) {
-        reads |= reg_of(std::get<ir::AsmPhiArg>(arg).source);
+        reads |= loc_of(std::get<ir::AsmPhiArg>(arg).source);
       }
-      code.op(reads, reg_of(p.dst), 0);
+      code.op(reads, loc_of(p.dst), 0);
       break;
     }
     case K::StackPointerToX:

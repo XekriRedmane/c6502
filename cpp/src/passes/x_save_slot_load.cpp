@@ -2,12 +2,12 @@
 
 #include <optional>
 #include <string>
-#include <type_traits>
 #include <unordered_map>
 #include <utility>
-#include <variant>
 #include <vector>
 
+#include "passes/asm_effects.h"
+#include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
 
 namespace c6502::passes {
@@ -82,22 +82,6 @@ bool followed_by_tax(const Instrs& instrs, std::size_t i) {
     return false;
   }
   return false;
-}
-
-bool writes_x(const ir::Type_instruction& instr) {
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    return is_reg_x(mov->dst);
-  }
-  if (const auto* pop = as<ir::Pop>(instr)) {
-    return is_reg_x(pop->dst);
-  }
-  if (const auto* inc = as<ir::Inc>(instr)) {
-    return is_reg_x(inc->dst);
-  }
-  if (const auto* dec = as<ir::Dec>(instr)) {
-    return is_reg_x(dec->dst);
-  }
-  return isa<ir::Call, ir::AllocateStack>(instr);
 }
 
 bool x_write_keeps_slot(const Instrs& instrs, std::size_t i, const OpKey& key) {
@@ -233,23 +217,9 @@ void rewrite_function(ir::Function& fn) {
       disqualified = true;
       continue;
     }
-    std::visit(
-        [&](const auto& ins) {
-          using T = std::decay_t<decltype(ins)>;
-          if constexpr (std::is_same_v<T, ir::Inc> || std::is_same_v<T, ir::Dec> ||
-                        std::is_same_v<T, ir::ArithmeticShiftLeft> ||
-                        std::is_same_v<T, ir::LogicalShiftRight> ||
-                        std::is_same_v<T, ir::RotateLeft> ||
-                        std::is_same_v<T, ir::RotateRight> ||
-                        std::is_same_v<T, ir::Add> || std::is_same_v<T, ir::Sub> ||
-                        std::is_same_v<T, ir::And> || std::is_same_v<T, ir::Or> ||
-                        std::is_same_v<T, ir::Xor> || std::is_same_v<T, ir::Pop>) {
-            if (has_key(ins.dst, key)) {
-              disqualified = true;
-            }
-          }
-        },
-        instr);
+    if (const ir::Type_operand* dst = dst_operand(instr); dst != nullptr && has_key(*dst, key)) {
+      disqualified = true;
+    }
   }
   if (disqualified) {
     return;

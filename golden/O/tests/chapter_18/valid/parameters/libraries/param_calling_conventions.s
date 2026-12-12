@@ -635,7 +635,6 @@ struct_in_mem:
    BNE   .struct_in_mem@jthread@1
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .if_end@43
 .struct_in_mem@jthread@1:
    LDX   #$00
@@ -802,7 +801,6 @@ struct_in_mem:
    BNE   .jcmp_skip@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .if_end@47
 .jcmp_skip@3:
    LDX   #$00
@@ -882,7 +880,6 @@ struct_in_mem:
    LDA   __local_struct_in_mem__6
    BNE   .lb_skip@4
    LDA   __local_struct_in_mem__7
-   CMP   #$00
    BNE   .lb_skip@4
    CLC
    LDA   FP

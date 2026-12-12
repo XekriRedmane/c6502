@@ -1581,7 +1581,6 @@ main:
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    LDA   #$00
    JMP   .cmp_end@37
@@ -1823,7 +1822,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@43
    LDA   #$00
    JMP   .cmp_end@44

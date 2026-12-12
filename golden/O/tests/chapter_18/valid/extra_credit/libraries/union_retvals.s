@@ -1302,11 +1302,10 @@ pass_params_and_return_in_mem:
    BNE   .lb_skip@5
    LDA   __local_pass_params_and_return_in_mem__result_12
    CMP   #$90
-   BNE   .lb_skip@5
+   BNE   .pass_params_and_return_in_mem@jthread@5
    LDA   __local_pass_params_and_return_in_mem__result_11
    BNE   .pass_params_and_return_in_mem@jthread@5
    LDA   __local_pass_params_and_return_in_mem__result_10
-   CMP   #$00
    BNE   .pass_params_and_return_in_mem@jthread@5
    CLC
    LDA   FP
@@ -1358,7 +1357,6 @@ pass_params_and_return_in_mem:
    LDA   __local_pass_params_and_return_in_mem__result_11
    BNE   .pass_params_and_return_in_mem@jthread@5
    LDA   __local_pass_params_and_return_in_mem__result_10
-   CMP   #$00
    BEQ   .if_end@15
 .pass_params_and_return_in_mem@jthread@5:
    LDX   #$FF

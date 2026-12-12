@@ -1777,31 +1777,24 @@ main:
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    LDA   #$00
    JMP   .cmp_end@22

@@ -1121,7 +1121,6 @@ process_mob_groups:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    LDA   #$00
    JMP   .cmp_end@23

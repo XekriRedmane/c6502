@@ -1742,7 +1742,6 @@ f1:
    LDY   #$4B
    LDA   (FP),Y
    TAX
-   CPX   #$00
    BEQ   .shift_done@52
 .shift_loop@51:
    LDY   #$50

@@ -4,16 +4,15 @@
 #include <cstddef>
 #include <optional>
 #include <string>
-#include <type_traits>
 #include <unordered_map>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/operand_rewrite.h"
 
 namespace c6502::passes {
 
@@ -31,43 +30,16 @@ bool is_reg(const ir::Type_operand& op, bool (*test)(const ir::Type_reg&)) {
 }
 
 bool is_x(const ir::Type_reg& r) { return isa<ir::X>(r); }
-bool is_y(const ir::Type_reg& r) { return isa<ir::Y>(r); }
 
 bool is_reg_x(const ir::Type_operand& op) { return is_reg(op, is_x); }
-bool is_reg_y(const ir::Type_operand& op) { return is_reg(op, is_y); }
 
 bool has_reg_arg(const std::vector<std::string>& reg_args, const char* reg) {
   return std::find(reg_args.begin(), reg_args.end(), reg) != reg_args.end();
 }
 
 bool references_y(const ir::Type_instruction& instr) {
-  if (const auto* da = as<ir::DecimalArith>(instr)) {
-    return decimal_arith::writes_y(*da);
-  }
-  if (const auto* call = as<ir::Call>(instr); call != nullptr && has_reg_arg(call->reg_args, "Y")) {
-    return true;
-  }
-  if (const auto* jump = as<ir::Jump>(instr); jump != nullptr && has_reg_arg(jump->reg_args, "Y")) {
-    return true;
-  }
-  if (const auto* ret = as<ir::Ret>(instr); ret != nullptr && ret->save_y) {
-    return true;
-  }
-  if (const auto* ret = as<ir::Return>(instr); ret != nullptr && ret->save_y) {
-    return true;
-  }
-  bool found = false;
-  for_each_operand<false>(instr, [&](const ir::Type_operand& op) {
-    if (is_reg_y(op)) {
-      found = true;
-    } else if (const auto* ix = as<ir::IndexedData>(op); ix != nullptr && isa<ir::Y>(ix->index)) {
-      found = true;
-    } else if (isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY, ir::Frame,
-                   ir::Stack>(op)) {
-      found = true;
-    }
-  });
-  return found;
+  const Effects e = effects(instr);
+  return ((e.reads | e.writes) & kLocY) != 0;
 }
 
 const std::string* ldx_data_source_name(const ir::Type_instruction& instr) {
@@ -174,33 +146,7 @@ void rewrite_x_to_y(ir::Type_instruction& instr) {
   if (!rewritable_kind(instr)) {
     return;
   }
-  std::visit(
-      [](auto& ins) {
-        auto fix = [](auto& field) {
-          if constexpr (std::is_same_v<std::decay_t<decltype(field)>, ir::Type_operand>) {
-            fix_op(field);
-          }
-        };
-        if constexpr (requires { ins.src; }) {
-          fix(ins.src);
-        }
-        if constexpr (requires { ins.src1; }) {
-          fix(ins.src1);
-        }
-        if constexpr (requires { ins.src2; }) {
-          fix(ins.src2);
-        }
-        if constexpr (requires { ins.left; }) {
-          fix(ins.left);
-        }
-        if constexpr (requires { ins.right; }) {
-          fix(ins.right);
-        }
-        if constexpr (requires { ins.dst; }) {
-          fix(ins.dst);
-        }
-      },
-      instr);
+  for_each_operand_mut(instr, fix_op);
 }
 
 // The 6502 has `INC abs,X`, `DEC abs,X`, and the shifts on abs,X, and
@@ -328,20 +274,13 @@ bool writes_name(const ir::Type_instruction& instr, const std::string& name) {
     return false;
   }
   bool found = false;
-  std::visit(
-      [&](const auto& ins) {
-        if constexpr (requires { ins.dst; }) {
-          using D = std::decay_t<decltype(ins.dst)>;
-          if constexpr (std::is_same_v<D, ir::Type_operand>) {
-            if (const auto* d = as<ir::Data>(ins.dst)) {
-              found = d->name == name;
-            } else if (const auto* ix = as<ir::IndexedData>(ins.dst)) {
-              found = ix->name == name;
-            }
-          }
-        }
-      },
-      instr);
+  if (const ir::Type_operand* dst = dst_operand(instr)) {
+    if (const auto* d = as<ir::Data>(*dst)) {
+      found = d->name == name;
+    } else if (const auto* ix = as<ir::IndexedData>(*dst)) {
+      found = ix->name == name;
+    }
+  }
   return found;
 }
 

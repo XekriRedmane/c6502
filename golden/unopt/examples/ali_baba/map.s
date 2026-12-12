@@ -2507,7 +2507,6 @@ setup_scene_display:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@47
    LDA   #$00
    JMP   .cmp_end@48
@@ -3898,7 +3897,6 @@ scene_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@53
    LDA   #$00
    JMP   .cmp_end@54
@@ -3996,7 +3994,6 @@ scene_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@55
    LDA   #$00
    JMP   .cmp_end@56

@@ -27,35 +27,27 @@ is_positive_zero:
 
    LDY   #$16
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -269,35 +261,27 @@ is_negative_zero:
 
    LDY   #$1E
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    LDA   #$00
    JMP   .cmp_end@7

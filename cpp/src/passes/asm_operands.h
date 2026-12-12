@@ -68,6 +68,47 @@ void for_each_operand(const asm_ast::Type_instruction& instr, Fn&& fn) {
       instr);
 }
 
+// Returns the `dst` operand of `instr`, or nullptr for a kind without
+// one.
+inline const asm_ast::Type_operand* dst_operand(const asm_ast::Type_instruction& instr) {
+  namespace ir = asm_ast;
+  using K = ir::Kind_instruction;
+  switch (ir::kind(instr)) {
+    case K::Mov:
+      return &std::get<ir::Mov>(instr).dst;
+    case K::Add:
+      return &std::get<ir::Add>(instr).dst;
+    case K::Sub:
+      return &std::get<ir::Sub>(instr).dst;
+    case K::And:
+      return &std::get<ir::And>(instr).dst;
+    case K::Or:
+      return &std::get<ir::Or>(instr).dst;
+    case K::Xor:
+      return &std::get<ir::Xor>(instr).dst;
+    case K::Inc:
+      return &std::get<ir::Inc>(instr).dst;
+    case K::Dec:
+      return &std::get<ir::Dec>(instr).dst;
+    case K::Pop:
+      return &std::get<ir::Pop>(instr).dst;
+    case K::ArithmeticShiftLeft:
+      return &std::get<ir::ArithmeticShiftLeft>(instr).dst;
+    case K::LogicalShiftRight:
+      return &std::get<ir::LogicalShiftRight>(instr).dst;
+    case K::RotateLeft:
+      return &std::get<ir::RotateLeft>(instr).dst;
+    case K::RotateRight:
+      return &std::get<ir::RotateRight>(instr).dst;
+    case K::LoadAddress:
+      return &std::get<ir::LoadAddress>(instr).dst;
+    case K::Phi:
+      return &std::get<ir::Phi>(instr).dst;
+    default:
+      return nullptr;
+  }
+}
+
 // Returns the names a table's dispatch can go to, which are its targets
 // and its `return_to`, where a target that is a function returns.
 inline std::vector<std::string> table_labels(const asm_ast::JumpTable& table) {

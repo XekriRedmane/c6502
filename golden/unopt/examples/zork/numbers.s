@@ -868,7 +868,6 @@ instr_mul:
 .if_else@5:
    LDY   #$04
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@1
    DEY
    LDA   (FP),Y
@@ -1114,7 +1113,6 @@ instr_div:
 .if_else@9:
    LDY   #$04
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
@@ -1708,11 +1706,9 @@ print_number:
    STA   (FP),Y
    LDY   #$37
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    LDA   #$00
    JMP   .cmp_end@22

@@ -566,19 +566,15 @@ main:
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@13
    LDA   #$00
    JMP   .cmp_end@14

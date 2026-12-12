@@ -1379,7 +1379,6 @@ f4:
    LDY   #$2A
    LDA   (FP),Y
    TAX
-   CPX   #$00
    BEQ   .shift_done@30
 .shift_loop@29:
    LDY   #$2D
@@ -1629,7 +1628,6 @@ f4:
    LDY   #$50
    LDA   (FP),Y
    TAX
-   CPX   #$00
    BEQ   .shift_done@39
 .shift_loop@38:
    LDY   #$53

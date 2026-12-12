@@ -2329,7 +2329,6 @@ pass_and_return_regs:
 .if_end@11:
    LDY   #$87
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
@@ -2360,27 +2359,21 @@ pass_and_return_regs:
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    LDA   #$00
    JMP   .cmp_end@23
@@ -2418,7 +2411,6 @@ pass_and_return_regs:
    BNE   .or_true@16
    LDY   #$9A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
@@ -2528,7 +2520,6 @@ pass_and_return_regs:
    BNE   .or_true@12
    LDY   #$AB
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@33
    DEY
    LDA   (FP),Y

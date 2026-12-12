@@ -152,7 +152,7 @@ main:
    INY
    STA   (FP),Y
    ORA   (FP),Y
-   BEQ   .if_end@3
+   BEQ   .cmp_true@8
    LDX   #$00
    LDA   #$04
 
@@ -179,15 +179,8 @@ main:
    TAX
    PLA
    RTS
-.if_end@3:
-   LDA   #$13
-   CMP   #$14
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
 .cmp_true@8:
    LDA   #$01
-.cmp_end@9:
    INY
    STA   (FP),Y
    LDA   #$00

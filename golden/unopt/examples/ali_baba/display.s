@@ -254,7 +254,6 @@ display_status_bar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -2193,7 +2192,6 @@ display_char_stats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@15
    LDA   #$00
    JMP   .cmp_end@16

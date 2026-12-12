@@ -1251,15 +1251,12 @@ main:
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y

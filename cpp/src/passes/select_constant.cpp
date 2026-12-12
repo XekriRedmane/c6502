@@ -27,6 +27,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/long_branches.h"
 #include "passes/redundant_compare.h"
@@ -62,13 +63,8 @@ bool dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, const ir::T
 
 // Returns whether `instr` reads or writes `reg`.
 bool touches(const ir::Type_instruction& instr, const ir::Type_reg& reg) {
-  if (isa<ir::A>(reg)) {
-    return reads_a(instr) || kills_a(instr);
-  }
-  if (isa<ir::X>(reg)) {
-    return reads_x(instr) || kills_x(instr);
-  }
-  return reads_y(instr) || kills_y(instr) || sets_up_y(instr);
+  const Effects e = effects(instr);
+  return ((e.reads | e.writes) & loc_of(reg)) != 0;
 }
 
 bool reads_n_or_z(const ir::Type_condition& cond) {

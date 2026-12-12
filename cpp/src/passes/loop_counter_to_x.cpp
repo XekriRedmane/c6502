@@ -151,6 +151,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 
@@ -310,156 +311,6 @@ bool uses_key(const ir::Type_instruction& instr, const Key& k, bool skip_init) {
   return false;
 }
 
-bool op_uses_x(const ir::Type_operand& op, bool is_dst = false, bool rmw = false) {
-  if (is_reg_x(op)) {
-    return !is_dst || rmw;
-  }
-  const auto* ix = as<ir::IndexedData>(op);
-  return ix != nullptr && isa<ir::X>(ix->index);
-}
-
-bool reads_x_any(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov: {
-      const auto& i = std::get<ir::Mov>(instr);
-      return op_uses_x(i.src) || op_uses_x(i.dst, true);
-    }
-    case ir::Kind_instruction::Compare: {
-      const auto& i = std::get<ir::Compare>(instr);
-      return op_uses_x(i.left) || op_uses_x(i.right);
-    }
-    case ir::Kind_instruction::Add: {
-      const auto& i = std::get<ir::Add>(instr);
-      return op_uses_x(i.src) || op_uses_x(i.dst, true, true);
-    }
-    case ir::Kind_instruction::Sub: {
-      const auto& i = std::get<ir::Sub>(instr);
-      return op_uses_x(i.src) || op_uses_x(i.dst, true, true);
-    }
-    case ir::Kind_instruction::And: {
-      const auto& i = std::get<ir::And>(instr);
-      return op_uses_x(i.src) || op_uses_x(i.dst, true, true);
-    }
-    case ir::Kind_instruction::Or: {
-      const auto& i = std::get<ir::Or>(instr);
-      return op_uses_x(i.src) || op_uses_x(i.dst, true, true);
-    }
-    case ir::Kind_instruction::Xor: {
-      const auto& i = std::get<ir::Xor>(instr);
-      return op_uses_x(i.src1) || op_uses_x(i.src2) || op_uses_x(i.dst, true, true);
-    }
-    case ir::Kind_instruction::Inc:
-      return op_uses_x(std::get<ir::Inc>(instr).dst, true, true);
-    case ir::Kind_instruction::Dec:
-      return op_uses_x(std::get<ir::Dec>(instr).dst, true, true);
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return op_uses_x(std::get<ir::ArithmeticShiftLeft>(instr).dst, true, true);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return op_uses_x(std::get<ir::LogicalShiftRight>(instr).dst, true, true);
-    case ir::Kind_instruction::RotateLeft:
-      return op_uses_x(std::get<ir::RotateLeft>(instr).dst, true, true);
-    case ir::Kind_instruction::RotateRight:
-      return op_uses_x(std::get<ir::RotateRight>(instr).dst, true, true);
-    case ir::Kind_instruction::Push:
-      return op_uses_x(std::get<ir::Push>(instr).src);
-    case ir::Kind_instruction::BitTest:
-      return op_uses_x(std::get<ir::BitTest>(instr).src);
-    case ir::Kind_instruction::LoadAddress: {
-      const auto& i = std::get<ir::LoadAddress>(instr);
-      return op_uses_x(i.src) || op_uses_x(i.dst, true);
-    }
-    default:
-      return false;
-  }
-}
-
-const ir::Type_operand* pure_write_dst(const ir::Type_instruction& instr) {
-  if (const auto* m = as<ir::Mov>(instr)) {
-    return &m->dst;
-  }
-  if (const auto* p = as<ir::Pop>(instr)) {
-    return &p->dst;
-  }
-  if (const auto* l = as<ir::LoadAddress>(instr)) {
-    return &l->dst;
-  }
-  return nullptr;
-}
-
-bool reads_y_any(const ir::Type_instruction& instr) {
-  const ir::Type_operand* write_dst = pure_write_dst(instr);
-  bool found = false;
-  for_each_operand<false>(instr, [&](const ir::Type_operand& op) {
-    if (found) {
-      return;
-    }
-    if (is_reg_y(op)) {
-      if (&op != write_dst) {
-        found = true;
-      }
-      return;
-    }
-    if (const auto* ix = as<ir::IndexedData>(op); ix != nullptr && isa<ir::Y>(ix->index)) {
-      found = true;
-      return;
-    }
-    if (isa<ir::IndirectY, ir::IndirectZpY>(op)) {
-      found = true;
-    }
-  });
-  return found;
-}
-
-bool touches_y(const ir::Type_instruction& instr) {
-  if (reads_y_any(instr) || sets_up_y(instr)) {
-    return true;
-  }
-  bool found = false;
-  for_each_operand<false>(instr, [&](const ir::Type_operand& op) {
-    found = found || is_reg_y(op);
-  });
-  return found;
-}
-
-enum class IndexReg { kX, kY };
-
-bool has_reg_arg(const std::vector<std::string>& reg_args, std::string_view reg) {
-  return std::find(reg_args.begin(), reg_args.end(), reg) != reg_args.end();
-}
-
-bool reg_reads(const ir::Type_instruction& instr, IndexReg reg) {
-  const std::string_view name = reg == IndexReg::kX ? "X" : "Y";
-  if (const auto* c = as<ir::Call>(instr)) {
-    return has_reg_arg(c->reg_args, name);
-  }
-  if (const auto* j = as<ir::Jump>(instr)) {
-    return has_reg_arg(j->reg_args, name);
-  }
-  if (const auto* r = as<ir::Ret>(instr)) {
-    return reg == IndexReg::kX ? r->save_x : r->save_y;
-  }
-  if (const auto* r = as<ir::Return>(instr)) {
-    return reg == IndexReg::kX ? r->save_x : r->save_y;
-  }
-  return reg == IndexReg::kX ? reads_x_any(instr) : reads_y_any(instr);
-}
-
-bool reg_kills(const ir::Type_instruction& instr, IndexReg reg) {
-  if (isa<ir::Call>(instr)) {
-    return !call_preserves(instr, reg == IndexReg::kX ? "X" : "Y");
-  }
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* m = as<ir::Mov>(instr)) {
-    dst = &m->dst;
-  } else if (const auto* p = as<ir::Pop>(instr)) {
-    dst = &p->dst;
-  }
-  if (dst != nullptr && (reg == IndexReg::kX ? is_reg_x(*dst) : is_reg_y(*dst))) {
-    return true;
-  }
-  return reg == IndexReg::kY && sets_up_y(instr);
-}
-
 const std::string* jump_or_branch_target(const ir::Type_instruction& instr) {
   if (const auto* j = as<ir::Jump>(instr)) {
     return &j->target;
@@ -470,60 +321,11 @@ const std::string* jump_or_branch_target(const ir::Type_instruction& instr) {
   return nullptr;
 }
 
-bool reg_live_from(Instrs instrs, const LabelMap& labels, std::size_t start,
-                   IndexReg reg) {
-  std::vector<bool> seen(instrs.size(), false);
-  std::vector<std::size_t> stack{start};
-  while (!stack.empty()) {
-    std::size_t j = stack.back();
-    stack.pop_back();
-    while (j < instrs.size() && !seen[j]) {
-      seen[j] = true;
-      const auto& instr = instrs[j];
-      if (reg_reads(instr, reg)) {
-        return true;
-      }
-      if (reg_kills(instr, reg)) {
-        break;
-      }
-      if (isa<ir::Ret, ir::Return>(instr)) {
-        break;
-      }
-      if (const std::string* t = jump_or_branch_target(instr)) {
-        const long k = labels.find(*t);
-        if (k >= 0) {
-          stack.push_back(static_cast<std::size_t>(k));
-        }
-        if (isa<ir::Jump>(instr)) {
-          break;
-        }
-      }
-      ++j;
-    }
-  }
-  return false;
-}
-
 bool is_x_write_other_than(const ir::Type_instruction& instr, const Key& m_key) {
-  if (const auto* m = as<ir::Mov>(instr)) {
-    if (is_reg_x(m->dst)) {
-      return !key_is(m->src, m_key);
-    }
-    return false;
+  if (const auto* m = as<ir::Mov>(instr); m != nullptr && is_reg_x(m->dst)) {
+    return !key_is(m->src, m_key);
   }
-  if (const auto* i = as<ir::Inc>(instr)) {
-    return is_reg_x(i->dst);
-  }
-  if (const auto* d = as<ir::Dec>(instr)) {
-    return is_reg_x(d->dst);
-  }
-  if (isa<ir::Call>(instr)) {
-    return !call_preserves(instr, "X");
-  }
-  if (const auto* p = as<ir::Pop>(instr)) {
-    return is_reg_x(p->dst);
-  }
-  return false;
+  return writes_x(instr);
 }
 
 bool counter_live_after(Instrs instrs, const LabelMap& labels, std::size_t call_idx,
@@ -619,24 +421,16 @@ std::optional<std::size_t> try_collect_pivot_range(Instrs instrs, std::size_t st
     if (uses_key(instr, m_key, /*skip_init=*/false)) {
       return j;
     }
-    if (const auto* m = as<ir::Mov>(instr); m != nullptr && is_reg_x(m->dst)) {
+    if (writes_x(instr)) {
       return j;
     }
-    if (const auto* p = as<ir::Pop>(instr); p != nullptr && is_reg_x(p->dst)) {
-      return j;
-    }
-    if (const auto* i = as<ir::Inc>(instr); i != nullptr && is_reg_x(i->dst)) {
-      return j;
-    }
-    if (const auto* d = as<ir::Dec>(instr); d != nullptr && is_reg_x(d->dst)) {
-      return j;
-    }
-    if (touches_y(instr)) {
+    const Effects e = effects(instr);
+    if (((e.reads | e.writes) & kLocY) != 0) {
       return std::nullopt;
     }
     // An X read with no `abs,Y` form here: `TXA`, `STX`, `CPX`,
     // `INC abs,X`, a shift of `abs,X`, ...
-    if (reads_x_any(pivot_rewrite(instr))) {
+    if ((effects(pivot_rewrite(instr)).reads & kLocX) != 0) {
       return std::nullopt;
     }
     ++j;
@@ -868,7 +662,7 @@ std::optional<Plan> plan_promotion(Instrs instrs, const SymbolAddrs* zp_symbol_a
     return std::nullopt;
   }
   const Key& m_key = cand->m_key;
-  if (reg_live_from(instrs, labels, cand->init_idx + 1, IndexReg::kX)) {
+  if (!x_dead_at(instrs, labels, cand->init_idx + 1)) {
     return std::nullopt;
   }
 
@@ -878,7 +672,7 @@ std::optional<Plan> plan_promotion(Instrs instrs, const SymbolAddrs* zp_symbol_a
     const auto& instr = instrs[i];
     if (is_x_write_other_than(instr, m_key)) {
       if (isa<ir::Call>(instr)) {
-        if (reg_live_from(instrs, labels, i + 1, IndexReg::kX)) {
+        if (!x_dead_at(instrs, labels, i + 1)) {
           return std::nullopt;
         }
         if (counter_live_after(instrs, labels, i, m_key, cand->init_idx)) {
@@ -896,10 +690,10 @@ std::optional<Plan> plan_promotion(Instrs instrs, const SymbolAddrs* zp_symbol_a
         if (!end) {
           return std::nullopt;
         }
-        if (reg_live_from(instrs, labels, *end, IndexReg::kX)) {
+        if (!x_dead_at(instrs, labels, *end)) {
           return std::nullopt;
         }
-        if (reg_live_from(instrs, labels, *end, IndexReg::kY)) {
+        if (!y_dead_at(instrs, labels, *end)) {
           return std::nullopt;
         }
         plan.pivot_ranges.emplace_back(i, *end);

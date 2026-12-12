@@ -21,6 +21,7 @@ object, and the fold is made only for such an object. */
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -104,22 +105,6 @@ int y_step(const ir::Type_instruction& instr) {
     return -1;
   }
   return 0;
-}
-
-bool writes_x(const ir::Type_instruction& instr) {
-  if (kills_x(instr) || isa<ir::StackPointerToX, ir::DecimalArith>(instr)) {
-    return true;
-  }
-  if (const auto* i = as<ir::Inc>(instr)) {
-    return is_reg_x(i->dst);
-  }
-  if (const auto* d = as<ir::Dec>(instr)) {
-    return is_reg_x(d->dst);
-  }
-  if (const auto* p = as<ir::Pop>(instr)) {
-    return is_reg_x(p->dst);
-  }
-  return false;
 }
 
 bool ends_block(const ir::Type_instruction& instr) {

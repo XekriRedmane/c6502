@@ -37,8 +37,7 @@
 //   * `TXA` or `TYA`, where A is dead after it and N and Z are dead or
 //     already set from the register (`dead_a_arith::flags_reflect_src_reg`,
 //     asked of the code without the loads).
-//   * An instruction that leaves A alone and that `asm_emit` writes
-//     without going through A (`leaves_a`).
+//   * An instruction whose code doesn't write A (asm_effects.h).
 //
 // A is dead at the header, so nothing in the loop reads the value A held
 // before it, and N and Z are dead there, since the new `LDA #k` sets
@@ -60,6 +59,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_licm.h"
 #include "passes/asm_liveness.h"
 #include "passes/dead_a_arith.h"
@@ -88,67 +88,6 @@ bool is_xy(const ir::Type_operand& op) {
 bool is_transfer(const ir::Type_instruction& ins) {
   const auto* mov = as<ir::Mov>(ins);
   return mov != nullptr && is_reg_a(mov->dst) && is_xy(mov->src);
-}
-
-bool is_direct(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP>(op); }
-
-bool is_direct_or_imm(const ir::Type_operand& op) {
-  return isa<ir::Data, ir::ZP, ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(op);
-}
-
-// Returns whether `INC`, `DEC`, and the shifts take `op` directly: a
-// byte, or a byte indexed by X (there's no `INC abs,Y`).
-bool read_modify_write(const ir::Type_operand& op) {
-  if (const auto* indexed = as<ir::IndexedData>(op)) {
-    return isa<ir::X>(indexed->index);
-  }
-  return is_direct(op);
-}
-
-bool leaves_a(const ir::Type_instruction& ins) {
-  switch (ir::kind(ins)) {
-    case ir::Kind_instruction::Label:
-    case ir::Kind_instruction::Branch:
-    case ir::Kind_instruction::SetCarry:
-    case ir::Kind_instruction::ClearCarry:
-    case ir::Kind_instruction::BitTest:
-      return true;
-    case ir::Kind_instruction::Jump:
-      return std::get<ir::Jump>(ins).reg_args.empty();
-    case ir::Kind_instruction::Compare:
-      return is_reg_a(std::get<ir::Compare>(ins).left);
-    case ir::Kind_instruction::Push:
-      return is_reg_a(std::get<ir::Push>(ins).src);
-    case ir::Kind_instruction::Mov: {
-      const auto& mov = std::get<ir::Mov>(ins);
-      if (is_reg_a(mov.src)) {
-        return !is_reg_a(mov.dst);
-      }
-      if (is_xy(mov.dst)) {
-        return is_direct_or_imm(mov.src) || isa<ir::IndexedData>(mov.src);
-      }
-      if (is_xy(mov.src)) {
-        return is_direct(mov.dst);
-      }
-      return false;
-    }
-    case ir::Kind_instruction::Inc:
-      return is_xy(std::get<ir::Inc>(ins).dst) ||
-             read_modify_write(std::get<ir::Inc>(ins).dst);
-    case ir::Kind_instruction::Dec:
-      return is_xy(std::get<ir::Dec>(ins).dst) ||
-             read_modify_write(std::get<ir::Dec>(ins).dst);
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return read_modify_write(std::get<ir::ArithmeticShiftLeft>(ins).dst);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return read_modify_write(std::get<ir::LogicalShiftRight>(ins).dst);
-    case ir::Kind_instruction::RotateLeft:
-      return read_modify_write(std::get<ir::RotateLeft>(ins).dst);
-    case ir::Kind_instruction::RotateRight:
-      return read_modify_write(std::get<ir::RotateRight>(ins).dst);
-    default:
-      return false;
-  }
 }
 
 std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& labels,
@@ -183,7 +122,7 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
       loads.push_back(k);
     } else if (is_transfer(ins)) {
       transfers.push_back(k);
-    } else if (!leaves_a(ins)) {
+    } else if (writes_a(ins)) {
       return std::nullopt;
     }
   }

@@ -1,5 +1,7 @@
 // Calls of `remat`, each with the program given to the pass, the call's
 // arguments, the compile's context, and the program the pass returns.
+#include <string>
+
 #include "doctest.h"
 #include "pass_case.h"
 
@@ -157,6 +159,29 @@ TEST_CASE("remat: TestApplyRemat.test_two_atom_blocked_by_x_write") {
       "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
       "  ])\n"
       "])\n");
+}
+
+// `Mov(Frame(1), X)` is `LDY #1; LDA (FP),Y; TAX`, and a volatile
+// `Mov(v, v)` is `LDA v; STA v`, so A doesn't hold 7 at the store, and
+// the load of the slot stays.
+TEST_CASE("remat: a move written through A ends the search for A's producer") {
+  for (const char* between : {"    Mov(Frame(1) Reg(X) false)\n",
+                              "    Mov(Data(\"v\" 0) Data(\"v\" 0) true)\n"}) {
+    CAPTURE(between);
+    const std::string program = std::string("Program([\n"
+                                            "  Function(\"f\" true [] [\n"
+                                            "    Mov(Imm(7) Reg(A) false)\n") +
+                                between +
+                                "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
+                                "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
+                                "  ])\n"
+                                "])\n";
+    check_pass_case(
+        "remat",
+        "{\"args\": [], \"kwargs\": {\"zp_slot_symbols\": {\"dict\": [[\"__local_f__0\", 128]]}}}",
+        "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}", program,
+        program);
+  }
 }
 
 TEST_CASE("remat: TestApplyRemat.test_two_atom_pattern_use_rewrite") {

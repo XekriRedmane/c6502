@@ -176,4 +176,31 @@ TEST_CASE("loop_invariant_a leaves loops it can't rewrite") {
     const Instrs instrs = search_loop({ir::Branch{.cond = ir::CC{}, .target = ".loop"}});
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a LoadAddress whose high byte is the key") {
+    // `LoadAddress` writes `key-1` and `key`, so the key changes in the
+    // loop.
+    const Instrs instrs = one_key_loop(
+        {ir::LoadAddress{.src = ir::Frame{.offset = 1}, .dst = ir::Data{.name = "key", .offset = -1}}});
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("C passed to a call after the loop") {
+    // The loop's exit passes the compare's carry to `g` as an `in_carry`
+    // argument, which the swapped compare would change.
+    const Instrs instrs = {
+        ir::Mov{.src = ir::Imm{.value = 0}, .dst = kY, .is_volatile = false},
+        label(".loop"),
+        lda(tab(0x2200)),
+        ir::Compare{.left = kA, .right = kKey},
+        ir::Branch{.cond = ir::NE{}, .target = ".next"},
+        ir::Mov{.src = kY, .dst = kA, .is_volatile = false},
+        ir::Return{.save_a = true},
+        label(".next"),
+        ir::Inc{.dst = kY},
+        ir::Dec{.dst = kCount},
+        ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+        ir::Call{.name = "g", .reg_args = {"C"}},
+        ir::Return{},
+    };
+    CHECK(run(instrs) == instrs);
+  }
 }

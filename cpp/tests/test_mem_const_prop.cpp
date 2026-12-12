@@ -33,6 +33,23 @@ TEST_CASE("mem_const_prop: TestMemConstProp.test_byte_copied_through_a_leaves_a_
       "])\n");
 }
 
+// `Mov(Frame(1), X)` is `LDY #1; LDA (FP),Y; TAX`, so A no longer holds
+// the 5 that M does, and the second store stays.
+TEST_CASE("mem_const_prop: a load into X through A leaves A unknown") {
+  const std::string program =
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Imm(5) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"M\" 0) false)\n"
+      "    Mov(Frame(1) Reg(X) false)\n"
+      "    Mov(Reg(A) Data(\"M\" 0) false)\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case("mem_const_prop", "{\"args\": [], \"kwargs\": {}}",
+                  "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+                  program, program);
+}
+
 TEST_CASE("mem_const_prop: TestMemConstProp.test_constant_stored_through_a_is_what_a_holds") {
   check_pass_case(
       "mem_const_prop",

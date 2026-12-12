@@ -332,7 +332,6 @@ f2:
    ADC   $C0
    STA   g1
    LDA   $85
-   CMP   #$00
    BNE   .cmp_true@10
    LDA   $C0
    LDX   #$00

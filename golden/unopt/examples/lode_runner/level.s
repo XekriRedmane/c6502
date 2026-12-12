@@ -3742,7 +3742,6 @@ enable_next_level_ladders:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@50
    LDA   #$00
    JMP   .cmp_end@51

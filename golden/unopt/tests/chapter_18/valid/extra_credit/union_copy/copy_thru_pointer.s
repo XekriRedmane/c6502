@@ -910,7 +910,6 @@ test_copy_from_pointer:
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    LDA   #$00
    JMP   .cmp_end@17
@@ -999,23 +998,18 @@ test_copy_from_pointer:
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    LDA   #$00
    JMP   .cmp_end@20

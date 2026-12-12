@@ -1081,7 +1081,6 @@ var_get:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@5
    LDA   #$00
    JMP   .cmp_end@6
@@ -1234,7 +1233,6 @@ var_put:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@7
    LDA   #$00
    JMP   .cmp_end@8
@@ -1365,7 +1363,6 @@ store_result:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@9
    LDA   #$00
    JMP   .cmp_end@10
@@ -1575,7 +1572,6 @@ get_var_content:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@11
    LDA   #$00
    JMP   .cmp_end@12
@@ -2940,7 +2936,6 @@ branch:
    BNE   .thread@1
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@27
 .thread@1:
    LDA   #$00
@@ -2992,7 +2987,6 @@ branch:
 .if_end@18:
    LDY   #$23
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
    DEY
    LDA   (FP),Y
@@ -3125,7 +3119,6 @@ instr_call:
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@33
 .thread@3:
    LDA   #$00
@@ -3458,7 +3451,6 @@ instr_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    LDA   #$00
    JMP   .cmp_end@37
@@ -3649,7 +3641,6 @@ instr_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@38
    LDA   #$00
    JMP   .cmp_end@39
@@ -3707,7 +3698,6 @@ instr_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@40
    LDA   #$00
    JMP   .cmp_end@41
@@ -4165,7 +4155,6 @@ do_0op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@42
    LDA   #$00
    JMP   .cmp_end@43
@@ -4882,11 +4871,9 @@ do_1op:
 .case@18:
    LDY   #$04
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@4
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@96
 .thread@4:
    LDA   #$00
@@ -5804,7 +5791,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@154
    LDA   #$00
    JMP   .cmp_end@155
@@ -5907,7 +5893,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@161
    LDA   #$00
    JMP   .cmp_end@162

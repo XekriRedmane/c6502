@@ -478,8 +478,12 @@ nothing between them that touches A (24a37b9a), and the fold of `a -
 (k + !c)` into one `SBC` with the carry walk passing a forward branch
 (dfc71b89). `mon_spawn` went from 249 to 212 bytes and out_world.c
 from 1,581 to 1,544, and its box now matches the original's code.
-`x - (k + (y >= n))` still isn't one `SBC #k`, because that needs the
-compare reversed so that C holds `y < n`. `ckd_add(&sr, x, -128 + (y >=
+`x - (k + (y >= n))` became one `SBC #k` with the compare turned
+around (60ceafae), which changed no Ultima I object. Two cases of it
+are still long: in `x - 9 - (y >= 10)` with y in X, the `SBC #9` stays
+before the compare (11 bytes where 8 would do), and `y < n` with a
+constant n is lowered as `LDA #n; CLC; SBC y` where `LDA #n-1; CMP y`
+is a byte shorter. `ckd_add(&sr, x, -128 + (y >=
 10))` takes the 32-bit path although its operand fits in `int8_t`,
 which suggests `form_range` doesn't handle a negative constant. The
 same function's `cell_rand` loop shuffles A, X, and Y through the

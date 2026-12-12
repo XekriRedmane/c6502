@@ -69,4 +69,22 @@ TEST_CASE("round_trip_load sets the flags from A with ORA #$00") {
           expect(R"(Call("g" [] [] None) Mov(Reg(A) Data("t" 0) false)
                     ArithmeticShiftLeft(Reg(A)) Return(true false false false))"));
   }
+  SUBCASE("after a Mov(A, A), for which asm_emit writes nothing") {
+    // The BNE would read the N and Z that `g` left, not those of A.
+    CHECK(run(R"(Call("g" [] [] None) Mov(Reg(A) Reg(A) false) Mov(Reg(A) Data("t" 0) false)
+                 Mov(Data("t" 0) Reg(A) false) Branch(NE ".l") Label(".l")
+                 Return(true false false false))") ==
+          expect(R"(Call("g" [] [] None) Mov(Reg(A) Reg(A) false) Mov(Reg(A) Data("t" 0) false)
+                    Or(Imm(0) Reg(A)) Branch(NE ".l") Label(".l")
+                    Return(true false false false))"));
+  }
+}
+
+TEST_CASE("round_trip_load drops an LDA after a compare of A with 0") {
+  // `CMP #0` sets N and Z from A, as the LDA would.
+  CHECK(run(R"(Call("g" [] [] None) Compare(Reg(A) Imm(0)) Mov(Reg(A) Data("t" 0) false)
+               Mov(Data("t" 0) Reg(A) false) Branch(NE ".l") Label(".l")
+               Return(true false false false))") ==
+        expect(R"(Call("g" [] [] None) Compare(Reg(A) Imm(0)) Mov(Reg(A) Data("t" 0) false)
+                  Branch(NE ".l") Label(".l") Return(true false false false))"));
 }

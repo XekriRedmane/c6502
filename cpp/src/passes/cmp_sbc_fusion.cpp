@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -35,25 +36,6 @@ std::set<std::string, std::less<>> collect_branch_targets(Instrs instrs) {
     }
   }
   return out;
-}
-
-bool writes_a_with_flag_effect(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov:
-      return is_reg_a(std::get<ir::Mov>(instr).dst);
-    case ir::Kind_instruction::And:
-      return is_reg_a(std::get<ir::And>(instr).dst);
-    case ir::Kind_instruction::Or:
-      return is_reg_a(std::get<ir::Or>(instr).dst);
-    case ir::Kind_instruction::Add:
-      return is_reg_a(std::get<ir::Add>(instr).dst);
-    case ir::Kind_instruction::Sub:
-      return is_reg_a(std::get<ir::Sub>(instr).dst);
-    case ir::Kind_instruction::Xor:
-      return is_reg_a(std::get<ir::Xor>(instr).dst);
-    default:
-      return false;
-  }
 }
 
 const ir::Compare* as_cmp_against(const ir::Type_instruction& instr) {
@@ -103,7 +85,7 @@ void rewrite_function(ir::Function& fn) {
       }
     }
     const std::size_t sub = sec ? j + 1 : j;
-    if (sub < n && writes_a_with_flag_effect(instrs[i])) {
+    if (sub < n && writes_a(instrs[i])) {
       const ir::Compare* cmp = as_cmp_against(instrs[i + 1]);
       const ir::Branch* branch = as_eligible_branch(instrs[i + 2]);
       const ir::Sub* sbc = as_sub_against(instrs[sub]);

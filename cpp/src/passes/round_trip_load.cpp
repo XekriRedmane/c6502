@@ -1,13 +1,13 @@
 // Drops the load of an adjacent `STA M; LDA M` round trip when A
-// already holds M and the instruction before the store set the flags
-// from A's value. Also rewrites the variant where the load of M is
-// hidden inside a move from memory to memory, `Mov(M, dst_mem)`.
+// already holds M and N and Z reflect A after the instruction before
+// the store. Also rewrites the variant where the load of M is hidden
+// inside a move from memory to memory, `Mov(M, dst_mem)`.
 //
 // Pattern A, an explicit LDA
 //
 // Three consecutive instructions:
 //
-//     [i-1]   <writes Reg(A) and sets N/Z from A's new value>
+//     [i-1]   <leaves N/Z reflecting A>
 //     [i]     Mov(Reg(A), <mem M>)    // STA M
 //     [i+1]   Mov(<mem M>, Reg(A))    // LDA M of the same M
 //
@@ -18,7 +18,7 @@
 // The same first two instructions, with [i+1] a move `Mov(M, dst)`,
 // which is emitted as `LDA M; STA dst`:
 //
-//     [i-1]   <writes Reg(A) and sets N/Z from A's new value>
+//     [i-1]   <leaves N/Z reflecting A>
 //     [i]     Mov(Reg(A), <mem M>)    // STA M
 //     [i+1]   Mov(<mem M>, <dst_mem>) // LDA M; STA dst
 //
@@ -32,10 +32,10 @@
 //
 // Pattern C, flags from A
 //
-// When the instruction before the `STA M` didn't set N/Z from A (a
-// `JSR`, say), the `LDA M` is there for its flags. `ORA #$00` sets the
-// same N/Z from A, which equals M, and like the load leaves C and V
-// alone, in 2 cycles where the load takes 3 or 4:
+// When N and Z don't reflect A after the instruction before the
+// `STA M` (a `JSR`, say), the `LDA M` is there for its flags.
+// `ORA #$00` sets the same N/Z from A, which equals M, and like the
+// load leaves C and V alone, in 2 cycles where the load takes 3 or 4:
 //
 //     Mov(Reg(A), <mem M>)    // STA M
 //     Mov(<mem M>, Reg(A))    // LDA M
@@ -59,27 +59,20 @@
 //
 // The instruction before the store ([i-1])
 //
-// It qualifies when its destination is `Reg(A)` and it sets N/Z from
-// A's new value:
-//
-//   * `Mov(<any>, Reg(A))`, which is LDA imm, LDA M, TXA, or TYA.
-//   * `And(_, Reg(A))`, `Or(_, Reg(A))`, `Add(_, Reg(A))`, and
-//     `Sub(_, Reg(A))`, which are AND, ORA, ADC, and SBC.
-//   * `Xor(_, _, Reg(A))`, which is EOR.
-//   * `Pop(dst=Reg(A))`, which is PLA and sets N/Z from the byte pulled.
-//   * `ArithmeticShiftLeft(Reg(A))`, `LogicalShiftRight(Reg(A))`,
-//     `RotateLeft(Reg(A))`, and `RotateRight(Reg(A))`.
-//
-// A `Compare` leaves N/Z from the subtraction, so it doesn't qualify.
-// Neither does an `Inc(M)`, `Dec(M)`, or shift of memory, which set
-// the flags from memory, nor a `Branch`, `Jump`, `Label`, or `Call`,
-// which end a block, nor `ClearCarry` or `SetCarry`, which leave N/Z
-// alone.
+// It qualifies when N and Z reflect A after it, which `nz_from_after`
+// (asm_effects.h) gives for the code `asm_emit` writes. A load or a
+// transfer into A, AND, ORA, EOR, ADC, SBC, PLA, a shift of A, and a
+// compare of A with 0 qualify. A compare with anything else leaves N/Z
+// from the subtraction, and an `Inc(M)`, `Dec(M)`, or shift of memory
+// sets them from memory. A `Mov(A, A)` qualifies only when the code
+// before it set N and Z from A, since `asm_emit` writes nothing for it,
+// and the pass doesn't look that far back.
 #include "passes/round_trip_load.h"
 
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -89,35 +82,6 @@ namespace {
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
-
-bool writes_a_with_flag_effect(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov:
-      return is_reg_a(std::get<ir::Mov>(instr).dst);
-    case ir::Kind_instruction::And:
-      return is_reg_a(std::get<ir::And>(instr).dst);
-    case ir::Kind_instruction::Or:
-      return is_reg_a(std::get<ir::Or>(instr).dst);
-    case ir::Kind_instruction::Add:
-      return is_reg_a(std::get<ir::Add>(instr).dst);
-    case ir::Kind_instruction::Sub:
-      return is_reg_a(std::get<ir::Sub>(instr).dst);
-    case ir::Kind_instruction::Xor:
-      return is_reg_a(std::get<ir::Xor>(instr).dst);
-    case ir::Kind_instruction::Pop:
-      return is_reg_a(std::get<ir::Pop>(instr).dst);
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return is_reg_a(std::get<ir::ArithmeticShiftLeft>(instr).dst);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return is_reg_a(std::get<ir::LogicalShiftRight>(instr).dst);
-    case ir::Kind_instruction::RotateLeft:
-      return is_reg_a(std::get<ir::RotateLeft>(instr).dst);
-    case ir::Kind_instruction::RotateRight:
-      return is_reg_a(std::get<ir::RotateRight>(instr).dst);
-    default:
-      return false;
-  }
-}
 
 bool operands_equal(const ir::Type_operand& a, const ir::Type_operand& b) {
   if (const auto* da = as<ir::Data>(a)) {
@@ -159,7 +123,7 @@ void rewrite_function(ir::Function& fn) {
   bool changed = false;
   std::size_t i = 0;
   while (i < instrs.size()) {
-    if (i + 2 < instrs.size() && writes_a_with_flag_effect(instrs[i])) {
+    if (i + 2 < instrs.size() && nz_from_after(instrs[i], kLocA, false)) {
       if (const ir::Mov* sta = as_sta(instrs[i + 1])) {
         const ir::Type_instruction& third = instrs[i + 2];
         if (is_lda_same_addr(third, *sta)) {

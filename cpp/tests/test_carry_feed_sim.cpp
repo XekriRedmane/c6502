@@ -508,4 +508,53 @@ uint8_t in_loop(uint8_t x) {
   CHECK(loop.find("SBC   #$03") < head);
 }
 
+// `s > 0xFF` and `s >= 0x100` of a 16-bit sum of two bytes are both the
+// carry out of the low byte's add, which -O leaves in the flag.
+TEST_CASE("carry_feed sim: a sum of two bytes compared with 256 is its carry") {
+  const std::string source = R"c(
+#include <stdint.h>
+#include <stdbool.h>
+uint8_t lo;
+bool over;
+void gt(uint8_t a, uint8_t b) { uint16_t s = a + b; lo = (uint8_t)s; over = s > 0xFF; }
+void ge(uint8_t a, uint8_t b) { uint16_t s = a + b; lo = (uint8_t)s; over = s >= 0x100; }
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 0x7F, 0x80, 0x81, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 7; i++) {
+        for (uint8_t j = 0; j < 7; j++) {
+            gt(vs[i], vs[j]);
+            h = h * 31 + lo + (over << 8);
+            ge(vs[i], vs[j]);
+            h = h * 31 + lo + (over << 9);
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0, 1, 0x7F, 0x80, 0x81, 0xFE, 0xFF};
+  std::uint16_t h = 0;
+  for (const unsigned a : vs) {
+    for (const unsigned b : vs) {
+      const unsigned s = a + b;
+      h = static_cast<std::uint16_t>(h * 31 + (s & 0xFF) + ((s > 0xFF ? 1 : 0) << 8));
+      h = static_cast<std::uint16_t>(h * 31 + (s & 0xFF) + ((s >= 0x100 ? 1 : 0) << 9));
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+  // `ge` may end in a jump to the tail it shares with `gt`, so the two
+  // are read as one text.
+  const std::string text = codegen(source, Pipeline::kOptimized);
+  const std::size_t start = text.find("\ngt:");
+  const std::size_t end = text.find("\nmain:");
+  REQUIRE(start != std::string::npos);
+  REQUIRE(end != std::string::npos);
+  const std::string body = text.substr(start, end - start);
+  INFO(body);
+  CHECK(body.find("SBC") == std::string::npos);
+}
+
 }  // namespace c6502::suite

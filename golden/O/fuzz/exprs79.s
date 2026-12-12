@@ -36,6 +36,7 @@ __local_check__2	EQU	$92
 __local_ckd__v1	EQU	$92
 __local_ckd__v0	EQU	$93
 __local_ckd10__v0	EQU	$94
+__local_ckd11__v1	EQU	$94
 __local_ckd8__0	EQU	$94
 __local_ckd9__v3_1	EQU	$94
 __local_check__5	EQU	$95
@@ -181,13 +182,11 @@ ckd9:
 ckd10:
    SUBROUTINE
 
-   CMP   #$0B
-   LDA   #$09
-   ADC   #$00
    STA   __local_ckd10__v0
+   LDA   #$0A
+   CMP   __local_ckd10__v0
    TXA
-   SEC
-   SBC   __local_ckd10__v0
+   SBC   #$09
    STA   __local_ckd10__v1
    JSR   ckd8@run0
    STA   __local_ckd10__v0
@@ -211,12 +210,11 @@ ckd10:
 ckd11:
    SUBROUTINE
 
-   CMP   #$07
-   LDA   #$11
-   ADC   #$00
-   EOR   #$FF
-   SEC
-   ADC   __zpabi_ckd11__v3_0
+   STA   __local_ckd11__v1
+   LDA   #$06
+   CMP   __local_ckd11__v1
+   LDA   __zpabi_ckd11__v3_0
+   SBC   #$11
    STA   __local_ckd11__7
    LDA   __zpabi_ckd11__v3_1
    SBC   #$00

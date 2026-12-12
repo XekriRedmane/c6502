@@ -85,9 +85,9 @@ TEST_CASE("carry_feed adds the carry where the byte was added") {
 }
 
 TEST_CASE("carry_feed keeps the byte") {
-  SUBCASE("SBC of the carry itself, which needs the complement") {
-    const std::string text =
-        kCarryByte + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) + mov(kA, kR) + kRet;
+  SUBCASE("SBC of the carry itself, from no compare, when the borrow is read") {
+    const std::string text = kCarryByte + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) +
+                             mov(kA, kR) + mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
     CHECK(run(text) == expect(text));
   }
   SUBCASE("ADC of the complement") {
@@ -324,6 +324,73 @@ TEST_CASE("carry_feed subtracts a constant plus the complement as SBC #k") {
     const std::string text = kCarryByte + kEor1 + kClc + adc("Imm(4)") + mov(kA, kT) +
                              mov(kY, kA) + kClc + adc(kT) + mov(kA, kR) + kRet;
     CHECK(run(text) == expect(text));
+  }
+}
+
+// `y - (k + c)` with c the carry of `m >= n` or a compare like it.
+TEST_CASE("carry_feed turns a compare around to subtract a constant plus its carry as SBC #k") {
+  const auto sub = [](const std::string& k) {
+    return kCarryByte + kClc + adc(k) + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) + mov(kA, kR);
+  };
+  const std::string borrow = mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
+  const std::string folded = mov(kY, kA) + sbc("Imm(9)") + mov(kA, kR);
+  SUBCASE("m >= n becomes n-1 >= m") {
+    CHECK(run(mov(kM, kA) + kSec + sbc("Imm(10)") + sub("Imm(9)") + borrow) ==
+          expect(mov("Imm(9)", kA) + kSec + sbc(kM) + folded + borrow));
+  }
+  SUBCASE("m > n becomes n >= m") {
+    CHECK(run(mov(kM, kA) + kClc + sbc("Imm(10)") + sub("Imm(9)") + kRet) ==
+          expect(mov("Imm(10)", kA) + kSec + sbc(kM) + folded + kRet));
+  }
+  SUBCASE("n >= m becomes m >= n+1") {
+    CHECK(run(mov("Imm(10)", kA) + kSec + sbc(kM) + sub("Imm(9)") + kRet) ==
+          expect(mov(kM, kA) + kSec + sbc("Imm(11)") + folded + kRet));
+  }
+  SUBCASE("n > m becomes m >= n") {
+    CHECK(run(mov("Imm(10)", kA) + kClc + sbc(kM) + sub("Imm(9)") + kRet) ==
+          expect(mov(kM, kA) + kSec + sbc("Imm(10)") + folded + kRet));
+  }
+  SUBCASE("a CMP stays a CMP") {
+    CHECK(run(mov(kM, kA) + cmp("Imm(10)") + sub("Imm(9)") + kRet) ==
+          expect(mov("Imm(9)", kA) + cmp(kM) + folded + kRet));
+  }
+  // Only the add of k to the carry is folded then.
+  const auto partial = [](const std::string& k) {
+    return mov(k, kA) + adc("Imm(0)") + mov(kA, kT) + mov(kY, kA) + kSec + sbc(kT) + mov(kA, kR);
+  };
+  SUBCASE("not when n-1 or n+1 leaves the byte, and the borrow is read") {
+    const std::string ge0 = mov(kM, kA) + kSec + sbc("Imm(0)");
+    CHECK(run(ge0 + sub("Imm(9)") + borrow) == expect(ge0 + partial("Imm(9)") + borrow));
+    const std::string le255 = mov("Imm(255)", kA) + kSec + sbc(kM);
+    CHECK(run(le255 + sub("Imm(9)") + borrow) == expect(le255 + partial("Imm(9)") + borrow));
+  }
+  SUBCASE("not when k + c can wrap to 0, and the borrow is read") {
+    const std::string ge = mov(kM, kA) + kSec + sbc("Imm(10)");
+    CHECK(run(ge + sub("Imm(255)") + borrow) == expect(ge + partial("Imm(255)") + borrow));
+  }
+}
+
+// `y - (k + c)` when c's compare loads a copy of X, which later passes
+// make a `CPX` that leaves A alone.
+TEST_CASE("carry_feed subtracts a constant plus the carry with EOR #$FF around ADC #k") {
+  const std::string eor = "Xor(Reg(A) Imm(255) Reg(A)) ";
+  const std::string compare = mov("Reg(X)", kM) + mov(kM, kA) + kSec + sbc("Imm(10)");
+  const std::string sub = kCarryByte + kClc + adc("Imm(9)") + mov(kA, kT) + mov(kY, kA) + kSec +
+                          sbc(kT) + mov(kA, kR);
+  SUBCASE("when the borrow is dead") {
+    CHECK(run(compare + sub + kRet) ==
+          expect(compare + mov(kY, kA) + eor + adc("Imm(9)") + eor + mov(kA, kR) + kRet));
+  }
+  SUBCASE("with the compare turned around when the borrow is read") {
+    const std::string borrow = mov("Imm(0)", kA) + kRol + mov(kA, kM) + kRet;
+    CHECK(run(compare + sub + borrow) ==
+          expect(mov("Reg(X)", kM) + mov("Imm(9)", kA) + kSec + sbc(kM) + mov(kY, kA) +
+                 sbc("Imm(9)") + mov(kA, kR) + borrow));
+  }
+  SUBCASE("for a compare that can't be turned around") {
+    const std::string other = mov(kM, kA) + kClc + adc("Imm(1)") + kSec + sbc("Imm(10)");
+    CHECK(run(other + sub + kRet) ==
+          expect(other + mov(kY, kA) + eor + adc("Imm(9)") + eor + mov(kA, kR) + kRet));
   }
 }
 

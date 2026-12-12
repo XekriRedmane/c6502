@@ -156,14 +156,11 @@ ckd10:
    EOR   #$01
    CLC
    ADC   #$02
-   STA   __local_ckd10__1
-   LDA   v2
-   CMP   #$0A
-   LDA   #$04
-   ADC   #$00
-   EOR   #$FF
-   SEC
-   ADC   __local_ckd10__1
+   TAY
+   LDA   #$09
+   CMP   v2
+   TYA
+   SBC   #$04
    STA   __local_ckd10__2
    LDA   #$00
    SBC   #$00

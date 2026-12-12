@@ -13,14 +13,21 @@
 //   LDA #0; ROL ... CLC; ADC m          =>   ... LDA m; ADC #0
 //   LDA #0; ROL; EOR #1; STA t ... SEC; SBC t   =>   ... SBC #0
 //
-// `SBC` subtracts the complement of the carry, so a byte that holds the
-// carry itself can't be subtracted this way, and only its complement
-// (the `EOR #1` form) is. A constant k added to the byte goes into the
-// consumer's operand, so `y - (k + !c)` is `SBC #k` and `y + (k + c)`
-// is `ADC #k`, as in `ckd_sub(&top, py, 4 + !carry)`:
+// `SBC` subtracts the complement of the carry, so the byte it subtracts
+// this way holds the complement (the `EOR #1` form). A constant k added
+// to the byte goes into the consumer's operand, so `y - (k + !c)` is
+// `SBC #k` and `y + (k + c)` is `ADC #k`, as in `ckd_sub(&top, py, 4 +
+// !carry)`:
 //
 //   LDA #0; ROL; EOR #1; CLC; ADC #4; STA t; LDA py; SEC; SBC t
 //     =>  LDA py; SBC #4
+//
+// A byte that holds the carry itself is subtracted the same way after
+// its compare is turned around to set the complement, as in `x - (9 +
+// (gy >= 10))`, or with `EOR #$FF` around an `ADC` (`feed`).
+//
+//   LDA gy; SEC; SBC #10; LDA #0; ROL; ...; LDA x; SEC; SBC t
+//     =>  LDA #9; SEC; SBC gy; ...; LDA x; SBC #9
 //
 // An `ADC` or `SBC` of another operand may sit just before the
 // consumer, when the carry and overflow it leaves are dead (`CLC;
@@ -174,6 +181,27 @@ class FunctionRewriter {
   const SymbolAddrs* slots_;
   std::string prefix_;
 
+  // The compare before a carry byte, rewritten to set the complement of
+  // its carry. `first` is the index of its first instruction, `with` the
+  // instructions that replace it one for one.
+  struct Reversal {
+    std::size_t first = 0;
+    std::vector<ir::Type_instruction> with;
+    // Whether the compare loads A with a copy of X or Y, which later
+    // passes make a `CPX` or `CPY` that leaves A alone.
+    bool takes_a = false;
+  };
+
+  // The compare that `finish` turns around with the rewrite, while
+  // `feed` walks from the complement of its carry.
+  std::optional<Reversal> reversal_;
+  // Whether `consume` may spell a subtract of a constant plus the carry
+  // with `EOR #$FF` (`feed`).
+  bool complement_sbc_ = false;
+  // Whether `walk` may stop at the add of a constant to a copy, which
+  // leaves the sum as a byte, when nothing after it consumes the sum.
+  bool partial_ = true;
+
   bool is_slot(const ir::Type_operand& op) const {
     const auto* d = as<ir::Data>(op);
     return d != nullptr && d->name.starts_with(prefix_);
@@ -273,12 +301,133 @@ class FunctionRewriter {
 
   // Follows the carry byte made at `i` to the instruction that reads it
   // back, and rewrites the two when it can.
+  //
+  // `SBC #k` subtracts k and the complement of the carry, so `y - (k +
+  // c)` with c the carry folds only when c's compare is turned around to
+  // set the complement. Where that would cost the compare A, as with a
+  // copy of X that would otherwise become `CPX #n`, the subtract is
+  // spelled `EOR #$FF; ADC #k; EOR #$FF` instead, which is ~(~y + k + c)
+  // = y - k - c. That form leaves the same A, N, Z, and V as `SBC #k`
+  // with the complement in, and the borrow in C where `SBC` leaves its
+  // complement, so the carry has to be dead after it.
   bool feed(std::size_t i) {
     const auto start = carry_byte(v_, i);
     if (!start) return false;
-    Copies c;
-    c.a = kCarry;
-    return walk(*start, *start + kMaxWalk, c, {i, i + 1});
+    const auto from = [&](Held held) {
+      Copies c;
+      c.a = held;
+      return walk(*start, *start + kMaxWalk, c, {i, i + 1});
+    };
+    // Each of these removes the carry byte up to its last reader, so
+    // they come before the fold into only the add of a constant.
+    partial_ = false;
+    bool done = from(kCarry);
+    std::optional<Reversal> rev;
+    if (!done) rev = reversed_compare(i);
+    const auto reversed = [&] {
+      reversal_ = rev;
+      const bool ok = from(kNotCarry);
+      reversal_.reset();
+      return ok;
+    };
+    if (!done && rev && !rev->takes_a) done = reversed();
+    if (!done) {
+      complement_sbc_ = true;
+      done = from(kCarry);
+      complement_sbc_ = false;
+    }
+    if (!done && rev && rev->takes_a) done = reversed();
+    partial_ = true;
+    return done || from(kCarry);
+  }
+
+  // Returns the reversal of the unsigned compare of a byte in memory and
+  // a constant whose carry the carry byte at `i` turns into a byte. The
+  // compare is `LDA a; SEC; SBC b` (C = a >= b), `LDA a; CLC; SBC b`
+  // (C = a > b), or `LDA a; CMP b`, and its complement swaps a and b and
+  // moves the constant by one where needed to keep the `SEC` form:
+  //
+  //   m >= n  =>  n-1 >= m      m > n  =>  n >= m
+  //   n >= m  =>  m >= n+1      n > m  =>  m >= n
+  //
+  // Where n-1 or n+1 leaves the byte, the compare's carry doesn't depend
+  // on m, and there's no reversal.
+  std::optional<Reversal> reversed_compare(std::size_t i) const {
+    if (i < 2 || !v_dead_at(v_, i)) return std::nullopt;
+    std::size_t first = 0;
+    bool strict = false;
+    bool cmp = false;
+    const ir::Type_operand* b = nullptr;
+    if (const auto* s = sub_at(v_, i - 1); s != nullptr && i >= 3 &&
+                                           (sec_at(v_, i - 2) || clc_at(v_, i - 2))) {
+      first = i - 3;
+      strict = clc_at(v_, i - 2);
+      b = &s->src;
+    } else if (const auto* k = as<ir::Compare>(v_[i - 1]); k != nullptr && k->left == kA) {
+      first = i - 2;
+      cmp = true;
+      b = &k->right;
+    } else {
+      return std::nullopt;
+    }
+    const auto* ld = mov_at(v_, first);
+    if (ld == nullptr || ld->dst != kA) return std::nullopt;
+    const ir::Type_operand& a = ld->src;
+    const auto memory = [](const ir::Type_operand& op) {
+      return isa<ir::Data, ir::ZP, ir::IndexedData, ir::Frame, ir::Stack>(op);
+    };
+    const auto* na = as<ir::Imm>(a);
+    const auto* nb = as<ir::Imm>(*b);
+    long long n = 0;
+    ir::Type_operand m;
+    bool m_loaded = false;
+    if (nb != nullptr && memory(a)) {
+      n = static_cast<long long>(nb->value & 0xFF) - (strict ? 0 : 1);
+      m = a;
+      m_loaded = true;
+    } else if (na != nullptr && memory(*b)) {
+      n = static_cast<long long>(na->value & 0xFF) + (strict ? 0 : 1);
+      m = *b;
+    } else {
+      return std::nullopt;
+    }
+    if (n < 0 || n > 0xFF) return std::nullopt;
+    Reversal r{.first = first};
+    const ir::Type_operand left = m_loaded ? ir::Type_operand{ir::Imm{.value = n}} : m;
+    const ir::Type_operand right = m_loaded ? m : ir::Type_operand{ir::Imm{.value = n}};
+    r.with.push_back(ir::Mov{.src = left, .dst = kA, .is_volatile = false});
+    if (cmp) {
+      r.with.push_back(ir::Compare{.left = kA, .right = right});
+    } else {
+      r.with.push_back(ir::SetCarry{});
+      r.with.push_back(ir::Sub{.src = right, .dst = kA});
+    }
+    r.takes_a = m_loaded && copies_index(first, m);
+    return r;
+  }
+
+  // Returns whether the byte `m` holds a copy of X or Y at `at`, stored
+  // by an `STX m` or `STY m` that only stores of A into other bytes, and
+  // arithmetic in A on constants and plain bytes, separate from `at`.
+  bool copies_index(std::size_t at, const ir::Type_operand& m) const {
+    const auto plain = [&](const ir::Type_operand& op) {
+      return op != m && (isa<ir::Imm, ir::Data, ir::ZP>(op) || op == kA);
+    };
+    for (std::size_t k = at; k-- > 0;) {
+      const auto& ins = v_[k];
+      if (const auto* st = mov_at(v_, k)) {
+        if (st->dst == m) return isa<ir::Reg>(st->src) && st->src != kA;
+        if (st->src != kA && st->dst != kA) return false;
+        if (!plain(st->src) || !plain(st->dst)) return false;
+      } else if (const auto* a = add_at(v_, k)) {
+        if (!plain(a->src)) return false;
+      } else if (const auto* s = sub_at(v_, k)) {
+        if (!plain(s->src)) return false;
+      } else if (!isa<ir::SetCarry, ir::ClearCarry>(ins)) {
+        return false;
+      }
+    }
+    return false;
   }
 
   // Walks from `from` up to `end` with the copies `c`, the instructions
@@ -293,9 +442,9 @@ class FunctionRewriter {
           // no consumer follows, and the add is then a consumer itself.
           Copies next = c;
           auto more = drops;
-          if (const auto at = add_constant(j, next, more); at && walk(*at, end, next, more)) {
-            return true;
-          }
+          const auto at = add_constant(j, next, more);
+          if (at && walk(*at, end, next, more)) return true;
+          if (at && !partial_) return false;
           return consume(j, c, drops);
         }
         case ir::Kind_instruction::LogicalShiftRight: {
@@ -493,6 +642,16 @@ class FunctionRewriter {
       return finish(c, drops,
                     Rewrite{j, j + 2, {ir::Sub{.src = ir::Imm{.value = s->k}, .dst = kA}}});
     }
+    if (complement_sbc_ && s != nullptr && s->carry && !c.a && c_dead_at(v_, j + 2) &&
+        keeps_flags(j + 2, s->k)) {
+      const ir::Type_operand ff = ir::Imm{.value = 0xFF};
+      return finish(c, drops,
+                    Rewrite{j,
+                            j + 2,
+                            {ir::Xor{.src1 = kA, .src2 = ff, .dst = kA},
+                             ir::Add{.src = ir::Imm{.value = s->k}, .dst = kA},
+                             ir::Xor{.src1 = kA, .src2 = ff, .dst = kA}}});
+    }
     if (s == nullptr && !c.a && sec_at(v_, j + 2)) {
       if (const auto* sb2 = sub_at(v_, j + 3)) {
         const auto* s2 = c.find(sb2->src);
@@ -509,6 +668,10 @@ class FunctionRewriter {
   bool finish(const Copies& c, const std::vector<std::size_t>& drops, const Rewrite& r) {
     for (const auto& [slot, carry] : c.slots) {
       if (!dead_after(r.last - 1, slot)) return false;
+    }
+    if (reversal_) {
+      std::copy(reversal_->with.begin(), reversal_->with.end(),
+                v_.begin() + static_cast<long>(reversal_->first));
     }
     apply(drops, r);
     return true;

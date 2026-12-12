@@ -1,4 +1,6 @@
+#include <cstddef>
 #include <cstdint>
+#include <iterator>
 #include <string>
 #include <utility>
 
@@ -331,6 +333,135 @@ uint16_t main(void) {
   CHECK(box.find("SBC   #$04") != std::string::npos);
   CHECK(box.find("ADC   #$04") != std::string::npos);
   CHECK(box.find("ROL") == std::string::npos);
+}
+
+// `x - (k + (y >= n))` and the forms like it, which -O compiles to the
+// compare turned around and `SBC #k`, or to `EOR #$FF; ADC #k; EOR
+// #$FF`. Each form is run with y in a parameter, which arrives in X,
+// and with x and y in globals, for constants n at the ends of the byte
+// and constants k whose sum with the carry wraps.
+TEST_CASE("carry_feed sim: a constant plus a compare is subtracted with the carry in") {
+  struct Form {
+    const char* body;  // `$x`, `$y`, `$k`, and `$n` are replaced
+    int k;
+    int n;
+  };
+  const Form forms[] = {
+      {"return (uint8_t)($x - ($k + ($y >= $n)));", 9, 10},
+      {"return (uint8_t)($x - ($k + ($y >= $n)));", 0, 1},
+      {"return (uint8_t)($x - ($k + ($y >= $n)));", 9, 255},
+      {"return (uint8_t)($x - ($k + ($y >= $n)));", 127, 10},
+      {"return (uint8_t)($x - ($k + ($y >= $n)));", 255, 10},
+      {"return (uint8_t)($x - ($k + ($y >= $n)));", 9, 0},
+      {"return (uint8_t)($x - ($k + ($y < $n)));", 9, 10},
+      {"return (uint8_t)($x - ($k + ($y < $n)));", 9, 1},
+      {"return (uint8_t)($x - ($k + ($y < $n)));", 9, 255},
+      {"return (uint8_t)($x - $k - ($y >= $n));", 9, 10},
+      {"return (uint8_t)($x - ($k + ($y > $n)));", 9, 9},
+      {"return (uint8_t)($x - ($k + ($y > $n)));", 9, 254},
+      {"return (uint8_t)($x - ($k + ($y > $n)));", 9, 255},
+      {"return (uint8_t)($x - ($k + ($y <= $n)));", 9, 9},
+      {"return (uint8_t)($x - ($k + ($y <= $n)));", 9, 0},
+      {"bool b = ckd_sub(&r, $x, $k + ($y >= $n)); return b << 8 | r;", 9, 10},
+      {"bool b = ckd_sub(&r, $x, $k + ($y >= $n)); return b << 8 | r;", 255, 10},
+      {"bool b = ckd_sub(&r, $x, $k + ($y >= $n)); return b << 8 | r;", 0, 128},
+      {"bool b = ckd_sub(&r, $x, $k + ($y < $n)); return b << 8 | r;", 9, 10},
+      {"bool v = ckd_sub(&sr, (int8_t)$x, $k + ($y >= $n)); return v << 8 | (uint8_t)sr;", 9,
+       10},
+      {"bool v = ckd_sub(&sr, (int8_t)$x, $k + ($y >= $n)); return v << 8 | (uint8_t)sr;", 127,
+       10},
+      {"bool v = ckd_sub(&sr, (int8_t)$x, $k + ($y >= $n)); return v << 8 | (uint8_t)sr;", 126,
+       10},
+      {"return (uint8_t)($x + ($k + ($y < $n)));", 9, 10},
+  };
+  const auto subst = [](std::string s, const std::string& x, const std::string& y, int k, int n) {
+    const std::pair<std::string, std::string> subs[] = {
+        {"$x", x}, {"$y", y}, {"$k", std::to_string(k)}, {"$n", std::to_string(n)}};
+    for (const auto& [from, to] : subs) {
+      for (std::size_t at = s.find(from); at != std::string::npos; at = s.find(from, at)) {
+        s.replace(at, from.size(), to);
+        at += to.size();
+      }
+    }
+    return s;
+  };
+  std::string source = R"c(
+#include <stdckdint.h>
+#include <stdint.h>
+#include <stdbool.h>
+uint8_t r, gx, gy;
+int8_t sr;
+)c";
+  // Each form's two functions are called from a function of their own,
+  // which keeps the frame of the unoptimized `main` in range.
+  std::string calls;
+  for (std::size_t f = 0; f < std::size(forms); ++f) {
+    const auto& form = forms[f];
+    const std::string id = std::to_string(f);
+    source += "uint16_t p" + id + "(uint8_t x, uint8_t y) { " +
+              subst(form.body, "x", "y", form.k, form.n) + " }\n";
+    source += "uint16_t g" + id + "(void) { " + subst(form.body, "gx", "gy", form.k, form.n) +
+              " }\n";
+    source += "uint16_t c" + id + "(uint16_t h, uint8_t x, uint8_t y) {\n" +
+              "    gx = x;\n    gy = y;\n    h = h * 31 + p" + id + "(x, y);\n" +
+              "    return h * 31 + g" + id + "();\n}\n";
+    calls += "            h = c" + id + "(h, x, y);\n";
+  }
+  source += R"c(
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 9, 10, 11, 0x7E, 0x7F, 0x80, 0x81, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 11; i++) {
+        for (uint8_t j = 0; j < 11; j++) {
+            uint8_t x = vs[i], y = vs[j];
+)c" + calls + R"c(
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0, 1, 9, 10, 11, 0x7E, 0x7F, 0x80, 0x81, 0xFE, 0xFF};
+  const auto pair = [](bool flag, int value) {
+    return static_cast<unsigned>((flag ? 0x100 : 0) | (value & 0xFF));
+  };
+  const auto out_of_int8 = [](int v) { return v < -128 || v > 127; };
+  // The value form `f` returns for x and y, as C defines it.
+  const auto value = [&](std::size_t f, int x, int y) -> unsigned {
+    const int k = forms[f].k;
+    const int n = forms[f].n;
+    const std::string body = forms[f].body;
+    int c = 0;
+    if (body.find(">= $n") != std::string::npos) c = y >= n;
+    if (body.find("< $n") != std::string::npos) c = y < n;
+    if (body.find("> $n") != std::string::npos) c = y > n;
+    if (body.find("<= $n") != std::string::npos) c = y <= n;
+    if (body.find("ckd_sub(&r,") != std::string::npos) {
+      return pair(x - (k + c) < 0, x - (k + c));
+    }
+    if (body.find("ckd_sub(&sr,") != std::string::npos) {
+      const int sx = static_cast<std::int8_t>(x);
+      return pair(out_of_int8(sx - (k + c)), sx - (k + c));
+    }
+    if (body.find("$x +") != std::string::npos) return (x + k + c) & 0xFF;
+    return (x - k - c) & 0xFF;
+  };
+  std::uint16_t h = 0;
+  for (const std::uint8_t x : vs) {
+    for (const std::uint8_t y : vs) {
+      for (std::size_t f = 0; f < std::size(forms); ++f) {
+        const unsigned v = value(f, x, y);
+        h = static_cast<std::uint16_t>(h * 31 + v);
+        h = static_cast<std::uint16_t>(h * 31 + v);
+      }
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+  const std::string text = codegen(source, Pipeline::kOptimized);
+  CHECK(text.find("CMP   gy") != std::string::npos);
+  CHECK(text.find("EOR   #$FF") != std::string::npos);
 }
 
 }  // namespace c6502::suite

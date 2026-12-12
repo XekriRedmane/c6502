@@ -60,7 +60,6 @@ __local_ckd__0	EQU	$96
 __local_check__v2	EQU	$97
 __local_check__1	EQU	$98
 __local_ckd__v2	EQU	$98
-__local_ckd10__0	EQU	$99
 __local_ckd8__0	EQU	$99
 __local_ckd9__v2	EQU	$99
 __local_ckd10__v2	EQU	$9A
@@ -244,12 +243,10 @@ ckd10:
    SBC   #$00
    LDA   __zpabi_ckd10__v0_3
    SBC   #$00
-   LDA   #$06
-   ADC   #$00
-   STA   __local_ckd10__0
    TYA
-   SEC
-   SBC   __local_ckd10__0
+   EOR   #$FF
+   ADC   #$06
+   EOR   #$FF
    STA   __local_ckd10__v2
    BVC   .vthread@0
    LDA   #$01

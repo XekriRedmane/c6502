@@ -70,6 +70,7 @@ __local_ckd8__2	EQU	$95
 ckd8:
    SUBROUTINE
 
+   STX   __local_ckd8__v4
    SEC
    SBC   #$04
    BVC   .cmp_novf@0
@@ -81,13 +82,11 @@ ckd8:
    EOR   #$01
    CLC
    ADC   #$10
-   STA   __local_ckd8__0
-   CPX   #$06
-   LDA   #$10
-   ADC   #$00
-   EOR   #$FF
-   SEC
-   ADC   __local_ckd8__0
+   TAY
+   LDA   #$05
+   CMP   __local_ckd8__v4
+   TYA
+   SBC   #$10
    STA   __local_ckd8__2
    LDA   #$00
    SBC   #$00

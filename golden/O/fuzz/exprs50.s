@@ -103,16 +103,15 @@ ckd8:
    EOR   #$01
    CLC
    ADC   #$13
-   STA   __local_ckd8__0
+   TAY
    LDA   __local_ckd8__v0_0
    CMP   #$14
    TXA
    SBC   #$00
-   LDA   #$0F
-   ADC   #$00
+   TYA
    EOR   #$FF
-   SEC
-   ADC   __local_ckd8__0
+   ADC   #$0F
+   EOR   #$FF
    STA   __local_ckd8__0
    BVC   .vthread@0
    LDA   #$01

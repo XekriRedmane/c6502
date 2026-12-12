@@ -102,13 +102,10 @@ ckd8:
 ckd9:
    SUBROUTINE
 
-   LDA   v5
-   CMP   #$13
-   LDA   #$09
-   ADC   #$00
-   EOR   #$FF
-   SEC
-   ADC   #$01
+   LDA   #$12
+   CMP   v5
+   LDA   #$01
+   SBC   #$09
    STA   __local_ckd9__2
    LDA   #$00
    SBC   #$00

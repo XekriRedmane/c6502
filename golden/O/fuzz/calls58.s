@@ -10,7 +10,6 @@ __zpabi_f0__p0_1	EQU	$81
 __zpabi_f0__p1_0	EQU	$82
 __zpabi_f0__p1_1	EQU	$83
 __zpabi_f0__py	EQU	$84
-__local_f2__0	EQU	$85
 __zpabi_f1__p0_0	EQU	$85
 __local_f2__1	EQU	$86
 __zpabi_f1__p0_1	EQU	$86
@@ -214,15 +213,9 @@ f2:
 .cmp_novf@2:
    ASL
    LDA   #$00
-   ROL
-   EOR   #$01
-   CLC
    SBC   #$00
-   LDA   #$00
-   ROL
-   STA   __local_f2__0
    LDA   __local_f2__1
-   CMP   __local_f2__0
+   SBC   #$00
    LDA   #$00
    ROL
    RTS

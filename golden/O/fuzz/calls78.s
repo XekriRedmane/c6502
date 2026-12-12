@@ -484,11 +484,10 @@ f1:
    SBC   __zpabi_f1__p2_2
    LDA   #$00
    SBC   __zpabi_f1__p2_3
-   LDA   #$00
-   ROL
+   LDA   __local_f1__0
    EOR   #$FF
-   SEC
-   ADC   __local_f1__0
+   ADC   #$00
+   EOR   #$FF
    TAX
    LDA   __local_f1__r
    RTS

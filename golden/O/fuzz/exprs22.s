@@ -139,7 +139,7 @@ ckd9:
    SBC   #$00
    LDA   #$14
    ADC   #$00
-   STA   __local_ckd9__1
+   TAY
    LDA   __zpabi_ckd9__v2_0
    CMP   #$12
    LDA   __zpabi_ckd9__v2_1
@@ -148,11 +148,10 @@ ckd9:
    SBC   #$00
    LDA   __zpabi_ckd9__v2_3
    SBC   #$00
-   LDA   #$0C
-   ADC   #$00
+   TYA
    EOR   #$FF
-   SEC
-   ADC   __local_ckd9__1
+   ADC   #$0C
+   EOR   #$FF
    STA   __local_ckd9__1
    BVC   .vthread@0
    LDA   #$01

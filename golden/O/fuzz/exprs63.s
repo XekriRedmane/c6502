@@ -77,13 +77,10 @@ __local_ckd10__17	EQU	$99
 ckd8:
    SUBROUTINE
 
-   LDA   v2
-   CMP   #$05
-   LDA   #$0D
-   ADC   #$00
-   EOR   #$FF
-   SEC
-   ADC   v4
+   LDA   #$04
+   CMP   v2
+   LDA   v4
+   SBC   #$0D
    STA   __local_ckd8__4
    LDA   v4+1
    SBC   #$00

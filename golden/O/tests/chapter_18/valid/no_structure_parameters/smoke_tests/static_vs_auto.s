@@ -32,7 +32,6 @@ main:
    ADC   #$01
    STA   __local_main__1
 .carry_inc@0:
-   CLC
    ADC   #$01
    STA   __local_main__0
 .carry_inc@1:

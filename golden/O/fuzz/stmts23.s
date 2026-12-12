@@ -371,7 +371,6 @@ f16:
 .sx_done@17:
    STA   __local_f16__0
    LDA   #$7F
-   CLC
    ADC   g2
    TAY
    LDA   #$00

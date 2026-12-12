@@ -67,7 +67,6 @@ main:
    SEC
 .if_end@1:
    LDA   __local_main__4
-   SEC
    SBC   #$02
    STA   __local_main__5
    BCS   .carry_inc@1

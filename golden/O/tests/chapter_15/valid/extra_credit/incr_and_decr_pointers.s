@@ -160,7 +160,6 @@ main:
    RTS
 .if_end@4:
    LDA   __local_main__8
-   SEC
    SBC   #$08
    STA   __local_main__10
    BCS   .carry_inc@4

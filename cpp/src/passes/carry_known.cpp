@@ -7,8 +7,8 @@
 #include <utility>
 #include <vector>
 
-#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/known_state.h"
 
 namespace c6502::passes {
 
@@ -20,8 +20,9 @@ using ::c6502::asdl::isa;
 
 using InstrList = std::vector<ir::Type_instruction>;
 
-// What is known of C before an instruction. `kUnseen` is the state of
-// an instruction no path from the function's entry reaches yet.
+// What is known of C before an instruction, from `KnownStateAnalysis`.
+// `kUnseen` is the state of an instruction no path from the function's
+// entry reaches.
 enum class Carry { kClear, kSet, kUnknown, kUnseen };
 
 struct Edge {
@@ -29,91 +30,46 @@ struct Edge {
   Carry c = Carry::kUnknown;
 };
 
-Carry after(const ir::Type_instruction& instr, Carry c) {
-  if (isa<ir::SetCarry>(instr)) {
-    return Carry::kSet;
+Carry carry_of(const KnownState& s) {
+  if (!s.reached) {
+    return Carry::kUnseen;
   }
-  if (isa<ir::ClearCarry>(instr)) {
-    return Carry::kClear;
+  if (s.c < 0) {
+    return Carry::kUnknown;
   }
-  return (effects(instr).writes & kLocC) == 0 ? c : Carry::kUnknown;
-}
-
-std::vector<std::pair<std::size_t, Carry>> edges(const InstrList& instrs,
-                                                 const LabelMap& labels, std::size_t i,
-                                                 Carry c) {
-  const auto& ins = instrs[i];
-  if (isa<ir::Return, ir::Ret, ir::JumpIndirect>(ins)) {
-    return {};
-  }
-  if (const auto* j = as<ir::Jump>(ins)) {
-    const long at = labels.find(j->target);
-    if (at < 0) {
-      return {};
-    }
-    return {{static_cast<std::size_t>(at), c}};
-  }
-  if (const auto* b = as<ir::Branch>(ins)) {
-    Carry taken = c;
-    Carry fall = c;
-    if (isa<ir::CS>(b->cond)) {
-      taken = Carry::kSet;
-      fall = Carry::kClear;
-    } else if (isa<ir::CC>(b->cond)) {
-      taken = Carry::kClear;
-      fall = Carry::kSet;
-    }
-    std::vector<std::pair<std::size_t, Carry>> out;
-    if (i + 1 < instrs.size()) {
-      out.emplace_back(i + 1, fall);
-    }
-    const long at = labels.find(b->target);
-    if (at >= 0) {
-      out.emplace_back(static_cast<std::size_t>(at), taken);
-    }
-    return out;
-  }
-  if (i + 1 >= instrs.size()) {
-    return {};
-  }
-  return {{i + 1, after(ins, c)}};
+  return s.c != 0 ? Carry::kSet : Carry::kClear;
 }
 
 struct CarryStates {
   std::vector<Carry> before;
+  // The ways into each instruction that some path takes, with C on each.
   std::vector<std::vector<Edge>> incoming;
 };
 
 CarryStates carry_states(const InstrList& instrs) {
+  const KnownStateAnalysis known(instrs);
   const LabelMap labels(instrs);
   CarryStates s;
-  s.before.assign(instrs.size(), Carry::kUnseen);
+  s.before.resize(instrs.size());
   s.incoming.resize(instrs.size());
-  if (instrs.empty()) {
-    return s;
-  }
-  s.before[0] = Carry::kUnknown;
-  std::vector<std::size_t> work = {0};
-  while (!work.empty()) {
-    const std::size_t i = work.back();
-    work.pop_back();
-    for (const auto& [j, c] : edges(instrs, labels, i, s.before[i])) {
-      const Carry old = s.before[j];
-      if (old == Carry::kUnseen) {
-        s.before[j] = c;
-        work.push_back(j);
-      } else if (old != Carry::kUnknown && old != c) {
-        s.before[j] = Carry::kUnknown;
-        work.push_back(j);
-      }
-    }
-  }
   for (std::size_t i = 0; i < instrs.size(); ++i) {
+    s.before[i] = carry_of(known.before(i));
     if (s.before[i] == Carry::kUnseen) {
       continue;
     }
-    for (const auto& [j, c] : edges(instrs, labels, i, s.before[i])) {
-      s.incoming[j].push_back(Edge{i, c});
+    const auto add = [&](long to, const KnownState& on) {
+      if (to >= 0 && static_cast<std::size_t>(to) < instrs.size() && on.reached) {
+        s.incoming[static_cast<std::size_t>(to)].push_back(Edge{i, carry_of(on)});
+      }
+    };
+    const auto& ins = instrs[i];
+    if (const auto* j = as<ir::Jump>(ins)) {
+      add(labels.find(j->target), known.taken(i));
+    } else if (const auto* b = as<ir::Branch>(ins)) {
+      add(static_cast<long>(i + 1), known.after(i));
+      add(labels.find(b->target), known.taken(i));
+    } else if (!isa<ir::Return, ir::Ret, ir::JumpIndirect, ir::JumpTable>(ins)) {
+      add(static_cast<long>(i + 1), known.after(i));
     }
   }
   return s;

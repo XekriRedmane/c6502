@@ -36,7 +36,6 @@ main:
    CPY   #$05
 .if_end@3:
    LDA   #<(__local_main__multi_dim+6)
-   SEC
    SBC   #$06
    STA   __local_main__0
    BCS   .carry_inc@0

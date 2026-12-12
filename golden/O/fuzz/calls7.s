@@ -321,6 +321,7 @@ f4:
    LDA   #$00
    STA   __local_f4__l0_2
    STA   __local_f4__l0_3
+   LDY   #$00
    BEQ   .loop@0_start
 .f4@rot@0:
    CLC

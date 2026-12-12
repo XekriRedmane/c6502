@@ -682,6 +682,7 @@ inc_stat:
    LDA   __local_inc_stat__1
    CLC
    ADC   #$01
+   LDY   #$00
    STA   (__local_inc_stat__field),Y
 .if_end@12:
    RTS

@@ -312,6 +312,7 @@ f9:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
+   LDY   #$00
    STY   HARGS+18
    STY   HARGS+19
    STY   HARGS+20

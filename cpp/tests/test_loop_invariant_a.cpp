@@ -176,6 +176,13 @@ TEST_CASE("loop_invariant_a leaves loops it can't rewrite") {
     const Instrs instrs = search_loop({ir::Branch{.cond = ir::CC{}, .target = ".loop"}});
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a LoadAddress whose high byte is the key") {
+    // `LoadAddress` writes `key-1` and `key`, so the key changes in the
+    // loop.
+    const Instrs instrs = one_key_loop(
+        {ir::LoadAddress{.src = ir::Frame{.offset = 1}, .dst = ir::Data{.name = "key", .offset = -1}}});
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("C passed to a call after the loop") {
     // The loop's exit passes the compare's carry to `g` as an `in_carry`
     // argument, which the swapped compare would change.

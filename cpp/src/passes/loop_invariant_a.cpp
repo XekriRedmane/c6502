@@ -120,7 +120,23 @@ std::vector<ir::Type_operand> written_memory(const ir::Type_instruction& instr) 
   if (const auto* da = as<ir::DecimalArith>(instr)) {
     return decimal_arith::writes(*da);
   }
-  if (isa<ir::Mov, ir::Pop, ir::LoadAddress, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft,
+  // A `LoadAddress` writes the two bytes of a pointer, from `dst` on.
+  if (const auto* la = as<ir::LoadAddress>(instr)) {
+    if (const auto* d = as<ir::Data>(la->dst)) {
+      return {la->dst, ir::Data{.name = d->name, .offset = d->offset + 1}};
+    }
+    if (const auto* z = as<ir::ZP>(la->dst)) {
+      return {la->dst, ir::ZP{.address = z->address, .offset = z->offset + 1}};
+    }
+    if (const auto* f = as<ir::Frame>(la->dst)) {
+      return {la->dst, ir::Frame{.offset = f->offset + 1}};
+    }
+    if (const auto* s = as<ir::Stack>(la->dst)) {
+      return {la->dst, ir::Stack{.offset = s->offset + 1}};
+    }
+    return {la->dst};
+  }
+  if (isa<ir::Mov, ir::Pop, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft,
           ir::LogicalShiftRight, ir::RotateLeft, ir::RotateRight>(instr)) {
     const ir::Type_operand& dst = *dst_operand(instr);
     if (isa<ir::Reg>(dst)) {

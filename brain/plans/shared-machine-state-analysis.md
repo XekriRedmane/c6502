@@ -52,19 +52,27 @@ bytes whose bits are BDDs. No solver is involved, because a BDD is
 canonical, so equality and dependence are read off the diagrams.
 It also runs each form in `sim::Cpu` from 48 random states, which
 shows that every write and read the table claims happens.
-`loop_invariant_a`, `promote_loop_carried_to_a`, `redundant_load`,
-`redundant_compare`, `carry_recompute`, `branch_known_a`, `nz_return`,
-`test_before_step`, `memory_value_propagation`, `dual_index_promotion`,
-and `index_swap` use it.
+About 35 asm passes take their register and flag facts from it, and
+their private predicates are gone. Moving asm_liveness's register
+reads and flag walks onto it dropped 804 `CMP #$00` and 48 `CPX #$00`
+from golden/.
 
 Still to do in steps 2 and 3:
-- Memory effects, and C and V in the transfer functions.
+- Memory effects.
 - A stage for forms before register allocation, such as
-  `Compare(Pseudo, Pseudo)`, which the emitter rejects. Without it the
-  register allocator can't use the table.
-- The carry predicates in `loop_invariant_a` (`is_c_writer`,
-  `is_c_reader`) and `carry_recompute` (`keeps_c`), and the rest of
-  the N/Z and X/Y groups in the survey.
+  `Compare(Pseudo, Pseudo)`, which the emitter rejects. Until then the
+  register allocator and `apply_coloring` read registers with
+  `operands_read_index_reg` and `index_reg_dead_before_allocation`.
+- `Ret`'s teardown, which overwrites X and Y and which the table and
+  its proof leave out, so register_promises counts it itself.
+- Passes that keep a rule of their own on purpose: short_jumps and
+  `sets_up_y` model code size and setups, counter_to_index_reg treats
+  `Ret`, `Return`, and the compound atoms as barriers, and
+  dual_index_promotion's `reads_x_value` separates X as an index from
+  X as a value.
+- The `std::visit` calls with generic lambdas in asm_licm,
+  branch_value_thread, shift_in_a, and a few other passes, which
+  passes/CLAUDE.md warns MSVC miscompiled.
 
 `y_peephole` and the register allocator's liveness keep their own
 analyses, and only their questions about instruction effects go to

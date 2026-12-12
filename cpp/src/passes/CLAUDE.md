@@ -96,9 +96,11 @@ doesn't show.
   memory-to-memory `Mov`, a move between X and Y, a move from X or Y
   to the soft stack or through a pointer, `LoadAddress`,
   `FunctionPrologue`, `AllocateStack`, and `DecimalArith`, which are
-  easy to leave out of a list kept by hand. The doctest
-  in cpp/tests/test_asm_effects.cpp runs the emitted code of every
-  form in the simulator and compares the effects with what changed.
+  easy to leave out of a list kept by hand. The doctests in
+  cpp/tests/test_asm_effects.cpp prove the table's writes, reads, and
+  N and Z on the emitted code of every form for every starting state,
+  and check in the simulator that each write and read it claims
+  happens.
 - The A-tracking peepholes take a shift of memory to leave A alone,
   which is true only of `ZP` and `Data` operands. The 6502 has no
   `(zp),Y` shift, so `expand_soft_stack_shifts` spells out a shift of

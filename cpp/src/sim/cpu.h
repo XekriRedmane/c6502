@@ -5,29 +5,20 @@
 // set Z, N, and V from the binary result before the adjustment, `DEC
 // abs` takes 3 cycles, and each of the 105 opcodes py65 doesn't define
 // skips one operand byte in 0 cycles and changes nothing else. Nothing
-// raises an interrupt.
+// raises an interrupt. The instructions' semantics are `Core` in
+// cpu_core.h, which `Cpu` runs on bytes.
 #pragma once
 
 #include <bitset>
 #include <cstdint>
 #include <functional>
-#include <stdexcept>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
+#include "sim/cpu_core.h"
+
 namespace c6502::sim {
-
-// A step that py65 can't take. py65 raises `IndexError` when it reads a
-// word at $FFFF, since the word's high byte would be at $10000.
-class CpuError : public std::runtime_error {
- public:
-  using std::runtime_error::runtime_error;
-
-  // When `run` throws it, the instructions the run executed before the
-  // one that failed.
-  std::uint64_t instructions = 0;
-};
 
 // The base cycles of each opcode, and the flag that adds one cycle for
 // a page crossed by an abs,X, abs,Y, or (zp),Y read (py65's
@@ -37,17 +28,8 @@ class CpuError : public std::runtime_error {
 extern const std::uint8_t kCycleTime[256];
 extern const std::uint8_t kExtraCycles[256];
 
-class Cpu {
+class Cpu : public StatusBits {
  public:
-  static constexpr std::uint8_t kCarry = 0x01;
-  static constexpr std::uint8_t kZero = 0x02;
-  static constexpr std::uint8_t kInterrupt = 0x04;
-  static constexpr std::uint8_t kDecimal = 0x08;
-  static constexpr std::uint8_t kBreak = 0x10;
-  static constexpr std::uint8_t kUnused = 0x20;
-  static constexpr std::uint8_t kOverflow = 0x40;
-  static constexpr std::uint8_t kNegative = 0x80;
-
   // What a trap or `before_instruction` gives `run` to do next.
   enum class Action {
     kRts,       // return as RTS would, in 0 cycles (`rts`)
@@ -130,6 +112,11 @@ class Cpu {
   void rts();
 
  private:
+  // The machine interface of `Core`.
+  friend class Core<Cpu>;
+  using Byte = std::uint8_t;
+  using Addr = std::uint16_t;
+
   std::uint8_t read(std::uint16_t addr) {
     if (io_read_ && static_cast<std::uint16_t>(addr - io_first_) <= io_span_) return io_read_(addr);
     return memory[addr];
@@ -139,30 +126,13 @@ class Cpu {
     if (io_write_ && static_cast<std::uint16_t>(addr - io_first_) <= io_span_) io_write_(addr, value);
     memory[addr] = value;
   }
-  std::uint16_t word_at(std::uint16_t addr);
-  std::uint16_t wrap_at(std::uint16_t addr);
-  void push(std::uint8_t value);
-  std::uint8_t pop();
-  void flags_nz(std::uint8_t value);
-
-  std::uint16_t zero_page_x();
-  std::uint16_t zero_page_y();
-  std::uint16_t indirect_x();
-  std::uint16_t indirect_y();
-  std::uint16_t absolute_x();
-  std::uint16_t absolute_y();
-  void branch(bool taken);
-
-  void adc(std::uint8_t data);
-  void sbc(std::uint8_t data);
-  void compare(std::uint16_t addr, std::uint8_t reg);
-  std::uint8_t asl(std::uint8_t v);
-  std::uint8_t lsr(std::uint8_t v);
-  std::uint8_t rol(std::uint8_t v);
-  std::uint8_t ror(std::uint8_t v);
-  std::uint8_t inc(std::uint8_t v);
-  std::uint8_t dec(std::uint8_t v);
-  void execute(std::uint8_t op);
+  std::uint8_t fetch(std::uint16_t addr) { return read(addr); }
+  static bool decide(bool c) { return c; }
+  static std::uint16_t jump_target(std::uint16_t addr) { return addr; }
+  void extra_cycle() { ++excycles_; }
+  void index_cycle(std::uint16_t base, std::uint16_t addr) {
+    if (addcycles_ && (base & 0xFF00) != (addr & 0xFF00)) ++excycles_;
+  }
 
   // py65's `excycles` and `addcycles`, for the instruction executing.
   int excycles_ = 0;

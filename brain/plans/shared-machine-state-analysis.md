@@ -44,8 +44,14 @@ Steps 1 and part of 2 and 3 are in main (7b622d2d).
 cpp/src/passes/asm_effects.h gives the registers and flags an IR
 instruction's emitted code reads and writes, and which register N and
 Z reflect. `kills_*`, `sets_flags`, `writes_*`, and `nz_from_after`
-are built on it. cpp/tests/test_asm_effects.cpp runs 362 forms in
-`sim::Cpu` from 48 random states each and checks the effects exactly.
+are built on it. cpp/tests/test_asm_effects.cpp proves the table on
+the 371 forms the emitter accepts, for every starting state, by
+running their code on a symbolic 6502 (cpp/tests/symbolic_6502.h)
+that executes `sim::Core`, the semantics `sim::Cpu` executes, on
+bytes whose bits are BDDs. No solver is involved, because a BDD is
+canonical, so equality and dependence are read off the diagrams.
+It also runs each form in `sim::Cpu` from 48 random states, which
+shows that every write and read the table claims happens.
 `loop_invariant_a`, `promote_loop_carried_to_a`, `redundant_load`,
 `redundant_compare`, `carry_recompute`, `branch_known_a`, `nz_return`,
 `test_before_step`, `memory_value_propagation`, `dual_index_promotion`,
@@ -56,8 +62,6 @@ Still to do in steps 2 and 3:
 - A stage for forms before register allocation, such as
   `Compare(Pseudo, Pseudo)`, which the emitter rejects. Without it the
   register allocator can't use the table.
-- A proof of the table for all starting states. The doctest samples 48
-  states, which Robert counts as no better than fuzzing.
 - The carry predicates in `loop_invariant_a` (`is_c_writer`,
   `is_c_reader`) and `carry_recompute` (`keeps_c`), and the rest of
   the N/Z and X/Y groups in the survey.

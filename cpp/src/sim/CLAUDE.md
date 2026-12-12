@@ -8,6 +8,15 @@ This file holds what a change here has to keep.
   real chip. The single steps and decimal-mode results in
   cpp/tests/frozen/cpu/ were recorded on py65, and nothing in the
   repository can write them again, so they stay the reference.
+- The instructions' semantics are `Core` in cpu_core.h. `Cpu` runs it
+  on bytes, and the proof of the effects table
+  (cpp/tests/test_asm_effects.cpp) runs it on the symbolic bytes of
+  cpp/tests/symbolic_6502.h. A flag or value that depends on data is
+  computed with `select`, and a jump that depends on data goes through
+  `decide` or `jump_target`, since a symbolic condition has no
+  conversion to `bool`, and an `if` on one doesn't compile. The game
+  runs in the tests run on `Cpu`, so a change to `Core` is timed on
+  `c6502cpp game-run` against the build before it.
 - `instruction_size` and `assemble` have to give the bytes that
   `asm_to_asm2` and `asm_emit` produce, since the passes that measure
   code (`long_branches`, `short_jumps`, `outline_runs`, `shared_tails`,

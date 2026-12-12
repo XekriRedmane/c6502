@@ -62,15 +62,12 @@ bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 bool y_dead_at(Instrs instrs, std::size_t idx);
 bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
-// Returns whether `instr` reads A, as a source or by a read-modify-write
-// of `dst = A`.
+// Returns whether `instr` reads A, as a source, by a read-modify-write
+// of `dst = A`, or by `BIT`.
 bool reads_a(const asm_ast::Type_instruction& instr);
-// Returns whether `instr` writes A without reading it first. That
-// covers every move `asm_emit` writes through A: a load into A, a move
-// from memory or a constant into memory, a move between X and Y, and a
-// move from X or Y to the soft stack or through a pointer. A `Call`, a
-// `LoadAddress`, a `FunctionPrologue`, an `AllocateStack`, and a
-// `DecimalArith` write A too.
+// Returns whether `instr` writes A without reading it first, by the
+// code `asm_emit` writes for it (asm_effects.h). A `Call` counts even
+// when it passes an argument in A.
 bool kills_a(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` reads X, as a source, as the index of an
 // `IndexedData` operand, or by `INX` / `DEX`.
@@ -82,8 +79,7 @@ bool kills_x(const asm_ast::Type_instruction& instr);
 // `IndirectY` / `IndirectZpY` operands, which take Y as their offset.
 bool reads_y(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes Y without reading it first, counting
-// the `LDY #off` that an `Indirect` or `IndirectZp` operand of a `Mov`
-// or the destination of a `LoadAddress` is written with.
+// the `LDY #off` that an operand's setup is written with.
 bool kills_y(const asm_ast::Type_instruction& instr);
 
 // Returns whether `instr` is a call to a routine declared to leave
@@ -115,10 +111,11 @@ bool passes_carry(const asm_ast::Type_instruction& instr);
 bool flags_dead_at(Instrs instrs, std::size_t idx);
 bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
-// Returns whether every flag at `instrs[idx]` is dead: no instruction
-// reads N, Z, C, or V before an instruction that writes N, Z, and C.
-// Any branch counts as a read, and so do ADC, SBC, ROL, ROR, and a
-// carry-flag return.
+// Returns whether every flag at `instrs[idx]` is dead. N and Z are
+// followed apart from C, since `CLC` and `SEC` write C alone. Any
+// branch reached while either is live counts as a read, and so does an
+// instruction that reads C, or a carry-flag return, reached while C is.
+// V counts as dead where N, Z, and C are.
 bool all_flags_dead_at(Instrs instrs, std::size_t idx);
 bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
@@ -136,6 +133,8 @@ bool v_dead_at(Instrs instrs, std::size_t idx);
 bool v_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
 // Returns whether the 6502 code for `instr` overwrites both N and Z.
+// An `LDY #off` setup counts, though `y_peephole` drops it when Y
+// already holds the offset.
 bool sets_flags(const asm_ast::Type_instruction& instr);
 
 }  // namespace c6502::passes

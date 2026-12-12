@@ -262,9 +262,12 @@ std::string run_label_offset_fold(asm_ast::Program input, const AsmContext&,
   return asdl::dump(apply_label_offset_fold(std::move(input)));
 }
 
-std::string run_carry_recompute_drop(asm_ast::Program input, const AsmContext&,
-                                     const json::Value&, const json::Value&) {
-  return asdl::dump(apply_carry_recompute_drop(std::move(input)));
+std::string run_carry_recompute_drop(asm_ast::Program input, const AsmContext& ctx,
+                                     const json::Value&, const json::Value& kwargs) {
+  const auto slots =
+      capture_args::symbol_addrs(capture_args::kwarg(kwargs, "zp_slot_symbols"));
+  return asdl::dump(
+      apply_carry_recompute_drop(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_const_arith_fold(asm_ast::Program input, const AsmContext& ctx,

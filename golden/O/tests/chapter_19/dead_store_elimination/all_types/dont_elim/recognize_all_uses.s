@@ -135,7 +135,6 @@ test_sign_extend:
    STA   __zpabi_test_sign_extend__arg_0
 .if_end@0:
    STA   __local_test_sign_extend__arg_1
-   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    BEQ   .sx_done@1

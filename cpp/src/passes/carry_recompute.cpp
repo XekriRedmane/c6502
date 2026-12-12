@@ -8,6 +8,8 @@
 #include <variant>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -28,13 +30,6 @@ struct Fact {
 };
 
 bool is_mem(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP>(op); }
-
-// Returns whether `a` and `b` are operands of one kind that name
-// different bytes. Operands of different kinds may name one byte, so
-// they aren't known to be distinct.
-bool known_distinct(const ir::Type_operand& a, const ir::Type_operand& b) {
-  return a.index() == b.index() && a != b;
-}
 
 struct Written {
   enum { kNothing, kOperand, kUnknown } what = kNothing;
@@ -65,7 +60,7 @@ Written writes(const ir::Type_instruction& ins) {
   if (dst == nullptr || isa<ir::Reg>(*dst)) {
     return {};
   }
-  if (isa<ir::Mov, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::RotateLeft,
+  if (isa<ir::Mov, ir::Pop, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::RotateLeft,
           ir::LogicalShiftRight, ir::RotateRight>(ins)) {
     return {Written::kOperand, *dst};
   }
@@ -93,21 +88,7 @@ bool keeps_c(const ir::Type_instruction& ins) {
              ir::Pop, ir::BitTest, ir::Branch>(ins);
 }
 
-bool writes_a(const ir::Type_instruction& ins) {
-  if (const auto* m = as<ir::Mov>(ins)) {
-    return !isa<ir::Reg>(m->src);
-  }
-  if (const auto* x = as<ir::Add>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Sub>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::And>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Or>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Xor>(ins)) return is_reg_a(x->dst);
-  if (const auto* x = as<ir::Pop>(ins)) return is_reg_a(x->dst);
-  return isa<ir::Call, ir::FunctionPrologue, ir::Ret, ir::AllocateStack,
-             ir::LoadAddress, ir::DecimalArith>(ins);
-}
-
-void rewrite_function(ir::Function& fn) {
+void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slots) {
   const auto& instrs = fn.instructions;
   const LabelMap labels(instrs);
   std::vector<bool> drop(instrs.size(), false);
@@ -152,7 +133,7 @@ void rewrite_function(ir::Function& fn) {
         held_list[1] = a_src;
         for (const auto& held : held_list) {
           if (held && (written.what == Written::kUnknown ||
-                       !known_distinct(written.op, *held))) {
+                       may_alias(written.op, *held, ctx, {.zp_slot_symbols = slots}))) {
             if (fact && *held == fact->byte) {
               fact.reset();
             }
@@ -189,10 +170,11 @@ void rewrite_function(ir::Function& fn) {
 
 }  // namespace
 
-asm_ast::Program apply_carry_recompute_drop(asm_ast::Program prog) {
+asm_ast::Program apply_carry_recompute_drop(asm_ast::Program prog, const AsmContext& ctx,
+                                            const SymbolAddrs* zp_slot_symbols) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn);
+      rewrite_function(*fn, ctx, zp_slot_symbols);
     }
   }
   return prog;

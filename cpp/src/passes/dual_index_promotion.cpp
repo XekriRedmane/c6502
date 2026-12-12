@@ -10,6 +10,7 @@
 #include <variant>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
@@ -121,19 +122,6 @@ bool x_has_other_uses(const InstrList& instrs, const std::string& promoted_name)
       continue;
     }
     return true;
-  }
-  return false;
-}
-
-bool writes_x(const ir::Type_instruction& instr) {
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    return is_reg_x(mov->dst);
-  }
-  if (const auto* inc = as<ir::Inc>(instr)) {
-    return is_reg_x(inc->dst);
-  }
-  if (const auto* dec = as<ir::Dec>(instr)) {
-    return is_reg_x(dec->dst);
   }
   return false;
 }

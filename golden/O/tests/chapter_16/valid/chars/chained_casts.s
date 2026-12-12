@@ -15,7 +15,6 @@ main:
 
    LDA   #$00
    STA   ui+1
-   CMP   #$00
    BNE   .jcmp_skip@0
    LDA   ui
    CMP   #$A0

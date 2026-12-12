@@ -67,6 +67,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_operands.h"
 
 namespace c6502::passes {
@@ -117,24 +118,15 @@ LabelRefs refs_with_tables(Instrs instrs) {
 
 namespace {
 
-const ir::Type_operand* nz_dst(const ir::Type_instruction& ins) {
-  return std::visit(
-      [](const auto& i) -> const ir::Type_operand* {
-        using T = std::decay_t<decltype(i)>;
-        if constexpr (std::is_same_v<T, ir::Mov> || std::is_same_v<T, ir::Add> ||
-                      std::is_same_v<T, ir::Sub> || std::is_same_v<T, ir::And> ||
-                      std::is_same_v<T, ir::Or> || std::is_same_v<T, ir::Xor> ||
-                      std::is_same_v<T, ir::ArithmeticShiftLeft> ||
-                      std::is_same_v<T, ir::LogicalShiftRight> ||
-                      std::is_same_v<T, ir::RotateLeft> ||
-                      std::is_same_v<T, ir::RotateRight> || std::is_same_v<T, ir::Inc> ||
-                      std::is_same_v<T, ir::Dec> || std::is_same_v<T, ir::Pop>) {
-          return &i.dst;
-        } else {
-          return nullptr;
-        }
-      },
-      ins);
+Locs loc_of(const ir::Reg& reg) {
+  switch (ir::kind(reg.reg)) {
+    case ir::Kind_reg::A:
+      return kLocA;
+    case ir::Kind_reg::X:
+      return kLocX;
+    default:
+      return kLocY;
+  }
 }
 
 bool no_fall_through(const ir::Type_instruction& ins) {
@@ -148,11 +140,6 @@ bool flags_from_walk(Instrs instrs, std::size_t c, const ir::Type_operand& reg,
     const ir::Type_instruction& ins = instrs[k];
     if (const auto* call = as<ir::Call>(ins)) {
       return ctx != nullptr && isa<ir::A>(r.reg) && ctx->returns_nz(call->name);
-    }
-    if (const auto* m = as<ir::Mov>(ins)) {
-      if (!isa<ir::Reg>(m->dst) && isa<ir::Reg>(m->src) && !sets_up_y(ins)) {
-        continue;
-      }
     }
     if (refs != nullptr && isa<ir::Branch>(ins)) {
       continue;
@@ -186,17 +173,20 @@ bool flags_from_walk(Instrs instrs, std::size_t c, const ir::Type_operand& reg,
         continue;
       }
     }
-    const ir::Type_operand* dst = nz_dst(ins);
-    if (dst == nullptr || *dst != reg) {
+    // A `CMP #0` sets N and Z from the register too, but the walk can
+    // reach the compare it was asked about, which this pass may drop.
+    if (isa<ir::Label, ir::Branch, ir::Jump, ir::JumpIndirect, ir::JumpTable, ir::Return,
+            ir::Ret, ir::Compare>(ins)) {
       return false;
     }
-    if (const auto* m = as<ir::Mov>(ins)) {
-      if ((isa<ir::Reg>(m->src) && m->src == reg) ||
-          (!isa<ir::Reg, ir::Imm>(m->src) && sets_up_y(ins) && isa<ir::Y>(r.reg))) {
+    const Effects e = effects(ins);
+    if ((e.writes & kLocNZ) == 0) {
+      if ((e.writes & loc_of(r)) != 0) {
         return false;
       }
+      continue;
     }
-    return true;
+    return (e.nz & loc_of(r)) != 0;
   }
   return false;
 }

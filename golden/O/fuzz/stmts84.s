@@ -427,13 +427,11 @@ main:
    BEQ   .cond_else@6
    LDA   #$00
    STA   __local_main__l26_1
-   BEQ   .cond_end@7
+   BEQ   .sx_done@11
 .cond_else@6:
    LDA   #$02
    STA   __local_main__l26_1
    LDA   #$00
-.cond_end@7:
-   ORA   #$00
    BPL   .sx_done@11
    LDA   #$FF
 .sx_done@11:

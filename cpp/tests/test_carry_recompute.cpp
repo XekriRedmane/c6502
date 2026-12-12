@@ -3,6 +3,7 @@
 
 #include "asm_text.h"
 #include "doctest.h"
+#include "passes/asm_context.h"
 #include "passes/carry_recompute.h"
 
 namespace {
@@ -25,7 +26,8 @@ std::string chain(const std::string& between = "") {
 }
 
 std::string run(const std::string& instrs) {
-  return instructions(c6502::passes::apply_carry_recompute_drop(program(instrs)));
+  return instructions(
+      c6502::passes::apply_carry_recompute_drop(program(instrs), c6502::passes::AsmContext{}));
 }
 
 }  // namespace
@@ -52,6 +54,24 @@ TEST_CASE("carry_recompute_drop keeps the shift") {
     // The shifted value is stored, so the shift has to stay.
     const std::string text = kHead + kRecompute +
                              R"(Mov(Reg(A) Data("H" 0) false) Return(false false false false))";
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("carry_recompute_drop keeps the shift when C came from something else") {
+  SUBCASE("A changed before the first shift") {
+    // The `TXA; TAY` between the load and the shift puts X in A, so C
+    // holds bit 7 of X.
+    const std::string text = R"(Mov(Data("S" 0) Reg(A) false) Mov(Reg(X) Reg(Y) false)
+        ArithmeticShiftLeft(Reg(A)) Mov(Reg(A) Data("L" 0) false) )" +
+                             kRecompute + kTail;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a write of the byte under another name") {
+    // ZP($80)+1 and ZP($81) are the same byte.
+    const std::string load = "Mov(ZP(129 0) Reg(A) false) ArithmeticShiftLeft(Reg(A)) ";
+    const std::string text =
+        load + "Mov(Reg(A) ZP(144 0) false) Mov(Reg(X) ZP(128 1) false) " + load + kTail;
     CHECK(run(text) == expect(text));
   }
 }

@@ -76,6 +76,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
 
@@ -127,29 +128,9 @@ const ir::Type_operand* dst_of(const ir::Type_instruction& instr) {
       instr);
 }
 
-bool writes_a(const ir::Type_instruction& instr) {
-  if (isa<ir::Mov, ir::Pop, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor,
-          ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
-          ir::RotateRight>(instr)) {
-    return *dst_of(instr) == kA;
-  }
-  return isa<ir::Call, ir::FunctionPrologue, ir::AllocateStack, ir::DecimalArith>(instr);
-}
-
 bool touches_a(const ir::Type_instruction& instr) {
-  if (writes_a(instr)) {
-    return true;
-  }
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    return mov->src == kA || !isa<ir::Reg>(mov->dst);
-  }
-  if (const auto* cmp = as<ir::Compare>(instr)) {
-    return cmp->left == kA;
-  }
-  if (const auto* push = as<ir::Push>(instr)) {
-    return push->src == kA;
-  }
-  return isa<ir::LoadAddress>(instr);
+  const Effects e = effects(instr);
+  return ((e.reads | e.writes) & kLocA) != 0;
 }
 
 std::vector<ir::Type_operand> written_memory(const ir::Type_instruction& instr) {

@@ -117,6 +117,13 @@ TEST_CASE("flags_dead_at follows labels, jumps, and branches") {
     CHECK(flags_dead_at(instrs, 0));
     CHECK(all_flags_dead_at(instrs, 0));
   }
+  SUBCASE("CLC and SEC leave N and Z") {
+    for (const ir::Type_instruction& carry :
+         {ir::Type_instruction{ir::ClearCarry{}}, ir::Type_instruction{ir::SetCarry{}}}) {
+      const List instrs = {carry, branch(ir::EQ{}, ".l"), label(".l"), ret()};
+      CHECK_FALSE(all_flags_dead_at(instrs, 0));
+    }
+  }
 }
 
 TEST_CASE("c_dead_at and v_dead_at follow one flag") {

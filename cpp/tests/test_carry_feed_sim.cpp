@@ -453,7 +453,6 @@ uint16_t main(void) {
     }
     if (body.find("$x + ($k") != std::string::npos) return (x + k + c) & 0xFF;
     if (body.find("$x - ($k") != std::string::npos) return (x - k - c) & 0xFF;
-    // `$x ± $k ± (...)`.
     const int sk = body.find("$x + $k") != std::string::npos ? 1 : -1;
     const int sc = body.find("$k + (") != std::string::npos ? 1 : -1;
     return (x + sk * k + sc * c) & 0xFF;

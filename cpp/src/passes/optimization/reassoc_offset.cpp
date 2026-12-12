@@ -258,7 +258,6 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       if (inner == nullptr) {
         continue;
       }
-      // `x - k` moves its constant out as a subtract.
       const BK inner_op = ir::kind(inner->op);
       std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> split;
       if (inner_op == BK::Add) {
@@ -275,12 +274,11 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       if (!w || w != width(ctx, *p) || w != width(ctx, *off)) {
         continue;
       }
-      // The forms with a subtract gain only when `p` is the result of an
+      // A form with a subtract gains only when `p` is the result of an
       // ordering compare, whose carry then meets k in one `ADC #k` or
-      // `SBC #k`. Elsewhere they save nothing, and they would take k
-      // away from a compare's result in `x`. That fold stays in a block,
-      // and across blocks the rewrite would pull `x ± k` back into a
-      // loop that LICM hoisted it out of.
+      // `SBC #k`. Elsewhere it saves nothing and can take k away from a
+      // compare's result in `x`. Across blocks it would pull `x ± k` back
+      // into a loop that LICM hoisted it out of.
       if ((op != BK::Add || inner_op != BK::Add) &&
           (!compare_result(*p, defs, instrs) || !same_block(instrs, j->second, i))) {
         continue;

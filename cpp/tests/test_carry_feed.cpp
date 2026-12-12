@@ -406,8 +406,8 @@ TEST_CASE("carry_feed adds a constant plus the carry as ADC #k") {
   }
 }
 
-// `(y - c) - n` and its kin, which is how the TAC writes `y - n - c`
-// (reassoc_offset.h).
+// These cases start from `(y - c) - n` and its kin, which reassoc_offset
+// makes from `y - n - c`.
 TEST_CASE("carry_feed folds a constant added or subtracted after the consumer into its operand") {
   const auto then = [](const std::string& consumer, const std::string& constant) {
     return mov(kA, kT) + mov(kY, kA) + consumer + constant + mov(kA, kR);

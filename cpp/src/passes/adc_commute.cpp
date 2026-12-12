@@ -129,9 +129,7 @@ bool accesses_alias(const ir::Type_instruction& instr, const ir::Type_operand& t
 }
 
 // Returns whether `instr` may sit in the band between the spill and the
-// load: it is one of the kinds named (Mov, Inc, Dec, ClearCarry,
-// SetCarry, Compare, BitTest), its code doesn't write A
-// (asm_effects.h), and it doesn't read or write `temp`.
+// load.
 bool is_preserving(const ir::Type_instruction& instr, const ir::Type_operand& temp,
                    const AsmContext& ctx) {
   if (!isa<ir::Mov, ir::Inc, ir::Dec, ir::ClearCarry, ir::SetCarry, ir::Compare,

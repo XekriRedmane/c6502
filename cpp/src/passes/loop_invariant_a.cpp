@@ -189,8 +189,6 @@ bool n_c_dead_at(const InstrList& instrs, std::size_t idx, const LabelIndex& lab
         i = *t;
         continue;
       }
-      // A carry-flag return and a call that passes an argument in C read
-      // C, as ADC, SBC, ROL, and ROR do.
       const Effects e = effects(ins);
       if (c_live && (e.reads & kLocC) != 0) {
         return false;

@@ -59,14 +59,9 @@
 //
 // The instruction before the store ([i-1])
 //
-// It qualifies when N and Z reflect A after it, which `nz_from_after`
-// (asm_effects.h) gives for the code `asm_emit` writes. A load or a
-// transfer into A, AND, ORA, EOR, ADC, SBC, PLA, a shift of A, and a
-// compare of A with 0 qualify. A compare with anything else leaves N/Z
-// from the subtraction, and an `Inc(M)`, `Dec(M)`, or shift of memory
-// sets them from memory. A `Mov(A, A)` qualifies only when the code
-// before it set N and Z from A, since `asm_emit` writes nothing for it,
-// and the pass doesn't look that far back.
+// It qualifies when N and Z reflect A after it (`nz_from_after`). A
+// `Mov(A, A)` never qualifies, because `asm_emit` writes nothing for it
+// and the pass doesn't look further back.
 #include "passes/round_trip_load.h"
 
 #include <utility>

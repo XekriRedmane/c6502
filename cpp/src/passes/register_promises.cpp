@@ -48,10 +48,9 @@ bool contains(const std::vector<std::string>& names, std::string_view name) {
 
 bool has_frame(const ir::Ret& r) { return r.arg_bytes + r.local_bytes != 0; }
 
-// Returns whether `ins`, which isn't a call or a jump, may write `r`,
-// by the code `asm_emit` writes for it (asm_effects.h). The table leaves
-// out what a `Ret`'s teardown writes, since no instruction of the
-// function runs after it.
+// Returns whether `ins`, which isn't a call or a jump, may write `r`.
+// `effects` gives a `Ret` no writes, so the writes of its teardown are
+// counted here.
 bool writes_itself(const ir::Type_instruction& ins, std::string_view r) {
   const bool x = r == "X";
   if (const auto* ret = as<ir::Ret>(ins)) {

@@ -26,10 +26,7 @@
 //   * `a_value` is the immediate A holds when that is known. A
 //     `Mov(Imm, A)` sets it, and so does a `Mov(Imm, <mem>)`, which
 //     `asm_emit` writes as `LDA #imm; STA mem`. Any other write of A
-//     in the code `asm_emit` writes (asm_effects.h) clears it. Such
-//     writes are the `LDA src` of a move from memory to memory, the
-//     `TXA` of a move from X or Y that `STX` / `STY` can't make, the
-//     `LDA` of a load into X or Y from the soft stack, and a `PLA`.
+//     in the code `asm_emit` writes (asm_effects.h) clears it.
 //   * `mem_value` maps each tracked byte to the immediate it holds. A
 //     `Mov(Reg(A), <mem>)` records A's value when it is known, a
 //     `Mov(Imm(c), <mem>)` records `c`, and a write of a byte that may

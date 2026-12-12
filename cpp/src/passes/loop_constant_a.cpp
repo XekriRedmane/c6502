@@ -37,9 +37,7 @@
 //   * `TXA` or `TYA`, where A is dead after it and N and Z are dead or
 //     already set from the register (`dead_a_arith::flags_reflect_src_reg`,
 //     asked of the code without the loads).
-//   * An instruction whose code doesn't write A (asm_effects.h). A store
-//     of a constant or of X to a frame slot doesn't qualify, since
-//     `asm_emit` writes it through A.
+//   * An instruction whose code doesn't write A (asm_effects.h).
 //
 // A is dead at the header, so nothing in the loop reads the value A held
 // before it, and N and Z are dead there, since the new `LDA #k` sets

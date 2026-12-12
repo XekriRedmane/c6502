@@ -219,11 +219,9 @@ long find_a_producer(const InstrVec& instrs, std::size_t i) {
     if (!writes_a(instr)) {
       continue;
     }
-    // A `Mov` whose code writes A leaves it holding the source, except
-    // a move from X or Y that goes through A to somewhere else, such as
-    // `TXA; STA (zp),Y` or `TXA; TAY`. The 6502 has no memory-to-memory
-    // move, so `Mov(#k, M)` and `Mov(M, N)` emit as `LDA src; STA dst`,
-    // and so does a volatile `Mov(v, v)`.
+    // A `Mov` that writes A leaves A holding its source. The 6502 has no
+    // memory-to-memory move, so `Mov(#k, M)` and `Mov(M, N)` emit as
+    // `LDA src; STA dst`.
     const auto* mov = as<ir::Mov>(instr);
     if (mov == nullptr || (isa<ir::Reg>(mov->src) && !is_reg_a(mov->dst))) {
       return -1;

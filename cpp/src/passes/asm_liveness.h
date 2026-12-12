@@ -75,8 +75,7 @@ bool index_reg_dead_before_allocation(Instrs instrs, const LabelMap& labels, std
                                       char reg);
 
 // Returns whether the code `asm_emit` writes for `instr` reads A before
-// it writes it (asm_effects.h). A call or tail call reads the registers
-// in its `reg_args`, and a return the ones its `save_*` flags name.
+// it writes it (asm_effects.h).
 bool reads_a(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes A without reading it first, by the
 // code `asm_emit` writes for it (asm_effects.h). A `Call` counts even
@@ -88,9 +87,8 @@ bool reads_x(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes X without reading it first. A call
 // does, unless the callee preserves X.
 bool kills_x(const asm_ast::Type_instruction& instr);
-// Returns whether the code for `instr` reads Y before it writes it. The
-// `IndirectY` and `IndirectZpY` operands take Y as their offset, and
-// an `LDY #off` setup writes Y before the access it serves.
+// Returns whether the code for `instr` reads Y before it writes it, as
+// `reads_a` does for A.
 bool reads_y(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes Y without reading it first, counting
 // the `LDY #off` that an operand's setup is written with.
@@ -128,16 +126,14 @@ bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 // Returns whether every flag at `instrs[idx]` is dead. N and Z are
 // followed apart from C, since `CLC` and `SEC` write C alone. Any
 // branch reached while either is live counts as a read, and so does an
-// instruction that reads C, or a carry-flag return, reached while C is.
+// instruction that reads C reached while C is.
 // V counts as dead where N, Z, and C are.
 bool all_flags_dead_at(Instrs instrs, std::size_t idx);
 bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
 // Returns whether the carry flag at `instrs[idx]` is dead: on every path
 // forward something writes C before anything reads it. The readers are
-// BCC, BCS, and the instructions whose code reads C (asm_effects.h),
-// such as ADC, SBC, ROL, ROR, a carry-flag return, and a call that
-// passes an argument in C. A branch on N, Z, or V doesn't read C. A
+// BCC, BCS, and the instructions whose code reads C (asm_effects.h). A
 // `JMP` out of the function (a tail call) ends the path.
 bool c_dead_at(Instrs instrs, std::size_t idx);
 bool c_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);

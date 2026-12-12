@@ -193,8 +193,7 @@ void drop_setups(ir::Type_instruction& ins) {
 }
 
 // Returns whether `drop_setups` changes the N and Z that `ins` leaves,
-// by the effects of the code `asm_emit` writes for each. They change
-// for a store, whose `LDY #0` is the last write of N and Z.
+// as it does for a store, whose `LDY #0` is the last write of N and Z.
 bool flags_from_setup(const ir::Type_instruction& ins) {
   ir::Type_instruction stepped = ins;
   drop_setups(stepped);

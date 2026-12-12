@@ -165,8 +165,7 @@ bool reads_index_reg(const ir::Type_instruction& instr, R reg) {
 // it ends without one (at a kill, at a `Ret` / `Return` that doesn't
 // read the register, or at the end of the instructions). At a branch or
 // jump it pushes the successors on `stack` and returns true, and the
-// loop in `reg_dead_at` checks each one. With `before_allocation`, an
-// instruction's reads of the register come from `reads_index_reg`.
+// loop in `reg_dead_at` checks each one.
 bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
                     std::vector<std::size_t>& stack, R reg, bool before_allocation) {
   std::size_t idx = start;
@@ -351,10 +350,8 @@ bool flag_branch(const ir::Type_condition& cond, Flag flag) {
 }
 
 // Returns whether the flag `flag` is dead at `instrs[idx]`, on every
-// path forward until an instruction writes it. An instruction's reads
-// and writes of the flag come from asm_effects.h, so a carry-flag
-// return and a call or tail call that passes an argument in C read C.
-// A `Return` or `Ret` ends a path, and so does a tail call.
+// path forward until an instruction writes it. A `Return` or `Ret` ends
+// a path, and so does a tail call.
 bool one_flag_dead(Instrs instrs, const LabelMap& labels, std::size_t idx,
                    Flag flag) {
   std::unordered_set<std::size_t> visited;

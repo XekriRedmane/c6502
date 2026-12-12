@@ -12,7 +12,9 @@
 // what a final value depends on, without a solver.
 //
 // Memory starts as one fresh byte of variables for each distinct
-// address the code reads before writing it. Two reads at addresses
+// address outside the code that the code reads, and a read takes the
+// value of an earlier write in the states where their addresses are
+// equal. Two reads at addresses
 // that are different functions get different bytes, although the
 // addresses may be equal in some states. The machine's states are
 // therefore a superset of a 6502's, and a fact proven for every state
@@ -33,7 +35,7 @@
 
 namespace c6502::symbolic {
 
-// A node of the current `Bdd`: 0 is false, 1 is true.
+// A node of the current `Bdd`.
 using Node = int;
 inline constexpr Node kFalse = 0;
 inline constexpr Node kTrue = 1;
@@ -174,7 +176,6 @@ class Machine {
   // conditions don't overlap, and together they hold in every state.
   std::vector<Outcome> run_all(int step_limit = 1000);
 
-  // The starting variables of a register or flag.
   const Byte& start_a() const { return a0_; }
   const Byte& start_x() const { return x0_; }
   const Byte& start_y() const { return y0_; }

@@ -2,18 +2,17 @@
 // any machine `M` that supplies the registers and the memory. `Cpu`
 // instantiates it with bytes, and the symbolic 6502 of
 // cpp/tests/symbolic_6502.h, which proves the effects table, with
-// symbolic bytes. Both therefore execute each instruction by the same
-// code.
+// symbolic bytes.
 //
 // Each function follows the py65 method of the same purpose in
 // py65/devices/mpu6502.py, read by read and write by write, since
 // `Cpu` calls its read and write callbacks in that order. A flag set
-// from data is set with `select`
-// instead of an `if`, so that the symbolic machine computes it as a
-// function of its inputs. Control flow that depends on data (a taken
-// branch, decimal mode, an indirect jump) goes through `M::decide` or
-// `M::jump_target`. The symbolic machine follows each way of a
-// decision, and throws when a jump's target differs between states.
+// from data is set with `select` instead of an `if`, so that the
+// symbolic machine computes it as a function of its inputs. Control
+// flow that depends on data (a taken branch, decimal mode, a return,
+// an indirect jump) goes through `M::decide` or `M::jump_target`. The
+// symbolic machine follows each way of a decision, and throws when a
+// jump's target differs between states.
 //
 // `M` provides:
 //   Byte, Addr               the types of a byte and an address
@@ -51,7 +50,6 @@ class CpuError : public std::runtime_error {
   std::uint64_t instructions = 0;
 };
 
-// The bits of the status register P.
 struct StatusBits {
   static constexpr std::uint8_t kCarry = 0x01;
   static constexpr std::uint8_t kZero = 0x02;
@@ -63,8 +61,7 @@ struct StatusBits {
   static constexpr std::uint8_t kNegative = 0x80;
 };
 
-// Returns `t` when `c` holds and `f` otherwise. The symbolic machine
-// overloads it for its own condition type.
+// The symbolic machine overloads `select` for its own condition type.
 constexpr int select(bool c, int t, int f) { return c ? t : f; }
 
 template <class M>
@@ -301,7 +298,6 @@ class Core : public StatusBits {
     m.p |= v & (kNegative | kOverflow);
   }
 
-  // Pushes the return address of BRK or JSR, high byte first.
   static void push_return(M& m, std::uint16_t ret) {
     push(m, static_cast<Byte>(ret >> 8));
     push(m, static_cast<Byte>(ret & 0xFF));

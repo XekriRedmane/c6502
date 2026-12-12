@@ -121,7 +121,6 @@ TEST_CASE("symbolic 6502: every opcode gives sim::Cpu's registers, flags, and wr
         if (kLeaves.count(op) == 0 && op != 0x4C) probe.step();
         int length = op == 0x4C ? 3 : probe.pc - kOrigin;
         if (op == 0x4C) {
-          // JMP to the end of the code.
           const int end = kOrigin + (decimal ? 4 : 3);
           operand[0] = static_cast<std::uint8_t>(end & 0xFF);
           operand[1] = static_cast<std::uint8_t>(end >> 8);
@@ -136,7 +135,7 @@ TEST_CASE("symbolic 6502: every opcode gives sim::Cpu's registers, flags, and wr
           outcomes = m.run_all();
         } catch (const sym::Unsupported& e) {
           CAPTURE(e.what());
-          // A constant address in the code takes the write of a store.
+          // A store's random operand can be an address in the code.
           const bool expected = kLeaves.count(op) != 0 || std::string(e.what()).starts_with("writes its own code");
           CHECK(expected);
           if (kLeaves.count(op) != 0) left.insert(op);

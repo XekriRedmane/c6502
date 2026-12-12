@@ -389,7 +389,6 @@ std::vector<bool> Machine::depends_on(Node n) const {
   for (int v = 0; v < static_cast<int>(vars.size()); ++v) {
     if (vars[v]) work.push_back(v);
   }
-  // A memory byte depends on what its address depends on.
   while (!work.empty()) {
     const int v = work.back();
     work.pop_back();

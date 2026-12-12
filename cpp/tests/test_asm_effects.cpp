@@ -513,9 +513,6 @@ TEST_CASE("effects: the proof refutes a table that misses a write or a read, or 
   const ir::Type_operand m = ir::Data{.name = "m", .offset = 1};
   const ir::Type_operand tab_x = ir::IndexedData{.name = "tab", .offset = 1, .index = ir::X{}};
   const Mutant mutants[] = {
-      // The table `known_constant` in carry_return.cpp worked from before
-      // commit e4aaeebd, which took the `LDA #0; STA m` of this `Mov`
-      // for a store that leaves A alone.
       {.what = "a store of a constant that leaves A out of its writes",
        .instr = ir::Mov{.src = ir::Imm{.value = 0}, .dst = m},
        .drop_writes = kLocA},

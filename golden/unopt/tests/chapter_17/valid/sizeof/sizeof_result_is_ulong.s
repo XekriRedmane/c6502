@@ -90,13 +90,7 @@ main:
    SBC   #$00
    LDY   #$06
    STA   (FP),Y
-   LDA   #$00
    CLC
-   DEY
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
    LDA   #$00
    ROL
    INY

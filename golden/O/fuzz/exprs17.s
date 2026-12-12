@@ -405,12 +405,7 @@ check:
    STA   __local_check__10
    STA   __local_check__9
    STA   __local_check__8
-   TYA
-   CLC
-   SBC   #$FF
-   LDA   __local_check__10
-   SBC   #$00
-   LDA   __local_check__9
+   CMP   #$01
    SBC   #$00
    LDA   __local_check__8
    SBC   #$00

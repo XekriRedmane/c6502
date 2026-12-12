@@ -987,11 +987,9 @@ f0:
    LDA   HARGS+27
    AND   #$03
    STA   $80
-   LDA   $83
-   CLC
-   SBC   #$FF
+   SEC
    LDA   $82
-   SBC   #$00
+   SBC   #$01
    LDA   $81
    SBC   #$00
    LDA   $80

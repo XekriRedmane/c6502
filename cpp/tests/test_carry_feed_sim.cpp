@@ -557,4 +557,49 @@ uint16_t main(void) {
   CHECK(body.find("SBC") == std::string::npos);
 }
 
+// `y < n` compares `n-1 >= y`, and `y > n` compares `y >= n+1`, so a
+// constant at either end of the byte's range has no such neighbor.
+TEST_CASE("carry_feed sim: a constant plus `y < n` or `y > n` at the ends of the range") {
+  const std::string source = R"c(
+#include <stdint.h>
+uint8_t lt0(uint8_t x, uint8_t y) { return x + 9 + (y < 0); }
+uint8_t lt1(uint8_t x, uint8_t y) { return x + 9 + (y < 1); }
+uint8_t lt128(uint8_t x, uint8_t y) { return x + 9 + (y < 128); }
+uint8_t lt255(uint8_t x, uint8_t y) { return x + 9 + (y < 255); }
+uint8_t gt0(uint8_t x, uint8_t y) { return x + 9 + (y > 0); }
+uint8_t gt254(uint8_t x, uint8_t y) { return x + 9 + (y > 254); }
+uint8_t gt255(uint8_t x, uint8_t y) { return x + 9 + (y > 255); }
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 0x7F, 0x80, 0xF7, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 7; i++) {
+        for (uint8_t j = 0; j < 7; j++) {
+            uint8_t x = vs[i], y = vs[j];
+            h = h * 31 + lt0(x, y);
+            h = h * 31 + lt1(x, y);
+            h = h * 31 + lt128(x, y);
+            h = h * 31 + lt255(x, y);
+            h = h * 31 + gt0(x, y);
+            h = h * 31 + gt254(x, y);
+            h = h * 31 + gt255(x, y);
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0, 1, 0x7F, 0x80, 0xF7, 0xFE, 0xFF};
+  std::uint16_t h = 0;
+  for (const int x : vs) {
+    for (const int y : vs) {
+      for (const int c : {y < 0, y < 1, y < 128, y < 255, y > 0, y > 254, y > 255}) {
+        h = static_cast<std::uint16_t>(h * 31 + ((x + 9 + c) & 0xFF));
+      }
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+}
+
 }  // namespace c6502::suite

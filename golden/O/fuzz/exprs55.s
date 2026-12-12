@@ -233,9 +233,8 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@18:
-   LDA   #$07
-   CLC
-   SBC   v5
+   LDA   #$06
+   CMP   v5
    LDA   #$00
    SBC   v5+1
    LDA   #$00

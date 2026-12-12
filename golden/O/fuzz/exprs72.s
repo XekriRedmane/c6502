@@ -494,8 +494,7 @@ check:
    AND   __local_check__1
    STA   HARGS
    LDA   __local_check__2
-   CLC
-   SBC   #$00
+   CMP   #$01
    TYA
    ROL
    JSR   umul8x8

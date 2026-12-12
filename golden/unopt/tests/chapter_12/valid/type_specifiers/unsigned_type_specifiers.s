@@ -157,10 +157,9 @@ main:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDA   #$FF
-   CLC
+   LDA   #$FE
    LDY   #$0B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$FF
    INY
    SBC   (FP),Y

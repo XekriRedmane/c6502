@@ -163,13 +163,9 @@ ckd10:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
-   LDA   HARGS+17
-   SBC   #$FF
+   SEC
    LDA   HARGS+18
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+19
    SBC   #$00
    LDA   HARGS+20
@@ -488,8 +484,7 @@ check:
    STA   HARGS
    JSR   udivmod8
    LDA   v4
-   CLC
-   SBC   #$01
+   CMP   #$02
    LDA   v4+1
    SBC   #$00
    LDA   v4+2

@@ -36,10 +36,9 @@ clear_page1:
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDA   #$22
-   CLC
+   LDA   #$21
    LDY   #$02
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -249,10 +248,9 @@ clear_page1:
    INY
    STA   (FP),Y
 .loop@3_start:
-   LDA   #$0C
-   CLC
+   LDA   #$0B
    LDY   #$26
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

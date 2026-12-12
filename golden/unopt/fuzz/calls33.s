@@ -814,9 +814,8 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CLC
-   SBC   g1
+   LDA   #$FE
+   CMP   g1
    LDA   #$00
    SBC   g1+1
    LDA   #$00

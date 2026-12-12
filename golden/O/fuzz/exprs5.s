@@ -200,11 +200,9 @@ ckd10:
    LDA   #$7F
    ADC   __local_ckd10__0
    TAX
-   LDA   __local_ckd10__v5
-   CLC
-   SBC   #$FF
+   SEC
    LDA   __local_ckd10__2
-   SBC   #$7F
+   SBC   #$80
    TYA
    SBC   #$00
    TXA

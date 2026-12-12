@@ -338,20 +338,11 @@ check:
    STA   __local_check__fail_0
 .if_end@20:
    LDY   #$00
-   LDA   v0
-   CLC
-   SBC   #$FF
+   SEC
    TYA
-   SBC   #$FF
    TYA
-   SBC   #$FF
+   SBC   #$80
    TYA
-   SBC   #$7F
-   TYA
-   SBC   #$00
-   TYA
-   ROL
-   CLC
    SBC   #$00
    TYA
    ROL

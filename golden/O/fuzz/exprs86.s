@@ -426,9 +426,8 @@ check:
    LDA   #$00
    STA   __local_check__fail_1
 .if_end@20:
-   LDA   #$FF
-   CLC
-   SBC   __zpabi_check__v2_0
+   LDA   #$FE
+   CMP   __zpabi_check__v2_0
    LDA   #$FF
    SBC   __zpabi_check__v2_1
    LDA   #$FF

@@ -821,8 +821,7 @@ f0:
    STA   __local_f0__ps_0
    STX   __local_f0__ps_1
    LDA   __local_f0__p2
-   CLC
-   SBC   #$64
+   CMP   #$65
    LDA   #$00
    ROL
    JSR   f3@run0

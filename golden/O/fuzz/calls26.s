@@ -453,10 +453,8 @@ f1:
    STX   __zpabi_f2__pp_1
    SEC
    JSR   f2@str0
-   LDA   #$01
-   CLC
-   SBC   __local_f1__p1
    LDA   #$00
+   CMP   __local_f1__p1
    ROL
    TAX
    LDA   __local_f1__p1

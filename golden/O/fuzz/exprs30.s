@@ -335,8 +335,7 @@ check:
 .sx_done@18:
    TAY
    LDA   v1
-   CLC
-   SBC   #$00
+   CMP   #$01
    TYA
    SBC   #$00
    LDA   #$00

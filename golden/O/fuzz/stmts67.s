@@ -682,9 +682,8 @@ f10:
    LDA   #$00
    STA   __local_f10__w19
 .loop@1_start:
-   LDA   #$02
-   CLC
-   SBC   __local_f10__w18
+   LDA   #$01
+   CMP   __local_f10__w18
    LDA   #$00
    ROL
    STA   __local_f10__1

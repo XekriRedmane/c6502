@@ -384,11 +384,9 @@ ckd11:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+17
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+18
    SBC   #$00
    LDA   HARGS+19
@@ -596,8 +594,7 @@ check:
    LDA   #$01
 .cmp_end@18:
    EOR   __local_check__v0_0
-   CLC
-   SBC   #$00
+   CMP   #$01
    LDA   __local_check__v0_1
    SBC   #$00
    LDA   __zpabi_check__v3_2

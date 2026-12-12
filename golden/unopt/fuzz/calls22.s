@@ -1909,10 +1909,9 @@ f1:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDA   #$07
-   CLC
+   LDA   #$06
    LDY   #$4D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

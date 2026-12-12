@@ -1146,29 +1146,28 @@ ckd11:
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$7F
+   SBC   #$80
    LDA   #$00
    ROL
    LDY   #$2B

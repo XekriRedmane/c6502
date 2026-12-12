@@ -503,9 +503,8 @@ check:
    LDA   #$01
 .cmp_end@16:
    STA   __local_check__1
-   LDA   #$07
-   CLC
-   SBC   __zpabi_check__v4_0
+   LDA   #$06
+   CMP   __zpabi_check__v4_0
    TYA
    SBC   __zpabi_check__v4_1
    TYA
@@ -517,8 +516,7 @@ check:
    AND   __local_check__1
    TAY
    LDA   __local_check__v1
-   CLC
-   SBC   #$01
+   CMP   #$02
    TYA
    ADC   #$00
    BEQ   .if_end@29

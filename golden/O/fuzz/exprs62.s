@@ -336,8 +336,7 @@ check:
    JSR   ckd8@run0
    TAY
    LDA   v3
-   CLC
-   SBC   #$45
+   CMP   #$46
    TYA
    ADC   #$00
    STA   __local_check__r_0

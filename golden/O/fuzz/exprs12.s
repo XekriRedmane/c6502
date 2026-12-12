@@ -226,11 +226,9 @@ ckd9:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+17
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+18
    SBC   #$00
    LDA   HARGS+19
@@ -343,11 +341,9 @@ ckd10:
 .cmp_end@3:
    AND   #$01
    STA   __local_ckd10__1
-   LDA   __local_ckd10__14
-   CLC
-   SBC   #$FF
+   SEC
    LDA   __local_ckd10__13
-   SBC   #$00
+   SBC   #$01
    LDA   __local_ckd10__12
    SBC   #$00
    LDA   __local_ckd10__11

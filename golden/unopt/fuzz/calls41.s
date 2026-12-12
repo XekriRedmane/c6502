@@ -2136,10 +2136,9 @@ f3:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$64
-   CLC
+   LDA   #$63
    LDY   #$0D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

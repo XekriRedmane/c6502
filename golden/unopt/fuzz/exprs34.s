@@ -1969,11 +1969,9 @@ check:
 .sx_done@76:
    INY
    STA   (FP),Y
-   LDA   #$01
-   CLC
-   SBC   #$FF
+   SEC
    LDA   #$00
-   SBC   #$7F
+   SBC   #$80
    LDA   #$00
    SBC   #$00
    LDA   #$00

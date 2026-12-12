@@ -56,11 +56,9 @@ __local_ckd11__4	EQU	$8C
 ckd8:
    SUBROUTINE
 
-   LDA   v3
-   CLC
-   SBC   #$FF
+   SEC
    LDA   v3+1
-   SBC   #$7F
+   SBC   #$80
    LDA   #$00
    ROL
    CMP   #$01
@@ -362,16 +360,7 @@ check:
    STA   __local_check__3
    STA   HARGS+4
    JSR   asl32
-   LDA   HARGS+7
-   AND   #$07
-   STA   __local_check__0
-   LDA   #$00
    CLC
-   SBC   HARGS+5
-   LDA   #$00
-   SBC   HARGS+6
-   LDA   #$00
-   SBC   __local_check__0
    LDA   #$00
    ROL
    EOR   #$FF

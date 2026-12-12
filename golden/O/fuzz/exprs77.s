@@ -390,12 +390,7 @@ ckd11:
    STA   HARGS
    LDA   v1
    JSR   umul8x8
-   TAY
-   LDA   HARGS+1
-   CLC
-   SBC   #$FF
-   TYA
-   SBC   #$00
+   CMP   #$01
    LDA   #$00
    ROL
    CMP   #$01

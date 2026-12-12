@@ -367,8 +367,7 @@ f0:
    STA   HARGS+2
    LDA   __zpabi_f0__p1_1
    JSR   f0@run0
-   CLC
-   SBC   #$45
+   CMP   #$46
    LDA   HARGS+7
    SBC   #$00
    JSR   f3

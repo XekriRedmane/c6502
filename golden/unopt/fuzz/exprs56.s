@@ -2176,10 +2176,9 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$59
-   CLC
+   LDA   #$58
    LDY   #$A6
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$89
    INY
    SBC   (FP),Y

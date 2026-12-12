@@ -207,8 +207,7 @@ f0:
    PHP
    SEI
    LDA   __zpabi_f0__p1_0
-   CLC
-   SBC   #$E8
+   CMP   #$E9
    LDA   __zpabi_f0__p1_1
    SBC   #$03
    LDA   __zpabi_f0__p1_2

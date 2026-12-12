@@ -87,13 +87,9 @@ ckd8:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
-   LDA   HARGS+17
-   SBC   #$FF
+   SEC
    LDA   HARGS+18
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+19
    SBC   #$00
    LDA   HARGS+20
@@ -270,13 +266,9 @@ ckd11:
    LDA   #$00
    ADC   #$00
    STA   __local_ckd11__0
-   LDA   __local_ckd11__7
-   CLC
-   SBC   #$FF
-   LDA   __local_ckd11__6
-   SBC   #$FF
+   SEC
    TYA
-   SBC   #$00
+   SBC   #$01
    TXA
    SBC   #$00
    PLA

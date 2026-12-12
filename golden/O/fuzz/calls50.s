@@ -238,9 +238,8 @@ f3:
    ORA   g0
    STA   __local_f3__compound_literal_2
    BCC   .cond_else@2
-   LDA   #$FF
-   CLC
-   SBC   __zpabi_f3__p2_0
+   LDA   #$FE
+   CMP   __zpabi_f3__p2_0
    LDA   #$7F
    SBC   __zpabi_f3__p2_1
    LDA   #$00

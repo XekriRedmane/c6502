@@ -1732,10 +1732,9 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$03
-   CLC
+   LDA   #$02
    LDY   #$05
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

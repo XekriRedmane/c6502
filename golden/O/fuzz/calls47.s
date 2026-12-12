@@ -500,10 +500,8 @@ f3:
    EOR   #$80
    SBC   #$80
    BCC   .f3@rot@1
-   LDA   #$01
-   CLC
-   SBC   $C6
    LDA   #$00
+   CMP   $C6
    ROL
    LDX   #$00
 

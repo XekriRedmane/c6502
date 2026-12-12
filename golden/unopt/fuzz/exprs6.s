@@ -1363,10 +1363,9 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@12:
-   LDA   #$07
-   CLC
+   LDA   #$06
    LDY   #$A5
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

@@ -284,8 +284,7 @@ f0:
    AND   #$03
    TAY
    LDA   HARGS+9
-   CLC
-   SBC   #$3A
+   CMP   #$3B
    LDA   HARGS+10
    SBC   #$00
    LDA   HARGS+11

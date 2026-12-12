@@ -34,11 +34,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
-   SBC   #$FF
-   LDA   (FP),Y
-   SBC   #$00
-   LDA   #$00
+   CMP   #$01
    ROL
    INY
    STA   (FP),Y

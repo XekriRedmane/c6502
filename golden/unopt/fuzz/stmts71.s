@@ -1080,10 +1080,9 @@ f8:
    AND   #$07
    INY
    STA   (FP),Y
-   LDA   #$DD
-   CLC
+   LDA   #$DC
    LDY   #$21
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$80
    INY
    SBC   (FP),Y

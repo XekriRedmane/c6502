@@ -1870,9 +1870,8 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@17:
-   LDA   #$02
-   CLC
-   SBC   v4
+   LDA   #$01
+   CMP   v4
    LDA   #$00
    SBC   v4+1
    LDA   #$00
@@ -1982,19 +1981,7 @@ check:
    LDA   v5+3
    INY
    STA   (FP),Y
-   LDA   #$00
    CLC
-   LDY   #$47
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
    LDA   #$00
    ROL
    INY
@@ -2321,8 +2308,7 @@ check:
    INY
    STA   (FP),Y
    LDA   v4
-   CLC
-   SBC   #$07
+   CMP   #$08
    LDA   v4+1
    SBC   #$00
    LDA   v4+2

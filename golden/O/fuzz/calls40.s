@@ -336,8 +336,7 @@ f4:
    BNE   .shift_loop@12
 .shift_done@13:
    LDA   g2
-   CLC
-   SBC   #$07
+   CMP   #$08
    LDA   g2+1
    SBC   #$00
    LDA   #$00
@@ -436,15 +435,8 @@ f2:
    LDA   $80
    STA   HARGS
    JSR   udivmod16
-   LDA   HARGS+4
-   STA   $81
    LDA   HARGS+5
-   STA   $80
-   LDA   $81
-   CLC
-   SBC   #$FF
-   LDA   $80
-   SBC   #$00
+   CMP   #$01
    LDA   #$00
    ROL
    STA   $C6

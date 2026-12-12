@@ -603,14 +603,13 @@ ckd10:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
-   INY
-   LDA   (FP),Y
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
    SBC   #$00
+   INY
+   LDA   (FP),Y
+   SBC   #$01
    INY
    LDA   (FP),Y
    SBC   #$00
@@ -1138,17 +1137,16 @@ ckd11:
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$7F
+   SBC   #$80
    INY
    LDA   (FP),Y
    SBC   #$00

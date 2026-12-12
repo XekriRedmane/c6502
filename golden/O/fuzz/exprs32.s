@@ -628,9 +628,8 @@ check:
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@17:
-   LDA   #$FF
-   CLC
-   SBC   __zpabi_check__v2_0
+   LDA   #$FE
+   CMP   __zpabi_check__v2_0
    LDA   #$FF
    SBC   __zpabi_check__v2_1
    JSR   ckd8@run0

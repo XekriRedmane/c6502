@@ -957,11 +957,10 @@ ckd11:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$7F
+   SBC   #$80
    INY
    LDA   (FP),Y
    SBC   #$00

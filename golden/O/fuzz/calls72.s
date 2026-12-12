@@ -587,8 +587,8 @@ f1:
    STA   $82
    LDY   #$1D
    LDA   (FP),Y
-   CLC
-   SBC   #$00
+   SEC
+   SBC   #$01
    LDA   #$00
    ROL
    STA   $81

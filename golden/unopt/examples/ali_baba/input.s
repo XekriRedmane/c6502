@@ -638,10 +638,9 @@ clear_input_buffer:
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$78
-   CLC
+   LDA   #$77
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -1208,10 +1207,9 @@ render_input_buffer:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDA   #$78
-   CLC
+   LDA   #$77
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -7310,10 +7308,9 @@ write_disk_signature:
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$03
-   CLC
+   LDA   #$02
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -7583,10 +7580,9 @@ verify_disk_signature:
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDA   #$03
-   CLC
+   LDA   #$02
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

@@ -371,8 +371,7 @@ f20:
    EOR   #$80
    TAY
    LDA   gs7+1
-   CLC
-   SBC   #$18
+   CMP   #$19
    TYA
    SBC   #$00
    LDA   #$00

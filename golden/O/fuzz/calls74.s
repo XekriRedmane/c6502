@@ -281,9 +281,8 @@ f2:
    LDA   #$00
    ADC   $80
    STA   $80
-   LDA   #$03
-   CLC
-   SBC   $83
+   LDA   #$02
+   CMP   $83
    LDA   #$00
    SBC   $82
    LDA   #$00

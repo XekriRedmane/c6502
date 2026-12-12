@@ -243,8 +243,7 @@ main:
    SUBROUTINE
 
    LDA   gs5+3
-   CLC
-   SBC   #$01
+   CMP   #$02
    LDA   gs5+4
    SBC   #$00
    LDA   #$00

@@ -608,8 +608,7 @@ ckd10:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
-   SBC   #$7F
+   CMP   #$80
    LDY   #$0A
    LDA   (FP),Y
    SBC   #$00

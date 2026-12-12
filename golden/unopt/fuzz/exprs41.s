@@ -1906,10 +1906,9 @@ check:
    AND   #$3F
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$7F
-   CLC
+   LDA   #$7E
    LDY   #$1B
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

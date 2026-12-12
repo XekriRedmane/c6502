@@ -2409,10 +2409,9 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$07
-   CLC
+   LDA   #$06
    LDY   #$D7
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

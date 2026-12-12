@@ -240,13 +240,9 @@ ckd9:
    STY   HARGS+14
    STY   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
-   LDA   HARGS+17
-   SBC   #$FF
+   SEC
    LDA   HARGS+18
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+19
    SBC   #$00
    LDA   HARGS+20

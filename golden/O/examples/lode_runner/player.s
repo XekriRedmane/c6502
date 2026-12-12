@@ -793,9 +793,8 @@ start_digging:
 keep_digging:
    SUBROUTINE
 
-   LDA   #$80
-   CLC
-   SBC   DIG_DIRECTION
+   LDA   #$7F
+   CMP   DIG_DIRECTION
    LDA   #$00
    ROL
    STA   __local_keep_digging__6

@@ -399,9 +399,8 @@ f1:
    LDA   HARGS+2
    JSR   sfwd
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
-   LDA   #$07
-   CLC
-   SBC   __local_f1__l0_0
+   LDA   #$06
+   CMP   __local_f1__l0_0
    LDA   #$00
    SBC   __local_f1__l0_1
    LDA   #$00
@@ -632,8 +631,7 @@ f0:
    ADC   g2+3
    PHA
    TYA
-   CLC
-   SBC   #$0F
+   CMP   #$10
    TXA
    SBC   #$00
    LDA   __zpabi_f2__p0_1

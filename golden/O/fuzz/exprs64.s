@@ -171,17 +171,12 @@ ckd8:
 .cmp_end@1:
    AND   #$01
    STA   __local_ckd8__1
-   LDA   __local_ckd8__15
-   CLC
-   SBC   #$FF
-   LDA   __local_ckd8__14
-   SBC   #$FF
+   SEC
    LDA   __local_ckd8__13
-   SBC   #$FF
    LDA   __local_ckd8__12
-   SBC   #$FF
-   LDA   __local_ckd8__11
    SBC   #$00
+   LDA   __local_ckd8__11
+   SBC   #$01
    LDA   __local_ckd8__10
    SBC   #$00
    LDA   __local_ckd8__9

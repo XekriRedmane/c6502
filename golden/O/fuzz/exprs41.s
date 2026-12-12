@@ -284,8 +284,7 @@ ckd10:
    SBC   #$FF
    STA   __local_ckd10__1
    LDA   __local_ckd10__15
-   CLC
-   SBC   #$80
+   CMP   #$81
    LDA   __local_ckd10__14
    SBC   #$00
    LDA   __local_ckd10__13

@@ -121,20 +121,19 @@ ckd8:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
-   INY
-   LDA   (FP),Y
-   SBC   #$FF
-   INY
-   LDA   (FP),Y
-   SBC   #$FF
-   INY
-   LDA   (FP),Y
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
    SBC   #$00
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   INY
+   LDA   (FP),Y
+   SBC   #$00
+   INY
+   LDA   (FP),Y
+   SBC   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

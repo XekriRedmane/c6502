@@ -1287,11 +1287,10 @@ get_level_from_keyboard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    LDA   #$00
    ROL
    LDY   #$72
@@ -2557,10 +2556,9 @@ editor_initialize_disk:
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
-   LDA   #$21
-   CLC
+   LDA   #$20
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -2667,10 +2665,9 @@ editor_initialize_disk:
    LDA   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   LDA   #$0B
-   CLC
+   LDA   #$0A
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -2936,10 +2933,9 @@ editor_clear_high_scores:
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDA   #$50
-   CLC
+   LDA   #$4F
    DEY
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

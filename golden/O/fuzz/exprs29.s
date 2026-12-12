@@ -351,11 +351,9 @@ ckd10:
 .cmp_end@9:
    AND   __local_ckd10__1
    STA   __local_ckd10__1
-   LDA   __local_ckd10__16
-   CLC
-   SBC   #$FF
+   SEC
    LDA   __local_ckd10__15
-   SBC   #$7F
+   SBC   #$80
    LDA   __local_ckd10__14
    SBC   #$00
    LDA   __local_ckd10__13
@@ -421,11 +419,9 @@ ckd11:
    STA   __local_ckd11__1
    JSR   ckd10@run0
    STA   __local_ckd11__0
-   LDA   __local_ckd11__7
-   CLC
-   SBC   #$FF
+   SEC
    LDA   __local_ckd11__6
-   SBC   #$7F
+   SBC   #$80
    TYA
    SBC   #$00
    TXA

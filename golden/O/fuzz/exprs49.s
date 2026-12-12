@@ -516,14 +516,8 @@ check:
    ROL
    STA   __local_check__2
    LDA   v2
-   BMI   .sx_neg@33
+   BMI   .jcmp_skip@35
    TYA
-   JMP   .sx_done@34
-.sx_neg@33:
-   LDA   #$FF
-.sx_done@34:
-   STA   __local_check__0
-   CPY   __local_check__0
    BNE   .jcmp_skip@35
    LDA   __local_check__2
    CMP   v2

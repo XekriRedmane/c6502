@@ -387,10 +387,10 @@ check:
    SBC   __zpabi_check__v1_1
    TYA
    ROL
-   STA   __local_check__0
+   CMP   #$01
    TYA
-   CMP   __local_check__0
    ROL
+   EOR   #$01
    AND   __zpabi_check__v2_0
    BEQ   .if_end@24
    LDA   __local_check__fail

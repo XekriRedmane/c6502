@@ -595,9 +595,8 @@ check:
 .lnot_true@13:
    LDA   #$01
 .lnot_end@14:
-   STA   __local_check__0
-   LDA   #$01
-   CMP   __local_check__0
+   EOR   #$FF
+   CMP   #$FE
    JSR   ckd10@run0
    JSR   ckd10@run0
    JSR   ckd10@run0

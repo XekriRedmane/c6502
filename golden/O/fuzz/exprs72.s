@@ -435,9 +435,7 @@ check:
    STA   __local_check__2
    STA   __local_check__1
    AND   #$3F
-   STA   __local_check__0
-   LDA   #$3F
-   CMP   __local_check__0
+   CMP   #$3F
    BNE   .if_end@15
    TXA
    CMP   __local_check__1

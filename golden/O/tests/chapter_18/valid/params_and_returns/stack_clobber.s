@@ -121,7 +121,6 @@ __local_validate_one_int_struct__code_1	EQU	$9D
 __local_validate_one_int_struct__code_0	EQU	$9E
 __local_return_int_struct__0	EQU	$A2
 __local_return_int_struct__1	EQU	$A3
-__local_validate_two_int_struct__0	EQU	$A3
 __local_return_one_xmm_struct__0	EQU	$A4
 __local_validate_one_double_struct__code	EQU	$A4
 __local_validate_two_int_struct__1	EQU	$A4
@@ -130,7 +129,6 @@ __local_validate_mixed_struct__code	EQU	$A5
 __local_return_mixed_struct__0	EQU	$A6
 __local_validate_two_int_struct__i	EQU	$A6
 __local_return_mixed_struct__1	EQU	$A7
-__local_validate_irregular_stack_struct__0	EQU	$A7
 __local_validate_two_int_struct__code_1	EQU	$A7
 __local_validate_irregular_stack_struct__1	EQU	$A8
 __local_validate_two_int_struct__code_0	EQU	$A8
@@ -140,7 +138,6 @@ __local_validate_irregular_stack_struct__code_1	EQU	$AB
 __local_validate_irregular_stack_struct__code_0	EQU	$AC
 __local_validate_two_doubles_struct__code	EQU	$AC
 __local_validate_stack_bytes__0	EQU	$B0
-__local_validate_stack_struct__0	EQU	$B0
 __local_validate_stack_struct__1	EQU	$B1
 __local_return_two_int_struct__0	EQU	$B2
 __local_validate_stack_bytes__code_1	EQU	$B2
@@ -490,9 +487,6 @@ validate_two_int_struct:
    STA   __local_validate_two_int_struct__1
    LDA   #$00
    ADC   #$00
-   STA   __local_validate_two_int_struct__0
-   LDA   #$00
-   CMP   __local_validate_two_int_struct__0
    BNE   .jcmp_skip@0
    LDA   two_int_struct,X
    CMP   __local_validate_two_int_struct__1
@@ -1232,9 +1226,6 @@ validate_stack_struct:
    STA   __local_validate_stack_struct__1
    LDA   #$00
    ADC   #$00
-   STA   __local_validate_stack_struct__0
-   LDA   #$00
-   CMP   __local_validate_stack_struct__0
    BNE   .jcmp_skip@2
    LDA   stack_struct,X
    CMP   __local_validate_stack_struct__1
@@ -1461,9 +1452,6 @@ validate_irregular_stack_struct:
    STA   __local_validate_irregular_stack_struct__1
    LDA   #$00
    ADC   #$00
-   STA   __local_validate_irregular_stack_struct__0
-   LDA   #$00
-   CMP   __local_validate_irregular_stack_struct__0
    BNE   .jcmp_skip@3
    LDA   irregular_stack_struct,X
    CMP   __local_validate_irregular_stack_struct__1

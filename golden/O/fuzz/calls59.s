@@ -913,9 +913,6 @@ f1:
    LDA   #$00
    ADC   g0+4
    AND   #$3F
-   STA   $80
-   LDA   #$00
-   CMP   $80
    BNE   .cmp_true@19
    CMP   $81
    BNE   .cmp_true@19

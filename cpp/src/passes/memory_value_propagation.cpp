@@ -119,6 +119,7 @@
 #include "errors.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
 #include "passes/optimization_asm/cfg.h"
@@ -358,27 +359,6 @@ Summaries call_summaries(const ir::Program& prog, const SymbolAddrs& zp_addrs,
   return out;
 }
 
-bool writes_index_reg(const ir::Type_instruction& instr, bool y) {
-  if (y && sets_up_y(instr)) {
-    return true;
-  }
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    dst = &mov->dst;
-  } else if (const auto* inc = as<ir::Inc>(instr)) {
-    dst = &inc->dst;
-  } else if (const auto* dec = as<ir::Dec>(instr)) {
-    dst = &dec->dst;
-  } else if (const auto* pop = as<ir::Pop>(instr)) {
-    dst = &pop->dst;
-  }
-  if (dst == nullptr) {
-    return false;
-  }
-  const auto* r = as<ir::Reg>(*dst);
-  return r != nullptr && (y ? isa<ir::Y>(r->reg) : isa<ir::X>(r->reg));
-}
-
 using ReadKey = std::pair<std::size_t, long long>;
 
 struct Ctx {
@@ -538,24 +518,18 @@ void transfer_mov(const ir::Mov& instr, State& state, const Ctx& ctx) {
     dst_followed = false;
   }
   const bool src_is_reg = isa<ir::Reg>(src);
-  bool a_clobbered = false;
-  std::optional<Expr> new_a;
-  if (const auto* r = as<ir::Reg>(dst)) {
-    if (isa<ir::A>(r->reg)) {
-      if (!src_is_reg) {
-        new_a = sexpr;
-      }
-      a_clobbered = true;
-    }
-  } else if (!src_is_reg) {
-    new_a = sexpr;
-    a_clobbered = true;
+  if (src == dst && !instr.is_volatile) {
+    // `asm_emit` writes nothing for it.
+    return;
   }
   if (!isa<ir::Reg>(dst)) {
     kill_writes(dst, state, ctx.zp_addrs);
   }
-  if (a_clobbered) {
-    state.a_value = new_a;
+  if (writes_a(instr)) {
+    // A load, or a move into memory through `LDA`, leaves the source in
+    // A, and a move from X or Y through `TXA` / `TYA` leaves a value this
+    // doesn't follow.
+    state.a_value = src_is_reg ? std::nullopt : sexpr;
   }
   if (!dst_followed) {
     return;
@@ -592,6 +566,9 @@ void transfer(const ir::Type_instruction& instr, std::optional<std::size_t> pos,
       }
       return;
     }
+  }
+  if (writes_a(instr)) {
+    state.a_value.reset();
   }
   switch (ir::kind(instr)) {
     case K::Call:
@@ -643,11 +620,8 @@ void transfer(const ir::Type_instruction& instr, std::optional<std::size_t> pos,
       bump_index_tokens(pos, state, ctx);
       return;
     }
-    case K::Compare:
-    case K::Push:
-      bump_index_tokens(pos, state, ctx);
-      return;
     default:
+      bump_index_tokens(pos, state, ctx);
       return;
   }
 }
@@ -1332,10 +1306,10 @@ void rewrite_function(ir::Function& fn, const AsmContext& actx, const SymbolAddr
   ctx.x_tokens.assign(n, 0);
   ctx.y_tokens.assign(n, 0);
   for (std::size_t i = 0; i < n; ++i) {
-    if (writes_index_reg(fn.instructions[i], false)) {
+    if (writes_x(fn.instructions[i])) {
       ctx.x_tokens[i] = static_cast<long long>(i) + 1;
     }
-    if (writes_index_reg(fn.instructions[i], true)) {
+    if (writes_y(fn.instructions[i])) {
       ctx.y_tokens[i] = static_cast<long long>(i) + 1;
     }
   }

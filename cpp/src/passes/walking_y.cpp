@@ -85,6 +85,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_licm.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
@@ -181,13 +182,6 @@ YUse y_use(const ir::Type_instruction& ins) {
   return YUse::kZeroSetup;
 }
 
-// Returns whether the N and Z that `ins` leaves came from its `LDY #0`
-// setup, which is so for a store, where the access itself sets no flag.
-bool flags_from_setup(const ir::Type_instruction& ins) {
-  const auto* mov = as<ir::Mov>(ins);
-  return mov != nullptr && zero_setup(mov->dst);
-}
-
 void drop_setups(ir::Type_instruction& ins) {
   for_each_operand_mut(ins, [](ir::Type_operand& op) {
     if (const auto* ind = as<ir::Indirect>(op); ind != nullptr && ind->offset == 0) {
@@ -196,6 +190,17 @@ void drop_setups(ir::Type_instruction& ins) {
       op = ir::IndirectZpY{.address = z->address};
     }
   });
+}
+
+// Returns whether `drop_setups` changes the N and Z that `ins` leaves,
+// by the effects of the code `asm_emit` writes for each. They change
+// for a store, whose `LDY #0` is the last write of N and Z.
+bool flags_from_setup(const ir::Type_instruction& ins) {
+  ir::Type_instruction stepped = ins;
+  drop_setups(stepped);
+  const Effects before = effects(ins);
+  const Effects after = effects(stepped);
+  return (before.writes & kLocNZ) != (after.writes & kLocNZ) || before.nz != after.nz;
 }
 
 }  // namespace

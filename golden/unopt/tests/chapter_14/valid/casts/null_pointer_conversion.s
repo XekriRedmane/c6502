@@ -388,7 +388,6 @@ main:
    BNE   .cmp_true@7
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@7
    LDA   #$00
    JMP   .cmp_end@8

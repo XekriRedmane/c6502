@@ -732,7 +732,6 @@ main:
 .if_else@8:
    LDY   #$28
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y

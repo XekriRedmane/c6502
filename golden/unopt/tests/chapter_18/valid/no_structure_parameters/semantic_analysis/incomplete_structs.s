@@ -1149,11 +1149,9 @@ use_struct_pointers:
 
    LDY   #$0A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@25
 .thread@3:
    LDA   #$00

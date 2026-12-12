@@ -1129,27 +1129,21 @@ test_for_loop:
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    LDA   #$00
    JMP   .cmp_end@19

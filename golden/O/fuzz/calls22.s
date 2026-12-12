@@ -798,7 +798,6 @@ f0:
    ROL
    AND   #$07
    TAX
-   CPX   #$00
    BEQ   .shift_done@14
 .shift_loop@13:
    LSR   $C0

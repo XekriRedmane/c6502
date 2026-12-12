@@ -1016,8 +1016,7 @@ f2:
    LDA   HARGS+8
    STA   $C1
    LDA   #$07
-   SEC
-   SBC   $C4
+   CMP   $C4
    LDA   #$00
    ROL
    STA   $80

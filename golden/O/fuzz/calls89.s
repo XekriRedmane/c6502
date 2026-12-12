@@ -511,9 +511,9 @@ f1:
    CLC
    ADC   $C2
    STA   g2
-   LDA   g2+1
-   ADC   #$00
-   STA   g2+1
+   BCC   .carry_inc@2
+   INC   g2+1
+.carry_inc@2:
    SEC
    LDA   SSP
    SBC   #$04
@@ -710,7 +710,6 @@ f0:
    LDA   $81
    AND   #$07
    TAX
-   CPX   #$00
    BEQ   .shift_done@11
 .shift_loop@10:
    ASL   $83

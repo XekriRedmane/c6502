@@ -778,7 +778,6 @@ play_sound:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9

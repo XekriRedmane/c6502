@@ -433,7 +433,6 @@ main:
    STA   (DPTR),Y
    LDY   #$46
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
@@ -824,7 +823,6 @@ main:
    STA   (DPTR),Y
    LDY   #$82
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y

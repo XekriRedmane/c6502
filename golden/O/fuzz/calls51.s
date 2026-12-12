@@ -452,10 +452,8 @@ f2:
    AND   $C4
    STA   $81
    LDA   $86
-   CMP   #$00
    BNE   .thread@0
    LDA   $87
-   CMP   #$00
    BNE   .thread@0
    LDA   $88
    CMP   $C2

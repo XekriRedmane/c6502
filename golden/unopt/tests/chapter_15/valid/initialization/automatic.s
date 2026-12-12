@@ -202,15 +202,12 @@ test_simple:
    BNE   .thread@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
@@ -319,15 +316,12 @@ test_simple:
    BNE   .thread@1
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@1
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@1
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@1
    DEY
    LDA   (FP),Y
@@ -762,27 +756,21 @@ test_partial:
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@9
 .thread@3:
    LDA   #$00
@@ -887,19 +875,15 @@ test_partial:
    BNE   .thread@4
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@4
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@4
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@4
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@12
 .thread@4:
    LDA   #$00
@@ -2236,27 +2220,21 @@ test_non_constant:
    BNE   .thread@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@6
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@6
    DEY
    LDA   (FP),Y
@@ -3247,15 +3225,12 @@ test_type_conversion:
    BNE   .thread@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@10
    DEY
    LDA   (FP),Y
@@ -3271,7 +3246,6 @@ test_type_conversion:
    BNE   .thread@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@48
 .thread@10:
    LDA   #$00
@@ -3364,15 +3338,12 @@ test_type_conversion:
    BNE   .thread@11
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@11
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@11
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@11
    DEY
    LDA   (FP),Y

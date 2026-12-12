@@ -62,21 +62,35 @@ bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 bool y_dead_at(Instrs instrs, std::size_t idx);
 bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
-// Returns whether `instr` reads A, as a source, by a read-modify-write
-// of `dst = A`, or by `BIT`.
+// Returns whether `instr` reads X (`reg` 'X') or Y (`reg` 'Y') as a
+// source, as the index of an `IndexedData` operand, as the offset of an
+// `IndirectY` / `IndirectZpY` operand, by `INX` / `DEX`, or as a call's
+// argument. The register allocator reads registers with this, because
+// it runs on forms the emitter rejects, such as `Add(Pseudo, Pseudo)`,
+// which `effects` takes to read every register.
+bool operands_read_index_reg(const asm_ast::Type_instruction& instr, char reg);
+// Returns whether X or Y is dead at `instrs[idx]`, by the walk of
+// `x_dead_at` with the reads of `operands_read_index_reg`.
+bool index_reg_dead_before_allocation(Instrs instrs, const LabelMap& labels, std::size_t idx,
+                                      char reg);
+
+// Returns whether the code `asm_emit` writes for `instr` reads A before
+// it writes it (asm_effects.h). A call or tail call reads the registers
+// in its `reg_args`, and a return the ones its `save_*` flags name.
 bool reads_a(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes A without reading it first, by the
 // code `asm_emit` writes for it (asm_effects.h). A `Call` counts even
 // when it passes an argument in A.
 bool kills_a(const asm_ast::Type_instruction& instr);
-// Returns whether `instr` reads X, as a source, as the index of an
-// `IndexedData` operand, or by `INX` / `DEX`.
+// Returns whether the code for `instr` reads X before it writes it, as
+// `reads_a` does for A.
 bool reads_x(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes X without reading it first. A call
 // does, unless the callee preserves X.
 bool kills_x(const asm_ast::Type_instruction& instr);
-// Returns whether `instr` reads Y, with the shapes of `reads_x` and the
-// `IndirectY` / `IndirectZpY` operands, which take Y as their offset.
+// Returns whether the code for `instr` reads Y before it writes it. The
+// `IndirectY` and `IndirectZpY` operands take Y as their offset, and
+// an `LDY #off` setup writes Y before the access it serves.
 bool reads_y(const asm_ast::Type_instruction& instr);
 // Returns whether `instr` writes Y without reading it first, counting
 // the `LDY #off` that an operand's setup is written with.
@@ -121,9 +135,10 @@ bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
 // Returns whether the carry flag at `instrs[idx]` is dead: on every path
 // forward something writes C before anything reads it. The readers are
-// ADC, SBC, ROL, ROR, BCC, BCS, and a carry-flag return. A branch on N,
-// Z, or V doesn't read C. A `JMP` out of the function (a tail call)
-// writes C as a `Call` does.
+// BCC, BCS, and the instructions whose code reads C (asm_effects.h),
+// such as ADC, SBC, ROL, ROR, a carry-flag return, and a call that
+// passes an argument in C. A branch on N, Z, or V doesn't read C. A
+// `JMP` out of the function (a tail call) ends the path.
 bool c_dead_at(Instrs instrs, std::size_t idx);
 bool c_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 

@@ -163,11 +163,9 @@ main:
    STA   (DPTR),Y
    LDY   #$0C
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@2
 .thread@0:
    LDA   #$00

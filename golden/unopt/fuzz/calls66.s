@@ -1801,7 +1801,7 @@ f0:
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   JMP   .if_end@13
+   JMP   .thread@0
 .if_else@14:
    LDY   #$21
    LDA   (FP),Y
@@ -1820,13 +1820,13 @@ f0:
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-.if_end@13:
    LDA   #$00
    CMP   #$7F
    BNE   .cmp_end@24
    LDA   #$FF
    CMP   #$FF
    BEQ   .cmp_true@23
+.thread@0:
    LDA   #$00
    JMP   .cmp_end@24
 .cmp_true@23:

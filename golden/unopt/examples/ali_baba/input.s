@@ -1055,7 +1055,6 @@ draw_input_options:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@2
    LDA   #$00
    JMP   .cmp_end@3
@@ -1457,7 +1456,6 @@ validate_input:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@4
    LDA   #$00
    JMP   .cmp_end@5
@@ -1725,7 +1723,6 @@ input_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -1848,7 +1845,6 @@ input_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@12
    LDA   #$00
    JMP   .cmp_end@13
@@ -8277,7 +8273,6 @@ transfer_game_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@95
    LDA   #$00
    JMP   .cmp_end@96
@@ -8332,7 +8327,6 @@ transfer_game_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@97
    LDA   #$00
    JMP   .cmp_end@98

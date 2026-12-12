@@ -582,27 +582,21 @@ test_get_struct_ptr:
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@10
    LDA   #$00
    JMP   .cmp_end@11
@@ -887,31 +881,24 @@ test_get_struct_pointer_member:
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    LDA   #$00
    JMP   .cmp_end@17
@@ -1031,27 +1018,21 @@ test_get_struct_pointer_member:
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@19
    LDA   #$00
    JMP   .cmp_end@20

@@ -83,11 +83,9 @@ pass_string_args:
 
    LDY   #$30
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
@@ -107,11 +105,9 @@ pass_string_args:
    BNE   .or_true@0
    LDY   #$32
    LDA   (FP),Y
-   CMP   #$00
    BNE   .thread@1
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@3
 .thread@1:
    LDA   #$00

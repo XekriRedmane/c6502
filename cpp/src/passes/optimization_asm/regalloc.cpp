@@ -315,7 +315,7 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
       if (from >= all.size()) {
         continue;
       }
-      if (!(reg == 'X' ? x_dead_at(all, labels, from) : y_dead_at(all, labels, from))) {
+      if (!index_reg_dead_before_allocation(all, labels, from, reg)) {
         return true;
       }
     }

@@ -1032,7 +1032,6 @@ pass_xmm_union_in_memory:
    BNE   .pass_xmm_union_in_memory@jthread@2
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .if_end@42
 .pass_xmm_union_in_memory@jthread@2:
    LDX   #$00
@@ -1105,13 +1104,12 @@ pass_xmm_union_in_memory:
    LDA   __local_pass_xmm_union_in_memory__3
    BNE   .lb_skip@7
    LDA   __local_pass_xmm_union_in_memory__4
-   BNE   .lb_skip@7
+   BNE   .pass_xmm_union_in_memory@jthread@3
    LDA   __local_pass_xmm_union_in_memory__5
    BNE   .pass_xmm_union_in_memory@jthread@3
    LDA   __local_pass_xmm_union_in_memory__6
    BNE   .pass_xmm_union_in_memory@jthread@3
    LDA   __local_pass_xmm_union_in_memory__7
-   CMP   #$00
    BNE   .pass_xmm_union_in_memory@jthread@3
    CLC
    LDA   FP
@@ -1159,7 +1157,6 @@ pass_xmm_union_in_memory:
    LDA   __local_pass_xmm_union_in_memory__6
    BNE   .pass_xmm_union_in_memory@jthread@3
    LDA   __local_pass_xmm_union_in_memory__7
-   CMP   #$00
    BEQ   .if_end@45
 .pass_xmm_union_in_memory@jthread@3:
    LDX   #$00
@@ -1232,13 +1229,12 @@ pass_xmm_union_in_memory:
    LDA   __local_pass_xmm_union_in_memory__3
    BNE   .lb_skip@8
    LDA   __local_pass_xmm_union_in_memory__4
-   BNE   .lb_skip@8
+   BNE   .pass_xmm_union_in_memory@jthread@4
    LDA   __local_pass_xmm_union_in_memory__5
    BNE   .pass_xmm_union_in_memory@jthread@4
    LDA   __local_pass_xmm_union_in_memory__6
    BNE   .pass_xmm_union_in_memory@jthread@4
    LDA   __local_pass_xmm_union_in_memory__7
-   CMP   #$00
    BNE   .pass_xmm_union_in_memory@jthread@4
    CLC
    LDA   FP
@@ -1286,7 +1282,6 @@ pass_xmm_union_in_memory:
    LDA   __local_pass_xmm_union_in_memory__6
    BNE   .pass_xmm_union_in_memory@jthread@4
    LDA   __local_pass_xmm_union_in_memory__7
-   CMP   #$00
    BEQ   .if_end@48
 .pass_xmm_union_in_memory@jthread@4:
    LDX   #$00
@@ -1367,7 +1362,6 @@ pass_xmm_union_in_memory:
    LDA   __local_pass_xmm_union_in_memory__6
    BNE   .pass_xmm_union_in_memory@jthread@5
    LDA   __local_pass_xmm_union_in_memory__7
-   CMP   #$00
    BNE   .pass_xmm_union_in_memory@jthread@5
    CLC
    LDA   FP
@@ -1676,7 +1670,6 @@ pass_borderline_xmm_union:
    BNE   .pass_borderline_xmm_union@jthread@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .if_end@70
 .pass_borderline_xmm_union@jthread@3:
    LDX   #$00
@@ -1749,13 +1742,12 @@ pass_borderline_xmm_union:
    LDA   __local_pass_borderline_xmm_union__3
    BNE   .lb_skip@16
    LDA   __local_pass_borderline_xmm_union__4
-   BNE   .lb_skip@16
+   BNE   .pass_borderline_xmm_union@jthread@4
    LDA   __local_pass_borderline_xmm_union__5
    BNE   .pass_borderline_xmm_union@jthread@4
    LDA   __local_pass_borderline_xmm_union__6
    BNE   .pass_borderline_xmm_union@jthread@4
    LDA   __local_pass_borderline_xmm_union__7
-   CMP   #$00
    BNE   .pass_borderline_xmm_union@jthread@4
    CLC
    LDA   FP
@@ -1803,7 +1795,6 @@ pass_borderline_xmm_union:
    LDA   __local_pass_borderline_xmm_union__6
    BNE   .pass_borderline_xmm_union@jthread@4
    LDA   __local_pass_borderline_xmm_union__7
-   CMP   #$00
    BEQ   .if_end@73
 .pass_borderline_xmm_union@jthread@4:
    LDX   #$00
@@ -1884,7 +1875,6 @@ pass_borderline_xmm_union:
    LDA   __local_pass_borderline_xmm_union__6
    BNE   .pass_borderline_xmm_union@jthread@5
    LDA   __local_pass_borderline_xmm_union__7
-   CMP   #$00
    BNE   .pass_borderline_xmm_union@jthread@5
    CLC
    LDA   FP

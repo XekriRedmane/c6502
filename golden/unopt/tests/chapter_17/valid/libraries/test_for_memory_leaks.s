@@ -27,7 +27,6 @@ lots_of_args:
 
    LDY   #$28
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
@@ -65,7 +64,6 @@ lots_of_args:
 .if_end@0:
    LDY   #$2A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
@@ -103,7 +101,6 @@ lots_of_args:
 .if_end@1:
    LDY   #$2C
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
@@ -141,7 +138,6 @@ lots_of_args:
 .if_end@2:
    LDY   #$2E
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
@@ -179,7 +175,6 @@ lots_of_args:
 .if_end@3:
    LDY   #$30
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
@@ -217,7 +212,6 @@ lots_of_args:
 .if_end@4:
    LDY   #$32
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y
@@ -255,7 +249,6 @@ lots_of_args:
 .if_end@5:
    LDY   #$34
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
@@ -293,7 +286,6 @@ lots_of_args:
 .if_end@6:
    LDY   #$36
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
@@ -331,7 +323,6 @@ lots_of_args:
 .if_end@7:
    LDY   #$38
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
@@ -369,7 +360,6 @@ lots_of_args:
 .if_end@8:
    LDY   #$3A
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y
@@ -407,7 +397,6 @@ lots_of_args:
 .if_end@9:
    LDY   #$3C
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
@@ -445,7 +434,6 @@ lots_of_args:
 .if_end@10:
    LDY   #$3E
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@33
    DEY
    LDA   (FP),Y
@@ -483,7 +471,6 @@ lots_of_args:
 .if_end@11:
    LDY   #$40
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
@@ -521,7 +508,6 @@ lots_of_args:
 .if_end@12:
    LDY   #$42
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y

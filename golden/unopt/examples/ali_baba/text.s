@@ -375,7 +375,6 @@ num_to_decimal:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -1592,7 +1591,6 @@ display_message:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    LDA   #$00
    JMP   .cmp_end@19
@@ -1629,7 +1627,6 @@ display_message:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21
@@ -1819,7 +1816,6 @@ display_message_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@24
    LDA   #$00
    JMP   .cmp_end@25

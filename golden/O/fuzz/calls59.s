@@ -600,11 +600,6 @@ f2:
    LDA   $C1
    ORA   g0+2
    STA   $84
-   LDA   $C0
-   ORA   g0+3
-   STA   $83
-   LDA   g0+4
-   STA   $82
    LDA   $89
    CLC
    ADC   $81
@@ -615,13 +610,6 @@ f2:
    TYA
    ADC   $84
    STA   $84
-   TYA
-   ADC   $83
-   STA   $83
-   TYA
-   ADC   $82
-   AND   #$3F
-   STA   $82
    LDA   $8D
    CLC
    ADC   $81
@@ -632,10 +620,6 @@ f2:
    LDA   $8B
    ADC   $84
    STA   $84
-   LDA   $8A
-   ADC   $83
-   TYA
-   ADC   $82
    LDA   $81
    LDY   #$07
    STA   (FP),Y

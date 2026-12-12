@@ -11191,7 +11191,6 @@ consider_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@207
    LDA   #$00
    JMP   .cmp_end@208
@@ -12365,7 +12364,6 @@ determine_guard_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@234
    LDA   #$00
    JMP   .cmp_end@235

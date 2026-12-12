@@ -630,8 +630,7 @@ f2:
    ADC   #$00
    STA   $82
    LDA   #$06
-   SEC
-   SBC   $C0
+   CMP   $C0
    LDA   #$00
    ROL
    STA   $80

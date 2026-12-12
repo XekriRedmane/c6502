@@ -498,10 +498,8 @@ main:
    RTS
 .if_end@3:
    LDA   y+3
-   CMP   #$00
    BNE   .cmp_true@9
    LDA   y+2
-   CMP   #$00
    BNE   .cmp_true@9
    LDA   y+1
    CMP   #$FF

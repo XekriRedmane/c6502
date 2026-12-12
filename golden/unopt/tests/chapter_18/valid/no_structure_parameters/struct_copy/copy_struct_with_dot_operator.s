@@ -4348,7 +4348,6 @@ test_copy_from_conditional:
    BNE   .cmp_true@117
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@117
    LDA   #$00
    JMP   .cmp_end@118

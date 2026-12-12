@@ -695,7 +695,6 @@ find_index_of_page_table:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -1188,7 +1187,6 @@ get_next_code_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@15
    LDA   #$00
    JMP   .cmp_end@16
@@ -2365,7 +2363,6 @@ get_next_code_byte2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@25
    LDA   #$00
    JMP   .cmp_end@26

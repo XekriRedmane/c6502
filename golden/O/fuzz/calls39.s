@@ -513,7 +513,6 @@ f1:
    LDA   $C2
    STA   $86
    LDX   $C0
-   CPX   #$00
    BEQ   .shift_done@8
 .shift_loop@7:
    ASL   $85

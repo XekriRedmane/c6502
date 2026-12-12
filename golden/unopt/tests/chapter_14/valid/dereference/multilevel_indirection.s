@@ -459,27 +459,21 @@ main:
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@9
    LDA   #$00
    JMP   .cmp_end@10
@@ -1142,27 +1136,21 @@ main:
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@30
    LDA   #$00
    JMP   .cmp_end@31
@@ -1433,27 +1421,21 @@ main:
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@36
    LDA   #$00
    JMP   .cmp_end@37

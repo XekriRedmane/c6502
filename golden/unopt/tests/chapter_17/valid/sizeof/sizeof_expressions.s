@@ -42,7 +42,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .if_end@0
+   BEQ   .vthread@0
    LDX   #$00
    LDA   #$02
 
@@ -69,20 +69,12 @@ main:
    TAX
    PLA
    RTS
-.if_end@0:
-   LDA   #$01
-   CMP   #$01
-   BNE   .cmp_true@2
-   LDA   #$00
-.cmp_true@2:
-   INY
-   STA   (FP),Y
+.vthread@0:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
+   STA   (FP),Y
    ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
@@ -279,7 +271,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .vthread@0
+   BEQ   .vthread@1
    LDX   #$00
    LDA   #$06
 
@@ -306,7 +298,7 @@ main:
    TAX
    PLA
    RTS
-.vthread@0:
+.vthread@1:
    LDA   #$00
    INY
    STA   (FP),Y

@@ -1172,7 +1172,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@30
    LDA   #$00
    JMP   .cmp_end@31
@@ -1409,7 +1408,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@34
    LDA   #$00
    JMP   .cmp_end@35
@@ -1646,7 +1644,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@38
    LDA   #$00
    JMP   .cmp_end@39

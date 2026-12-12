@@ -1113,7 +1113,6 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21
@@ -2124,7 +2123,6 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@36
    LDA   #$00
    JMP   .cmp_end@37

@@ -1816,27 +1816,21 @@ test_non_constant_and_type_conversion:
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    LDA   #$00
    JMP   .cmp_end@15
@@ -2141,27 +2135,21 @@ test_non_constant_and_type_conversion:
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21

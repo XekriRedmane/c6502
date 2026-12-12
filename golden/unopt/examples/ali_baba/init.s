@@ -321,7 +321,6 @@ move_border_icons:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -397,7 +396,6 @@ move_border_icons:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@2
    LDA   #$00
    JMP   .cmp_end@3
@@ -822,7 +820,6 @@ anim_border_icons:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -1038,7 +1035,6 @@ border_anim_step:
 .lb_skip@2:
    LDY   #$01
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@14
    LDA   #$00
    JMP   .cmp_end@15
@@ -1283,7 +1279,6 @@ border_anim_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21

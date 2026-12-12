@@ -2792,7 +2792,6 @@ ascii_to_zchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@35
    LDA   #$00
    JMP   .cmp_end@36
@@ -3075,7 +3074,6 @@ ascii_to_zchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@41
    LDA   #$00
    JMP   .cmp_end@42
@@ -3186,7 +3184,6 @@ ascii_to_zchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@43
    LDA   #$00
    JMP   .cmp_end@44

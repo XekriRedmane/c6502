@@ -588,9 +588,9 @@ f0:
    CLC
    ADC   g1
    STA   g1
-   LDA   g1+1
-   ADC   #$00
-   STA   g1+1
+   BCC   .carry_inc@3
+   INC   g1+1
+.carry_inc@3:
    SEC
    LDA   SSP
    SBC   #$04

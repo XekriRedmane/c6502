@@ -1488,7 +1488,6 @@ evaluate_direction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@16
    LDA   #$00
    JMP   .cmp_end@17
@@ -1804,7 +1803,6 @@ evaluate_direction:
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@25
    LDA   #$00
    JMP   .cmp_end@26
@@ -3937,7 +3935,6 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@63
    LDA   #$00
    JMP   .cmp_end@64

@@ -664,7 +664,6 @@ find_mob_at_same_pos:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -1861,7 +1860,6 @@ sum_hostile_at_pos:
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    LDA   #$00
    JMP   .cmp_end@32
@@ -2506,7 +2504,6 @@ pick_random_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@44
    LDA   #$00
    JMP   .cmp_end@45
@@ -3584,7 +3581,6 @@ apply_damage:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@59
    LDA   #$00
    JMP   .cmp_end@60
@@ -6999,7 +6995,6 @@ calc_combat_strength:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@133
    LDA   #$00
    JMP   .cmp_end@134
@@ -7024,7 +7019,6 @@ calc_combat_strength:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@135
    LDA   #$00
    JMP   .cmp_end@136
@@ -7549,7 +7543,6 @@ map_value_to_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@142
    LDA   #$00
    JMP   .cmp_end@143
@@ -8979,7 +8972,6 @@ mob_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@160
    LDA   #$00
    JMP   .cmp_end@161
@@ -11256,7 +11248,6 @@ handle_event_slot:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@200
    LDA   #$00
    JMP   .cmp_end@201

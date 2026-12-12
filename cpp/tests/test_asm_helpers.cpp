@@ -141,9 +141,12 @@ TEST_CASE("c_dead_at and v_dead_at follow one flag") {
   const List tail = {ir::Jump{.target = "f"}};
   CHECK(c_dead_at(tail, 0));
   CHECK(v_dead_at(tail, 0));
-  // The compound atoms read every flag.
-  const List prologue = {ir::FunctionPrologue{.arg_bytes = 1}};
-  CHECK_FALSE(c_dead_at(prologue, 0));
+  // The prologue's frame arithmetic starts with `CLC`, so it writes C and
+  // V without reading them.
+  const List prologue = {ir::FunctionPrologue{.arg_bytes = 1}, ir::Add{.src = imm(1), .dst = kA},
+                         ret()};
+  CHECK(c_dead_at(prologue, 0));
+  CHECK(v_dead_at(prologue, 0));
 }
 
 TEST_CASE("c_dead_at: test_carry_return.py::TestCarryLiveAtReturn::test_liveness") {

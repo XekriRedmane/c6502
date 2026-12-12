@@ -531,7 +531,6 @@ main:
 .lb_skip@4:
    LDY   #$2E
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@1
    DEY
    LDA   (FP),Y
@@ -1352,7 +1351,6 @@ main:
 .lb_skip@1:
    LDY   #$A0
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
@@ -1375,7 +1373,6 @@ main:
    BNE   .or_true@7
    LDY   #$AA
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y

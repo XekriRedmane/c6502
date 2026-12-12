@@ -1049,31 +1049,24 @@ main:
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@24
    LDA   #$00
    JMP   .cmp_end@25

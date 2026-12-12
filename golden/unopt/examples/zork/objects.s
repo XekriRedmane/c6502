@@ -404,7 +404,6 @@ remove_obj:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -1235,7 +1234,6 @@ store_and_branch_on:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -2217,7 +2215,6 @@ instr_test_attr:
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@15
    LDA   #$00
    JMP   .cmp_end@16
@@ -3999,7 +3996,6 @@ instr_get_next_prop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@28
    LDA   #$00
    JMP   .cmp_end@29

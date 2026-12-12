@@ -779,7 +779,6 @@ main:
    BNE   .shift_loop@9
    INY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@11
    DEY
    LDA   (FP),Y

@@ -2066,7 +2066,6 @@ find_first_pc:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@18
    LDA   #$00
    JMP   .cmp_end@19
@@ -2268,7 +2267,6 @@ find_next_pc:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BEQ   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21

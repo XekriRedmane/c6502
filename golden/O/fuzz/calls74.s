@@ -219,8 +219,7 @@ f2:
    ROL
    STA   $81
    LDA   g1
-   SEC
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    ROL
    STA   $80

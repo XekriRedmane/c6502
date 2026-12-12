@@ -313,31 +313,24 @@ modify_simple_struct:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    LDA   #$00
    JMP   .cmp_end@4
@@ -884,27 +877,21 @@ modify_nested_struct:
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@14
    LDA   #$00
    JMP   .cmp_end@15
@@ -1134,27 +1121,21 @@ modify_nested_struct:
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@22
    LDA   #$00
    JMP   .cmp_end@23
@@ -1430,27 +1411,21 @@ modify_nested_struct:
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@31
    LDA   #$00
    JMP   .cmp_end@32
@@ -1683,27 +1658,21 @@ modify_nested_struct:
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@39
    LDA   #$00
    JMP   .cmp_end@40

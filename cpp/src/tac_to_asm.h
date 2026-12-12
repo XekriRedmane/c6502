@@ -24,6 +24,12 @@ using PinnedCopies = OrderedMap<std::string, passes::NameSet>;
 // (`slot_sharing.slot_aliases`).
 using SlotAliases = OrderedMap<std::string, std::string>;
 
+// The registers that hold a function's return value, byte 0 first, for
+// each function that returns its value in an order other than the
+// default (`return_order.h`). An entry is a permutation of the default,
+// such as "XA" for a 2-byte value or "AYX" for a 3-byte one.
+using ReturnOrders = OrderedMap<std::string, std::string>;
+
 // The options of `translate_program` after the tables. A null pointer
 // stands for an empty table.
 struct Options {
@@ -44,6 +50,7 @@ struct Options {
   const passes::Bindings* bindings = nullptr;
   const PinnedCopies* pinned_copies = nullptr;
   const SlotAliases* slot_aliases = nullptr;
+  const ReturnOrders* return_orders = nullptr;
 };
 
 // Returns the asm program of `prog`. `symbols` is the symbol table

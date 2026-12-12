@@ -214,6 +214,17 @@ TEST_CASE("tac_sim: structs and unions") {
             "long main(void) { union u v; v.w = 0; v.b = 5; return v.w; }") == Int(5));
 }
 
+TEST_CASE("tac_sim: a struct member that is a struct is loaded whole") {
+  // `c.at` is a `Load` into a struct temporary.
+  CHECK(run("struct cell { unsigned char x, y; };\n"
+            "struct coded { struct cell at; unsigned char code; };\n"
+            "struct cell find(unsigned char a) {\n"
+            "    struct coded c = {{a, 2}, 3};\n"
+            "    return c.at;\n"
+            "}\n"
+            "int main(void) { struct cell f = find(5); return f.x * 10 + f.y; }") == Int(52));
+}
+
 TEST_CASE("tac_sim: a recursion deeper than Python's limit runs") {
   CHECK(run("int f(int n) { if (n == 0) return 0; return 1 + f(n - 1); }\n"
             "int main(void) { return f(5000); }") == Int(5000));

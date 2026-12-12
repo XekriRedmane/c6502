@@ -148,6 +148,7 @@ struct Translator {
   const passes::Bindings& bindings;
   const PinnedCopies& pinned_copies;
   const SlotAliases& slot_aliases;
+  const ReturnOrders& return_orders;
 
   // The counter of `make_label`, over the whole program.
   int label_counter = 0;
@@ -231,8 +232,13 @@ struct Translator {
   bool returns_carry_struct(const std::optional<std::string>& fn_name) const;
   // Returns the symbol table's type of a variable, or null.
   const c99::Type_data_type* type_of_val(const tac::Type_val& val) const;
-  // Returns the capture of a register return into `dst_op`.
-  Instrs capture_reg_return(const ir::Type_operand& dst_op, int reg_bytes) const;
+  // Returns the capture into `dst_op` of a register return whose bytes
+  // are in the registers `order` names, byte 0 first.
+  Instrs capture_reg_return(const ir::Type_operand& dst_op, const std::string& order) const;
+  // Returns the registers that hold the `reg_bytes` bytes of the value
+  // `fn_name` returns, byte 0 first: the entry of `return_orders`, or
+  // the default "A", "AX", or "AXY".
+  std::string return_order(const std::optional<std::string>& fn_name, int reg_bytes) const;
   // Returns the number of return bytes that come back in registers.
   int reg_return_bytes(const c99::Type_data_type* ret_type, int size) const;
   int return_reg_bytes(const c99::Type_data_type& ret_type) const;
@@ -253,8 +259,8 @@ struct Translator {
   bool takes_inline_string(const std::string& name) const;
   // Returns whether `name` returns its result where the function being
   // translated returns its own. That is so when the two declared return
-  // types match, qualifiers aside, and the carry flag is part of both
-  // results or of neither.
+  // types match, qualifiers aside, the carry flag is part of both
+  // results or of neither, and both put each byte in the same register.
   bool same_return(const std::string& name) const;
   // Returns the exit `translate_ret` ends with for a result of `size`
   // bytes, with the registers and the carry that hold it marked live.

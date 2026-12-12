@@ -121,14 +121,14 @@ compute_screen_x:
    DEC   __local_compute_screen_x__2
 .carry_inc@0:
    LDX   __local_compute_screen_x__slot
+   LDA   companion_pos_hi,X
+   TAY
    LDA   companion_pos_lo,X
    SEC
    SBC   __local_compute_screen_x__sprite_xref
-   TAY
-   LDA   companion_pos_hi,X
-   SBC   __local_compute_screen_x__2
    TAX
    TYA
+   SBC   __local_compute_screen_x__2
    RTS
 
 find_active_entity:
@@ -487,8 +487,7 @@ companion_update:
    LDX   __local_companion_update__player_y
    LDY   __local_companion_update__sprite_xref
    JSR   compute_screen_x
-   STA   __local_companion_update__1
-   TAX
+   STX   __local_companion_update__1
    LDY   proj_screen_col,X
    LDA   proj_frame_idx,X
    LDX   __local_companion_update__slot
@@ -525,15 +524,13 @@ companion_update:
    LDX   __local_companion_update__player_y
    LDY   __local_companion_update__sprite_xref
    JSR   compute_screen_x
-   STA   __local_companion_update__2
-   TXA
+   STX   __local_companion_update__2
+   ORA   #$00
    BNE   .loop@1_continue
-   LDA   __local_companion_update__2
-   CMP   #$9A
+   CPX   #$9A
    BCS   .loop@1_continue
    LDA   __zpabi_companion_update__hit_max
    STA   __zpabi_entity_proximity__hit_max
-   LDX   __local_companion_update__2
    LDA   __local_companion_update__slot
    JSR   entity_proximity
    LDX   __local_companion_update__slot

@@ -342,7 +342,10 @@ compiles with no copy of the result. A bit-precise type of 3 bytes
 comes back from `HARGS+8` up, and one of 5, 6, or 7 bytes from
 `HARGS+16` up. A struct or union of 1 to 3 bytes comes back with its
 bytes in A, X, and Y in that order, and a wider one through a hidden
-pointer to the caller's storage, passed as the first argument.
+pointer to the caller's storage, passed as the first argument. Under
+`-O`, a `static` function whose address isn't taken may return its
+bytes in another order of those registers, which `optimized_stage`
+chooses by compiling the unit with each (passes/return_order.h).
 A `return_bool_in_carry` function returns its `bool` in C.
 
 ### The helpers' exchange block

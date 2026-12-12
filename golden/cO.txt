@@ -61,9 +61,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `perspective_xoff_hi`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=companion_dir=0x9000", "--defsym=companion_pos_hi=0x9002", "--defsym=companion_pos_lo=0x9004", "--defsym=companion_row=0x9006", "--defsym=companion_state=0x9008", "--defsym=draw_sprite=0x900A", "--defsym=entity_hit_row=0x900C", "--defsym=entity_hit_state=0x900E", "--defsym=floor_thresh=0x9010", "--defsym=hit_flag=0x9012", "--defsym=perspective_xoff_hi=0x9014", "--defsym=perspective_xoff_lo=0x9016", "--defsym=prng=0x9018", "-o", "prog_t"]
 status 0
-file prog_t sha256 9efe467d208e492796bf1dba86ea1af7ba7e8958bd4fd56043f20a6bfc20eae4 13048
+file prog_t sha256 e6d703834198bd948cd915349c3f008e13a6f48a83ff78e2a6c0d45f4834b5ad 13044
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 eed1a27183a32dfe32d98b73c5328e4640a9f03aa5839cbbfce5ff0b84cf80ab 39112
+file unit.o sha256 9afc5a3281e31c48a8c0c85af58794c52a30ea24e4da6bb32b7841fccbcf975e 39008
 end
 job examples/do_ascend.c
 run ["c6502", "examples/do_ascend.c", "-c", "-O", "-o", "unit.o"]
@@ -622,7 +622,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=A_mod_3=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 976b6e274d970fd2c6507fd2c30a4d3066cb9755c3a1c0ff1e4dc8d3283f0daf 44588
+file unit.o sha256 9d1a90dca344e3750ba303aed08004f3b69b92bfb5b228a68a0bc5352b3a693f 44472
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -15762,7 +15762,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) in units compiled with -O that call through a function pointer (the linker can't tell which functions such a call reaches, so it can't keep their zero-page bytes apart; compile those units without -O): ['f1', 'f2']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a05b87665fe04b9ff5dbc876a156faa4934b82c9125134225a613819d44e5d14 26352
+file unit.o sha256 e6a3336084cad0f57067220d5795e98d68594bb01be06e81f3418c3904fb4a2d 26368
 end
 job golden/fuzz/calls16.c
 run ["c6502", "golden/fuzz/calls16.c", "-c", "-O", "-o", "unit.o"]
@@ -16045,10 +16045,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 a1a51efd8c6da9897b831f13431dad48f64ba78b83edb5881aa4d68d404c2909 8116
-file prog_t sha256 00917cdede1dde81176710595cd1e764b204f80fd9e08d53d08ceb6d714a0187 9268
+file prog sha256 a8a93b131dda33bc4f8ea31b769ccd6e0d32889829afff2493d882eb143fa183 8112
+file prog_t sha256 8a59025b6e2f3203fe4881ffa7a64ca9f006c97e17621c906d85a639a840b143 9264
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 80865e5022d86949d57f4c3b8088a7bcdbec5680eb4d5bc8b75d6e29fcc03f9a 25728
+file unit.o sha256 10d6555e3f1131eafa70657bdffd76cfe0eee83ea2b77cc2b28eb46a5a7901ed 25656
 end
 job golden/fuzz/calls38.c
 run ["c6502", "golden/fuzz/calls38.c", "-c", "-O", "-o", "unit.o"]

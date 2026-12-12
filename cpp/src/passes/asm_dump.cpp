@@ -267,6 +267,10 @@ Scope::~Scope() {
   }
 }
 
+Pause::Pause() : paused_(state) { state = nullptr; }
+
+Pause::~Pause() { state = static_cast<State*>(paused_); }
+
 namespace {
 
 // Writes `header` and `fn`'s listing, or `header` and ": no change".

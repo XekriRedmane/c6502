@@ -19,6 +19,7 @@
 #include "passes/zp_local_allocation.h"
 #include "passes/zp_slot_naming.h"
 #include "tac_ast.h"
+#include "tac_to_asm.h"
 
 namespace c6502::passes {
 
@@ -56,8 +57,11 @@ struct OptimizedFront {
 // holds, and `statics` every name of static storage in the symbol table
 // before the TAC optimizer ran. `symbols` gets the carry-flag returns
 // the two choices make and the `<param>.reg` locals of `tac_to_asm`.
+// `return_orders` gives the functions that return their bytes in an
+// order other than the default (return_order.h).
 OptimizedFront optimized_front(const tac_ast::Program& tac, const c99_ast::Program& c99,
                                SymbolTable& symbols, const TypeTable& types, const ZpGlobals& zp,
-                               const NameSet& statics, const AsmContext& ctx);
+                               const NameSet& statics, const AsmContext& ctx,
+                               const tac_to_asm::ReturnOrders& return_orders = {});
 
 }  // namespace c6502::passes

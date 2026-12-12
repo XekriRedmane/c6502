@@ -24,6 +24,20 @@ class Scope {
   bool open_ = false;
 };
 
+// Turns the calling thread's dump off for the lifetime of the block, so
+// that a trial compile (return_order.h) writes nothing.
+class Pause {
+ public:
+  Pause();
+  ~Pause();
+  Pause(const Pause&) = delete;
+  Pause& operator=(const Pause&) = delete;
+
+ private:
+  // The dump that was on, as the .cpp's own state type, or null.
+  void* paused_;
+};
+
 // Writes "after <pass>" and the dumped function's instructions, one to
 // a line, or "after <pass>: no change" when they're the ones the last
 // dump wrote. Does nothing when no dump is on, or `prog` doesn't hold

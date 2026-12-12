@@ -57,6 +57,13 @@ TEST_CASE("carry_const_fold folds a compare of a known constant") {
         "Mov(Imm(0) Reg(Y) false) Inc(Reg(Y)) Compare(Reg(Y) Imm(1)) " + kRetC;
     CHECK(const_fold(text) == expect(text));
   }
+  SUBCASE("not past a store of a constant, which is written through A") {
+    // `LDA #$1F; STA arr; LDA #0; STA i; CMP #1` from yarpgen seed 900295,
+    // where the `CMP` became `SEC` from the $1F.
+    const std::string text = lda(31) + R"(Mov(Reg(A) Data("arr" 4) false) )" +
+                             R"(Mov(Imm(0) Data("i" 0) false) )" + cmp(1) + kRetC;
+    CHECK(const_fold(text) == expect(text));
+  }
 }
 
 TEST_CASE("carry_return_tails copies the tail through a jump and a fall-through") {

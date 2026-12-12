@@ -8,15 +8,18 @@
 
 #include "errors.h"
 #include "passes/abi_selection.h"
+#include "passes/asm_dump.h"
 #include "passes/inline_string.h"
 #include "passes/ir_check.h"
 #include "passes/optimization/split_tables.h"
 #include "passes/optimized_front.h"
 #include "passes/register_promises.h"
 #include "passes/replace_pseudoregisters.h"
+#include "passes/return_order.h"
 #include "passes/slot_sharing.h"
 #include "passes/translate_for_codegen.h"
 #include "passes/zp_link_metadata.h"
+#include "sim/assembler.h"
 #include "tac_to_asm.h"
 
 namespace c6502::passes {
@@ -239,14 +242,66 @@ AbiLayouts abi_layouts(const Abi& abi) {
   return out;
 }
 
+StageResult optimized_with(const tac_ast::Program& unoptimized_tac, const tac_ast::Program& tac,
+                           StageTables& tables, bool emit,
+                           const tac_to_asm::ReturnOrders& return_orders);
+
+// Returns the bytes of the functions of `r`, the result of a stage run
+// without `emit`, with each operand that names a zero-page symbol of its
+// harness symbols counted as one byte.
+long code_size(const StageResult& r) {
+  NameSet zp_names{"SSP", "FP", "HARGS", "DPTR"};
+  for (const auto& [name, addr] : r.harness_symbols) {
+    if (addr <= 0xFF) {
+      zp_names.insert(name);
+    }
+  }
+  long total = 0;
+  for (const auto& tl : r.emitted.asm_prog.top_level) {
+    if (const auto* fn = std::get_if<asm_ast::Function>(&tl)) {
+      for (const auto& ins : fn->instructions) {
+        total += sim::instruction_size(ins, &zp_names);
+      }
+    }
+  }
+  return total;
+}
+
+// Returns the return orders `choose_return_orders` finds, each trial a
+// run of the stage on a copy of `tables`, which the stage changes.
+tac_to_asm::ReturnOrders chosen_return_orders(const tac_ast::Program& unoptimized_tac,
+                                              const tac_ast::Program& tac,
+                                              const StageTables& tables) {
+  const std::vector<ReturnOrderCandidate> candidates =
+      return_order_candidates(tac, tables.c99, tables.symbols, &tables.types);
+  if (candidates.empty()) {
+    return {};
+  }
+  const MeasureOrders measure = [&](const tac_to_asm::ReturnOrders& orders) {
+    StageTables trial = tables;
+    const asm_dump::Pause pause;
+    return code_size(optimized_with(unoptimized_tac, tac, trial, /*emit=*/false, orders));
+  };
+  return choose_return_orders(candidates, return_order_groups(tac, candidates), measure);
+}
+
 }  // namespace
 
 StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_ast::Program& tac,
                             StageTables& tables, bool emit) {
+  return optimized_with(unoptimized_tac, tac, tables, emit,
+                        chosen_return_orders(unoptimized_tac, tac, tables));
+}
+
+namespace {
+
+StageResult optimized_with(const tac_ast::Program& unoptimized_tac, const tac_ast::Program& tac,
+                           StageTables& tables, bool emit,
+                           const tac_to_asm::ReturnOrders& return_orders) {
   const ZpGlobals zp = plan(unoptimized_tac, tac, tables, /*promote=*/true);
   const AsmContext ctx = context_of(zp, tables.symbols);
   OptimizedFront front = optimized_front(tac, tables.c99, tables.symbols, tables.types, zp,
-                                         tables.statics, ctx);
+                                         tables.statics, ctx, return_orders);
   const AsmContext region_ctx = ctx.with_nz_returns(front.nz_returns);
   RegionArgs region;
   region.slot_symbols = map_of(front.slot_symbols);
@@ -303,6 +358,8 @@ StageResult optimized_stage(const tac_ast::Program& unoptimized_tac, const tac_a
   }
   return out;
 }
+
+}  // namespace
 
 StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
                               bool link_metadata, bool emit) {

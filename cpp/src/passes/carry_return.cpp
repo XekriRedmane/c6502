@@ -134,7 +134,8 @@ std::optional<asdl::Int> known_constant(const InstrList& instrs, std::size_t i,
         },
         ins);
     if (dst == nullptr || *dst != reg) {
-      if ((isa<ir::X>(r) && kills_x(ins)) || (isa<ir::Y>(r) && kills_y(ins))) {
+      if ((isa<ir::A>(r) && kills_a(ins)) || (isa<ir::X>(r) && kills_x(ins)) ||
+          (isa<ir::Y>(r) && kills_y(ins))) {
         return std::nullopt;
       }
       continue;

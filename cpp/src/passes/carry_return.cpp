@@ -172,6 +172,21 @@ std::optional<InstrList> fold_const_compares(const InstrList& instrs) {
     out[j] = carry_setter(*k >= c);
     changed = true;
   }
+  // A branch on the carry right after a `SEC` or `CLC`, such as one that
+  // a fold above leaves where a loop's test shows the loop runs once,
+  // either always goes or never does.
+  for (std::size_t j = 0; j + 1 < out.size(); ++j) {
+    const auto* b = as<ir::Branch>(out[j + 1]);
+    if (b == nullptr || !isa<ir::CS, ir::CC>(b->cond) || !isa<ir::SetCarry, ir::ClearCarry>(out[j])) {
+      continue;
+    }
+    if (isa<ir::SetCarry>(out[j]) == isa<ir::CS>(b->cond)) {
+      out[j + 1] = ir::Jump{.target = b->target};
+    } else {
+      out.erase(out.begin() + static_cast<std::ptrdiff_t>(j) + 1);
+    }
+    changed = true;
+  }
   if (!changed) {
     return std::nullopt;
   }

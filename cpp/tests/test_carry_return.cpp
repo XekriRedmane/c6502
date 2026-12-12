@@ -66,6 +66,22 @@ TEST_CASE("carry_const_fold folds a compare of a known constant") {
   }
 }
 
+TEST_CASE("carry_const_fold settles a branch on the carry right after SEC or CLC") {
+  const std::string tail = R"(Mov(Imm(1) Reg(A) false) Label(".l") )" + kRetC;
+  SUBCASE("one that never goes is dropped") {
+    CHECK(const_fold(R"(SetCarry Branch(CC ".l") )" + tail) == expect("SetCarry " + tail));
+    CHECK(const_fold(R"(ClearCarry Branch(CS ".l") )" + tail) == expect("ClearCarry " + tail));
+  }
+  SUBCASE("one that always goes becomes a jump") {
+    CHECK(const_fold(R"(SetCarry Branch(CS ".l") )" + tail) ==
+          expect(R"(SetCarry Jump(".l" []) )" + tail));
+  }
+  SUBCASE("not with an instruction between") {
+    const std::string text = R"(SetCarry Inc(Reg(X)) Branch(CC ".l") )" + tail;
+    CHECK(const_fold(text) == expect(text));
+  }
+}
+
 TEST_CASE("carry_return_tails copies the tail through a jump and a fall-through") {
   CHECK(tails(R"(Branch(EQ "T") )" + lda(0) + R"(Jump("E" []) Label("T") )" + lda(1) +
               R"(Label("E") )" + cmp(1) + kRetC) ==

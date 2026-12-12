@@ -8,6 +8,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/branch_to_next_drop.h"
@@ -87,90 +88,31 @@ State zero_set(State s) {
   return s;
 }
 
-// Returns the `dst` of `ins` when it is one of `Ts`, or null.
-template <typename... Ts>
-const ir::Type_operand* dst_of(const ir::Type_instruction& ins) {
-  const ir::Type_operand* out = nullptr;
-  ((out = out != nullptr ? out : as<Ts>(ins) != nullptr ? &as<Ts>(ins)->dst : nullptr), ...);
-  return out;
-}
-
 // Returns the state after `ins`, which falls through, given `s` before
-// it. Anything this doesn't list loses A's value and the flags.
+// it.
 State transfer(const ir::Type_instruction& ins, const State& s, const NameSet& promised) {
-  const State lost{};
-  const State a_kept{.a = s.a};
-  const bool y_setup = sets_up_y(ins);
-  if (const auto* m = as<ir::Mov>(ins)) {
-    const std::optional<ir::Type_operand> k = known_value(m->src);
-    if (is_reg_a(m->dst)) {
-      if (is_reg_a(m->src)) {
-        return s;
-      }
-      // An `LDA`, `TXA`, or `TYA` sets N and Z from A, after any `LDY`
-      // of the operand's setup.
-      return State{.a = k, .nz_from_a = true};
-    }
-    if (is_reg_x(m->dst) || is_reg_y(m->dst)) {
-      if (is_reg_a(m->src)) {
-        return State{.a = s.a, .nz_from_a = true};
-      }
-      return kills_a(ins) ? lost : a_kept;
-    }
-    if (y_setup) {
-      return kills_a(ins) ? lost : a_kept;
-    }
-    if (isa<ir::Reg>(m->src)) {
-      return kills_a(ins) ? lost : s;
-    }
-    // A constant or a byte of memory goes into memory through A.
-    if (is_plain_memory(m->dst)) {
-      return State{.a = k, .nz_from_a = true};
-    }
-    return lost;
-  }
-  const ir::Type_operand* computed = dst_of<ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor>(ins);
-  if (computed != nullptr) {
-    return is_reg_a(*computed) ? State{.nz_from_a = true} : lost;
-  }
-  const ir::Type_operand* shifted =
-      dst_of<ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft, ir::RotateRight>(ins);
-  if (shifted != nullptr) {
-    if (is_reg_a(*shifted)) {
-      return State{.nz_from_a = true};
-    }
-    return is_plain_memory(*shifted) ? a_kept : lost;
-  }
-  const ir::Type_operand* stepped = dst_of<ir::Inc, ir::Dec>(ins);
-  if (stepped != nullptr) {
-    return is_reg_x(*stepped) || is_reg_y(*stepped) || is_plain_memory(*stepped) ? a_kept : lost;
-  }
-  if (const auto* c = as<ir::Compare>(ins)) {
-    if (is_reg_a(c->left)) {
-      if (const std::optional<int> k = imm_byte(c->right)) {
-        return State{.a = s.a, .nz_from_a = *k == 0, .cmp = k};
-      }
-      return a_kept;
-    }
-    return isa<ir::Reg>(c->left) && !kills_a(ins) ? a_kept : lost;
-  }
-  if (const auto* b = as<ir::BitTest>(ins)) {
-    return is_plain_memory(b->src) ? a_kept : lost;
-  }
-  if (isa<ir::Label, ir::ClearCarry, ir::SetCarry, ir::Branch>(ins)) {
-    return s;
-  }
-  if (const auto* p = as<ir::Push>(ins)) {
-    return is_reg_a(p->src) ? s : lost;
-  }
-  if (const auto* p = as<ir::Pop>(ins)) {
-    return is_reg_a(p->dst) ? State{.nz_from_a = true} : lost;
-  }
   if (const auto* call = as<ir::Call>(ins)) {
     // A promised callee returns one byte in A, with N and Z from it.
     return State{.nz_from_a = promised.contains(call->name)};
   }
-  return lost;
+  if (const auto* c = as<ir::Compare>(ins); c != nullptr && is_reg_a(c->left)) {
+    if (const std::optional<int> k = imm_byte(c->right)) {
+      return State{.a = s.a, .nz_from_a = *k == 0, .cmp = k};
+    }
+  }
+  const Effects e = effects(ins);
+  State out;
+  if ((e.writes & kLocA) == 0) {
+    out.a = s.a;
+  } else if (const auto* m = as<ir::Mov>(ins); m != nullptr && !isa<ir::Reg>(m->src)) {
+    // A constant goes into a register or memory through `LDA #k`.
+    out.a = known_value(m->src);
+  }
+  out.nz_from_a = nz_from_after(ins, kLocA, s.nz_from_a);
+  if ((e.writes & (kLocA | kLocNZ)) == 0) {
+    out.cmp = s.cmp;
+  }
+  return out;
 }
 
 bool ends_path(const ir::Type_instruction& ins) {

@@ -155,6 +155,21 @@ TEST_CASE("branch_known_a leaves a load whose value isn't known") {
         R"(Call("g" [] [] None) Branch(NE ".t") )" + kLda0 + kStaY + R"(Label(".t") )" + kRet;
     CHECK(run(text) == expect(text));
   }
+  SUBCASE("after a move of memory to itself, which emits nothing") {
+    // Z comes from the `CMP w`, so A is 5 where the BNE falls through.
+    const std::string text = R"(Mov(Imm(5) Reg(A) false) Compare(Reg(A) Data("w" 0))
+        Mov(Data("m" 0) Data("m" 0) false) Branch(NE ".t") )" +
+                             kLda0 + kStaY + R"(Label(".t") )" + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("branch_known_a drops a load of the 0 that TYA; STA (zp),Y leaves") {
+  // The `TYA` copies Y to A and sets Z from it.
+  const std::string head = R"(Mov(Imm(5) Reg(A) false) Compare(Reg(A) Data("w" 0))
+      Mov(Reg(Y) IndirectZpY(144) false) Branch(NE ".t") )";
+  CHECK(run(head + kLda0 + kStaY + R"(Label(".t") )" + kRet) ==
+        expect(head + kStaY + R"(Label(".t") )" + kRet));
 }
 
 // `bootstrap` in examples/ultima1/engine_boot.c stores `#>quit` and then

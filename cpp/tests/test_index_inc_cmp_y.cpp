@@ -152,9 +152,10 @@ TEST_CASE("index_inc_cmp_y needs the temporary dead and the compiler's") {
     CHECK(run(instrs) == instrs);
   }
   SUBCASE("a BIT after the match") {
-    // The `LDY #0` ends the Y liveness walk before it reaches the `BIT`.
+    // The `LDY #0` ends the Y liveness walk before it reaches the `BIT`,
+    // and the `LDA #1` ends the A liveness walk, since `BIT` reads A.
     const Instrs instrs = concat(pattern(kTmp, ir::Imm{.value = 9}),
-                                 {mov(ir::Imm{.value = 0}, kY),
+                                 {mov(ir::Imm{.value = 0}, kY), mov(ir::Imm{.value = 1}, kA),
                                   ir::BitTest{.src = data("flags")}, kRts});
     const Instrs out = run(instrs);
     CHECK(std::get<ir::Mov>(out[0]).dst == kY);

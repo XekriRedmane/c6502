@@ -89,11 +89,16 @@ doesn't show.
   `LDY #off` setup (`Indirect`, `IndirectZp`, `Frame`, `Stack`) as a
   write of Y (`asm_liveness.sets_up_y`). Without it, a `(zp),Y` access
   that loads Y with 0 makes the next `,Y` read the wrong byte.
-- A pass that follows what A holds asks `asm_liveness.kills_a`,
-  because `asm_emit` writes several atoms through A. They are a
+- A pass that follows what A, X, Y, N, or Z hold takes an
+  instruction's effects from asm_effects.h, or from the
+  `asm_liveness` predicates built on it, and keeps no list of its
+  own. `asm_emit` writes several atoms through A, such as a
   memory-to-memory `Mov`, a move between X and Y, a move from X or Y
   to the soft stack or through a pointer, `LoadAddress`,
-  `FunctionPrologue`, `AllocateStack`, and `DecimalArith`.
+  `FunctionPrologue`, `AllocateStack`, and `DecimalArith`, which are
+  easy to leave out of a list kept by hand. The doctest
+  in cpp/tests/test_asm_effects.cpp runs the emitted code of every
+  form in the simulator and compares the effects with what changed.
 - The A-tracking peepholes take a shift of memory to leave A alone,
   which is true only of `ZP` and `Data` operands. The 6502 has no
   `(zp),Y` shift, so `expand_soft_stack_shifts` spells out a shift of

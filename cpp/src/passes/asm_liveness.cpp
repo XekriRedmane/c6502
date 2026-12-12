@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <unordered_set>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
 
@@ -159,13 +160,6 @@ bool operand_indexes_with(const ir::Type_operand& op, R reg) {
     return reg == R::kX ? isa<ir::X>(d->index) : isa<ir::Y>(d->index);
   }
   return reg == R::kY && isa<ir::IndirectY, ir::IndirectZpY>(op);
-}
-
-// Returns whether `op`'s addressing setup writes Y. `Indirect(off)` and
-// `IndirectZp(addr, off)` are written with an `LDY #off` in front of
-// the access.
-bool operand_setup_clobbers_y(const ir::Type_operand& op) {
-  return isa<ir::Indirect, ir::IndirectZp>(op);
 }
 
 bool is_reg(const ir::Type_operand& op, R reg) {
@@ -504,6 +498,9 @@ bool reads_a(const ir::Type_instruction& instr) {
       const auto& i = std::get<ir::Compare>(instr);
       return is_reg_a(i.left) || is_reg_a(i.right);
     }
+    case ir::Kind_instruction::BitTest:
+      // `BIT` sets Z from A AND the byte.
+      return true;
     case ir::Kind_instruction::Inc:
       return is_reg_a(std::get<ir::Inc>(instr).dst);
     case ir::Kind_instruction::Dec:
@@ -532,31 +529,19 @@ bool reads_a(const ir::Type_instruction& instr) {
   }
 }
 
-bool kills_a(const ir::Type_instruction& instr) {
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    if (is_reg_a(mov->dst) && !is_reg_a(mov->src)) {
-      return true;
-    }
-    const bool src_reg = isa<ir::Reg>(mov->src);
-    const bool dst_reg = isa<ir::Reg>(mov->dst);
-    if (mov->src != mov->dst && src_reg == dst_reg) {
-      return !src_reg || !(is_reg_a(mov->src) || is_reg_a(mov->dst));
-    }
-    // There's no `STX (zp),Y`, so a move from X or Y to the soft stack
-    // or through a pointer is `TXA` (`TYA`) and `STA`.
-    if (src_reg && !is_reg_a(mov->src) &&
-        isa<ir::Frame, ir::Stack, ir::Indirect, ir::IndirectY, ir::IndirectZp,
-            ir::IndirectZpY>(mov->dst)) {
-      return true;
-    }
-    return false;
+// Returns whether `instr` writes `loc` without reading it first. A call
+// counts even when it passes an argument in the register, since the
+// walks ask whether an instruction reads a register before they ask
+// whether it kills it.
+bool kills(const ir::Type_instruction& instr, Locs loc) {
+  const Effects e = effects(instr);
+  if (isa<ir::Call>(instr)) {
+    return (e.writes & loc) != 0;
   }
-  if (const auto* pop = as<ir::Pop>(instr)) {
-    return is_reg_a(pop->dst);
-  }
-  return isa<ir::Call, ir::LoadAddress, ir::FunctionPrologue, ir::AllocateStack,
-             ir::DecimalArith>(instr);
+  return (e.writes & loc) != 0 && (e.reads & loc) == 0;
 }
+
+bool kills_a(const ir::Type_instruction& instr) { return kills(instr, kLocA); }
 
 bool reads_x(const ir::Type_instruction& instr) {
   return reads_index_reg(instr, R::kX);
@@ -571,37 +556,9 @@ bool call_preserves(const ir::Type_instruction& instr, std::string_view reg) {
   return call != nullptr && contains(call->preserves, reg);
 }
 
-bool kills_x(const ir::Type_instruction& instr) {
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    if (is_reg_x(mov->dst)) {
-      return !is_reg_x(mov->src);
-    }
-    return false;
-  }
-  if (isa<ir::Call>(instr)) {
-    return !call_preserves(instr, "X");
-  }
-  return false;
-}
+bool kills_x(const ir::Type_instruction& instr) { return kills(instr, kLocX); }
 
-bool kills_y(const ir::Type_instruction& instr) {
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    if (is_reg_y(mov->dst)) {
-      return !is_reg_y(mov->src);
-    }
-    return operand_setup_clobbers_y(mov->src) || operand_setup_clobbers_y(mov->dst);
-  }
-  if (isa<ir::Call>(instr)) {
-    return !call_preserves(instr, "Y");
-  }
-  if (const auto* la = as<ir::LoadAddress>(instr)) {
-    return operand_setup_clobbers_y(la->dst);
-  }
-  if (const auto* d = as<ir::DecimalArith>(instr)) {
-    return decimal_arith::writes_y(*d);
-  }
-  return false;
-}
+bool kills_y(const ir::Type_instruction& instr) { return kills(instr, kLocY); }
 
 bool sets_up_y(const ir::Type_instruction& instr) {
   if (const auto* d = as<ir::DecimalArith>(instr)) {
@@ -660,41 +617,7 @@ bool v_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
 }
 
 bool sets_flags(const ir::Type_instruction& instr) {
-  if (sets_up_y(instr)) {
-    // The `LDY #off` setup of a soft-stack or indirect operand sets N/Z
-    // from the offset, even ahead of a plain `STA`.
-    return true;
-  }
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    // `Mov(r, r)` of a register emits nothing, so it leaves the flags
-    // alone.
-    if (isa<ir::Reg>(mov->dst) && mov->src == mov->dst) {
-      return false;
-    }
-    // A load into A, X, or Y sets the flags.
-    if (isa<ir::Reg>(mov->dst)) {
-      return true;
-    }
-    // `Mov(Reg(A), Data | ZP)` is an `STA`, which leaves the flags.
-    if (is_reg_a(mov->src)) {
-      return false;
-    }
-    // `Mov(Reg(X|Y), Data | ZP)` is an `STX` / `STY`, which leaves the
-    // flags too. To a soft-stack or indirect operand it's `TXA` / `TYA`
-    // and then `STA`, and the transfer sets them.
-    if (isa<ir::Reg>(mov->src) && isa<ir::Data, ir::ZP>(mov->dst)) {
-      return false;
-    }
-    // A move into memory from anything but A is `LDA src; STA dst`,
-    // and the `LDA` sets the flags.
-    return true;
-  }
-  // `Call` leaves the flags as the callee left them, which counts as
-  // clobbered.
-  return isa<ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::Inc, ir::Dec,
-             ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
-             ir::RotateRight, ir::Compare, ir::Pop, ir::LoadAddress,
-             ir::DecimalArith, ir::Call>(instr);
+  return (effects(instr).writes & kLocNZ) == kLocNZ;
 }
 
 }  // namespace c6502::passes

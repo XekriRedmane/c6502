@@ -15,20 +15,16 @@ __local_check__r_2	EQU	$87
 __local_check__r_1	EQU	$88
 __local_ckd10__1	EQU	$89
 __local_ckd11__1	EQU	$89
+__local_ckd9__1	EQU	$89
 __local_ckd10__2	EQU	$8A
 __local_ckd9__2	EQU	$8A
 __local_ckd10__3	EQU	$8B
 __local_ckd9__3	EQU	$8B
 __local_ckd10__4	EQU	$8C
-__local_ckd9__4	EQU	$8C
 __local_ckd10__5	EQU	$8D
-__local_ckd9__5	EQU	$8D
 __local_ckd10__6	EQU	$8E
-__local_ckd9__6	EQU	$8E
 __local_ckd10__7	EQU	$8F
-__local_ckd9__7	EQU	$8F
 __local_ckd10__8	EQU	$90
-__local_ckd9__8	EQU	$90
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0 indirect=false in_cycle=false
@@ -36,7 +32,7 @@ __local_ckd9__8	EQU	$90
 ; def ckd10 params= locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2,__local_ckd10__3,__local_ckd10__4,__local_ckd10__5,__local_ckd10__6,__local_ckd10__7,__local_ckd10__8 indirect=false in_cycle=false
 ; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2 indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1 indirect=false in_cycle=false
-; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4,__local_ckd9__5,__local_ckd9__6,__local_ckd9__7,__local_ckd9__8 indirect=false in_cycle=false
+; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
 ; call ckd -> ckd11
@@ -113,36 +109,19 @@ ckd9:
    ADC   #$12
    CLC
    ADC   v3
-   STA   __local_ckd9__7
+   STA   __local_ckd9__2
    LDA   v3+1
    ADC   #$00
-   STA   __local_ckd9__8
-   JSR   ckd9@run0
-   STA   __local_ckd9__6
-   JSR   ckd9@run0
-   STA   __local_ckd9__5
-   JSR   ckd9@run0
-   STA   __local_ckd9__4
-   JSR   ckd9@run0
    STA   __local_ckd9__3
    JSR   ckd9@run0
-   STA   __local_ckd9__2
+   STA   __local_ckd9__1
    JSR   ckd9@run0
-   BCS   .or_true@2
    BNE   .or_true@2
-   LDA   __local_ckd9__2
+   LDA   __local_ckd9__1
    BNE   .or_true@2
    LDA   __local_ckd9__3
    BNE   .or_true@2
-   LDA   __local_ckd9__4
-   BNE   .or_true@2
-   LDA   __local_ckd9__5
-   BNE   .or_true@2
-   LDA   __local_ckd9__6
-   BNE   .or_true@2
-   LDA   __local_ckd9__8
-   BNE   .or_true@2
-   LDA   __local_ckd9__7
+   LDA   __local_ckd9__2
    CMP   #$1C
    BNE   .or_true@2
    LDA   #$00

@@ -26,20 +26,13 @@ __local_check__v0	EQU	$8F
 __local_ckd11__v3	EQU	$8F
 __local_ckd8__v2	EQU	$8F
 __local_ckd9__0	EQU	$8F
-__local_ckd11__1	EQU	$90
 __local_ckd9__1	EQU	$90
-__local_ckd11__2	EQU	$91
-__local_ckd11__3	EQU	$92
-__local_ckd11__4	EQU	$93
-__local_ckd11__5	EQU	$94
-__local_ckd11__6	EQU	$95
-__local_ckd11__7	EQU	$96
 
 ; @zp-link-meta-begin
 ; def check params=__zpabi_check__v0,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5_0,__zpabi_check__v5_1 locals=__local_check__fail,__local_check__v2,__local_check__0,__local_check__1,__local_check__2,__local_check__v1,__local_check__v0 indirect=false in_cycle=false param_regs=A,X,Y,,,,,
 ; def ckd params=__zpabi_ckd__v0,__zpabi_ckd__v1,__zpabi_ckd__v2,__zpabi_ckd__v3,__zpabi_ckd__v4_0,__zpabi_ckd__v4_1,__zpabi_ckd__v5_0,__zpabi_ckd__v5_1 locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__v0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false param_regs=A,X,Y,,,,,
 ; def ckd10 params= locals= indirect=false in_cycle=false
-; def ckd11 params=__zpabi_ckd11__v3 locals=__local_ckd11__0,__local_ckd11__v3,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3,__local_ckd11__4,__local_ckd11__5,__local_ckd11__6,__local_ckd11__7 indirect=false in_cycle=false param_regs=A
+; def ckd11 params=__zpabi_ckd11__v3 locals=__local_ckd11__0,__local_ckd11__v3 indirect=false in_cycle=false param_regs=A
 ; def ckd8 params=__zpabi_ckd8__v2 locals=__local_ckd8__0,__local_ckd8__v2,__local_ckd8__1,__local_ckd8__2 indirect=false in_cycle=false param_regs=A
 ; def ckd9 params=__zpabi_ckd9__v0 locals=__local_ckd9__v0,__local_ckd9__0,__local_ckd9__1 indirect=false in_cycle=false param_regs=A
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
@@ -49,11 +42,11 @@ __local_ckd11__7	EQU	$96
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
-; item ckd11@run0 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -113,6 +106,10 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
    LDX   #$00
    RTS
@@ -144,9 +141,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -160,57 +155,18 @@ ckd11:
 
    CMP   #$01
    ADC   #$12
-   STA   __local_ckd11__7
-   JSR   ckd11@run0
-   STA   __local_ckd11__6
-   JSR   ckd11@run0
-   STA   __local_ckd11__5
-   JSR   ckd11@run0
-   STA   __local_ckd11__4
-   JSR   ckd11@run0
-   STA   __local_ckd11__3
-   JSR   ckd11@run0
-   STA   __local_ckd11__2
-   JSR   ckd11@run0
-   STA   __local_ckd11__1
-   JSR   ckd11@run0
    STA   __local_ckd11__v3
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
+   LDA   #$00
+   ADC   #$00
+   BNE   .or_true@6
    LDA   __local_ckd11__v3
-   BNE   .or_true@6
-   LDA   __local_ckd11__1
-   BNE   .or_true@6
-   LDA   __local_ckd11__2
-   BNE   .or_true@6
-   LDA   __local_ckd11__3
-   BNE   .or_true@6
-   LDA   __local_ckd11__4
-   BNE   .or_true@6
-   LDA   __local_ckd11__5
-   BNE   .or_true@6
-   LDA   __local_ckd11__6
-   BNE   .or_true@6
-   LDA   __local_ckd11__7
    CMP   #$79
    BNE   .or_true@6
    LDA   #$00
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
-
-ckd11@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   ADC   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -314,12 +270,12 @@ check:
 .if_end@19:
    LDA   __zpabi_check__v4_1
    ORA   __zpabi_check__v4_0
-   BEQ   .cmp_true@5
+   BEQ   .cmp_true@4
    TXA
-   JMP   .cmp_end@4
-.cmp_true@5:
+   JMP   .cmp_end@3
+.cmp_true@4:
    LDA   #$01
-.cmp_end@4:
+.cmp_end@3:
    EOR   __local_check__v1
    CMP   #$31
    BEQ   .if_end@20

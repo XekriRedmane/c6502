@@ -17,6 +17,7 @@ __local_ckd8__0	EQU	$88
 __local_ckd9__0	EQU	$88
 __local_check__r_0	EQU	$89
 __local_ckd10__1	EQU	$89
+__local_ckd11__1	EQU	$89
 __local_ckd8__1	EQU	$89
 __local_ckd9__1	EQU	$89
 __local_ckd10__2	EQU	$8A
@@ -25,21 +26,16 @@ __local_ckd8__2	EQU	$8A
 __local_ckd9__2	EQU	$8A
 __local_ckd11__3	EQU	$8B
 __local_ckd9__3	EQU	$8B
-__local_ckd11__4	EQU	$8C
 __local_ckd9__4	EQU	$8C
-__local_ckd11__5	EQU	$8D
 __local_ckd9__5	EQU	$8D
-__local_ckd11__6	EQU	$8E
 __local_ckd9__6	EQU	$8E
-__local_ckd11__7	EQU	$8F
 __local_ckd9__7	EQU	$8F
-__local_ckd11__8	EQU	$90
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_3,__local_check__r_2,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1 indirect=false in_cycle=false
 ; def ckd params= locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false
 ; def ckd10 params= locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2 indirect=false in_cycle=false
-; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3,__local_ckd11__4,__local_ckd11__5,__local_ckd11__6,__local_ckd11__7,__local_ckd11__8 indirect=false in_cycle=false
+; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3 indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2 indirect=false in_cycle=false
 ; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4,__local_ckd9__5,__local_ckd9__6,__local_ckd9__7 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
@@ -54,7 +50,6 @@ __local_ckd11__8	EQU	$90
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
-; item ckd11@run0 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -230,36 +225,21 @@ ckd11:
    LDA   v4
    CLC
    ADC   #$01
-   STA   __local_ckd11__7
+   STA   __local_ckd11__2
    LDA   v4+1
    ADC   #$00
-   STA   __local_ckd11__8
-   JSR   ckd11@run0
-   STA   __local_ckd11__6
-   JSR   ckd11@run0
-   STA   __local_ckd11__5
-   JSR   ckd11@run0
-   STA   __local_ckd11__4
-   JSR   ckd11@run0
    STA   __local_ckd11__3
-   JSR   ckd11@run0
-   STA   __local_ckd11__2
-   JSR   ckd11@run0
-   BCS   .or_true@6
+   LDA   #$00
+   ADC   #$00
+   STA   __local_ckd11__1
+   LDA   #$00
+   ADC   #$00
    BNE   .or_true@6
-   LDA   __local_ckd11__2
+   LDA   __local_ckd11__1
    BNE   .or_true@6
    LDA   __local_ckd11__3
    BNE   .or_true@6
-   LDA   __local_ckd11__4
-   BNE   .or_true@6
-   LDA   __local_ckd11__5
-   BNE   .or_true@6
-   LDA   __local_ckd11__6
-   BNE   .or_true@6
-   LDA   __local_ckd11__8
-   BNE   .or_true@6
-   LDA   __local_ckd11__7
+   LDA   __local_ckd11__2
    CMP   #$01
    BNE   .or_true@6
    LDA   #$00
@@ -267,13 +247,6 @@ ckd11:
    RTS
 .or_true@6:
    JMP   ckd8@tail0
-
-ckd11@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   ADC   #$00
-   RTS
 
 ckd:
    SUBROUTINE

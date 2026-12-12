@@ -2826,7 +2826,9 @@ std::optional<Range> form_range(const Exp& exp) {
 //   right before their `Add` or `Subtract`, which tac_to_asm lowers as
 //   one chain and a capture of its flag. For an unsigned R the exact
 //   result fits when the chain doesn't carry or borrow, and for a
-//   signed R when it doesn't overflow.
+//   signed R when it doesn't overflow. That isn't done when one of the
+//   types of the next case is narrower than R and holds every exact
+//   result.
 // - Otherwise, when one of `int`, `unsigned int`, `long`, `unsigned
 //   long`, `long long`, and `unsigned long long` holds every exact
 //   result, the operation is done in the first of them that does, and
@@ -2883,7 +2885,35 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
   const tac::Type_binary_operator arith = mul   ? tac::Type_binary_operator{tac::Multiply{}}
                                           : add ? tac::Type_binary_operator{tac::Add{}}
                                                 : tac::Type_binary_operator{tac::Subtract{}};
-  if (!mul && within_r(ra) && within_r(rb)) {
+  // The range of the exact results, and the first wide type that holds
+  // it.
+  const Range xa = ra ? *ra : *int_range(a_t);
+  const Range xb = rb ? *rb : *int_range(b_t);
+  Range e;
+  if (mul) {
+    const asdl::Int p[] = {xa.first * xb.first, xa.first * xb.second, xa.second * xb.first,
+                           xa.second * xb.second};
+    e = {*std::min_element(std::begin(p), std::end(p)),
+         *std::max_element(std::begin(p), std::end(p))};
+  } else if (add) {
+    e = {xa.first + xb.first, xa.second + xb.second};
+  } else {
+    e = {xa.first - xb.second, xa.second - xb.first};
+  }
+  const Type wide[] = {c99::Int{},  c99::UInt{},     c99::Long{},
+                       c99::ULong{}, c99::LongLong{}, c99::ULongLong{}};
+  const Type* fit = nullptr;
+  for (const Type& w : wide) {
+    const Range wr = *int_range(w);
+    if (wr.first <= e.first && e.second <= wr.second) {
+      fit = &w;
+      break;
+    }
+  }
+  // A wide type narrower than R makes a shorter chain than R's, and its
+  // compares with R's limits are left out where they can't be true.
+  const bool in_r = !mul && !(fit != nullptr && byte_width_of(*fit) < byte_width_of(r_t));
+  if (in_r && within_r(ra) && within_r(rb)) {
     const Val ar = emit_widen_or_narrow(a, a_t, r_t, instrs);
     const Val br = emit_widen_or_narrow(b, b_t, r_t, instrs);
     tac::Type_binary_operator flag_op = tac::AddCarry{};
@@ -2900,28 +2930,8 @@ Val Translator::translate_ckd(const c99::FunctionCall& exp, Instrs& instrs) {
     store(sum);
     return flag;
   }
-
-  // The range of the exact results.
-  const Range xa = ra ? *ra : *int_range(a_t);
-  const Range xb = rb ? *rb : *int_range(b_t);
-  Range e;
-  if (mul) {
-    const asdl::Int p[] = {xa.first * xb.first, xa.first * xb.second, xa.second * xb.first,
-                           xa.second * xb.second};
-    e = {*std::min_element(std::begin(p), std::end(p)),
-         *std::max_element(std::begin(p), std::end(p))};
-  } else if (add) {
-    e = {xa.first + xb.first, xa.second + xb.second};
-  } else {
-    e = {xa.first - xb.second, xa.second - xb.first};
-  }
-  const Type wide[] = {c99::Int{},  c99::UInt{},     c99::Long{},
-                       c99::ULong{}, c99::LongLong{}, c99::ULongLong{}};
-  for (const Type& w : wide) {
-    const Range wr = *int_range(w);
-    if (e.first < wr.first || wr.second < e.second) {
-      continue;
-    }
+  if (fit != nullptr) {
+    const Type& w = *fit;
     const Val aw = emit_widen_or_narrow(a, a_t, w, instrs);
     const Val bw = emit_widen_or_narrow(b, b_t, w, instrs);
     tac::Var t = temp_var(w);

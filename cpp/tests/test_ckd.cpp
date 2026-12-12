@@ -378,6 +378,17 @@ TEST_CASE("ckd: an operand with negative values takes the narrow path when R hol
   CHECK(flag_width("ckd_add(&s8, x, (short)(32700 + (y & 127)))") == 0);
 }
 
+TEST_CASE("ckd: an int that holds every exact result is used before a wider R") {
+  // -111 + 13 to -111 + 14 fits an int, so the add is two bytes and a
+  // compare with 0, where R would take eight.
+  const std::string negated = binary_widths("ckd_add(&u64, (signed char)-111, 13 + (y >= 10))");
+  CHECK(flag_width("ckd_add(&u64, (signed char)-111, 13 + (y >= 10))") == 0);
+  CHECK_FALSE(contains(negated, "8"));
+  // 0 to 510 fits an int and R, so there's no compare at all.
+  CHECK(binary_widths("ckd_add(&u32, ux, y)") == "Add 2");
+  CHECK(flag_width("ckd_add(&u16, ux, y)") == 2);
+}
+
 TEST_CASE("ckd: a multiply by a negative constant is done in the narrowest type that holds it") {
   // -128 * -4 to 127 * -4 is -508 to 512, which an int holds.
   CHECK(multiply_width("ckd_mul(&s16, x, -3 - (y >= 10))") == 2);

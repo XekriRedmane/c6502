@@ -14,13 +14,10 @@ __local_check__1	EQU	$87
 __local_check__2	EQU	$88
 __local_check__3	EQU	$89
 __local_ckd11__1	EQU	$89
-__local_ckd9__1	EQU	$89
 __local_ckd11__2	EQU	$8A
-__local_ckd9__2	EQU	$8A
 __local_ckd11__3	EQU	$8B
 __local_ckd9__3	EQU	$8B
 __local_ckd11__4	EQU	$8C
-__local_ckd9__4	EQU	$8C
 
 ; @zp-link-meta-begin
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3 indirect=false in_cycle=false
@@ -28,7 +25,7 @@ __local_ckd9__4	EQU	$8C
 ; def ckd10 params= locals=__local_ckd10__0 indirect=false in_cycle=false
 ; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3,__local_ckd11__4 indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2 indirect=false in_cycle=false
-; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4 indirect=false in_cycle=false
+; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
 ; call ckd -> ckd11
@@ -39,13 +36,12 @@ __local_ckd9__4	EQU	$8C
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail0
 ; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
-; item ckd9@run2 section=.text local=true zero=false
-; item ckd9@run0 section=.text local=true zero=false
+; item ckd9@run1 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run1 section=.text local=true zero=false
+; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v1 section=.data local=false zero=false
 ; item v2 section=.data local=false zero=false
@@ -90,52 +86,30 @@ ckd9:
 
    LDA   v3
    CMP   #$06
-   JSR   ckd9@run2
+   JSR   ckd9@run1
    SEC
    SBC   v0
-   STA   __local_ckd9__4
-   JSR   ckd9@run0
    STA   __local_ckd9__3
-   JSR   ckd9@run0
-   STA   __local_ckd9__2
-   JSR   ckd9@run0
-   STA   __local_ckd9__1
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@0:
-   LDA   __local_ckd9__1
-   BNE   .or_true@2
-   LDA   __local_ckd9__2
+   LDA   #$00
+   SBC   #$00
+   BMI   .or_true@2
    BNE   .or_true@2
    LDA   __local_ckd9__3
-   BNE   .or_true@2
-   LDA   __local_ckd9__4
    CMP   #$10
    BNE   .or_true@2
    LDA   #$00
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
-ckd9@run2:
+ckd9@run1:
    SUBROUTINE
 
    LDA   v3+1
    SBC   #$00
    LDA   #$0F
    ADC   #$00
-   RTS
-
-ckd9@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   SBC   #$00
    RTS
 
 ckd10:
@@ -157,14 +131,16 @@ ckd11:
 
    LDA   v3
    CMP   #$13
-   JSR   ckd9@run2
+   JSR   ckd9@run1
    EOR   #$FF
    SEC
    ADC   #$00
    STA   __local_ckd11__4
-   JSR   ckd9@run0
+   LDA   #$00
+   SBC   #$00
    STA   __local_ckd11__3
-   JSR   ckd9@run0
+   LDA   #$00
+   SBC   #$00
    STA   __local_ckd11__2
    LDA   #$80
    SBC   #$00
@@ -242,7 +218,7 @@ check:
    LDA   v2+2
    ORA   v4+2
    STA   __local_check__fail_0
-   JSR   check@run1
+   JSR   check@run0
    BEQ   .and_false@12
    LDA   v5
    ORA   v5+1
@@ -280,16 +256,16 @@ check:
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+14
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@3
    LDA   HARGS+13
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@3
    LDA   HARGS+12
    CMP   #$09
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@3
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@14
-.jcmp_skip@2:
+.jcmp_skip@3:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
@@ -323,7 +299,8 @@ check:
    SBC   #$28
    LDA   #$00
    SBC   #$91
-   JSR   ckd9@run0
+   LDA   #$00
+   SBC   #$00
    BCC   .if_end@15
    LDA   __local_check__fail_0
    ORA   #$02
@@ -331,27 +308,27 @@ check:
    LDA   #$00
    STA   __local_check__fail_1
 .if_end@15:
-   JSR   check@run1
-   BEQ   .lnot_true@3
+   JSR   check@run0
+   BEQ   .lnot_true@4
    LDA   #$00
-   BEQ   .lnot_end@4
-.lnot_true@3:
+   BEQ   .lnot_end@5
+.lnot_true@4:
    LDA   #$01
-.lnot_end@4:
+.lnot_end@5:
    STA   __local_check__3
    LDA   #$00
    CMP   v2+2
-   BNE   .cmp_end@6
+   BNE   .cmp_end@7
    CMP   v2+1
-   BNE   .cmp_end@6
+   BNE   .cmp_end@7
    LDA   v0
    CMP   v2
-   BEQ   .cmp_true@5
+   BEQ   .cmp_true@6
    LDA   #$00
-   BEQ   .cmp_end@6
-.cmp_true@5:
+   BEQ   .cmp_end@7
+.cmp_true@6:
    LDA   #$01
-.cmp_end@6:
+.cmp_end@7:
    STA   __local_check__0
    LDA   __local_check__3
    CMP   __local_check__0
@@ -401,7 +378,8 @@ check:
    SEC
    ADC   __local_check__3
    STA   __local_check__1
-   JSR   ckd9@run0
+   LDA   #$00
+   SBC   #$00
    ORA   __local_check__1
    BEQ   .if_end@19
    LDA   __local_check__fail_0
@@ -425,7 +403,7 @@ check:
    LDA   __local_check__fail_0
    RTS
 
-check@run1:
+check@run0:
    SUBROUTINE
 
    LDA   v4

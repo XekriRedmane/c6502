@@ -25,7 +25,7 @@ __local_ckd8__2	EQU	$8A
 ; def ckd10 params= locals= indirect=false in_cycle=false
 ; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2,__local_ckd11__3,__local_ckd11__4,__local_ckd11__5,__local_ckd11__6,__local_ckd11__7,__local_ckd11__8 indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2 indirect=false in_cycle=false
-; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1 indirect=false in_cycle=false
+; def ckd9 params= locals=__local_ckd9__0 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
 ; call ckd -> ckd10
 ; call ckd -> ckd11
@@ -86,8 +86,6 @@ ckd9:
    CMP   #$08
    LDA   #$05
    ADC   #$00
-   CLC
-   BCS   .or_true@2
    CMP   #$06
    BNE   .or_true@2
    LDA   #$00

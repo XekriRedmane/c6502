@@ -11,14 +11,13 @@ __local_check__r_1	EQU	$86
 __local_ckd__0	EQU	$86
 __local_check__r_0	EQU	$87
 __local_check__0	EQU	$88
-__local_ckd11__0	EQU	$88
 __local_ckd8__0	EQU	$88
 __local_check__1	EQU	$89
+__local_ckd11__1	EQU	$89
 __local_ckd8__1	EQU	$89
 __local_ckd9__1	EQU	$89
 __local_check__2	EQU	$8A
 __local_ckd10__2	EQU	$8A
-__local_ckd11__2	EQU	$8A
 __local_ckd8__2	EQU	$8A
 __local_check__3	EQU	$8B
 __local_ckd8__3	EQU	$8B
@@ -38,7 +37,7 @@ __local_ckd8__13	EQU	$95
 ; def check params= locals=__local_check__fail_1,__local_check__fail_0,__local_check__r_1,__local_check__r_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5 indirect=false in_cycle=false
 ; def ckd params= locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false
 ; def ckd10 params= locals=__local_ckd10__0,__local_ckd10__1,__local_ckd10__2 indirect=false in_cycle=false
-; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__2 indirect=false in_cycle=false
+; def ckd11 params= locals=__local_ckd11__0,__local_ckd11__1 indirect=false in_cycle=false
 ; def ckd8 params= locals=__local_ckd8__0,__local_ckd8__1,__local_ckd8__2,__local_ckd8__3,__local_ckd8__4,__local_ckd8__5,__local_ckd8__6,__local_ckd8__7,__local_ckd8__8,__local_ckd8__9,__local_ckd8__10,__local_ckd8__11,__local_ckd8__12,__local_ckd8__13 indirect=false in_cycle=false
 ; def ckd9 params= locals=__local_ckd9__0,__local_ckd9__1,__local_ckd9__2,__local_ckd9__3,__local_ckd9__4 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3 indirect=false in_cycle=false
@@ -50,16 +49,15 @@ __local_ckd8__13	EQU	$95
 ; call main -> ckd
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail0
 ; item ckd8@tail0 section=.text local=true zero=false
-; item ckd8@run4 section=.text local=true zero=false
 ; item ckd8@run3 section=.text local=true zero=false
+; item ckd8@run2 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
-; item ckd11@run1 section=.text local=true zero=false
 ; item ckd11@run0 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run2 section=.text local=true zero=false
+; item check@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.bss local=false zero=true
 ; item v1 section=.bss local=false zero=true
@@ -116,9 +114,9 @@ ckd8:
    LDA   #$FF
    SBC   __local_ckd8__0
    STA   __local_ckd8__5
-   JSR   ckd8@run4
+   JSR   ckd8@run3
    TAY
-   JSR   ckd8@run4
+   JSR   ckd8@run3
    STA   __local_ckd8__4
    TYA
    CLC
@@ -175,7 +173,7 @@ ckd8:
    BVC   .cmp_novf@4
    EOR   #$80
 .cmp_novf@4:
-   JSR   ckd8@run3
+   JSR   ckd8@run2
    STA   __local_ckd8__1
    LDA   __local_ckd8__5
    ASL
@@ -213,14 +211,14 @@ ckd8@tail0:
    LDX   #$00
    RTS
 
-ckd8@run4:
+ckd8@run3:
    SUBROUTINE
 
    LDA   #$00
    SBC   #$00
    RTS
 
-ckd8@run3:
+ckd8@run2:
    SUBROUTINE
 
    ASL
@@ -251,10 +249,10 @@ ckd9:
    SBC   v0+2
    LDA   #$00
    SBC   v0+3
-   JSR   ckd8@run4
-   JSR   ckd8@run4
-   JSR   ckd8@run4
-   JSR   ckd8@run4
+   JSR   ckd8@run3
+   JSR   ckd8@run3
+   JSR   ckd8@run3
+   JSR   ckd8@run3
    BMI   .or_true@2
    LDA   __local_ckd9__1
    CMP   #$09
@@ -298,10 +296,8 @@ ckd11:
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:
-   JSR   ckd8@run3
-   CLC
-   ADC   #$0F
-   STA   __local_ckd11__2
+   JSR   ckd8@run2
+   STA   __local_ckd11__1
    LDA   v4
    CMP   #$14
    LDA   v4+1
@@ -309,24 +305,11 @@ ckd11:
    BVC   .cmp_novf@11
    EOR   #$80
 .cmp_novf@11:
-   JSR   ckd8@run3
+   JSR   ckd8@run2
    CLC
-   ADC   #$0B
-   STA   __local_ckd11__0
+   ADC   __local_ckd11__1
    CLC
-   ADC   __local_ckd11__2
-   JSR   ckd11@run1
-   ADC   #$00
-   JSR   ckd11@run1
-   ROL
-   TAY
-   LDA   __local_ckd11__2
-   CLC
-   ADC   __local_ckd11__0
-   STA   __local_ckd11__0
-   TYA
-   BNE   .or_true@6
-   LDA   __local_ckd11__0
+   ADC   #$1A
    CMP   #$1A
    BNE   .or_true@6
    LDA   #$00
@@ -334,18 +317,6 @@ ckd11:
    RTS
 .or_true@6:
    JMP   ckd8@tail0
-
-ckd11@run1:
-   SUBROUTINE
-
-   LDA   #$00
-   ADC   #$00
-   LDA   #$00
-   ADC   #$00
-   LDA   #$00
-   ADC   #$00
-   LDA   #$00
-   RTS
 
 ckd11@run0:
    SUBROUTINE
@@ -400,7 +371,7 @@ ckd:
 check:
    SUBROUTINE
 
-   JSR   check@run2
+   JSR   check@run1
    BEQ   .and_false@12
    LDA   v4+1
    BMI   .sx_neg@12
@@ -613,7 +584,7 @@ check:
    EOR   #$80
 .jcmp_novf@27:
    BPL   .or_true@29
-   JSR   check@run2
+   JSR   check@run1
    BEQ   .check@ssa_block@21
    LDA   v5
    ORA   v5+1
@@ -691,7 +662,7 @@ check:
    LDA   __local_check__fail_0
    RTS
 
-check@run2:
+check@run1:
    SUBROUTINE
 
    LDA   v3

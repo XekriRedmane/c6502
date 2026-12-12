@@ -69,15 +69,14 @@
 #include <set>
 #include <string>
 #include <tuple>
-#include <type_traits>
 #include <unordered_map>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
 
 namespace c6502::passes {
@@ -112,22 +111,6 @@ const std::string* target(const ir::Type_instruction& instr) {
   return nullptr;
 }
 
-const ir::Type_operand* dst_of(const ir::Type_instruction& instr) {
-  return std::visit(
-      [](const auto& ins) -> const ir::Type_operand* {
-        if constexpr (requires { ins.dst; }) {
-          if constexpr (std::is_same_v<std::decay_t<decltype(ins.dst)>, ir::Type_operand>) {
-            return &ins.dst;
-          } else {
-            return nullptr;
-          }
-        } else {
-          return nullptr;
-        }
-      },
-      instr);
-}
-
 bool touches_a(const ir::Type_instruction& instr) {
   const Effects e = effects(instr);
   return ((e.reads | e.writes) & kLocA) != 0;
@@ -139,22 +122,13 @@ std::vector<ir::Type_operand> written_memory(const ir::Type_instruction& instr) 
   }
   if (isa<ir::Mov, ir::Pop, ir::LoadAddress, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft,
           ir::LogicalShiftRight, ir::RotateLeft, ir::RotateRight>(instr)) {
-    const ir::Type_operand& dst = *dst_of(instr);
+    const ir::Type_operand& dst = *dst_operand(instr);
     if (isa<ir::Reg>(dst)) {
       return {};
     }
     return {dst};
   }
   return {};
-}
-
-bool is_c_writer(const ir::Type_instruction& instr) {
-  return isa<ir::Compare, ir::SetCarry, ir::ClearCarry, ir::ArithmeticShiftLeft,
-             ir::LogicalShiftRight>(instr);
-}
-
-bool is_c_reader(const ir::Type_instruction& instr) {
-  return isa<ir::Add, ir::Sub, ir::RotateLeft, ir::RotateRight>(instr);
 }
 
 std::optional<std::size_t> find_label(const LabelIndex& label_at, const std::string& name) {
@@ -199,26 +173,17 @@ bool n_c_dead_at(const InstrList& instrs, std::size_t idx, const LabelIndex& lab
         i = *t;
         continue;
       }
-      if (c_live) {
-        if (const auto* r = as<ir::Return>(ins); r != nullptr && r->save_c) {
-          return false;
-        }
-        if (const auto* r = as<ir::Ret>(ins); r != nullptr && r->save_c) {
-          return false;
-        }
-      }
-      if (isa<ir::Return, ir::Ret, ir::Call>(ins)) {
-        break;
-      }
-      if (c_live && is_c_reader(ins)) {
+      // A carry-flag return and a call that passes an argument in C read
+      // C, as ADC, SBC, ROL, and ROR do.
+      const Effects e = effects(ins);
+      if (c_live && (e.reads & kLocC) != 0) {
         return false;
       }
-      if (sets_flags(ins)) {
-        n_live = false;
+      if (isa<ir::Return, ir::Ret>(ins)) {
+        break;
       }
-      if (is_c_writer(ins) || is_c_reader(ins)) {
-        c_live = false;
-      }
+      n_live = n_live && (e.writes & kLocN) == 0;
+      c_live = c_live && (e.writes & kLocC) == 0;
       ++i;
     }
   }

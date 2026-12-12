@@ -49,6 +49,11 @@ struct Effects {
   Locs nz = 0;
 };
 
+// Returns the location of a register, or of the register `op` names,
+// and 0 when `op` isn't a register.
+Locs loc_of(const asm_ast::Type_reg& reg);
+Locs loc_of(const asm_ast::Type_operand& op);
+
 // Returns the effects of `instr`. A `Pseudo` operand counts as a byte
 // of `Data`, without the `LDY` setup that a pseudo which becomes a frame
 // slot gets. An operand form the emitter rejects counts as reading and

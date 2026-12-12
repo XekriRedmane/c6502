@@ -10,5 +10,6 @@
 - The asm jump-table builder (jump_table.cpp) makes its own `CMP #hi+1; BCS default` and doesn't see the TAC ranges, so `if (cmd > CMD_ZTATS) unreachable();` before `dispatch`'s switch removes no bounds check.
 - Many compares that the fold decides in the test corpus compare a 32-bit `long` with a constant past its range, which the chapter 18 and 19 tests wrote for a 64-bit `long`. union_retvals_client.c shrank by 2,149 bytes that way, and the fold is right.
 - Ultima I's four remaining `LDA #$00; SBC #$00` sites need a range that no jump in the code gives: `dng_level - 1` of a global in dng_combat.c and dng_monsters.c, and `pick_key('E') - '@'` in gen_main.c, which needs the return range of a static function.
+- The `ckd_` builtins choose their width in c99_to_tac, before any TAC exists, from `form_range` (cpp/src/c99_to_tac.cpp), which reads the AST and none of the ranges above. The parser writes `-128` as the negation of the constant 128, so until 11 Dec 2026 every negative literal gave a `ckd_` operand the whole range of `int`, and `ckd_add(&s8, x, -5)` took the 32-bit path. A rule for an AST-level range has to cover `Negate`, and pointer arithmetic, which scales by the element size, has no range there.
 
 Related: [[codebase/tac-constants]], [[codebase/walking-pointer-loops]], [[plans/ultima1-port]]

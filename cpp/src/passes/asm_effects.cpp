@@ -340,6 +340,14 @@ Effects effects(const ir::Type_instruction& instr) {
   switch (ir::kind(instr)) {
     case K::Mov: {
       const auto& m = std::get<ir::Mov>(instr);
+      if (m.is_volatile && m.src == m.dst && !isa<ir::Reg>(m.src)) {
+        // `asm_to_asm2` spells out `LDA v; STA v` for `v = v` on a
+        // volatile `v`.
+        const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
+        mov(code, m.src, a);
+        mov(code, a, m.dst);
+        break;
+      }
       mov(code, m.src, m.dst);
       break;
     }

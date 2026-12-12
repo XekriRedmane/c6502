@@ -80,6 +80,9 @@ std::vector<ir::Type_instruction> instructions() {
   for (const auto& s : ops) {
     for (const auto& d : ops) {
       out.push_back(ir::Mov{.src = s, .dst = d});
+      if (s == d) {
+        out.push_back(ir::Mov{.src = s, .dst = d, .is_volatile = true});
+      }
     }
     out.push_back(ir::Add{.src = s, .dst = kA});
     out.push_back(ir::Sub{.src = s, .dst = kA});

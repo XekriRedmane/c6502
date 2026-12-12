@@ -85,8 +85,22 @@ TEST_CASE("promote_loop_carried_to_a leaves the slot alone") {
     const Instrs instrs = shape({mov(data("g"), kA), ir::Dec{.dst = kX}});
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("A written by a store of a constant") {
+    // `asm_emit` writes `LDA #7; STA g`.
+    const Instrs instrs = shape({mov(ir::Imm{.value = 7}, data("g")), ir::Dec{.dst = kX}});
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("A written by a move from memory to memory") {
+    const Instrs instrs = shape({mov(data("h"), data("g")), ir::Dec{.dst = kX}});
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("a compare whose flags a branch reads") {
     const Instrs instrs = shape({ir::Compare{.left = kA, .right = data("g")}});
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("a compare whose flags a branch reads past a move of A to itself") {
+    // `Mov(A, A)` emits nothing, so the branch reads the compare's flags.
+    const Instrs instrs = shape({ir::Compare{.left = kA, .right = data("g")}, mov(kA, kA)});
     CHECK(run(instrs) == instrs);
   }
   SUBCASE("another access of the slot") {

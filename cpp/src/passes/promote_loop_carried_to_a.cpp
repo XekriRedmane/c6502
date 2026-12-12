@@ -27,6 +27,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/slot_prefix.h"
@@ -155,99 +156,6 @@ std::optional<std::size_t> find_back_edge(
   return std::nullopt;
 }
 
-bool writes_reg_a(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov:
-      return is_reg_a(std::get<ir::Mov>(instr).dst);
-    case ir::Kind_instruction::Add:
-      return is_reg_a(std::get<ir::Add>(instr).dst);
-    case ir::Kind_instruction::Sub:
-      return is_reg_a(std::get<ir::Sub>(instr).dst);
-    case ir::Kind_instruction::And:
-      return is_reg_a(std::get<ir::And>(instr).dst);
-    case ir::Kind_instruction::Or:
-      return is_reg_a(std::get<ir::Or>(instr).dst);
-    case ir::Kind_instruction::Xor:
-      return is_reg_a(std::get<ir::Xor>(instr).dst);
-    case ir::Kind_instruction::Pop:
-      return is_reg_a(std::get<ir::Pop>(instr).dst);
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return is_reg_a(std::get<ir::ArithmeticShiftLeft>(instr).dst);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return is_reg_a(std::get<ir::LogicalShiftRight>(instr).dst);
-    case ir::Kind_instruction::RotateLeft:
-      return is_reg_a(std::get<ir::RotateLeft>(instr).dst);
-    case ir::Kind_instruction::RotateRight:
-      return is_reg_a(std::get<ir::RotateRight>(instr).dst);
-    case ir::Kind_instruction::Call:
-    case ir::Kind_instruction::LoadAddress:
-    case ir::Kind_instruction::DecimalArith:
-      return true;
-    default:
-      return false;
-  }
-}
-
-bool reads_reg_a(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov:
-      return is_reg_a(std::get<ir::Mov>(instr).src);
-    case ir::Kind_instruction::Add: {
-      const auto& i = std::get<ir::Add>(instr);
-      return is_reg_a(i.src) || is_reg_a(i.dst);
-    }
-    case ir::Kind_instruction::Sub: {
-      const auto& i = std::get<ir::Sub>(instr);
-      return is_reg_a(i.src) || is_reg_a(i.dst);
-    }
-    case ir::Kind_instruction::And: {
-      const auto& i = std::get<ir::And>(instr);
-      return is_reg_a(i.src) || is_reg_a(i.dst);
-    }
-    case ir::Kind_instruction::Or: {
-      const auto& i = std::get<ir::Or>(instr);
-      return is_reg_a(i.src) || is_reg_a(i.dst);
-    }
-    case ir::Kind_instruction::Xor: {
-      const auto& i = std::get<ir::Xor>(instr);
-      return is_reg_a(i.src1) || is_reg_a(i.src2) || is_reg_a(i.dst);
-    }
-    case ir::Kind_instruction::Compare: {
-      const auto& i = std::get<ir::Compare>(instr);
-      return is_reg_a(i.left) || is_reg_a(i.right);
-    }
-    case ir::Kind_instruction::Push:
-      return is_reg_a(std::get<ir::Push>(instr).src);
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return is_reg_a(std::get<ir::ArithmeticShiftLeft>(instr).dst);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return is_reg_a(std::get<ir::LogicalShiftRight>(instr).dst);
-    case ir::Kind_instruction::RotateLeft:
-      return is_reg_a(std::get<ir::RotateLeft>(instr).dst);
-    case ir::Kind_instruction::RotateRight:
-      return is_reg_a(std::get<ir::RotateRight>(instr).dst);
-    default:
-      return false;
-  }
-}
-
-// A store to memory leaves N and Z alone, so only a register
-// destination counts.
-bool overwrites_n_z(const ir::Type_instruction& instr) {
-  if (isa<ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::Inc, ir::Dec,
-          ir::Compare, ir::ArithmeticShiftLeft, ir::LogicalShiftRight,
-          ir::RotateLeft, ir::RotateRight, ir::BitTest>(instr)) {
-    return true;
-  }
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    return isa<ir::Reg>(mov->dst);
-  }
-  if (const auto* pop = as<ir::Pop>(instr)) {
-    return isa<ir::Reg>(pop->dst);
-  }
-  return false;
-}
-
 bool is_compare_with_dead_flags(const std::vector<ir::Type_instruction>& instrs,
                                 std::size_t idx, std::size_t end) {
   const auto* cmp = as<ir::Compare>(instrs[idx]);
@@ -262,7 +170,7 @@ bool is_compare_with_dead_flags(const std::vector<ir::Type_instruction>& instrs,
     if (isa<ir::Branch>(nxt)) {
       return false;
     }
-    if (overwrites_n_z(nxt)) {
+    if (sets_flags(nxt)) {
       return true;
     }
   }
@@ -273,10 +181,10 @@ bool a_safe_across_carry(const std::vector<ir::Type_instruction>& instrs,
                          std::size_t start, std::size_t end) {
   for (std::size_t k = start; k < end; ++k) {
     const auto& instr = instrs[k];
-    if (writes_reg_a(instr)) {
+    if (writes_a(instr)) {
       return false;
     }
-    if (reads_reg_a(instr) && !is_compare_with_dead_flags(instrs, k, end)) {
+    if (reads_a(instr) && !is_compare_with_dead_flags(instrs, k, end)) {
       return false;
     }
   }

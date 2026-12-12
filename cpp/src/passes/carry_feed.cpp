@@ -393,7 +393,6 @@ class FunctionRewriter {
     }
     if (n < 0 || n > 0xFF) return std::nullopt;
     Reversal r{.first = first};
-    // `n >= m` when m was loaded, `m >= n` when it was subtracted.
     const ir::Type_operand left = m_loaded ? ir::Type_operand{ir::Imm{.value = n}} : m;
     const ir::Type_operand right = m_loaded ? m : ir::Type_operand{ir::Imm{.value = n}};
     r.with.push_back(ir::Mov{.src = left, .dst = kA, .is_volatile = false});

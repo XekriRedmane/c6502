@@ -560,7 +560,6 @@ main:
    AND   #$03
    STA   g2
    LDA   #$FF
-   BEQ   .if_else@2
    LDA   ga5
    AND   #$81
    STA   ga5
@@ -568,40 +567,6 @@ main:
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
-.if_else@2:
-   STA   ga5
-   STA   z4
-   BMI   .sx_neg@22
-   LDA   #$00
-.sx_neg@22:
-   STA   z4+1
-.if_end@1:
-   LDY   #$00
-   LDA   (gp7),Y
-   CLC
-   ADC   #$FC
-   STA   __zpabi_mix__v_0
-   INY
-   LDA   (gp7),Y
-   ADC   #$FF
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   JSR   mix
-   LDA   g3
-   CLC
-   ADC   #$5A
-   STA   g3
-   STA   g2
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -650,7 +615,33 @@ main:
    JSR   fin1@run1
    LDA   __local_main__0
    JSR   fin1@run2
-   JMP   .if_end@1
+.if_end@1:
+   LDY   #$00
+   LDA   (gp7),Y
+   CLC
+   ADC   #$FC
+   STA   __zpabi_mix__v_0
+   INY
+   LDA   (gp7),Y
+   ADC   #$FF
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   JSR   mix
+   LDA   g3
+   CLC
+   ADC   #$5A
+   STA   g3
+   STA   g2
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 
 acc:
    DS.B  2

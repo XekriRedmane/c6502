@@ -23,15 +23,16 @@ __local_test_copy_from_conditional__small_struct_0	EQU	$86
 ; call main -> test_copy_from_nested_member
 ; call main -> test_copy_to_member
 ; call main -> test_copy_to_nested_member
-; item test_copy_from_member section=.text local=false zero=false into=test_copy_from_member@tail1
-; item test_copy_from_member@tail1 section=.text local=true zero=false
+; item test_copy_from_member section=.text local=false zero=false into=test_copy_from_member@tail0
+; item test_copy_from_member@tail0 section=.text local=true zero=false
 ; item test_copy_to_member section=.text local=false zero=false
+; item test_copy_to_member@run0 section=.text local=true zero=false
 ; item test_copy_from_nested_member section=.text local=false zero=false
 ; item test_copy_to_nested_member section=.text local=false zero=false
 ; item test_copy_from_conditional section=.text local=false zero=false
 ; item test_copy_from_assignment section=.text local=false zero=false
-; item main section=.text local=false zero=false into=test_copy_from_member@tail0
-; item test_copy_from_member@tail0 section=.text local=true zero=false
+; item main section=.text local=false zero=false into=test_copy_from_member@tail1
+; item test_copy_from_member@tail1 section=.text local=true zero=false
 ; item @0.big_struct section=.data local=true zero=false
 ; item @4.big_struct section=.bss local=true zero=true
 ; item @7.small_struct section=.bss local=true zero=true
@@ -61,14 +62,14 @@ test_copy_from_member:
    LDA   @0.big_struct+4
    CMP   #$06
    BEQ   .if_end@19
-   JMP   test_copy_from_member@tail0
+   JMP   test_copy_from_member@tail1
 .test_copy_from_member@jthread@8:
    LDX   #$00
    TXA
    RTS
 .if_end@19:
 
-test_copy_from_member@tail1:
+test_copy_from_member@tail0:
    SUBROUTINE
 
    LDX   #$00
@@ -88,29 +89,30 @@ test_copy_to_member:
    STA   @4.big_struct+4
    LDA   #$FF
    STA   @4.big_struct
-   CMP   #$FF
-   BNE   .test_copy_to_member@jthread@4
-   LDA   #$FE
-   CMP   #$FE
-   BNE   .test_copy_to_member@jthread@4
-   LDA   #$FD
-   CMP   #$FD
-   BNE   .test_copy_to_member@jthread@4
-   LDA   #$FC
-   CMP   #$FC
-   BNE   .test_copy_to_member@jthread@4
-   LDA   #$FB
-   CMP   #$FB
-   BNE   .test_copy_to_member@jthread@4
+   JSR   test_copy_to_member@run0
    LDA   @4.big_struct+5
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+6
    BEQ   .if_end@31
 .test_copy_to_member@jthread@4:
-   JMP   test_copy_from_member@tail0
+   JMP   test_copy_from_member@tail1
 .if_end@31:
    TAX
    LDA   #$01
+   RTS
+
+test_copy_to_member@run0:
+   SUBROUTINE
+
+   SEC
+   LDA   #$FE
+   SEC
+   LDA   #$FD
+   SEC
+   LDA   #$FC
+   SEC
+   LDA   #$FB
+   SEC
    RTS
 
 test_copy_from_nested_member:
@@ -127,24 +129,9 @@ test_copy_from_nested_member:
    LDA   #$FB
    STA   @7.small_struct+4
    LDA   #$FF
-   CMP   #$FF
-   BNE   .test_copy_from_nested_member@jthread@3
-   LDA   #$FE
-   CMP   #$FE
-   BNE   .test_copy_from_nested_member@jthread@3
-   LDA   #$FD
-   CMP   #$FD
-   BNE   .test_copy_from_nested_member@jthread@3
-   LDA   #$FC
-   CMP   #$FC
-   BNE   .test_copy_from_nested_member@jthread@3
-   LDA   #$FB
-   CMP   #$FB
-   BEQ   .if_end@40
-.test_copy_from_nested_member@jthread@3:
-   JMP   test_copy_from_member@tail0
+   JSR   test_copy_to_member@run0
 .if_end@40:
-   JMP   test_copy_from_member@tail1
+   JMP   test_copy_from_member@tail0
 
 test_copy_to_nested_member:
    SUBROUTINE
@@ -166,12 +153,9 @@ test_copy_to_nested_member:
    CMP   #$36
    BNE   .jcmp_skip@0
    TYA
-   BNE   .jcmp_skip@0
-   BEQ   .if_end@53
-   LDX   #$00
-   RTS
+   JMP   .if_end@53
 .jcmp_skip@0:
-   JMP   test_copy_from_member@tail0
+   JMP   test_copy_from_member@tail1
 .if_end@53:
    TAX
    LDA   #$01
@@ -219,7 +203,7 @@ test_copy_from_conditional:
    CMP   #$04
    BEQ   .if_end@64
 .test_copy_from_conditional@jthread@3:
-   JMP   test_copy_from_member@tail0
+   JMP   test_copy_from_member@tail1
 .if_end@64:
    LDA   @12.t
    ORA   @12.t+1
@@ -265,7 +249,7 @@ test_copy_from_conditional:
    TXA
    RTS
 .if_end@75:
-   JMP   test_copy_from_member@tail1
+   JMP   test_copy_from_member@tail0
 
 test_copy_from_assignment:
    SUBROUTINE
@@ -328,9 +312,9 @@ test_copy_from_assignment:
    CMP   #$F5
    BEQ   .if_end@98
 .test_copy_from_assignment@jthread@9:
-   JMP   test_copy_from_member@tail0
-.if_end@98:
    JMP   test_copy_from_member@tail1
+.if_end@98:
+   JMP   test_copy_from_member@tail0
 
 main:
    SUBROUTINE
@@ -384,7 +368,7 @@ main:
    RTS
 .if_end@104:
 
-test_copy_from_member@tail0:
+test_copy_from_member@tail1:
    SUBROUTINE
 
    LDX   #$00

@@ -643,8 +643,6 @@ check:
    LDA   #$FF
    STA   __local_check__3
    STA   __local_check__2
-   BMI   .sx_neg@41
-   LDA   #$00
 .sx_neg@41:
    STA   __local_check__1
    STA   __local_check__0

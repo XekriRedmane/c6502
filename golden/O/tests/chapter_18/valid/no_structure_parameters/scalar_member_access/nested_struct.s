@@ -121,12 +121,13 @@ __local_test_auto_arrow__in	EQU	$D3
 ; call test_array_of_structs -> malloc
 ; call test_mixed -> malloc
 ; item test_auto_dot section=.text local=false zero=false
+; item test_auto_dot@run4 section=.text local=true zero=false
 ; item test_static_dot section=.text local=false zero=false
 ; item test_auto_arrow section=.text local=false zero=false into=test_auto_arrow@tail2
 ; item test_auto_arrow@tail2 section=.text local=true zero=false
 ; item test_static_arrow section=.text local=false zero=false
 ; item test_mixed section=.text local=false zero=false
-; item test_mixed@run4 section=.text local=true zero=false into=test_mixed@run1
+; item test_mixed@run5 section=.text local=true zero=false into=test_mixed@run1
 ; item test_mixed@run1 section=.text local=true zero=false
 ; item test_array_of_structs section=.text local=false zero=false
 ; item test_array_of_struct_pointers section=.text local=false zero=false
@@ -151,17 +152,7 @@ test_auto_dot:
    SUBROUTINE
 
    LDY   #$00
-   LDA   #$3F
-   CMP   #$3F
-   BNE   .jcmp_skip@1
-   LDA   #$F0
-   CMP   #$F0
-   BNE   .jcmp_skip@1
-   TYA
-   BNE   .jcmp_skip@1
-   LDA   #$02
-   CMP   #$02
-   BNE   .jcmp_skip@1
+   JSR   test_auto_dot@run4
    LDA   #>ptr_target
    CMP   #>ptr_target
    BNE   .jcmp_skip@1
@@ -172,10 +163,8 @@ test_auto_dot:
    STA   ptr_target
    TYA
    STA   ptr_target+1
-   BNE   .jcmp_skip@1
    LDA   #$05
-   CMP   #$05
-   BNE   .jcmp_skip@1
+   SEC
    LDA   #$02
    STA   HARGS
    STY   HARGS+1
@@ -204,6 +193,18 @@ test_auto_dot:
    LDA   #$01
    RTS
 
+test_auto_dot@run4:
+   SUBROUTINE
+
+   LDA   #$3F
+   SEC
+   LDA   #$F0
+   SEC
+   TYA
+   LDA   #$02
+   SEC
+   RTS
+
 test_static_dot:
    SUBROUTINE
 
@@ -225,17 +226,7 @@ test_static_dot:
    STA   @5.s+61
    LDA   #>ptr_target
    STA   @5.s+62
-   LDA   #$3F
-   CMP   #$3F
-   BNE   .test_static_dot@jthread@1
-   LDA   #$F0
-   CMP   #$F0
-   BNE   .test_static_dot@jthread@1
-   TYA
-   BNE   .test_static_dot@jthread@1
-   LDA   #$02
-   CMP   #$02
-   BNE   .test_static_dot@jthread@1
+   JSR   test_auto_dot@run4
    LDA   @5.s+61
    STA   __local_test_static_dot__0
    LDA   @5.s+62
@@ -249,6 +240,7 @@ test_static_dot:
    JMP   test_auto_dot@tail0
 .if_end@12:
    LDA   #$06
+   LDY   #$00
    STA   (__local_test_static_dot__0),Y
    LDA   #$00
    INY
@@ -381,8 +373,8 @@ test_auto_arrow:
    CMP   #$FF
    BNE   .test_auto_arrow@jthread@0
    LDA   #$FB
-   CMP   #$FB
-   BEQ   .if_end@18
+   SEC
+   BNE   .if_end@18
 .test_auto_arrow@jthread@0:
    JMP   test_auto_dot@tail0
 .if_end@18:
@@ -435,25 +427,19 @@ test_auto_arrow:
    BNE   .tail@0
    LDY   #$00
    LDA   #$40
-   CMP   #$40
-   BNE   .tail@0
+   SEC
    LDA   #$26
-   CMP   #$26
-   BNE   .tail@0
+   SEC
    TYA
-   BNE   .tail@0
    STA   __local_test_auto_arrow__7
    STA   __local_test_auto_arrow__2
    LDA   #$40
-   CMP   #$40
-   BNE   .tail@0
+   SEC
    LDA   #$28
-   CMP   #$28
-   BNE   .tail@0
+   SEC
    LDA   __local_test_auto_arrow__2
    BNE   .tail@0
    TYA
-   BNE   .tail@0
    LDA   __local_test_auto_arrow__7
    BEQ   .if_end@25
 .test_auto_arrow@jthread@3:
@@ -862,7 +848,7 @@ test_static_arrow:
 test_mixed:
    SUBROUTINE
 
-   JSR   test_mixed@run4
+   JSR   test_mixed@run5
    STA   __local_test_mixed__out_4
    STX   __local_test_mixed__out_5
    LDA   #$0A
@@ -1007,12 +993,9 @@ test_mixed:
 .if_end@49:
    LDA   __local_test_mixed__out_13
    CMP   #$C0
-   BEQ   .lb_skip@4
-.lb_skip@5:
-   JMP   .test_mixed@jthread@9
-.lb_skip@4:
+   BNE   .test_mixed@jthread@9
    LDA   __local_test_mixed__out_12
-   BNE   .lb_skip@5
+   BNE   .test_mixed@jthread@9
    LDA   __local_test_mixed__out_11
    BNE   .test_mixed@jthread@9
    LDA   __local_test_mixed__out_10
@@ -1053,16 +1036,12 @@ test_mixed:
    CMP   #$2A
    BNE   .tail@2
    LDA   #$C0
-   CMP   #$C0
-   BNE   .tail@2
+   SEC
    LDA   #$08
-   CMP   #$08
-   BNE   .tail@2
+   SEC
    LDA   #$00
-   BNE   .tail@2
    LDA   #$26
-   CMP   #$26
-   BNE   .tail@2
+   SEC
    LDA   #>__local_test_mixed__i
    CMP   #>__local_test_mixed__i
    BNE   .tail@2
@@ -1098,7 +1077,7 @@ test_mixed:
 .if_end@66:
    JMP   test_auto_arrow@tail2
 
-test_mixed@run4:
+test_mixed@run5:
    SUBROUTINE
 
    LDA   #$0B
@@ -1116,7 +1095,7 @@ test_mixed@run1:
 test_array_of_structs:
    SUBROUTINE
 
-   JSR   test_mixed@run4
+   JSR   test_mixed@run5
    STA   @19.struct_array+4
    STA   @19.struct_array+67
    TXA
@@ -1707,9 +1686,9 @@ test_array_of_struct_pointers:
    TXA
    EOR   #$80
    SBC   #$80
-   BCC   .lb_skip@8
+   BCC   .lb_skip@6
    JMP   .loop@0_break
-.lb_skip@8:
+.lb_skip@6:
    LDA   __local_test_array_of_struct_pointers__ptr_array_0
    ADC   #$06
    STA   __local_test_array_of_struct_pointers__1
@@ -1785,9 +1764,9 @@ test_array_of_struct_pointers:
    RTS
 .if_end@99:
    INC   __local_test_array_of_struct_pointers__i
-   BNE   .lb_skip@6
+   BNE   .lb_skip@4
    INX
-.lb_skip@6:
+.lb_skip@4:
    JMP   .loop@0_start
 .loop@0_break:
    LDY   #$35
@@ -1949,9 +1928,9 @@ test_array_of_struct_pointers:
    LDA   (__local_test_array_of_struct_pointers__8),Y
    DEY
    ORA   (__local_test_array_of_struct_pointers__8),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@5
    JMP   .if_end@108
-.lb_skip@7:
+.lb_skip@5:
 .test_array_of_struct_pointers@jthread@8:
    LDX   #$00
    TXA

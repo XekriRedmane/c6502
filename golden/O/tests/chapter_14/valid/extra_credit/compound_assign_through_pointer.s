@@ -29,8 +29,6 @@ main:
    LDA   #$0A
    CLC
    ADC   #$05
-   BCC   .carry_inc@0
-   INC   __local_main__1
 .carry_inc@0:
    STA   __local_main__x
    LDA   __local_main__1
@@ -46,8 +44,6 @@ main:
    SEC
    SBC   #$0C
    STA   __local_main__0
-   BCS   .carry_inc@1
-   DEC   __local_main__1
 .carry_inc@1:
    STA   __local_main__x
    LDA   __local_main__1

@@ -518,7 +518,6 @@ check:
    LDA   v2
    BMI   .jcmp_skip@35
    TYA
-   BNE   .jcmp_skip@35
    LDA   __local_check__2
    CMP   v2
    BEQ   .if_end@20

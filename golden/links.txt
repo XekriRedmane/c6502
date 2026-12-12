@@ -97,7 +97,7 @@ cd .
 run ["c6502", "-O", "-T", "examples/lode_runner/lode_runner.ld", "examples/lode_runner/main.c", "examples/lode_runner/level.c", "examples/lode_runner/player.c", "examples/lode_runner/input.c", "examples/lode_runner/guards.c", "examples/lode_runner/timers.c", "examples/lode_runner/screen.c", "examples/lode_runner/hiscore.c", "examples/lode_runner/editor.c", "examples/lode_runner/sprites.c", "examples/lode_runner/sound.c", "examples/lode_runner/wipe.c", "-o", "lode_runner_sources"]
 status 0
 file all/editor.o sha256 354561da2b94144baa45f898432269a24f5760811d19bcf3debeaa30f87ffe8e 68080
-file all/guards.o sha256 20ce7b1c81c8088867bed4d9e2a27af06b17a19c47a7f4f42721f0973a122a8d 92960
+file all/guards.o sha256 030a999b6789d4c323d7a5349c9a6479f7ebb9ce223439cc15e89091a7241082 92900
 file all/hiscore.o sha256 4402f2ddfd143203128d812b3c6d72cb35b4469d278d6c6ad62b7abaed51063d 33096
 file all/input.o sha256 8962212693fd84e6ff53686b36fbec80db12ce7b561dd8a93d570f65cfbb3676 43952
 file all/level.o sha256 c14f7e2016af5c6d15eb18a1a57eb00ae3ea52b4232ee61499852c4c88a3c556 41388
@@ -109,13 +109,13 @@ file all/sprites.o sha256 4109784f29f0d74d30cff38fab5396e87372e28cbd4bdac79e1462
 file all/timers.o sha256 78caf202dab843b00f605c5019288655c13b43054e0728d67115a2565dc3d6ef 30040
 file all/wipe.o sha256 a28ca6fc1cf650f3185bcde689bc862b6810d93f389a878115e029f4447fc64f 51328
 file editor.o sha256 354561da2b94144baa45f898432269a24f5760811d19bcf3debeaa30f87ffe8e 68080
-file guards.o sha256 20ce7b1c81c8088867bed4d9e2a27af06b17a19c47a7f4f42721f0973a122a8d 92960
+file guards.o sha256 030a999b6789d4c323d7a5349c9a6479f7ebb9ce223439cc15e89091a7241082 92900
 file hiscore.o sha256 4402f2ddfd143203128d812b3c6d72cb35b4469d278d6c6ad62b7abaed51063d 33096
 file input.o sha256 8962212693fd84e6ff53686b36fbec80db12ce7b561dd8a93d570f65cfbb3676 43952
 file level.o sha256 c14f7e2016af5c6d15eb18a1a57eb00ae3ea52b4232ee61499852c4c88a3c556 41388
-file lode_runner sha256 b4ae19e04fd69dca6929152c8eb313c3511bf49f6e4bcc5ca8bf0dab751cabf4 98272
-file lode_runner_default sha256 aa52e14fa2d642032b85ef61138c3501aedef19c8a36077a22d334492bba1c31 98492
-file lode_runner_sources sha256 88d55d1f0fad64d3a00b40c960b593e81497f514a7cac4fdc0fbfeac97d56343 98272
+file lode_runner sha256 e6be2d54dbd1957bd6a13cd5b528055855ecab2dd738267eec888c816d006d8a 98244
+file lode_runner_default sha256 893369a178a7701dce0c828ca680142c81616853e2d4b8f0e7c2474d53ee88a0 98460
+file lode_runner_sources sha256 5ee9e8c3e13346bd3a50ea71a9754aba2dba51a22469ed4aa53c931aea4867c0 98244
 file main.o sha256 07181077a62800768f707349f006922793c19cf23749d60d62ca195200f76127 37680
 file player.o sha256 9cfc7a0e90d2bf34c934c92c79e15373876df4dca971de637663c9f8468ba45e 60608
 file screen.o sha256 655a8e9bd6f5d523571e1564a37b2a9df8a092d8789f8156a43d48b0d0a6cc06 36572

@@ -345,8 +345,7 @@ ckd11:
    STA   __local_ckd11__1
    BVC   .or_true@6
    LDA   #$01
-   CMP   #$01
-   BNE   .or_true@6
+   SEC
    LDA   __local_ckd11__1
    CMP   #$7F
    BNE   .or_true@6

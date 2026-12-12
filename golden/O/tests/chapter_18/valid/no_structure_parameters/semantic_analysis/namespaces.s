@@ -18,13 +18,12 @@ __local_test_same_name_fun_member_and_tag__my_struct_0	EQU	$83
 ; call main -> test_shared_nested_member_names
 ; call test_same_name_fun_member_and_tag -> f
 ; item test_shared_member_names section=.text local=false zero=false
-; item test_shared_nested_member_names section=.text local=false zero=false into=test_shared_nested_member_names@tail1
-; item test_shared_nested_member_names@tail1 section=.text local=true zero=false
+; item test_shared_nested_member_names section=.text local=false zero=false into=test_shared_nested_member_names@tail0
+; item test_shared_nested_member_names@tail0 section=.text local=true zero=false
 ; item test_same_name_var_member_and_tag section=.text local=false zero=false
 ; item test_same_name_fun_member_and_tag section=.text local=false zero=false
 ; item f section=.text local=false zero=false
-; item main section=.text local=false zero=false into=test_shared_member_names@tail0
-; item test_shared_member_names@tail0 section=.text local=true zero=false
+; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
@@ -32,20 +31,13 @@ test_shared_member_names:
    SUBROUTINE
 
    LDY   #$00
-   BNE   .test_shared_member_names@jthread@0
    LDA   #$01
-   CMP   #$01
-   BNE   .test_shared_member_names@jthread@0
+   SEC
    LDA   #$40
-   CMP   #$40
-   BNE   .test_shared_member_names@jthread@0
+   SEC
    LDA   #$08
-   CMP   #$08
-   BNE   .test_shared_member_names@jthread@0
+   SEC
    TYA
-   BEQ   .if_end@2
-.test_shared_member_names@jthread@0:
-   JMP   test_shared_member_names@tail0
 .if_end@2:
    TAX
    LDA   #$01
@@ -55,15 +47,11 @@ test_shared_nested_member_names:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .jcmp_skip@0
    LDA   #$03
-   CMP   #$03
-   BEQ   .if_end@3
-.jcmp_skip@0:
-   JMP   test_shared_member_names@tail0
+   SEC
 .if_end@3:
 
-test_shared_nested_member_names@tail1:
+test_shared_nested_member_names@tail0:
    SUBROUTINE
 
    LDX   #$00
@@ -74,14 +62,10 @@ test_same_name_var_member_and_tag:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .jcmp_skip@1
    LDA   #$0A
-   CMP   #$0A
-   BEQ   .if_end@4
-.jcmp_skip@1:
-   JMP   test_shared_member_names@tail0
+   SEC
 .if_end@4:
-   JMP   test_shared_nested_member_names@tail1
+   JMP   test_shared_nested_member_names@tail0
 
 test_same_name_fun_member_and_tag:
    SUBROUTINE
@@ -94,9 +78,11 @@ test_same_name_fun_member_and_tag:
    CMP   #$0A
    BEQ   .if_end@5
 .jcmp_skip@2:
-   JMP   test_shared_member_names@tail0
+   LDX   #$00
+   TXA
+   RTS
 .if_end@5:
-   JMP   test_shared_nested_member_names@tail1
+   JMP   test_shared_nested_member_names@tail0
 
 f:
    SUBROUTINE
@@ -140,10 +126,6 @@ main:
    LDA   #$04
    RTS
 .if_end@9:
-
-test_shared_member_names@tail0:
-   SUBROUTINE
-
    LDX   #$00
    TXA
    RTS

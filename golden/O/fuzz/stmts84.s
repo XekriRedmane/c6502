@@ -394,9 +394,7 @@ main:
    ASL
    ASL
    AND   #$07
-   BNE   .lb_skip@0
-   JMP   .switch@12_break
-.lb_skip@0:
+   BEQ   .switch@12_break
    CMP   #$02
    BEQ   .case@14
    CMP   #$04
@@ -404,14 +402,6 @@ main:
    CMP   #$05
    BEQ   .case@23
    BNE   .default@24
-.case@14:
-   LDA   ga4+15
-   ORA   ga4+14
-   ORA   ga4+13
-   ORA   ga4+12
-   BEQ   .cmp_true@5
-   LDA   #$00
-   BEQ   .cmp_end@4
 .case@22:
    LDA   g2
    ASL
@@ -440,8 +430,6 @@ main:
    LDA   #$02
    STA   __local_main__l26_1
    LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
 .sx_done@11:
    STA   __zpabi_f13__p15_3
    LDA   __local_main__l26_1
@@ -462,6 +450,14 @@ main:
    TAX
    LDA   acc
    RTS
+.case@14:
+   LDA   ga4+15
+   ORA   ga4+14
+   ORA   ga4+13
+   ORA   ga4+12
+   BEQ   .cmp_true@5
+   LDA   #$00
+   BEQ   .cmp_end@4
 .cmp_true@5:
    LDA   #$01
 .cmp_end@4:
@@ -517,7 +513,8 @@ main:
    STX   __zpabi_f13__p15_2
    STX   __zpabi_f13__p15_3
    JSR   f13
-   BPL   .switch@12_break
+   BPL   .lb_skip@0
+.lb_skip@0:
    JMP   .switch@12_break
 
 acc:

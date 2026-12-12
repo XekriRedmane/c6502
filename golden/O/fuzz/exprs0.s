@@ -778,12 +778,6 @@ check:
    STA   __local_check__fail_1
    LDY   #$FF
    CPY   #$FF
-   BEQ   .if_end@18
-   LDA   __local_check__fail_0
-   ORA   #$04
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@18:
    LDA   __zpabi_check__v4_0
    CLC

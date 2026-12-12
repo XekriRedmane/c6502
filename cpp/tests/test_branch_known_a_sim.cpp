@@ -85,12 +85,12 @@ TEST_CASE("branch_known_a stores A where a register loaded with A's value is sto
         head + R"(Mov(Imm(1) Reg(Y) false) Mov(Reg(Y) Data("z" 0) false) )" + kRet;
     CHECK(run(text) == expect(text));
   }
-  SUBCASE("kept where a branch reads the load's flags and A's are other") {
-    // A holds 3 after `CMP #3; BNE`, but N and Z come from the compare.
+  SUBCASE("kept where a promise reads the load's flags and A's are other") {
+    // A holds 3 after `CMP #3; BNE`, but Z=1 comes from the compare.
     const std::string text = kLdaX + R"(Compare(Reg(A) Imm(3)) Branch(NE ".t") )" +
                              R"(Mov(Imm(3) Reg(Y) false) Mov(Reg(Y) Data("z" 0) false) )" +
-                             R"(Branch(MI ".t") Label(".t") )" + kRet;
-    CHECK(run(text) == expect(text));
+                             R"(Label(".t") )" + kRetA;
+    CHECK(run(text, {"f"}) == expect(text));
   }
 }
 
@@ -109,11 +109,10 @@ TEST_CASE("branch_known_a sets the carry of a CMP #k of a known A whose N and Z 
           expect(R"(Dec(Data("c" 0)) Branch(EQ ".z") SetCarry )" + kRetC +
                  R"(Label(".z") SetCarry )" + kRetC));
   }
-  SUBCASE("kept where a branch reads its Z") {
-    const std::string text = dec + "SetCarry " + kRetC +
-                             R"(Label(".z") Compare(Reg(A) Imm(1)) Branch(EQ ".u") Label(".u") )" +
-                             kRetC;
-    CHECK(run(text) == expect(text));
+  SUBCASE("kept where a promise reads its Z") {
+    const std::string text =
+        dec + "SetCarry " + kRetC + R"(Label(".z") Compare(Reg(A) Imm(1)) )" + kRetC;
+    CHECK(run(text, {"f"}) == expect(text));
   }
 }
 
@@ -123,10 +122,6 @@ TEST_CASE("branch_known_a uses the k of a CMP #k only where N and Z are dead") {
   SUBCASE("dropped where the flags are dead") {
     CHECK(run(cmp + kRet) == expect(kLdaX + R"(Compare(Reg(A) Imm(3)) Branch(EQ ".t") )" + kRet +
                                     R"(Label(".t") )" + kStaY + kRet));
-  }
-  SUBCASE("kept where a branch reads the flags of the load") {
-    const std::string text = cmp + R"(Branch(NE ".u") )" + kRet + R"(Label(".u") )" + kRet;
-    CHECK(run(text) == expect(text));
   }
   SUBCASE("kept in a function that promises N and Z") {
     const std::string text = cmp + kRetA;
@@ -201,6 +196,27 @@ TEST_CASE("branch_known_a follows a symbol's byte in A") {
   SUBCASE("a join where one way holds another byte keeps the load") {
     const std::string text = kLdaX + R"(Branch(EQ ".t") )" + hi + sta_vec + R"(Label(".t") )" +
                              hi + kStaY + kRet;
+    CHECK(run(text) == expect(text));
+  }
+}
+
+TEST_CASE("branch_known_a settles a branch that the known flags decide") {
+  const std::string lda_ff = "Mov(Imm(255) Reg(A) false) ";
+  SUBCASE("a branch never taken goes, with the code only it reaches") {
+    CHECK(run(lda_ff + R"(Branch(EQ ".z") )" + kStaY + kRet + R"(Label(".z") )" + kLda0 + kStaY +
+              kRet) == expect(lda_ff + kStaY + kRet));
+  }
+  SUBCASE("a branch always taken drops the code after it") {
+    CHECK(run(kLda0 + R"(Branch(EQ ".z") )" + kStaY + R"(Label(".z") )" + kRet) ==
+          expect(kLda0 + R"(Label(".z") )" + kRet));
+  }
+  SUBCASE("the code at a label that only a jump table reaches stays") {
+    const std::string text =
+        kLdaX + R"(JumpTable(".jtab@0" "X" 0 [".z"] None) Label(".z") )" + kLda0 + kStaY + kRet;
+    CHECK(run(text) == expect(text));
+  }
+  SUBCASE("a branch on what A may hold stays") {
+    const std::string text = kLdaX + R"(Branch(EQ ".z") )" + kStaY + R"(Label(".z") )" + kRet;
     CHECK(run(text) == expect(text));
   }
 }

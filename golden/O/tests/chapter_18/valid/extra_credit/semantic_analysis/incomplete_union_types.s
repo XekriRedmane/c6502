@@ -46,23 +46,14 @@ test_block_scope_forward_decl:
    SUBROUTINE
 
    LDA   #$FF
-   CMP   #$FF
-   BNE   .test_block_scope_forward_decl@jthread@0
+   SEC
    LDA   #$FA
-   CMP   #$FA
-   BNE   .test_block_scope_forward_decl@jthread@0
+   SEC
    LDA   #$0A
-   CMP   #$0A
-   BNE   .test_block_scope_forward_decl@jthread@0
+   SEC
    LDA   #$1F
-   CMP   #$1F
-   BNE   .test_block_scope_forward_decl@jthread@0
+   SEC
    LDA   #$00
-   BEQ   .if_end@2
-.test_block_scope_forward_decl@jthread@0:
-   LDX   #$00
-   TXA
-   RTS
 .if_end@2:
    TAX
    LDA   #$01

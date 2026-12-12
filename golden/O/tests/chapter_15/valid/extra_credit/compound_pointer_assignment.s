@@ -72,14 +72,8 @@ int_array:
    BCC   .vthread@1
    INC   __local_int_array__8
    LDA   #$00
-   BNE   .jcmp_skip@0
 .vthread@1:
    CPY   #$06
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
 .if_end@0:
    LDA   #>__local_int_array__arr
    STA   __local_int_array__2

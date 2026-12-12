@@ -411,8 +411,6 @@ f2:
    STA   $85
    LDA   #$FF
    STA   $84
-   BMI   .sx_neg@5
-   LDA   #$00
 .sx_neg@5:
    STA   $81
    STA   $80

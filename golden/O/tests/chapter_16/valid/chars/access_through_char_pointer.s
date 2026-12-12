@@ -23,11 +23,7 @@ main:
    STA   __local_main__x+3
    LDA   #$64
    STA   __local_main__x
-   CMP   #$64
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@0:
    LDY   #$01
    LDA   __local_main__x,Y

@@ -45,8 +45,7 @@ validate_has_union:
    LDA   h+1
    BNE   .and_false@2
    LDA   #$4D
-   CMP   #$4D
-   BNE   .and_false@2
+   SEC
    LDA   #$01
    LDX   #$00
    RTS
@@ -118,8 +117,8 @@ validate_has_union_array:
    LDA   my_struct+34
    BNE   .validate_has_union_array@jthread@2
    LDA   #$21
-   CMP   #$21
-   BEQ   .if_end@15
+   SEC
+   BNE   .if_end@15
 .validate_has_union_array@jthread@2:
    LDX   #$00
    TXA

@@ -19,8 +19,7 @@ main:
    STA   __local_main__arr_4
    LDA   #$00
    SBC   #$00
-   CMP   #$FF
-   BNE   .thread@0
+   SEC
    LDA   __local_main__arr_4
    CMP   #$FD
    BEQ   .cmp_true@0

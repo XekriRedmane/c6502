@@ -1146,9 +1146,9 @@ guard_take_move:
    BNE   .i18_if_end@182
    LDA   GUARD_GOLD_TIMER
    BMI   .i18_if_end@182
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .case@4
-.lb_skip@3:
+.lb_skip@2:
 .i18_if_end@182:
    CPX   PLAYER_ROW
    BNE   .i18_if_end@183
@@ -1177,9 +1177,7 @@ guard_take_move:
    CMP   PLAYER_COL
    BNE   .i18_i15_loop@11_start
    LDA   #$01
-   BEQ   .lb_skip@2
    JMP   try_guard_move_left
-.lb_skip@2:
 .i18_if_end@183:
    LDA   #$00
    STA   guard_action

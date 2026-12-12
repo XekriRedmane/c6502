@@ -662,8 +662,7 @@ check:
    STA   __local_check__0
    TYA
    EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@51
+   SEC
    LDA   __local_check__0
    CMP   #$FF
    BEQ   .if_end@16

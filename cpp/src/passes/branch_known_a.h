@@ -14,7 +14,9 @@ namespace c6502::passes {
 // `KnownStateAnalysis` (known_state.h), which takes N and Z to hold A's
 // value after a call of a function of `promised`. The rewrites keep N
 // and Z, or are made only where N and Z are dead and the function
-// doesn't promise them.
+// doesn't promise them. Before those rewrites it drops each branch that
+// the known flags show is never taken and each instruction that no run
+// reaches, and makes each branch that is always taken a `JMP`.
 //
 // A lone `LDY #k` where A holds k stays, though `TAY` is a byte shorter,
 // since `apply_y_peephole` drops an `LDY #k` where Y already holds k,

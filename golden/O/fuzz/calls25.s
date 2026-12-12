@@ -585,8 +585,6 @@ f3:
    LDA   #$00
    EOR   #$FF
    STA   $83
-   BMI   .sx_neg@6
-   LDA   #$00
 .sx_neg@6:
 .sx_done@7:
    STA   $82
@@ -995,9 +993,6 @@ f1:
 
    LDA   g0
    BNE   .and_false@8
-   BEQ   .and_false@8
-   LDA   #$01
-   BNE   .and_end@9
 .and_false@8:
    LDA   #$00
 .and_end@9:

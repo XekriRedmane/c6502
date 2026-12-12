@@ -73,9 +73,9 @@ __local_test_non_constant__arr_26	EQU	$B5
 ; call main -> test_type_conversion
 ; call test_non_constant -> three
 ; call test_preserve_stack -> three
-; item test_simple section=.text local=false zero=false
-; item test_partial section=.text local=false zero=false into=test_simple@tail0
+; item test_simple section=.text local=false zero=false into=test_simple@tail0
 ; item test_simple@tail0 section=.text local=true zero=false
+; item test_partial section=.text local=false zero=false
 ; item test_non_constant section=.text local=false zero=false
 ; item three section=.text local=false zero=false
 ; item test_type_conversion section=.text local=false zero=false
@@ -90,27 +90,22 @@ test_simple:
 
    LDA   #$00
    LDY   #$00
-   CMP   #$00
-   BNE   .and_false@0
+   SEC
    LDA   #$FF
-   CMP   #$FF
-   BNE   .and_false@0
+   SEC
    TYA
-   BNE   .and_false@0
    LDA   #$7F
-   CMP   #$7F
-   BNE   .and_false@0
+   SEC
    LDA   #$FF
-   CMP   #$FF
-   BNE   .and_false@0
+   SEC
    TYA
-   BNE   .and_false@0
    LDA   #$64
-   CMP   #$64
-   BNE   .and_false@0
-   JMP   test_simple@tail0
-.and_false@0:
-   TYA
+   SEC
+
+test_simple@tail0:
+   SUBROUTINE
+
+   LDA   #$01
    LDX   #$00
    RTS
 
@@ -230,13 +225,7 @@ test_partial:
    BEQ   .lb_skip@0
    JMP   .and_false@5
 .lb_skip@0:
-
-test_simple@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   test_simple@tail0
 
 test_non_constant:
    SUBROUTINE
@@ -492,7 +481,6 @@ test_non_constant:
    CMP   #$02
    BNE   .and_false@15
    TYA
-   BNE   .and_false@15
    JMP   test_simple@tail0
 
 three:
@@ -553,55 +541,16 @@ test_type_conversion:
    SBC   global_one+7
    STA   __local_test_type_conversion__ptr
    TYA
-   BNE   .and_false@23
    LDA   #$3B
-   CMP   #$3B
-   BNE   .and_false@23
+   SEC
    LDA   #$9A
-   CMP   #$9A
-   BNE   .and_false@23
+   SEC
    LDA   #$CA
-   CMP   #$CA
-   BNE   .and_false@23
+   SEC
    TYA
-   BNE   .and_false@23
    LDA   __local_test_type_conversion__arr_15
    BNE   .and_false@23
-   CMP   #$FF
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_9
-   CMP   #$FF
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_8
-   CMP   #$9C
-   BNE   .and_false@23
-   TYA
-   BNE   .and_false@23
-   LDA   #$FF
-   BNE   .and_false@23
-   CMP   #$FF
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__ptr
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_30
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_29
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_28
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_27
-   CMP   #$FF
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_26
-   CMP   #$FF
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_25
-   CMP   #$FF
-   BNE   .and_false@23
-   LDA   __local_test_type_conversion__arr_24
-   CMP   #$FF
-   BNE   .and_false@23
-   JMP   test_simple@tail0
+   CLC
 .and_false@23:
    TYA
    TAX
@@ -634,7 +583,6 @@ test_preserve_stack:
    CMP   #$04
    BNE   .and_false@31
    LDA   #$00
-   BNE   .and_false@31
    JMP   test_simple@tail0
 .and_false@31:
    LDA   #$00

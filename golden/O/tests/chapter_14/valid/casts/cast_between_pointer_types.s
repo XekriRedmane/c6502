@@ -73,11 +73,7 @@ check_round_trip:
    SUBROUTINE
 
    LDA   #$FF
-   CMP   #$FF
-   BEQ   .if_end@4
-   LDX   #$00
-   LDA   #$05
-   RTS
+   SEC
 .if_end@4:
    LDX   #$00
    TXA

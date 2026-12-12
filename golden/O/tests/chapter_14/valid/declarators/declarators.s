@@ -152,7 +152,6 @@ main:
 .vthread@0:
    STA   __local_main__1
    TXA
-   BNE   .jcmp_skip@1
    LDA   __local_main__1
    CMP   #$03
    BEQ   .if_end@1

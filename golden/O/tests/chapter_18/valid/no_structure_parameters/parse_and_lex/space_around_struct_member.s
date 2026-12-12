@@ -13,13 +13,8 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .thread@0
    LDA   #$0A
-   CMP   #$0A
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@1
+   SEC
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:

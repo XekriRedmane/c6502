@@ -400,10 +400,6 @@ check:
    BNE   .shift_loop@15
 .shift_done@16:
    ORA   #$00
-   BEQ   .if_end@14
-   LDA   __local_check__fail_0
-   ORA   #$04
-   STA   __local_check__fail_0
 .if_end@14:
    LDA   __zpabi_check__v5_1
    BMI   .sx_neg@17

@@ -34,14 +34,8 @@ test_same_name_var_member_and_tag:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .jcmp_skip@0
    LDA   #$64
-   CMP   #$64
-   BEQ   .if_end@5
-.jcmp_skip@0:
-   LDX   #$00
-   TXA
-   RTS
+   SEC
 .if_end@5:
    LDX   #$00
    LDA   #$01

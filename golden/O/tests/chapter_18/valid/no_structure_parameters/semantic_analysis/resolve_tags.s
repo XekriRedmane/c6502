@@ -76,8 +76,8 @@ __local_copy_struct__4	EQU	$95
 ; item copy_struct@run1 section=.text local=true zero=false
 ; item test_for_loop section=.text local=false zero=false
 ; item test_cast section=.text local=false zero=false
-; item test_sizeof section=.text local=false zero=false into=test_var_declaration@tail1
-; item test_var_declaration@tail1 section=.text local=true zero=false
+; item test_sizeof section=.text local=false zero=false into=test_member_declaration@tail1
+; item test_member_declaration@tail1 section=.text local=true zero=false
 ; item test_derived_types section=.text local=false zero=false
 ; item test_derived_types@run0 section=.text local=true zero=false
 ; item test_contentless_tag_noop section=.text local=false zero=false
@@ -91,18 +91,12 @@ test_var_declaration:
 
    LDA   #$00
    LDY   #$00
-   CMP   #$00
-   BNE   .jcmp_skip@1
+   SEC
    LDA   #$02
-   CMP   #$02
-   BNE   .jcmp_skip@1
+   SEC
    TYA
-   BNE   .jcmp_skip@1
    LDA   #$03
-   CMP   #$03
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   JMP   test_var_declaration@tail1
+   SEC
 .if_end@1:
 
 test_var_declaration@tail0:
@@ -135,7 +129,7 @@ test_member_declaration:
    CMP   #$7B
    BEQ   .if_end@2
 .jcmp_skip@2:
-   JMP   test_var_declaration@tail1
+   JMP   test_member_declaration@tail1
 .if_end@2:
    JMP   test_var_declaration@tail0
 
@@ -162,7 +156,7 @@ test_function_declaration:
    CMP   __local_test_function_declaration__outer_struct
    BEQ   .if_end@3
 .jcmp_skip@3:
-   JMP   test_var_declaration@tail1
+   JMP   test_member_declaration@tail1
 .if_end@3:
    JMP   test_var_declaration@tail0
 
@@ -263,7 +257,7 @@ test_for_loop:
    LDA   @17.loop_body_struct
    BEQ   .if_end@5
 .jcmp_skip@4:
-   JMP   test_var_declaration@tail1
+   JMP   test_member_declaration@tail1
 .loop@0_break:
    JMP   test_var_declaration@tail0
 .if_end@5:
@@ -312,14 +306,14 @@ test_cast:
    CMP   #$0A
    BEQ   .if_end@8
 .tail@0:
-   JMP   test_var_declaration@tail1
+   JMP   test_member_declaration@tail1
 .if_end@8:
    JMP   test_var_declaration@tail0
 
 test_sizeof:
    SUBROUTINE
 
-test_var_declaration@tail1:
+test_member_declaration@tail1:
    SUBROUTINE
 
    LDX   #$00
@@ -412,7 +406,7 @@ test_derived_types:
    CMP   #$02
    BEQ   .if_end@13
 .jcmp_skip@6:
-   JMP   test_var_declaration@tail1
+   JMP   test_member_declaration@tail1
 .if_end@13:
    JMP   test_var_declaration@tail0
 
@@ -437,18 +431,12 @@ test_contentless_tag_noop:
 
    LDA   #$00
    LDY   #$00
-   CMP   #$00
-   BNE   .test_contentless_tag_noop@jthread@0
+   SEC
    LDA   #$0A
-   CMP   #$0A
-   BNE   .test_contentless_tag_noop@jthread@0
+   SEC
    TYA
-   BNE   .test_contentless_tag_noop@jthread@0
    LDA   #$0B
-   CMP   #$0B
-   BEQ   .if_end@16
-.test_contentless_tag_noop@jthread@0:
-   JMP   test_var_declaration@tail1
+   SEC
 .if_end@16:
    JMP   test_var_declaration@tail0
 
@@ -519,7 +507,7 @@ main:
    LDA   #$08
    RTS
 .if_end@24:
-   JMP   test_var_declaration@tail1
+   JMP   test_member_declaration@tail1
 
 @17.loop_body_struct:
    DS.B  8

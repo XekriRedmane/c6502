@@ -420,9 +420,6 @@ f24:
    STA   __local_f24__9
    STA   __local_f24__8
    LDA   #$80
-   BMI   .sx_neg@8
-   LDA   #$00
-   BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:

@@ -551,7 +551,6 @@ check:
    LDA   #$00
    ROL
    LDY   #$00
-   BNE   .jcmp_skip@29
    CMP   #$01
    BEQ   .if_end@22
 .jcmp_skip@29:

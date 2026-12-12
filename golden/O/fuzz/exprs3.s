@@ -275,7 +275,6 @@ check:
    ROL
    STA   __local_check__r_3
    TYA
-   BNE   .jcmp_skip@7
    LDA   __local_check__r_3
    CMP   #$01
    BEQ   .if_end@15

@@ -532,8 +532,6 @@ f2:
    LDA   #$00
    EOR   #$FF
    STA   $8C
-   BMI   .sx_neg@8
-   LDA   #$00
 .sx_neg@8:
 .sx_done@9:
    STA   $8B

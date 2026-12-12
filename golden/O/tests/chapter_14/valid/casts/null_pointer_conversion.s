@@ -68,10 +68,6 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   BEQ   .if_end@3
-   LDX   #$00
-   LDA   #$04
-   RTS
 .if_end@3:
    TAX
    JSR   expect_null_param

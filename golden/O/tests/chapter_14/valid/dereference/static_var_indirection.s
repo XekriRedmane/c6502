@@ -167,25 +167,13 @@ main:
    STA   x
    LDY   #$00
    STY   x+1
-   BNE   .jcmp_skip@0
-   CMP   #$14
-   BEQ   .if_end@1
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@1:
    LDA   #$64
    STA   x
    TYA
-   BNE   .jcmp_skip@1
    LDA   #$64
-   CMP   #$64
-   BEQ   .if_end@2
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   SEC
 .if_end@2:
    LDA   w+3
    BNE   .jcmp_skip@2

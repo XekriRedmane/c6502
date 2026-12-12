@@ -286,8 +286,6 @@ f16:
    JSR   f16@run5
    JSR   f9
    LDA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
 .sx_done@7:
    TAY
    CLC
@@ -339,17 +337,35 @@ f16:
    STA   __local_f16__l21
    AND   #$07
    CMP   #$03
-   BEQ   .switch@0_break
    CMP   #$05
-   BEQ   .case@2
    CMP   #$06
-   BEQ   .case@3
 .case@2:
 .case@3:
    LDA   g1
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
+.sx_neg@14:
+   LDA   #$FF
+.sx_done@15:
+   TAX
+   LDY   #$00
+   LDA   (__zpabi_f16__pp19_0),Y
+   STA   __local_f16__1
+   INY
+   LDA   (__zpabi_f16__pp19_0),Y
+   STA   __local_f16__0
+   LDA   g1
+   ORA   __local_f16__1
+   STA   __local_f16__1
+   TXA
+   ORA   __local_f16__0
+   ORA   __local_f16__1
+   BEQ   .if_end@1
+   LDA   g2
+   BMI   .sx_neg@16
+   LDA   #$00
+   BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
@@ -375,27 +391,6 @@ f16:
 .switch@0_break:
    LDA   __local_f16__p17
    RTS
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
-   TAX
-   LDY   #$00
-   LDA   (__zpabi_f16__pp19_0),Y
-   STA   __local_f16__1
-   INY
-   LDA   (__zpabi_f16__pp19_0),Y
-   STA   __local_f16__0
-   LDA   g1
-   ORA   __local_f16__1
-   STA   __local_f16__1
-   TXA
-   ORA   __local_f16__0
-   ORA   __local_f16__1
-   BEQ   .if_end@1
-   LDA   g2
-   BMI   .sx_neg@16
-   LDA   #$00
-   BEQ   .sx_done@17
 
 f16@run5:
    SUBROUTINE

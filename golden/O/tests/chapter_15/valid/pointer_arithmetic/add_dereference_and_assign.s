@@ -13,14 +13,8 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .jcmp_skip@0
    LDA   #$03
-   CMP   #$03
-   BEQ   .if_end@1
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@1:
    LDX   #$00
    TXA

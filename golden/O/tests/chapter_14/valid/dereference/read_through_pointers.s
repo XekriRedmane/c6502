@@ -13,44 +13,23 @@ main:
    SUBROUTINE
 
    LDA   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@0
+   SEC
    LDA   #$9C
-   CMP   #$9C
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@0:
    LDY   #$00
-   BNE   .jcmp_skip@1
    LDA   #$C0
-   CMP   #$C0
-   BNE   .jcmp_skip@1
+   SEC
    TYA
-   BEQ   .if_end@7
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
 .if_end@7:
    LDY   #$66
    LDA   #$C0
-   CMP   #$C0
-   BNE   .jcmp_skip@8
+   SEC
    LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@8
+   SEC
    LDA   #$A6
-   CMP   #$A6
-   BNE   .jcmp_skip@8
+   SEC
    CPY   #$66
-   BEQ   .if_end@8
-.jcmp_skip@8:
-   LDX   #$00
-   LDA   #$09
-   RTS
 .if_end@8:
    LDX   #$00
    TXA

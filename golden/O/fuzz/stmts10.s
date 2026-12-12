@@ -448,7 +448,6 @@ main:
    LDX   #$00
 .loop@8_continue:
    INX
-   BEQ   .loop@8_continue
 .if_end@3:
    JSR   fin0
    JSR   fin1

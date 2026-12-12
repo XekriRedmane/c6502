@@ -66,8 +66,7 @@ main:
    CMP   #$FA
    BNE   .jcmp_skip@1
    LDA   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@1
+   SEC
    LDA   ul
    CMP   #$18
    BEQ   .if_end@1

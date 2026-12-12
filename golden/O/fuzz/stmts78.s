@@ -37,15 +37,14 @@ __local_mix__2	EQU	$91
 ; call main -> fin2
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run4 section=.text local=true zero=false
+; item fin0@run3 section=.text local=true zero=false
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false into=fin1@tail0
 ; item fin1@tail0 section=.text local=true zero=false
 ; item fin1@run0 section=.text local=true zero=false
-; item fin1@run0@run3 section=.text local=true zero=false
+; item fin1@run0@run2 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f9 section=.text local=false zero=false
-; item f9@run2 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga5 section=.data local=false zero=false
@@ -68,7 +67,7 @@ fin0:
    LDA   #$00
    STA   __zpabi_mix__v_1
    JSR   fin0@run1
-   JSR   fin0@run4
+   JSR   fin0@run3
    BMI   .sx_neg@0
    LDA   #$00
    BEQ   .sx_done@1
@@ -123,7 +122,7 @@ mix:
    STA   acc+1
    RTS
 
-fin0@run4:
+fin0@run3:
    SUBROUTINE
 
    LDA   g2
@@ -161,16 +160,16 @@ fin1:
 fin1@tail0:
    SUBROUTINE
 
-   JSR   fin1@run0@run3
+   JSR   fin1@run0@run2
    JMP   mix
 
 fin1@run0:
    SUBROUTINE
 
-   JSR   fin1@run0@run3
+   JSR   fin1@run0@run2
    JMP   mix
 
-fin1@run0@run3:
+fin1@run0@run2:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -222,7 +221,10 @@ f9:
    STA   g3
    STX   HARGS+1
    LDA   #$06
-   JSR   f9@run2
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
+   JSR   sdivmod16
    LDA   HARGS+4
    AND   #$07
    CMP   #$03
@@ -234,7 +236,7 @@ f9:
 .loop@4_break:
 .default@8:
 .switch@0_break:
-   JSR   fin0@run4
+   JSR   fin0@run3
    LDA   #$7F
    SEC
    SBC   __zpabi_mix__v_0
@@ -267,18 +269,6 @@ f9:
 .loop@4_start:
    LDA   __local_f9__i12
    BNE   .loop@4_break
-   BEQ   .cond_else@2
-   LDA   gs6+1
-   STA   HARGS
-   LDA   gs6+2
-   STA   HARGS+1
-   LDA   #$02
-   JSR   f9@run2
-   LDA   HARGS+6
-   STA   __zpabi_mix__v_0
-   LDA   HARGS+7
-   STA   __zpabi_mix__v_1
-   JMP   .cond_end@3
 .cond_else@2:
    LDY   #$00
    LDA   (gp7),Y
@@ -320,14 +310,6 @@ f9:
 .if_end@4:
    INC   __local_f9__i12
    JMP   .loop@4_start
-
-f9@run2:
-   SUBROUTINE
-
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JMP   sdivmod16
 
 main:
    SUBROUTINE

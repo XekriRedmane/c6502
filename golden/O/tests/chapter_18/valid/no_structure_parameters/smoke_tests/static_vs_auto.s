@@ -31,14 +31,10 @@ main:
    LDA   #$01
    ADC   #$01
    STA   __local_main__1
-   BCC   .carry_inc@0
-   INC   __local_main__autom_1
 .carry_inc@0:
    CLC
    ADC   #$01
    STA   __local_main__0
-   BCC   .carry_inc@1
-   INC   __local_main__autom_3
 .carry_inc@1:
    INC   @2.stat
    BNE   .inc_done@0

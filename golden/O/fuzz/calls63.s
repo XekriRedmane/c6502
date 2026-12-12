@@ -1291,11 +1291,6 @@ f0:
    ROL
    AND   #$07
    TAX
-   BEQ   .shift_done@39
-.shift_loop@38:
-   ASL   __local_f0__1
-   DEX
-   BNE   .shift_loop@38
 .shift_done@39:
    JSR   inline_str_ret
    LDA   __local_f0__1

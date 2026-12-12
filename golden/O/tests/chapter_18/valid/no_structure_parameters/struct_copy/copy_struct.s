@@ -110,10 +110,8 @@ test_auto:
    CMP   #$02
    BNE   .test_auto@jthread@2
    LDY   #$00
-   BNE   .test_auto@jthread@2
    LDA   #$14
-   CMP   #$14
-   BNE   .test_auto@jthread@2
+   SEC
    LDA   __local_test_auto__x_4
    CMP   #$FF
    BNE   .test_auto@jthread@2

@@ -63,20 +63,12 @@ main:
    STA   __local_main__auto2_1
    LDY   #$61
    LDA   #$FC
-   CMP   #$FC
-   BNE   .main@jthread@11
+   SEC
    LDA   #$42
-   CMP   #$42
-   BNE   .main@jthread@11
+   SEC
    LDA   #$04
-   CMP   #$04
-   BNE   .main@jthread@11
+   SEC
    LDA   #$00
-   BEQ   .if_end@27
-.main@jthread@11:
-   LDX   #$00
-   LDA   #$04
-   RTS
 .if_end@27:
    LDA   static1+2
    BNE   .main@jthread@13
@@ -91,13 +83,7 @@ main:
    RTS
 .if_end@32:
    CPY   #$61
-   BNE   .main@jthread@14
    ORA   #$00
-   BEQ   .if_end@35
-.main@jthread@14:
-   LDX   #$00
-   LDA   #$06
-   RTS
 .if_end@35:
    TAX
    RTS

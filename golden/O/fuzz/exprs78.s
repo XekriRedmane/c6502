@@ -347,8 +347,7 @@ check:
    STA   __local_check__r_0
    TXA
    EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@5
+   SEC
    LDA   __local_check__r_0
    BEQ   .if_end@16
 .jcmp_skip@5:

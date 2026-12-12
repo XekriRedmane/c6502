@@ -535,11 +535,6 @@ check:
    TYA
    ROL
    CPX   #$00
-   BEQ   .shift_done@28
-.shift_loop@27:
-   LSR
-   DEX
-   BNE   .shift_loop@27
 .shift_done@28:
    CMP   #$01
    BEQ   .if_end@17

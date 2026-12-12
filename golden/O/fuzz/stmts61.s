@@ -250,11 +250,7 @@ f9:
    JSR   fin0@run0
    LDA   #$02
    STA   g3
-   BEQ   .cond_else@0
    LDA   g1
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   z5
 .cond_end@1:
    STA   __local_f9__l11
    LDA   #$00

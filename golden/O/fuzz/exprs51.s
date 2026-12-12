@@ -471,9 +471,6 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
    BEQ   .vthread@0
-   LDA   __local_check__fail_0
-   ORA   #$10
-   STA   __local_check__fail_0
 .if_end@20:
    LDA   #$00
 .vthread@0:

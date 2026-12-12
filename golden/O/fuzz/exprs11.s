@@ -283,7 +283,7 @@ check:
    ORA   v3+1
    BEQ   .vthread@1
    TYA
-   BEQ   .if_end@13
+   JMP   .if_end@13
 .vthread@1:
    LDA   __local_check__fail
    ORA   #$02

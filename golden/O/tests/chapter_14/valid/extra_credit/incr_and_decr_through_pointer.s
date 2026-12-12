@@ -58,8 +58,6 @@ main:
    RTS
 .if_end@1:
    ORA   #$00
-   BNE   .carry_inc@0
-   DEC   __local_main__1
 .carry_inc@0:
    DEC   __local_main__0
    LDA   __local_main__0
@@ -178,10 +176,6 @@ main:
    STX   __local_main__ul+6
    STA   __local_main__ul+7
    LDA   #$00
-   BEQ   .if_end@8
-   LDX   #$00
-   LDA   #$09
-   RTS
 .if_end@8:
    LDA   __local_main__ul+7
    BNE   .jcmp_skip@8

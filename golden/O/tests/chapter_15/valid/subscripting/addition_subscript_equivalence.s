@@ -125,17 +125,6 @@ main:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@0:
-   LDA   #>(x+1812)
-   CMP   #>(x+1812)
-   BNE   .jcmp_skip@1
-   LDA   #<(x+1812)
-   CMP   #<(x+1812)
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
 .if_end@2:
    INC   __local_main__8
    BNE   .inc_done@0
@@ -168,20 +157,24 @@ main:
    LDA   #$00
    STA   x+1518
    STA   x+1519
-   BNE   .jcmp_skip@3
    LDA   #$55
-   CMP   #$55
-   BNE   .jcmp_skip@3
+   SEC
    LDA   #$F0
-   CMP   #$F0
-   BEQ   .if_end@3
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$04
-   RTS
+   SEC
 .if_end@3:
    LDX   #$00
    TXA
+   RTS
+.if_end@0:
+   LDA   #>(x+1812)
+   CMP   #>(x+1812)
+   BNE   .jcmp_skip@1
+   LDA   #<(x+1812)
+   CMP   #<(x+1812)
+   BEQ   .if_end@1
+.jcmp_skip@1:
+   LDX   #$00
+   LDA   #$02
    RTS
 .if_end@1:
    LDA   #$00

@@ -131,8 +131,6 @@ main:
    STA   __local_main__7
    LDA   #$FF
    STA   __local_main__i+1
-   BMI   .sx_done@2
-   LDA   #$00
 .sx_done@2:
    STA   HARGS+2
    STA   HARGS+3
@@ -250,34 +248,10 @@ main:
    CMP   #$FF
    BNE   .jcmp_skip@5
    LDA   #$F6
-   CMP   #$F7
-   BEQ   .if_end@3
+   CLC
 .jcmp_skip@5:
    LDX   #$00
    LDA   #$04
-   RTS
-.if_end@3:
-   LDA   __local_main__ul+7
-   BNE   .jcmp_skip@6
-   LDA   __local_main__ul+3
-   CMP   #$7F
-   BNE   .jcmp_skip@6
-   LDA   __local_main__ul+2
-   CMP   #$FF
-   BNE   .jcmp_skip@6
-   LDA   __local_main__ul+1
-   CMP   #$FF
-   BNE   .jcmp_skip@6
-   LDA   __local_main__ul
-   CMP   #$FF
-   BEQ   .if_end@4
-.jcmp_skip@6:
-   LDX   #$00
-   LDA   #$05
-   RTS
-.if_end@4:
-   LDX   #$00
-   TXA
    RTS
 
 main@run0:

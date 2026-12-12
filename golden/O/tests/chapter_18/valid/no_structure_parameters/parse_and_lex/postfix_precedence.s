@@ -19,8 +19,7 @@ main:
    STA   __local_main__array_20
    LDA   #$00
    SBC   #$00
-   CMP   #$FF
-   BNE   .thread@0
+   SEC
    LDA   __local_main__array_20
    CMP   #$F5
    BEQ   .cmp_true@0

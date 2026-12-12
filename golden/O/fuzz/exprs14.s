@@ -430,8 +430,6 @@ check:
    STA   __local_check__fail_0
 .vthread@0:
    LDA   #$FF
-   BMI   .sx_neg@16
-   LDA   #$00
 .sx_neg@16:
    TAY
    STA   __local_check__0

@@ -493,16 +493,9 @@ main:
    LDA   #$0C
    STA   __local_main__l22
    LDY   #$0C
-   BMI   .sx_neg@17
    LDA   #$00
-   BEQ   .sx_done@18
-.sx_neg@17:
-   LDA   #$FF
 .sx_done@18:
    STA   __local_main__1
-   BPL   .sx_done@20
-.sx_neg@19:
-   LDA   #$FF
 .sx_done@20:
    TAX
    PHA

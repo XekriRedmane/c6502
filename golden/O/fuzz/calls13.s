@@ -587,8 +587,6 @@ f3:
    LDA   #$00
    EOR   #$FF
    STA   __local_f3__r_1
-   BMI   .sx_neg@17
-   LDA   #$00
 .sx_neg@17:
 .sx_done@18:
    STA   __local_f3__r_2

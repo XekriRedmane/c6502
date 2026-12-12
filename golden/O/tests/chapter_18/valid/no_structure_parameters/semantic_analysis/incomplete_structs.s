@@ -79,8 +79,7 @@ __local_validate_struct__4	EQU	$8F
 ; item validate_incomplete_var section=.text local=false zero=false
 ; item print_msg section=.text local=false zero=false
 ; item test_deref_incomplete_var section=.text local=false zero=false
-; item use_struct_pointers section=.text local=false zero=false into=test_block_scope_forward_decl@tail0
-; item test_block_scope_forward_decl@tail0 section=.text local=true zero=false
+; item use_struct_pointers section=.text local=false zero=false
 ; item test_use_incomplete_struct_pointers section=.text local=false zero=false
 ; item test_use_incomplete_struct_pointers@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -97,18 +96,12 @@ test_block_scope_forward_decl:
 
    LDA   #$00
    LDY   #$00
-   CMP   #$00
-   BNE   .test_block_scope_forward_decl@jthread@0
+   SEC
    LDA   #$01
-   CMP   #$01
-   BNE   .test_block_scope_forward_decl@jthread@0
+   SEC
    TYA
-   BNE   .test_block_scope_forward_decl@jthread@0
    LDA   #$02
-   CMP   #$02
-   BEQ   .if_end@2
-.test_block_scope_forward_decl@jthread@0:
-   JMP   test_block_scope_forward_decl@tail0
+   SEC
 .if_end@2:
    LDX   #$00
    LDA   #$01
@@ -235,7 +228,9 @@ validate_incomplete_var:
    STX   __local_validate_incomplete_var__0
    ORA   __local_validate_incomplete_var__0
    BEQ   .if_end@5
-   JMP   test_block_scope_forward_decl@tail0
+   LDX   #$00
+   TXA
+   RTS
 .if_end@5:
    TAX
    LDA   #$01
@@ -284,10 +279,6 @@ use_struct_pointers:
    LDA   #<str@2
    JSR   puts
 .if_end@6:
-
-test_block_scope_forward_decl@tail0:
-   SUBROUTINE
-
    LDX   #$00
    TXA
    RTS
@@ -339,7 +330,9 @@ test_use_incomplete_struct_pointers:
    ORA   __local_test_use_incomplete_struct_pointers__0
    BEQ   .if_end@18
 .tail@0:
-   JMP   test_block_scope_forward_decl@tail0
+   LDX   #$00
+   TXA
+   RTS
 .if_end@18:
    TAX
    LDA   #$01
@@ -404,7 +397,9 @@ main:
    LDA   #$06
    RTS
 .if_end@23:
-   JMP   test_block_scope_forward_decl@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 str@0:
    DC.B  $49, $27, $6D, $20, $61, $20, $73, $74, $72, $75, $63, $74, $21, $00

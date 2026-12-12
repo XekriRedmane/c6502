@@ -403,10 +403,6 @@ check:
    CMP   #$80
    BEQ   .if_end@24
    LDA   #$00
-   BEQ   .if_end@24
-   LDA   __local_check__fail_0
-   ORA   #$40
-   STA   __local_check__fail_0
 .if_end@24:
    LDA   v1
    BMI   .sx_neg@24

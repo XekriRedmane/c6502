@@ -136,9 +136,6 @@ ckd10:
    STA   __local_ckd10__v3
    SEC
    JSR   ckd10@run0
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@3
 .vthread@1:
    LDA   __local_ckd10__v3
    CMP   #$97

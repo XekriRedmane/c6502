@@ -86,15 +86,12 @@ main:
    STA   __local_main__7
    STA   __local_main__2
    LDA   #$3F
-   CMP   #$3F
-   BNE   .jcmp_skip@1
+   SEC
    LDA   #$F0
-   CMP   #$F0
-   BNE   .jcmp_skip@1
+   SEC
    LDA   __local_main__2
    BNE   .jcmp_skip@1
    TYA
-   BNE   .jcmp_skip@1
    LDA   __local_main__7
    BEQ   .if_end@1
 .jcmp_skip@1:
@@ -151,12 +148,10 @@ main:
    STA   __local_main__7
    STA   __local_main__1
    LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@4
+   SEC
    LDA   __local_main__1
    BNE   .jcmp_skip@4
    TYA
-   BNE   .jcmp_skip@4
    LDA   __local_main__7
    BEQ   .if_end@4
 .jcmp_skip@4:

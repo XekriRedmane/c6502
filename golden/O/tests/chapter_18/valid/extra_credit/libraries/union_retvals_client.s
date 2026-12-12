@@ -773,14 +773,11 @@ main:
    LDA   __local_main__od
    BNE   .main@jthread@0
    LDA   #$40
-   CMP   #$40
-   BNE   .main@jthread@0
+   SEC
    LDA   #$6E
-   CMP   #$6E
-   BNE   .main@jthread@0
+   SEC
    LDA   #$B0
-   CMP   #$B0
-   BNE   .main@jthread@0
+   SEC
    LDA   #$00
    BEQ   .if_end@2
 .main@jthread@0:

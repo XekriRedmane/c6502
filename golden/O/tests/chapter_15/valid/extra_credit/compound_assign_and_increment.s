@@ -64,13 +64,7 @@ main:
 .if_end@0:
    LDA   #$FE
    CPY   #$FF
-   BNE   .jcmp_skip@1
-   CMP   #$FE
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   SEC
 .if_end@1:
    LDA   __local_main__4
    SEC

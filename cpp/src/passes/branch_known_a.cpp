@@ -124,6 +124,39 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
   return std::nullopt;
 }
 
+// Drops each instruction that no path reaches, drops each branch that
+// is never taken, and makes each branch that is always taken a `Jump`.
+// The analysis reaches every label that a jump table or an operand
+// names, so a label it doesn't reach is named only by code that goes
+// too. Returns whether it changed anything.
+bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
+  Instructions out;
+  out.reserve(instrs.size());
+  bool changed = false;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    if (!known.before(i).reached) {
+      changed = true;
+      continue;
+    }
+    if (const auto* b = as<ir::Branch>(instrs[i])) {
+      if (!known.taken(i).reached) {
+        changed = true;
+        continue;
+      }
+      if (!known.after(i).reached) {
+        out.push_back(ir::Jump{.target = b->target});
+        changed = true;
+        continue;
+      }
+    }
+    out.push_back(instrs[i]);
+  }
+  if (changed) {
+    instrs = std::move(out);
+  }
+  return changed;
+}
+
 // Applies the rewrites that keep N and Z everywhere in one walk, or the
 // first rewrite that needs them dead when there is none, since the
 // states after that one no longer hold. The states come from
@@ -132,6 +165,9 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
 // anything.
 bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_change) {
   const KnownStateAnalysis known(instrs, KnownStateOptions{.nz_returns = &promised});
+  if (settle_branches(instrs, known)) {
+    return true;
+  }
   const LabelMap labels(instrs);
   Instructions out;
   out.reserve(instrs.size());

@@ -37,56 +37,25 @@ main:
    RTS
 .if_end@0:
    LDY   #$00
-   BNE   .jcmp_skip@1
    TYA
-   BNE   .jcmp_skip@1
    LDA   #$61
-   CMP   #$61
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   SEC
 .if_end@1:
    TYA
-   BNE   .jcmp_skip@2
    LDA   #$08
-   CMP   #$08
-   BEQ   .if_end@2
-.jcmp_skip@2:
-   LDX   #$00
-   LDA   #$03
-   RTS
+   SEC
 .if_end@2:
    TYA
-   BNE   .jcmp_skip@3
    LDA   #$21
-   CMP   #$21
-   BEQ   .if_end@3
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$04
-   RTS
+   SEC
 .if_end@3:
    TYA
-   BNE   .jcmp_skip@4
    LDA   #$25
-   CMP   #$25
-   BEQ   .if_end@4
-.jcmp_skip@4:
-   LDX   #$00
-   LDA   #$05
-   RTS
+   SEC
 .if_end@4:
    TYA
-   BNE   .jcmp_skip@5
    LDA   #$7E
-   CMP   #$7E
-   BEQ   .if_end@5
-.jcmp_skip@5:
-   LDX   #$00
-   LDA   #$06
-   RTS
+   SEC
 .if_end@5:
    LDX   #$00
    TXA

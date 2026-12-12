@@ -111,10 +111,11 @@ bool passes_carry(const asm_ast::Type_instruction& instr);
 bool flags_dead_at(Instrs instrs, std::size_t idx);
 bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
-// Returns whether every flag at `instrs[idx]` is dead: no instruction
-// reads N, Z, C, or V before an instruction that writes N, Z, and C.
-// Any branch counts as a read, and so do ADC, SBC, ROL, ROR, and a
-// carry-flag return.
+// Returns whether every flag at `instrs[idx]` is dead. N and Z are
+// followed apart from C, since `CLC` and `SEC` write C alone. Any
+// branch reached while either is live counts as a read, and so does an
+// instruction that reads C, or a carry-flag return, reached while C is.
+// V counts as dead where N, Z, and C are.
 bool all_flags_dead_at(Instrs instrs, std::size_t idx);
 bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 

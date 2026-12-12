@@ -1,6 +1,8 @@
 #include "passes/asm_liveness.h"
 
 #include <algorithm>
+#include <set>
+#include <tuple>
 #include <unordered_set>
 
 #include "passes/asm_effects.h"
@@ -251,18 +253,58 @@ bool reads_index_reg(const ir::Type_instruction& instr, R reg) {
   }
 }
 
-// Returns whether `instr` overwrites N, Z, and C.
-bool overwrites_all_flags(const ir::Type_instruction& instr) {
-  return isa<ir::SetCarry, ir::ClearCarry, ir::Compare, ir::ArithmeticShiftLeft,
-             ir::LogicalShiftRight, ir::Call, ir::DecimalArith>(instr);
+// The walk of `all_flags_dead_at`, which follows N and Z apart from C,
+// since `CLC` and `SEC` write C alone. Returns false as soon as a path
+// reaches a branch while either is live, or a reader of C while C is.
+bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
+  std::set<std::tuple<std::size_t, bool, bool>> visited;
+  std::vector<std::tuple<std::size_t, bool, bool>> stack{{idx, true, true}};
+  while (!stack.empty()) {
+    auto [i, nz, c] = stack.back();
+    stack.pop_back();
+    while (i < instrs.size() && (nz || c)) {
+      if (!visited.insert({i, nz, c}).second) {
+        break;
+      }
+      const ir::Type_instruction& instr = instrs[i];
+      if (isa<ir::Branch>(instr)) {
+        return false;
+      }
+      const Effects e = effects(instr);
+      if (c && ((e.reads & kLocC) != 0 || passes_carry(instr))) {
+        return false;
+      }
+      if (const auto* ret = as<ir::Ret>(instr)) {
+        if (c && ret->save_c) {
+          return false;
+        }
+        break;
+      }
+      if (const auto* ret = as<ir::Return>(instr)) {
+        if (c && ret->save_c) {
+          return false;
+        }
+        break;
+      }
+      if (const auto* jump = as<ir::Jump>(instr)) {
+        const long tgt = labels.find(jump->target);
+        if (tgt >= 0) {
+          stack.emplace_back(static_cast<std::size_t>(tgt), nz, c);
+        }
+        break;
+      }
+      nz = nz && (e.writes & kLocNZ) != kLocNZ;
+      c = c && (e.writes & kLocC) == 0;
+      ++i;
+    }
+  }
+  return true;
 }
 
-// The walk of `flags_dead_at` (`reads_c` false, N/Z only) and
-// `all_flags_dead_at` (`reads_c` true, every flag). Returns false as
-// soon as a path reaches a reader of the flags before an instruction
-// that overwrites them.
-bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
-                     bool reads_c) {
+// The walk of `flags_dead_at`, for N and Z. Returns false as soon as a
+// path reaches a reader of N or Z before an instruction that overwrites
+// them.
+bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack{idx};
   while (!stack.empty()) {
@@ -274,7 +316,7 @@ bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
       }
       const ir::Type_instruction& instr = instrs[i];
       if (const auto* branch = as<ir::Branch>(instr)) {
-        if (reads_c || !isa<ir::CC, ir::CS, ir::VC, ir::VS>(branch->cond)) {
+        if (!isa<ir::CC, ir::CS, ir::VC, ir::VS>(branch->cond)) {
           return false;
         }
         const long tgt = labels.find(branch->target);
@@ -285,21 +327,7 @@ bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
         ++i;
         continue;
       }
-      if (reads_c &&
-          (isa<ir::Add, ir::Sub, ir::RotateLeft, ir::RotateRight>(instr) ||
-           passes_carry(instr))) {
-        return false;
-      }
-      if (const auto* ret = as<ir::Ret>(instr)) {
-        if (reads_c && ret->save_c) {
-          return false;
-        }
-        break;
-      }
-      if (const auto* ret = as<ir::Return>(instr)) {
-        if (reads_c && ret->save_c) {
-          return false;
-        }
+      if (isa<ir::Ret, ir::Return>(instr)) {
         break;
       }
       if (const auto* jump = as<ir::Jump>(instr)) {
@@ -313,11 +341,7 @@ bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
         ++i;
         continue;
       }
-      if (reads_c) {
-        if (overwrites_all_flags(instr)) {
-          break;
-        }
-      } else if (sets_flags(instr)) {
+      if (sets_flags(instr)) {
         break;
       }
       ++i;
@@ -595,13 +619,13 @@ bool flags_dead_at(Instrs instrs, std::size_t idx) {
   return flags_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return flags_dead_walk(instrs, labels, idx, false);
+  return flags_dead_walk(instrs, labels, idx);
 }
 bool all_flags_dead_at(Instrs instrs, std::size_t idx) {
   return all_flags_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return flags_dead_walk(instrs, labels, idx, true);
+  return all_flags_dead_walk(instrs, labels, idx);
 }
 bool c_dead_at(Instrs instrs, std::size_t idx) {
   return c_dead_at(instrs, LabelMap(instrs), idx);

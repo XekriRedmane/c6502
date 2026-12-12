@@ -4,7 +4,9 @@
 #include <set>
 #include <string>
 #include <utility>
+#include <vector>
 
+#include "passes/optimization/cfg.h"
 #include "passes/optimization/strength_reduction.h"
 #include "passes/optimization/var_visit.h"
 
@@ -30,6 +32,20 @@ std::optional<int> width(const PassContext& ctx, const ir::Type_val& v) {
     return 2;
   }
   return strength_reduction::scalar_int_size(sym->type);
+}
+
+// Returns whether no label or transfer of control lies between
+// `instrs[from]` and `instrs[to]`.
+bool same_block(const framework::Instrs& instrs, std::size_t from, std::size_t to) {
+  if (from >= to) {
+    return false;
+  }
+  for (std::size_t k = from + 1; k < to; ++k) {
+    if (asdl::isa<ir::Label>(instrs[k]) || tac_cfg::is_terminator(instrs[k])) {
+      return false;
+    }
+  }
+  return true;
 }
 
 std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> split_const(
@@ -99,6 +115,38 @@ bool extends_byte(const ir::Type_val& v, const std::map<std::string, std::size_t
   }
   const auto* src_var = src != nullptr ? std::get_if<ir::Var>(src) : nullptr;
   return src_var != nullptr && width(ctx, *src) == 1;
+}
+
+// Returns whether `v` is an SSA name defined by an ordering compare, or
+// by a ZeroExtend of one.
+bool compare_result(const ir::Type_val& v,
+                    const std::map<std::string, std::size_t, std::less<>>& defs,
+                    const framework::Instrs& instrs) {
+  for (const ir::Type_val* cur = &v;;) {
+    const auto* var = std::get_if<ir::Var>(cur);
+    const auto it = var != nullptr ? defs.find(var->name) : defs.end();
+    if (it == defs.end()) {
+      return false;
+    }
+    const auto& def = instrs[it->second];
+    if (const auto* z = std::get_if<ir::ZeroExtend>(&def)) {
+      cur = &z->src;
+      continue;
+    }
+    const auto* b = std::get_if<ir::Binary>(&def);
+    if (b == nullptr) {
+      return false;
+    }
+    switch (ir::kind(b->op)) {
+      case BK::LessThan:
+      case BK::GreaterThan:
+      case BK::LessOrEqual:
+      case BK::GreaterOrEqual:
+        return true;
+      default:
+        return false;
+    }
+  }
 }
 
 // Returns whether `v` is an address known when linking, which is a
@@ -175,15 +223,24 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
   std::set<std::size_t> dropped;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
     const auto* instr = std::get_if<ir::Binary>(&instrs[i]);
-    if (instr == nullptr || ir::kind(instr->op) != BK::Add) {
+    if (instr == nullptr) {
+      continue;
+    }
+    const BK op = ir::kind(instr->op);
+    if (op != BK::Add && op != BK::Subtract) {
       continue;
     }
     const auto* dst = std::get_if<ir::Var>(&instr->dst);
     if (dst == nullptr || !ctx.is_ssa(dst->name)) {
       continue;
     }
-    const std::pair<const ir::Type_val*, const ir::Type_val*> orders[] = {
-        {&instr->src1, &instr->src2}, {&instr->src2, &instr->src1}};
+    // A subtract takes the constant out of its left operand only, as
+    // `(x + k) - p` => `(x - p) + k`.
+    std::vector<std::pair<const ir::Type_val*, const ir::Type_val*>> orders = {
+        {&instr->src2, &instr->src1}};
+    if (op == BK::Add) {
+      orders.insert(orders.begin(), {&instr->src1, &instr->src2});
+    }
     for (const auto& [p, off] : orders) {
       const auto* off_var = std::get_if<ir::Var>(off);
       if (!asdl::isa<ir::Var>(*p) || off_var == nullptr || !ctx.is_ssa(off_var->name)) {
@@ -198,16 +255,32 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
         continue;
       }
       const auto* inner = std::get_if<ir::Binary>(&instrs[j->second]);
-      if (inner == nullptr || ir::kind(inner->op) != BK::Add) {
+      if (inner == nullptr) {
         continue;
       }
-      const auto split = split_const(inner->src1, inner->src2);
+      const BK inner_op = ir::kind(inner->op);
+      std::optional<std::pair<const ir::Type_val*, const ir::Type_val*>> split;
+      if (inner_op == BK::Add) {
+        split = split_const(inner->src1, inner->src2);
+      } else if (inner_op == BK::Subtract && asdl::isa<ir::Constant>(inner->src2) &&
+                 asdl::isa<ir::Var>(inner->src1)) {
+        split = std::make_pair(&inner->src2, &inner->src1);
+      }
       if (!split) {
         continue;
       }
       const auto& [k, x] = *split;
       const std::optional<int> w = width(ctx, instr->dst);
       if (!w || w != width(ctx, *p) || w != width(ctx, *off)) {
+        continue;
+      }
+      // A form with a subtract gains only when `p` is the result of an
+      // ordering compare, whose carry then meets k in one `ADC #k` or
+      // `SBC #k`. Elsewhere it saves nothing and can take k away from a
+      // compare's result in `x`. Across blocks it would pull `x ± k` back
+      // into a loop that LICM hoisted it out of.
+      if ((op != BK::Add || inner_op != BK::Add) &&
+          (!compare_result(*p, defs, instrs) || !same_block(instrs, j->second, i))) {
         continue;
       }
       const auto* x_var = std::get_if<ir::Var>(x);
@@ -231,8 +304,13 @@ tac_ast::Function reassoc_offset_constant(tac_ast::Function fn, const PassContex
       const std::string tmp = dst->name + ".ra";
       register_temp(ctx, dst->name, tmp);
       framework::Instrs rep;
-      rep.push_back(ir::Binary{.op = ir::Add{}, .src1 = *p, .src2 = *x, .dst = ir::Var{tmp}});
-      rep.push_back(ir::Binary{.op = ir::Add{}, .src1 = ir::Var{tmp}, .src2 = *k, .dst = *dst});
+      if (op == BK::Add) {
+        rep.push_back(ir::Binary{.op = ir::Add{}, .src1 = *p, .src2 = *x, .dst = ir::Var{tmp}});
+      } else {
+        rep.push_back(
+            ir::Binary{.op = ir::Subtract{}, .src1 = *x, .src2 = *p, .dst = ir::Var{tmp}});
+      }
+      rep.push_back(ir::Binary{.op = inner->op, .src1 = ir::Var{tmp}, .src2 = *k, .dst = *dst});
       rewrites.insert_or_assign(i, std::move(rep));
       dropped.insert(j->second);
       break;

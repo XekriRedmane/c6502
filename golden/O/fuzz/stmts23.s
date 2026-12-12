@@ -290,7 +290,6 @@ f16:
    LDA   #$FF
 .sx_done@7:
    TAY
-   LDA   #$00
    CLC
    ADC   #$FF
    TAX

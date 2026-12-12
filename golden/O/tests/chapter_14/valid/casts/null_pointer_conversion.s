@@ -69,7 +69,7 @@ main:
    RTS
 .if_end@2:
    BEQ   .if_end@3
-   TAX
+   LDX   #$00
    LDA   #$04
    RTS
 .if_end@3:

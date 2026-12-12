@@ -168,7 +168,7 @@ test_copy_to_nested_member:
    TYA
    BNE   .jcmp_skip@0
    BEQ   .if_end@53
-   TAX
+   LDX   #$00
    RTS
 .jcmp_skip@0:
    JMP   test_copy_from_member@tail0

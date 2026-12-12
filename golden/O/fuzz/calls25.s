@@ -587,9 +587,7 @@ f3:
    STA   $83
    BMI   .sx_neg@6
    LDA   #$00
-   BEQ   .sx_done@7
 .sx_neg@6:
-   LDA   #$FF
 .sx_done@7:
    STA   $82
    STA   $81
@@ -1005,7 +1003,6 @@ f1:
 .and_end@9:
    STA   $C8
    SEC
-   LDA   #$00
    SBC   $C8
    STA   $81
    LDA   #$00

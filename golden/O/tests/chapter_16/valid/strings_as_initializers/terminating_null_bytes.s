@@ -168,7 +168,7 @@ test_nested_auto_with_null_byte:
 .and_false@22:
    LDA   #$00
 .vthread@0:
-   TAX
+   LDX   #$00
    RTS
 
 test_flat_static_without_null_byte:
@@ -262,7 +262,9 @@ test_flat_auto_without_null_byte:
    BNE   .and_false@48
    JMP   test_flat_static_with_null_byte@tail0
 .and_false@48:
-   JMP   test_flat_static_with_null_byte@tail1
+   LDA   #$00
+   LDX   #$00
+   RTS
 
 test_nested_auto_without_null_byte:
    SUBROUTINE

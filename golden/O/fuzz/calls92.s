@@ -663,9 +663,7 @@ f1:
    STA   __local_f1__4
    BMI   .sx_neg@32
    LDA   #$00
-   BEQ   .sx_done@33
 .sx_neg@32:
-   LDA   #$FF
 .sx_done@33:
    STA   __local_f1__3
    LDA   #$02

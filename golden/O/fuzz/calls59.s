@@ -534,9 +534,7 @@ f2:
    STA   $8C
    BMI   .sx_neg@8
    LDA   #$00
-   BEQ   .sx_done@9
 .sx_neg@8:
-   LDA   #$FF
 .sx_done@9:
    STA   $8B
    STA   $8A

@@ -155,7 +155,7 @@ test_automatic:
    RTS
 .and_false@16:
    LDA   #$00
-   TAX
+   LDX   #$00
    RTS
 
 test_automatic_nested:

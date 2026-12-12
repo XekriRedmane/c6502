@@ -34,7 +34,6 @@ main:
    BCC   .carry_inc@0
    INC   __local_main__autom_1
 .carry_inc@0:
-   LDA   #$02
    CLC
    ADC   #$01
    STA   __local_main__0

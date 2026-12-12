@@ -125,7 +125,7 @@ ckd9:
    ORA   HARGS+1
    BNE   .or_true@2
    TYA
-   LDX   #$00
+   TAX
    RTS
 .or_true@2:
    JMP   ckd8@tail0

@@ -1073,8 +1073,7 @@ test_exp_result_member:
    STA   __local_test_exp_result_member__s2+11
    LDY   #$80
    STY   __local_test_exp_result_member__s2+12
-   LDY   #$00
-   STY   __local_test_exp_result_member__s2+13
+   STA   __local_test_exp_result_member__s2+13
    STA   __local_test_exp_result_member__s2+14
    LDA   #<__local_test_exp_result_member__s1
    STA   __local_test_exp_result_member__2

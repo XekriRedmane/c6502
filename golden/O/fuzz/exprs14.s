@@ -435,7 +435,6 @@ check:
 .sx_neg@16:
    TAY
    STA   __local_check__0
-   LDA   #$FF
    EOR   #$FF
    STA   __local_check__3
    LDA   #$FF

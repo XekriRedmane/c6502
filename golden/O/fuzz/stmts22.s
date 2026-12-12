@@ -571,6 +571,9 @@ main:
 .if_else@2:
    STA   ga5
    STA   z4
+   BMI   .sx_neg@22
+   LDA   #$00
+.sx_neg@22:
    STA   z4+1
 .if_end@1:
    LDY   #$00

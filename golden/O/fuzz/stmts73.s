@@ -500,9 +500,7 @@ main:
    LDA   #$FF
 .sx_done@18:
    STA   __local_main__1
-   BMI   .sx_neg@19
-   LDA   #$00
-   BEQ   .sx_done@20
+   BPL   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:

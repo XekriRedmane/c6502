@@ -537,7 +537,7 @@ main:
 .if_end@29:
    LDY   #$00
    BEQ   .if_end@34
-   TAX
+   LDX   #$00
    LDA   #$13
    RTS
 .if_end@34:

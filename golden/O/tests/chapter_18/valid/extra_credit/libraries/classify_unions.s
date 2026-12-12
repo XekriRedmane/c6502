@@ -1448,6 +1448,8 @@ test_two_eightbyte_has_struct:
    BNE   .and_false@50
    LDA   #$C8
    BNE   .and_false@50
+   LDA   #$00
+   BNE   .and_false@50
    LDA   #$64
    CMP   #$64
    BNE   .and_false@50

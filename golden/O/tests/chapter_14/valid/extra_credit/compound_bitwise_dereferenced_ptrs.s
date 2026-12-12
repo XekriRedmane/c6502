@@ -82,7 +82,6 @@ main:
    LDA   #$F0
    EOR   #$F0
    STA   __local_main__2
-   LDA   #$00
    EOR   #$FF
    STA   __local_main__1
    LDA   #$00

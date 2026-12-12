@@ -132,7 +132,7 @@ main:
    JSR   free
    LDA   #$00
    BEQ   .if_end@4
-   TAX
+   LDX   #$00
    LDA   #$04
    RTS
 .if_end@4:

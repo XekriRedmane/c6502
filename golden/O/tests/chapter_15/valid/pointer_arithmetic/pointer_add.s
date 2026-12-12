@@ -249,7 +249,7 @@ test_add_pointer_to_int:
    JMP   test_add_pointer_to_int@tail0
 .and_false@2:
    TYA
-   LDX   #$00
+   TAX
    RTS
 
 test_add_different_index_types:

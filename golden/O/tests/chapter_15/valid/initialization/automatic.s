@@ -435,7 +435,7 @@ test_non_constant:
    BEQ   .test_non_constant@reach@0
 .and_false@15:
    TYA
-   LDX   #$00
+   TAX
    RTS
 .test_non_constant@reach@0:
    LDA   HARGS+9
@@ -492,9 +492,7 @@ test_non_constant:
    CMP   #$02
    BNE   .and_false@15
    TYA
-   BEQ   .lb_skip@1
-   JMP   .and_false@15
-.lb_skip@1:
+   BNE   .and_false@15
    JMP   test_simple@tail0
 
 three:
@@ -606,7 +604,7 @@ test_type_conversion:
    JMP   test_simple@tail0
 .and_false@23:
    TYA
-   LDX   #$00
+   TAX
    RTS
 
 test_preserve_stack:

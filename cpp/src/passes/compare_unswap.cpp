@@ -20,9 +20,8 @@
 //
 //   STA t; LDA #9; CMP t   ->   EOR #$FF; CMP #$F6
 //
-// which leaves the same C, N, and Z, and `~x` in A. With X or Y for A,
-// a `TXA` or `TYA` comes first. Where only a `BEQ` or `BNE` reads the
-// flags, `CMP #9` of the byte itself sets the same Z.
+// which leaves the same C, N, and Z, and `~x` in A. Where only a `BEQ`
+// or `BNE` reads the flags, `CMP #9` of the byte itself sets the same Z.
 #include "passes/compare_unswap.h"
 
 #include <cstddef>
@@ -91,8 +90,8 @@ bool takes(const ir::Type_reg& reg, const ir::Type_operand& other,
   return isa<ir::A>(reg) && isa<ir::IndexedData>(other);
 }
 
-// Returns the constant `k` that `LDA #k; CMP t` loads, as the operand
-// `#k+1` of the `y` in `y > x`, or none when k is $FF.
+// Returns `#k+1` for the `LDA #k` of `LDA #k; CMP t`, since `k >= x` is
+// `k+1 > x`, or none when the load isn't of a constant below $FF.
 std::optional<ir::Type_operand> one_more(const ir::Mov& load) {
   const auto* k = as<ir::Imm>(load.src);
   if (k == nullptr || k->value < 0 || k->value >= 0xFF) {
@@ -259,8 +258,8 @@ std::optional<Match> two_bytes(const Instructions& instrs, std::size_t i) {
                .end = i + 7};
 }
 
-// Returns whether the `BEQ` or `BNE` at `e` is the only reader of the
-// flags at `e`, so that of C, N, and Z only its Z is read.
+// Returns whether a `BEQ` or `BNE` at `e` is the only reader of the
+// flags there, so that of C, N, and Z only Z is read.
 bool only_zero_read(const Instructions& instrs, const LabelMap& labels, std::size_t e) {
   const auto* br = as<ir::Branch>(instrs[e]);
   if (br == nullptr || !isa<ir::EQ, ir::NE>(br->cond) || e + 1 >= instrs.size()) {

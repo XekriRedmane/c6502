@@ -121,9 +121,9 @@ TEST_CASE("sign_test_lowering sim: the unsigned orderings kept as values") {
   CHECK(sim::cpu_run::crc32(all) == 0x86881620u);
 }
 
-// `v < k` and `v > k` with the constant on either side, which the
-// lowering compares with k-1 or k+1, at the ends of each type's range,
-// where k-1 or k+1 leaves it.
+// The lowering compares `v < k` and `v > k`, with the constant on either
+// side, against k-1 or k+1, so the constants include the ends of each
+// type's range, where k-1 or k+1 falls outside it.
 TEST_CASE("sign_test_lowering sim: the unsigned orderings with a constant kept as values") {
   struct Width {
     const char* ctype;

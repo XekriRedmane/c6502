@@ -3,20 +3,13 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
+
 namespace c6502::passes::dead_a_arith {
 
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
-
-namespace {
-
-bool is_this_reg(const ir::Type_operand& op, const ir::Type_reg& reg) {
-  const auto* r = as<ir::Reg>(op);
-  return r != nullptr && r->reg.index() == reg.index();
-}
-
-}  // namespace
 
 bool flags_reflect_src_reg(Instrs instrs, std::size_t i) {
   const auto* mov = as<ir::Mov>(instrs[i]);
@@ -27,49 +20,20 @@ bool flags_reflect_src_reg(Instrs instrs, std::size_t i) {
   if (src == nullptr || !isa<ir::X, ir::Y>(src->reg)) {
     return false;
   }
+  const Locs reg = loc_of(src->reg);
   for (std::size_t j = i; j-- > 0;) {
-    const ir::Type_instruction& prev = instrs[j];
-    if (isa<ir::Label, ir::Jump, ir::Branch, ir::Ret, ir::Return, ir::Call,
-            ir::FunctionPrologue, ir::AllocateStack, ir::LoadAddress>(prev)) {
+    if (isa<ir::Label, ir::Jump, ir::Branch, ir::Ret, ir::Return, ir::JumpTable,
+            ir::JumpIndirect>(instrs[j])) {
       return false;
     }
-    if (!sets_flags(prev)) {
+    if ((effects(instrs[j]).writes & kLocNZ) == 0) {
       continue;
     }
-    return writes_reg_setting_n_z(prev, src->reg);
-  }
-  return false;
-}
-
-bool writes_reg_setting_n_z(const ir::Type_instruction& instr,
-                            const ir::Type_reg& reg) {
-  if (const auto* m = as<ir::Mov>(instr)) {
-    return is_this_reg(m->dst, reg);
-  }
-  if (const auto* i = as<ir::Inc>(instr)) {
-    return is_this_reg(i->dst, reg);
-  }
-  if (const auto* d = as<ir::Dec>(instr)) {
-    return is_this_reg(d->dst, reg);
-  }
-  if (isa<ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor>(instr)) {
-    // ADC / SBC / AND / ORA / EOR always write A.
-    return isa<ir::A>(reg);
-  }
-  if (const auto* s = as<ir::ArithmeticShiftLeft>(instr)) {
-    return is_this_reg(s->dst, reg);
-  }
-  if (const auto* s = as<ir::LogicalShiftRight>(instr)) {
-    return is_this_reg(s->dst, reg);
-  }
-  if (const auto* s = as<ir::RotateLeft>(instr)) {
-    return is_this_reg(s->dst, reg);
-  }
-  if (const auto* s = as<ir::RotateRight>(instr)) {
-    return is_this_reg(s->dst, reg);
-  }
-  if (const auto* p = as<ir::Pop>(instr)) {
-    return is_this_reg(p->dst, reg);
+    bool reflects = nz_from_after(instrs[j], reg, false);
+    for (std::size_t k = j + 1; k < i; ++k) {
+      reflects = nz_from_after(instrs[k], reg, reflects);
+    }
+    return reflects;
   }
   return false;
 }
@@ -116,13 +80,7 @@ bool is_dead_pointer_load(Instrs instrs, const LabelMap& labels, std::size_t i) 
   if (!(a_dead_at(instrs, labels, i + 1) && flags_dead_at(instrs, labels, i + 1))) {
     return false;
   }
-  return isa<ir::IndirectZpY>(ins->src) || y_dead_at(instrs, labels, i + 1);
-}
-
-// ASL, LSR, ROL, and ROR each write their operand, N, Z, and C.
-bool is_shift(const ir::Type_instruction& instr) {
-  return isa<ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
-             ir::RotateRight>(instr);
+  return (effects(instrs[i]).writes & kLocY) == 0 || y_dead_at(instrs, labels, i + 1);
 }
 
 bool writes_only_a_and_flags(const ir::Type_instruction& instr) {
@@ -183,13 +141,11 @@ bool droppable(Instrs instrs, const LabelMap& labels, std::size_t i) {
   if (!a_dead_at(instrs, labels, after)) {
     return false;
   }
-  // ADC, SBC, and the shifts also write C, and ADC and SBC write V.
-  // LDA, TXA, TYA, AND, ORA, and EOR leave C and V as they were.
-  const bool add_or_sub = isa<ir::Add, ir::Sub>(instr);
-  if (add_or_sub || is_shift(instr)) {
+  const Effects e = effects(instr);
+  if ((e.writes & (kLocC | kLocV)) != 0) {
     return flags_dead_at(instrs, labels, after) &&
-           c_dead_at(instrs, labels, after) &&
-           (!add_or_sub || v_dead_at(instrs, labels, after));
+           ((e.writes & kLocC) == 0 || c_dead_at(instrs, labels, after)) &&
+           ((e.writes & kLocV) == 0 || v_dead_at(instrs, labels, after));
   }
   if (flags_dead_at(instrs, labels, after)) {
     return true;

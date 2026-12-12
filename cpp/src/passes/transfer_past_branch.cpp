@@ -3,8 +3,8 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
-#include "passes/dead_a_arith.h"
 
 namespace c6502::passes {
 
@@ -33,7 +33,7 @@ bool can_swap(Instrs instrs, std::size_t i, const LabelMap& labels) {
   }
   // TXA and TYA set N and Z from the value they copy, so the branch
   // sees the same flags whether it follows the transfer or [i].
-  if (!dead_a_arith::writes_reg_setting_n_z(op, src->reg)) {
+  if (!nz_from_after(op, loc_of(src->reg), false)) {
     return false;
   }
   const long target = labels.find(br->target);

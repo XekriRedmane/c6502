@@ -9,6 +9,7 @@
 #include "errors.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/call_edges.h"
 #include "passes/dead_a_arith.h"
@@ -495,7 +496,7 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
     // Clang 14 doesn't let a lambda capture a structured binding.
     const ir::Type_reg& reg = entry.second;
     out.emplace_back(entry.first, per_instr([&](const ir::Type_instruction& i) {
-                       return dead_a_arith::writes_reg_setting_n_z(i, reg);
+                       return passes::nz_from_after(i, passes::loc_of(reg), false);
                      }));
   }
 

@@ -63,6 +63,13 @@ TEST_CASE("transfer_past_branch leaves the transfer where it is") {
         load("A") + transfer("X") + branch("PL", ".tgt") + kUseA + kKillA;
     CHECK(run(text) == expect(text));
   }
+  SUBCASE("the instruction before is a move of X to itself") {
+    // `asm_emit` writes nothing for `Mov(X, X)`, so the flags before it
+    // are the LDA's, and the branch has to read the TXA's.
+    const std::string text = load("A") + "Mov(Reg(X) Reg(X) false) " + transfer("X") +
+                             branch("PL", ".tgt") + kUseA + kKillA;
+    CHECK(run(text) == expect(text));
+  }
   SUBCASE("the target is outside the function") {
     // A tail call or the trampoline of a long branch, where A can't be
     // shown dead.

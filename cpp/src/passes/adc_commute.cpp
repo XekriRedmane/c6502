@@ -9,6 +9,7 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/redundant_compare.h"
@@ -127,40 +128,10 @@ bool accesses_alias(const ir::Type_instruction& instr, const ir::Type_operand& t
   return false;
 }
 
-// Returns whether `instr` may write `Reg(A)` as it's emitted. That's a
-// `Mov` into A, and also a `Mov` into memory from anything other than a
-// register, which is emitted as `LDA src; STA dst`, and a transfer
-// between X and Y, which goes through A (`TXA; TAY`). An operand on the
-// soft stack or behind a pointer counts too, since its expansion can go
-// through A and loads Y.
-bool writes_a(const ir::Type_instruction& instr) {
-  bool expanding = false;
-  for_each_operand<false>(instr, [&](const ir::Type_operand& op) {
-    if (isa<ir::Frame, ir::Stack, ir::Indirect, ir::IndirectY, ir::IndirectZp,
-            ir::IndirectZpY>(op)) {
-      expanding = true;
-    }
-  });
-  if (expanding) {
-    return true;
-  }
-  const auto* m = as<ir::Mov>(instr);
-  if (m == nullptr) {
-    return false;
-  }
-  if (is_reg_a(m->dst)) {
-    return true;
-  }
-  if (!isa<ir::Reg>(m->src)) {
-    return !isa<ir::Reg>(m->dst);
-  }
-  return isa<ir::Reg>(m->dst);
-}
-
 // Returns whether `instr` may sit in the band between the spill and the
 // load: it is one of the kinds named (Mov, Inc, Dec, ClearCarry,
-// SetCarry, Compare, BitTest), doesn't write Reg(A), and doesn't read
-// or write `temp`.
+// SetCarry, Compare, BitTest), its code doesn't write A
+// (asm_effects.h), and it doesn't read or write `temp`.
 bool is_preserving(const ir::Type_instruction& instr, const ir::Type_operand& temp,
                    const AsmContext& ctx) {
   if (!isa<ir::Mov, ir::Inc, ir::Dec, ir::ClearCarry, ir::SetCarry, ir::Compare,
@@ -402,7 +373,6 @@ std::optional<JoinMatch> try_match_join(const Instructions& instrs, std::size_t 
                    .split = std::move(split)};
 }
 
-bool writes_reg(const ir::Type_instruction& instr, char reg);
 bool writes_memory_alias(const ir::Type_instruction& instr, const ir::Type_operand& mem,
                          const AsmContext& ctx);
 
@@ -430,7 +400,7 @@ std::optional<Match> try_match_reload(const Instructions& instrs, const LabelMap
   if (indexed == nullptr) {
     return std::nullopt;
   }
-  const char reg = isa<ir::X>(indexed->index) ? 'X' : 'Y';
+  const Locs reg = loc_of(indexed->index);
   const ir::Type_operand& temp = std::get<ir::Mov>(instrs[i]).dst;
   for (std::size_t j = i + 1; j < instrs.size() && j <= i + kReloadBand; ++j) {
     const ir::Type_instruction& ins = instrs[j];
@@ -451,7 +421,7 @@ std::optional<Match> try_match_reload(const Instructions& instrs, const LabelMap
     if (!isa<ir::Mov, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::ClearCarry,
              ir::SetCarry, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight,
              ir::RotateLeft, ir::RotateRight, ir::Compare, ir::BitTest>(ins) ||
-        reads_temp || writes_memory_alias(ins, src, ctx) || writes_reg(ins, reg)) {
+        reads_temp || writes_memory_alias(ins, src, ctx) || (effects(ins).writes & reg) != 0) {
       return std::nullopt;
     }
   }
@@ -545,24 +515,6 @@ char index_reg(const ir::Type_operand& op) {
   return 0;
 }
 
-// Returns whether `instr`, as `asm_emit` writes it, may change `reg`
-// ('X' or 'Y').
-bool writes_reg(const ir::Type_instruction& instr, char reg) {
-  if (reg == 'Y' && sets_up_y(instr)) {
-    return true;
-  }
-  if (const auto* m = as<ir::Mov>(instr)) {
-    return index_reg(m->dst) == reg;
-  }
-  if (const auto* i = as<ir::Inc>(instr)) {
-    return index_reg(i->dst) == reg;
-  }
-  if (const auto* d = as<ir::Dec>(instr)) {
-    return index_reg(d->dst) == reg;
-  }
-  return false;
-}
-
 bool writes_memory_alias(const ir::Type_instruction& instr, const ir::Type_operand& mem,
                          const AsmContext& ctx) {
   const ir::Type_operand* dst = nullptr;
@@ -611,9 +563,9 @@ std::optional<ir::Type_operand> register_holding(const Instructions& instrs,
         reg_op = &m->dst;
       }
       if (reg_op != nullptr) {
-        const char reg = index_reg(*reg_op);
+        const Locs reg = loc_of(*reg_op);
         for (std::size_t q = k + 1; q < i; ++q) {
-          if (writes_reg(instrs[q], reg)) {
+          if ((effects(instrs[q]).writes & reg) != 0) {
             return std::nullopt;
           }
         }

@@ -33,11 +33,12 @@
 // consumer, when the carry and overflow it leaves are dead (`CLC;
 // ADC m; CLC; ADC t` => `ADC m`), and an add or subtract of a constant
 // after the consumer goes into its operand under the same condition
-// (`fold_constants`). A test that sets the carry from the byte again,
-// `LDA t; LSR` or the 16-bit `> 255` compare
-// `CLC; SBC #$FF; LDA t; SBC #0`, is dropped. Every byte the carry was
-// copied to must be dead after the consumer, and nothing between the
-// two may read or write the carry. The walk stays in one block, apart
+// (`fold_constants`). A test that sets the carry from the byte again is
+// dropped. Such a test is `LDA t; LSR`, the 16-bit `> 255` compare
+// `CLC; SBC #$FF; LDA t; SBC #0`, or the 16-bit `>= 256` compare
+// `SEC; SBC #0; LDA t; SBC #1`. Every byte the carry was copied to must
+// be dead after the consumer, and nothing between the two may read or
+// write the carry. The walk stays in one block, apart
 // from a forward branch over code that keeps the carry to a label that
 // only the branch reaches.
 //
@@ -640,6 +641,18 @@ class FunctionRewriter {
     }
     const auto* sb = sub_at(v_, j + 1);
     if (sb == nullptr) return false;
+    // `SEC; SBC #0` never borrows, so `LDA t; SBC #1` leaves C = (t != 0).
+    if (is_imm(sb->src, 0)) {
+      const auto* m = mov_at(v_, j + 2);
+      const auto* s2 = sub_at(v_, j + 3);
+      if (m != nullptr && m->dst == kA && s2 != nullptr && is_imm(s2->src, 1)) {
+        const auto* t = c.find(m->src);
+        if (t != nullptr && *t == kCarry && a_dead_at(v_, j + 4) && v_dead_at(v_, j + 4) &&
+            flags_dead_at(v_, j + 4)) {
+          return finish(c, drops, Rewrite{j, j + 4, {}});
+        }
+      }
+    }
     const auto* s = c.find(sb->src);
     if (s != nullptr && !s->carry && !c.a && keeps_flags(j + 2, s->k)) {
       return finish(c, drops,

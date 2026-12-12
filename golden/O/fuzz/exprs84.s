@@ -549,9 +549,8 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@17:
-   LDA   #$02
-   CLC
-   SBC   v4
+   LDA   #$01
+   CMP   v4
    LDA   #$00
    SBC   v4+1
    LDA   #$00
@@ -588,8 +587,7 @@ check:
 .cmp_true@21:
    LDA   #$01
 .cmp_end@22:
-   CLC
-   SBC   #$00
+   CMP   #$01
    LDA   #$00
    ROL
    STA   __local_check__5
@@ -657,8 +655,7 @@ check:
    ROL
    STA   __local_check__3
    LDA   v4
-   CLC
-   SBC   #$07
+   CMP   #$08
    JSR   ckd8@run0
    LDA   #$00
    ROL

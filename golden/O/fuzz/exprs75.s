@@ -216,8 +216,7 @@ ckd8:
    AND   __local_ckd8__1
    STA   __local_ckd8__1
    LDA   __local_ckd8__16
-   CLC
-   SBC   #$7F
+   CMP   #$80
    LDA   __local_ckd8__15
    SBC   #$00
    LDA   __local_ckd8__14

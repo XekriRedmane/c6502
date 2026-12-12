@@ -629,8 +629,8 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   $82
-   LDA   #$07
-   CLC
+   LDA   #$06
+   SEC
    SBC   $C0
    LDA   #$00
    ROL

@@ -739,11 +739,10 @@ ckd11:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    LDY   #$09
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    LDA   #$00
    ROL
    LDY   #$0C

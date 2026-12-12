@@ -28,6 +28,31 @@ TEST_CASE("sign_test_lowering: a sign test kept as a value has no subtract") {
   CHECK(suite::count(body, "ROL") == 2);
 }
 
+TEST_CASE("sign_test_lowering: an unsigned `<` or `>` with a constant moves it by one to CMP") {
+  // `y < 10` is `9 >= y`, and `y > 10` is `y >= 11`, each a `CMP`
+  // where `CLC; SBC` took a byte more. The 16-bit compares start with
+  // a `CMP` of the low byte too.
+  const std::string text = suite::codegen(
+      "#include <stdint.h>\n"
+      "uint8_t x, y, r;\n"
+      "uint16_t u;\n"
+      "void lt(void) { r = x + 9 + (y < 10); }\n"
+      "void gt(void) { r = x + 9 + (y > 10); }\n"
+      "void lt16(void) { r = u < 1000; }\n"
+      "void gt16(void) { r = u > 1000; }\n",
+      true);
+  const auto body = [&](const std::string& name) {
+    const std::size_t at = text.find("\n" + name + ":");
+    REQUIRE(at != std::string::npos);
+    return text.substr(at, text.find("RTS", at) - at);
+  };
+  CHECK(suite::contains(body("lt"), "LDA   #$09\n   CMP   y\n"));
+  CHECK(suite::contains(body("gt"), "LDA   y\n   CMP   #$0B\n"));
+  CHECK(suite::contains(body("lt16"), "LDA   #$E7\n   CMP   u\n   LDA   #$03\n   SBC   u+1\n"));
+  CHECK(suite::contains(body("gt16"), "LDA   u\n   CMP   #$E9\n   LDA   u+1\n   SBC   #$03\n"));
+  CHECK_FALSE(suite::contains(text, "CLC"));
+}
+
 TEST_CASE("sign_test_lowering: an unsigned ordering returned in the carry needs no ROL") {
   // `return level > l;` from a function that returns its `bool` in C is
   // the subtract alone, `LDA level; CLC; SBC l`.

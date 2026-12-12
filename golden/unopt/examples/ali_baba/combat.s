@@ -9776,10 +9776,9 @@ select_combat_target:
 .if_end@120:
 .if_end@119:
    JSR   next_group_member
+   LDA   #$FF
+   CMP   MOB_PTR
    LDA   #$00
-   CLC
-   SBC   MOB_PTR
-   LDA   #$01
    SBC   MOB_PTR+1
    LDA   #$00
    ROL
@@ -9867,10 +9866,9 @@ select_combat_target:
    STA   TARGET_PTR+1
 .if_end@121:
    JSR   next_group_member
+   LDA   #$FF
+   CMP   MOB_PTR
    LDA   #$00
-   CLC
-   SBC   MOB_PTR
-   LDA   #$01
    SBC   MOB_PTR+1
    LDA   #$00
    ROL
@@ -12729,10 +12727,9 @@ handle_mob_encounter:
 .if_end@155:
    JSR   first_group_member
 .loop@16_continue:
+   LDA   #$FF
+   CMP   MOB_PTR
    LDA   #$00
-   CLC
-   SBC   MOB_PTR
-   LDA   #$01
    SBC   MOB_PTR+1
    LDA   #$00
    ROL

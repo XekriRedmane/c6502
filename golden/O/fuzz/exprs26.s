@@ -115,11 +115,9 @@ ckd11:
    TAX
    PHA
    STA   __local_ckd11__0
-   LDA   v4
-   CLC
-   SBC   #$FF
+   SEC
    LDA   v4+1
-   SBC   #$00
+   SBC   #$01
    LDA   v4+2
    SBC   #$00
    LDA   v4+3

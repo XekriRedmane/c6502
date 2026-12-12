@@ -304,7 +304,7 @@ f0:
    LDA   #$03
    STA   $81
    CPX   #$00
-   BEQ   .vthread@0
+   BEQ   .shift_done@3
 .shift_loop@2:
    LDA   $81
    ASL
@@ -312,10 +312,9 @@ f0:
    ROR   $80
    DEX
    BNE   .shift_loop@2
-   LDA   #$03
-.vthread@0:
-   CLC
-   SBC   $80
+.shift_done@3:
+   LDA   #$02
+   CMP   $80
    LDA   #$00
    SBC   $81
    LDA   #$00

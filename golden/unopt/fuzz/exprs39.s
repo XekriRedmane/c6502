@@ -971,11 +971,10 @@ ckd11:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    LDY   #$12
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

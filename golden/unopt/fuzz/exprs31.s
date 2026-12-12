@@ -2271,10 +2271,9 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$1E
-   CLC
+   LDA   #$1D
    LDY   #$CF
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$C7
    INY
    SBC   (FP),Y

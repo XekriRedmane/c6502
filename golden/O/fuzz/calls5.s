@@ -76,9 +76,8 @@ f4:
    LDY   #$01
    LDA   (__zpabi_f4__pp_0),Y
    STA   __local_f4__1
-   LDA   #$E8
-   CLC
-   SBC   g1
+   LDA   #$E7
+   CMP   g1
    LDA   #$03
    SBC   g1+1
    LDA   #$00
@@ -350,8 +349,7 @@ f2:
 .cmp_end@18:
    TAY
    LDA   __local_f2__l1_1
-   CLC
-   SBC   #$03
+   CMP   #$04
    LDA   __local_f2__l1_2
    SBC   #$00
    LDA   __local_f2__l1_3

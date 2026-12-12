@@ -1079,11 +1079,8 @@ target_gt:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   CLC
    LDY   #$01
-   SBC   (FP),Y
-   LDA   #$00
+   CMP   (FP),Y
    INY
    SBC   (FP),Y
    LDA   #$00
@@ -1281,8 +1278,7 @@ target_lt:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   CLC
-   SBC   #$01
+   CMP   #$02
    INY
    LDA   (FP),Y
    SBC   #$00

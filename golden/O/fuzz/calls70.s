@@ -578,10 +578,8 @@ f0:
    LDA   #$7F
    AND   __zpabi_f0__p3_1
    STA   __local_f0__t0_0
-   LDA   #$01
-   CLC
-   SBC   __zpabi_f0__p3_0
    LDA   #$00
+   CMP   __zpabi_f0__p3_0
    SBC   __local_f0__t0_0
    LDA   #$00
    ROL

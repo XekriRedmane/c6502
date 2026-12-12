@@ -9,7 +9,6 @@ __zpabi_check_args__g	EQU	$83
 __zpabi_check_args__h	EQU	$84
 __local_check_args__c	EQU	$86
 __local_check_args__b	EQU	$87
-__local_check_args__a	EQU	$88
 
 ; @zp-link-meta-begin
 ; def check_args params=__zpabi_check_args__a,__zpabi_check_args__b,__zpabi_check_args__c,__zpabi_check_args__d,__zpabi_check_args__e,__zpabi_check_args__f,__zpabi_check_args__g,__zpabi_check_args__h locals=__local_check_args__c,__local_check_args__b,__local_check_args__a indirect=false in_cycle=false param_regs=A,X,Y,,,,,
@@ -40,11 +39,9 @@ main:
 check_args:
    SUBROUTINE
 
-   STA   __local_check_args__a
    STX   __local_check_args__b
    STY   __local_check_args__c
-   LDA   #$05
-   CMP   __local_check_args__a
+   CMP   #$05
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01

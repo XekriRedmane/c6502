@@ -386,10 +386,8 @@ check:
    LDA   __zpabi_check__v1_1
    STA   HARGS+3
    JSR   mul16
-   LDA   #$01
-   CLC
-   SBC   HARGS+4
    LDA   #$00
+   CMP   HARGS+4
    SBC   HARGS+5
    LDA   #$00
    ROL

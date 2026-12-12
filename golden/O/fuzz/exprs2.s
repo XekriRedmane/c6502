@@ -454,8 +454,7 @@ ckd10:
    AND   __local_ckd10__1
    STA   __local_ckd10__1
    LDA   __local_ckd10__16
-   CLC
-   SBC   #$7F
+   CMP   #$80
    LDA   __local_ckd10__15
    SBC   #$00
    LDA   __local_ckd10__14

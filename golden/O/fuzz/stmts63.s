@@ -780,8 +780,7 @@ main:
    LDA   g1
    LDX   g1+1
    STX   __local_main__0
-   CLC
-   SBC   #$00
+   CMP   #$01
    LDA   __local_main__0
    SBC   #$00
    LDA   #$00

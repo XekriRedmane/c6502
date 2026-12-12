@@ -420,8 +420,7 @@ check:
    STA   __local_check__fail_1
 .if_end@14:
    LDA   __zpabi_check__v5_0
-   CLC
-   SBC   #$01
+   CMP   #$02
    LDA   __zpabi_check__v5_1
    SBC   #$00
    LDA   __zpabi_check__v5_2

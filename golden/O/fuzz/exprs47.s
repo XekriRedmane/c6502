@@ -416,10 +416,6 @@ check:
    EOR   #$80
 .cmp_novf@21:
    JSR   ckd8@run0
-   CLC
-   SBC   #$00
-   LDA   #$00
-   ROL
    CMP   #$01
    BNE   .check@ssa_block@1
    LDA   #$00

@@ -246,15 +246,10 @@ ckd11:
    LDA   #$00
    ADC   #$00
    STA   __local_ckd11__0
-   LDA   __local_ckd11__7
-   CLC
-   SBC   #$FF
-   LDA   __local_ckd11__6
-   SBC   #$FF
+   SEC
    LDA   __local_ckd11__5
-   SBC   #$FF
    LDA   __local_ckd11__4
-   SBC   #$7F
+   SBC   #$80
    TYA
    SBC   #$00
    TXA

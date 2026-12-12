@@ -2453,10 +2453,9 @@ f1:
    LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   LDA   #$07
-   CLC
+   LDA   #$06
    LDY   #$1D
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

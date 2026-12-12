@@ -150,11 +150,9 @@ ckd10:
    STA   HARGS+5
    TYA
    JSR   ckd8@run2
-   LDA   HARGS+8
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+9
-   SBC   #$7F
+   SBC   #$80
    LDA   HARGS+10
    SBC   #$00
    LDA   HARGS+11
@@ -237,8 +235,7 @@ check:
 .if_end@12:
    STA   __local_check__fail_1
    LDA   v3
-   CLC
-   SBC   #$00
+   CMP   #$01
    LDA   v3+1
    SBC   #$00
    LDA   v3+2
@@ -305,20 +302,7 @@ check:
    BPL   .check@reroll@0
    JSR   check@run1
    JSR   mul64
-   LDA   HARGS+20
-   AND   #$01
-   STA   __local_check__r_1
-   LDA   #$00
    CLC
-   SBC   HARGS+16
-   LDA   #$00
-   SBC   HARGS+17
-   LDA   #$00
-   SBC   HARGS+18
-   LDA   #$00
-   SBC   HARGS+19
-   LDA   #$00
-   SBC   __local_check__r_1
    LDA   #$00
    ROL
    LDY   #$00
@@ -464,10 +448,6 @@ check:
    SBC   v3+3
    LDA   #$00
    SBC   v3+4
-   LDA   #$00
-   ROL
-   CLC
-   SBC   #$00
    LDA   #$00
    ROL
    CMP   #$01

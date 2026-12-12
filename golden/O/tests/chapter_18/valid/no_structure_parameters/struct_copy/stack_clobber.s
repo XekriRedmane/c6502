@@ -20,7 +20,6 @@ __local_test_copy_to_offset__container	EQU	$87
 __local_test_store__struct_array	EQU	$87
 __local_test_copy__b	EQU	$89
 __local_test_copy__c	EQU	$8C
-__local_validate_array__0	EQU	$90
 __local_validate_array__1	EQU	$91
 __local_validate_array__i	EQU	$93
 __local_validate_array__char_array	EQU	$94
@@ -177,9 +176,6 @@ validate_array:
    STA   __local_validate_array__1
    LDA   __zpabi_validate_array__start_1
    ADC   #$00
-   STA   __local_validate_array__0
-   LDA   #$00
-   CMP   __local_validate_array__0
    BNE   .jcmp_skip@0
    LDA   (__local_validate_array__char_array),Y
    CMP   __local_validate_array__1

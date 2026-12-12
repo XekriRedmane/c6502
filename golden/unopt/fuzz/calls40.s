@@ -1041,8 +1041,7 @@ f4:
    LDY   #$00
    STA   (DPTR),Y
    LDA   g2
-   CLC
-   SBC   #$07
+   CMP   #$08
    LDA   g2+1
    SBC   #$00
    LDA   #$00
@@ -1583,11 +1582,10 @@ f2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    LDA   #$00
    ROL
    INY

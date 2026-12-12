@@ -324,10 +324,8 @@ f2:
    STA   $85
    LDA   #>f3
    STA   $86
-   LDA   #$01
-   CLC
-   SBC   g0
    LDA   #$00
+   CMP   g0
    SBC   g0+1
    LDA   #$00
    SBC   g0+2

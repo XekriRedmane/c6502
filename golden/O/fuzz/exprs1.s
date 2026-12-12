@@ -196,11 +196,9 @@ ckd11:
    LDA   v0
    STA   HARGS+4
    JSR   mul32
-   LDA   HARGS+8
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+9
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+10
    SBC   #$00
    LDA   HARGS+11

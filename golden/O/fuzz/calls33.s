@@ -58,7 +58,6 @@ __local_rec__4	EQU	$9B
 ; item rec section=.text local=false zero=false
 ; item f2@in section=.text local=false zero=false into=f2
 ; item f2 section=.text local=false zero=false
-; item f2@run0 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false into=f1@tail0
 ; item f1@tail0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
@@ -293,8 +292,12 @@ f2:
    STA   __local_f2__p0_0
    STX   __local_f2__p0_1
    STY   __local_f2__p1
-   LDA   #$FF
-   JSR   f2@run0
+   LDA   #$FE
+   CMP   g1
+   LDA   #$00
+   SBC   g1+1
+   LDA   #$00
+   ROL
    STA   __local_f2__0
    SEC
    LDA   SSP
@@ -344,17 +347,6 @@ f2:
    CLC
    RTS
 
-f2@run0:
-   SUBROUTINE
-
-   CLC
-   SBC   g1
-   LDA   #$00
-   SBC   g1+1
-   LDA   #$00
-   ROL
-   RTS
-
 f1:
    SUBROUTINE
 
@@ -396,7 +388,12 @@ f1:
    LDA   (__local_f1__q),Y
    BNE   .f1@rot@0
    LDA   g0
-   JSR   f2@run0
+   CLC
+   SBC   g1
+   LDA   #$00
+   SBC   g1+1
+   LDA   #$00
+   ROL
    TAY
    LDA   g0
    STA   __local_f1__ps_1

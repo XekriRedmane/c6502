@@ -174,11 +174,9 @@ ckd10:
    STA   HARGS+7
    STX   HARGS+5
    JSR   mul32
-   LDA   HARGS+8
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+9
-   SBC   #$7F
+   SBC   #$80
    LDA   HARGS+10
    SBC   #$00
    LDA   HARGS+11

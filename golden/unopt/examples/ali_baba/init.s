@@ -2923,11 +2923,10 @@ clear_hires_page1:
    INY
    STA   (FP),Y
 .loop@11_start:
-   LDA   #$00
-   CLC
+   LDA   #$FF
    LDY   #$01
-   SBC   (FP),Y
-   LDA   #$20
+   CMP   (FP),Y
+   LDA   #$1F
    INY
    SBC   (FP),Y
    LDA   #$00

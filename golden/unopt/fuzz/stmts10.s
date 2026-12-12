@@ -2464,8 +2464,7 @@ main:
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   CLC
-   SBC   #$00
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

@@ -121,6 +121,70 @@ TEST_CASE("sign_test_lowering sim: the unsigned orderings kept as values") {
   CHECK(sim::cpu_run::crc32(all) == 0x86881620u);
 }
 
+// The lowering compares `v < k` and `v > k`, with the constant on either
+// side, against k-1 or k+1, so the constants include the ends of each
+// type's range, where k-1 or k+1 falls outside it.
+TEST_CASE("sign_test_lowering sim: the unsigned orderings with a constant kept as values") {
+  struct Width {
+    const char* ctype;
+    std::vector<std::uint64_t> ks;
+  };
+  const Width widths[] = {
+      {"unsigned char", {0, 1, 0x7F, 0x80, 0xFE, 0xFF}},
+      {"unsigned int", {0, 1, 0xFF, 0x100, 0x7FFF, 0xFFFE, 0xFFFF}},
+      {"unsigned long", {0, 1, 0xFFFF, 0x10000, 0xFFFFFFFE, 0xFFFFFFFF}},
+  };
+  for (const Width& w : widths) {
+    std::vector<std::uint64_t> vs = w.ks;
+    vs.push_back(2);
+    vs.push_back(w.ks.back() - 2);
+    const std::string ctype = w.ctype;
+    std::string table;
+    for (const std::uint64_t v : vs) {
+      table += (table.empty() ? "" : ", ") + std::to_string(v) + "UL";
+    }
+    const std::string n = std::to_string(vs.size());
+    const std::string m = std::to_string(4 * w.ks.size());
+    // Each constant's compares are a function of their own, which keeps
+    // the unoptimized frames in range.
+    std::string fns;
+    std::string calls;
+    for (std::size_t j = 0; j < w.ks.size(); ++j) {
+      const std::string k = "(" + ctype + ")" + std::to_string(w.ks[j]) + "UL";
+      const std::string at = std::to_string(4 * j);
+      const std::string f = "c" + std::to_string(j);
+      fns += "void " + f + "(unsigned char i, " + ctype + " x) {\n";
+      fns += "    r[i][" + at + "] = x < " + k + ";\n";
+      fns += "    r[i][" + at + " + 1] = x > " + k + ";\n";
+      fns += "    r[i][" + at + " + 2] = " + k + " < x;\n";
+      fns += "    r[i][" + at + " + 3] = " + k + " > x;\n}\n";
+      calls += "        " + f + "(i, v[i]);\n";
+    }
+    const std::string src = ctype + " v[" + n + "] = {" + table + "};\n" + "unsigned char r[" + n +
+                            "][" + m + "];\n" + fns + "int main(void) {\n" +
+                            "    for (unsigned char i = 0; i < " + n + "; i++) {\n" + calls +
+                            "    }\n    return 0;\n}\n";
+    for (const bool optimize : {false, true}) {
+      INFO("type=" << ctype << " optimize=" << optimize);
+      sim::Simulation s = build_sim(src, optimize);
+      const sim::SimResult r = s.run();
+      const std::int64_t base = s.symbol("r");
+      for (std::size_t i = 0; i < vs.size(); ++i) {
+        for (std::size_t j = 0; j < w.ks.size(); ++j) {
+          const std::uint64_t v = vs[i];
+          const std::uint64_t k = w.ks[j];
+          INFO("v=" << v << " k=" << k);
+          const std::int64_t at = base + static_cast<std::int64_t>((i * w.ks.size() + j) * 4);
+          const std::vector<int> got = {r.memory[at], r.memory[at + 1], r.memory[at + 2],
+                                        r.memory[at + 3]};
+          const std::vector<int> want = {v < k, v > k, k < v, k > v};
+          CHECK(got == want);
+        }
+      }
+    }
+  }
+}
+
 TEST_CASE("sign_test_lowering sim: a function that returns a compare in the carry") {
   const char* src = R"c(#include <stdbool.h>
 #include <stdint.h>

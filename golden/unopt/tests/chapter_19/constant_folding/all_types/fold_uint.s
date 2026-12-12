@@ -943,9 +943,7 @@ target_gt:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
    CLC
-   SBC   #$E8
    LDA   #$00
    SBC   #$03
    LDA   #$00
@@ -1089,9 +1087,7 @@ target_lt:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$E8
-   CLC
-   SBC   #$01
+   SEC
    LDA   #$03
    SBC   #$00
    LDA   #$00

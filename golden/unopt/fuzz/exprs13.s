@@ -1461,10 +1461,9 @@ check:
    SBC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$7F
-   CLC
+   LDA   #$7E
    LDY   #$19
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

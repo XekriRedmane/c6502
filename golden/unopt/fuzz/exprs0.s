@@ -2202,11 +2202,10 @@ check:
    BEQ   .and_false@13
    LDY   #$BD
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$7F
+   SBC   #$80
    INY
    LDA   (FP),Y
    SBC   #$00

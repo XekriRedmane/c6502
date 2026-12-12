@@ -2960,8 +2960,7 @@ f20:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   CLC
-   SBC   #$7F
+   CMP   #$80
    INY
    LDA   (FP),Y
    SBC   #$00

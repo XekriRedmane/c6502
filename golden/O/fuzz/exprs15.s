@@ -383,9 +383,8 @@ check:
    LDA   #$00
 .if_end@12:
    STA   __local_check__fail_1
-   LDA   #$FF
-   CLC
-   SBC   __zpabi_check__v4_0
+   LDA   #$FE
+   CMP   __zpabi_check__v4_0
    LDA   #$00
    SBC   __zpabi_check__v4_1
    LDA   #$00
@@ -583,9 +582,8 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@18:
-   LDA   #$FF
-   CLC
-   SBC   __zpabi_check__v4_0
+   LDA   #$FE
+   CMP   __zpabi_check__v4_0
    LDA   #$FF
    SBC   __zpabi_check__v4_1
    LDA   #$00

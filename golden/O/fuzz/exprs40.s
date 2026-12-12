@@ -364,15 +364,10 @@ ckd11:
 .cmp_end@14:
    AND   __local_ckd11__1
    STA   __local_ckd11__1
-   LDA   __local_ckd11__16
-   CLC
-   SBC   #$FF
-   LDA   __local_ckd11__15
-   SBC   #$FF
+   SEC
    LDA   __local_ckd11__14
-   SBC   #$FF
    LDA   __local_ckd11__13
-   SBC   #$7F
+   SBC   #$80
    LDA   __local_ckd11__12
    SBC   #$00
    LDA   __local_ckd11__11

@@ -68,13 +68,9 @@ ckd8:
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
-   LDA   HARGS+8
-   CLC
-   SBC   #$FF
-   LDA   HARGS+9
-   SBC   #$FF
+   SEC
    LDA   HARGS+10
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+11
    SBC   #$00
    LDA   #$00

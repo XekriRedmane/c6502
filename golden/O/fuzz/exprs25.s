@@ -292,10 +292,9 @@ check:
    STA   __local_check__0
    STA   __local_check__fail_0
    STA   __local_check__fail_1
-   LDA   #$00
-   CLC
-   SBC   __zpabi_check__v3
-   LDA   #$80
+   LDA   #$FF
+   CMP   __zpabi_check__v3
+   LDA   #$7F
    SBC   __local_check__0
    LDA   #$00
    SBC   __local_check__fail_0

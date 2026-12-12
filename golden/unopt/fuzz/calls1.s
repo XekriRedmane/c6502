@@ -1516,8 +1516,7 @@ f0:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   SBC   #$45
+   CMP   #$46
    INY
    LDA   (FP),Y
    SBC   #$00

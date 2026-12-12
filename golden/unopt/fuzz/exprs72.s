@@ -1266,12 +1266,9 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
-   SBC   #$00
-   LDY   #$0E
-   LDA   (FP),Y
+   CMP   #$01
    SBC   #$01
-   INY
+   DEY
    LDA   (FP),Y
    SBC   #$00
    INY
@@ -2105,8 +2102,7 @@ check:
    STA   (FP),Y
    LDY   #$A2
    LDA   (FP),Y
-   CLC
-   SBC   #$00
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

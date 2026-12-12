@@ -678,10 +678,9 @@ f1:
    LDA   $89
    STA   DPTR+1
    JSR   icall
-   LDA   #$07
-   CLC
+   LDA   #$06
    LDY   #$07
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y

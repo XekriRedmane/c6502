@@ -195,9 +195,6 @@ main:
    STA   __local_main__1
    LDA   #$00
    SBC   one+1
-   STA   __local_main__0
-   LDA   #$00
-   CMP   __local_main__0
    BNE   .jcmp_skip@2
    LDA   __local_main__2
    CMP   __local_main__1

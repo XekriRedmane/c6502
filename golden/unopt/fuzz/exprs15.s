@@ -1410,10 +1410,9 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CLC
+   LDA   #$FE
    LDY   #$10
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$00
    INY
    SBC   (FP),Y
@@ -2173,10 +2172,9 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@18:
-   LDA   #$FF
-   CLC
+   LDA   #$FE
    LDY   #$AE
-   SBC   (FP),Y
+   CMP   (FP),Y
    LDA   #$FF
    INY
    SBC   (FP),Y

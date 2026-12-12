@@ -1806,17 +1806,16 @@ check:
    STA   (FP),Y
    LDY   #$81
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$FF
+   SBC   #$00
    INY
    LDA   (FP),Y
-   SBC   #$7F
+   SBC   #$80
    INY
    LDA   (FP),Y
    SBC   #$00

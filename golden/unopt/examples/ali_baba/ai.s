@@ -1774,11 +1774,10 @@ evaluate_direction:
 .if_end@21:
    LDY   #$34
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    LDA   #$00
    ROL
    LDY   #$3E
@@ -3282,10 +3281,9 @@ ai_choose_target:
    ORA   (FP),Y
    BEQ   .if_end@34
    JSR   pick_random_member
+   LDA   #$FF
+   CMP   MOB_PTR
    LDA   #$00
-   CLC
-   SBC   MOB_PTR
-   LDA   #$01
    SBC   MOB_PTR+1
    LDA   #$00
    ROL
@@ -3662,10 +3660,9 @@ ai_choose_target:
 .if_end@43:
 .if_end@42:
    JSR   next_group_member
+   LDA   #$FF
+   CMP   MOB_PTR
    LDA   #$00
-   CLC
-   SBC   MOB_PTR
-   LDA   #$01
    SBC   MOB_PTR+1
    LDA   #$00
    ROL
@@ -3898,10 +3895,9 @@ ai_choose_target:
 .if_end@48:
 .if_end@47:
    JSR   next_group_member
+   LDA   #$FF
+   CMP   MOB_PTR
    LDA   #$00
-   CLC
-   SBC   MOB_PTR
-   LDA   #$01
    SBC   MOB_PTR+1
    LDA   #$00
    ROL

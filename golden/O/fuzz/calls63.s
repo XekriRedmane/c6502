@@ -1286,21 +1286,7 @@ f0:
    ROL
    EOR   #$01
    STA   __local_f0__1
-   LDA   #$00
    CLC
-   SBC   g1
-   LDA   #$00
-   SBC   g1+1
-   LDA   #$00
-   SBC   g1+2
-   LDA   #$00
-   SBC   g1+3
-   LDA   #$00
-   SBC   g1+4
-   LDA   #$00
-   SBC   g1+5
-   LDA   #$00
-   SBC   g1+6
    LDA   #$00
    ROL
    AND   #$07

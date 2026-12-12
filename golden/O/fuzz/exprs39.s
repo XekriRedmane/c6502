@@ -56,7 +56,6 @@ __local_check__fail_1	EQU	$92
 __local_ckd__fail_1	EQU	$92
 __local_check__fail_0	EQU	$93
 __local_ckd__fail_0	EQU	$93
-__local_check__0	EQU	$94
 __local_ckd__0	EQU	$94
 __local_check__v0_1	EQU	$96
 __local_ckd__v0_1	EQU	$96
@@ -385,11 +384,9 @@ ckd11:
    STY   HARGS+14
    STA   HARGS+15
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+17
-   SBC   #$00
+   SBC   #$01
    LDA   HARGS+18
    SBC   #$00
    LDA   HARGS+19
@@ -597,8 +594,7 @@ check:
    LDA   #$01
 .cmp_end@18:
    EOR   __local_check__v0_0
-   CLC
-   SBC   #$00
+   CMP   #$01
    LDA   __local_check__v0_1
    SBC   #$00
    LDA   __zpabi_check__v3_2
@@ -637,9 +633,8 @@ check:
    DEX
    BNE   .shift_loop@20
 .shift_done@21:
-   STA   __local_check__0
-   LDA   #$02
-   CMP   __local_check__0
+   EOR   #$FF
+   CMP   #$FD
    JSR   check@run0
    JSR   check@run0
    BVC   .jcmp_novf@22

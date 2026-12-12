@@ -269,11 +269,9 @@ ckd11:
    STY   HARGS+9
    JSR   ckd11@run1
    JSR   mul64
-   LDA   HARGS+16
-   CLC
-   SBC   #$FF
+   SEC
    LDA   HARGS+17
-   SBC   #$7F
+   SBC   #$80
    LDA   HARGS+18
    SBC   #$00
    LDA   HARGS+19
@@ -547,8 +545,7 @@ check:
    STA   __local_check__fail_0
    LDA   __zpabi_check__v4_0
 .vthread@0:
-   CLC
-   SBC   #$00
+   CMP   #$01
    LDA   __zpabi_check__v4_1
    SBC   #$01
    JSR   check@run2
@@ -595,9 +592,8 @@ check:
 .lnot_true@13:
    LDA   #$01
 .lnot_end@14:
-   STA   __local_check__0
-   LDA   #$01
-   CMP   __local_check__0
+   EOR   #$FF
+   CMP   #$FE
    JSR   ckd10@run0
    JSR   ckd10@run0
    JSR   ckd10@run0

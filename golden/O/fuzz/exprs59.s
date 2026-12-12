@@ -426,8 +426,7 @@ check:
 .sx_done@15:
    TAX
    LDA   v5
-   CLC
-   SBC   #$01
+   CMP   #$02
    LDA   v5+1
    SBC   #$00
    LDA   v5+2

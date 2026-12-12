@@ -308,12 +308,10 @@ ckd9:
    SEC
    SBC   #$FF
    STA   __local_ckd9__1
-   LDA   #$00
    CLC
    JSR   ckd9@run0
    JSR   ckd9@run0
    JSR   ckd9@run0
-   SBC   #$00
    LDA   __local_ckd9__9
    SBC   #$00
    LDA   #$00
@@ -340,10 +338,10 @@ ckd9@run1:
 ckd9@run0:
    SUBROUTINE
 
-   SBC   #$00
    LDA   #$00
    SBC   #$00
    LDA   #$00
+   SBC   #$00
    RTS
 
 ckd10:

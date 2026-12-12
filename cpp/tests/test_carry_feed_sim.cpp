@@ -508,4 +508,98 @@ uint8_t in_loop(uint8_t x) {
   CHECK(loop.find("SBC   #$03") < head);
 }
 
+// `s > 0xFF` and `s >= 0x100` of a 16-bit sum of two bytes are both the
+// carry out of the low byte's add, which -O leaves in the flag.
+TEST_CASE("carry_feed sim: a sum of two bytes compared with 256 is its carry") {
+  const std::string source = R"c(
+#include <stdint.h>
+#include <stdbool.h>
+uint8_t lo;
+bool over;
+void gt(uint8_t a, uint8_t b) { uint16_t s = a + b; lo = (uint8_t)s; over = s > 0xFF; }
+void ge(uint8_t a, uint8_t b) { uint16_t s = a + b; lo = (uint8_t)s; over = s >= 0x100; }
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 0x7F, 0x80, 0x81, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 7; i++) {
+        for (uint8_t j = 0; j < 7; j++) {
+            gt(vs[i], vs[j]);
+            h = h * 31 + lo + (over << 8);
+            ge(vs[i], vs[j]);
+            h = h * 31 + lo + (over << 9);
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0, 1, 0x7F, 0x80, 0x81, 0xFE, 0xFF};
+  std::uint16_t h = 0;
+  for (const unsigned a : vs) {
+    for (const unsigned b : vs) {
+      const unsigned s = a + b;
+      h = static_cast<std::uint16_t>(h * 31 + (s & 0xFF) + ((s > 0xFF ? 1 : 0) << 8));
+      h = static_cast<std::uint16_t>(h * 31 + (s & 0xFF) + ((s >= 0x100 ? 1 : 0) << 9));
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+  // `ge` may end in a jump to the tail it shares with `gt`, so the two
+  // are read as one text.
+  const std::string text = codegen(source, Pipeline::kOptimized);
+  const std::size_t start = text.find("\ngt:");
+  const std::size_t end = text.find("\nmain:");
+  REQUIRE(start != std::string::npos);
+  REQUIRE(end != std::string::npos);
+  const std::string body = text.substr(start, end - start);
+  INFO(body);
+  CHECK(body.find("SBC") == std::string::npos);
+}
+
+// `y < n` compares `n-1 >= y`, and `y > n` compares `y >= n+1`, so a
+// constant at either end of the byte's range has no such neighbor.
+TEST_CASE("carry_feed sim: a constant plus `y < n` or `y > n` at the ends of the range") {
+  const std::string source = R"c(
+#include <stdint.h>
+uint8_t lt0(uint8_t x, uint8_t y) { return x + 9 + (y < 0); }
+uint8_t lt1(uint8_t x, uint8_t y) { return x + 9 + (y < 1); }
+uint8_t lt128(uint8_t x, uint8_t y) { return x + 9 + (y < 128); }
+uint8_t lt255(uint8_t x, uint8_t y) { return x + 9 + (y < 255); }
+uint8_t gt0(uint8_t x, uint8_t y) { return x + 9 + (y > 0); }
+uint8_t gt254(uint8_t x, uint8_t y) { return x + 9 + (y > 254); }
+uint8_t gt255(uint8_t x, uint8_t y) { return x + 9 + (y > 255); }
+uint16_t main(void) {
+    static const uint8_t vs[] = {0, 1, 0x7F, 0x80, 0xF7, 0xFE, 0xFF};
+    uint16_t h = 0;
+    for (uint8_t i = 0; i < 7; i++) {
+        for (uint8_t j = 0; j < 7; j++) {
+            uint8_t x = vs[i], y = vs[j];
+            h = h * 31 + lt0(x, y);
+            h = h * 31 + lt1(x, y);
+            h = h * 31 + lt128(x, y);
+            h = h * 31 + lt255(x, y);
+            h = h * 31 + gt0(x, y);
+            h = h * 31 + gt254(x, y);
+            h = h * 31 + gt255(x, y);
+        }
+    }
+    return h;
+}
+)c";
+  const std::uint8_t vs[] = {0, 1, 0x7F, 0x80, 0xF7, 0xFE, 0xFF};
+  std::uint16_t h = 0;
+  for (const int x : vs) {
+    for (const int y : vs) {
+      for (const int c : {y < 0, y < 1, y < 128, y < 255, y > 0, y > 254, y > 255}) {
+        h = static_cast<std::uint16_t>(h * 31 + ((x + 9 + c) & 0xFF));
+      }
+    }
+  }
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(source, optimize).run().return_int() == h);
+  }
+}
+
 }  // namespace c6502::suite

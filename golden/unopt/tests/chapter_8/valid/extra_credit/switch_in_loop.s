@@ -73,11 +73,10 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    INY
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    LDA   #$00
    ROL
    INY

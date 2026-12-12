@@ -967,16 +967,43 @@ Instrs Translator::translate_signed_ordering(const ir::Type_operand& left_op,
 // the answer itself, where `SEC` and an `EOR #1` after the `ROL` had
 // inverted it. A carry-flag return of the result then needs no `ROL` at
 // all (`carry_branch_fold` drops `LDA #0; ROL A; CMP #1`).
+//
+// A constant on either side of the swapped subtract moves by one and
+// keeps the `SEC`, as `n > y` is `n-1 >= y` and `y > n` is `y >= n+1`.
+// The subtract leaves the same bytes in A, and `carry_compare` makes its
+// first `SEC; SBC` a `CMP`, a byte shorter than `CLC; SBC`:
+//
+//   y < 10:  LDA #10; CLC; SBC y   =>  LDA #9; CMP y
+//
+// Where n-1 or n+1 leaves the operands' range, no y passes the compare,
+// and a `CLC` alone sets C to the answer.
 Instrs Translator::translate_unsigned_ordering(const ir::Type_operand& left_op,
                                                const ir::Type_operand& right_op,
                                                const ir::Type_operand& dst_op, int size,
                                                const ir::Type_condition& cond, int dst_size) {
   const ir::Type_operand* left = &left_op;
   const ir::Type_operand* right = &right_op;
+  ir::Type_operand moved;
   ir::Type_instruction set_c = ir::SetCarry{};
   if (isa<ir::CC>(cond)) {
     std::swap(left, right);
-    set_c = ir::ClearCarry{};
+    const asdl::Int top = (asdl::Int(1) << (8 * size)) - 1;
+    const auto* l = as<ir::Imm>(*left);
+    const auto* r = as<ir::Imm>(*right);
+    if ((r != nullptr && (r->value & top) == top) || (l != nullptr && (l->value & top) == 0)) {
+      Instrs out = carry_to_value({ir::ClearCarry{}}, false);
+      store_compare_result(out, dst_op, dst_size);
+      return out;
+    }
+    if (r != nullptr) {
+      moved = ir::Imm{(r->value & top) + 1};
+      right = &moved;
+    } else if (l != nullptr) {
+      moved = ir::Imm{(l->value & top) - 1};
+      left = &moved;
+    } else {
+      set_c = ir::ClearCarry{};
+    }
   }
   Instrs out{ir::Mov{.src = byte_at(*left, 0), .dst = reg_a()}, set_c,
              ir::Sub{.src = byte_at(*right, 0), .dst = reg_a()}};

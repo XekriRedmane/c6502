@@ -133,9 +133,6 @@ validate_struct_array:
    STA   __local_validate_struct_array__1
    LDA   __local_validate_struct_array__4
    ADC   __local_validate_struct_array__i_1
-   STA   __local_validate_struct_array__0
-   LDA   #$00
-   CMP   __local_validate_struct_array__0
    BNE   .jcmp_skip@5
    LDA   (__local_validate_struct_array__struct_array_0),Y
    CMP   __local_validate_struct_array__1

@@ -192,15 +192,10 @@ ckd11:
    LDA   #$AA
    ADC   __local_ckd11__0
    STA   __local_ckd11__1
-   LDA   __local_ckd11__3
-   CLC
-   SBC   #$FF
-   LDA   __local_ckd11__v5
-   SBC   #$FF
+   SEC
    LDA   __local_ckd11__2
-   SBC   #$FF
    LDA   __local_ckd11__1
-   SBC   #$7F
+   SBC   #$80
    LDA   #$00
    ROL
    CMP   #$01

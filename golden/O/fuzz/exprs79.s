@@ -36,7 +36,6 @@ __local_check__2	EQU	$92
 __local_ckd__v1	EQU	$92
 __local_ckd__v0	EQU	$93
 __local_ckd10__v0	EQU	$94
-__local_ckd11__v1	EQU	$94
 __local_ckd8__0	EQU	$94
 __local_ckd9__v3_1	EQU	$94
 __local_check__5	EQU	$95
@@ -177,9 +176,8 @@ ckd9:
 ckd10:
    SUBROUTINE
 
-   STA   __local_ckd10__v0
-   LDA   #$0A
-   CMP   __local_ckd10__v0
+   EOR   #$FF
+   CMP   #$F5
    TXA
    SBC   #$09
    STA   __local_ckd10__v1
@@ -205,9 +203,8 @@ ckd10:
 ckd11:
    SUBROUTINE
 
-   STA   __local_ckd11__v1
-   LDA   #$06
-   CMP   __local_ckd11__v1
+   EOR   #$FF
+   CMP   #$F9
    LDA   __zpabi_ckd11__v3_0
    SBC   #$11
    STA   __local_ckd11__6
@@ -506,9 +503,8 @@ check:
    LDA   #$01
 .cmp_end@16:
    STA   __local_check__1
-   LDA   #$07
-   CLC
-   SBC   __zpabi_check__v4_0
+   LDA   #$06
+   CMP   __zpabi_check__v4_0
    TYA
    SBC   __zpabi_check__v4_1
    TYA
@@ -520,8 +516,7 @@ check:
    AND   __local_check__1
    TAY
    LDA   __local_check__v1
-   CLC
-   SBC   #$01
+   CMP   #$02
    TYA
    ADC   #$00
    BEQ   .if_end@29

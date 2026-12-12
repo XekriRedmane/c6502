@@ -5561,20 +5561,6 @@ f0:
    INY
    STA   (FP),Y
    CLC
-   SBC   g1
-   LDA   #$00
-   SBC   g1+1
-   LDA   #$00
-   SBC   g1+2
-   LDA   #$00
-   SBC   g1+3
-   LDA   #$00
-   SBC   g1+4
-   LDA   #$00
-   SBC   g1+5
-   LDA   #$00
-   SBC   g1+6
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y

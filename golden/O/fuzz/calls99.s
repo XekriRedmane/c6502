@@ -543,7 +543,7 @@ f3:
    AND   g1
    STA   __zpabi_f4__p1
    LDA   g1
-   SBC   #$02
+   CMP   #$03
    LDA   #$00
    ROL
    STA   $88
@@ -1240,9 +1240,8 @@ f0:
    CMP   $C0
    ROL
    STA   __zpabi_f4__p1
-   LDA   #$07
-   CLC
-   SBC   g1
+   LDA   #$06
+   CMP   g1
    LDA   #$00
    ROL
    STA   __zpabi_f4__p3_0

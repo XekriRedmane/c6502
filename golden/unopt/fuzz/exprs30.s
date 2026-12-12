@@ -467,11 +467,10 @@ ckd10:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
-   SBC   #$FF
+   SEC
    LDY   #$0E
    LDA   (FP),Y
-   SBC   #$00
+   SBC   #$01
    LDA   #$00
    ROL
    LDY   #$11
@@ -1520,8 +1519,7 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   SBC   #$00
+   CMP   #$01
    INY
    LDA   (FP),Y
    SBC   #$00

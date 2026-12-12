@@ -816,8 +816,7 @@ f2:
    INC   __local_f2__5
 .pull@16:
    LDA   __zpabi_f2__p0_0
-   CLC
-   SBC   #$03
+   CMP   #$04
    LDA   __zpabi_f2__p0_1
    SBC   #$00
    LDA   __zpabi_f2__p0_2

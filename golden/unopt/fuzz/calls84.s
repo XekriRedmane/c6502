@@ -2547,8 +2547,7 @@ f1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   CLC
-   SBC   #$06
+   CMP   #$07
    INY
    LDA   (FP),Y
    SBC   #$00

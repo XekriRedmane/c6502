@@ -181,9 +181,8 @@ f4:
    LDA   DPTR
    STA   __local_f4__pp
    STX   __local_f4__2
-   LDA   #$64
-   CLC
-   SBC   __zpabi_f4__p0_0
+   LDA   #$63
+   CMP   __zpabi_f4__p0_0
    LDA   #$00
    SBC   __zpabi_f4__p0_1
    LDA   #$00
@@ -229,9 +228,8 @@ f4:
    STA   __local_f4__it_1
    BEQ   .loop@0_start
 .f4@rot@0:
-   LDA   #$01
-   SBC   __zpabi_f4__p2_0
    LDA   #$00
+   CMP   __zpabi_f4__p2_0
    SBC   __zpabi_f4__p2_1
    LDA   #$00
    SBC   __zpabi_f4__p2_2

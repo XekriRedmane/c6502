@@ -76,6 +76,16 @@ TEST_CASE("carry_feed adds the carry where the byte was added") {
               mov(kA, kR) + kRet) ==
           expect(mov(kM, kA) + mov(kY, kA) + sbc("Imm(0)") + mov(kA, kR) + kRet));
   }
+  SUBCASE("the 16-bit >= 256 test of the byte sets the carry again") {
+    CHECK(run(kCarryByte + mov(kA, kHi) + mov(kM, kA) + kSec + sbc("Imm(0)") + mov(kHi, kA) +
+              sbc("Imm(1)") + kCarryByte + mov(kA, kT) + mov(kY, kA) + kClc + adc(kT) +
+              mov(kA, kR) + kRet) ==
+          expect(mov(kM, kA) + mov(kY, kA) + adc("Imm(0)") + mov(kA, kR) + kRet));
+    // `SBC #2` leaves C = (t >= 2), which is 0 for a carry byte.
+    const std::string two = kCarryByte + mov(kA, kHi) + mov(kM, kA) + kSec + sbc("Imm(0)") +
+                            mov(kHi, kA) + sbc("Imm(2)") + kCarryByte + mov(kA, kR) + kRet;
+    CHECK(run(two) == expect(two));
+  }
   SUBCASE("LDA t; LSR sets the carry again") {
     const std::string inc = R"(Inc(Data("k" 0)) )";
     CHECK(run(kCarryByte + mov(kA, kT) + inc + mov(kT, kA) + "LogicalShiftRight(Reg(A)) " +

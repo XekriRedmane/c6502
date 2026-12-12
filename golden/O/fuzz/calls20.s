@@ -225,7 +225,7 @@ f2:
    SBC   #$03
    BCS   .div_loop@1
    LDA   __local_f2__p0
-   SBC   #$28
+   CMP   #$29
    LDA   #$00
    ROL
    STA   __local_f2__0

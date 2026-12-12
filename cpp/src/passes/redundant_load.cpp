@@ -30,6 +30,7 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -300,43 +301,14 @@ const ir::Type_operand* alu_dst(const ir::Type_instruction& instr) {
   }
 }
 
-int z_from_a(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case K::Mov: {
-      const auto& m = std::get<ir::Mov>(instr);
-      if (is_reg_a(m.dst)) {
-        return 1;
-      }
-      if (isa<ir::Reg>(m.dst)) {
-        return is_reg_a(m.src) ? 1 : 0;
-      }
-      if (!isa<ir::Reg>(m.src)) {
-        return 1;
-      }
-      return -1;
-    }
-    case K::Add:
-    case K::Sub:
-    case K::And:
-    case K::Or:
-    case K::Xor:
-      return is_reg_a(*alu_dst(instr)) ? 1 : 0;
-    case K::ArithmeticShiftLeft:
-    case K::LogicalShiftRight:
-    case K::RotateLeft:
-    case K::RotateRight:
-      return is_reg_a(*step_or_shift_dst(instr)) ? 1 : 0;
-    case K::Pop:
-      return is_reg_a(std::get<ir::Pop>(instr).dst) ? 1 : 0;
-    case K::Push:
-    case K::SetCarry:
-    case K::ClearCarry:
-    case K::Branch:
-    case K::Label:
-      return -1;
-    default:
-      return 0;
+// Returns 1 when `instr` leaves N and Z reflecting A, 0 when it writes
+// them from something else, and -1 when it leaves them alone.
+int z_effect(const ir::Type_instruction& instr) {
+  const Effects e = effects(instr);
+  if ((e.writes & kLocNZ) == 0) {
+    return -1;
   }
+  return (e.nz & kLocA) != 0 ? 1 : 0;
 }
 
 bool is_passive(const ir::Type_instruction& instr) {
@@ -688,7 +660,7 @@ Facts Pass::facts(const ir::Type_instruction& instr) {
       f.dst = atom(*dst);
     }
   }
-  f.z_effect = z_from_a(instr);
+  f.z_effect = z_effect(instr);
   return f;
 }
 
@@ -865,6 +837,17 @@ void Pass::update_state(const ir::Type_instruction& instr, RegState& state) {
     default:
       break;
   }
+  if (!isa<ir::Mov>(instr)) {
+    if (writes_a(instr)) {
+      set_reg(state, kA, {});
+    }
+    if (writes_x(instr)) {
+      set_reg(state, kX, {});
+    }
+    if (writes_y(instr)) {
+      set_reg(state, kY, {});
+    }
+  }
   if (f.z_effect >= 0) {
     state.z_tracks_a = f.z_effect == 1;
   }
@@ -895,6 +878,10 @@ void Pass::update_for_mov(const ir::Mov& mov, RegState& state, int s, int d) {
     if (s < 0) {
       invalidate_aliasing(state, d);
       invalidate_z_aliasing(state, d);
+      if (writes_a(mov)) {
+        set_reg(state, kA, reg_list(state, reg_class(std::get<ir::Reg>(mov.src).reg)));
+        state.z = state.a;
+      }
       return;
     }
     if (s == d && keyed(s)) {
@@ -913,7 +900,13 @@ void Pass::update_for_mov(const ir::Mov& mov, RegState& state, int s, int d) {
     return;
   }
   if (s < 0 && d < 0) {
+    if (mov.src == mov.dst) {
+      return;
+    }
     List new_value = reg_list(state, reg_class(std::get<ir::Reg>(mov.src).reg));
+    if (writes_a(mov) && !is_reg_a(mov.dst)) {
+      set_reg(state, kA, new_value);
+    }
     set_reg(state, reg_class(std::get<ir::Reg>(mov.dst).reg), new_value);
     state.z = std::move(new_value);
     return;
@@ -965,6 +958,10 @@ void Pass::update_for_mov(const ir::Mov& mov, RegState& state, int s, int d) {
           state.z.push_back(d);
         }
       }
+    }
+    if (rc != kA && writes_a(mov)) {
+      set_reg(state, kA, reg_list(state, rc));
+      state.z = state.a;
     }
     return;
   }

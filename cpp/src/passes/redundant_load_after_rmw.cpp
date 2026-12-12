@@ -36,14 +36,11 @@
 #include "passes/redundant_load_after_rmw.h"
 
 #include <cstddef>
-#include <set>
-#include <string>
-#include <type_traits>
-#include <unordered_map>
 #include <utility>
-#include <variant>
 #include <vector>
 
+#include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 #include "passes/inc_peephole.h"
 
 namespace c6502::passes {
@@ -54,39 +51,16 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-using Instrs = std::vector<ir::Type_instruction>;
-using LabelIndex = std::unordered_map<std::string, std::size_t>;
+using InstrVec = std::vector<ir::Type_instruction>;
 
-bool is_reg_a(const ir::Type_operand& op) {
-  const auto* r = as<ir::Reg>(op);
-  return r != nullptr && isa<ir::A>(r->reg);
-}
-
+// Returns the operand of a read-modify-write, or nullptr for another
+// kind of instruction.
 const ir::Type_operand* rmw_dst(const ir::Type_instruction& instr) {
-  return std::visit(
-      [](const auto& ins) -> const ir::Type_operand* {
-        using T = std::decay_t<decltype(ins)>;
-        if constexpr (std::is_same_v<T, ir::Inc> || std::is_same_v<T, ir::Dec> ||
-                      std::is_same_v<T, ir::ArithmeticShiftLeft> ||
-                      std::is_same_v<T, ir::LogicalShiftRight> ||
-                      std::is_same_v<T, ir::RotateLeft> ||
-                      std::is_same_v<T, ir::RotateRight>) {
-          return &ins.dst;
-        } else {
-          return nullptr;
-        }
-      },
-      instr);
-}
-
-LabelIndex index_labels(const Instrs& instrs) {
-  LabelIndex out;
-  for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (const auto* l = as<ir::Label>(instrs[i])) {
-      out[l->name] = i;
-    }
+  if (!isa<ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
+           ir::RotateRight>(instr)) {
+    return nullptr;
   }
-  return out;
+  return dst_operand(instr);
 }
 
 // `Frame`, `Stack`, and `Indirect` use indirect-Y addressing, which the
@@ -131,124 +105,16 @@ bool is_redundant_lda_after_rmw(const ir::Type_instruction& rmw,
   return operands_match(*rmw_dst(rmw), mov->src);
 }
 
-bool contains_a(const std::vector<std::string>& reg_args) {
-  for (const auto& r : reg_args) {
-    if (r == "A") {
-      return true;
-    }
-  }
-  return false;
-}
-
-bool reads_a_here(const ir::Type_instruction& instr) {
-  if (const auto* m = as<ir::Mov>(instr)) {
-    return is_reg_a(m->src);
-  }
-  if (const auto* p = as<ir::Push>(instr)) {
-    return is_reg_a(p->src);
-  }
-  if (const auto* a = as<ir::Add>(instr)) {
-    return is_reg_a(a->src) || is_reg_a(a->dst);
-  }
-  if (const auto* s = as<ir::Sub>(instr)) {
-    return is_reg_a(s->src) || is_reg_a(s->dst);
-  }
-  if (const auto* a = as<ir::And>(instr)) {
-    return is_reg_a(a->src) || is_reg_a(a->dst);
-  }
-  if (const auto* o = as<ir::Or>(instr)) {
-    return is_reg_a(o->src) || is_reg_a(o->dst);
-  }
-  if (const auto* x = as<ir::Xor>(instr)) {
-    return is_reg_a(x->src1) || is_reg_a(x->src2) || is_reg_a(x->dst);
-  }
-  if (const auto* c = as<ir::Compare>(instr)) {
-    return is_reg_a(c->left) || is_reg_a(c->right);
-  }
-  if (const ir::Type_operand* dst = rmw_dst(instr)) {
-    return is_reg_a(*dst);
-  }
-  if (const auto* c = as<ir::Call>(instr)) {
-    return contains_a(c->reg_args);
-  }
-  if (const auto* j = as<ir::Jump>(instr)) {
-    return contains_a(j->reg_args);
-  }
-  return false;
-}
-
-bool kills_a_here(const ir::Type_instruction& instr) {
-  if (const auto* m = as<ir::Mov>(instr)) {
-    if (is_reg_a(m->dst) && !is_reg_a(m->src)) {
-      return true;
-    }
-  }
-  if (const auto* p = as<ir::Pop>(instr)) {
-    return is_reg_a(p->dst);
-  }
-  return isa<ir::Call, ir::LoadAddress>(instr);
-}
-
-bool a_dead_after(const Instrs& instrs, std::size_t idx, const LabelIndex& labels,
-                  std::set<std::size_t>& visited) {
-  while (idx < instrs.size()) {
-    if (visited.count(idx) != 0) {
-      return true;
-    }
-    const ir::Type_instruction& instr = instrs[idx];
-    if (const auto* r = as<ir::Ret>(instr)) {
-      return !r->save_a;
-    }
-    if (const auto* r = as<ir::Return>(instr)) {
-      return !r->save_a;
-    }
-    if (const auto* b = as<ir::Branch>(instr)) {
-      const auto it = labels.find(b->target);
-      if (it == labels.end()) {
-        return false;
-      }
-      visited.insert(idx);
-      const bool dead = a_dead_after(instrs, idx + 1, labels, visited) &&
-                        a_dead_after(instrs, it->second + 1, labels, visited);
-      visited.erase(idx);
-      return dead;
-    }
-    if (const auto* j = as<ir::Jump>(instr)) {
-      const auto it = labels.find(j->target);
-      if (it == labels.end()) {
-        return false;
-      }
-      visited.insert(idx);
-      const bool dead = a_dead_after(instrs, it->second + 1, labels, visited);
-      visited.erase(idx);
-      return dead;
-    }
-    if (isa<ir::Label>(instr)) {
-      ++idx;
-      continue;
-    }
-    if (reads_a_here(instr)) {
-      return false;
-    }
-    if (kills_a_here(instr)) {
-      return true;
-    }
-    ++idx;
-  }
-  return true;
-}
-
 void rewrite_function(ir::Function& fn) {
-  Instrs& instrs = fn.instructions;
-  const LabelIndex labels = index_labels(instrs);
+  InstrVec& instrs = fn.instructions;
+  const LabelMap labels(instrs);
   std::vector<std::size_t> drops;
   const std::size_t n = instrs.size();
   std::size_t i = 0;
   while (i < n) {
-    std::set<std::size_t> visited;
     if (i + 1 < n && is_eligible_rmw(instrs[i]) &&
         is_redundant_lda_after_rmw(instrs[i], instrs[i + 1]) &&
-        a_dead_after(instrs, i + 2, labels, visited)) {
+        a_dead_at(instrs, labels, i + 2)) {
       drops.push_back(i + 1);
       i += 2;
       continue;
@@ -258,7 +124,7 @@ void rewrite_function(ir::Function& fn) {
   if (drops.empty()) {
     return;
   }
-  Instrs out;
+  InstrVec out;
   out.reserve(n - drops.size());
   std::size_t next = 0;
   for (std::size_t k = 0; k < n; ++k) {

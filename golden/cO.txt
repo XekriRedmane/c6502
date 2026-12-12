@@ -256,9 +256,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `pos_to_colrow`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_PAY_FOR=0x9000", "--defsym=anim_tick_and_wait=0x9002", "--defsym=check_hostile=0x9004", "--defsym=delay_with_animation=0x9006", "--defsym=display_message=0x9008", "--defsym=find_entity_at_pos=0x900A", "--defsym=first_group_member=0x900C", "--defsym=load_char_name_ptr=0x900E", "--defsym=modify_current_stats=0x9010", "--defsym=next_group_member=0x9012", "--defsym=num_to_decimal=0x9014", "--defsym=pick_random_member=0x9016", "--defsym=pos_to_colrow=0x9018", "--defsym=print_member_name=0x901A", "--defsym=random_in_range=0x901C", "--defsym=scene_loop=0x901E", "--defsym=scroll_status_line=0x9020", "--defsym=set_cursor_row21=0x9022", "--defsym=setup_char_sprite=0x9024", "-o", "prog_t"]
 status 0
-file prog_t sha256 d91cea5f91f2641ff63b72ccbf8c86cb19de58d940703f3843a7cfab48d2632b 27776
+file prog_t sha256 5996ccd52c3f985759a0fd02cf53ba0e2de9a4217b3427042424c9637b017460 27776
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ee8c9ea0cb8b407c3349a53c866aa945ce6f3cbfdd95e56ed48c7020b6ef6763 64708
+file unit.o sha256 60edf230346acc8349f7096ff295b350d00ce11b05c7e8971bf18675526d2b62 64708
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -308,9 +308,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `step_prng`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=S_CHEST_MESSAGE=0x9000", "--defsym=S_DUCATS_TO_DROP=0x9002", "--defsym=apply_damage_to_current=0x9004", "--defsym=check_hostile=0x9006", "--defsym=clamp_char_field=0x9008", "--defsym=commit_move=0x900A", "--defsym=display_message=0x900C", "--defsym=display_message_loop=0x900E", "--defsym=get_char_record=0x9010", "--defsym=get_mob_data=0x9012", "--defsym=load_char_to_fa=0x9014", "--defsym=modify_current_stats=0x9016", "--defsym=num_to_decimal=0x9018", "--defsym=print_mob_name=0x901A", "--defsym=random_in_range=0x901C", "--defsym=reorder_char=0x901E", "--defsym=scene_loop=0x9020", "--defsym=scene_setup=0x9022", "--defsym=scroll_status_line=0x9024", "--defsym=set_char_state=0x9026", "--defsym=set_cursor_row21=0x9028", "--defsym=step_prng=0x902A", "-o", "prog_t"]
 status 0
-file prog_t sha256 6cbd4884953544dc0718532c82b3325630383e9f42f016389481ef75ae7d94e9 31440
+file prog_t sha256 23f41f8672ec3c7af4c8a33e596bd9acb8bebe6fc1c5deb5e94304fd182fbed5 31440
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e73a599c35ecd669dd5b4f23f5389ad7df0efea93580184758e8e73b60bb901d 77904
+file unit.o sha256 d60a064cba9a0cb6190e8abc28b797df8bc9ffd4a575ab4385d0164edf478887 77904
 end
 job examples/ali_baba/hrcg.c
 run ["c6502", "examples/ali_baba/hrcg.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -347,9 +347,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `print_ctrl_ab`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=ANIM_INDEX=0x9000", "--defsym=TURN_ACTIVE=0x9002", "--defsym=anim_check_frame=0x9004", "--defsym=anim_tick_and_wait=0x9006", "--defsym=check_adjacent_threats=0x9008", "--defsym=check_attack_eligible=0x900A", "--defsym=check_encounter=0x900C", "--defsym=cold_restart=0x900E", "--defsym=dec_threshold_wrap=0x9010", "--defsym=disk_read=0x9012", "--defsym=disk_write=0x9014", "--defsym=display_char_stats=0x9016", "--defsym=display_message=0x9018", "--defsym=find_first_pc=0x901A", "--defsym=find_next_pc_wrap=0x901C", "--defsym=find_prev_pc=0x901E", "--defsym=hrcg_cout=0x9020", "--defsym=idle_anim_handler=0x9022", "--defsym=inc_threshold_wrap=0x9024", "--defsym=init_attack_display=0x9026", "--defsym=init_drop_display=0x9028", "--defsym=print_ctrl_ab=0x902A", "--defsym=print_ctrl_n=0x902C", "--defsym=print_string=0x902E", "--defsym=reorder_current_char=0x9030", "--defsym=rwts_dispatch=0x9032", "--defsym=scene_loop=0x9034", "--defsym=set_cursor_row21=0x9036", "--defsym=set_inverse_video=0x9038", "--defsym=settings_display_init=0x903A", "--defsym=step_prng=0x903C", "--defsym=tick_anim_counter=0x903E", "--defsym=tune_player=0x9040", "--defsym=verify_integrity=0x9042", "-o", "prog_t"]
 status 0
-file prog_t sha256 90b15a1d77acdab1468d4d19b8fe3394a131c3e810f99cf32c5a7c10558be226 40520
+file prog_t sha256 be188df1fd5ec00e95f3b07bfd1070fa32dc739cf7c2b83c988990616809ec7e 40520
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 fd74e6ed9f1e4ec086be01bd1191d1dd90cae038cdcd709b5e0efd208c02d1f6 124856
+file unit.o sha256 43624dff9701c74159db8b277a4feb0384cb8c6e719cd0d585033349d793803e 124856
 end
 job examples/ali_baba/main.c
 run ["c6502", "examples/ali_baba/main.c", "-I", "examples/ali_baba", "-c", "-O", "-o", "unit.o"]
@@ -440,7 +440,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=HI_SCORE_DA
 status 1
 stderr "c6502: link error: no output section in the script takes `format_patch` (section format_patch, unit.o)\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e2cb72cc406eeee145d6fe97dcc2cdf5967749034cf46495e7491c4533693c52 68088
+file unit.o sha256 354561da2b94144baa45f898432269a24f5760811d19bcf3debeaa30f87ffe8e 68080
 end
 job examples/lode_runner/guards.c
 run ["c6502", "examples/lode_runner/guards.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -622,7 +622,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=A_mod_3=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9d1a90dca344e3750ba303aed08004f3b69b92bfb5b228a68a0bc5352b3a693f 44472
+file unit.o sha256 e5c00cdc480e120a70b47523a899f309bc49bbe9da0f6f4e6ae7bca1aa018bc7 44480
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -15200,10 +15200,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 24b2ff23b450fe6a8f96dee0bbf9a38c4e450233cf7796d908dabf99c0cbe07b 10124
-file prog_t sha256 b473e6b207f16746360e5e12020013c61dea6eea4ccdf2a51ed8906c7434d0a9 11704
+file prog sha256 bbd77095a5e9f72a24bf21de5385fd46136a2566e0d5c2dd0928b15855611b46 10124
+file prog_t sha256 92b9f9ebccf65c645a7d84d3f6694fb010fcace08f3777a9d2429f4e281d173d 11704
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2243b29077fbfd6c5bfb6b2b8811bca797834f107862b6bad68c50d3b4454143 38932
+file unit.o sha256 285223f627e44b3bee58f37b37603b0378bfefe8dec6839e11bb4dc384d17ad7 38932
 end
 job golden/fuzz/stmts73.c
 run ["c6502", "golden/fuzz/stmts73.c", "-c", "-O", "-o", "unit.o"]

@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -46,32 +47,15 @@ std::optional<asdl::Int> eor_imm(const ir::Type_instruction& instr) {
   return imm->value & 0xFF;
 }
 
-// Returns whether `instr` can come between the two `EOR`s: it neither
-// reads nor writes A, and it falls through to the next instruction.
+// Returns whether `instr` can come between the two `EOR`s: it falls
+// through to the next instruction, and its code neither reads nor
+// writes A (asm_effects.h).
 bool passes_over(const ir::Type_instruction& instr) {
-  if (reads_a(instr) || kills_a(instr)) {
-    return false;
-  }
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov:
-    case ir::Kind_instruction::Compare:
-    case ir::Kind_instruction::ClearCarry:
-    case ir::Kind_instruction::SetCarry:
-    case ir::Kind_instruction::Inc:
-    case ir::Kind_instruction::Dec:
-      return true;
-    // A shift of a soft-stack byte goes through A.
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return isa<ir::ZP, ir::Data>(std::get<ir::ArithmeticShiftLeft>(instr).dst);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return isa<ir::ZP, ir::Data>(std::get<ir::LogicalShiftRight>(instr).dst);
-    case ir::Kind_instruction::RotateLeft:
-      return isa<ir::ZP, ir::Data>(std::get<ir::RotateLeft>(instr).dst);
-    case ir::Kind_instruction::RotateRight:
-      return isa<ir::ZP, ir::Data>(std::get<ir::RotateRight>(instr).dst);
-    default:
-      return false;
-  }
+  const Effects e = effects(instr);
+  return isa<ir::Mov, ir::Compare, ir::ClearCarry, ir::SetCarry, ir::Inc, ir::Dec,
+             ir::ArithmeticShiftLeft, ir::LogicalShiftRight, ir::RotateLeft,
+             ir::RotateRight>(instr) &&
+         ((e.reads | e.writes) & kLocA) == 0;
 }
 
 void rewrite_function(ir::Function& fn) {

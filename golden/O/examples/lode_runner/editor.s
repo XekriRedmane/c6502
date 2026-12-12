@@ -979,8 +979,8 @@ editor_clear_high_scores:
    JMP   start_level_editor
 .if_end@17:
    LDX   #$00
+   TXA
 .editor_clear_high_scores@rot@9:
-   LDA   #$00
    STA   HI_SCORES,X
    INX
    CPX   #$50

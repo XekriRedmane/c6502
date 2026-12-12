@@ -834,8 +834,8 @@ setup_input:
    RTS
 .i11_switch@9_break:
    LDX   #$00
-.setup_input@rot@0:
    LDA   #$A0
+.setup_input@rot@0:
    STA   INPUT_BUFFER,X
    INX
    CPX   #$78

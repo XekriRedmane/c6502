@@ -70,6 +70,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/keep_loops.h"
@@ -409,12 +410,9 @@ bool is_constant_store(const ir::Type_instruction& ins) {
 // neither. N and Z are never read across a call or a return here, since
 // a function that promises them returns a value in A.
 bool frees_a_and_flags(const ir::Type_instruction& ins) {
-  if (const auto* ret = as<ir::Return>(ins)) {
-    return !ret->save_a && !ret->save_c;
-  }
   const auto* jump = as<ir::Jump>(ins);
-  return jump != nullptr && !jump->target.starts_with(".") && !reads_a(ins) &&
-         !passes_carry(ins);
+  return (isa<ir::Return>(ins) || (jump != nullptr && !jump->target.starts_with("."))) &&
+         (effects(ins).reads & (kLocA | kLocC)) == 0;
 }
 
 // A store of the run, and the constant it stores, each by its dump.

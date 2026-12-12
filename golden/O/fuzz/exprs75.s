@@ -349,18 +349,13 @@ ckd10:
    LDA   #$FF
 .sx_done@14:
    STA   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
    LDA   v1
    STA   HARGS
    LDA   #$FF
-   STA   HARGS+4
-   LDY   #$FF
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
-   JSR   mul32
-   LDA   HARGS+11
+   STA   HARGS+2
+   STA   HARGS+3
+   JSR   mul16
+   LDA   HARGS+5
    BMI   .sx_neg@15
    LDA   #$00
    BEQ   .sx_done@16
@@ -368,7 +363,7 @@ ckd10:
    LDA   #$FF
 .sx_done@16:
    STA   __local_ckd10__1
-   LDA   HARGS+11
+   LDA   HARGS+5
    ASL
    LDA   #$00
    ROL
@@ -377,16 +372,10 @@ ckd10:
    LDA   __local_ckd10__1
    CMP   #$FF
    BNE   .or_true@4
-   LDA   HARGS+11
+   LDA   HARGS+5
    CMP   #$FF
    BNE   .or_true@4
-   LDA   HARGS+10
-   CMP   #$FF
-   BNE   .or_true@4
-   LDA   HARGS+9
-   CMP   #$FF
-   BNE   .or_true@4
-   LDA   HARGS+8
+   LDA   HARGS+4
    CMP   #$FF
    BNE   .or_true@4
    LDA   #$00

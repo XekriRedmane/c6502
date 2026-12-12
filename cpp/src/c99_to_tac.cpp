@@ -2690,11 +2690,17 @@ using Range = std::pair<asdl::Int, asdl::Int>;
 
 // Returns the values `exp` can have, from its form where that bounds it
 // more tightly than its type: a constant, a comparison or a logical
-// operator, which is 0 or 1, a cast that keeps every value of its
-// operand, a sum or difference whose bounds its type holds, an `&` with
-// a nonnegative operand, and a `?:`. Otherwise it's the range of the
-// type, or none for a type that isn't an integer, which includes a
-// pointer.
+// operator, which is 0 or 1, a cast, a unary `-`, `+`, or `~`, a sum or
+// difference, an `&` with a nonnegative operand, and a `?:`. Otherwise
+// it's the range of the type, or none for a type that isn't an integer,
+// which includes a pointer.
+//
+// A cast to an integer type other than `bool`, and an arithmetic
+// operator, give the exact value modulo 2^N in the N-bit type, so the
+// exact values' range, wrapped into the type, is the result's range
+// whenever the wrap doesn't split it. The parser writes `-128` as the
+// negation of 128, so the rule for `-` is what bounds a negative
+// constant.
 std::optional<Range> form_range(const Exp& exp) {
   const std::optional<Type>& t = data_type_of(exp);
   // Pointer arithmetic scales by the element size, so a pointer has no
@@ -2709,6 +2715,21 @@ std::optional<Range> form_range(const Exp& exp) {
   const auto inside = [&](const Range& r) -> Range {
     return own->first <= r.first && r.second <= own->second ? r : *own;
   };
+  // A cast to `bool` compares with 0 and doesn't wrap.
+  const bool wraps = !std::holds_alternative<c99::Bool>(strip_quals(*t));
+  const auto wrapped = [&](const Range& r) -> Range {
+    const asdl::Int span = own->second - own->first + 1;
+    if (!wraps || r.second - r.first >= span) {
+      return inside(r);
+    }
+    asdl::Int lo = (r.first - own->first) % span;
+    if (lo < 0) {
+      lo += span;
+    }
+    lo += own->first;
+    const asdl::Int hi = lo + (r.second - r.first);
+    return hi <= own->second ? Range{lo, hi} : *own;
+  };
   switch (c99::kind(exp)) {
     case EK::Constant: {
       const std::optional<asdl::Int> v = const_int_or_none(&exp);
@@ -2716,12 +2737,26 @@ std::optional<Range> form_range(const Exp& exp) {
     }
     case EK::Cast: {
       const std::optional<Range> r = form_range(*std::get<c99::Cast>(exp).exp);
-      return r ? inside(*r) : *own;
+      return r ? wrapped(*r) : *own;
     }
-    case EK::Unary:
-      return std::holds_alternative<c99::LogicalNot>(std::get<c99::Unary>(exp).op)
-                 ? inside(Range{0, 1})
-                 : *own;
+    case EK::Unary: {
+      const auto& u = std::get<c99::Unary>(exp);
+      if (std::holds_alternative<c99::LogicalNot>(u.op)) {
+        return inside(Range{0, 1});
+      }
+      const std::optional<Range> r = form_range(*u.exp);
+      if (!r) {
+        return *own;
+      }
+      if (std::holds_alternative<c99::Negate>(u.op)) {
+        return wrapped(Range{-r->second, -r->first});
+      }
+      if (std::holds_alternative<c99::Complement>(u.op)) {
+        // ~x is -x - 1 in two's complement.
+        return wrapped(Range{-r->second - 1, -r->first - 1});
+      }
+      return inside(*r);
+    }
     case EK::Conditional: {
       const auto& c = std::get<c99::Conditional>(exp);
       const std::optional<Range> a = form_range(*c.true_clause);
@@ -2753,10 +2788,10 @@ std::optional<Range> form_range(const Exp& exp) {
             return *own;
           }
           if (c99::kind(b.op) == BK::Add) {
-            return inside(Range{l->first + r->first, l->second + r->second});
+            return wrapped(Range{l->first + r->first, l->second + r->second});
           }
           if (c99::kind(b.op) == BK::Subtract) {
-            return inside(Range{l->first - r->second, l->second - r->first});
+            return wrapped(Range{l->first - r->second, l->second - r->first});
           }
           // x & y is from 0 to x when x is nonnegative, whatever y is.
           if (l->first >= 0 && r->first >= 0) {

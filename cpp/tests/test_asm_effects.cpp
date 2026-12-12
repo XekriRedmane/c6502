@@ -1,9 +1,10 @@
 // Checks `passes::effects` and the predicates built on it against the
 // code `asm_to_asm2` and `asm_emit` write. Each instruction is lowered,
-// emitted, assembled, and run in `sim::Cpu` from random states, and the
-// registers and flags the runs change, the ones whose starting values
-// change the outcome, and the registers N and Z end up holding are
-// compared with what `effects` gives.
+// emitted, and assembled. The code then runs on the symbolic 6502 of
+// symbolic_6502.h, which proves what it writes, what it reads, and
+// which register N and Z reflect, for every starting state, and in
+// `sim::Cpu` from random states, which shows that each write and read
+// the table claims happens.
 #include <cstdint>
 #include <map>
 #include <optional>
@@ -20,8 +21,10 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_to_asm2.h"
 #include "sim/cpu.h"
+#include "symbolic_6502.h"
 
 namespace ir = c6502::asm_ast;
+namespace sym = c6502::symbolic;
 using namespace c6502::passes;
 using c6502::sim::Cpu;
 
@@ -292,8 +295,6 @@ State with_loc(State t, Locs loc, const State& from) {
 struct Observed {
   Locs reads = 0;
   Locs writes = 0;
-  // The registers whose final value N and Z held in every run.
-  Locs nz = kLocA | kLocX | kLocY;
 };
 
 Observed observe(const std::string& code) {
@@ -304,14 +305,6 @@ Observed observe(const std::string& code) {
     const State s = random_state(rng);
     const State f = run(cpu, code, s);
     o.writes |= changed(s, f);
-    for (const Locs r : {kLocA, kLocX, kLocY}) {
-      const std::uint8_t v = reg_value(f, r);
-      const bool n = (f.p & Cpu::kNegative) != 0;
-      const bool z = (f.p & Cpu::kZero) != 0;
-      if (n != ((v & 0x80) != 0) || z != (v == 0)) {
-        o.nz &= static_cast<Locs>(~r);
-      }
-    }
     for (const Locs loc : kEach) {
       const State s2 = flipped(s, loc, rng);
       State f2 = run(cpu, code, s2);
@@ -330,16 +323,144 @@ Observed observe(const std::string& code) {
 
 std::string name_of(const ir::Type_instruction& instr) { return c6502::asdl::dump(instr); }
 
+// What the symbolic runs of an instruction's code prove about it, for
+// every starting state.
+struct Proven {
+  // The registers and flags whose final value differs from their
+  // starting value in some state.
+  Locs changed = 0;
+  // For each of `kEach`, the registers and flags its final value
+  // depends on.
+  Locs depends[7] = {};
+  // The registers and flags the address or value of some memory write
+  // depends on, or the choice of the way that makes it.
+  Locs write_depends = 0;
+  // The registers whose final value N and Z reflect in every state.
+  Locs nz = 0;
+};
+
+std::vector<sym::Node> bits_of(const sym::Byte& a, const sym::Byte& x, const sym::Byte& y,
+                               const sym::Byte& p, Locs loc) {
+  const auto all = [](const sym::Byte& r) { return std::vector<sym::Node>(r.b.begin(), r.b.end()); };
+  switch (loc) {
+    case kLocA:
+      return all(a);
+    case kLocX:
+      return all(x);
+    case kLocY:
+      return all(y);
+    case kLocN:
+      return {p.b[7]};
+    case kLocZ:
+      return {p.b[1]};
+    case kLocC:
+      return {p.b[0]};
+    default:
+      return {p.b[6]};
+  }
+}
+
+Locs locs_of(const std::vector<bool>& sources) {
+  Locs out = 0;
+  for (int i = 0; i < 7; ++i) {
+    if (sources[i]) out |= kEach[i];
+  }
+  return out;
+}
+
+Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
+  sym::Bdd& d = sym::bdd();
+  Proven out;
+  const auto depends = [&](const std::vector<sym::Node>& bits) {
+    Locs locs = 0;
+    for (const sym::Node n : bits) locs |= locs_of(m.depends_on(n));
+    return locs;
+  };
+  // Each register's and flag's final bits as one function over every
+  // way: the bit of the way whose condition holds.
+  std::vector<sym::Node> merged[7];
+  for (int i = 0; i < 7; ++i) {
+    const Locs loc = kEach[i];
+    const auto start = bits_of(m.start_a(), m.start_x(), m.start_y(), m.start_p(), loc);
+    merged[i].assign(start.size(), sym::kFalse);
+    for (const sym::Outcome& o : outcomes) {
+      const auto bits = bits_of(o.a, o.x, o.y, o.p, loc);
+      for (std::size_t k = 0; k < bits.size(); ++k) {
+        merged[i][k] = d.or_(merged[i][k], d.and_(o.cond, bits[k]));
+      }
+    }
+    if (merged[i] != start) out.changed |= loc;
+    out.depends[i] = depends(merged[i]);
+  }
+  for (const sym::Outcome& o : outcomes) {
+    for (const sym::Write& w : o.writes) {
+      out.write_depends |= depends({w.addr.b.begin(), w.addr.b.end()}) |
+                           depends({w.value.b.begin(), w.value.b.end()}) | depends({o.cond});
+    }
+  }
+  const std::vector<sym::Node>& n = merged[3];
+  const std::vector<sym::Node>& z = merged[4];
+  for (int r = 0; r < 3; ++r) {
+    sym::Node zero = sym::kTrue;
+    for (const sym::Node bit : merged[r]) zero = d.and_(zero, d.not_(bit));
+    if (n[0] == merged[r][7] && z[0] == zero) out.nz |= kEach[r];
+  }
+  return out;
+}
+
+// Returns what the symbolic runs of the code of `instr` prove, or none
+// when the emitter rejects `instr`. Throws `sym::Unsupported` when the
+// symbolic machine can't follow the code.
+std::optional<Proven> prove(const ir::Type_instruction& instr) {
+  const std::optional<std::string> code = code_of(instr);
+  if (!code) return std::nullopt;
+  sym::Machine m(*code, kCode);
+  const std::vector<sym::Outcome> outcomes = m.run_all();
+  return prove(m, outcomes);
+}
+
+// Returns the claims of `e` that `p` refutes. SP and memory aren't
+// registers or flags the table names, so a value may depend on them
+// whatever the table says.
+std::vector<std::string> refuted(const Effects& e, const Proven& p) {
+  std::vector<std::string> out;
+  if ((p.changed & ~e.writes) != 0) {
+    out.push_back("a register or flag the table doesn't list as written changes");
+  }
+  // A location the table lists as written that the code leaves alone
+  // depends on itself, so this also refutes a wrong `kills_a` and the
+  // other kills.
+  Locs written_depend = p.write_depends;
+  for (int i = 0; i < 7; ++i) {
+    if ((e.writes & kEach[i]) != 0) written_depend |= p.depends[i];
+  }
+  if ((written_depend & ~e.reads) != 0) {
+    out.push_back("a written location or a memory write depends on a location the table doesn't list as read");
+  }
+  if ((e.nz & ~p.nz) != 0) {
+    out.push_back("N and Z don't reflect a register the table says they do");
+  }
+  return out;
+}
+
 }  // namespace
 
-TEST_CASE("effects: every instruction form against the emitted code in the simulator") {
-  int ran = 0;
+TEST_CASE("effects: proven for every starting state of the emitted code") {
+  // The symbolic machine starts with decimal mode clear, as the code
+  // the compiler writes runs, and with SP and memory unknown.
+  int proven = 0;
   int rejected = 0;
   for (const ir::Type_instruction& instr : instructions()) {
     CAPTURE(name_of(instr));
     const Effects e = effects(instr);
-    const std::optional<std::string> code = code_of(instr);
-    if (!code) {
+    std::optional<Proven> p;
+    try {
+      p = prove(instr);
+    } catch (const sym::Unsupported& u) {
+      FAIL_CHECK(u.what());
+      continue;
+    }
+    if (!p) {
       // The emitter has no code for the form, and `effects` takes it as
       // reading and writing everything.
       ++rejected;
@@ -347,34 +468,105 @@ TEST_CASE("effects: every instruction form against the emitted code in the simul
       CHECK(e.writes == kLocAll);
       continue;
     }
-    ++ran;
-    const Observed o = observe(*code);
-    CHECK(e.writes == o.writes);
-    CHECK(e.reads == o.reads);
-    CHECK((e.nz & ~o.nz) == 0);
-    CHECK(writes_a(instr) == ((o.writes & kLocA) != 0));
-    CHECK(writes_x(instr) == ((o.writes & kLocX) != 0));
-    CHECK(writes_y(instr) == ((o.writes & kLocY) != 0));
-    CHECK(kills_a(instr) == ((o.writes & kLocA) != 0 && (o.reads & kLocA) == 0));
-    CHECK(kills_x(instr) == ((o.writes & kLocX) != 0 && (o.reads & kLocX) == 0));
-    CHECK(kills_y(instr) == ((o.writes & kLocY) != 0 && (o.reads & kLocY) == 0));
-    CHECK(sets_flags(instr) == ((o.writes & kLocNZ) == kLocNZ));
+    bool ok = true;
+    const auto claim = [&](bool holds) {
+      ok = ok && holds;
+      return holds;
+    };
+    const std::vector<std::string> wrong = refuted(e, *p);
+    CHECK(claim(wrong.empty()));
+    for (const std::string& w : wrong) MESSAGE(w);
     // `reads_a`, `reads_x`, and `reads_y` may err only the way that
     // makes a register look live longer.
-    CHECK((!(o.reads & kLocA) || reads_a(instr)));
-    CHECK((!(o.reads & kLocX) || reads_x(instr)));
-    CHECK((!(o.reads & kLocY) || reads_y(instr)));
+    Locs read = p->write_depends;
+    for (int i = 0; i < 7; ++i) {
+      if ((p->changed & kEach[i]) != 0) read |= p->depends[i];
+    }
+    CHECK(claim(!(read & kLocA) || reads_a(instr)));
+    CHECK(claim(!(read & kLocX) || reads_x(instr)));
+    CHECK(claim(!(read & kLocY) || reads_y(instr)));
     for (const Locs r : {kLocA, kLocX, kLocY}) {
       for (const bool before : {false, true}) {
         if (nz_from_after(instr, r, before)) {
           // A claim that rests on the state before holds only where the
           // code leaves N, Z, and the register alone.
-          CHECK(((o.nz & r) != 0 || (before && (o.writes & (kLocNZ | r)) == 0)));
+          CHECK(claim((p->nz & r) != 0 || (before && (p->changed & (kLocNZ | r)) == 0)));
         }
       }
     }
+    if (ok) ++proven;
   }
-  MESSAGE("forms run: " << ran << ", forms the emitter rejects: " << rejected);
-  CHECK(ran > 0);
+  MESSAGE("forms proven: " << proven << ", forms the emitter rejects: " << rejected);
+  CHECK(proven + rejected == static_cast<int>(instructions().size()));
   CHECK(rejected > 0);
+}
+
+TEST_CASE("effects: the proof refutes a table that misses a write or a read, or names the wrong N and Z") {
+  struct Mutant {
+    const char* what;
+    ir::Type_instruction instr;
+    Locs drop_writes = 0;
+    Locs add_writes = 0;
+    Locs drop_reads = 0;
+    Locs nz = 0;
+  };
+  const ir::Type_operand m = ir::Data{.name = "m", .offset = 1};
+  const ir::Type_operand tab_x = ir::IndexedData{.name = "tab", .offset = 1, .index = ir::X{}};
+  const Mutant mutants[] = {
+      // The table `known_constant` in carry_return.cpp worked from before
+      // commit e4aaeebd, which took the `LDA #0; STA m` of this `Mov`
+      // for a store that leaves A alone.
+      {.what = "a store of a constant that leaves A out of its writes",
+       .instr = ir::Mov{.src = ir::Imm{.value = 0}, .dst = m},
+       .drop_writes = kLocA},
+      {.what = "an ADC that leaves C out of its reads", .instr = ir::Add{.src = m, .dst = kA}, .drop_reads = kLocC},
+      {.what = "a load through abs,X that leaves X out of its reads",
+       .instr = ir::Mov{.src = tab_x, .dst = kA},
+       .drop_reads = kLocX},
+      {.what = "a store through abs,X that leaves X out of its reads",
+       .instr = ir::Mov{.src = kA, .dst = tab_x},
+       .drop_reads = kLocX},
+      {.what = "an LDX that claims to kill A",
+       .instr = ir::Mov{.src = ir::Imm{.value = 5}, .dst = kX},
+       .add_writes = kLocA},
+      {.what = "a compare with 5 whose N and Z claim to reflect A",
+       .instr = ir::Compare{.left = kA, .right = ir::Imm{.value = 5}},
+       .nz = kLocA},
+      {.what = "a BIT whose N and Z claim to reflect A", .instr = ir::BitTest{.src = m}, .nz = kLocA},
+  };
+  for (const Mutant& mutant : mutants) {
+    CAPTURE(mutant.what);
+    const Effects table = effects(mutant.instr);
+    Effects e = table;
+    e.writes = static_cast<Locs>((e.writes & ~mutant.drop_writes) | mutant.add_writes);
+    e.reads = static_cast<Locs>(e.reads & ~mutant.drop_reads);
+    e.nz = static_cast<Locs>(e.nz | mutant.nz);
+    REQUIRE((e.writes != table.writes || e.reads != table.reads || e.nz != table.nz));
+    const std::optional<Proven> p = prove(mutant.instr);
+    REQUIRE(p.has_value());
+    CHECK(refuted(effects(mutant.instr), *p).empty());
+    CHECK(!refuted(e, *p).empty());
+  }
+}
+
+// The proof shows that the table lists every write and read the code
+// makes. These runs show that every write and read the table lists
+// happens in a run of the emitted code from a state of the simulator.
+// The proof can't show that, since the symbolic machine's memory has
+// states that no 6502 has, and a write or read that happens only in
+// those states shows in the diagrams all the same.
+TEST_CASE("effects: every write and read the table claims happens in a run of the emitted code") {
+  int ran = 0;
+  for (const ir::Type_instruction& instr : instructions()) {
+    CAPTURE(name_of(instr));
+    const Effects e = effects(instr);
+    const std::optional<std::string> code = code_of(instr);
+    if (!code) continue;
+    ++ran;
+    const Observed o = observe(*code);
+    CHECK((e.writes & ~o.writes) == 0);
+    CHECK((e.reads & ~o.reads) == 0);
+  }
+  MESSAGE("forms run: " << ran);
+  CHECK(ran > 0);
 }

@@ -216,12 +216,7 @@ f2:
    BNE   .cmp_end@15
    LDA   __local_f2__1
    CMP   __local_f2__t0
-   BEQ   .cmp_true@14
-   CLC
-   PLA
-   TAY
-   RTS
-.cmp_true@14:
+   BNE   .cmp_end@15
    SEC
    PLA
    TAY

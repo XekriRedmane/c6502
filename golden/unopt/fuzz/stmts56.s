@@ -1942,7 +1942,7 @@ f16:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$01
+   CLC
    SBC   #$00
    BVC   .cmp_novf@41
    EOR   #$80

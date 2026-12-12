@@ -225,10 +225,7 @@ f2:
    EOR   #$80
 .cmp_novf@9:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   BEQ   .cmp_end@10
+   BCS   .cmp_end@10
    SEC
    RTS
 .cmp_end@10:

@@ -34,7 +34,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$01
+   CLC
    ROL
    INY
    STA   (FP),Y

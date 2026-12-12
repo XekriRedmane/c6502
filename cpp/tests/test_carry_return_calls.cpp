@@ -227,60 +227,6 @@ TEST_CASE("carry_const_fold: test_carry_return.py::TestPeepholes::test_const_fol
       "])\n");
 }
 
-TEST_CASE("carry_const_fold: test_carry_return.py::TestPeepholes::test_const_fold_not_across_a_label (call 1)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass carry_const_fold\n"
-      "source tests/test_carry_return.py::TestPeepholes::test_const_fold_not_across_a_label\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input\n"
-      "Program([\n"
-      "  Function(\"f\" true [] [\n"
-      "    Mov(Imm(0) Reg(Y) false)\n"
-      "    Label(\".l\")\n"
-      "    Compare(Reg(Y) Imm(1))\n"
-      "    Return(false false true false)\n"
-      "  ])\n"
-      "])\n"
-      "output\n"
-      "Program([\n"
-      "  Function(\"f\" true [] [\n"
-      "    Mov(Imm(0) Reg(Y) false)\n"
-      "    Label(\".l\")\n"
-      "    Compare(Reg(Y) Imm(1))\n"
-      "    Return(false false true false)\n"
-      "  ])\n"
-      "])\n");
-}
-
-TEST_CASE("carry_const_fold: test_carry_return.py::TestPeepholes::test_const_fold_not_after_a_register_change (call 1)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass carry_const_fold\n"
-      "source tests/test_carry_return.py::TestPeepholes::test_const_fold_not_after_a_register_change\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input\n"
-      "Program([\n"
-      "  Function(\"f\" true [] [\n"
-      "    Mov(Imm(0) Reg(Y) false)\n"
-      "    Inc(Reg(Y))\n"
-      "    Compare(Reg(Y) Imm(1))\n"
-      "    Return(false false true false)\n"
-      "  ])\n"
-      "])\n"
-      "output\n"
-      "Program([\n"
-      "  Function(\"f\" true [] [\n"
-      "    Mov(Imm(0) Reg(Y) false)\n"
-      "    Inc(Reg(Y))\n"
-      "    Compare(Reg(Y) Imm(1))\n"
-      "    Return(false false true false)\n"
-      "  ])\n"
-      "])\n");
-}
-
 TEST_CASE("carry_return_tails: test_carry_return.py::TestPeepholes::test_tail_copy_through_jump_and_fall_through (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

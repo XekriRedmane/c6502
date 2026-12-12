@@ -362,10 +362,8 @@ main:
    LDX   #$00
    LDA   #$00
    STA   g2+1
-.loop@0_start:
    STX   g2
    INX
-   BEQ   .loop@0_start
    LDA   g1
    ORA   #$03
    STA   g1

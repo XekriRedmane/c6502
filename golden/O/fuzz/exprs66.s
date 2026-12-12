@@ -338,12 +338,7 @@ check:
    STA   __local_check__fail_0
 .if_end@20:
    LDY   #$00
-   SEC
-   TYA
-   TYA
-   SBC   #$80
-   TYA
-   SBC   #$00
+   CLC
    TYA
    ROL
    TAX

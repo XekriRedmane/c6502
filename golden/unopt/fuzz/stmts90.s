@@ -1439,7 +1439,7 @@ f10:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$02
+   CLC
    SBC   #$00
    BVC   .cmp_novf@30
    EOR   #$80

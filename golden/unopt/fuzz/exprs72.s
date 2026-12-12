@@ -1266,7 +1266,7 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$01
+   CLC
    SBC   #$01
    DEY
    LDA   (FP),Y

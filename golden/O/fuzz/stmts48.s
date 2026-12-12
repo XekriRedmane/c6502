@@ -565,7 +565,6 @@ main:
    BCC   .main@reach@0
 .loop@14_break:
    LDX   #$00
-.loop@16_start:
    LDA   gs4+9
    CMP   __local_main__l29
    LDA   gs4+10
@@ -578,17 +577,17 @@ main:
    EOR   #$80
 .cmp_novf@8:
    ASL
-   LDA   #$00
+   TXA
    ROL
    SEC
    SBC   g1
    STA   gs4+1
-   LDA   #$00
+   TXA
    SBC   #$00
    STA   gs4+2
    BMI   .sx_neg@9
-   LDA   #$00
-   BEQ   .sx_done@10
+   TXA
+   JMP   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
@@ -599,7 +598,6 @@ main:
    STA   gs4+7
    STA   gs4+8
    INX
-   BEQ   .loop@16_start
    JSR   fin0
    JSR   fin1
    LDA   acc+1

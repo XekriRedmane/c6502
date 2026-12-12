@@ -258,7 +258,6 @@ f11:
    LDA   z6+1
    STA   gs9+6
    LDX   #$00
-.loop@0_start:
    LDA   @3.s15
    CLC
    ADC   #$03
@@ -293,14 +292,12 @@ f11:
    LDA   gs9+5
    SEC
    SBC   #$FF
-   STA   __local_f11__p13
    BCS   .carry_inc@0
    DEC   gs9+6
 .carry_inc@0:
    STA   gs9+5
    DEC   g4
    INX
-   BEQ   .loop@0_start
    JSR   fin2@run1
    STA   __local_f11__p12_0
    LDA   gs9+4

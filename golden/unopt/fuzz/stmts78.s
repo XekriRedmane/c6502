@@ -1737,7 +1737,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$04
+   CLC
    SBC   #$00
    BVC   .cmp_novf@23
    EOR   #$80

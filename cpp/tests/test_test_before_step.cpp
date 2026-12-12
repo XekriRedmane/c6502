@@ -122,3 +122,11 @@ TEST_CASE("test_before_step leaves a test whose flags came from elsewhere") {
   CHECK(run_test_before_step(loop) == loop);
 }
 
+TEST_CASE("test_before_step leaves a test after a move of A to itself") {
+  // `Mov(A, A)` emits nothing, so the flags before the step are the
+  // `CMP #5`'s.
+  Instrs loop = print_loop(chain(kLo, kHi, ".done"));
+  insert_at(loop, 3, {ir::Compare{.left = kA, .right = imm(5)}, mov(kA, kA)});
+  CHECK(run_test_before_step(loop) == loop);
+}
+

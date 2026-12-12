@@ -21,6 +21,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_effects.h"
 #include "passes/asm_licm.h"
 #include "passes/asm_liveness.h"
 #include "passes/walking_y.h"
@@ -37,23 +38,6 @@ using walking_y::pointer_dead_at;
 using walking_y::zp_byte;
 
 using InstrVec = std::vector<ir::Type_instruction>;
-
-// Returns whether `ins` leaves N and Z set from the value it puts in A.
-bool sets_nz_from_a(const ir::Type_instruction& ins) {
-  if (const auto* mov = as<ir::Mov>(ins)) {
-    return is_reg_a(mov->dst);
-  }
-  if (const auto* op = as<ir::And>(ins)) {
-    return is_reg_a(op->dst);
-  }
-  if (const auto* op = as<ir::Or>(ins)) {
-    return is_reg_a(op->dst);
-  }
-  if (const auto* op = as<ir::Xor>(ins)) {
-    return is_reg_a(op->dst);
-  }
-  return false;
-}
 
 bool is_or_zero(const ir::Type_instruction& ins) {
   const auto* op = as<ir::Or>(ins);
@@ -83,7 +67,7 @@ std::optional<InstrVec> test_before_step(const InstrVec& instrs, const LabelMap&
     }
     --setter;
   }
-  if (setter == 0 || !sets_nz_from_a(instrs[setter - 1])) {
+  if (setter == 0 || !nz_from_after(instrs[setter - 1], kLocA, false)) {
     return std::nullopt;
   }
   const auto* inc = as<ir::Inc>(instrs[i]);

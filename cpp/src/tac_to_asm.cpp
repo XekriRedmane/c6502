@@ -742,10 +742,6 @@ const c99::Type_data_type* Translator::type_of_val(const tac::Type_val& val) con
   return sym == nullptr ? nullptr : &sym->type;
 }
 
-// Captures a register return into `dst_op`, each byte from the register
-// `order` gives it: by default the low byte from A, the high byte of a
-// 2-byte return from X, and the third byte of a 3-byte one from Y.
-//
 // Under `-O` (`bare_exit`) the temporary that holds the result colors to
 // a zero-page byte, so X's byte is stored with a direct `STX`, with no
 // staging through A. The unoptimized pipeline puts the temporary in a

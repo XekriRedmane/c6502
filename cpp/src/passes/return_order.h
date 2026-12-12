@@ -6,7 +6,7 @@
 // own unit may return them in any other order of the same registers,
 // since no other unit depends on it. That is a function with internal
 // linkage whose address isn't taken. The order that suits it can differ
-// from the one that suits its callers: Ultima I's `cell_rand` gets its
+// from the one that suits its callers. Ultima I's `cell_rand` gets its
 // third byte back from `cell_type` in A, and `mon_spawn` passes the
 // first two to another function in X and Y.
 //

@@ -1,6 +1,5 @@
 // Tests of the order in which a function returns its bytes in A, X, and
-// Y (src/passes/return_order.h): the orders tried, the functions that
-// may change theirs, the search, and the code on both sides of a call.
+// Y (src/passes/return_order.h).
 #include <algorithm>
 #include <string>
 #include <vector>

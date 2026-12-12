@@ -48,8 +48,8 @@ anything else uses `HARGS`.
 Under `-O`, a `static` function whose address isn't taken may return
 the bytes of a 2- or 3-byte result in another order of the same
 registers, since every call of it is in its own unit. The compiler
-compiles the unit with each order and keeps the one that makes the
-unit smallest, the order of the table when none is smaller. A
+compiles the unit with the other orders and keeps one only when the
+unit comes out smaller, so a tie keeps the order of the table. A
 function returning in the carry flag, one that takes an inline string,
 and one at a fixed address keep the order of the table.
 
@@ -58,9 +58,9 @@ code, the result of a call of `cell_type`. With the order of the
 table, it moves the code from A to Y before loading x and y, and
 `mon_spawn`, which tests the code and passes x and y on in X and Y,
 moves all three again after each call. `cell_rand` returns x in X, y
-in Y, and the code in A instead, which saves 1 byte in `cell_rand`
-and 9 in `mon_spawn`, and costs `find_land`, which returns x and y in
-A and X, 3.
+in Y, and the code in A instead, which makes `cell_rand` and
+`mon_spawn` smaller and `find_land`, which returns x and y in A and
+X, larger.
 
 Under zp_abi, a function that returns a one-byte integer in A also
 returns with N and Z set from it, so a caller that tests the result

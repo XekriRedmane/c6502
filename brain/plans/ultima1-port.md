@@ -483,13 +483,13 @@ around (60ceafae), which changed no Ultima I object. Two cases of it
 are still long: in `x - 9 - (y >= 10)` with y in X, the `SBC #9` stays
 before the compare (11 bytes where 8 would do), and `y < n` with a
 constant n is lowered as `LDA #n; CLC; SBC y` where `LDA #n-1; CMP y`
-is a byte shorter. `ckd_add(&sr, x, -128 + (y >=
-10))` takes the 32-bit path although its operand fits in `int8_t`,
-which suggests `form_range` doesn't handle a negative constant. The
-same function's `cell_rand` loop shuffles A, X, and Y through the
-stack after each call, because the `static` callee returns its 3-byte
-struct in A/X/Y by field order where its one caller wants them
-rotated.
+is a byte shorter. `ckd_` operands now have ranges through negation
+and wrapped casts (3895576d), and a static function that returns 2 or
+3 bytes in registers takes the register order that makes its unit
+smallest, found by compiling the unit once per order tried
+(da6deca3). Those trials tripled out_world.c's compile time, from
+0.54 s to 1.78 s, and check-golden's comparison step went from 61 s to
+94 s. Ultima I's code is 48,820 bytes after them (43864d62).
 
 Robert's decisions of 7 Dec 2026: build the self-contained inline_string
 callee (PLA/PLA at entry, PHA/PHA/RTS at exit, when the compiler proves

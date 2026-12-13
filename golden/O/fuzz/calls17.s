@@ -137,18 +137,17 @@ f5:
    PLA
    CLC
    ADC   HARGS+16
-   TAX
+   STA   __local_f5__0
    LDA   __local_f5__1
    ADC   HARGS+17
    LDY   #$01
    STA   (__zpabi_f5__pp_0),Y
-   TXA
+   LDA   __local_f5__0
    DEY
    STA   (__zpabi_f5__pp_0),Y
-   LDA   (__zpabi_f5__pp_0),Y
-   EOR   #$FF
+   LDA   g1
    SEC
-   ADC   g1
+   SBC   __local_f5__0
    STA   __local_f5__r_0
    LDA   (__zpabi_f5__pp_0),Y
    STA   __local_f5__r_1

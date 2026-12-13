@@ -43,9 +43,8 @@ return_small_struct:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$65
+   LDY   #$00
    STA   (DPTR),Y
    LDA   #$66
    LDY   #$09
@@ -76,8 +75,7 @@ return_small_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0A
@@ -205,13 +203,11 @@ return_nested_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@0
 .lb_skip@0:
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -241,37 +237,24 @@ return_nested_struct:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
    LDY   #$06
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$08
+   INY
+   STA   (SSP),Y
+   LDA   #$05
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$11
@@ -344,8 +327,7 @@ return_nested_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$17
-   LDA   (FP),Y
+   LDA   #$0C
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$0D
@@ -406,8 +388,7 @@ return_nested_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$1E
-   LDA   (FP),Y
+   LDA   #$0D
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1F
@@ -451,8 +432,7 @@ return_nested_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$2C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$30
    STA   (FP),Y
    STA   DPTR+1
@@ -472,8 +452,7 @@ return_nested_struct:
    STA   (FP),Y
    LDY   #$37
    LDA   (FP),Y
-   LDY   #$2C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$33
    STA   (FP),Y
    STA   DPTR+1

@@ -37,30 +37,20 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   y
-   AND   #$FB
-   EOR   #$0C
-   TAY
-   LDA   y+1
+   LDY   #$FF
+   TYA
    ASL
    ROR   y+1
-   TYA
+   LDA   #$F7
    ROR
    STA   y
-   LDA   y+1
+   TYA
    ASL
    ROR   y+1
    ROR   y
-   LDA   y+1
-   CMP   #$FF
-   BNE   .jcmp_skip@1
-   LDA   y
-   CMP   #$FD
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   CPY   #$FF
+   LDA   #$FD
+   SEC
 .if_end@1:
    LDX   #$00
    TXA

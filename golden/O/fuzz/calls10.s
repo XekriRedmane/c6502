@@ -591,7 +591,6 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__it_1
-   BEQ   .loop@3_start
 .f0@rot@3:
    LDX   #>__local_f0__box1
    LDA   #<__local_f0__box1

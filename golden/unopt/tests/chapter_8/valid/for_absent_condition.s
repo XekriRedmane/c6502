@@ -52,8 +52,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    TXA

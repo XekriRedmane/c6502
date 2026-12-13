@@ -52,17 +52,14 @@ validate_simple:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$07
-   CMP   (FP),Y
-   BNE   .thread@0
+   LDA   #$00
+   CMP   #$FF
+   BNE   .cmp_end@1
    LDY   #$04
    LDA   (FP),Y
    LDY   #$06
    CMP   (FP),Y
    BEQ   .cmp_true@0
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:
@@ -73,10 +70,7 @@ validate_simple:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .and_false@0
    LDA   #<s
    INY
@@ -133,8 +127,6 @@ validate_simple:
    STA   (FP),Y
 .and_end@1:
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -147,7 +139,7 @@ validate_simple:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$12
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -217,19 +209,15 @@ validate_has_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #<h
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #>h
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0A
@@ -255,11 +243,9 @@ validate_has_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -274,19 +260,15 @@ validate_has_union:
 .and_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #<h
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #>h
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$13
@@ -314,11 +296,9 @@ validate_has_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
@@ -404,8 +384,6 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
@@ -457,8 +435,7 @@ validate_has_union_array:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$0E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$10
    STA   (FP),Y
    STA   DPTR+1
@@ -494,13 +471,11 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .or_true@8
 .lb_skip@1:
    LDA   #<my_struct
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -530,8 +505,7 @@ validate_has_union_array:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$1B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1D
    STA   (FP),Y
    STA   DPTR+1
@@ -567,11 +541,9 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@8
    LDA   #$00
-   INY
+   LDY   #$23
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -586,13 +558,11 @@ validate_has_union_array:
 .or_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .or_true@6
 .lb_skip@0:
    LDA   #<my_struct
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -622,8 +592,7 @@ validate_has_union_array:
    STA   (FP),Y
    LDY   #$26
    LDA   (FP),Y
-   LDY   #$2A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2C
    STA   (FP),Y
    STA   DPTR+1
@@ -658,11 +627,9 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$00
-   INY
+   LDY   #$31
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -677,8 +644,6 @@ validate_has_union_array:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    TXA
@@ -825,8 +790,6 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    TXA
@@ -856,7 +819,7 @@ validate_has_union_array:
    RTS
 .if_end@11:
    LDA   #<my_struct
-   INY
+   LDY   #$45
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -901,8 +864,6 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDX   #$00
    TXA
@@ -932,7 +893,7 @@ validate_has_union_array:
    RTS
 .if_end@12:
    LDA   #<my_struct
-   INY
+   LDY   #$4E
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -977,11 +938,9 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@13
    LDA   #<my_struct
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #>my_struct
    INY
@@ -1027,11 +986,9 @@ validate_has_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@13
    LDA   #$00
-   INY
+   LDY   #$5F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1046,8 +1003,6 @@ validate_has_union_array:
 .or_end@14:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@15
    LDX   #$00
    TXA
@@ -1063,7 +1018,7 @@ validate_has_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$61
    LDA   (FP),Y
    TAX
    INY
@@ -1090,7 +1045,7 @@ validate_has_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$61
    LDA   (FP),Y
    TAX
    INY
@@ -1202,8 +1157,6 @@ validate_uninitialized:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    LDX   #$00
    TXA
@@ -1219,7 +1172,7 @@ validate_uninitialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -1246,7 +1199,7 @@ validate_uninitialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -1361,8 +1314,6 @@ validate_padded_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    TXA
@@ -1392,7 +1343,7 @@ validate_padded_union_array:
    RTS
 .if_end@17:
    LDA   #<padded_union_array
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #>padded_union_array
    INY
@@ -1471,8 +1422,6 @@ validate_padded_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDX   #$00
    TXA
@@ -1502,7 +1451,7 @@ validate_padded_union_array:
    RTS
 .if_end@18:
    LDA   #<padded_union_array
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #>padded_union_array
    INY
@@ -1581,8 +1530,6 @@ validate_padded_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDX   #$00
    TXA
@@ -1598,7 +1545,7 @@ validate_padded_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$25
    LDA   (FP),Y
    TAX
    INY
@@ -1625,7 +1572,7 @@ validate_padded_union_array:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$25
    LDA   (FP),Y
    TAX
    INY

@@ -339,6 +339,7 @@ main:
    ORA   gs5+2
    BEQ   .if_end@0
    LDA   #$00
+   STA   gs5+2
    LDY   #$00
    STY   ga4+5
    STA   ga4+6
@@ -346,7 +347,6 @@ main:
    LDA   __local_main__1
    STA   ga4+4
    EOR   #$81
-   STY   gs5+2
    STA   gs5+1
    AND   #$07
    BEQ   .case@11

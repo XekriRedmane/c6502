@@ -29,7 +29,7 @@ main:
    LDY   #$02
    STA   (FP),Y
    ASL
-   LDA   (FP),Y
+   LDA   #$00
    ROR
    STA   (FP),Y
    LDA   #$21
@@ -37,15 +37,15 @@ main:
    STA   (FP),Y
    ROR
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    ASL
-   LDA   (FP),Y
+   LDA   #$00
    ROR
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$10
    ROR
+   DEY
    STA   (FP),Y
    ASL
    LDY   #$03
@@ -55,8 +55,7 @@ main:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$10
 
    ; epilogue
    PHA
@@ -69,7 +68,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY

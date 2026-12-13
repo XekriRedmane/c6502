@@ -283,9 +283,8 @@ test_nested:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$63
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -308,9 +307,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -327,8 +325,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -340,9 +337,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
+   LDA   #$FE
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -359,8 +355,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -372,9 +367,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
+   LDA   #$FD
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -391,8 +385,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FD
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -404,9 +397,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$27
+   LDA   #$FC
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -423,8 +415,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FC
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -436,9 +427,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
+   LDA   #$FB
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -455,8 +445,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FB
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -468,9 +457,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$31
+   LDA   #$FA
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -487,8 +475,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FA
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -500,9 +487,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$36
+   LDA   #$F9
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -519,8 +505,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F9
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -532,9 +517,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3B
+   LDA   #$F8
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -551,8 +535,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F8
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -564,9 +547,8 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$40
+   LDA   #$F7
+   INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -583,8 +565,7 @@ test_nested:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F7
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$14
@@ -714,9 +695,8 @@ test_nested_partial_init:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$F8
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -983,8 +963,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -1036,8 +1014,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -1089,8 +1065,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -1142,8 +1116,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -1159,7 +1131,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -1186,7 +1158,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY

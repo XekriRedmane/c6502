@@ -509,7 +509,12 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v5_3
    SBC   #$00
-   BCS   .if_end@18
+   LDA   #$00
+   ROL
+   EOR   #$01
+   LDY   #$00
+   ORA   #$00
+   BEQ   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
@@ -528,17 +533,17 @@ check:
    STA   __local_check__0
    LDA   #$45
    CMP   __local_check__3
-   LDA   #$00
+   TYA
    SBC   __local_check__2
-   LDA   #$00
+   TYA
    SBC   __local_check__1
-   LDA   #$00
+   TYA
    SBC   __local_check__0
    BVC   .cmp_novf@18
    EOR   #$80
 .cmp_novf@18:
    ASL
-   LDA   #$00
+   TYA
    ROL
    STA   __local_check__1
    LDA   __zpabi_check__v2_3
@@ -550,7 +555,7 @@ check:
    LDA   __zpabi_check__v2_0
    CMP   #$01
    BNE   .cmp_true@19
-   LDA   #$00
+   TYA
    BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01

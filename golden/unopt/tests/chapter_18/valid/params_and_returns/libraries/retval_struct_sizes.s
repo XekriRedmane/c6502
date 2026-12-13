@@ -74,8 +74,7 @@ fun4:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -95,8 +94,7 @@ fun4:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -179,8 +177,7 @@ fun5:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -200,8 +197,7 @@ fun5:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -284,8 +280,7 @@ fun6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -305,8 +300,7 @@ fun6:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -389,8 +383,7 @@ fun7:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -410,8 +403,7 @@ fun7:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -494,8 +486,7 @@ fun8:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -515,8 +506,7 @@ fun8:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -599,8 +589,7 @@ fun9:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -620,8 +609,7 @@ fun9:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -704,8 +692,7 @@ fun10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -725,8 +712,7 @@ fun10:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -809,8 +795,7 @@ fun11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -830,8 +815,7 @@ fun11:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -914,8 +898,7 @@ fun12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -935,8 +918,7 @@ fun12:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1019,8 +1001,7 @@ fun13:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1040,8 +1021,7 @@ fun13:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1124,8 +1104,7 @@ fun14:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1145,8 +1124,7 @@ fun14:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1229,8 +1207,7 @@ fun15:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1250,8 +1227,7 @@ fun15:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1334,8 +1310,7 @@ fun16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1355,8 +1330,7 @@ fun16:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1439,8 +1413,7 @@ fun17:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1460,8 +1433,7 @@ fun17:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1544,8 +1516,7 @@ fun18:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1565,8 +1536,7 @@ fun18:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1649,8 +1619,7 @@ fun19:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1670,8 +1639,7 @@ fun19:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1754,8 +1722,7 @@ fun20:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1775,8 +1742,7 @@ fun20:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1859,8 +1825,7 @@ fun21:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1880,8 +1845,7 @@ fun21:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -1964,8 +1928,7 @@ fun22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -1985,8 +1948,7 @@ fun22:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -2069,8 +2031,7 @@ fun23:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -2090,8 +2051,7 @@ fun23:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -2174,8 +2134,7 @@ fun24:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$07
    STA   (FP),Y
    STA   DPTR+1
@@ -2195,8 +2154,7 @@ fun24:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1

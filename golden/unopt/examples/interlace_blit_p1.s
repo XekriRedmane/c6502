@@ -45,8 +45,7 @@ interlace_blit_p1:
    DEY
    LDA   (FP),Y
    CMP   #$28
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -55,18 +54,16 @@ interlace_blit_p1:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDA   #$23
-   INY
+   LDY   #$08
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -83,15 +80,12 @@ interlace_blit_p1:
    DEY
    LDA   (FP),Y
    CLC
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$23
    LDY   #$0D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
-   ADC   (FP),Y
-   LDY   #$0E
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -115,8 +109,7 @@ interlace_blit_p1:
    DEY
    LDA   (FP),Y
    CMP   #$23
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@1
    EOR   #$80
@@ -124,15 +117,13 @@ interlace_blit_p1:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$14
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
@@ -152,8 +143,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$67
    LDA   (FP),Y
-   LDY   #$17
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$19
    STA   (FP),Y
    STA   DPTR+1
@@ -204,8 +194,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   LDY   #$23
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$25
    STA   (FP),Y
    LDA   #$02
@@ -258,8 +247,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   LDY   #$2D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2F
    STA   (FP),Y
    STA   DPTR+1
@@ -308,8 +296,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
-   LDY   #$37
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$39
    STA   (FP),Y
    LDA   #$02
@@ -362,8 +349,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$3F
    LDA   (FP),Y
-   LDY   #$41
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$43
    STA   (FP),Y
    STA   DPTR+1
@@ -412,8 +398,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$45
    LDA   (FP),Y
-   LDY   #$4B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4D
    STA   (FP),Y
    LDA   #$02
@@ -465,8 +450,7 @@ interlace_blit_p1:
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
-   LDY   #$55
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$57
    STA   (FP),Y
    STA   DPTR+1
@@ -539,8 +523,6 @@ interlace_blit_p1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -553,7 +535,7 @@ interlace_blit_p1:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$64
    LDA   (FP),Y
    TAX
    INY

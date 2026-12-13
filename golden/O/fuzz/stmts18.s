@@ -787,16 +787,9 @@ main:
    ASL
    STA   g3
    AND   __local_main__i38
-   TAY
-   LDA   #$00
-   EOR   #$20
-   SEC
-   SBC   #$20
-   TAX
-   TYA
    LDY   #$00
    STA   (gp10),Y
-   TXA
+   LDA   #$00
    INY
    STA   (gp10),Y
    INC   __local_main__i38

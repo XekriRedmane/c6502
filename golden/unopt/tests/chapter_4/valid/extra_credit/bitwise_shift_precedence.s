@@ -33,11 +33,11 @@ main:
    STA   (FP),Y
    LDX   #$04
 .shift_loop@0:
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    ASL
-   LDA   (FP),Y
+   LDA   #$00
    ROR
+   LDY   #$02
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -55,14 +55,11 @@ main:
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$06
    LDY   #$01
    CMP   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:

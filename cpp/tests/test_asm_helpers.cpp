@@ -396,7 +396,7 @@ TEST_CASE("may_alias: a user zero-page object against an indexed access") {
   ctx.user_zp = user;
   CHECK_FALSE(alias(data("GAME_COLNUM"), idata("LADDER_LOCS_ROW"), ctx));
   CHECK_FALSE(alias(idata("LADDER_LOCS_ROW"), data("GAME_COLNUM"), ctx));
-  CHECK(alias(data("GAME_COLNUM"), idata("ZARR"), ctx));
+  CHECK_FALSE(alias(data("GAME_COLNUM"), idata("ZARR"), ctx));
   CHECK(alias(data("ZARR", 1), idata("ZARR"), ctx));
   CHECK(alias(data("G"), idata("LADDER_LOCS_ROW"), ctx));
   // A user zero-page byte is compared by its address, and a pointer may

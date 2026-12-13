@@ -307,7 +307,7 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__it_1
-   BEQ   .loop@2_start
+   CLC
 .f0@rot@0:
    LDA   __zpabi_f0__p1_0
    JSR   f2
@@ -498,12 +498,12 @@ main:
    EOR   $C0
    STA   $87
    LDA   #$00
+   STA   $86
    STA   $89
    LDA   $88
    EOR   tcount
    STA   $88
    LDA   #$00
-   STA   $86
    STA   $85
    LDA   $C5
    EOR   $88

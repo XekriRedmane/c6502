@@ -44,9 +44,8 @@ main:
 .cond_end@1:
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$64
+   DEY
    STA   (FP),Y
    LDA   #$00
    BEQ   .cond_else@2
@@ -65,9 +64,8 @@ main:
 .cond_end@3:
    LDY   #$08
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$C8
+   DEY
    STA   (FP),Y
    LDA   #$01
    BEQ   .cond_else@4
@@ -113,29 +111,18 @@ main:
    INY
    STA   (FP),Y
 .cond_end@5:
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   HARGS+1
+   STY   HARGS+2
+   STY   HARGS+3
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
+   LDA   #$C0
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDA   #$72
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
+   LDA   #$40
    STA   HARGS+7
    JSR   d2l
    LDA   HARGS+8
@@ -182,17 +169,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$1D
+   LDA   #$C8
+   INY
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$1E
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -208,19 +191,14 @@ main:
    INY
    STA   (FP),Y
 .cond_end@7:
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$C8
+   LDY   #$21
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -298,26 +276,22 @@ main:
    LDY   #$31
    LDA   (FP),Y
    CLC
-   LDY   #$21
-   ADC   (FP),Y
+   ADC   #$C8
    LDY   #$35
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
-   LDY   #$22
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$36
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
-   LDY   #$23
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$37
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   LDY   #$24
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$38
    STA   (FP),Y
    LDY   #$35

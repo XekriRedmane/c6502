@@ -52,8 +52,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -92,8 +90,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@0_continue
    LDY   #$01
    LDA   (FP),Y

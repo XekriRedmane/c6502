@@ -1642,7 +1642,6 @@ f0:
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .loop@2_start
 .f0@rot@0:
    CLC
    LDA   FP
@@ -1921,12 +1920,12 @@ main:
    EOR   $C0
    STA   $82
    LDA   #$00
+   STA   $81
    STA   $84
    LDA   $83
    EOR   tcount
    STA   $83
    LDA   #$00
-   STA   $81
    STA   $80
    LDA   $C5
    EOR   $83

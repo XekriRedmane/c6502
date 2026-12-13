@@ -37,16 +37,11 @@ target:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
+   LDA   #$FA
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@0
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@1
-.sx_neg@0:
+   BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
    LDY   #$07
@@ -61,23 +56,18 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$FA
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDA   #$02
-   STA   HARGS+8
-   LDA   #$00
+   LDY   #$02
+   STY   HARGS+8
    STA   HARGS+9
    LDY   #$00
    STY   HARGS+10
@@ -1048,18 +1038,15 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDA   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA

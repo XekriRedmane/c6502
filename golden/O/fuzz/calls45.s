@@ -1052,13 +1052,12 @@ f0:
    LDA   HARGS+6
    STA   __local_f0__r_5
    LDA   HARGS+7
+   STA   __local_f0__pc
    JMP   .cond_end@8
 .cond_else@7:
    LDA   #$05
    STA   __local_f0__r_5
-   LDA   #$00
 .cond_end@8:
-   STA   __local_f0__pc
    LDA   __local_f0__r_1
    CLC
    ADC   __local_f0__r_5

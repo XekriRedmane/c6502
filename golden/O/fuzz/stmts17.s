@@ -312,11 +312,9 @@ f7:
    BNE   .default@7
 .case@4:
 .case@5:
-   LDA   __local_f7__w12
-   AND   #$03
+   LDA   #$00
    ASL
    ASL
-   TAX
    LDA   ga5,X
    STA   __local_f7__i11
    LDA   ga5+1,X
@@ -343,10 +341,7 @@ f7:
    BNE   .cmp_true@16
    CMP   __local_f7__3
    BNE   .cmp_true@16
-   LDA   __local_f7__w12
    CMP   __local_f7__i11
-   BNE   .cmp_true@16
-   LDA   #$00
    BEQ   .cmp_end@17
 .cmp_true@16:
    LDA   #$01

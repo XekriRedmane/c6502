@@ -46,24 +46,19 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$06
    CLC
-   LDY   #$03
-   ADC   (FP),Y
-   LDY   #$05
+   ADC   #$05
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$0B
+   DEY
    STA   (FP),Y
 .if_end@0:
    LDA   #$00
@@ -75,32 +70,23 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    CLC
-   LDY   #$07
-   ADC   (FP),Y
-   LDY   #$09
+   ADC   #$06
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
-   LDY   #$0A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$06
+   DEY
    STA   (FP),Y
    JMP   .main@first_if
 .if_end@1:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$0B
 
    ; epilogue
    PHA

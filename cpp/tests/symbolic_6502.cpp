@@ -34,15 +34,46 @@ Bdd::Bdd() {
   nodes_.push_back({INT_MAX, kTrue, kTrue});
 }
 
+std::size_t Bdd::Table::index(const Key& k) const {
+  const std::size_t h = (static_cast<std::size_t>(k.a) * 0x9E3779B97F4A7C15u) ^
+                        (static_cast<std::size_t>(k.b) * 0xC2B2AE3D27D4EB4Fu) ^
+                        (static_cast<std::size_t>(k.c) * 0x165667B19E3779F9u);
+  return (h ^ (h >> 29)) & (slots_.size() - 1);
+}
+
+Node Bdd::Table::find(const Key& k) const {
+  for (std::size_t i = index(k);; i = (i + 1) & (slots_.size() - 1)) {
+    const Slot& s = slots_[i];
+    if (s.key.a == -1) return -1;
+    if (s.key == k) return s.node;
+  }
+}
+
+void Bdd::Table::insert(const Key& k, Node n) {
+  if (2 * (count_ + 1) > slots_.size()) {
+    // Keep the table at most half full, so that a probe stays short.
+    std::vector<Slot> old(slots_.size() * 2);
+    old.swap(slots_);
+    count_ = 0;
+    for (const Slot& s : old) {
+      if (s.key.a != -1) insert(s.key, s.node);
+    }
+  }
+  std::size_t i = index(k);
+  while (slots_[i].key.a != -1) i = (i + 1) & (slots_.size() - 1);
+  slots_[i] = {k, n};
+  ++count_;
+}
+
 Node Bdd::new_var() { return make(vars_++, kFalse, kTrue); }
 
 Node Bdd::make(int var, Node lo, Node hi) {
   if (lo == hi) return lo;
   const Key key{var, lo, hi};
-  if (const auto it = unique_.find(key); it != unique_.end()) return it->second;
+  if (const Node found = unique_.find(key); found >= 0) return found;
   const Node n = static_cast<Node>(nodes_.size());
   nodes_.push_back({var, lo, hi});
-  unique_.emplace(key, n);
+  unique_.insert(key, n);
   return n;
 }
 
@@ -58,7 +89,7 @@ Node Bdd::ite(Node f, Node g, Node h) {
   if (g == h) return g;
   if (g == kTrue && h == kFalse) return f;
   const Key key{f, g, h};
-  if (const auto it = ite_cache_.find(key); it != ite_cache_.end()) return it->second;
+  if (const Node found = ite_cache_.find(key); found >= 0) return found;
   const int v = std::min({nodes_[f].var, nodes_[g].var, nodes_[h].var});
   const Node f0 = cofactor(f, v, false);
   const Node g0 = cofactor(g, v, false);
@@ -69,7 +100,7 @@ Node Bdd::ite(Node f, Node g, Node h) {
   const Node lo = ite(f0, g0, h0);
   const Node hi = ite(f1, g1, h1);
   const Node r = make(v, lo, hi);
-  ite_cache_.emplace(key, r);
+  ite_cache_.insert(key, r);
   return r;
 }
 

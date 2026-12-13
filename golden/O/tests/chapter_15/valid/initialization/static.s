@@ -336,7 +336,7 @@ check_long_arr:
    LDA   #$00
    STA   __local_check_long_arr__i
    TAX
-   BEQ   .loop@0_start
+   CLC
 .check_long_arr@rot@0:
    LDY   #$01
    LDA   (__local_check_long_arr__arr_0),Y

@@ -42,8 +42,8 @@ print_some_chars:
    DEY
    LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$00
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   putchar
    LDY   #$03
@@ -69,9 +69,8 @@ print_some_chars:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$07
@@ -97,9 +96,8 @@ print_some_chars:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$0B
@@ -125,9 +123,8 @@ print_some_chars:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$0F
@@ -196,17 +193,14 @@ callee:
 .sx_done@1:
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$00
    CMP   (FP),Y
-   BNE   .thread@0
+   BNE   .cmp_end@3
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
    BEQ   .cmp_true@2
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@3
 .cmp_true@2:
@@ -284,11 +278,11 @@ target:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$43
    LDY   #$01
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$42
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -392,11 +386,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$41
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$40
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   target
    LDY   #$03

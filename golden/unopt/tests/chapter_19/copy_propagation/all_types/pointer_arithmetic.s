@@ -108,8 +108,7 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$91
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$97
    STA   (FP),Y
    STA   DPTR+1
@@ -185,8 +184,7 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$9C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$A2
    STA   (FP),Y
    STA   DPTR+1

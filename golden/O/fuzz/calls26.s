@@ -582,19 +582,12 @@ f0:
    DEX
    BNE   .shift_loop@21
 .shift_done@22:
-   LDA   __zpabi_f0__py
    CLC
-   ADC   __local_f0__t1_2
-   STA   __local_f0__t1_1
-   LDA   #$00
-   ADC   __local_f0__0
-   STA   __local_f0__t1_0
    LDA   __local_f0__1
-   CLC
-   ADC   __local_f0__t1_1
+   ADC   __zpabi_f0__py
    STA   __local_f0__1
    LDA   __local_f0__2
-   ADC   __local_f0__t1_0
+   ADC   #$00
    STA   __local_f0__0
    STA   __local_f0__box2+1
    LDA   __local_f0__1

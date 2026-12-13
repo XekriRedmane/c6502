@@ -346,10 +346,7 @@ validate_nested:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@0
    LDX   #$00
    TXA
@@ -677,10 +674,7 @@ validate_nested_partial:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@2
    LDX   #$00
    TXA

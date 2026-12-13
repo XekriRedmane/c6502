@@ -164,15 +164,13 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@3
    LDA   #$00
    JMP   .lnot_end@4
 .lnot_true@3:
    LDA   #$01
 .lnot_end@4:
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY

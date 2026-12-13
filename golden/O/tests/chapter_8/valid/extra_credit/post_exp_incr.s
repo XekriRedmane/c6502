@@ -20,8 +20,9 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDY   #$00
-   BEQ   .loop@0_start
+   CLC
 .main@rot@0:
+   LDA   __local_main__product
    ADC   #$02
    STA   __local_main__product
    BCC   .carry_inc@0
@@ -36,6 +37,6 @@ main:
    TYA
    EOR   #$80
    SBC   #$80
-   LDA   __local_main__product
    BCC   .main@rot@0
+   LDA   __local_main__product
    RTS

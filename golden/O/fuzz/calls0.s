@@ -379,9 +379,8 @@ f4:
    DEX
    BNE   .shift_loop@25
 .shift_done@26:
-   STA   __local_f4__0
    LDA   g0
-   CMP   __local_f4__0
+   CMP   #$00
    LDA   __local_f4__1
    SBC   #$00
    BVC   .cmp_novf@27
@@ -665,20 +664,20 @@ f2:
    ROL
    LDY   #$00
    STA   (__local_f2__0),Y
-   LDA   HARGS+5
-   LDY   #$04
+   LDA   #$00
+   INY
    STA   (__local_f2__0),Y
    INY
    STA   (__local_f2__0),Y
-   LDA   #$00
-   LDY   #$01
+   INY
    STA   (__local_f2__0),Y
+   LDA   HARGS+5
    INY
    STA   (__local_f2__0),Y
    INY
    STA   (__local_f2__0),Y
    LDA   __local_f2__compound_literal_6
-   LDY   #$06
+   INY
    STA   (__local_f2__0),Y
    RTS
 

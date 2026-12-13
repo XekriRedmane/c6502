@@ -44,8 +44,6 @@ check_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDY   #$16
    LDA   (FP),Y
@@ -66,11 +64,9 @@ check_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -85,8 +81,6 @@ check_pointers:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    SEC
    LDA   SSP
@@ -135,8 +129,6 @@ check_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@3
    LDY   #$19
    LDA   (FP),Y
@@ -170,11 +162,9 @@ check_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@3
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -189,8 +179,6 @@ check_pointers:
 .or_end@4:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    SEC
    LDA   SSP
@@ -270,8 +258,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    SEC
    LDA   SSP
@@ -281,7 +267,6 @@ callee:
    SBC   #$00
    STA   SSP+1
    LDA   #$03
-   DEY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -320,8 +305,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    SEC
    LDA   SSP

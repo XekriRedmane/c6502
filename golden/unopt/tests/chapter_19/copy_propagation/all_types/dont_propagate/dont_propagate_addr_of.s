@@ -39,17 +39,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$01
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -67,31 +63,21 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$02
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
+   LDY   #$05
+   STA   (FP),Y
+   LDA   #$00
    LDY   #$0E
-   STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

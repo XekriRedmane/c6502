@@ -17,19 +17,18 @@
 //     EXIT:
 //
 // When the test is known to pass the first time, the entry `JMP` goes
-// too, and the loop is entered at the body. `entry_state` evaluates
-// the test on the constants that the straight-line code in front of the
-// loop leaves in the registers and in memory, and `entry_fixup` checks
-// that the test writes no memory and reads no volatile byte. Each
-// register the test writes, N and Z, and C must also be dead at the
-// body or hold the same known value before the test as after it, and
-// V, which the evaluation doesn't follow, must be dead. When C differs
-// and the test leaves a known carry, a `CLC` or `SEC` in front of the
-// body sets it, 1 byte in place of the entry's 2-byte branch or 3-byte
-// `JMP`. A counted loop's body often starts by
-// reading the counter the test left in A, which the code in front of
-// the loop has just stored from A, and adds to it with the carry the
-// test's `BCC` left clear.
+// too, and the loop is entered at the body. `first_test_states` runs
+// the test from the facts `KnownStateAnalysis` (known_state.h) gives on
+// the way into `L` from the code in front of it, and `entry_fixup`
+// checks that the test writes no memory and reads no volatile byte.
+// Each register the test writes, N and Z, and C must also be dead at
+// the body or hold the same known value before the test as after it,
+// and V must be dead. When C differs and the test leaves a known carry,
+// a `CLC` or `SEC` in front of the body sets it, 1 byte in place of the
+// entry's 2-byte branch or 3-byte `JMP`. A counted loop's body often
+// starts by reading the counter the test left in A, which the code in
+// front of the loop has just stored from A, and adds to it with the
+// carry the test's `BCC` left clear.
 //
 // A loop whose test exits to a label other than one right after the
 // `JMP L`, such as the top of an outer loop, moves too, with a `JMP
@@ -73,6 +72,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 #include "passes/keep_loops.h"
+#include "passes/known_state.h"
 #include "passes/long_branches.h"
 #include "sim/assembler.h"
 
@@ -163,247 +163,31 @@ bool has_side_effect(const ir::Type_instruction& ins) {
   return !isa<ir::Compare, ir::BitTest, ir::SetCarry, ir::ClearCarry, ir::Branch>(ins);
 }
 
-int reg_index(const ir::Type_operand& op) {
-  const auto* r = as<ir::Reg>(op);
-  if (r == nullptr) {
-    return -1;
-  }
-  return static_cast<int>(ir::kind(r->reg));
-}
-
-bool is_memory(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP>(op); }
-
-class State {
- public:
-  explicit State(const AsmContext& ctx) : ctx_(ctx) {}
-
-  void step(const ir::Type_instruction& ins) {
-    if (sets_up_y(ins)) {
-      regs_[static_cast<int>(ir::Kind_reg::Y)].reset();
-    }
-    switch (ir::kind(ins)) {
-      case ir::Kind_instruction::Mov: {
-        const auto& mov = std::get<ir::Mov>(ins);
-        if (mov.is_volatile) {
-          forget();
-          return;
-        }
-        const auto v = value(mov.src);
-        const int src_reg = reg_index(mov.src);
-        const int dst_reg = reg_index(mov.dst);
-        if (src_reg < 0 && dst_reg < 0) {
-          regs_[static_cast<int>(ir::Kind_reg::A)] = v;
-        }
-        write(mov.dst, v);
-        if (!(src_reg >= 0 && dst_reg < 0)) {
-          set_nz(v);
-        }
-        return;
-      }
-      case ir::Kind_instruction::Compare: {
-        const auto& cmp = std::get<ir::Compare>(ins);
-        const auto a = value(cmp.left);
-        const auto b = value(cmp.right);
-        if (!a || !b) {
-          n_.reset();
-          z_.reset();
-          c_.reset();
-        } else {
-          c_ = *a >= *b;
-          z_ = *a == *b;
-          n_ = ((*a - *b) & 0x80) != 0;
-        }
-        return;
-      }
-      case ir::Kind_instruction::Inc:
-      case ir::Kind_instruction::Dec: {
-        const bool inc = isa<ir::Inc>(ins);
-        const auto& dst = inc ? std::get<ir::Inc>(ins).dst : std::get<ir::Dec>(ins).dst;
-        auto v = value(dst);
-        if (v) {
-          v = (*v + (inc ? 1 : -1)) & 0xFF;
-        }
-        write(dst, v);
-        set_nz(v);
-        return;
-      }
-      case ir::Kind_instruction::And:
-      case ir::Kind_instruction::Or: {
-        const bool is_and = isa<ir::And>(ins);
-        const auto& src = is_and ? std::get<ir::And>(ins).src : std::get<ir::Or>(ins).src;
-        const auto& dst = is_and ? std::get<ir::And>(ins).dst : std::get<ir::Or>(ins).dst;
-        logic(dst, value(src), value(dst), is_and ? '&' : '|');
-        return;
-      }
-      case ir::Kind_instruction::Xor: {
-        const auto& x = std::get<ir::Xor>(ins);
-        logic(x.dst, value(x.src1), value(x.src2), '^');
-        return;
-      }
-      case ir::Kind_instruction::SetCarry:
-        c_ = true;
-        return;
-      case ir::Kind_instruction::ClearCarry:
-        c_ = false;
-        return;
-      case ir::Kind_instruction::Label:
-        return;
-      default:
-        forget();
-        return;
-    }
-  }
-
-  std::optional<int> reg(ir::Kind_reg r) const { return regs_[static_cast<int>(r)]; }
-  std::optional<bool> n() const { return n_; }
-  std::optional<bool> z() const { return z_; }
-  std::optional<bool> c() const { return c_; }
-
-  std::optional<bool> branch_taken(const ir::Type_condition& cond) const {
-    std::optional<bool> flag;
-    bool want = true;
-    switch (ir::kind(cond)) {
-      case ir::Kind_condition::EQ:
-        flag = z_;
-        break;
-      case ir::Kind_condition::NE:
-        flag = z_;
-        want = false;
-        break;
-      case ir::Kind_condition::CS:
-        flag = c_;
-        break;
-      case ir::Kind_condition::CC:
-        flag = c_;
-        want = false;
-        break;
-      case ir::Kind_condition::MI:
-        flag = n_;
-        break;
-      case ir::Kind_condition::PL:
-        flag = n_;
-        want = false;
-        break;
-      default:
-        return std::nullopt;
-    }
-    if (!flag) {
-      return std::nullopt;
-    }
-    return *flag == want;
-  }
-
- private:
-  std::optional<int> value(const ir::Type_operand& op) const {
-    if (const auto* imm = as<ir::Imm>(op)) {
-      return static_cast<int>(asdl::floor_mod(imm->value, 256));
-    }
-    const int r = reg_index(op);
-    if (r >= 0) {
-      return regs_[r];
-    }
-    if (is_memory(op)) {
-      for (const auto& [cell, v] : mem_) {
-        if (cell == op) {
-          return v;
-        }
-      }
-    }
+// Returns the states in front of the test, on the way into `L` from the
+// code before it, and after the test, when the test's branch out of the
+// loop is known not to be taken the first time, or none.
+std::optional<std::pair<KnownState, KnownState>> first_test_states(const KnownStateAnalysis& known,
+                                                                   std::size_t l, Span test) {
+  const KnownState before = l == 0 ? entry_state() : known.after(l - 1);
+  if (!before.reached) {
     return std::nullopt;
   }
-
-  // Writes `a op b` to `dst` (A, since `AND`, `ORA`, and `EOR` leave
-  // their result there) and sets N and Z from it.
-  void logic(const ir::Type_operand& dst, std::optional<int> a, std::optional<int> b,
-             char op) {
-    std::optional<int> v;
-    if (a && b) {
-      v = op == '&' ? (*a & *b) : op == '|' ? (*a | *b) : (*a ^ *b);
-    }
-    write(dst, v);
-    set_nz(v);
-  }
-
-  void set_nz(std::optional<int> v) {
-    if (!v) {
-      n_.reset();
-      z_.reset();
-      return;
-    }
-    n_ = (*v & 0x80) != 0;
-    z_ = *v == 0;
-  }
-
-  void write(const ir::Type_operand& op, std::optional<int> v) {
-    const int r = reg_index(op);
-    if (r >= 0) {
-      regs_[r] = v;
-      return;
-    }
-    if (is_memory(op)) {
-      std::vector<std::pair<ir::Type_operand, int>> kept;
-      for (auto& entry : mem_) {
-        if (!may_alias(entry.first, op, ctx_)) {
-          kept.push_back(std::move(entry));
-        }
-      }
-      mem_ = std::move(kept);
-      if (v) {
-        mem_.emplace_back(op, *v);
-      }
-      return;
-    }
-    mem_.clear();
-  }
-
-  void forget() {
-    for (auto& r : regs_) {
-      r.reset();
-    }
-    mem_.clear();
-    n_.reset();
-    z_.reset();
-    c_.reset();
-  }
-
-  const AsmContext& ctx_;
-  std::optional<int> regs_[3];
-  std::vector<std::pair<ir::Type_operand, int>> mem_;
-  std::optional<bool> n_;
-  std::optional<bool> z_;
-  std::optional<bool> c_;
-};
-
-// Returns the states in front of the test and after it, when the
-// test's branch out of the loop is known not to be taken the first
-// time, or none.
-std::optional<std::pair<State, State>> entry_state(const InstrVec& instrs, std::size_t l,
-                                                   Span test, const AsmContext& ctx) {
-  std::size_t start = l;
-  while (start > 0 && !isa<ir::Label, ir::Jump, ir::Branch, ir::Return, ir::Ret>(
-                          instrs[start - 1])) {
-    --start;
-  }
-  State state(ctx);
-  for (std::size_t k = start; k < l; ++k) {
-    state.step(instrs[k]);
-  }
-  State before = state;
+  KnownState state = before;
   for (std::size_t k = 0; k + 1 < test.size(); ++k) {
-    state.step(test[k]);
+    state = known.step(test[k], state);
   }
-  const auto taken = state.branch_taken(std::get<ir::Branch>(test.back()).cond);
-  if (!taken.has_value() || *taken) {
+  const auto& cond = std::get<ir::Branch>(test.back()).cond;
+  if (refine(state, cond, true).reached) {
     return std::nullopt;
   }
-  return std::make_pair(std::move(before), std::move(state));
+  return std::make_pair(before, refine(state, cond, false));
 }
 
 // Returns the instructions that go in front of the body when the loop
 // can be entered there, skipping the test, or none when it can't.
 std::optional<InstrVec> entry_fixup(const InstrVec& instrs, const LabelMap& labels, Span test,
-                                    std::size_t body, const State& before,
-                                    const State& after) {
+                                    std::size_t body, const KnownState& before,
+                                    const KnownState& after) {
   for (const auto& ins : test) {
     if (has_side_effect(ins)) {
       return std::nullopt;
@@ -422,16 +206,17 @@ std::optional<InstrVec> entry_fixup(const InstrVec& instrs, const LabelMap& labe
       y = true;
     }
   }
-  const auto same = [&](ir::Kind_reg r) {
-    return before.reg(r).has_value() && before.reg(r) == after.reg(r);
+  const auto same = [&](Locs r) {
+    const int i = reg_index(r);
+    return before.reg[i] != kUnknownByte && before.reg[i] == after.reg[i];
   };
-  if ((a && !same(ir::Kind_reg::A) && !a_dead_at(instrs, labels, body)) ||
-      (x && !same(ir::Kind_reg::X) && !x_dead_at(instrs, labels, body)) ||
-      (y && !same(ir::Kind_reg::Y) && !y_dead_at(instrs, labels, body))) {
+  if ((a && !same(kLocA) && !a_dead_at(instrs, labels, body)) ||
+      (x && !same(kLocX) && !x_dead_at(instrs, labels, body)) ||
+      (y && !same(kLocY) && !y_dead_at(instrs, labels, body))) {
     return std::nullopt;
   }
-  const bool nz_same = before.n().has_value() && before.z().has_value() &&
-                       before.n() == after.n() && before.z() == after.z();
+  const bool nz_same =
+      before.n >= 0 && before.z >= 0 && before.n == after.n && before.z == after.z;
   if (!nz_same && !flags_dead_at(instrs, labels, body)) {
     return std::nullopt;
   }
@@ -439,12 +224,11 @@ std::optional<InstrVec> entry_fixup(const InstrVec& instrs, const LabelMap& labe
     return std::nullopt;
   }
   InstrVec out;
-  if (!(before.c().has_value() && before.c() == after.c()) &&
-      !c_dead_at(instrs, labels, body)) {
-    if (!after.c().has_value()) {
+  if (!(before.c >= 0 && before.c == after.c) && !c_dead_at(instrs, labels, body)) {
+    if (after.c < 0) {
       return std::nullopt;
     }
-    if (*after.c()) {
+    if (after.c == 1) {
       out.push_back(ir::SetCarry{});
     } else {
       out.push_back(ir::ClearCarry{});
@@ -502,7 +286,8 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
     InstrVec entry;
     if (falls_in) {
       std::optional<InstrVec> fixup;
-      if (auto states = entry_state(instrs, l, test, ctx)) {
+      const KnownStateAnalysis known(instrs, KnownStateOptions{.ctx = &ctx});
+      if (auto states = first_test_states(known, l, test)) {
         fixup = entry_fixup(instrs, labels, test, *end + 1, states->first, states->second);
       }
       if (fixup) {
@@ -576,7 +361,8 @@ std::optional<InstrVec> rotate_one(const InstrVec& instrs, const std::string& fn
 
 }  // namespace
 
-asm_ast::Program apply_rotate_loop_test(asm_ast::Program prog, const AsmContext& ctx) {
+asm_ast::Program apply_rotate_loop_test(asm_ast::Program prog, const AsmContext& outer) {
+  const AsmContext ctx = outer.with_pointer_proof(unreachable_by_pointer(prog));
   int counter = 0;
   for (auto& tl : prog.top_level) {
     auto* fn = as<ir::Function>(tl);

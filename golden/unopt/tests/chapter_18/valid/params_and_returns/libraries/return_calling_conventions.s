@@ -64,8 +64,7 @@ return_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
    INY
@@ -872,9 +871,8 @@ return_mixed2:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$7F
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -1287,15 +1285,13 @@ leaf_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .or_true@4
 .lb_skip@2:
    CLC
    LDA   FP
    ADC   #$3A
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1364,11 +1360,9 @@ leaf_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   INY
+   LDY   #$14
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1383,15 +1377,13 @@ leaf_call:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .or_true@2
 .lb_skip@1:
    CLC
    LDA   FP
    ADC   #$3A
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1460,11 +1452,9 @@ leaf_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #$00
-   INY
+   LDY   #$22
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1479,15 +1469,13 @@ leaf_call:
 .or_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .or_true@0
 .lb_skip@0:
    CLC
    LDA   FP
    ADC   #$3A
-   INY
+   LDY   #$24
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1555,11 +1543,9 @@ leaf_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$30
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1574,8 +1560,6 @@ leaf_call:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    TXA
@@ -1623,8 +1607,6 @@ leaf_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDY   #$4A
    LDA   (FP),Y
@@ -1670,11 +1652,9 @@ leaf_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDA   #$00
-   INY
+   LDY   #$36
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1689,8 +1669,6 @@ leaf_call:
 .or_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    TXA
@@ -1706,7 +1684,7 @@ leaf_call:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$38
    LDA   (FP),Y
    TAX
    INY
@@ -1733,7 +1711,7 @@ leaf_call:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$38
    LDA   (FP),Y
    TAX
    INY
@@ -1943,8 +1921,7 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$1B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$30
    STA   (FP),Y
    STA   DPTR+1
@@ -2076,9 +2053,8 @@ pass_and_return_regs:
    LDA   (FP),Y
    LDY   #$08
    STA   (SSP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$3A
    LDA   (FP),Y
@@ -2135,15 +2111,13 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .if_end@11
 .lb_skip@6:
    CLC
    LDA   FP
    ADC   #$1C
-   INY
+   LDY   #$46
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2282,8 +2256,6 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@18
    LDY   #$8F
    LDA   (FP),Y
@@ -2323,11 +2295,9 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@18
    LDA   #$00
-   INY
+   LDY   #$4E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2342,8 +2312,6 @@ pass_and_return_regs:
 .or_end@19:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@16
    LDY   #$9A
    LDA   (FP),Y
@@ -2364,11 +2332,9 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@16
    LDA   #$00
-   INY
+   LDY   #$52
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2383,11 +2349,9 @@ pass_and_return_regs:
 .or_end@17:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@14
    LDA   #$4D
-   INY
+   LDY   #$54
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2402,23 +2366,16 @@ pass_and_return_regs:
    STA   (FP),Y
    LDY   #$A5
    LDA   (FP),Y
-   LDY   #$57
-   CMP   (FP),Y
    BNE   .cmp_true@30
-   LDY   #$A4
+   DEY
    LDA   (FP),Y
-   LDY   #$56
-   CMP   (FP),Y
    BNE   .cmp_true@30
-   LDY   #$A3
+   DEY
    LDA   (FP),Y
-   LDY   #$55
-   CMP   (FP),Y
    BNE   .cmp_true@30
-   LDY   #$A2
+   DEY
    LDA   (FP),Y
-   LDY   #$54
-   CMP   (FP),Y
+   CMP   #$4D
    BNE   .cmp_true@30
    LDA   #$00
    JMP   .cmp_end@31
@@ -2432,11 +2389,9 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@14
    LDA   #$00
-   INY
+   LDY   #$5A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2451,8 +2406,6 @@ pass_and_return_regs:
 .or_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@12
    LDY   #$AB
    LDA   (FP),Y
@@ -2473,11 +2426,9 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@12
    LDA   #$00
-   INY
+   LDY   #$5E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2492,15 +2443,13 @@ pass_and_return_regs:
 .or_end@13:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .if_end@20
 .lb_skip@5:
    CLC
    LDA   FP
    ADC   #$1C
-   INY
+   LDY   #$60
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2677,15 +2626,13 @@ pass_and_return_regs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .if_end@21
 .lb_skip@4:
    CLC
    LDA   FP
    ADC   #$1C
-   INY
+   LDY   #$6C
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3017,8 +2964,7 @@ pass_and_return_regs:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$7A
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$7B

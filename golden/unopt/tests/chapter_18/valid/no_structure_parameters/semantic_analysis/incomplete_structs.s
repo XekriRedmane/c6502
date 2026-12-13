@@ -117,8 +117,6 @@ test_block_scope_forward_decl:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDY   #$01
    LDA   (FP),Y
@@ -161,11 +159,9 @@ test_block_scope_forward_decl:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$17
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -180,8 +176,6 @@ test_block_scope_forward_decl:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    TXA
@@ -197,7 +191,7 @@ test_block_scope_forward_decl:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY
@@ -224,7 +218,7 @@ test_block_scope_forward_decl:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY
@@ -358,17 +352,15 @@ make_struct:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$08
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   malloc
    LDY   #$05
@@ -402,8 +394,7 @@ make_struct:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   INY
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0A
@@ -447,8 +438,7 @@ make_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$C8
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0E
@@ -550,23 +540,16 @@ validate_struct:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$08
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$03
+   DEY
    LDA   (FP),Y
-   LDY   #$07
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$02
+   DEY
    LDA   (FP),Y
-   LDY   #$06
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$01
+   DEY
    LDA   (FP),Y
-   LDY   #$05
-   CMP   (FP),Y
+   CMP   #$64
    BEQ   .cmp_true@12
 .thread@0:
    LDA   #$00
@@ -581,8 +564,6 @@ validate_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .and_false@3
 .lb_skip@0:
@@ -633,23 +614,16 @@ validate_struct:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   LDY   #$14
-   CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
-   LDY   #$13
-   CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
-   LDY   #$12
-   CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$11
-   CMP   (FP),Y
+   CMP   #$C8
    BEQ   .cmp_true@17
 .thread@1:
    LDA   #$00
@@ -664,11 +638,9 @@ validate_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@3
    LDA   #$01
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1035,17 +1007,15 @@ test_deref_incomplete_var:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$04
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   malloc
    LDY   #$05
@@ -1147,11 +1117,9 @@ use_struct_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDA   #<str@2
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #>str@2
    INY
@@ -1262,29 +1230,24 @@ test_use_incomplete_struct_pointers:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$01
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDY   #$06
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$04
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$09
@@ -1333,37 +1296,24 @@ test_use_incomplete_struct_pointers:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
    LDY   #$06
    STA   (SSP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$08
+   INY
+   STA   (SSP),Y
+   LDA   #$04
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$15
@@ -1442,8 +1392,6 @@ test_use_incomplete_struct_pointers:
 .or_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    TXA
@@ -1491,8 +1439,6 @@ test_use_incomplete_struct_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@12
    LDY   #$18
    LDA   (FP),Y
@@ -1513,11 +1459,9 @@ test_use_incomplete_struct_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@12
    LDA   #$00
-   INY
+   LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1532,8 +1476,6 @@ test_use_incomplete_struct_pointers:
 .or_end@13:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@10
    LDY   #$0C
    LDA   (FP),Y
@@ -1558,11 +1500,9 @@ test_use_incomplete_struct_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@10
    LDA   #$00
-   INY
+   LDY   #$2B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1577,8 +1517,6 @@ test_use_incomplete_struct_pointers:
 .or_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
    LDX   #$00
    TXA
@@ -1657,8 +1595,6 @@ test_use_incomplete_struct_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    TXA
@@ -1812,8 +1748,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDX   #$00
    LDA   #$02
@@ -1865,8 +1799,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@20
    LDX   #$00
    LDA   #$03
@@ -1918,8 +1850,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@21
    LDX   #$00
    LDA   #$04
@@ -1971,8 +1901,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@22
    LDX   #$00
    LDA   #$05
@@ -2024,8 +1952,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@23
    LDX   #$00
    LDA   #$06
@@ -2041,7 +1967,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY
@@ -2068,7 +1994,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY

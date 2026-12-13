@@ -1023,7 +1023,6 @@ f2:
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .loop@2_start
 .f2@rot@1:
    CLC
    LDA   FP
@@ -1508,8 +1507,6 @@ f0:
    LDA   #$01
 .cmp_end@48:
    STA   $81
-   LDA   #$00
-   STA   $80
    LDY   #$04
    LDA   (FP),Y
    STA   DPTR
@@ -1534,7 +1531,7 @@ f0:
    LDA   $81
    INY
    STA   (DPTR),Y
-   LDA   $80
+   LDA   #$00
    INY
    STA   (DPTR),Y
 

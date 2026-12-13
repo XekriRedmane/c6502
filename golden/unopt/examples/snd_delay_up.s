@@ -41,10 +41,9 @@ snd_delay_up:
    ADC   #$01
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -82,8 +81,6 @@ snd_delay_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@1_continue
    LDA   sfx_click_ptr
    STA   DPTR
@@ -121,8 +118,6 @@ snd_delay_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -135,7 +130,7 @@ snd_delay_up:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$12
    LDA   (FP),Y
    TAX
    INY

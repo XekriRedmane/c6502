@@ -137,13 +137,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .or_true@2
 .lb_skip@3:
    LDA   #<globvar
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #>globvar
    INY
@@ -204,11 +202,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #$00
-   INY
+   LDY   #$21
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -223,13 +219,11 @@ main:
 .or_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .or_true@0
 .lb_skip@2:
    LDA   #<globvar
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   #>globvar
    INY
@@ -290,11 +284,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$2D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -309,8 +301,6 @@ main:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$02

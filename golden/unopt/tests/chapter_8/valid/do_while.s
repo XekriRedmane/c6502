@@ -72,8 +72,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@0_start
    LDY   #$02
    LDA   (FP),Y

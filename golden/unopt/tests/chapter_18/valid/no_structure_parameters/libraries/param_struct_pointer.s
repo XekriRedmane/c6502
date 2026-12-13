@@ -60,8 +60,6 @@ access_members_through_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    TXA
@@ -134,8 +132,6 @@ access_members_through_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    TXA
@@ -261,8 +257,6 @@ access_members_through_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    TXA
@@ -345,8 +339,6 @@ access_members_through_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    TXA
@@ -362,7 +354,7 @@ access_members_through_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$21
    LDA   (FP),Y
    TAX
    INY
@@ -389,7 +381,7 @@ access_members_through_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$21
    LDA   (FP),Y
    TAX
    INY
@@ -494,8 +486,7 @@ update_members_through_pointer:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0B
    STA   (FP),Y
    STA   DPTR+1
@@ -515,8 +506,7 @@ update_members_through_pointer:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0E
    STA   (FP),Y
    STA   DPTR+1

@@ -46,17 +46,15 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$32
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   malloc
    LDY   #$05
@@ -93,8 +91,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDY   #$09
    LDA   (FP),Y
@@ -169,21 +165,15 @@ main:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$64
+   INY
    STA   (SSP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
    JSR   realloc
    LDY   #$16
@@ -215,8 +205,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$0B
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$00
@@ -242,8 +231,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
@@ -293,8 +280,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -382,8 +367,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -459,37 +442,24 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$31
-   LDA   (FP),Y
+   LDA   #$0A
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$33
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (SSP),Y
-   LDY   #$36
-   LDA   (FP),Y
    LDY   #$06
    STA   (SSP),Y
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$08
+   INY
+   STA   (SSP),Y
+   LDA   #$08
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$39
@@ -526,8 +496,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@2_break
 .lb_skip@0:
@@ -717,37 +685,23 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$4F
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$50
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (SSP),Y
-   LDY   #$51
-   LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$52
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$54
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (SSP),Y
-   LDY   #$55
-   LDA   (FP),Y
    LDY   #$07
    STA   (SSP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$08
+   INY
+   STA   (SSP),Y
+   LDA   #$01
+   LDY   #$02
+   STA   (SSP),Y
+   LDY   #$06
    STA   (SSP),Y
    JSR   aligned_alloc
    LDY   #$57
@@ -792,20 +746,13 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   HARGS+3
    STA   HARGS+4
    INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32

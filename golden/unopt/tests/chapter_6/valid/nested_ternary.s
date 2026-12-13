@@ -41,30 +41,21 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$01
-   CMP   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   SBC   (FP),Y
+   SEC
+   SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
    ASL
    LDA   #$00
    ROL
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .cond_else@0
+   ORA   #$00
+   BEQ   .cond_else@2
    LDA   #$05
    INY
    STA   (FP),Y
@@ -72,19 +63,6 @@ main:
    INY
    STA   (FP),Y
    JMP   .cond_end@1
-.cond_else@0:
-   LDY   #$05
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .cond_else@2
-   LDA   #$06
-   LDY   #$0B
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@3
 .cond_else@2:
    LDA   #$07
    LDY   #$0B
@@ -92,19 +70,14 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-.cond_end@3:
    LDY   #$0A
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$07
+   DEY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$0A
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$07
 
    ; epilogue
    PHA

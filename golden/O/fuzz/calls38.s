@@ -1289,13 +1289,9 @@ f0:
    ORA   __local_f0__r_6
    BEQ   .and_false@10
    LDA   #$01
-   STA   __local_f0__r_5
-   LDA   #$00
-   BEQ   .and_end@11
 .and_false@10:
-   STA   __local_f0__r_5
 .and_end@11:
-   TAX
+   STA   __local_f0__r_5
    LDA   __local_f0__r_0
    LDY   #$00
    STA   (__local_f0__0),Y
@@ -1312,7 +1308,7 @@ f0:
    LDA   __local_f0__r_5
    INY
    STA   (__local_f0__0),Y
-   TXA
+   LDA   #$00
    INY
    STA   (__local_f0__0),Y
    PLA

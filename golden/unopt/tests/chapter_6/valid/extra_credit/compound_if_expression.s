@@ -34,25 +34,19 @@ main:
    ADC   #$01
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
    INY
-   LDA   (FP),Y
-   LDY   #$01
    STA   (FP),Y
-   LDY   #$04
-   ORA   (FP),Y
-   BEQ   .if_end@0
    LDY   #$02
-   LDA   (FP),Y
-   TAX
+   STA   (FP),Y
+   LDA   #$01
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   ORA   #$00
+   BEQ   .if_end@0
+   LDX   #$00
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -92,7 +86,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY

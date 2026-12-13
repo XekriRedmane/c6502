@@ -38,8 +38,7 @@ target:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$14
 
    ; epilogue
    PHA
@@ -52,7 +51,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY

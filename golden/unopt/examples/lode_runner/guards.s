@@ -156,8 +156,6 @@ move_guards:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
 
    ; epilogue
@@ -181,7 +179,7 @@ move_guards:
    LDA   GUARD_PHASE
    CLC
    ADC   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    STA   GUARD_PHASE
    INY
@@ -192,8 +190,7 @@ move_guards:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -202,18 +199,16 @@ move_guards:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$00
-   INY
+   LDY   #$0A
    STA   (FP),Y
    STA   GUARD_PHASE
 .if_end@1:
@@ -246,15 +241,11 @@ move_guards:
    AND   #$01
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    JSR   move_guard
    LDA   ALIVE
@@ -271,8 +262,6 @@ move_guards:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
 
    ; epilogue
@@ -331,8 +320,6 @@ move_guards:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -345,7 +332,7 @@ move_guards:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -1090,7 +1077,7 @@ draw_gold_at_game_cell:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$07
    STA   (SSP),Y
    JSR   draw_sprite_page2
    LDA   #$07
@@ -1131,9 +1118,8 @@ draw_gold_at_game_cell:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$02
-   LDA   (FP),Y
-   DEY
+   LDA   #$07
+   LDY   #$01
    STA   (SSP),Y
    LDY   #$06
    LDA   (FP),Y
@@ -1209,11 +1195,9 @@ check_for_gold_picked_up_by_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   GUARD_Y_ADJ
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1234,11 +1218,9 @@ check_for_gold_picked_up_by_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   INY
+   LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1253,8 +1235,6 @@ check_for_gold_picked_up_by_guard:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
 
    ; epilogue
@@ -1276,7 +1256,7 @@ check_for_gold_picked_up_by_guard:
    RTS
 .if_end@6:
    LDA   GUARD_LOC_ROW
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   GUARD_LOC_COL
    INY
@@ -1342,8 +1322,7 @@ check_for_gold_picked_up_by_guard:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$19
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1B
    STA   (FP),Y
    STA   DPTR+1
@@ -1375,11 +1354,9 @@ check_for_gold_picked_up_by_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDA   GUARD_GOLD_TIMER
-   INY
+   LDY   #$21
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1402,11 +1379,9 @@ check_for_gold_picked_up_by_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1421,8 +1396,6 @@ check_for_gold_picked_up_by_guard:
 .or_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
 
    ; epilogue
@@ -1444,7 +1417,7 @@ check_for_gold_picked_up_by_guard:
    RTS
 .if_end@9:
    LDA   GUARD_RESURRECT_COL
-   INY
+   LDY   #$28
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1456,9 +1429,8 @@ check_for_gold_picked_up_by_guard:
    LDY   #$2A
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$2B
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1528,8 +1500,7 @@ check_for_gold_picked_up_by_guard:
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
-   LDY   #$3A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3C
    STA   (FP),Y
    STA   DPTR+1
@@ -1556,7 +1527,7 @@ check_for_gold_picked_up_by_guard:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page2
@@ -1600,8 +1571,7 @@ check_for_gold_picked_up_by_guard:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$3E
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$01
    STA   (SSP),Y
    LDY   #$42
@@ -1679,13 +1649,11 @@ guard_drop_gold:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@10
    LDA   GUARD_GOLD_TIMER
    CLC
    ADC   #$01
-   INY
+   LDY   #$06
    STA   (FP),Y
    STA   GUARD_GOLD_TIMER
    INY
@@ -1708,11 +1676,9 @@ guard_drop_gold:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@10
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1727,8 +1693,6 @@ guard_drop_gold:
 .or_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
 
    ; epilogue
@@ -1750,7 +1714,7 @@ guard_drop_gold:
    RTS
 .if_end@12:
    LDA   GUARD_LOC_ROW
-   INY
+   LDY   #$0D
    STA   (FP),Y
    STA   GAME_ROWNUM
    LDA   GUARD_LOC_COL
@@ -1818,8 +1782,7 @@ guard_drop_gold:
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   LDY   #$1B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1D
    STA   (FP),Y
    STA   DPTR+1
@@ -1850,13 +1813,11 @@ guard_drop_gold:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_else@14
 .lb_skip@1:
    LDA   #$07
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1919,8 +1880,7 @@ guard_drop_gold:
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   LDY   #$30
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$32
    STA   (FP),Y
    STA   DPTR+1
@@ -2008,10 +1968,8 @@ inc_guard_anim_state:
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@24
    EOR   #$80
 .cmp_novf@24:
@@ -2026,8 +1984,6 @@ inc_guard_anim_state:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@15
    LDY   #$02
    LDA   (FP),Y
@@ -2047,10 +2003,8 @@ inc_guard_anim_state:
    LDA   (FP),Y
    LDY   #$09
    CMP   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$0A
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@25
    EOR   #$80
 .cmp_novf@25:
@@ -2064,11 +2018,9 @@ inc_guard_anim_state:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@15
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2083,8 +2035,6 @@ inc_guard_anim_state:
 .or_end@16:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDY   #$13
    LDA   (FP),Y
@@ -2153,8 +2103,6 @@ nudge_guard_towards_exact_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
 
    ; epilogue
@@ -2176,7 +2124,7 @@ nudge_guard_towards_exact_column:
    RTS
 .if_end@18:
    LDA   GUARD_X_ADJ
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2184,8 +2132,7 @@ nudge_guard_towards_exact_column:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@28
    EOR   #$80
@@ -2193,18 +2140,16 @@ nudge_guard_towards_exact_column:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@20
    LDA   GUARD_X_ADJ
-   INY
+   LDY   #$09
    STA   (FP),Y
    CLC
    ADC   #$01
@@ -2286,8 +2231,6 @@ nudge_guard_towards_exact_row:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@21
 
    ; epilogue
@@ -2309,7 +2252,7 @@ nudge_guard_towards_exact_row:
    RTS
 .if_end@21:
    LDA   GUARD_Y_ADJ
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2317,8 +2260,7 @@ nudge_guard_towards_exact_row:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@31
    EOR   #$80
@@ -2326,18 +2268,16 @@ nudge_guard_towards_exact_row:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@23
    LDA   GUARD_Y_ADJ
-   INY
+   LDY   #$09
    STA   (FP),Y
    CLC
    ADC   #$01
@@ -2458,8 +2398,7 @@ leave_cell:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0F
    STA   (FP),Y
    STA   DPTR+1
@@ -2493,11 +2432,9 @@ leave_cell:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@24
    LDA   #$00
-   INY
+   LDY   #$16
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2580,8 +2517,7 @@ leave_cell:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   LDY   #$27
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$29
    STA   (FP),Y
    STA   DPTR+1
@@ -2694,8 +2630,7 @@ enter_cell:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0F
    STA   (FP),Y
    STA   DPTR+1
@@ -2727,11 +2662,9 @@ enter_cell:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@26
    LDA   ALIVE
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2810,8 +2743,7 @@ enter_cell:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   LDY   #$27
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$29
    STA   (FP),Y
    STA   DPTR+1
@@ -2886,8 +2818,6 @@ is_floor:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@29
    LDY   #$14
    LDA   (FP),Y
@@ -2912,11 +2842,9 @@ is_floor:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@29
    LDA   #$00
-   INY
+   LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2931,8 +2859,6 @@ is_floor:
 .or_end@30:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@27
    LDY   #$14
    LDA   (FP),Y
@@ -2957,11 +2883,9 @@ is_floor:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@27
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3088,8 +3012,7 @@ guard_is_supported:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$0F
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$11
    STA   (FP),Y
    STA   DPTR+1
@@ -3123,8 +3046,6 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@31
    LDA   #$01
 
@@ -3171,11 +3092,9 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@32
    LDA   GUARD_Y_ADJ
-   INY
+   LDY   #$1C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3196,11 +3115,9 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@32
    LDA   #$01
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3215,8 +3132,6 @@ guard_is_supported:
 .and_end@33:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@34
    LDA   #$01
 
@@ -3241,7 +3156,7 @@ guard_is_supported:
    RTS
 .if_end@34:
    LDA   GUARD_Y_ADJ
-   INY
+   LDY   #$22
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3249,8 +3164,7 @@ guard_is_supported:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@48
    EOR   #$80
@@ -3258,15 +3172,13 @@ guard_is_supported:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$24
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@35
    LDA   #$00
 
@@ -3313,8 +3225,6 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@36
    LDA   #$01
 
@@ -3339,7 +3249,7 @@ guard_is_supported:
    RTS
 .if_end@36:
    LDA   #$00
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -3415,8 +3325,7 @@ guard_is_supported:
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
-   LDY   #$38
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3A
    STA   (FP),Y
    STA   DPTR+1
@@ -3449,8 +3358,6 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@37
    LDY   #$13
    LDA   (FP),Y
@@ -3475,11 +3382,9 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@37
    LDA   #$00
-   INY
+   LDY   #$44
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3494,8 +3399,6 @@ guard_is_supported:
 .or_end@38:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@39
    LDA   #$00
 
@@ -3542,8 +3445,6 @@ guard_is_supported:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@40
    LDA   #$01
 
@@ -3568,7 +3469,7 @@ guard_is_supported:
    RTS
 .if_end@40:
    LDA   #$00
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -3586,10 +3487,9 @@ guard_is_supported:
    ADC   #$01
    LDY   #$4E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$4F
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -3644,8 +3544,7 @@ guard_is_supported:
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
-   LDY   #$58
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5A
    STA   (FP),Y
    STA   DPTR+1
@@ -3802,8 +3701,7 @@ guard_fall_into_row_below:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$11
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$13
    STA   (FP),Y
    STA   DPTR+1
@@ -3835,11 +3733,9 @@ guard_fall_into_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@41
    LDA   GUARD_GOLD_TIMER
-   INY
+   LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3862,11 +3758,9 @@ guard_fall_into_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@41
    LDA   #$01
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3881,8 +3775,6 @@ guard_fall_into_row_below:
 .and_end@42:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_end@43
 .lb_skip@3:
@@ -3899,10 +3791,9 @@ guard_fall_into_row_below:
    SBC   #$01
    LDY   #$22
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$23
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3975,8 +3866,7 @@ guard_fall_into_row_below:
    STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
-   LDY   #$32
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$34
    STA   (FP),Y
    STA   DPTR+1
@@ -4007,13 +3897,11 @@ guard_fall_into_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_else@45
 .lb_skip@2:
    LDA   #$07
-   INY
+   LDY   #$3A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4076,8 +3964,7 @@ guard_fall_into_row_below:
    STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y
-   LDY   #$47
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$49
    STA   (FP),Y
    STA   DPTR+1
@@ -4152,8 +4039,7 @@ guard_fall_into_row_below:
    STA   (FP),Y
    LDY   #$52
    LDA   (FP),Y
-   LDY   #$57
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$59
    STA   (FP),Y
    STA   DPTR+1
@@ -4263,11 +4149,9 @@ guard_fall:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@46
    LDA   #$06
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4275,7 +4159,7 @@ guard_fall:
    JMP   .cond_end@47
 .cond_else@46:
    LDA   #$0D
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4300,8 +4184,7 @@ guard_fall:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@65
    EOR   #$80
@@ -4310,21 +4193,19 @@ guard_fall:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@49
    JSR   guard_fall_into_row_below
    JMP   .if_end@48
 .if_else@49:
    LDA   GUARD_Y_ADJ
-   INY
+   LDY   #$0E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4345,8 +4226,6 @@ guard_fall:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .if_end@50
 .lb_skip@5:
@@ -4410,8 +4289,7 @@ guard_fall:
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
-   LDY   #$1E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$20
    STA   (FP),Y
    STA   DPTR+1
@@ -4443,13 +4321,11 @@ guard_fall:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .if_end@51
 .lb_skip@4:
    LDA   GUARD_GOLD_TIMER
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4472,11 +4348,9 @@ guard_fall:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@52
    LDA   GOLD_COUNT
-   INY
+   LDY   #$2B
    STA   (FP),Y
    SEC
    SBC   #$01
@@ -4645,8 +4519,6 @@ guard_blocked_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@54
    LDA   #$01
 
@@ -4671,7 +4543,7 @@ guard_blocked_above:
    RTS
 .if_end@54:
    LDA   #$00
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -4689,10 +4561,9 @@ guard_blocked_above:
    SBC   #$01
    LDY   #$0A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$0B
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -4746,8 +4617,7 @@ guard_blocked_above:
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   LDY   #$14
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$16
    STA   (FP),Y
    STA   DPTR+1
@@ -4781,8 +4651,6 @@ guard_blocked_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@59
    LDY   #$18
    LDA   (FP),Y
@@ -4807,11 +4675,9 @@ guard_blocked_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@59
    LDA   #$00
-   INY
+   LDY   #$21
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4826,8 +4692,6 @@ guard_blocked_above:
 .or_end@60:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@57
    LDY   #$18
    LDA   (FP),Y
@@ -4852,11 +4716,9 @@ guard_blocked_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@57
    LDA   #$00
-   INY
+   LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4871,8 +4733,6 @@ guard_blocked_above:
 .or_end@58:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@55
    LDY   #$18
    LDA   (FP),Y
@@ -4897,11 +4757,9 @@ guard_blocked_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@55
    LDA   #$00
-   INY
+   LDY   #$2D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4970,8 +4828,7 @@ try_guard_move_up:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@82
    EOR   #$80
@@ -4979,15 +4836,13 @@ try_guard_move_up:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@61
    JSR   guard_blocked_above
    LDY   #$05
@@ -5010,8 +4865,6 @@ try_guard_move_up:
 .and_end@62:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@63
    JSR   guard_do_nothing
 
@@ -5067,8 +4920,6 @@ try_guard_move_up:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@65
    JSR   guard_drop_gold
    SEC
@@ -5128,13 +4979,11 @@ try_guard_move_up:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$0E
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0F
+   INY
    STA   (SSP),Y
    JSR   inc_guard_anim_state
    JSR   draw_guard
@@ -5191,8 +5040,7 @@ try_guard_move_down:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@85
    EOR   #$80
@@ -5201,20 +5049,18 @@ try_guard_move_down:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .if_end@66
 .lb_skip@6:
    LDA   GUARD_LOC_ROW
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5224,8 +5070,7 @@ try_guard_move_down:
    DEY
    LDA   (FP),Y
    CMP   #$0F
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@86
    EOR   #$80
@@ -5234,15 +5079,13 @@ try_guard_move_down:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@67
 
    ; epilogue
@@ -5264,7 +5107,7 @@ try_guard_move_down:
    RTS
 .if_end@67:
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -5282,10 +5125,9 @@ try_guard_move_down:
    ADC   #$01
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -5340,8 +5182,7 @@ try_guard_move_down:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$19
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1B
    STA   (FP),Y
    STA   DPTR+1
@@ -5375,8 +5216,6 @@ try_guard_move_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@70
    LDY   #$1D
    LDA   (FP),Y
@@ -5401,11 +5240,9 @@ try_guard_move_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@70
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5420,8 +5257,6 @@ try_guard_move_down:
 .or_end@71:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@68
    LDY   #$1D
    LDA   (FP),Y
@@ -5446,11 +5281,9 @@ try_guard_move_down:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@68
    LDA   #$00
-   INY
+   LDY   #$2C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5465,8 +5298,6 @@ try_guard_move_down:
 .or_end@69:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@72
 
    ; epilogue
@@ -5504,8 +5335,7 @@ try_guard_move_down:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@93
    EOR   #$80
@@ -5514,15 +5344,13 @@ try_guard_move_down:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$31
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@74
    JSR   guard_drop_gold
    SEC
@@ -5580,13 +5408,11 @@ try_guard_move_down:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$0E
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0F
+   INY
    STA   (SSP),Y
    JSR   inc_guard_anim_state
    JSR   draw_guard
@@ -5643,8 +5469,7 @@ try_guard_move_left:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@94
    EOR   #$80
@@ -5652,20 +5477,18 @@ try_guard_move_left:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@8
    JMP   .if_end@75
 .lb_skip@8:
    LDA   GUARD_LOC_COL
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5687,8 +5510,6 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@76
 
    ; epilogue
@@ -5710,7 +5531,7 @@ try_guard_move_left:
    RTS
 .if_end@76:
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -5758,10 +5579,9 @@ try_guard_move_left:
    SBC   #$01
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5781,8 +5601,7 @@ try_guard_move_left:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$19
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1B
    STA   (FP),Y
    STA   DPTR+1
@@ -5816,8 +5635,6 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@81
    LDY   #$1D
    LDA   (FP),Y
@@ -5842,11 +5659,9 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@81
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5861,8 +5676,6 @@ try_guard_move_left:
 .or_end@82:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@79
    LDY   #$1D
    LDA   (FP),Y
@@ -5887,11 +5700,9 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@79
    LDA   #$00
-   INY
+   LDY   #$2C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5906,13 +5717,11 @@ try_guard_move_left:
 .or_end@80:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@7
    JMP   .or_true@77
 .lb_skip@7:
    LDA   #$00
-   INY
+   LDY   #$2E
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -5960,10 +5769,9 @@ try_guard_move_left:
    SBC   #$01
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$39
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5983,8 +5791,7 @@ try_guard_move_left:
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
-   LDY   #$3C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3E
    STA   (FP),Y
    STA   DPTR+1
@@ -6016,11 +5823,9 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@77
    LDA   #$00
-   INY
+   LDY   #$44
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6035,8 +5840,6 @@ try_guard_move_left:
 .or_end@78:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@83
 
    ; epilogue
@@ -6093,8 +5896,6 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@85
    JSR   guard_drop_gold
    SEC
@@ -6200,8 +6001,7 @@ try_guard_move_left:
    STA   (FP),Y
    LDY   #$56
    LDA   (FP),Y
-   LDY   #$5B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5D
    STA   (FP),Y
    STA   DPTR+1
@@ -6233,11 +6033,9 @@ try_guard_move_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@87
    LDA   #$03
-   INY
+   LDY   #$63
    STA   (FP),Y
    LDA   #$05
    INY
@@ -6249,13 +6047,11 @@ try_guard_move_left:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$64
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$05
+   INY
    STA   (SSP),Y
    JSR   inc_guard_anim_state
    JMP   .if_end@86
@@ -6273,13 +6069,11 @@ try_guard_move_left:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$66
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$02
+   INY
    STA   (SSP),Y
    JSR   inc_guard_anim_state
 .if_end@86:
@@ -6337,8 +6131,7 @@ try_guard_move_right:
    DEY
    LDA   (FP),Y
    CMP   #$02
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@109
    EOR   #$80
@@ -6347,20 +6140,18 @@ try_guard_move_right:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@10
    JMP   .if_end@88
 .lb_skip@10:
    LDA   GUARD_LOC_COL
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6383,8 +6174,6 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@89
 
    ; epilogue
@@ -6406,7 +6195,7 @@ try_guard_move_right:
    RTS
 .if_end@89:
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -6454,10 +6243,9 @@ try_guard_move_right:
    ADC   #$01
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6477,8 +6265,7 @@ try_guard_move_right:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$19
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1B
    STA   (FP),Y
    STA   DPTR+1
@@ -6512,8 +6299,6 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@94
    LDY   #$1D
    LDA   (FP),Y
@@ -6538,11 +6323,9 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@94
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6557,8 +6340,6 @@ try_guard_move_right:
 .or_end@95:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@92
    LDY   #$1D
    LDA   (FP),Y
@@ -6583,11 +6364,9 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@92
    LDA   #$00
-   INY
+   LDY   #$2C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6602,13 +6381,11 @@ try_guard_move_right:
 .or_end@93:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@9
    JMP   .or_true@90
 .lb_skip@9:
    LDA   #$00
-   INY
+   LDY   #$2E
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -6656,10 +6433,9 @@ try_guard_move_right:
    ADC   #$01
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$39
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -6679,8 +6455,7 @@ try_guard_move_right:
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
-   LDY   #$3C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3E
    STA   (FP),Y
    STA   DPTR+1
@@ -6712,11 +6487,9 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@90
    LDA   #$00
-   INY
+   LDY   #$44
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6731,8 +6504,6 @@ try_guard_move_right:
 .or_end@91:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@96
 
    ; epilogue
@@ -6774,8 +6545,7 @@ try_guard_move_right:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@120
    EOR   #$80
@@ -6784,15 +6554,13 @@ try_guard_move_right:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@98
    JSR   guard_drop_gold
    SEC
@@ -6898,8 +6666,7 @@ try_guard_move_right:
    STA   (FP),Y
    LDY   #$55
    LDA   (FP),Y
-   LDY   #$5A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5C
    STA   (FP),Y
    STA   DPTR+1
@@ -6931,11 +6698,9 @@ try_guard_move_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@100
    LDA   #$0A
-   INY
+   LDY   #$62
    STA   (FP),Y
    LDA   #$0C
    INY
@@ -6947,13 +6712,11 @@ try_guard_move_right:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$0A
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$63
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0C
+   INY
    STA   (SSP),Y
    JSR   inc_guard_anim_state
    JMP   .if_end@99
@@ -6971,13 +6734,11 @@ try_guard_move_right:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$65
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$09
+   INY
    STA   (SSP),Y
    JSR   inc_guard_anim_state
 .if_end@99:
@@ -7047,8 +6808,6 @@ guard_take_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
    LDY   #$02
    LDA   (FP),Y
@@ -7066,8 +6825,6 @@ guard_take_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@3
    LDY   #$02
    LDA   (FP),Y
@@ -7085,8 +6842,6 @@ guard_take_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@4
    LDY   #$02
    LDA   (FP),Y
@@ -7104,8 +6859,6 @@ guard_take_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@5
    JMP   .switch@1_break
 .case@2:
@@ -7182,10 +6935,8 @@ move_guard:
    LDA   (FP),Y
    LDY   #$02
    CMP   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@131
    EOR   #$80
 .cmp_novf@131:
@@ -7199,11 +6950,9 @@ move_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@101
    LDA   #$01
-   INY
+   LDY   #$08
    STA   (FP),Y
    STA   GUARD_NUM
 .if_end@101:
@@ -7231,8 +6980,7 @@ move_guard:
    DEY
    LDA   (FP),Y
    CMP   #$0D
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@132
    EOR   #$80
@@ -7241,18 +6989,16 @@ move_guard:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@105
    LDA   GUARD_NUM
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7285,8 +7031,6 @@ move_guard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@11
    JSR   draw_guard
 .lb_skip@11:
@@ -7301,8 +7045,7 @@ move_guard:
    DEY
    LDA   (FP),Y
    CMP   #$07
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@135
    EOR   #$80
@@ -7311,15 +7054,13 @@ move_guard:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$1A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@108
    JSR   erase_guard
    LDA   GUARD_GOLD_TIMER
@@ -7334,10 +7075,9 @@ move_guard:
    SBC   #$07
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7433,8 +7173,6 @@ pseudo_distance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@13
    JMP   .if_end@111
 .lb_skip@13:
@@ -7455,10 +7193,8 @@ pseudo_distance:
    LDA   (FP),Y
    LDY   #$09
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@138
    EOR   #$80
 .cmp_novf@138:
@@ -7466,15 +7202,13 @@ pseudo_distance:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@112
    LDY   #$36
    LDA   (FP),Y
@@ -7496,11 +7230,9 @@ pseudo_distance:
    SBC   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$10
-   SBC   (FP),Y
-   LDY   #$12
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7547,11 +7279,9 @@ pseudo_distance:
    SBC   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$17
-   SBC   (FP),Y
-   LDY   #$19
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7595,10 +7325,8 @@ pseudo_distance:
    LDA   (FP),Y
    LDY   #$1B
    CMP   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$1C
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@139
    EOR   #$80
 .cmp_novf@139:
@@ -7612,8 +7340,6 @@ pseudo_distance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@113
    LDY   #$35
    LDA   (FP),Y
@@ -7635,11 +7361,9 @@ pseudo_distance:
    SBC   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$24
-   SBC   (FP),Y
-   LDY   #$26
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7697,11 +7421,9 @@ pseudo_distance:
    SBC   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$2D
-   SBC   (FP),Y
-   LDY   #$2F
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7823,8 +7545,7 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0F
    STA   (FP),Y
    STA   DPTR+1
@@ -7856,8 +7577,6 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@114
    LDY   #$8C
    LDA   (FP),Y
@@ -7916,13 +7635,11 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@18
    JMP   .and_false@115
 .lb_skip@18:
    LDA   #$00
-   INY
+   LDY   #$1C
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -7970,10 +7687,9 @@ guard_find_candidate_row_above:
    SBC   #$01
    LDY   #$26
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$27
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7993,8 +7709,7 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
-   LDY   #$2A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2C
    STA   (FP),Y
    STA   DPTR+1
@@ -8071,10 +7786,9 @@ guard_find_candidate_row_above:
    SBC   #$01
    LDY   #$39
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$3A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -8094,8 +7808,7 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    LDY   #$36
    LDA   (FP),Y
-   LDY   #$3D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3F
    STA   (FP),Y
    STA   DPTR+1
@@ -8127,11 +7840,9 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@117
    LDA   #$00
-   INY
+   LDY   #$45
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -8146,11 +7857,9 @@ guard_find_candidate_row_above:
 .or_end@118:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@115
    LDA   #$01
-   INY
+   LDY   #$47
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8165,8 +7874,6 @@ guard_find_candidate_row_above:
 .and_end@116:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@119
    LDY   #$8C
    LDA   (FP),Y
@@ -8185,10 +7892,8 @@ guard_find_candidate_row_above:
    LDA   (FP),Y
    LDY   #$49
    CMP   (FP),Y
-   LDY   #$4C
-   LDA   (FP),Y
-   LDY   #$4A
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@146
    EOR   #$80
 .cmp_novf@146:
@@ -8203,8 +7908,6 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@120
    LDY   #$8C
    LDA   (FP),Y
@@ -8253,13 +7956,11 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@16
    JMP   .and_false@121
 .lb_skip@16:
    LDA   #$00
-   INY
+   LDY   #$53
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -8307,10 +8008,9 @@ guard_find_candidate_row_above:
    ADC   #$01
    LDY   #$5D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$5E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -8330,8 +8030,7 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    LDY   #$5A
    LDA   (FP),Y
-   LDY   #$61
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$63
    STA   (FP),Y
    STA   DPTR+1
@@ -8408,10 +8107,9 @@ guard_find_candidate_row_above:
    ADC   #$01
    LDY   #$70
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$71
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -8431,8 +8129,7 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    LDY   #$6D
    LDA   (FP),Y
-   LDY   #$74
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$76
    STA   (FP),Y
    STA   DPTR+1
@@ -8464,11 +8161,9 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@123
    LDA   #$00
-   INY
+   LDY   #$7C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -8483,11 +8178,9 @@ guard_find_candidate_row_above:
 .or_end@124:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@121
    LDA   #$01
-   INY
+   LDY   #$7E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -8502,8 +8195,6 @@ guard_find_candidate_row_above:
 .and_end@122:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@125
    LDY   #$8C
    LDA   (FP),Y
@@ -8522,10 +8213,8 @@ guard_find_candidate_row_above:
    LDA   (FP),Y
    LDY   #$80
    CMP   (FP),Y
-   LDY   #$83
-   LDA   (FP),Y
-   LDY   #$81
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@151
    EOR   #$80
 .cmp_novf@151:
@@ -8540,8 +8229,6 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@126
    LDY   #$8C
    LDA   (FP),Y
@@ -8589,8 +8276,6 @@ guard_find_candidate_row_above:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@14
    JMP   .loop@6_start
 .lb_skip@14:
@@ -8663,13 +8348,11 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@24
    JMP   .loop@7_break
 .lb_skip@24:
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -8687,10 +8370,9 @@ guard_find_candidate_row_below:
    ADC   #$01
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -8745,8 +8427,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$13
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$15
    STA   (FP),Y
    STA   DPTR+1
@@ -8780,8 +8461,6 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@128
    LDY   #$17
    LDA   (FP),Y
@@ -8806,11 +8485,9 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@128
    LDA   #$00
-   INY
+   LDY   #$20
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -8825,8 +8502,6 @@ guard_find_candidate_row_below:
 .or_end@129:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@130
    LDY   #$B5
    LDA   (FP),Y
@@ -8852,7 +8527,7 @@ guard_find_candidate_row_below:
    RTS
 .if_end@130:
    LDA   #$00
-   INY
+   LDY   #$22
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -8912,8 +8587,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
-   LDY   #$2E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$30
    STA   (FP),Y
    STA   DPTR+1
@@ -8944,8 +8618,6 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@23
    JMP   .loop@7_continue
 .lb_skip@23:
@@ -8975,13 +8647,11 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@22
    JMP   .if_end@132
 .lb_skip@22:
    LDA   #$00
-   INY
+   LDY   #$3B
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -9029,10 +8699,9 @@ guard_find_candidate_row_below:
    SBC   #$01
    LDY   #$45
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$46
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -9052,8 +8721,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y
-   LDY   #$49
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4B
    STA   (FP),Y
    STA   DPTR+1
@@ -9085,8 +8753,6 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@134
    LDY   #$B5
    LDA   (FP),Y
@@ -9105,10 +8771,8 @@ guard_find_candidate_row_below:
    LDA   (FP),Y
    LDY   #$53
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$54
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@166
    EOR   #$80
 .cmp_novf@166:
@@ -9116,15 +8780,13 @@ guard_find_candidate_row_below:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$55
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@21
    JMP   .if_end@133
 .lb_skip@21:
@@ -9164,10 +8826,9 @@ guard_find_candidate_row_below:
    ADC   #$01
    LDY   #$59
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$5A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -9194,10 +8855,9 @@ guard_find_candidate_row_below:
    ADC   #$01
    LDY   #$60
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$61
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -9240,10 +8900,9 @@ guard_find_candidate_row_below:
    SBC   #$01
    LDY   #$68
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$69
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -9263,8 +8922,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$65
    LDA   (FP),Y
-   LDY   #$6C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$6E
    STA   (FP),Y
    STA   DPTR+1
@@ -9307,10 +8965,8 @@ guard_find_candidate_row_below:
    LDA   (FP),Y
    LDY   #$73
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$74
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@167
    EOR   #$80
 .cmp_novf@167:
@@ -9318,15 +8974,13 @@ guard_find_candidate_row_below:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$75
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@137
    LDY   #$B5
    LDA   (FP),Y
@@ -9364,8 +9018,7 @@ guard_find_candidate_row_below:
    DEY
    LDA   (FP),Y
    CMP   #$1B
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@168
    EOR   #$80
@@ -9373,20 +9026,18 @@ guard_find_candidate_row_below:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$79
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@20
    JMP   .and_false@138
 .lb_skip@20:
    LDA   #$00
-   INY
+   LDY   #$7B
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -9434,10 +9085,9 @@ guard_find_candidate_row_below:
    ADC   #$01
    LDY   #$85
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$86
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -9457,8 +9107,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$82
    LDA   (FP),Y
-   LDY   #$89
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$8B
    STA   (FP),Y
    STA   DPTR+1
@@ -9490,13 +9139,11 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@19
    JMP   .or_true@140
 .lb_skip@19:
    LDA   #$00
-   INY
+   LDY   #$91
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -9514,10 +9161,9 @@ guard_find_candidate_row_below:
    ADC   #$01
    LDY   #$95
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$96
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -9560,10 +9206,9 @@ guard_find_candidate_row_below:
    ADC   #$01
    LDY   #$9D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$9E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -9583,8 +9228,7 @@ guard_find_candidate_row_below:
    STA   (FP),Y
    LDY   #$9A
    LDA   (FP),Y
-   LDY   #$A1
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$A3
    STA   (FP),Y
    STA   DPTR+1
@@ -9626,11 +9270,9 @@ guard_find_candidate_row_below:
 .or_end@141:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@138
    LDA   #$01
-   INY
+   LDY   #$A8
    STA   (FP),Y
    LDA   #$00
    INY
@@ -9645,8 +9287,6 @@ guard_find_candidate_row_below:
 .and_end@139:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@142
    LDY   #$B5
    LDA   (FP),Y
@@ -9665,10 +9305,8 @@ guard_find_candidate_row_below:
    LDA   (FP),Y
    LDY   #$AC
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$AD
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@171
    EOR   #$80
 .cmp_novf@171:
@@ -9676,15 +9314,13 @@ guard_find_candidate_row_below:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$AE
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@143
    LDY   #$B5
    LDA   (FP),Y
@@ -9792,13 +9428,11 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@28
    JMP   .loop@8_break
 .lb_skip@28:
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -9846,10 +9480,9 @@ guard_left_col_limit:
    SBC   #$01
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -9869,8 +9502,7 @@ guard_left_col_limit:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$13
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$15
    STA   (FP),Y
    STA   DPTR+1
@@ -9904,8 +9536,6 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@144
    LDY   #$17
    LDA   (FP),Y
@@ -9930,11 +9560,9 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@144
    LDA   #$00
-   INY
+   LDY   #$20
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -9949,8 +9577,6 @@ guard_left_col_limit:
 .or_end@145:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@27
    JMP   .loop@8_break
 .lb_skip@27:
@@ -9987,8 +9613,6 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@149
    LDY   #$17
    LDA   (FP),Y
@@ -10013,11 +9637,9 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@149
    LDA   #$01
-   INY
+   LDY   #$2C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10032,8 +9654,6 @@ guard_left_col_limit:
 .and_end@150:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@147
    LDY   #$4B
    LDA   (FP),Y
@@ -10058,11 +9678,9 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@147
    LDA   #$01
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10077,13 +9695,11 @@ guard_left_col_limit:
 .and_end@148:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@26
    JMP   .loop@8_continue
 .lb_skip@26:
    LDA   #$00
-   INY
+   LDY   #$34
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -10101,10 +9717,9 @@ guard_left_col_limit:
    ADC   #$01
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$39
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -10159,8 +9774,7 @@ guard_left_col_limit:
    STA   (FP),Y
    LDY   #$3D
    LDA   (FP),Y
-   LDY   #$42
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$44
    STA   (FP),Y
    STA   DPTR+1
@@ -10198,8 +9812,6 @@ guard_left_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@25
    JMP   .loop@8_continue
 .lb_skip@25:
@@ -10273,13 +9885,11 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@32
    JMP   .loop@9_break
 .lb_skip@32:
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -10327,10 +9937,9 @@ guard_right_col_limit:
    ADC   #$01
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -10350,8 +9959,7 @@ guard_right_col_limit:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$13
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$15
    STA   (FP),Y
    STA   DPTR+1
@@ -10385,8 +9993,6 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@153
    LDY   #$17
    LDA   (FP),Y
@@ -10411,11 +10017,9 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@153
    LDA   #$00
-   INY
+   LDY   #$20
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -10430,8 +10034,6 @@ guard_right_col_limit:
 .or_end@154:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@31
    JMP   .loop@9_break
 .lb_skip@31:
@@ -10468,8 +10070,6 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@158
    LDY   #$17
    LDA   (FP),Y
@@ -10494,11 +10094,9 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@158
    LDA   #$01
-   INY
+   LDY   #$2C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10513,8 +10111,6 @@ guard_right_col_limit:
 .and_end@159:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@156
    LDY   #$4B
    LDA   (FP),Y
@@ -10539,11 +10135,9 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@156
    LDA   #$01
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #$00
    INY
@@ -10558,13 +10152,11 @@ guard_right_col_limit:
 .and_end@157:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@30
    JMP   .loop@9_continue
 .lb_skip@30:
    LDA   #$00
-   INY
+   LDY   #$34
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -10582,10 +10174,9 @@ guard_right_col_limit:
    ADC   #$01
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$39
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -10640,8 +10231,7 @@ guard_right_col_limit:
    STA   (FP),Y
    LDY   #$3D
    LDA   (FP),Y
-   LDY   #$42
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$44
    STA   (FP),Y
    STA   DPTR+1
@@ -10679,8 +10269,6 @@ guard_right_col_limit:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@29
    JMP   .loop@9_continue
 .lb_skip@29:
@@ -10747,25 +10335,21 @@ consider_move:
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@200
    EOR   #$80
 .cmp_novf@200:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@162
    LDY   #$09
    LDA   (FP),Y
@@ -10838,13 +10422,11 @@ consider_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@34
    JMP   .if_end@163
 .lb_skip@34:
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -10862,10 +10444,9 @@ consider_column:
    ADC   #$01
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -10920,8 +10501,7 @@ consider_column:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$13
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$15
    STA   (FP),Y
    STA   DPTR+1
@@ -10955,8 +10535,6 @@ consider_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@164
    LDY   #$17
    LDA   (FP),Y
@@ -10981,11 +10559,9 @@ consider_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@164
    LDA   #$01
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDA   #$00
    INY
@@ -11000,8 +10576,6 @@ consider_column:
 .and_end@165:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@166
    SEC
    LDA   SSP
@@ -11077,13 +10651,11 @@ consider_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@33
    JMP   .and_false@167
 .lb_skip@33:
    LDA   #$00
-   INY
+   LDY   #$28
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -11143,8 +10715,7 @@ consider_column:
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$34
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$36
    STA   (FP),Y
    STA   DPTR+1
@@ -11176,11 +10747,9 @@ consider_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@167
    LDA   #$01
-   INY
+   LDY   #$3C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -11195,8 +10764,6 @@ consider_column:
 .and_end@168:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@169
    SEC
    LDA   SSP
@@ -11351,8 +10918,7 @@ guard_can_cross:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0F
    STA   (FP),Y
    STA   DPTR+1
@@ -11386,8 +10952,6 @@ guard_can_cross:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@172
    LDY   #$11
    LDA   (FP),Y
@@ -11412,11 +10976,9 @@ guard_can_cross:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@172
    LDA   #$00
-   INY
+   LDY   #$1A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -11431,8 +10993,6 @@ guard_can_cross:
 .or_end@173:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@170
    LDY   #$41
    LDA   (FP),Y
@@ -11457,11 +11017,9 @@ guard_can_cross:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@170
    LDA   #$00
-   INY
+   LDY   #$20
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -11476,8 +11034,6 @@ guard_can_cross:
 .or_end@171:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@174
    LDA   #$01
 
@@ -11502,7 +11058,7 @@ guard_can_cross:
    RTS
 .if_end@174:
    LDA   #$00
-   INY
+   LDY   #$22
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -11520,10 +11076,9 @@ guard_can_cross:
    ADC   #$01
    LDY   #$26
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$27
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -11578,8 +11133,7 @@ guard_can_cross:
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   LDY   #$30
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$32
    STA   (FP),Y
    STA   DPTR+1
@@ -11612,8 +11166,6 @@ guard_can_cross:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@175
    LDY   #$11
    LDA   (FP),Y
@@ -11638,11 +11190,9 @@ guard_can_cross:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@175
    LDA   #$01
-   INY
+   LDY   #$3C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -11719,25 +11269,21 @@ guard_run_at_player:
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@221
    EOR   #$80
 .cmp_novf@221:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@37
    JMP   .if_end@177
 .lb_skip@37:
@@ -11782,11 +11328,9 @@ guard_run_at_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@178
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
 
    ; epilogue
@@ -11839,13 +11383,11 @@ guard_run_at_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@36
    JMP   .loop@10_start
 .lb_skip@36:
    LDA   #$02
-   INY
+   LDY   #$12
    STA   (FP),Y
 
    ; epilogue
@@ -11909,11 +11451,9 @@ guard_run_at_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@179
    LDA   #$00
-   INY
+   LDY   #$17
    STA   (FP),Y
 
    ; epilogue
@@ -11966,13 +11506,11 @@ guard_run_at_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@35
    JMP   .loop@11_start
 .lb_skip@35:
    LDA   #$01
-   INY
+   LDY   #$1E
    STA   (FP),Y
 
    ; epilogue
@@ -12084,8 +11622,7 @@ determine_guard_move:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$0F
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$11
    STA   (FP),Y
    STA   DPTR+1
@@ -12117,8 +11654,6 @@ determine_guard_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@180
    JSR   guard_in_hole
    LDY   #$17
@@ -12141,11 +11676,9 @@ determine_guard_move:
 .and_end@181:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@182
    LDA   #$03
-   INY
+   LDY   #$1A
    STA   (FP),Y
 
    ; epilogue
@@ -12198,8 +11731,6 @@ determine_guard_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@183
    SEC
    LDA   SSP
@@ -12240,8 +11771,6 @@ determine_guard_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@184
    LDY   #$22
    LDA   (FP),Y
@@ -12295,13 +11824,11 @@ determine_guard_move:
    LDA   (FP),Y
    INY
    STA   (SSP),Y
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$03
+   INY
    STA   (SSP),Y
    JSR   consider_column
    SEC
@@ -12353,11 +11880,9 @@ determine_guard_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@12_break
    LDA   #$01
-   INY
+   LDY   #$33
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -12376,13 +11901,10 @@ determine_guard_move:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$33
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$01
+   INY
    STA   (SSP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   consider_column
    LDY   #$2C
@@ -12446,11 +11968,9 @@ determine_guard_move:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@13_break
    LDA   #$02
-   INY
+   LDY   #$3F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -12469,13 +11989,10 @@ determine_guard_move:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$02
+   INY
    STA   (SSP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   consider_column
    LDY   #$38

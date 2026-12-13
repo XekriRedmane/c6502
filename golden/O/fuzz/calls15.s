@@ -5,9 +5,7 @@ DPTR	EQU	$24
 g0	EQU	$26
 __local_f3__0	EQU	$80
 __zpabi_f0__p0_0	EQU	$80
-__local_f3__1	EQU	$81
 __zpabi_f0__p0_1	EQU	$81
-__local_f3__2	EQU	$82
 __zpabi_f0__p0_2	EQU	$82
 __local_f3__3	EQU	$83
 __zpabi_f0__p0_3	EQU	$83
@@ -95,26 +93,11 @@ f3:
    JSR   udivmod8
    LDA   HARGS+2
    STA   __local_f3__3
-   LDA   #$00
-   EOR   #$01
-   SEC
-   SBC   #$01
-   STA   __local_f3__2
    LDA   g0
-   STA   __local_f3__1
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   STA   __local_f3__0
-   LDA   __local_f3__2
-   CMP   __local_f3__0
-   BNE   .cmp_true@2
-   LDA   __local_f3__3
+   BMI   .cmp_true@2
+   LDA   HARGS+2
    LDX   #$00
-   CMP   __local_f3__1
+   CMP   g0
    BEQ   .cmp_end@3
 .cmp_true@2:
    LDX   #$01
@@ -122,7 +105,7 @@ f3:
    STX   __local_f3__0
    LDA   __local_f3__3
    CMP   __local_f3__0
-   LDA   __local_f3__2
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80

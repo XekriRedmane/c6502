@@ -58,13 +58,10 @@ main:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   malloc
    LDY   #$07
@@ -149,8 +146,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -305,8 +300,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -356,9 +349,8 @@ main:
    LDA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$2F
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -476,17 +468,16 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$3F
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$3D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$41
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -494,7 +485,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -523,39 +514,24 @@ main:
    PLA
    RTS
 .if_end@3:
-   DEY
-   LDA   (FP),Y
-   LDY   #$43
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$43
-   LDA   (FP),Y
-   LDY   #$3D
    STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$3E
+   INY
    STA   (FP),Y
-   LDY   #$45
-   LDA   (FP),Y
-   LDY   #$3F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDY   #$3D
-   LDA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -585,7 +561,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

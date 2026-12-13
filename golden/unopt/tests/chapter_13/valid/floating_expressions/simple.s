@@ -43,31 +43,17 @@ main:
    LDA   #$40
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
-   STA   HARGS+6
-   INY
-   LDA   (FP),Y
-   STA   HARGS+7
    LDA   #$00
+   STA   HARGS
+   LDY   #$00
+   STY   HARGS+1
+   STY   HARGS+2
+   STY   HARGS+3
+   STY   HARGS+4
+   STY   HARGS+5
+   STA   HARGS+6
+   LDY   #$40
+   STY   HARGS+7
    STA   HARGS+8
    LDY   #$00
    STY   HARGS+9

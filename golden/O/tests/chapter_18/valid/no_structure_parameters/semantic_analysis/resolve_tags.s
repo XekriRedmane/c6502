@@ -285,9 +285,7 @@ test_cast:
    LDA   #$0A
    LDY   #$02
    STA   (__local_test_cast__0),Y
-   LDA   (__local_test_cast__0),Y
-   CMP   #$0A
-   BNE   .tail@0
+   SEC
 .if_end@6:
    JSR   copy_struct@run2
    STA   __local_test_cast__0

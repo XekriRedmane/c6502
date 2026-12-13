@@ -488,8 +488,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDY   #$7F
    LDA   (FP),Y
@@ -504,10 +502,9 @@ tune_player:
    SBC   #$01
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$14
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -537,8 +534,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDY   #$7F
    LDA   (FP),Y
@@ -553,10 +548,9 @@ tune_player:
    SBC   #$01
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$1C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -613,8 +607,7 @@ tune_player:
    DEY
    LDA   (FP),Y
    CMP   #$27
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6
    EOR   #$80
@@ -623,15 +616,13 @@ tune_player:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@12
    JMP   .if_else@4
 .lb_skip@12:
@@ -662,11 +653,8 @@ tune_player:
    AND   (FP),Y
    LDY   #$32
    STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$31
-   AND   (FP),Y
-   LDY   #$33
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
@@ -674,22 +662,18 @@ tune_player:
    EOR   (FP),Y
    LDY   #$34
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$33
-   EOR   (FP),Y
-   LDY   #$35
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$36
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$2C
+   LDA   (FP),Y
+   LDY   #$35
+   STA   (FP),Y
    LDA   TUNE_PC
    CLC
    ADC   #$01
-   INY
+   LDY   #$38
    STA   (FP),Y
    LDA   TUNE_PC+1
    ADC   #$00
@@ -730,8 +714,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@7
    SEC
    LDA   SSP
@@ -810,8 +792,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@10
    JMP   .case@8
 .lb_skip@10:
@@ -831,8 +811,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@9
    JMP   .case@9
 .lb_skip@9:
@@ -852,8 +830,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@8
    JMP   .case@10
 .lb_skip@8:
@@ -873,8 +849,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@7
    JMP   .case@11
 .lb_skip@7:
@@ -894,8 +868,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    JMP   .case@12
 .lb_skip@6:
@@ -915,8 +887,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@5
    JMP   .case@13
 .lb_skip@5:
@@ -936,8 +906,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@4
    JMP   .case@14
 .lb_skip@4:
@@ -957,8 +925,6 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@15
 .lb_skip@3:
@@ -1078,10 +1044,8 @@ tune_player:
    LDA   (FP),Y
    LDY   #$5A
    CMP   (FP),Y
-   LDY   #$5D
-   LDA   (FP),Y
-   LDY   #$5B
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@26
    EOR   #$80
 .cmp_novf@26:
@@ -1095,11 +1059,9 @@ tune_player:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDA   TUNE_LOOP_CTR
-   INY
+   LDY   #$60
    STA   (FP),Y
    LDA   TUNE_LOOP_CTR
    CLC
@@ -1155,15 +1117,11 @@ tune_player:
    AND   #$80
    LDY   #$6A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$6B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
 
    ; epilogue
@@ -1189,7 +1147,7 @@ tune_player:
    JMP   .if_end@12
 .lb_skip@1:
    LDA   BUTN
-   INY
+   LDY   #$6C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1201,15 +1159,11 @@ tune_player:
    AND   #$80
    LDY   #$6F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$70
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
 
    ; epilogue
@@ -1231,7 +1185,7 @@ tune_player:
    RTS
 .if_end@13:
    LDA   #$01
-   INY
+   LDY   #$71
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
@@ -1248,15 +1202,11 @@ tune_player:
    AND   #$80
    LDY   #$75
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$76
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
 
    ; epilogue

@@ -21,7 +21,6 @@ main:
    STA   __local_main__sum_1
    STA   __local_main__i_0
    STA   __local_main__i_1
-   BEQ   .loop@0_start
 .main@rot@0:
    INC   __local_main__i_0
    BNE   .inc_done@0

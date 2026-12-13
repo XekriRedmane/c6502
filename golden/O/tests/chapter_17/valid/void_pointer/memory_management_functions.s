@@ -94,7 +94,6 @@ main:
    STA   __local_main__i_0
    LDY   #$00
    STY   __local_main__i_1
-   BEQ   .loop@1_start
 .main@rot@0:
    LDA   #$00
    CMP   __local_main__i_1

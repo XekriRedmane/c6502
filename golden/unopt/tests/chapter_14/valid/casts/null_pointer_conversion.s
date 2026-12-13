@@ -32,13 +32,9 @@ expect_null_param:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$02
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$07
+   DEY
    LDA   (FP),Y
-   LDY   #$01
-   CMP   (FP),Y
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
@@ -230,7 +226,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -273,10 +269,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -340,8 +333,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -400,8 +391,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -433,7 +422,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -467,12 +456,10 @@ main:
 .cond_end@8:
    LDY   #$1C
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$1B
+   LDA   #$00
+   DEY
    STA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@9
    LDX   #$00
    LDA   #$08
@@ -488,7 +475,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY
@@ -515,7 +502,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY

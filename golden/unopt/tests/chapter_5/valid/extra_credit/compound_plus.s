@@ -34,22 +34,16 @@ main:
    ADC   #$04
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
+   LDA   #$04
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDX   #$00
 
    ; epilogue
    PHA

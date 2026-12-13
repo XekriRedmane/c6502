@@ -33,19 +33,14 @@ target:
    STA   (FP),Y
    LDA   #$04
    SEC
-   DEY
-   SBC   (FP),Y
-   LDY   #$03
+   SBC   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   SBC   #$00
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
+   LDA   #$00
    BEQ   .if_end@0
    LDA   #$03
    LDY   #$01
@@ -69,38 +64,29 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$0A
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .if_end@1:
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$04
    CLC
    ADC   #$05
    LDY   #$09
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
+   LDA   #$09
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDX   #$00
 
    ; epilogue
    PHA

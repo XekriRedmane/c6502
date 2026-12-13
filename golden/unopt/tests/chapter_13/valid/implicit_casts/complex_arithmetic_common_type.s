@@ -36,15 +36,13 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$CE
+   DEY
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$FF
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@0
@@ -59,24 +57,20 @@ main:
    STA   (FP),Y
    LDA   ul
    CLC
-   LDY   #$05
-   ADC   (FP),Y
-   LDY   #$09
+   ADC   #$CE
+   INY
    STA   (FP),Y
    LDA   ul+1
-   LDY   #$06
-   ADC   (FP),Y
-   LDY   #$0A
+   ADC   #$FF
+   INY
    STA   (FP),Y
    LDA   ul+2
-   LDY   #$07
-   ADC   (FP),Y
-   LDY   #$0B
+   ADC   #$FF
+   INY
    STA   (FP),Y
    LDA   ul+3
-   LDY   #$08
-   ADC   (FP),Y
-   LDY   #$0C
+   ADC   #$FF
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y

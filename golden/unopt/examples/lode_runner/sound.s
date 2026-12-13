@@ -296,11 +296,9 @@ beep:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@2_break
    LDA   #$80
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -414,8 +412,6 @@ play_note:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDY   #$13
    LDA   (FP),Y
@@ -445,11 +441,9 @@ play_note:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -464,8 +458,6 @@ play_note:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
 
    ; epilogue
@@ -641,8 +633,6 @@ load_sound_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@6_break
 .lb_skip@1:
@@ -782,8 +772,6 @@ play_sound:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_end@5
 .lb_skip@2:
@@ -875,10 +863,8 @@ play_sound:
    LDA   (FP),Y
    LDY   #$10
    CMP   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$11
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:
@@ -892,11 +878,9 @@ play_sound:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDA   FRAME_PERIOD
-   INY
+   LDY   #$1A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -928,11 +912,9 @@ play_sound:
    SBC   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$21
-   SBC   (FP),Y
-   LDY   #$23
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1033,10 +1015,9 @@ play_sound:
    ADC   #$02
    LDY   #$2C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$2D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1060,9 +1041,8 @@ play_sound:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   play_note
    LDA   FALL_PITCH

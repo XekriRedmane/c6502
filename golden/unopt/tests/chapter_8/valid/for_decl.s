@@ -40,9 +40,8 @@ main:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$9C
+   DEY
    STA   (FP),Y
 .loop@0_start:
    LDA   #$00
@@ -64,8 +63,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDY   #$01
    LDA   (FP),Y

@@ -341,8 +341,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@13:
    LDA   __zpabi_check__v0_0
    ORA   __zpabi_check__v0_1

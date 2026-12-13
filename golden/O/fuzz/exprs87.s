@@ -449,13 +449,8 @@ check:
 .lnot_true@17:
    LDA   #$01
 .lnot_end@18:
-   STA   __local_check__r_2
    LDY   #$00
-   TYA
-   EOR   #$04
-   SEC
-   SBC   #$04
-   ORA   __local_check__r_2
+   ORA   #$00
    BEQ   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$40

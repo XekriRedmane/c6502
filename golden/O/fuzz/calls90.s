@@ -263,18 +263,13 @@ f2:
    JSR   f3@run1
    AND   g0
    EOR   #$FF
-   STA   __local_f2__1
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_f2__0
-   LDY   #$00
-   LDA   (__local_f2__pp),Y
    CLC
-   ADC   __local_f2__1
+   LDY   #$00
+   ADC   (__local_f2__pp),Y
    TAX
    INY
    LDA   (__local_f2__pp),Y
-   ADC   __local_f2__0
+   ADC   #$FF
    STA   (__local_f2__pp),Y
    TXA
    DEY

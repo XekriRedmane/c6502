@@ -60,6 +60,7 @@ __local_f3__p0_0	EQU	$B1
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f3 section=.text local=true zero=false
+; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -338,10 +339,7 @@ f3:
    LDA   __local_f3__p0_1
    STA   HARGS+3
    LDA   __local_f3__2
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   JSR   sdivmod16
+   JSR   f3@run0
    LDA   HARGS+6
    ORA   HARGS+7
    BNE   .or_true@1
@@ -358,6 +356,14 @@ f3:
    PLA
    TAX
    RTS
+
+f3@run0:
+   SUBROUTINE
+
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   JMP   sdivmod16
 
 f2:
    SUBROUTINE
@@ -518,10 +524,7 @@ f0:
    TYA
    STA   HARGS+3
    LDA   __local_f0__5
-   STA   HARGS
-   LDA   __local_f0__4
-   STA   HARGS+1
-   JSR   sdivmod16
+   JSR   f3@run0
    LDA   __zpabi_f0__py
    CLC
    ADC   HARGS+6

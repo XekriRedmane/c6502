@@ -434,13 +434,10 @@ f21:
    ORA   __local_f21__2
    ORA   __local_f21__1
    BEQ   .if_end@2
-   LDA   __local_f21__w27
-   BEQ   .and_false@3
-   LDA   #$01
+   LDA   #$00
 .and_false@3:
 .and_end@4:
    STA   __zpabi_f6__p7_0
-   LDA   #$00
    STA   __zpabi_f6__p7_1
    STA   __zpabi_f6__p7_2
    STA   __zpabi_f6__p7_3
@@ -545,6 +542,15 @@ f21:
    LDY   #$00
    LDA   (gp5),Y
    EOR   #$81
+   TAX
+   INY
+   LDA   (gp5),Y
+   PHA
+   TXA
+   DEY
+   STA   (gp5),Y
+   PLA
+   INY
    STA   (gp5),Y
    JMP   .switch@8_break
 

@@ -99,6 +99,7 @@ main:
    LDA   __local_main__y_2
    CMP   #$FF
    BNE   .jcmp_skip@0
+   SEC
    LDA   __local_main__y_0
    CMP   #$FF
    BEQ   .vthread@0

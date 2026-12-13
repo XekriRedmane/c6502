@@ -317,42 +317,28 @@ main:
    LDA   #$40
    STA   HARGS+15
    JSR   ddiv
-   LDA   HARGS+17
-   TAX
-   LDA   HARGS+18
-   PHA
-   LDA   HARGS+19
-   STA   __local_main__4
-   LDA   HARGS+20
-   STA   __local_main__3
-   LDA   HARGS+21
-   STA   __local_main__2
-   LDA   HARGS+22
-   STA   __local_main__1
-   LDA   HARGS+23
-   STA   __local_main__0
    LDA   HARGS+16
    LDY   #$00
    STA   (__local_main__8),Y
-   TXA
+   LDA   HARGS+17
    INY
    STA   (__local_main__8),Y
-   PLA
+   LDA   HARGS+18
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__4
+   LDA   HARGS+19
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__3
+   LDA   HARGS+20
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__2
+   LDA   HARGS+21
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__1
+   LDA   HARGS+22
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__0
+   LDA   HARGS+23
    INY
    STA   (__local_main__8),Y
    LDA   __local_main__si+7
@@ -605,9 +591,9 @@ main:
    LDY   #$08
    LDA   (__local_main__8),Y
    BNE   .main@jthread@1
-   LDY   #$0A
+   INY
    LDA   (__local_main__8),Y
-   DEY
+   INY
    ORA   (__local_main__8),Y
    BEQ   .if_end@12
 .main@jthread@1:

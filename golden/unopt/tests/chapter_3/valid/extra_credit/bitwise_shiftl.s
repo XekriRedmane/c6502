@@ -35,17 +35,16 @@ main:
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$46
    ASL
+   DEY
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    ROL
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$8C
 
    ; epilogue
    PHA
@@ -58,7 +57,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY

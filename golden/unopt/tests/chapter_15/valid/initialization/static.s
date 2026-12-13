@@ -119,8 +119,6 @@ check_double_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -242,8 +240,6 @@ check_double_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -366,8 +362,6 @@ check_double_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -383,7 +377,7 @@ check_double_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2B
    LDA   (FP),Y
    TAX
    INY
@@ -410,7 +404,7 @@ check_double_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2B
    LDA   (FP),Y
    TAX
    INY
@@ -511,8 +505,6 @@ check_uint_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -686,8 +678,6 @@ check_uint_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -833,8 +823,6 @@ check_uint_arr:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$07
@@ -850,7 +838,7 @@ check_uint_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2F
    LDA   (FP),Y
    TAX
    INY
@@ -877,7 +865,7 @@ check_uint_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2F
    LDA   (FP),Y
    TAX
    INY
@@ -935,8 +923,6 @@ check_long_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -1188,8 +1174,6 @@ check_ulong_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    LDA   #$09
@@ -1312,8 +1296,6 @@ check_ulong_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    LDA   #$0A
@@ -1437,8 +1419,6 @@ check_ulong_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDX   #$00
    LDA   #$0B
@@ -1562,8 +1542,6 @@ check_ulong_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    LDX   #$00
    LDA   #$0C
@@ -1579,7 +1557,7 @@ check_ulong_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$39
    LDA   (FP),Y
    TAX
    INY
@@ -1606,7 +1584,7 @@ check_ulong_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$39
    LDA   (FP),Y
    TAX
    INY

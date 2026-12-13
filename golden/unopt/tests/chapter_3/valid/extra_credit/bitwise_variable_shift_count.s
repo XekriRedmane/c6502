@@ -70,16 +70,14 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   TAX
+   LDX   #$03
    BEQ   .shift_done@3
 .shift_loop@2:
-   LDY   #$08
-   LDA   (FP),Y
+   LDA   #$00
    ASL
-   LDA   (FP),Y
+   LDA   #$00
    ROR
+   LDY   #$08
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -97,8 +95,7 @@ main:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    TAX

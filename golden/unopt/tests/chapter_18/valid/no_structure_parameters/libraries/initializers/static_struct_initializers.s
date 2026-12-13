@@ -134,11 +134,9 @@ test_uninitialized:
 .or_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #<uninitialized
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #>uninitialized
    INY
@@ -190,11 +188,9 @@ test_uninitialized:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #<uninitialized
-   INY
+   LDY   #$1C
    STA   (FP),Y
    LDA   #>uninitialized
    INY
@@ -247,11 +243,9 @@ test_uninitialized:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #<uninitialized
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #>uninitialized
    INY
@@ -304,11 +298,9 @@ test_uninitialized:
 .or_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #<uninitialized
-   INY
+   LDY   #$2E
    STA   (FP),Y
    LDA   #>uninitialized
    INY
@@ -357,8 +349,6 @@ test_uninitialized:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    TXA
@@ -374,7 +364,7 @@ test_uninitialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$36
    LDA   (FP),Y
    TAX
    INY
@@ -401,7 +391,7 @@ test_uninitialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$36
    LDA   (FP),Y
    TAX
    INY
@@ -514,13 +504,11 @@ test_partially_initialized:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .or_true@11
 .lb_skip@0:
    LDA   #<partial
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #>partial
    INY
@@ -604,8 +592,6 @@ test_partially_initialized:
 .or_end@12:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    LDX   #$00
    TXA
@@ -635,7 +621,7 @@ test_partially_initialized:
    RTS
 .if_end@13:
    LDA   #<partial
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #>partial
    INY
@@ -725,11 +711,9 @@ test_partially_initialized:
 .or_end@19:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@16
    LDA   #<partial
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #>partial
    INY
@@ -782,11 +766,9 @@ test_partially_initialized:
 .or_end@17:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@14
    LDA   #<partial
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #>partial
    INY
@@ -835,8 +817,6 @@ test_partially_initialized:
 .or_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@20
    LDX   #$00
    TXA
@@ -852,7 +832,7 @@ test_partially_initialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$3A
    LDA   (FP),Y
    TAX
    INY
@@ -879,7 +859,7 @@ test_partially_initialized:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$3A
    LDA   (FP),Y
    TAX
    INY
@@ -992,13 +972,11 @@ test_partial_inner_init:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .or_true@25
 .lb_skip@1:
    LDA   #<partial_with_array
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1082,11 +1060,9 @@ test_partial_inner_init:
 .or_end@26:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@23
    LDA   #<partial_with_array
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1141,11 +1117,9 @@ test_partial_inner_init:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@23
    LDA   #$00
-   INY
+   LDY   #$24
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1160,11 +1134,9 @@ test_partial_inner_init:
 .or_end@24:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@21
    LDA   #<partial_with_array
-   INY
+   LDY   #$26
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1210,11 +1182,9 @@ test_partial_inner_init:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@21
    LDA   #$00
-   INY
+   LDY   #$2E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1229,8 +1199,6 @@ test_partial_inner_init:
 .or_end@22:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@27
    LDX   #$00
    TXA
@@ -1260,7 +1228,7 @@ test_partial_inner_init:
    RTS
 .if_end@27:
    LDA   #<partial_with_array
-   INY
+   LDY   #$30
    STA   (FP),Y
    LDA   #>partial_with_array
    INY
@@ -1351,8 +1319,6 @@ test_partial_inner_init:
 .or_end@29:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@30
    LDX   #$00
    TXA
@@ -1368,7 +1334,7 @@ test_partial_inner_init:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$40
    LDA   (FP),Y
    TAX
    INY
@@ -1395,7 +1361,7 @@ test_partial_inner_init:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$40
    LDA   (FP),Y
    TAX
    INY
@@ -1508,11 +1474,9 @@ test_implicit_conversion:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@39
    LDA   #<converted
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1561,11 +1525,9 @@ test_implicit_conversion:
 .or_end@40:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@37
    LDA   #<converted
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1620,11 +1582,9 @@ test_implicit_conversion:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@37
    LDA   #$00
-   INY
+   LDY   #$20
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1639,13 +1599,9 @@ test_implicit_conversion:
 .or_end@38:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@3
-   JMP   .or_true@35
-.lb_skip@3:
+   BNE   .or_true@35
    LDA   #<converted
-   INY
+   LDY   #$22
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1701,11 +1657,9 @@ test_implicit_conversion:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@35
    LDA   #$00
-   INY
+   LDY   #$2D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1720,13 +1674,9 @@ test_implicit_conversion:
 .or_end@36:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@2
-   JMP   .or_true@33
-.lb_skip@2:
+   BNE   .or_true@33
    LDA   #<converted
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1782,11 +1732,9 @@ test_implicit_conversion:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@33
    LDA   #$00
-   INY
+   LDY   #$3A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1801,11 +1749,9 @@ test_implicit_conversion:
 .or_end@34:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@31
    LDA   #<converted
-   INY
+   LDY   #$3C
    STA   (FP),Y
    LDA   #>converted
    INY
@@ -1851,11 +1797,9 @@ test_implicit_conversion:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@31
    LDA   #$00
-   INY
+   LDY   #$44
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1870,8 +1814,6 @@ test_implicit_conversion:
 .or_end@32:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@41
    LDX   #$00
    TXA
@@ -1887,7 +1829,7 @@ test_implicit_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$46
    LDA   (FP),Y
    TAX
    INY
@@ -1914,7 +1856,7 @@ test_implicit_conversion:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$46
    LDA   (FP),Y
    TAX
    INY

@@ -113,8 +113,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    LDY   #$0D
    LDA   (FP),Y
@@ -134,10 +132,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    CMP   #$02
    BEQ   .cmp_true@2
@@ -153,8 +149,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .case@2
 .lb_skip@1:

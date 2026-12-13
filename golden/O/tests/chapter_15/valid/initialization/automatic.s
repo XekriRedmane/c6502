@@ -46,11 +46,8 @@ __local_test_non_constant__arr_20	EQU	$9B
 __local_test_non_constant__arr_19	EQU	$9C
 __local_test_non_constant__arr_18	EQU	$9D
 __local_test_non_constant__arr_17	EQU	$9E
-__local_test_type_conversion__arr_15	EQU	$9E
 __local_test_non_constant__arr_16	EQU	$9F
 __local_test_non_constant__arr_15	EQU	$A0
-__local_test_type_conversion__arr_9	EQU	$A4
-__local_test_type_conversion__arr_8	EQU	$A5
 __local_test_non_constant__arr_31	EQU	$B0
 __local_test_non_constant__arr_30	EQU	$B1
 __local_test_non_constant__arr_29	EQU	$B2
@@ -501,19 +498,6 @@ test_type_conversion:
    LDA   #$FF
    INY
    STA   (__local_test_type_conversion__ptr),Y
-   DEY
-   LDA   (__local_test_type_conversion__ptr),Y
-   STA   __local_test_type_conversion__arr_8
-   INY
-   LDA   (__local_test_type_conversion__ptr),Y
-   STA   __local_test_type_conversion__arr_9
-   BMI   .sx_neg@8
-   LDA   #$00
-   BEQ   .sx_done@9
-.sx_neg@8:
-   LDA   #$FF
-.sx_done@9:
-   STA   __local_test_type_conversion__arr_15
    LDA   #$00
    DEY
    SEC
@@ -548,9 +532,7 @@ test_type_conversion:
    LDA   #$CA
    SEC
    TYA
-   LDA   __local_test_type_conversion__arr_15
-   BNE   .and_false@23
-   CLC
+   LDA   #$FF
 .and_false@23:
    TYA
    TAX

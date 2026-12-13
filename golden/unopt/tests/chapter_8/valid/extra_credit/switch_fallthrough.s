@@ -41,48 +41,38 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$04
    BEQ   .cond_else@0
+   LDA   #$09
    INY
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   #$07
-   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.cond_end@1:
-   DEY
-   LDA   (FP),Y
+   JMP   .vthread@0
+.cond_else@0:
+   LDA   #$07
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #$09
    BEQ   .cmp_true@0
+.vthread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$09
    CMP   #$07
    BEQ   .cmp_true@2
    LDA   #$00
@@ -90,18 +80,14 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@2
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$09
    CMP   #$09
    BEQ   .cmp_true@4
    LDA   #$00
@@ -109,15 +95,12 @@ main:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@3
    LDY   #$07
    LDA   (FP),Y
@@ -181,29 +164,23 @@ main:
    INY
    STA   (FP),Y
 .case@4:
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$02
    CLC
    ADC   #$04
    LDY   #$11
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$06
+   DEY
    STA   (FP),Y
 .switch@0_break:
-   LDY   #$06
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$06
 
    ; epilogue
    PHA

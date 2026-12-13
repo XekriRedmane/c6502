@@ -287,12 +287,16 @@ TEST_CASE("remat: TestRematCost.test_kept_when_too_many_reads_would_take_the_lon
       "])\n");
 }
 
+// `o` is a static whose address the unit doesn't take. By the alias
+// query, a store to a name the unit doesn't declare may reach `arr,X`,
+// which would keep the slot.
 TEST_CASE("remat: TestRematCost.test_rewritten_when_its_reads_all_go") {
   check_pass_case(
       "remat",
       "{\"args\": [], \"kwargs\": {\"zp_slot_symbols\": {\"dict\": [[\"__local_f__0\", 128]]}}}",
       "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
       "Program([\n"
+      "  StaticVariable(\"o\" false [ZeroInit(1)])\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
@@ -304,6 +308,7 @@ TEST_CASE("remat: TestRematCost.test_rewritten_when_its_reads_all_go") {
       "  ])\n"
       "])\n",
       "Program([\n"
+      "  StaticVariable(\"o\" false [ZeroInit(1)])\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"

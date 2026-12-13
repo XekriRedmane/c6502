@@ -359,6 +359,8 @@ check:
    LDA   #$01
 .cmp_end@24:
    EOR   __local_check__0
+   LDX   #$00
+   ORA   #$00
    BEQ   .check@ssa_block@9
    LDA   v2
    BNE   .if_end@20
@@ -367,7 +369,6 @@ check:
    ORA   #$40
    STA   __local_check__fail
 .if_end@20:
-   TYA
    LDA   __local_check__fail
    RTS
 

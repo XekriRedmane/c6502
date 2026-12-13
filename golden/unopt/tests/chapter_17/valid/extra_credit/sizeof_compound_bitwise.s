@@ -48,21 +48,17 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$61
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$79
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$FE
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDA   #$01
    CMP   #$01
@@ -74,10 +70,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .cmp_true@2
    LDX   #$00
    LDA   #$01
@@ -112,10 +105,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@4
    LDX   #$00
    LDA   #$02
@@ -144,7 +134,6 @@ main:
    PLA
    RTS
 .cmp_true@4:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
@@ -257,7 +246,7 @@ main:
    LDA   @0.sc
    INY
    STA   (FP),Y
-   LDA   @0.sc
+   ORA   #$00
    BMI   .sx_neg@10
    LDA   #$00
    JMP   .sx_done@11

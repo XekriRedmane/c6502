@@ -61,8 +61,6 @@ sfx_tone:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@1_continue
    LDA   sfx_click_ptr
    STA   DPTR
@@ -100,8 +98,6 @@ sfx_tone:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -114,7 +110,7 @@ sfx_tone:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY

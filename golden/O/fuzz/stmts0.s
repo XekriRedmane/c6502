@@ -36,11 +36,13 @@ __local_mix__2	EQU	$92
 ; item fin0@tail0 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@tail0@run1 section=.text local=true zero=false
+; item fin0@tail0@run3 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; item main@run2 section=.text local=true zero=false
+; item main@run1 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item g1 section=.data local=false zero=false
 ; item g3 section=.data local=false zero=false
@@ -86,7 +88,7 @@ fin0:
 fin0@tail0:
    SUBROUTINE
 
-   JSR   fin0@tail0@run1
+   JSR   fin0@tail0@run3
    STA   __zpabi_mix__v_3
    JMP   mix
 
@@ -120,7 +122,7 @@ mix:
    STA   acc+1
    RTS
 
-fin0@tail0@run1:
+fin0@tail0@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
@@ -170,7 +172,7 @@ fin2:
    SUBROUTINE
 
    LDA   gs6+1
-   JSR   fin0@tail0@run1
+   JSR   fin0@tail0@run3
    JSR   fin0@run0
    LDA   gs6+2
    JMP   fin0@tail0
@@ -266,9 +268,20 @@ main:
    LDA   __local_main__1
    ADC   #$00
    JSR   fin0@run0
+   JSR   main@run1
+   PHA
+   LDY   #$03
+   LDA   (gp7),Y
+   STA   __local_main__0
    LDY   #$00
    LDA   (gp7),Y
    ORA   #$81
+   JSR   main@run2
+   PLA
+   LDY   #$02
+   STA   (gp7),Y
+   LDA   __local_main__0
+   INY
    STA   (gp7),Y
    LDA   g2
    CLC
@@ -298,26 +311,37 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BEQ   .if_else@5
+   JSR   main@run1
+   PHA
+   LDY   #$03
+   LDA   (gp7),Y
+   STA   __local_main__0
    LDA   #$FF
-   LDY   #$00
+   JSR   main@run2
+   PLA
+   LDY   #$02
+   STA   (gp7),Y
+   LDA   __local_main__0
+   INY
    STA   (gp7),Y
    LDA   #$02
    STA   z4
-   LDA   #$00
-   INY
-   STA   (gp7),Y
-   INY
-   STA   (gp7),Y
-   INY
-   STA   (gp7),Y
    LDY   #$00
    LDA   (gp7),Y
-   STA   g1
+   TAX
    LDA   #$00
+   INY
+   STA   (gp7),Y
+   INY
+   STA   (gp7),Y
+   INY
+   STA   (gp7),Y
    STA   g1+1
    STA   g1+2
    STA   g1+3
-   BEQ   .if_end@4
+   TXA
+   STA   g1
+   JMP   .if_end@4
 .if_else@5:
    LDA   __local_main__l17
    CMP   gs6+2
@@ -366,6 +390,26 @@ main:
    AND   #$7F
    TAX
    LDA   acc
+   RTS
+
+main@run2:
+   SUBROUTINE
+
+   LDY   #$00
+   STA   (gp7),Y
+   TXA
+   INY
+   STA   (gp7),Y
+   RTS
+
+main@run1:
+   SUBROUTINE
+
+   LDY   #$01
+   LDA   (gp7),Y
+   TAX
+   INY
+   LDA   (gp7),Y
    RTS
 
 acc:

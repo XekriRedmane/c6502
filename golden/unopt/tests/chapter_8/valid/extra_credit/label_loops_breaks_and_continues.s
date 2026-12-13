@@ -38,22 +38,18 @@ main:
    STA   (FP),Y
    LDA   #$01
    BEQ   .loop@1_break
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$02
+   DEY
    STA   (FP),Y
 .loop@1_break:
    LDA   #$00
@@ -79,8 +75,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@2_break
    LDY   #$01
    LDA   (FP),Y

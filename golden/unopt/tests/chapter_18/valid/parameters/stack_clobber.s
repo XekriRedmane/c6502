@@ -166,8 +166,6 @@ take_longword:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    SEC
    LDA   SSP
@@ -693,23 +691,16 @@ take_quadword:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$0A
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$09
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$04
+   DEY
    LDA   (FP),Y
-   LDY   #$08
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$03
+   DEY
    LDA   (FP),Y
-   LDY   #$07
-   CMP   (FP),Y
+   CMP   #$0A
    BNE   .cmp_true@5
    LDA   #$00
    JMP   .cmp_end@6
@@ -723,8 +714,6 @@ take_quadword:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    SEC
    LDA   SSP
@@ -1292,8 +1281,6 @@ take_double:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    SEC
    LDA   SSP

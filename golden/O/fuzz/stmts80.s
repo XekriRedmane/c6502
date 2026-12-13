@@ -399,14 +399,10 @@ f19:
    AND   #$07
    CMP   #$06
    BEQ   .switch@8_break
-   LDA   #$0A
-   STA   __local_f19__l23
    LDX   #$00
    BEQ   .loop@11_continue
 .f19@rot@0:
-   LDA   __local_f19__l23
-   AND   #$5A
-   STA   __local_f19__l23
+   LDA   #$0A
    STA   gs6+5
    LDX   __local_f19__1
 .loop@11_continue:

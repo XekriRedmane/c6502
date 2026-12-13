@@ -51,7 +51,6 @@ main:
    LDA   #$00
    STA   __local_main__index_2
    STA   __local_main__index_3
-   BEQ   .loop@0_start
 .main@rot@0:
    INC   __local_main__counter
    BNE   .inc_done@0

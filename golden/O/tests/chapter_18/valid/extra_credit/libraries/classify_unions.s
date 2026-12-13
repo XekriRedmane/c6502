@@ -1027,6 +1027,7 @@ test_one_int_nested:
    BNE   .and_false@10
    JSR   test_one_int_nested@run2
    JSR   test_one_int_nested@run2
+   SEC
    JMP   test_one_double@tail0
 .and_false@10:
    JMP   test_one_double@tail2
@@ -1034,6 +1035,7 @@ test_one_int_nested:
 test_one_int_nested@run2:
    SUBROUTINE
 
+   SEC
    LDA   #$4B
    SEC
    LDA   #$B1
@@ -1049,7 +1051,6 @@ test_one_int_nested@run2:
    LDA   #$DD
    SEC
    LDA   #$6D
-   SEC
    RTS
 
 test_char_int_mixed:
@@ -1320,6 +1321,7 @@ test_two_eightbyte_has_struct:
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+4
    CMP   #$2C
    BNE   .and_false@50
+   LDY   #$C8
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+7
    BNE   .and_false@50
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+6

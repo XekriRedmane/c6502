@@ -34,42 +34,35 @@ main:
    ADC   #$01
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$01
+   DEY
    STA   (FP),Y
-   LDY   #$04
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .cond_else@0
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$01
    CLC
    ADC   #$01
    LDY   #$05
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$02
+   DEY
    STA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$00
+   INY
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
@@ -80,8 +73,7 @@ main:
    STA   (FP),Y
 .cond_end@1:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$02
 
    ; epilogue
    PHA
@@ -94,7 +86,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY

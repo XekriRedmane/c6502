@@ -1311,6 +1311,17 @@ std::optional<std::pair<std::size_t, std::size_t>> Pass::swap_pairs_ok(
   if (!(a_dead_at(instrs, labels, end) && flags_dead_at(instrs, labels, end))) {
     return std::nullopt;
   }
+  // A store through a pointer or into the frame sets Y with an `LDY
+  // #off` first. The swap runs the two groups in the other order, so
+  // with such a store in the window, a read of Y in it may see another
+  // value, and so may the code after it.
+  if (std::any_of(window.begin(), window.end(),
+                  [](const ir::Type_instruction& ins) { return sets_up_y(ins); }) &&
+      (std::any_of(window.begin(), window.end(),
+                   [](const ir::Type_instruction& ins) { return reads_y(ins); }) ||
+       !y_dead_at(instrs, labels, end))) {
+    return std::nullopt;
+  }
   return std::make_pair(n1, n2);
 }
 

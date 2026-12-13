@@ -355,26 +355,18 @@ f16:
    STA   HARGS+4
    JSR   lsr32
    LDA   HARGS+5
-   TAX
-   LDA   HARGS+6
-   PHA
-   LDA   HARGS+7
-   STA   __local_f16__1
-   LDA   HARGS+8
-   STA   __local_f16__0
-   LDA   HARGS+5
    LDY   #$00
    STA   (gp8),Y
-   PLA
+   LDA   HARGS+6
    INY
    STA   (gp8),Y
-   LDA   __local_f16__1
+   LDA   HARGS+7
    INY
    STA   (gp8),Y
-   LDA   __local_f16__0
+   LDA   HARGS+8
    INY
    STA   (gp8),Y
-   TXA
+   LDA   HARGS+5
    LDY   #$00
    STA   (gp7),Y
    LDA   gs6+1

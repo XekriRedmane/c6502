@@ -135,44 +135,36 @@ main:
    STA   (FP),Y
    LDA   glob
    SEC
-   LDY   #$11
-   SBC   (FP),Y
-   LDY   #$19
+   SBC   #$04
+   INY
    STA   (FP),Y
    LDA   glob+1
-   LDY   #$12
-   SBC   (FP),Y
-   LDY   #$1A
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+2
-   LDY   #$13
-   SBC   (FP),Y
-   LDY   #$1B
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+3
-   LDY   #$14
-   SBC   (FP),Y
-   LDY   #$1C
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+4
-   LDY   #$15
-   SBC   (FP),Y
-   LDY   #$1D
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+5
-   LDY   #$16
-   SBC   (FP),Y
-   LDY   #$1E
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+6
-   LDY   #$17
-   SBC   (FP),Y
-   LDY   #$1F
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+7
-   LDY   #$18
-   SBC   (FP),Y
-   LDY   #$20
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
@@ -528,44 +520,36 @@ main:
    STA   (FP),Y
    LDA   glob
    CLC
-   LDY   #$53
-   ADC   (FP),Y
-   LDY   #$5B
+   ADC   #$08
+   INY
    STA   (FP),Y
    LDA   glob+1
-   LDY   #$54
-   ADC   (FP),Y
-   LDY   #$5C
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+2
-   LDY   #$55
-   ADC   (FP),Y
-   LDY   #$5D
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+3
-   LDY   #$56
-   ADC   (FP),Y
-   LDY   #$5E
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+4
-   LDY   #$57
-   ADC   (FP),Y
-   LDY   #$5F
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+5
-   LDY   #$58
-   ADC   (FP),Y
-   LDY   #$60
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+6
-   LDY   #$59
-   ADC   (FP),Y
-   LDY   #$61
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   glob+7
-   LDY   #$5A
-   ADC   (FP),Y
-   LDY   #$62
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$5B
    LDA   (FP),Y
@@ -937,21 +921,18 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    SEC
    LDA   #$00
    SBC   #$01
-   INY
+   LDY   #$99
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
 
    ; epilogue
    PHA
@@ -964,7 +945,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$9B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1069,8 +1050,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDY   #$02
    LDA   (FP),Y
@@ -1141,8 +1120,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDY   #$02
    LDA   (FP),Y
@@ -1213,8 +1190,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDY   #$02
    LDA   (FP),Y
@@ -1285,8 +1260,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDY   #$02
    LDA   (FP),Y
@@ -1357,8 +1330,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDY   #$02
    LDA   (FP),Y
@@ -1429,8 +1400,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDY   #$02
    LDA   (FP),Y
@@ -1501,8 +1470,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDY   #$02
    LDA   (FP),Y
@@ -1573,8 +1540,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDY   #$02
    LDA   (FP),Y
@@ -1645,8 +1610,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDY   #$02
    LDA   (FP),Y
@@ -1717,8 +1680,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDY   #$02
    LDA   (FP),Y
@@ -1789,8 +1750,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDY   #$02
    LDA   (FP),Y
@@ -1861,8 +1820,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDY   #$02
    LDA   (FP),Y
@@ -1908,7 +1865,7 @@ check_12_ints:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$33
    LDA   (FP),Y
    TAX
    INY

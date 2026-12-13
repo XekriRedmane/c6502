@@ -36,19 +36,18 @@ target_int_to_uint:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   STA   HARGS+1
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   DEY
+   STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
+   STA   HARGS+1
    STA   HARGS
    LDA   #$0A
    STA   HARGS+2
@@ -132,25 +131,19 @@ target_uint_to_int:
    ADC   #$01
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    ADC   #$00
-   LDY   #$0A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
-   ORA   (FP),Y
-   BEQ   .cond_else@0
+   STA   (FP),Y
    LDA   #$00
+   BEQ   .cond_else@0
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS
    STA   HARGS+1
    LDA   #$02
@@ -247,8 +240,7 @@ target_ulong_to_long:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$5C
    LDY   #$05
    STA   (FP),Y
    LDY   #$09
@@ -269,22 +261,16 @@ target_ulong_to_long:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$5C
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$11
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDY   #$04
+   STY   HARGS+4
+   LDY   #$00
+   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
@@ -366,53 +352,31 @@ target_long_to_ulong:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$0C
+   LDA   #$38
+   INY
    STA   (FP),Y
    LDY   #$09
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   LDA   #$FF
+   LDY   #$06
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0A
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$0F
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$0A
    INY
@@ -428,26 +392,17 @@ target_long_to_ulong:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$38
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$FF
+   STY   HARGS+2
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
+   LDA   #$0A
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
@@ -551,13 +506,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@2
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

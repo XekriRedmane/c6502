@@ -13,9 +13,6 @@ __local_f3__4	EQU	$85
 __local_f3__5	EQU	$86
 __local_f3__6	EQU	$87
 __local_f3__r	EQU	$88
-__local_f3__7	EQU	$89
-__local_f3__8	EQU	$8A
-__local_f3__9	EQU	$8B
 __local_f3__10	EQU	$8C
 
 ; @zp-link-meta-begin
@@ -244,10 +241,6 @@ f3:
 .and_false@1:
 .and_end@2:
    STA   __local_f3__10
-   LDA   #$00
-   STA   __local_f3__9
-   STA   __local_f3__8
-   STA   __local_f3__7
    LDY   #$00
    LDA   (__local_f3__pp),Y
    STA   __local_f3__3
@@ -292,11 +285,11 @@ f3:
    STA   __local_f3__0
    LDA   __local_f3__10
    CMP   __local_f3__6
-   LDA   __local_f3__9
+   LDA   #$00
    SBC   __local_f3__5
-   LDA   __local_f3__8
+   LDA   #$00
    SBC   __local_f3__4
-   LDA   __local_f3__7
+   LDA   #$00
    SBC   __local_f3__pp
    LDA   #$00
    SBC   __local_f3__3

@@ -49,11 +49,9 @@ test_static:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   static_arr+1
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -76,11 +74,9 @@ test_static:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -95,13 +91,11 @@ test_static:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .and_false@0
 .lb_skip@0:
    LDA   static_arr+2
-   INY
+   LDY   #$0D
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@6
@@ -126,11 +120,9 @@ test_static:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   static_arr+4
-   INY
+   LDY   #$11
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@4
@@ -150,26 +142,22 @@ test_static:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@4
    LDA   #$00
    JMP   .lnot_end@5
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   INY
+   LDY   #$14
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #$00
    INY
@@ -255,13 +243,11 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -283,13 +269,11 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #<nested_static_arr
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #>nested_static_arr
    INY
@@ -319,8 +303,7 @@ test_static_nested:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$0E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$10
    STA   (FP),Y
    LDY   #$05
@@ -341,8 +324,7 @@ test_static_nested:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   LDY   #$13
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$15
    STA   (FP),Y
    STA   DPTR+1
@@ -380,8 +362,6 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDY   #$06
    LDA   (FP),Y
@@ -402,11 +382,9 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -421,11 +399,9 @@ test_static_nested:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@11
    LDA   #$62
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDY   #$19
    STA   (FP),Y
@@ -451,8 +427,6 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@12
    LDY   #$06
    LDA   (FP),Y
@@ -474,11 +448,9 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@12
    LDA   #$01
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #$00
    INY
@@ -493,11 +465,9 @@ test_static_nested:
 .and_end@13:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
    LDA   #$63
-   INY
+   LDY   #$27
    STA   (FP),Y
    LDY   #$19
    STA   (FP),Y
@@ -551,8 +521,6 @@ test_static_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@15
    LDX   #$00
    TXA
@@ -772,13 +740,11 @@ test_automatic:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$14
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -824,11 +790,9 @@ test_automatic:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    LDA   #$01
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -843,15 +807,13 @@ test_automatic:
 .and_end@19:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .and_false@16
 .lb_skip@3:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$1F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -924,26 +886,22 @@ test_automatic:
 .or_end@21:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@31
    LDA   #$00
    JMP   .lnot_end@32
 .lnot_true@31:
    LDA   #$01
 .lnot_end@32:
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@16
    LDA   #$01
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1236,13 +1194,11 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@8
    JMP   .loop@2_break
 .lb_skip@8:
    LDA   #$00
-   INY
+   LDY   #$2B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1264,13 +1220,11 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@7
    JMP   .loop@3_break
 .lb_skip@7:
    LDA   #$00
-   INY
+   LDY   #$2F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1292,8 +1246,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .loop@4_break
 .lb_skip@6:
@@ -1331,8 +1283,7 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$36
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3A
    STA   (FP),Y
    LDY   #$2B
@@ -1360,8 +1311,7 @@ test_automatic_nested:
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
-   LDY   #$3E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$40
    STA   (FP),Y
    LDY   #$2F
@@ -1382,8 +1332,7 @@ test_automatic_nested:
    STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
-   LDY   #$43
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$45
    STA   (FP),Y
    STA   DPTR+1
@@ -1420,8 +1369,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    LDY   #$2C
    LDA   (FP),Y
@@ -1442,11 +1389,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    LDA   #$01
-   INY
+   LDY   #$4E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1461,8 +1406,6 @@ test_automatic_nested:
 .and_end@23:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .if_else@25
 .lb_skip@5:
@@ -1485,11 +1428,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@27
    LDA   #$66
-   INY
+   LDY   #$52
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
@@ -1515,8 +1456,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@28
    LDY   #$30
    LDA   (FP),Y
@@ -1538,11 +1477,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@28
    LDA   #$00
-   INY
+   LDY   #$57
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1557,11 +1494,9 @@ test_automatic_nested:
 .or_end@29:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@4
    LDA   #$6F
-   INY
+   LDY   #$59
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
@@ -1588,8 +1523,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@33
    LDY   #$2C
    LDA   (FP),Y
@@ -1610,11 +1543,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@33
    LDA   #$01
-   INY
+   LDY   #$5E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1629,8 +1560,6 @@ test_automatic_nested:
 .and_end@34:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@31
    LDY   #$30
    LDA   (FP),Y
@@ -1651,11 +1580,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@31
    LDA   #$01
-   INY
+   LDY   #$62
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1670,11 +1597,9 @@ test_automatic_nested:
 .and_end@32:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@36
    LDA   #$78
-   INY
+   LDY   #$64
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
@@ -1700,8 +1625,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@39
    LDY   #$2C
    LDA   (FP),Y
@@ -1723,11 +1646,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@39
    LDA   #$01
-   INY
+   LDY   #$69
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1742,8 +1663,6 @@ test_automatic_nested:
 .and_end@40:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@37
    LDY   #$30
    LDA   (FP),Y
@@ -1764,11 +1683,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@37
    LDA   #$01
-   INY
+   LDY   #$6D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1783,11 +1700,9 @@ test_automatic_nested:
 .and_end@38:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@42
    LDA   #$79
-   INY
+   LDY   #$6F
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
@@ -1813,8 +1728,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@45
    LDY   #$2C
    LDA   (FP),Y
@@ -1836,11 +1749,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@45
    LDA   #$01
-   INY
+   LDY   #$74
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1855,8 +1766,6 @@ test_automatic_nested:
 .and_end@46:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@43
    LDY   #$30
    LDA   (FP),Y
@@ -1878,11 +1787,9 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@43
    LDA   #$01
-   INY
+   LDY   #$78
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1897,11 +1804,9 @@ test_automatic_nested:
 .and_end@44:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@47
    LDA   #$7A
-   INY
+   LDY   #$7A
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
@@ -1957,8 +1862,6 @@ test_automatic_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@48
    LDX   #$00
    TXA
@@ -2116,8 +2019,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@49
    LDX   #$00
    LDA   #$01
@@ -2169,8 +2070,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@50
    LDX   #$00
    LDA   #$02
@@ -2222,8 +2121,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@51
    LDX   #$00
    LDA   #$03
@@ -2275,8 +2172,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@52
    LDX   #$00
    LDA   #$04
@@ -2292,7 +2187,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -2319,7 +2214,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY

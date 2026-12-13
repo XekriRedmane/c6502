@@ -40,11 +40,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   CMP   (FP),Y
+   CMP   #$00
    BNE   .thread@0
    LDA   #$02
-   DEY
-   CMP   (FP),Y
+   CMP   #$01
    BEQ   .cmp_true@1
 .thread@0:
    LDA   #$00
@@ -52,14 +51,12 @@ main:
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -72,7 +69,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY

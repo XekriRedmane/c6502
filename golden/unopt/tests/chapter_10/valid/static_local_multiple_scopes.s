@@ -53,12 +53,10 @@ print_letters:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @1.i+1
    DEY
    LDA   (FP),Y
    STA   @1.i
-   INY
-   LDA   (FP),Y
-   STA   @1.i+1
    SEC
    LDA   SSP
    SBC   #$02
@@ -87,12 +85,10 @@ print_letters:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @2.i+1
    DEY
    LDA   (FP),Y
    STA   @2.i
-   INY
-   LDA   (FP),Y
-   STA   @2.i+1
    SEC
    LDA   SSP
    SBC   #$02
@@ -184,8 +180,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    JSR   print_letters
    LDY   #$05

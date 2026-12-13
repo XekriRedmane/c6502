@@ -705,7 +705,6 @@ f0:
    STA   $C2
    STA   $C1
    STA   $C0
-   BEQ   .loop@1_start
 .f0@rot@0:
    JSR   f2
    CLC

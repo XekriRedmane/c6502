@@ -53,8 +53,6 @@ floor_enemy_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
@@ -99,13 +97,11 @@ floor_enemy_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_continue
 .lb_skip@0:
    TXA
-   INY
+   LDY   #$0F
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@6
@@ -205,8 +201,7 @@ floor_enemy_draw:
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
-   LDY   #$25
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$27
    STA   (FP),Y
    STA   DPTR+1
@@ -266,8 +261,7 @@ floor_enemy_draw:
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$31
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$33
    STA   (FP),Y
    STA   DPTR+1
@@ -305,26 +299,18 @@ floor_enemy_draw:
    LDA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$3C
-   ORA   (FP),Y
    LDY   #$3E
+   STA   (FP),Y
+   LDY   #$40
    STA   (FP),Y
    LDY   #$39
    LDA   (FP),Y
-   LDY   #$3D
-   ORA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
    LDY   #$41
    STA   (FP),Y
-   LDY   #$3E
-   LDA   (FP),Y
-   LDY   #$40
-   STA   (FP),Y
    LDA   #$01
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   #$05
    INY
@@ -357,13 +343,11 @@ floor_enemy_draw:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$42
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$05
+   INY
    STA   (SSP),Y
    LDY   #$18
    LDA   (FP),Y

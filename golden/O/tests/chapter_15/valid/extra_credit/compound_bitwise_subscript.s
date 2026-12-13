@@ -2,10 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__arr_11	EQU	$84
-__local_main__arr_10	EQU	$85
-__local_main__arr_9	EQU	$86
-__local_main__arr_8	EQU	$87
 __local_main__0	EQU	$88
 __local_main__1	EQU	$89
 __local_main__2	EQU	$8A
@@ -40,69 +36,10 @@ main:
    STA   __local_main__0
    LDA   #$0F
    SEC
-   LDA   __local_main__6
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
-   ORA   __local_main__7
-   STA   __local_main__arr_8
-   LDA   #$80
-   ORA   __local_main__6
-   STA   __local_main__arr_9
    TYA
-   ORA   #$0F
-   STA   __local_main__arr_10
-   TYA
-   ORA   #$0F
-   STA   __local_main__arr_11
-   TYA
-   LDA   __local_main__arr_11
-   CMP   #$0F
-   BNE   .jcmp_skip@1
-   LDA   __local_main__arr_10
-   CMP   #$0F
-   BNE   .jcmp_skip@1
-   LDA   __local_main__arr_9
-   CMP   #$80
-   BNE   .jcmp_skip@1
-   LDA   __local_main__arr_8
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_end@1:
-   EOR   #$0F
-   STA   __local_main__arr_8
-   TYA
-   EOR   #$0F
-   STA   __local_main__arr_9
-   TYA
-   EOR   #$0F
-   STA   __local_main__arr_10
-   LDA   #$80
-   EOR   #$0F
-   STA   __local_main__arr_11
-   TYA
-   LDA   __local_main__arr_11
-   CMP   #$8F
-   BNE   .jcmp_skip@2
-   LDA   __local_main__arr_10
-   CMP   #$0F
-   BNE   .jcmp_skip@2
-   LDA   __local_main__arr_9
-   CMP   #$0F
-   BNE   .jcmp_skip@2
-   LDA   __local_main__arr_8
-   CMP   #$0F
-   BEQ   .if_end@2
-.jcmp_skip@2:
-   LDX   #$00
-   LDA   #$03
-   RTS
+.vthread@1:
+   LDA   #$0F
+   SEC
 .if_end@2:
    STA   HARGS
    LDY   #$0F

@@ -75,7 +75,8 @@ TEST_CASE("mem_const_prop: TestMemConstProp.test_constant_stored_through_a_is_wh
       "])\n");
 }
 
-TEST_CASE("mem_const_prop: TestMemConstProp.test_drops_known_value_after_block_boundary_label") {
+// Only the way from the store reaches `.reentry`, so M is 0 there.
+TEST_CASE("mem_const_prop: a label that only the code before it reaches keeps the known value") {
   check_pass_case(
       "mem_const_prop",
       "{\"args\": [], \"kwargs\": {}}",
@@ -93,9 +94,28 @@ TEST_CASE("mem_const_prop: TestMemConstProp.test_drops_known_value_after_block_b
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"M\" 0) false)\n"
       "    Label(\".reentry\")\n"
-      "    Or(Data(\"M\" 0) Reg(A))\n"
+      "    Or(Imm(0) Reg(A))\n"
       "  ])\n"
       "])\n");
+}
+
+// The branch to `.again` comes from a way that stores 1 in M, so M is
+// unknown at the label.
+TEST_CASE("mem_const_prop: a label that a branch with another value reaches loses the known value") {
+  const std::string program =
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    Mov(Imm(0) Data(\"M\" 0) false)\n"
+      "    Label(\".again\")\n"
+      "    Mov(Data(\"other\" 0) Reg(A) false)\n"
+      "    Or(Data(\"M\" 0) Reg(A))\n"
+      "    Mov(Imm(1) Data(\"M\" 0) false)\n"
+      "    Branch(NE \".again\")\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case("mem_const_prop", "{\"args\": [], \"kwargs\": {}}",
+                  "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+                  program, program);
 }
 
 TEST_CASE("mem_const_prop: TestMemConstProp.test_drops_known_value_after_call") {
@@ -337,8 +357,9 @@ TEST_CASE("mem_const_prop: a store of the value a branch proved goes") {
 }
 
 // The way past a `BEQ` or a `BCC` proves nothing about the byte loaded,
-// `SBC #1` leaves it at 0 or 1, a volatile byte may change between
-// reads, and a label ends what the branch proved. Every store stays.
+// `SBC #1` leaves it at 0 or 1, and a volatile byte may change between
+// reads, so those stores stay. Only the way that falls through reaches
+// `.y`, so n is 0 there, and its store keeps only the load.
 TEST_CASE("mem_const_prop: a store stays where no branch proved its value") {
   const std::string program =
       "Program([\n"
@@ -364,7 +385,10 @@ TEST_CASE("mem_const_prop: a store stays where no branch proved its value") {
       "    Label(\".x\")\n"
       "  ])\n"
       "])\n";
+  std::string expected = program;
+  const std::string store_n = "Mov(Imm(0) Data(\"n\" 0) false)";
+  expected.replace(expected.find(store_n), store_n.size(), "Mov(Imm(0) Reg(A) false)");
   check_pass_case("mem_const_prop", "{\"args\": [], \"kwargs\": {}}",
                   "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
-                  program, program);
+                  program, expected);
 }

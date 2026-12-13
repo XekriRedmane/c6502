@@ -43,8 +43,6 @@ target:
 .if_end@0:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    LDX   #$00
    LDA   #$0A
 
@@ -59,7 +57,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY

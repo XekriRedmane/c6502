@@ -36,18 +36,13 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
+   LDA   #$FF
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
-   JMP   .sx_done@1
 .sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
    LDY   #$05
    STA   (FP),Y
    INY
@@ -67,8 +62,7 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$04
@@ -112,8 +106,7 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$B4
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$12

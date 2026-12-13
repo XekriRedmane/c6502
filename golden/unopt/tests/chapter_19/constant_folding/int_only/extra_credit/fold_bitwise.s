@@ -47,9 +47,10 @@ target_and:
    STA   (FP),Y
    STA   HARGS+17
    STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
+   LDY   #$00
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -60,7 +61,7 @@ target_and:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -111,19 +112,17 @@ target_or:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+16
+   LDY   #$0F
+   STY   HARGS+17
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
-   STA   HARGS+17
-   STA   HARGS+19
-   LDY   #$05
-   LDA   (FP),Y
+   STY   HARGS+19
+   LDA   #$00
    STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
+   LDY   #$00
+   STY   HARGS+21
+   STY   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -188,23 +187,17 @@ target_xor:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$F0
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
-   STA   HARGS+17
-   INY
-   LDA   (FP),Y
+   LDY   #$0F
+   STY   HARGS+17
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
-   STA   HARGS+19
-   INY
-   LDA   (FP),Y
+   STY   HARGS+19
+   LDA   #$00
    STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
+   LDY   #$00
+   STY   HARGS+21
+   STY   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -517,8 +510,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDA   #$01
    STA   HARGS+16
@@ -614,8 +605,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$02
    STA   HARGS+16
@@ -711,8 +700,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDA   #$03
    STA   HARGS+16
@@ -806,8 +793,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDA   #$04
    STA   HARGS+16
@@ -902,8 +887,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDA   #$05
    STA   HARGS+16

@@ -42,18 +42,17 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #<@2.arr
-   LDY   #$0B
+   INY
    STA   (FP),Y
    LDA   #>@2.arr
    INY
@@ -77,13 +76,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .vthread@0
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

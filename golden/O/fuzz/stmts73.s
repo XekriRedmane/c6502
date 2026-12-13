@@ -492,23 +492,15 @@ main:
    STA   __local_main__6
    LDA   #$0C
    STA   __local_main__l22
-   LDY   #$0C
-   LDA   #$00
-.sx_done@18:
-   STA   __local_main__1
-.sx_done@20:
-   TAX
-   PHA
-   TYA
    AND   z5
    STA   __zpabi_mix__v_0
-   LDA   __local_main__1
+   LDA   #$00
    AND   z5+1
    STA   __zpabi_mix__v_1
-   TXA
+   LDA   #$00
    AND   z5+2
    STA   __zpabi_mix__v_2
-   PLA
+   LDA   #$00
    AND   z5+3
    JSR   fin0@run0
    LDA   g4

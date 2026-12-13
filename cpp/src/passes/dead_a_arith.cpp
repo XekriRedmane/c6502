@@ -11,7 +11,8 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-bool flags_reflect_src_reg(Instrs instrs, std::size_t i) {
+bool flags_reflect_src_reg(Instrs instrs, std::size_t i, const std::vector<bool>* dropped) {
+  const auto gone = [&](std::size_t k) { return dropped != nullptr && (*dropped)[k]; };
   const auto* mov = as<ir::Mov>(instrs[i]);
   if (mov == nullptr || !is_reg_a(mov->dst)) {
     return false;
@@ -26,12 +27,14 @@ bool flags_reflect_src_reg(Instrs instrs, std::size_t i) {
             ir::JumpIndirect>(instrs[j])) {
       return false;
     }
-    if ((effects(instrs[j]).writes & kLocNZ) == 0) {
+    if (gone(j) || (effects(instrs[j]).writes & kLocNZ) == 0) {
       continue;
     }
     bool reflects = nz_from_after(instrs[j], reg, false);
     for (std::size_t k = j + 1; k < i; ++k) {
-      reflects = nz_from_after(instrs[k], reg, reflects);
+      if (!gone(k)) {
+        reflects = nz_from_after(instrs[k], reg, reflects);
+      }
     }
     return reflects;
   }
@@ -128,7 +131,13 @@ bool writes_only_a_and_flags(const ir::Type_instruction& instr) {
   return false;
 }
 
-bool droppable(Instrs instrs, const LabelMap& labels, std::size_t i) {
+// `dropped` marks the instructions before `i` that this round already
+// drops. Each of the other rules reads only liveness, which a dead
+// instruction's removal doesn't change, but the flags rule reads the
+// instruction that set N and Z, so it has to see the program without
+// them. In `TXA; SEC; TXA; BEQ`, each TXA is otherwise dropped because
+// of the other.
+bool droppable(Instrs instrs, const LabelMap& labels, std::size_t i, const std::vector<bool>& dropped) {
   if (is_dead_index_load(instrs, labels, i) ||
       is_dead_pointer_load(instrs, labels, i)) {
     return true;
@@ -150,7 +159,7 @@ bool droppable(Instrs instrs, const LabelMap& labels, std::size_t i) {
   if (flags_dead_at(instrs, labels, after)) {
     return true;
   }
-  return dead_a_arith::flags_reflect_src_reg(instrs, i);
+  return dead_a_arith::flags_reflect_src_reg(instrs, i, &dropped);
 }
 
 void rewrite_function(ir::Function& fn) {
@@ -160,7 +169,7 @@ void rewrite_function(ir::Function& fn) {
     std::vector<bool> drop(instrs.size(), false);
     bool any = false;
     for (std::size_t i = 0; i < instrs.size(); ++i) {
-      if (droppable(instrs, labels, i)) {
+      if (droppable(instrs, labels, i, drop)) {
         drop[i] = true;
         any = true;
       }

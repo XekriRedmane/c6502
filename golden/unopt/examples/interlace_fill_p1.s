@@ -39,8 +39,7 @@ interlace_fill_p1:
    DEY
    LDA   (FP),Y
    CMP   #$69
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -48,15 +47,13 @@ interlace_fill_p1:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -107,8 +104,7 @@ interlace_fill_p1:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$10
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$12
    STA   (FP),Y
    LDY   #$14

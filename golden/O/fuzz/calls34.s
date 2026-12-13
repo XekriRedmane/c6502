@@ -713,7 +713,7 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__it_1
-   BEQ   .loop@3_start
+   CLC
 .f0@rot@3:
    LDA   g0
    BMI   .sx_neg@28

@@ -69,8 +69,6 @@ fun:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDY   #$25
    LDA   (FP),Y

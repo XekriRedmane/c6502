@@ -277,7 +277,7 @@ f2:
    LDA   $83
    LDY   #$01
    STA   (SSP),Y
-   LDA   $82
+   LDA   #$00
    INY
    STA   (SSP),Y
    LDA   $80
@@ -507,7 +507,7 @@ f0:
    CLC
    ADC   $81
    STA   $81
-   LDA   $83
+   LDA   #$00
    ADC   $80
    AND   #$07
    STA   $80

@@ -40,18 +40,13 @@ main:
    INY
    STA   (FP),Y
    LDA   #$05
-   DEY
-   EOR   (FP),Y
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
-   DEY
-   EOR   (FP),Y
-   LDY   #$04
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
 
    ; epilogue
    PHA
@@ -64,7 +59,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY

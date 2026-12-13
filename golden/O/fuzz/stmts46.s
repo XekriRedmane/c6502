@@ -245,8 +245,9 @@ main:
    STA   z4+1
    LDA   #$A7
    STA   __local_main__l20
+   LDA   g1
    CLC
-   ADC   g1
+   ADC   #$A7
    TAY
    LDA   g1+1
    ADC   #$00

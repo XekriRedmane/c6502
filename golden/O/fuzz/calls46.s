@@ -465,7 +465,7 @@ f1:
    LDA   $83
    LDY   #$01
    STA   (SSP),Y
-   LDA   $82
+   LDA   #$00
    INY
    STA   (SSP),Y
    LDA   $C9

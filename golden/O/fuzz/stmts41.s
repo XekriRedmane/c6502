@@ -339,21 +339,22 @@ f20:
 
    STA   __local_f20__p21_0
    STX   __local_f20__p21_1
+   LDA   #$00
+   STA   gs5+3
    LDY   #$00
+   STA   gs5+6
    LDA   #$FF
    EOR   #$5A
    STA   gs5+1
    LDA   #$FF
    STA   gs5+2
-   STY   gs5+3
    TYA
    STA   gs5+4
    STA   gs5+5
-   STY   gs5+6
    LDA   gs5+7
    EOR   #$03
    STA   gs5+7
-   EOR   gs5+1
+   EOR   #$A5
    AND   #$07
    CMP   #$06
    BEQ   .case@3

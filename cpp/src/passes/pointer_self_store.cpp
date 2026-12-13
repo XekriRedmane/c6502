@@ -20,36 +20,23 @@
 //     INY
 //     STA (P),Y
 //
-// Within a basic block, the pass follows which value A and each
-// zero-page or absolute byte hold when that value is a byte read
-// through a pointer, `IndirectZp(N, k)`, the byte at `(N),Y` with
-// `Y = k`. A store of A to `IndirectZp(N, k)` that isn't volatile, when
-// A holds the byte read from `IndirectZp(N, k)` and nothing since could
-// have changed that byte or the pointer, writes the value the byte
-// already holds, and goes. `asm_dead_store` and `dead_a_arith` then
-// remove the copy into `t1` and the read, and `shift_in_a` makes the
-// rest `LDY #9; LDA (P),Y; CLC; ADC #1; STA (P),Y`.
+// `KnownStateAnalysis` (known_state.h) gives what A and each byte hold
+// before each instruction, including that A holds the byte at
+// `IndirectZp(N, k)`, the byte at `(N),Y` with `Y = k`. A store of A to
+// `IndirectZp(N, k)` that isn't volatile, when A holds that byte, writes
+// the value the byte already holds, and goes. `asm_dead_store` and
+// `dead_a_arith` then remove the copy into `t1` and the read, and
+// `shift_in_a` makes the rest `LDY #9; LDA (P),Y; CLC; ADC #1; STA
+// (P),Y`.
 //
-// What ends a fact
+// The store's code is `LDY #k; STA (N),Y`, so the store goes only when
+// Y and the flags that the `LDY` sets are dead after it.
 //
-// A fact that A or a byte holds the byte at `(N)+k` ends at
-//
-// - a write of `N` or `N + 1`, which moves the pointer,
-// - a write that may reach `(N)+k` (`may_alias`, with the unit's bytes
-//   that no pointer reaches installed as the pointer proof). A store
-//   through another pointer, or to a byte a pointer can reach (a user
-//   zero-page object, a static outside zero page), may. A store to a
-//   compiler slot no pointer reaches, or through `N` at another offset
-//   `k'`, doesn't, since `(N)+k'` differs from `(N)+k` while `N` is
-//   unchanged,
-// - a call, a compound atom, a label, or a branch, since the pass looks
-//   at one basic block at a time.
-//
-// A write of a byte ends what that byte held, and a write of A ends
-// what A held. A volatile access never makes a fact, and a volatile
-// store is never dropped. Dropping the store changes no register or
-// flag, since `STA` writes neither, and the value in memory is the
-// value it held.
+// The pass also reads a byte through the pointer again in place of a
+// copy of it in one of the function's own slots, `LDA t1` above, when
+// the copy was stored right after the read through the pointer, A was
+// dead after that store, and the slot isn't read again. The store into
+// the slot is then dead.
 //
 // Where it runs
 //
@@ -57,19 +44,15 @@
 // makes the `IndirectZp` operands, and before `asm_dead_store`.
 #include "passes/pointer_self_store.h"
 
-#include <map>
 #include <optional>
-#include <string>
-#include <tuple>
-#include <type_traits>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
-#include "passes/decimal_arith.h"
+#include "passes/asm_operands.h"
+#include "passes/known_state.h"
 #include "passes/slot_prefix.h"
 
 namespace c6502::passes {
@@ -79,285 +62,105 @@ namespace {
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
-using Int = ::c6502::asdl::Int;
 
-using Value = std::pair<Int, Int>;
+const ir::Type_operand kRegA = ir::Reg{.reg = ir::A{}};
 
-using Cell = std::tuple<int, std::string, Int>;
-
-std::optional<Cell> cell(const ir::Type_operand& op) {
-  if (const auto* z = as<ir::ZP>(op)) {
-    return Cell{0, std::string(), z->address + z->offset};
-  }
-  if (const auto* d = as<ir::Data>(op)) {
-    return Cell{1, d->name, d->offset};
-  }
-  return std::nullopt;
-}
-
-ir::Type_operand cell_operand(const Cell& key) {
-  if (std::get<0>(key) == 0) {
-    return ir::ZP{.address = std::get<2>(key), .offset = 0};
-  }
-  return ir::Data{.name = std::get<1>(key), .offset = std::get<2>(key)};
-}
-
-bool is_barrier(const ir::Type_instruction& ins) {
-  return isa<ir::Label, ir::Jump, ir::Branch, ir::JumpTable, ir::Call, ir::Ret,
-             ir::Return, ir::FunctionPrologue, ir::AllocateStack,
-             ir::LoadAddress, ir::Phi>(ins);
-}
-
-bool keeps_a(const ir::Type_instruction& ins) {
-  return isa<ir::Compare, ir::BitTest, ir::SetCarry, ir::ClearCarry, ir::Push>(ins);
-}
-
-const ir::Type_operand* rmw_alu_pop_dst(const ir::Type_instruction& ins) {
-  return std::visit(
-      [](const auto& i) -> const ir::Type_operand* {
-        using T = std::decay_t<decltype(i)>;
-        if constexpr (std::is_same_v<T, ir::Inc> || std::is_same_v<T, ir::Dec> ||
-                      std::is_same_v<T, ir::ArithmeticShiftLeft> ||
-                      std::is_same_v<T, ir::LogicalShiftRight> ||
-                      std::is_same_v<T, ir::RotateLeft> ||
-                      std::is_same_v<T, ir::RotateRight> ||
-                      std::is_same_v<T, ir::Add> || std::is_same_v<T, ir::Sub> ||
-                      std::is_same_v<T, ir::And> || std::is_same_v<T, ir::Or> ||
-                      std::is_same_v<T, ir::Xor> || std::is_same_v<T, ir::Pop>) {
-          return &i.dst;
-        } else {
-          return nullptr;
-        }
-      },
-      ins);
-}
-
-class State {
- public:
-  State(const SymbolAddrs& zp_addrs, const AsmContext& ctx)
-      : zp_addrs_(zp_addrs), ctx_(ctx) {}
-
-  const SymbolAddrs& zp_addrs() const { return zp_addrs_; }
-
-  std::optional<Value> a;
-  std::map<Cell, Value> cells;
-  std::optional<std::size_t> a_from;
-  std::map<Cell, std::size_t> origin;
-
-  void reset() {
-    a.reset();
-    a_from.reset();
-    cells.clear();
-    origin.clear();
-  }
-
-  void read(const ir::Type_instruction& ins) {
-    for (const auto& op : asm_dead_store::read_operands(ins)) {
-      if (const auto key = cell(op)) {
-        origin.erase(*key);
-      }
-    }
-  }
-
-  void write(const ir::Type_operand& dst) {
-    const MayAliasOptions options{.zp_slot_symbols = &zp_addrs_};
-    if (const auto key = cell(dst)) {
-      cells.erase(*key);
-      origin.erase(*key);
-    } else {
-      for (auto it = cells.begin(); it != cells.end();) {
-        if (may_alias(cell_operand(it->first), dst, ctx_, options)) {
-          origin.erase(it->first);
-          it = cells.erase(it);
-        } else {
-          ++it;
-        }
-      }
-    }
-    const std::optional<Int> addr = address(dst);
-    bool unresolved = false;
-    if (const auto* d = as<ir::Data>(dst); d != nullptr && !addr) {
-      unresolved = d->name.starts_with("__local_") ||
-                   d->name.starts_with("__zpabi_") || zp_addrs_.contains(d->name);
-    }
-    auto survives = [&](const Value& v) {
-      const auto& [n, k] = v;
-      if (unresolved || (addr && (*addr == n || *addr == n + 1))) {
-        return false;
-      }
-      return !may_alias(ir::IndirectZp{.address = n, .offset = k}, dst, ctx_,
-                        options);
-    };
-    if (a && !survives(*a)) {
-      a.reset();
-      a_from.reset();
-    }
-    for (auto it = cells.begin(); it != cells.end();) {
-      if (!survives(it->second)) {
-        origin.erase(it->first);
-        it = cells.erase(it);
-      } else {
-        ++it;
-      }
-    }
-  }
-
- private:
-  std::optional<Int> address(const ir::Type_operand& op) const {
-    if (const auto* z = as<ir::ZP>(op)) {
-      return z->address + z->offset;
-    }
-    if (const auto* d = as<ir::Data>(op)) {
-      const auto it = zp_addrs_.find(d->name);
-      if (it == zp_addrs_.end()) {
-        return std::nullopt;
-      }
-      return it->second + d->offset;
-    }
-    return std::nullopt;
-  }
-
-  const SymbolAddrs& zp_addrs_;
-  const AsmContext& ctx_;
-};
-
-bool drops(const ir::Mov& ins, const State& state) {
-  if (ins.is_volatile || !is_reg_a(ins.src)) {
+bool drops(const std::vector<ir::Type_instruction>& instrs, const LabelMap& labels, std::size_t i,
+           const KnownStateAnalysis& known) {
+  const auto* mov = as<ir::Mov>(instrs[i]);
+  if (mov == nullptr || mov->is_volatile || !is_reg_a(mov->src) || !isa<ir::IndirectZp>(mov->dst)) {
     return false;
   }
-  const auto* dst = as<ir::IndirectZp>(ins.dst);
-  return dst != nullptr && state.a && *state.a == Value{dst->address, dst->offset};
+  return known.mem_holds(known.before(i), mov->dst, kRegA) && y_dead_at(instrs, labels, i + 1) &&
+         flags_dead_at(instrs, labels, i + 1);
 }
 
-std::optional<ir::Mov> reload(const ir::Function& fn, std::size_t i,
-                              const State& state, const AsmContext& ctx) {
+// Returns the load through the pointer that takes the place of the load
+// of a slot at `instrs[i]`, or none.
+std::optional<ir::Mov> reload(const ir::Function& fn, const LabelMap& labels, std::size_t i,
+                              const KnownStateAnalysis& known, const AsmContext& ctx,
+                              const MayAliasOptions& alias, const SymbolAddrs& zp_addrs) {
   const auto& instrs = fn.instructions;
   const auto* ins = as<ir::Mov>(instrs[i]);
   if (ins == nullptr || !is_reg_a(ins->dst) || ins->is_volatile) {
-    return std::nullopt;
-  }
-  const auto key = cell(ins->src);
-  if (!key || !state.origin.contains(*key) || !state.cells.contains(*key)) {
     return std::nullopt;
   }
   const auto* data = as<ir::Data>(ins->src);
   if (data == nullptr || !data->name.starts_with(local_slot_prefix(fn.name))) {
     return std::nullopt;
   }
-  const std::size_t s = state.origin.at(*key);
-  if (!(a_dead_at(instrs, s + 1) && y_dead_at(instrs, i + 1) &&
-        asm_dead_store::mem_dead_after(instrs, i, ins->src, ctx, fn.name,
-                                       &state.zp_addrs()))) {
+  std::optional<ir::Type_operand> through;
+  for (ir::Type_operand& op : known.same_bytes(known.before(i), ins->src)) {
+    if (isa<ir::IndirectZp>(op)) {
+      through = std::move(op);
+      break;
+    }
+  }
+  if (!through) {
     return std::nullopt;
   }
-  const auto& [n, k] = state.cells.at(*key);
-  return ir::Mov{.src = ir::IndirectZp{.address = n, .offset = k}, .dst = ins->dst};
+  // The store into the slot, which has to follow the read through the
+  // pointer, with no read of the slot after it.
+  std::size_t s = i;
+  while (true) {
+    if (s == 0) {
+      return std::nullopt;
+    }
+    --s;
+    const ir::Type_instruction& prev = instrs[s];
+    if (isa<ir::Label, ir::Jump, ir::Branch, ir::JumpTable>(prev) ||
+        reads_memory(prev, ins->src, ctx, alias)) {
+      return std::nullopt;
+    }
+    if (writes_memory(prev, ins->src, ctx, alias)) {
+      break;
+    }
+  }
+  const auto* store = as<ir::Mov>(instrs[s]);
+  const auto* load = s > 0 ? as<ir::Mov>(instrs[s - 1]) : nullptr;
+  if (store == nullptr || !is_reg_a(store->src) || store->dst != ins->src || load == nullptr ||
+      load->is_volatile || !is_reg_a(load->dst) || load->src != *through) {
+    return std::nullopt;
+  }
+  if (!(a_dead_at(instrs, labels, s + 1) && y_dead_at(instrs, labels, i + 1) &&
+        asm_dead_store::mem_dead_after(instrs, labels, i, ins->src, ctx, fn.name, &zp_addrs))) {
+    return std::nullopt;
+  }
+  return ir::Mov{.src = std::move(*through), .dst = ins->dst};
 }
 
-void transfer_mov(const ir::Mov& ins, State& state, std::size_t i) {
-  const ir::Type_operand& src = ins.src;
-  const ir::Type_operand& dst = ins.dst;
-  if (isa<ir::Reg>(dst)) {
-    if (!is_reg_a(dst)) {
-      return;
-    }
-    state.a_from.reset();
-    if (ins.is_volatile) {
-      state.a.reset();
-    } else if (const auto* p = as<ir::IndirectZp>(src)) {
-      state.a = Value{p->address, p->offset};
-      state.a_from = i;
-    } else {
-      state.a.reset();
-      if (const auto key = cell(src)) {
-        if (const auto it = state.cells.find(*key); it != state.cells.end()) {
-          state.a = it->second;
-        }
-      }
-    }
+void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs, const AsmContext& ctx) {
+  const auto& instrs = fn.instructions;
+  // Both rewrites need a byte read or written through a pointer, and
+  // most functions have none, which saves building the analysis.
+  bool through_pointer = false;
+  for (const auto& instr : instrs) {
+    for_each_operand<true>(instr, [&](const ir::Type_operand& op) {
+      through_pointer = through_pointer || isa<ir::IndirectZp>(op);
+    });
+  }
+  if (!through_pointer) {
     return;
   }
-  std::optional<Value> value;
-  const bool src_is_a = is_reg_a(src);
-  if (isa<ir::Reg>(src)) {
-    if (src_is_a) {
-      value = state.a;
-    } else if (!cell(dst)) {
-      state.a.reset();
-    }
-  } else {
-    if (!ins.is_volatile) {
-      if (const auto* p = as<ir::IndirectZp>(src)) {
-        value = Value{p->address, p->offset};
-      } else if (const auto key = cell(src)) {
-        if (const auto it = state.cells.find(*key); it != state.cells.end()) {
-          value = it->second;
-        }
-      }
-    }
-    state.a = value;
-  }
-  state.write(dst);
-  if (src_is_a) {
-    value = state.a;
-  }
-  const auto key = cell(dst);
-  if (key && value && !ins.is_volatile) {
-    state.cells[*key] = *value;
-    if (src_is_a && i > 0 && state.a_from == i - 1) {
-      state.origin[*key] = i;
-    }
-  }
-}
-
-void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs,
-                      const AsmContext& ctx) {
-  State state(zp_addrs, ctx);
-  const auto& instrs = fn.instructions;
+  const MayAliasOptions alias{.zp_slot_symbols = &zp_addrs};
   std::vector<ir::Type_instruction> out;
-  out.reserve(instrs.size());
   bool changed = false;
-  for (std::size_t i = 0; i < instrs.size(); ++i) {
-    const ir::Type_instruction& ins = instrs[i];
-    if (is_barrier(ins)) {
-      state.reset();
-      out.push_back(ins);
-      continue;
-    }
-    if (const auto* mov = as<ir::Mov>(ins)) {
-      if (drops(*mov, state)) {
+  {
+    const KnownStateAnalysis known(instrs, KnownStateOptions{.ctx = &ctx, .alias = alias});
+    const LabelMap labels(instrs);
+    out.reserve(instrs.size());
+    for (std::size_t i = 0; i < instrs.size(); ++i) {
+      if (drops(instrs, labels, i, known)) {
         changed = true;
         continue;
       }
-      if (auto fresh = reload(fn, i, state, ctx)) {
+      if (auto fresh = reload(fn, labels, i, known, ctx, alias, zp_addrs)) {
         changed = true;
-        transfer_mov(*fresh, state, i);
         out.push_back(std::move(*fresh));
-      } else {
-        state.read(ins);
-        transfer_mov(*mov, state, i);
-        out.push_back(ins);
+        continue;
       }
-      continue;
+      out.push_back(instrs[i]);
     }
-    state.read(ins);
-    if (const auto* dec = as<ir::DecimalArith>(ins)) {
-      for (const auto& w : decimal_arith::writes(*dec)) {
-        state.write(w);
-      }
-      state.a.reset();
-    } else if (keeps_a(ins)) {
-    } else if (const ir::Type_operand* dst = rmw_alu_pop_dst(ins)) {
-      if (is_reg_a(*dst)) {
-        state.a.reset();
-      } else if (!isa<ir::Reg>(*dst)) {
-        state.write(*dst);
-      }
-    } else {
-      state.reset();
-    }
-    state.a_from.reset();
-    out.push_back(ins);
   }
   if (changed) {
     fn.instructions = std::move(out);

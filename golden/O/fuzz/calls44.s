@@ -632,8 +632,6 @@ f2:
    LDA   #>f5
    STA   DPTR+1
    JSR   icall
-   STA   $81
-   STX   $80
    EOR   $C5
    STA   $C3
    TXA
@@ -656,8 +654,8 @@ f2:
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .loop@2_start
 .f2@rot@1:
+   LDA   g2
    STA   $81
    LDA   #$03
    SEC
@@ -713,8 +711,8 @@ f2:
    LDA   $C0
    EOR   #$80
    SBC   #$80
-   LDA   g2
    BCC   .f2@rot@1
+   LDA   g2
    CLC
    ADC   $C3
    STA   g2
@@ -856,6 +854,8 @@ f0:
    LDA   g0+1
    AND   g2+1
    TAX
+   LDA   #$00
+   STA   __local_f0__1
    TYA
    EOR   #$FF
    STA   __local_f0__2
@@ -868,8 +868,8 @@ f0:
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
-.or_end@6:
    STA   __local_f0__1
+.or_end@6:
    LDA   g2+1
    CMP   g2+1
    BNE   .thread@1
@@ -912,16 +912,14 @@ f0:
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__2
-   TAX
+   STA   __local_f0__1
    LDA   __local_f0__0
    ADC   __local_f0__3
    LDY   #$01
    STA   (__local_f0__pp),Y
-   TXA
+   LDA   __local_f0__1
    DEY
    STA   (__local_f0__pp),Y
-   LDA   (__local_f0__pp),Y
-   STA   __local_f0__1
    INY
    LDA   (__local_f0__pp),Y
    BNE   .cmp_true@20

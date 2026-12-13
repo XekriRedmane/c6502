@@ -61,18 +61,15 @@ __zpabi_test_double_to_int__arg_5	EQU	$85
 __zpabi_test_double_to_uint__arg_5	EQU	$85
 __zpabi_test_store__val_1	EQU	$85
 __local_test_add_ptr__ptr_0	EQU	$86
-__local_test_copytooffset__my_struct_5	EQU	$86
 __local_test_load__0	EQU	$86
 __zpabi_test_double_to_int__arg_6	EQU	$86
 __zpabi_test_double_to_uint__arg_6	EQU	$86
 __zpabi_test_store__val_2	EQU	$86
 __local_test_add_ptr__flag_0	EQU	$87
-__local_test_copytooffset__my_struct_4	EQU	$87
 __local_test_load__flag_0	EQU	$87
 __zpabi_test_double_to_int__arg_7	EQU	$87
 __zpabi_test_double_to_uint__arg_7	EQU	$87
 __zpabi_test_store__val_3	EQU	$87
-__local_test_copytooffset__my_struct_1	EQU	$88
 __local_main__1	EQU	$89
 __local_test_store__val_2	EQU	$89
 __local_test_copytooffset__0	EQU	$8A
@@ -390,11 +387,6 @@ test_copytooffset:
 
    STA   __local_test_copytooffset__0
    STX   __local_test_copytooffset__1
-   LDA   #$00
-   STA   __local_test_copytooffset__my_struct_1
-   STA   __local_test_copytooffset__my_struct_5
-   LDA   #$67
-   STA   __local_test_copytooffset__my_struct_4
    LDA   __zpabi_test_copytooffset__flag_0
    ORA   __zpabi_test_copytooffset__flag_1
    BEQ   .if_end@11
@@ -405,7 +397,7 @@ test_copytooffset:
    LDA   #$65
    LDY   #$00
    STA   (__local_test_copytooffset__0),Y
-   LDA   __local_test_copytooffset__my_struct_1
+   LDA   #$00
    INY
    STA   (__local_test_copytooffset__0),Y
    LDA   __zpabi_test_copytooffset__arg_0
@@ -414,10 +406,10 @@ test_copytooffset:
    LDA   __zpabi_test_copytooffset__arg_1
    INY
    STA   (__local_test_copytooffset__0),Y
-   LDA   __local_test_copytooffset__my_struct_4
+   LDA   #$67
    INY
    STA   (__local_test_copytooffset__0),Y
-   LDA   __local_test_copytooffset__my_struct_5
+   LDA   #$00
    INY
    STA   (__local_test_copytooffset__0),Y
    RTS

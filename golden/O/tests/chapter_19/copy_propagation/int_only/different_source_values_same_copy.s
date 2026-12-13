@@ -67,7 +67,7 @@ target:
    STA   @3.x
    STA   __zpabi_callee__a_0
    STA   __zpabi_callee__b_0
-   LDA   @3.x+1
+   LDA   #$00
    STA   __zpabi_callee__a_1
    STA   __zpabi_callee__a_2
    STA   __zpabi_callee__a_3
@@ -162,7 +162,6 @@ main:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
-.xjump@1:
    STY   HARGS+18
    STY   HARGS+19
    STY   HARGS+20
@@ -198,9 +197,7 @@ main:
 .if_end@3:
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   BEQ   .xjump@1
+   RTS
 
 main@run1:
    SUBROUTINE

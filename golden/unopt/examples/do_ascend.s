@@ -70,11 +70,9 @@ do_ascend:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDA   #$05
-   INY
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$04
    INY
@@ -86,13 +84,11 @@ do_ascend:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$04
+   INY
    STA   (SSP),Y
    JSR   sfx_tone
    LDA   beam_tick
@@ -136,10 +132,9 @@ do_ascend:
    SBC   #$04
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -191,11 +186,9 @@ do_ascend:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$00
-   INY
+   LDY   #$1F
    STA   (FP),Y
    STA   move_dir
    LDA   #$05
@@ -211,13 +204,11 @@ do_ascend:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$04
+   INY
    STA   (SSP),Y
    JSR   sfx_tone
    LDA   beam_tick
@@ -292,8 +283,6 @@ do_ascend:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@2
 .lb_skip@0:
@@ -337,11 +326,9 @@ do_ascend:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDA   #$FF
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
@@ -361,8 +348,7 @@ do_ascend:
    LDY   #$38
    STA   (FP),Y
    TAX
-   LDY   #$35
-   LDA   (FP),Y
+   LDA   #$FF
    STA   entity_hit_state,X
    LDY   #$30
    LDA   (FP),Y
@@ -390,13 +376,11 @@ do_ascend:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$04
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$08
+   INY
    STA   (SSP),Y
    JSR   snd_delay_up
 

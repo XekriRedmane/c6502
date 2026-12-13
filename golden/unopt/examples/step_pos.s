@@ -38,10 +38,9 @@ step_pos:
    SBC   #$01
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -117,16 +116,10 @@ step_pos:
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$18
-   ORA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
-   LDY   #$19
-   ORA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
    LDY   #$1D

@@ -36,27 +36,23 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   DEY
    STA   (FP),Y
-   LDY   #$06
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_else@1
    LDX   #$00
    TXA
@@ -85,25 +81,21 @@ main:
    PLA
    RTS
 .if_else@1:
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$00
    CLC
    ADC   #$01
    LDY   #$07
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$01
+   DEY
    STA   (FP),Y
-   LDY   #$08
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$01
@@ -119,7 +111,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -146,7 +138,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY

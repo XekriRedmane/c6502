@@ -183,8 +183,7 @@ hi_score_screen:
    DEY
    LDA   (FP),Y
    CMP   #$0B
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -192,15 +191,13 @@ hi_score_screen:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
@@ -227,11 +224,9 @@ hi_score_screen:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDA   #$01
-   INY
+   LDY   #$10
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -240,7 +235,7 @@ hi_score_screen:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
    JSR   put_digit
@@ -254,7 +249,7 @@ hi_score_screen:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
    JSR   put_digit
@@ -270,7 +265,7 @@ hi_score_screen:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$A0
    LDY   #$01
    STA   (SSP),Y
    JSR   put_char
@@ -328,10 +323,9 @@ hi_score_screen:
    SBC   #$01
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$1A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -358,8 +352,7 @@ hi_score_screen:
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   LDY   #$1E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$20
    STA   (FP),Y
    LDY   #$22
@@ -405,8 +398,6 @@ hi_score_screen:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_end@2
 .lb_skip@1:
@@ -629,8 +620,7 @@ hi_score_screen:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80
@@ -638,15 +628,13 @@ hi_score_screen:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$41
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@1_break
 .lb_skip@0:
@@ -686,8 +674,7 @@ hi_score_screen:
    STA   (FP),Y
    LDY   #$44
    LDA   (FP),Y
-   LDY   #$49
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4B
    STA   (FP),Y
    STA   DPTR+1
@@ -859,13 +846,11 @@ beats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .if_end@3
 .lb_skip@5:
    LDA   LEVELNUM
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -898,10 +883,8 @@ beats:
    LDA   (FP),Y
    LDY   #$0A
    CMP   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$0B
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
@@ -952,8 +935,7 @@ beats:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9
    EOR   #$80
@@ -961,15 +943,13 @@ beats:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$18
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .loop@2_break
 .lb_skip@4:
@@ -987,9 +967,8 @@ beats:
    LDY   #$1C
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$1D
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1042,8 +1021,7 @@ beats:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   LDY   #$29
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2B
    STA   (FP),Y
    STA   DPTR+1
@@ -1076,8 +1054,6 @@ beats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_end@4
 .lb_skip@3:
@@ -1262,8 +1238,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
 
    ; epilogue
@@ -1285,7 +1259,7 @@ record_hi_score_data_to_disk:
    RTS
 .if_end@5:
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1298,19 +1272,12 @@ record_hi_score_data_to_disk:
    INY
    STA   (FP),Y
    LDA   SCORE+3
-   CMP   (FP),Y
    BNE   .thread@0
    LDA   SCORE+2
-   DEY
-   CMP   (FP),Y
    BNE   .thread@0
    LDA   SCORE+1
-   DEY
-   CMP   (FP),Y
    BNE   .thread@0
    LDA   SCORE
-   DEY
-   CMP   (FP),Y
    BEQ   .cmp_true@17
 .thread@0:
    LDA   #$00
@@ -1318,15 +1285,13 @@ record_hi_score_data_to_disk:
 .cmp_true@17:
    LDA   #$01
 .cmp_end@18:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
 
    ; epilogue
@@ -1348,7 +1313,7 @@ record_hi_score_data_to_disk:
    RTS
 .if_end@6:
    LDA   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1357,7 +1322,7 @@ record_hi_score_data_to_disk:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
    JSR   access_hi_score_data_from_disk
@@ -1383,8 +1348,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
 
    ; epilogue
@@ -1406,7 +1369,7 @@ record_hi_score_data_to_disk:
    RTS
 .if_end@7:
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1430,10 +1393,9 @@ record_hi_score_data_to_disk:
    SBC   #$01
    LDY   #$17
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1460,8 +1422,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$1C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1E
    STA   (FP),Y
    SEC
@@ -1496,8 +1457,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@3_break
    LDY   #$12
    LDA   (FP),Y
@@ -1528,8 +1487,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@9
    JMP   .loop@3_continue
 .lb_skip@9:
@@ -1565,10 +1522,9 @@ record_hi_score_data_to_disk:
    SBC   #$01
    LDY   #$29
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$2A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1614,25 +1570,24 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$12
    ASL
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   ROL
-   STA   (FP),Y
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$24
    ASL
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   ROL
-   STA   (FP),Y
    DEY
-   LDA   (FP),Y
-   LDY   #$31
+   STA   (FP),Y
+   LDA   #$00
+   ROL
+   INY
+   STA   (FP),Y
+   LDA   #$48
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1668,8 +1623,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@4_break
    LDY   #$32
    LDA   (FP),Y
@@ -1730,10 +1683,9 @@ record_hi_score_data_to_disk:
    SBC   #$01
    LDY   #$46
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$47
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1760,8 +1712,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    LDY   #$43
    LDA   (FP),Y
-   LDY   #$4B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4D
    STA   (FP),Y
    LDY   #$4F
@@ -1787,11 +1738,9 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$A0
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$A0
    LDY   #$53
    STA   (FP),Y
    LDY   #$4E
@@ -1809,11 +1758,9 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$A0
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$A0
    LDY   #$56
    STA   (FP),Y
    LDY   #$4E
@@ -1831,8 +1778,7 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$A0
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$4E
@@ -2010,10 +1956,9 @@ record_hi_score_data_to_disk:
    ADC   #$04
    LDY   #$74
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$75
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2044,8 +1989,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    LDY   #$70
    LDA   (FP),Y
-   LDY   #$7A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$7C
    STA   (FP),Y
    STA   DPTR+1
@@ -2107,8 +2051,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@8
    JMP   .loop@5_break
 .lb_skip@8:
@@ -2135,11 +2077,9 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDA   kbd_entry_index
-   INY
+   LDY   #$89
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2159,16 +2099,13 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    JSR   beep
    JMP   .loop@5_start
 .if_end@11:
    LDA   kbd_entry_index
-   INY
+   LDY   #$8D
    STA   (FP),Y
-   LDA   kbd_entry_index
    SEC
    SBC   #$01
    INY
@@ -2207,11 +2144,9 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDA   kbd_entry_index
-   INY
+   LDY   #$95
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2232,14 +2167,12 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    JSR   beep
    JMP   .loop@5_start
 .if_end@13:
    LDA   GAME_COLNUM
-   INY
+   LDY   #$99
    STA   (FP),Y
    CLC
    ADC   #$01
@@ -2249,7 +2182,6 @@ record_hi_score_data_to_disk:
    LDA   kbd_entry_index
    INY
    STA   (FP),Y
-   LDA   kbd_entry_index
    CLC
    ADC   #$01
    INY
@@ -2280,8 +2212,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@16
    LDY   #$80
    LDA   (FP),Y
@@ -2306,11 +2236,9 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@16
    LDA   #$01
-   INY
+   LDY   #$A5
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2325,8 +2253,6 @@ record_hi_score_data_to_disk:
 .and_end@17:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@7
    JMP   .and_false@14
 .lb_skip@7:
@@ -2340,8 +2266,7 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    CMP   #$C1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@42
    EOR   #$80
@@ -2349,15 +2274,13 @@ record_hi_score_data_to_disk:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$A9
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@18
    LDY   #$80
    LDA   (FP),Y
@@ -2369,8 +2292,7 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    CMP   #$DB
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@43
    EOR   #$80
@@ -2379,18 +2301,16 @@ record_hi_score_data_to_disk:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$AD
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@18
    LDA   #$00
-   INY
+   LDY   #$AF
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2405,11 +2325,9 @@ record_hi_score_data_to_disk:
 .or_end@19:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@14
    LDA   #$01
-   INY
+   LDY   #$B1
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2424,14 +2342,12 @@ record_hi_score_data_to_disk:
 .and_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@20
    JSR   beep
    JMP   .loop@5_start
 .if_end@20:
    LDA   kbd_entry_index
-   INY
+   LDY   #$B3
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2445,8 +2361,7 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    LDY   #$70
    LDA   (FP),Y
-   LDY   #$B4
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$B6
    STA   (FP),Y
    STA   DPTR+1
@@ -2472,7 +2387,6 @@ record_hi_score_data_to_disk:
    LDA   kbd_entry_index
    LDY   #$B7
    STA   (FP),Y
-   LDA   kbd_entry_index
    CLC
    ADC   #$01
    INY
@@ -2486,8 +2400,7 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@44
    EOR   #$80
@@ -2496,20 +2409,17 @@ record_hi_score_data_to_disk:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$BB
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    LDA   kbd_entry_index
-   INY
+   LDY   #$BD
    STA   (FP),Y
-   LDA   kbd_entry_index
    SEC
    SBC   #$01
    INY
@@ -2540,7 +2450,7 @@ record_hi_score_data_to_disk:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$01
    STA   (SSP),Y
    JSR   access_hi_score_data_from_disk

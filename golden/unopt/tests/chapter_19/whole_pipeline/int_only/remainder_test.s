@@ -38,11 +38,9 @@ target:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$FB
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
@@ -125,8 +123,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -142,7 +138,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY
@@ -169,7 +165,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY

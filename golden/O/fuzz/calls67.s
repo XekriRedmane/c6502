@@ -171,11 +171,12 @@ f1:
 .and_end@1:
    CLC
    ADC   __local_f1__3
-   TAX
+   STA   __local_f1__1
    LDA   __local_f1__2
    ADC   #$00
+   STA   __local_f1__0
    STA   (__local_f1__pp),Y
-   TXA
+   LDA   __local_f1__1
    DEY
    STA   (__local_f1__pp),Y
    LDA   __zpabi_f1__p0_0
@@ -183,11 +184,8 @@ f1:
    LDA   __local_f1__5
    ORA   __local_f1__4
    BEQ   .and_false@2
-   LDA   (__local_f1__pp),Y
-   STA   __local_f1__1
    INY
    LDA   (__local_f1__pp),Y
-   STA   __local_f1__0
    BMI   .sx_neg@7
    LDA   #$00
    BEQ   .sx_done@8

@@ -399,7 +399,7 @@ check:
    DEX
    BNE   .shift_loop@18
 .shift_done@19:
-   EOR   __local_check__1
+   LDA   __local_check__1
    CMP   #$01
    BEQ   .if_end@22
    LDA   __local_check__fail_0

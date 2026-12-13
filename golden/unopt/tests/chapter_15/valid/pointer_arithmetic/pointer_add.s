@@ -86,8 +86,7 @@ test_add_constant_to_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$33
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$34
@@ -144,8 +143,7 @@ test_add_constant_to_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$3B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$41
    STA   (FP),Y
    STA   DPTR+1
@@ -187,8 +185,7 @@ test_add_constant_to_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$42
-   LDA   (FP),Y
+   LDA   #$0D
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$43
@@ -298,23 +295,16 @@ test_add_constant_to_pointer:
    STA   (FP),Y
    LDY   #$55
    LDA   (FP),Y
-   LDY   #$59
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$54
+   DEY
    LDA   (FP),Y
-   LDY   #$58
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$53
+   DEY
    LDA   (FP),Y
-   LDY   #$57
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$52
+   DEY
    LDA   (FP),Y
-   LDY   #$56
-   CMP   (FP),Y
+   CMP   #$0D
    BEQ   .cmp_true@6
 .thread@0:
    LDA   #$00
@@ -464,8 +454,7 @@ test_add_negative_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$1F
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$25
    STA   (FP),Y
    STA   DPTR+1
@@ -566,8 +555,7 @@ test_add_negative_index:
    INY
    STA   (FP),Y
    STA   HARGS+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$F6
    STA   HARGS
    LDA   #$02
    STA   HARGS+2
@@ -857,8 +845,6 @@ test_add_pointer_to_int:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDY   #$21
    LDA   (FP),Y
@@ -893,11 +879,9 @@ test_add_pointer_to_int:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
@@ -991,8 +975,7 @@ test_add_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5F
    STA   (FP),Y
    STA   DPTR+1
@@ -1090,8 +1073,7 @@ test_add_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$66
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$6C
    STA   (FP),Y
    STA   DPTR+1
@@ -1158,8 +1140,7 @@ test_add_different_index_types:
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    JSR   umul8x8
    LDY   #$78
    STA   (FP),Y
@@ -1239,8 +1220,7 @@ test_add_different_index_types:
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    JSR   umul8x8
    LDY   #$8A
    STA   (FP),Y
@@ -1289,8 +1269,6 @@ test_add_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDY   #$74
    LDA   (FP),Y
@@ -1315,11 +1293,9 @@ test_add_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDA   #$01
-   INY
+   LDY   #$95
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1334,8 +1310,6 @@ test_add_different_index_types:
 .and_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDY   #$74
    LDA   (FP),Y
@@ -1360,11 +1334,9 @@ test_add_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$99
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1379,8 +1351,6 @@ test_add_different_index_types:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .and_false@6
 .lb_skip@0:
@@ -1459,11 +1429,9 @@ test_add_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDA   #$01
-   INY
+   LDY   #$A5
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1537,9 +1505,8 @@ test_add_complex_expressions:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FE
+   DEY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1750,8 +1717,6 @@ test_add_complex_expressions:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@14
    LDY   #$1D
    LDA   (FP),Y
@@ -1786,11 +1751,9 @@ test_add_complex_expressions:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@14
    LDA   #$01
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2678,9 +2641,8 @@ test_subtract_from_pointer:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$0A
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -2723,8 +2685,7 @@ test_subtract_from_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$1B
-   LDA   (FP),Y
+   LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1C
@@ -2768,8 +2729,7 @@ test_subtract_from_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$21
-   LDA   (FP),Y
+   LDA   #$08
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$22
@@ -2813,8 +2773,7 @@ test_subtract_from_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$27
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$28
@@ -2858,8 +2817,7 @@ test_subtract_from_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$2D
-   LDA   (FP),Y
+   LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$2E
@@ -2979,23 +2937,16 @@ test_subtract_from_pointer:
    STA   (FP),Y
    LDY   #$44
    LDA   (FP),Y
-   LDY   #$48
-   CMP   (FP),Y
    BNE   .thread@12
-   LDY   #$43
+   DEY
    LDA   (FP),Y
-   LDY   #$47
-   CMP   (FP),Y
    BNE   .thread@12
-   LDY   #$42
+   DEY
    LDA   (FP),Y
-   LDY   #$46
-   CMP   (FP),Y
    BNE   .thread@12
-   LDY   #$41
+   DEY
    LDA   (FP),Y
-   LDY   #$45
-   CMP   (FP),Y
+   CMP   #$08
    BEQ   .cmp_true@54
 .thread@12:
    LDA   #$00
@@ -3182,8 +3133,7 @@ test_subtract_negative_index:
    INY
    STA   (FP),Y
    STA   HARGS+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$FD
    STA   HARGS
    LDA   #$02
    STA   HARGS+2
@@ -3323,8 +3273,7 @@ test_subtract_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5F
    STA   (FP),Y
    STA   DPTR+1
@@ -3422,8 +3371,7 @@ test_subtract_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$66
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$6C
    STA   (FP),Y
    STA   DPTR+1
@@ -3509,8 +3457,7 @@ test_subtract_different_index_types:
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    JSR   umul8x8
    LDY   #$7E
    STA   (FP),Y
@@ -3572,8 +3519,7 @@ test_subtract_different_index_types:
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    JSR   umul8x8
    LDY   #$8C
    STA   (FP),Y
@@ -3622,8 +3568,6 @@ test_subtract_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    LDY   #$7A
    LDA   (FP),Y
@@ -3648,11 +3592,9 @@ test_subtract_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    LDA   #$01
-   INY
+   LDY   #$95
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3667,8 +3609,6 @@ test_subtract_different_index_types:
 .and_end@23:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@20
    LDY   #$7A
    LDA   (FP),Y
@@ -3693,11 +3633,9 @@ test_subtract_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@20
    LDA   #$01
-   INY
+   LDY   #$99
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3712,8 +3650,6 @@ test_subtract_different_index_types:
 .and_end@21:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .and_false@18
 .lb_skip@1:
@@ -3792,11 +3728,9 @@ test_subtract_different_index_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    LDA   #$01
-   INY
+   LDY   #$A5
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3942,11 +3876,9 @@ test_subtract_complex_expressions:
    STA   HARGS
    LDA   @42.four+1
    STA   HARGS+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$FE
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -4424,8 +4356,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@26
    LDX   #$00
    LDA   #$01
@@ -4477,8 +4407,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@27
    LDX   #$00
    LDA   #$02
@@ -4530,8 +4458,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@28
    LDX   #$00
    LDA   #$03
@@ -4583,8 +4509,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@29
    LDX   #$00
    LDA   #$04
@@ -4636,8 +4560,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@30
    LDX   #$00
    LDA   #$05
@@ -4689,8 +4611,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@31
    LDX   #$00
    LDA   #$06
@@ -4742,8 +4662,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@32
    LDX   #$00
    LDA   #$07
@@ -4795,8 +4713,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@33
    LDX   #$00
    LDA   #$08
@@ -4848,8 +4764,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@34
    LDX   #$00
    LDA   #$09
@@ -4901,8 +4815,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@35
    LDX   #$00
    LDA   #$0A
@@ -4954,8 +4866,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@36
    LDX   #$00
    LDA   #$0B
@@ -4971,7 +4881,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2D
    LDA   (FP),Y
    TAX
    INY
@@ -4998,7 +4908,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2D
    LDA   (FP),Y
    TAX
    INY

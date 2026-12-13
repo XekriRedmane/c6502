@@ -37,9 +37,8 @@ target:
    STY   glob+13
    STY   glob+14
    STA   glob+15
-   LDA   glob+8
-   STA   HARGS+16
-   TYA
+   LDY   #$C8
+   STY   HARGS+16
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
@@ -72,12 +71,10 @@ main:
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDA   #$01
-.xjump@0:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
-.xjump@1:
    STY   HARGS+18
    STY   HARGS+19
    STY   HARGS+20
@@ -105,7 +102,8 @@ main:
    BEQ   .if_end@1
 .jcmp_skip@1:
    LDA   #$02
-   BNE   .xjump@0
+   STA   HARGS+16
+   RTS
 .if_end@1:
    LDA   glob+15
    BNE   .jcmp_skip@2
@@ -126,13 +124,12 @@ main:
    BEQ   .if_end@2
 .jcmp_skip@2:
    LDA   #$03
-   BNE   .xjump@0
+   BNE   .tail@0
 .if_end@2:
    LDA   #$00
+.tail@0:
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   BEQ   .xjump@1
+   RTS
 
 glob:
    DS.B  16

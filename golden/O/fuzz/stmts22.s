@@ -308,7 +308,7 @@ f8:
    CMP   #$02
    BCS   .loop@4_break
    ASL   __local_f8__l12
-   LDA   __local_f8__l12
+   LDA   #$00
    CLC
    ADC   g1
    TAY
@@ -348,17 +348,6 @@ f8:
    STA   gs6+1
    RTS
 .if_end@0:
-   LDA   #$FF
-   SEC
-   SBC   __local_f8__i13
-   AND   #$07
-   BEQ   .switch@5_break
-   LDA   __local_f8__l12
-   ASL
-   LDA   #$00
-   ROL
-   STA   __local_f8__l12
-.switch@5_break:
    INC   __local_f8__i13
    JMP   .loop@4_start
 .loop@4_break:

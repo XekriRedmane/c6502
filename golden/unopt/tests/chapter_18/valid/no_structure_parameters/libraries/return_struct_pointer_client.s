@@ -120,8 +120,6 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDY   #$03
    LDA   (FP),Y
@@ -164,11 +162,9 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$15
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -183,8 +179,6 @@ test_get_struct_ptr:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    TXA
@@ -214,7 +208,7 @@ test_get_struct_ptr:
    RTS
 .if_end@2:
    LDA   #$10
-   INY
+   LDY   #$17
    STA   (FP),Y
 .clear@3:
    SEC
@@ -244,8 +238,7 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$19
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2D
    STA   (FP),Y
    STA   DPTR+1
@@ -370,15 +363,13 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .or_true@8
 .lb_skip@2:
    CLC
    LDA   FP
    ADC   #$1A
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -447,11 +438,9 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@8
    LDA   #$00
-   INY
+   LDY   #$4C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -466,15 +455,13 @@ test_get_struct_ptr:
 .or_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .or_true@6
 .lb_skip@1:
    CLC
    LDA   FP
    ADC   #$1A
-   INY
+   LDY   #$4E
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -586,11 +573,9 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$00
-   INY
+   LDY   #$60
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -605,15 +590,13 @@ test_get_struct_ptr:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .or_true@4
 .lb_skip@0:
    CLC
    LDA   FP
    ADC   #$1A
-   INY
+   LDY   #$62
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -694,11 +677,9 @@ test_get_struct_ptr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   INY
+   LDY   #$70
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -713,8 +694,6 @@ test_get_struct_ptr:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    TXA
@@ -730,7 +709,7 @@ test_get_struct_ptr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$72
    LDA   (FP),Y
    TAX
    INY
@@ -757,7 +736,7 @@ test_get_struct_ptr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$72
    LDA   (FP),Y
    TAX
    INY
@@ -882,8 +861,6 @@ test_get_struct_pointer_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    TXA
@@ -1014,8 +991,6 @@ test_get_struct_pointer_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDX   #$00
    TXA
@@ -1114,8 +1089,6 @@ test_get_struct_pointer_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    LDX   #$00
    TXA
@@ -1131,7 +1104,7 @@ test_get_struct_pointer_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$26
    LDA   (FP),Y
    TAX
    INY
@@ -1158,7 +1131,7 @@ test_get_struct_pointer_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$26
    LDA   (FP),Y
    TAX
    INY
@@ -1345,8 +1318,6 @@ test_update_member_thru_retval:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .or_true@14
 .lb_skip@3:
@@ -1433,11 +1404,9 @@ test_update_member_thru_retval:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@14
    LDA   #$00
-   INY
+   LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1452,8 +1421,6 @@ test_update_member_thru_retval:
 .or_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    LDX   #$00
    TXA
@@ -1469,7 +1436,7 @@ test_update_member_thru_retval:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -1496,7 +1463,7 @@ test_update_member_thru_retval:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -1736,8 +1703,6 @@ test_update_nested_struct_thru_retval:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    TXA
@@ -1824,8 +1789,6 @@ test_update_nested_struct_thru_retval:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDX   #$00
    TXA
@@ -1841,7 +1804,7 @@ test_update_nested_struct_thru_retval:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2B
    LDA   (FP),Y
    TAX
    INY
@@ -1868,7 +1831,7 @@ test_update_nested_struct_thru_retval:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2B
    LDA   (FP),Y
    TAX
    INY
@@ -1926,8 +1889,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDX   #$00
    LDA   #$01
@@ -1979,8 +1940,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@20
    LDX   #$00
    LDA   #$02
@@ -2032,8 +1991,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@21
    LDX   #$00
    LDA   #$03
@@ -2085,8 +2042,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@22
    LDX   #$00
    LDA   #$04
@@ -2102,7 +2057,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -2129,7 +2084,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY

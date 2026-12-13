@@ -49,11 +49,5 @@ main:
    RTS
 .if_end@2:
    TXA
-   LDA   __local_main__3
-   BEQ   .if_end@3
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$04
-   RTS
 .if_end@3:
    RTS

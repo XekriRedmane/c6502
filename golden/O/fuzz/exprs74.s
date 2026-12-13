@@ -349,8 +349,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
    LDA   v4
 .vthread@0:
    ORA   v2

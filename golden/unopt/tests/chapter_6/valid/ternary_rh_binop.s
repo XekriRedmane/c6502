@@ -43,16 +43,12 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$01
+   DEY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$01
 
    ; epilogue
    PHA

@@ -466,19 +466,16 @@ f1:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $81
-   INY
+   LDY   #$04
    STA   (SSP),Y
-   LDA   $80
-   INY
+   LDA   $81
+   DEY
    STA   (SSP),Y
    JSR   rec
    LDA   g1
    STA   $86
    LDA   g1+1
    STA   $85
-   LDA   #$00
-   STA   $84
    LDY   #$05
    LDA   (FP),Y
    STA   $82
@@ -498,7 +495,7 @@ f1:
    LDA   $85
    INY
    STA   (DPTR),Y
-   LDA   $84
+   LDA   #$00
    INY
    STA   (DPTR),Y
    INY

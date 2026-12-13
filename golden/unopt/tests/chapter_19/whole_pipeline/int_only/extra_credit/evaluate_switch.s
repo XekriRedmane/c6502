@@ -48,39 +48,26 @@ target:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$FF
+   DEY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$0A
    LDY   #$07
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   SEC
-   INY
-   LDA   (FP),Y
-   SBC   #$01
    LDA   #$00
+   INY
+   STA   (FP),Y
+   CLC
    ROL
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .lb_skip@0
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$0A
+   INY
    STA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@0
@@ -94,13 +81,9 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
-   LDY   #$0B
-   LDA   (FP),Y
+   LDA   #$0A
    CMP   #$02
    BEQ   .cmp_true@2
    LDA   #$00
@@ -108,18 +91,14 @@ target:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@2
-   LDY   #$0B
-   LDA   (FP),Y
+   LDA   #$0A
    CMP   #$0A
    BEQ   .cmp_true@4
    LDA   #$00
@@ -127,15 +106,12 @@ target:
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@3
 .lb_skip@0:
    JMP   .default@4
@@ -174,7 +150,6 @@ target:
    RTS
 .case@2:
    SEC
-   LDA   #$00
    SBC   #$02
    LDY   #$14
    STA   (FP),Y
@@ -204,11 +179,8 @@ target:
    INY
    STA   (FP),Y
 .switch@0_break:
-   LDY   #$06
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   TXA
 
    ; epilogue
    PHA

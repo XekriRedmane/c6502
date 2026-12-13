@@ -54,8 +54,6 @@ mix:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$04
-   ORA   (FP),Y
    LDY   #$06
    STA   (FP),Y
    LDY   #$15
@@ -178,14 +176,12 @@ fin0:
    LDY   #$01
    LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$00
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   g2
@@ -804,9 +800,8 @@ f9:
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$03
+   DEY
    STA   (FP),Y
    LDA   #$00
    LDY   #$06
@@ -819,19 +814,14 @@ f9:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$80
+   LDY   #$0B
    STA   (FP),Y
    LDA   gp8
    STA   DPTR
@@ -852,10 +842,9 @@ f9:
    ADC   #$03
    LDY   #$11
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -890,17 +879,12 @@ f9:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #$02
@@ -966,12 +950,8 @@ f9:
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@18
    LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
+   BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
    LDY   #$22
@@ -982,13 +962,10 @@ f9:
    LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$25
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$26
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1048,14 +1025,12 @@ f9:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$2E
-   AND   (FP),Y
+   AND   #$07
    LDY   #$30
    STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
-   LDY   #$2F
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$31
    STA   (FP),Y
    DEY
@@ -1074,8 +1049,6 @@ f9:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .switch@0_break
 .lb_skip@0:
@@ -1119,15 +1092,12 @@ f9:
    STA   (FP),Y
    LDY   #$38
    LDA   (FP),Y
-   LDY   #$3A
-   EOR   (FP),Y
+   EOR   #$FF
    LDY   #$3C
    STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$3B
-   EOR   (FP),Y
-   LDY   #$3D
+   LDA   #$00
+   EOR   #$7F
+   INY
    STA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
@@ -1151,17 +1121,13 @@ f9:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$7F
+   INY
    STA   (SSP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #$FF
@@ -1170,10 +1136,8 @@ f9:
    LDA   g2+1
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   g2
-   INY
    LDA   (FP),Y
    STA   g2+1
 .switch@0_break:
@@ -1286,9 +1250,8 @@ main:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDA   #$FF
    LDY   #$07
@@ -1427,8 +1390,7 @@ main:
    CMP   (FP),Y
    LDY   #$15
    LDA   (FP),Y
-   LDY   #$1D
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@26
    EOR   #$80
 .cmp_novf@26:
@@ -1436,7 +1398,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1594,10 +1556,9 @@ main:
    ADC   #$01
    LDY   #$37
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$38
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1625,8 +1586,6 @@ main:
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
-   LDY   #$3B
-   EOR   (FP),Y
    LDY   #$3D
    STA   (FP),Y
    DEY

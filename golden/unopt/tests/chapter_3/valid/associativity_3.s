@@ -61,28 +61,24 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
    CLC
    ADC   #$03
-   LDY   #$07
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
    CLC
-   LDY   #$07
-   ADC   (FP),Y
+   ADC   #$04
    LDY   #$09
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    TAX

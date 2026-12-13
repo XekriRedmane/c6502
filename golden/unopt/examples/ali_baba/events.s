@@ -222,8 +222,7 @@ check_can_leave:
    DEY
    LDA   (FP),Y
    CMP   #$40
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -232,7 +231,7 @@ check_can_leave:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
@@ -343,8 +342,6 @@ update_event_list:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
 
    ; epilogue
@@ -438,8 +435,6 @@ update_event_list:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    JSR   set_cursor_row21
    SEC
@@ -501,8 +496,6 @@ update_event_list:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_end@4
 .lb_skip@1:
@@ -528,9 +521,8 @@ update_event_list:
    STA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$18
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -630,8 +622,6 @@ update_event_list:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@7
    LDY   #$09
    LDA   (FP),Y
@@ -660,8 +650,7 @@ update_event_list:
    DEY
    LDA   (FP),Y
    CMP   #$C0
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
@@ -670,18 +659,16 @@ update_event_list:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@7
    LDA   #$01
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -696,8 +683,6 @@ update_event_list:
 .and_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@5
    LDY   #$09
    LDA   (FP),Y
@@ -727,8 +712,7 @@ update_event_list:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@11
    EOR   #$80
 .cmp_novf@11:
@@ -736,18 +720,16 @@ update_event_list:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$34
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@5
    LDA   #$01
-   INY
+   LDY   #$36
    STA   (FP),Y
    LDA   #$00
    INY
@@ -828,16 +810,10 @@ update_event_list:
    LDA   (FP),Y
    LDY   #$44
    STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$44
-   ORA   (FP),Y
    LDY   #$46
    STA   (FP),Y
    LDY   #$3E
    LDA   (FP),Y
-   LDY   #$45
-   ORA   (FP),Y
    LDY   #$47
    STA   (FP),Y
    DEY
@@ -999,7 +975,7 @@ trigger_scene_event:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    STA   (SSP),Y
    JSR   set_char_state
    LDY   #$1E
@@ -1066,8 +1042,7 @@ trigger_scene_event:
    DEY
    LDA   (FP),Y
    CMP   #$D3
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@12
    EOR   #$80
@@ -1075,15 +1050,13 @@ trigger_scene_event:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
 
    ; epilogue
@@ -1105,7 +1078,7 @@ trigger_scene_event:
    RTS
 .if_end@10:
    LDA   #$FE
-   INY
+   LDY   #$0C
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
@@ -1113,8 +1086,7 @@ trigger_scene_event:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$0C
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1E
@@ -1157,8 +1129,6 @@ trigger_scene_event:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
 
    ; epilogue
@@ -1180,7 +1150,7 @@ trigger_scene_event:
    RTS
 .if_end@11:
    LDA   #$0F
-   INY
+   LDY   #$14
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1189,7 +1159,7 @@ trigger_scene_event:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0F
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -1203,7 +1173,7 @@ trigger_scene_event:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$01
    STA   (SSP),Y
    JSR   random_in_range
@@ -1220,10 +1190,9 @@ trigger_scene_event:
    ADC   #$01
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$1A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1308,11 +1277,8 @@ inc_stat:
    AND   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
-   AND   (FP),Y
-   LDY   #$07
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDA   STRENGTH_MASK
    INY
@@ -1337,8 +1303,6 @@ inc_stat:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDY   #$10
    LDA   (FP),Y
@@ -1416,8 +1380,7 @@ clear_treasure_digits:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
@@ -1425,20 +1388,18 @@ clear_treasure_digits:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@1_break
 .lb_skip@2:
    LDA   #$20
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #<S_CHEST_MESSAGE
    INY
@@ -1482,19 +1443,16 @@ clear_treasure_digits:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$10
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$12
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$20
    LDY   #$13
    STA   (FP),Y
    LDA   #<S_CHEST_MESSAGE
@@ -1539,16 +1497,14 @@ clear_treasure_digits:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$1C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1E
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$13
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
@@ -1675,7 +1631,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    STA   (SSP),Y
    JSR   set_char_state
    LDY   #$A7
@@ -1725,13 +1681,11 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@7
    JMP   .if_end@13
 .lb_skip@7:
    LDA   #$0B
-   INY
+   LDY   #$09
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1740,7 +1694,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0B
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -1804,7 +1758,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$01
    STA   (SSP),Y
    JSR   random_in_range
@@ -1830,8 +1784,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
 
    ; epilogue
@@ -1853,7 +1805,7 @@ pickup_treasure:
    RTS
 .if_end@14:
    LDA   #$0C
-   INY
+   LDY   #$14
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1862,7 +1814,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0C
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -1875,8 +1827,7 @@ pickup_treasure:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$15
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
 
@@ -1925,8 +1876,7 @@ pickup_treasure:
    DEY
    LDA   (FP),Y
    CMP   #$C9
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@22
    EOR   #$80
@@ -1934,15 +1884,13 @@ pickup_treasure:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@16
    LDY   #$A7
    LDA   (FP),Y
@@ -1974,10 +1922,9 @@ pickup_treasure:
    SBC   #$C0
    LDY   #$22
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$23
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1997,7 +1944,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$06
    LDY   #$01
    STA   (SSP),Y
    JSR   random_in_range
@@ -2013,21 +1960,17 @@ pickup_treasure:
    AND   #$03
    LDY   #$2A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$2B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$00
+   LDY   #$2B
+   STA   (FP),Y
    LDA   ENTITY_PTR
    CLC
    ADC   #$04
-   INY
+   LDY   #$2E
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -2056,25 +1999,21 @@ pickup_treasure:
    LDA   (FP),Y
    LDY   #$33
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$34
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@23
    EOR   #$80
 .cmp_novf@23:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    JSR   set_cursor_row21
    LDY   #$2D
@@ -2091,9 +2030,8 @@ pickup_treasure:
    LDY   #$39
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$3A
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2133,8 +2071,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@3
    LDY   #$3C
    LDA   (FP),Y
@@ -2152,8 +2088,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    JMP   .case@4
 .lb_skip@6:
@@ -2173,8 +2107,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@5
    JMP   .case@5
 .lb_skip@5:
@@ -2190,7 +2122,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$05
    LDY   #$01
    STA   (SSP),Y
    JSR   random_in_range
@@ -2207,10 +2139,9 @@ pickup_treasure:
    ADC   #$01
    LDY   #$48
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$49
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2240,7 +2171,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$08
    LDY   #$01
    STA   (SSP),Y
    JSR   random_in_range
@@ -2257,10 +2188,9 @@ pickup_treasure:
    ADC   #$02
    LDY   #$4F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$50
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2310,11 +2240,8 @@ pickup_treasure:
    AND   (FP),Y
    LDY   #$59
    STA   (FP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$58
-   AND   (FP),Y
-   LDY   #$5A
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2331,13 +2258,11 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .switch@2_break
    LDA   ENTITY_PTR
    CLC
    ADC   #$0B
-   INY
+   LDY   #$5D
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -2429,8 +2354,6 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .if_end@19
 .lb_skip@4:
@@ -2472,15 +2395,12 @@ pickup_treasure:
    DEY
    LDA   (FP),Y
    SEC
-   LDY   #$6F
-   SBC   (FP),Y
+   SBC   #$09
    LDY   #$73
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$70
-   SBC   (FP),Y
-   LDY   #$74
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2543,10 +2463,9 @@ pickup_treasure:
    SBC   #$C9
    LDY   #$7B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$7C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2597,23 +2516,15 @@ pickup_treasure:
    LDA   (FP),Y
    LDY   #$87
    STA   (FP),Y
-   LDY   #$80
-   LDA   (FP),Y
-   LDY   #$87
-   ORA   (FP),Y
    LDY   #$89
+   STA   (FP),Y
+   LDY   #$8B
    STA   (FP),Y
    LDY   #$81
    LDA   (FP),Y
-   LDY   #$88
-   ORA   (FP),Y
    LDY   #$8A
    STA   (FP),Y
    LDY   #$8C
-   STA   (FP),Y
-   LDY   #$89
-   LDA   (FP),Y
-   LDY   #$8B
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2622,6 +2533,7 @@ pickup_treasure:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -2665,25 +2577,21 @@ pickup_treasure:
    LDA   (FP),Y
    LDY   #$92
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$93
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@34
    EOR   #$80
 .cmp_novf@34:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$94
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_end@20
 .lb_skip@3:
@@ -2824,8 +2732,7 @@ pickup_treasure:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$A4
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
 
@@ -2917,11 +2824,9 @@ check_location_match:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@21
    LDA   #$00
-   INY
+   LDY   #$0A
    STA   (FP),Y
    STA   LOCATION_POS
 .if_end@21:
@@ -2978,10 +2883,9 @@ pick_random_char:
    SBC   #$03
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3011,10 +2915,9 @@ pick_random_char:
    ADC   #$02
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3108,8 +3011,6 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@22
    JSR   pick_random_char
    LDY   #$05
@@ -3171,8 +3072,6 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@7_start
    LDY   #$07
    LDA   (FP),Y
@@ -3253,8 +3152,7 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$18
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$1C
    STA   (FP),Y
    DEY
@@ -3292,8 +3190,6 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@23
    LDY   #$0F
    LDA   (FP),Y
@@ -3323,11 +3219,9 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@23
    LDA   #$01
-   INY
+   LDY   #$27
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3342,8 +3236,6 @@ pick_random_mob:
 .and_end@24:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@8
    JMP   .loop@8_start
 .lb_skip@8:
@@ -3458,8 +3350,6 @@ process_char_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@10
    JMP   .loop@9_break
 .lb_skip@10:
@@ -3490,8 +3380,7 @@ process_char_events:
    DEY
    LDA   (FP),Y
    CMP   #$40
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@50
    EOR   #$80
@@ -3500,15 +3389,13 @@ process_char_events:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@25
    LDY   #$05
    LDA   (FP),Y
@@ -3544,28 +3431,24 @@ process_char_events:
    LDA   (FP),Y
    LDY   #$18
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@51
    EOR   #$80
 .cmp_novf@51:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@25
    LDA   #$01
-   INY
+   LDY   #$1C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3580,8 +3463,6 @@ process_char_events:
 .and_end@26:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@9
    JMP   .if_end@27
 .lb_skip@9:
@@ -3615,10 +3496,9 @@ process_char_events:
    SBC   #$40
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$24
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3774,8 +3654,6 @@ find_mob_by_faction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@12
    JMP   .loop@10_break
 .lb_skip@12:
@@ -3833,23 +3711,18 @@ find_mob_by_faction:
    AND   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$11
-   AND   (FP),Y
-   LDY   #$13
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@11
    JMP   .and_false@28
 .lb_skip@11:
    LDA   MOB_PTR
    CLC
    ADC   #$0F
-   INY
+   LDY   #$14
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -3880,11 +3753,8 @@ find_mob_by_faction:
    AND   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$1A
-   AND   (FP),Y
-   LDY   #$1C
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
@@ -3910,11 +3780,9 @@ find_mob_by_faction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@28
    LDA   #$01
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3929,8 +3797,6 @@ find_mob_by_faction:
 .and_end@29:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@30
    LDA   #$01
 
@@ -3957,7 +3823,7 @@ find_mob_by_faction:
    LDA   MOB_PTR
    CLC
    ADC   #$02
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -4061,8 +3927,6 @@ event_spawn_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@31
    JSR   pick_random_char
    LDY   #$0A
@@ -4106,8 +3970,6 @@ event_spawn_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@32
 
    ; epilogue
@@ -4163,15 +4025,10 @@ event_spawn_mob:
    AND   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$18
-   AND   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1B
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -4180,6 +4037,7 @@ event_spawn_mob:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -4200,8 +4058,6 @@ event_spawn_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@33
 
    ; epilogue
@@ -4333,8 +4189,6 @@ event_faction_scene_cont:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@34
 
    ; epilogue
@@ -4358,7 +4212,7 @@ event_faction_scene_cont:
    LDA   CHAR_PTR
    CLC
    ADC   #$05
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   CHAR_PTR+1
    ADC   #$00
@@ -4389,20 +4243,14 @@ event_faction_scene_cont:
    AND   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$0F
-   AND   (FP),Y
-   LDY   #$11
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$12
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$11
+   STA   (FP),Y
+   LDY   #$14
    STA   (FP),Y
    LDA   #>LOCATIONS
    INY
@@ -4461,8 +4309,6 @@ event_faction_scene_cont:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@35
    JSR   event_spawn_mob
 
@@ -4485,7 +4331,7 @@ event_faction_scene_cont:
    RTS
 .if_end@35:
    LDA   #$00
-   INY
+   LDY   #$1D
    STA   (FP),Y
    STA   SOURCE_CHAR
    LDY   #$20
@@ -4552,25 +4398,21 @@ random_events:
    LDA   (FP),Y
    LDY   #$04
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@67
    EOR   #$80
 .cmp_novf@67:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@36
    JSR   pick_random_mob
    LDY   #$08
@@ -4605,25 +4447,21 @@ random_events:
    LDA   (FP),Y
    LDY   #$0C
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@68
    EOR   #$80
 .cmp_novf@68:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@37
    JSR   pick_random_char
    LDY   #$10
@@ -4658,25 +4496,21 @@ random_events:
    LDA   (FP),Y
    LDY   #$14
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$15
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@69
    EOR   #$80
 .cmp_novf@69:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@38
    JSR   pick_random_mob
    LDY   #$18
@@ -4711,25 +4545,21 @@ random_events:
    LDA   (FP),Y
    LDY   #$1C
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@70
    EOR   #$80
 .cmp_novf@70:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@39
    JSR   event_spawn_mob
 .if_end@39:
@@ -4751,25 +4581,21 @@ random_events:
    LDA   (FP),Y
    LDY   #$23
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@71
    EOR   #$80
 .cmp_novf@71:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@40
    JSR   event_spawn_mob
 .if_end@40:
@@ -4791,28 +4617,24 @@ random_events:
    LDA   (FP),Y
    LDY   #$2A
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2B
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@72
    EOR   #$80
 .cmp_novf@72:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$2C
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@41
    LDA   #$00
-   INY
+   LDY   #$2E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4825,8 +4647,7 @@ random_events:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@73
    EOR   #$80
@@ -4834,15 +4655,13 @@ random_events:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@11_break
    JSR   event_spawn_mob
    LDY   #$2F
@@ -4980,8 +4799,6 @@ scan_for_hostile:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@13
    JMP   .loop@12_break
 .lb_skip@13:
@@ -5015,11 +4832,9 @@ scan_for_hostile:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@42
    LDA   #$01
-   INY
+   LDY   #$13
    STA   (FP),Y
    STA   SCENE_FOUND_FLAG
 .if_end@42:
@@ -5170,7 +4985,7 @@ process_scene_groups:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$03
    DEY
    STA   (SSP),Y
    JSR   load_char_to_fa
@@ -5266,8 +5081,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@45
 
    ; epilogue
@@ -5305,8 +5118,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@46
 
    ; epilogue
@@ -5328,7 +5139,7 @@ check_scene_events:
    RTS
 .if_end@46:
    LDA   CURRENT_PLAYER
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5349,13 +5160,11 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@15
    JMP   .if_end@47
 .lb_skip@15:
    LDA   SCENE_P3_DONE
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5376,8 +5185,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@48
 
    ; epilogue
@@ -5399,7 +5206,7 @@ check_scene_events:
    RTS
 .if_end@48:
    LDA   #$01
-   INY
+   LDY   #$0F
    STA   (FP),Y
    STA   SCENE_P3_DONE
    JSR   set_cursor_row21
@@ -5413,7 +5220,7 @@ check_scene_events:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$05
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -5462,8 +5269,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@50
 
    ; epilogue
@@ -5485,7 +5290,7 @@ check_scene_events:
    RTS
 .if_end@50:
    LDA   #$01
-   INY
+   LDY   #$15
    STA   (FP),Y
    STA   SCENE_P1_DONE
    LDA   #$04
@@ -5498,7 +5303,7 @@ check_scene_events:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$04
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -5535,7 +5340,7 @@ check_scene_events:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$06
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -5561,8 +5366,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@51
 
    ; epilogue
@@ -5584,7 +5387,7 @@ check_scene_events:
    RTS
 .if_end@51:
    LDA   #$07
-   INY
+   LDY   #$1D
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -5593,7 +5396,7 @@ check_scene_events:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -5618,8 +5421,6 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@52
 
    ; epilogue
@@ -5651,7 +5452,7 @@ check_scene_events:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$08
    LDY   #$01
    STA   (SSP),Y
    JSR   scene_loop
@@ -5725,19 +5526,15 @@ flush_pending_xp:
    AND   #$80
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDA   ENTITY_PTR
    CLC
    ADC   #$08
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -5763,10 +5560,8 @@ flush_pending_xp:
    AND   #$7F
    LDY   #$0E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5783,8 +5578,6 @@ flush_pending_xp:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@53
    JSR   set_cursor_row21
    LDA   #$37
@@ -5797,7 +5590,7 @@ flush_pending_xp:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$37
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message
@@ -5857,25 +5650,25 @@ flush_pending_xp:
    STA   (FP),Y
    ROR
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ROR
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    ROR
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5884,10 +5677,8 @@ flush_pending_xp:
    AND   #$07
    LDY   #$1A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -5903,11 +5694,9 @@ flush_pending_xp:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
-   ADC   (FP),Y
-   LDY   #$1F
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5932,7 +5721,7 @@ flush_pending_xp:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$2B
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message
@@ -6004,8 +5793,6 @@ find_msb:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@54
    LDY   #$0F
    LDA   (FP),Y
@@ -6037,11 +5824,9 @@ find_msb:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@54
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6056,8 +5841,6 @@ find_msb:
 .and_end@55:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@13_break
    LDY   #$02
    LDA   (FP),Y
@@ -6195,8 +5978,6 @@ init_drop_gold:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@56
    JSR   set_cursor_row21
    LDA   #$2E
@@ -6209,7 +5990,7 @@ init_drop_gold:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$2E
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message
@@ -6314,8 +6095,7 @@ init_drop_display:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@103
    EOR   #$80
@@ -6323,20 +6103,18 @@ init_drop_display:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@16
    JMP   .loop@14_break
 .lb_skip@16:
    LDA   #$20
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #<S_DUCATS_TO_DROP
    INY
@@ -6380,16 +6158,14 @@ init_drop_display:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$10
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$12
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
@@ -6502,8 +6278,6 @@ adj_drop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@57
    JSR   init_drop_gold
    LDY   #$03
@@ -6662,8 +6436,6 @@ adj_drop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@59
    LDA   #$1D
 
@@ -6882,7 +6654,7 @@ drop_gold_exec:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$19
    STA   (SSP),Y
    JSR   random_in_range
    LDY   #$02
@@ -6898,10 +6670,9 @@ drop_gold_exec:
    ADC   #$01
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -6954,11 +6725,9 @@ drop_gold_exec:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@61
    LDA   #$2C
-   INY
+   LDY   #$0F
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -6967,7 +6736,7 @@ drop_gold_exec:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$2C
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message
@@ -6983,7 +6752,7 @@ drop_gold_exec:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$2D
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message

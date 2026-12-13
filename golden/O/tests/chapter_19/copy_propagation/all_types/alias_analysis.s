@@ -77,14 +77,10 @@ target:
    LDA   __local_target__i+1
    INY
    STA   (__zpabi_target__ptr2_0),Y
-   LDA   #$04
    DEY
-   CLC
-   ADC   #$14
-   PHA
    TYA
    TAX
-   PLA
+   LDA   #$18
    RTS
 
 main:

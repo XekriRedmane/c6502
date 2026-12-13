@@ -576,13 +576,6 @@ f3:
    LDA   g0
    EOR   #$FF
    STA   $87
-   LDA   #$00
-   EOR   #$FF
-   STA   $83
-.sx_neg@6:
-.sx_done@7:
-   STA   $82
-   STA   $81
    LDA   #$01
    LDY   #$06
    CMP   (FP),Y
@@ -620,11 +613,11 @@ f3:
    STA   $85
    LDA   $87
    CMP   #$03
-   LDA   $83
+   LDA   #$FF
    SBC   #$00
-   LDA   $82
+   LDA   #$FF
    SBC   #$00
-   LDA   $81
+   LDA   #$FF
    SBC   #$00
    BVC   .cmp_novf@12
    EOR   #$80
@@ -666,10 +659,9 @@ f3:
    LDA   #$07
    INY
    STA   (SSP),Y
-   LDA   $83
+   LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   #$00
    INY
    STA   (SSP),Y
    INY
@@ -868,16 +860,17 @@ f2:
    LDA   __local_f2__pc
    BEQ   .cond_else@4
    LDA   __local_f2__0
-   BEQ   .and_false@6
+   BEQ   .sink@0
    LDA   #$01
    BNE   .cond_end@5
-.and_false@6:
-   BEQ   .cond_end@5
 .cond_else@4:
    LDA   #$05
 .cond_end@5:
+   STA   __local_f2__0
+.sink@0:
+   LDA   __local_f2__4
    CLC
-   ADC   __local_f2__4
+   ADC   __local_f2__0
    STA   __local_f2__l0
    LDX   #$00
    LDY   #$00
@@ -991,28 +984,13 @@ f1:
    LDA   #$00
 .and_end@9:
    STA   $C8
-   SEC
-   SBC   $C8
    STA   $81
-   LDA   #$00
-   SBC   #$00
-   ORA   $81
-   BNE   .or_true@10
-   LDA   $C8
-   BNE   .or_true@10
    STA   $C7
-   BEQ   .or_end@11
-.or_true@10:
-   LDA   #$01
-   STA   $C7
-   LDA   #$00
 .or_end@11:
    STA   $C6
    LDA   g0
    STA   $80
-   EOR   #$FF
    CLC
-   ADC   $C7
    LDA   #$00
    ROL
    STA   $C2

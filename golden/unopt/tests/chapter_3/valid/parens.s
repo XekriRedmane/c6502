@@ -38,11 +38,8 @@ main:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   DEY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$07
+   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

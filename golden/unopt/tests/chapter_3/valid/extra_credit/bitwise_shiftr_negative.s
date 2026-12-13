@@ -36,17 +36,16 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FB
+   DEY
    STA   (FP),Y
    LDX   #$1E
 .shift_loop@0:
-   LDY   #$04
-   LDA   (FP),Y
+   LDA   #$FF
    ASL
-   LDA   (FP),Y
+   LDA   #$FF
    ROR
+   LDY   #$04
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -54,11 +53,7 @@ main:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@0
-   INY
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$FF
 
    ; epilogue
    PHA

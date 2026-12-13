@@ -121,11 +121,8 @@ target:
    LDY   #$01
    STA   (FP),Y
 .loop@0_break:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$0A
 
    ; epilogue
    PHA

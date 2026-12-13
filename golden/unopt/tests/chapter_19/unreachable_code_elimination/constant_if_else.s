@@ -55,20 +55,17 @@ target:
    INY
    STA   (FP),Y
 .if_end@0:
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$28
    CLC
    ADC   #$05
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$2D
 
    ; epilogue
    PHA
@@ -81,7 +78,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY

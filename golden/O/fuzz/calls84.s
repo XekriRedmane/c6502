@@ -334,16 +334,11 @@ f0:
    ORA   __local_f0__r_5
    BNE   .or_true@20
    LDA   __local_f0__p0
-   BNE   .or_true@20
-   STA   __local_f0__r_5
-   STA   __local_f0__r_6
    BEQ   .or_end@21
 .or_true@20:
    LDA   #$01
-   STA   __local_f0__r_5
-   LDY   #$00
-   STY   __local_f0__r_6
 .or_end@21:
+   STA   __local_f0__r_5
    LDA   __zpabi_f0__p2_0
    LDY   #$00
    STA   (__zpabi_f0__0_0),Y
@@ -361,7 +356,7 @@ f0:
    LDA   __local_f0__r_5
    INY
    STA   (__zpabi_f0__0_0),Y
-   LDA   __local_f0__r_6
+   LDA   #$00
    INY
    STA   (__zpabi_f0__0_0),Y
    LDA   __local_f0__1

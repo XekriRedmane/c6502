@@ -466,30 +466,18 @@ main:
    LDA   (__local_main__long_ptr_array_0),Y
    ADC   __local_main__0
    STA   __local_main__4
-   LDY   #$00
-   LDA   (__local_main__long_ptr_array_4),Y
-   STA   __local_main__3
-   INY
-   LDA   (__local_main__long_ptr_array_4),Y
-   STA   __local_main__2
-   INY
-   LDA   (__local_main__long_ptr_array_4),Y
-   STA   __local_main__1
-   INY
-   LDA   (__local_main__long_ptr_array_4),Y
-   STA   __local_main__0
    TXA
    CLC
-   ADC   __local_main__3
+   ADC   #$2C
    STA   __local_main__3
    PLA
-   ADC   __local_main__2
+   ADC   #$01
    STA   __local_main__2
    LDA   __local_main__5
-   ADC   __local_main__1
+   ADC   #$00
    STA   __local_main__1
    LDA   __local_main__4
-   ADC   __local_main__0
+   ADC   #$00
    BNE   .jcmp_skip@6
    LDA   __local_main__1
    BNE   .jcmp_skip@6

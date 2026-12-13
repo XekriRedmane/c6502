@@ -134,7 +134,6 @@ main:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
-.xjump@1:
    STY   HARGS+18
    STY   HARGS+19
    JMP   target_and@tail2
@@ -240,4 +239,5 @@ main:
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17
-   JMP   .xjump@1
+   STY   HARGS+18
+   RTS

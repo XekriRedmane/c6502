@@ -222,9 +222,8 @@ update_outer_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$11
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -241,8 +240,7 @@ update_outer_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -254,9 +252,8 @@ update_outer_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -273,8 +270,7 @@ update_outer_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0D

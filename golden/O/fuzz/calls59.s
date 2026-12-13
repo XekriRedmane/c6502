@@ -531,7 +531,7 @@ f2:
    LDA   $8D
    EOR   #$FF
    STA   $80
-   LDA   $8C
+   LDA   #$FF
    EOR   #$FF
    STA   $C5
    LDA   $80

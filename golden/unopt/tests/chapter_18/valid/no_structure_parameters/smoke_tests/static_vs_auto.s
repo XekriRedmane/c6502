@@ -48,8 +48,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
@@ -262,10 +260,8 @@ main:
    LDA   #>@2.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00
@@ -363,13 +359,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@0
 .lb_skip@0:
    LDA   #<@2.stat
-   INY
+   LDY   #$37
    STA   (FP),Y
    LDA   #>@2.stat
    INY
@@ -404,11 +398,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@1
    LDA   #<@2.stat
-   INY
+   LDY   #$3D
    STA   (FP),Y
    LDA   #>@2.stat
    INY
@@ -454,11 +446,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@1
    LDA   #$00
-   INY
+   LDY   #$45
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -473,8 +463,6 @@ main:
 .or_end@2:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$01
@@ -506,7 +494,7 @@ main:
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$47
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -544,13 +532,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$4D
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -597,11 +583,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   INY
+   LDY   #$55
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -616,8 +600,6 @@ main:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$02

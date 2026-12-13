@@ -496,9 +496,6 @@ main:
    STA   gs7+2
    ORA   #$01
    STA   __local_main__l31+1
-   LDA   #$00
-   STA   __local_main__l31+2
-   STA   __local_main__l31+3
    LDA   gs7+3
    AND   #$01
    LDY   #$00

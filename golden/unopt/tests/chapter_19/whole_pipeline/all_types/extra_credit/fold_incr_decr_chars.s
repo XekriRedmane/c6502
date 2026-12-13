@@ -34,9 +34,8 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$81
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -56,8 +55,7 @@ target:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$09
    STA   (FP),Y
    LDA   #$FF
@@ -73,23 +71,18 @@ target:
    STA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   CLC
-   ADC   #$01
-   LDY   #$0F
+   LDA   #$01
+   INY
    STA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$11
+   LDA   #$7F
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@0
@@ -102,8 +95,7 @@ target:
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@0
-   DEY
-   LDA   (FP),Y
+   LDA   #$7F
    CMP   #$7F
    BEQ   .cmp_true@2
 .thread@0:
@@ -112,19 +104,15 @@ target:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@2
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$15
+   LDA   #$80
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@5
@@ -144,15 +132,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
+   LDA   #$FF
+   CMP   #$FF
    BNE   .thread@1
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$17
-   CMP   (FP),Y
+   LDA   #$80
+   CMP   #$80
    BEQ   .cmp_true@7
 .thread@1:
    LDA   #$00
@@ -160,7 +144,7 @@ target:
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -189,9 +173,8 @@ target:
    INY
    ORA   (FP),Y
    BEQ   .and_false@0
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$1D
+   LDA   #$80
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@10
@@ -298,9 +281,8 @@ target:
    PLA
    RTS
 .if_end@4:
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$27
+   LDA   #$01
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -324,9 +306,8 @@ target:
    INY
    ORA   (FP),Y
    BEQ   .and_false@7
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$2B
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -369,9 +350,8 @@ target:
    INY
    ORA   (FP),Y
    BEQ   .and_false@5
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$31
+   LDA   #$01
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

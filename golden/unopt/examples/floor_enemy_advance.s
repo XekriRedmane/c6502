@@ -41,10 +41,8 @@ floor_enemy_advance:
    AND   #$80
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -61,8 +59,6 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .loop@0_break
 .lb_skip@5:
@@ -103,13 +99,11 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .if_else@1
 .lb_skip@4:
    LDA   jump_flag
-   INY
+   LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
@@ -119,20 +113,16 @@ floor_enemy_advance:
    AND   #$80
    LDY   #$14
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_end@0
 .lb_skip@3:
    LDA   #$00
-   INY
+   LDY   #$16
    STA   (FP),Y
    STA   jump_flag
    LDY   #$96
@@ -162,10 +152,8 @@ floor_enemy_advance:
    AND   #$80
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -182,13 +170,11 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_end@0
 .lb_skip@2:
    LDA   #$20
-   INY
+   LDY   #$22
    STA   (FP),Y
    LDA   #$0A
    INY
@@ -200,13 +186,11 @@ floor_enemy_advance:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0A
+   INY
    STA   (SSP),Y
    JSR   snd_delay_down
    LDA   smc_move_left_op
@@ -238,11 +222,9 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@5
    LDA   #$FF
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -256,11 +238,10 @@ floor_enemy_advance:
    LDY   #$2C
    STA   (FP),Y
    TAX
-   LDY   #$29
-   LDA   (FP),Y
+   LDA   #$FF
    STA   enemy_flag,X
    LDA   #$3E
-   LDY   #$2D
+   INY
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -274,8 +255,7 @@ floor_enemy_advance:
    LDY   #$30
    STA   (FP),Y
    TAX
-   LDY   #$2D
-   LDA   (FP),Y
+   LDA   #$3E
    STA   enemy_col,X
    JMP   .if_end@4
 .if_else@5:
@@ -294,11 +274,10 @@ floor_enemy_advance:
    LDY   #$34
    STA   (FP),Y
    TAX
-   LDY   #$31
-   LDA   (FP),Y
+   LDA   #$01
    STA   enemy_flag,X
    LDA   #$4A
-   LDY   #$35
+   INY
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -312,8 +291,7 @@ floor_enemy_advance:
    LDY   #$38
    STA   (FP),Y
    TAX
-   LDY   #$35
-   LDA   (FP),Y
+   LDA   #$4A
    STA   enemy_col,X
 .if_end@4:
    LDY   #$96
@@ -329,10 +307,9 @@ floor_enemy_advance:
    ADC   #$09
    LDY   #$3B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$3C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -367,15 +344,11 @@ floor_enemy_advance:
    AND   #$80
    LDY   #$43
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$44
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_else@7
 .lb_skip@1:
@@ -401,11 +374,9 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@9
    LDA   #$07
-   INY
+   LDY   #$49
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -423,18 +394,14 @@ floor_enemy_advance:
    AND   #$80
    LDY   #$4D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$4E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@11
    LDA   #$05
-   INY
+   LDY   #$4F
    STA   (FP),Y
    LDY   #$4A
    STA   (FP),Y
@@ -520,10 +487,9 @@ floor_enemy_advance:
    SBC   #$02
    LDY   #$62
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$63
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -537,8 +503,7 @@ floor_enemy_advance:
    DEY
    LDA   (FP),Y
    CMP   #$8D
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
@@ -547,18 +512,16 @@ floor_enemy_advance:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$67
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    LDA   #$00
-   INY
+   LDY   #$69
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -572,8 +535,7 @@ floor_enemy_advance:
    LDY   #$6C
    STA   (FP),Y
    TAX
-   LDY   #$69
-   LDA   (FP),Y
+   LDA   #$00
    STA   enemy_flag,X
 .lb_skip@0:
    JMP   .if_end@6
@@ -600,11 +562,9 @@ floor_enemy_advance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@14
    LDA   #$07
-   INY
+   LDY   #$71
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -622,18 +582,14 @@ floor_enemy_advance:
    AND   #$80
    LDY   #$75
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$76
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@16
    LDA   #$09
-   INY
+   LDY   #$77
    STA   (FP),Y
    LDY   #$72
    STA   (FP),Y
@@ -716,8 +672,7 @@ floor_enemy_advance:
    DEY
    LDA   (FP),Y
    CMP   #$8F
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@13
    EOR   #$80
@@ -726,18 +681,16 @@ floor_enemy_advance:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$8A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDA   #$00
-   INY
+   LDY   #$8C
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -751,8 +704,7 @@ floor_enemy_advance:
    LDY   #$8F
    STA   (FP),Y
    TAX
-   LDY   #$8C
-   LDA   (FP),Y
+   LDA   #$00
    STA   enemy_flag,X
 .if_end@17:
 .if_end@6:

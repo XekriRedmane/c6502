@@ -240,6 +240,7 @@ f1:
    INY
    LDA   (__zpabi_f1__pp_0),Y
    ADC   __local_f1__0
+   PHA
    STA   (__zpabi_f1__pp_0),Y
    TXA
    DEY
@@ -247,8 +248,7 @@ f1:
    LDA   (__zpabi_f1__pp_0),Y
    STA   __local_f1__2
    CMP   __local_f1__p2_0
-   INY
-   LDA   (__zpabi_f1__pp_0),Y
+   PLA
    SBC   __local_f1__p2_1
    BVC   .cmp_novf@1
    EOR   #$80
@@ -343,14 +343,13 @@ f0:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDA   $81
-   INY
+   LDY   #$06
    STA   (SSP),Y
-   LDA   $80
-   INY
+   LDA   $81
+   DEY
    STA   (SSP),Y
    LDA   #$00
-   INY
+   LDY   #$07
    STA   (SSP),Y
    INY
    STA   (SSP),Y

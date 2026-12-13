@@ -32,8 +32,7 @@ main:
    INY
    STA   (FP),Y
    STA   HARGS+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$08
    STA   HARGS
    LDA   #$04
    STA   HARGS+2

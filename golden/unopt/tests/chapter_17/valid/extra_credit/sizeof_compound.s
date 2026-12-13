@@ -54,9 +54,8 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$01
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -99,8 +98,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$10
@@ -164,13 +162,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@6
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -196,7 +190,6 @@ main:
    PLA
    RTS
 .cmp_true@6:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00

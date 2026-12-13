@@ -37,18 +37,14 @@ draw_sprite_opaque:
    AND   #$80
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@0
    LDA   #<screen_row_addr_hi2
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>screen_row_addr_hi2
    INY
@@ -112,8 +108,6 @@ draw_sprite_opaque:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
@@ -133,8 +127,7 @@ draw_sprite_opaque:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$15
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$17
    STA   (FP),Y
    STA   DPTR+1
@@ -183,23 +176,15 @@ draw_sprite_opaque:
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$23
-   ORA   (FP),Y
    LDY   #$25
+   STA   (FP),Y
+   LDY   #$27
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$24
-   ORA   (FP),Y
    LDY   #$26
    STA   (FP),Y
    LDY   #$28
-   STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$27
    STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
@@ -222,10 +207,8 @@ draw_sprite_opaque:
    AND   #$80
    LDY   #$2D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$2E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -242,8 +225,6 @@ draw_sprite_opaque:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@1_break
 .lb_skip@0:
@@ -257,8 +238,7 @@ draw_sprite_opaque:
    DEY
    LDA   (FP),Y
    CMP   #$28
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -266,15 +246,13 @@ draw_sprite_opaque:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$33
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDY   #$0E
    LDA   (FP),Y
@@ -292,8 +270,7 @@ draw_sprite_opaque:
    STA   (FP),Y
    LDY   #$4F
    LDA   (FP),Y
-   LDY   #$36
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$38
    STA   (FP),Y
    STA   DPTR+1
@@ -320,8 +297,7 @@ draw_sprite_opaque:
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   LDY   #$3B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3D
    STA   (FP),Y
    STA   DPTR+1

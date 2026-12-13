@@ -42,21 +42,14 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -91,21 +84,14 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$11
+   LDA   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$12
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$13
+   INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -116,47 +102,26 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$FF
+   STY   HARGS+1
+   STY   HARGS+2
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$F6
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   TYA
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
-   STA   HARGS+11
-   INY
-   LDA   (FP),Y
-   STA   HARGS+12
-   INY
-   LDA   (FP),Y
-   STA   HARGS+13
-   INY
-   LDA   (FP),Y
-   STA   HARGS+14
-   INY
-   LDA   (FP),Y
+   STY   HARGS+10
+   STY   HARGS+11
+   STY   HARGS+12
+   STY   HARGS+13
+   STY   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+16

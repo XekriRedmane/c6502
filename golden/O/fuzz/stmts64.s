@@ -14,7 +14,6 @@ __zpabi_mix__v_0	EQU	$82
 __zpabi_mix__v_1	EQU	$83
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
-__local_main__0	EQU	$86
 __local_main__2	EQU	$88
 __local_main__4	EQU	$8A
 __local_main__l22_1	EQU	$8B
@@ -328,16 +327,12 @@ main:
    LDA   __local_main__l21_2
    SBC   #$00
    STA   __local_main__l21_2
-   BCS   .carry_inc@0
+   BCS   .vthread@0
    DEC   __local_main__l21_3
-.carry_inc@0:
-   LDA   #$00
-.sx_done@3:
-   STA   __local_main__0
+.vthread@0:
    LDA   __local_main__l21_0
    STA   gs7+3
    LDA   __local_main__l21_1
-   ORA   __local_main__0
    STA   gs7+4
    LDA   __local_main__4
    BEQ   .if_end@5
@@ -378,11 +373,10 @@ main:
    BNE   .loop@8_break
    INC   __local_main__l22_1
    BNE   .loop@8_break
-   LDA   __local_main__l22_0
+   LDA   #$00
    STA   __zpabi_f10__p12_0
-   LDA   __local_main__l22_1
    STA   __zpabi_f10__p12_1
-   LDX   #$00
+   TAX
    LDA   #$40
    JSR   f10
 .if_end@6:

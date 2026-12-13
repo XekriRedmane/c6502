@@ -34,9 +34,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$C8
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -45,8 +44,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$C8
    CMP   #$C8
    BEQ   .cmp_true@0
    LDA   #$00
@@ -54,18 +52,14 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .default@2
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

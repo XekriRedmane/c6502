@@ -480,23 +480,18 @@ check:
    STA   __local_check__fail_1
    LDA   __local_check__2
    BEQ   .check@asm_ssa_block@2
-   LDA   #$00
-   STA   __local_check__fail_0
-   BEQ   .sink@0
-.check@asm_ssa_block@2:
-   LDA   __local_check__3
-   CMP   __local_check__fail_0
-   BEQ   .check@ssa_block@1
+.xjump@0:
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@12
-.check@ssa_block@1:
+.check@asm_ssa_block@2:
+   LDA   __local_check__3
+   CMP   __local_check__fail_0
+   BNE   .xjump@0
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
-.sink@0:
    SEC
    SBC   v1
    STA   __local_check__2
@@ -608,8 +603,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@15:
    LDX   v3
    LDA   #$02

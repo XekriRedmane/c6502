@@ -155,22 +155,16 @@ main:
    LDA   (__local_main__4),Y
    STA   HARGS+3
    JSR   main@run1
-   LDA   HARGS+9
-   TAX
-   LDA   HARGS+10
-   PHA
-   LDA   HARGS+11
-   STA   __local_main__0
    LDA   HARGS+8
    LDY   #$00
    STA   (__local_main__4),Y
-   TXA
+   LDA   HARGS+9
    INY
    STA   (__local_main__4),Y
-   PLA
+   LDA   HARGS+10
    INY
    STA   (__local_main__4),Y
-   LDA   __local_main__0
+   LDA   HARGS+11
    INY
    STA   (__local_main__4),Y
    LDA   unsigned_arr+15
@@ -236,22 +230,16 @@ main:
    DEX
    BPL   .main@reroll@2
    JSR   mul32
-   LDA   HARGS+9
-   TAX
-   LDA   HARGS+10
-   PHA
-   LDA   HARGS+11
-   STA   __local_main__0
    LDA   HARGS+8
    LDY   #$00
    STA   (__local_main__4),Y
-   TXA
+   LDA   HARGS+9
    INY
    STA   (__local_main__4),Y
-   PLA
+   LDA   HARGS+10
    INY
    STA   (__local_main__4),Y
-   LDA   __local_main__0
+   LDA   HARGS+11
    INY
    STA   (__local_main__4),Y
    LDA   unsigned_arr+11

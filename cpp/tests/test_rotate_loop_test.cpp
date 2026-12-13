@@ -137,6 +137,21 @@ TEST_CASE("rotate_loop_test evaluates an ORA of a known A") {
   CHECK_FALSE(contains(out, ir::Jump{.target = ".top"}));
 }
 
+TEST_CASE("rotate_loop_test reads the entry value from before a label in front of the loop") {
+  // Both ways into `.mid` hold 0 in X, the branch's since `BEQ` is taken
+  // only for an `n` of 0, so the first test passes.
+  const Instrs prefix = {mov(data("n"), kX),
+                         ir::Branch{.cond = ir::EQ{}, .target = ".mid"},
+                         mov(imm(0), kX),
+                         label(".mid")};
+  CHECK_FALSE(contains(run(loop(prefix, kCpx6)), ir::Jump{.target = ".top"}));
+  SUBCASE("ways that disagree keep the jump") {
+    Instrs other = prefix;
+    other[2] = mov(imm(6), kX);
+    CHECK(contains(run(loop(other, kCpx6)), ir::Jump{.target = ".top"}));
+  }
+}
+
 TEST_CASE("rotate_loop_test forgets the entry value at a call") {
   const Instrs out = run(loop({mov(imm(0), kX), ir::Call{.name = "g"}}, kCpx6));
   CHECK(out[2] == ir::Type_instruction{ir::Jump{.target = ".top"}});

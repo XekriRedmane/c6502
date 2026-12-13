@@ -514,7 +514,6 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .vthread@2:
    BMI   .sx_neg@22
    LDA   #$00

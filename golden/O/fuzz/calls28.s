@@ -34,7 +34,6 @@ __local_main__6	EQU	$92
 __local_main__7	EQU	$93
 __local_main__8	EQU	$94
 __local_main__mbox	EQU	$95
-__local_f0__1	EQU	$98
 __local_f0__2	EQU	$99
 __local_f0__3	EQU	$9A
 __local_f0__6	EQU	$9D
@@ -202,12 +201,9 @@ f0:
    LDY   #$00
    STY   __local_f0__box1+1
    EOR   #$FF
-   TAX
-   TYA
-   EOR   #$7F
-   STA   __zpabi_f1__p3_1
-   TXA
    STA   __zpabi_f1__p3_0
+   LDA   #$7F
+   STA   __zpabi_f1__p3_1
    STY   __zpabi_f1__p3_2
    LDA   #<__local_f0__box1
    STA   __zpabi_f1__pp_0
@@ -225,18 +221,18 @@ f0:
    LDA   #$00
    ROL
    EOR   __local_f0__8
-   TAY
+   STA   __zpabi_f2__p0_0
    LDA   __local_f0__7
    AND   #$7F
    STA   __zpabi_f2__p0_1
-   TYA
+   LDA   __zpabi_f2__p0_0
    CLC
    ADC   __local_f0__box1
-   TAY
+   STA   __zpabi_f2__p0_0
    LDA   __zpabi_f2__p0_1
    ADC   __local_f0__box1+1
    STA   __zpabi_f2__p0_1
-   TYA
+   LDA   __zpabi_f2__p0_0
    STA   __local_f0__3
    LDA   __zpabi_f2__p0_1
    AND   #$7F
@@ -251,7 +247,7 @@ f0:
    SEC
    LDA   #$00
    SBC   __local_f0__3
-   STA   __local_f0__1
+   STA   __zpabi_f2__p0_0
    LDA   #$00
    SBC   __local_f0__2
    AND   #$7F
@@ -267,8 +263,6 @@ f0:
    LDA   #$00
    ROL
    STA   __zpabi_f2__p1_0
-   LDA   __local_f0__1
-   STA   __zpabi_f2__p0_0
    LDA   #$00
    STA   __zpabi_f2__p0_2
    STA   __zpabi_f2__p0_3
@@ -277,7 +271,7 @@ f0:
    LDA   #$18
    JSR   f2
    EOR   #$E8
-   STA   __local_f0__1
+   STA   __zpabi_f2__p0_0
    BMI   .sx_neg@12
    LDA   #$00
    BEQ   .sx_done@13
@@ -287,7 +281,7 @@ f0:
    STA   __zpabi_f2__p0_1
    LDA   g2
    CLC
-   ADC   __local_f0__1
+   ADC   __zpabi_f2__p0_0
    STA   g2
    LDA   g2+1
    ADC   __zpabi_f2__p0_1
@@ -301,10 +295,10 @@ f0:
    BCS   .div_loop@14
    TXA
    EOR   #$FF
-   STA   __local_f0__1
+   STA   __zpabi_f2__p0_0
    LDA   #$00
    EOR   #$FF
-   ORA   __local_f0__1
+   ORA   __zpabi_f2__p0_0
    BEQ   .cmp_end@15
    LDA   #$01
 .cmp_end@15:

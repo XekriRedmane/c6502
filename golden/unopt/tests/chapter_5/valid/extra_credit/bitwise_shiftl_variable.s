@@ -31,8 +31,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$03
    LSR
    LSR
    LSR
@@ -40,18 +39,14 @@ main:
    LSR
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$03
    ASL
    ASL
    ASL
-   LDY   #$03
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDX   #$00
+   LDA   #$18
 
    ; epilogue
    PHA

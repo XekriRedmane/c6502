@@ -904,23 +904,17 @@ main:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$82
-   CMP   (FP),Y
    BNE   .cmp_true@2
-   LDY   #$07
+   DEY
    LDA   (FP),Y
-   LDY   #$81
-   CMP   (FP),Y
    BNE   .cmp_true@2
-   LDY   #$06
+   DEY
    LDA   (FP),Y
-   LDY   #$80
-   CMP   (FP),Y
+   CMP   #$13
    BNE   .cmp_true@2
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$7F
-   CMP   (FP),Y
+   CMP   #$88
    BNE   .cmp_true@2
    LDA   #$00
    JMP   .cmp_end@3
@@ -934,21 +928,18 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    SEC
    LDA   #$00
    SBC   #$01
-   INY
+   LDY   #$85
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
 
    ; epilogue
    PHA
@@ -961,7 +952,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$87
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1066,8 +1057,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDY   #$02
    LDA   (FP),Y
@@ -1138,8 +1127,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDY   #$02
    LDA   (FP),Y
@@ -1210,8 +1197,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDY   #$02
    LDA   (FP),Y
@@ -1282,8 +1267,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDY   #$02
    LDA   (FP),Y
@@ -1354,8 +1337,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDY   #$02
    LDA   (FP),Y
@@ -1426,8 +1407,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDY   #$02
    LDA   (FP),Y
@@ -1498,8 +1477,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDY   #$02
    LDA   (FP),Y
@@ -1570,8 +1547,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDY   #$02
    LDA   (FP),Y
@@ -1642,8 +1617,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDY   #$02
    LDA   (FP),Y
@@ -1714,8 +1687,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDY   #$02
    LDA   (FP),Y
@@ -1786,8 +1757,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDY   #$02
    LDA   (FP),Y
@@ -1858,8 +1827,6 @@ check_12_ints:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDY   #$02
    LDA   (FP),Y
@@ -1905,7 +1872,7 @@ check_12_ints:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$33
    LDA   (FP),Y
    TAX
    INY

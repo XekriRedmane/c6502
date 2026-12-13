@@ -264,7 +264,9 @@ f9:
    SEC
    SBC   __zpabi_f9__p11_0
    AND   #$5A
-   BEQ   .if_end@2
+   BNE   .lb_skip@0
+   JMP   .if_end@2
+.lb_skip@0:
    LDA   g1
    TAX
    LDA   g1+1
@@ -280,6 +282,9 @@ f9:
    LDA   (gp7),Y
    ORA   #$05
    STA   __local_f9__0
+   STA   (gp7),Y
+   LDA   __local_f9__p12
+   INY
    STA   (gp7),Y
    TXA
    CLC
@@ -298,6 +303,7 @@ f9:
    ORA   __zpabi_mix__v_1
    ORA   __local_f9__1
    BEQ   .if_end@3
+   DEY
    LDA   (gp8),Y
    ORA   #$5A
    STA   __zpabi_mix__v_0

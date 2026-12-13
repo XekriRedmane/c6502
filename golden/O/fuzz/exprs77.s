@@ -512,8 +512,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@14:
    LDA   v3
    ORA   v3+1
@@ -612,14 +610,19 @@ check:
    SBC   __local_check__r_2
    LDA   #$7F
    SBC   __local_check__r_3
-   BCS   .if_end@18
+   LDA   #$00
+   ROL
+   EOR   #$01
+   LDY   #$00
+   ORA   #$00
+   BEQ   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@18:
    LDA   v2+1
    BMI   .sx_neg@32
-   LDA   #$00
+   TYA
    BEQ   .sx_done@33
 .sx_neg@32:
    LDA   #$FF
@@ -627,7 +630,7 @@ check:
    STA   __local_check__1
    LDA   v0+1
    BMI   .sx_neg@34
-   LDA   #$00
+   TYA
    BEQ   .sx_done@35
 .sx_neg@34:
    LDA   #$FF

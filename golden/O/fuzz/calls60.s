@@ -301,9 +301,6 @@ f1:
    ROL
    EOR   #$FE
    STA   __local_f1__l0_1
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_f1__it_0
    LDA   g0
    STA   __local_f1__l2_0
    LDA   __zpabi_f4__p0_2
@@ -325,7 +322,7 @@ f1:
    CLC
    ADC   __zpabi_f4__p0_2
    STA   __local_f1__l0_1
-   LDA   __local_f1__it_0
+   LDA   #$FF
    ADC   __local_f1__t0_0
    STA   __local_f1__it_0
    LDA   g0
@@ -358,7 +355,6 @@ f1:
    STA   __local_f1__it_0
    LDY   #$00
    STY   __local_f1__it_1
-   BEQ   .loop@2_start
 .f1@rot@1:
    LDA   g0
    CMP   __local_f1__p0

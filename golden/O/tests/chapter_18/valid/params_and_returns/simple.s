@@ -7,13 +7,6 @@ __zpabi_double_members__p_1	EQU	$81
 __zpabi_double_members__p_2	EQU	$82
 __local_main__result	EQU	$8B
 __local_double_members__retval_11	EQU	$97
-__local_double_members__retval_9	EQU	$99
-__local_double_members__retval_8	EQU	$9A
-__local_double_members__retval_7	EQU	$9B
-__local_double_members__retval_6	EQU	$9C
-__local_double_members__retval_5	EQU	$9D
-__local_double_members__retval_4	EQU	$9E
-__local_double_members__retval_3	EQU	$9F
 __local_double_members__0	EQU	$A3
 __local_double_members__1	EQU	$A4
 
@@ -40,55 +33,41 @@ double_members:
    LDA   __local_double_members__retval_11
    STA   HARGS
    JSR   i2d
-   LDA   HARGS+3
-   TAX
-   LDA   HARGS+4
-   PHA
-   LDA   HARGS+5
-   STA   __local_double_members__retval_3
-   LDA   HARGS+6
-   STA   __local_double_members__retval_4
-   LDA   HARGS+7
-   STA   __local_double_members__retval_5
-   LDA   HARGS+8
-   STA   __local_double_members__retval_6
-   LDA   HARGS+9
-   STA   __local_double_members__retval_7
    LDY   #$02
    LDA   __zpabi_double_members__p_0,Y
    ASL
-   STA   __local_double_members__retval_8
+   TAX
    LDA   #$00
    ROL
-   STA   __local_double_members__retval_9
+   PHA
    LDA   HARGS+2
    LDY   #$00
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+3
+   INY
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+4
+   INY
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+5
+   INY
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+6
+   INY
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+7
+   INY
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+8
+   INY
+   STA   (__local_double_members__0),Y
+   LDA   HARGS+9
+   INY
    STA   (__local_double_members__0),Y
    TXA
    INY
    STA   (__local_double_members__0),Y
    PLA
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_3
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_4
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_5
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_6
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_7
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_8
-   INY
-   STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_9
    INY
    STA   (__local_double_members__0),Y
    LDA   #$00

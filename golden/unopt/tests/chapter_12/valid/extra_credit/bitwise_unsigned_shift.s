@@ -42,61 +42,49 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$09
+   INY
    STA   (FP),Y
    ASL
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$FF
+   INY
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$FF
+   INY
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$0C
+   LDA   #$FF
+   INY
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$FE
    ASL
+   LDY   #$09
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    ROL
+   INY
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    ROL
+   INY
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    ROL
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@0
@@ -121,13 +109,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@0
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

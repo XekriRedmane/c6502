@@ -110,8 +110,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    SEC
    LDA   SSP
@@ -121,7 +119,6 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   letter
-   DEY
    STA   (SSP),Y
    LDA   letter+1
    INY
@@ -172,8 +169,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@1_break
    SEC
    LDA   SSP
@@ -231,8 +226,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@2_break
    SEC
    LDA   SSP

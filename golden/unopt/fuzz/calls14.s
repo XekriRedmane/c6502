@@ -135,35 +135,29 @@ f2:
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
-   LDY   #$0F
-   AND   (FP),Y
+   AND   #$07
    LDY   #$13
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   LDY   #$10
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$11
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   LDY   #$12
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$16
+   STA   (FP),Y
+   LDY   #$18
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
@@ -282,14 +276,12 @@ f1:
    EOR   g1+3
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$00
    CMP   (FP),Y
-   BNE   .thread@0
+   BNE   .cmp_end@8
    DEY
    CMP   (FP),Y
-   BNE   .thread@0
+   BNE   .cmp_end@8
    LDY   #$04
    LDA   (FP),Y
    LDY   #$08
@@ -409,10 +401,9 @@ f1:
    ADC   #$03
    LDY   #$21
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$22
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -434,9 +425,8 @@ f1:
    EOR   #$05
    LDY   #$26
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$27
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -457,8 +447,7 @@ f1:
    ADC   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$1B
    ADC   (FP),Y
    LDY   #$2C
@@ -487,11 +476,9 @@ f1:
    ADC   (FP),Y
    LDY   #$32
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2F
-   ADC   (FP),Y
-   LDY   #$33
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -610,14 +597,12 @@ f0:
    DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$15
+   LDA   #$00
+   DEY
    CMP   (FP),Y
-   BNE   .thread@1
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$14
+   BNE   .cmp_end@13
+   LDA   #$FF
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@12
 .thread@1:
@@ -668,8 +653,7 @@ f0:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0E
    STA   (FP),Y
    DEY
@@ -749,19 +733,17 @@ main:
    LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDA   (FP),Y
+   LDA   #$80
    INY
    STA   (SSP),Y
-   LDA   (FP),Y
+   LDA   #$3A
    INY
    STA   (SSP),Y
-   LDA   (FP),Y
+   LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   (FP),Y
    INY
    STA   (SSP),Y
-   LDA   (FP),Y
    INY
    STA   (SSP),Y
    LDA   #$11
@@ -819,15 +801,13 @@ main:
    EOR   g1+1
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$00
    EOR   g1+2
-   LDY   #$15
+   INY
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
+   LDA   #$00
    EOR   g1+3
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   g2
    INY
@@ -847,20 +827,14 @@ main:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$18
-   EOR   (FP),Y
    LDY   #$1C
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
-   LDY   #$19
-   EOR   (FP),Y
    LDY   #$1D
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   LDY   #$1A
-   EOR   (FP),Y
    LDY   #$1E
    STA   (FP),Y
    LDY   #$0B

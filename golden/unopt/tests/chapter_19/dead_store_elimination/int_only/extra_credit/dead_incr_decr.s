@@ -28,33 +28,23 @@ target:
    LDA   glob
    LDY   #$01
    STA   (FP),Y
-   LDA   glob+1
-   INY
+   LDY   #$03
    STA   (FP),Y
-   LDA   glob
-   INY
+   LDY   #$05
    STA   (FP),Y
-   LDA   glob+1
-   INY
+   LDY   #$07
    STA   (FP),Y
-   LDA   glob
-   INY
-   STA   (FP),Y
-   LDA   glob+1
-   INY
-   STA   (FP),Y
-   LDA   glob
-   INY
-   STA   (FP),Y
-   LDA   glob+1
-   INY
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDA   glob+1
    LDY   #$02
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    LDY   #$01

@@ -50,8 +50,7 @@ main:
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$64
    STA   HARGS
    LDA   #$16
    STA   HARGS+8
@@ -148,8 +147,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -298,8 +295,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -366,8 +361,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -397,7 +390,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$39
-   INY
+   LDY   #$1F
    STA   (FP),Y
    LDA   #$30
    INY
@@ -423,13 +416,11 @@ main:
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$2A
+   LDA   #$30
+   DEY
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$29
+   LDA   #$39
+   DEY
    STA   (FP),Y
    LDA   #$00
    DEY
@@ -524,8 +515,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -745,43 +734,35 @@ main:
    STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
-   LDY   #$48
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@12
-   LDY   #$3F
+   DEY
    LDA   (FP),Y
-   LDY   #$47
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@12
-   LDY   #$3E
+   DEY
    LDA   (FP),Y
-   LDY   #$46
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@12
-   LDY   #$3D
+   DEY
    LDA   (FP),Y
-   LDY   #$45
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@12
-   LDY   #$3C
+   DEY
    LDA   (FP),Y
-   LDY   #$44
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@12
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
-   LDY   #$43
-   CMP   (FP),Y
+   CMP   #$E7
    BNE   .cmp_true@12
-   LDY   #$3A
+   DEY
    LDA   (FP),Y
-   LDY   #$42
-   CMP   (FP),Y
+   CMP   #$E3
    BNE   .cmp_true@12
-   LDY   #$39
+   DEY
    LDA   (FP),Y
-   LDY   #$41
-   CMP   (FP),Y
+   CMP   #$80
    BNE   .cmp_true@12
    LDA   #$00
    JMP   .cmp_end@13

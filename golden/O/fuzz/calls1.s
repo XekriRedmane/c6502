@@ -46,7 +46,6 @@ __local_f2__3	EQU	$96
 __local_f3__0	EQU	$96
 __local_f2__4	EQU	$97
 __local_f3__1	EQU	$97
-__local_f2__5	EQU	$98
 __local_f2__6	EQU	$99
 __local_f2__ps	EQU	$9A
 __local_f2__7	EQU	$9B
@@ -138,8 +137,6 @@ f2:
    ROL
    ORA   #$01
    STA   __local_f2__6
-   LDA   #$00
-   STA   __local_f2__5
    LDA   g2
    CLC
    ADC   g2
@@ -207,7 +204,7 @@ f2:
    CLC
    ADC   __local_f2__l0
    STA   __local_f2__2
-   LDA   __local_f2__5
+   LDA   #$00
    ADC   __local_f2__0
    STA   __local_f2__1
    LDA   __local_f2__pc
@@ -352,7 +349,6 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__it_1
-   BEQ   .loop@2_start
 .f0@rot@2:
    LDA   g0
    BMI   .sx_neg@13

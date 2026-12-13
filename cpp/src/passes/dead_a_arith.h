@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <vector>
 
 #include "asm_ast.h"
 #include "passes/asm_liveness.h"
@@ -22,7 +23,9 @@ namespace c6502::passes::dead_a_arith {
 // move's own effect on the flags changes nothing. The scan goes back
 // within the block from `i - 1` to the last instruction that writes N
 // and Z, and follows `nz_from_after` (asm_effects.h) from there to `i`.
-// It gives up at a label, a branch, a jump, or a return.
-bool flags_reflect_src_reg(Instrs instrs, std::size_t i);
+// It gives up at a label, a branch, a jump, or a return. The scan
+// skips each instruction that `dropped`, when given, marks, as if it
+// were already gone.
+bool flags_reflect_src_reg(Instrs instrs, std::size_t i, const std::vector<bool>* dropped = nullptr);
 
 }  // namespace c6502::passes::dead_a_arith

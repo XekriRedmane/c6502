@@ -314,13 +314,10 @@ check:
    TYA
    EOR   #$FF
    STA   __local_check__fail_0
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_check__fail_1
    TXA
    CMP   __local_check__fail_0
    LDA   #$00
-   SBC   __local_check__fail_1
+   SBC   #$FF
    BVC   .cmp_novf@6
    EOR   #$80
 .cmp_novf@6:

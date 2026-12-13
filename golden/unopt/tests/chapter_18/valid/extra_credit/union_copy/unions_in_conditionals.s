@@ -36,18 +36,13 @@ choose_union:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
+   LDA   #$FF
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
-   JMP   .sx_done@1
 .sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
    LDY   #$05
    STA   (FP),Y
    INY
@@ -67,8 +62,7 @@ choose_union:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$04
@@ -248,13 +242,11 @@ main:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$04
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@2
-   LDY   #$01
+   DEY
    LDA   (FP),Y
-   LDY   #$03
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@2
    LDA   #$00
    JMP   .cmp_end@3
@@ -268,8 +260,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$01
@@ -334,8 +324,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$02
@@ -351,7 +339,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -378,7 +366,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY

@@ -46,11 +46,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .switch@0_break
    LDA   a
-   INY
+   LDY   #$05
    STA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@0
@@ -66,10 +64,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    CMP   #$03
    BEQ   .cmp_true@2
@@ -85,8 +81,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
    JMP   .switch@0_break
 .case@1:

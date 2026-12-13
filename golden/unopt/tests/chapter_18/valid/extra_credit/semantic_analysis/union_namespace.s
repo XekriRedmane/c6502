@@ -76,30 +76,22 @@ test_shared_member_names:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$01
    SEC
-   LDY   #$09
-   SBC   (FP),Y
-   LDY   #$0D
+   SBC   #$01
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
-   SBC   (FP),Y
-   LDY   #$0E
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
-   SBC   (FP),Y
-   LDY   #$0F
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$0C
-   SBC   (FP),Y
-   LDY   #$10
+   LDA   #$80
+   SBC   #$00
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -116,8 +108,7 @@ test_shared_member_names:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0E
@@ -141,9 +132,8 @@ test_shared_member_names:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
+   LDA   #$FF
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -160,8 +150,7 @@ test_shared_member_names:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$1D
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -173,9 +162,8 @@ test_shared_member_names:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
+   LDA   #$FE
+   INY
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
@@ -192,8 +180,7 @@ test_shared_member_names:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
    CLC
@@ -237,15 +224,13 @@ test_shared_member_names:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .or_true@2
-.lb_skip@1:
+.lb_skip@0:
    CLC
    LDA   FP
    ADC   #$11
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -309,43 +294,28 @@ test_shared_member_names:
    STA   (FP),Y
    LDY   #$36
    LDA   (FP),Y
-   LDY   #$3E
-   CMP   (FP),Y
+   CMP   #$80
    BNE   .cmp_true@5
-   LDY   #$35
+   DEY
    LDA   (FP),Y
-   LDY   #$3D
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$34
+   DEY
    LDA   (FP),Y
-   LDY   #$3C
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$33
+   DEY
    LDA   (FP),Y
-   LDY   #$3B
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$32
+   DEY
    LDA   (FP),Y
-   LDY   #$3A
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$31
+   DEY
    LDA   (FP),Y
-   LDY   #$39
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$30
+   DEY
    LDA   (FP),Y
-   LDY   #$38
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
-   LDY   #$37
-   CMP   (FP),Y
    BNE   .cmp_true@5
    LDA   #$00
    JMP   .cmp_end@6
@@ -359,11 +329,9 @@ test_shared_member_names:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #$00
-   INY
+   LDY   #$41
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -378,15 +346,11 @@ test_shared_member_names:
 .or_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .or_true@0
-.lb_skip@0:
+   BNE   .or_true@0
    CLC
    LDA   FP
    ADC   #$1E
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -423,10 +387,8 @@ test_shared_member_names:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$4B
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@8
    LDY   #$48
    LDA   (FP),Y
@@ -443,17 +405,14 @@ test_shared_member_names:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .or_true@0
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@1
+   JMP   .vthread@0
 .or_true@0:
    LDA   #$01
    LDY   #$4E
@@ -461,12 +420,9 @@ test_shared_member_names:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@4
+.vthread@0:
    LDX   #$00
    TXA
 
@@ -495,7 +451,6 @@ test_shared_member_names:
    RTS
 .if_end@4:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -605,8 +560,6 @@ test_same_name_var_member_and_tag:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    TXA
@@ -622,7 +575,7 @@ test_same_name_var_member_and_tag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -649,7 +602,7 @@ test_same_name_var_member_and_tag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -761,8 +714,6 @@ test_same_name_fun_and_tag:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    TXA
@@ -778,7 +729,7 @@ test_same_name_fun_and_tag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -805,7 +756,7 @@ test_same_name_fun_and_tag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -863,8 +814,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$01
@@ -916,8 +865,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$02
@@ -969,8 +916,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    LDA   #$03
@@ -986,7 +931,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -1013,7 +958,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY

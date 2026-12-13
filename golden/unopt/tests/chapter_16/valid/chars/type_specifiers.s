@@ -28,7 +28,7 @@ main:
    LDA   a
    LDY   #$01
    STA   (FP),Y
-   LDA   a
+   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1
@@ -55,8 +55,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -86,7 +84,7 @@ main:
    RTS
 .if_end@0:
    LDA   b
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -107,8 +105,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -138,7 +134,7 @@ main:
    RTS
 .if_end@1:
    LDA   c
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -159,8 +155,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -190,7 +184,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$00
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -207,8 +201,7 @@ main:
    DEY
    LDA   (FP),Y
    CMP   #$64
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9
    EOR   #$80
@@ -216,15 +209,13 @@ main:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDY   #$0D
    LDA   (FP),Y
@@ -256,10 +247,9 @@ main:
    ADC   #$01
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$1A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -288,8 +278,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -305,7 +293,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1E
    LDA   (FP),Y
    TAX
    INY
@@ -332,7 +320,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1E
    LDA   (FP),Y
    TAX
    INY

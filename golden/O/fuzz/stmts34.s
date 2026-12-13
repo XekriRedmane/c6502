@@ -219,9 +219,9 @@ f8:
 .if_end@0:
    LDA   gs6+1
    EOR   #$FF
+   STY   __zpabi_mix__v_1
    STA   gs6+1
    STA   __zpabi_mix__v_0
-   STY   __zpabi_mix__v_1
    JSR   fin0@run0
    LDA   g2
    ASL

@@ -383,8 +383,8 @@ f1:
    LDA   #$00
    STA   __local_f1__it_0
    STA   __local_f1__it_1
-   BEQ   .loop@1_start
 .f1@rot@0:
+   LDA   __local_f1__l0
    BNE   .or_true@5
    LDA   g0
    ORA   g0+1
@@ -414,8 +414,8 @@ f1:
    LDA   __local_f1__it_1
    EOR   #$80
    SBC   #$80
-   LDA   __local_f1__l0
    BCC   .f1@rot@0
+   LDA   __local_f1__l0
    CLC
    ADC   __local_f1__box4
    STA   __local_f1__it_0

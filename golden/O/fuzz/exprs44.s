@@ -303,14 +303,9 @@ ckd9:
 .cmp_end@8:
    AND   __local_ckd9__1
    STA   __local_ckd9__2
-   LDA   #$00
-   EOR   #$FF
-   SEC
-   SBC   #$FF
-   STA   __local_ckd9__1
    CLC
    JSR   ckd9@run0
-   LDA   #$00
+   JSR   ckd9@run0
    JSR   ckd9@run0
    LDA   __local_ckd9__9
    SBC   #$00
@@ -319,12 +314,13 @@ ckd9:
    ORA   __local_ckd9__2
    CMP   #$01
    BNE   .or_true@2
-   LDA   __local_ckd9__1
-   BNE   .or_true@2
-   TAX
-   RTS
+   LDA   #$00
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd9@run1:
    SUBROUTINE
@@ -338,7 +334,6 @@ ckd9@run1:
 ckd9@run0:
    SUBROUTINE
 
-   SBC   #$00
    LDA   #$00
    SBC   #$00
    LDA   #$00

@@ -49,9 +49,8 @@ return_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$0C
+   LDY   #$00
    STA   (DPTR),Y
    SEC
    LDA   #$00
@@ -62,9 +61,8 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDA   #<on_page_boundary
    INY
@@ -87,8 +85,7 @@ return_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$08
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -100,9 +97,8 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
+   LDA   #$FE
+   INY
    STA   (FP),Y
    LDA   #<on_page_boundary
    INY
@@ -125,8 +121,7 @@ return_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -138,9 +133,8 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
+   LDA   #$FD
+   INY
    STA   (FP),Y
    LDA   #<on_page_boundary
    INY
@@ -163,8 +157,7 @@ return_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$16
-   LDA   (FP),Y
+   LDA   #$FD
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$12
@@ -195,8 +188,7 @@ return_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$1D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$21
    STA   (FP),Y
    STA   DPTR+1
@@ -216,8 +208,7 @@ return_struct:
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   LDY   #$1D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$24
    STA   (FP),Y
    STA   DPTR+1

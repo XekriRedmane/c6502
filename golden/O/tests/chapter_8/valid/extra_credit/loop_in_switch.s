@@ -20,7 +20,6 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDY   #$00
-   BEQ   .loop@3_start
 .main@rot@0:
    LDA   __local_main__cond
    SEC

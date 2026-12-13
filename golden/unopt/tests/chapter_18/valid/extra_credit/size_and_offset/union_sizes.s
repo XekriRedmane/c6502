@@ -38,10 +38,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .cmp_true@2
    LDX   #$00
    LDA   #$01
@@ -76,10 +73,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@4
    LDX   #$00
    LDA   #$02
@@ -108,7 +102,6 @@ main:
    PLA
    RTS
 .cmp_true@4:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00

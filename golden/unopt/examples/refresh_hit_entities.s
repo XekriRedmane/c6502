@@ -63,10 +63,8 @@ refresh_hit_entities:
    LDA   (FP),Y
    LDY   #$09
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
@@ -74,15 +72,13 @@ refresh_hit_entities:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_end@0
 .lb_skip@2:
@@ -107,11 +103,9 @@ refresh_hit_entities:
    SBC   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$10
-   SBC   (FP),Y
-   LDY   #$12
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -127,8 +121,7 @@ refresh_hit_entities:
    DEY
    LDA   (FP),Y
    CMP   #$2F
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@1
    EOR   #$80
@@ -136,15 +129,13 @@ refresh_hit_entities:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_end@1
 .lb_skip@1:
@@ -374,10 +365,8 @@ refresh_hit_entities:
    AND   #$80
    LDY   #$49
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$4A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -394,8 +383,6 @@ refresh_hit_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -408,7 +395,7 @@ refresh_hit_entities:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY

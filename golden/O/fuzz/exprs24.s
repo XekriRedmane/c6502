@@ -241,8 +241,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@13:
    LDA   v3
    CMP   #$0C

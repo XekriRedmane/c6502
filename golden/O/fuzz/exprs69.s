@@ -478,8 +478,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@13:
    LDA   v4+1
    BMI   .sx_neg@22
@@ -630,21 +628,22 @@ check:
    ORA   __local_check__r_1
    ORA   __local_check__r_2
    ORA   __local_check__r_3
-   BNE   .vthread@3
+   BNE   .if_end@20
    LDA   v4
    ORA   v4+1
-   BNE   .vthread@3
+   BNE   .if_end@20
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
-.vthread@3:
+.if_end@20:
+   LDA   #$FF
+   STA   __local_check__1
    LDA   v3
    CMP   v1
    LDA   #$FF
    STA   __local_check__3
    STA   __local_check__2
 .sx_neg@41:
-   STA   __local_check__1
    STA   __local_check__0
    LDX   #$03
 .check@reroll@0:

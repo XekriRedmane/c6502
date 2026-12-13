@@ -40,6 +40,15 @@
 //     function's own `__local_` slots whose address it doesn't take,
 //     when the options name them, since no pointer to such a slot is
 //     formed.
+//   * A Frame or Stack byte, or an IndexedData on another name, and a
+//     name of the pointer proof don't alias either. FP and SSP are
+//     pointers into the soft stack, and an indexed access adds the index
+//     to its own object's address, which C's indexing keeps inside that
+//     object. Two parameter slots of one function are bytes of one
+//     object, so an index on one may reach the other.
+//   * An IndexedData or a Data byte on one user zero-page object and an
+//     IndexedData on another don't alias, by the same reasoning, since
+//     the compiler and the linker reject two such objects that overlap.
 //   * Indirect and Indirect alias when their offsets are equal (both
 //     through DPTR).
 //   * IndirectZp and IndirectZp alias when they have the same base and
@@ -75,6 +84,8 @@
 
 #include <algorithm>
 #include <optional>
+#include <string>
+#include <tuple>
 
 #include "passes/asm_operands.h"
 #include "passes/slot_prefix.h"
@@ -248,26 +259,35 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   if (db != nullptr && xa != nullptr && xa->name == db->name) {
     return true;
   }
-  // A slot symbol (`__local_*`, `__zpabi_*`) against an IndexedData,
-  // which names a static or a raw address of $0100 or above, can't
-  // alias, by the reasoning of the ZP rule above.
-  if (da != nullptr && xb != nullptr && is_zp_symbol(da->name)) {
-    return false;
-  }
-  if (db != nullptr && xa != nullptr && is_zp_symbol(db->name)) {
-    return false;
+  // A slot symbol (`__local_*`, `__zpabi_*`) against an IndexedData
+  // that names a static or a raw address of $0100 or above can't
+  // alias, by the reasoning of the ZP rule above. The exception is two
+  // parameter slots of one function, since each byte of a zp_abi
+  // parameter has a slot symbol of its own and an indexed access names
+  // the first byte's symbol, so `__zpabi_f__p_0,Y` with Y = 2 is the
+  // byte `__zpabi_f__p_2`.
+  for (const auto& [d, x] : {std::pair{da, xb}, std::pair{db, xa}}) {
+    if (d != nullptr && x != nullptr && is_zp_symbol(d->name)) {
+      const std::string_view owner = param_slot_owner(d->name);
+      return !owner.empty() && owner == param_slot_owner(x->name);
+    }
   }
   // A user zero-page object named by a `Data` operand, such as Lode
   // Runner's `GAME_COLNUM` at $85, against an indexed access to an
   // object outside zero page, follows the same reasoning as the
   // literal `ZP` operand above, since the name stands for its
-  // zero-page address.
+  // zero-page address. Against an indexed access to another user
+  // zero-page object, the index stays inside that object, and the
+  // compiler and the linker reject two such objects that overlap.
   for (const auto& [d, x] : {std::pair{da, xb}, std::pair{db, xa}}) {
     if (d != nullptr && x != nullptr && ctx.is_user_zp_global(d->name) &&
-        d->name != x->name && !ctx.is_user_zp_global(x->name) &&
-        !is_zp_symbol(x->name)) {
+        d->name != x->name && !is_zp_symbol(x->name)) {
       return false;
     }
+  }
+  if (xa != nullptr && xb != nullptr && xa->name != xb->name &&
+      ctx.is_user_zp_global(xa->name) && ctx.is_user_zp_global(xb->name)) {
+    return false;
   }
   if (isa<ir::Frame, ir::Stack>(a) && zb != nullptr) {
     return false;
@@ -315,6 +335,23 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   }
   if (is_indirect(b) && xa != nullptr && ctx.in_pointer_proof(xa->name)) {
     return false;
+  }
+  // A Frame or Stack byte, or an index on another object, against a name
+  // of the pointer proof, by the rule at the top of this file.
+  for (const auto& [p, d, x] : {std::tuple{&a, db, xb}, std::tuple{&b, da, xa}}) {
+    const std::string* name = d != nullptr ? &d->name : x != nullptr ? &x->name : nullptr;
+    if (name == nullptr || !ctx.in_pointer_proof(*name)) {
+      continue;
+    }
+    if (isa<ir::Frame, ir::Stack>(*p)) {
+      return false;
+    }
+    const auto* other = as<ir::IndexedData>(*p);
+    if (other != nullptr && other->name != *name &&
+        (param_slot_owner(*name).empty() ||
+         param_slot_owner(*name) != param_slot_owner(other->name))) {
+      return false;
+    }
   }
   // IndirectZp / IndirectZpY vs Data(runtime symbol). These forms go
   // through an explicit zero-page base, never through DPTR, so they

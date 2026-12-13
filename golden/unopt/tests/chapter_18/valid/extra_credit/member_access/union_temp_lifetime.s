@@ -38,14 +38,11 @@ get_flag:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   @0.flag+1
    DEY
    LDA   (FP),Y
    STA   @0.flag
-   INY
-   LDA   (FP),Y
-   STA   @0.flag+1
-   TAX
-   LDA   @0.flag
+   LDX   @0.flag+1
 
    ; epilogue
    PHA
@@ -58,7 +55,7 @@ get_flag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY
@@ -261,10 +258,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@2
    LDY   #$24
    LDA   (FP),Y
@@ -281,13 +276,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@2
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

@@ -198,8 +198,7 @@ f6:
    LDA   #$FF
 .sx_done@3:
    JSR   fin0@run1
-   LDA   #$FF
-   EOR   #$02
+   LDA   #$FD
    STA   g2
    LDA   __zpabi_f6__p8_1
    STA   g2+1

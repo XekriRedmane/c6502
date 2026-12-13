@@ -369,8 +369,8 @@ check:
    CMP   #$80
    LDA   #$00
    STA   __local_check__fail_0
-.if_end@12:
    STA   __local_check__fail_1
+.if_end@12:
    LDA   __zpabi_check__v0_0
    STA   HARGS
    LDA   __zpabi_check__v0_1

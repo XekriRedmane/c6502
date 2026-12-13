@@ -203,13 +203,12 @@ f8:
    JSR   fin0@run1
    LDY   #$00
    LDA   (gp7),Y
+   STA   __local_f8__0
    AND   #$07
    CMP   #$04
    BEQ   .case@1
    CMP   #$05
    BNE   .switch@0_break
-   LDA   (gp7),Y
-   STA   __local_f8__0
    INY
    LDA   (gp7),Y
    STA   __local_f8__3
@@ -388,22 +387,16 @@ main:
    LDA   #$06
    STA   HARGS+4
    JSR   asl32
-   LDA   HARGS+6
-   TAX
-   LDA   HARGS+7
-   PHA
-   LDA   HARGS+8
-   STA   __local_main__0
    LDA   HARGS+5
    LDY   #$00
    STA   (gp7),Y
-   TXA
+   LDA   HARGS+6
    INY
    STA   (gp7),Y
-   PLA
+   LDA   HARGS+7
    INY
    STA   (gp7),Y
-   LDA   __local_main__0
+   LDA   HARGS+8
    INY
    STA   (gp7),Y
 .case@13:

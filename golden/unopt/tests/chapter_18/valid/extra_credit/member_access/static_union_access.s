@@ -31,14 +31,12 @@ main:
    LDA   #>my_union
    INY
    STA   (FP),Y
+   STA   union_ptr+1
    DEY
    LDA   (FP),Y
    STA   union_ptr
-   INY
-   LDA   (FP),Y
-   STA   union_ptr+1
    LDA   #<my_union
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #>my_union
    INY
@@ -118,8 +116,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -149,14 +145,13 @@ main:
    RTS
 .if_end@0:
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
 .loop@0_start:
-   CMP   #$04
-   LDY   #$10
-   LDA   (FP),Y
+   CLC
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
@@ -164,15 +159,12 @@ main:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
@@ -182,32 +174,26 @@ main:
    LDA   #>my_union
    INY
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$15
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
    CLC
-   LDY   #$16
-   ADC   (FP),Y
    LDY   #$18
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$17
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$19
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -225,10 +211,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$1E
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@4
    LDY   #$1B
    LDA   (FP),Y
@@ -245,10 +229,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02

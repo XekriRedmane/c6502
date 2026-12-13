@@ -37,14 +37,10 @@ foo:
    LDA   HARGS+4
    LDY   #$01
    STA   (FP),Y
+   STA   @0.a
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @0.a
-   INY
-   LDA   (FP),Y
    STA   @0.a+1
    TAX
    LDA   @0.a
@@ -104,14 +100,11 @@ bar:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @1.a+1
    DEY
    LDA   (FP),Y
    STA   @1.a
-   INY
-   LDA   (FP),Y
-   STA   @1.a+1
-   TAX
-   LDA   @1.a
+   LDX   @1.a+1
 
    ; epilogue
    PHA
@@ -124,7 +117,7 @@ bar:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY

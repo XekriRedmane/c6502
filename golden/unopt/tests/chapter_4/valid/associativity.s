@@ -40,12 +40,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   DEY
-   CMP   (FP),Y
-   LDA   #$00
-   INY
-   SBC   (FP),Y
+   SEC
+   SBC   #$00
    BVC   .cmp_novf@1
    EOR   #$80
 .cmp_novf@1:
@@ -57,10 +53,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   CMP   (FP),Y
-   INY
-   SBC   (FP),Y
+   SEC
+   SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:
@@ -74,8 +68,7 @@ main:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -88,7 +81,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY

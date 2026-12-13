@@ -12,6 +12,8 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_main__0	EQU	$88
+__local_main__1	EQU	$89
+__local_main__2	EQU	$8A
 __local_main__l16	EQU	$8D
 __local_main__5	EQU	$8E
 __local_f8__l12	EQU	$8F
@@ -306,6 +308,27 @@ main:
    LDY   #$00
    LDA   (gp7),Y
    EOR   #$03
+   PHA
+   INY
+   LDA   (gp7),Y
+   STA   __local_main__2
+   INY
+   LDA   (gp7),Y
+   STA   __local_main__1
+   INY
+   LDA   (gp7),Y
+   STA   __local_main__0
+   PLA
+   LDY   #$00
+   STA   (gp7),Y
+   LDA   __local_main__2
+   INY
+   STA   (gp7),Y
+   LDA   __local_main__1
+   INY
+   STA   (gp7),Y
+   LDA   __local_main__0
+   INY
    STA   (gp7),Y
    TXA
    SEC

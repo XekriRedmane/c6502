@@ -45,8 +45,6 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDY   #$7A
    LDA   (FP),Y
@@ -68,11 +66,9 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -87,8 +83,6 @@ pass_unions_and_structs:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDY   #$86
    LDA   (FP),Y
@@ -129,11 +123,9 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -148,8 +140,6 @@ pass_unions_and_structs:
 .and_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDY   #$A0
    LDA   (FP),Y
@@ -171,11 +161,9 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -190,8 +178,6 @@ pass_unions_and_structs:
 .and_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDY   #$A2
    LDA   (FP),Y
@@ -213,11 +199,9 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -232,8 +216,6 @@ pass_unions_and_structs:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDY   #$A4
    LDA   (FP),Y
@@ -255,11 +237,9 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
@@ -274,23 +254,19 @@ pass_unions_and_structs:
 .and_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@18
    LDA   #$00
    JMP   .lnot_end@19
 .lnot_true@18:
    LDA   #$01
 .lnot_end@19:
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    TXA
@@ -322,7 +298,7 @@ pass_unions_and_structs:
    CLC
    LDA   FP
    ADC   #$7B
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -353,19 +329,16 @@ pass_unions_and_structs:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$1F
+   LDA   #$E8
+   DEY
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$20
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@6
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
-   LDY   #$1F
-   CMP   (FP),Y
+   CMP   #$E8
    BEQ   .cmp_true@20
 .thread@6:
    LDA   #$00
@@ -380,15 +353,13 @@ pass_unions_and_structs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .and_false@11
 .lb_skip@1:
    CLC
    LDA   FP
    ADC   #$7B
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -458,10 +429,7 @@ pass_unions_and_structs:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .and_false@11
    LDA   #$01
    INY
@@ -477,14 +445,8 @@ pass_unions_and_structs:
    INY
    STA   (FP),Y
 .and_end@12:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lnot_true@28
-   LDA   #$00
-   JMP   .lnot_end@29
-.lnot_true@28:
+   ORA   #$00
+   BNE   .lnot_end@29
    LDA   #$01
 .lnot_end@29:
    INY
@@ -492,10 +454,7 @@ pass_unions_and_structs:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@13
    LDX   #$00
    TXA
@@ -1062,13 +1021,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$98
    LDA   (FP),Y
-   LDY   #$02
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@11
-   LDY   #$97
+   DEY
    LDA   (FP),Y
-   LDY   #$01
-   CMP   (FP),Y
+   CMP   #$FF
    BEQ   .cmp_true@43
 .thread@11:
    LDA   #$00
@@ -1083,13 +1040,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@26
    SEC
    LDA   #$00
    SBC   #$02
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1097,13 +1052,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$9A
    LDA   (FP),Y
-   LDY   #$06
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@12
-   LDY   #$99
+   DEY
    LDA   (FP),Y
-   LDY   #$05
-   CMP   (FP),Y
+   CMP   #$FE
    BEQ   .cmp_true@46
 .thread@12:
    LDA   #$00
@@ -1118,11 +1071,9 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@26
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1137,13 +1088,11 @@ pass_gp_union_in_memory:
 .and_end@27:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@24
    SEC
    LDA   #$00
    SBC   #$03
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1151,13 +1100,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$9C
    LDA   (FP),Y
-   LDY   #$0C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@13
-   LDY   #$9B
+   DEY
    LDA   (FP),Y
-   LDY   #$0B
-   CMP   (FP),Y
+   CMP   #$FD
    BEQ   .cmp_true@49
 .thread@13:
    LDA   #$00
@@ -1172,11 +1119,9 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@24
    LDA   #$01
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1191,13 +1136,11 @@ pass_gp_union_in_memory:
 .and_end@25:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    SEC
    LDA   #$00
    SBC   #$04
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1205,13 +1148,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$9E
    LDA   (FP),Y
-   LDY   #$12
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@14
-   LDY   #$9D
+   DEY
    LDA   (FP),Y
-   LDY   #$11
-   CMP   (FP),Y
+   CMP   #$FC
    BEQ   .cmp_true@52
 .thread@14:
    LDA   #$00
@@ -1226,11 +1167,9 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    LDA   #$01
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1245,13 +1184,11 @@ pass_gp_union_in_memory:
 .and_end@23:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@20
    SEC
    LDA   #$00
    SBC   #$05
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1259,13 +1196,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$A0
    LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@15
-   LDY   #$9F
+   DEY
    LDA   (FP),Y
-   LDY   #$17
-   CMP   (FP),Y
+   CMP   #$FB
    BEQ   .cmp_true@55
 .thread@15:
    LDA   #$00
@@ -1280,11 +1215,9 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@20
    LDA   #$01
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1299,13 +1232,11 @@ pass_gp_union_in_memory:
 .and_end@21:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    SEC
    LDA   #$00
    SBC   #$06
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -1313,13 +1244,11 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$A2
    LDA   (FP),Y
-   LDY   #$1E
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@16
-   LDY   #$A1
+   DEY
    LDA   (FP),Y
-   LDY   #$1D
-   CMP   (FP),Y
+   CMP   #$FA
    BEQ   .cmp_true@58
 .thread@16:
    LDA   #$00
@@ -1334,11 +1263,9 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    LDA   #$01
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1353,23 +1280,19 @@ pass_gp_union_in_memory:
 .and_end@19:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@61
    LDA   #$00
    JMP   .lnot_end@62
 .lnot_true@61:
    LDA   #$01
 .lnot_end@62:
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@28
    LDX   #$00
    TXA
@@ -1487,43 +1410,29 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
-   LDY   #$3A
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@17
-   LDY   #$31
+   DEY
    LDA   (FP),Y
-   LDY   #$39
-   CMP   (FP),Y
+   CMP   #$24
    BNE   .thread@17
-   LDY   #$30
+   DEY
    LDA   (FP),Y
-   LDY   #$38
-   CMP   (FP),Y
    BNE   .thread@17
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
-   LDY   #$37
-   CMP   (FP),Y
    BNE   .thread@17
-   LDY   #$2E
+   DEY
    LDA   (FP),Y
-   LDY   #$36
-   CMP   (FP),Y
    BNE   .thread@17
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
-   LDY   #$35
-   CMP   (FP),Y
    BNE   .thread@17
-   LDY   #$2C
+   DEY
    LDA   (FP),Y
-   LDY   #$34
-   CMP   (FP),Y
    BNE   .thread@17
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
-   LDY   #$33
-   CMP   (FP),Y
    BEQ   .cmp_true@63
 .thread@17:
    LDA   #$00
@@ -1538,8 +1447,6 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .and_false@29
 .lb_skip@3:
@@ -1632,43 +1539,29 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
-   LDY   #$52
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@18
-   LDY   #$49
+   DEY
    LDA   (FP),Y
-   LDY   #$51
-   CMP   (FP),Y
+   CMP   #$26
    BNE   .thread@18
-   LDY   #$48
+   DEY
    LDA   (FP),Y
-   LDY   #$50
-   CMP   (FP),Y
    BNE   .thread@18
-   LDY   #$47
+   DEY
    LDA   (FP),Y
-   LDY   #$4F
-   CMP   (FP),Y
    BNE   .thread@18
-   LDY   #$46
+   DEY
    LDA   (FP),Y
-   LDY   #$4E
-   CMP   (FP),Y
    BNE   .thread@18
-   LDY   #$45
+   DEY
    LDA   (FP),Y
-   LDY   #$4D
-   CMP   (FP),Y
    BNE   .thread@18
-   LDY   #$44
+   DEY
    LDA   (FP),Y
-   LDY   #$4C
-   CMP   (FP),Y
    BNE   .thread@18
-   LDY   #$43
+   DEY
    LDA   (FP),Y
-   LDY   #$4B
-   CMP   (FP),Y
    BEQ   .cmp_true@66
 .thread@18:
    LDA   #$00
@@ -1683,11 +1576,9 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@29
    LDA   #$01
-   INY
+   LDY   #$55
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1702,23 +1593,19 @@ pass_gp_union_in_memory:
 .and_end@30:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@69
    LDA   #$00
    JMP   .lnot_end@70
 .lnot_true@69:
    LDA   #$01
 .lnot_end@70:
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@31
    LDX   #$00
    TXA
@@ -1750,7 +1637,7 @@ pass_gp_union_in_memory:
    CLC
    LDA   FP
    ADC   #$93
-   INY
+   LDY   #$59
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1781,19 +1668,16 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    LDY   #$60
    STA   (FP),Y
-   LDY   #$5D
-   LDA   (FP),Y
-   LDY   #$5F
+   LDA   #$E8
+   DEY
    STA   (FP),Y
    LDY   #$5C
    LDA   (FP),Y
-   LDY   #$60
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@19
-   LDY   #$5B
+   DEY
    LDA   (FP),Y
-   LDY   #$5F
-   CMP   (FP),Y
+   CMP   #$E8
    BEQ   .cmp_true@71
 .thread@19:
    LDA   #$00
@@ -1808,15 +1692,13 @@ pass_gp_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .and_false@32
 .lb_skip@2:
    CLC
    LDA   FP
    ADC   #$93
-   INY
+   LDY   #$63
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1886,10 +1768,7 @@ pass_gp_union_in_memory:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .and_false@32
    LDA   #$01
    INY
@@ -1905,14 +1784,8 @@ pass_gp_union_in_memory:
    INY
    STA   (FP),Y
 .and_end@33:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lnot_true@79
-   LDA   #$00
-   JMP   .lnot_end@80
-.lnot_true@79:
+   ORA   #$00
+   BNE   .lnot_end@80
    LDA   #$01
 .lnot_end@80:
    INY
@@ -1920,10 +1793,7 @@ pass_gp_union_in_memory:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@34
    LDX   #$00
    TXA
@@ -2169,8 +2039,6 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@40
    LDY   #$AE
    LDA   (FP),Y
@@ -2210,11 +2078,9 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@40
    LDA   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2229,8 +2095,6 @@ pass_xmm_union_in_memory:
 .and_end@41:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@38
    LDY   #$D6
    LDA   (FP),Y
@@ -2271,11 +2135,9 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@38
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2290,8 +2152,6 @@ pass_xmm_union_in_memory:
 .and_end@39:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@36
    LDY   #$DE
    LDA   (FP),Y
@@ -2332,11 +2192,9 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@36
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2351,23 +2209,19 @@ pass_xmm_union_in_memory:
 .and_end@37:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@98
    LDA   #$00
    JMP   .lnot_end@99
 .lnot_true@98:
    LDA   #$01
 .lnot_end@99:
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@42
    LDX   #$00
    TXA
@@ -2485,43 +2339,29 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@26
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$25
-   CMP   (FP),Y
+   CMP   #$24
    BNE   .thread@26
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
-   LDY   #$24
-   CMP   (FP),Y
    BNE   .thread@26
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
-   LDY   #$23
-   CMP   (FP),Y
    BNE   .thread@26
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
-   LDY   #$22
-   CMP   (FP),Y
    BNE   .thread@26
-   LDY   #$19
+   DEY
    LDA   (FP),Y
-   LDY   #$21
-   CMP   (FP),Y
    BNE   .thread@26
-   LDY   #$18
+   DEY
    LDA   (FP),Y
-   LDY   #$20
-   CMP   (FP),Y
    BNE   .thread@26
-   LDY   #$17
+   DEY
    LDA   (FP),Y
-   LDY   #$1F
-   CMP   (FP),Y
    BEQ   .cmp_true@100
 .thread@26:
    LDA   #$00
@@ -2536,8 +2376,6 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .and_false@43
 .lb_skip@6:
@@ -2630,43 +2468,29 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    LDY   #$36
    LDA   (FP),Y
-   LDY   #$3E
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@27
-   LDY   #$35
+   DEY
    LDA   (FP),Y
-   LDY   #$3D
-   CMP   (FP),Y
+   CMP   #$26
    BNE   .thread@27
-   LDY   #$34
+   DEY
    LDA   (FP),Y
-   LDY   #$3C
-   CMP   (FP),Y
    BNE   .thread@27
-   LDY   #$33
+   DEY
    LDA   (FP),Y
-   LDY   #$3B
-   CMP   (FP),Y
    BNE   .thread@27
-   LDY   #$32
+   DEY
    LDA   (FP),Y
-   LDY   #$3A
-   CMP   (FP),Y
    BNE   .thread@27
-   LDY   #$31
+   DEY
    LDA   (FP),Y
-   LDY   #$39
-   CMP   (FP),Y
    BNE   .thread@27
-   LDY   #$30
+   DEY
    LDA   (FP),Y
-   LDY   #$38
-   CMP   (FP),Y
    BNE   .thread@27
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
-   LDY   #$37
-   CMP   (FP),Y
    BEQ   .cmp_true@103
 .thread@27:
    LDA   #$00
@@ -2681,11 +2505,9 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@43
    LDA   #$01
-   INY
+   LDY   #$41
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2700,23 +2522,19 @@ pass_xmm_union_in_memory:
 .and_end@44:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@106
    LDA   #$00
    JMP   .lnot_end@107
 .lnot_true@106:
    LDA   #$01
 .lnot_end@107:
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@45
    LDX   #$00
    TXA
@@ -2834,43 +2652,29 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    LDY   #$52
    LDA   (FP),Y
-   LDY   #$5A
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@28
-   LDY   #$51
+   DEY
    LDA   (FP),Y
-   LDY   #$59
-   CMP   (FP),Y
+   CMP   #$24
    BNE   .thread@28
-   LDY   #$50
+   DEY
    LDA   (FP),Y
-   LDY   #$58
-   CMP   (FP),Y
    BNE   .thread@28
-   LDY   #$4F
+   DEY
    LDA   (FP),Y
-   LDY   #$57
-   CMP   (FP),Y
    BNE   .thread@28
-   LDY   #$4E
+   DEY
    LDA   (FP),Y
-   LDY   #$56
-   CMP   (FP),Y
    BNE   .thread@28
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
-   LDY   #$55
-   CMP   (FP),Y
    BNE   .thread@28
-   LDY   #$4C
+   DEY
    LDA   (FP),Y
-   LDY   #$54
-   CMP   (FP),Y
    BNE   .thread@28
-   LDY   #$4B
+   DEY
    LDA   (FP),Y
-   LDY   #$53
-   CMP   (FP),Y
    BEQ   .cmp_true@108
 .thread@28:
    LDA   #$00
@@ -2885,8 +2689,6 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .and_false@46
 .lb_skip@5:
@@ -2979,43 +2781,29 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    LDY   #$6A
    LDA   (FP),Y
-   LDY   #$72
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@29
-   LDY   #$69
+   DEY
    LDA   (FP),Y
-   LDY   #$71
-   CMP   (FP),Y
+   CMP   #$26
    BNE   .thread@29
-   LDY   #$68
+   DEY
    LDA   (FP),Y
-   LDY   #$70
-   CMP   (FP),Y
    BNE   .thread@29
-   LDY   #$67
+   DEY
    LDA   (FP),Y
-   LDY   #$6F
-   CMP   (FP),Y
    BNE   .thread@29
-   LDY   #$66
+   DEY
    LDA   (FP),Y
-   LDY   #$6E
-   CMP   (FP),Y
    BNE   .thread@29
-   LDY   #$65
+   DEY
    LDA   (FP),Y
-   LDY   #$6D
-   CMP   (FP),Y
    BNE   .thread@29
-   LDY   #$64
+   DEY
    LDA   (FP),Y
-   LDY   #$6C
-   CMP   (FP),Y
    BNE   .thread@29
-   LDY   #$63
+   DEY
    LDA   (FP),Y
-   LDY   #$6B
-   CMP   (FP),Y
    BEQ   .cmp_true@111
 .thread@29:
    LDA   #$00
@@ -3030,11 +2818,9 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@46
    LDA   #$01
-   INY
+   LDY   #$75
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3049,23 +2835,19 @@ pass_xmm_union_in_memory:
 .and_end@47:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@114
    LDA   #$00
    JMP   .lnot_end@115
 .lnot_true@114:
    LDA   #$01
 .lnot_end@115:
-   INY
+   LDY   #$77
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@48
    LDX   #$00
    TXA
@@ -3200,8 +2982,6 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .and_false@49
 .lb_skip@4:
@@ -3311,11 +3091,9 @@ pass_xmm_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@49
    LDA   #$01
-   INY
+   LDY   #$99
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3330,23 +3108,19 @@ pass_xmm_union_in_memory:
 .and_end@50:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@122
    LDA   #$00
    JMP   .lnot_end@123
 .lnot_true@122:
    LDA   #$01
 .lnot_end@123:
-   INY
+   LDY   #$9B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@51
    LDX   #$00
    TXA
@@ -3362,7 +3136,7 @@ pass_xmm_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$9D
    LDA   (FP),Y
    TAX
    INY
@@ -3389,7 +3163,7 @@ pass_xmm_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$9D
    LDA   (FP),Y
    TAX
    INY
@@ -3444,8 +3218,6 @@ pass_borderline_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@58
    LDY   #$22
    LDA   (FP),Y
@@ -3467,11 +3239,9 @@ pass_borderline_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@58
    LDA   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3486,8 +3256,6 @@ pass_borderline_union:
 .and_end@59:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@56
    LDY   #$24
    LDA   (FP),Y
@@ -3509,11 +3277,9 @@ pass_borderline_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@56
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3528,8 +3294,6 @@ pass_borderline_union:
 .and_end@57:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@54
    LDY   #$26
    LDA   (FP),Y
@@ -3551,11 +3315,9 @@ pass_borderline_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@54
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3570,8 +3332,6 @@ pass_borderline_union:
 .and_end@55:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@52
    LDY   #$28
    LDA   (FP),Y
@@ -3593,11 +3353,9 @@ pass_borderline_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@52
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3612,23 +3370,19 @@ pass_borderline_union:
 .and_end@53:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@139
    LDA   #$00
    JMP   .lnot_end@140
 .lnot_true@139:
    LDA   #$01
 .lnot_end@140:
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@60
    LDX   #$00
    TXA
@@ -3718,8 +3472,6 @@ pass_borderline_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@61
    LDX   #$00
    TXA
@@ -3735,7 +3487,7 @@ pass_borderline_union:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY
@@ -3762,7 +3514,7 @@ pass_borderline_union:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY
@@ -3836,8 +3588,6 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@68
    LDY   #$8E
    LDA   (FP),Y
@@ -3878,11 +3628,9 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@68
    LDA   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3897,8 +3645,6 @@ pass_borderline_xmm_union:
 .and_end@69:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@66
    LDY   #$96
    LDA   (FP),Y
@@ -3939,11 +3685,9 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@66
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3958,8 +3702,6 @@ pass_borderline_xmm_union:
 .and_end@67:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@64
    LDY   #$9E
    LDA   (FP),Y
@@ -4000,11 +3742,9 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@64
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4019,8 +3759,6 @@ pass_borderline_xmm_union:
 .and_end@65:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@62
    LDY   #$A6
    LDA   (FP),Y
@@ -4061,11 +3799,9 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@62
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4080,23 +3816,19 @@ pass_borderline_xmm_union:
 .and_end@63:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@159
    LDA   #$00
    JMP   .lnot_end@160
 .lnot_true@159:
    LDA   #$01
 .lnot_end@160:
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@70
    LDX   #$00
    TXA
@@ -4214,43 +3946,29 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   LDY   #$2A
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@42
-   LDY   #$21
+   DEY
    LDA   (FP),Y
-   LDY   #$29
-   CMP   (FP),Y
+   CMP   #$24
    BNE   .thread@42
-   LDY   #$20
+   DEY
    LDA   (FP),Y
-   LDY   #$28
-   CMP   (FP),Y
    BNE   .thread@42
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
    BNE   .thread@42
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
    BNE   .thread@42
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$25
-   CMP   (FP),Y
    BNE   .thread@42
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
-   LDY   #$24
-   CMP   (FP),Y
    BNE   .thread@42
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
-   LDY   #$23
-   CMP   (FP),Y
    BEQ   .cmp_true@161
 .thread@42:
    LDA   #$00
@@ -4265,8 +3983,6 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@8
    JMP   .and_false@71
 .lb_skip@8:
@@ -4359,43 +4075,29 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
-   LDY   #$42
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@43
-   LDY   #$39
+   DEY
    LDA   (FP),Y
-   LDY   #$41
-   CMP   (FP),Y
+   CMP   #$26
    BNE   .thread@43
-   LDY   #$38
+   DEY
    LDA   (FP),Y
-   LDY   #$40
-   CMP   (FP),Y
    BNE   .thread@43
-   LDY   #$37
+   DEY
    LDA   (FP),Y
-   LDY   #$3F
-   CMP   (FP),Y
    BNE   .thread@43
-   LDY   #$36
+   DEY
    LDA   (FP),Y
-   LDY   #$3E
-   CMP   (FP),Y
    BNE   .thread@43
-   LDY   #$35
+   DEY
    LDA   (FP),Y
-   LDY   #$3D
-   CMP   (FP),Y
    BNE   .thread@43
-   LDY   #$34
+   DEY
    LDA   (FP),Y
-   LDY   #$3C
-   CMP   (FP),Y
    BNE   .thread@43
-   LDY   #$33
+   DEY
    LDA   (FP),Y
-   LDY   #$3B
-   CMP   (FP),Y
    BEQ   .cmp_true@164
 .thread@43:
    LDA   #$00
@@ -4410,11 +4112,9 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@71
    LDA   #$01
-   INY
+   LDY   #$45
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4429,23 +4129,19 @@ pass_borderline_xmm_union:
 .and_end@72:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@167
    LDA   #$00
    JMP   .lnot_end@168
 .lnot_true@167:
    LDA   #$01
 .lnot_end@168:
-   INY
+   LDY   #$47
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@73
    LDX   #$00
    TXA
@@ -4580,8 +4276,6 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@7
    JMP   .and_false@74
 .lb_skip@7:
@@ -4691,11 +4385,9 @@ pass_borderline_xmm_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@74
    LDA   #$01
-   INY
+   LDY   #$69
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4710,23 +4402,19 @@ pass_borderline_xmm_union:
 .and_end@75:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@175
    LDA   #$00
    JMP   .lnot_end@176
 .lnot_true@175:
    LDA   #$01
 .lnot_end@176:
-   INY
+   LDY   #$6B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@76
    LDX   #$00
    TXA
@@ -4742,7 +4430,7 @@ pass_borderline_xmm_union:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$6D
    LDA   (FP),Y
    TAX
    INY
@@ -4769,7 +4457,7 @@ pass_borderline_xmm_union:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$6D
    LDA   (FP),Y
    TAX
    INY
@@ -4849,8 +4537,6 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@93
    LDY   #$5E
    LDA   (FP),Y
@@ -4897,11 +4583,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@93
    LDA   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4916,8 +4600,6 @@ pass_mixed_reg_in_memory:
 .and_end@94:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@91
    LDY   #$66
    LDA   (FP),Y
@@ -4964,11 +4646,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@91
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -4983,8 +4663,6 @@ pass_mixed_reg_in_memory:
 .and_end@92:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@89
    LDY   #$6E
    LDA   (FP),Y
@@ -5026,11 +4704,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@89
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5045,8 +4721,6 @@ pass_mixed_reg_in_memory:
 .and_end@90:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@87
    LDY   #$70
    LDA   (FP),Y
@@ -5068,11 +4742,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@87
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5087,8 +4759,6 @@ pass_mixed_reg_in_memory:
 .and_end@88:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@85
    LDY   #$72
    LDA   (FP),Y
@@ -5110,11 +4780,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@85
    LDA   #$01
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5129,8 +4797,6 @@ pass_mixed_reg_in_memory:
 .and_end@86:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@83
    LDY   #$74
    LDA   (FP),Y
@@ -5152,11 +4818,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@83
    LDA   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5171,8 +4835,6 @@ pass_mixed_reg_in_memory:
 .and_end@84:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@81
    LDY   #$76
    LDA   (FP),Y
@@ -5194,11 +4856,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@81
    LDA   #$01
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5213,8 +4873,6 @@ pass_mixed_reg_in_memory:
 .and_end@82:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@79
    LDY   #$78
    LDA   (FP),Y
@@ -5236,11 +4894,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@79
    LDA   #$01
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5255,8 +4911,6 @@ pass_mixed_reg_in_memory:
 .and_end@80:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@77
    LDY   #$7A
    LDA   (FP),Y
@@ -5278,11 +4932,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@77
    LDA   #$01
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5297,23 +4949,19 @@ pass_mixed_reg_in_memory:
 .and_end@78:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@207
    LDA   #$00
    JMP   .lnot_end@208
 .lnot_true@207:
    LDA   #$01
 .lnot_end@208:
-   INY
+   LDY   #$27
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@95
    LDX   #$00
    TXA
@@ -5445,8 +5093,6 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@9
    JMP   .and_false@96
 .lb_skip@9:
@@ -5555,11 +5201,9 @@ pass_mixed_reg_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@96
    LDA   #$01
-   INY
+   LDY   #$49
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5574,23 +5218,19 @@ pass_mixed_reg_in_memory:
 .and_end@97:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@215
    LDA   #$00
    JMP   .lnot_end@216
 .lnot_true@215:
    LDA   #$01
 .lnot_end@216:
-   INY
+   LDY   #$4B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@98
    LDX   #$00
    TXA
@@ -5606,7 +5246,7 @@ pass_mixed_reg_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY
@@ -5633,7 +5273,7 @@ pass_mixed_reg_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY
@@ -5689,8 +5329,6 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@105
    LDY   #$54
    LDA   (FP),Y
@@ -5713,11 +5351,9 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@105
    LDA   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5732,8 +5368,6 @@ pass_uneven_union_in_memory:
 .and_end@106:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@103
    LDY   #$56
    LDA   (FP),Y
@@ -5756,11 +5390,9 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@103
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5775,8 +5407,6 @@ pass_uneven_union_in_memory:
 .and_end@104:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@101
    LDY   #$58
    LDA   (FP),Y
@@ -5799,11 +5429,9 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@101
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5818,8 +5446,6 @@ pass_uneven_union_in_memory:
 .and_end@102:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@99
    LDY   #$5A
    LDA   (FP),Y
@@ -5842,11 +5468,9 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@99
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -5861,23 +5485,19 @@ pass_uneven_union_in_memory:
 .and_end@100:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@232
    LDA   #$00
    JMP   .lnot_end@233
 .lnot_true@232:
    LDA   #$01
 .lnot_end@233:
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@107
    LDX   #$00
    TXA
@@ -6009,8 +5629,6 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@10
    JMP   .and_false@108
 .lb_skip@10:
@@ -6119,11 +5737,9 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@108
    LDA   #$01
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6138,23 +5754,19 @@ pass_uneven_union_in_memory:
 .and_end@109:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@240
    LDA   #$00
    JMP   .lnot_end@241
 .lnot_true@240:
    LDA   #$01
 .lnot_end@241:
-   INY
+   LDY   #$37
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@110
    LDX   #$00
    TXA
@@ -6186,7 +5798,7 @@ pass_uneven_union_in_memory:
    CLC
    LDA   FP
    ADC   #$6B
-   INY
+   LDY   #$39
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -6267,23 +5879,19 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@245
    LDA   #$00
    JMP   .lnot_end@246
 .lnot_true@245:
    LDA   #$01
 .lnot_end@246:
-   INY
+   LDY   #$45
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@111
    LDX   #$00
    TXA
@@ -6373,8 +5981,6 @@ pass_uneven_union_in_memory:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@112
    LDX   #$00
    TXA
@@ -6390,7 +5996,7 @@ pass_uneven_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4F
    LDA   (FP),Y
    TAX
    INY
@@ -6417,7 +6023,7 @@ pass_uneven_union_in_memory:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4F
    LDA   (FP),Y
    TAX
    INY
@@ -6557,8 +6163,6 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@14
    JMP   .and_false@115
 .lb_skip@14:
@@ -6667,11 +6271,9 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@115
    LDA   #$01
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6686,8 +6288,6 @@ pass_in_mem_first:
 .and_end@116:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@13
    JMP   .and_false@113
 .lb_skip@13:
@@ -6795,11 +6395,9 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@113
    LDA   #$01
-   INY
+   LDY   #$33
    STA   (FP),Y
    LDA   #$00
    INY
@@ -6814,23 +6412,19 @@ pass_in_mem_first:
 .and_end@114:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@259
    LDA   #$00
    JMP   .lnot_end@260
 .lnot_true@259:
    LDA   #$01
 .lnot_end@260:
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@117
    LDX   #$00
    TXA
@@ -6962,8 +6556,6 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@12
    JMP   .and_false@118
 .lb_skip@12:
@@ -7072,11 +6664,9 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@118
    LDA   #$01
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7091,23 +6681,19 @@ pass_in_mem_first:
 .and_end@119:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@267
    LDA   #$00
    JMP   .lnot_end@268
 .lnot_true@267:
    LDA   #$01
 .lnot_end@268:
-   INY
+   LDY   #$59
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@120
    LDX   #$00
    TXA
@@ -7197,8 +6783,6 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@121
    LDX   #$00
    TXA
@@ -7230,7 +6814,7 @@ pass_in_mem_first:
    CLC
    LDA   FP
    ADC   #$B2
-   INY
+   LDY   #$63
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7261,19 +6845,16 @@ pass_in_mem_first:
    STA   (FP),Y
    LDY   #$6A
    STA   (FP),Y
-   LDY   #$67
-   LDA   (FP),Y
-   LDY   #$69
+   LDA   #$E8
+   DEY
    STA   (FP),Y
    LDY   #$66
    LDA   (FP),Y
-   LDY   #$6A
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@71
-   LDY   #$65
+   DEY
    LDA   (FP),Y
-   LDY   #$69
-   CMP   (FP),Y
+   CMP   #$E8
    BEQ   .cmp_true@272
 .thread@71:
    LDA   #$00
@@ -7288,15 +6869,13 @@ pass_in_mem_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@11
    JMP   .and_false@122
 .lb_skip@11:
    CLC
    LDA   FP
    ADC   #$B2
-   INY
+   LDY   #$6D
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -7366,10 +6945,7 @@ pass_in_mem_first:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .and_false@122
    LDA   #$01
    INY
@@ -7385,14 +6961,8 @@ pass_in_mem_first:
    INY
    STA   (FP),Y
 .and_end@123:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lnot_true@280
-   LDA   #$00
-   JMP   .lnot_end@281
-.lnot_true@280:
+   ORA   #$00
+   BNE   .lnot_end@281
    LDA   #$01
 .lnot_end@281:
    INY
@@ -7400,10 +6970,7 @@ pass_in_mem_first:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@124
    LDX   #$00
    TXA
@@ -7433,7 +7000,6 @@ pass_in_mem_first:
    RTS
 .if_end@124:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

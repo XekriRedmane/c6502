@@ -22,7 +22,7 @@ main:
    STA   __local_main__shadow_0
    LDY   #$00
    STY   __local_main__shadow_1
-   BEQ   .loop@0_start
+   CLC
 .main@rot@0:
    LDA   __local_main__acc_0
    ADC   __local_main__shadow_0

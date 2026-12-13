@@ -100,28 +100,24 @@ main:
    RTS
 .if_end@2:
    LDA   d4+7
-   CMP   d3+7
+   CMP   #$41
    BNE   .jcmp_skip@3
    LDA   d4+6
-   CMP   d3+6
+   CMP   #$CD
    BNE   .jcmp_skip@3
    LDA   d4+5
-   CMP   d3+5
+   CMP   #$CD
    BNE   .jcmp_skip@3
    LDA   d4+4
-   CMP   d3+4
+   CMP   #$65
    BNE   .jcmp_skip@3
    LDA   d4+3
-   CMP   d3+3
    BNE   .jcmp_skip@3
    LDA   d4+2
-   CMP   d3+2
    BNE   .jcmp_skip@3
    LDA   d4+1
-   CMP   d3+1
    BNE   .jcmp_skip@3
    LDA   d4
-   CMP   d3
    BEQ   .if_end@3
 .jcmp_skip@3:
    LDX   #$00
@@ -154,28 +150,24 @@ main:
    RTS
 .if_end@4:
    LDA   d6+7
-   CMP   d3+7
+   CMP   #$41
    BNE   .jcmp_skip@5
    LDA   d6+6
-   CMP   d3+6
+   CMP   #$CD
    BNE   .jcmp_skip@5
    LDA   d6+5
-   CMP   d3+5
+   CMP   #$CD
    BNE   .jcmp_skip@5
    LDA   d6+4
-   CMP   d3+4
+   CMP   #$65
    BNE   .jcmp_skip@5
    LDA   d6+3
-   CMP   d3+3
    BNE   .jcmp_skip@5
    LDA   d6+2
-   CMP   d3+2
    BNE   .jcmp_skip@5
    LDA   d6+1
-   CMP   d3+1
    BNE   .jcmp_skip@5
    LDA   d6
-   CMP   d3
    BEQ   .if_end@5
 .jcmp_skip@5:
    LDX   #$00

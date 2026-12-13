@@ -60,18 +60,14 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$01
    CLC
-   LDY   #$03
-   ADC   (FP),Y
-   LDY   #$05
+   ADC   #$01
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   #$05
    BNE   .or_true@4
@@ -89,22 +85,17 @@ main:
    INY
    STA   (FP),Y
 .or_end@5:
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$02
    CLC
-   LDY   #$07
-   ADC   (FP),Y
-   LDY   #$09
+   ADC   #$01
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
-   LDY   #$0A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$03
 
    ; epilogue
    PHA
@@ -117,7 +108,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY

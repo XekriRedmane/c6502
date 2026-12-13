@@ -11,7 +11,6 @@ __zpabi_f2__p0_1	EQU	$81
 __zpabi_f2__p1_0	EQU	$82
 __zpabi_f2__p1_1	EQU	$83
 __local_f1__0	EQU	$84
-__local_f1__1	EQU	$85
 __local_f1__4	EQU	$88
 __local_f1__box2	EQU	$8C
 __local_f2__0	EQU	$8E
@@ -689,11 +688,11 @@ f2:
 .or_end@4:
    CLC
    ADC   __local_f2__3
-   TAX
+   STA   __local_f2__1
    LDA   __local_f2__2
    ADC   #$00
    STA   (__local_f2__pp),Y
-   TXA
+   LDA   __local_f2__1
    DEY
    STA   (__local_f2__pp),Y
    LDY   #$00
@@ -717,8 +716,6 @@ f2:
 .loop@0_start:
    LDA   (__local_f2__ps),Y
    BNE   .f2@rot@0
-   LDA   (__local_f2__pp),Y
-   STA   __local_f2__1
    LDY   #$01
    LDA   (__local_f2__pp),Y
    STA   __local_f2__l0_1
@@ -820,13 +817,10 @@ f1:
 .sx_neg@29:
    LDA   #$FF
 .sx_done@30:
-   STA   __local_f1__1
+   STA   __zpabi_f2__p0_1
    LDA   __zpabi_f2__p1_0
    ORA   g0
    STA   __zpabi_f2__p0_0
-   TYA
-   ORA   __local_f1__1
-   STA   __zpabi_f2__p0_1
    STY   __zpabi_f2__p1_1
    LDX   #>__local_f1__box2
    LDA   #<__local_f1__box2
@@ -842,10 +836,10 @@ f1:
    STA   __local_f1__0
    LDA   #$03
    EOR   g1
-   STA   __local_f1__1
+   STA   __zpabi_f2__p0_1
    LDA   #$00
    EOR   __local_f1__0
-   ORA   __local_f1__1
+   ORA   __zpabi_f2__p0_1
    BEQ   .and_false@7
    LDA   g1
    BEQ   .and_false@7
@@ -1060,10 +1054,9 @@ f0:
    LDA   $88
    INY
    STA   (SSP),Y
-   LDA   $87
+   LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $86
    INY
    STA   (SSP),Y
    LDA   #$03

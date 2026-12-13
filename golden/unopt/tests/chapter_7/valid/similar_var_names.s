@@ -51,9 +51,8 @@ main:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$14
+   DEY
    STA   (FP),Y
    LDA   #$05
    LDY   #$0B
@@ -61,56 +60,43 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$14
    CLC
-   LDY   #$0B
-   ADC   (FP),Y
-   LDY   #$0D
+   ADC   #$05
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$0C
-   ADC   (FP),Y
-   LDY   #$0E
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$19
+   DEY
    STA   (FP),Y
    CLC
-   LDY   #$05
-   ADC   (FP),Y
+   ADC   #$02
    LDY   #$0F
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$06
-   ADC   (FP),Y
-   LDY   #$10
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$1B
+   DEY
    STA   (FP),Y
    CLC
-   LDY   #$01
-   ADC   (FP),Y
+   ADC   #$01
    LDY   #$11
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
-   ADC   (FP),Y
-   LDY   #$12
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$1C
 
    ; epilogue
    PHA
@@ -123,7 +109,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$13
+   INY
    LDA   (FP),Y
    TAX
    INY

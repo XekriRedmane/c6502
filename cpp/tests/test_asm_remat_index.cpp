@@ -151,6 +151,42 @@ TEST_CASE("remat: a byte parked through Y follows the load into Y, and a write o
   check_pass_case("remat", kArgs, kContext, y_changed, y_changed);
 }
 
+// Each byte of a zp_abi parameter has a slot symbol of its own, and an
+// access through the parameter's first byte's name may reach any of
+// them. `u.d = 9` on a 12-byte parameter `u` is `STA __zpabi_f__u_0,Y`
+// with Y = 11.
+TEST_CASE("remat: a store through another byte's name of the same parameter stops it") {
+  const auto program = [](const std::string& between) {
+    return "Program([\n"
+           "  Function(\"f\" true [] [\n"
+           "    Mov(Data(\"__zpabi_f__u_11\" 0) Reg(X) false)\n"
+           "    Mov(Reg(X) Data(\"__local_f__0\" 0) false)\n"
+           "    Mov(Imm(9) Reg(A) false)\n" +
+           between +
+           "    Mov(Data(\"__local_f__0\" 0) Reg(A) false)\n"
+           "    Return(true false false false)\n"
+           "  ])\n"
+           "])\n";
+  };
+  const std::string other_byte = "    Mov(Reg(A) Data(\"__zpabi_f__u_10\" 0) false)\n";
+  check_pass_case("remat", kArgs, kContext, program(other_byte),
+                  "Program([\n"
+                  "  Function(\"f\" true [] [\n"
+                  "    Mov(Data(\"__zpabi_f__u_11\" 0) Reg(X) false)\n"
+                  "    Mov(Imm(9) Reg(A) false)\n" +
+                      other_byte +
+                      "    Mov(Data(\"__zpabi_f__u_11\" 0) Reg(A) false)\n"
+                      "    Return(true false false false)\n"
+                      "  ])\n"
+                      "])\n");
+  for (const std::string between :
+       {"    Mov(Reg(A) IndexedData(\"__zpabi_f__u_0\" 0 Y) false)\n",
+        "    Mov(Reg(A) Data(\"__zpabi_f__u_0\" 11) false)\n"}) {
+    INFO(between);
+    check_pass_case("remat", kArgs, kContext, program(between), program(between));
+  }
+}
+
 // `LDA zp,Y` doesn't exist, so a read of a zero-page array by Y takes
 // `abs,Y`, a byte more than a read of the zero-page slot. With the
 // slot still read after `.l`, its store stays, and so does the read.

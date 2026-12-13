@@ -22,8 +22,6 @@ target:
    LDX   glob+1
    LDA   #$0A
    STA   glob
-   LDA   #$00
-   STA   glob+1
    LDA   #$1E
    RTS
 

@@ -41,9 +41,8 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$FC
+   DEY
    STA   (FP),Y
    LDA   #$07
    LDY   #$05
@@ -51,28 +50,23 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$07
    CLC
    ADC   #$01
-   LDY   #$07
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   BNE   .thread@0
+   LDA   #$08
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$00
+   BNE   .thread@0
+   LDA   #$08
    CMP   #$08
    BEQ   .cmp_true@0
 .thread@0:
@@ -86,10 +80,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@0
    SEC
    LDA   #$00
@@ -100,15 +91,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0E
-   CMP   (FP),Y
+   LDA   #$FF
+   CMP   #$FF
    BNE   .thread@1
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
+   LDA   #$FC
+   CMP   #$FC
    BEQ   .cmp_true@3
 .thread@1:
    LDA   #$00
@@ -116,17 +103,13 @@ main:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@0
    LDA   #$01
+   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00
@@ -141,8 +124,7 @@ main:
    STA   (FP),Y
 .and_end@1:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -155,7 +137,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$13
+   INY
    LDA   (FP),Y
    TAX
    INY

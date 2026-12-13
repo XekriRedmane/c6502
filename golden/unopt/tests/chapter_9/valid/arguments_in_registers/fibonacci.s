@@ -44,8 +44,6 @@ fib:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDY   #$14
    LDA   (FP),Y
@@ -67,11 +65,9 @@ fib:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -86,8 +82,6 @@ fib:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@3
    LDY   #$14
    LDA   (FP),Y
@@ -259,11 +253,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$06
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$00
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   fib
    LDY   #$03
@@ -290,15 +284,13 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@9
    LDA   #$00
    JMP   .lnot_end@10
 .lnot_true@9:
    LDA   #$01
 .lnot_end@10:
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY

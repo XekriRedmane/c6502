@@ -14,7 +14,7 @@ main:
 
    LDY   #$FF
    LDX   #$FF
-   BNE   .loop@0_start
+   SEC
 .main@rot@0:
    TYA
    SBC   #$03

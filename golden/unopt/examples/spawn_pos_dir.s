@@ -40,11 +40,9 @@ spawn_pos_dir:
    LDY   #$04
    STA   (FP),Y
    TAX
-   LDY   #$01
-   LDA   (FP),Y
-   STA   entity_active,X
    LDA   #$01
-   LDY   #$05
+   STA   entity_active,X
+   INY
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -58,11 +56,10 @@ spawn_pos_dir:
    LDY   #$08
    STA   (FP),Y
    TAX
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$01
    STA   rescue_dir,X
    LDA   #$3E
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -76,11 +73,10 @@ spawn_pos_dir:
    LDY   #$0C
    STA   (FP),Y
    TAX
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$3E
    STA   entity_floor_col,X
    LDA   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -94,11 +90,9 @@ spawn_pos_dir:
    LDY   #$10
    STA   (FP),Y
    TAX
-   LDY   #$0D
-   LDA   (FP),Y
-   STA   entity_xoff_idx,X
    LDA   #$00
-   LDY   #$11
+   STA   entity_xoff_idx,X
+   INY
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -112,8 +106,7 @@ spawn_pos_dir:
    LDY   #$14
    STA   (FP),Y
    TAX
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$00
    STA   rescue_anim,X
    LDY   #$27
    LDA   (FP),Y
@@ -154,10 +147,9 @@ spawn_pos_dir:
    SBC   #$07
    LDY   #$1F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$20
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

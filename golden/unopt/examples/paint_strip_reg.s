@@ -44,7 +44,6 @@ paint_strip_reg:
    LDY   #$01
    LDA   (FP),Y
    STA   hud_buf,X
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -101,11 +100,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$03
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$7F
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   paint_strip_reg
    LDY   #$03
@@ -123,13 +122,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$40
+   INY
    STA   (SSP),Y
    JSR   paint_strip_reg
    LDY   #$06
@@ -157,11 +154,9 @@ main:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0C
-   ADC   (FP),Y
-   LDY   #$0E
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    TAX
    DEY

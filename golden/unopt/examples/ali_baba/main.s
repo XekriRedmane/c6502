@@ -266,8 +266,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    JSR   attract_screen
 .if_end@0:
@@ -313,8 +311,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_end@1
 .lb_skip@1:
@@ -341,11 +337,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   CURRENT_PLAYER
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
@@ -366,11 +360,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #$00
-   INY
+   LDY   #$1B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -385,8 +377,6 @@ main:
 .or_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    JSR   check_scene_events
 .if_end@4:
@@ -474,8 +464,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@1_start
 .lb_skip@0:
@@ -517,7 +505,7 @@ show_idle_status:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$20
    STA   (SSP),Y
    JSR   display_message
 
@@ -582,8 +570,6 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDA   #$01
 
@@ -610,7 +596,7 @@ check_mob_needs_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$0C
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -641,11 +627,8 @@ check_mob_needs_turn:
    AND   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0B
-   AND   (FP),Y
-   LDY   #$0D
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -662,8 +645,6 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDA   #$01
 
@@ -690,7 +671,7 @@ check_mob_needs_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -737,8 +718,6 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDA   #$01
 
@@ -765,7 +744,7 @@ check_mob_needs_turn:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   INY
+   LDY   #$18
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
@@ -813,8 +792,6 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDA   #$01
 
@@ -827,7 +804,7 @@ check_mob_needs_turn:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$20
    LDA   (FP),Y
    TAX
    INY
@@ -954,8 +931,6 @@ start_mob_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
 
    ; epilogue
@@ -966,7 +941,7 @@ start_mob_turn:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0F
    LDA   (FP),Y
    TAX
    INY
@@ -1064,10 +1039,8 @@ process_mob_groups:
    AND   #$17
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1084,8 +1057,6 @@ process_mob_groups:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    JSR   verify_disk_io
 .if_end@10:
@@ -1111,8 +1082,6 @@ process_mob_groups:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@2_break
 .lb_skip@2:
@@ -1187,17 +1156,13 @@ process_mob_groups:
    AND   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$1A
-   AND   (FP),Y
-   LDY   #$1C
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@24
    EOR   #$80
@@ -1205,15 +1170,13 @@ process_mob_groups:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@12
    JSR   show_idle_status
    JSR   auto_heal
@@ -1320,8 +1283,7 @@ toggle_sound:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$04
-   LDA   (FP),Y
+   LDA   #$CE
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$A0
@@ -1359,8 +1321,7 @@ toggle_sound:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$0B
-   LDA   (FP),Y
+   LDA   #$A0
    LDY   #$00
    STA   (DPTR),Y
    JMP   .if_end@13
@@ -1399,11 +1360,9 @@ toggle_sound:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$12
-   LDA   (FP),Y
+   LDA   #$C6
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$C6
    LDY   #$19
    STA   (FP),Y
    LDA   #<S_SOUND_IS_ON
@@ -1438,8 +1397,7 @@ toggle_sound:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$19
-   LDA   (FP),Y
+   LDA   #$C6
    LDY   #$00
    STA   (DPTR),Y
 .if_end@13:
@@ -1522,11 +1480,9 @@ settings_display_init:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
    LDA   #$20
+   LDY   #$00
+   STA   (DPTR),Y
    LDY   #$08
    STA   (FP),Y
    LDA   #<S_DANGER
@@ -1561,11 +1517,9 @@ settings_display_init:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$08
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$20
    LDY   #$0F
    STA   (FP),Y
    LDA   #<S_DANGER
@@ -1600,8 +1554,7 @@ settings_display_init:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$00
    STA   (DPTR),Y
    LDA   EVENT_THRESHOLD
@@ -1638,9 +1591,8 @@ settings_display_init:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$1A
    LDA   (FP),Y
@@ -1711,18 +1663,14 @@ dec_event_threshold:
    AND   #$80
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@15
    LDA   EVENT_THRESHOLD
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   EVENT_THRESHOLD
    CLC
@@ -1788,28 +1736,24 @@ inc_event_threshold:
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@27
    EOR   #$80
 .cmp_novf@27:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    LDA   EVENT_THRESHOLD
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   EVENT_THRESHOLD
    CLC
@@ -1887,7 +1831,7 @@ attract_screen:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
    JSR   get_mob_data

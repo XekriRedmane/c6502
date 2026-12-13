@@ -66,8 +66,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -99,7 +97,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$1F
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -146,8 +144,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -179,7 +175,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$23
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -217,8 +213,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -250,7 +244,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$23
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -297,8 +291,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -314,7 +306,7 @@ callee:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY
@@ -341,7 +333,7 @@ callee:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY

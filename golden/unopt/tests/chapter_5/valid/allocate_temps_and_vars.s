@@ -36,8 +36,7 @@ main:
    INY
    STA   (FP),Y
    STA   HARGS+1
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$7E
    STA   HARGS
    LDA   #$06
    STA   HARGS+2
@@ -74,8 +73,7 @@ main:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    LDY   #$0C

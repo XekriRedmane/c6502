@@ -48,13 +48,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDA   foo
    CLC
    ADC   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   foo+1
    ADC   #$00

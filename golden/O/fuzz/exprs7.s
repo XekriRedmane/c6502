@@ -400,8 +400,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
    LDA   __zpabi_check__v1_1
    BMI   .sx_neg@10
 .vthread@0:

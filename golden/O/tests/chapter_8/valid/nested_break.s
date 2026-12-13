@@ -23,7 +23,6 @@ main:
    STA   __local_main__ans_1
    STA   __local_main__i_0
    STA   __local_main__i_1
-   BEQ   .loop@0_start
 .main@rot@1:
    LDA   __local_main__i_0
    STA   HARGS
@@ -42,7 +41,6 @@ main:
    STA   __local_main__1
    LDY   #$00
    LDX   #$00
-   BEQ   .loop@1_start
 .main@rot@0:
    LDA   __local_main__1
    CMP   __local_main__i_1

@@ -41,18 +41,12 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$05
    BEQ   .cond_else@0
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   INY
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
@@ -65,12 +59,9 @@ main:
 .cond_end@1:
    LDY   #$04
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$05
+   DEY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$05
    BEQ   .cmp_true@0
    LDA   #$00
@@ -83,13 +74,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@2
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$05
    CMP   #$05
    BEQ   .cmp_true@2
    LDA   #$00
@@ -97,17 +84,13 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@2
    LDA   #$01
+   BEQ   .and_false@2
    INY
    STA   (FP),Y
    LDA   #$00
@@ -122,8 +105,7 @@ main:
    STA   (FP),Y
 .and_end@3:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -136,7 +118,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY

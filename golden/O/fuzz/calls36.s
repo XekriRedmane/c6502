@@ -731,7 +731,7 @@ f0:
    SEC
    SBC   __local_f0__it_0
    STA   __local_f0__1
-   LDA   __local_f0__l1_1
+   LDA   #$FF
    SBC   #$00
    STA   __local_f0__0
    LDA   g0

@@ -44,8 +44,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    SEC
    LDA   SSP
@@ -55,7 +53,6 @@ lots_of_args:
    SBC   #$00
    STA   SSP+1
    LDA   #$01
-   DEY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -81,8 +78,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    SEC
    LDA   SSP
@@ -118,8 +113,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    SEC
    LDA   SSP
@@ -155,8 +148,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    SEC
    LDA   SSP
@@ -192,8 +183,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    SEC
    LDA   SSP
@@ -229,8 +218,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    SEC
    LDA   SSP
@@ -266,8 +253,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    SEC
    LDA   SSP
@@ -303,8 +288,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    SEC
    LDA   SSP
@@ -340,8 +323,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    SEC
    LDA   SSP
@@ -377,8 +358,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    SEC
    LDA   SSP
@@ -414,8 +393,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    SEC
    LDA   SSP
@@ -451,8 +428,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    SEC
    LDA   SSP
@@ -488,8 +463,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    SEC
    LDA   SSP
@@ -525,8 +498,6 @@ lots_of_args:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    SEC
    LDA   SSP

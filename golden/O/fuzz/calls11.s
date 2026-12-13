@@ -548,7 +548,6 @@ f1:
    STA   __local_f1__box5+1
    STA   __local_f1__t0_1
    STA   __local_f1__t0_0
-   BEQ   .loop@2_start
 .f1@rot@1:
    LDX   #>__local_f1__box5
    LDA   #<__local_f1__box5
@@ -717,7 +716,6 @@ f0:
    STA   __local_f0__r_3
    LDY   #$00
    STY   __local_f0__it_1
-   BEQ   .loop@3_start
 .f0@rot@2:
    JSR   f4
    LDA   HARGS+8
@@ -756,7 +754,6 @@ f0:
 .and_end@15:
    AND   g0
    STA   __local_f0__r_0
-   STY   __local_f0__r_1
    LDA   __local_f0__0
    CMP   g2
    BNE   .cmp_true@15
@@ -794,7 +791,7 @@ f0:
    LDA   __local_f0__r_0
    LDY   #$00
    STA   (__local_f0__1),Y
-   LDA   __local_f0__r_1
+   LDA   #$00
    INY
    STA   (__local_f0__1),Y
    INY

@@ -413,13 +413,11 @@ f17:
    BNE   .vthread@0
    CMP   ga6+18
    BNE   .vthread@0
-   LDA   gs7+1
    CMP   ga6+17
    BNE   .thread@0
    CMP   ga6+16
    BEQ   .cmp_true@17
 .thread@0:
-   LDA   #$00
 .vthread@0:
    TAX
    RTS

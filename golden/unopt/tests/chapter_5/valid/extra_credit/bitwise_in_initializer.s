@@ -31,31 +31,26 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$0F
    EOR   #$05
-   LDY   #$03
+   INY
    STA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$01
+   LDA   #$0A
    DEY
-   ORA   (FP),Y
+   STA   (FP),Y
+   LDA   #$0B
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$00
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$0B
 
    ; epilogue
    PHA
@@ -68,7 +63,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY

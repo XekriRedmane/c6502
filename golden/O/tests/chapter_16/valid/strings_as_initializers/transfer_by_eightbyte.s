@@ -89,7 +89,7 @@ main:
    LDA   #$01
    STA   __local_main__i
    LDX   #$00
-   BEQ   .loop@0_start
+   CLC
 .main@rot@0:
    LDA   __local_main__i
    ADC   #<__local_main__strings

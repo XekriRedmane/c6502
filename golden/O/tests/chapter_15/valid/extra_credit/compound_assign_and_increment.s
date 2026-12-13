@@ -36,31 +36,15 @@ main:
    BCC   .carry_inc@0
    INC   __local_main__6
 .carry_inc@0:
-   LDA   #$FD
    LDY   #$FF
-   ASL
-   TAX
+   SEC
    TYA
-   ROL
-   PHA
-   TXA
-   CLC
-   ADC   #$FD
-   STA   __local_main__1
-   PLA
    ADC   #$FF
    STA   __local_main__arr+5
-   LDX   __local_main__1
-   STX   __local_main__arr+4
-   CMP   #$FF
-   BNE   .jcmp_skip@0
-   LDA   __local_main__1
-   CMP   #$F7
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   LDA   #$F7
+   STA   __local_main__arr+4
+   CPY   #$FF
+   SEC
 .if_end@0:
    LDA   #$FE
    CPY   #$FF

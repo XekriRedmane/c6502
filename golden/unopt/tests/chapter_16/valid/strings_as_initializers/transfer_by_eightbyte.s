@@ -319,8 +319,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$39
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3F
    STA   (FP),Y
    STA   DPTR+1
@@ -501,8 +500,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$02
@@ -532,7 +529,7 @@ main:
    RTS
 .if_end@2:
    LDA   #$01
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #$00
    INY
@@ -557,8 +554,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -611,8 +606,7 @@ main:
    STA   (FP),Y
    LDY   #$60
    LDA   (FP),Y
-   LDY   #$63
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$65
    STA   (FP),Y
    STA   DPTR+1

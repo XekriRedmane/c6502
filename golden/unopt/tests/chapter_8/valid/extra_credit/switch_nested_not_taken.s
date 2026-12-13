@@ -39,10 +39,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .default@5
    LDY   #$01
    LDA   (FP),Y
@@ -123,8 +120,7 @@ main:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$02
 
    ; epilogue
    PHA

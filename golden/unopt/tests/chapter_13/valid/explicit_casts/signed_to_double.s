@@ -251,11 +251,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$9C
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$FF
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   int_to_double
    LDA   HARGS+16
@@ -304,43 +304,29 @@ main:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$12
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .cmp_true@0
-   LDY   #$09
+   DEY
    LDA   (FP),Y
-   LDY   #$11
-   CMP   (FP),Y
+   CMP   #$59
    BNE   .cmp_true@0
-   LDY   #$08
+   DEY
    LDA   (FP),Y
-   LDY   #$10
-   CMP   (FP),Y
    BNE   .cmp_true@0
-   LDY   #$07
+   DEY
    LDA   (FP),Y
-   LDY   #$0F
-   CMP   (FP),Y
    BNE   .cmp_true@0
-   LDY   #$06
+   DEY
    LDA   (FP),Y
-   LDY   #$0E
-   CMP   (FP),Y
    BNE   .cmp_true@0
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
    BNE   .cmp_true@0
-   LDY   #$04
+   DEY
    LDA   (FP),Y
-   LDY   #$0C
-   CMP   (FP),Y
    BNE   .cmp_true@0
-   LDY   #$03
+   DEY
    LDA   (FP),Y
-   LDY   #$0B
-   CMP   (FP),Y
    BNE   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -354,8 +340,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -387,7 +371,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$00
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #$00
    SBC   #$94
@@ -424,37 +408,26 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$15
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$6C
+   INY
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$CA
+   INY
    STA   (SSP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$88
+   INY
    STA   (SSP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$FF
+   INY
    STA   (SSP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    JSR   long_to_double
    LDA   HARGS+16
@@ -505,43 +478,31 @@ main:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   LDY   #$2C
-   CMP   (FP),Y
+   CMP   #$C1
    BNE   .cmp_true@3
-   LDY   #$23
+   DEY
    LDA   (FP),Y
-   LDY   #$2B
-   CMP   (FP),Y
+   CMP   #$DD
    BNE   .cmp_true@3
-   LDY   #$22
+   DEY
    LDA   (FP),Y
-   LDY   #$2A
-   CMP   (FP),Y
+   CMP   #$CD
    BNE   .cmp_true@3
-   LDY   #$21
+   DEY
    LDA   (FP),Y
-   LDY   #$29
-   CMP   (FP),Y
+   CMP   #$65
    BNE   .cmp_true@3
-   LDY   #$20
+   DEY
    LDA   (FP),Y
-   LDY   #$28
-   CMP   (FP),Y
    BNE   .cmp_true@3
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
    BNE   .cmp_true@3
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
    BNE   .cmp_true@3
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$25
-   CMP   (FP),Y
    BNE   .cmp_true@3
    LDA   #$00
    JMP   .cmp_end@4
@@ -555,8 +516,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -586,7 +545,7 @@ main:
    RTS
 .if_end@1:
    LDA   #$00
-   INY
+   LDY   #$2F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -607,44 +566,23 @@ main:
    STA   (FP),Y
    CMP   #$41
    BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
+   LDA   #$CD
    CMP   #$CD
    BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
-   CMP   #$CD
-   BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
+   LDA   #$65
    CMP   #$65
    BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@6
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@6
    LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   LDY   #$37
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -674,7 +612,6 @@ main:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

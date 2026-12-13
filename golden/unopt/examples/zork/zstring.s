@@ -217,11 +217,9 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@2
    LDA   #$20
-   INY
+   LDY   #$15
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -250,8 +248,6 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_else@4
 .lb_skip@1:
@@ -313,9 +309,8 @@ print_zstring:
    LDY   #$28
    STA   (FP),Y
    LDA   Z_ABBREV_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$29
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -350,10 +345,9 @@ print_zstring:
    ADC   #$01
    LDY   #$31
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$32
+   INY
    STA   (FP),Y
    LDA   Z_ABBREV_TABLE
    CLC
@@ -385,26 +379,18 @@ print_zstring:
    LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$38
-   ORA   (FP),Y
    LDY   #$3A
+   STA   (FP),Y
+   LDY   #$3C
    STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
-   LDY   #$39
-   ORA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$3C
-   STA   (FP),Y
    LDA   LOCKED_ALPHABET
-   LDY   #$3E
+   INY
    STA   (FP),Y
    LDA   ZDECOMPRESS_STATE
    INY
@@ -482,8 +468,7 @@ print_zstring:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -491,15 +476,13 @@ print_zstring:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$49
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@6
    JSR   get_alphabet
    LDY   #$4B
@@ -515,10 +498,9 @@ print_zstring:
    ADC   #$02
    LDY   #$4E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$4F
+   INY
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
@@ -536,8 +518,7 @@ print_zstring:
    STA   (FP),Y
    LDY   #$4F
    LDA   (FP),Y
-   LDY   #$51
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$53
    STA   (FP),Y
    DEY
@@ -570,8 +551,7 @@ print_zstring:
    DEY
    LDA   (FP),Y
    CMP   #$06
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80
@@ -579,15 +559,13 @@ print_zstring:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$58
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@8
    JSR   get_alphabet
    LDY   #$5A
@@ -611,11 +589,9 @@ print_zstring:
    ADC   (FP),Y
    LDY   #$5F
    STA   (FP),Y
-   LDY   #$5C
-   LDA   (FP),Y
-   LDY   #$5E
-   ADC   (FP),Y
-   LDY   #$60
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -662,8 +638,6 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@10
    LDY   #$10
    LDA   (FP),Y
@@ -679,9 +653,8 @@ print_zstring:
    LDY   #$6B
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$6C
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -714,8 +687,6 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@12
    LDY   #$10
    LDA   (FP),Y
@@ -731,9 +702,8 @@ print_zstring:
    LDY   #$74
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$75
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -766,8 +736,6 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_else@14
 .lb_skip@0:
@@ -864,17 +832,13 @@ print_zstring:
    ORA   (FP),Y
    LDY   #$8F
    STA   (FP),Y
-   LDY   #$87
-   LDA   (FP),Y
-   LDY   #$8E
-   ORA   (FP),Y
-   LDY   #$90
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$91
    STA   (FP),Y
    LDY   #$16
+   STA   (FP),Y
+   LDY   #$87
+   LDA   (FP),Y
+   LDY   #$90
    STA   (FP),Y
    JMP   .if_end@13
 .if_else@14:
@@ -901,11 +865,9 @@ print_zstring:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@16
    LDA   #$0D
-   INY
+   LDY   #$96
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -914,7 +876,7 @@ print_zstring:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0D
    LDY   #$01
    STA   (SSP),Y
    JSR   buffer_char
@@ -938,10 +900,9 @@ print_zstring:
    SBC   #$08
    LDY   #$9A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$9B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -965,6 +926,7 @@ print_zstring:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDY   #$16
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1004,8 +966,7 @@ A_mod_3:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@14
    EOR   #$80
@@ -1014,15 +975,13 @@ A_mod_3:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@1_break
    LDY   #$0C
    LDA   (FP),Y
@@ -1037,10 +996,9 @@ A_mod_3:
    SBC   #$03
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1108,15 +1066,11 @@ get_alphabet:
    AND   #$80
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDA   LOCKED_ALPHABET
 
@@ -1141,7 +1095,7 @@ get_alphabet:
    RTS
 .if_end@17:
    LDA   #$FF
-   INY
+   LDY   #$06
    STA   (FP),Y
    STA   SHIFT_ALPHABET
    LDY   #$01
@@ -1202,15 +1156,11 @@ get_next_zchar:
    AND   #$80
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    CLC
    LDA   FP
@@ -1299,11 +1249,9 @@ get_next_zchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@20
    LDA   #$01
-   INY
+   LDY   #$10
    STA   (FP),Y
    STA   ZDECOMPRESS_STATE
    JSR   get_next_code_word
@@ -1339,16 +1287,12 @@ get_next_zchar:
    AND   #$1F
    LDY   #$18
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$19
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$19
    STA   (FP),Y
    JMP   .if_end@19
 .if_else@20:
@@ -1375,11 +1319,9 @@ get_next_zchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@22
    LDA   #$02
-   INY
+   LDY   #$20
    STA   (FP),Y
    STA   ZDECOMPRESS_STATE
    LDA   ZCHARS
@@ -1408,16 +1350,12 @@ get_next_zchar:
    AND   #$1F
    LDY   #$26
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$27
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    LDY   #$1B
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$27
    STA   (FP),Y
    JMP   .if_end@21
 .if_else@22:
@@ -1428,10 +1366,7 @@ get_next_zchar:
    AND   #$80
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .cond_else@23
    LDA   #$FF
    INY
@@ -1465,16 +1400,12 @@ get_next_zchar:
    AND   #$1F
    LDY   #$31
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$32
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$33
    STA   (FP),Y
    LDY   #$1B
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$32
    STA   (FP),Y
 .if_end@21:
 .if_end@19:

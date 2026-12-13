@@ -81,8 +81,7 @@ target_conditional_true:
    STA   (FP),Y
 .cond_end@6:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$02
 
    ; epilogue
    PHA
@@ -95,7 +94,7 @@ target_conditional_true:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -148,8 +147,7 @@ target_conditional_false:
    STA   (FP),Y
 .cond_end@8:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
 
    ; epilogue
    PHA
@@ -162,7 +160,7 @@ target_conditional_false:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -211,10 +209,8 @@ target_do_loop:
    STA   (FP),Y
    ORA   #$00
    BNE   .loop@0_start
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$0A
 
    ; epilogue
    PHA
@@ -227,7 +223,7 @@ target_do_loop:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -278,11 +274,8 @@ target_while_loop_false:
    STA   (FP),Y
    JMP   .loop@1_continue
 .loop@1_break:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   TXA
 
    ; epilogue
    PHA
@@ -344,10 +337,8 @@ target_while_loop_true:
    INY
    STA   (FP),Y
 .loop@2_break:
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$0A
 
    ; epilogue
    PHA
@@ -360,7 +351,7 @@ target_while_loop_true:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -408,20 +399,15 @@ target_for_loop_true:
    STA   (FP),Y
    LDA   #$7B
    BEQ   .loop@3_break
-   DEY
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$01
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (FP),Y
 .loop@3_break:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$64
 
    ; epilogue
    PHA
@@ -491,11 +477,8 @@ target_for_loop_false:
    LDY   #$02
    STA   (FP),Y
 .loop@4_break:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   TXA
 
    ; epilogue
    PHA
@@ -566,8 +549,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    LDA   #$01
@@ -620,8 +601,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    LDA   #$02
@@ -674,8 +653,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    LDA   #$03
@@ -728,8 +705,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDX   #$00
    LDA   #$04
@@ -782,8 +757,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    LDX   #$00
    LDA   #$05
@@ -836,8 +809,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
    LDX   #$00
    LDA   #$06
@@ -889,8 +860,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@15
    LDX   #$00
    LDA   #$07
@@ -943,8 +912,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    LDX   #$00
    LDA   #$08
@@ -997,8 +964,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    LDA   #$09
@@ -1050,8 +1015,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDX   #$00
    LDA   #$0A
@@ -1067,7 +1030,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$29
    LDA   (FP),Y
    TAX
    INY
@@ -1094,7 +1057,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$29
    LDA   (FP),Y
    TAX
    INY

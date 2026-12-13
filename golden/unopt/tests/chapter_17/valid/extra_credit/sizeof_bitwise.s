@@ -43,13 +43,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@2
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -75,7 +71,6 @@ main:
    PLA
    RTS
 .cmp_true@2:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00

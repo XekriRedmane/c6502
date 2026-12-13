@@ -226,6 +226,29 @@ TEST_CASE("asm_aliasing: TestIndexedStaticAgainstPointer::test_pointer_proof") {
   CHECK_FALSE(alias(through, row, proof));
 }
 
+TEST_CASE("asm_aliasing: the frame, the soft stack, and another object's index don't reach an object of the pointer proof") {
+  const AsmContext proof = kCtx.with_pointer_proof({"T@lo"});
+  for (const ir::Type_operand& t : {data("T@lo", 3), idata("T@lo")}) {
+    for (const ir::Type_operand& other : {frame(3), stack(3), idata("other"), idata("other", 0, ir::Y{})}) {
+      CHECK(alias(t, other));
+      CHECK_FALSE(alias(t, other, proof));
+      CHECK_FALSE(alias(other, t, proof));
+    }
+  }
+  // An index on the object itself may reach any of its bytes.
+  CHECK(alias(data("T@lo", 3), idata("T@lo"), proof));
+}
+
+TEST_CASE("asm_aliasing: an index on a parameter's first byte reaches a byte of the pointer proof") {
+  // `u.d = 9` on `struct { char a[11]; char d; } u`, a parameter passed
+  // in zero page, is `LDY #11; STA __zpabi_f__u_0,Y`, and `g = u` then
+  // reads the byte as `__zpabi_f__u_11`.
+  const AsmContext proof = kCtx.with_pointer_proof({"__zpabi_f__u_11"});
+  CHECK(alias(idata("__zpabi_f__u_0", 0, ir::Y{}), data("__zpabi_f__u_11"), proof));
+  CHECK(alias(data("__zpabi_f__u_11"), idata("__zpabi_f__u_0", 0, ir::Y{}), proof));
+  CHECK_FALSE(alias(data("__zpabi_f__u_11"), idata("other", 0, ir::Y{}), proof));
+}
+
 namespace {
 
 // The context of `TestUserZeroPageObjectAgainstIndexed`'s `setUp`, with
@@ -249,9 +272,16 @@ TEST_CASE("asm_aliasing: TestUserZeroPageObjectAgainstIndexed::test_other_object
   CHECK_FALSE(alias(rows, col, ctx));
 }
 
-TEST_CASE("asm_aliasing: TestUserZeroPageObjectAgainstIndexed::test_indexed_zero_page_object_may_reach_it") {
+TEST_CASE("asm_aliasing: an index on one user zero-page object stays out of another") {
+  // C's indexing keeps `ZARR[i]` inside ZARR, and two user zero-page
+  // objects never overlap. That is Zork's do_var, which copies
+  // `OPERANDS[i]` to `LOCAL_ZVARS[i]`.
   const AsmContext ctx = user_zp_context();
-  CHECK(alias(data("GAME_COLNUM"), idata("ZARR"), ctx));
+  CHECK_FALSE(alias(data("GAME_COLNUM"), idata("ZARR"), ctx));
+  CHECK_FALSE(alias(idata("ZARR"), data("GAME_COLNUM"), ctx));
+  CHECK_FALSE(alias(idata("GAME_COLNUM", 0, ir::Y{}), idata("ZARR", 2), ctx));
+  CHECK(alias(idata("ZARR", 2), idata("ZARR", 0, ir::Y{}), ctx));
+  CHECK(alias(idata("G"), idata("ZARR"), ctx));
 }
 
 TEST_CASE("asm_aliasing: TestUserZeroPageObjectAgainstIndexed::test_same_object_indexed") {
@@ -273,4 +303,14 @@ TEST_CASE("asm_aliasing: test_divide_shapes.py::TestStoresAndIndexedAccesses::te
   CHECK(alias(indexed, local));
   CHECK(alias(zp(0x84), indexed));
   CHECK_FALSE(alias(data("__local_f__e"), indexed));
+}
+
+TEST_CASE("asm_aliasing: an index on a parameter's first byte reaches its other bytes") {
+  // `u.d = 9` for a 12-byte zp_abi parameter `u` is `STA __zpabi_f__u_0,Y`
+  // with Y = 11, and a copy of `u` then reads `__zpabi_f__u_11` by name.
+  const ir::Type_operand indexed = idata("__zpabi_f__u_0", 0, ir::Y{});
+  CHECK(alias(data("__zpabi_f__u_11"), indexed));
+  CHECK(alias(indexed, data("__zpabi_f__u_11")));
+  CHECK_FALSE(alias(data("__zpabi_g__u_11"), indexed));
+  CHECK_FALSE(alias(data("__local_f__t"), indexed));
 }

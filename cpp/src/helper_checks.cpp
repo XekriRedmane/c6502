@@ -292,7 +292,6 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
   {
     std::vector<std::string> a;
     std::vector<std::string> r;
-    std::vector<std::string> w;
     for (const auto& ins : instrs) {
       std::vector<std::size_t> xs;
       for (const auto& op : instruction_operands(ins)) {
@@ -304,12 +303,9 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
         xs.push_back(o.of(op));
       }
       r.push_back(ints(xs));
-      const auto wo = asm_dead_store::write_operand(ins);
-      w.push_back(wo ? std::to_string(o.of(*wo)) : "-");
     }
     out.emplace_back("instruction_operands", join(a));
     out.emplace_back("read_operands", join(r));
-    out.emplace_back("write_operand", join(w));
     std::vector<std::string> p;
     for (const auto& op : ops) {
       std::vector<std::size_t> xs;
@@ -411,7 +407,6 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
     }
     out.emplace_back("successors", join(xs));
   }
-  out.emplace_back("is_opaque", per_instr(asm_dead_store::is_opaque));
   std::vector<ir::Type_operand> targets;
   for (const auto& op : ops) {
     if (isa<ir::Data, ir::ZP>(op)) {
@@ -427,18 +422,6 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
     }
     return bits(xs);
   };
-  out.emplace_back("reads", by_target([&](const auto& ins, const auto& t) {
-                     return asm_dead_store::reads(ins, t, ctx, slots);
-                   }));
-  out.emplace_back("reads_private", by_target([&](const auto& ins, const auto& t) {
-                     return asm_dead_store::reads(ins, t, ctx, slots, true);
-                   }));
-  out.emplace_back("reads_proof", by_target([&](const auto& ins, const auto& t) {
-                     return asm_dead_store::reads(ins, t, proof_ctx, slots);
-                   }));
-  out.emplace_back("writes_same", by_target([&](const auto& ins, const auto& t) {
-                     return asm_dead_store::writes_same(ins, t);
-                   }));
   {
     std::vector<bool> cct;
     std::vector<bool> exit;

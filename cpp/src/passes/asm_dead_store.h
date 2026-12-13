@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstddef>
-#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -11,10 +10,6 @@
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes::asm_dead_store {
-
-// Returns whether `instr` is one of the instructions the walk takes to
-// read any byte (`Call`, `FunctionPrologue`, `AllocateStack`).
-bool is_opaque(const asm_ast::Type_instruction& instr);
 
 // Returns the names that an `ImmLabelLow` / `ImmLabelHigh` operand of
 // `instrs` names, and the `Data` source of each `LoadAddress`: the
@@ -71,25 +66,6 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
 bool call_cannot_touch(const asm_ast::Type_operand& target,
                        std::string_view local_prefix,
                        const NameSet& address_taken_names);
-
-// Returns whether `instr` may read the byte `target`. An access through
-// a pointer reads the pointer's bytes too. With `is_private`, `target`
-// is a byte no pointer can reach, so an access through a pointer reads
-// it only when it is one of the pointer's bytes.
-bool reads(const asm_ast::Type_instruction& instr,
-           const asm_ast::Type_operand& target, const AsmContext& ctx,
-           const SymbolAddrs* zp_slot_symbols = nullptr, bool is_private = false);
-
-// Returns whether `instr` writes exactly the byte `target`: the same
-// `Data` name and offset, or the same `ZP` address and offset.
-bool writes_same(const asm_ast::Type_instruction& instr,
-                 const asm_ast::Type_operand& target);
-
-// Returns the memory operand that `instr` writes, if any: the
-// destination of a `Mov`, `Inc`, `Dec`, or `Pop` that isn't a register,
-// and the low byte of a `LoadAddress`'s destination.
-std::optional<asm_ast::Type_operand> write_operand(
-    const asm_ast::Type_instruction& instr);
 
 // Returns every memory operand `instr` may read, including the bytes of
 // the pointer that an indirect-Y destination is written through.

@@ -513,7 +513,6 @@ TEST_CASE("mem_dead_after walks the function") {
   const ir::Type_instruction la = ir::LoadAddress{.src = frame(2), .dst = zp(0x80)};
   CHECK(asm_dead_store::read_operands(la) ==
         std::vector<ir::Type_operand>{data("FP"), data("FP", 1)});
-  CHECK(asm_dead_store::write_operand(la) == zp(0x80));
   CHECK(asm_dead_store::ptr_source_reads(izpy(0x8A)) ==
         std::vector<ir::Type_operand>{zp(0x8A), zp(0x8B)});
 }

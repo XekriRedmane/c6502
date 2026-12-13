@@ -47,9 +47,9 @@
 //
 // A write of a byte ends what that byte held, and a write of A ends
 // what A held. A volatile access never makes a fact, and a volatile
-// store is never dropped. Dropping the store changes no register or
-// flag, since `STA` writes neither, and the value in memory is the
-// value it held.
+// store is never dropped. The store is `LDY #k; STA (N),Y`, so it goes
+// only where Y and the flags that its `LDY` sets are dead, and the value
+// in memory is the value it held.
 //
 // Where it runs
 //
@@ -325,7 +325,7 @@ void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs,
       continue;
     }
     if (const auto* mov = as<ir::Mov>(ins)) {
-      if (drops(*mov, state)) {
+      if (drops(*mov, state) && y_dead_at(instrs, i + 1) && flags_dead_at(instrs, i + 1)) {
         changed = true;
         continue;
       }

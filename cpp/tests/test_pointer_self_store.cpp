@@ -95,3 +95,17 @@ TEST_CASE("pointer_self_store ends the fact about a byte at a store to its eleme
   CHECK(instructions(c6502::passes::apply_pointer_self_store_drop(
             program(in), c6502::passes::AsmContext{})) == expect(in));
 }
+
+TEST_CASE("pointer_self_store keeps a store whose Y or flags the code after it reads") {
+  // The store is `LDY #8; STA (P),Y`, so dropping it would leave Y with
+  // the 7 that `STY m` stores in its place, or Z set from the `LDY #0`
+  // for the `BEQ`.
+  const std::string y_read = mov(through(8), "Reg(A)") + mov("Imm(7)", "Reg(Y)") +
+                             mov("Reg(A)", through(8)) + mov("Reg(Y)", R"(Data("m" 0))") +
+                             "Return(false false false false)";
+  CHECK(run(y_read) == expect(y_read));
+  const std::string flag_read = mov(through(8), "Reg(A)") + mov("Imm(0)", "Reg(Y)") +
+                                mov("Reg(A)", through(8)) + "Branch(EQ \"out\") " +
+                                mov("Imm(1)", "Reg(A)") + "Label(\"out\") Return(false false false false)";
+  CHECK(run(flag_read) == expect(flag_read));
+}

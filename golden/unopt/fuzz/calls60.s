@@ -524,8 +524,7 @@ f4:
    INY
    LDA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+10
    STA   HARGS+11
    CLC
@@ -1398,26 +1397,19 @@ f1:
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
-   LDY   #$22
-   ORA   (FP),Y
+   ORA   #$01
    LDY   #$26
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   LDY   #$23
-   ORA   (FP),Y
    LDY   #$27
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$24
-   ORA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   LDY   #$25
-   ORA   (FP),Y
    LDY   #$29
    STA   (FP),Y
    LDY   #$14
@@ -2459,11 +2451,9 @@ f0:
    ADC   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$26
-   ADC   (FP),Y
-   LDY   #$28
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y

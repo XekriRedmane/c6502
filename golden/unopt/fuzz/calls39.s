@@ -1706,8 +1706,7 @@ f0:
    DEY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
@@ -1859,12 +1858,8 @@ f0:
    LDA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@48
    LDA   #$00
-   JMP   .sx_done@49
-.sx_neg@48:
+   BPL   .sx_done@49
    LDA   #$FF
 .sx_done@49:
    LDY   #$3F
@@ -1882,10 +1877,7 @@ f0:
    LDY   #$44
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@50
-   LDA   #$00
-   JMP   .sx_done@51
-.sx_neg@50:
+   BPL   .sx_done@51
    LDA   #$FF
 .sx_done@51:
    INY
@@ -1895,19 +1887,14 @@ f0:
    LDY   #$37
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$43
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDY   #$01
+   STY   HARGS+4
+   DEY
+   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32

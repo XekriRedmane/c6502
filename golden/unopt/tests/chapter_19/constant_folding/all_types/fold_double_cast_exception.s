@@ -245,14 +245,12 @@ main:
    ADC   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$17
    ADC   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$18
    ADC   (FP),Y
    LDY   #$30

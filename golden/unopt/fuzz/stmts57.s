@@ -1666,8 +1666,7 @@ f14:
    SBC   (FP),Y
    LDY   #$52
    STA   (FP),Y
-   LDY   #$4B
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$0A
    SBC   (FP),Y
    LDY   #$53
@@ -2109,11 +2108,9 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$05
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
@@ -2661,9 +2658,7 @@ main:
    INY
    STA   (FP),Y
    ORA   #$00
-   BNE   .lb_skip@0
-   JMP   .loop@0_continue
-.lb_skip@0:
+   BEQ   .lb_skip@0
    LDA   #<gs8
    INY
    STA   (FP),Y
@@ -2712,11 +2707,9 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$07
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
@@ -2730,6 +2723,7 @@ main:
    INY
    LDA   (FP),Y
    STA   g2
+.lb_skip@0:
    JMP   .loop@0_continue
 .case@5:
    LDY   #$01

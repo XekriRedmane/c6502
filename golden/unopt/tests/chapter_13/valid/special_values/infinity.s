@@ -484,7 +484,7 @@ main:
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
-   LDA   (FP),Y
+   LDA   #$BF
    STA   HARGS+7
    LDA   zero
    STA   HARGS+8

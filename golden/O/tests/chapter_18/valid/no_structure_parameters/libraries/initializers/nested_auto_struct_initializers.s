@@ -804,15 +804,15 @@ validate_array_of_structs:
    INY
    LDA   (__local_validate_array_of_structs__struct_array),Y
    BNE   .lb_skip@20
-   INY
+   LDY   #$3C
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   INY
+   DEY
    ORA   (__local_validate_array_of_structs__struct_array),Y
    BEQ   .lb_skip@9
 .lb_skip@20:
    JMP   .validate_array_of_structs@jthread@26
 .lb_skip@9:
-   INY
+   LDY   #$3D
    LDA   (__local_validate_array_of_structs__struct_array),Y
    PHA
    INY
@@ -928,9 +928,9 @@ validate_array_of_structs:
    DEY
    ORA   (__local_validate_array_of_structs__struct_array),Y
    BNE   .validate_array_of_structs@jthread@35
-   LDY   #$56
+   LDY   #$57
    LDA   (__local_validate_array_of_structs__struct_array),Y
-   INY
+   DEY
    ORA   (__local_validate_array_of_structs__struct_array),Y
    BNE   .validate_array_of_structs@jthread@35
    LDY   #$59

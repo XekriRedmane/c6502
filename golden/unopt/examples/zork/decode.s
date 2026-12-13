@@ -513,8 +513,6 @@ get_nonstack_var:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$1C
-   ORA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
    TAX
@@ -664,8 +662,6 @@ get_nonstack_var:
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   LDY   #$3B
-   ORA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
    TAX
@@ -2077,8 +2073,6 @@ branch_to_offset:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDY   #$06
    LDA   (FP),Y
@@ -2134,10 +2128,8 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -2168,16 +2160,10 @@ branch_to_offset:
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$2F
-   ORA   (FP),Y
    LDY   #$31
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$30
-   ORA   (FP),Y
    LDY   #$32
    STA   (FP),Y
    LDA   #<Z_PC
@@ -2186,10 +2172,8 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$31
    LDA   (FP),Y
    LDY   #$00
@@ -2223,10 +2207,8 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -2279,14 +2261,10 @@ branch_to_offset:
    STA   (FP),Y
    LDY   #$39
    LDA   (FP),Y
-   LDY   #$42
-   ORA   (FP),Y
    LDY   #$44
    STA   (FP),Y
-   LDY   #$3A
+   DEY
    LDA   (FP),Y
-   LDY   #$43
-   ORA   (FP),Y
    LDY   #$45
    STA   (FP),Y
    LDY   #$47
@@ -2330,16 +2308,10 @@ branch_to_offset:
    LDA   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$4E
-   ORA   (FP),Y
    LDY   #$50
    STA   (FP),Y
    LDY   #$4B
    LDA   (FP),Y
-   LDY   #$4F
-   ORA   (FP),Y
    LDY   #$51
    STA   (FP),Y
    LDA   #<Z_PC
@@ -5129,8 +5101,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@45
    JMP   .case@49
 .lb_skip@45:
@@ -5150,8 +5120,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@44
    JMP   .case@50
 .lb_skip@44:
@@ -5171,8 +5139,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@43
    JMP   .case@51
 .lb_skip@43:
@@ -5192,8 +5158,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@42
    JMP   .case@52
 .lb_skip@42:
@@ -5213,8 +5177,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@41
    JMP   .case@53
 .lb_skip@41:
@@ -5234,8 +5196,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@40
    JMP   .case@54
 .lb_skip@40:
@@ -5255,8 +5215,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@39
    JMP   .case@55
 .lb_skip@39:
@@ -5276,8 +5234,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@38
    JMP   .case@56
 .lb_skip@38:
@@ -5297,8 +5253,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@37
    JMP   .case@57
 .lb_skip@37:
@@ -5318,8 +5272,6 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@36
    JMP   .case@58
 .lb_skip@36:

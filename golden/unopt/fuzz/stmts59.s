@@ -1638,9 +1638,8 @@ main:
    ADC   (FP),Y
    LDY   #$76
    STA   (FP),Y
-   LDY   #$72
-   LDA   (FP),Y
-   LDY   #$75
+   LDA   #$00
+   DEY
    ADC   (FP),Y
    LDY   #$77
    STA   (FP),Y

@@ -219,13 +219,11 @@ target:
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
-   LDY   #$21
-   CMP   (FP),Y
-   LDY   #$1A
+   CMP   #$64
+   INY
    LDA   (FP),Y
-   LDY   #$22
-   SBC   (FP),Y
-   LDY   #$1B
+   SBC   #$00
+   INY
    LDA   (FP),Y
    SBC   #$00
    INY
@@ -427,14 +425,12 @@ target:
    LDY   #$19
    LDA   (FP),Y
    CLC
-   LDY   #$3B
-   ADC   (FP),Y
+   ADC   #$01
    LDY   #$43
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
-   LDY   #$3C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$44
    STA   (FP),Y
    LDY   #$1B
@@ -454,20 +450,17 @@ target:
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
-   LDY   #$40
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$48
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   LDY   #$41
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$49
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$42
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4A
    STA   (FP),Y
    LDY   #$43

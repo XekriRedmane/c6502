@@ -568,8 +568,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@41
    JMP   .case@18
 .lb_skip@41:
@@ -589,8 +587,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@40
    JMP   .case@19
 .lb_skip@40:
@@ -610,8 +606,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@39
    JMP   .case@20
 .lb_skip@39:
@@ -631,8 +625,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@38
    JMP   .case@21
 .lb_skip@38:
@@ -652,8 +644,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@37
    JMP   .case@22
 .lb_skip@37:
@@ -673,8 +663,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@36
    JMP   .case@23
 .lb_skip@36:
@@ -694,8 +682,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@35
    JMP   .case@24
 .lb_skip@35:
@@ -715,8 +701,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@34
    JMP   .case@25
 .lb_skip@34:
@@ -736,8 +720,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@33
    JMP   .case@26
 .lb_skip@33:
@@ -757,8 +739,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@32
    JMP   .case@27
 .lb_skip@32:
@@ -778,8 +758,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@31
    JMP   .case@28
 .lb_skip@31:
@@ -799,8 +777,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@30
    JMP   .case@29
 .lb_skip@30:
@@ -820,8 +796,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@29
    JMP   .case@30
 .lb_skip@29:
@@ -841,8 +815,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@28
    JMP   .case@31
 .lb_skip@28:
@@ -862,8 +834,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@27
    JMP   .case@32
 .lb_skip@27:
@@ -883,8 +853,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@26
    JMP   .case@33
 .lb_skip@26:
@@ -904,8 +872,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@25
    JMP   .case@34
 .lb_skip@25:
@@ -925,8 +891,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@24
    JMP   .case@35
 .lb_skip@24:
@@ -946,8 +910,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@23
    JMP   .case@36
 .lb_skip@23:
@@ -967,8 +929,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@22
    JMP   .case@37
 .lb_skip@22:
@@ -988,8 +948,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@21
    JMP   .case@38
 .lb_skip@21:
@@ -1009,8 +967,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@20
    JMP   .case@39
 .lb_skip@20:
@@ -1030,8 +986,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@19
    JMP   .case@40
 .lb_skip@19:
@@ -1051,8 +1005,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@18
    JMP   .case@41
 .lb_skip@18:
@@ -1072,8 +1024,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@17
    JMP   .case@42
 .lb_skip@17:
@@ -1093,8 +1043,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@16
    JMP   .case@43
 .lb_skip@16:
@@ -1114,8 +1062,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@15
    JMP   .case@44
 .lb_skip@15:
@@ -1135,8 +1081,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@14
    JMP   .case@45
 .lb_skip@14:
@@ -1156,8 +1100,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@13
    JMP   .case@46
 .lb_skip@13:
@@ -1177,8 +1119,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@12
    JMP   .case@47
 .lb_skip@12:
@@ -1198,8 +1138,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@11
    JMP   .case@48
 .lb_skip@11:
@@ -1219,8 +1157,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@10
    JMP   .case@49
 .lb_skip@10:
@@ -1240,8 +1176,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@9
    JMP   .case@50
 .lb_skip@9:
@@ -1261,8 +1195,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@8
    JMP   .case@51
 .lb_skip@8:
@@ -1282,8 +1214,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@7
    JMP   .case@52
 .lb_skip@7:
@@ -1303,8 +1233,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    JMP   .case@53
 .lb_skip@6:
@@ -1324,8 +1252,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@5
    JMP   .case@54
 .lb_skip@5:
@@ -1345,8 +1271,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@4
    JMP   .case@55
 .lb_skip@4:
@@ -1366,8 +1290,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@56
 .lb_skip@3:
@@ -1387,8 +1309,6 @@ run_chain:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .case@57
 .lb_skip@2:
@@ -3871,8 +3791,7 @@ move_loop:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@183
    EOR   #$80
 .cmp_novf@183:
@@ -3880,15 +3799,13 @@ move_loop:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$8F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@50
    JSR   commit_move
    SEC
@@ -3953,8 +3870,6 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@51
    SEC
    LDA   SSP

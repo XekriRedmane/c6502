@@ -1095,9 +1095,8 @@ f8:
    LDY   #$62
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$63
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$65
    STA   (FP),Y

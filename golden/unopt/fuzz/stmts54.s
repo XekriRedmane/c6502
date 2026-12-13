@@ -1058,8 +1058,6 @@ f9:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$24
-   EOR   (FP),Y
    LDY   #$2C
    STA   (FP),Y
    LDY   #$13
@@ -1422,11 +1420,9 @@ f9:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$04
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4

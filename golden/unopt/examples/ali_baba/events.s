@@ -744,8 +744,6 @@ update_event_list:
 .and_end@6:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@9
 .lb_skip@0:

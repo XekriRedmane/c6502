@@ -629,26 +629,22 @@ main:
    EOR   (FP),Y
    LDY   #$70
    STA   (FP),Y
-   LDY   #$69
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$61
    EOR   (FP),Y
    LDY   #$71
    STA   (FP),Y
-   LDY   #$6A
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$62
    EOR   (FP),Y
    LDY   #$72
    STA   (FP),Y
-   LDY   #$6B
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$63
    EOR   (FP),Y
    LDY   #$73
    STA   (FP),Y
-   LDY   #$6C
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$64
    EOR   (FP),Y
    LDY   #$74

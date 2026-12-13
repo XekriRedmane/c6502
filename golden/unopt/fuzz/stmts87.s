@@ -1776,13 +1776,9 @@ f11:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$93
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$94
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    JMP   .loop@0_continue

@@ -193,15 +193,13 @@ ckd8:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$21
-   CMP   (FP),Y
+   CMP   #$5D
    BNE   .cmp_true@5
-   LDY   #$17
+   DEY
    LDA   (FP),Y
-   LDY   #$20
-   CMP   (FP),Y
+   CMP   #$48
    BNE   .cmp_true@5
-   LDY   #$16
+   DEY
    LDA   (FP),Y
    CMP   #$25
    BNE   .cmp_true@5
@@ -221,11 +219,9 @@ ckd8:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$24
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -934,10 +930,9 @@ ckd11:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
+   CMP   #$75
    BNE   .cmp_true@27
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    CMP   #$CD
    BNE   .cmp_true@27
@@ -953,11 +948,9 @@ ckd11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$00
-   INY
+   LDY   #$29
    STA   (FP),Y
    INY
    STA   (FP),Y

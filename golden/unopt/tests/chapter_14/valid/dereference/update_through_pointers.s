@@ -149,8 +149,7 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$21
-   LDA   (FP),Y
+   LDA   #$0A
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$22

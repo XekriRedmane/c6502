@@ -133,10 +133,7 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@8
    LDA   #$00
    BNE   .thread@1
@@ -154,29 +151,21 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@8
    LDA   #$01
+   BEQ   .and_false@8
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@9
+   JMP   .cmp_true@6
 .and_false@8:
    LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@9:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@6
    LDA   #$00
    BNE   .thread@2
@@ -194,30 +183,23 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@6
    LDA   #$01
+   BEQ   .and_false@6
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@7
+   JMP   .vthread@0
 .and_false@6:
    LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@7:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@4
+.vthread@0:
    SEC
    LDA   #$00
    SBC   #$02
@@ -228,11 +210,10 @@ target:
    INY
    STA   (FP),Y
    LDA   #$FF
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@3
    LDA   #$FE
-   DEY
-   CMP   (FP),Y
+   CMP   #$FE
    BEQ   .cmp_true@9
 .thread@3:
    LDA   #$00
@@ -240,35 +221,28 @@ target:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@4
    LDA   #$01
+   BEQ   .and_false@4
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@5
+   JMP   .vthread@1
 .and_false@4:
    LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@5:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@2
+.vthread@1:
    SEC
    LDA   #$00
    SBC   #$01
@@ -279,46 +253,35 @@ target:
    INY
    STA   (FP),Y
    LDA   #$FF
-   CMP   (FP),Y
-   BNE   .thread@4
-   DEY
-   CMP   (FP),Y
+   CMP   #$FF
    BEQ   .cmp_true@12
-.thread@4:
    LDA   #$00
    JMP   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@2
    LDA   #$01
+   BEQ   .and_false@2
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@3
+   JMP   .vthread@2
 .and_false@2:
    LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@3:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .and_false@0
+.vthread@2:
    SEC
    LDA   #$00
    SBC   #$01
@@ -329,46 +292,35 @@ target:
    INY
    STA   (FP),Y
    LDA   #$FF
-   CMP   (FP),Y
-   BNE   .thread@5
-   DEY
-   CMP   (FP),Y
+   CMP   #$FF
    BEQ   .cmp_true@15
-.thread@5:
    LDA   #$00
    JMP   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
-   LDY   #$31
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@0
    LDA   #$01
+   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@1
+   JMP   .vthread@3
 .and_false@0:
    LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@10
+.vthread@3:
    LDX   #$00
    TXA
 
@@ -397,7 +349,6 @@ target:
    RTS
 .if_end@10:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

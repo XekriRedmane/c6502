@@ -1262,10 +1262,7 @@ f14:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .lb_skip@0
    JMP   .switch@0_break
 .lb_skip@0:
@@ -1339,12 +1336,14 @@ f14:
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
-   AND   #$07
+   LDY   #$29
+   AND   (FP),Y
    LDY   #$2B
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   LDA   #$00
+   LDY   #$2A
+   AND   (FP),Y
    LDY   #$2C
    STA   (FP),Y
    DEY
@@ -1363,9 +1362,11 @@ f14:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .default@6
    LDA   z4
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1385,12 +1386,17 @@ f14:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   #$00
-   INY
+   LDY   #$30
+   LDA   (FP),Y
+   LDY   #$02
    STA   (SSP),Y
-   INY
+   LDY   #$31
+   LDA   (FP),Y
+   LDY   #$03
    STA   (SSP),Y
-   INY
+   LDY   #$32
+   LDA   (FP),Y
+   LDY   #$04
    STA   (SSP),Y
    JSR   mix
 .default@6:
@@ -1421,7 +1427,8 @@ f14:
    DEY
    LDA   (FP),Y
    CMP   g1
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    SBC   g1+1
    BVC   .cmp_novf@31
    EOR   #$80
@@ -1430,7 +1437,7 @@ f14:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -478,20 +478,14 @@ f5:
    STA   (FP),Y
    LDY   #$79
    LDA   (FP),Y
-   LDY   #$24
-   ORA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    LDY   #$7A
    LDA   (FP),Y
-   LDY   #$25
-   ORA   (FP),Y
    LDY   #$29
    STA   (FP),Y
    LDY   #$7B
    LDA   (FP),Y
-   LDY   #$26
-   ORA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
    LDY   #$1F

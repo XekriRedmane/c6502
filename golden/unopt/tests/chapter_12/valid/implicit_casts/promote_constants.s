@@ -291,33 +291,16 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .lnot_true@4
    LDA   #$00
-   JMP   .lnot_end@5
 .lnot_true@4:
-   LDA   #$01
-.lnot_end@5:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -347,7 +330,6 @@ main:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

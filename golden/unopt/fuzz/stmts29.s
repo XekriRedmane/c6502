@@ -2224,32 +2224,23 @@ main:
    INY
    STA   (FP),Y
    LDA   z6+1
-   LDY   #$3F
-   ORA   (FP),Y
-   LDY   #$43
+   INY
    STA   (FP),Y
    LDA   z6+2
-   LDY   #$40
-   ORA   (FP),Y
-   LDY   #$44
+   INY
    STA   (FP),Y
    LDA   z6+3
-   LDY   #$41
-   ORA   (FP),Y
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y
    STA   z6
    INY
    LDA   (FP),Y
-   STA   z6+1
    INY
    LDA   (FP),Y
-   STA   z6+2
    INY
    LDA   (FP),Y
-   STA   z6+3
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$42
@@ -2297,9 +2288,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4E
+   LDA   #$01
+   INY
    STA   (FP),Y
    STA   HARGS
    LDA   #$02

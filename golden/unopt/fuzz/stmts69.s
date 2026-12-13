@@ -743,13 +743,9 @@ f6:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDA   #<gs5
    LDY   #$1D
@@ -924,8 +920,6 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
    LDY   #$3D
    LDA   (FP),Y
@@ -943,8 +937,6 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@4
 .lb_skip@3:
@@ -964,8 +956,6 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .case@10
 .lb_skip@2:
@@ -985,8 +975,7 @@ f6:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@8
    EOR   #$80
@@ -994,18 +983,16 @@ f6:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$49
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@2_break
    LDA   #$00
-   INY
+   LDY   #$4B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1034,8 +1021,7 @@ f6:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@9
    EOR   #$80
@@ -1043,15 +1029,13 @@ f6:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$52
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@3_start
    LDY   #$46
    LDA   (FP),Y
@@ -1125,23 +1109,15 @@ f6:
    STA   (FP),Y
    LDY   #$5D
    LDA   (FP),Y
-   LDY   #$63
-   CMP   (FP),Y
    BNE   .cmp_true@12
-   LDY   #$5C
+   DEY
    LDA   (FP),Y
-   LDY   #$62
-   CMP   (FP),Y
    BNE   .cmp_true@12
-   LDY   #$5B
+   DEY
    LDA   (FP),Y
-   LDY   #$61
-   CMP   (FP),Y
    BNE   .cmp_true@12
-   LDY   #$5A
+   DEY
    LDA   (FP),Y
-   LDY   #$60
-   CMP   (FP),Y
    BNE   .cmp_true@12
    LDA   #$00
    JMP   .cmp_end@13
@@ -1155,13 +1131,11 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_else@1
 .lb_skip@1:
    LDA   #<gs5
-   INY
+   LDY   #$66
    STA   (FP),Y
    LDA   #>gs5
    INY

@@ -635,26 +635,21 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$41
-   LDA   (FP),Y
    LDY   #$73
-   AND   (FP),Y
+   LDA   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
+   LDA   #$7F
    LDY   #$74
    AND   (FP),Y
    LDY   #$46
    STA   (FP),Y
-   LDY   #$43
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$75
    AND   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$76
    AND   (FP),Y
    LDY   #$48

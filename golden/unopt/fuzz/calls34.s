@@ -469,10 +469,8 @@ f4:
    AND   #$07
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
@@ -524,10 +522,8 @@ f4:
 .or_end@1:
    LDY   #$23
    LDA   (FP),Y
-   LDY   #$25
-   CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    LDY   #$24
    CMP   (FP),Y
@@ -1149,13 +1145,10 @@ f3:
    LDA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$38
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$39
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1179,12 +1172,6 @@ f3:
 .or_end@5:
    LDY   #$37
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@38
    LDA   #$00
    JMP   .lnot_end@39
@@ -1201,27 +1188,22 @@ f3:
    AND   #$07
    LDY   #$3F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$40
+   INY
    STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$41
-   STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
    LDY   #$42
+   STA   (FP),Y
+   LDA   #$01
+   DEY
    STA   (FP),Y
    LDY   #$3F
    LDA   (FP),Y
    TAX
    BEQ   .shift_done@41
 .shift_loop@40:
-   LDY   #$42
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   LDY   #$42
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2462,8 +2444,7 @@ f0:
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
-   LDY   #$33
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$36
    STA   (FP),Y
    LDY   #$34
@@ -2645,14 +2626,11 @@ f0:
    STA   (FP),Y
    LDY   #$AA
    LDA   (FP),Y
-   LDY   #$51
-   ORA   (FP),Y
+   ORA   #$01
    LDY   #$55
    STA   (FP),Y
    LDY   #$AB
    LDA   (FP),Y
-   LDY   #$52
-   ORA   (FP),Y
    LDY   #$56
    STA   (FP),Y
    LDY   #$AC
@@ -2666,14 +2644,10 @@ f0:
    LDY   #$4D
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   HARGS+2
    STA   HARGS+3
    LDY   #$55
    LDA   (FP),Y

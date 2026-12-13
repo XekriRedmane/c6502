@@ -1039,19 +1039,13 @@ f8:
    INY
    STA   (FP),Y
    LDA   g1+1
-   LDY   #$3D
-   EOR   (FP),Y
-   LDY   #$41
+   INY
    STA   (FP),Y
    LDA   g1+2
-   LDY   #$3E
-   EOR   (FP),Y
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   g1+3
-   LDY   #$3F
-   EOR   (FP),Y
-   LDY   #$43
+   INY
    STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
@@ -2559,14 +2553,12 @@ f22:
    LDY   #$8B
    LDA   (FP),Y
    CLC
-   LDY   #$92
-   ADC   (FP),Y
+   ADC   #$03
    LDY   #$96
    STA   (FP),Y
    LDY   #$8C
    LDA   (FP),Y
-   LDY   #$93
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$97
    STA   (FP),Y
    LDY   #$8D
@@ -2642,13 +2634,10 @@ f22:
    INY
    LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
+   LDA   #$81
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
    LDA   #$00
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32

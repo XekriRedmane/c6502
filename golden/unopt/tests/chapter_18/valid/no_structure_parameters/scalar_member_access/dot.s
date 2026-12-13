@@ -1955,9 +1955,8 @@ test_auto:
    LDA   (FP),Y
    LDY   #$0D
    STA   (SSP),Y
-   LDY   #$C5
-   LDA   (FP),Y
-   LDY   #$0E
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$C8
    LDA   (FP),Y
@@ -1995,9 +1994,8 @@ test_auto:
    LDA   (FP),Y
    LDY   #$17
    STA   (SSP),Y
-   LDY   #$D6
-   LDA   (FP),Y
-   LDY   #$18
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$DB
    LDA   (FP),Y
@@ -2968,8 +2966,6 @@ test_static:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@37
    LDX   #$00
    TXA
@@ -2999,7 +2995,7 @@ test_static:
    RTS
 .if_end@37:
    LDA   #<@12.stat
-   INY
+   LDY   #$7F
    STA   (FP),Y
    LDA   #>@12.stat
    INY
@@ -3488,9 +3484,8 @@ test_static:
    LDA   (FP),Y
    LDY   #$0D
    STA   (SSP),Y
-   LDY   #$B4
-   LDA   (FP),Y
-   LDY   #$0E
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$B7
    LDA   (FP),Y
@@ -3528,9 +3523,8 @@ test_static:
    LDA   (FP),Y
    LDY   #$17
    STA   (SSP),Y
-   LDY   #$C5
-   LDA   (FP),Y
-   LDY   #$18
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$CA
    LDA   (FP),Y

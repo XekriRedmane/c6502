@@ -4222,8 +4222,6 @@ pass_borderline_struct_in_memory:
 .or_end@72:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@73
    LDX   #$00
    TXA

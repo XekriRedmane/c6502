@@ -514,14 +514,11 @@ f3:
    INY
    STA   (FP),Y
    LDA   g2+3
-   CMP   (FP),Y
    BNE   .thread@0
    LDA   g2+2
-   DEY
-   CMP   (FP),Y
    BNE   .thread@0
    LDA   g2+1
-   DEY
+   LDY   #$2F
    CMP   (FP),Y
    BNE   .thread@0
    LDA   g2
@@ -562,12 +559,9 @@ f3:
 .or_end@3:
    LDY   #$32
    LDA   (FP),Y
-   LDY   #$34
-   CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$35
-   SBC   (FP),Y
+   CMP   #$01
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@14
    EOR   #$80
 .cmp_novf@14:
@@ -575,7 +569,7 @@ f3:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$36
    STA   (FP),Y
    LDA   #$00
    INY
@@ -615,9 +609,8 @@ f3:
    ADC   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$3E
+   LDA   #$00
+   DEY
    ADC   (FP),Y
    LDY   #$40
    STA   (FP),Y
@@ -1208,13 +1201,12 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$2D
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$2B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1403,12 +1395,8 @@ f2:
    LDA   (FP),Y
    LDY   #$4B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@39
    LDA   #$00
-   JMP   .sx_done@40
-.sx_neg@39:
+   BPL   .sx_done@40
    LDA   #$FF
 .sx_done@40:
    LDY   #$4D
@@ -1418,11 +1406,8 @@ f2:
    LDY   #$4B
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
    STA   HARGS+3
    LDA   g2
@@ -2123,11 +2108,9 @@ f1:
    STA   HARGS+1
    LDA   #$01
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$07
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -2871,15 +2854,12 @@ main:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
+   INY
+   STA   (SSP),Y
    LDA   #$5A
    LDY   #$0B
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (SSP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$AE
    LDY   #$0F
    STA   (SSP),Y
    JSR   f0

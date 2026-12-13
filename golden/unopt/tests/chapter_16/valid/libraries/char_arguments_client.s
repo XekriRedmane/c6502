@@ -111,9 +111,8 @@ main:
    LDA   #$3C
    INY
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$64
+   INY
    STA   (SSP),Y
    JSR   check_args
    LDY   #$15

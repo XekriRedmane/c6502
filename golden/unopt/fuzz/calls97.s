@@ -134,10 +134,9 @@ f3:
    ADC   #$64
    LDY   #$1D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
@@ -208,9 +207,8 @@ f3:
    LDY   #$29
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$2A
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
@@ -1658,10 +1656,8 @@ f0:
    AND   #$07
    LDY   #$2B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$2C
+   INY
    STA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
@@ -1672,11 +1668,11 @@ f0:
    LDY   #$2B
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@51
+   BEQ   .vthread@0
 .shift_loop@50:
-   LDY   #$2E
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   LDY   #$2E
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1684,11 +1680,10 @@ f0:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@50
-.shift_done@51:
-   LDY   #$2E
-   LDA   (FP),Y
+   LDA   #$00
    BNE   .cmp_true@52
-   DEY
+.vthread@0:
+   LDY   #$2D
    LDA   (FP),Y
    BNE   .cmp_true@52
    LDA   #$00

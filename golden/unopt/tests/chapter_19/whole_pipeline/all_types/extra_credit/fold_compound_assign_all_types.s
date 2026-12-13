@@ -1981,17 +1981,15 @@ target_assign_long_to_int:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$21
+   LDA   #$EC
+   INY
    STA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$22
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
@@ -2000,10 +1998,7 @@ target_assign_long_to_int:
    ORA   #$00
    BMI   .sx_neg@41
    LDA   #$00
-   JMP   .sx_done@42
 .sx_neg@41:
-   LDA   #$FF
-.sx_done@42:
    INY
    STA   (FP),Y
    INY
@@ -2030,13 +2025,9 @@ target_assign_long_to_int:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@11
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -2062,8 +2053,9 @@ target_assign_long_to_int:
    PLA
    RTS
 .if_end@11:
-   LDA   #$FF
-   INY
+   LDY   #$07
+   LDA   (FP),Y
+   LDY   #$29
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2161,8 +2153,9 @@ target_assign_long_to_int:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$07
+   LDA   (FP),Y
+   LDY   #$37
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2329,7 +2322,10 @@ target_assign_long_to_int:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@14
    LDX   #$00
    LDA   #$04
@@ -2728,37 +2724,23 @@ target_assign_to_long:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
+   LDA   #$0A
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   LDA   #$00
    LDY   #$0E
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$1F
+   INY
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$20
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@72
@@ -2808,10 +2790,8 @@ target_assign_to_long:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$2C
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@74
    DEY
    CMP   (FP),Y
@@ -2827,14 +2807,10 @@ target_assign_to_long:
    LDY   #$28
    CMP   (FP),Y
    BNE   .cmp_true@74
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$27
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@74
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$26
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@74
    LDY   #$1D
@@ -2852,11 +2828,9 @@ target_assign_to_long:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@17
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -2869,7 +2843,7 @@ target_assign_to_long:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2896,7 +2870,7 @@ target_assign_to_long:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$2F
+   INY
    LDA   (FP),Y
    TAX
    INY

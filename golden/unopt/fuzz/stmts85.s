@@ -1497,8 +1497,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
 .lb_skip@7:
    JMP   .switch@4_break
@@ -1519,8 +1517,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@7
    LDA   gp7
    STA   DPTR
@@ -1566,15 +1562,11 @@ main:
    STA   (FP),Y
    LDY   #$46
    LDA   (FP),Y
-   LDY   #$48
-   AND   (FP),Y
+   AND   #$07
    LDY   #$4A
    STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$49
-   AND   (FP),Y
-   LDY   #$4B
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1592,13 +1584,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .switch@8_break
 .lb_skip@5:
    LDA   #<gs6
-   INY
+   LDY   #$4E
    STA   (FP),Y
    LDA   #>gs6
    INY

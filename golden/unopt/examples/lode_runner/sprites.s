@@ -1815,9 +1815,8 @@ erase_sprite_at_pixel_coords:
    LDY   #$3D
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$3E
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1837,9 +1836,8 @@ erase_sprite_at_pixel_coords:
    EOR   #$7F
    LDY   #$43
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$44
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$37
    LDA   (FP),Y
@@ -1848,9 +1846,7 @@ erase_sprite_at_pixel_coords:
    LDY   #$45
    STA   (FP),Y
    LDA   #$00
-   DEY
-   AND   (FP),Y
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
@@ -1868,8 +1864,7 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   LDY   #$48
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4A
    STA   (FP),Y
    STA   DPTR+1
@@ -1891,15 +1886,10 @@ erase_sprite_at_pixel_coords:
    ORA   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$4D
-   ORA   (FP),Y
-   LDY   #$4F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$50
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
@@ -1917,8 +1907,7 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   LDY   #$52
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$54
    STA   (FP),Y
    STA   DPTR+1
@@ -2334,9 +2323,7 @@ draw_sprite_at_pixel_coords:
    LDY   #$42
    STA   (FP),Y
    LDA   #$00
-   DEY
-   EOR   (FP),Y
-   LDY   #$43
+   INY
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
@@ -2359,11 +2346,9 @@ draw_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$48
    STA   (FP),Y
-   LDY   #$45
-   LDA   (FP),Y
-   LDY   #$47
-   ADC   (FP),Y
-   LDY   #$49
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2384,11 +2369,8 @@ draw_sprite_at_pixel_coords:
    AND   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$4D
-   AND   (FP),Y
-   LDY   #$4F
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
@@ -2403,17 +2385,12 @@ draw_sprite_at_pixel_coords:
    ORA   (FP),Y
    LDY   #$52
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4F
-   ORA   (FP),Y
-   LDY   #$53
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$54
    STA   (FP),Y
    LDY   #$0C
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$53
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
@@ -2431,8 +2408,7 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   LDY   #$56
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$58
    STA   (FP),Y
    STA   DPTR+1
@@ -2464,11 +2440,9 @@ draw_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$5E
    STA   (FP),Y
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$5D
-   ADC   (FP),Y
-   LDY   #$5F
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2496,15 +2470,10 @@ draw_sprite_at_pixel_coords:
    ORA   (FP),Y
    LDY   #$66
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$63
-   ORA   (FP),Y
-   LDY   #$67
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$68
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$57
    LDA   (FP),Y

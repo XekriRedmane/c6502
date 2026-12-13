@@ -1866,29 +1866,18 @@ f21:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@11
-   LDY   #$19
-   LDA   (FP),Y
    CMP   #$07
-   BEQ   .cmp_true@23
-   LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
+   BNE   .cmp_end@24
    LDA   #$01
 .cmp_end@24:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .lb_skip@7
    JMP   .case@12
 .lb_skip@7:
@@ -2008,7 +1997,6 @@ f21:
    STA   (FP),Y
    JMP   .switch@10_break
 .default@13:
-   LDA   #$00
    LDY   #$2E
    STA   (FP),Y
    INY
@@ -2019,17 +2007,10 @@ f21:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$02
+   STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4

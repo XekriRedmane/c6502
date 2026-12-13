@@ -1355,8 +1355,6 @@ f2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDY   #$10
    LDA   (FP),Y

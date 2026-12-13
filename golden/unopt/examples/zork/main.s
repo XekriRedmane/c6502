@@ -1203,20 +1203,17 @@ main:
    STA   (FP),Y
    LDY   #$B6
    STA   (FP),Y
+   LDY   #$B8
+   STA   (FP),Y
    LDY   #$AC
    LDA   (FP),Y
-   LDY   #$B5
-   ORA   (FP),Y
    LDY   #$B7
    STA   (FP),Y
    LDY   #$B9
    STA   (FP),Y
-   LDY   #$B6
-   LDA   (FP),Y
-   LDY   #$B8
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
+   DEY
    ADC   (FP),Y
    LDY   #$BA
    STA   (FP),Y
@@ -1250,9 +1247,7 @@ main:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$C2
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
    DEY

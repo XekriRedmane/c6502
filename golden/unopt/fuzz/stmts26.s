@@ -968,15 +968,12 @@ f6:
    STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
-   LDY   #$42
-   CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$43
-   SBC   (FP),Y
+   CMP   #$02
+   LDA   #$00
+   SBC   #$00
    LDA   #$00
    ROL
-   INY
+   LDY   #$44
    STA   (FP),Y
    LDA   #$00
    INY
@@ -987,12 +984,8 @@ f6:
    LDA   (FP),Y
    LDY   #$46
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@11
    LDA   #$00
-   JMP   .sx_done@12
-.sx_neg@11:
+   BPL   .sx_done@12
    LDA   #$FF
 .sx_done@12:
    LDY   #$48
@@ -1010,17 +1003,12 @@ f6:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDY   #$07

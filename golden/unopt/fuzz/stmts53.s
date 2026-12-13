@@ -1761,14 +1761,12 @@ main:
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
-   LDY   #$32
-   AND   (FP),Y
+   AND   #$07
    LDY   #$34
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
-   LDY   #$33
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    DEY
@@ -1787,8 +1785,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@8
    LDY   #$34
    LDA   (FP),Y
@@ -1806,8 +1802,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@9
 .lb_skip@3:
@@ -1966,15 +1960,11 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$B2
-   LDY   #$54
-   ORA   (FP),Y
-   LDY   #$58
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDA   #$41
-   LDY   #$55
-   ORA   (FP),Y
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   #$93
    INY
@@ -1982,59 +1972,41 @@ main:
    LDA   #$A3
    INY
    STA   (FP),Y
-   LDY   #$58
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$05
    STA   (FP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$41
+   INY
    STA   (FP),Y
-   LDY   #$5A
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$93
+   INY
    STA   (FP),Y
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$A3
+   INY
    STA   (FP),Y
    LDY   #$50
    LDA   (FP),Y
-   LDY   #$58
-   AND   (FP),Y
    LDY   #$5C
    STA   (FP),Y
    LDY   #$51
    LDA   (FP),Y
-   LDY   #$59
-   AND   (FP),Y
+   AND   #$41
    LDY   #$5D
    STA   (FP),Y
-   LDY   #$52
-   LDA   (FP),Y
-   LDY   #$5A
-   AND   (FP),Y
-   LDY   #$5E
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$5B
-   AND   (FP),Y
-   LDY   #$5F
+   INY
    STA   (FP),Y
    LDY   #$5C
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
    INY
    ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_end@8
 .lb_skip@2:
    LDA   #$00
-   INY
+   LDY   #$60
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2089,41 +2061,29 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$68
-   ORA   (FP),Y
-   LDY   #$6C
+   LDA   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$69
-   ORA   (FP),Y
-   LDY   #$6D
+   LDA   #$41
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$6E
+   LDA   #$93
+   INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$6F
+   LDA   #$A3
+   INY
    STA   (FP),Y
-   LDY   #$6C
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$05
    STA   (FP),Y
-   LDY   #$6D
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$41
+   INY
    STA   (FP),Y
-   LDY   #$6E
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$93
+   INY
    STA   (FP),Y
-   LDY   #$6F
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$A3
+   INY
    STA   (FP),Y
    JMP   .loop@12_continue
 .loop@12_break:

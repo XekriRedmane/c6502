@@ -2106,9 +2106,8 @@ main:
    STA   (FP),Y
    LDY   #$8D
    STA   (FP),Y
-   LDY   #$8A
-   LDA   (FP),Y
-   LDY   #$8E
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2125,13 +2124,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$8D
-   LDA   (FP),Y
+   LDA   #$40
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$8E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$8F
    LDA   (FP),Y

@@ -2640,11 +2640,9 @@ scene_setup:
    SBC   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$2B
-   SBC   (FP),Y
-   LDY   #$2D
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

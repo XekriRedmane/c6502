@@ -370,13 +370,11 @@ f3:
    LDY   #$1E
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
+   LDY   #$FF
+   STY   HARGS+2
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+6
    LDY   #$22
@@ -2153,12 +2151,8 @@ f0:
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@52
    LDA   #$00
-   JMP   .sx_done@53
-.sx_neg@52:
+   BPL   .sx_done@53
    LDA   #$FF
 .sx_done@53:
    LDY   #$23
@@ -2169,13 +2163,10 @@ f0:
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$26
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

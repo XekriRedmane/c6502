@@ -1100,8 +1100,7 @@ beats:
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   LDY   #$39
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3B
    STA   (FP),Y
    STA   DPTR+1
@@ -1121,10 +1120,8 @@ beats:
    LDA   (FP),Y
    LDY   #$31
    CMP   (FP),Y
-   LDY   #$3E
-   LDA   (FP),Y
-   LDY   #$32
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@12
    EOR   #$80
 .cmp_novf@12:

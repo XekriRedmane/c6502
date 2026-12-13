@@ -1023,56 +1023,21 @@ f10:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$32
-   AND   (FP),Y
-   LDY   #$3A
-   STA   (FP),Y
-   LDA   #$01
-   LDY   #$33
-   AND   (FP),Y
-   LDY   #$3B
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$34
-   AND   (FP),Y
-   LDY   #$3C
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$35
-   AND   (FP),Y
-   LDY   #$3D
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$36
-   AND   (FP),Y
-   LDY   #$3E
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$37
-   AND   (FP),Y
-   LDY   #$3F
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$38
-   AND   (FP),Y
-   LDY   #$40
-   STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
+   ORA   #$00
    BNE   .lb_skip@2
    JMP   .if_else@2
 .lb_skip@2:
@@ -1304,21 +1269,15 @@ f10:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$65
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$66
-   LDA   (FP),Y
-   LDY   #$02
+   INY
    STA   (SSP),Y
-   LDY   #$67
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$68
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$7F
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   z3
@@ -2264,12 +2223,10 @@ f23:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$30
+   LDA   #$02
+   INY
    STA   (FP),Y
    STA   HARGS
-   LDA   #$02
    STA   HARGS+1
    JSR   mul8
    LDA   HARGS+2
@@ -3134,11 +3091,8 @@ main:
    STA   (FP),Y
    LDY   #$64
    STA   (FP),Y
-   LDY   #$61
-   LDA   (FP),Y
-   LDY   #$63
+   DEY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$65
    STA   (FP),Y
    INY
@@ -3150,21 +3104,14 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$63
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$64
-   LDA   (FP),Y
-   LDY   #$02
+   INY
    STA   (SSP),Y
-   LDY   #$65
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$66
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 .switch@9_break:

@@ -147,10 +147,10 @@ struct KnownState {
 };
 
 // Bounds the memory facts a state keeps, since mem_const_prop builds
-// the analysis for every function on every sweep and each state is
-// copied at every instruction. A fact over the cap is dropped, which
+// the analysis for every function a peephole sweep changes and each
+// state is copied at every instruction. A fact over the cap is dropped, which
 // loses a rewrite and never makes a wrong one.
-inline constexpr std::size_t kMaxMemFacts = 24;
+inline constexpr std::size_t kMaxMemFacts = 64;
 
 inline constexpr std::uint8_t kSameAX = 1;
 inline constexpr std::uint8_t kSameAY = 2;

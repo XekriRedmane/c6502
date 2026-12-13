@@ -2394,29 +2394,20 @@ f0:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (SSP),Y
-   LDY   #$42
-   LDA   (FP),Y
    LDY   #$07
    STA   (SSP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$09
+   INY
+   STA   (SSP),Y
+   LDY   #$0B
+   STA   (SSP),Y
+   LDA   #$03
+   LDY   #$06
    STA   (SSP),Y
    LDY   #$45
    LDA   (FP),Y
    LDY   #$0A
-   STA   (SSP),Y
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$0B
    STA   (SSP),Y
    LDY   #$47
    LDA   (FP),Y

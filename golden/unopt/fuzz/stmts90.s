@@ -1369,11 +1369,6 @@ f10:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   LDA   #$00
    LDY   #$76
    STA   (FP),Y
    INY
@@ -1681,11 +1676,10 @@ f20:
    SBC   #$18
    INY
    LDA   (FP),Y
-   LDY   #$20
-   SBC   (FP),Y
+   SBC   #$00
    LDA   #$00
    ROL
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1696,12 +1690,8 @@ f20:
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@32
    LDA   #$00
-   JMP   .sx_done@33
-.sx_neg@32:
+   BPL   .sx_done@33
    LDA   #$FF
 .sx_done@33:
    LDY   #$25
@@ -1719,17 +1709,12 @@ f20:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   gp8

@@ -893,17 +893,12 @@ f9:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga5
@@ -2440,17 +2435,14 @@ f27:
 .sx_done@17:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ORA   #$01
-   LDY   #$1B
+   LDA   #$81
+   INY
    STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$1C
    STA   (FP),Y
    LDA   #$00
@@ -2472,15 +2464,13 @@ f27:
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    EOR   z4
-   LDY   #$24
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$7F
    EOR   z4+1
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDY   #$27
    STA   (FP),Y

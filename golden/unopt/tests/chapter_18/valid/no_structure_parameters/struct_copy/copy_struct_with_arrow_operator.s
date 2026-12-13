@@ -449,14 +449,13 @@ test_copy_from_member_pointer:
    INY
    STA   (FP),Y
    LDA   #$01
-   ORA   (FP),Y
    BNE   .or_true@1
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@2
+   JMP   .vthread@0
 .or_true@1:
    LDA   #$01
    LDY   #$47
@@ -464,12 +463,9 @@ test_copy_from_member_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@2:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@3
+.vthread@0:
    LDX   #$00
    TXA
 
@@ -498,7 +494,6 @@ test_copy_from_member_pointer:
    RTS
 .if_end@3:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -892,7 +887,7 @@ test_copy_to_member_pointer:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .vthread@0
+   JMP   .vthread@1
 .or_true@4:
    LDA   #$01
    LDY   #$37
@@ -902,7 +897,7 @@ test_copy_to_member_pointer:
    STA   (FP),Y
    LDA   #$01
    BEQ   .if_end@6
-.vthread@0:
+.vthread@1:
    LDX   #$00
    TXA
 
@@ -1797,10 +1792,9 @@ test_copy_from_nested_member_pointer:
    STA   (FP),Y
    LDY   #$6C
    LDA   (FP),Y
-   LDY   #$6E
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@28
-   LDY   #$6B
+   DEY
    LDA   (FP),Y
    CMP   #$FB
    BNE   .cmp_true@28
@@ -1816,8 +1810,6 @@ test_copy_from_nested_member_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@13
    LDY   #$1B
    LDA   (FP),Y
@@ -1856,8 +1848,6 @@ test_copy_from_nested_member_pointer:
 .or_end@14:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@15
    LDX   #$00
    TXA
@@ -1873,7 +1863,7 @@ test_copy_from_nested_member_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$76
    LDA   (FP),Y
    TAX
    INY
@@ -1900,7 +1890,7 @@ test_copy_from_nested_member_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$76
    LDA   (FP),Y
    TAX
    INY
@@ -2431,7 +2421,7 @@ test_copy_to_nested_member_pointer:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .vthread@1
+   JMP   .vthread@2
 .or_true@16:
    LDA   #$01
    LDY   #$4F
@@ -2441,7 +2431,7 @@ test_copy_to_nested_member_pointer:
    STA   (FP),Y
    LDA   #$01
    BEQ   .if_end@18
-.vthread@1:
+.vthread@2:
    LDX   #$00
    TXA
 

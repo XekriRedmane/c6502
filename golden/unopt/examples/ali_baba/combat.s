@@ -5878,8 +5878,7 @@ resolve_attack:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@112
    EOR   #$80
@@ -5887,15 +5886,13 @@ resolve_attack:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$6F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@64
    LDY   #$11
    LDA   (FP),Y
@@ -5989,8 +5986,6 @@ resolve_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@10
    JMP   .if_end@65
 .lb_skip@10:
@@ -7442,8 +7437,6 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@18
    JMP   .if_end@87
 .lb_skip@18:
@@ -7504,13 +7497,11 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@17
    JMP   .if_end@87
 .lb_skip@17:
    LDA   COMBAT_STRENGTH
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7518,8 +7509,7 @@ player_attack:
    DEY
    LDA   (FP),Y
    CMP   #$0A
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@151
    EOR   #$80
@@ -7528,15 +7518,13 @@ player_attack:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@16
    JMP   .or_true@93
 .lb_skip@16:
@@ -7552,10 +7540,8 @@ player_attack:
    AND   #$80
    LDY   #$31
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$32
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -7572,11 +7558,9 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@95
    LDA   COMBAT_STRENGTH
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7584,8 +7568,7 @@ player_attack:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@154
    EOR   #$80
@@ -7594,18 +7577,16 @@ player_attack:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$37
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@95
    LDA   #$01
-   INY
+   LDY   #$39
    STA   (FP),Y
    LDA   #$00
    INY
@@ -7620,11 +7601,9 @@ player_attack:
 .and_end@96:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@93
    LDA   #$00
-   INY
+   LDY   #$3B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -7639,8 +7618,6 @@ player_attack:
 .or_end@94:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@15
    JMP   .if_end@97
 .lb_skip@15:
@@ -7654,8 +7631,7 @@ player_attack:
    DEY
    LDA   (FP),Y
    CMP   #$1F
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@155
    EOR   #$80
@@ -7663,15 +7639,13 @@ player_attack:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@14
    JMP   .if_else@99
 .lb_skip@14:
@@ -7777,10 +7751,9 @@ player_attack:
    SBC   #$01
    LDY   #$4D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$4E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

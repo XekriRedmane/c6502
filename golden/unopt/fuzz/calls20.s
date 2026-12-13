@@ -1769,27 +1769,20 @@ f0:
    INY
    STA   (FP),Y
 .or_end@11:
-   DEY
-   LDA   (FP),Y
-   ORA   #$01
-   LDY   #$37
-   STA   (FP),Y
-   LDY   #$39
-   STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@31
+   LDA   #$01
+   LDY   #$37
+   STA   (FP),Y
+   LDY   #$39
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@32
-.sx_neg@31:
+   BPL   .sx_done@32
    LDA   #$FF
 .sx_done@32:
-   INY
+   LDY   #$3B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1800,14 +1793,10 @@ f0:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$39
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDY   #$01
+   STY   HARGS+4
+   DEY
+   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32

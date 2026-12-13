@@ -3267,10 +3267,9 @@ guard_is_supported:
    ADC   #$01
    LDY   #$2E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$2F
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY

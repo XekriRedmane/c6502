@@ -938,10 +938,8 @@ f7:
    AND   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   LDY   #$37
-   STA   (FP),Y
    LDA   #$00
-   LDY   #$4F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -969,9 +967,11 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.cond_end@1:
-   LDY   #$37
+   LDY   #$4E
    LDA   (FP),Y
+   LDY   #$37
+   STA   (FP),Y
+.cond_end@1:
    LDY   #$56
    STA   (FP),Y
    LDA   #$00

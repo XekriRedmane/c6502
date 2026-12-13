@@ -3486,19 +3486,15 @@ check_combat_eligibility:
    AND   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$2A
-   AND   (FP),Y
-   LDY   #$2C
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
    LDY   #$2B
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@45
    EOR   #$80
 .cmp_novf@45:
@@ -3506,7 +3502,7 @@ check_combat_eligibility:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #$00
    INY

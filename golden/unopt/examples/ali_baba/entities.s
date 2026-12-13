@@ -1117,8 +1117,6 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_else@15
 .lb_skip@3:
@@ -1158,14 +1156,6 @@ get_entity_fontchar:
    AND   (FP),Y
    LDY   #$41
    STA   (FP),Y
-   LDY   #$3E
-   LDA   (FP),Y
-   LDY   #$40
-   AND   (FP),Y
-   LDY   #$42
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$43
    STA   (FP),Y
    LDY   #$0F
@@ -1173,7 +1163,9 @@ get_entity_fontchar:
    LDY   #$44
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$42
+   STA   (FP),Y
+   LDY   #$45
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1190,8 +1182,6 @@ get_entity_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_end@14
 .lb_skip@2:
@@ -1207,8 +1197,7 @@ get_entity_fontchar:
    DEY
    LDA   (FP),Y
    CMP   #$D5
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@26
    EOR   #$80
@@ -1217,18 +1206,16 @@ get_entity_fontchar:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@18
    LDA   #$1D
-   INY
+   LDY   #$4C
    STA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
@@ -1244,8 +1231,7 @@ get_entity_fontchar:
    DEY
    LDA   (FP),Y
    CMP   #$D2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@27
    EOR   #$80
@@ -1254,18 +1240,16 @@ get_entity_fontchar:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$4F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@20
    LDA   #$18
-   INY
+   LDY   #$51
    STA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
@@ -3297,14 +3281,6 @@ classify_entity_type:
    AND   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$38
-   AND   (FP),Y
-   LDY   #$3A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
    INY
@@ -3312,7 +3288,9 @@ classify_entity_type:
    INY
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$3A
+   STA   (FP),Y
+   LDY   #$3E
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3329,11 +3307,9 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@46
    LDA   #<S_AN_INVISIBLE_WALL
-   INY
+   LDY   #$41
    STA   (FP),Y
    LDA   #>S_AN_INVISIBLE_WALL
    INY
@@ -3385,11 +3361,8 @@ classify_entity_type:
    AND   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$46
-   AND   (FP),Y
-   LDY   #$48
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDA   OBJECT_CLASS_MASK
    INY
@@ -3414,11 +3387,9 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@47
    LDA   #<S_AN_ILLUSION
-   INY
+   LDY   #$4D
    STA   (FP),Y
    LDA   #>S_AN_ILLUSION
    INY
@@ -3461,8 +3432,7 @@ classify_entity_type:
    DEY
    LDA   (FP),Y
    CMP   #$1B
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@70
    EOR   #$80
@@ -3470,18 +3440,16 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$51
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@48
    LDA   #<S_A_STATUE
-   INY
+   LDY   #$53
    STA   (FP),Y
    LDA   #>S_A_STATUE
    INY
@@ -3524,8 +3492,7 @@ classify_entity_type:
    DEY
    LDA   (FP),Y
    CMP   #$1D
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@71
    EOR   #$80
@@ -3533,18 +3500,16 @@ classify_entity_type:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@49
    LDA   #<S_A_DOOR
-   INY
+   LDY   #$59
    STA   (FP),Y
    LDA   #>S_A_DOOR
    INY
@@ -3600,11 +3565,9 @@ classify_entity_type:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@50
    LDA   #<S_AN_ILLUSION
-   INY
+   LDY   #$5F
    STA   (FP),Y
    LDA   #>S_AN_ILLUSION
    INY

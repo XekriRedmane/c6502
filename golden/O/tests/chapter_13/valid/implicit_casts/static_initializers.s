@@ -175,28 +175,24 @@ main:
    RTS
 .if_end@5:
    LDA   d7+7
-   CMP   d5+7
+   CMP   #$41
    BNE   .jcmp_skip@6
    LDA   d7+6
-   CMP   d5+6
+   CMP   #$ED
    BNE   .jcmp_skip@6
    LDA   d7+5
-   CMP   d5+5
+   CMP   #$CD
    BNE   .jcmp_skip@6
    LDA   d7+4
-   CMP   d5+4
+   CMP   #$65
    BNE   .jcmp_skip@6
    LDA   d7+3
-   CMP   d5+3
    BNE   .jcmp_skip@6
    LDA   d7+2
-   CMP   d5+2
    BNE   .jcmp_skip@6
    LDA   d7+1
-   CMP   d5+1
    BNE   .jcmp_skip@6
    LDA   d7
-   CMP   d5
    BEQ   .if_end@6
 .jcmp_skip@6:
    LDX   #$00

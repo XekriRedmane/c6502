@@ -801,20 +801,16 @@ f0:
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
+   CMP   #$02
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    LDA   #$00
    ROL
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -826,11 +822,9 @@ f0:
    ADC   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$2B
-   ADC   (FP),Y
-   LDY   #$2D
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -981,13 +975,10 @@ f0:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
    LDY   #$3B
    LDA   (FP),Y

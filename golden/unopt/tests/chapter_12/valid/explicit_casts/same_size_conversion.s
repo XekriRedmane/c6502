@@ -840,9 +840,7 @@ main:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$10
+   INY
    STA   (SSP),Y
    JSR   ulong_to_long
    LDY   #$1D

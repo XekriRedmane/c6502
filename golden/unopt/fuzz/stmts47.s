@@ -1662,18 +1662,12 @@ f14:
    STA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   CMP   #$04
-   INY
-   LDA   (FP),Y
+   CLC
    SBC   #$00
    BVC   .cmp_novf@28
    EOR   #$80
@@ -1686,10 +1680,7 @@ f14:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .lb_skip@4
    JMP   .loop@4_break
 .lb_skip@4:
@@ -1699,9 +1690,8 @@ f14:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$35
+   LDA   #$03
+   INY
    STA   (FP),Y
    STA   z3
    LDY   #$0D
@@ -1738,12 +1728,8 @@ f14:
    LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@29
    LDA   #$00
-   JMP   .sx_done@30
-.sx_neg@29:
+   BPL   .sx_done@30
    LDA   #$FF
 .sx_done@30:
    LDY   #$3A
@@ -1753,11 +1739,8 @@ f14:
    LDY   #$38
    LDA   (FP),Y
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
 
@@ -2146,7 +2129,8 @@ f14:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@38
    EOR   #$80
@@ -2154,18 +2138,20 @@ f14:
    ASL
    LDA   #$00
    ROL
-   LDY   #$7A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@9_break
 .lb_skip@2:
    LDA   #<gs6
-   LDY   #$7C
+   INY
    STA   (FP),Y
    LDA   #>gs6
    INY

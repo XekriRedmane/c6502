@@ -1094,36 +1094,36 @@ main:
    LDA   #$0E
    INY
    STA   (FP),Y
-   LDA   @0.d+3
+   LDA   #$0A
    INY
    STA   (FP),Y
-   LDA   @0.d+4
+   LDA   #$B4
    INY
    STA   (FP),Y
-   LDA   @0.d+5
+   LDA   #$E3
    INY
    STA   (FP),Y
-   LDA   @0.d+6
+   LDA   #$92
    INY
    STA   (FP),Y
-   LDA   @0.d+7
+   LDA   #$3B
    INY
    STA   (FP),Y
    LDA   #$4F
    STA   HARGS
    LDA   #$9B
    STA   HARGS+1
-   LDA   @0.d+2
+   LDA   #$0E
    STA   HARGS+2
-   LDA   @0.d+3
+   LDA   #$0A
    STA   HARGS+3
-   LDA   @0.d+4
+   LDA   #$B4
    STA   HARGS+4
-   LDA   @0.d+5
+   LDA   #$E3
    STA   HARGS+5
-   LDA   @0.d+6
+   LDA   #$92
    STA   HARGS+6
-   LDA   @0.d+7
+   LDA   #$3B
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8

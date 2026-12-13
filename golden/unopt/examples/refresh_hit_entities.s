@@ -164,15 +164,11 @@ refresh_hit_entities:
    AND   #$80
    LDY   #$1F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$20
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@3
    LDY   #$51
    LDA   (FP),Y
@@ -272,26 +268,18 @@ refresh_hit_entities:
    LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$39
-   ORA   (FP),Y
    LDY   #$3B
+   STA   (FP),Y
+   LDY   #$3D
    STA   (FP),Y
    LDY   #$36
    LDA   (FP),Y
-   LDY   #$3A
-   ORA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
    LDY   #$3E
    STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$3D
-   STA   (FP),Y
    LDA   #$07
-   LDY   #$3F
+   INY
    STA   (FP),Y
    LDA   #$05
    INY
@@ -318,13 +306,11 @@ refresh_hit_entities:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$3F
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$05
+   INY
    STA   (SSP),Y
    LDY   #$14
    LDA   (FP),Y

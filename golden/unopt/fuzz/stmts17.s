@@ -2234,14 +2234,12 @@ f13:
    STA   (FP),Y
    LDY   #$79
    LDA   (FP),Y
-   LDY   #$7B
-   AND   (FP),Y
+   AND   #$07
    LDY   #$7D
    STA   (FP),Y
    LDY   #$7A
    LDA   (FP),Y
-   LDY   #$7C
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$7E
    STA   (FP),Y
    DEY
@@ -3002,14 +3000,12 @@ main:
    LDY   #$52
    LDA   (FP),Y
    SEC
-   LDY   #$56
-   SBC   (FP),Y
+   SBC   #$01
    LDY   #$5A
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
-   LDY   #$57
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$5B
    STA   (FP),Y
    LDY   #$54
@@ -3182,8 +3178,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$80
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$81

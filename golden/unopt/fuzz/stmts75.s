@@ -1023,9 +1023,7 @@ f12:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   z6
@@ -2137,8 +2135,6 @@ f19:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@9
 .lb_skip@3:
@@ -2183,16 +2179,12 @@ f19:
    STY   HARGS+5
    STY   HARGS+6
    STA   HARGS+7
-   LDY   #$29
-   LDA   (FP),Y
    STA   HARGS+8
-   STA   HARGS+10
-   STA   HARGS+11
    INY
-   LDA   (FP),Y
-   STA   HARGS+9
-   LDY   #$2D
-   LDA   (FP),Y
+   STY   HARGS+9
+   DEY
+   STY   HARGS+10
+   STY   HARGS+11
    STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
@@ -3177,14 +3169,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+7
-   LDY   #$73
-   LDA   (FP),Y
+   LDA   #$03
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12

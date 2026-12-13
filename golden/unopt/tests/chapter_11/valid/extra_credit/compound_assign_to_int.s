@@ -141,10 +141,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .vthread@0
    LDX   #$00
    LDA   #$01
@@ -178,7 +175,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -208,7 +205,6 @@ main:
    RTS
 .if_end@1:
    SEC
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
@@ -265,43 +261,28 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$29
-   LDA   (FP),Y
+   LDA   #$7F
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$21
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
-   STA   HARGS+9
-   INY
-   LDA   (FP),Y
+   LDY   #$01
+   STY   HARGS+8
+   DEY
+   STY   HARGS+9
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
+   LDA   #$80
    STA   HARGS+11
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+12
-   INY
-   LDA   (FP),Y
-   STA   HARGS+13
-   INY
-   LDA   (FP),Y
-   STA   HARGS+14
-   INY
-   LDA   (FP),Y
+   DEY
+   STY   HARGS+13
+   STY   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+16

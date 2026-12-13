@@ -185,27 +185,22 @@ f2:
    EOR   (FP),Y
    LDY   #$2C
    STA   (FP),Y
+   LDY   #$2E
+   STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
-   LDY   #$2B
-   EOR   (FP),Y
    LDY   #$2D
    STA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$2E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   ORA   #$00
    BMI   .sx_neg@7
    LDA   #$00
    JMP   .sx_done@8
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   LDY   #$30
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -1084,32 +1084,27 @@ f10:
    SBC   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$46
    SBC   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$47
    SBC   (FP),Y
    LDY   #$4F
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$48
    SBC   (FP),Y
    LDY   #$50
    STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$49
    SBC   (FP),Y
    LDY   #$51
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$4A
    SBC   (FP),Y
    LDY   #$52
@@ -3099,20 +3094,17 @@ f26:
    STA   (FP),Y
    LDY   #$49
    LDA   (FP),Y
-   LDY   #$4F
-   SBC   (FP),Y
+   SBC   #$FF
    LDY   #$53
    STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
-   LDY   #$50
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$54
    STA   (FP),Y
    LDY   #$4B
    LDA   (FP),Y
-   LDY   #$51
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$55
    STA   (FP),Y
    LDY   #$52
@@ -4000,9 +3992,7 @@ main:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$76
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    JSR   f10
    LDY   #$77

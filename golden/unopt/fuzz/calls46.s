@@ -1101,17 +1101,12 @@ f1:
    LDA   #$02
    INY
    STA   (SSP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$0B
+   INY
    STA   (SSP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (SSP),Y
    LDY   #$35
    LDA   (FP),Y

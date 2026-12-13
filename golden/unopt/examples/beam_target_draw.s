@@ -177,8 +177,7 @@ beam_target_draw:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -186,15 +185,13 @@ beam_target_draw:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@2
    LDY   #$17
    LDA   (FP),Y
@@ -243,17 +240,15 @@ beam_target_draw:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$26
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$01
    STA   (SSP),Y
    LDY   #$25
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$24
+   INY
    STA   (SSP),Y
    LDA   beam_y
    INY
@@ -475,10 +470,8 @@ beam_target_draw:
    LDA   (FP),Y
    LDY   #$50
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$51
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
 .cmp_novf@17:
@@ -486,7 +479,7 @@ beam_target_draw:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$52
    STA   (FP),Y
    LDA   #$00
    INY
@@ -532,17 +525,15 @@ beam_target_draw:
    LDA   (FP),Y
    LDY   #$5B
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$5C
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@18
    EOR   #$80
 .cmp_novf@18:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$5D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -570,11 +561,9 @@ beam_target_draw:
    LDY   #$62
    STA   (FP),Y
    TAX
-   LDY   #$5F
-   LDA   (FP),Y
-   STA   enemy_flag,X
    LDA   #$00
-   LDY   #$63
+   STA   enemy_flag,X
+   INY
    STA   (FP),Y
    STA   beam_state
    LDA   #$0A

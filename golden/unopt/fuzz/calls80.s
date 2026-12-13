@@ -392,14 +392,10 @@ f4:
    STA   (FP),Y
    LDY   #$4B
    LDA   (FP),Y
-   LDY   #$23
-   ORA   (FP),Y
    LDY   #$27
    STA   (FP),Y
    LDY   #$4C
    LDA   (FP),Y
-   LDY   #$24
-   ORA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    LDY   #$1D
@@ -2644,9 +2640,8 @@ f0:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   f3
    LDY   #$3B

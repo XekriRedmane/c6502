@@ -197,7 +197,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02

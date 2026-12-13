@@ -176,40 +176,24 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$29
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$09
    STA   (FP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$0B
+   INY
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$0D
+   INY
    STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$0E
+   INY
    STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$0F
+   INY
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$10
+   INY
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
    INY
@@ -226,7 +210,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -244,24 +227,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$41
-   STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$42
-   STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$43
-   STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$44
-   STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
    LDY   #$45
    STA   (FP),Y
    INY
@@ -270,24 +235,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$49
-   STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$4A
-   STA   (FP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$4B
-   STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$4C
-   STA   (FP),Y
-   LDY   #$45
-   LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
    INY
@@ -296,8 +243,23 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$FF
    LDY   #$41
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$49
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$51
@@ -373,17 +335,11 @@ target:
    LDA   (FP),Y
    LDY   #$59
    STA   (FP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$5A
+   INY
    STA   (FP),Y
-   LDY   #$4B
-   LDA   (FP),Y
-   LDY   #$5B
+   INY
    STA   (FP),Y
-   LDY   #$4C
-   LDA   (FP),Y
-   LDY   #$5C
+   INY
    STA   (FP),Y
    LDY   #$4D
    LDA   (FP),Y
@@ -519,44 +475,29 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$78
+   LDA   #$FF
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$77
+   DEY
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$76
+   DEY
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$75
+   DEY
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$74
+   DEY
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$73
+   DEY
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$72
+   DEY
    CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$71
+   LDA   #$FE
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@2
 .thread@0:
@@ -572,11 +513,13 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .and_false@2
 .lb_skip@3:
    LDA   #$FF
-   LDY   #$7B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -593,44 +536,28 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$82
+   LDA   #$FF
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$81
+   DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$80
+   DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$7F
+   DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$7E
+   DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$7D
+   DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$7C
+   DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$7B
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@5
 .thread@1:
@@ -688,44 +615,28 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$8E
+   LDA   #$FF
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$8D
+   DEY
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$8C
+   DEY
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$8B
+   DEY
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$8A
+   DEY
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$33
-   LDA   (FP),Y
-   LDY   #$89
+   DEY
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$88
+   DEY
    CMP   (FP),Y
    BNE   .thread@2
-   LDY   #$31
-   LDA   (FP),Y
-   LDY   #$87
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@8
 .thread@2:
@@ -800,9 +711,10 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDY   #$95
+   LDA   (FP),Y
    STA   HARGS+16
-   LDY   #$96
+   INY
    LDA   (FP),Y
    STA   HARGS+17
    INY
@@ -949,19 +861,13 @@ target:
    LDY   #$AA
    CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$A9
+   DEY
    CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$5A
-   LDA   (FP),Y
-   LDY   #$A8
+   DEY
    CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$A7
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@20
 .thread@4:
@@ -1135,9 +1041,10 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$02
+   LDY   #$C1
+   LDA   (FP),Y
    STA   HARGS+16
-   LDY   #$C2
+   INY
    LDA   (FP),Y
    STA   HARGS+17
    INY
@@ -1194,7 +1101,8 @@ target:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDA   #$00
+   LDY   #$C9
+   LDA   (FP),Y
    STA   HARGS+16
    STA   HARGS+17
 
@@ -1206,7 +1114,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$D1
    LDA   (FP),Y
    TAX
    INY

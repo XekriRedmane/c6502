@@ -852,15 +852,13 @@ test_copy_from_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .or_true@11
 .lb_skip@1:
    CLC
    LDA   FP
    ADC   #$2B
-   INY
+   LDY   #$41
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -950,11 +948,9 @@ test_copy_from_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@11
    LDA   #$00
-   INY
+   LDY   #$4F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -969,15 +965,13 @@ test_copy_from_pointer:
 .or_end@12:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .or_true@9
 .lb_skip@0:
    CLC
    LDA   FP
    ADC   #$2B
-   INY
+   LDY   #$51
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1038,17 +1032,14 @@ test_copy_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .or_true@9
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@10
+   JMP   .vthread@0
 .or_true@9:
    LDA   #$01
    LDY   #$5D
@@ -1056,12 +1047,9 @@ test_copy_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@10:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@13
+.vthread@0:
    LDX   #$00
    TXA
 
@@ -1090,7 +1078,6 @@ test_copy_from_pointer:
    RTS
 .if_end@13:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

@@ -283,14 +283,7 @@ std::optional<InstrList> fold_stored_captures(const InstrList& instrs, const std
     const ir::Type_operand flag = store->dst;
     std::size_t k = i + 3;
     while (k < out.size() && leaves_c(out[k]) && !is_flag_reload(out[k], flag)) {
-      bool touches = false;
-      for_each_operand<false>(out[k], [&](const ir::Type_operand& op) {
-        touches = touches ||
-                  (isa<ir::Data, ir::ZP, ir::IndexedData, ir::Indirect, ir::IndirectY,
-                       ir::IndirectZp, ir::IndirectZpY>(op) &&
-                   may_alias(op, flag, ctx));
-      });
-      if (touches) {
+      if (reads_memory(out[k], flag, ctx) || writes_memory(out[k], flag, ctx)) {
         break;
       }
       ++k;

@@ -40,8 +40,8 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
                  std::string_view local_prefix,
                  const NameSet& address_taken_names,
                  const ir::Type_operand& target) {
-  // An immediate or a register names no byte, and the table lists no
-  // read of one.
+  // `reads_memory` finds no read of an immediate or a register, so the
+  // walk would report one as dead.
   if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Reg>(target)) {
     return false;
   }
@@ -59,8 +59,6 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       continue;
     }
     const ir::Type_instruction& next = instrs[j];
-    // DPTR is caller-saved, so no read after a direct call takes the
-    // value it held before the call.
     if (const auto* call = as<ir::Call>(next);
         call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
       continue;

@@ -101,15 +101,14 @@ doesn't show.
   N and Z on the emitted code of every form for every starting state,
   and check in the simulator that each write and read it claims
   happens.
-- A pass that asks whether an instruction reads or writes a byte of
-  memory asks `writes_memory`, `reads_memory`, or `overwrites` in
-  asm_aliasing.h, which answer from `memory_effects`, and keeps no
-  list of its own. Several atoms reach bytes they don't name, such as
-  FP and SSP for a `Frame` or `Stack` operand, the pointer's two bytes
-  for a `(zp),Y` access, both bytes of a `LoadAddress`, and SSP for
-  `AllocateStack`. The doctests in cpp/tests/test_memory_effects.cpp
-  prove the table's reads and writes on the emitted code of every
-  form.
+- A pass that tests whether an instruction reads or writes a byte of
+  memory calls `writes_memory`, `reads_memory`, or `overwrites` in
+  asm_aliasing.h, which read `memory_effects`, and keeps no list of
+  its own. Several atoms reach bytes they don't name, such as the
+  pointer's two bytes for a `(zp),Y` access and the second byte of a
+  `LoadAddress`, which are easy to leave out of a list kept by hand.
+  The doctests in cpp/tests/test_memory_effects.cpp prove the table's
+  reads and writes on the emitted code of every form.
 - The A-tracking peepholes take a shift of memory to leave A alone,
   which is true only of `ZP` and `Data` operands. The 6502 has no
   `(zp),Y` shift, so `expand_soft_stack_shifts` spells out a shift of

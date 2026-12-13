@@ -90,13 +90,10 @@ struct MemLoc {
     kObject,
     // A byte of the hardware stack, page 1.
     kHardwareStack,
-    // A byte that a called function may read. That is any byte but the
-    // caller's own `__local_` slots whose address it doesn't take, and
-    // but DPTR when the call isn't through `icall`, since a function
-    // called directly doesn't read DPTR before writing it.
+    // A byte that the function `op` names may read (`kCallRead`) or
+    // write (`kCallWrite`) when called. The top of asm_aliasing.cpp
+    // gives the bytes it can't reach.
     kCallRead,
-    // A byte that a called function may write: any byte but the
-    // caller's own `__local_` slots whose address it doesn't take.
     kCallWrite,
     // Any byte.
     kAny,

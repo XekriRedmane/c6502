@@ -107,7 +107,8 @@ TEST_CASE("asm_aliasing: TestFrameStackVsZp::test_stack_does_not_alias_zp") {
 }
 
 // The runtime's bytes and a function's slots are zero-page symbols, so
-// the same holds for them. Another `Data` byte isn't kept apart.
+// no `Frame` or `Stack` byte aliases them. A `Data` byte of any other
+// object may alias one.
 TEST_CASE("asm_aliasing: Frame and Stack don't alias a zero-page symbol's byte") {
   CHECK_FALSE(alias(frame(0), data("DPTR", 1)));
   CHECK_FALSE(alias(data("HARGS", 3), stack(2)));

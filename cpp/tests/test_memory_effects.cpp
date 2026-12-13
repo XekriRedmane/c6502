@@ -111,12 +111,9 @@ class Addresses {
     }
   }
 
-  // The states the proof covers: those in which FP, SSP, DPTR, and the
-  // pointer at $80 hold an address from $0100 to $FEFF, so that no byte
-  // at an offset of 0 to 255 from them is in zero page, where they are
-  // kept. A store through FP at FP = $FFFF would otherwise change FP
-  // before the next byte's store reads it. `may_alias` makes the same
-  // assumption, that the soft stack and the pointers' bytes are apart.
+  // Returns the states in which FP, SSP, DPTR, and the pointer at $80
+  // hold an address from $0100 to $FEFF, the first condition at the top
+  // of this file.
   sym::Node assumption() {
     sym::Bdd& d = sym::bdd();
     sym::Node out = sym::kTrue;
@@ -192,8 +189,7 @@ std::vector<std::string> refuted(const MemEffects& listed, sym::Machine& m,
 }
 
 // Returns the byte locations the table lists that some way through the
-// code doesn't write or read. A pass may then take each byte the table
-// lists as written to be written whenever the code runs.
+// code doesn't write or read.
 std::vector<std::string> unused(const MemEffects& listed, sym::Machine& m,
                                 const std::vector<sym::Outcome>& outcomes) {
   Addresses addresses(m);
@@ -496,10 +492,8 @@ TEST_CASE("memory effects: a direct call reaches neither the caller's private sl
   CHECK(writes_memory(call, ir::Data{.name = "__local_f__u", .offset = 0}, ctx, options));
   CHECK(writes_memory(call, ir::Data{.name = "__local_h__t", .offset = 0}, ctx, options));
   CHECK(writes_memory(call, own, ctx));
-  // A call through `icall` reads DPTR and may reach every byte.
   CHECK(reads_memory(icall, dptr, ctx, options));
   CHECK(writes_memory(icall, own, ctx, options));
-  // A pointer doesn't reach the private slot either.
   CHECK_FALSE(may_alias(ir::IndirectY{}, own, ctx, options));
   CHECK(may_alias(ir::IndirectY{}, own, ctx));
 }

@@ -38,7 +38,8 @@
 //     don't alias. The proof is empty unless a pass installs one from
 //     `unreachable_by_pointer`. Nor do an indirect form and a byte of the
 //     function's own `__local_` slots whose address it doesn't take,
-//     when the options name them.
+//     when the options name them, since no pointer to such a slot is
+//     formed.
 //   * Indirect and Indirect alias when their offsets are equal (both
 //     through DPTR).
 //   * IndirectZp and IndirectZp alias when they have the same base and
@@ -51,8 +52,7 @@
 //     may pass `&local`, which points DPTR into the frame.
 //   * Anything else may alias.
 //
-// The locations of asm_effects.h other than an operand's byte follow
-// these rules.
+// The other kinds of location in asm_effects.h alias by these rules.
 //
 //   * Any byte may alias every operand.
 //   * A call's bytes may alias every operand. A direct call's bytes,
@@ -63,8 +63,7 @@
 //     function no byte that a function it calls uses, and a function
 //     called directly writes DPTR before it reads it. A call through
 //     `icall` reads DPTR, which holds the address it jumps to, and it
-//     isn't taken to leave the caller's slots alone, as in
-//     asm_dead_store.
+//     isn't taken to leave the caller's slots alone.
 //   * The hardware stack, page 1, aliases an `IndexedData` operand and
 //     a `Data` byte only when the object has a fixed address in page 1.
 //     No object the compiler or the linker places is there, and no
@@ -180,8 +179,7 @@ bool zp_bytes_alias(const ir::Data& a, const ir::Data& b, const AsmContext& ctx,
 
 // Returns whether `d` is a byte of the calling function's own
 // `__local_` slots whose address it doesn't take, when the options name
-// them. Only the function names its slots, so no pointer and no
-// function it calls reaches such a byte.
+// them.
 bool own_private_slot(const ir::Data& d, const MayAliasOptions& options) {
   return !options.local_prefix.empty() && options.address_taken != nullptr &&
          d.name.starts_with(options.local_prefix) && !options.address_taken->contains(d.name);
@@ -277,8 +275,8 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   if (isa<ir::Frame, ir::Stack>(b) && za != nullptr) {
     return false;
   }
-  // The same holds for a `Data` byte of a zero-page symbol, such as FP
-  // itself.
+  // A `Data` byte of a zero-page symbol, such as FP itself, is in zero
+  // page too.
   for (const auto& [f, d] : {std::pair{&a, db}, std::pair{&b, da}}) {
     if (isa<ir::Frame, ir::Stack>(*f) && d != nullptr &&
         (is_zp_symbol(d->name) || ctx.is_user_zp_global(d->name))) {
@@ -371,8 +369,8 @@ bool is_memory_operand(const ir::Type_operand& op) {
              ir::IndirectZpY, ir::ZP, ir::Pseudo, ir::IndexedData>(op);
 }
 
-// Returns whether a fixed object's bytes from `name+offset` to 255
-// bytes past it (`span`) may reach page 1.
+// Returns whether a fixed object's bytes from `name+offset` to `span`
+// bytes past it may reach page 1.
 bool fixed_in_page_one(const AsmContext& ctx, const std::string& name, asdl::Int offset,
                        asdl::Int span) {
   if (ctx.fixed == nullptr) {

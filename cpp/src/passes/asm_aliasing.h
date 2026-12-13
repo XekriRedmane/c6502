@@ -28,9 +28,7 @@ struct MayAliasOptions {
   // names whose address it takes (`collect_address_taken_names` in
   // asm_dead_store.h), or null. With both, neither a pointer nor a
   // direct `Call` reaches the function's own slots outside
-  // `address_taken`. No pointer is formed to such a slot, and the
-  // zero-page plan keeps it apart from every byte a function it calls
-  // uses.
+  // `address_taken`.
   std::string_view local_prefix;
   const NameSet* address_taken = nullptr;
 };
@@ -58,9 +56,8 @@ bool reads_memory(const asm_ast::Type_instruction& instr, const asm_ast::Type_op
                   const AsmContext& ctx, const MayAliasOptions& options = {});
 
 // Returns whether the code of `instr` writes the `ZP` or `Data` byte
-// `op` whenever it runs: whether `memory_effects` lists `op`'s byte
-// among the writes. The doctests in cpp/tests/test_memory_effects.cpp
-// prove that each listed byte is written on every way through the code.
+// `op` whenever it runs, which is whether `memory_effects` lists `op`'s
+// byte among the writes.
 bool overwrites(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op);
 
 // Returns whether the code of `instr` may change which byte the memory

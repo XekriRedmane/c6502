@@ -203,6 +203,12 @@ void mov(Code& code, const ir::Type_operand& src, const ir::Type_operand& dst) {
     return;
   }
   if (is_memory(src) && is_memory(dst)) {
+    // asm_emit rejects these, since the source's `LDY #off` replaces
+    // the destination's index.
+    if (has_setup(src) && isa<ir::IndirectY, ir::IndirectZpY>(dst)) {
+      code.invalid();
+      return;
+    }
     code.load(kLocA, src);
     code.store(kLocA, dst);
     return;

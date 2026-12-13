@@ -593,7 +593,6 @@ std::vector<std::string> prove_join(const Join& fn, const std::vector<std::pair<
   return out;
 }
 
-// The forms a mutant is checked on, from the instruction forms.
 std::vector<ir::Type_instruction> forms_where(const std::function<bool(const ir::Type_instruction&)>& pred) {
   std::vector<ir::Type_instruction> out;
   for (const auto& instr : instructions()) {

@@ -36,10 +36,10 @@
 // a branch may read, so the flags of an `LDY #k` hold in the text. A
 // call counts as forgetting every flag, so no branch reads the N and Z
 // of a call whose callee promises them (nz_return.h). The promise's
-// check takes a branch to fall through as
-// well as to go. When the branches that the flags allow make the check
-// fail, a `JMP` becomes a branch only where that extra way leaves the
-// check's states as they were (`keeps_nz_walks`).
+// check takes a branch to fall through as well as to go. When the
+// branches that the flags allow make the check fail, a `JMP` becomes a
+// branch only where that extra way leaves the check's states as they
+// were (`keeps_nz_walks`).
 #include "passes/short_jumps.h"
 
 #include <algorithm>
@@ -268,8 +268,6 @@ Instructions known_flag_jumps_to_branches(Instructions instrs, const NzStates* n
       addr += sim::instruction_size(ins);
     }
   }
-  // A call leaves every flag unknown here, since the analysis is given
-  // no promised functions.
   const KnownStateAnalysis known(instrs);
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     const auto* jump = as<ir::Jump>(instrs[k]);

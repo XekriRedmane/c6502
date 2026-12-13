@@ -91,7 +91,7 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
   const auto* m = as<ir::Mov>(instrs[i]);
   if (m != nullptr && isa<ir::Reg>(m->src) && isa<ir::Reg>(m->dst) && m->src != m->dst &&
       (is_reg_a(m->src) || is_reg_a(m->dst)) && known.holds(s, loc_of(m->dst), m->src)) {
-    // A `TAX` or `TXA` where both registers already hold the same value
+    // A transfer between two registers that already hold the same value
     // changes only N and Z, which it sets from that value.
     if ((s.nz & loc_of(m->dst)) != 0 ||
         (flags_may_change && flags_dead_at(instrs, labels, i + 1))) {
@@ -169,9 +169,7 @@ bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
 
 // Applies the rewrites that keep N and Z everywhere in one walk, or the
 // first rewrite that needs them dead when there is none, since the
-// states after that one no longer hold. The states come from
-// `KnownStateAnalysis`, where N and Z hold A's value after a call of a
-// function of `promised`. Returns whether it changed
+// states after that one no longer hold. Returns whether it changed
 // anything.
 bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_change) {
   const KnownStateAnalysis known(instrs, KnownStateOptions{.nz_returns = &promised});

@@ -58,7 +58,6 @@ KnownByte imm_value(const ir::Type_operand& op, SymbolBytes& symbols) {
 
 KnownState unreached() { return KnownState{}; }
 
-// Forgets every fact about the registers and flags in `w`.
 void forget(KnownState& s, Locs w) {
   for (const Locs r : kRegs) {
     if ((w & r) == 0) {
@@ -219,7 +218,6 @@ void add_mov(KnownState& out, const ir::Mov& m, const Effects& e, const KnownSta
   }
 }
 
-// Returns the `Imm` byte of `op`.
 std::optional<int> imm_byte(const ir::Type_operand& op) {
   if (const auto* imm = as<ir::Imm>(op); imm != nullptr && imm->value >= 0 && imm->value <= 255) {
     return static_cast<int>(imm->value);

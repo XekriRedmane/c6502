@@ -131,10 +131,9 @@ std::optional<InstrList> fold_const_compares(const InstrList& instrs) {
     }
     ++i;
   }
-  // Made at the first candidate. A rewrite turns a compare whose N and Z
-  // are dead into the `SEC` or `CLC` that sets C as it did, which
-  // leaves the registers as they were everywhere, so the states of the
-  // later candidates still hold.
+  // A rewrite turns a compare whose N and Z are dead into the `SEC` or
+  // `CLC` that sets C as the compare did and leaves the registers alone,
+  // so the states of the later candidates still hold.
   std::optional<KnownStateAnalysis> known;
   for (std::size_t j = 0; j < out.size(); ++j) {
     const auto* cmp = as<ir::Compare>(out[j]);

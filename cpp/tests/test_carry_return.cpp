@@ -75,8 +75,8 @@ TEST_CASE("carry_const_fold folds a compare of a known constant") {
     CHECK(const_fold(text) == expect(text));
   }
   SUBCASE("from the constant a store writes through A") {
-    // `LDA #$1F; STA arr; LDA #0; STA i; CMP #1` from yarpgen seed 900295,
-    // where the `CMP` once became `SEC` from the $1F.
+    // `LDA #$1F; STA arr; LDA #0; STA i; CMP #1` from yarpgen seed 900295.
+    // A holds the 0 of the second load at the `CMP`.
     const std::string head = lda(31) + R"(Mov(Reg(A) Data("arr" 4) false) )" +
                              R"(Mov(Imm(0) Data("i" 0) false) )";
     CHECK(const_fold(head + cmp(1) + kRetC) == expect(head + "ClearCarry " + kRetC));

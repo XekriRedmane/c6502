@@ -12,7 +12,7 @@
 // emitted code of every instruction form, for every starting state that
 // satisfies the facts before it.
 //
-// Memory isn't followed. The facts are about registers and flags only.
+// Memory isn't followed.
 #pragma once
 
 #include <array>
@@ -137,8 +137,6 @@ class KnownStateAnalysis {
  private:
   Instrs instrs_;
   KnownStateOptions options_;
-  // `after` adds no symbol, since the sweeps met every one, but goes
-  // through the same `transfer`.
   mutable SymbolBytes symbols_;
   std::vector<KnownState> before_;
 };

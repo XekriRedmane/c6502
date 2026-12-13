@@ -85,6 +85,16 @@ TEST_CASE("bcd_in_place leaves the slots it can't fold") {
       Return(false false false false))");
     CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
   }
+  SUBCASE("a store through a pointer between the chain and the store") {
+    // The pointer may point at `m`, which the chain would then write
+    // before the store through the pointer, where the store to `m` came
+    // after it.
+    const auto in = function(R"(
+      DecimalArith(false [Data("n" 0)] [Imm(1)] [Data("__local_f__1" 0)])
+      Mov(Imm(0) IndirectZpY(144) false) Mov(Data("__local_f__1" 0) Reg(A) false)
+      Mov(Reg(A) Data("m" 0) false) Return(false false false false))");
+    CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
+  }
   SUBCASE("the code between the chain and the store changes the index") {
     const auto in = function(R"(
       DecimalArith(false [Data("m" 0)] [Imm(1)] [Data("__local_f__1" 0)])

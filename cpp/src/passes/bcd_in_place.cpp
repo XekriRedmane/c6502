@@ -117,12 +117,7 @@ class Folder {
 
  private:
   bool touches(const ir::Type_instruction& ins, const ir::Type_operand& mem) const {
-    bool found = false;
-    for_each_operand<true>(ins, [&](const ir::Type_operand& op) {
-      found = found || (!isa<ir::Reg, ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(op) &&
-                        may_alias(op, mem, ctx_, alias_));
-    });
-    return found;
+    return reads_memory(ins, mem, ctx_, alias_) || writes_memory(ins, mem, ctx_, alias_);
   }
 
   bool dead_after(std::size_t idx, const ir::Type_operand& slot) const {

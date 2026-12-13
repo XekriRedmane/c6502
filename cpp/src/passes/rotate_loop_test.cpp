@@ -177,10 +177,10 @@ std::optional<std::pair<KnownState, KnownState>> first_test_states(const KnownSt
     state = known.step(test[k], state);
   }
   const auto& cond = std::get<ir::Branch>(test.back()).cond;
-  if (refine(state, cond, true).reached) {
+  if (refine(state, cond, true, known.names()).reached) {
     return std::nullopt;
   }
-  return std::make_pair(before, refine(state, cond, false));
+  return std::make_pair(before, refine(state, cond, false, known.names()));
 }
 
 // Returns the instructions that go in front of the body when the loop

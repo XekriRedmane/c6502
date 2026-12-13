@@ -1,7 +1,7 @@
 // The asm instruction forms whose emitted code the proofs of
-// asm_effects.h (test_asm_effects.cpp) and known_state.h
-// (test_known_state.cpp) run, and the bytes the emitter writes for
-// each.
+// asm_effects.h (test_asm_effects.cpp and test_memory_effects.cpp) and
+// known_state.h (test_known_state.cpp) run, and the bytes the emitter
+// writes for each.
 #pragma once
 
 #include <cstdint>
@@ -42,8 +42,8 @@ std::optional<std::string> code_of(const asm_ast::Type_instruction& instr);
 bool is_return(const asm_ast::Type_instruction& instr);
 
 // Returns `code_of(instr)`, without the `RTS` that ends a return's
-// code, since the symbolic machine throws `sym::Unsupported` at a jump
-// to an address that differs between states.
+// code, since the symbolic machine throws `symbolic::Unsupported` at a
+// jump to an address that differs between states.
 std::optional<std::string> run_code(const asm_ast::Type_instruction& instr);
 
 }  // namespace c6502::emitted_forms

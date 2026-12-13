@@ -317,7 +317,7 @@ TEST_CASE("stdbit: the leading zeros of a byte") {
   // byte from A.
   CHECK(f_body("stdc_leading_zeros(c)", "unsigned char c; unsigned r;") ==
         std::vector<std::string>{"LDX c", "LDY #$08", "BNE .stdbit_test@2", ".stdbit_body@1:",
-                                 "TXA", "LSR", "TAX", "DEY", ".stdbit_test@2:", "TXA",
+                                 "LSR", "TAX", "DEY", ".stdbit_test@2:", "TXA",
                                  "BNE .stdbit_body@1", "STY r", "STA r+1", "RTS"});
 }
 

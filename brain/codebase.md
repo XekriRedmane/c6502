@@ -4,6 +4,7 @@
 - [[codebase/claude-code-setup]]
 - [[codebase/comment-cleanup]]
 - [[codebase/compile-command]]
+- [[codebase/compile-time]]
 - [[codebase/doctest-pitfalls]]
 - [[codebase/flag-liveness-at-pseudo-instructions]]
 - [[codebase/fuzzers]]

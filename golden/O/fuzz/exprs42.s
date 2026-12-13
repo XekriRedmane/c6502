@@ -136,9 +136,6 @@ ckd10:
    STA   __local_ckd10__v3
    SEC
    JSR   ckd10@run0
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@3
 .vthread@1:
    LDA   __local_ckd10__v3
    CMP   #$97
@@ -389,7 +386,7 @@ check:
    ORA   __zpabi_check__v1_1
    BEQ   .lnot_true@16
    TYA
-   JMP   .lnot_end@17
+   BEQ   .lnot_end@17
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:

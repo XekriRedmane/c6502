@@ -14,20 +14,12 @@ main:
 
    LDA   #$00
    LDY   #$00
-   CMP   #$00
-   BNE   .main@jthread@0
+   SEC
    LDA   #$01
-   CMP   #$01
-   BNE   .main@jthread@0
+   SEC
    TYA
-   BNE   .main@jthread@0
    LDA   #$02
-   CMP   #$02
-   BEQ   .if_end@2
-.main@jthread@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@2:
    LDX   #$00
    TXA

@@ -77,3 +77,34 @@ Still to do in steps 2 and 3:
 `y_peephole` and the register allocator's liveness keep their own
 analyses, and only their questions about instruction effects go to
 the table.
+
+Step 4 is in part done, for registers and flags only.
+cpp/src/passes/known_state.h gives `KnownStateAnalysis`, which follows
+the constants and symbol bytes in A, X, and Y, which registers are
+equal, C, V, N, and Z, and which register N and Z reflect, with no
+memory facts. cpp/tests/test_known_state.cpp proves its transfer
+function on the 371 emitted forms with the symbolic 6502, and its
+branch refinement and join, and refutes ten wrong versions of them.
+`carry_const_fold`, `branch_known_a`, `carry_known`, and `short_jumps`
+take their facts from it. `branch_known_a` also settles the branches
+whose flags it knows and drops the code that no run reaches, and
+drops a transfer between registers that already hold the same value.
+
+Still to do in step 4:
+- Memory facts. `mem_const_prop` and `memory_value_propagation` stay
+  as they are until the analysis has them. `mem_const_prop`'s value of
+  A comes from its memory facts, since a store records A's value for
+  the byte and a substitution turns `LDA m` into `LDA #k` partway
+  through a block, so a move of A alone would lose facts.
+- `short_jumps` turns a `JMP` after an `LDY #k` that Y already holds
+  into a branch, and `y_peephole` then keeps the `LDY` for the branch,
+  a byte more than the `JMP` with the `LDY` dropped (calls48, stmts59,
+  and stmts85 in golden/O/fuzz).
+- `y_peephole` keeps an `LDY #k` before every `RTS`, because the text
+  doesn't show which functions promise N and Z. That keeps 2 bytes in
+  `roam_to` in examples/ultima1/out_world.c and 8 bytes in golden/.
+  Passing the promised functions to the emitter would let it drop
+  these. Such a list would also have to cover the tails that
+  shared_tails makes and the functions that fall_through_order makes
+  fall into the next one, since the `RTS` there returns for a promised
+  function.

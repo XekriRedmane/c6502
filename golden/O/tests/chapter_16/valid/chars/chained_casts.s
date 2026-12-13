@@ -15,7 +15,6 @@ main:
 
    LDA   #$00
    STA   ui+1
-   BNE   .jcmp_skip@0
    LDA   ui
    CMP   #$A0
    BEQ   .if_end@1

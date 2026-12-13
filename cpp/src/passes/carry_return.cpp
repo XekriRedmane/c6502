@@ -11,6 +11,7 @@
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/known_state.h"
 
 namespace c6502::passes {
 
@@ -107,34 +108,6 @@ std::optional<InstrList> copy_tails(const InstrList& instrs) {
   return out;
 }
 
-std::optional<asdl::Int> known_constant(const InstrList& instrs, std::size_t i,
-                                        ir::Type_operand reg) {
-  for (std::size_t k = i; k-- > 0;) {
-    const auto& ins = instrs[k];
-    if (isa<ir::Label, ir::Return, ir::Ret, ir::Jump, ir::JumpIndirect, ir::JumpTable>(ins)) {
-      return std::nullopt;
-    }
-    const ir::Type_operand* dst = dst_operand(ins);
-    if (dst == nullptr || *dst != reg) {
-      if ((effects(ins).writes & loc_of(reg)) != 0) {
-        return std::nullopt;
-      }
-      continue;
-    }
-    if (const auto* m = as<ir::Mov>(ins); m != nullptr && !m->is_volatile) {
-      if (const auto* imm = as<ir::Imm>(m->src)) {
-        return imm->value & 0xFF;
-      }
-      if (isa<ir::Reg>(m->src)) {
-        reg = m->src;
-        continue;
-      }
-    }
-    return std::nullopt;
-  }
-  return std::nullopt;
-}
-
 ir::Type_instruction carry_setter(bool set) {
   if (set) {
     return ir::SetCarry{};
@@ -158,18 +131,40 @@ std::optional<InstrList> fold_const_compares(const InstrList& instrs) {
     }
     ++i;
   }
+  // A rewrite turns a compare whose N and Z are dead into the `SEC` or
+  // `CLC` that sets C as the compare did and leaves the registers alone,
+  // so the states of the later candidates still hold.
+  std::optional<KnownStateAnalysis> known;
   for (std::size_t j = 0; j < out.size(); ++j) {
     const auto* cmp = as<ir::Compare>(out[j]);
     if (!(cmp != nullptr && isa<ir::Imm>(cmp->right) && isa<ir::Reg>(cmp->left) &&
           flags_dead_at(out, j + 1))) {
       continue;
     }
-    const auto k = known_constant(out, j, cmp->left);
+    if (!known) {
+      known.emplace(out);
+    }
+    const std::optional<int> k = known->constant(known->before(j), loc_of(cmp->left));
     if (!k) {
       continue;
     }
     const asdl::Int c = std::get<ir::Imm>(cmp->right).value & 0xFF;
     out[j] = carry_setter(*k >= c);
+    changed = true;
+  }
+  // A branch on the carry right after a `SEC` or `CLC`, such as one that
+  // a fold above leaves where a loop's test shows the loop runs once,
+  // either always goes or never does.
+  for (std::size_t j = 0; j + 1 < out.size(); ++j) {
+    const auto* b = as<ir::Branch>(out[j + 1]);
+    if (b == nullptr || !isa<ir::CS, ir::CC>(b->cond) || !isa<ir::SetCarry, ir::ClearCarry>(out[j])) {
+      continue;
+    }
+    if (isa<ir::SetCarry>(out[j]) == isa<ir::CS>(b->cond)) {
+      out[j + 1] = ir::Jump{.target = b->target};
+    } else {
+      out.erase(out.begin() + static_cast<std::ptrdiff_t>(j) + 1);
+    }
     changed = true;
   }
   if (!changed) {

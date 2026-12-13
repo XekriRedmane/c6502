@@ -225,7 +225,7 @@ f4:
    LDA   __zpabi_f4__p2_1
    BMI   .sx_neg@2
    TYA
-   JMP   .sx_done@3
+   BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
@@ -236,14 +236,14 @@ f4:
    LDA   __zpabi_f4__p1_0
    BMI   .sx_neg@4
    TYA
-   JMP   .sx_done@5
+   BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
    STA   __local_f4__5
    BMI   .sx_neg@6
    TYA
-   JMP   .sx_done@7
+   BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
@@ -723,7 +723,8 @@ f0:
    LDA   __local_f0__1
    DEY
    STA   (__zpabi_f0__pp_0),Y
-   JMP   .loop@4_start
+   LDY   #$00
+   BEQ   .loop@4_start
 .f0@rot@0:
    CLC
    ADC   __local_f0__l0_0

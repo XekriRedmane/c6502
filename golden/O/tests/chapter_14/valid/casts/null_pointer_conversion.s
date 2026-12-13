@@ -68,10 +68,6 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   BEQ   .if_end@3
-   TAX
-   LDA   #$04
-   RTS
 .if_end@3:
    TAX
    JSR   expect_null_param
@@ -91,7 +87,6 @@ main:
    RTS
 .if_end@6:
    TAX
-   TXA
    RTS
 
 d:

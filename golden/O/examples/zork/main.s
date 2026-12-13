@@ -434,7 +434,6 @@ main:
    SBC   __local_main__3
    TAY
    STY   LAST_Z_PAGE
-   TYA
    CLC
    ADC   #$01
    STA   NUM_PAGE_TABLE_ENTRIES

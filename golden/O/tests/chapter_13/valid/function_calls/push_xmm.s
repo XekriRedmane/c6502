@@ -1091,7 +1091,6 @@ callee:
    RTS
 .if_end@10:
    TAX
-   TXA
 
    ; epilogue
    PHA

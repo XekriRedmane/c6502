@@ -37,7 +37,6 @@ main:
    RTS
 .if_end@0:
    TAX
-   TXA
    RTS
 
 str@0:

@@ -321,6 +321,7 @@ f4:
    LDA   #$00
    STA   __local_f4__l0_2
    STA   __local_f4__l0_3
+   LDY   #$00
    BEQ   .loop@0_start
 .f4@rot@0:
    CLC
@@ -342,7 +343,7 @@ f4:
    LDA   __zpabi_f4__p0
    BMI   .sx_neg@1
    TYA
-   JMP   .sx_done@2
+   BEQ   .sx_done@2
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
@@ -530,7 +531,7 @@ f3:
    STA   __local_f3__box4
    BMI   .sx_neg@20
    TYA
-   JMP   .sx_done@21
+   BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:

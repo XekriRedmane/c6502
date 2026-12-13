@@ -31,26 +31,14 @@ main:
    LDA   #$00
    LDY   #$00
    STY   __local_main__1
-   CMP   #$00
-   BNE   .jcmp_skip@0
-   TYA
-   BNE   .jcmp_skip@0
+   SEC
    LDA   #$80
-   CMP   #$80
-   BNE   .jcmp_skip@0
+   SEC
    TYA
-   BNE   .jcmp_skip@0
    LDA   #$63
-   CMP   #$63
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@0:
    TYA
-   BPL   .sx_done@2
-   LDA   #$FF
 .sx_done@2:
    TAX
    PHA
@@ -58,7 +46,6 @@ main:
    STA   __local_main__10
    STA   __local_main__9
    STA   __local_main__8
-   TYA
    STA   __local_main__4
    STA   __local_main__0
    LDA   #$64
@@ -170,7 +157,6 @@ main:
    RTS
 .if_end@4:
    TAX
-   TXA
    RTS
 
 main@run0:

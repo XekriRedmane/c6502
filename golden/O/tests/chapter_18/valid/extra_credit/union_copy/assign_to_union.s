@@ -14,31 +14,15 @@ main:
 
    LDA   #$00
    LDY   #$00
-   CMP   #$00
-   BNE   .jcmp_skip@0
+   SEC
    LDA   #$01
-   CMP   #$01
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@0:
    TYA
-   BNE   .jcmp_skip@1
    LDA   #$02
-   CMP   #$02
-   BEQ   .vthread@0
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   SEC
 .vthread@0:
    TYA
-   BEQ   .if_end@4
-   LDX   #$00
-   LDA   #$03
-   RTS
 .if_end@4:
    TAX
    RTS

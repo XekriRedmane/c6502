@@ -53,8 +53,6 @@ decr_j:
    CMP   #$FF
    BNE   .if_end@1
    ORA   #$00
-   BNE   .carry_inc@0
-   DEC   j+1
 .carry_inc@0:
    DEC   j
 .if_end@1:

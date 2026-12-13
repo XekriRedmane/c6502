@@ -33,7 +33,6 @@ f:
    RTS
 .if_end@0:
    TAX
-   TXA
    RTS
 
 main:
@@ -60,7 +59,6 @@ main:
    LDA   #$00
    STA   __zpabi_f__flag_0
    STA   __zpabi_f__flag_1
-   TAX
    LDA   #$03
    JSR   f
    STX   __local_main__0
@@ -71,5 +69,4 @@ main:
    RTS
 .if_end@2:
    TAX
-   TXA
    RTS

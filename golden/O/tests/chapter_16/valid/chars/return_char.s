@@ -49,18 +49,11 @@ main:
    JSR   return_uchar
    STA   __local_main__0
    LDA   #$79
-   CMP   #$79
-   BNE   .main@jthread@1
+   SEC
    LDA   #$86
-   CMP   #$86
-   BNE   .main@jthread@1
+   SEC
    LDA   #$FD
-   CMP   #$FD
-   BEQ   .if_end@4
-.main@jthread@1:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@4:
    LDA   __local_main__2
    CMP   #$F6

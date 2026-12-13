@@ -412,7 +412,6 @@ f16:
    ORA   __local_f16__4
    TAX
    TYA
-   TAY
    LDA   #$7F
    AND   z5+1
    STA   __local_f16__0

@@ -321,7 +321,7 @@ check:
    CMP   v0
    BEQ   .cmp_true@3
    TXA
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -347,8 +347,7 @@ check:
    STA   __local_check__r_0
    TXA
    EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@5
+   SEC
    LDA   __local_check__r_0
    BEQ   .if_end@16
 .jcmp_skip@5:

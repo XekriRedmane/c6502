@@ -530,9 +530,7 @@ check:
    JSR   check@run0
    BEQ   .and_false@18
    LDA   #$01
-   BNE   .and_end@19
 .and_false@18:
-   TYA
 .and_end@19:
    STA   __local_check__15
    LDA   __zpabi_check__v4_0
@@ -613,7 +611,6 @@ check:
    ORA   __zpabi_check__v5_7
    BNE   .or_true@22
    SEC
-   TYA
    SBC   __zpabi_check__v4_0
    TAX
    TYA
@@ -646,9 +643,7 @@ check:
    ORA   __local_check__2
    ORA   __local_check__1
    ORA   __local_check__0
-   BNE   .or_true@22
-   TYA
-   JMP   .or_end@23
+   BEQ   .or_end@23
 .or_true@22:
    LDA   #$01
 .or_end@23:
@@ -669,7 +664,7 @@ check:
    STA   __local_check__6
    BMI   .sx_neg@19
    TYA
-   JMP   .sx_done@20
+   BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:

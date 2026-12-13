@@ -550,14 +550,14 @@ check:
    LDA   v4
    BMI   .sx_neg@20
    TYA
-   JMP   .sx_done@21
+   BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
    STA   __local_check__2
    BMI   .sx_neg@22
    TYA
-   JMP   .sx_done@23
+   BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:
@@ -576,7 +576,7 @@ check:
    BEQ   .cmp_true@24
 .thread@0:
    TYA
-   JMP   .cmp_end@25
+   BEQ   .cmp_end@25
 .cmp_true@24:
    LDA   #$01
 .cmp_end@25:

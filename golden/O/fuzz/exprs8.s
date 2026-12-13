@@ -272,7 +272,7 @@ check:
    ORA   __zpabi_check__v4_0
    BEQ   .cmp_true@4
    TXA
-   JMP   .cmp_end@3
+   BEQ   .cmp_end@3
 .cmp_true@4:
    LDA   #$01
 .cmp_end@3:

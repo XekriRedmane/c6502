@@ -310,7 +310,8 @@ f3:
    LDA   __local_f3__it_0
    ADC   __local_f3__r
    TAX
-   JMP   .loop@1_start
+   LDY   #$00
+   BEQ   .loop@1_start
 .f3@rot@1:
    CLC
    ADC   __local_f3__l0

@@ -426,9 +426,25 @@ main:
    ORA   z3+3
    BNE   .or_true@7
    LDA   #$FF
-   BNE   .or_true@7
-   TAX
-   JMP   .or_end@8
+.or_true@7:
+   LDX   #$01
+.or_end@8:
+   LDY   gs6+3
+   TYA
+   ORA   gs6+4
+   BNE   .cond_end@10
+   LDY   z3
+.cond_end@10:
+   JSR   main@run5
+   LDA   __local_main__2
+   JSR   f9
+   STA   __local_main__l23
+   LDA   z4
+   CLC
+   ADC   #$05
+   AND   #$3F
+   STA   z4
+   BNE   .main@reach@0
 .if_else@12:
    LDA   gs6+1
    STA   __local_main__0
@@ -453,25 +469,7 @@ main:
    TAX
    LDA   acc
    RTS
-.or_true@7:
-   LDX   #$01
-.or_end@8:
-   LDY   gs6+3
-   TYA
-   ORA   gs6+4
-   BNE   .cond_end@10
-   LDY   z3
-.cond_end@10:
-   JSR   main@run5
-   LDA   __local_main__2
-   JSR   f9
-   STA   __local_main__l23
-   LDA   z4
-   CLC
-   ADC   #$05
-   AND   #$3F
-   STA   z4
-   BEQ   .if_else@12
+.main@reach@0:
    LDY   #$00
    LDA   (gp8),Y
    STA   __local_main__0

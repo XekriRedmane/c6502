@@ -268,13 +268,7 @@ f1:
    SBC   g0+4
    LDA   g0+5
    SBC   g0+5
-   LDA   #$00
-   ROL
-   BEQ   .cmp_end@4
-   SEC
-   RTS
 .cmp_end@4:
-   CLC
    RTS
 
 f0:

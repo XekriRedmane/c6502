@@ -444,7 +444,6 @@ f1:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14
@@ -724,7 +723,7 @@ f0:
    LDA   #$FF
    STA   __local_f0__l0
    DEY
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f0@rot@1:
    CLC
    ADC   __local_f0__l0
@@ -760,7 +759,7 @@ f0:
    ORA   __local_f0__6
    BEQ   .lnot_true@22
    TYA
-   JMP   .lnot_end@23
+   BEQ   .lnot_end@23
 .lnot_true@22:
    LDA   #$01
 .lnot_end@23:
@@ -788,7 +787,6 @@ f0:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14

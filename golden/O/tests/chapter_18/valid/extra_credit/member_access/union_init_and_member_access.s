@@ -14,17 +14,10 @@ main:
 
    LDY   #$00
    LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@0
+   SEC
    LDA   #$34
-   CMP   #$34
-   BNE   .jcmp_skip@0
+   SEC
    TYA
-   BEQ   .jcmp_skip@2
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
 .jcmp_skip@2:
    TAX
    LDA   #$03

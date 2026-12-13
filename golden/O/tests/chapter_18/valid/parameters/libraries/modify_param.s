@@ -54,7 +54,6 @@ modify_simple_struct:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .modify_simple_struct@jthread@1
    LDA   __zpabi_modify_simple_struct__s_0+9
    BNE   .modify_simple_struct@jthread@1
    LDA   __zpabi_modify_simple_struct__s_0+8

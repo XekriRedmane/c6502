@@ -14,14 +14,8 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .jcmp_skip@0
    LDA   #$64
-   CMP   #$64
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@0:
    LDA   glob+1
    BNE   .jcmp_skip@1

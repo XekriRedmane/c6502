@@ -1042,7 +1042,7 @@ main:
    STA   __zpabi_pass_unions_and_structs__i3_1
    STA   __zpabi_pass_unions_and_structs__i4_1
    STA   __zpabi_pass_unions_and_structs__i5_1
-   LDX   #$00
+   TAX
    LDA   #$01
    JSR   pass_unions_and_structs
    STA   $BD

@@ -805,7 +805,7 @@ print_string:
 .if_end@26:
    INY
    STY   __local_print_string__i
-   BCC   .loop@6_start
+   BNE   .loop@6_start
 .print_string@rot@6:
    LDY   __local_print_string__i
    LDA   (__local_print_string__s),Y

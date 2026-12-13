@@ -446,6 +446,7 @@ f2:
    STA   __local_f2__l0_1
    STA   __local_f2__l0_2
    STA   __local_f2__l0_3
+   LDY   #$00
    BEQ   .loop@2_start
 .f2@rot@1:
    CLC
@@ -504,7 +505,7 @@ f2:
    LDA   __local_f2__p0
    BMI   .sx_neg@17
    TYA
-   JMP   .sx_done@18
+   BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:

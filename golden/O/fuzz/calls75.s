@@ -660,7 +660,7 @@ f0:
    CMP   g1
    BNE   .cmp_true@35
    TYA
-   JMP   .cmp_end@36
+   BEQ   .cmp_end@36
 .cmp_true@35:
    LDA   #$01
 .cmp_end@36:

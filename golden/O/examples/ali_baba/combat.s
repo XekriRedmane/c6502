@@ -717,7 +717,6 @@ find_mob_at_same_pos:
    LDA   (CHAR_PTR),Y
    TAX
 .if_end@6:
-   TXA
    JSR   get_mob_data
    STA   __local_find_mob_at_same_pos__1
    STX   __local_find_mob_at_same_pos__2
@@ -1150,8 +1149,6 @@ resolve_attack:
    LDX   #$00
    BEQ   .if_end@66
 .if_else@67:
-   TXA
-   BMI   .if_end@68
    CMP   #$1F
    BCC   .if_end@68
    LDX   #$1E
@@ -1429,7 +1426,6 @@ map_value_to_string:
    TAX
    CPX   #$10
    BCC   .if_else@85
-   TXA
    LSR
    LSR
    AND   #$03
@@ -1438,7 +1434,6 @@ map_value_to_string:
 .if_else@85:
    CPX   #$08
    BCC   .sink@1
-   TXA
    LSR
    AND   #$03
    ORA   #$08
@@ -1626,7 +1621,6 @@ apply_damage:
    STA   __local_apply_damage__damage
    BEQ   .stdbit_test@32
 .stdbit_body@31:
-   TXA
    LSR
    TAX
    INC   __local_apply_damage__damage
@@ -1929,7 +1923,6 @@ handle_encounter:
    TAX
 .if_end@129:
    STX   ACTIVE_CHAR
-   TXA
    LSR
    BCC   .if_end@130
    LDY   #$04

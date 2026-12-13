@@ -439,7 +439,7 @@ check:
    LDA   __local_check__v2
    BMI   .sx_neg@15
    TXA
-   JMP   .sx_done@16
+   BEQ   .sx_done@16
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:

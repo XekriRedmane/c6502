@@ -508,55 +508,28 @@ TEST_CASE("short_jumps goes straight to a tail call and shortens jumps") {
   CHECK(dump(apply_short_jumps(in)) == dump(want));
 }
 
-TEST_CASE("short_jumps keeps the JMP after an LDY #k that the text may drop") {
-  // `apply_y_peephole` drops the second `LDY #$00`, since Y holds 0
-  // already, so a `BEQ` in place of the `JMP` would read the Z that
-  // `LDA x` leaves.
-  const auto in = function(R"(
+TEST_CASE("short_jumps branches on the Z of an LDY #k that Y already holds") {
+  // `apply_y_peephole` keeps the second `LDY #$00`, though Y holds 0
+  // already, since the `BEQ` reads its Z (test_y_peephole.cpp).
+  const std::string head = R"(
     Branch(EQ ".t")
-    Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false) Mov(Imm(0) Reg(Y) false)
-    Jump(".end" []) Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
-    Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
-  CHECK(dump(apply_short_jumps(in)) == dump(in));
+    Mov(Imm(0) Reg(Y) false) Mov(Data("x" 0) Reg(A) false) Mov(Imm(0) Reg(Y) false))";
+  const std::string tail = R"(Label(".t") Mov(Imm(1) Reg(A) false) Label(".end")
+    Mov(Data("w" 0) Reg(A) false) Return(false false false false))";
+  CHECK(dump(apply_short_jumps(function(head + R"( Jump(".end" []) )" + tail))) ==
+        dump(function(head + R"( Branch(EQ ".end") )" + tail)));
 }
 
-TEST_CASE("short_jumps keeps the JMP after an LDY #k that outline_runs makes the text keep") {
-  // Alone, `f`'s text drops the second `LDY #$85`, since Y holds $85,
-  // and N and Z hold the 0 and 1 of `LDA #$00` at the `JMP`.
-  // `outline_runs` then moves the copies that `f` and `g` share into
-  // `f@run0` and calls it. `apply_y_peephole` has no value of Y after the
-  // `JSR`, so the text keeps the `LDY`, which sets N to 1 and Z to 0. A
-  // `BEQ` or `BPL` in place of the `JMP` would fall through to
-  // `LDA #$02`.
-  const std::string copies = R"(
-    Mov(Data("a" 0) Reg(A) false) Mov(Reg(A) Data("b" 0) false)
-    Mov(Data("c" 0) Reg(A) false) Mov(Reg(A) Data("d" 0) false))";
-  const auto in = top_level(R"(Function("f" true [] [Mov(Imm(133) Reg(Y) false))" + copies + R"(
-      Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
-      Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false false)])
-    Function("g" true [] [)" + copies + R"( Return(false false false false)]))");
-  const auto want = top_level(R"(
-    Function("f" true [] [Mov(Imm(133) Reg(Y) false) Call("f@run0" [] [] None)
-      Mov(Imm(0) Reg(A) false) Mov(Imm(133) Reg(Y) false) Jump(".end" [])
-      Mov(Imm(2) Reg(A) false) Label(".end")
-      Mov(Data("w" 0) Reg(A) false) Return(false false false false)])
-    Function("f@run0" false [] [)" + copies + R"( Return(false false false false)])
-    Function("g" true [] [Call("f@run0" [] [] None) Return(false false false false)]))");
-  CHECK(dump(apply_outline_runs(apply_short_jumps(in), nullptr, {}, nullptr)) == dump(want));
-}
-
-TEST_CASE("short_jumps keeps the JMP after a label that the text follows Y into") {
-  // Both ways into `.m` carry Y = $81, so `apply_y_peephole` drops the
-  // `LDY #$81` after it, and N and Z still hold the 0 and 1 of
-  // `LDA #$00` at the `JMP`. A `BNE` or `BMI` in place of the `JMP`
-  // would fall through.
-  const auto in = function(R"(
+TEST_CASE("short_jumps branches on the flags of an LDY #k after a label") {
+  // Both ways into `.m` carry Y = $81, and `apply_y_peephole` keeps the
+  // `LDY #$81` after it anyway, since the `BNE` reads its Z.
+  const std::string head = R"(
     Mov(Imm(129) Reg(Y) false) Mov(Imm(0) Reg(A) false) Branch(CS ".m")
-    Mov(Reg(A) Data("x" 0) false) Label(".m") Mov(Imm(129) Reg(Y) false)
-    Jump(".end" []) Mov(Imm(2) Reg(A) false) Label(".end")
-    Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
-  CHECK(dump(apply_short_jumps(in)) == dump(in));
+    Mov(Reg(A) Data("x" 0) false) Label(".m") Mov(Imm(129) Reg(Y) false))";
+  const std::string tail = R"(Mov(Imm(2) Reg(A) false) Label(".end")
+    Mov(Data("w" 0) Reg(A) false) Return(false false false false))";
+  CHECK(dump(apply_short_jumps(function(head + R"( Jump(".end" []) )" + tail))) ==
+        dump(function(head + R"( Branch(NE ".end") )" + tail)));
   SUBCASE("ways with different values of Y leave the LDY in place") {
     // One way carries Y = 1 and the other Y = 2, so the `LDY #$01` stays
     // and sets Z to 0, and the `JMP` becomes a `BNE`.

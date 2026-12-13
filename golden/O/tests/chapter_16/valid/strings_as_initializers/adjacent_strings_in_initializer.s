@@ -99,7 +99,6 @@ main:
    RTS
 .if_end@2:
    TAX
-   TXA
    RTS
 
 str@0:

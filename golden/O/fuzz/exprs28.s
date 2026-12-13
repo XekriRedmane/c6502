@@ -364,10 +364,6 @@ check:
    BNE   .shift_loop@13
 .shift_done@14:
    ORA   #$00
-   BEQ   .if_end@21
-   LDA   __local_check__fail_0
-   ORA   #$80
-   STA   __local_check__fail_0
 .if_end@21:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0

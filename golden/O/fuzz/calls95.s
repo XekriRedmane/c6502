@@ -700,7 +700,8 @@ f2:
    LDA   __local_f2__1
    DEY
    STA   (__local_f2__pp),Y
-   JMP   .loop@0_start
+   LDY   #$00
+   BEQ   .loop@0_start
 .f2@rot@0:
    CLC
    ADC   __local_f2__l0_0
@@ -819,7 +820,7 @@ f1:
    LDA   g0
    BMI   .sx_neg@29
    TYA
-   JMP   .sx_done@30
+   BEQ   .sx_done@30
 .sx_neg@29:
    LDA   #$FF
 .sx_done@30:

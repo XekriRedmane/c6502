@@ -316,7 +316,6 @@ f12:
    LDA   HARGS+12
    JSR   fin0@run3
    LDX   #$00
-.loop@0_start:
    LDA   z6
    LDY   z6+1
    STY   __local_f12__5
@@ -373,9 +372,6 @@ f12:
    LDA   __local_f12__0
    STA   z6+7
    INX
-   BNE   .lb_skip@1
-   JMP   .loop@0_start
-.lb_skip@1:
    LDA   ga8+3
    BMI   .sx_neg@12
    LDA   #$00
@@ -753,9 +749,9 @@ main:
    INC   __local_main__w33
    LDA   __local_main__w33
    CMP   #$02
-   BCS   .lb_skip@2
+   BCS   .lb_skip@1
    JMP   .loop@11_start
-.lb_skip@2:
+.lb_skip@1:
    LDA   z7
    CLC
    ADC   #$05

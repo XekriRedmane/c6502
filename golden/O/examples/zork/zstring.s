@@ -379,7 +379,6 @@ A_mod_3:
 .loop@1_continue:
    TAX
    CPX   #$03
-   TXA
    BCS   .A_mod_3@rot@1
    RTS
 

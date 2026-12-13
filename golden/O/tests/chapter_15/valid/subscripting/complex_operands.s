@@ -483,7 +483,6 @@ main:
    RTS
 .if_end@12:
    TAX
-   TXA
    RTS
 
 @3.index:

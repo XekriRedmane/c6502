@@ -94,13 +94,12 @@ __local_f4__11	EQU	$B2
 ; item f4@in section=.text local=false zero=false into=f4
 ; item f4 section=.text local=false zero=false
 ; item f4@run2 section=.text local=true zero=false
+; item f4@run1 section=.text local=true zero=false
 ; item f4@run0 section=.text local=true zero=false
 ; item f3 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
-; item f1@run5 section=.text local=true zero=false
-; item f1@run4 section=.text local=true zero=false into=f4@run1
-; item f4@run1 section=.text local=true zero=false
+; item f1@run4 section=.text local=true zero=false
 ; item f1@run3 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -246,6 +245,7 @@ f4:
    STA   __local_f4__0
    LDA   g1
    BEQ   .and_false@2
+   LDY   #$01
    BNE   .and_end@3
 .and_false@2:
    DEY
@@ -334,6 +334,16 @@ f4@run2:
    ROL
    EOR   #$01
    RTS
+
+f4@run1:
+   SUBROUTINE
+
+   ADC   #$FF
+   EOR   #$FF
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   JMP   sdivmod64
 
 f4@run0:
    SUBROUTINE
@@ -559,7 +569,10 @@ f1:
    STA   HARGS+9
    LDY   #$00
    STY   HARGS+10
-   JSR   f1@run4
+   STY   HARGS+11
+   STA   HARGS+12
+   ASL
+   JSR   f4@run1
    PLA
    CMP   HARGS+16
    LDA   #$00
@@ -623,7 +636,7 @@ f1:
    STA   __zpabi_f3__p1_2
    LDA   __local_f1__11
    BEQ   .and_false@12
-   JSR   f1@run5
+   JSR   f1@run4
    BEQ   .and_false@12
    LDA   #$01
 .and_false@12:
@@ -661,11 +674,7 @@ f1:
    LDA   #$00
    EOR   #$FF
    STA   __local_f1__4
-   BMI   .sx_neg@32
-   LDA   #$00
-   BEQ   .sx_done@33
 .sx_neg@32:
-   LDA   #$FF
 .sx_done@33:
    STA   __local_f1__3
    LDA   #$02
@@ -704,7 +713,7 @@ f1:
    SBC   __local_f1__10
    RTS
 
-f1@run5:
+f1@run4:
    SUBROUTINE
 
    LDA   g2
@@ -713,24 +722,6 @@ f1@run5:
    ORA   g2+3
    ORA   g2+4
    RTS
-
-f1@run4:
-   SUBROUTINE
-
-   STY   HARGS+11
-   STA   HARGS+12
-   ASL
-   TYA
-
-f4@run1:
-   SUBROUTINE
-
-   ADC   #$FF
-   EOR   #$FF
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
-   JMP   sdivmod64
 
 f1@run3:
    SUBROUTINE
@@ -763,7 +754,7 @@ f0:
    STX   __local_f0__9
    LDA   g1
    STA   __local_f0__8
-   JSR   f1@run5
+   JSR   f1@run4
    BNE   .or_true@14
    LDA   g1
    CMP   #$08
@@ -832,8 +823,10 @@ f0:
    JSR   f4@run0
    LDA   #$00
    STA   HARGS+10
-   LDY   #$00
-   JSR   f1@run4
+   STA   HARGS+11
+   STA   HARGS+12
+   ASL
+   JSR   f4@run1
    LDY   #$00
    LDA   (__local_f0__pp),Y
    CLC

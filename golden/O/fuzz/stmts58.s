@@ -419,7 +419,6 @@ main:
    ORA   #$5A
    STA   ga5+2
    DEX
-   BNE   .main@rot@0
    LDX   __local_main__2
 .loop@3_continue:
    TXA

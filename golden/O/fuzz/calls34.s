@@ -687,7 +687,7 @@ f0:
    STA   __zpabi_f2__p2_1
    BMI   .sx_neg@26
    TYA
-   JMP   .sx_done@27
+   BEQ   .sx_done@27
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:

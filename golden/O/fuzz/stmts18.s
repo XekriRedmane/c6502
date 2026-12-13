@@ -309,7 +309,7 @@ f11:
    STA   __zpabi_mix__v_1
    BMI   .sx_neg@8
    TYA
-   JMP   .sx_done@9
+   BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:

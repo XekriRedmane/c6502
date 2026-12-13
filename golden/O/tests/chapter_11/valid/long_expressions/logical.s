@@ -228,7 +228,6 @@ if_cond:
    RTS
 .if_end@0:
    TAX
-   TXA
    RTS
 
 main@run0:

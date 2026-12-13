@@ -1708,7 +1708,7 @@ f17:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$04
+   CLC
    SBC   #$00
    BVC   .cmp_novf@37
    EOR   #$80

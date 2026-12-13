@@ -50,5 +50,5 @@ main:
    RTS
 .and_false@0:
    TYA
-   LDX   #$00
+   TAX
    RTS

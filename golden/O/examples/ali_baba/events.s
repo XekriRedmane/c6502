@@ -682,6 +682,7 @@ inc_stat:
    LDA   __local_inc_stat__1
    CLC
    ADC   #$01
+   LDY   #$00
    STA   (__local_inc_stat__field),Y
 .if_end@12:
    RTS
@@ -974,7 +975,6 @@ find_mob_by_faction:
    LDA   (MOB_PTR),Y
 .loop@10_start:
    TAX
-   TXA
    BNE   .find_mob_by_faction@rot@3
    CLC
    RTS
@@ -1130,7 +1130,6 @@ scan_for_hostile:
    LDA   (__local_scan_for_hostile__1),Y
 .loop@12_start:
    TAX
-   TXA
    BNE   .scan_for_hostile@rot@5
    RTS
 

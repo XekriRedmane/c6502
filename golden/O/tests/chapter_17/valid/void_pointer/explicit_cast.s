@@ -131,10 +131,6 @@ main:
    LDA   __local_main__8
    JSR   free
    LDA   #$00
-   BEQ   .if_end@4
-   TAX
-   LDA   #$04
-   RTS
 .if_end@4:
    TAX
    RTS

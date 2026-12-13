@@ -42,9 +42,9 @@ __local_test_nested_auto_without_null_byte__nested	EQU	$8E
 ; call test_nested_static_without_null_byte -> strcmp
 ; item test_flat_static_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail1
 ; item test_flat_static_with_null_byte@tail1 section=.text local=true zero=false
-; item test_flat_static_with_null_byte@tail0 section=.text local=true zero=false
 ; item test_nested_static_with_null_byte section=.text local=false zero=false
-; item test_flat_auto_with_null_byte section=.text local=false zero=false
+; item test_flat_auto_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail0
+; item test_flat_static_with_null_byte@tail0 section=.text local=true zero=false
 ; item test_nested_auto_with_null_byte section=.text local=false zero=false
 ; item test_flat_static_without_null_byte section=.text local=false zero=false
 ; item test_nested_static_without_null_byte section=.text local=false zero=false
@@ -90,13 +90,6 @@ test_flat_static_with_null_byte@tail1:
    TAX
    RTS
 
-test_flat_static_with_null_byte@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
-
 test_nested_static_with_null_byte:
    SUBROUTINE
 
@@ -131,13 +124,13 @@ test_flat_auto_with_null_byte:
 
    LDA   #$78
    LDY   #$00
-   CMP   #$78
-   BNE   .and_false@20
+   SEC
    TYA
-   BNE   .and_false@20
-   JMP   test_flat_static_with_null_byte@tail0
-.and_false@20:
-   TYA
+
+test_flat_static_with_null_byte@tail0:
+   SUBROUTINE
+
+   LDA   #$01
    LDX   #$00
    RTS
 
@@ -146,30 +139,17 @@ test_nested_auto_with_null_byte:
 
    LDY   #$64
    LDA   #$61
-   CMP   #$61
-   BNE   .and_false@22
+   SEC
    LDA   #$00
-   BNE   .and_false@22
    LDA   #$62
-   CMP   #$62
-   BNE   .and_false@22
+   SEC
    LDA   #$00
-   BNE   .and_false@22
    LDA   #$63
-   CMP   #$63
-   BNE   .and_false@22
+   SEC
    LDA   #$00
-   BNE   .and_false@22
    CPY   #$64
-   BNE   .vthread@0
    ORA   #$00
-   BNE   .and_false@22
    JMP   test_flat_static_with_null_byte@tail0
-.and_false@22:
-   LDA   #$00
-.vthread@0:
-   TAX
-   RTS
 
 test_flat_static_without_null_byte:
    SUBROUTINE
@@ -249,20 +229,14 @@ test_flat_auto_without_null_byte:
    SUBROUTINE
 
    LDA   #$61
-   CMP   #$61
-   BNE   .and_false@48
+   SEC
    LDA   #$62
-   CMP   #$62
-   BNE   .and_false@48
+   SEC
    LDA   #$63
-   CMP   #$63
-   BNE   .and_false@48
+   SEC
    LDA   #$64
-   CMP   #$64
-   BNE   .and_false@48
+   SEC
    JMP   test_flat_static_with_null_byte@tail0
-.and_false@48:
-   JMP   test_flat_static_with_null_byte@tail1
 
 test_nested_auto_without_null_byte:
    SUBROUTINE

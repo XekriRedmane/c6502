@@ -42,6 +42,92 @@ TEST_CASE("y_peephole: TestYPeephole.test_drop_redundant_ldy (call 1)") {
       });
 }
 
+// `main` in tests/chapter_14/valid/dereference/static_var_indirection.c
+// tests the high byte of a constant with `LDY #0; STY x+1; BNE`.
+TEST_CASE("y_peephole keeps an LDY #k whose N and Z the code after it may read") {
+  SUBCASE("a branch reads Z after a store") {
+    const std::vector<std::string> text = {
+        "   LDY   #$00",
+        "   LDA   (DPTR),Y",
+        "   LDY   #$00",
+        "   STY   x+1",
+        "   BNE   .t",
+        "   LDA   #$01",
+        ".t:",
+        "   RTS",
+    };
+    c6502::testing::check_y_peephole(text, text);
+  }
+  SUBCASE("a return that may promise N and Z") {
+    const std::vector<std::string> text = {
+        "   LDY   #$00",
+        "   LDA   (DPTR),Y",
+        "   LDY   #$00",
+        "   RTS",
+    };
+    c6502::testing::check_y_peephole(text, text);
+  }
+  SUBCASE("kept where a JMP leads to a branch") {
+    const std::vector<std::string> text = {
+        "   LDY   #$00",
+        "   LDA   (DPTR),Y",
+        "   LDY   #$00",
+        "   STA   (DPTR),Y",
+        "   JMP   .b",
+        ".t:",
+        "   RTS",
+        ".b:",
+        "   BEQ   .t",
+        "   RTS",
+    };
+    c6502::testing::check_y_peephole(text, text);
+  }
+  SUBCASE("dropped where a JMP leads to a load") {
+    c6502::testing::check_y_peephole(
+        {
+            "   LDY   #$00",
+            "   LDA   (DPTR),Y",
+            "   LDY   #$00",
+            "   STA   (DPTR),Y",
+            "   JMP   .b",
+            ".b:",
+            "   LDA   x",
+            "   RTS",
+        },
+        {
+            "   LDY   #$00",
+            "   LDA   (DPTR),Y",
+            "   STA   (DPTR),Y",
+            "   JMP   .b",
+            ".b:",
+            "   LDA   x",
+            "   RTS",
+        });
+  }
+  SUBCASE("dropped where a load sets N and Z first") {
+    c6502::testing::check_y_peephole(
+        {
+            "   LDY   #$00",
+            "   STA   (DPTR),Y",
+            "   LDY   #$00",
+            "   STA   x",
+            "   LDA   (DPTR),Y",
+            "   BNE   .t",
+            ".t:",
+            "   RTS",
+        },
+        {
+            "   LDY   #$00",
+            "   STA   (DPTR),Y",
+            "   STA   x",
+            "   LDA   (DPTR),Y",
+            "   BNE   .t",
+            ".t:",
+            "   RTS",
+        });
+  }
+}
+
 TEST_CASE("y_peephole: TestYPeephole.test_iny_dey_update_tracker (call 1)") {
   c6502::testing::check_y_peephole(
       {
@@ -169,6 +255,7 @@ TEST_CASE("y_peephole takes no way in from code that nothing reaches") {
         "   BNE   .join",
         ".join:",
         "   LDY   #$02",
+        "   LDA   (DPTR),Y",
         ".out:",
         "   RTS",
       },
@@ -179,6 +266,7 @@ TEST_CASE("y_peephole takes no way in from code that nothing reaches") {
         "   LDY   #$05",
         "   BNE   .join",
         ".join:",
+        "   LDA   (DPTR),Y",
         ".out:",
         "   RTS",
       });
@@ -235,6 +323,7 @@ TEST_CASE("y_peephole follows a label's ways in within its function only") {
         "   LDY   #$00",
         ".x:",
         "   LDY   #$00",
+        "   LDA   (DPTR),Y",
         "   RTS",
       },
       {
@@ -248,6 +337,7 @@ TEST_CASE("y_peephole follows a label's ways in within its function only") {
         "   SUBROUTINE",
         "   LDY   #$00",
         ".x:",
+        "   LDA   (DPTR),Y",
         "   RTS",
       });
 }

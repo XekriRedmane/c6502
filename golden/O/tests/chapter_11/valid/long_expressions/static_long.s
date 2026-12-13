@@ -73,16 +73,12 @@ main:
    STA   foo+5
    STA   foo+6
    STA   foo+7
-   BNE   .if_end@1
    LDA   #$40
-   CMP   #$40
-   BNE   .if_end@1
+   SEC
    LDA   #$00
-   BNE   .if_end@1
    TAX
    LDA   #$01
    RTS
-.if_end@1:
 .if_end@0:
    LDX   #$00
    TXA

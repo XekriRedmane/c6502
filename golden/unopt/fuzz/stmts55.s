@@ -1893,7 +1893,7 @@ f14:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$03
+   CLC
    SBC   #$00
    BVC   .cmp_novf@55
    EOR   #$80

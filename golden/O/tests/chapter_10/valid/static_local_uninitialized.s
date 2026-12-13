@@ -34,7 +34,7 @@ main:
    STA   __local_main__i_1
    LDY   #$00
    TAX
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .main@rot@0:
    JSR   foo
    TAY

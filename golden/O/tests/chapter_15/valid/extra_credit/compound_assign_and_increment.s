@@ -64,16 +64,9 @@ main:
 .if_end@0:
    LDA   #$FE
    CPY   #$FF
-   BNE   .jcmp_skip@1
-   CMP   #$FE
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   SEC
 .if_end@1:
    LDA   __local_main__4
-   SEC
    SBC   #$02
    STA   __local_main__5
    BCS   .carry_inc@1
@@ -131,5 +124,4 @@ main:
    RTS
 .if_end@10:
    TAX
-   TXA
    RTS

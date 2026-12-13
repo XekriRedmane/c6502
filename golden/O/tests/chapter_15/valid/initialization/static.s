@@ -215,7 +215,6 @@ check_double_arr:
    RTS
 .if_end@2:
    TAX
-   TXA
    RTS
 
 check_uint_arr:
@@ -327,7 +326,6 @@ check_uint_arr:
    RTS
 .if_end@8:
    TAX
-   TXA
    RTS
 
 check_long_arr:
@@ -338,7 +336,7 @@ check_long_arr:
    LDA   #$00
    STA   __local_check_long_arr__i
    TAX
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .check_long_arr@rot@0:
    LDY   #$01
    LDA   (__local_check_long_arr__arr_0),Y
@@ -602,7 +600,6 @@ test_global:
    RTS
 .if_end@17:
    TAX
-   TXA
    RTS
 
 main:
@@ -691,7 +688,6 @@ test_local:
    RTS
 .if_end@21:
    TAX
-   TXA
    RTS
 
 double_arr:

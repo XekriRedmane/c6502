@@ -338,27 +338,12 @@ check:
    STA   __local_check__fail_0
 .if_end@20:
    LDY   #$00
-   SEC
-   TYA
-   TYA
-   SBC   #$80
-   TYA
-   SBC   #$00
+   CLC
    TYA
    ROL
    TAX
    LDA   #$02
    CPX   #$00
-   BEQ   .if_end@21
-.shift_loop@9:
-   LSR
-   DEX
-   BNE   .shift_loop@9
-   CMP   #$02
-   BEQ   .if_end@21
-   LDA   __local_check__fail_0
-   ORA   #$80
-   STA   __local_check__fail_0
 .if_end@21:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0

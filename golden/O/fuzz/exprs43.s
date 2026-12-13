@@ -566,12 +566,10 @@ check:
    STA   HARGS+4
    STA   HARGS+5
    ASL
-   LDA   #$00
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+6
    STA   HARGS+7
-   LDA   #$00
    STA   HARGS+9
    LDY   #$00
    STY   HARGS+10
@@ -579,7 +577,6 @@ check:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14

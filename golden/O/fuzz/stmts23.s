@@ -286,11 +286,8 @@ f16:
    JSR   f16@run5
    JSR   f9
    LDA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
 .sx_done@7:
    TAY
-   LDA   #$00
    CLC
    ADC   #$FF
    TAX
@@ -340,42 +337,14 @@ f16:
    STA   __local_f16__l21
    AND   #$07
    CMP   #$03
-   BEQ   .switch@0_break
    CMP   #$05
-   BEQ   .case@2
    CMP   #$06
-   BEQ   .case@3
 .case@2:
 .case@3:
    LDA   g1
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
-.sx_neg@16:
-   LDA   #$FF
-.sx_done@17:
-   STA   __local_f16__0
-   LDA   #$7F
-   CLC
-   ADC   g2
-   TAY
-   LDA   #$00
-   ADC   __local_f16__0
-   TAX
-   LDA   g1
-   STA   __zpabi_f9__p11_0
-   LDA   #$00
-   STA   __zpabi_f9__p11_1
-   JSR   f16@run5
-   JSR   f9
-   INC   g3
-   BNE   .inc_done@0
-   INC   g3+1
-.inc_done@0:
-.if_end@1:
-.switch@0_break:
-   LDA   __local_f16__p17
-   RTS
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -397,6 +366,30 @@ f16:
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
+.sx_neg@16:
+   LDA   #$FF
+.sx_done@17:
+   STA   __local_f16__0
+   LDA   #$7F
+   ADC   g2
+   TAY
+   LDA   #$00
+   ADC   __local_f16__0
+   TAX
+   LDA   g1
+   STA   __zpabi_f9__p11_0
+   LDA   #$00
+   STA   __zpabi_f9__p11_1
+   JSR   f16@run5
+   JSR   f9
+   INC   g3
+   BNE   .inc_done@0
+   INC   g3+1
+.inc_done@0:
+.if_end@1:
+.switch@0_break:
+   LDA   __local_f16__p17
+   RTS
 
 f16@run5:
    SUBROUTINE
@@ -527,7 +520,7 @@ main:
    STA   __local_main__2
    BMI   .sx_neg@20
    TYA
-   JMP   .sx_done@21
+   BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
@@ -537,7 +530,7 @@ main:
    STA   __local_main__2
    BMI   .sx_neg@22
    TYA
-   JMP   .sx_done@23
+   BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:

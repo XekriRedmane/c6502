@@ -206,7 +206,7 @@ f2:
    LDA   g1+1
    BMI   .sx_neg@1
    TYA
-   BCC   .sx_done@2
+   BEQ   .sx_done@2
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
@@ -410,7 +410,7 @@ f1:
    LDA   __local_f1__l0_1
    BMI   .sx_neg@8
    TYA
-   BCS   .sx_done@9
+   BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:

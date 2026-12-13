@@ -1,6 +1,8 @@
 #include "passes/y_peephole.h"
 
+#include <algorithm>
 #include <cstddef>
+#include <iterator>
 #include <map>
 #include <optional>
 #include <string_view>
@@ -206,6 +208,68 @@ std::map<std::string, bool, std::less<>> followed_labels(const std::vector<std::
   return followed;
 }
 
+// Returns whether code after the instruction at `lines[i]` may read the
+// N and Z it sets. The walk goes forward through labels and through the
+// instructions that leave N and Z, and stops at the first instruction
+// that sets both. It follows a `JMP` to a label that the function in
+// `lines[begin..end)` defines once, a few times over. A call counts as
+// setting N and Z, since no callee reads them as it starts
+// (passes/CLAUDE.md). A branch, any other jump, a return, and anything
+// else the walk doesn't know count as reading them, so `LDY #0; BNE` and
+// an `LDY #k` before the `RTS` of a function that promises N and Z keep
+// their load.
+bool nz_may_be_read(const std::vector<std::string>& lines, std::size_t i, std::size_t begin,
+                    std::size_t end) {
+  static constexpr std::string_view kKeep[] = {"STA", "STX", "STY", "CLC", "SEC", "CLV", "CLD",
+                                               "SED", "CLI", "SEI", "NOP", "PHA", "TXS"};
+  static constexpr std::string_view kSet[] = {
+      "LDA", "LDX", "TAX", "TAY", "TXA", "TYA", "TSX", "INX", "INY", "DEX", "DEY", "INC",
+      "DEC", "ADC", "SBC", "AND", "ORA", "EOR", "CMP", "CPX", "CPY", "ASL", "LSR", "ROL",
+      "ROR", "PLA", "PLP", "BIT"};
+  int jumps = 8;
+  for (std::size_t j = i + 1; j < lines.size(); ++j) {
+    const LineKind kind = classify(lines[j]);
+    if (kind == LineKind::kBlank || kind == LineKind::kComment || kind == LineKind::kLabel) {
+      continue;
+    }
+    if (kind == LineKind::kJump && jumps-- > 0) {
+      const std::string_view target = operand_of(lines[j]);
+      std::size_t at = end;
+      int defined = 0;
+      for (std::size_t k = begin; k < end; ++k) {
+        if (classify(lines[k]) == LineKind::kLabel && label_name(lines[k]) == target) {
+          at = k;
+          ++defined;
+        }
+      }
+      if (defined != 1) {
+        return true;
+      }
+      j = at;
+      continue;
+    }
+    const std::string opcode = upper(split_first(strip(lines[j])).first);
+    if (kind == LineKind::kLdyImm) {
+      // This walk keeps that `LDY #k` too when its flags may be read, and
+      // otherwise no code reads N and Z before they are set again.
+      return false;
+    }
+    if (kind == LineKind::kIny || kind == LineKind::kDey || kind == LineKind::kYClobber) {
+      return false;
+    }
+    if (kind != LineKind::kOther) {
+      return true;
+    }
+    if (std::find(std::begin(kSet), std::end(kSet), opcode) != std::end(kSet)) {
+      return false;
+    }
+    if (std::find(std::begin(kKeep), std::end(kKeep), opcode) == std::end(kKeep)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // The value of Y, from 0 to 255, or none when it's unknown.
 using YState = std::optional<int>;
 
@@ -225,6 +289,7 @@ void add_way(Ways& ways, const YState& y) {
 std::vector<std::string> apply_y_peephole(const std::vector<std::string>& lines) {
   std::vector<std::string> out;
   out.reserve(lines.size());
+  std::size_t scope_begin = 0;
   std::size_t scope_end = 0;
   std::map<std::string, bool, std::less<>> followed;
   std::map<std::string, Ways, std::less<>> ways;
@@ -236,6 +301,7 @@ std::vector<std::string> apply_y_peephole(const std::vector<std::string>& lines)
   for (std::size_t i = 0; i < lines.size(); ++i) {
     const std::string& line = lines[i];
     if (i == scope_end) {
+      scope_begin = i;
       scope_end = i + 1;
       while (scope_end < lines.size() &&
              !(classify(lines[scope_end]) == LineKind::kDirective &&
@@ -286,7 +352,7 @@ std::vector<std::string> apply_y_peephole(const std::vector<std::string>& lines)
         break;
       case LineKind::kLdyImm: {
         const int imm = ldy_imm_value(line);
-        if (y && imm == *y) {
+        if (y && imm == *y && !nz_may_be_read(lines, i, scope_begin, scope_end)) {
           break;
         }
         if (y && imm == ((*y + 1) & 0xFF)) {

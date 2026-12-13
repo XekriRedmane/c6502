@@ -396,9 +396,7 @@ main:
    AND   #$07
    BEQ   .switch@12_break
    CMP   #$02
-   BNE   .lb_skip@1
-   JMP   .case@14
-.lb_skip@1:
+   BEQ   .case@14
    CMP   #$04
    BEQ   .case@22
    CMP   #$05
@@ -432,8 +430,6 @@ main:
    LDA   #$02
    STA   __local_main__l26_1
    LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
 .sx_done@11:
    STA   __zpabi_f13__p15_3
    LDA   __local_main__l26_1
@@ -473,7 +469,6 @@ main:
    STA   HARGS+1
    STA   HARGS+2
    ASL
-   LDA   #$00
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+3

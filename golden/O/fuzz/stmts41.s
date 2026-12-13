@@ -374,7 +374,7 @@ f20:
    STA   gs5+8
    BMI   .sx_neg@4
    TYA
-   JMP   .sx_done@5
+   BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
@@ -390,7 +390,7 @@ f20:
    TXA
    BMI   .sx_neg@6
    TYA
-   JMP   .sx_done@7
+   BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:

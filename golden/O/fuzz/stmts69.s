@@ -223,7 +223,6 @@ f6:
    CPX   #$04
    BCC   .loop@3_start
    DEY
-   BNE   .f6@rot@0
 .case@4:
    LDA   gs5+5
    ORA   gs5+6

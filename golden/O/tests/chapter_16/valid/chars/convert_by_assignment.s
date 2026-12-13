@@ -527,29 +527,12 @@ main:
    LDA   #$00
    LDY   #$80
    ORA   #$00
-   BNE   .main@jthread@1
    CPY   #$80
-   BEQ   .if_end@29
-.main@jthread@1:
-   LDX   #$00
-   LDA   #$10
-   RTS
 .if_end@29:
    LDY   #$00
-   BEQ   .if_end@34
-   TAX
-   LDA   #$13
-   RTS
 .if_end@34:
-   TYA
-   BNE   .main@jthread@9
    LDA   #$FA
-   CMP   #$FA
-   BEQ   .if_end@39
-.main@jthread@9:
-   LDX   #$00
-   LDA   #$14
-   RTS
+   SEC
 .if_end@39:
    LDA   @32.uc_static
    BEQ   .if_end@40
@@ -560,7 +543,7 @@ main:
    LDA   @34.s_static+1
    BMI   .sx_neg@25
    TYA
-   JMP   .sx_done@26
+   BEQ   .sx_done@26
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
@@ -576,7 +559,6 @@ main:
    RTS
 .if_end@41:
    TAX
-   TXA
    RTS
 
 @32.uc_static:

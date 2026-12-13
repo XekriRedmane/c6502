@@ -124,8 +124,7 @@ ckd9:
    JSR   umul8x8
    ORA   HARGS+1
    BNE   .or_true@2
-   TYA
-   LDX   #$00
+   TAX
    RTS
 .or_true@2:
    JMP   ckd8@tail0
@@ -363,7 +362,6 @@ check:
    JSR   check@run1
    STA   HARGS+5
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+6
@@ -377,7 +375,6 @@ check:
    STY   HARGS+12
    STA   HARGS+13
    ASL
-   TYA
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+14

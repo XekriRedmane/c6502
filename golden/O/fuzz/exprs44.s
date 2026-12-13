@@ -310,7 +310,7 @@ ckd9:
    STA   __local_ckd9__1
    CLC
    JSR   ckd9@run0
-   JSR   ckd9@run0
+   LDA   #$00
    JSR   ckd9@run0
    LDA   __local_ckd9__9
    SBC   #$00
@@ -338,6 +338,7 @@ ckd9@run1:
 ckd9@run0:
    SUBROUTINE
 
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -563,7 +564,7 @@ check:
    TYA
    BMI   .sx_neg@17
    TXA
-   JMP   .sx_done@18
+   BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
@@ -575,7 +576,7 @@ check:
    CMP   __zpabi_check__v2_0
    BEQ   .cmp_true@19
    TXA
-   JMP   .cmp_end@20
+   BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:
@@ -583,9 +584,7 @@ check:
    LDA   __local_check__1
    BNE   .cmp_true@22
    CPY   __local_check__0
-   BNE   .cmp_true@22
-   TXA
-   JMP   .cmp_end@23
+   BEQ   .cmp_end@23
 .cmp_true@22:
    LDA   #$01
 .cmp_end@23:

@@ -64,28 +64,18 @@ test_dot:
    STA   @7.my_union+6
    LDX   #$00
    STX   @7.my_union+7
-   BNE   .test_dot@jthread@0
-   CMP   #$01
-   BNE   .test_dot@jthread@0
+   SEC
    LDA   #$86
-   CMP   #$86
-   BNE   .tail@0
+   SEC
    LDA   #$A0
-   CMP   #$A0
-   BNE   .tail@0
+   SEC
    LDA   __local_test_dot__my_struct+3
    CMP   #$FF
    BNE   .tail@0
    CPY   #$FF
-   BNE   .tail@0
-   CMP   #$FF
-   BEQ   .if_end@2
-.test_dot@jthread@0:
-   TXA
-   RTS
+   SEC
 .if_end@2:
    TXA
-   BNE   .tail@0
    LDA   @7.my_union+6
    CMP   #$01
    BNE   .tail@0
@@ -100,10 +90,8 @@ test_dot:
    INY
    STY   @7.my_union+1
    TXA
-   BNE   .test_dot@jthread@1
    LDA   #$2D
-   CMP   #$2D
-   BNE   .tail@0
+   SEC
    LDX   #$08
 .copy@5:
    DEX

@@ -414,7 +414,6 @@ test_auto@tail0:
 
    BNE   .if_end@26
    TAX
-   TXA
    RTS
 .if_end@26:
    LDX   #$00

@@ -13,11 +13,7 @@ main:
    SUBROUTINE
 
    LDA   #$FF
-   CMP   #$FF
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
+   SEC
 .if_end@0:
    LDX   #$00
    TXA

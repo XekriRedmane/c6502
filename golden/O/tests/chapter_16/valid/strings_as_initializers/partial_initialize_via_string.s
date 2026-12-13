@@ -143,19 +143,12 @@ test_automatic:
    SUBROUTINE
 
    LDA   #$61
-   CMP   #$61
-   BNE   .and_false@16
+   SEC
    LDA   #$62
-   CMP   #$62
-   BNE   .and_false@16
+   SEC
    LDA   #$00
-   BNE   .and_false@16
    LDA   #$01
    LDX   #$00
-   RTS
-.and_false@16:
-   LDA   #$00
-   TAX
    RTS
 
 test_automatic_nested:
@@ -319,8 +312,7 @@ test_automatic_nested:
    BNE   .jcmp_skip@1
    CPY   #$01
    BEQ   .test_automatic_nested@ssa_block@10
-   CMP   #$00
-   BNE   .jcmp_skip@1
+   SEC
    CPY   #$02
    BEQ   .test_automatic_nested@ssa_block@10
 .jcmp_skip@1:

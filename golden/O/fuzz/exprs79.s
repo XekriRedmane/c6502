@@ -428,7 +428,7 @@ check:
    ORA   __zpabi_check__v3_1
    BNE   .or_true@22
    TAX
-   JMP   .or_end@23
+   BEQ   .or_end@23
 .or_true@22:
    LDX   #$01
 .or_end@23:
@@ -498,7 +498,7 @@ check:
    CMP   __local_check__v5
    BNE   .cmp_true@15
    TYA
-   JMP   .cmp_end@16
+   BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:

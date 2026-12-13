@@ -273,7 +273,7 @@ f2:
    LDA   __local_f2__l0
    BMI   .sx_neg@7
    TYA
-   JMP   .sx_done@8
+   BEQ   .sx_done@8
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:

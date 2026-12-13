@@ -20,10 +20,6 @@ main:
    LDA   #$FF
    STA   __local_main__0
    LDA   #$00
-   BEQ   .if_end@1
-   TAX
-   LDA   #$01
-   RTS
 .if_end@1:
    DEC   __local_main__chars_4
    LDA   __local_main__chars_4
@@ -56,5 +52,4 @@ main:
    RTS
 .if_end@8:
    TAX
-   TXA
    RTS

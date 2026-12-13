@@ -552,15 +552,15 @@ f0:
    STA   (__zpabi_f0__pp_0),Y
    LDA   __local_f0__4
    CMP   __local_f0__5
-   BEQ   .vthread@1
-   CLC
+   BNE   .cmp_end@11
+   SEC
    PLA
    TAY
    PLA
    TAX
    RTS
-.vthread@1:
-   SEC
+.cmp_end@11:
+   CLC
    PLA
    TAY
    PLA

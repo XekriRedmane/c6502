@@ -22,20 +22,13 @@ main:
    STA   __local_main__arr_11
    LDY   #$04
    ORA   #$00
-   BNE   .jcmp_skip@0
    CPY   #$04
-   BEQ   .if_end@1
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
 .if_end@1:
    LDA   #$F5
    EOR   #$0B
    STA   __local_main__arr_0
    LDA   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@2
+   SEC
    LDA   __local_main__arr_0
    CMP   #$FE
    BEQ   .if_end@2

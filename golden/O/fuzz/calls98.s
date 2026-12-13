@@ -309,7 +309,7 @@ f2:
    LDA   __local_f2__p2
    BMI   .sx_neg@14
    TYA
-   JMP   .sx_done@15
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -320,7 +320,7 @@ f2:
    LDA   __local_f2__0
    BMI   .sx_neg@16
    TYA
-   JMP   .sx_done@17
+   BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:

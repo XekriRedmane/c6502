@@ -19,12 +19,10 @@ main:
    CMP   #$64
    BEQ   .case@1
    LDA   #$00
-   BNE   .vthread@0
    LDA   @0.i
    CMP   #$41
    BEQ   .case@2
    LDA   #$00
-   BNE   .vthread@0
    LDA   @0.i
    CMP   #$42
    BEQ   .case@3

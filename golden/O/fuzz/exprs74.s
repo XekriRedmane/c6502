@@ -190,9 +190,6 @@ ckd11:
    LDA   #$00
    CLC
    ADC   #$00
-   BVC   .vthread@2
-   LDA   #$01
-   BNE   .vthread@5
 .vthread@2:
    LDA   v2
    CMP   #$0D

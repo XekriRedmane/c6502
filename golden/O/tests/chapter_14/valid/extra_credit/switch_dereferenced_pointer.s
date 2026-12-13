@@ -95,7 +95,6 @@ main:
    CMP   #$04
    BEQ   .case@2
    LDA   #$00
-   BNE   .default@5
 .vthread@2:
    CMP   #$01
    BNE   .default@5

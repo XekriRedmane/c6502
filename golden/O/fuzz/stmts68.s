@@ -669,7 +669,6 @@ main:
 .if_end@8:
    JSR   fin0@run4
    LDA   #$FF
-   BEQ   .if_end@9
    CMP   g2
    SBC   #$00
    BVC   .cmp_novf@32

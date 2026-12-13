@@ -30,22 +30,12 @@ main:
    LDA   #>(__local_main__multi_dim+6)
    STA   __local_main__2
    LDA   #$00
-   BNE   .jcmp_skip@1
    LDA   #$04
-   CMP   #$04
-   BEQ   .vthread@0
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   SEC
 .vthread@0:
    CPY   #$05
-   BEQ   .if_end@3
-   LDX   #$00
-   RTS
 .if_end@3:
    LDA   #<(__local_main__multi_dim+6)
-   SEC
    SBC   #$06
    STA   __local_main__0
    BCS   .carry_inc@0

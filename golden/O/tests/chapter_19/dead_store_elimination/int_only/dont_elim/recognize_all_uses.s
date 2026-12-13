@@ -187,6 +187,7 @@ main:
    SUBROUTINE
 
    JSR   main@run1
+   TAX
    LDA   #$01
    JSR   test_jz
    STA   __local_main__1
@@ -216,7 +217,6 @@ main:
    STA   __zpabi_test_jnz__arg_0
    LDA   #$00
    STA   __zpabi_test_jnz__arg_1
-   TAX
    LDA   #$01
    JSR   test_jnz
    STX   __local_main__0
@@ -296,6 +296,7 @@ main:
    RTS
 .if_end@18:
    JSR   main@run2
+   TAX
    LDA   #$01
    JSR   test_unary
    CPX   #$FF
@@ -329,7 +330,6 @@ main:
    STA   __zpabi_test_funcall__arg_0
    LDA   #$00
    STA   __zpabi_test_funcall__arg_1
-   TAX
    JSR   test_funcall
    STA   __local_main__1
    TXA
@@ -353,7 +353,6 @@ main@run2:
    STA   __zpabi_test_unary__arg_0
    LDA   #$00
    STA   __zpabi_test_unary__arg_1
-   TAX
    RTS
 
 main@run1:
@@ -363,7 +362,6 @@ main@run1:
    STA   __zpabi_test_jz__arg_0
    LDA   #$00
    STA   __zpabi_test_jz__arg_1
-   TAX
    RTS
 
 main@run0:
@@ -376,5 +374,4 @@ main@run0:
    LDA   #$00
    STA   __zpabi_test_binary__arg1_1
    STA   __zpabi_test_binary__arg2_1
-   TAX
    RTS

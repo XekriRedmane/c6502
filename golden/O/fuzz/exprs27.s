@@ -225,13 +225,7 @@ check:
    SUBROUTINE
 
    LDA   #$00
-   BNE   .check@ssa_block@1
    STA   __local_check__fail_0
-   BEQ   .if_end@12
-.check@ssa_block@1:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
    STA   __local_check__fail_1
    LDA   v3

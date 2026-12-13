@@ -1165,7 +1165,6 @@ shop_buy_handler:
    SBC   #$10
 .i7_loop@9_continue:
    TAY
-   TYA
    LSR
    LSR
    LSR

@@ -252,7 +252,7 @@ check:
    LDA   v3+3
    BMI   .sx_neg@4
    TYA
-   JMP   .sx_done@5
+   BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
@@ -275,7 +275,6 @@ check:
    ROL
    STA   __local_check__r_3
    TYA
-   BNE   .jcmp_skip@7
    LDA   __local_check__r_3
    CMP   #$01
    BEQ   .if_end@15
@@ -416,7 +415,7 @@ check:
    LDA   __local_check__r_0
    BMI   .sx_neg@13
    TYA
-   JMP   .sx_done@14
+   BEQ   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
@@ -432,7 +431,6 @@ check:
    STA   __local_check__fail
 .if_end@21:
    TYA
-   TAX
    LDA   __local_check__fail
    RTS
 

@@ -338,5 +338,4 @@ check_arguments:
    RTS
 .if_end@7:
    TAX
-   TXA
    RTS

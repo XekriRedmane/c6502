@@ -62,17 +62,14 @@ target:
    CMP   #$09
    BNE   .if_end@19
    LDA   #$FF
-   CMP   #$FF
-   BNE   .if_end@19
+   SEC
    LDA   __local_target__y_0
    CMP   #$F5
    BNE   .if_end@19
    LDA   #$FF
-   CMP   #$FF
-   BNE   .if_end@19
+   SEC
    LDA   #$9B
-   CMP   #$9B
-   BNE   .if_end@19
+   SEC
 .xjump@0:
    LDX   #$00
    TXA
@@ -91,14 +88,12 @@ target:
    CMP   #$0A
    BNE   .if_end@19
    LDA   #$FF
-   CMP   #$FF
-   BNE   .if_end@19
+   SEC
    LDA   __local_target__y_0
    CMP   #$F4
    BNE   .if_end@19
    LDA   #$FF
-   CMP   #$FF
-   BNE   .if_end@19
+   SEC
    LDA   __local_target__z_0
    CMP   #$9C
    BEQ   .xjump@0
@@ -131,5 +126,4 @@ main:
    RTS
 .if_end@21:
    TAX
-   TXA
    RTS

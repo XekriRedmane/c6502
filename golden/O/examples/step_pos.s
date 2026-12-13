@@ -21,7 +21,6 @@ step_pos:
    TXA
    TAY
    LDX   __local_step_pos__slot
-   TYA
    STA   rescue_anim,X
    LDA   entity_xoff_idx,X
    STA   __local_step_pos__0

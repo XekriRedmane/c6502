@@ -29,6 +29,20 @@ TEST_CASE("carry_known drops a setter where C is known") {
                R"(Label(".lt") )" + kAdcS + kRet));
 }
 
+TEST_CASE("carry_known drops a setter where the values before it fix C") {
+  // `CPY #5` of Y=5 sets C, as at `.if_end@3` in
+  // tests/chapter_15/valid/casts/multi_dim_casts.c.
+  SUBCASE("a compare of a known register") {
+    CHECK(run(R"(Mov(Imm(5) Reg(Y) false) Compare(Reg(Y) Imm(5)) SetCarry )" + kSbcS + kRet) ==
+          expect(R"(Mov(Imm(5) Reg(Y) false) Compare(Reg(Y) Imm(5)) )" + kSbcS + kRet));
+  }
+  SUBCASE("an add of known values") {
+    CHECK(run("ClearCarry Mov(Imm(1) Reg(A) false) Add(Imm(1) Reg(A)) ClearCarry " + kAdcS +
+              kRet) ==
+          expect("ClearCarry Mov(Imm(1) Reg(A) false) Add(Imm(1) Reg(A)) " + kAdcS + kRet));
+  }
+}
+
 TEST_CASE("carry_known moves a setter in front of a loop") {
   // do_rwts_on_sector: C is set on the back edge.
   const std::string loop = kSbcS + R"(Branch(CC ".done") Inc(Data("track" 0))

@@ -489,7 +489,7 @@ check:
    CMP   __local_check__r_0
    BNE   .cmp_true@19
    TYA
-   JMP   .cmp_end@20
+   BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:

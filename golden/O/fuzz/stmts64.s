@@ -286,7 +286,6 @@ f10:
    SBC   #$01
    STA   __local_f10__l15
    DEX
-   BNE   .f10@rot@2
 .case@7:
 .switch@2_break:
    LDA   #$7F
@@ -333,8 +332,6 @@ main:
    DEC   __local_main__l21_3
 .carry_inc@0:
    LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
 .sx_done@3:
    STA   __local_main__0
    LDA   __local_main__l21_0

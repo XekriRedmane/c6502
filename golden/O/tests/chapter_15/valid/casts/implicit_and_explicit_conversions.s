@@ -37,26 +37,7 @@ main:
    RTS
 .if_end@1:
    TYA
-   BNE   .jcmp_skip@2
-   CMP   #$FF
-   BEQ   .if_end@2
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$03
-   RTS
-.if_end@2:
-   TYA
-   BNE   .jcmp_skip@3
-   CMP   #$FF
-   BNE   .jcmp_skip@3
-   LDA   #$FC
-   CMP   #$FC
-   BEQ   .if_end@3
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$04
-   RTS
-.if_end@3:
-   LDX   #$00
-   TXA
    RTS

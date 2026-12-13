@@ -482,7 +482,7 @@ f18:
    LDA   g3
    BMI   .sx_neg@30
    TYA
-   JMP   .sx_done@31
+   BEQ   .sx_done@31
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:

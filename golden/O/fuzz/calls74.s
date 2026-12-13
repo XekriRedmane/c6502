@@ -375,11 +375,7 @@ f1:
    LDA   #$00
    EOR   #$FF
    STA   $C4
-   BMI   .sx_neg@7
-   LDA   #$00
-   BEQ   .sx_done@8
 .sx_neg@7:
-   LDA   #$FF
 .sx_done@8:
    STA   $C3
    STA   $C2

@@ -750,8 +750,7 @@ check:
    STA   __local_check__r_2
    LDA   #$00
    EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@33
+   SEC
    LDA   __local_check__r_2
    CMP   #$FF
    BEQ   .if_end@19

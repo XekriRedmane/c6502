@@ -395,10 +395,6 @@ main:
    STA   __local_main__some_other_ptr
    STA   __local_main__some_other_ptr+1
    ORA   #$00
-   BEQ   .if_end@11
-   LDX   #$00
-   LDA   #$08
-   RTS
 .if_end@11:
    LDX   __local_main__long_ptr_array_5
    LDA   __local_main__long_ptr_array_4

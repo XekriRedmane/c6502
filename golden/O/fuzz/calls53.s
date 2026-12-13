@@ -216,12 +216,7 @@ f2:
    BNE   .cmp_end@15
    LDA   __local_f2__1
    CMP   __local_f2__t0
-   BEQ   .cmp_true@14
-   CLC
-   PLA
-   TAY
-   RTS
-.cmp_true@14:
+   BNE   .cmp_end@15
    SEC
    PLA
    TAY
@@ -479,7 +474,7 @@ f0:
    STA   __local_f0__l0_0
    BMI   .sx_neg@26
    TYA
-   JMP   .sx_done@27
+   BEQ   .sx_done@27
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:

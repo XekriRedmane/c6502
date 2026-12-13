@@ -770,7 +770,6 @@ main:
    RTS
 .if_end@25:
    TAX
-   TXA
    RTS
 
 @34.null_ptr:

@@ -259,9 +259,7 @@ check:
    LDA   v5
    BEQ   .and_false@12
    LDX   #$01
-   BNE   .and_end@13
 .and_false@12:
-   TAX
 .and_end@13:
    BEQ   .shift_done@13
 .shift_loop@12:
@@ -403,10 +401,6 @@ check:
    CMP   #$80
    BEQ   .if_end@24
    LDA   #$00
-   BEQ   .if_end@24
-   LDA   __local_check__fail_0
-   ORA   #$40
-   STA   __local_check__fail_0
 .if_end@24:
    LDA   v1
    BMI   .sx_neg@24

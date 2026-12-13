@@ -47,21 +47,54 @@ TEST_CASE("carry_const_fold folds a compare of a known constant") {
     CHECK(const_fold("Mov(Imm(0) Reg(Y) false) Compare(Reg(Y) Imm(1)) " + kRetC) ==
           expect("Mov(Imm(0) Reg(Y) false) ClearCarry " + kRetC));
   }
-  SUBCASE("not across a label, since another path may bring another Y") {
-    const std::string text =
-        R"(Mov(Imm(0) Reg(Y) false) Label(".l") Compare(Reg(Y) Imm(1)) )" + kRetC;
+  SUBCASE("not at a label that another path reaches with another Y") {
+    const std::string text = R"(Mov(Imm(0) Reg(Y) false) Branch(CS ".l") )"
+                             R"(Mov(Imm(2) Reg(Y) false) Label(".l") Compare(Reg(Y) Imm(1)) )" +
+                             kRetC;
     CHECK(const_fold(text) == expect(text));
   }
-  SUBCASE("not after the register changes") {
+  SUBCASE("at a label that every path reaches with the same Y") {
+    const std::string head = R"(Mov(Imm(2) Reg(Y) false) Branch(CS ".l") )"
+                             R"(Mov(Imm(2) Reg(Y) false) Label(".l") )";
+    CHECK(const_fold(head + "Compare(Reg(Y) Imm(1)) " + kRetC) ==
+          expect(head + "SetCarry " + kRetC));
+  }
+  SUBCASE("from what a branch on Z shows of A") {
+    // A is 0 where `LDA m; BNE` falls through.
+    const std::string head = R"(Mov(Data("m" 0) Reg(A) false) Branch(NE ".l") )";
+    const std::string tail = R"(Label(".l") Return(false false true false) )";
+    CHECK(const_fold(head + cmp(1) + tail) == expect(head + "ClearCarry " + tail));
+  }
+  SUBCASE("after the register steps, from the value it steps to") {
+    const std::string head = "Mov(Imm(0) Reg(Y) false) Inc(Reg(Y)) ";
+    CHECK(const_fold(head + "Compare(Reg(Y) Imm(1)) " + kRetC) == expect(head + "SetCarry " + kRetC));
+  }
+  SUBCASE("not after a load of a byte of memory") {
     const std::string text =
-        "Mov(Imm(0) Reg(Y) false) Inc(Reg(Y)) Compare(Reg(Y) Imm(1)) " + kRetC;
+        R"(Mov(Imm(0) Reg(Y) false) Mov(Data("m" 0) Reg(Y) false) Compare(Reg(Y) Imm(1)) )" + kRetC;
     CHECK(const_fold(text) == expect(text));
   }
-  SUBCASE("not past a store of a constant, which is written through A") {
-    // `LDA #$1F; STA arr; LDA #0; STA i; CMP #1` from yarpgen seed 900295,
-    // where the `CMP` became `SEC` from the $1F.
-    const std::string text = lda(31) + R"(Mov(Reg(A) Data("arr" 4) false) )" +
-                             R"(Mov(Imm(0) Data("i" 0) false) )" + cmp(1) + kRetC;
+  SUBCASE("from the constant a store writes through A") {
+    // `LDA #$1F; STA arr; LDA #0; STA i; CMP #1` from yarpgen seed 900295.
+    // A holds the 0 of the second load at the `CMP`.
+    const std::string head = lda(31) + R"(Mov(Reg(A) Data("arr" 4) false) )" +
+                             R"(Mov(Imm(0) Data("i" 0) false) )";
+    CHECK(const_fold(head + cmp(1) + kRetC) == expect(head + "ClearCarry " + kRetC));
+  }
+}
+
+TEST_CASE("carry_const_fold settles a branch on the carry right after SEC or CLC") {
+  const std::string tail = R"(Mov(Imm(1) Reg(A) false) Label(".l") )" + kRetC;
+  SUBCASE("one that never goes is dropped") {
+    CHECK(const_fold(R"(SetCarry Branch(CC ".l") )" + tail) == expect("SetCarry " + tail));
+    CHECK(const_fold(R"(ClearCarry Branch(CS ".l") )" + tail) == expect("ClearCarry " + tail));
+  }
+  SUBCASE("one that always goes becomes a jump") {
+    CHECK(const_fold(R"(SetCarry Branch(CS ".l") )" + tail) ==
+          expect(R"(SetCarry Jump(".l" []) )" + tail));
+  }
+  SUBCASE("not with an instruction between") {
+    const std::string text = R"(SetCarry Inc(Reg(X)) Branch(CC ".l") )" + tail;
     CHECK(const_fold(text) == expect(text));
   }
 }

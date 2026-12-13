@@ -20,50 +20,24 @@ __local_main__d2_ptr2	EQU	$A4
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__d,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__d_ptr,__local_main__23,__local_main__d_ptr_ptr,__local_main__25,__local_main__d2,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__d2_ptr,__local_main__35,__local_main__d2_ptr2,__local_main__37 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 
 main:
    SUBROUTINE
 
-   LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@0
-   LDA   #$24
-   CMP   #$24
-   BNE   .jcmp_skip@0
+   JSR   main@run0
    LDA   #$00
-   BEQ   .vthread@0
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
 .vthread@0:
    LDY   #$00
-   LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@1
-   LDA   #$24
-   CMP   #$24
-   BNE   .jcmp_skip@1
+   JSR   main@run0
    TYA
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
 .if_end@1:
    STA   __local_main__7
    STA   __local_main__2
-   LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@2
-   LDA   #$24
-   CMP   #$24
-   BNE   .jcmp_skip@2
+   JSR   main@run0
    LDA   __local_main__2
-   BNE   .jcmp_skip@2
-   TYA
    BNE   .jcmp_skip@2
    LDA   __local_main__7
    BEQ   .if_end@2
@@ -72,18 +46,10 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   TYA
    STA   __local_main__7
    STA   __local_main__2
-   LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@3
-   LDA   #$24
-   CMP   #$24
-   BNE   .jcmp_skip@3
+   JSR   main@run0
    LDA   __local_main__2
-   BNE   .jcmp_skip@3
-   TYA
    BNE   .jcmp_skip@3
    LDA   __local_main__7
    BEQ   .if_end@3
@@ -136,11 +102,9 @@ main:
    STA   __local_main__d+6
    LDA   #$40
    STA   __local_main__d+7
-   CMP   #$40
-   BNE   .jcmp_skip@7
+   SEC
    LDA   #$14
-   CMP   #$14
-   BNE   .jcmp_skip@7
+   SEC
    LDA   __local_main__d+5
    BEQ   .if_end@7
 .jcmp_skip@7:
@@ -150,11 +114,9 @@ main:
 .if_end@7:
    STA   __local_main__2
    LDA   #$40
-   CMP   #$40
-   BNE   .jcmp_skip@8
+   SEC
    LDA   #$14
-   CMP   #$14
-   BNE   .jcmp_skip@8
+   SEC
    LDA   __local_main__2
    BEQ   .if_end@9
 .jcmp_skip@8:
@@ -166,6 +128,7 @@ main:
    STA   __local_main__8
    LDA   __local_main__d_ptr+1
    STA   __local_main__9
+   LDY   #$00
    LDA   (__local_main__8),Y
    STA   __local_main__7
    INY
@@ -373,5 +336,13 @@ main:
    RTS
 .if_end@17:
    TAX
-   TXA
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDA   #$40
+   SEC
+   LDA   #$24
+   SEC
    RTS

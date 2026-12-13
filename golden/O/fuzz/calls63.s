@@ -677,9 +677,7 @@ f2:
    JSR   f4@run0
    BNE   .or_true@11
    JSR   f2@run1
-   BNE   .or_true@11
-   TYA
-   JMP   .or_end@12
+   BEQ   .or_end@12
 .or_true@11:
    LDA   #$01
 .or_end@12:
@@ -1291,11 +1289,6 @@ f0:
    ROL
    AND   #$07
    TAX
-   BEQ   .shift_done@39
-.shift_loop@38:
-   ASL   __local_f0__1
-   DEX
-   BNE   .shift_loop@38
 .shift_done@39:
    JSR   inline_str_ret
    LDA   __local_f0__1

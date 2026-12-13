@@ -275,7 +275,7 @@ f2:
    STA   __local_f2__1
    BMI   .sx_neg@11
    TYA
-   BCS   .sx_done@12
+   BEQ   .sx_done@12
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
@@ -301,7 +301,7 @@ f2:
    CMP   g0
    BNE   .cmp_true@13
    TYA
-   JMP   .cmp_end@14
+   BEQ   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:

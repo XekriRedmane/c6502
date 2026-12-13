@@ -73,6 +73,26 @@ Node Bdd::ite(Node f, Node g, Node h) {
   return r;
 }
 
+Node Bdd::restrict(Node f, const std::vector<std::int8_t>& values, std::unordered_map<Node, Node>& memo) {
+  if (f == kFalse || f == kTrue) return f;
+  const int v = nodes_[f].var;
+  // No variable at or below `v` in the order is set.
+  if (v >= static_cast<int>(values.size())) return f;
+  if (const auto it = memo.find(f); it != memo.end()) return it->second;
+  const Node lo = nodes_[f].lo;
+  const Node hi = nodes_[f].hi;
+  Node r;
+  if (values[v] < 0) {
+    const Node rlo = restrict(lo, values, memo);
+    const Node rhi = restrict(hi, values, memo);
+    r = make(v, rlo, rhi);
+  } else {
+    r = restrict(values[v] != 0 ? hi : lo, values, memo);
+  }
+  memo.emplace(f, r);
+  return r;
+}
+
 void Bdd::support(Node f, std::vector<bool>& out) const {
   std::vector<Node> stack = {f};
   std::vector<bool> visited(nodes_.size());

@@ -47,7 +47,6 @@ check_null_ptr_cast:
    RTS
 .if_end@3:
    TAX
-   TXA
    RTS
 
 check_null_ptr_cast@run0:
@@ -73,11 +72,7 @@ check_round_trip:
    SUBROUTINE
 
    LDA   #$FF
-   CMP   #$FF
-   BEQ   .if_end@4
-   LDX   #$00
-   LDA   #$05
-   RTS
+   SEC
 .if_end@4:
    LDX   #$00
    TXA

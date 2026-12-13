@@ -498,7 +498,6 @@ main:
    RTS
 .if_end@25:
    TAX
-   TXA
    RTS
 
 static_array:

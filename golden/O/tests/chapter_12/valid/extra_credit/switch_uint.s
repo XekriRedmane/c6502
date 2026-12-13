@@ -90,7 +90,6 @@ switch_on_uint:
    CMP   #$05
    BEQ   .case@1
    LDA   #$00
-   BNE   .default@4
 .vthread@1:
    CMP   #$FF
    BNE   .default@4

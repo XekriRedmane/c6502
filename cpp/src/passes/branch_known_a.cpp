@@ -1,17 +1,14 @@
 #include "passes/branch_known_a.h"
 
 #include <cstddef>
-#include <map>
 #include <optional>
-#include <set>
-#include <string>
 #include <utility>
 #include <vector>
 
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
-#include "passes/asm_operands.h"
 #include "passes/branch_to_next_drop.h"
+#include "passes/known_state.h"
 #include "passes/redundant_load_after_rmw.h"
 
 namespace c6502::passes {
@@ -24,51 +21,9 @@ using ::c6502::asdl::isa;
 
 using Instructions = std::vector<ir::Type_instruction>;
 
-// What is known before an instruction: A's value, as an `Imm` of the
-// byte or as the `ImmLabelLow` or `ImmLabelHigh` of a symbol's byte,
-// whether N and Z were set from A's value, and the k of a `CMP #k` that
-// set Z with A unchanged since.
-struct State {
-  std::optional<ir::Type_operand> a;
-  bool nz_from_a = false;
-  std::optional<int> cmp;
-  bool operator==(const State&) const = default;
-};
-
-// A point that no path reaches has no state.
-using Point = std::optional<State>;
-
-Point meet(const Point& p, const Point& q) {
-  if (!p) {
-    return q;
-  }
-  if (!q) {
-    return p;
-  }
-  return State{.a = p->a == q->a ? p->a : std::nullopt,
-               .nz_from_a = p->nz_from_a && q->nz_from_a,
-               .cmp = p->cmp == q->cmp ? p->cmp : std::nullopt};
-}
-
 std::optional<int> imm_byte(const ir::Type_operand& op) {
   if (const auto* imm = as<ir::Imm>(op)) {
     return static_cast<int>(asdl::floor_mod(imm->value, 256));
-  }
-  return std::nullopt;
-}
-
-ir::Type_operand imm_of(int k) { return ir::Imm{.value = k}; }
-
-// Returns the value that `op` puts in a register, when it's a constant
-// byte or a symbol's byte. A symbol's byte is followed only because this
-// pass runs after the last peephole sweep, whose passes fold the stores
-// of `#<sym` and `#>sym` that they see spelled out.
-std::optional<ir::Type_operand> known_value(const ir::Type_operand& op) {
-  if (const std::optional<int> k = imm_byte(op)) {
-    return imm_of(*k);
-  }
-  if (isa<ir::ImmLabelLow, ir::ImmLabelHigh>(op)) {
-    return op;
   }
   return std::nullopt;
 }
@@ -77,109 +32,11 @@ bool is_plain_memory(const ir::Type_operand& op) {
   return isa<ir::Data, ir::ZP>(op);
 }
 
-// Returns the state where Z=1 after a branch on Z in the state `s`.
-State zero_set(State s) {
-  if (s.nz_from_a) {
-    s.a = imm_of(0);
-  } else if (s.cmp) {
-    s.a = imm_of(*s.cmp);
-    s.nz_from_a = *s.cmp == 0;
-  }
-  return s;
-}
-
-// Returns the state after `ins`, which falls through, given `s` before
-// it.
-State transfer(const ir::Type_instruction& ins, const State& s, const NameSet& promised) {
-  if (const auto* call = as<ir::Call>(ins)) {
-    // A promised callee returns one byte in A, with N and Z from it.
-    return State{.nz_from_a = promised.contains(call->name)};
-  }
-  if (const auto* c = as<ir::Compare>(ins); c != nullptr && is_reg_a(c->left)) {
-    if (const std::optional<int> k = imm_byte(c->right)) {
-      return State{.a = s.a, .nz_from_a = *k == 0, .cmp = k};
-    }
-  }
-  const Effects e = effects(ins);
-  State out;
-  if ((e.writes & kLocA) == 0) {
-    out.a = s.a;
-  } else if (const auto* m = as<ir::Mov>(ins); m != nullptr && !isa<ir::Reg>(m->src)) {
-    // A constant goes into A or into memory through `LDA #k`.
-    out.a = known_value(m->src);
-  }
-  out.nz_from_a = nz_from_after(ins, kLocA, s.nz_from_a);
-  if ((e.writes & (kLocA | kLocNZ)) == 0) {
-    out.cmp = s.cmp;
-  }
-  return out;
-}
-
-bool ends_path(const ir::Type_instruction& ins) {
-  return isa<ir::Jump, ir::Return, ir::Ret, ir::JumpTable>(ins);
-}
-
-// Returns the state before each instruction of `instrs`, with none where
-// no path reaches. At a label it is the meet of the ways into it. A
-// label that a jump table or an operand names is reached from anywhere.
-std::vector<Point> states_of(const Instructions& instrs, const NameSet& promised) {
-  std::set<std::string> anywhere;
-  for (const auto& ins : instrs) {
-    if (const auto* t = as<ir::JumpTable>(ins)) {
-      for (auto& name : table_labels(*t)) {
-        anywhere.insert(std::move(name));
-      }
-    }
-    for_each_operand<true>(ins, [&](const ir::Type_operand& op) {
-      if (const auto* lo = as<ir::ImmLabelLow>(op)) {
-        anywhere.insert(lo->name);
-      } else if (const auto* hi = as<ir::ImmLabelHigh>(op)) {
-        anywhere.insert(hi->name);
-      }
-    });
-  }
-  std::map<std::string, Point> at_label;
-  std::vector<Point> states(instrs.size());
-  for (;;) {
-    std::map<std::string, Point> next;
-    const auto send = [&](const std::string& label, const Point& p) {
-      next[label] = meet(next[label], p);
-    };
-    Point cur = State{};
-    for (std::size_t i = 0; i < instrs.size(); ++i) {
-      const auto& ins = instrs[i];
-      if (const auto* l = as<ir::Label>(ins)) {
-        if (anywhere.contains(l->name)) {
-          cur = State{};
-        } else if (const auto it = at_label.find(l->name); it != at_label.end()) {
-          cur = meet(cur, it->second);
-        }
-      }
-      states[i] = cur;
-      if (!cur) {
-        continue;
-      }
-      if (const auto* b = as<ir::Branch>(ins)) {
-        const bool eq = isa<ir::EQ>(b->cond);
-        const bool ne = isa<ir::NE>(b->cond);
-        send(b->target, eq ? zero_set(*cur) : *cur);
-        cur = ne ? zero_set(*cur) : *cur;
-        continue;
-      }
-      if (const auto* j = as<ir::Jump>(ins)) {
-        send(j->target, cur);
-      }
-      if (ends_path(ins)) {
-        cur = std::nullopt;
-        continue;
-      }
-      cur = transfer(ins, *cur, promised);
-    }
-    if (next == at_label) {
-      return states;
-    }
-    at_label = std::move(next);
-  }
+// A symbol's byte is followed only because this pass runs after the last
+// peephole sweep, whose passes fold the stores of `#<sym` and `#>sym`
+// that they see spelled out.
+bool is_known_value(const ir::Type_operand& op) {
+  return isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(op);
 }
 
 // The instruction a rewrite puts in place of the old one, or none when
@@ -215,12 +72,14 @@ std::optional<ir::Type_instruction> store_through_a(const Instructions& instrs,
 // `flags_may_change`, it may also be a drop or a store that leaves N and
 // Z different, where they are dead.
 std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& labels,
-                                  std::size_t i, const State& s, bool flags_may_change) {
+                                  std::size_t i, const KnownStateAnalysis& known,
+                                  bool flags_may_change) {
+  const KnownState& s = known.before(i);
   if (const auto* c = as<ir::Compare>(instrs[i]);
-      c != nullptr && s.a && is_reg_a(c->left)) {
+      c != nullptr && known.value(s, kLocA) && is_reg_a(c->left)) {
     // With N and Z dead, `CMP #k` only sets C to A >= k.
     const std::optional<int> k = imm_byte(c->right);
-    const std::optional<int> a = imm_byte(*s.a);
+    const std::optional<int> a = known.constant(s, kLocA);
     if (k && a && flags_may_change && flags_dead_at(instrs, labels, i + 1)) {
       if (*a >= *k) {
         return Rewrite{.replacement = ir::SetCarry{}};
@@ -230,18 +89,25 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
     return std::nullopt;
   }
   const auto* m = as<ir::Mov>(instrs[i]);
-  if (m == nullptr || !s.a) {
+  if (m != nullptr && isa<ir::Reg>(m->src) && isa<ir::Reg>(m->dst) && m->src != m->dst &&
+      (is_reg_a(m->src) || is_reg_a(m->dst)) && known.holds(s, loc_of(m->dst), m->src)) {
+    // A transfer between two registers that already hold the same value
+    // changes only N and Z, which it sets from that value.
+    if ((s.nz & loc_of(m->dst)) != 0 ||
+        (flags_may_change && flags_dead_at(instrs, labels, i + 1))) {
+      return Rewrite{};
+    }
     return std::nullopt;
   }
-  const std::optional<ir::Type_operand> k = known_value(m->src);
-  if (!k || *k != *s.a) {
+  if (m == nullptr || !is_known_value(m->src) || !known.holds(s, kLocA, m->src)) {
     return std::nullopt;
   }
+  const bool nz_from_a = (s.nz & kLocA) != 0;
   if (is_reg_x(m->dst) || is_reg_y(m->dst)) {
     // The pair sets N and Z from k, and `STA m` sets neither, so the
     // flags must already hold k's or be dead.
     if (auto store = store_through_a(instrs, labels, i);
-        store && (s.nz_from_a || (flags_may_change && flags_dead_at(instrs, labels, i + 1)))) {
+        store && (nz_from_a || (flags_may_change && flags_dead_at(instrs, labels, i + 1)))) {
       return Rewrite{.next = std::move(store)};
     }
   }
@@ -259,7 +125,7 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
     replacement =
         ir::Mov{.src = ir::Reg{.reg = ir::A{}}, .dst = m->dst, .is_volatile = m->is_volatile};
   }
-  if (s.nz_from_a) {
+  if (nz_from_a) {
     return Rewrite{.replacement = std::move(replacement)};
   }
   if (flags_may_change && flags_dead_at(instrs, labels, i + 1)) {
@@ -268,21 +134,54 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
   return std::nullopt;
 }
 
+// Drops each instruction that no path reaches, drops each branch that
+// is never taken, and makes each branch that is always taken a `Jump`.
+// The analysis reaches every label that a jump table or an operand
+// names, so a label it doesn't reach is named only by code that goes
+// too. Returns whether it changed anything.
+bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
+  Instructions out;
+  out.reserve(instrs.size());
+  bool changed = false;
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    if (!known.before(i).reached) {
+      changed = true;
+      continue;
+    }
+    if (const auto* b = as<ir::Branch>(instrs[i])) {
+      if (!known.taken(i).reached) {
+        changed = true;
+        continue;
+      }
+      if (!known.after(i).reached) {
+        out.push_back(ir::Jump{.target = b->target});
+        changed = true;
+        continue;
+      }
+    }
+    out.push_back(instrs[i]);
+  }
+  if (changed) {
+    instrs = std::move(out);
+  }
+  return changed;
+}
+
 // Applies the rewrites that keep N and Z everywhere in one walk, or the
 // first rewrite that needs them dead when there is none, since the
 // states after that one no longer hold. Returns whether it changed
 // anything.
 bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_change) {
-  const std::vector<Point> states = states_of(instrs, promised);
+  const KnownStateAnalysis known(instrs, KnownStateOptions{.nz_returns = &promised});
+  if (settle_branches(instrs, known)) {
+    return true;
+  }
   const LabelMap labels(instrs);
   Instructions out;
   out.reserve(instrs.size());
   bool changed = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    std::optional<Rewrite> r;
-    if (states[i]) {
-      r = rewrite_at(instrs, labels, i, *states[i], false);
-    }
+    std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, false);
     if (r) {
       changed = true;
       if (r->replacement) {
@@ -304,10 +203,7 @@ bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_
     return false;
   }
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (!states[i]) {
-      continue;
-    }
-    if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, *states[i], true)) {
+    if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, true)) {
       if (r->next) {
         instrs[i + 1] = std::move(*r->next);
       }

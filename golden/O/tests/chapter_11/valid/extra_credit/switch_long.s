@@ -103,7 +103,6 @@ switch_on_long:
    CMP   #$64
    BEQ   .case@2
    LDA   #$00
-   BNE   .default@4
 .vthread@0:
    CMP   #$40
    BNE   .default@4
@@ -116,7 +115,6 @@ switch_on_long:
    BNE   .default@4
 .case@1:
    TAX
-   TXA
    RTS
 .case@2:
    LDX   #$00

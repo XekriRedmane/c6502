@@ -66,8 +66,7 @@ main:
    CMP   #$FA
    BNE   .jcmp_skip@1
    LDA   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@1
+   SEC
    LDA   ul
    CMP   #$18
    BEQ   .if_end@1
@@ -82,7 +81,6 @@ main:
    LDA   #$F0
    EOR   #$F0
    STA   __local_main__2
-   LDA   #$00
    EOR   #$FF
    STA   __local_main__1
    LDA   #$00
@@ -115,7 +113,6 @@ main:
    RTS
 .if_end@5:
    TAX
-   TXA
    RTS
 
 ul:

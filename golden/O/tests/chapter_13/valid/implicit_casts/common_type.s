@@ -332,7 +332,6 @@ main:
    RTS
 .if_end@7:
    TAX
-   TXA
    JSR   tern_double_result
    LDA   HARGS+23
    CMP   #$41

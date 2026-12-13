@@ -839,7 +839,6 @@ move_loop:
    RTS
 .if_end@43:
    BNE   .if_end@46
-   TAX
    LDA   #$07
    JSR   tune_player
    JSR   show_locked_msg

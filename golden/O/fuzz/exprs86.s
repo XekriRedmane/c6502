@@ -551,7 +551,6 @@ check:
    LDA   #$00
    ROL
    LDY   #$00
-   BNE   .jcmp_skip@29
    CMP   #$01
    BEQ   .if_end@22
 .jcmp_skip@29:
@@ -562,7 +561,7 @@ check:
    LDA   __local_check__14
    BMI   .sx_neg@30
    TYA
-   JMP   .sx_done@31
+   BEQ   .sx_done@31
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:

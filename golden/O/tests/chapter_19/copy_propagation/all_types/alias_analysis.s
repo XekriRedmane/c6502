@@ -83,7 +83,6 @@ target:
    ADC   #$14
    PHA
    TYA
-   ADC   #$00
    TAX
    PLA
    RTS

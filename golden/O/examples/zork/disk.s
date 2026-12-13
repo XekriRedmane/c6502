@@ -290,7 +290,6 @@ do_rwts_on_sector:
    INC   iob+4
    BCS   .loop@0_continue
 .loop@0_break:
-   TYA
    ADC   SECTORS_PER_TRACK
    STA   iob+5
    LDA   #>iob

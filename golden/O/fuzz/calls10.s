@@ -253,7 +253,7 @@ f2:
    BEQ   .cmp_true@5
 .thread@0:
    TYA
-   JMP   .cmp_end@6
+   BEQ   .cmp_end@6
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:

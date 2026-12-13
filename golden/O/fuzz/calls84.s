@@ -151,15 +151,11 @@ f4:
    CMP   __local_f4__1
    TXA
    SBC   __local_f4__2
-   LDA   #$00
-   ROL
-   BEQ   .cmp_end@7
-   SEC
+   BCC   .cmp_end@7
    PLA
    TAY
    RTS
 .cmp_end@7:
-   CLC
    PLA
    TAY
    RTS
@@ -279,7 +275,7 @@ f0:
    LDA   __local_f0__p0
    BMI   .sx_neg@21
    TYA
-   JMP   .sx_done@22
+   BEQ   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:

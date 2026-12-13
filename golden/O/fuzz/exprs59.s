@@ -420,7 +420,7 @@ check:
    LDA   v2
    BMI   .sx_neg@14
    TYA
-   JMP   .sx_done@15
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -460,7 +460,7 @@ check:
    LDA   v2
    BMI   .sx_neg@17
    TYA
-   JMP   .sx_done@18
+   BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:

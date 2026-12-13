@@ -225,10 +225,7 @@ f2:
    EOR   #$80
 .cmp_novf@9:
    ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
-   BEQ   .cmp_end@10
+   BCS   .cmp_end@10
    SEC
    RTS
 .cmp_end@10:
@@ -298,9 +295,7 @@ f0:
    ORA   g0+1
    BEQ   .and_false@8
    LDA   #$01
-   BNE   .and_end@9
 .and_false@8:
-   TYA
 .and_end@9:
    JSR   ssum
    DC.B  $C1, $FF, $00

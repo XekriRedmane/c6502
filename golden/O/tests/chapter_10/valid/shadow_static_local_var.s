@@ -87,7 +87,6 @@ main:
    STA   __zpabi_update_static_or_global__new_val_0
    LDA   #$00
    STA   __zpabi_update_static_or_global__new_val_1
-   TAX
    LDA   #$01
    JSR   update_static_or_global
    STA   __local_main__1

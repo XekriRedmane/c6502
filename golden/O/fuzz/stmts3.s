@@ -583,15 +583,9 @@ main:
    ORA   g4+1
    ORA   g4+2
    ORA   g4+3
-   BNE   .lb_skip@1
-   JMP   .if_else@3
-.lb_skip@1:
+   BEQ   .if_else@3
    LDA   #$80
-   BEQ   .lnot_true@29
    LDA   #$00
-   BEQ   .lnot_end@30
-.lnot_true@29:
-   LDA   #$01
 .lnot_end@30:
    STA   __zpabi_f12__p13_0
    LDY   #$00
@@ -631,17 +625,6 @@ main:
    AND   #$01
    STA   g2
    JMP   .if_end@2
-.loop@8_break:
-.if_end@4:
-   JSR   fin0
-   JSR   fin1
-   JSR   fin2
-   JSR   fin3
-   LDA   acc+1
-   AND   #$7F
-   TAX
-   LDA   acc
-   RTS
 .if_else@3:
    ASL   gs9+1
    LDA   gs9+2
@@ -660,6 +643,17 @@ main:
    BMI   .sx_neg@31
    LDA   #$00
    BEQ   .sx_done@32
+.loop@8_break:
+.if_end@4:
+   JSR   fin0
+   JSR   fin1
+   JSR   fin2
+   JSR   fin3
+   LDA   acc+1
+   AND   #$7F
+   TAX
+   LDA   acc
+   RTS
 .sx_neg@31:
    LDA   #$FF
 .sx_done@32:

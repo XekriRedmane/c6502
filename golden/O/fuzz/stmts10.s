@@ -446,19 +446,8 @@ main:
    ORA   __local_main__0
    BEQ   .if_end@3
    LDX   #$00
-   BEQ   .loop@8_continue
-.main@rot@0:
-   ORA   #$00
-   BNE   .loop@8_break
-   LDX   __local_main__0
 .loop@8_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_main__0
-   CPX   #$01
-   BCC   .main@rot@0
-.loop@8_break:
+   INX
 .if_end@3:
    JSR   fin0
    JSR   fin1

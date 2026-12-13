@@ -159,16 +159,9 @@ test_add_constant_to_pointer:
    LDA   __local_test_add_constant_to_pointer__4
    BNE   .clear@0
    LDY   #$00
-   CMP   #$00
-   BNE   .thread@0
-   TYA
-   BNE   .thread@0
+   SEC
    LDA   #$0D
-   CMP   #$0D
-   BEQ   .cmp_true@0
-.thread@0:
-   TYA
-   JMP   .cmp_end@1
+   SEC
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -206,7 +199,7 @@ test_add_negative_index:
    BEQ   .cmp_true@3
 .thread@1:
    TYA
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -242,14 +235,12 @@ test_add_pointer_to_int:
    CMP   __local_test_add_pointer_to_int__0
    BNE   .and_false@2
    TYA
-   BNE   .and_false@2
    LDA   #$63
-   CMP   #$63
-   BNE   .and_false@2
+   SEC
    JMP   test_add_pointer_to_int@tail0
 .and_false@2:
    TYA
-   LDX   #$00
+   TAX
    RTS
 
 test_add_different_index_types:
@@ -669,9 +660,7 @@ test_subtract_negative_index:
 
    LDY   #$67
    LDA   #$00
-   BNE   .cmp_end@16
    CPY   #$67
-   BNE   .cmp_end@16
    LDA   #$01
 .cmp_end@16:
    LDX   #$00

@@ -541,7 +541,6 @@ f0:
    STA   $82
    LDA   #$00
    STA   $81
-   BNE   .cmp_true@14
 .vthread@0:
    LDA   $C0
    LDX   #$00

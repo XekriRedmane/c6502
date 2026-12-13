@@ -286,7 +286,7 @@ f3:
    LDA   __local_f3__compound_literal_1
    BMI   .sx_neg@11
    TXA
-   JMP   .sx_done@12
+   BEQ   .sx_done@12
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:

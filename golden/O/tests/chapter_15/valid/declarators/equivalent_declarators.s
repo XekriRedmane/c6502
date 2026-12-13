@@ -60,7 +60,7 @@ test_arr:
    LDA   __local_test_arr__i_1
    BMI   .sx_neg@0
    TYA
-   JMP   .sx_done@1
+   BEQ   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
@@ -252,7 +252,6 @@ main:
    RTS
 .if_end@8:
    TAX
-   TXA
    RTS
 
 arr:

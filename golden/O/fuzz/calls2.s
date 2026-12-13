@@ -108,7 +108,7 @@ f2:
    CMP   __local_f2__0
    BNE   .cmp_true@3
    TYA
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:

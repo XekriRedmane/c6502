@@ -43,7 +43,6 @@ main:
    CLC
    ADC   #$0A
    STA   x
-   BCC   .carry_inc@0
    INC   x+1
    BNE   .carry_inc@0
    INC   x+2

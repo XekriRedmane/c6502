@@ -458,7 +458,7 @@ f0:
    LDA   __local_f0__l0_1
    BMI   .sx_neg@14
    TYA
-   JMP   .sx_done@15
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:

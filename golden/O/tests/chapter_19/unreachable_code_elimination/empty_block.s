@@ -46,7 +46,6 @@ main:
    LDA   #$00
    STA   __zpabi_target__y_0
    STA   __zpabi_target__y_1
-   TAX
    JSR   target
    STA   __local_main__1
    TXA

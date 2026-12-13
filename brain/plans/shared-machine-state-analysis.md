@@ -78,12 +78,16 @@ carry_branch_fold, and bcd_in_place take the memory an instruction
 reads or writes from them.
 
 Still to do in steps 2 and 3:
-- The passes that still compare operands with `may_alias` themselves.
-  copy_first, asm_remat, and transfer_pm1_store compare two stores'
-  destinations, or a store's destination behind a list of the kinds
-  they allow. branch_value_thread, carry_recompute, rotate_loop_test,
-  redundant_load, and pointer_self_store follow values in memory, and
-  belong with step 4's memory facts.
+- The passes that still follow values in memory with `may_alias`
+  themselves. branch_value_thread keeps facts that a byte differs from
+  a constant, which KnownStateAnalysis has no form for, and its
+  threading of `CMP #1; BEQ; CMP #2; BEQ` chains depends on them.
+  memory_value_propagation follows a slot that copies an `abs,X`
+  element with X's identity, a stable pointer pair in DPTR, and the
+  bytes a callee may write from call summaries, which the analysis
+  doesn't. redundant_load runs its own dataflow of the operands each
+  register mirrors, with a dozen rewrites on it, and hasn't been
+  examined for a move yet.
 - A stage for forms before register allocation, such as
   `Compare(Pseudo, Pseudo)`, which the emitter rejects. Until then the
   register allocator and `apply_coloring` read registers with
@@ -103,24 +107,28 @@ Still to do in steps 2 and 3:
 analyses, and only their questions about instruction effects go to
 the table.
 
-Step 4 is in part done, for registers and flags only.
 cpp/src/passes/known_state.h gives `KnownStateAnalysis`, which follows
 the constants and symbol bytes in A, X, and Y, which registers are
-equal, C, V, N, and Z, and which register N and Z reflect, with no
-memory facts. cpp/tests/test_known_state.cpp proves its transfer
-function on the 371 emitted forms with the symbolic 6502, and its
-branch refinement and join, and refutes ten wrong versions of them.
-`carry_const_fold`, `branch_known_a`, `carry_known`, and `short_jumps`
-take their facts from it. `branch_known_a` also settles the branches
-whose flags it knows and drops the code that no run reaches, and
-drops a transfer between registers that already hold the same value.
+equal, C, V, N, and Z, which register N and Z reflect, and up to
+`kMaxMemFacts` (24) facts about bytes of memory: a byte's value, the
+registers and other bytes that hold the same value, and the bit of it
+that C holds. cpp/tests/test_known_state.cpp proves its transfer
+function, memory facts included, on the emitted forms with the
+symbolic 6502, and its branch refinement and join, and refutes wrong
+versions of them. `carry_const_fold`, `branch_known_a`, `carry_known`,
+`short_jumps`, `mem_const_prop`, `carry_recompute`,
+`pointer_self_store`, `transfer_pm1_store`, and `rotate_loop_test`
+take their facts from it. `copy_first` and `asm_remat` take their
+store checks from `writes_memory` with the unit's pointer proof.
 
 Still to do in step 4:
-- Memory facts. `mem_const_prop` and `memory_value_propagation` stay
-  as they are until the analysis has them. `mem_const_prop`'s value of
-  A comes from its memory facts, since a store records A's value for
-  the byte and a substitution turns `LDA m` into `LDA #k` partway
-  through a block, so a move of A alone would lose facts.
+- The cap of 24 memory facts drops facts in functions with many frame
+  or pointer stores. Raising it to 64 made golden/unopt 18.8 KB
+  smaller, and its cost in compile time hasn't been measured.
+- A pass that leaves an instruction at an unreached point as it is
+  keeps dead code unrewritten in the unoptimized build, which has no
+  pass that drops unreachable code. Deciding more branches made
+  golden/unopt 3 KB larger that way.
 - `short_jumps` turns a `JMP` after an `LDY #k` that Y already holds
   into a branch, and `y_peephole` then keeps the `LDY` for the branch,
   a byte more than the `JMP` with the `LDY` dropped (calls48, stmts59,

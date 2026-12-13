@@ -85,7 +85,8 @@ void splice(Instructions& instrs, std::size_t begin, std::size_t end,
 bool rewrite_index_steps(Instructions& instrs, const AsmContext& ctx) {
   std::vector<std::pair<std::size_t, Instructions>> edits;
   {
-    const KnownStateAnalysis known(instrs, KnownStateOptions{.ctx = &ctx});
+    // Built at the first match, since most functions have none.
+    std::optional<KnownStateAnalysis> known;
     std::size_t i = 0;
     while (i + 3 < instrs.size()) {
       const auto* load = as<ir::Mov>(instrs[i]);
@@ -100,7 +101,10 @@ bool rewrite_index_steps(Instructions& instrs, const AsmContext& ctx) {
       const ir::Type_operand reg = move->dst;
       const Locs held = isa<ir::X>(std::get<ir::Reg>(reg).reg) ? kLocX : kLocY;
       const std::size_t after = i + 4;
-      if (!(known.holds(known.before(i), held, load->src) && a_dead_at(instrs, after) &&
+      if (!known) {
+        known.emplace(instrs, KnownStateOptions{.ctx = &ctx});
+      }
+      if (!(known->holds(known->before(i), held, load->src) && a_dead_at(instrs, after) &&
             c_dead_at(instrs, after) && v_dead_at(instrs, after))) {
         ++i;
         continue;

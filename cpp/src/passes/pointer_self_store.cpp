@@ -51,6 +51,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 #include "passes/known_state.h"
 #include "passes/slot_prefix.h"
 
@@ -130,6 +131,17 @@ std::optional<ir::Mov> reload(const ir::Function& fn, const LabelMap& labels, st
 
 void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs, const AsmContext& ctx) {
   const auto& instrs = fn.instructions;
+  // Both rewrites need a byte read or written through a pointer, and
+  // most functions have none, which saves building the analysis.
+  bool through_pointer = false;
+  for (const auto& instr : instrs) {
+    for_each_operand<true>(instr, [&](const ir::Type_operand& op) {
+      through_pointer = through_pointer || isa<ir::IndirectZp>(op);
+    });
+  }
+  if (!through_pointer) {
+    return;
+  }
   const MayAliasOptions alias{.zp_slot_symbols = &zp_addrs};
   std::vector<ir::Type_instruction> out;
   bool changed = false;

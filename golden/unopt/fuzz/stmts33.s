@@ -988,7 +988,6 @@ f9:
    LDY   #$34
    STA   (FP),Y
    STA   @3.s13
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00

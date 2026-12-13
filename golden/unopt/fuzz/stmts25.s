@@ -2389,16 +2389,14 @@ f23:
    STA   (FP),Y
    LDY   #$56
    STA   (FP),Y
+   STA   @16.s30+1
    LDY   #$53
    LDA   (FP),Y
    LDY   #$55
    STA   (FP),Y
    STA   @16.s30
-   INY
-   LDA   (FP),Y
-   STA   @16.s30+1
    LDA   #<ga6
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #>ga6
    INY

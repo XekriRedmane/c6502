@@ -1960,26 +1960,14 @@ f21:
    LDY   #$2A
    LDA   (FP),Y
    STA   @10.s27
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   @10.s27+1
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+2
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+3
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   @10.s27+2
+   STY   @10.s27+3
    STA   @10.s27+4
-   INY
-   LDA   (FP),Y
    STA   @10.s27+5
-   INY
-   LDA   (FP),Y
    STA   @10.s27+6
-   INY
-   LDA   (FP),Y
    STA   @10.s27+7
    LDY   #$13
    LDA   (FP),Y
@@ -2020,7 +2008,8 @@ f21:
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   ADC   #$00
+   LDY   #$39
+   ADC   (FP),Y
    LDY   #$3B
    STA   (FP),Y
    LDY   #$3D
@@ -2401,30 +2390,16 @@ f21:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   @10.s27+1
+   STA   @10.s27+2
+   STA   @10.s27+3
+   STA   @10.s27+4
+   STA   @10.s27+5
+   STA   @10.s27+6
+   STA   @10.s27+7
    LDY   #$75
    LDA   (FP),Y
    STA   @10.s27
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+1
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+2
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+3
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+4
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+5
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+6
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+7
    JMP   .if_end@1
 .if_else@2:
    LDA   gp11
@@ -2580,30 +2555,16 @@ f21:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   @10.s27+1
+   STA   @10.s27+2
+   STA   @10.s27+3
+   STA   @10.s27+4
+   STA   @10.s27+5
+   STA   @10.s27+6
+   STA   @10.s27+7
    LDY   #$98
    LDA   (FP),Y
    STA   @10.s27
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+1
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+2
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+3
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+4
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+5
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+6
-   INY
-   LDA   (FP),Y
-   STA   @10.s27+7
 .switch@13_break:
    LDA   gp11
    STA   DPTR

@@ -1691,7 +1691,7 @@ f14:
    LDA   @9.s18+1
    INY
    STA   (FP),Y
-   LDA   @9.s18+1
+   ORA   #$00
    BMI   .sx_neg@30
    LDA   #$00
    JMP   .sx_done@31

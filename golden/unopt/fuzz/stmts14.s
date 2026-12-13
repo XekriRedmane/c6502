@@ -1168,21 +1168,11 @@ f8:
    LDA   @4.s14
    INY
    STA   (FP),Y
-   LDA   @4.s14+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @4.s14
-   INY
-   LDA   (FP),Y
-   STA   @4.s14+1
-   DEY
-   LDA   (FP),Y
    LDY   #$60
    STA   (FP),Y
+   LDA   @4.s14+1
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$61
    STA   (FP),Y
    ORA   #$00

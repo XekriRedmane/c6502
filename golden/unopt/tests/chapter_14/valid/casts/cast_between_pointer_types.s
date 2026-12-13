@@ -28,22 +28,18 @@ check_null_ptr_cast:
    LDA   @0.long_ptr
    LDY   #$01
    STA   (FP),Y
-   LDA   @0.long_ptr+1
-   INY
-   STA   (FP),Y
-   LDA   @0.long_ptr
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   @0.long_ptr+1
-   INY
+   DEY
+   STA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$06
    STA   (FP),Y
    LDA   @0.long_ptr
-   INY
+   DEY
    STA   (FP),Y
-   LDA   @0.long_ptr+1
-   INY
-   STA   (FP),Y
-   LDA   @0.long_ptr
    ORA   @0.long_ptr+1
    BEQ   .if_end@0
    LDX   #$00
@@ -60,7 +56,7 @@ check_null_ptr_cast:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$07
    LDA   (FP),Y
    TAX
    INY

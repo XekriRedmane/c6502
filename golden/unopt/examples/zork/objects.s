@@ -1668,14 +1668,12 @@ attr_ptr_and_mask:
    TXA
    INY
    STA   (FP),Y
+   STA   attr_ptr+1
    DEY
    LDA   (FP),Y
    STA   attr_ptr
-   INY
-   LDA   (FP),Y
-   STA   attr_ptr+1
    LDA   OPERANDS+2
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -1741,12 +1739,10 @@ attr_ptr_and_mask:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   attr_ptr+1
    DEY
    LDA   (FP),Y
    STA   attr_ptr
-   INY
-   LDA   (FP),Y
-   STA   attr_ptr+1
 .if_end@4:
    LDA   #$01
    STA   attr_mask
@@ -1807,12 +1803,10 @@ attr_ptr_and_mask:
    STA   (FP),Y
    ROL
    STA   (FP),Y
+   STA   attr_mask+1
    DEY
    LDA   (FP),Y
    STA   attr_mask
-   INY
-   LDA   (FP),Y
-   STA   attr_mask+1
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$21
@@ -1885,6 +1879,8 @@ attr_ptr_and_mask:
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
+   LDY   #$30
+   ORA   (FP),Y
    LDY   #$32
    STA   (FP),Y
    TAX
@@ -2403,15 +2399,12 @@ get_property_ptr:
    ADC   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   STA   props+1
    DEY
    LDA   (FP),Y
    STA   props
-   INY
-   LDA   (FP),Y
-   STA   props+1
-   LDA   props
    CLC
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   props+1
    ADC   #$00
@@ -2454,9 +2447,10 @@ get_property_ptr:
    ADC   #$01
    LDY   #$28
    STA   (FP),Y
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
    ADC   #$00
-   INY
+   LDY   #$29
    STA   (FP),Y
    DEY
    LDA   (FP),Y

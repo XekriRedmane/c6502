@@ -1043,7 +1043,6 @@ f7:
    LDY   #$58
    STA   (FP),Y
    STA   @4.s13
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1063,35 +1062,20 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$4F
-   LDA   (FP),Y
    LDY   #$5B
-   ORA   (FP),Y
+   LDA   (FP),Y
    LDY   #$5F
    STA   (FP),Y
-   LDY   #$50
-   LDA   (FP),Y
-   LDY   #$60
-   STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$61
-   STA   (FP),Y
-   LDY   #$52
-   LDA   (FP),Y
-   LDY   #$62
-   STA   (FP),Y
-   LDY   #$5F
-   LDA   (FP),Y
    STA   HARGS+8
+   LDA   #$00
    INY
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
 
    ; epilogue

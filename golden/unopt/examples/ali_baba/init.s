@@ -664,7 +664,6 @@ start_border_passes:
    LDY   #$06
    STA   (FP),Y
    STA   border_anim_index
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1178,7 +1177,6 @@ border_anim_step:
    LDA   border_pass
    LDY   #$15
    STA   (FP),Y
-   LDA   border_pass
    SEC
    SBC   #$01
    INY

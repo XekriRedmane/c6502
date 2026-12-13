@@ -40,6 +40,11 @@
 //     function's own `__local_` slots whose address it doesn't take,
 //     when the options name them, since no pointer to such a slot is
 //     formed.
+//   * A Frame or Stack byte, or an IndexedData on another name, and a
+//     name of the pointer proof don't alias either. FP and SSP are
+//     pointers into the soft stack, and an indexed access adds the index
+//     to its own object's address, which C's indexing keeps inside that
+//     object.
 //   * Indirect and Indirect alias when their offsets are equal (both
 //     through DPTR).
 //   * IndirectZp and IndirectZp alias when they have the same base and
@@ -75,6 +80,8 @@
 
 #include <algorithm>
 #include <optional>
+#include <string>
+#include <tuple>
 
 #include "passes/asm_operands.h"
 #include "passes/slot_prefix.h"
@@ -315,6 +322,22 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   }
   if (is_indirect(b) && xa != nullptr && ctx.in_pointer_proof(xa->name)) {
     return false;
+  }
+  // A frame or soft-stack byte is reached through FP or SSP, which are
+  // pointers into the soft stack, and an indexed access to another object
+  // adds the index to that object's address. Neither reaches an object
+  // of the pointer proof.
+  for (const auto& [p, d, x] : {std::tuple{&a, db, xb}, std::tuple{&b, da, xa}}) {
+    const std::string* name = d != nullptr ? &d->name : x != nullptr ? &x->name : nullptr;
+    if (name == nullptr || !ctx.in_pointer_proof(*name)) {
+      continue;
+    }
+    if (isa<ir::Frame, ir::Stack>(*p)) {
+      return false;
+    }
+    if (const auto* other = as<ir::IndexedData>(*p); other != nullptr && other->name != *name) {
+      return false;
+    }
   }
   // IndirectZp / IndirectZpY vs Data(runtime symbol). These forms go
   // through an explicit zero-page base, never through DPTR, so they

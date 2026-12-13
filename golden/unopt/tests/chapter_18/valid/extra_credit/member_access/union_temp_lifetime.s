@@ -38,14 +38,11 @@ get_flag:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   @0.flag+1
    DEY
    LDA   (FP),Y
    STA   @0.flag
-   INY
-   LDA   (FP),Y
-   STA   @0.flag+1
-   TAX
-   LDA   @0.flag
+   LDX   @0.flag+1
 
    ; epilogue
    PHA
@@ -58,7 +55,7 @@ get_flag:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY

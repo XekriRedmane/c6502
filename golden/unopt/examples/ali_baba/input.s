@@ -5353,7 +5353,6 @@ slot_inc:
    LDA   slot_number
    LDY   #$09
    STA   (FP),Y
-   LDA   slot_number
    CLC
    ADC   #$01
    INY
@@ -5430,7 +5429,6 @@ slot_dec:
    LDA   slot_number
    LDY   #$05
    STA   (FP),Y
-   LDA   slot_number
    SEC
    SBC   #$01
    INY

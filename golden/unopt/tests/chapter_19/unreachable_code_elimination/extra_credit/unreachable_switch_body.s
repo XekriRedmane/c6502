@@ -131,12 +131,10 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @1.x+1
    DEY
    LDA   (FP),Y
    STA   @1.x
-   INY
-   LDA   (FP),Y
-   STA   @1.x+1
 .case@4:
    LDA   @1.x
    CLC
@@ -147,12 +145,10 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @1.x+1
    DEY
    LDA   (FP),Y
    STA   @1.x
-   INY
-   LDA   (FP),Y
-   STA   @1.x+1
 .default@5:
    LDA   @1.x
    STA   HARGS
@@ -166,14 +162,10 @@ target:
    LDA   HARGS+4
    LDY   #$12
    STA   (FP),Y
+   STA   @1.x
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @1.x
-   INY
-   LDA   (FP),Y
    STA   @1.x+1
    LDY   #$01
    LDA   (FP),Y

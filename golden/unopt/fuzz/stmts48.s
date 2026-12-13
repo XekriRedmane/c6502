@@ -2233,14 +2233,10 @@ f21:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @15.s26
-   INY
-   LDA   (FP),Y
    STA   @15.s26+1
    DEY
    LDA   (FP),Y
+   STA   @15.s26
    LDY   #$47
    STA   (FP),Y
    DEY

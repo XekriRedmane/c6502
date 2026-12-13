@@ -1502,12 +1502,10 @@ iris_wipe_step:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   row_minus_x+1
    DEY
    LDA   (FP),Y
    STA   row_minus_x
-   INY
-   LDA   (FP),Y
-   STA   row_minus_x+1
    LDA   #$58
    STA   row_minus_y
    STA   row_plus_y
@@ -1531,12 +1529,10 @@ iris_wipe_step:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   row_plus_x+1
    DEY
    LDA   (FP),Y
    STA   row_plus_x
-   INY
-   LDA   (FP),Y
-   STA   row_plus_x+1
    LDY   #$72
    LDA   (FP),Y
    LDY   #$14
@@ -2016,14 +2012,12 @@ iris_wipe_step:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   row_minus_x+1
    DEY
    LDA   (FP),Y
    STA   row_minus_x
-   INY
-   LDA   (FP),Y
-   STA   row_minus_x+1
    LDA   #<col_plus_x
-   INY
+   LDY   #$5A
    STA   (FP),Y
    LDA   #>col_plus_x
    INY
@@ -2081,12 +2075,10 @@ iris_wipe_step:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   row_plus_x+1
    DEY
    LDA   (FP),Y
    STA   row_plus_x
-   INY
-   LDA   (FP),Y
-   STA   row_plus_x+1
 .if_end@10:
    LDY   #$03
    LDA   (FP),Y
@@ -2135,14 +2127,12 @@ iris_wipe_step:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   row_minus_y+1
    DEY
    LDA   (FP),Y
    STA   row_minus_y
-   INY
-   LDA   (FP),Y
-   STA   row_minus_y+1
    LDA   row_plus_y
-   INY
+   LDY   #$6A
    STA   (FP),Y
    LDA   row_plus_y+1
    INY
@@ -2156,14 +2146,12 @@ iris_wipe_step:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   row_plus_y+1
    DEY
    LDA   (FP),Y
    STA   row_plus_y
-   INY
-   LDA   (FP),Y
-   STA   row_plus_y+1
    LDA   #<col_minus_y
-   INY
+   LDY   #$6E
    STA   (FP),Y
    LDA   #>col_minus_y
    INY
@@ -2698,7 +2686,6 @@ show_anim_line:
    LDA   anim_count
    LDY   #$3B
    STA   (FP),Y
-   LDA   anim_count
    CLC
    ADC   #$01
    INY

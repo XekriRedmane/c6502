@@ -892,27 +892,19 @@ f9:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
    LDY   #$15
-   AND   (FP),Y
+   LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$16
    AND   (FP),Y
    LDY   #$1A
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$1B
+   INY
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$1C
+   INY
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y

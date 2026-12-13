@@ -1763,7 +1763,6 @@ f17:
    LDY   #$53
    STA   (FP),Y
    STA   @11.s26
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00

@@ -1266,14 +1266,12 @@ f8:
    SBC   (FP),Y
    LDY   #$58
    STA   (FP),Y
-   LDY   #$4D
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$51
    SBC   (FP),Y
    LDY   #$59
    STA   (FP),Y
-   LDY   #$4E
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$52
    SBC   (FP),Y
    LDY   #$5A
@@ -1398,14 +1396,19 @@ f8:
    EOR   #$01
    LDY   #$76
    STA   (FP),Y
-   LDA   #$0A
-   INY
+   DEY
+   LDA   (FP),Y
+   LDY   #$77
    STA   (FP),Y
-   LDA   #$00
-   INY
+   DEY
+   LDA   (FP),Y
+   SEC
+   SBC   #$01
+   LDY   #$78
    STA   (FP),Y
    TAX
-   LDA   #$0A
+   DEY
+   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -1418,7 +1421,7 @@ f8:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$79
    LDA   (FP),Y
    TAX
    INY
@@ -1876,20 +1879,10 @@ f12:
    INY
    LDA   (FP),Y
    STA   @5.s15+2
-   INY
-   LDA   (FP),Y
    STA   @5.s15+3
-   INY
-   LDA   (FP),Y
    STA   @5.s15+4
-   INY
-   LDA   (FP),Y
    STA   @5.s15+5
-   INY
-   LDA   (FP),Y
    STA   @5.s15+6
-   INY
-   LDA   (FP),Y
    STA   @5.s15+7
    JMP   .switch@1_break
 .default@6:

@@ -1039,22 +1039,16 @@ f7:
    LDA   (FP),Y
    ROL
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @5.s13
-   INY
-   LDA   (FP),Y
    STA   @5.s13+1
-   DEY
-   LDA   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
+   LDY   #$27
+   LDA   (FP),Y
+   STA   @5.s13
+   LDY   #$29
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$2B
    STA   (FP),Y
    INY
    STA   (FP),Y

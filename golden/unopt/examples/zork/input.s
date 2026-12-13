@@ -528,7 +528,6 @@ read_line:
    STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -1544,7 +1543,6 @@ skip_separators:
    LDA   input_ptr
    INY
    STA   (FP),Y
-   LDA   input_ptr
    CLC
    ADC   #$01
    INY
@@ -1553,7 +1551,6 @@ skip_separators:
    LDA   input_count
    INY
    STA   (FP),Y
-   LDA   input_count
    SEC
    SBC   #$01
    INY
@@ -1562,7 +1559,6 @@ skip_separators:
    LDA   char_count
    INY
    STA   (FP),Y
-   LDA   char_count
    CLC
    ADC   #$01
    INY
@@ -4351,14 +4347,12 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   text+1
    DEY
    LDA   (FP),Y
    STA   text
-   INY
-   LDA   (FP),Y
-   STA   text+1
    LDA   OPERANDS+2
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
@@ -4378,12 +4372,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$0C
    STA   (FP),Y
+   STA   parse+1
    DEY
    LDA   (FP),Y
    STA   parse
-   INY
-   LDA   (FP),Y
-   STA   parse+1
    JSR   read_line
    LDY   #$0D
    STA   (FP),Y
@@ -4773,7 +4765,6 @@ instr_sread:
    LDA   char_count
    LDY   #$4E
    STA   (FP),Y
-   LDA   char_count
    CLC
    ADC   #$01
    INY
@@ -4782,7 +4773,6 @@ instr_sread:
    LDA   input_count
    INY
    STA   (FP),Y
-   LDA   input_count
    SEC
    SBC   #$01
    INY
@@ -4791,7 +4781,6 @@ instr_sread:
    LDA   input_ptr
    INY
    STA   (FP),Y
-   LDA   input_ptr
    CLC
    ADC   #$01
    INY
@@ -4841,7 +4830,6 @@ instr_sread:
    LDA   input_ptr
    INY
    STA   (FP),Y
-   LDA   input_ptr
    CLC
    ADC   #$01
    INY
@@ -4850,7 +4838,6 @@ instr_sread:
    LDA   input_count
    INY
    STA   (FP),Y
-   LDA   input_count
    SEC
    SBC   #$01
    INY
@@ -4993,7 +4980,6 @@ instr_sread:
    LDA   input_count
    LDY   #$74
    STA   (FP),Y
-   LDA   input_count
    SEC
    SBC   #$01
    INY
@@ -5002,7 +4988,6 @@ instr_sread:
    LDA   char_count
    INY
    STA   (FP),Y
-   LDA   char_count
    CLC
    ADC   #$01
    INY
@@ -5011,7 +4996,6 @@ instr_sread:
    LDA   input_ptr
    INY
    STA   (FP),Y
-   LDA   input_ptr
    CLC
    ADC   #$01
    INY

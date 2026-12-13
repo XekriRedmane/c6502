@@ -1088,12 +1088,10 @@ f7:
 .sx_done@9:
    INY
    STA   (FP),Y
+   STA   @4.s14+1
    DEY
    LDA   (FP),Y
    STA   @4.s14
-   INY
-   LDA   (FP),Y
-   STA   @4.s14+1
    JMP   .if_end@0
 .if_else@1:
    LDA   #$FF

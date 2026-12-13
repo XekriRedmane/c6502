@@ -1930,7 +1930,7 @@ f14:
    LDA   @9.s20
    INY
    STA   (FP),Y
-   LDA   @9.s20
+   ORA   #$00
    BMI   .sx_neg@30
    LDA   #$00
    JMP   .sx_done@31

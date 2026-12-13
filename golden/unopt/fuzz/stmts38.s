@@ -1551,15 +1551,10 @@ f10:
    ORA   #$05
    LDY   #$79
    STA   (FP),Y
+   STA   @1.s13
    LDA   @1.s13+1
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @1.s13
-   INY
-   LDA   (FP),Y
-   STA   @1.s13+1
    LDA   z6
    INY
    STA   (FP),Y
@@ -1795,7 +1790,7 @@ f16:
    LDA   @7.s19
    LDY   #$1F
    STA   (FP),Y
-   LDA   @7.s19
+   ORA   #$00
    BMI   .sx_neg@31
    LDA   #$00
    JMP   .sx_done@32

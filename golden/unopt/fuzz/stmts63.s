@@ -1018,22 +1018,16 @@ f7:
    ADC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @3.s12
-   INY
-   LDA   (FP),Y
    STA   @3.s12+1
-   DEY
-   LDA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$33
    STA   (FP),Y
+   LDY   #$30
+   LDA   (FP),Y
+   STA   @3.s12
+   LDY   #$32
+   STA   (FP),Y
    LDA   #$07
-   INY
+   LDY   #$34
    STA   (FP),Y
    LDA   #$00
    INY

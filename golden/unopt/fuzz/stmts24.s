@@ -1150,7 +1150,6 @@ f6:
    LDY   #$57
    STA   (FP),Y
    STA   @3.s12
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    ORA   #$00
@@ -1249,7 +1248,6 @@ f6:
    LDA   @3.s12
    LDY   #$67
    STA   (FP),Y
-   LDA   @3.s12
    CLC
    ADC   #$01
    INY

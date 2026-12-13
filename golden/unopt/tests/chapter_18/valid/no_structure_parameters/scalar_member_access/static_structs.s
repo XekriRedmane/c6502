@@ -387,12 +387,10 @@ test_static_local_pointer:
    TXA
    INY
    STA   (FP),Y
+   STA   @10.struct_ptr+1
    DEY
    LDA   (FP),Y
    STA   @10.struct_ptr
-   INY
-   LDA   (FP),Y
-   STA   @10.struct_ptr+1
    JMP   .if_end@4
 .if_else@5:
    LDA   @10.struct_ptr

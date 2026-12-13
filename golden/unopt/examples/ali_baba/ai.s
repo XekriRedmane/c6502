@@ -4691,12 +4691,10 @@ display_shop:
    ADC   #$00
    LDY   #$13
    STA   (FP),Y
+   STA   shop+1
    DEY
    LDA   (FP),Y
    STA   shop
-   INY
-   LDA   (FP),Y
-   STA   shop+1
    LDY   #$1F
    LDA   (FP),Y
    CLC

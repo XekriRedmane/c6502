@@ -239,7 +239,7 @@ main:
    LDA   @0.sc
    INY
    STA   (FP),Y
-   LDA   @0.sc
+   ORA   #$00
    BMI   .sx_neg@10
    LDA   #$00
    JMP   .sx_done@11

@@ -924,14 +924,10 @@ f12:
    ADC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @3.s17
-   INY
-   LDA   (FP),Y
    STA   @3.s17+1
    DEY
    LDA   (FP),Y
+   STA   @3.s17
    LDY   #$1D
    STA   (FP),Y
    LDA   #<gs9

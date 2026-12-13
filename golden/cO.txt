@@ -7411,10 +7411,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 5b28a5aac93a99bc7ca44d572b059018980780e2ab7afb2964bcff5600ed2456 4524
-file prog_t sha256 efe7fa6203c0aee49cde0a330bb5e8d9870f7732683f89a785db79c243b241d0 6268
+file prog sha256 23a38d5ac09a9c7ffbe4781adde10fc3eeeb036ff577c5f3eb7de5ed8c35b8ab 4476
+file prog_t sha256 c546aa09c3bda53db6f91e235dfc7bd7e26b39a295674bccc2cb6eafee49ee01 6224
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 972219d4c576563f99b3e1d13a8781dbe887a17e52fa141c298190fd088ff4a1 22976
+file unit.o sha256 3e596d602ac0015684d3c246d4ef6af36afc6405e0590c10f89231b5e10f9b15 22268
 end
 job tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/struct_copy/stack_clobber.c", "-c", "-O", "-o", "unit.o"]

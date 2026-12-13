@@ -1308,7 +1308,6 @@ f8:
    LDY   #$83
    STA   (FP),Y
    STA   @4.s15
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1344,6 +1343,8 @@ f8:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .switch@3_break
 .case@9:
 .switch@3_break:

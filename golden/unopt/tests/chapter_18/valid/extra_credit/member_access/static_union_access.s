@@ -31,14 +31,12 @@ main:
    LDA   #>my_union
    INY
    STA   (FP),Y
+   STA   union_ptr+1
    DEY
    LDA   (FP),Y
    STA   union_ptr
-   INY
-   LDA   (FP),Y
-   STA   union_ptr+1
    LDA   #<my_union
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #>my_union
    INY

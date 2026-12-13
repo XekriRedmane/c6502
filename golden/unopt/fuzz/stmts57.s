@@ -1514,14 +1514,10 @@ f14:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @8.s21
-   INY
-   LDA   (FP),Y
    STA   @8.s21+1
    DEY
    LDA   (FP),Y
+   STA   @8.s21
    STA   ga7+12
    INY
    LDA   (FP),Y

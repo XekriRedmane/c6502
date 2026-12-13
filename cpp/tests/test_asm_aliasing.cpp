@@ -226,6 +226,19 @@ TEST_CASE("asm_aliasing: TestIndexedStaticAgainstPointer::test_pointer_proof") {
   CHECK_FALSE(alias(through, row, proof));
 }
 
+TEST_CASE("asm_aliasing: the frame, the soft stack, and another object's index don't reach an object of the pointer proof") {
+  const AsmContext proof = kCtx.with_pointer_proof({"T@lo"});
+  for (const ir::Type_operand& t : {data("T@lo", 3), idata("T@lo")}) {
+    for (const ir::Type_operand& other : {frame(3), stack(3), idata("other"), idata("other", 0, ir::Y{})}) {
+      CHECK(alias(t, other));
+      CHECK_FALSE(alias(t, other, proof));
+      CHECK_FALSE(alias(other, t, proof));
+    }
+  }
+  // An index on the object itself may reach any of its bytes.
+  CHECK(alias(data("T@lo", 3), idata("T@lo"), proof));
+}
+
 namespace {
 
 // The context of `TestUserZeroPageObjectAgainstIndexed`'s `setUp`, with

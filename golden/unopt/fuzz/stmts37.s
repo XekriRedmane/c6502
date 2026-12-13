@@ -2648,15 +2648,13 @@ f18:
    DEX
    BNE   .shift_loop@69
    STA   @9.s23
-   INY
-   LDA   (FP),Y
-   STA   @9.s23+1
-   DEY
-   LDA   (FP),Y
    LDY   #$67
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   @9.s23+1
    LDA   #<gs8
-   INY
+   LDY   #$68
    STA   (FP),Y
    LDA   #>gs8
    INY

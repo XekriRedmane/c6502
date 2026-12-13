@@ -132,13 +132,11 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @2.x+1
    DEY
    LDA   (FP),Y
    STA   @2.x
-   INY
-   LDA   (FP),Y
-   STA   @2.x+1
-   LDY   #$04
+   DEY
    LDA   (FP),Y
    TAX
    DEY

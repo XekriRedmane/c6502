@@ -34,14 +34,11 @@ get_call_count:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @0.count+1
    DEY
    LDA   (FP),Y
    STA   @0.count
-   INY
-   LDA   (FP),Y
-   STA   @0.count+1
-   TAX
-   LDA   @0.count
+   LDX   @0.count+1
 
    ; epilogue
    PHA
@@ -54,7 +51,7 @@ get_call_count:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY

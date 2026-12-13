@@ -1645,14 +1645,12 @@ f17:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   @11.s23+1
    DEY
    LDA   (FP),Y
    STA   @11.s23
-   INY
-   LDA   (FP),Y
-   STA   @11.s23+1
    LDA   #<ga3
-   INY
+   LDY   #$37
    STA   (FP),Y
    LDA   #>ga3
    INY

@@ -2464,12 +2464,10 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   inner_flag+1
    DEY
    LDA   (FP),Y
    STA   inner_flag
-   INY
-   LDA   (FP),Y
-   STA   inner_flag+1
    LDA   #$0C
    LDY   #$05
    STA   (FP),Y
@@ -2577,12 +2575,10 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   outer_flag+1
    DEY
    LDA   (FP),Y
    STA   outer_flag
-   INY
-   LDA   (FP),Y
-   STA   outer_flag+1
    LDA   #$00
    STA   inner_flag
    STA   inner_flag+1
@@ -2622,14 +2618,13 @@ target:
    INY
    LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$00
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
-   INY
-   LDA   (FP),Y
+   LDY   #$0C
    STA   (SSP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$64
+   DEY
    STA   (SSP),Y
    JSR   validate
    LDY   #$29

@@ -635,14 +635,10 @@ do_unsigned_ops:
    STA   (FP),Y
    LDA   #$38
    STA   x
-   LDY   #$2C
-   LDA   (FP),Y
+   LDA   #$FB
    STA   x+1
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   x+2
-   INY
-   LDA   (FP),Y
    STA   x+3
    LDY   #$3D
    LDA   (FP),Y
@@ -673,11 +669,11 @@ do_unsigned_ops:
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
-   EOR   x
+   EOR   #$38
    LDY   #$36
    STA   (FP),Y
    LDA   #$00
-   EOR   x+1
+   EOR   #$FB
    INY
    STA   (FP),Y
    LDA   #$00

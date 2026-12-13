@@ -2048,14 +2048,12 @@ f21:
    STA   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   STA   @13.s25
    LDA   HARGS+5
    DEY
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   STA   @13.s25
    LDA   #$00
-   INY
+   LDY   #$12
    STA   (FP),Y
    INY
    STA   (FP),Y

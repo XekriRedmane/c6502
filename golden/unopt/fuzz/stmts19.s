@@ -1075,14 +1075,10 @@ f9:
    ADC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @4.s15
-   INY
-   LDA   (FP),Y
    STA   @4.s15+1
    DEY
    LDA   (FP),Y
+   STA   @4.s15
    LDY   #$38
    STA   (FP),Y
    DEY

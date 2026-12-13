@@ -906,14 +906,10 @@ f8:
    ADC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @2.s13
-   INY
-   LDA   (FP),Y
    STA   @2.s13+1
    DEY
    LDA   (FP),Y
+   STA   @2.s13
    INY
    ORA   (FP),Y
    BNE   .lb_skip@1

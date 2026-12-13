@@ -1323,8 +1323,7 @@ f8:
    DEY
    LDA   (FP),Y
    STA   @5.s15
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   @5.s15+1
 .default@5:
 .switch@2_break:

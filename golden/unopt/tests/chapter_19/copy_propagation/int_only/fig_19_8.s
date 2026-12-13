@@ -208,10 +208,9 @@ callee:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   called_counter+1
    LDA   #$FF
    STA   called_counter
-   LDA   (FP),Y
-   STA   called_counter+1
    LDX   #$00
    TXA
 

@@ -693,7 +693,6 @@ get_level_from_keyboard:
    LDA   kbd_entry_index
    LDY   #$0F
    STA   (FP),Y
-   LDA   kbd_entry_index
    CLC
    ADC   #$01
    INY
@@ -875,7 +874,6 @@ get_level_from_keyboard:
    LDA   kbd_entry_index
    LDY   #$2E
    STA   (FP),Y
-   LDA   kbd_entry_index
    SEC
    SBC   #$01
    INY
@@ -927,7 +925,6 @@ get_level_from_keyboard:
    LDA   kbd_entry_index
    INY
    STA   (FP),Y
-   LDA   kbd_entry_index
    CLC
    ADC   #$01
    INY
@@ -1022,7 +1019,6 @@ get_level_from_keyboard:
    LDY   #$49
    STA   (FP),Y
    STA   kbd_entry_index
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1051,7 +1047,6 @@ get_level_from_keyboard:
    LDA   kbd_entry_index
    LDY   #$4E
    STA   (FP),Y
-   LDA   kbd_entry_index
    SEC
    SBC   #$01
    INY

@@ -1841,16 +1841,14 @@ f18:
    AND   #$05
    LDY   #$0D
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
    STA   @15.s24
+   LDA   #$00
+   DEY
+   STA   (FP),Y
    LDA   #<ga3
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   #>ga3
    INY

@@ -28,7 +28,7 @@ main:
    LDA   a
    LDY   #$01
    STA   (FP),Y
-   LDA   a
+   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1

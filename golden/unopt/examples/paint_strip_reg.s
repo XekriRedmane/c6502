@@ -44,7 +44,6 @@ paint_strip_reg:
    LDY   #$01
    LDA   (FP),Y
    STA   hud_buf,X
-   LDA   (FP),Y
 
    ; epilogue
    PHA

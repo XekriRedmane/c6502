@@ -2011,12 +2011,10 @@ main:
    LDA   #>y
    INY
    STA   (FP),Y
+   STA   ptr+1
    DEY
    LDA   (FP),Y
    STA   ptr
-   INY
-   LDA   (FP),Y
-   STA   ptr+1
    JSR   test_copy
    LDY   #$03
    STA   (FP),Y

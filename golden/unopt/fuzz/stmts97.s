@@ -1011,12 +1011,10 @@ f9:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   @1.s11+1
    DEY
    LDA   (FP),Y
    STA   @1.s11
-   INY
-   LDA   (FP),Y
-   STA   @1.s11+1
 .if_end@0:
    LDY   #$22
    LDA   (FP),Y
@@ -1137,14 +1135,12 @@ f9:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   @1.s11+1
    DEY
    LDA   (FP),Y
    STA   @1.s11
-   INY
-   LDA   (FP),Y
-   STA   @1.s11+1
    LDA   #<gs7
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   #>gs7
    INY

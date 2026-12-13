@@ -66,7 +66,6 @@ target:
 .loop@0_break:
    LDA   #$00
    STA   @0.i
-   STA   @0.i+1
    LDX   #$00
 
    ; epilogue

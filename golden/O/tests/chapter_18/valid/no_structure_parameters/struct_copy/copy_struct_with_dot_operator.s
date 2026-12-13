@@ -259,30 +259,12 @@ test_copy_from_assignment:
    BNE   .test_copy_from_assignment@jthread@9
    LDA   @17.small_struct+4
    CMP   #$3F
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2
-   CMP   #$7F
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2+1
-   CMP   #$80
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2+2
-   CMP   #$3D
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2+3
-   CMP   #$3E
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2+4
-   CMP   #$3F
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2+5
-   CMP   #$F6
-   BNE   .test_copy_from_assignment@jthread@9
-   LDA   @16.big_struct2+6
-   CMP   #$F5
    BEQ   .if_end@98
-.test_copy_from_assignment@jthread@9:
    JMP   test_copy_from_member@tail1
+.test_copy_from_assignment@jthread@9:
+   LDX   #$00
+   TXA
+   RTS
 .if_end@98:
    JMP   test_copy_from_member@tail0
 

@@ -2108,7 +2108,6 @@ record_hi_score_data_to_disk:
    LDA   kbd_entry_index
    LDY   #$8D
    STA   (FP),Y
-   LDA   kbd_entry_index
    SEC
    SBC   #$01
    INY
@@ -2185,7 +2184,6 @@ record_hi_score_data_to_disk:
    LDA   kbd_entry_index
    INY
    STA   (FP),Y
-   LDA   kbd_entry_index
    CLC
    ADC   #$01
    INY
@@ -2391,7 +2389,6 @@ record_hi_score_data_to_disk:
    LDA   kbd_entry_index
    LDY   #$B7
    STA   (FP),Y
-   LDA   kbd_entry_index
    CLC
    ADC   #$01
    INY
@@ -2425,7 +2422,6 @@ record_hi_score_data_to_disk:
    LDA   kbd_entry_index
    LDY   #$BD
    STA   (FP),Y
-   LDA   kbd_entry_index
    SEC
    SBC   #$01
    INY

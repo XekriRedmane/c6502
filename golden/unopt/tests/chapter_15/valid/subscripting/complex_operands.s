@@ -316,13 +316,11 @@ static_index:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @3.index+1
    DEY
    LDA   (FP),Y
    STA   @3.index
-   INY
-   LDA   (FP),Y
-   STA   @3.index+1
-   LDY   #$02
+   DEY
    LDA   (FP),Y
    TAX
    DEY

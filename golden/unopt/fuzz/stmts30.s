@@ -1748,14 +1748,12 @@ f15:
    STA   (FP),Y
    LDY   #$65
    STA   (FP),Y
+   STA   @8.s19+1
    LDY   #$62
    LDA   (FP),Y
    LDY   #$64
    STA   (FP),Y
    STA   @8.s19
-   INY
-   LDA   (FP),Y
-   STA   @8.s19+1
    LDY   #$BC
    LDA   (FP),Y
    STA   DPTR

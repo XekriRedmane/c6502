@@ -998,14 +998,10 @@ f7:
    STA   (FP),Y
    LDA   #$FF
    STA   @2.s10
-   LDY   #$33
-   LDA   (FP),Y
-   STA   @2.s10+1
-   INY
-   LDA   (FP),Y
+   LDY   #$FF
+   STY   @2.s10+1
    STA   @2.s10+2
-   INY
-   LDA   (FP),Y
+   LDA   #$7F
    STA   @2.s10+3
    LDY   #$4B
    LDA   (FP),Y

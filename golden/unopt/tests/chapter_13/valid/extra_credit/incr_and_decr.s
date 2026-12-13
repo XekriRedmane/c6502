@@ -274,42 +274,24 @@ main:
    STA   (FP),Y
    LDA   #$CD
    STA   @0.d
-   LDY   #$16
-   LDA   (FP),Y
-   STA   @0.d+1
-   INY
-   LDA   (FP),Y
-   STA   @0.d+2
-   INY
-   LDA   (FP),Y
-   STA   @0.d+3
-   INY
-   LDA   (FP),Y
-   STA   @0.d+4
-   INY
-   LDA   (FP),Y
-   STA   @0.d+5
-   INY
-   LDA   (FP),Y
-   STA   @0.d+6
-   INY
-   LDA   (FP),Y
-   STA   @0.d+7
-   LDA   #$CD
    STA   HARGS
-   LDA   @0.d+1
+   LDA   #$CC
+   STA   @0.d+1
+   STA   @0.d+2
+   STA   @0.d+3
+   STA   @0.d+4
    STA   HARGS+1
-   LDA   @0.d+2
    STA   HARGS+2
-   LDA   @0.d+3
    STA   HARGS+3
-   LDA   @0.d+4
    STA   HARGS+4
-   LDA   @0.d+5
+   LDA   #$0C
+   STA   @0.d+5
    STA   HARGS+5
-   LDA   @0.d+6
+   LDA   #$59
+   STA   @0.d+6
    STA   HARGS+6
-   LDA   @0.d+7
+   LDA   #$C0
+   STA   @0.d+7
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
@@ -1106,10 +1088,10 @@ main:
    LDA   #$4F
    LDY   #$79
    STA   (FP),Y
-   LDA   @0.d+1
+   LDA   #$9B
    INY
    STA   (FP),Y
-   LDA   @0.d+2
+   LDA   #$0E
    INY
    STA   (FP),Y
    LDA   @0.d+3
@@ -1127,9 +1109,9 @@ main:
    LDA   @0.d+7
    INY
    STA   (FP),Y
-   LDA   @0.d
+   LDA   #$4F
    STA   HARGS
-   LDA   @0.d+1
+   LDA   #$9B
    STA   HARGS+1
    LDA   @0.d+2
    STA   HARGS+2
@@ -1280,42 +1262,42 @@ main:
    LDA   #$50
    LDY   #$8B
    STA   (FP),Y
-   LDA   @0.d+1
+   LDA   #$EF
    INY
    STA   (FP),Y
-   LDA   @0.d+2
+   LDA   #$E2
    INY
    STA   (FP),Y
-   LDA   @0.d+3
+   LDA   #$D6
    INY
    STA   (FP),Y
-   LDA   @0.d+4
+   LDA   #$E4
    INY
    STA   (FP),Y
-   LDA   @0.d+5
+   LDA   #$1A
    INY
    STA   (FP),Y
-   LDA   @0.d+6
+   LDA   #$4B
    INY
    STA   (FP),Y
-   LDA   @0.d+7
+   LDA   #$44
    INY
    STA   (FP),Y
-   LDA   @0.d
+   LDA   #$50
    STA   HARGS
-   LDA   @0.d+1
+   LDA   #$EF
    STA   HARGS+1
-   LDA   @0.d+2
+   LDA   #$E2
    STA   HARGS+2
-   LDA   @0.d+3
+   LDA   #$D6
    STA   HARGS+3
-   LDA   @0.d+4
+   LDA   #$E4
    STA   HARGS+4
-   LDA   @0.d+5
+   LDA   #$1A
    STA   HARGS+5
-   LDA   @0.d+6
+   LDA   #$4B
    STA   HARGS+6
-   LDA   @0.d+7
+   LDA   #$44
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8

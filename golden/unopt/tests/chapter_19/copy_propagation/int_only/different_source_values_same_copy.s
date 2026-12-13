@@ -155,9 +155,7 @@ target:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .if_else@1
-.lb_skip@0:
+   BEQ   .if_else@1
    LDA   #$14
    LDY   #$01
    STA   (FP),Y
@@ -182,42 +180,23 @@ target:
    STA   (FP),Y
    LDA   #$14
    STA   @4.y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    STA   @4.y+1
-   INY
-   LDA   (FP),Y
    STA   @4.y+2
-   INY
-   LDA   (FP),Y
    STA   @4.y+3
-   INY
-   LDA   (FP),Y
    STA   @4.y+4
-   INY
-   LDA   (FP),Y
    STA   @4.y+5
-   INY
-   LDA   (FP),Y
    STA   @4.y+6
-   INY
-   LDA   (FP),Y
    STA   @4.y+7
-   LDA   #$14
-   STA   @3.x
-   LDA   @4.y+1
-   STA   @3.x+1
-   LDA   @4.y+2
+   LDY   #$14
+   STY   @3.x
+   LDY   #$00
+   STY   @3.x+1
    STA   @3.x+2
-   LDA   @4.y+3
    STA   @3.x+3
-   LDA   @4.y+4
    STA   @3.x+4
-   LDA   @4.y+5
    STA   @3.x+5
-   LDA   @4.y+6
    STA   @3.x+6
-   LDA   @4.y+7
    STA   @3.x+7
    JMP   .if_end@0
 .if_else@1:
@@ -245,42 +224,23 @@ target:
    STA   (FP),Y
    LDA   #$64
    STA   @4.y
-   LDY   #$0A
-   LDA   (FP),Y
+   LDA   #$00
    STA   @4.y+1
-   INY
-   LDA   (FP),Y
    STA   @4.y+2
-   INY
-   LDA   (FP),Y
    STA   @4.y+3
-   INY
-   LDA   (FP),Y
    STA   @4.y+4
-   INY
-   LDA   (FP),Y
    STA   @4.y+5
-   INY
-   LDA   (FP),Y
    STA   @4.y+6
-   INY
-   LDA   (FP),Y
    STA   @4.y+7
-   LDA   #$64
-   STA   @3.x
-   LDA   @4.y+1
-   STA   @3.x+1
-   LDA   @4.y+2
+   LDY   #$64
+   STY   @3.x
+   LDY   #$00
+   STY   @3.x+1
    STA   @3.x+2
-   LDA   @4.y+3
    STA   @3.x+3
-   LDA   @4.y+4
    STA   @3.x+4
-   LDA   @4.y+5
    STA   @3.x+5
-   LDA   @4.y+6
    STA   @3.x+6
-   LDA   @4.y+7
    STA   @3.x+7
 .if_end@0:
    SEC
@@ -291,43 +251,34 @@ target:
    SBC   #$00
    STA   SSP+1
    LDA   @3.x
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   @3.x+1
    INY
    STA   (SSP),Y
-   LDA   @3.x+2
+   LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   @3.x+3
    INY
    STA   (SSP),Y
-   LDA   @3.x+4
    INY
    STA   (SSP),Y
-   LDA   @3.x+5
    INY
    STA   (SSP),Y
-   LDA   @3.x+6
    INY
    STA   (SSP),Y
-   LDA   @3.x+7
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   LDY   #$0A
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
    INY
    STA   (SSP),Y
    LDA   @4.y
-   INY
-   STA   (SSP),Y
-   LDA   @4.y+1
-   INY
-   STA   (SSP),Y
-   LDA   @4.y+2
-   INY
-   STA   (SSP),Y
-   LDA   @4.y+3
-   INY
+   LDY   #$09
    STA   (SSP),Y
    LDA   @4.y+4
-   INY
+   LDY   #$0D
    STA   (SSP),Y
    LDA   @4.y+5
    INY

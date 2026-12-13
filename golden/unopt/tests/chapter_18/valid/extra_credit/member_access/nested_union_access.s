@@ -2145,14 +2145,12 @@ test_static_arrow:
    LDA   #>@15.outer
    INY
    STA   (FP),Y
+   STA   @16.outer_ptr+1
    DEY
    LDA   (FP),Y
    STA   @16.outer_ptr
-   INY
-   LDA   (FP),Y
-   STA   @16.outer_ptr+1
    LDA   #<@14.inner
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #>@14.inner
    INY

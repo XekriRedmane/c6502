@@ -62,13 +62,10 @@ print_alphabet:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @1.count+1
    DEY
    LDA   (FP),Y
    STA   @1.count
-   INY
-   LDA   (FP),Y
-   STA   @1.count+1
-   LDA   @1.count
    CMP   #$1A
    LDA   @1.count+1
    SBC   #$00
@@ -78,7 +75,7 @@ print_alphabet:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY

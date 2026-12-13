@@ -217,7 +217,6 @@ tick_anim_counter:
    LDY   #$01
    STA   (FP),Y
    STA   ANIM_FRAME_CTR
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00

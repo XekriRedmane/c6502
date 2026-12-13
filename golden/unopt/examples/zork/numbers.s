@@ -544,7 +544,7 @@ check_sign:
    STA   sign_bit
    INY
    STA   (FP),Y
-   LDA   sign_bit
+   ORA   #$00
    BMI   .sx_neg@5
    LDA   #$00
    JMP   .sx_done@6
@@ -637,7 +637,7 @@ store_with_sign:
    LDA   sign_bit
    LDY   #$01
    STA   (FP),Y
-   LDA   sign_bit
+   ORA   #$00
    BMI   .sx_neg@7
    LDA   #$00
    JMP   .sx_done@8

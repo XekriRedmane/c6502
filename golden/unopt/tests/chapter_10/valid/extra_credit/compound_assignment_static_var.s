@@ -34,27 +34,23 @@ f:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   @0.i+1
    DEY
    LDA   (FP),Y
    STA   @0.i
-   INY
-   LDA   (FP),Y
-   STA   @0.i+1
-   LDA   @1.j
+   EOR   #$FF
    SEC
-   SBC   @0.i
-   INY
+   ADC   @1.j
+   LDY   #$03
    STA   (FP),Y
    LDA   @1.j+1
    SBC   @0.i+1
    INY
    STA   (FP),Y
+   STA   @1.j+1
    DEY
    LDA   (FP),Y
    STA   @1.j
-   INY
-   LDA   (FP),Y
-   STA   @1.j+1
    LDA   @2.k
    STA   HARGS
    LDA   @2.k+1
@@ -67,14 +63,10 @@ f:
    LDA   HARGS+4
    LDY   #$05
    STA   (FP),Y
+   STA   @2.k
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @2.k
-   INY
-   LDA   (FP),Y
    STA   @2.k+1
    LDA   @3.l
    STA   HARGS
@@ -88,14 +80,10 @@ f:
    LDA   HARGS+4
    LDY   #$07
    STA   (FP),Y
+   STA   @3.l
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   @3.l
-   INY
-   LDA   (FP),Y
    STA   @3.l+1
    LDA   @0.i+1
    BNE   .cmp_true@0

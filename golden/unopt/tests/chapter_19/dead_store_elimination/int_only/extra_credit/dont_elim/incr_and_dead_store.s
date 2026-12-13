@@ -34,21 +34,17 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   x
-   INY
-   LDA   (FP),Y
    STA   x+1
    DEY
    LDA   (FP),Y
+   STA   x
    LDY   #$03
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDX   x+1
+   TAX
    LDA   x
 
    ; epilogue

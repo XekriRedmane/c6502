@@ -1560,12 +1560,10 @@ f10:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   @4.s17+1
    DEY
    LDA   (FP),Y
    STA   @4.s17
-   INY
-   LDA   (FP),Y
-   STA   @4.s17+1
    LDY   #$15
    LDA   (FP),Y
    CLC

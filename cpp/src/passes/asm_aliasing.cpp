@@ -455,6 +455,14 @@ bool reads_memory(const ir::Type_instruction& instr, const ir::Type_operand& op,
   return false;
 }
 
+bool overwrites(const ir::Type_instruction& instr, const ir::Type_operand& op) {
+  if (!isa<ir::ZP, ir::Data>(op)) {
+    return false;
+  }
+  const std::vector<MemLoc> writes = memory_effects(instr).writes;
+  return std::find(writes.begin(), writes.end(), operand_loc(op)) != writes.end();
+}
+
 bool moves_address(const ir::Type_instruction& instr, const ir::Type_operand& op,
                    const AsmContext& ctx, const MayAliasOptions& options) {
   Locs index = 0;

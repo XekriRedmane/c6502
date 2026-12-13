@@ -535,10 +535,6 @@ f1:
    LDA   #$00
    ROL
    STA   $C3
-   LDA   $82
-   STA   DPTR
-   LDA   $83
-   STA   DPTR+1
    LDY   #$00
    LDA   ($82),Y
    STA   $81

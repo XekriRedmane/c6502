@@ -690,7 +690,6 @@ f3:
    STA   __zpabi_f4__p0
    LDA   $82
    JSR   f4
-   STA   $83
    EOR   $C1
    STA   $C9
    TXA

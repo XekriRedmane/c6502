@@ -38,8 +38,6 @@ __local_main__11	EQU	$91
 __local_main__mbox	EQU	$92
 __local_f0__0	EQU	$94
 __local_f0__1	EQU	$95
-__local_f0__2	EQU	$96
-__local_f0__3	EQU	$97
 __local_f0__4	EQU	$98
 __local_f0__p0	EQU	$99
 __local_rec__0	EQU	$9A
@@ -349,16 +347,6 @@ f0:
    LDA   #$FF
 .sx_done@2:
    STA   __local_f0__4
-   LDA   __zpabi_f0__pp_0
-   STA   DPTR
-   LDA   __zpabi_f0__pp_1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (__zpabi_f0__pp_0),Y
-   STA   __local_f0__3
-   INY
-   LDA   (__zpabi_f0__pp_0),Y
-   STA   __local_f0__2
    SEC
    LDA   #$00
    SBC   g1
@@ -366,11 +354,13 @@ f0:
    LDA   #$00
    SBC   g1+1
    STA   __local_f0__0
-   LDA   __local_f0__3
+   LDY   #$00
+   LDA   (__zpabi_f0__pp_0),Y
    CLC
    ADC   __local_f0__1
    STA   __local_f0__1
-   LDA   __local_f0__2
+   INY
+   LDA   (__zpabi_f0__pp_0),Y
    ADC   __local_f0__0
    STA   (__zpabi_f0__pp_0),Y
    LDA   __local_f0__1

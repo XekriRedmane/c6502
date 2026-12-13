@@ -516,10 +516,6 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   $83
-   LDA   $82
-   STA   DPTR
-   LDA   $83
-   STA   DPTR+1
    LDY   #$00
    LDA   ($82),Y
    STA   $80

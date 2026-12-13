@@ -418,11 +418,10 @@ f1:
 .sx_done@7:
    STA   __zpabi_f2__p2_2
    STA   __zpabi_f2__p2_3
-   LDA   g1
-   STA   __local_f1__q
-   STA   __zpabi_f2__p3_0
    LDA   __local_f1__ps_1
    STA   __zpabi_f2__p2_0
+   LDA   g1
+   STA   __zpabi_f2__p3_0
    LDA   g1+1
    STA   __zpabi_f2__p3_1
    LDA   #$00

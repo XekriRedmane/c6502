@@ -57,6 +57,12 @@ bool writes_memory(const asm_ast::Type_instruction& instr, const asm_ast::Type_o
 bool reads_memory(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op,
                   const AsmContext& ctx, const MayAliasOptions& options = {});
 
+// Returns whether the code of `instr` writes the `ZP` or `Data` byte
+// `op` whenever it runs: whether `memory_effects` lists `op`'s byte
+// among the writes. The doctests in cpp/tests/test_memory_effects.cpp
+// prove that each listed byte is written on every way through the code.
+bool overwrites(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op);
+
 // Returns whether the code of `instr` may change which byte the memory
 // operand `op` names: whether it may write a byte the address is read
 // from (`address_bytes`), such as FP for a `Frame` byte, or the index

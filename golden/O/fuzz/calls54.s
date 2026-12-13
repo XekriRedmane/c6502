@@ -580,10 +580,8 @@ f0:
    LDY   __local_f0__l2
    JSR   f2
    EOR   __zpabi_f0__p1_0
-   STA   __local_f0__1
    CLC
    ADC   __local_f0__box2
-   STA   __local_f0__0
    CLC
    ADC   g1
    STA   g1

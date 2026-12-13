@@ -58,7 +58,6 @@ __local_f3__1	EQU	$9E
 __local_f0__2	EQU	$9F
 __local_f3__p0_0	EQU	$9F
 __local_f0__3	EQU	$A0
-__local_f0__4	EQU	$A1
 __local_f0__l1_3	EQU	$A2
 __local_f0__l1_2	EQU	$A3
 __local_f0__l1_1	EQU	$A4
@@ -79,8 +78,6 @@ __local_f4__p0	EQU	$B5
 __local_f4__box5	EQU	$B6
 __local_f5__0	EQU	$B8
 __local_f5__1	EQU	$B9
-__local_f5__2	EQU	$BA
-__local_f5__3	EQU	$BB
 __local_rec__0	EQU	$BC
 __local_rec__1	EQU	$BD
 __local_rec__2	EQU	$BE
@@ -341,27 +338,19 @@ f5:
    LDA   #$00
    STA   HARGS+1
    JSR   udivmod16
-   LDA   __zpabi_f5__pp_0
-   STA   DPTR
-   LDA   __zpabi_f5__pp_1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (__zpabi_f5__pp_0),Y
-   STA   __local_f5__3
-   INY
-   LDA   (__zpabi_f5__pp_0),Y
-   STA   __local_f5__2
    LDA   HARGS+4
    ORA   HARGS+4
    STA   __local_f5__1
    LDA   HARGS+5
    ORA   HARGS+5
    STA   __local_f5__0
-   LDA   __local_f5__3
+   LDY   #$00
+   LDA   (__zpabi_f5__pp_0),Y
    CLC
    ADC   __local_f5__1
    STA   __local_f5__1
-   LDA   __local_f5__2
+   INY
+   LDA   (__zpabi_f5__pp_0),Y
    ADC   __local_f5__0
    STA   (__zpabi_f5__pp_0),Y
    LDA   __local_f5__1
@@ -574,18 +563,14 @@ f3:
    BCC   .carry_inc@1
    INC   __local_f3__l0_1
 .carry_inc@1:
-   INC   __local_f3__it_1
+   INY
    BNE   .loop@0_start
    INC   __local_f3__it_0
 .loop@0_start:
-   LDA   __local_f3__it_1
-   STA   DPTR
-   LDA   __local_f3__it_0
-   STA   DPTR+1
    LDA   (__local_f3__it_1),Y
    BNE   .f3@rot@0
    STA   __local_f3__it_0
-   STY   __local_f3__it_1
+   STA   __local_f3__it_1
    BEQ   .loop@1_start
 .f3@rot@1:
    LDA   __local_f3__p0_0
@@ -667,22 +652,17 @@ f2:
 
    STA   __local_f2__pp
    STX   __local_f2__2
-   STA   DPTR
    LDY   #$00
    LDA   (__local_f2__pp),Y
    CLC
    ADC   #$06
-   PHA
+   STA   __local_f2__1
    INY
    LDA   (__local_f2__pp),Y
    ADC   #$01
-   STA   __local_f2__0
-   PLA
-   DEY
    STA   (__local_f2__pp),Y
-   STX   DPTR+1
-   LDA   __local_f2__0
-   INY
+   LDA   __local_f2__1
+   DEY
    STA   (__local_f2__pp),Y
    LDA   __zpabi_f2__p0_0
    CLC
@@ -699,6 +679,7 @@ f2:
    SBC   #$00
    STA   SSP+1
    LDA   #$03
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -914,7 +895,7 @@ f0:
    LDA   #$00
    SEC
    SBC   __zpabi_f0__p1_0
-   STA   __local_f0__4
+   PHA
    LDA   __zpabi_f0__p1_0
    SBC   __zpabi_f0__p1_1
    STA   __local_f0__3
@@ -957,7 +938,7 @@ f0:
    JSR   udivmod32
    LDA   HARGS+12
    STA   __zpabi_f5__py
-   LDA   __local_f0__4
+   PLA
    STA   __zpabi_f5__p0_0
    LDA   __local_f0__3
    STA   __zpabi_f5__p0_1

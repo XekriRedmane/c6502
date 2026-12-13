@@ -286,8 +286,6 @@ f4:
 .cmp_end@2:
    AND   #$03
    STA   __local_f4__3
-   LDA   __local_f4__pp
-   STA   DPTR
    LDY   #$00
    LDA   (__local_f4__pp),Y
    STA   __local_f4__2
@@ -314,8 +312,6 @@ f4:
    STA   (__local_f4__pp),Y
    DEY
    LDA   (__local_f4__pp),Y
-   STA   __local_f4__1
-   STX   DPTR+1
    CMP   __local_f4__3
    INY
    LDA   (__local_f4__pp),Y

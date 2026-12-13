@@ -448,10 +448,6 @@ f0:
    BNE   .loop@0_start
    INC   __local_f0__t0_1
 .loop@0_start:
-   LDA   __local_f0__q
-   STA   DPTR
-   LDA   __local_f0__t0_1
-   STA   DPTR+1
    LDA   (__local_f0__q),Y
    BNE   .f0@rot@0
    LDA   __local_f0__l0_1

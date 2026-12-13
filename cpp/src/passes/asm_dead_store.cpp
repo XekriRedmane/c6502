@@ -44,8 +44,16 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
                  std::string_view local_prefix,
                  const NameSet& address_taken_names,
                  const ir::Type_operand& target) {
+  // An immediate or a register names no byte, and the table lists no
+  // read of one.
+  if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Reg>(target)) {
+    return false;
+  }
   const bool is_private =
       call_cannot_touch(target, local_prefix, address_taken_names);
+  const MayAliasOptions options{.zp_slot_symbols = zp_slot_symbols,
+                                .local_prefix = local_prefix,
+                                .address_taken = &address_taken_names};
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack = successors(instrs, start, labels);
   while (!stack.empty()) {
@@ -55,18 +63,11 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       continue;
     }
     const ir::Type_instruction& next = instrs[j];
-    const auto* call = as<ir::Call>(next);
-    if (call != nullptr && call->name != rtlib::kIcall && is_private) {
-      for (const std::size_t s : successors(instrs, j, labels)) {
-        stack.push_back(s);
-      }
+    // DPTR is caller-saved, so no read after a direct call takes the
+    // value it held before the call.
+    if (const auto* call = as<ir::Call>(next);
+        call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
       continue;
-    }
-    if (call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
-      continue;
-    }
-    if (is_opaque(next)) {
-      return false;
     }
     // A table with a `return_to` calls the functions its entries name.
     if (const auto* table = as<ir::JumpTable>(next);
@@ -87,10 +88,10 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       }
       continue;
     }
-    if (reads(next, target, ctx, zp_slot_symbols, is_private)) {
+    if (reads_memory(next, target, ctx, options)) {
       return false;
     }
-    if (writes_same(next, target)) {
+    if (overwrites(next, target)) {
       continue;
     }
     for (const std::size_t s : successors(instrs, j, labels)) {

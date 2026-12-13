@@ -1004,10 +1004,6 @@ draw_input_options:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   MENU_DESC_PTR
-   STA   DPTR
-   LDA   MENU_DESC_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (MENU_DESC_PTR),Y
    INY

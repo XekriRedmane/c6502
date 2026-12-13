@@ -26,6 +26,9 @@ __local_main__d2_ptr2	EQU	$A4
 main:
    SUBROUTINE
 
+   LDA   #$00
+   STA   __local_main__d
+   STA   __local_main__d+1
    LDA   #$40
    SEC
    LDA   #$24
@@ -73,8 +76,6 @@ main:
    RTS
 .if_end@6:
    TYA
-   STA   __local_main__d
-   STA   __local_main__d+1
    STA   __local_main__d+2
    STA   __local_main__d+3
    STA   __local_main__d+4

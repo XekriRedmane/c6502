@@ -59,13 +59,18 @@ TEST_CASE("pointer_self_store ends the fact at a store that may reach the byte")
   }
 }
 
-TEST_CASE("pointer_self_store keeps a volatile read's store and a store after a label") {
+TEST_CASE("pointer_self_store keeps a volatile read's store and a store after a label a branch reaches") {
   const std::string volatile_read =
       mov(through(8), "Reg(A)", "true") + mov("Reg(A)", through(8));
   CHECK(run(volatile_read) == expect(volatile_read));
-  const std::string label =
-      mov(through(8), "Reg(A)") + R"(Label(".l") )" + mov("Reg(A)", through(8));
+  const std::string label = R"(Branch(NE ".l") )" + mov(through(8), "Reg(A)") + R"(Label(".l") )" +
+                            mov("Reg(A)", through(8));
   CHECK(run(label) == expect(label));
+}
+
+TEST_CASE("pointer_self_store drops a store after a label that only the code before it reaches") {
+  const std::string in = mov(through(8), "Reg(A)") + R"(Label(".l") )" + mov("Reg(A)", through(8));
+  CHECK(run(in) == expect(mov(through(8), "Reg(A)") + R"(Label(".l"))"));
 }
 
 TEST_CASE("pointer_self_store reads a slot's byte through the pointer again") {

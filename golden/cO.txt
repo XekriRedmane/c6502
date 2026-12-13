@@ -3166,10 +3166,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 42f964af95611d671565f2c6f1b67d6fad502a92744441d100fe2cac76abd5e6 4384
-file prog_t sha256 4504d96b5df8d01c15090de87e1cd985e5ccf7b556b22ec59ddf781941835ff9 6156
+file prog sha256 edf17f1fcb96d91f1193bd533bad14db20d68e67c258984329ea4e939a69b0b9 4384
+file prog_t sha256 98b8a481f6cb0de0b4c5a197eecc9bb7b0d5a5e79780eb8752a29ed756607ffd 6160
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 717989adee03ddb7e53a683cd6881bd255203950b46b1663e3b8c3de48975d5c 11204
+file unit.o sha256 95bf8da07a5b857ea49b026c890e67cf1666b5f069da3422de9896f439e388c6 11220
 end
 job tests/chapter_14/valid/dereference/read_through_pointers.c
 run ["c6502", "tests/chapter_14/valid/dereference/read_through_pointers.c", "-c", "-O", "-o", "unit.o"]
@@ -3270,10 +3270,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0afa7707c026d15ad9a99b313af60527bd2dcdc53af926f4f48ce534df3ff102 2716
-file prog_t sha256 1bd8bdc26eaff82e200d5ce18c01b5bc4b7cfbfcaf21327efa246993c576ccdd 3960
+file prog sha256 34e852fa7a9a237d508292f15ca79946b733b842b1e6ef14eb26acbccf984185 2716
+file prog_t sha256 60f6d59c8e9066c4b088e12a8ee4be852d6082612ef01c36bb795c858a7b9e16 3960
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 773e02a922c62c60828295889f7e701922b464df6b5fa1fef4177c173a96c33e 3408
+file unit.o sha256 bb639b8243794bd0bf5e186bc3994ab24f5318b92b3f0d83cc3309e6e7669c1b 3404
 end
 job tests/chapter_14/valid/extra_credit/compound_bitwise_dereferenced_ptrs.c
 run ["c6502", "tests/chapter_14/valid/extra_credit/compound_bitwise_dereferenced_ptrs.c", "-c", "-O", "-o", "unit.o"]
@@ -6640,9 +6640,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `dadd` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=dadd=0x9000", "--defsym=ddiv=0x9002", "--defsym=dmul=0x9004", "--defsym=udivmod64=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 fe787b15874a013e09b163f9e9986205b720808583a984e2a37e67bf1714dd62 9212
+file prog_t sha256 53945595802504156e1db5993de39dbf1f0729708fb664787fe6522a5b6185de 9208
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5107b8a3ed15d02b7e73bc6fd821ec486443dc293739aea5aa818cf18f5a365c 23880
+file unit.o sha256 624583f0bac93defa72626d499afeb18cc98edc9edd8da8e1e1a81b84dfbf927 23872
 end
 job tests/chapter_18/valid/extra_credit/other_features/decr_arrow_lexing.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/decr_arrow_lexing.c", "-c", "-O", "-o", "unit.o"]
@@ -6978,9 +6978,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `strcmp`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=strcmp=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 d35e2003258ac574dd22b269d2c91e27c09324917f1579c7391fd3b61a4e8e96 11800
+file prog_t sha256 94c783f1d12759be865538ba0c3a364e9eda93b55d944add96cc32e83085408a 11800
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9fa03f15115a2d96c2fb757e0a6a1393494cd0911142859c06834685f5ba19c2 51260
+file unit.o sha256 04382e56903f227db8829d5672b3c339b744842c067fef9c95483ca83492b669 51244
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c", "-c", "-O", "-o", "unit.o"]
@@ -7217,9 +7217,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `u2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2u=0x9002", "--defsym=malloc=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 66553b8bb2c3251cac0b27b53277f1cc444c9d1de846eec5ebae6ec77e60f071 24408
+file prog_t sha256 3e49c1f6c3ba1cbea2b45d3790ff7b9f59f790511a86dd174dad615dd7a3f9c8 24408
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 f9f38ec8e80cffcfe74aae2d01f7a20490e32c94ec70d6b28f9201efc834f2d1 94180
+file unit.o sha256 d22db903def58437264c0e0112552ca9fae596e08d54cf3eacbc717aedb6a0e5 94172
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c", "-c", "-O", "-o", "unit.o"]

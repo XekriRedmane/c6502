@@ -1184,9 +1184,9 @@ test_array_of_structs:
    LDA   (__local_test_array_of_structs__0),Y
    CMP   #$40
    BNE   .test_array_of_structs@jthread@4
-   LDY   #$0A
+   INY
    LDA   (__local_test_array_of_structs__8),Y
-   DEY
+   INY
    ORA   (__local_test_array_of_structs__8),Y
    BNE   .test_array_of_structs@jthread@4
    LDY   #$00

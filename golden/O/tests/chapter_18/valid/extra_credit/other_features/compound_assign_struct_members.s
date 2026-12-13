@@ -605,9 +605,9 @@ main:
    LDY   #$08
    LDA   (__local_main__8),Y
    BNE   .main@jthread@1
-   LDY   #$0A
+   INY
    LDA   (__local_main__8),Y
-   DEY
+   INY
    ORA   (__local_main__8),Y
    BEQ   .if_end@12
 .main@jthread@1:

@@ -24,6 +24,7 @@ main:
    SEC
 .vthread@0:
    TYA
+   STA   __local_main__x+1
    LDA   #$03
    SEC
 .if_end@1:
@@ -31,18 +32,17 @@ main:
    LDA   #$03
    SEC
 .if_end@2:
+   LDA   #$12
+   STA   __local_main__x
    TYA
-   STA   __local_main__x+1
-   LDY   #$12
-   STY   __local_main__x
-   ORA   #$00
-   CPY   #$12
-.if_end@3:
-   STY   HARGS
-   STA   HARGS+1
-   LDY   #$09
-   STY   HARGS+2
-   STA   HARGS+3
+   LDA   #$12
+   SEC
+.vthread@1:
+   STA   HARGS
+   STY   HARGS+1
+   LDA   #$09
+   STA   HARGS+2
+   STY   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+5
    LDY   #$01

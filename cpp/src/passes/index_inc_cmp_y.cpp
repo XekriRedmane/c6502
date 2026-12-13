@@ -2,7 +2,6 @@
 
 #include <cstddef>
 #include <optional>
-#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -10,7 +9,6 @@
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/slot_prefix.h"
-#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -46,6 +44,9 @@ bool is_load_indexed_by_x(const ir::Type_instruction& instr) {
   return src != nullptr && isa<ir::X>(src->index) && is_reg_a(mov->dst);
 }
 
+// Returns whether `tmp`, one of the function's own slots or a byte of
+// the zero-page pool outside the user's zero-page objects, is dead after
+// `instrs[idx]`.
 bool tmp_dead_after(const Instructions& instrs, const LabelMap& labels, std::size_t idx,
                     const ir::Type_operand& tmp, const std::string& fn_name,
                     const AsmContext& ctx) {
@@ -62,49 +63,7 @@ bool tmp_dead_after(const Instructions& instrs, const LabelMap& labels, std::siz
   } else {
     return false;
   }
-  const NameSet taken = asm_dead_store::collect_address_taken_names(instrs);
-  const bool is_private = asm_dead_store::call_cannot_touch(tmp, prefix, taken);
-  std::set<std::size_t> visited;
-  std::vector<std::size_t> stack = asm_dead_store::successors(instrs, idx, labels);
-  while (!stack.empty()) {
-    const std::size_t j = stack.back();
-    stack.pop_back();
-    if (visited.contains(j)) {
-      continue;
-    }
-    visited.insert(j);
-    const auto& nxt = instrs[j];
-    auto push_successors = [&] {
-      for (const std::size_t s : asm_dead_store::successors(instrs, j, labels)) {
-        stack.push_back(s);
-      }
-    };
-    if (const auto* call = as<ir::Call>(nxt);
-        call != nullptr && call->name != rtlib::kIcall && is_private) {
-      push_successors();
-      continue;
-    }
-    if (asm_dead_store::is_opaque(nxt)) {
-      return false;
-    }
-    if (const auto* jump = as<ir::Jump>(nxt); jump != nullptr && !labels.contains(jump->target)) {
-      if (!asm_dead_store::is_dead_at_tail_call(tmp, &taken)) {
-        return false;
-      }
-      continue;
-    }
-    if (isa<ir::Ret, ir::Return>(nxt)) {
-      continue;
-    }
-    if (asm_dead_store::reads(nxt, tmp, ctx, nullptr, is_private)) {
-      return false;
-    }
-    if (asm_dead_store::writes_same(nxt, tmp)) {
-      continue;
-    }
-    push_successors();
-  }
-  return true;
+  return asm_dead_store::mem_dead_after(instrs, labels, idx, tmp, ctx, fn_name);
 }
 
 std::optional<Match> match_pattern(const Instructions& instrs, const LabelMap& labels,

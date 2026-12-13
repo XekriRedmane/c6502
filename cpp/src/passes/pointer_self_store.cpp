@@ -34,7 +34,9 @@
 //
 // A fact that A or a byte holds the byte at `(N)+k` ends at
 //
-// - a write of `N` or `N + 1`, which moves the pointer,
+// - a write that may reach `N` or `N + 1`, which moves the pointer. A
+//   store through a pointer, `N` itself included, may, unless `N` is a
+//   compiler slot that no pointer reaches,
 // - a write that may reach `(N)+k` (`may_alias`, with the unit's bytes
 //   that no pointer reaches installed as the pointer proof). A store
 //   through another pointer, or to a byte a pointer can reach (a user
@@ -184,6 +186,13 @@ class State {
       const auto& [n, k] = v;
       if (unresolved || (addr && (*addr == n || *addr == n + 1))) {
         return false;
+      }
+      // A store through a pointer, even through `N` itself, can reach
+      // `N` or `N + 1`, and then `(N)+k` names another byte.
+      for (const Int b : {n, n + 1}) {
+        if (may_alias(ir::ZP{.address = b, .offset = 0}, dst, ctx_, options)) {
+          return false;
+        }
       }
       return !may_alias(ir::IndirectZp{.address = n, .offset = k}, dst, ctx_,
                         options);

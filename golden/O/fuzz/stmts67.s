@@ -396,9 +396,15 @@ f20:
    INY
    STA   (gp8),Y
 .sink@0:
-   LDY   #$00
+   LDY   #$01
+   LDA   (gp8),Y
+   STA   __zpabi_f10__p12_0
+   DEY
    LDA   (gp8),Y
    ORA   #$05
+   STA   (gp8),Y
+   LDA   __zpabi_f10__p12_0
+   INY
    STA   (gp8),Y
    LDA   g3
    ASL

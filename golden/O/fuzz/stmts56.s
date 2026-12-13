@@ -391,10 +391,16 @@ f9:
    STA   g2
    STA   g2+1
    TAX
-   LDY   #$00
 .loop@6_start:
+   LDY   #$01
+   LDA   (gp8),Y
+   STA   __zpabi_f9__p11_5
+   DEY
    LDA   (gp8),Y
    ORA   #$05
+   STA   (gp8),Y
+   LDA   __zpabi_f9__p11_5
+   INY
    STA   (gp8),Y
    INX
    CPX   #$03

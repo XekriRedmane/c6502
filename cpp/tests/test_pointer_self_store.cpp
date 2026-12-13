@@ -109,3 +109,16 @@ TEST_CASE("pointer_self_store keeps a store whose Y or flags the code after it r
                                 mov("Imm(1)", "Reg(A)") + "Label(\"out\") Return(false false false false)";
   CHECK(run(flag_read) == expect(flag_read));
 }
+
+TEST_CASE("pointer_self_store ends the fact at a store through the pointer that may move it") {
+  // The pointer at $40 is no slot, so it may point at its own bytes, and
+  // the store of 5 through it at offset 0 may change its low byte. The
+  // byte at offset 1 is then another byte, and the store of the old
+  // value to it stays.
+  const std::string through40 = "IndirectZp(64 1)";
+  const std::string in = mov(through40, "Reg(A)") + mov("Reg(A)", kT) + mov("Imm(5)", "Reg(A)") +
+                         mov("Reg(A)", "IndirectZp(64 0)") + mov(kT, "Reg(A)") + mov("Reg(A)", through40) +
+                         "Return(false false false false)";
+  CHECK(instructions(c6502::passes::apply_pointer_self_store_drop(
+            program(in), c6502::passes::AsmContext{}, &kZp)) == expect(in));
+}

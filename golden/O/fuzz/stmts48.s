@@ -542,6 +542,15 @@ f21:
    LDY   #$00
    LDA   (gp5),Y
    EOR   #$81
+   TAX
+   INY
+   LDA   (gp5),Y
+   PHA
+   TXA
+   DEY
+   STA   (gp5),Y
+   PLA
+   INY
    STA   (gp5),Y
    JMP   .switch@8_break
 

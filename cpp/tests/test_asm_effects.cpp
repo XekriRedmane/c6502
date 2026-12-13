@@ -10,6 +10,7 @@
 #include <optional>
 #include <random>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "asm_ast.h"
@@ -23,6 +24,8 @@
 namespace ir = c6502::asm_ast;
 namespace sym = c6502::symbolic;
 using namespace c6502::passes;
+using c6502::asdl::as;
+using c6502::asdl::isa;
 using c6502::sim::Cpu;
 using namespace c6502::emitted_forms;
 
@@ -220,6 +223,24 @@ Locs locs_of(const std::vector<bool>& sources) {
   return out;
 }
 
+// Returns whether the write `w` on the way `o` lands, in every state of
+// the way, on a byte that the code pushes and pulls back: SP ends where
+// it started, and `w` is in page 1 at SP or one of the three bytes
+// below it. Nothing after the code reads a byte there, so what it holds
+// is no effect of the code. A `Ret`'s teardown pushes the registers
+// and the status of the result there.
+bool pulled_back(const sym::Machine& m, const sym::Outcome& o, const sym::Write& w) {
+  sym::Bdd& d = sym::bdd();
+  if (o.sp.b != m.start_sp().b) return false;
+  sym::Node pushed = sym::kFalse;
+  for (int k = 0; k < 4; ++k) {
+    const sym::Word at =
+        ((sym::Word(m.start_sp()) - sym::Word(k)) & sym::Word(0xFF)) | sym::Word(0x100);
+    pushed = d.or_(pushed, (w.addr == at).n);
+  }
+  return d.and_(o.cond, d.not_(pushed)) == sym::kFalse;
+}
+
 Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
   sym::Bdd& d = sym::bdd();
   Proven out;
@@ -246,6 +267,7 @@ Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
   }
   for (const sym::Outcome& o : outcomes) {
     for (const sym::Write& w : o.writes) {
+      if (pulled_back(m, o, w)) continue;
       out.write_depends |= depends({w.addr.b.begin(), w.addr.b.end()}) |
                            depends({w.value.b.begin(), w.value.b.end()}) | depends({o.cond});
     }
@@ -260,14 +282,77 @@ Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
   return out;
 }
 
+bool is_return(const ir::Type_instruction& instr) { return isa<ir::Ret, ir::Return>(instr); }
+
+std::vector<ir::Type_instruction> forms() {
+  std::vector<ir::Type_instruction> out = instructions();
+  for (auto& r : returns()) out.push_back(std::move(r));
+  return out;
+}
+
+// Returns the bytes of `instr`'s code, or none when the emitter rejects
+// it. The code of a return runs up to its `RTS`, which the symbolic
+// machine can't follow to an address that differs between states.
+std::optional<std::string> run_code(const ir::Type_instruction& instr) {
+  std::optional<std::string> code = code_of(instr);
+  if (code && is_return(instr)) {
+    REQUIRE(code->back() == '\x60');
+    code->pop_back();
+  }
+  return code;
+}
+
+// The registers and the carry that a return leaves for the caller, which
+// reads them after the `RTS`, where no run of the code sees the read.
+Locs result_of(const ir::Type_instruction& instr) {
+  const auto locs = [](bool a, bool x, bool y, bool c) {
+    return static_cast<Locs>((a ? kLocA : 0) | (x ? kLocX : 0) | (y ? kLocY : 0) | (c ? kLocC : 0));
+  };
+  if (const auto* r = as<ir::Ret>(instr)) return locs(r->save_a, r->save_x, r->save_y, r->save_c);
+  if (const auto* r = as<ir::Return>(instr)) return locs(r->save_a, r->save_x, r->save_y, r->save_c);
+  return 0;
+}
+
+// Returns `outcomes` in the states where FP's high byte is $05, the page
+// `random_state` gives the frame. A frame teardown pushes the status and
+// then reads the frame through `(FP),Y`, and with FP in page 1 the read
+// could take the pushed status, which would make X and A depend on N,
+// Z, and V. FP points at the soft stack, which lies above page 1.
+std::vector<sym::Outcome> with_frame_in_page_5(sym::Machine& m, std::vector<sym::Outcome> outcomes) {
+  sym::Bdd& d = sym::bdd();
+  const sym::Byte fp_high = m.initial(sym::Word(static_cast<int>(kAddresses.at("FP") + 1)));
+  std::vector<std::int8_t> values(static_cast<std::size_t>(d.var_count()), -1);
+  for (int k = 0; k < 8; ++k) {
+    values[static_cast<std::size_t>(d.var_of(fp_high.b[k]))] = static_cast<std::int8_t>((0x05 >> k) & 1);
+  }
+  std::unordered_map<sym::Node, sym::Node> memo;
+  const auto fix = [&](auto& bits) {
+    for (sym::Node& n : bits.b) n = d.restrict(n, values, memo);
+  };
+  for (sym::Outcome& o : outcomes) {
+    o.cond = d.restrict(o.cond, values, memo);
+    fix(o.a);
+    fix(o.x);
+    fix(o.y);
+    fix(o.sp);
+    fix(o.p);
+    for (sym::Write& w : o.writes) {
+      fix(w.addr);
+      fix(w.value);
+    }
+  }
+  return outcomes;
+}
+
 // Returns what the symbolic runs of the code of `instr` prove, or none
 // when the emitter rejects `instr`. Throws `sym::Unsupported` when the
 // symbolic machine can't follow the code.
 std::optional<Proven> prove(const ir::Type_instruction& instr) {
-  const std::optional<std::string> code = code_of(instr);
+  const std::optional<std::string> code = run_code(instr);
   if (!code) return std::nullopt;
   sym::Machine m(*code, kCode);
-  const std::vector<sym::Outcome> outcomes = m.run_all();
+  std::vector<sym::Outcome> outcomes = m.run_all();
+  if (is_return(instr)) outcomes = with_frame_in_page_5(m, std::move(outcomes));
   return prove(m, outcomes);
 }
 
@@ -299,10 +384,13 @@ std::vector<std::string> refuted(const Effects& e, const Proven& p) {
 
 TEST_CASE("effects: proven for every starting state of the emitted code") {
   // The symbolic machine starts with decimal mode clear, as the code
-  // the compiler writes runs, and with SP and memory unknown.
+  // the compiler writes runs, and with SP and memory unknown. The code of
+  // a return is proven for the states with FP in page 5
+  // (`with_frame_in_page_5`).
   int proven = 0;
   int rejected = 0;
-  for (const ir::Type_instruction& instr : instructions()) {
+  const std::vector<ir::Type_instruction> all = forms();
+  for (const ir::Type_instruction& instr : all) {
     CAPTURE(name_of(instr));
     const Effects e = effects(instr);
     std::optional<Proven> p;
@@ -316,6 +404,7 @@ TEST_CASE("effects: proven for every starting state of the emitted code") {
       // The emitter has no code for the form, and `effects` takes it as
       // reading and writing everything.
       ++rejected;
+      CHECK_FALSE(is_return(instr));
       CHECK(e.reads == kLocAll);
       CHECK(e.writes == kLocAll);
       continue;
@@ -349,7 +438,7 @@ TEST_CASE("effects: proven for every starting state of the emitted code") {
     if (ok) ++proven;
   }
   MESSAGE("forms proven: " << proven << ", forms the emitter rejects: " << rejected);
-  CHECK(proven + rejected == static_cast<int>(instructions().size()));
+  CHECK(proven + rejected == static_cast<int>(all.size()));
   CHECK(rejected > 0);
 }
 
@@ -382,9 +471,29 @@ TEST_CASE("effects: the proof refutes a table that misses a write or a read, or 
        .instr = ir::Compare{.left = kA, .right = ir::Imm{.value = 5}},
        .nz = kLocA},
       {.what = "a BIT whose N and Z claim to reflect A", .instr = ir::BitTest{.src = m}, .nz = kLocA},
+      {.what = "a frame teardown that leaves X out of its writes",
+       .instr = ir::Ret{.arg_bytes = 2},
+       .drop_writes = kLocX},
+      {.what = "a frame teardown of a byte in A that leaves Y out of its writes",
+       .instr = ir::Ret{.arg_bytes = 2, .save_a = true},
+       .drop_writes = kLocY},
+      {.what = "a frame teardown of a byte in A that leaves C and V out of its writes",
+       .instr = ir::Ret{.arg_bytes = 2, .save_a = true},
+       .drop_writes = kLocC | kLocV},
+      {.what = "a frame teardown of a carry that claims to write V",
+       .instr = ir::Ret{.arg_bytes = 2, .save_c = true},
+       .add_writes = kLocV},
+      {.what = "a frame teardown that keeps X and leaves A out of its reads",
+       .instr = ir::Ret{.arg_bytes = 2, .save_x = true},
+       .drop_reads = kLocA},
+      {.what = "a frame teardown of two bytes whose N and Z claim to reflect X",
+       .instr = ir::Ret{.arg_bytes = 2, .save_a = true, .save_x = true},
+       .nz = kLocX},
+      {.what = "a return with no frame that claims to write X", .instr = ir::Ret{}, .add_writes = kLocX},
   };
   for (const Mutant& mutant : mutants) {
-    CAPTURE(mutant.what);
+    const std::string what = mutant.what;
+    CAPTURE(what);
     const Effects table = effects(mutant.instr);
     Effects e = table;
     e.writes = static_cast<Locs>((e.writes & ~mutant.drop_writes) | mutant.add_writes);
@@ -406,15 +515,15 @@ TEST_CASE("effects: the proof refutes a table that misses a write or a read, or 
 // those states shows in the diagrams all the same.
 TEST_CASE("effects: every write and read the table claims happens in a run of the emitted code") {
   int ran = 0;
-  for (const ir::Type_instruction& instr : instructions()) {
+  for (const ir::Type_instruction& instr : forms()) {
     CAPTURE(name_of(instr));
     const Effects e = effects(instr);
-    const std::optional<std::string> code = code_of(instr);
+    const std::optional<std::string> code = run_code(instr);
     if (!code) continue;
     ++ran;
     const Observed o = observe(*code);
     CHECK((e.writes & ~o.writes) == 0);
-    CHECK((e.reads & ~o.reads) == 0);
+    CHECK((e.reads & ~o.reads & ~result_of(instr)) == 0);
   }
   MESSAGE("forms run: " << ran);
   CHECK(ran > 0);

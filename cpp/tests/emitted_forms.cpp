@@ -108,6 +108,28 @@ std::vector<ir::Type_instruction> instructions() {
   return out;
 }
 
+std::vector<ir::Type_instruction> returns() {
+  std::vector<ir::Type_instruction> out;
+  for (int saves = 0; saves < 16; ++saves) {
+    const bool a = (saves & 1) != 0;
+    const bool x = (saves & 2) != 0;
+    const bool c = (saves & 4) != 0;
+    const bool y = (saves & 8) != 0;
+    out.push_back(ir::Return{.save_a = a, .save_x = x, .save_c = c, .save_y = y});
+    out.push_back(ir::Ret{.save_a = a, .save_x = x, .save_c = c, .save_y = y});
+    out.push_back(
+        ir::Ret{.arg_bytes = 2, .save_a = a, .save_x = x, .save_c = c, .save_y = y});
+    out.push_back(ir::Ret{.arg_bytes = 0x120,
+                          .local_bytes = 4,
+                          .save_a = a,
+                          .save_x = x,
+                          .callee_saved_addrs = {0x90, 0x91},
+                          .save_c = c,
+                          .save_y = y});
+  }
+  return out;
+}
+
 std::optional<std::string> code_of(const ir::Type_instruction& instr) {
   try {
     const ir::Program prog{.top_level = {ir::Function{

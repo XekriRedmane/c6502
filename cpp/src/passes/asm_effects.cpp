@@ -414,8 +414,43 @@ void prologue(Code& code, const ir::FunctionPrologue& p) {
   }
 }
 
+// The registers and flags of `Ret`'s teardown (`ret` in asm_to_asm2.cpp)
+// and its `RTS`. `Code` follows no values, so it can't see that a
+// register pushed and pulled back keeps its value, and the teardown is
+// given whole.
+//
+// The teardown pushes the registers and the carry that hold the result
+// (`save_a`, `save_x`, `save_y`, `save_c`) and pulls them back after its
+// arithmetic on SSP and FP, so the caller finds them as they were. A
+// `save_x` pushes A too. The `CLC; ADC` writes C and V, and the `PHP`
+// and `PLP` around it give a carry return both back. The `(FP),Y` reads
+// leave Y holding the slot's offset, and X carries FP's low byte. N and
+// Z come from the last `PLA`, or from the `PLA; TAY` of Y, or from the
+// `TXA` that copies FP's low byte. A carry return that keeps no
+// register pulls the status last, which gives N and Z back as well.
+void ret(Code& code, const ir::Ret& r) {
+  const Locs result = (r.save_a ? kLocA : 0) | (r.save_x ? kLocX : 0) |
+                      (r.save_y ? kLocY : 0) | (r.save_c ? kLocC : 0);
+  if (r.arg_bytes + r.local_bytes == 0) {
+    code.op(result, 0, 0);
+    return;
+  }
+  const bool keeps_a = r.save_a || r.save_x;
+  Locs writes = kLocAll & ~result & ~(keeps_a ? kLocA : 0) & ~(r.save_c ? kLocV : 0);
+  Locs nz = kLocA | kLocX;
+  if (keeps_a) {
+    nz = kLocA;
+  } else if (r.save_y) {
+    nz = kLocA | kLocY;
+  } else if (r.save_c) {
+    writes &= ~kLocNZ;
+    nz = 0;
+  }
+  code.op(result | (keeps_a ? kLocA : 0), writes, nz);
+}
+
 // The memory of `Ret`'s teardown (`ret` in asm_to_asm2.cpp) and its
-// `RTS`. `effects` leaves the teardown's registers out.
+// `RTS`.
 void ret_memory(Code& code, const ir::Ret& r) {
   const auto rts = [&] { code.read_loc(hardware_stack()); };
   if (r.arg_bytes + r.local_bytes == 0) {
@@ -590,9 +625,7 @@ void describe(const ir::Type_instruction& instr, Code& code) {
     }
     case K::Ret: {
       const auto& r = std::get<ir::Ret>(instr);
-      code.op((r.save_a ? kLocA : 0) | (r.save_x ? kLocX : 0) | (r.save_y ? kLocY : 0) |
-                  (r.save_c ? kLocC : 0),
-              0, 0);
+      ret(code, r);
       ret_memory(code, r);
       break;
     }

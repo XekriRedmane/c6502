@@ -28,6 +28,12 @@ std::vector<asm_ast::Type_operand> operands();
 // form in each operand position.
 std::vector<asm_ast::Type_instruction> instructions();
 
+// The forms of `Ret` and `Return`: each choice of the result's registers
+// and carry, with no frame, with a frame of arguments alone, and with a
+// frame of locals and callee-saved bytes whose teardown adds more than
+// 255 to FP. The code of each ends with its `RTS`.
+std::vector<asm_ast::Type_instruction> returns();
+
 // Returns the bytes `asm_emit` writes for `instr`, to run at `kCode`,
 // or none when the lowering, the emitter, or the assembler rejects it.
 std::optional<std::string> code_of(const asm_ast::Type_instruction& instr);

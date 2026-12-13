@@ -44,7 +44,8 @@
 //     name of the pointer proof don't alias either. FP and SSP are
 //     pointers into the soft stack, and an indexed access adds the index
 //     to its own object's address, which C's indexing keeps inside that
-//     object.
+//     object. Two parameter slots of one function are bytes of one
+//     object, so an index on one may reach the other.
 //   * Indirect and Indirect alias when their offsets are equal (both
 //     through DPTR).
 //   * IndirectZp and IndirectZp alias when they have the same base and

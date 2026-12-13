@@ -330,8 +330,6 @@ class Pass {
   const AsmContext& ctx_;
   SymbolAddrs slots_;
   SymbolAddrs runtime_;
-  // The context with the unit's pointer proof installed, for the alias
-  // query.
   AsmContext proof_ctx_;
 };
 

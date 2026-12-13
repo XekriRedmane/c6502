@@ -25,8 +25,7 @@
 // Only the operands that take an `Imm` are candidates: the source of a
 // `Mov` into A, of an `And`, `Or`, `Add`, or `Sub`, the source of an
 // `Xor` other than A, and the right side of a `Compare`. A volatile
-// `Mov` keeps its source, and the analysis keeps no fact about a byte a
-// volatile access may reach.
+// `Mov` keeps its source.
 //
 // A store of the value its byte already holds goes, when its code writes
 // no register or flag that the code left in its place doesn't write
@@ -35,10 +34,6 @@
 // byte's value goes whole. A store through FP, SSP, or DPTR loads Y
 // first, and keeping or dropping it would leave Y different, which moves
 // the byte a later `(zp),Y` names, so it stays.
-//
-// What the analysis proves past a branch, such as the 0 that `LDA m;
-// BNE` leaves in m on the way that falls through, or the 0 in m on the
-// way past `LDA m; SBC #0; BCS`, is substituted like any other fact.
 //
 // Where it runs
 //

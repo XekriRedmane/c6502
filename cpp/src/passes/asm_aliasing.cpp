@@ -336,12 +336,8 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   if (is_indirect(b) && xa != nullptr && ctx.in_pointer_proof(xa->name)) {
     return false;
   }
-  // A frame or soft-stack byte is reached through FP or SSP, which are
-  // pointers into the soft stack, and an indexed access to another object
-  // adds the index to that object's address. Neither reaches an object
-  // of the pointer proof. Two parameter slots of one function are bytes
-  // of one parameter, which an index on the first byte's name reaches,
-  // as the slot-symbol rule above says.
+  // A Frame or Stack byte, or an index on another object, against a name
+  // of the pointer proof, by the rule at the top of this file.
   for (const auto& [p, d, x] : {std::tuple{&a, db, xb}, std::tuple{&b, da, xa}}) {
     const std::string* name = d != nullptr ? &d->name : x != nullptr ? &x->name : nullptr;
     if (name == nullptr || !ctx.in_pointer_proof(*name)) {

@@ -420,8 +420,6 @@ bool settle_memory(KnownState& s) {
       }
     }
   }
-  // Each fact with the root of its class, in the order of the facts'
-  // locations, without those that say nothing.
   std::vector<std::pair<MemFact, std::size_t>> kept;
   kept.reserve(n);
   for (std::size_t i = 0; i < n; ++i) {
@@ -655,7 +653,7 @@ std::optional<int> imm_byte(const ir::Type_operand& op) {
 
 // Returns the constant byte that the operand `op` of an ALU instruction
 // reads in the state `s` before it: an immediate's, or that of a byte of
-// memory that `s` knows holds a constant.
+// memory that a fact of `s` gives as a constant.
 std::optional<int> operand_byte(const ir::Type_operand& op, const KnownState& s) {
   if (const std::optional<int> k = imm_byte(op)) {
     return k;

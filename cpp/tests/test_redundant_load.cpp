@@ -7430,8 +7430,7 @@ TEST_CASE("redundant_load: TestSwapPairsThroughPointer.test_swapped_when_the_sto
 // A store through `IndirectZp` or into the frame or the soft stack is
 // written with an `LDY #off` first, so swapping it with a group that
 // reads Y, or with another such store while the code after reads Y,
-// changes the Y that is read. `rot` in test_struct_return.cpp read the
-// wrong byte of its parameter this way.
+// changes the Y that is read.
 TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_a_store_sets_y_that_is_read") {
   const char* const kept_for_load =
       "Program([\n"

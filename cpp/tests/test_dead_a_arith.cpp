@@ -168,8 +168,6 @@ TEST_CASE("dead_a_arith keeps a TXA whose flags differ from the ones before it")
   SUBCASE("the TXA before it is dropped too") {
     // `TXA; SEC; TXA; BEQ`. The first TXA's A and flags are dead, since
     // the second overwrites both, so the second has to stay for the BEQ.
-    // From exprs fuzz seed 5254, where the BEQ then read the Z of a BNE
-    // that was taken and set the fail bit.
     CHECK(run(R"(Mov(Data("m" 0) Reg(X) false) Mov(Imm(0) Reg(A) false) Compare(Reg(A) Data("k" 0))
                  Mov(Reg(X) Reg(A) false) SetCarry Mov(Reg(X) Reg(A) false) Branch(EQ ".L")
                  Mov(Data("kill" 0) Reg(A) false) Mov(Reg(A) Data("dst" 0) false)

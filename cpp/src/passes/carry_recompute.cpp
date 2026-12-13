@@ -54,8 +54,6 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
       if (m == nullptr || m->is_volatile || !is_reg_a(m->dst)) {
         continue;
       }
-      // The load may write only A, N, and Z, which are dead after the
-      // shift, so that dropping it changes nothing else.
       const std::uint8_t bit = shift_bit(instrs[i + 1]);
       if (bit == 0) {
         continue;
@@ -63,6 +61,8 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
       if (!known) {
         known.emplace(instrs, KnownStateOptions{.ctx = &ctx, .alias = MayAliasOptions{.zp_slot_symbols = slots}});
       }
+      // The load may write only A, N, and Z, which are dead after the
+      // shift, so that dropping it changes nothing else.
       if ((known->effects_of(i).writes & ~(kLocA | kLocNZ)) == 0 &&
           known->carry_bit(known->before(i), m->src) == bit && a_dead_at(instrs, labels, i + 2) &&
           flags_dead_at(instrs, labels, i + 2)) {

@@ -287,9 +287,9 @@ TEST_CASE("remat: TestRematCost.test_kept_when_too_many_reads_would_take_the_lon
       "])\n");
 }
 
-// `o` is a static whose address the unit doesn't take. The alias query
-// takes a store to an object it knows nothing about to possibly reach
-// `arr,X`, which would keep the slot.
+// `o` is a static whose address the unit doesn't take. By the alias
+// query, a store to a name the unit doesn't declare may reach `arr,X`,
+// which would keep the slot.
 TEST_CASE("remat: TestRematCost.test_rewritten_when_its_reads_all_go") {
   check_pass_case(
       "remat",

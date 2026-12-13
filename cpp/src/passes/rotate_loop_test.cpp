@@ -18,18 +18,17 @@
 //
 // When the test is known to pass the first time, the entry `JMP` goes
 // too, and the loop is entered at the body. `first_test_states` runs
-// the test from what `KnownStateAnalysis` (known_state.h) knows on the
-// way into `L` from the code in front of it, and `entry_fixup` checks
-// that the test writes no memory and reads no volatile byte. Each
-// register the test writes, N and Z, and C must also be dead at the
-// body or hold the same known value before the test as after it, and
-// V must be dead. When C differs
-// and the test leaves a known carry, a `CLC` or `SEC` in front of the
-// body sets it, 1 byte in place of the entry's 2-byte branch or 3-byte
-// `JMP`. A counted loop's body often starts by
-// reading the counter the test left in A, which the code in front of
-// the loop has just stored from A, and adds to it with the carry the
-// test's `BCC` left clear.
+// the test from the facts `KnownStateAnalysis` (known_state.h) gives on
+// the way into `L` from the code in front of it, and `entry_fixup`
+// checks that the test writes no memory and reads no volatile byte.
+// Each register the test writes, N and Z, and C must also be dead at
+// the body or hold the same known value before the test as after it,
+// and V must be dead. When C differs and the test leaves a known carry,
+// a `CLC` or `SEC` in front of the body sets it, 1 byte in place of the
+// entry's 2-byte branch or 3-byte `JMP`. A counted loop's body often
+// starts by reading the counter the test left in A, which the code in
+// front of the loop has just stored from A, and adds to it with the
+// carry the test's `BCC` left clear.
 //
 // A loop whose test exits to a label other than one right after the
 // `JMP L`, such as the top of an outer loop, moves too, with a `JMP

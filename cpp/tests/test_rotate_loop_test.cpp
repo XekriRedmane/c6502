@@ -139,8 +139,7 @@ TEST_CASE("rotate_loop_test evaluates an ORA of a known A") {
 
 TEST_CASE("rotate_loop_test reads the entry value from before a label in front of the loop") {
   // Both ways into `.mid` hold 0 in X, the branch's since `BEQ` is taken
-  // only for an `n` of 0, so the first test passes. The facts come from
-  // KnownStateAnalysis, which joins the ways into a label.
+  // only for an `n` of 0, so the first test passes.
   const Instrs prefix = {mov(data("n"), kX),
                          ir::Branch{.cond = ir::EQ{}, .target = ".mid"},
                          mov(imm(0), kX),

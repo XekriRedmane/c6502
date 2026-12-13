@@ -468,8 +468,8 @@ struct FormResult {
   std::vector<std::string> failures;
   // Why the symbolic machine couldn't follow the code, if it couldn't.
   std::string unsupported;
-  // The writes that a convention of the alias query kept apart from a
-  // byte of a fact, by convention.
+  // The number of writes that each convention of the alias query kept
+  // apart from a byte of a fact.
   std::map<std::string, int> assumed;
 };
 
@@ -1036,8 +1036,8 @@ sym::Byte restrict_byte(const sym::Byte& v, const std::vector<std::int8_t>& valu
 // starting state, with the constants `values` of `s` set. Each fact is
 // restricted before the conjunction. The variables of every memory byte
 // come after those of the registers, so the conjunction of "m == A" and
-// "o == X" before the restriction carries A and X down to m and o, and
-// it reached millions of nodes.
+// "o == X" before the restriction carries A and X down to m and o and
+// grows to millions of nodes.
 sym::Node precondition(const KnownState& s, const Bits& start, Memory& memory, const SymbolBytes& symbols,
                        sym::Node assumed, const std::vector<std::int8_t>& values,
                        std::unordered_map<sym::Node, sym::Node>& memo) {

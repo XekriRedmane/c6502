@@ -79,9 +79,8 @@ class Bdd {
     bool operator==(const Key&) const = default;
   };
   // A map from keys to nodes, with open addressing. A `std::unordered_map`
-  // allocates each entry on the heap, which made the proof of the facts
-  // about memory in test_known_state.cpp, with a machine on each of eight
-  // threads, four times slower.
+  // allocates each entry on the heap, which makes the proof of the facts
+  // about memory in test_known_state.cpp four times slower.
   class Table {
    public:
     // Returns the node stored for `k`, or -1.

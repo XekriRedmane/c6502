@@ -931,11 +931,9 @@ do_var:
    LDA   __local_do_var__i
    ASL
    TAX
-   LDA   OPERANDS+2,X
-   PHA
    LDA   OPERANDS+3,X
    STA   LOCAL_ZVARS,X
-   PLA
+   LDA   OPERANDS+2,X
    STA   LOCAL_ZVARS+1,X
    INC   __local_do_var__i
    DEY

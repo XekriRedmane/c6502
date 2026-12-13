@@ -272,9 +272,16 @@ TEST_CASE("asm_aliasing: TestUserZeroPageObjectAgainstIndexed::test_other_object
   CHECK_FALSE(alias(rows, col, ctx));
 }
 
-TEST_CASE("asm_aliasing: TestUserZeroPageObjectAgainstIndexed::test_indexed_zero_page_object_may_reach_it") {
+TEST_CASE("asm_aliasing: an index on one user zero-page object stays out of another") {
+  // C's indexing keeps `ZARR[i]` inside ZARR, and two user zero-page
+  // objects never overlap. That is Zork's do_var, which copies
+  // `OPERANDS[i]` to `LOCAL_ZVARS[i]`.
   const AsmContext ctx = user_zp_context();
-  CHECK(alias(data("GAME_COLNUM"), idata("ZARR"), ctx));
+  CHECK_FALSE(alias(data("GAME_COLNUM"), idata("ZARR"), ctx));
+  CHECK_FALSE(alias(idata("ZARR"), data("GAME_COLNUM"), ctx));
+  CHECK_FALSE(alias(idata("GAME_COLNUM", 0, ir::Y{}), idata("ZARR", 2), ctx));
+  CHECK(alias(idata("ZARR", 2), idata("ZARR", 0, ir::Y{}), ctx));
+  CHECK(alias(idata("G"), idata("ZARR"), ctx));
 }
 
 TEST_CASE("asm_aliasing: TestUserZeroPageObjectAgainstIndexed::test_same_object_indexed") {

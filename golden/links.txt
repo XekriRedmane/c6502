@@ -35,7 +35,7 @@ status 0
 cd .
 run ["c6502", "-O", "-T", "examples/zork/interpreter.ld", "examples/zork/main.c", "examples/zork/decode.c", "examples/zork/objects.c", "examples/zork/numbers.c", "examples/zork/input.c", "examples/zork/pages.c", "examples/zork/zstring.c", "examples/zork/output.c", "examples/zork/disk.c", "examples/zork/prompts.c", "examples/zork/save.c", "-o", "zork_sources"]
 status 0
-file all/decode.o sha256 fbb6387b889a503ce2b88b6bd105dcc17b0ffcb2c4be28d8b86b2fecddb28217 65832
+file all/decode.o sha256 0fd0eb52c7ca75b8ac1181d131f2e137de83f2c8e46088ad2d14c53d523e3fee 65816
 file all/disk.o sha256 75d90d36e90a669cf44d43b9169944fd15557c49a45a617e90bb88445b8e968b 21888
 file all/input.o sha256 26f67ca7023f3c5ec5f21c74ee645779b1a22364a812452cf49cca90faceaa43 44472
 file all/main.o sha256 500f4f7a08a19abf18ccc2bbb30a8b198cbd8ab828dc2dc90286c07830061eac 26256
@@ -46,7 +46,7 @@ file all/pages.o sha256 d5c807dc0b3de4d36e3074ddd970a858e27b714d82516932b1ab6799
 file all/prompts.o sha256 53d3ec8b40e4155608bca0460aa78a8fb2358448e4d3a05f6e0a613f884f9157 26956
 file all/save.o sha256 6e6d35e0906293c55bfd1d5a16c4019ee2cb5aee91901000af91bca83a7cd30d 25564
 file all/zstring.o sha256 59575a8a4484a9494a5c9334f2b4fd305cb1d468f08798c2270c0e26f0eea94c 24008
-file decode.o sha256 fbb6387b889a503ce2b88b6bd105dcc17b0ffcb2c4be28d8b86b2fecddb28217 65832
+file decode.o sha256 0fd0eb52c7ca75b8ac1181d131f2e137de83f2c8e46088ad2d14c53d523e3fee 65816
 file disk.o sha256 75d90d36e90a669cf44d43b9169944fd15557c49a45a617e90bb88445b8e968b 21888
 file input.o sha256 26f67ca7023f3c5ec5f21c74ee645779b1a22364a812452cf49cca90faceaa43 44472
 file main.o sha256 500f4f7a08a19abf18ccc2bbb30a8b198cbd8ab828dc2dc90286c07830061eac 26256
@@ -56,8 +56,8 @@ file output.o sha256 7f80f63799bb675aaba3440e3d07a8b4f64ed42d1025dd0065ca5569bce
 file pages.o sha256 d5c807dc0b3de4d36e3074ddd970a858e27b714d82516932b1ab679952f9d05d 28320
 file prompts.o sha256 53d3ec8b40e4155608bca0460aa78a8fb2358448e4d3a05f6e0a613f884f9157 26956
 file save.o sha256 6e6d35e0906293c55bfd1d5a16c4019ee2cb5aee91901000af91bca83a7cd30d 25564
-file zork sha256 6a1c1382c723fec6054b85a594f4b1819e3edf605a44755939aadbd6c83a0015 61356
-file zork_sources sha256 6a1c1382c723fec6054b85a594f4b1819e3edf605a44755939aadbd6c83a0015 61356
+file zork sha256 ec7d4bd967d4d4ca025f90eff39e13942637c508f8ecf41105fd350e4c05f07e 61356
+file zork_sources sha256 ec7d4bd967d4d4ca025f90eff39e13942637c508f8ecf41105fd350e4c05f07e 61356
 file zstring.o sha256 59575a8a4484a9494a5c9334f2b4fd305cb1d468f08798c2270c0e26f0eea94c 24008
 end
 job game lode_runner

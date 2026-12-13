@@ -46,6 +46,9 @@
 //     to its own object's address, which C's indexing keeps inside that
 //     object. Two parameter slots of one function are bytes of one
 //     object, so an index on one may reach the other.
+//   * An IndexedData or a Data byte on one user zero-page object and an
+//     IndexedData on another don't alias, by the same reasoning, since
+//     the compiler and the linker reject two such objects that overlap.
 //   * Indirect and Indirect alias when their offsets are equal (both
 //     through DPTR).
 //   * IndirectZp and IndirectZp alias when they have the same base and
@@ -273,13 +276,18 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   // Runner's `GAME_COLNUM` at $85, against an indexed access to an
   // object outside zero page, follows the same reasoning as the
   // literal `ZP` operand above, since the name stands for its
-  // zero-page address.
+  // zero-page address. Against an indexed access to another user
+  // zero-page object, the index stays inside that object, and the
+  // compiler and the linker reject two such objects that overlap.
   for (const auto& [d, x] : {std::pair{da, xb}, std::pair{db, xa}}) {
     if (d != nullptr && x != nullptr && ctx.is_user_zp_global(d->name) &&
-        d->name != x->name && !ctx.is_user_zp_global(x->name) &&
-        !is_zp_symbol(x->name)) {
+        d->name != x->name && !is_zp_symbol(x->name)) {
       return false;
     }
+  }
+  if (xa != nullptr && xb != nullptr && xa->name != xb->name &&
+      ctx.is_user_zp_global(xa->name) && ctx.is_user_zp_global(xb->name)) {
+    return false;
   }
   if (isa<ir::Frame, ir::Stack>(a) && zb != nullptr) {
     return false;

@@ -269,9 +269,9 @@ __main_end	EQU	$095C
 __main_load_end	EQU	$095C
 __text_load	EQU	$095C
 __text_start	EQU	$095C
-__text_size	EQU	$0F39
-__text_end	EQU	$1895
-__text_load_end	EQU	$1895
+__text_size	EQU	$0F37
+__text_end	EQU	$1893
+__text_load_end	EQU	$1893
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -719,9 +719,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $CF, $0A, $D6, $0A, $E1, $10, $DC, $0A
+   DC.B  $CF, $0A, $D6, $0A, $DF, $10, $DC, $0A
    DC.B  $EE, $0A, $CA, $31, $5F, $32, $FF, $2B
-   DC.B  $E5, $0A, $82, $09, $05, $2C, $EA, $11
+   DC.B  $E5, $0A, $82, $09, $05, $2C, $E8, $11
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -756,9 +756,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $23, $0B, $18, $14, $D1, $14, $DD, $14
-   DC.B  $92, $16, $76, $0A, $91, $0A, $31, $0B
-   DC.B  $1B, $2C, $C8, $12, $39, $0B, $3E, $0B
+   DC.B  $23, $0B, $16, $14, $CF, $14, $DB, $14
+   DC.B  $90, $16, $76, $0A, $91, $0A, $31, $0B
+   DC.B  $1B, $2C, $C6, $12, $39, $0B, $3E, $0B
    DC.B  $43, $0B, $4E, $0B, $56, $0B, $5E, $0B
 .case@18:
    TXA
@@ -819,9 +819,9 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $91, $0B, $22, $0C, $4F, $0C, $BC, $16
-   DC.B  $A4, $2D, $70, $0C, $75, $0C, $1F, $18
-   DC.B  $7C, $0C, $83, $0C
+   DC.B  $91, $0B, $20, $0C, $4D, $0C, $BA, $16
+   DC.B  $A4, $2D, $6E, $0C, $73, $0C, $1D, $18
+   DC.B  $7A, $0C, $81, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -885,11 +885,9 @@ do_var:
    LDA   __local_do_2op__1
    ASL
    TAX
-   LDA   OPERANDS+2,X
-   PHA
    LDA   OPERANDS+3,X
    STA   LOCAL_ZVARS,X
-   PLA
+   LDA   OPERANDS+2,X
    STA   LOCAL_ZVARS+1,X
    INC   __local_do_2op__1
    DEY
@@ -1134,19 +1132,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DB0,Y
+   LDA   $0DAE,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $E0, $0D, $41, $0E, $54, $0E
-   DC.B  $60, $0E, $6C, $0E, $EB, $14, $7F, $0E
-   DC.B  $9C, $0E, $AC, $0E, $47, $15, $56, $15
-   DC.B  $6A, $15, $B9, $0E, $07, $13, $C6, $0E
-   DC.B  $DF, $0E, $C1, $15, $1E, $16, $5C, $16
-   DC.B  $F6, $0E, $04, $0F, $50, $17, $C9, $17
-   DC.B  $07, $18
+   DC.B  $1B, $2C, $DE, $0D, $3F, $0E, $52, $0E
+   DC.B  $5E, $0E, $6A, $0E, $E9, $14, $7D, $0E
+   DC.B  $9A, $0E, $AA, $0E, $45, $15, $54, $15
+   DC.B  $68, $15, $B7, $0E, $05, $13, $C4, $0E
+   DC.B  $DD, $0E, $BF, $15, $1C, $16, $5A, $16
+   DC.B  $F4, $0E, $02, $0F, $4E, $17, $C7, $17
+   DC.B  $05, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC

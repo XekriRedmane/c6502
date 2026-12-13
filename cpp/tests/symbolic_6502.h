@@ -78,18 +78,31 @@ class Bdd {
     int a, b, c;
     bool operator==(const Key&) const = default;
   };
-  struct KeyHash {
-    std::size_t operator()(const Key& k) const {
-      return (static_cast<std::size_t>(k.a) * 0x9E3779B1u) ^ (static_cast<std::size_t>(k.b) * 0x85EBCA77u) ^
-             (static_cast<std::size_t>(k.c) * 0xC2B2AE3Du);
-    }
+  // A map from keys to nodes, with open addressing. A `std::unordered_map`
+  // allocates each entry on the heap, which made the proof of the facts
+  // about memory in test_known_state.cpp, with a machine on each of eight
+  // threads, four times slower.
+  class Table {
+   public:
+    // Returns the node stored for `k`, or -1.
+    Node find(const Key& k) const;
+    void insert(const Key& k, Node n);
+
+   private:
+    struct Slot {
+      Key key{-1, 0, 0};  // `key.a` is -1 in an empty slot
+      Node node = 0;
+    };
+    std::size_t index(const Key& k) const;
+    std::vector<Slot> slots_ = std::vector<Slot>(1 << 12);
+    std::size_t count_ = 0;
   };
   Node make(int var, Node lo, Node hi);
   Node cofactor(Node f, int var, bool value) const;
 
   std::vector<Entry> nodes_;
-  std::unordered_map<Key, Node, KeyHash> unique_;
-  std::unordered_map<Key, Node, KeyHash> ite_cache_;
+  Table unique_;
+  Table ite_cache_;
   int vars_ = 0;
 };
 

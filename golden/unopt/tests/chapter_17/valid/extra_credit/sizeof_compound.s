@@ -95,12 +95,10 @@ main:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -373,12 +371,10 @@ main:
    ADC   (FP),Y
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$31
@@ -502,12 +498,10 @@ main:
    ADC   (FP),Y
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$41

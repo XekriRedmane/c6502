@@ -54,22 +54,21 @@ main:
    SBC   #$03
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y

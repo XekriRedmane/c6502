@@ -62,12 +62,10 @@ main:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -85,12 +83,10 @@ main:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -160,12 +156,10 @@ main:
    ADC   (FP),Y
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -248,13 +242,11 @@ main:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

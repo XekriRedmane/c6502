@@ -389,18 +389,18 @@ main:
    STA   HARGS+4
    JSR   asl32
    LDA   HARGS+6
-   STA   __local_main__2
+   TAX
    LDA   HARGS+7
-   STA   __local_main__1
+   PHA
    LDA   HARGS+8
    STA   __local_main__0
    LDA   HARGS+5
    LDY   #$00
    STA   (gp7),Y
-   LDA   __local_main__2
+   TXA
    INY
    STA   (gp7),Y
-   LDA   __local_main__1
+   PLA
    INY
    STA   (gp7),Y
    LDA   __local_main__0

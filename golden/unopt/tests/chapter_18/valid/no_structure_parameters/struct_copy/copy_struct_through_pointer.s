@@ -54,12 +54,10 @@ test_copy_to_pointer:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$3F
    LDY   #$00
    STA   (DPTR),Y
@@ -74,12 +72,10 @@ test_copy_to_pointer:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -102,12 +98,10 @@ test_copy_to_pointer:
    ADC   #$00
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$10
    LDA   (FP),Y
    LDY   #$00
@@ -125,22 +119,21 @@ test_copy_to_pointer:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$17
+   STA   (FP),Y
+   LDY   #$14
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   INY
+   LDY   #$18
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -155,12 +148,10 @@ test_copy_to_pointer:
    ADC   #$00
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$16
    LDA   (FP),Y
    LDY   #$00
@@ -216,20 +207,14 @@ test_copy_to_pointer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$23
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$20
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -317,12 +302,10 @@ test_copy_to_pointer:
    ADC   #$00
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2A
@@ -408,12 +391,10 @@ test_copy_to_pointer:
    ADC   #$00
    LDY   #$35
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$36
@@ -439,22 +420,21 @@ test_copy_to_pointer:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3D
+   STA   (FP),Y
+   LDY   #$3A
    LDA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$3D
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@5
    LDA   #$00
    JMP   .sx_done@6
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   INY
+   LDY   #$3E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -594,16 +574,14 @@ test_copy_from_pointer:
    LDA   #>@5.my_struct
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
    LDA   #$09
-   INY
+   LDY   #$05
    STA   (FP),Y
 .clear@5:
    SEC
@@ -637,12 +615,10 @@ test_copy_from_pointer:
    ADC   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -796,12 +772,10 @@ test_copy_from_pointer:
    ADC   #$00
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -883,12 +857,10 @@ test_copy_from_pointer:
    ADC   #$00
    LDY   #$33
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$34
@@ -1078,12 +1050,10 @@ test_copy_to_and_from_pointer:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$2D
    LDY   #$00
    STA   (DPTR),Y
@@ -1098,12 +1068,10 @@ test_copy_to_and_from_pointer:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1118,12 +1086,10 @@ test_copy_to_and_from_pointer:
    ADC   #$00
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$E8
    LDY   #$00
    STA   (DPTR),Y
@@ -1158,12 +1124,10 @@ test_copy_to_and_from_pointer:
    ADC   #$00
    LDY   #$17
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$12
    LDA   (FP),Y
    LDY   #$00
@@ -1236,16 +1200,14 @@ test_copy_to_and_from_pointer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$20
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
    LDA   #$09
-   INY
+   LDY   #$24
    STA   (FP),Y
 .copy@11:
    SEC
@@ -1270,12 +1232,10 @@ test_copy_to_and_from_pointer:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -1293,13 +1253,11 @@ test_copy_to_and_from_pointer:
    ADC   (FP),Y
    LDY   #$2B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$29
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1357,12 +1315,10 @@ test_copy_to_and_from_pointer:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -1435,12 +1391,10 @@ test_copy_to_and_from_pointer:
    ADC   #$00
    LDY   #$3B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3C
@@ -1633,12 +1587,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
@@ -1653,12 +1605,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1673,12 +1623,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$10
    LDY   #$00
    STA   (DPTR),Y
@@ -1713,12 +1661,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$17
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$12
    LDA   (FP),Y
    LDY   #$00
@@ -1871,12 +1817,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2A
@@ -1977,12 +1921,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$39
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3A
@@ -2136,12 +2078,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$4D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4E
@@ -2207,12 +2147,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$59
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5A
@@ -2295,12 +2233,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$67
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$68
@@ -2365,12 +2301,10 @@ test_copy_to_array_elem:
    ADC   #$00
    LDY   #$72
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$73
@@ -2501,12 +2435,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$1F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
@@ -2521,12 +2453,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$21
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2549,12 +2479,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$25
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$22
    LDA   (FP),Y
    LDY   #$00
@@ -2572,22 +2500,21 @@ test_copy_from_array_elem:
    SBC   #$0F
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$29
+   STA   (FP),Y
+   LDY   #$26
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@38
    LDA   #$00
    JMP   .sx_done@39
 .sx_neg@38:
    LDA   #$FF
 .sx_done@39:
-   INY
+   LDY   #$2A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2602,12 +2529,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$28
    LDA   (FP),Y
    LDY   #$00
@@ -2635,12 +2560,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$63
    LDY   #$00
    STA   (DPTR),Y
@@ -2655,12 +2578,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
@@ -2675,12 +2596,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$33
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2703,12 +2622,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$37
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$34
    LDA   (FP),Y
    LDY   #$00
@@ -2726,22 +2643,21 @@ test_copy_from_array_elem:
    SBC   #$17
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$38
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$3B
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@40
    LDA   #$00
    JMP   .sx_done@41
 .sx_neg@40:
    LDA   #$FF
 .sx_done@41:
-   INY
+   LDY   #$3C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2756,12 +2672,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$00
@@ -2789,12 +2703,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$41
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$65
    LDY   #$00
    STA   (DPTR),Y
@@ -2809,12 +2721,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$43
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -2829,12 +2739,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$45
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2857,12 +2765,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$49
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$46
    LDA   (FP),Y
    LDY   #$00
@@ -2880,22 +2786,21 @@ test_copy_from_array_elem:
    SBC   #$1F
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$4D
+   STA   (FP),Y
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$4C
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$4D
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@42
    LDA   #$00
    JMP   .sx_done@43
 .sx_neg@42:
    LDA   #$FF
 .sx_done@43:
-   INY
+   LDY   #$4E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2910,12 +2815,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$51
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4C
    LDA   (FP),Y
    LDY   #$00
@@ -2967,12 +2870,10 @@ test_copy_from_array_elem:
    ADC   (FP),Y
    LDY   #$61
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3010,12 +2911,10 @@ test_copy_from_array_elem:
    ADC   (FP),Y
    LDY   #$67
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$68
@@ -3159,12 +3058,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$7A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$7B
@@ -3259,12 +3156,10 @@ test_copy_from_array_elem:
    ADC   #$00
    LDY   #$88
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$89
@@ -3290,22 +3185,21 @@ test_copy_from_array_elem:
    SBC   #$17
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$90
+   STA   (FP),Y
+   LDY   #$8D
    LDA   (FP),Y
    LDY   #$8F
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$90
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@47
    LDA   #$00
    JMP   .sx_done@48
 .sx_neg@47:
    LDA   #$FF
 .sx_done@48:
-   INY
+   LDY   #$91
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3468,12 +3362,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$1F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
@@ -3488,12 +3380,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$21
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3516,12 +3406,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$25
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$22
    LDA   (FP),Y
    LDY   #$00
@@ -3539,22 +3427,21 @@ test_copy_to_and_from_array_elem:
    SBC   #$0F
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$29
+   STA   (FP),Y
+   LDY   #$26
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@52
    LDA   #$00
    JMP   .sx_done@53
 .sx_neg@52:
    LDA   #$FF
 .sx_done@53:
-   INY
+   LDY   #$2A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3569,12 +3456,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$28
    LDA   (FP),Y
    LDY   #$00
@@ -3602,12 +3487,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$63
    LDY   #$00
    STA   (DPTR),Y
@@ -3622,12 +3505,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
@@ -3642,12 +3523,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$33
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3670,12 +3549,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$37
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$34
    LDA   (FP),Y
    LDY   #$00
@@ -3693,22 +3570,21 @@ test_copy_to_and_from_array_elem:
    SBC   #$17
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$38
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$3B
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@54
    LDA   #$00
    JMP   .sx_done@55
 .sx_neg@54:
    LDA   #$FF
 .sx_done@55:
-   INY
+   LDY   #$3C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3723,12 +3599,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$00
@@ -3756,12 +3630,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$41
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$65
    LDY   #$00
    STA   (DPTR),Y
@@ -3776,12 +3648,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$43
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -3796,12 +3666,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$45
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3824,12 +3692,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$49
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$46
    LDA   (FP),Y
    LDY   #$00
@@ -3847,22 +3713,21 @@ test_copy_to_and_from_array_elem:
    SBC   #$1F
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$4D
+   STA   (FP),Y
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$4C
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$4D
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@56
    LDA   #$00
    JMP   .sx_done@57
 .sx_neg@56:
    LDA   #$FF
 .sx_done@57:
-   INY
+   LDY   #$4E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3877,12 +3742,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$51
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4C
    LDA   (FP),Y
    LDY   #$00
@@ -3987,12 +3850,10 @@ test_copy_to_and_from_array_elem:
    ADC   (FP),Y
    LDY   #$62
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$63
@@ -4010,13 +3871,11 @@ test_copy_to_and_from_array_elem:
    ADC   (FP),Y
    LDY   #$65
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$63
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -4138,12 +3997,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$77
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$78
@@ -4260,12 +4117,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$89
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$8A
@@ -4291,22 +4146,21 @@ test_copy_to_and_from_array_elem:
    SBC   #$1F
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$91
+   STA   (FP),Y
+   LDY   #$8E
    LDA   (FP),Y
    LDY   #$90
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$91
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@61
    LDA   #$00
    JMP   .sx_done@62
 .sx_neg@61:
    LDA   #$FF
 .sx_done@62:
-   INY
+   LDY   #$92
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4506,12 +4360,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$A9
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$AA
@@ -4628,12 +4480,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$BB
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$BC
@@ -4659,22 +4509,21 @@ test_copy_to_and_from_array_elem:
    SBC   #$17
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$C3
+   STA   (FP),Y
+   LDY   #$C0
    LDA   (FP),Y
    LDY   #$C2
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$C3
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@69
    LDA   #$00
    JMP   .sx_done@70
 .sx_neg@69:
    LDA   #$FF
 .sx_done@70:
-   INY
+   LDY   #$C4
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4874,12 +4723,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$DB
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$DC
@@ -4996,12 +4843,10 @@ test_copy_to_and_from_array_elem:
    ADC   #$00
    LDY   #$ED
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$EE
@@ -5027,22 +4872,21 @@ test_copy_to_and_from_array_elem:
    SBC   #$1F
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$F5
+   STA   (FP),Y
+   LDY   #$F2
    LDA   (FP),Y
    LDY   #$F4
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$F5
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@77
    LDA   #$00
    JMP   .sx_done@78
 .sx_neg@77:
    LDA   #$FF
 .sx_done@78:
-   INY
+   LDY   #$F6
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5207,12 +5051,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
@@ -5233,13 +5075,11 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -5254,12 +5094,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -5277,12 +5115,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -5303,13 +5139,11 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$1D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -5324,12 +5158,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$1F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -5347,12 +5179,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$21
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
@@ -5373,13 +5203,11 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -5415,12 +5243,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
@@ -5441,13 +5267,11 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$2E
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -5482,12 +5306,10 @@ test_copy_array_element_with_padding:
    ADC   (FP),Y
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00
@@ -5539,12 +5361,10 @@ test_copy_array_element_with_padding:
    ADC   (FP),Y
    LDY   #$3C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3D
@@ -5617,12 +5437,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$48
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$49
@@ -5715,12 +5533,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$56
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$57
@@ -5801,12 +5617,10 @@ test_copy_array_element_with_padding:
    ADC   (FP),Y
    LDY   #$63
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$64
@@ -5899,12 +5713,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$71
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$72
@@ -5997,12 +5809,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$7F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$80
@@ -6083,12 +5893,10 @@ test_copy_array_element_with_padding:
    ADC   (FP),Y
    LDY   #$8C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$8D
@@ -6181,12 +5989,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$9A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$9B
@@ -6279,12 +6085,10 @@ test_copy_array_element_with_padding:
    ADC   #$00
    LDY   #$A8
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A9

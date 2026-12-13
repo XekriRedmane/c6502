@@ -92,13 +92,11 @@ interlace_fill_p1:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$10
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -113,17 +111,14 @@ interlace_fill_p1:
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
    LDA   hires_page1
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
@@ -132,12 +127,10 @@ interlace_fill_p1:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$00

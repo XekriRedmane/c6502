@@ -110,12 +110,10 @@ main:
    TXA
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -181,13 +179,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$10
    STA   (FP),Y
    JMP   .cond_end@2
 .cond_else@1:
@@ -200,7 +196,7 @@ main:
    LDY   #$10
    STA   (FP),Y
 .cond_end@2:
-   DEY
+   LDY   #$0F
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -282,13 +278,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$19
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
    STA   (FP),Y
    JMP   .cond_end@5
 .cond_else@4:
@@ -301,7 +295,7 @@ main:
    LDY   #$1A
    STA   (FP),Y
 .cond_end@5:
-   DEY
+   LDY   #$19
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -369,28 +363,18 @@ main:
    LDA   #>one
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$23
@@ -453,12 +437,10 @@ main:
    TXA
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$14
    LDY   #$00
    STA   (DPTR),Y
@@ -484,16 +466,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2A
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$2A
-   STA   (FP),Y
 .cond_end@9:
-   DEY
+   LDY   #$29
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -511,12 +491,10 @@ main:
    TXA
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F

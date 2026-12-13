@@ -312,19 +312,16 @@ main:
    LDA   #>x
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #$14
    STA   x
    LDA   #$00
    STA   x+1
-   DEY
    LDA   (FP),Y
    STA   DPTR
    INY
@@ -388,10 +385,8 @@ main:
 .if_end@1:
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
@@ -723,22 +718,21 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$26
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@15
    LDA   #$00
    JMP   .sx_done@16
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   INY
+   LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y

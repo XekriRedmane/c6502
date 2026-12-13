@@ -355,15 +355,14 @@ f:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   CMP   #$00
    BNE   .thread@4
    DEY
    LDA   (FP),Y

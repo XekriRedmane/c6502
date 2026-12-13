@@ -47,12 +47,10 @@ check_double_arr:
    ADC   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -173,12 +171,10 @@ check_double_arr:
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$13
@@ -298,12 +294,10 @@ check_double_arr:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -473,12 +467,10 @@ check_uint_arr:
    ADC   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -571,12 +563,10 @@ check_uint_arr:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -651,12 +641,10 @@ check_uint_arr:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -750,12 +738,10 @@ check_uint_arr:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -802,12 +788,10 @@ check_uint_arr:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -934,10 +918,8 @@ check_long_arr:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$64
-   INY
+   LDY   #$02
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@15
@@ -988,12 +970,10 @@ check_long_arr:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -1057,13 +1037,11 @@ check_long_arr:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -1138,12 +1116,10 @@ check_ulong_arr:
    ADC   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -1264,12 +1240,10 @@ check_ulong_arr:
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$13
@@ -1390,12 +1364,10 @@ check_ulong_arr:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -1517,12 +1489,10 @@ check_ulong_arr:
    ADC   (FP),Y
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -1696,16 +1666,12 @@ test_global:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@14
@@ -1765,16 +1731,12 @@ test_global:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@15
@@ -1834,16 +1796,12 @@ test_global:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@16
@@ -1903,16 +1861,12 @@ test_global:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@17
@@ -2039,12 +1993,10 @@ test_local:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2074,12 +2026,10 @@ test_local:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2129,16 +2079,12 @@ test_local:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$24
+   STA   (FP),Y
+   LDY   #$21
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@18
@@ -2208,16 +2154,12 @@ test_local:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$24
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@19
@@ -2287,16 +2229,12 @@ test_local:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$24
+   STA   (FP),Y
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@20
@@ -2366,16 +2304,12 @@ test_local:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$24
+   STA   (FP),Y
+   LDY   #$35
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@21
@@ -2473,16 +2407,12 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@22

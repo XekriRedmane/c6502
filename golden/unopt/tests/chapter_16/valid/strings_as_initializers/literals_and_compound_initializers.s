@@ -54,12 +54,10 @@ main:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -74,12 +72,10 @@ main:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -97,13 +93,11 @@ main:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -121,13 +115,11 @@ main:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$10
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -142,12 +134,10 @@ main:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -156,10 +146,8 @@ main:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$15
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$16
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@0
@@ -186,10 +174,8 @@ main:
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDY   #$19
-   LDA   (FP),Y
    CMP   #$04
-   INY
+   LDY   #$1A
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@1
@@ -267,12 +253,10 @@ main:
    ADC   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2A
@@ -394,13 +378,11 @@ main:
    ADC   #$00
    LDY   #$38
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$37
    LDA   (FP),Y
    LDY   #$19
-   STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$1A
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -415,13 +397,11 @@ main:
    ADC   #$00
    LDY   #$3A
    STA   (FP),Y
-   DEY
+   LDY   #$16
+   STA   (FP),Y
+   LDY   #$39
    LDA   (FP),Y
    LDY   #$15
-   STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$16
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -431,10 +411,8 @@ main:
    INY
    STA   (FP),Y
 .loop@2_start:
-   LDY   #$3B
-   LDA   (FP),Y
    CMP   #$02
-   INY
+   LDY   #$3C
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@7
@@ -461,10 +439,8 @@ main:
    INY
    STA   (FP),Y
 .loop@3_start:
-   LDY   #$3F
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$40
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@8
@@ -545,12 +521,10 @@ main:
    ADC   (FP),Y
    LDY   #$4F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$50
@@ -661,13 +635,11 @@ main:
    ADC   #$00
    LDY   #$5E
    STA   (FP),Y
-   DEY
+   LDY   #$40
+   STA   (FP),Y
+   LDY   #$5D
    LDA   (FP),Y
    LDY   #$3F
-   STA   (FP),Y
-   LDY   #$5E
-   LDA   (FP),Y
-   LDY   #$40
    STA   (FP),Y
    JMP   .loop@3_start
 .loop@3_break:
@@ -682,13 +654,11 @@ main:
    ADC   #$00
    LDY   #$60
    STA   (FP),Y
-   DEY
+   LDY   #$3C
+   STA   (FP),Y
+   LDY   #$5F
    LDA   (FP),Y
    LDY   #$3B
-   STA   (FP),Y
-   LDY   #$60
-   LDA   (FP),Y
-   LDY   #$3C
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:

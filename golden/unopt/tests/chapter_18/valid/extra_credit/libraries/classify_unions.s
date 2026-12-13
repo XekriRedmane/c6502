@@ -717,12 +717,10 @@ test_has_struct_with_double:
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$13
@@ -1726,16 +1724,14 @@ test_char_int_mixed:
    LDA   (DPTR),Y
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1854,16 +1850,14 @@ test_has_union:
    LDA   (DPTR),Y
    LDY   #$04
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1915,12 +1909,10 @@ test_has_union:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -2051,16 +2043,14 @@ test_has_struct_with_ints:
    LDA   (DPTR),Y
    LDY   #$04
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2112,12 +2102,10 @@ test_has_struct_with_ints:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -2256,12 +2244,10 @@ test_two_doubles:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -2367,12 +2353,10 @@ test_two_doubles:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -2953,12 +2937,10 @@ test_has_xmm_union:
    ADC   (FP),Y
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -3083,12 +3065,10 @@ test_has_xmm_union:
    ADC   (FP),Y
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$41
@@ -3516,12 +3496,10 @@ test_dbl_struct:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -3955,12 +3933,10 @@ test_has_dbl_struct:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -4193,22 +4169,21 @@ test_char_arr:
    LDA   (DPTR),Y
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@100
    LDA   #$00
    JMP   .sx_done@101
 .sx_neg@100:
    LDA   #$FF
 .sx_done@101:
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4335,12 +4310,10 @@ test_two_arrs:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -4447,12 +4420,10 @@ test_two_arrs:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -4577,12 +4548,10 @@ test_two_arrs:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -4718,12 +4687,10 @@ test_two_arrs:
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -4900,12 +4867,10 @@ test_two_eightbyte_has_struct:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -4969,12 +4934,10 @@ test_two_eightbyte_has_struct:
    ADC   (FP),Y
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$11
@@ -5056,12 +5019,10 @@ test_two_eightbyte_has_struct:
    ADC   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1D
@@ -5330,12 +5291,10 @@ test_two_structs:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -5449,12 +5408,10 @@ test_two_structs:
    ADC   #$00
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -5803,22 +5760,21 @@ test_has_nine_byte_struct:
    LDA   (DPTR),Y
    LDY   #$25
    STA   (FP),Y
-   DEY
+   LDY   #$27
+   STA   (FP),Y
+   LDY   #$24
    LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@148
    LDA   #$00
    JMP   .sx_done@149
 .sx_neg@148:
    LDA   #$FF
 .sx_done@149:
-   INY
+   LDY   #$28
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5905,10 +5861,8 @@ test_has_nine_byte_struct:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$30
-   LDA   (FP),Y
    CMP   #$05
-   INY
+   LDY   #$31
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@153
@@ -5960,13 +5914,11 @@ test_has_nine_byte_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
    JMP   .cond_end@65
 .cond_else@64:
@@ -5976,8 +5928,6 @@ test_has_nine_byte_struct:
    INY
    STA   (FP),Y
 .cond_end@65:
-   DEY
-   LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    DEY
@@ -6026,12 +5976,10 @@ test_has_nine_byte_struct:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$45
@@ -6102,13 +6050,11 @@ test_has_nine_byte_struct:
    ADC   #$00
    LDY   #$4B
    STA   (FP),Y
-   DEY
+   LDY   #$31
+   STA   (FP),Y
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$30
-   STA   (FP),Y
-   LDY   #$4B
-   LDA   (FP),Y
-   LDY   #$31
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -6184,22 +6130,21 @@ test_has_uneven_union:
    LDA   (DPTR),Y
    LDY   #$04
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@157
    LDA   #$00
    JMP   .sx_done@158
 .sx_neg@157:
    LDA   #$FF
 .sx_done@158:
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6371,12 +6316,10 @@ test_has_uneven_union:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1F
@@ -6646,10 +6589,8 @@ test_has_other_unions:
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDY   #$19
-   LDA   (FP),Y
    CMP   #$05
-   INY
+   LDY   #$1A
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@172
@@ -6701,13 +6642,11 @@ test_has_other_unions:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
    STA   (FP),Y
    JMP   .cond_end@73
 .cond_else@72:
@@ -6717,8 +6656,6 @@ test_has_other_unions:
    INY
    STA   (FP),Y
 .cond_end@73:
-   DEY
-   LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
    DEY
@@ -6767,12 +6704,10 @@ test_has_other_unions:
    ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2E
@@ -6843,13 +6778,11 @@ test_has_other_unions:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$33
    LDA   (FP),Y
    LDY   #$19
-   STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$1A
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -7058,12 +6991,10 @@ test_union_array:
    ADC   (FP),Y
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1B
@@ -7607,12 +7538,10 @@ test_has_small_struct_array:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$15
@@ -7821,12 +7750,10 @@ test_has_small_struct_array:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -8035,12 +7962,10 @@ test_has_small_struct_array:
    ADC   #$00
    LDY   #$4E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4F
@@ -8173,12 +8098,10 @@ test_gp_and_xmm:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -8284,12 +8207,10 @@ test_gp_and_xmm:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -8506,12 +8427,10 @@ test_scalar_and_struct:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -8780,12 +8699,10 @@ test_has_two_unions:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -9001,12 +8918,10 @@ test_small_struct_arr_and_dbl:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -9148,12 +9063,10 @@ test_small_struct_arr_and_dbl:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1F
@@ -9470,12 +9383,10 @@ test_xmm_and_gp:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -9728,12 +9639,10 @@ test_xmm_and_gp_nested:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -9872,12 +9781,10 @@ test_lotsa_doubles:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -9984,12 +9891,10 @@ test_lotsa_doubles:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -10115,12 +10020,10 @@ test_lotsa_doubles:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -10434,12 +10337,10 @@ test_contains_large_struct:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -10703,12 +10604,10 @@ test_contains_union_array:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -10868,12 +10767,10 @@ test_contains_union_array:
    ADC   (FP),Y
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2D
@@ -11033,12 +10930,10 @@ test_contains_union_array:
    ADC   (FP),Y
    LDY   #$52
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$53
@@ -11143,12 +11038,10 @@ test_contains_union_array:
    ADC   (FP),Y
    LDY   #$62
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$63
@@ -11297,12 +11190,10 @@ test_contains_union_array:
    ADC   (FP),Y
    LDY   #$74
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$75
@@ -11344,12 +11235,10 @@ test_contains_union_array:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$7F

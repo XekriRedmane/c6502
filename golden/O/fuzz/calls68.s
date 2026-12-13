@@ -8,7 +8,6 @@ g0	EQU	$29
 tcount	EQU	$2D
 __zpabi_f0__p1_0	EQU	$80
 __zpabi_f3__p0	EQU	$80
-__local_f1__0	EQU	$81
 __zpabi_f0__p1_1	EQU	$81
 __local_f1__1	EQU	$82
 __zpabi_f0__p1_2	EQU	$82
@@ -632,10 +631,8 @@ f2:
    STA   $83
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -650,10 +647,8 @@ f2:
    STA   $80
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
@@ -855,15 +850,16 @@ f1:
    LDA   (__local_f1__pp),Y
    CLC
    ADC   __local_f1__2
-   STA   __local_f1__0
+   TAX
    INY
    LDA   (__local_f1__pp),Y
    ADC   __local_f1__1
    STA   (__local_f1__pp),Y
-   LDA   __local_f1__0
+   TXA
    DEY
    STA   (__local_f1__pp),Y
    LDA   #$00
+   TAX
    PLA
    TAY
    TXA

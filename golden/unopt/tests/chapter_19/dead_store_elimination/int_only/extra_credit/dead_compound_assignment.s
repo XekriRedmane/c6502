@@ -28,14 +28,10 @@ target:
    LDA   glob
    LDY   #$01
    STA   (FP),Y
+   STA   HARGS
    LDA   glob+1
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$14
    STA   HARGS+2
@@ -45,15 +41,11 @@ target:
    LDA   HARGS+4
    LDY   #$03
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   LDA   HARGS+5
    LDY   #$04
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
    LDA   #$0A

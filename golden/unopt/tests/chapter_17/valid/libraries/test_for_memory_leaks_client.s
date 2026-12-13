@@ -31,8 +31,6 @@ main:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$01
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    DEY
@@ -191,13 +189,11 @@ main:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

@@ -229,7 +229,6 @@ f2:
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   __local_f2__0
    LDY   #$05
    ORA   (FP),Y
    STA   __local_f2__0

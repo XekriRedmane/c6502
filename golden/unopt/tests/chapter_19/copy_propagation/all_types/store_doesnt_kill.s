@@ -423,15 +423,11 @@ target:
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   STA   DPTR
    DEY
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
    STA   DPTR+1
    LDA   #$0A
    LDY   #$00

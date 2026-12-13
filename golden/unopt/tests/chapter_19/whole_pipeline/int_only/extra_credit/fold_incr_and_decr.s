@@ -31,16 +31,12 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$05
@@ -50,15 +46,13 @@ target:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   INY
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
@@ -77,24 +71,18 @@ target:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
    LDY   #$02
+   STA   (FP),Y
+   LDY   #$0C
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
+   LDY   #$01
+   STA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -107,32 +95,20 @@ target:
    SBC   #$00
    LDY   #$10
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$11
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$0D
+   LDY   #$0F
    LDA   (FP),Y
+   LDY   #$0D
+   STA   (FP),Y
+   LDY   #$11
+   STA   (FP),Y
+   LDY   #$13
+   STA   (FP),Y
    SEC
    SBC   #$01
    LDY   #$15
@@ -142,13 +118,11 @@ target:
    SBC   #$00
    LDY   #$16
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y

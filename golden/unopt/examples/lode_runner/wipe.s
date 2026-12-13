@@ -146,24 +146,18 @@ div_by_7:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -185,21 +179,15 @@ div_by_7:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@0
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
 .loop@0_start:
    LDY   #$0D
@@ -277,13 +265,11 @@ div_by_7:
    SBC   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$18
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
@@ -363,13 +349,11 @@ div_by_7:
    ADC   #$00
    LDY   #$25
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -425,13 +409,11 @@ step_right:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -441,10 +423,8 @@ step_right:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$04
    LDA   (FP),Y
    LDY   #$00
@@ -489,13 +469,11 @@ step_right:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -515,10 +493,8 @@ step_right:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$00
@@ -576,13 +552,11 @@ step_left:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -623,13 +597,11 @@ step_left:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$08
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -649,10 +621,8 @@ step_left:
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$00
@@ -670,12 +640,10 @@ step_left:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -686,10 +654,8 @@ step_left:
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$10
    LDA   (FP),Y
    LDY   #$00
@@ -821,10 +787,8 @@ draw_wipe_block:
 .lb_skip@1:
    LDY   #$42
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0A
@@ -847,12 +811,10 @@ draw_wipe_block:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -868,12 +830,10 @@ draw_wipe_block:
    ADC   #$00
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$12
@@ -933,10 +893,8 @@ draw_wipe_block:
 .if_else@6:
    LDY   #$42
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1E
@@ -959,12 +917,10 @@ draw_wipe_block:
    ADC   (FP),Y
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$23
@@ -1007,12 +963,10 @@ draw_wipe_block:
    ADC   (FP),Y
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2B
@@ -1033,12 +987,10 @@ draw_wipe_block:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$30
@@ -1221,13 +1173,11 @@ draw_wipe_row:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1236,7 +1186,6 @@ draw_wipe_row:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1563,13 +1512,11 @@ iris_wipe_step:
    SBC   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$08
    LDA   (FP),Y
    LDY   #$0A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
    STA   (FP),Y
    LDY   #$72
    LDA   (FP),Y
@@ -1684,26 +1631,22 @@ iris_wipe_step:
    LDA   HARGS+4
    LDY   #$1A
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   LDA   HARGS+5
+   DEY
+   STA   (FP),Y
    LDA   #<col_plus_y
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #>col_plus_y
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1713,12 +1656,10 @@ iris_wipe_step:
    LDA   #>col_minus_y
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1C
    LDA   (FP),Y
    LDY   #$00
@@ -1734,15 +1675,13 @@ iris_wipe_step:
    LDA   HARGS+6
    LDY   #$21
    STA   (FP),Y
-   LDA   HARGS+7
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
+   LDA   HARGS+7
+   DEY
+   STA   (FP),Y
    LDA   #<col_plus_y
-   INY
+   LDY   #$24
    STA   (FP),Y
    LDA   #>col_plus_y
    INY
@@ -1758,12 +1697,10 @@ iris_wipe_step:
    ADC   #$00
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$23
    LDA   (FP),Y
    LDY   #$00
@@ -1785,12 +1722,10 @@ iris_wipe_step:
    ADC   #$00
    LDY   #$2B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$23
    LDA   (FP),Y
    LDY   #$00
@@ -2018,13 +1953,11 @@ iris_wipe_step:
    ADC   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$46
    LDA   (FP),Y
    LDY   #$0A
-   STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$0B
    STA   (FP),Y
    JMP   .if_end@10
 .if_else@11:
@@ -2099,13 +2032,11 @@ iris_wipe_step:
    ADC   (FP),Y
    LDY   #$53
    STA   (FP),Y
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$52
    LDA   (FP),Y
    LDY   #$0A
-   STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$0B
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -2570,16 +2501,14 @@ show_anim_line:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
    LDA   #<ANIM_PIXELS
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #>ANIM_PIXELS
    INY
@@ -2603,13 +2532,11 @@ show_anim_line:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$5A
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$59
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$5A
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -2655,16 +2582,14 @@ show_anim_line:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
+   LDY   #$1D
+   STA   (FP),Y
+   LDY   #$1A
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$1E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2718,12 +2643,10 @@ show_anim_line:
    ADC   (FP),Y
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -2748,12 +2671,10 @@ show_anim_line:
    ADC   (FP),Y
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$28
    LDA   (FP),Y
    LDY   #$00
@@ -2773,7 +2694,6 @@ show_anim_line:
    LDA   GAME_ROWNUM
    LDY   #$2F
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    CLC
    ADC   #$01
    INY

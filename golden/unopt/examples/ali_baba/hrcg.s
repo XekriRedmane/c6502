@@ -231,12 +231,10 @@ hrcg_row_address:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$08
    STA   HARGS+2
    LDA   #$00
@@ -285,12 +283,10 @@ hrcg_row_address:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$08
    STA   HARGS+2
    LDA   #$00
@@ -332,35 +328,27 @@ hrcg_row_address:
    ADC   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   DEY
+   LDY   #$16
+   STA   (FP),Y
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
-   STA   (FP),Y
    LDA   WNDLFT
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
@@ -382,13 +370,11 @@ hrcg_row_address:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
@@ -425,13 +411,11 @@ hrcg_row_address:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$2B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -518,16 +502,14 @@ hrcg_fill_line:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$05
+   STA   (FP),Y
+   LDY   #$02
    LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -572,12 +554,10 @@ hrcg_fill_line:
    LDA   #>hrcg
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -602,12 +582,10 @@ hrcg_fill_line:
    ADC   (FP),Y
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -676,13 +654,11 @@ hrcg_fill_line:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   DEY
+   LDY   #$05
+   STA   (FP),Y
+   LDY   #$1D
    LDA   (FP),Y
    LDY   #$04
-   STA   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$05
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -918,13 +894,11 @@ hrcg_scroll_up:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -972,16 +946,14 @@ hrcg_scroll_up:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1078,12 +1050,10 @@ hrcg_scroll_up:
    ADC   (FP),Y
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2B
@@ -1108,12 +1078,10 @@ hrcg_scroll_up:
    ADC   (FP),Y
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2B
    LDA   (FP),Y
    LDY   #$00
@@ -1149,13 +1117,11 @@ hrcg_scroll_up:
    ADC   (FP),Y
    LDY   #$35
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$34
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDA   HRCG_SCAN_LINE
    LDY   #$36
@@ -1176,13 +1142,11 @@ hrcg_scroll_up:
    ADC   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$38
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
@@ -1295,7 +1259,6 @@ hrcg_line_feed:
    LDY   #$01
    STA   (FP),Y
    STA   TEXT_ROW
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1352,12 +1315,10 @@ hrcg_line_feed:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -1372,7 +1333,6 @@ hrcg_line_feed:
    LDA   TEXT_ROW
    INY
    STA   (FP),Y
-   LDA   TEXT_ROW
    SEC
    SBC   #$01
    INY
@@ -1429,7 +1389,6 @@ hrcg_advance_cursor:
    LDY   #$01
    STA   (FP),Y
    STA   TEXT_COL
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1571,12 +1530,10 @@ hrcg_draw_char:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -1703,12 +1660,10 @@ hrcg_draw_char:
    ADC   #$00
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -1747,13 +1702,11 @@ hrcg_draw_char:
    ADC   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
+   LDY   #$25
+   STA   (FP),Y
+   LDY   #$22
    LDA   (FP),Y
    LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1774,16 +1727,14 @@ hrcg_draw_char:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$29
+   STA   (FP),Y
+   LDY   #$26
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
    LDA   TEXT_COL
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1799,12 +1750,10 @@ hrcg_draw_char:
    ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4C
    LDA   (FP),Y
    LDY   #$00
@@ -1864,12 +1813,10 @@ hrcg_draw_char:
    ADC   (FP),Y
    LDY   #$37
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$38
@@ -1885,12 +1832,10 @@ hrcg_draw_char:
    LDA   #>hrcg
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3D
@@ -1945,13 +1890,11 @@ hrcg_draw_char:
    ADC   (FP),Y
    LDY   #$46
    STA   (FP),Y
-   DEY
+   LDY   #$29
+   STA   (FP),Y
+   LDY   #$45
    LDA   (FP),Y
    LDY   #$28
-   STA   (FP),Y
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$29
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
@@ -2112,12 +2055,10 @@ hrcg_select_font:
    SBC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
    LDA   #$03
@@ -2159,12 +2100,10 @@ hrcg_select_font:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$13
    LDA   (FP),Y
    LDY   #$00
@@ -2198,12 +2137,10 @@ hrcg_select_font:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$19
    LDA   (FP),Y
    LDY   #$00
@@ -2307,12 +2244,10 @@ hrcg_save:
    ADC   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0A
@@ -2336,12 +2271,10 @@ hrcg_save:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
@@ -2550,12 +2483,10 @@ hrcg_restore:
    ADC   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0A
@@ -2579,12 +2510,10 @@ hrcg_restore:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
@@ -2854,11 +2783,10 @@ hrcg_shifted_control:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$13
-   INY
+   LDY   #$04
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$13
+   DEY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -2897,12 +2825,10 @@ hrcg_shifted_control:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2915,11 +2841,10 @@ hrcg_shifted_control:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$17
-   INY
+   LDY   #$0E
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$17
+   DEY
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -2958,12 +2883,10 @@ hrcg_shifted_control:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
@@ -3312,13 +3235,11 @@ hrcg_control:
    LDA   #>hrcg
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3341,12 +3262,10 @@ hrcg_control:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3369,12 +3288,10 @@ hrcg_control:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
@@ -3389,13 +3306,11 @@ hrcg_control:
    LDA   #>hrcg
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3491,13 +3406,11 @@ hrcg_init:
    LDA   #>hrcg
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$03
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3518,12 +3431,10 @@ hrcg_init:
    ADC   #$00
    LDY   #$09
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3544,12 +3455,10 @@ hrcg_init:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3629,12 +3538,10 @@ hrcg_init:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$00

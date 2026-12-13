@@ -60,13 +60,11 @@ array_to_list:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
@@ -90,12 +88,10 @@ array_to_list:
    ADC   (FP),Y
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0D
@@ -129,12 +125,10 @@ array_to_list:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -231,12 +225,10 @@ array_to_list:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$00
@@ -256,12 +248,10 @@ array_to_list:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -281,12 +271,10 @@ array_to_list:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -322,12 +310,10 @@ array_to_list:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -347,12 +333,10 @@ array_to_list:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2D
@@ -361,12 +345,10 @@ array_to_list:
    LDA   (DPTR),Y
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$29
    LDA   (FP),Y
    LDY   #$00
@@ -386,12 +368,10 @@ array_to_list:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$31
@@ -400,15 +380,13 @@ array_to_list:
    LDA   (DPTR),Y
    LDY   #$32
    STA   (FP),Y
-   DEY
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$31
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (FP),Y
-   INY
+   LDY   #$13
    LDA   (FP),Y
    CLC
    ADC   #$01
@@ -419,13 +397,11 @@ array_to_list:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$33
    LDA   (FP),Y
    LDY   #$13
-   STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$14
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -513,12 +489,10 @@ main:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$08
    LDY   #$00
    STA   (DPTR),Y
@@ -536,12 +510,10 @@ main:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
@@ -559,12 +531,10 @@ main:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -607,24 +577,20 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$16
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$17
    STA   (FP),Y
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDY   #$17
-   LDA   (FP),Y
    CMP   #$04
-   INY
+   LDY   #$18
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@1
@@ -683,12 +649,10 @@ main:
    ADC   (FP),Y
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$23
@@ -697,13 +661,11 @@ main:
    LDA   (DPTR),Y
    LDY   #$24
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$25
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$26
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -792,12 +754,10 @@ main:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -806,15 +766,13 @@ main:
    LDA   (DPTR),Y
    LDY   #$30
    STA   (FP),Y
-   DEY
+   LDY   #$16
+   STA   (FP),Y
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$16
-   STA   (FP),Y
-   INY
+   LDY   #$17
    LDA   (FP),Y
    CLC
    ADC   #$01
@@ -825,13 +783,11 @@ main:
    ADC   #$00
    LDY   #$32
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$31
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:

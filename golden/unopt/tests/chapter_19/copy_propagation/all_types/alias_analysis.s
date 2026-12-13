@@ -97,10 +97,8 @@ callee:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$05
    LDA   (FP),Y
    LDY   #$00
@@ -343,13 +341,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y

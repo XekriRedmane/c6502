@@ -28,21 +28,15 @@ target_and:
    LDA   #$00
    LDY   #$01
    STA   (FP),Y
-   LDA   #$F0
-   INY
+   LDY   #$03
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$F0
-   INY
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
+   LDA   #$F0
    LDY   #$02
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
    TAX
@@ -98,54 +92,32 @@ target_or:
    LDA   #$0F
    LDY   #$01
    STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$03
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$05
    STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$07
    STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   STA   HARGS+8
+   STA   HARGS+10
+   LDA   #$FF
+   LDY   #$02
+   STA   (FP),Y
    LDY   #$04
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
 
    ; epilogue
@@ -598,16 +570,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -774,16 +744,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$1B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -846,16 +814,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$23
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1017,16 +983,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$38
+   STA   (FP),Y
+   LDY   #$35
    LDA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$38
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$39
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -346,28 +346,20 @@ fun:
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC

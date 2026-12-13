@@ -59,13 +59,11 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    BEQ   .and_false@2
@@ -102,18 +100,16 @@ main:
    INY
    STA   (FP),Y
 .and_end@3:
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    BEQ   .cond_else@4
    LDA   #$0A
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -198,16 +194,12 @@ main:
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   LDY   #$1F
+   STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
    LDY   #$05

@@ -37,16 +37,12 @@ f:
    SBC   #$00
    LDY   #$02
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .loop@0_start

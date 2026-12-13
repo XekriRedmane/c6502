@@ -31,10 +31,8 @@ main:
    INY
    STA   (FP),Y
 .loop@0_continue:
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$05
-   INY
+   LDY   #$02
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@0
@@ -64,13 +62,11 @@ main:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:

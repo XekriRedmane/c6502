@@ -126,17 +126,15 @@ f3:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f3__0
+   TAX
    LDY   #$10
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f3__1
-   LDA   __local_f3__0
+   TXA
    CLC
    ADC   #$64
    STA   __local_f3__0
@@ -145,10 +143,8 @@ f3:
 .carry_inc@1:
    LDY   #$10
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   __local_f3__0
    LDY   #$00
    STA   (DPTR),Y
@@ -229,10 +225,8 @@ f2:
    STA   $83
    LDY   #$14
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82

@@ -14,8 +14,6 @@ __local_double_members__retval_6	EQU	$9C
 __local_double_members__retval_5	EQU	$9D
 __local_double_members__retval_4	EQU	$9E
 __local_double_members__retval_3	EQU	$9F
-__local_double_members__retval_2	EQU	$A0
-__local_double_members__retval_1	EQU	$A1
 __local_double_members__0	EQU	$A3
 __local_double_members__1	EQU	$A4
 
@@ -43,9 +41,9 @@ double_members:
    STA   HARGS
    JSR   i2d
    LDA   HARGS+3
-   STA   __local_double_members__retval_1
+   TAX
    LDA   HARGS+4
-   STA   __local_double_members__retval_2
+   PHA
    LDA   HARGS+5
    STA   __local_double_members__retval_3
    LDA   HARGS+6
@@ -66,10 +64,10 @@ double_members:
    LDA   HARGS+2
    LDY   #$00
    STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_1
+   TXA
    INY
    STA   (__local_double_members__0),Y
-   LDA   __local_double_members__retval_2
+   PLA
    INY
    STA   (__local_double_members__0),Y
    LDA   __local_double_members__retval_3

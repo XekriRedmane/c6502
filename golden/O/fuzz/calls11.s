@@ -66,7 +66,6 @@ __local_f0__0	EQU	$99
 __local_f0__1	EQU	$9A
 __local_f0__2	EQU	$9B
 __local_f4__box5	EQU	$A2
-__local_f5__1	EQU	$A5
 __local_f5__2	EQU	$A6
 __local_f5__3	EQU	$A7
 __local_f5__4	EQU	$A8
@@ -168,12 +167,12 @@ f5:
    LDA   __local_f5__3
    CLC
    ADC   HARGS+4
-   STA   __local_f5__1
+   TAX
    LDA   __local_f5__2
    ADC   HARGS+5
    LDY   #$01
    STA   (__local_f5__pp),Y
-   LDA   __local_f5__1
+   TXA
    DEY
    STA   (__local_f5__pp),Y
    JSR   inline_str_ret
@@ -785,10 +784,10 @@ f0:
    ASL
    TYA
    ROL
-   STA   __local_f0__it_1
+   TAX
    LDA   __local_f0__l0_0
    ORA   g0
-   STA   __local_f0__p0
+   PHA
    LDA   __local_f0__l0_1
    ORA   g0+1
    STA   __local_f0__r_6
@@ -802,10 +801,10 @@ f0:
    STA   (__local_f0__1),Y
    INY
    STA   (__local_f0__1),Y
-   LDA   __local_f0__it_1
+   TXA
    INY
    STA   (__local_f0__1),Y
-   LDA   __local_f0__p0
+   PLA
    INY
    STA   (__local_f0__1),Y
    LDA   __local_f0__r_6

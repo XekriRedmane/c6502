@@ -171,11 +171,11 @@ f1:
 .and_end@1:
    CLC
    ADC   __local_f1__3
-   STA   __local_f1__1
+   TAX
    LDA   __local_f1__2
    ADC   #$00
    STA   (__local_f1__pp),Y
-   LDA   __local_f1__1
+   TXA
    DEY
    STA   (__local_f1__pp),Y
    LDA   __zpabi_f1__p0_0

@@ -118,15 +118,13 @@ target:
    SBC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -159,13 +157,11 @@ target:
    SBC   #$00
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
 .lb_skip@0:
    JMP   .loop@1_continue
@@ -209,13 +205,11 @@ target:
    SBC   #$00
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$19
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$1A
    STA   (FP),Y
    JMP   .loop@2_continue
 .loop@2_break:
@@ -230,13 +224,11 @@ target:
    SBC   #$00
    LDY   #$14
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:

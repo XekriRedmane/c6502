@@ -362,16 +362,12 @@ hi_score_screen:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$03
    LDY   #$23
@@ -381,12 +377,10 @@ hi_score_screen:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$25
@@ -426,12 +420,10 @@ hi_score_screen:
    ADC   #$00
    LDY   #$2B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2C
@@ -458,12 +450,10 @@ hi_score_screen:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -490,12 +480,10 @@ hi_score_screen:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -544,12 +532,10 @@ hi_score_screen:
    ADC   #$00
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -704,12 +690,10 @@ hi_score_screen:
    ADC   (FP),Y
    LDY   #$4B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4C
@@ -845,12 +829,10 @@ beats:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -899,12 +881,10 @@ beats:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -1066,12 +1046,10 @@ beats:
    ADC   (FP),Y
    LDY   #$2B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2C
@@ -1150,12 +1128,10 @@ beats:
    ADC   (FP),Y
    LDY   #$3B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3C
@@ -1788,16 +1764,14 @@ record_hi_score_data_to_disk:
    ADC   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   DEY
+   LDY   #$4F
+   STA   (FP),Y
+   LDY   #$4C
    LDA   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4F
-   STA   (FP),Y
    LDA   #$A0
-   INY
+   LDY   #$50
    STA   (FP),Y
    LDY   #$4E
    LDA   (FP),Y
@@ -1809,13 +1783,11 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$52
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$50
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1833,13 +1805,11 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$55
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$53
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1857,13 +1827,11 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$58
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$56
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1878,12 +1846,10 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$5A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   LEVELNUM
    LDY   #$00
    STA   (DPTR),Y
@@ -1911,12 +1877,10 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$5F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$5B
    LDA   (FP),Y
    LDY   #$00
@@ -1946,12 +1910,10 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$64
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$60
    LDA   (FP),Y
    LDY   #$00
@@ -1981,12 +1943,10 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$69
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$65
    LDA   (FP),Y
    LDY   #$00
@@ -2016,12 +1976,10 @@ record_hi_score_data_to_disk:
    ADC   #$00
    LDY   #$6E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$6A
    LDA   (FP),Y
    LDY   #$00
@@ -2090,12 +2048,10 @@ record_hi_score_data_to_disk:
    ADC   (FP),Y
    LDY   #$7C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$7D
@@ -2221,7 +2177,6 @@ record_hi_score_data_to_disk:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    SEC
    SBC   #$01
    INY
@@ -2286,7 +2241,6 @@ record_hi_score_data_to_disk:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    CLC
    ADC   #$01
    INY
@@ -2495,12 +2449,10 @@ record_hi_score_data_to_disk:
    ADC   (FP),Y
    LDY   #$B6
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$80
    LDA   (FP),Y
    LDY   #$00
@@ -2566,7 +2518,6 @@ record_hi_score_data_to_disk:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    SEC
    SBC   #$01
    INY

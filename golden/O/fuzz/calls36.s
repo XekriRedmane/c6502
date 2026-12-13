@@ -387,12 +387,12 @@ f3:
    LDA   (__zpabi_f3__pp_0),Y
    CLC
    ADC   __local_f3__p0_0
-   STA   __local_f3__1
+   TAX
    INY
    LDA   (__zpabi_f3__pp_0),Y
    ADC   __local_f3__p0_1
    STA   (__zpabi_f3__pp_0),Y
-   LDA   __local_f3__1
+   TXA
    DEY
    STA   (__zpabi_f3__pp_0),Y
    LDA   __local_f3__3

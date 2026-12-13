@@ -20,8 +20,6 @@ __local_modify_ptr__new_ptr_0	EQU	$99
 __local_increment_ptr__2	EQU	$9A
 __local_increment_ptr__3	EQU	$9B
 __local_increment_ptr__4	EQU	$9C
-__local_increment_ptr__5	EQU	$9D
-__local_increment_ptr__6	EQU	$9E
 
 ; @zp-link-meta-begin
 ; def increment_ptr params= locals=__local_increment_ptr__0,__local_increment_ptr__1,__local_increment_ptr__2,__local_increment_ptr__3,__local_increment_ptr__4,__local_increment_ptr__5,__local_increment_ptr__6,__local_increment_ptr__7 indirect=false in_cycle=false
@@ -119,9 +117,9 @@ increment_ptr:
    STA   HARGS+15
    JSR   dadd
    LDA   HARGS+17
-   STA   __local_increment_ptr__6
+   TAX
    LDA   HARGS+18
-   STA   __local_increment_ptr__5
+   PHA
    LDA   HARGS+19
    STA   __local_increment_ptr__4
    LDA   HARGS+20
@@ -135,10 +133,10 @@ increment_ptr:
    LDA   HARGS+16
    LDY   #$00
    STA   (dbl_ptr),Y
-   LDA   __local_increment_ptr__6
+   TXA
    INY
    STA   (dbl_ptr),Y
-   LDA   __local_increment_ptr__5
+   PLA
    INY
    STA   (dbl_ptr),Y
    LDA   __local_increment_ptr__4

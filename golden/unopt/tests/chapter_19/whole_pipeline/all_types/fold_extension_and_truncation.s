@@ -34,16 +34,12 @@ target_extend_int_to_long:
    SBC   #$03
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    DEY
@@ -161,19 +157,13 @@ target_extend_int_to_long:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
+   LDY   #$19
    LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
-   INY
+   LDY   #$1C
    LDA   (FP),Y
    STA   HARGS+7
    INY
@@ -182,23 +172,13 @@ target_extend_int_to_long:
    INY
    LDA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
-   INY
+   LDY   #$21
    LDA   (FP),Y
    STA   HARGS+12
-   INY
-   LDA   (FP),Y
    STA   HARGS+13
-   INY
-   LDA   (FP),Y
    STA   HARGS+14
-   INY
-   LDA   (FP),Y
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+16
@@ -303,16 +283,12 @@ target_extend_int_to_ulong:
    SBC   #$03
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    DEY
@@ -353,8 +329,6 @@ target_extend_int_to_ulong:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    LDA   #$32
    STA   HARGS+4
@@ -509,18 +483,12 @@ target_extend_uint_to_long:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$13
    LDA   (FP),Y
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -543,14 +511,8 @@ target_extend_uint_to_long:
    LDY   #$09
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    LDA   #$07
    STA   HARGS+4
@@ -678,22 +640,21 @@ target_extend_uint_to_ulong:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@16
    LDA   #$00
    JMP   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   INY
+   LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -706,8 +667,6 @@ target_extend_uint_to_ulong:
    INY
    LDA   (FP),Y
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
 
    ; epilogue
@@ -718,7 +677,7 @@ target_extend_uint_to_ulong:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY
@@ -915,16 +874,12 @@ target_truncate_long_to_int:
    LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   LDY   #$2F
+   STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$30
    STA   (FP),Y
    DEY
@@ -966,8 +921,6 @@ target_truncate_long_to_int:
    LDY   #$0B
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -1095,24 +1048,16 @@ target_truncate_long_to_uint:
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   LDY   #$13
+   STA   (FP),Y
+   LDY   #$15
+   STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$15
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
    LDA   #$00
@@ -1299,16 +1244,12 @@ target_truncate_ulong_to_int:
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   LDY   #$17
+   STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
    ASL
@@ -1445,7 +1386,6 @@ target_truncate_ulong_to_uint:
    INY
    STA   (FP),Y
    STA   HARGS
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$14
    STA   HARGS+2
@@ -1602,43 +1542,33 @@ target_char_int_conversion:
    LDA   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$18
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$14
+   LDA   (FP),Y
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$02
+   STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$81
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$1B
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -2123,28 +2053,22 @@ target_uchar_int_conversion:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$08
+   LDA   (FP),Y
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$02
+   STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$FF
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    SBC   #$FF
@@ -2201,23 +2125,17 @@ target_uchar_int_conversion:
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   LDY   #$01
+   STA   (FP),Y
+   LDY   #$1D
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
    LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
@@ -2474,24 +2392,18 @@ target_char_uint_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2560,15 +2472,14 @@ target_char_uint_conversion:
 .sx_done@54:
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$10
+   INY
    LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@55
    DEY
    LDA   (FP),Y
@@ -2675,16 +2586,12 @@ target_uchar_uint_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@58
    LDA   #$00
@@ -2788,20 +2695,16 @@ target_char_long_conversion:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
+   LDY   #$01
    LDA   (FP),Y
+   LDY   #$05
+   STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
    INY
@@ -3074,22 +2977,21 @@ target_char_long_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$4A
+   STA   (FP),Y
+   LDY   #$47
    LDA   (FP),Y
    LDY   #$49
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$4A
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@64
    LDA   #$00
    JMP   .sx_done@65
 .sx_neg@64:
    LDA   #$FF
 .sx_done@65:
-   INY
+   LDY   #$4B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3177,22 +3079,21 @@ target_char_long_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$56
+   STA   (FP),Y
+   LDY   #$53
    LDA   (FP),Y
    LDY   #$55
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$56
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@69
    LDA   #$00
    JMP   .sx_done@70
 .sx_neg@69:
    LDA   #$FF
 .sx_done@70:
-   INY
+   LDY   #$57
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3286,22 +3187,21 @@ target_char_long_conversion:
 .sx_done@75:
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$62
+   STA   (FP),Y
+   LDY   #$5F
    LDA   (FP),Y
    LDY   #$61
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$62
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@76
    LDA   #$00
    JMP   .sx_done@77
 .sx_neg@76:
    LDA   #$FF
 .sx_done@77:
-   INY
+   LDY   #$63
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3399,22 +3299,21 @@ target_char_long_conversion:
 .sx_done@82:
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$6A
+   STA   (FP),Y
+   LDY   #$67
    LDA   (FP),Y
    LDY   #$69
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$6A
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@83
    LDA   #$00
    JMP   .sx_done@84
 .sx_neg@83:
    LDA   #$FF
 .sx_done@84:
-   INY
+   LDY   #$6B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3603,6 +3502,12 @@ target_uchar_long_conversion:
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   LDY   #$15
+   STA   (FP),Y
+   LDY   #$19
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$12
@@ -3611,26 +3516,14 @@ target_uchar_long_conversion:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$15
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$1B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4133,32 +4026,26 @@ target_char_ulong_conversion:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0D
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$05
+   LDA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0D
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4172,15 +4059,7 @@ target_char_ulong_conversion:
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@98
-   DEY
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@98
-   DEY
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@98
-   DEY
+   LDY   #$0D
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@98
@@ -4243,19 +4122,18 @@ target_char_ulong_conversion:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
+   LDY   #$17
+   LDA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0C
+   LDA   (FP),Y
    BNE   .cmp_true@103
    LDY   #$09
    LDA   (FP),Y
@@ -4362,16 +4240,12 @@ target_uchar_ulong_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@106
    LDA   #$00
@@ -4892,16 +4766,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$33
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5032,16 +4904,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$40
+   STA   (FP),Y
+   LDY   #$3D
    LDA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$40
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$41
    STA   (FP),Y
    INY
    STA   (FP),Y

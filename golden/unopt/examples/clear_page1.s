@@ -63,15 +63,13 @@ clear_page1:
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   STA   HARGS
    LDY   #$03
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   STA   HARGS
    LDA   #$02
    STA   HARGS+1
    JSR   mul8
@@ -105,12 +103,10 @@ clear_page1:
    ADC   (FP),Y
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$06
    LDA   (FP),Y
    LDY   #$00
@@ -134,13 +130,11 @@ clear_page1:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
-   DEY
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$02
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$03
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -230,12 +224,10 @@ clear_page1:
    ADC   (FP),Y
    LDY   #$23
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$24
@@ -272,15 +264,13 @@ clear_page1:
    LDA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
+   LDY   #$2C
+   STA   (FP),Y
+   STA   HARGS
    LDY   #$27
    LDA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
-   STA   (FP),Y
-   STA   HARGS
    LDA   #$02
    STA   HARGS+1
    JSR   mul8
@@ -314,12 +304,10 @@ clear_page1:
    ADC   (FP),Y
    LDY   #$33
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00
@@ -343,13 +331,11 @@ clear_page1:
    ADC   #$00
    LDY   #$37
    STA   (FP),Y
-   DEY
+   LDY   #$27
+   STA   (FP),Y
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$26
-   STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$27
    STA   (FP),Y
    JMP   .loop@3_start
 .loop@3_break:

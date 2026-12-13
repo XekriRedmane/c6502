@@ -46,13 +46,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
@@ -66,8 +64,10 @@ main:
    INY
    STA   (FP),Y
 .cond_end@1:
+   LDY   #$04
+   LDA   (FP),Y
    TAX
-   LDY   #$03
+   DEY
    LDA   (FP),Y
 
    ; epilogue

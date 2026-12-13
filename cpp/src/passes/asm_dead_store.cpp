@@ -33,10 +33,6 @@ bool is_call_scratch(const ir::Type_operand& target) {
   return d != nullptr && d->name == "DPTR";
 }
 
-bool operands_equal_exact(const ir::Type_operand& a, const ir::Type_operand& b) {
-  return isa<ir::ZP, ir::Data>(a) && a == b;
-}
-
 }  // namespace
 
 bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
@@ -44,8 +40,16 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
                  std::string_view local_prefix,
                  const NameSet& address_taken_names,
                  const ir::Type_operand& target) {
+  // `reads_memory` finds no read of an immediate or a register, so the
+  // walk would report one as dead.
+  if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Reg>(target)) {
+    return false;
+  }
   const bool is_private =
       call_cannot_touch(target, local_prefix, address_taken_names);
+  const MayAliasOptions options{.zp_slot_symbols = zp_slot_symbols,
+                                .local_prefix = local_prefix,
+                                .address_taken = &address_taken_names};
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack = successors(instrs, start, labels);
   while (!stack.empty()) {
@@ -55,18 +59,9 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       continue;
     }
     const ir::Type_instruction& next = instrs[j];
-    const auto* call = as<ir::Call>(next);
-    if (call != nullptr && call->name != rtlib::kIcall && is_private) {
-      for (const std::size_t s : successors(instrs, j, labels)) {
-        stack.push_back(s);
-      }
+    if (const auto* call = as<ir::Call>(next);
+        call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
       continue;
-    }
-    if (call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
-      continue;
-    }
-    if (is_opaque(next)) {
-      return false;
     }
     // A table with a `return_to` calls the functions its entries name.
     if (const auto* table = as<ir::JumpTable>(next);
@@ -87,10 +82,10 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       }
       continue;
     }
-    if (reads(next, target, ctx, zp_slot_symbols, is_private)) {
+    if (reads_memory(next, target, ctx, options)) {
       return false;
     }
-    if (writes_same(next, target)) {
+    if (overwrites(next, target)) {
       continue;
     }
     for (const std::size_t s : successors(instrs, j, labels)) {
@@ -98,10 +93,6 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
     }
   }
   return true;
-}
-
-bool is_opaque(const ir::Type_instruction& instr) {
-  return isa<ir::Call, ir::FunctionPrologue, ir::AllocateStack>(instr);
 }
 
 NameSet collect_address_taken_names(Instrs instrs) {
@@ -219,60 +210,6 @@ bool call_cannot_touch(const ir::Type_operand& target, std::string_view local_pr
   const auto* d = as<ir::Data>(target);
   return d != nullptr && starts_with(d->name, local_prefix) &&
          address_taken_names.find(d->name) == address_taken_names.end();
-}
-
-bool reads(const ir::Type_instruction& instr, const ir::Type_operand& target,
-           const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols,
-           bool is_private) {
-  const MayAliasOptions options{.zp_slot_symbols = zp_slot_symbols};
-  for (const auto& op : read_operands(instr)) {
-    if (isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(op)) {
-      for (const auto& p : ptr_source_reads(op)) {
-        if (may_alias(p, target, ctx, options)) {
-          return true;
-        }
-      }
-      if (is_private) {
-        continue;
-      }
-    }
-    if (may_alias(op, target, ctx, options)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-bool writes_same(const ir::Type_instruction& instr, const ir::Type_operand& target) {
-  if (const auto* d = as<ir::DecimalArith>(instr)) {
-    for (const auto& op : d->dst) {
-      if (operands_equal_exact(op, target)) {
-        return true;
-      }
-    }
-    return false;
-  }
-  const std::optional<ir::Type_operand> dst = write_operand(instr);
-  return dst.has_value() && operands_equal_exact(*dst, target);
-}
-
-std::optional<ir::Type_operand> write_operand(const ir::Type_instruction& instr) {
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* m = as<ir::Mov>(instr)) {
-    dst = &m->dst;
-  } else if (const auto* i = as<ir::Inc>(instr)) {
-    dst = &i->dst;
-  } else if (const auto* d = as<ir::Dec>(instr)) {
-    dst = &d->dst;
-  } else if (const auto* p = as<ir::Pop>(instr)) {
-    dst = &p->dst;
-  } else if (const auto* la = as<ir::LoadAddress>(instr)) {
-    dst = &la->dst;
-  }
-  if (dst != nullptr && !isa<ir::Reg>(*dst)) {
-    return *dst;
-  }
-  return std::nullopt;
 }
 
 std::vector<ir::Type_operand> read_operands(const ir::Type_instruction& instr) {

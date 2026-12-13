@@ -51,15 +51,15 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
 .if_end@0:
+   LDY   #$02
+   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

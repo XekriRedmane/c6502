@@ -301,13 +301,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDA   #$04
    LDY   #$01
@@ -378,15 +376,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y

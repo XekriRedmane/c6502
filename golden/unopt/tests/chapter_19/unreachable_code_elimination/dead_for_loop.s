@@ -114,15 +114,14 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
 .loop@0_break:
+   LDY   #$02
    LDA   (FP),Y
    TAX
    DEY

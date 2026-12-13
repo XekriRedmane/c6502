@@ -34,20 +34,14 @@ main:
    SBC   #$0A
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   STA   HARGS+1
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$03
    STA   HARGS+2
    LDA   #$00
@@ -56,15 +50,11 @@ main:
    LDA   HARGS+6
    LDY   #$05
    STA   (FP),Y
-   LDA   HARGS+7
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   HARGS+7
    LDY   #$06
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    SEC
@@ -78,14 +68,14 @@ main:
    SBC   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

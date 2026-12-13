@@ -34,16 +34,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$05
@@ -53,17 +49,13 @@ main:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    INY
    LDA   (FP),Y
-   INY
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$06
    ORA   (FP),Y
    BEQ   .if_else@1
    LDX   #$00
@@ -104,17 +96,13 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
-   INY
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$08
    ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00

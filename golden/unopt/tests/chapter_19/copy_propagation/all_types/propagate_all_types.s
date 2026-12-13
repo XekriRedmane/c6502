@@ -178,15 +178,11 @@ target:
    LDA   HARGS+8
    LDY   #$19
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   LDA   HARGS+9
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
    LDA   #$FA
@@ -234,13 +230,11 @@ target:
    ADC   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$26
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -297,13 +291,11 @@ target:
    ADC   (FP),Y
    LDY   #$34
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$33
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    LDA   #$FF
    LDY   #$35
@@ -405,16 +397,12 @@ target:
    LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
+   LDY   #$1B
+   STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
-   STA   (FP),Y
-   LDY   #$4E
-   LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
    TAX

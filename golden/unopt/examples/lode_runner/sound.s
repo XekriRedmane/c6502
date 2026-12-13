@@ -529,7 +529,6 @@ append_note:
    LDA   NOTE_INDEX
    LDY   #$01
    STA   (FP),Y
-   LDA   NOTE_INDEX
    CLC
    ADC   #$01
    INY
@@ -614,13 +613,11 @@ load_sound_data:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -660,12 +657,10 @@ load_sound_data:
    ADC   #$00
    LDY   #$09
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0A
@@ -680,12 +675,10 @@ load_sound_data:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0D
@@ -717,13 +710,11 @@ load_sound_data:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
-   DEY
+   LDY   #$13
+   STA   (FP),Y
+   LDY   #$0E
    LDA   (FP),Y
    LDY   #$12
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$13
    STA   (FP),Y
    JMP   .loop@6_start
 .loop@6_break:
@@ -849,7 +840,6 @@ play_sound:
    LDA   NOTE_INDEX
    LDY   #$0E
    STA   (FP),Y
-   LDA   NOTE_INDEX
    SEC
    SBC   #$01
    INY
@@ -1078,7 +1068,6 @@ play_sound:
    LDA   FALL_PITCH
    LDY   #$30
    STA   (FP),Y
-   LDA   FALL_PITCH
    CLC
    ADC   #$01
    INY

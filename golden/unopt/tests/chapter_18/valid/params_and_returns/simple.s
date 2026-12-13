@@ -48,12 +48,10 @@ double_members:
    LDA   (DPTR),Y
    LDY   #$04
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -62,14 +60,10 @@ double_members:
    LDA   HARGS+4
    LDY   #$05
    STA   (FP),Y
+   STA   HARGS
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
@@ -163,12 +157,10 @@ double_members:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -216,12 +208,10 @@ double_members:
    ADC   #$00
    LDY   #$2B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$26
    LDA   (FP),Y
    LDY   #$00
@@ -368,13 +358,11 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$06
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -570,12 +558,10 @@ main:
    ADC   #$00
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$33

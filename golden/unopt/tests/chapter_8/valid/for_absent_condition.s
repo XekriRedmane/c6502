@@ -32,9 +32,10 @@ main:
    INY
    STA   (FP),Y
 .loop@0_start:
-   CMP   #$00
+   LDY   #$02
+   LDA   (FP),Y
    BNE   .thread@0
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    CMP   #$64
    BEQ   .cmp_true@0
@@ -92,12 +93,10 @@ main:
    SBC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start

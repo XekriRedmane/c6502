@@ -147,13 +147,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    LDA   #$02
    CMP   #$08
@@ -163,7 +161,7 @@ main:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY

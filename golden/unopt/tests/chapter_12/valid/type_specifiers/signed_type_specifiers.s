@@ -187,15 +187,13 @@ main:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    SEC
    SBC   #$01
@@ -206,13 +204,11 @@ main:
    SBC   #$00
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

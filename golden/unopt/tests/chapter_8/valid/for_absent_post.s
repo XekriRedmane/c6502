@@ -34,19 +34,15 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-.loop@0_start:
-   LDY   #$03
+   LDY   #$01
    LDA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
+.loop@0_start:
    STA   HARGS
-   INY
+   LDY   #$04
    LDA   (FP),Y
    STA   HARGS+1
    LDA   #$05
@@ -91,13 +87,11 @@ main:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

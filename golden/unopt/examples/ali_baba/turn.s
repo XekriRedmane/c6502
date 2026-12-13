@@ -2196,12 +2196,10 @@ game_turn_loop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$04
@@ -2222,16 +2220,12 @@ game_turn_loop:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
    STA   TURN_START_COL
@@ -2263,12 +2257,10 @@ game_turn_loop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -2329,12 +2321,10 @@ game_turn_loop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1B
@@ -2413,12 +2403,10 @@ game_turn_loop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$27
@@ -3531,14 +3519,14 @@ move_loop:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$5F
+   STA   (FP),Y
+   LDY   #$5C
    LDA   (FP),Y
    LDY   #$5E
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$5F
-   STA   (FP),Y
    CMP   ENTITY_NONE+1
    BNE   .thread@0
    DEY
@@ -3811,12 +3799,10 @@ move_loop:
    ADC   #$00
    LDY   #$7E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$7F
@@ -4232,13 +4218,11 @@ commit_move:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$01
+   DEY
    LDA   (FP),Y
    DEY
    STA   (DPTR),Y
@@ -4489,12 +4473,10 @@ end_turn:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$08
@@ -4702,13 +4684,11 @@ check_and_restrict:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -4806,13 +4786,11 @@ set_char_state:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -4881,13 +4859,11 @@ set_char_state:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$10
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -4941,13 +4917,11 @@ clear_restricted:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -4992,10 +4966,8 @@ clear_restricted:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$00
@@ -5050,13 +5022,11 @@ set_restricted:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -5091,10 +5061,8 @@ set_restricted:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00

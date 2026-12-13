@@ -28,54 +28,32 @@ target_and:
    LDA   #$0F
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$03
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$05
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$07
    STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   STA   HARGS+8
+   STA   HARGS+10
+   LDA   #$00
+   LDY   #$02
+   STA   (FP),Y
    LDY   #$04
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
 
    ; epilogue
@@ -121,54 +99,32 @@ target_or:
    LDA   #$FF
    LDY   #$01
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$03
    STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$05
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$07
    STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   STA   HARGS+8
+   STA   HARGS+10
+   LDA   #$0F
+   LDY   #$02
+   STA   (FP),Y
    LDY   #$04
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
 
    ; epilogue

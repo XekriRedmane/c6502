@@ -31,16 +31,13 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
    LDA   #$00
-   DEY
    CMP   (FP),Y
    INY
    SBC   (FP),Y
@@ -79,13 +76,11 @@ main:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
 .if_end@0:
    LDY   #$04

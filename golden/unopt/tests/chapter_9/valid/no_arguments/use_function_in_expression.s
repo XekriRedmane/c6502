@@ -117,12 +117,10 @@ main:
    TXA
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$03
    STA   HARGS+2
    LDA   #$00

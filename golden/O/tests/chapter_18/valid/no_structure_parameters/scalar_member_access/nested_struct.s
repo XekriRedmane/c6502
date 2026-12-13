@@ -571,11 +571,11 @@ test_static_arrow:
    TAY
    LDA   @13.s_ptr+1
    ADC   #$00
-   STA   __local_test_static_arrow__0
+   TAX
    TYA
    LDY   #$0F
    STA   (@13.s_ptr),Y
-   LDA   __local_test_static_arrow__0
+   TXA
    INY
    STA   (@13.s_ptr),Y
    LDY   #$00
@@ -855,7 +855,7 @@ test_mixed:
    LDA   #$00
    STA   __local_test_mixed__out_1
    STA   __local_test_mixed__out_2
-   STA   __local_test_mixed__out_3
+   PHA
    LDY   #$14
    STY   __local_test_mixed__out_50
    STA   __local_test_mixed__out_51
@@ -921,7 +921,7 @@ test_mixed:
    STA   __local_test_mixed__i
    LDA   #$00
    STA   __local_test_mixed__i+1
-   LDA   __local_test_mixed__out_3
+   PLA
    BNE   .test_mixed@jthread@0
    LDA   __local_test_mixed__out_2
    BNE   .test_mixed@jthread@0
@@ -1406,12 +1406,12 @@ test_array_of_struct_pointers:
    LDA   __local_test_array_of_struct_pointers__ptr_array_0
    CLC
    ADC   #$32
-   STA   __local_test_array_of_struct_pointers__1
+   TAX
    LDA   __local_test_array_of_struct_pointers__ptr_array_1
    ADC   #$00
    LDY   #$3E
    STA   (__local_test_array_of_struct_pointers__ptr_array_0),Y
-   LDA   __local_test_array_of_struct_pointers__1
+   TXA
    DEY
    STA   (__local_test_array_of_struct_pointers__ptr_array_0),Y
    LDA   #$84

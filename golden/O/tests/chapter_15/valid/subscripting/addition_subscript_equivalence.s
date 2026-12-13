@@ -78,7 +78,7 @@ main:
    TAY
    LDA   __local_main__6
    ADC   #$00
-   STA   __local_main__2
+   TAX
    LDA   __local_main__j_0
    ASL
    ASL
@@ -91,7 +91,7 @@ main:
    TYA
    LDY   #$00
    STA   (__local_main__0),Y
-   LDA   __local_main__2
+   TXA
    INY
    STA   (__local_main__0),Y
    LDA   #$00

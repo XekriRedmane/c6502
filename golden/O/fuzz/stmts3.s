@@ -844,21 +844,21 @@ f12:
    STA   __zpabi_mix__v_1
    LDA   __zpabi_f12__p13_2
    ORA   __local_f12__0
-   STA   __local_f12__0
+   TAX
    LDA   __zpabi_f12__p13_3
    ORA   __local_f12__3
    JSR   f12@run1
-   STA   __local_f12__l16
+   PHA
    LDA   __zpabi_mix__v_0
    LDY   #$00
    STA   (gp10),Y
    LDA   __zpabi_mix__v_1
    INY
    STA   (gp10),Y
-   LDA   __local_f12__0
+   TXA
    INY
    STA   (gp10),Y
-   LDA   __local_f12__l16
+   PLA
    INY
    STA   (gp10),Y
 .if_end@0:

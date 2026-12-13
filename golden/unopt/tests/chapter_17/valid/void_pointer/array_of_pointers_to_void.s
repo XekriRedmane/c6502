@@ -143,13 +143,11 @@ main:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -168,12 +166,10 @@ main:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -199,13 +195,11 @@ main:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -244,12 +238,10 @@ main:
    ADC   (FP),Y
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$27
@@ -258,20 +250,14 @@ main:
    LDA   (DPTR),Y
    LDY   #$28
    STA   (FP),Y
-   DEY
+   LDY   #$2A
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$27
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2B
@@ -355,12 +341,10 @@ main:
    ADC   (FP),Y
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$35
@@ -369,12 +353,10 @@ main:
    LDA   (DPTR),Y
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -383,15 +365,14 @@ main:
    LDA   (DPTR),Y
    LDY   #$38
    STA   (FP),Y
-   DEY
+   LDY   #$3A
+   STA   (FP),Y
+   LDY   #$37
    LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$3A
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@2
    DEY
    LDA   (FP),Y
@@ -469,12 +450,10 @@ main:
    ADC   (FP),Y
    LDY   #$42
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$43
@@ -546,12 +525,10 @@ main:
    ADC   (FP),Y
    LDY   #$4A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4B
@@ -652,12 +629,10 @@ main:
    ADC   (FP),Y
    LDY   #$56
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$57

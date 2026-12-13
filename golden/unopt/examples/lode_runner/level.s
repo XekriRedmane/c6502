@@ -212,12 +212,10 @@ draw_level_page2:
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$13
@@ -375,7 +373,6 @@ draw_level_page2:
    INY
    STA   (FP),Y
    STA   LADDER_COUNT
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -411,7 +408,6 @@ draw_level_page2:
    LDA   GOLD_COUNT
    LDY   #$2D
    STA   (FP),Y
-   LDA   GOLD_COUNT
    CLC
    ADC   #$01
    INY
@@ -454,7 +450,6 @@ draw_level_page2:
    INY
    STA   (FP),Y
    STA   GUARD_COUNT
-   LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
    LDY   #$34
@@ -622,12 +617,10 @@ draw_level_page2:
    ADC   (FP),Y
    LDY   #$59
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$00
@@ -754,12 +747,10 @@ draw_level_page2:
    ADC   (FP),Y
    LDY   #$72
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$63
    LDA   (FP),Y
    LDY   #$00
@@ -843,12 +834,10 @@ draw_level_page2:
    ADC   (FP),Y
    LDY   #$84
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$75
    LDA   (FP),Y
    LDY   #$00
@@ -919,12 +908,10 @@ draw_level_page2:
    ADC   (FP),Y
    LDY   #$94
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$85
    LDA   (FP),Y
    LDY   #$00
@@ -949,7 +936,6 @@ draw_level_page2:
    LDY   #$95
    STA   (FP),Y
    STA   GAME_COLNUM
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -985,7 +971,6 @@ draw_level_page2:
    INY
    STA   (FP),Y
    STA   GAME_ROWNUM
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -1040,27 +1025,23 @@ draw_level_page2:
    LDA   #>HGR2
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$A6
+   STA   (FP),Y
+   LDY   #$A3
    LDA   (FP),Y
    LDY   #$A5
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$A6
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$A7
    STA   (FP),Y
    LDA   #>HGR1
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$AA
+   STA   (FP),Y
+   LDY   #$A7
    LDA   (FP),Y
    LDY   #$A9
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$AA
    STA   (FP),Y
 .loop@8_continue:
    LDA   #$00
@@ -1125,13 +1106,11 @@ draw_level_page2:
    ADC   #$00
    LDY   #$B4
    STA   (FP),Y
-   DEY
+   LDY   #$A6
+   STA   (FP),Y
+   LDY   #$B3
    LDA   (FP),Y
    LDY   #$A5
-   STA   (FP),Y
-   LDY   #$B4
-   LDA   (FP),Y
-   LDY   #$A6
    STA   (FP),Y
    LDY   #$B1
    LDA   (FP),Y
@@ -1162,13 +1141,11 @@ draw_level_page2:
    ADC   #$00
    LDY   #$B9
    STA   (FP),Y
-   DEY
+   LDY   #$AA
+   STA   (FP),Y
+   LDY   #$B8
    LDA   (FP),Y
    LDY   #$A9
-   STA   (FP),Y
-   LDY   #$B9
-   LDA   (FP),Y
-   LDY   #$AA
    STA   (FP),Y
    LDY   #$B6
    LDA   (FP),Y
@@ -1321,12 +1298,10 @@ draw_level_page2:
    ADC   (FP),Y
    LDY   #$CE
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$CF
@@ -1423,7 +1398,6 @@ draw_level_page2:
    LDY   #$DC
    STA   (FP),Y
    STA   GAME_COLNUM
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -1459,7 +1433,6 @@ draw_level_page2:
    INY
    STA   (FP),Y
    STA   GAME_ROWNUM
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -1977,12 +1950,10 @@ load_level:
    ADC   (FP),Y
    LDY   #$57
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$33
    LDA   (FP),Y
    LDY   #$00
@@ -2052,12 +2023,10 @@ load_level:
    ADC   (FP),Y
    LDY   #$66
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$33
    LDA   (FP),Y
    LDY   #$00
@@ -2158,7 +2127,6 @@ load_level:
    LDA   GUARD_PATTERN_OFFSET
    INY
    STA   (FP),Y
-   LDA   GUARD_PATTERN_OFFSET
    CLC
    ADC   #$01
    INY
@@ -2334,12 +2302,10 @@ compress_and_save_level_data:
    ADC   (FP),Y
    LDY   #$1F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$20
@@ -2551,12 +2517,10 @@ access_compressed_level_data:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$43
    LDA   (FP),Y
    LDY   #$00
@@ -2603,14 +2567,11 @@ access_compressed_level_data:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+2
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$00
-   STA   HARGS+2
    LDA   #$01
    STA   HARGS+3
    JSR   mul16
@@ -2633,16 +2594,14 @@ access_compressed_level_data:
    ADC   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   DEY
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$13
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2667,12 +2626,10 @@ access_compressed_level_data:
    ADC   (FP),Y
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -2814,12 +2771,10 @@ access_compressed_level_data:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$28
    LDA   (FP),Y
    LDY   #$00
@@ -2861,12 +2816,10 @@ access_compressed_level_data:
    ADC   #$00
    LDY   #$35
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$31
    LDA   (FP),Y
    LDY   #$00
@@ -2894,12 +2847,10 @@ access_compressed_level_data:
    ADC   #$00
    LDY   #$3B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$36
    LDA   (FP),Y
    LDY   #$00
@@ -2928,12 +2879,10 @@ access_compressed_level_data:
    ADC   #$00
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3C
    LDA   (FP),Y
    LDY   #$00
@@ -3058,12 +3007,10 @@ access_hi_score_data_from_disk:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$40
    LDA   (FP),Y
    LDY   #$00
@@ -3088,12 +3035,10 @@ access_hi_score_data_from_disk:
    ADC   #$00
    LDY   #$09
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$05
    LDA   (FP),Y
    LDY   #$00
@@ -3118,12 +3063,10 @@ access_hi_score_data_from_disk:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
@@ -3151,12 +3094,10 @@ access_hi_score_data_from_disk:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -3185,12 +3126,10 @@ access_hi_score_data_from_disk:
    ADC   #$00
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$15
    LDA   (FP),Y
    LDY   #$00
@@ -3523,14 +3462,12 @@ enable_next_level_ladders:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   GAME_ROWNUM
    LDY   #$0B
    LDA   (FP),Y
    STA   GAME_COLNUM
-   LDY   #$14
-   LDA   (FP),Y
-   STA   GAME_ROWNUM
    LDA   #$00
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #>LEVEL_BG
    INY
@@ -3594,16 +3531,14 @@ enable_next_level_ladders:
    ADC   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
+   LDY   #$25
+   STA   (FP),Y
+   LDY   #$22
    LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -3667,13 +3602,11 @@ enable_next_level_ladders:
    ADC   (FP),Y
    LDY   #$34
    STA   (FP),Y
-   DEY
+   LDY   #$36
+   STA   (FP),Y
+   LDY   #$33
    LDA   (FP),Y
    LDY   #$35
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$36
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
@@ -3717,10 +3650,8 @@ enable_next_level_ladders:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3C
    LDA   (FP),Y
    LDY   #$00
@@ -3763,10 +3694,8 @@ enable_next_level_ladders:
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$42
    LDA   (FP),Y
    LDY   #$00
@@ -3901,7 +3830,6 @@ enable_next_level_ladders:
    LDA   GOLD_COUNT
    INY
    STA   (FP),Y
-   LDA   GOLD_COUNT
    SEC
    SBC   #$01
    INY

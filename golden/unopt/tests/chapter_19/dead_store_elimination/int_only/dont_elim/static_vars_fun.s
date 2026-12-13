@@ -42,18 +42,17 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #$0A
    STA   x
    LDA   #$00
    STA   x+1
+   INY
    LDA   (FP),Y
    TAX
    DEY

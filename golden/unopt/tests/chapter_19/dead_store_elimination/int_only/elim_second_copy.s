@@ -103,13 +103,11 @@ target:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -127,13 +125,11 @@ target:
    SBC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
 .if_end@0:
    SEC
@@ -157,13 +153,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    LDA   #$64
    LDY   #$03

@@ -68,20 +68,14 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   STA   HARGS+1
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -111,13 +105,11 @@ main:
    ADC   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

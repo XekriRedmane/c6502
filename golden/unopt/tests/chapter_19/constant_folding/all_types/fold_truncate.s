@@ -1219,16 +1219,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$25
+   STA   (FP),Y
+   LDY   #$22
    LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y

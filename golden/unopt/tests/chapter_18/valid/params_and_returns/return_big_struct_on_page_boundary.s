@@ -45,12 +45,10 @@ return_struct:
    ADC   #$00
    LDY   #$05
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -85,12 +83,10 @@ return_struct:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$08
    LDA   (FP),Y
    LDY   #$00
@@ -125,12 +121,10 @@ return_struct:
    ADC   #$00
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -165,12 +159,10 @@ return_struct:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$16
    LDA   (FP),Y
    LDY   #$00
@@ -207,12 +199,10 @@ return_struct:
    ADC   (FP),Y
    LDY   #$21
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$22
@@ -230,13 +220,11 @@ return_struct:
    ADC   (FP),Y
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$22
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -387,10 +375,8 @@ main:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$27
-   LDA   (FP),Y
    CMP   #$12
-   INY
+   LDY   #$28
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@0
@@ -442,12 +428,10 @@ main:
    ADC   (FP),Y
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -839,12 +823,10 @@ main:
    ADC   (FP),Y
    LDY   #$58
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$59
@@ -893,13 +875,11 @@ main:
    ADC   #$00
    LDY   #$5B
    STA   (FP),Y
-   DEY
+   LDY   #$28
+   STA   (FP),Y
+   LDY   #$5A
    LDA   (FP),Y
    LDY   #$27
-   STA   (FP),Y
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$28
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

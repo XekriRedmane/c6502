@@ -31,10 +31,8 @@ test_arr:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$04
-   INY
+   LDY   #$02
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@0
@@ -90,22 +88,21 @@ test_arr:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@1
    LDA   #$00
    JMP   .sx_done@2
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -182,13 +179,11 @@ test_arr:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -346,12 +341,10 @@ test_ptr_to_arr:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
@@ -467,10 +460,8 @@ test_array_of_pointers:
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$02
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@9
@@ -570,13 +561,11 @@ test_array_of_pointers:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -608,12 +597,10 @@ test_array_of_pointers:
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$0B
    LDY   #$00
    STA   (DPTR),Y
@@ -688,10 +675,8 @@ test_array_of_pointers:
    INY
    STA   (FP),Y
 .loop@2_start:
-   LDY   #$17
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$18
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@13
@@ -752,12 +737,10 @@ test_array_of_pointers:
    ADC   (FP),Y
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$23
@@ -825,13 +808,11 @@ test_array_of_pointers:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$27
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
@@ -890,16 +871,12 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@6
@@ -938,16 +915,12 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@7
@@ -1015,16 +988,12 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@8

@@ -44,15 +44,11 @@ main:
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
+   STA   DPTR
    DEY
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y

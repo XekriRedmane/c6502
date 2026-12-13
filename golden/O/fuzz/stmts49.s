@@ -254,11 +254,11 @@ f8:
    TAY
    LDA   #$00
    AND   __local_f8__l11
-   STA   __local_f8__l11
+   TAX
    TYA
    LDY   #$00
    STA   (gp7),Y
-   LDA   __local_f8__l11
+   TXA
    INY
    STA   (gp7),Y
    LDA   z3

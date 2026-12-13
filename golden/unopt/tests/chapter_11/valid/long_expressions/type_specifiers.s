@@ -385,13 +385,11 @@ main:
    ADC   #$00
    LDY   #$36
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$35
    LDA   (FP),Y
    LDY   #$21
-   STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$22
    STA   (FP),Y
    LDA   #$02
    LDY   #$37
@@ -448,20 +446,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
-   INY
-   LDA   (FP),Y
    STA   HARGS+12
-   INY
-   LDA   (FP),Y
    STA   HARGS+13
-   INY
-   LDA   (FP),Y
    STA   HARGS+14
-   INY
-   LDA   (FP),Y
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+16

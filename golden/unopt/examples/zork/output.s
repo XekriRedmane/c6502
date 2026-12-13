@@ -314,13 +314,11 @@ buffer_char:
    ORA   #$80
    LDY   #$1B
    STA   (FP),Y
-   DEY
+   LDY   #$1D
+   STA   (FP),Y
+   LDY   #$1A
    LDA   (FP),Y
    LDY   #$1C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -500,7 +498,6 @@ buffer_char:
    LDY   #$01
    LDA   (FP),Y
    STA   BUFF_LINE_LEN
-   LDA   (FP),Y
    STA   BUFF_END
    JSR   dump_buffer_with_more
 .loop@1_start:
@@ -510,7 +507,6 @@ buffer_char:
    LDY   #$3B
    STA   (FP),Y
    STA   BUFF_LINE_LEN
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -587,7 +583,6 @@ buffer_char:
    LDA   BUFF_END
    INY
    STA   (FP),Y
-   LDA   BUFF_END
    CLC
    ADC   #$01
    INY
@@ -652,12 +647,10 @@ dump_buffer_line:
    ADC   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -732,13 +725,11 @@ dump_buffer_to_printer:
    LDA   CSW+1
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   PRINTER_CSW
    STA   CSW
@@ -751,7 +742,7 @@ dump_buffer_to_printer:
 .lnot_true@11:
    LDA   #$01
 .lnot_end@12:
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -857,12 +848,10 @@ dump_buffer_to_printer:
    LDA   CSW+1
    INY
    STA   (FP),Y
+   STA   PRINTER_CSW+1
    DEY
    LDA   (FP),Y
    STA   PRINTER_CSW
-   INY
-   LDA   (FP),Y
-   STA   PRINTER_CSW+1
    LDY   #$03
    LDA   (FP),Y
    STA   CSW
@@ -1026,7 +1015,6 @@ dump_buffer_with_more:
    LDY   #$01
    STA   (FP),Y
    STA   CURR_LINE
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1221,12 +1209,10 @@ dump_buffer_with_more:
    ADC   (FP),Y
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -1257,20 +1243,18 @@ dump_buffer_with_more:
    LDA   CSW+1
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$30
    STA   (FP),Y
    LDA   PRINTER_CSW
    STA   CSW
    LDA   PRINTER_CSW+1
    STA   CSW+1
    LDA   #$8D
-   INY
+   LDY   #$31
    STA   (FP),Y
    JSR   COUT
    LDA   CSW
@@ -1279,12 +1263,10 @@ dump_buffer_with_more:
    LDA   CSW+1
    INY
    STA   (FP),Y
+   STA   PRINTER_CSW+1
    DEY
    LDA   (FP),Y
    STA   PRINTER_CSW
-   INY
-   LDA   (FP),Y
-   STA   PRINTER_CSW+1
    LDY   #$2F
    LDA   (FP),Y
    STA   CSW
@@ -1431,12 +1413,10 @@ cout_string:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -1570,12 +1550,10 @@ print_ascii_string:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07

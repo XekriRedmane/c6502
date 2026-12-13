@@ -297,15 +297,11 @@ check_assignment:
    LDA   HARGS+8
    LDY   #$03
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   LDA   HARGS+9
    LDY   #$04
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
    CMP   #$00
@@ -384,12 +380,10 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$03

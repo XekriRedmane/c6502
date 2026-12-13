@@ -34,12 +34,10 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$05
    STA   HARGS+2
    LDA   #$00

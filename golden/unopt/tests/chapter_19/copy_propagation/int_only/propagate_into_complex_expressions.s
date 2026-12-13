@@ -41,12 +41,10 @@ target:
    SBC   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$03
    STA   HARGS+2
    LDA   #$00
@@ -69,16 +67,12 @@ target:
    ADC   #$01
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .cond_else@0
@@ -96,15 +90,11 @@ target:
    LDA   HARGS+6
    LDY   #$0B
    STA   (FP),Y
-   LDA   HARGS+7
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   LDA   HARGS+7
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
    JMP   .cond_end@1
@@ -123,15 +113,11 @@ target:
    LDA   HARGS+4
    LDY   #$0F
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   LDA   HARGS+5
    LDY   #$10
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
 .cond_end@1:

@@ -35,22 +35,21 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -71,20 +70,10 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    LDA   #$02
    STA   HARGS+8
@@ -734,28 +723,20 @@ target:
    STA   HARGS+7
    LDY   #$6F
    LDA   (FP),Y
-   STA   HARGS+8
    INY
    LDA   (FP),Y
-   STA   HARGS+9
    INY
    LDA   (FP),Y
-   STA   HARGS+10
    INY
    LDA   (FP),Y
-   STA   HARGS+11
    INY
    LDA   (FP),Y
-   STA   HARGS+12
    INY
    LDA   (FP),Y
-   STA   HARGS+13
    INY
    LDA   (FP),Y
-   STA   HARGS+14
    INY
    LDA   (FP),Y
-   STA   HARGS+15
    JSR   dadd
    LDA   HARGS+16
    LDY   #$77
@@ -788,12 +769,10 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$81

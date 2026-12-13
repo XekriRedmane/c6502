@@ -907,7 +907,6 @@ get_level_from_keyboard:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    SEC
    SBC   #$01
    INY
@@ -945,7 +944,6 @@ get_level_from_keyboard:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    CLC
    ADC   #$01
    INY
@@ -971,11 +969,10 @@ get_level_from_keyboard:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$B0
-   INY
+   LDY   #$3D
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$B0
+   DEY
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
@@ -1097,7 +1094,6 @@ get_level_from_keyboard:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    SEC
    SBC   #$01
    INY
@@ -1176,13 +1172,11 @@ get_level_from_keyboard:
    ADC   #$00
    LDY   #$60
    STA   (FP),Y
-   DEY
+   LDY   #$58
+   STA   (FP),Y
+   LDY   #$5F
    LDA   (FP),Y
    LDY   #$57
-   STA   (FP),Y
-   LDY   #$60
-   LDA   (FP),Y
-   LDY   #$58
    STA   (FP),Y
    LDY   #$5A
    LDA   (FP),Y
@@ -1236,13 +1230,11 @@ get_level_from_keyboard:
    ADC   #$00
    LDY   #$6A
    STA   (FP),Y
-   DEY
+   LDY   #$58
+   STA   (FP),Y
+   LDY   #$69
    LDA   (FP),Y
    LDY   #$57
-   STA   (FP),Y
-   LDY   #$6A
-   LDA   (FP),Y
-   LDY   #$58
    STA   (FP),Y
    LDY   #$64
    LDA   (FP),Y
@@ -1277,16 +1269,12 @@ get_level_from_keyboard:
    ADC   (FP),Y
    LDY   #$71
    STA   (FP),Y
-   DEY
+   LDY   #$58
+   STA   (FP),Y
+   LDY   #$70
    LDA   (FP),Y
    LDY   #$57
    STA   (FP),Y
-   LDY   #$71
-   LDA   (FP),Y
-   LDY   #$58
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    SEC
    INY
    LDA   (FP),Y
@@ -1330,11 +1318,9 @@ get_level_from_keyboard:
    LDY   #$74
    STA   (FP),Y
    STA   LEVELNUM
-   LDY   #$57
-   LDA   (FP),Y
    SEC
    SBC   #$01
-   LDY   #$75
+   INY
    STA   (FP),Y
    LDY   #$58
    LDA   (FP),Y
@@ -1429,20 +1415,14 @@ level_editor:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   SCORE+2
+   STA   SCORE+3
    LDY   #$01
    LDA   (FP),Y
    STA   SCORE
-   INY
-   LDA   (FP),Y
    STA   SCORE+1
-   INY
-   LDA   (FP),Y
-   STA   SCORE+2
-   INY
-   LDA   (FP),Y
-   STA   SCORE+3
    LDA   #$05
-   INY
+   LDY   #$05
    STA   (FP),Y
    STA   LIVES
    INY
@@ -2221,11 +2201,10 @@ editor_initialize_disk:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$D9
-   INY
+   LDY   #$07
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$D9
+   DEY
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
@@ -2306,12 +2285,10 @@ editor_initialize_disk:
    ADC   #$00
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$00
@@ -2340,12 +2317,10 @@ editor_initialize_disk:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$12
    LDA   (FP),Y
    LDY   #$00
@@ -2370,12 +2345,10 @@ editor_initialize_disk:
    ADC   #$00
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$17
    LDA   (FP),Y
    LDY   #$00
@@ -2400,12 +2373,10 @@ editor_initialize_disk:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1C
    LDA   (FP),Y
    LDY   #$00
@@ -2547,16 +2518,13 @@ editor_initialize_disk:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3A
+   STA   (FP),Y
+   LDY   #$37
    LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3A
-   STA   (FP),Y
    LDA   #$20
-   DEY
    CMP   (FP),Y
    LDA   #$00
    INY
@@ -2656,16 +2624,13 @@ editor_initialize_disk:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$4E
+   STA   (FP),Y
+   LDY   #$4B
    LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4E
-   STA   (FP),Y
    LDA   #$0A
-   DEY
    CMP   (FP),Y
    LDA   #$00
    INY
@@ -2812,11 +2777,10 @@ editor_clear_high_scores:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$D9
-   INY
+   LDY   #$07
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$D9
+   DEY
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
@@ -2905,16 +2869,14 @@ editor_clear_high_scores:
    LDA   #>HI_SCORES
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$13
+   STA   (FP),Y
+   LDY   #$10
    LDA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$14
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2924,16 +2886,13 @@ editor_clear_high_scores:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$19
+   STA   (FP),Y
+   LDY   #$16
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
    LDA   #$4F
-   DEY
    CMP   (FP),Y
    LDA   #$00
    INY
@@ -2973,12 +2932,10 @@ editor_clear_high_scores:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1C
    LDA   (FP),Y
    LDY   #$00
@@ -3595,11 +3552,10 @@ level_edit_change_level:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$CE
-   INY
+   LDY   #$0F
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$CE
+   DEY
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
@@ -3628,11 +3584,10 @@ level_edit_change_level:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$D9
-   INY
+   LDY   #$15
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$D9
+   DEY
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -3829,13 +3784,11 @@ get_key_for_edit_level:
    TXA
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -3909,20 +3862,14 @@ put_sprite_at_cursor:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -3966,10 +3913,8 @@ put_sprite_at_cursor:
 .if_end@26:
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -4038,11 +3983,10 @@ edit_level_key_loop:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$B0
-   INY
+   LDY   #$06
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$B0
+   DEY
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -4310,7 +4254,6 @@ edit_level_key_loop:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    SEC
    SBC   #$01
    INY
@@ -4345,7 +4288,6 @@ edit_level_key_loop:
    LDA   GAME_ROWNUM
    INY
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    SEC
    SBC   #$01
    INY
@@ -4387,7 +4329,6 @@ edit_level_key_loop:
    LDA   GAME_COLNUM
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
    CLC
    ADC   #$01
    INY
@@ -4429,7 +4370,6 @@ edit_level_key_loop:
    LDA   GAME_ROWNUM
    INY
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    CLC
    ADC   #$01
    INY
@@ -4471,7 +4411,6 @@ edit_level_key_loop:
    LDA   DISK_LEVEL_LOC
    LDY   #$3D
    STA   (FP),Y
-   LDA   DISK_LEVEL_LOC
    CLC
    ADC   #$01
    INY
@@ -4480,7 +4419,6 @@ edit_level_key_loop:
    LDA   LEVELNUM
    INY
    STA   (FP),Y
-   LDA   LEVELNUM
    CLC
    ADC   #$01
    INY
@@ -4516,7 +4454,6 @@ edit_level_key_loop:
    LDA   LEVELNUM
    LDY   #$45
    STA   (FP),Y
-   LDA   LEVELNUM
    SEC
    SBC   #$01
    INY
@@ -4525,7 +4462,6 @@ edit_level_key_loop:
    LDA   DISK_LEVEL_LOC
    INY
    STA   (FP),Y
-   LDA   DISK_LEVEL_LOC
    SEC
    SBC   #$01
    INY
@@ -4587,17 +4523,16 @@ format_patch:
    SBC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
-   INY
+   DEY
    LDA   (FP),Y
    BEQ   .cmp_true@92
 .thread@0:

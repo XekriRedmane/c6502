@@ -612,12 +612,12 @@ update_event_list:
    INY
    LDA   (__local_update_event_list__e),Y
    ADC   __zpabi_update_event_list__value_0
-   STA   __local_update_event_list__pos
+   TAX
    LDA   __local_update_event_list__0
    ADC   __local_update_event_list__2
    DEY
    STA   (__local_update_event_list__e),Y
-   LDA   __local_update_event_list__pos
+   TXA
    INY
    STA   (__local_update_event_list__e),Y
    RTS

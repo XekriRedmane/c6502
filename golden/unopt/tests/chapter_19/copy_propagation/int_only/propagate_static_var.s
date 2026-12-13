@@ -117,18 +117,16 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   @2.x
    CLC
    ADC   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   @2.x+1
    ADC   #$00

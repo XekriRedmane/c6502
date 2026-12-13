@@ -715,20 +715,14 @@ check_for_gold_picked_up_by_player:
    ADC   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   DEY
+   LDY   #$1B
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$18
    LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -794,7 +788,6 @@ check_for_gold_picked_up_by_player:
    LDA   GOLD_COUNT
    INY
    STA   (FP),Y
-   LDA   GOLD_COUNT
    SEC
    SBC   #$01
    INY
@@ -809,10 +802,8 @@ check_for_gold_picked_up_by_player:
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$28
    LDA   (FP),Y
    LDY   #$00
@@ -962,7 +953,6 @@ inc_anim_state:
    LDA   PLAYER_ANIM_STATE
    LDY   #$01
    STA   (FP),Y
-   LDA   PLAYER_ANIM_STATE
    CLC
    ADC   #$01
    INY
@@ -1181,7 +1171,6 @@ nudge_player_towards_exact_column:
    LDA   PLAYER_X_ADJ
    INY
    STA   (FP),Y
-   LDA   PLAYER_X_ADJ
    CLC
    ADC   #$01
    INY
@@ -1192,7 +1181,6 @@ nudge_player_towards_exact_column:
    LDA   PLAYER_X_ADJ
    LDY   #$0B
    STA   (FP),Y
-   LDA   PLAYER_X_ADJ
    SEC
    SBC   #$01
    INY
@@ -1316,7 +1304,6 @@ nudge_player_towards_exact_row:
    LDA   PLAYER_Y_ADJ
    INY
    STA   (FP),Y
-   LDA   PLAYER_Y_ADJ
    CLC
    ADC   #$01
    INY
@@ -1327,7 +1314,6 @@ nudge_player_towards_exact_row:
    LDA   PLAYER_Y_ADJ
    LDY   #$0B
    STA   (FP),Y
-   LDA   PLAYER_Y_ADJ
    SEC
    SBC   #$01
    INY
@@ -1411,12 +1397,10 @@ leave_cell:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -1461,17 +1445,13 @@ leave_cell:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
 .cond_end@17:
-   DEY
-   LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
    SEC
@@ -1509,12 +1489,10 @@ leave_cell:
    ADC   (FP),Y
    LDY   #$17
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$11
    LDA   (FP),Y
    LDY   #$00
@@ -1597,12 +1575,10 @@ enter_cell:
    ADC   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -1812,7 +1788,6 @@ step_down:
    LDY   #$01
    STA   (FP),Y
    STA   PLAYER_Y_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1868,7 +1843,6 @@ step_down:
    LDA   PLAYER_ROW
    LDY   #$07
    STA   (FP),Y
-   LDA   PLAYER_ROW
    CLC
    ADC   #$01
    INY
@@ -1951,12 +1925,10 @@ run_or_swing:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -2275,12 +2247,10 @@ try_moving_left:
    ADC   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -2332,7 +2302,6 @@ try_moving_left:
    LDY   #$1D
    STA   (FP),Y
    STA   PLAYER_X_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -2367,7 +2336,6 @@ try_moving_left:
    LDA   PLAYER_COL
    LDY   #$23
    STA   (FP),Y
-   LDA   PLAYER_COL
    SEC
    SBC   #$01
    INY
@@ -2583,12 +2551,10 @@ try_moving_right:
    ADC   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -2640,7 +2606,6 @@ try_moving_right:
    LDY   #$1D
    STA   (FP),Y
    STA   PLAYER_X_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -2675,7 +2640,6 @@ try_moving_right:
    LDA   PLAYER_COL
    LDY   #$22
    STA   (FP),Y
-   LDA   PLAYER_COL
    CLC
    ADC   #$01
    INY
@@ -2842,12 +2806,10 @@ try_moving_up:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -3010,12 +2972,10 @@ try_moving_up:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1F
@@ -3165,12 +3125,10 @@ try_moving_up:
    ADC   (FP),Y
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$30
@@ -3230,7 +3188,6 @@ try_moving_up:
    LDY   #$35
    STA   (FP),Y
    STA   PLAYER_Y_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -3265,7 +3222,6 @@ try_moving_up:
    LDA   PLAYER_ROW
    LDY   #$3B
    STA   (FP),Y
-   LDA   PLAYER_ROW
    SEC
    SBC   #$01
    INY
@@ -3461,12 +3417,10 @@ try_moving_down:
    ADC   (FP),Y
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$14
@@ -3641,14 +3595,12 @@ drop_player_in_hole:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   GAME_ROWNUM
    LDY   #$32
    LDA   (FP),Y
    STA   GAME_COLNUM
-   LDY   #$07
-   LDA   (FP),Y
-   STA   GAME_ROWNUM
    LDA   #$00
-   INY
+   LDY   #$08
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -3687,12 +3639,10 @@ drop_player_in_hole:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$08
    LDA   (FP),Y
    LDY   #$00
@@ -3728,7 +3678,6 @@ drop_player_in_hole:
    LDA   GAME_ROWNUM
    LDY   #$11
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    SEC
    SBC   #$01
    INY
@@ -3751,7 +3700,6 @@ drop_player_in_hole:
    LDA   GAME_ROWNUM
    LDY   #$14
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    CLC
    ADC   #$01
    INY
@@ -4334,12 +4282,10 @@ keep_digging:
    ADC   (FP),Y
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -4463,12 +4409,10 @@ keep_digging:
    ADC   (FP),Y
    LDY   #$4C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4D
@@ -5038,7 +4982,6 @@ keep_digging:
    LDA   GAME_ROWNUM
    INY
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    CLC
    ADC   #$01
    INY
@@ -5073,7 +5016,6 @@ keep_digging:
    LDA   DIG_ANIM_STATE
    LDY   #$A5
    STA   (FP),Y
-   LDA   DIG_ANIM_STATE
    CLC
    ADC   #$01
    INY
@@ -5126,11 +5068,8 @@ start_digging:
    INY
    LDA   (FP),Y
    STA   DIG_DIRECTION
-   LDA   (FP),Y
    STA   KEY_COMMAND
-   LDA   (FP),Y
    STA   KEY_COMMAND_LR
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -5413,12 +5352,10 @@ stands_on_something:
    ADC   (FP),Y
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -5574,12 +5511,10 @@ stands_on_something:
    ADC   (FP),Y
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$25
@@ -5830,12 +5765,10 @@ move_player:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E

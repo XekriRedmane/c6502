@@ -144,20 +144,10 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
-   INY
-   LDA   (FP),Y
    STA   HARGS+12
-   INY
-   LDA   (FP),Y
    STA   HARGS+13
-   INY
-   LDA   (FP),Y
    STA   HARGS+14
-   INY
-   LDA   (FP),Y
    STA   HARGS+15
    JSR   udivmod64
    LDA   HARGS+16
@@ -218,28 +208,20 @@ target:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -290,22 +272,21 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@2
    LDA   #$00
    JMP   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -459,22 +440,21 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1E
+   STA   (FP),Y
+   LDY   #$1B
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@9
    LDA   #$00
    JMP   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   INY
+   LDY   #$1F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -495,20 +475,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -519,7 +489,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$25
    LDA   (FP),Y
    TAX
    INY

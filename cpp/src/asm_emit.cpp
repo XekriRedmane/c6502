@@ -743,6 +743,15 @@ Lines Emitter::mov(const ir::Type_operand& src, const ir::Type_operand& dst) con
   if (is_reg_a(src) && is_memory_operand(dst)) {
     return memop_store(dst);
   }
+  // The `LDY #off` before a soft-stack or `Indirect` / `IndirectZp`
+  // source replaces the Y that indexes an `IndirectY` or `IndirectZpY`
+  // destination, so the store would go to the byte at the source's
+  // offset.
+  if (asdl::isa<ir::Frame, ir::Stack, ir::Indirect, ir::IndirectZp>(src) &&
+      asdl::isa<ir::IndirectY, ir::IndirectZpY>(dst)) {
+    value_error("cannot emit Mov(src=" + repr(src) + ", dst=" + repr(dst) +
+                "), since the source's LDY replaces the destination's index");
+  }
   if (is_memory_operand(src) && is_memory_operand(dst)) {
     return concat(memop_load(src), memop_store(dst));
   }

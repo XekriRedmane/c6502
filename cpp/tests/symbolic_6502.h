@@ -161,6 +161,8 @@ struct Outcome {
   Node cond = kTrue;
   Byte a, x, y, sp, p;
   std::vector<Write> writes;
+  // The address of each byte read outside the code, in order.
+  std::vector<Word> reads;
 };
 
 class Machine {
@@ -170,8 +172,12 @@ class Machine {
 
   // `code` is at `origin`. The starting state has a variable for each
   // bit of A, X, Y, SP, N, Z, C, and V, and decimal mode and the
-  // interrupt flag clear.
-  Machine(std::string code, std::uint16_t origin);
+  // interrupt flag clear. With `fixed_code`, a write never changes a
+  // byte of the code, which models the states in which no write lands
+  // in the code. Without it, a write at an address that some states put
+  // in the code changes the bytes the code reads there, such as an
+  // instruction's operand, in those states.
+  Machine(std::string code, std::uint16_t origin, bool fixed_code = false);
   ~Machine();
   Machine(const Machine&) = delete;
   Machine& operator=(const Machine&) = delete;
@@ -189,6 +195,11 @@ class Machine {
   // Returns the sources that `n` depends on, through the addresses of
   // the memory bytes it reads as well.
   std::vector<bool> depends_on(Node n) const;
+
+  // Returns the byte that memory holds at `addr` in the starting state,
+  // which is the byte a read at the same address function took when the
+  // code made one, and a fresh byte otherwise.
+  Byte initial(const Word& addr);
 
   // Returns the values of the starting variables in a 6502's state, with
   // each memory byte's variables taken from `memory` at the address the
@@ -218,6 +229,7 @@ class Machine {
   Bdd* previous_;
   std::string code_;
   std::uint16_t origin_;
+  bool fixed_code_;
   std::vector<Source> sources_;
   // For each variable of a memory byte, the variables its address
   // depends on.
@@ -229,6 +241,7 @@ class Machine {
   // The way being followed.
   Node cond_ = kTrue;
   std::vector<Write> writes_;
+  std::vector<Word> reads_;
   std::vector<bool> choices_;
   std::size_t next_choice_ = 0;
   std::vector<std::vector<bool>> pending_;

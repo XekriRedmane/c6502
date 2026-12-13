@@ -56,13 +56,11 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -91,13 +89,11 @@ main:
    SBC   #$00
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y

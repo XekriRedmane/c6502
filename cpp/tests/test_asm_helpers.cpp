@@ -495,11 +495,24 @@ TEST_CASE("mem_dead_after walks the function") {
   // A second store of the same byte ends the path.
   CHECK(asm_dead_store::mem_dead_after(
       List{mov(kA, data("g")), mov(kX, data("g")), ret()}, 0, data("g"), kCtx, "f"));
+  // An `AllocateStack` reads and writes only SSP, so DPTR dies at the
+  // call after it.
+  CHECK(asm_dead_store::mem_dead_after(
+      List{mov(kA, data("DPTR")), ir::AllocateStack{.bytes = 2}, ir::Call{.name = "g"},
+           mov(data("DPTR"), kA), ret()},
+      0, data("DPTR"), kCtx, "f"));
+  // A `LoadAddress` writes both bytes of its destination, and a store
+  // of a ZP byte with an offset writes the byte at the sum.
+  CHECK(asm_dead_store::mem_dead_after(
+      List{mov(kA, data("g", 1)), ir::LoadAddress{.src = data("t"), .dst = data("g")}, ret()},
+      0, data("g", 1), kCtx, "f"));
+  CHECK(asm_dead_store::mem_dead_after(
+      List{mov(kA, zp(0x21)), mov(kX, ir::ZP{.address = 0x20, .offset = 1}), ret()}, 0,
+      zp(0x21), kCtx, "f"));
   // A `LoadAddress` of a frame slot reads FP.
   const ir::Type_instruction la = ir::LoadAddress{.src = frame(2), .dst = zp(0x80)};
   CHECK(asm_dead_store::read_operands(la) ==
         std::vector<ir::Type_operand>{data("FP"), data("FP", 1)});
-  CHECK(asm_dead_store::write_operand(la) == zp(0x80));
   CHECK(asm_dead_store::ptr_source_reads(izpy(0x8A)) ==
         std::vector<ir::Type_operand>{zp(0x8A), zp(0x8B)});
 }

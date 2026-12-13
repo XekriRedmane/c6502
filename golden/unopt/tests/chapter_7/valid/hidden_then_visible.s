@@ -39,13 +39,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    LDA   #$07
    LDY   #$05
@@ -64,15 +62,14 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   CMP   #$00
    BNE   .thread@0
    DEY
    LDA   (FP),Y

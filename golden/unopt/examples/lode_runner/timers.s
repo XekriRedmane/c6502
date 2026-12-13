@@ -313,12 +313,10 @@ guard_resurrections:
    ADC   (FP),Y
    LDY   #$23
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$24
@@ -329,10 +327,8 @@ guard_resurrections:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00
@@ -447,12 +443,10 @@ guard_resurrections:
    ADC   (FP),Y
    LDY   #$3D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3E
@@ -548,12 +542,10 @@ guard_resurrections:
    ADC   (FP),Y
    LDY   #$52
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$43
    LDA   (FP),Y
    LDY   #$00
@@ -998,7 +990,6 @@ kill_guard_in_hole:
    LDA   GOLD_COUNT
    INY
    STA   (FP),Y
-   LDA   GOLD_COUNT
    SEC
    SBC   #$01
    INY
@@ -1096,12 +1087,10 @@ kill_guard_in_hole:
    ADC   (FP),Y
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -1135,7 +1124,6 @@ kill_guard_in_hole:
    INY
    STA   (FP),Y
    STA   GUARD_RESURRECT_COL
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1166,7 +1154,6 @@ kill_guard_in_hole:
    LDA   GAME_ROWNUM
    INY
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    CLC
    ADC   #$01
    INY
@@ -1460,12 +1447,10 @@ draw_brick:
    ADC   (FP),Y
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -1573,14 +1558,12 @@ fill_hole:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   GAME_COLNUM
    LDY   #$05
    LDA   (FP),Y
    STA   GAME_ROWNUM
-   LDY   #$0A
-   LDA   (FP),Y
-   STA   GAME_COLNUM
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -1644,12 +1627,10 @@ fill_hole:
    ADC   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -1793,12 +1774,10 @@ fill_hole:
    ADC   (FP),Y
    LDY   #$38
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$29
    LDA   (FP),Y
    LDY   #$00
@@ -1872,7 +1851,6 @@ fill_hole:
    LDA   GOLD_COUNT
    INY
    STA   (FP),Y
-   LDA   GOLD_COUNT
    SEC
    SBC   #$01
    INY
@@ -1945,7 +1923,6 @@ handle_timers:
    LDY   #$01
    STA   (FP),Y
    STA   GUARD_RESURRECT_COL
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -2088,12 +2065,10 @@ handle_timers:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1F
@@ -2104,10 +2079,8 @@ handle_timers:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$20
    LDA   (FP),Y
    LDY   #$00

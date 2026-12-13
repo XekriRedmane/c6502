@@ -238,10 +238,8 @@ test_static_nested:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$02
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@6
@@ -268,10 +266,8 @@ test_static_nested:
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDY   #$05
-   LDA   (FP),Y
    CMP   #$04
-   INY
+   LDY   #$06
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@7
@@ -349,12 +345,10 @@ test_static_nested:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -598,13 +592,11 @@ test_static_nested:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$2E
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -619,13 +611,11 @@ test_static_nested:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$30
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$31
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -707,12 +697,10 @@ test_automatic:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
@@ -727,12 +715,10 @@ test_automatic:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -757,12 +743,10 @@ test_automatic:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -811,12 +795,10 @@ test_automatic:
    ADC   #$00
    LDY   #$17
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$18
@@ -886,12 +868,10 @@ test_automatic:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$23
@@ -918,12 +898,10 @@ test_automatic:
    ADC   #$00
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -1057,12 +1035,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -1077,12 +1053,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -1097,12 +1071,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1123,12 +1095,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1143,12 +1113,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$78
    LDY   #$00
    STA   (DPTR),Y
@@ -1163,12 +1131,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1185,12 +1151,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1205,12 +1169,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$79
    LDY   #$00
    STA   (DPTR),Y
@@ -1225,12 +1187,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$7A
    LDY   #$00
    STA   (DPTR),Y
@@ -1245,12 +1205,10 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1261,10 +1219,8 @@ test_automatic_nested:
    INY
    STA   (FP),Y
 .loop@2_start:
-   LDY   #$27
-   LDA   (FP),Y
    CMP   #$02
-   INY
+   LDY   #$28
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@33
@@ -1291,10 +1247,8 @@ test_automatic_nested:
    INY
    STA   (FP),Y
 .loop@3_start:
-   LDY   #$2B
-   LDA   (FP),Y
    CMP   #$02
-   INY
+   LDY   #$2C
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@34
@@ -1321,10 +1275,8 @@ test_automatic_nested:
    INY
    STA   (FP),Y
 .loop@4_start:
-   LDY   #$2F
-   LDA   (FP),Y
    CMP   #$04
-   INY
+   LDY   #$30
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@35
@@ -1434,12 +1386,10 @@ test_automatic_nested:
    ADC   (FP),Y
    LDY   #$45
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$46
@@ -2048,13 +1998,11 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$82
    STA   (FP),Y
-   DEY
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$81
    LDA   (FP),Y
    LDY   #$2F
-   STA   (FP),Y
-   LDY   #$82
-   LDA   (FP),Y
-   LDY   #$30
    STA   (FP),Y
    JMP   .loop@4_start
 .loop@4_break:
@@ -2069,13 +2017,11 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$84
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   LDY   #$83
    LDA   (FP),Y
    LDY   #$2B
-   STA   (FP),Y
-   LDY   #$84
-   LDA   (FP),Y
-   LDY   #$2C
    STA   (FP),Y
    JMP   .loop@3_start
 .loop@3_break:
@@ -2090,13 +2036,11 @@ test_automatic_nested:
    ADC   #$00
    LDY   #$86
    STA   (FP),Y
-   DEY
+   LDY   #$28
+   STA   (FP),Y
+   LDY   #$85
    LDA   (FP),Y
    LDY   #$27
-   STA   (FP),Y
-   LDY   #$86
-   LDA   (FP),Y
-   LDY   #$28
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:

@@ -6,6 +6,7 @@
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -23,6 +24,13 @@ struct MayAliasOptions {
   // `ZP($8A)` exactly. Without it, any `Data` that names a slot may
   // alias any `ZP` byte.
   const SymbolAddrs* zp_slot_symbols = nullptr;
+  // The calling function's `__local_<f>__` prefix, or empty, and the
+  // names whose address it takes (`collect_address_taken_names` in
+  // asm_dead_store.h), or null. With both, neither a pointer nor a
+  // direct `Call` reaches the function's own slots outside
+  // `address_taken`.
+  std::string_view local_prefix;
+  const NameSet* address_taken = nullptr;
 };
 
 // Returns whether the two operands may name the same byte, which is
@@ -31,6 +39,33 @@ struct MayAliasOptions {
 // runtime's layout, and the pointer proof installed by the pass.
 bool may_alias(const asm_ast::Type_operand& a, const asm_ast::Type_operand& b,
                const AsmContext& ctx, const MayAliasOptions& options = {});
+
+// Returns whether the location `loc` (asm_effects.h) may hold a byte
+// that the memory operand `op` names, by the rules of `may_alias` and
+// those for the other kinds of location at the top of
+// asm_aliasing.cpp. Returns false when `op` is a register or an
+// immediate.
+bool may_alias(const MemLoc& loc, const asm_ast::Type_operand& op, const AsmContext& ctx,
+               const MayAliasOptions& options = {});
+
+// Returns whether the code of `instr` may write or read a byte that the
+// memory operand `op` names, from `memory_effects`.
+bool writes_memory(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op,
+                   const AsmContext& ctx, const MayAliasOptions& options = {});
+bool reads_memory(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op,
+                  const AsmContext& ctx, const MayAliasOptions& options = {});
+
+// Returns whether the code of `instr` writes the `ZP` or `Data` byte
+// `op` whenever it runs, which is whether `memory_effects` lists `op`'s
+// byte among the writes.
+bool overwrites(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op);
+
+// Returns whether the code of `instr` may change which byte the memory
+// operand `op` names: whether it may write a byte the address is read
+// from (`address_bytes`), such as FP for a `Frame` byte, or the index
+// register of an indexed form.
+bool moves_address(const asm_ast::Type_instruction& instr, const asm_ast::Type_operand& op,
+                   const AsmContext& ctx, const MayAliasOptions& options = {});
 
 // Returns the `Data` names of `prog` that no pointer can point to,
 // since nothing in the unit takes their address (no `LoadAddress` of

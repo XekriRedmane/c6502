@@ -152,12 +152,10 @@ pointers_to_pointers:
    LDA   (DPTR),Y
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -166,16 +164,12 @@ pointers_to_pointers:
    LDA   (DPTR),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   @9.u
    INY
    LDA   (FP),Y
@@ -333,15 +327,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$20
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
@@ -504,16 +497,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2A
+   STA   (FP),Y
+   LDY   #$27
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2A
-   STA   (FP),Y
    LDA   #<l
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDA   #>l
    INY
@@ -861,20 +852,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$48
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$45
    LDA   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$48
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$49
@@ -883,12 +868,10 @@ main:
    LDA   (DPTR),Y
    LDY   #$4A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4B

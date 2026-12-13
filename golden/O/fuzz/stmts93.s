@@ -10,7 +10,6 @@ __zpabi_mix__v_0	EQU	$82
 __zpabi_mix__v_1	EQU	$83
 __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
-__local_f7__p8	EQU	$86
 __local_main__1	EQU	$87
 __local_mix__2	EQU	$8B
 
@@ -176,7 +175,7 @@ fin2:
 f7:
    SUBROUTINE
 
-   STA   __local_f7__p8
+   PHA
    LDA   #$01
    STA   __zpabi_mix__v_0
    JSR   fin0@run1
@@ -186,7 +185,7 @@ f7:
    CLC
    ADC   #$01
    STA   (__zpabi_f7__pp9_0),Y
-   LDA   __local_f7__p8
+   PLA
    BEQ   .cond_else@0
    BPL   .vthread@0
    RTS

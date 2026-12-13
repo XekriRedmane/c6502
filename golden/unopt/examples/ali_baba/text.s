@@ -299,13 +299,11 @@ num_to_decimal:
    ADC   #$00
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -337,13 +335,11 @@ num_to_decimal:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -409,12 +405,10 @@ num_to_decimal:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -423,17 +417,15 @@ num_to_decimal:
    LDA   HARGS+4
    LDY   #$28
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   HARGS+5
+   LDY   #$29
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$2C
    STA   (FP),Y
    INY
    LDA   (FP),Y
@@ -448,12 +440,10 @@ num_to_decimal:
    ADC   (FP),Y
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$31
@@ -548,16 +538,14 @@ num_to_decimal:
    LDA   #$00
    LDY   #$40
    STA   (FP),Y
-   DEY
+   LDY   #$3C
+   STA   (FP),Y
+   LDY   #$3F
    LDA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$3C
-   STA   (FP),Y
 .cond_end@1:
-   DEY
+   LDY   #$3B
    LDA   (FP),Y
    LDY   #$41
    STA   (FP),Y
@@ -707,13 +695,11 @@ num_to_decimal:
    ADC   #$00
    LDY   #$57
    STA   (FP),Y
-   DEY
+   LDY   #$5D
+   STA   (FP),Y
+   LDY   #$56
    LDA   (FP),Y
    LDY   #$5C
-   STA   (FP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   LDY   #$5D
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -792,12 +778,10 @@ render_stream:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -872,12 +856,10 @@ render_stream:
    ADC   (FP),Y
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -1222,18 +1204,18 @@ text_renderer:
    TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
+   LDY   #$02
+   LDA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
 .loop@2_continue:
+   LDY   #$05
+   LDA   (FP),Y
    CMP   STREAM_END+1
    BNE   .cmp_true@15
-   LDY   #$04
+   DEY
    LDA   (FP),Y
    CMP   STREAM_END
    BNE   .cmp_true@15
@@ -1329,13 +1311,11 @@ text_renderer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$05
+   STA   (FP),Y
+   LDY   #$12
    LDA   (FP),Y
    LDY   #$04
-   STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$05
    STA   (FP),Y
    JMP   .loop@2_continue
 .loop@2_break:
@@ -1449,13 +1429,11 @@ next_string:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -1555,12 +1533,10 @@ display_message:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -1569,16 +1545,14 @@ display_message:
    LDA   (DPTR),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$09
    STA   (FP),Y
    STA   MSG_LINE_COUNT
 .loop@3_start:
@@ -1664,13 +1638,11 @@ display_message:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    JMP   .loop@4_continue
 .loop@4_break:
@@ -1693,13 +1665,11 @@ display_message:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
@@ -1974,13 +1944,11 @@ display_message_loop:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2B
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$2A
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$2B
    STA   (FP),Y
    LDA   MSG_LINE_COUNT
    LDY   #$19
@@ -2599,13 +2567,11 @@ print_centered_plus_col:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -2647,12 +2613,10 @@ print_centered_plus_col:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -3000,13 +2964,11 @@ print_string:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -3121,12 +3083,10 @@ print_string:
    ADC   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$15

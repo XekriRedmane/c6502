@@ -49,19 +49,11 @@ target_to_char:
    LDY   #$01
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
+   LDY   #$06
    LDA   (FP),Y
    STA   HARGS+5
    INY
@@ -74,13 +66,13 @@ target_to_char:
    LDA   HARGS+8
    LDY   #$09
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   LDA   HARGS+9
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -151,19 +143,11 @@ target_to_int:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
+   LDY   #$07
    LDA   (FP),Y
    STA   HARGS+6
    INY
@@ -249,22 +233,12 @@ target_to_long:
    LDY   #$01
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
+   LDY   #$07
    LDA   (FP),Y
    STA   HARGS+6
    INY
@@ -285,16 +259,12 @@ target_to_long:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   STA   HARGS+8
    INY
    LDA   (FP),Y
-   STA   HARGS+9
    INY
    LDA   (FP),Y
-   STA   HARGS+10
    INY
    LDA   (FP),Y
-   STA   HARGS+11
 
    ; epilogue
    CLC

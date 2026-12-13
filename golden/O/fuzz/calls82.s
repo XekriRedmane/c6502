@@ -264,11 +264,11 @@ f3:
 .and_end@4:
    CLC
    ADC   __local_f3__3
-   STA   __local_f3__1
+   TAX
    LDA   __local_f3__2
    ADC   #$00
    STA   (__local_f3__pp),Y
-   LDA   __local_f3__1
+   TXA
    DEY
    STA   (__local_f3__pp),Y
    LDA   (__local_f3__pp),Y

@@ -884,6 +884,19 @@ TEST_CASE("emit_instruction: TestEmitMov.test_unsupported_mov_combinations_raise
       });
 }
 
+// The source's `LDY #2` would replace the Y that indexes the
+// destination, and the store would go to the pointer's byte 2.
+TEST_CASE("emit_instruction: a Mov from the soft stack through a (zp),Y pointer raises") {
+  c6502::testing::check_lines(
+      "emit_instruction",
+      "Mov(Frame(2) IndirectZpY(144))\n",
+      {
+        "exception: ValueError: cannot emit Mov(src=Frame(offset=2), "
+        "dst=IndirectZpY(address=144)), since the source's LDY replaces "
+        "the destination's index\n",
+      });
+}
+
 TEST_CASE("emit_instruction: TestEmitMov.test_x_to_a_emits_txa (call 1)") {
   c6502::testing::check_lines(
       "emit_instruction",

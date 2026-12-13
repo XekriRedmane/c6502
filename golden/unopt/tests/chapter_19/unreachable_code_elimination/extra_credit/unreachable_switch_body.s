@@ -186,13 +186,11 @@ target:
    ADC   #$00
    LDY   #$15
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$14
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:

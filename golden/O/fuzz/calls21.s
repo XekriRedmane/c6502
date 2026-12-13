@@ -284,10 +284,8 @@ f2:
    STA   $83
    LDY   #$08
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -304,10 +302,8 @@ f2:
    STA   $80
    LDY   #$08
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
@@ -366,10 +362,8 @@ f2:
    STA   $81
    LDY   #$08
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   g0
@@ -554,10 +548,8 @@ f1:
    STA   $82
    LDY   #$0D
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $81
@@ -575,10 +567,8 @@ f1:
 .carry_inc@0:
    INY
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $80
    LDY   #$00
    STA   (DPTR),Y
@@ -606,10 +596,8 @@ f1:
    STA   $85
    LDY   #$0D
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $84

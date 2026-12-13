@@ -348,7 +348,6 @@ read_line:
    LDA   CURR_LINE
    LDY   #$02
    STA   (FP),Y
-   LDA   CURR_LINE
    CLC
    ADC   #$01
    INY
@@ -439,12 +438,10 @@ read_line:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -495,12 +492,10 @@ read_line:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -543,12 +538,10 @@ read_line:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -718,15 +711,13 @@ read_line:
    ORA   #$20
    LDY   #$46
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$47
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
    LDY   #$39
+   STA   (FP),Y
+   LDY   #$45
+   LDA   (FP),Y
+   LDY   #$47
    STA   (FP),Y
 .if_end@5:
    LDY   #$2E
@@ -755,12 +746,10 @@ read_line:
    ADC   (FP),Y
    LDY   #$4E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$39
    LDA   (FP),Y
    LDY   #$00
@@ -880,13 +869,11 @@ get_dictionary_addr:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -922,12 +909,10 @@ get_dictionary_addr:
    ADC   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -937,13 +922,11 @@ get_dictionary_addr:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$10
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
@@ -957,17 +940,14 @@ get_dictionary_addr:
    ORA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
@@ -1032,16 +1012,12 @@ is_dict_separator:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$05
    STA   (FP),Y
@@ -1050,12 +1026,10 @@ is_dict_separator:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -1152,12 +1126,10 @@ is_dict_separator:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -1582,12 +1554,10 @@ skip_separators:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -2222,16 +2192,12 @@ z_compress:
    LDA   #>ZCHAR_SCRATCH2
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$05
    STA   (FP),Y
@@ -2240,12 +2206,10 @@ z_compress:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -2275,12 +2239,10 @@ z_compress:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -2329,12 +2291,10 @@ z_compress:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -2344,13 +2304,11 @@ z_compress:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1B
+   STA   (FP),Y
+   LDY   #$18
    LDA   (FP),Y
    LDY   #$1A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
@@ -2364,13 +2322,11 @@ z_compress:
    ORA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   DEY
+   LDY   #$1F
+   STA   (FP),Y
+   LDY   #$1C
    LDA   (FP),Y
    LDY   #$1E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1F
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -2383,12 +2339,10 @@ z_compress:
    ADC   #$00
    LDY   #$21
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$22
@@ -2418,12 +2372,10 @@ z_compress:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -2472,12 +2424,10 @@ z_compress:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -2487,13 +2437,11 @@ z_compress:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$36
+   STA   (FP),Y
+   LDY   #$33
    LDA   (FP),Y
    LDY   #$35
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$36
    STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
@@ -2516,13 +2464,11 @@ z_compress:
    ORA   #$80
    LDY   #$3A
    STA   (FP),Y
-   DEY
+   LDY   #$3C
+   STA   (FP),Y
+   LDY   #$39
    LDA   (FP),Y
    LDY   #$3B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3C
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
@@ -2538,13 +2484,11 @@ z_compress:
    ADC   #$00
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$3D
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -2570,13 +2514,11 @@ z_compress:
    ADC   #$00
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$42
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -2595,13 +2537,11 @@ z_compress:
    ADC   #$00
    LDY   #$47
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$45
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -2627,13 +2567,11 @@ z_compress:
    ADC   #$00
    LDY   #$4C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$4A
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3335,13 +3273,11 @@ ascii_to_zchar:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$7F
+   STA   (FP),Y
+   LDY   #$7C
    LDA   (FP),Y
    LDY   #$7E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$7F
    STA   (FP),Y
    LDX   #$05
 .shift_loop@49:
@@ -3559,16 +3495,12 @@ match_dictionary_word:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$05
    STA   (FP),Y
@@ -3577,12 +3509,10 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -3615,12 +3545,10 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -3680,12 +3608,10 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1D
@@ -3736,12 +3662,10 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -3751,13 +3675,11 @@ match_dictionary_word:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2D
+   STA   (FP),Y
+   LDY   #$2A
    LDA   (FP),Y
    LDY   #$2C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2D
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
@@ -3771,21 +3693,15 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   DEY
+   LDY   #$31
+   STA   (FP),Y
+   LDY   #$33
+   STA   (FP),Y
+   LDY   #$2E
    LDA   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$31
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$32
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$33
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
@@ -3815,16 +3731,14 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$38
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3B
-   STA   (FP),Y
    LDA   ZCHAR_SCRATCH2+1
-   INY
+   LDY   #$3C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3849,13 +3763,11 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$41
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$40
    LDA   (FP),Y
    LDY   #$3A
-   STA   (FP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$3B
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
@@ -3868,14 +3780,14 @@ match_dictionary_word:
    SBC   #$00
    LDY   #$43
    STA   (FP),Y
-   DEY
+   LDY   #$33
+   STA   (FP),Y
+   LDY   #$42
    LDA   (FP),Y
    LDY   #$32
    STA   (FP),Y
-   LDY   #$43
+   INY
    LDA   (FP),Y
-   LDY   #$33
-   STA   (FP),Y
    ASL
    LDA   #$00
    ROL
@@ -3899,12 +3811,10 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$47
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$48
@@ -3987,13 +3897,11 @@ match_dictionary_word:
    SBC   (FP),Y
    LDY   #$54
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$53
    LDA   (FP),Y
    LDY   #$3A
-   STA   (FP),Y
-   LDY   #$54
-   LDA   (FP),Y
-   LDY   #$3B
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
@@ -4006,13 +3914,11 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$56
    STA   (FP),Y
-   DEY
+   LDY   #$33
+   STA   (FP),Y
+   LDY   #$55
    LDA   (FP),Y
    LDY   #$32
-   STA   (FP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$33
    STA   (FP),Y
    LDA   ZCHAR_SCRATCH2+1
    LDY   #$57
@@ -4037,13 +3943,11 @@ match_dictionary_word:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$60
+   STA   (FP),Y
+   LDY   #$5D
    LDA   (FP),Y
    LDY   #$5F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$60
    STA   (FP),Y
    LDY   #$5A
    LDA   (FP),Y
@@ -4057,16 +3961,14 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$62
    STA   (FP),Y
-   DEY
+   LDY   #$64
+   STA   (FP),Y
+   LDY   #$61
    LDA   (FP),Y
    LDY   #$63
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$64
-   STA   (FP),Y
    LDA   ZCHAR_SCRATCH2+3
-   INY
+   LDY   #$65
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4088,13 +3990,11 @@ match_dictionary_word:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$6E
+   STA   (FP),Y
+   LDY   #$6B
    LDA   (FP),Y
    LDY   #$6D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$6E
    STA   (FP),Y
    LDY   #$68
    LDA   (FP),Y
@@ -4108,13 +4008,11 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$70
    STA   (FP),Y
-   DEY
+   LDY   #$72
+   STA   (FP),Y
+   LDY   #$6F
    LDA   (FP),Y
    LDY   #$71
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$72
    STA   (FP),Y
 .loop@9_start:
    LDY   #$3A
@@ -4127,12 +4025,10 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$74
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$75
@@ -4160,12 +4056,10 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$7B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$7C
@@ -4175,13 +4069,11 @@ match_dictionary_word:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$80
+   STA   (FP),Y
+   LDY   #$7D
    LDA   (FP),Y
    LDY   #$7F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$80
    STA   (FP),Y
    LDY   #$78
    LDA   (FP),Y
@@ -4195,16 +4087,12 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$82
    STA   (FP),Y
-   DEY
+   LDY   #$84
+   STA   (FP),Y
+   LDY   #$81
    LDA   (FP),Y
    LDY   #$83
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$84
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$63
    SBC   (FP),Y
@@ -4290,12 +4178,10 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$8A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$8B
@@ -4323,12 +4209,10 @@ match_dictionary_word:
    ADC   #$00
    LDY   #$91
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$92
@@ -4338,13 +4222,11 @@ match_dictionary_word:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$96
+   STA   (FP),Y
+   LDY   #$93
    LDA   (FP),Y
    LDY   #$95
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$96
    STA   (FP),Y
    LDY   #$8E
    LDA   (FP),Y
@@ -4358,16 +4240,12 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$98
    STA   (FP),Y
-   DEY
+   LDY   #$9A
+   STA   (FP),Y
+   LDY   #$97
    LDA   (FP),Y
    LDY   #$99
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$9A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$71
    SBC   (FP),Y
@@ -4500,13 +4378,11 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$A4
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$A3
    LDA   (FP),Y
    LDY   #$3A
-   STA   (FP),Y
-   LDY   #$A4
-   LDA   (FP),Y
-   LDY   #$3B
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
@@ -4519,17 +4395,16 @@ match_dictionary_word:
    SBC   #$00
    LDY   #$A6
    STA   (FP),Y
-   DEY
+   LDY   #$33
+   STA   (FP),Y
+   LDY   #$A5
    LDA   (FP),Y
    LDY   #$32
    STA   (FP),Y
    LDY   #$A6
    LDA   (FP),Y
-   LDY   #$33
-   STA   (FP),Y
-   CMP   #$00
    BNE   .thread@2
-   LDY   #$A5
+   DEY
    LDA   (FP),Y
    BEQ   .cmp_true@62
 .thread@2:
@@ -4603,15 +4478,11 @@ instr_sread:
    LDA   OPERANDS
    LDY   #$01
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   OPERANDS+1
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
@@ -4634,15 +4505,11 @@ instr_sread:
    LDA   OPERANDS+2
    INY
    STA   (FP),Y
-   LDA   OPERANDS+3
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDA   OPERANDS+3
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
@@ -4681,13 +4548,11 @@ instr_sread:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -4708,12 +4573,10 @@ instr_sread:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -4732,12 +4595,10 @@ instr_sread:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1B
@@ -4922,9 +4783,9 @@ instr_sread:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@18
+   BNE   .lb_skip@17
    JMP   .if_end@50
-.lb_skip@18:
+.lb_skip@17:
    LDA   #$00
    INY
    STA   (FP),Y
@@ -5022,12 +4883,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$46
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   input_ptr
    LDY   #$00
    STA   (DPTR),Y
@@ -5047,12 +4906,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$4A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4B
@@ -5123,12 +4980,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$57
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$58
@@ -5192,9 +5047,7 @@ instr_sread:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@17
-   JMP   .and_false@53
-.lb_skip@17:
+   BEQ   .and_false@53
    LDA   input_ptr
    INY
    STA   (FP),Y
@@ -5212,12 +5065,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$65
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$66
@@ -5290,12 +5141,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$6F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$70
@@ -5406,12 +5255,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$86
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   char_count
    LDY   #$00
    STA   (DPTR),Y
@@ -5422,18 +5269,16 @@ instr_sread:
    TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$89
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$8A
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$87
+   LDA   (FP),Y
+   LDY   #$89
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$8C
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -5456,12 +5301,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$91
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$8D
    LDA   (FP),Y
    LDY   #$00
@@ -5507,12 +5350,10 @@ instr_sread:
    ADC   (FP),Y
    LDY   #$9B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$92
    LDA   (FP),Y
    LDY   #$00
@@ -5548,12 +5389,10 @@ instr_sread:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A3
@@ -5564,10 +5403,8 @@ instr_sread:
    STA   (FP),Y
    LDY   #$A1
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$A4
    LDA   (FP),Y
    LDY   #$00

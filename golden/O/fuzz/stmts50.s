@@ -575,11 +575,11 @@ main:
    TAY
    LDA   __local_main__2
    SBC   #$00
-   STA   __local_main__0
+   TAX
    TYA
    LDY   #$00
    STA   (gp8),Y
-   LDA   __local_main__0
+   TXA
    INY
    STA   (gp8),Y
    LDA   __local_main__3

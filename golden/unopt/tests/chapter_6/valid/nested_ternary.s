@@ -93,15 +93,15 @@ main:
    INY
    STA   (FP),Y
 .cond_end@3:
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
 .cond_end@1:
+   LDY   #$0A
+   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

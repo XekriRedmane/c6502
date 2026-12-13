@@ -136,7 +136,6 @@ rec:
    ASL
    ASL
    ASL
-   STA   __local_rec__0
    SEC
    SBC   (FP),Y
    STA   __local_rec__4
@@ -149,11 +148,11 @@ rec:
 .jcmp_neg@0:
    LDY   #$05
    LDA   (FP),Y
-   STA   __local_rec__0
+   PHA
    INY
    LDA   (FP),Y
    LDX   #$00
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -182,17 +181,17 @@ rec:
    LDY   #$05
    LDA   (FP),Y
    ASL
-   STA   __local_rec__2
+   TAX
    INY
    LDA   (FP),Y
    ROL
-   STA   __local_rec__3
-   LDA   __local_rec__2
+   PHA
+   TXA
    CLC
    DEY
    ADC   (FP),Y
    STA   __local_rec__1
-   LDA   __local_rec__3
+   PLA
    INY
    ADC   (FP),Y
    STA   __local_rec__0
@@ -208,7 +207,7 @@ rec:
    LDA   __local_rec__0
    INY
    ADC   (FP),Y
-   STA   __local_rec__0
+   TAX
    DEY
    LDA   (FP),Y
    SEC
@@ -218,7 +217,7 @@ rec:
    LDA   (FP),Y
    SBC   #$00
    STA   __local_rec__2
-   LDA   __local_rec__0
+   TXA
    AND   #$03
    STA   __local_rec__0
    LDA   __local_rec__4
@@ -310,12 +309,12 @@ f4:
    LDA   (__zpabi_f4__pp_0),Y
    CLC
    ADC   __local_f4__1
-   STA   __local_f4__1
+   TAX
    INY
    LDA   (__zpabi_f4__pp_0),Y
    ADC   __local_f4__0
    STA   (__zpabi_f4__pp_0),Y
-   LDA   __local_f4__1
+   TXA
    DEY
    STA   (__zpabi_f4__pp_0),Y
    LDA   #$00
@@ -791,7 +790,7 @@ f1:
    LDA   HARGS+8
    STA   __local_f1__8
    LDA   HARGS+9
-   STA   __local_f1__1
+   PHA
    LDA   g0
    STA   __local_f1__7
    LDA   g0+1
@@ -800,12 +799,12 @@ f1:
    LDA   (__local_f1__l2_2),Y
    CLC
    ADC   __local_f1__7
-   STA   __local_f1__l2_0
+   TAX
    INY
    LDA   (__local_f1__l2_2),Y
    ADC   __local_f1__6
    STA   (__local_f1__l2_2),Y
-   LDA   __local_f1__l2_0
+   TXA
    DEY
    STA   (__local_f1__l2_2),Y
    LDA   __local_f1__7
@@ -836,7 +835,7 @@ f1:
    LDA   __local_f1__8
    EOR   #$E8
    STA   __zpabi_f4__p1_0
-   LDA   __local_f1__1
+   PLA
    EOR   #$03
    STA   __zpabi_f4__p1_1
    LDA   __local_f1__0

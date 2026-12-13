@@ -106,15 +106,11 @@ main:
    LDA   HARGS+8
    LDY   #$0B
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   LDA   HARGS+9
    LDY   #$0C
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
 .if_end@0:

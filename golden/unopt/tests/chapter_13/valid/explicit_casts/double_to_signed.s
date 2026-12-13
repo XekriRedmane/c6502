@@ -145,16 +145,12 @@ double_to_long:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+8
    INY
    LDA   (FP),Y
-   STA   HARGS+9
    INY
    LDA   (FP),Y
-   STA   HARGS+10
    INY
    LDA   (FP),Y
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -378,18 +374,16 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$16
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$15
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
    STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$64
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

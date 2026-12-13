@@ -54,18 +54,16 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$00
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    SBC   #$CA
@@ -502,13 +500,11 @@ main:
    SBC   #$00
    LDY   #$3A
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$39
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -594,13 +590,11 @@ main:
    ADC   #$00
    LDY   #$44
    STA   (FP),Y
-   DEY
+   LDY   #$1E
+   STA   (FP),Y
+   LDY   #$43
    LDA   (FP),Y
    LDY   #$1D
-   STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$1E
    STA   (FP),Y
    SEC
    LDA   #$00

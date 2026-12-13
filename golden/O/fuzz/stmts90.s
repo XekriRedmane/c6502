@@ -446,7 +446,7 @@ f20:
    LDA   HARGS+9
    STA   __local_f20__i27
    LDA   HARGS+10
-   STA   __local_f20__1
+   TAX
    LDA   HARGS+11
    AND   #$01
    EOR   #$01
@@ -458,7 +458,7 @@ f20:
    LDA   __local_f20__i27
    INY
    STA   (__zpabi_f20__pp23_0),Y
-   LDA   __local_f20__1
+   TXA
    INY
    STA   (__zpabi_f20__pp23_0),Y
    LDA   __local_f20__0

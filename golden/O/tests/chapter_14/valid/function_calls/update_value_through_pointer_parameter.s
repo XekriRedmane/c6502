@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__1	EQU	$81
 __local_main__x	EQU	$82
-__local_update_value__0	EQU	$84
 __local_update_value__ptr	EQU	$85
 __local_update_value__1	EQU	$86
 
@@ -24,7 +23,7 @@ update_value:
    STX   __local_update_value__1
    LDY   #$00
    LDA   (__local_update_value__ptr),Y
-   STA   __local_update_value__0
+   PHA
    INY
    LDA   (__local_update_value__ptr),Y
    TAX
@@ -34,7 +33,7 @@ update_value:
    LDA   #$00
    INY
    STA   (__local_update_value__ptr),Y
-   LDA   __local_update_value__0
+   PLA
    RTS
 
 main:

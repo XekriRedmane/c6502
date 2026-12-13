@@ -6,7 +6,6 @@ __zpabi_pass_and_return_regs__i_0	EQU	$80
 __zpabi_strncmp__s2_0	EQU	$80
 __zpabi_pass_and_return_regs__i_1	EQU	$81
 __zpabi_strncmp__s2_1	EQU	$81
-__local_return_on_stack__retval_14	EQU	$82
 __zpabi_pass_and_return_regs__d_0	EQU	$82
 __zpabi_strncmp__n_0	EQU	$82
 __zpabi_pass_and_return_regs__d_1	EQU	$83
@@ -15,7 +14,6 @@ __zpabi_pass_and_return_regs__d_2	EQU	$84
 __zpabi_strncmp__n_2	EQU	$84
 __zpabi_pass_and_return_regs__d_3	EQU	$85
 __zpabi_strncmp__n_3	EQU	$85
-__local_return_on_stack__retval_10	EQU	$86
 __zpabi_pass_and_return_regs__d_4	EQU	$86
 __zpabi_pass_and_return_regs__d_5	EQU	$87
 __local_return_double_struct__0	EQU	$88
@@ -306,8 +304,8 @@ return_on_stack:
    STX   __local_return_on_stack__1
    LDY   #$00
    TYA
-   STA   __local_return_on_stack__retval_10
-   STA   __local_return_on_stack__retval_14
+   TAX
+   PHA
    STA   (__local_return_on_stack__0),Y
    INY
    STA   (__local_return_on_stack__0),Y
@@ -331,7 +329,7 @@ return_on_stack:
    LDA   #$79
    INY
    STA   (__local_return_on_stack__0),Y
-   LDA   __local_return_on_stack__retval_10
+   TXA
    INY
    STA   (__local_return_on_stack__0),Y
    LDA   #$64
@@ -342,7 +340,7 @@ return_on_stack:
    STA   (__local_return_on_stack__0),Y
    INY
    STA   (__local_return_on_stack__0),Y
-   LDA   __local_return_on_stack__retval_14
+   PLA
    INY
    STA   (__local_return_on_stack__0),Y
    LDY   #$10

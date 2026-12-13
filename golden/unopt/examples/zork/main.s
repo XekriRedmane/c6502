@@ -133,23 +133,15 @@ locate_last_ram_page:
    LDA   #$FF
    LDY   #$09
    STA   (FP),Y
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   STA   DPTR
+   LDY   #$08
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
@@ -164,10 +156,8 @@ locate_last_ram_page:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$11
@@ -211,22 +201,18 @@ locate_last_ram_page:
    EOR   #$FF
    LDY   #$18
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   LDY   #$17
+   LDA   (FP),Y
+   LDY   #$19
+   STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0E
    LDA   (FP),Y
    LDY   #$00
@@ -287,20 +273,16 @@ locate_last_ram_page:
    EOR   #$FF
    LDY   #$24
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$26
-   STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$26
    LDA   (FP),Y
    LDY   #$00
@@ -451,14 +433,12 @@ main:
    LDA   #>page_tables
    INY
    STA   (FP),Y
+   STA   PAGE_L_TABLE+1
    DEY
    LDA   (FP),Y
    STA   PAGE_L_TABLE
-   INY
-   LDA   (FP),Y
-   STA   PAGE_L_TABLE+1
    LDA   #<page_tables
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #>page_tables
    INY
@@ -474,14 +454,12 @@ main:
    ADC   #$00
    LDY   #$19
    STA   (FP),Y
+   STA   PAGE_H_TABLE+1
    DEY
    LDA   (FP),Y
    STA   PAGE_H_TABLE
-   INY
-   LDA   (FP),Y
-   STA   PAGE_H_TABLE+1
    LDA   #<page_tables
-   INY
+   LDY   #$1A
    STA   (FP),Y
    LDA   #>page_tables
    INY
@@ -496,14 +474,12 @@ main:
    ADC   #$01
    LDY   #$1D
    STA   (FP),Y
+   STA   NEXT_PAGE_TABLE+1
    DEY
    LDA   (FP),Y
    STA   NEXT_PAGE_TABLE
-   INY
-   LDA   (FP),Y
-   STA   NEXT_PAGE_TABLE+1
    LDA   #<page_tables
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #>page_tables
    INY
@@ -519,14 +495,12 @@ main:
    ADC   #$01
    LDY   #$21
    STA   (FP),Y
+   STA   PREV_PAGE_TABLE+1
    DEY
    LDA   (FP),Y
    STA   PREV_PAGE_TABLE
-   INY
-   LDA   (FP),Y
-   STA   PREV_PAGE_TABLE+1
    LDA   #$00
-   INY
+   LDY   #$22
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -552,12 +526,10 @@ main:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$24
    LDA   (FP),Y
    LDY   #$00
@@ -583,12 +555,10 @@ main:
    ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$29
    LDA   (FP),Y
    LDY   #$00
@@ -633,12 +603,10 @@ main:
    ADC   (FP),Y
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$32
    LDA   (FP),Y
    LDY   #$00
@@ -683,12 +651,10 @@ main:
    ADC   (FP),Y
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3B
    LDA   (FP),Y
    LDY   #$00
@@ -741,13 +707,11 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$46
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -765,12 +729,10 @@ main:
    LDA   #>__story
    INY
    STA   (FP),Y
+   STA   Z_HEADER_ADDR+1
    DEY
    LDA   (FP),Y
    STA   Z_HEADER_ADDR
-   INY
-   LDA   (FP),Y
-   STA   Z_HEADER_ADDR+1
    JSR   reset_window
    LDA   #$00
    STA   disk_sector
@@ -809,12 +771,10 @@ main:
    ADC   (FP),Y
    LDY   #$52
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4E
    LDA   (FP),Y
    LDY   #$00
@@ -828,12 +788,10 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$55
@@ -905,12 +863,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   disk_sector+1
    DEY
    LDA   (FP),Y
    STA   disk_sector
-   INY
-   LDA   (FP),Y
-   STA   disk_sector+1
    LDY   #$5C
    LDA   (FP),Y
    LDY   #$65
@@ -942,12 +898,10 @@ main:
    ADC   (FP),Y
    LDY   #$6C
    STA   (FP),Y
+   STA   disk_buffer+1
    DEY
    LDA   (FP),Y
    STA   disk_buffer
-   INY
-   LDA   (FP),Y
-   STA   disk_buffer+1
    JSR   read_from_sector
    LDY   #$6D
    STA   (FP),Y
@@ -976,12 +930,10 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$72
@@ -1017,12 +969,10 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$79
@@ -1059,12 +1009,10 @@ main:
    ADC   (FP),Y
    LDY   #$81
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$82
@@ -1074,13 +1022,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$86
+   STA   (FP),Y
+   LDY   #$83
    LDA   (FP),Y
    LDY   #$85
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$86
    STA   (FP),Y
    LDY   #$7C
    LDA   (FP),Y
@@ -1100,12 +1046,10 @@ main:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$87
    LDA   (FP),Y
    LDY   #$00
@@ -1134,12 +1078,10 @@ main:
    ADC   #$00
    LDY   #$8F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$8B
    LDA   (FP),Y
    LDY   #$00
@@ -1153,12 +1095,10 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$92
@@ -1195,12 +1135,10 @@ main:
    ADC   (FP),Y
    LDY   #$9A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$9B
@@ -1210,13 +1148,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$9F
+   STA   (FP),Y
+   LDY   #$9C
    LDA   (FP),Y
    LDY   #$9E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$9F
    STA   (FP),Y
    LDY   #$95
    LDA   (FP),Y
@@ -1230,17 +1166,14 @@ main:
    ORA   (FP),Y
    LDY   #$A1
    STA   (FP),Y
-   DEY
+   LDY   #$A3
+   STA   (FP),Y
+   LDY   #$A0
    LDA   (FP),Y
    LDY   #$A2
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$A3
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$A4
    STA   (FP),Y
@@ -1249,27 +1182,23 @@ main:
    ADC   (FP),Y
    LDY   #$A5
    STA   (FP),Y
+   STA   GLOBAL_ZVARS_ADDR+1
    DEY
    LDA   (FP),Y
    STA   GLOBAL_ZVARS_ADDR
-   INY
-   LDA   (FP),Y
-   STA   GLOBAL_ZVARS_ADDR+1
    LDA   Z_HEADER_ADDR
    CLC
    ADC   #$18
-   INY
+   LDY   #$A6
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A8
@@ -1306,12 +1235,10 @@ main:
    ADC   (FP),Y
    LDY   #$B0
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$B1
@@ -1321,13 +1248,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$B5
+   STA   (FP),Y
+   LDY   #$B2
    LDA   (FP),Y
    LDY   #$B4
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$B5
    STA   (FP),Y
    LDY   #$AB
    LDA   (FP),Y
@@ -1341,17 +1266,14 @@ main:
    ORA   (FP),Y
    LDY   #$B7
    STA   (FP),Y
-   DEY
+   LDY   #$B9
+   STA   (FP),Y
+   LDY   #$B6
    LDA   (FP),Y
    LDY   #$B8
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$B9
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$BA
    STA   (FP),Y
@@ -1360,14 +1282,12 @@ main:
    ADC   (FP),Y
    LDY   #$BB
    STA   (FP),Y
+   STA   Z_ABBREV_TABLE+1
    DEY
    LDA   (FP),Y
    STA   Z_ABBREV_TABLE
-   INY
-   LDA   (FP),Y
-   STA   Z_ABBREV_TABLE+1
    LDA   NUM_IMAGE_PAGES
-   INY
+   LDY   #$BC
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1396,16 +1316,14 @@ main:
    ADC   (FP),Y
    LDY   #$C3
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HIGH_MEM_ADDR
-   INY
-   LDA   (FP),Y
    STA   HIGH_MEM_ADDR+1
    INY
    STA   (FP),Y
+   LDY   #$C2
+   LDA   (FP),Y
+   STA   HIGH_MEM_ADDR
    LDA   #$00
-   INY
+   LDY   #$C5
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1534,12 +1452,10 @@ main:
    ADC   (FP),Y
    LDY   #$E1
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$DD
    LDA   (FP),Y
    LDY   #$00

@@ -42,11 +42,8 @@ bool untouched(const ir::Type_instruction& ins, const ir::Type_operand& t,
   if (const auto* mov = as<ir::Mov>(ins); mov != nullptr && mov->is_volatile) {
     return false;
   }
-  for (const auto& op : instruction_operands(ins)) {
-    if (isa<ir::Reg, ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(op)) {
-      continue;
-    }
-    if (may_alias(op, t, ctx) || may_alias(op, m, ctx)) {
+  for (const ir::Type_operand* op : {&t, &m}) {
+    if (reads_memory(ins, *op, ctx) || writes_memory(ins, *op, ctx)) {
       return false;
     }
   }

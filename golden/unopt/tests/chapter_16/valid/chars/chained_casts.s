@@ -99,18 +99,16 @@ main:
 .sx_done@4:
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$60
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

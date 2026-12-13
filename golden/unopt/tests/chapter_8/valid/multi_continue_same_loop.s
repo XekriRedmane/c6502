@@ -51,13 +51,11 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    LDY   #$01
@@ -92,15 +90,13 @@ main:
    SBC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   INY
+   LDY   #$03
    LDA   (FP),Y
    CMP   #$0A
    INY
@@ -134,13 +130,11 @@ main:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
 .loop@0_continue:
    LDY   #$06

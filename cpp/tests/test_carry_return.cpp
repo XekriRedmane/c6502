@@ -158,6 +158,11 @@ TEST_CASE("carry_branch_fold on a capture that is stored and loaded for the test
     const std::string text = shape("Mov(Reg(A) " + flag + " false)", "");
     CHECK(branch_fold(text, &slots) == expect(text));
   }
+  SUBCASE("kept when a pointer in the flag's bytes is read in between") {
+    // `STA ($81),Y` reads the flag's byte as the pointer's low byte.
+    const std::string text = shape("Mov(Imm(0) IndirectZpY(129) false)", "");
+    CHECK(branch_fold(text, &slots) == expect(text));
+  }
   SUBCASE("kept when the flag is read again") {
     const std::string text = shape("", "Mov(" + flag + " Reg(A) false)");
     CHECK(branch_fold(text, &slots) == expect(text));

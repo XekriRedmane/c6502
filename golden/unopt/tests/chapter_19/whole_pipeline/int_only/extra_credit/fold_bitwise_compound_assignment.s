@@ -34,22 +34,21 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -828,22 +827,21 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$9E
+   STA   (FP),Y
+   LDY   #$9B
    LDA   (FP),Y
    LDY   #$9D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$9E
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@16
    LDA   #$00
    JMP   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   INY
+   LDY   #$9F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -922,22 +920,21 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$AA
+   STA   (FP),Y
+   LDY   #$A7
    LDA   (FP),Y
    LDY   #$A9
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$AA
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@21
    LDA   #$00
    JMP   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   INY
+   LDY   #$AB
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1344,30 +1341,16 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
    LDY   #$D9
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
-   STA   HARGS+18
-   INY
-   LDA   (FP),Y
-   STA   HARGS+19
-   INY
-   LDA   (FP),Y
-   STA   HARGS+20
-   INY
-   LDA   (FP),Y
-   STA   HARGS+21
-   INY
-   LDA   (FP),Y
-   STA   HARGS+22
-   INY
-   LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -1418,20 +1401,10 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -1442,7 +1415,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$E9
    LDA   (FP),Y
    TAX
    INY
@@ -1501,28 +1474,20 @@ main:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC

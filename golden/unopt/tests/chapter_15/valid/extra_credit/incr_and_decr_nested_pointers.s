@@ -53,21 +53,15 @@ main:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    LDA   #$30
    STA   HARGS
@@ -91,13 +85,11 @@ main:
    SBC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    LDA   #<arr
    LDY   #$0F
@@ -347,13 +339,11 @@ main:
    ADC   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$2D
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    LDA   #$30
    STA   HARGS
@@ -421,12 +411,10 @@ main:
    ADC   (FP),Y
    LDY   #$3A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3B
@@ -585,12 +573,10 @@ main:
    ADC   (FP),Y
    LDY   #$50
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$51
@@ -733,21 +719,15 @@ main:
    ADC   (FP),Y
    LDY   #$64
    STA   (FP),Y
-   DEY
+   LDY   #$66
+   STA   (FP),Y
+   LDY   #$68
+   STA   (FP),Y
+   LDY   #$63
    LDA   (FP),Y
    LDY   #$65
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$66
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$67
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$68
    STA   (FP),Y
    LDA   #$10
    STA   HARGS
@@ -771,13 +751,11 @@ main:
    ADC   (FP),Y
    LDY   #$6C
    STA   (FP),Y
-   DEY
+   LDY   #$66
+   STA   (FP),Y
+   LDY   #$6B
    LDA   (FP),Y
    LDY   #$65
-   STA   (FP),Y
-   LDY   #$6C
-   LDA   (FP),Y
-   LDY   #$66
    STA   (FP),Y
    LDA   #$10
    STA   HARGS
@@ -823,12 +801,10 @@ main:
    ADC   (FP),Y
    LDY   #$74
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$75
@@ -965,12 +941,10 @@ main:
    ADC   (FP),Y
    LDY   #$86
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$87
@@ -1085,13 +1059,11 @@ main:
    SBC   (FP),Y
    LDY   #$94
    STA   (FP),Y
-   DEY
+   LDY   #$66
+   STA   (FP),Y
+   LDY   #$93
    LDA   (FP),Y
    LDY   #$65
-   STA   (FP),Y
-   LDY   #$94
-   LDA   (FP),Y
-   LDY   #$66
    STA   (FP),Y
    LDA   #$10
    STA   HARGS
@@ -1137,12 +1109,10 @@ main:
    ADC   (FP),Y
    LDY   #$9C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$9D
@@ -1285,21 +1255,15 @@ main:
    ADC   (FP),Y
    LDY   #$B0
    STA   (FP),Y
-   DEY
+   LDY   #$B2
+   STA   (FP),Y
+   LDY   #$B4
+   STA   (FP),Y
+   LDY   #$AF
    LDA   (FP),Y
    LDY   #$B1
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$B2
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$B3
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$B4
    STA   (FP),Y
    LDA   #$04
    STA   HARGS
@@ -1323,13 +1287,11 @@ main:
    SBC   (FP),Y
    LDY   #$B8
    STA   (FP),Y
-   DEY
+   LDY   #$B2
+   STA   (FP),Y
+   LDY   #$B7
    LDA   (FP),Y
    LDY   #$B1
-   STA   (FP),Y
-   LDY   #$B8
-   LDA   (FP),Y
-   LDY   #$B2
    STA   (FP),Y
    LDA   #$04
    STA   HARGS
@@ -1353,12 +1315,10 @@ main:
    ADC   (FP),Y
    LDY   #$BC
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$BD
@@ -1473,12 +1433,10 @@ main:
    ADC   (FP),Y
    LDY   #$CA
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$CB

@@ -65,7 +65,9 @@ target:
    EOR   #$80
    INY
    STA   (FP),Y
-   LDY   #$09
+   LDY   #$08
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
@@ -80,34 +82,18 @@ target:
    INY
    STA   (FP),Y
    INY
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
 .if_end@0:
    LDY   #$01
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
+   LDY   #$08
    LDA   (FP),Y
    STA   HARGS+23
 

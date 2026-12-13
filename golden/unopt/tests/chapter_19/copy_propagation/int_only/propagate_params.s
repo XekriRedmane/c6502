@@ -154,13 +154,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    JSR   f
    LDY   #$07
@@ -168,13 +166,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$11
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$12
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y

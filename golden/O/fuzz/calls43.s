@@ -2,13 +2,9 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_f2__0	EQU	$80
 __zpabi_f0__p0	EQU	$80
-__local_f2__1	EQU	$81
 __zpabi_f0__p1_0	EQU	$81
-__local_f2__2	EQU	$82
 __zpabi_f0__p1_1	EQU	$82
-__local_f2__3	EQU	$83
 __zpabi_f0__p1_2	EQU	$83
 __zpabi_f0__p2_0	EQU	$84
 __zpabi_f0__p2_1	EQU	$85
@@ -69,30 +65,26 @@ f2:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f2__3
+   TAX
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f2__2
-   LDA   __local_f2__3
+   TAY
+   TXA
    CLC
    ADC   g1
-   STA   __local_f2__1
-   LDA   __local_f2__2
+   TAX
+   TYA
    ADC   g1+1
-   STA   __local_f2__0
+   PHA
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_f2__1
+   TXA
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$03
@@ -101,7 +93,7 @@ f2:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f2__0
+   PLA
    LDY   #$01
    STA   (DPTR),Y
    LDA   #$00

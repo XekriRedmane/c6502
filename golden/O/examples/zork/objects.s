@@ -91,7 +91,6 @@ __local_instr_get_prop__2	EQU	$E7
 __local_instr_insert_obj__3	EQU	$E7
 __local_attr_ptr_and_mask__attr	EQU	$E8
 __local_instr_insert_obj__4	EQU	$E8
-__local_instr_insert_obj__5	EQU	$E9
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
@@ -437,7 +436,7 @@ instr_insert_obj:
 
    JSR   remove_obj
    LDA   OPERANDS
-   STA   __local_instr_insert_obj__5
+   PHA
    JSR   get_object_addr
    LDA   get_object_addr@ret
    STA   __local_instr_insert_obj__3
@@ -450,7 +449,7 @@ instr_insert_obj:
    LDY   #$06
    LDA   (get_object_addr@ret),Y
    STA   __local_instr_insert_obj__0
-   LDA   __local_instr_insert_obj__5
+   PLA
    STA   (get_object_addr@ret),Y
    LDA   __local_instr_insert_obj__0
    BEQ   .if_end@3

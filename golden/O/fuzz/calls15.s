@@ -75,7 +75,7 @@ f3:
 
    LDA   #$00
    AND   g0
-   STA   __local_f3__1
+   PHA
    LDY   #$04
    LDA   (FP),Y
    ORA   #$01
@@ -90,7 +90,7 @@ f3:
    LDA   HARGS+6
    ORA   #$01
    STA   HARGS+1
-   LDA   __local_f3__1
+   PLA
    STA   HARGS
    JSR   udivmod8
    LDA   HARGS+2

@@ -214,13 +214,11 @@ beam_target_draw:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$20
    LDA   (FP),Y
    LDY   #$22
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
    STA   (FP),Y
    JMP   .cond_end@3
 .cond_else@2:
@@ -231,7 +229,7 @@ beam_target_draw:
    INY
    STA   (FP),Y
 .cond_end@3:
-   DEY
+   LDY   #$22
    LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y

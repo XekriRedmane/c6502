@@ -91,7 +91,6 @@ rec:
    ASL
    ASL
    ASL
-   STA   __local_rec__0
    SEC
    SBC   (FP),Y
    STA   __local_rec__4
@@ -104,11 +103,11 @@ rec:
 .jcmp_neg@0:
    LDY   #$05
    LDA   (FP),Y
-   STA   __local_rec__0
+   PHA
    INY
    LDA   (FP),Y
    LDX   #$00
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -137,17 +136,17 @@ rec:
    LDY   #$05
    LDA   (FP),Y
    ASL
-   STA   __local_rec__2
+   TAX
    INY
    LDA   (FP),Y
    ROL
-   STA   __local_rec__3
-   LDA   __local_rec__2
+   PHA
+   TXA
    CLC
    DEY
    ADC   (FP),Y
    STA   __local_rec__1
-   LDA   __local_rec__3
+   PLA
    INY
    ADC   (FP),Y
    STA   __local_rec__0
@@ -163,7 +162,7 @@ rec:
    LDA   __local_rec__0
    INY
    ADC   (FP),Y
-   STA   __local_rec__0
+   TAX
    DEY
    LDA   (FP),Y
    SEC
@@ -173,7 +172,7 @@ rec:
    LDA   (FP),Y
    SBC   #$00
    STA   __local_rec__2
-   LDA   __local_rec__0
+   TXA
    AND   #$03
    STA   __local_rec__0
    LDA   __local_rec__4
@@ -279,23 +278,22 @@ f4:
 .sx_neg@1:
    LDA   #$FF
 .sx_done@2:
-   STA   __local_f4__r_5
-   STA   __local_f4__r_6
+   TAX
+   PHA
    LDA   __local_f4__r_3
    LDY   #$0B
    CMP   (FP),Y
    LDA   __local_f4__r_4
    INY
    SBC   (FP),Y
-   LDA   __local_f4__r_5
+   TXA
    INY
    SBC   (FP),Y
-   LDA   __local_f4__r_6
+   PLA
    INY
    SBC   (FP),Y
    LDA   #$00
    ROL
-   STA   __local_f4__r_6
    LDY   #$05
    EOR   (FP),Y
    STA   __local_f4__r_5
@@ -319,14 +317,14 @@ f4:
    ORA   #$64
    STA   __local_f4__r_3
    LDA   __local_f4__r_6
-   STA   __local_f4__r_4
+   TAY
    LDA   __local_f4__r_5
    EOR   __local_f4__r_5
    STA   __local_f4__r_5
    LDA   __local_f4__r_6
    EOR   __local_f4__r_6
    STA   __local_f4__r_6
-   LDA   __local_f4__r_4
+   TYA
    CMP   __local_f4__r_6
    BNE   .cmp_true@3
    LDA   __local_f4__r_3
@@ -383,9 +381,7 @@ f4:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   STA   __local_f4__r_5
-   LDA   #$00
-   STA   __local_f4__r_6
+   TAX
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
@@ -407,7 +403,7 @@ f4:
    LDA   __local_f4__r_4
    INY
    STA   (DPTR),Y
-   LDA   __local_f4__r_5
+   TXA
    INY
    STA   (DPTR),Y
    LDA   #$00
@@ -610,7 +606,7 @@ f3:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f3__r_4
+   TAX
    LDA   __local_f3__r_0
    LDY   #$00
    STA   (__zpabi_f3__0_0),Y
@@ -623,7 +619,7 @@ f3:
    LDA   __local_f3__r_3
    INY
    STA   (__zpabi_f3__0_0),Y
-   LDA   __local_f3__r_4
+   TXA
    INY
    STA   (__zpabi_f3__0_0),Y
    LDA   #$00
@@ -695,10 +691,8 @@ f1:
    STA   $82
    LDY   #$10
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $81
@@ -740,10 +734,8 @@ f1:
 .carry_inc@1:
    LDY   #$10
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $80
    LDY   #$00
    STA   (DPTR),Y
@@ -1027,11 +1019,9 @@ f1:
    STA   $82
    LDA   (FP),Y
    STA   HARGS
-   LDA   $88
-   STA   HARGS+1
-   LDA   (FP),Y
    STA   HARGS+2
    LDA   $88
+   STA   HARGS+1
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

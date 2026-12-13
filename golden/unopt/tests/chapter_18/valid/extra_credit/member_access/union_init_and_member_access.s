@@ -331,10 +331,8 @@ main:
 .if_end@1:
    LDY   #$19
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29

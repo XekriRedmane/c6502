@@ -57,8 +57,33 @@ their private predicates are gone. Moving asm_liveness's register
 reads and flag walks onto it dropped 804 `CMP #$00` and 48 `CPX #$00`
 from golden/.
 
+`memory_effects` in asm_effects.h gives the memory each form reads
+and writes, as `MemLoc`s. A location is an operand's byte, a byte the
+code reaches without naming it (FP, SSP, DPTR, a pointer's two bytes,
+and the byte at $80), the hardware stack, or the bytes a call may read
+or write. cpp/tests/test_memory_effects.cpp proves on the symbolic
+6502, for the 366 forms the emitter accepts, that the code writes no
+byte outside the listed writes and reads no byte outside the listed
+reads, with FP, SSP, DPTR, and the pointer at $80 holding $0100 to
+$FEFF. It refutes eleven tables that each miss a byte. The same file
+proves each answer of `may_alias` that two bytes are apart, or names
+the assumption behind it. The assumptions are that FP and SSP point at
+$0800 or above, that a frame and the bytes passed on the soft stack
+are apart, and that no pointer points into page 1, the register pool,
+or the runtime's bytes. `writes_memory`, `reads_memory`, and
+`overwrites` in asm_aliasing.h answer from the table. asm_licm,
+asm_dead_store, index_inc_cmp_y, element_in_place, park_slot,
+adc_commute, redundant_compare, loop_invariant_a, join_store,
+carry_branch_fold, and bcd_in_place take the memory an instruction
+reads or writes from them.
+
 Still to do in steps 2 and 3:
-- Memory effects.
+- The passes that still compare operands with `may_alias` themselves.
+  copy_first, asm_remat, and transfer_pm1_store compare two stores'
+  destinations, or a store's destination behind a list of the kinds
+  they allow. branch_value_thread, carry_recompute, rotate_loop_test,
+  redundant_load, and pointer_self_store follow values in memory, and
+  belong with step 4's memory facts.
 - A stage for forms before register allocation, such as
   `Compare(Pseudo, Pseudo)`, which the emitter rejects. Until then the
   register allocator and `apply_coloring` read registers with

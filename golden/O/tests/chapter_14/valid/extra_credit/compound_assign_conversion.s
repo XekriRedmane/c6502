@@ -7,7 +7,6 @@ __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
 __local_main__4	EQU	$84
-__local_main__5	EQU	$85
 __local_main__6	EQU	$86
 __local_main__7	EQU	$87
 __local_main__8	EQU	$88
@@ -62,9 +61,9 @@ main:
    STA   HARGS+15
    JSR   dmul
    LDA   HARGS+17
-   STA   __local_main__6
+   TAX
    LDA   HARGS+18
-   STA   __local_main__5
+   PHA
    LDA   HARGS+19
    STA   __local_main__4
    LDA   HARGS+20
@@ -78,10 +77,10 @@ main:
    LDA   HARGS+16
    LDY   #$00
    STA   (__local_main__8),Y
-   LDA   __local_main__6
+   TXA
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__5
+   PLA
    INY
    STA   (__local_main__8),Y
    LDA   __local_main__4
@@ -236,12 +235,12 @@ main:
    LDA   (__local_main__6),Y
    SEC
    SBC   #$FF
-   STA   __local_main__1
+   TAX
    INY
    LDA   (__local_main__6),Y
    SBC   #$FF
    STA   (__local_main__6),Y
-   LDA   __local_main__1
+   TXA
    DEY
    STA   (__local_main__6),Y
    LDA   __local_main__i+1

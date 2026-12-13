@@ -521,12 +521,12 @@ f4:
    LDA   (__zpabi_f4__pp_0),Y
    CLC
    ADC   g0
-   STA   __local_f4__compound_literal
+   TAX
    INY
    LDA   (__zpabi_f4__pp_0),Y
    ADC   g0+1
    STA   (__zpabi_f4__pp_0),Y
-   LDA   __local_f4__compound_literal
+   TXA
    DEY
    STA   (__zpabi_f4__pp_0),Y
    LDA   __local_f4__pc
@@ -860,10 +860,8 @@ f1:
    STA   $82
    LDY   #$13
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $81
@@ -885,10 +883,8 @@ f1:
 .carry_inc@3:
    LDY   #$13
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $80
    LDY   #$00
    STA   (DPTR),Y
@@ -981,10 +977,8 @@ f1:
    STA   $81
    LDY   #$13
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $80

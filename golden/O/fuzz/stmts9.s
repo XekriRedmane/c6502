@@ -7,7 +7,6 @@ gp6	EQU	$28
 g1	EQU	$2A
 g2	EQU	$2B
 __zpabi_f13__p15_0	EQU	$80
-__local_f21__1	EQU	$81
 __zpabi_f13__p15_1	EQU	$81
 __zpabi_f13__pp17_0	EQU	$82
 __zpabi_f13__pp17_1	EQU	$83
@@ -366,11 +365,11 @@ f21:
    ORA   (gp6),Y
    BEQ   .if_end@3
    LDA   (gp7),Y
-   STA   __local_f21__1
+   TAX
    CLC
    ADC   #$01
    STA   (gp7),Y
-   LDA   __local_f21__1
+   TXA
    STA   gs5+1
    LDA   #$00
    STA   gs5+2

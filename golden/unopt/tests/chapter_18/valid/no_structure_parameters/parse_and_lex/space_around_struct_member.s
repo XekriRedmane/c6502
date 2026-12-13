@@ -69,18 +69,16 @@ main:
    LDA   (DPTR),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00

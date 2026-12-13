@@ -376,15 +376,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@7
    DEY
    LDA   (FP),Y
@@ -466,16 +465,12 @@ main:
    LDY   #$1A
    STA   (FP),Y
 .cond_end@8:
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@9

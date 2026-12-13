@@ -46,15 +46,13 @@ main:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   INY
+   LDY   #$03
    LDA   (FP),Y
    CLC
    ADC   #$01
@@ -65,16 +63,13 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
    LDA   #$0A
-   DEY
    CMP   (FP),Y
    LDA   #$00
    INY

@@ -278,7 +278,6 @@ __zpabi_test_union_array__u_6	EQU	$86
 __zpabi_test_xmm_and_gp__u_6	EQU	$86
 __zpabi_test_xmm_and_gp_nested__u_6	EQU	$86
 __local_pass_params_and_return_in_mem__result_10	EQU	$87
-__local_return_has_dbl_struct__result_8	EQU	$87
 __local_return_struct_with_union__0	EQU	$87
 __zpabi_pass_borderline_union__i5_1	EQU	$87
 __zpabi_pass_gp_union_in_memory__two_xmm_7	EQU	$87
@@ -347,7 +346,6 @@ __zpabi_test_uneven_union_array__u_8	EQU	$88
 __zpabi_test_union_array__u_8	EQU	$88
 __zpabi_test_xmm_and_gp__u_8	EQU	$88
 __zpabi_test_xmm_and_gp_nested__u_8	EQU	$88
-__local_pass_params_and_return_in_mem__result_8	EQU	$89
 __local_return_one_double__1	EQU	$89
 __local_return_one_int_nested__1	EQU	$89
 __local_return_scalar_and_struct__0	EQU	$89
@@ -845,7 +843,7 @@ return_has_dbl_struct:
    STX   __local_return_has_dbl_struct__1
    LDY   #$00
    TYA
-   STA   __local_return_has_dbl_struct__result_8
+   TAX
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
@@ -864,12 +862,11 @@ return_has_dbl_struct:
    LDA   #$40
    INY
    STA   (__local_return_has_dbl_struct__0),Y
-   LDA   __local_return_has_dbl_struct__result_8
+   TXA
    INY
    STA   (__local_return_has_dbl_struct__0),Y
    LDY   #$0C
    STA   (__local_return_has_dbl_struct__0),Y
-   LDA   #$00
    LDY   #$09
    STA   (__local_return_has_dbl_struct__0),Y
    INY
@@ -1370,10 +1367,6 @@ pass_params_and_return_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_params_and_return_in_mem__result_9+1
-   LDA   __local_pass_params_and_return_in_mem__result_9
-   STA   DPTR
-   LDA   __local_pass_params_and_return_in_mem__result_8
-   STA   DPTR+1
    LDY   #$00
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    STA   __local_pass_params_and_return_in_mem__result_10
@@ -1421,24 +1414,6 @@ pass_params_and_return_in_mem:
    LDA   #$FB
    JSR   exit
 .if_end@16:
-   LDA   #$49
-   STA   __local_pass_params_and_return_in_mem__result_8
-   LDA   #$4A
-   STA   __local_pass_params_and_return_in_mem__result_9
-   LDA   #$4B
-   STA   __local_pass_params_and_return_in_mem__result_10
-   LDA   #$4C
-   STA   __local_pass_params_and_return_in_mem__result_11
-   LDA   #$4D
-   STA   __local_pass_params_and_return_in_mem__result_12
-   LDA   #$4E
-   STA   __local_pass_params_and_return_in_mem__result_13
-   LDA   #$4F
-   STA   __local_pass_params_and_return_in_mem__result_14
-   LDA   #$50
-   STA   __local_pass_params_and_return_in_mem__result_15
-   LDA   #$51
-   STA   __local_pass_params_and_return_in_mem__result_16
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR

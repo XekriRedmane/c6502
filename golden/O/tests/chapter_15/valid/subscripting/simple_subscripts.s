@@ -296,12 +296,12 @@ update_element:
    LDA   (__local_update_element__arr),Y
    ASL   __local_update_element__0
    ROL
-   STA   __local_update_element__1
+   PHA
    STX   DPTR+1
    LDA   __local_update_element__0
    DEY
    STA   (__local_update_element__arr),Y
-   LDA   __local_update_element__1
+   PLA
    INY
    STA   (DPTR),Y
    DEY

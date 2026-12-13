@@ -100,12 +100,12 @@ f2:
    LDA   (__local_f2__pp),Y
    CLC
    ADC   __local_f2__1
-   STA   __local_f2__1
+   TAX
    INY
    LDA   (__local_f2__pp),Y
    ADC   __local_f2__0
    STA   (__local_f2__pp),Y
-   LDA   __local_f2__1
+   TXA
    DEY
    STA   (__local_f2__pp),Y
    LDA   g1

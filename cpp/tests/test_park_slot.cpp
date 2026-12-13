@@ -128,6 +128,14 @@ TEST_CASE("park_slot keeps a slot it can't move to the stack") {
   SUBCASE("the slot is loaded into X") {
     check_kept(cat({kStore0, kCall, R"(Mov(Data("__local_f__0" 0) Reg(X) false) )", kRet}));
   }
+  // The walk counts a `Push` and a `Pop` for the stack's depth, and
+  // reads and writes of the slot by them count too.
+  SUBCASE("a Push between reads the slot") {
+    check_kept(cat({kStore0, R"(Push(Data("__local_f__0" 0)) )", kPop, kLoad0, kRet}));
+  }
+  SUBCASE("a Pop between writes the slot") {
+    check_kept(cat({kStore0, kPush, R"(Pop(Data("__local_f__0" 0)) )", kLoad0, kRet}));
+  }
 }
 
 TEST_CASE("park_slot: a byte on the stack across calls runs") {

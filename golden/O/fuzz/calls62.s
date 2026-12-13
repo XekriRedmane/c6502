@@ -411,10 +411,8 @@ f1:
    STA   $82
    LDY   #$15
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $81
@@ -433,10 +431,8 @@ f1:
 .carry_inc@0:
    LDY   #$15
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $80
    LDY   #$00
    STA   (DPTR),Y
@@ -539,10 +535,6 @@ f1:
    LDA   #$00
    ROL
    STA   $C3
-   LDA   $82
-   STA   DPTR
-   LDA   $83
-   STA   DPTR+1
    LDY   #$00
    LDA   ($82),Y
    STA   $81
@@ -676,10 +668,8 @@ f1:
    STA   $80
    LDY   #$15
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   $80

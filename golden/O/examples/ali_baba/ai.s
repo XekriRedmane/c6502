@@ -1141,10 +1141,10 @@ shop_buy_handler:
    BNE   .sink@1
    LDY   #$0B
    LDA   (ENTITY_PTR),Y
-   STA   __local_shop_buy_handler__1
+   PHA
    AND   #$E0
    STA   (ENTITY_PTR),Y
-   LDA   __local_shop_buy_handler__1
+   PLA
    AND   #$1F
    STA   __local_shop_buy_handler__1
    LDY   #$08

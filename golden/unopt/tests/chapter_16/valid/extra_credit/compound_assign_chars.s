@@ -150,12 +150,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDY   #$13
    LDA   (FP),Y
    STA   HARGS+2
@@ -166,13 +164,13 @@ main:
    LDA   HARGS+4
    LDY   #$17
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   LDA   HARGS+5
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
    STA   @2.uc
    INY
    STA   (FP),Y
@@ -231,12 +229,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   u2d
    LDA   HARGS+2
    LDY   #$20
@@ -351,13 +347,13 @@ main:
    LDA   HARGS+8
    LDY   #$30
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$32
    STA   (FP),Y
+   LDA   HARGS+9
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
    STA   @2.uc
    INY
    STA   (FP),Y
@@ -456,12 +452,10 @@ main:
 .sx_done@10:
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDY   #$3C
    LDA   (FP),Y
    STA   HARGS+2
@@ -472,13 +466,13 @@ main:
    LDA   HARGS+4
    LDY   #$40
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$42
    STA   (FP),Y
+   LDA   HARGS+5
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
    STA   @3.sc
    INY
    STA   (FP),Y
@@ -557,12 +551,10 @@ main:
 .sx_done@17:
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDY   #$47
    LDA   (FP),Y
    STA   HARGS+2
@@ -573,13 +565,13 @@ main:
    LDA   HARGS+6
    LDY   #$4B
    STA   (FP),Y
-   LDA   HARGS+7
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
+   LDA   HARGS+7
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
    STA   @3.sc
    LDA   (FP),Y
    INY

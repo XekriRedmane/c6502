@@ -64,15 +64,11 @@ main:
    LDA   HARGS+4
    LDY   #$05
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   LDA   HARGS+5
    LDY   #$06
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
    TAX

@@ -266,13 +266,11 @@ target_chars:
 .sx_done@9:
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
    LDX   #$1F
 .shift_loop@10:
@@ -388,13 +386,11 @@ target_chars:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$53
+   STA   (FP),Y
+   LDY   #$50
    LDA   (FP),Y
    LDY   #$52
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$53
    STA   (FP),Y
    LDY   #$4C
    LDA   (FP),Y
@@ -1820,24 +1816,16 @@ target_long_bitwise:
    LDA   (FP),Y
    LDY   #$73
    STA   (FP),Y
+   LDY   #$75
+   STA   (FP),Y
+   LDY   #$77
+   STA   (FP),Y
    LDY   #$70
    LDA   (FP),Y
    LDY   #$74
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$75
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$76
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$77
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$78
    STA   (FP),Y
    ORA   #$00
@@ -2018,24 +2006,16 @@ target_long_bitwise:
    LDA   (FP),Y
    LDY   #$91
    STA   (FP),Y
+   LDY   #$75
+   STA   (FP),Y
+   LDY   #$93
+   STA   (FP),Y
    LDY   #$8A
    LDA   (FP),Y
    LDY   #$92
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$75
-   STA   (FP),Y
-   LDY   #$92
-   LDA   (FP),Y
    LDY   #$76
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$93
-   STA   (FP),Y
-   LDY   #$76
-   LDA   (FP),Y
    LDY   #$94
    STA   (FP),Y
    ORA   #$00
@@ -2068,49 +2048,33 @@ target_long_bitwise:
    STA   (FP),Y
    LDY   #$95
    LDA   (FP),Y
+   LDY   #$9E
+   STA   (FP),Y
+   LDY   #$A0
+   STA   (FP),Y
+   LDY   #$A2
+   STA   (FP),Y
    LDA   #$FF
    LDY   #$9D
    STA   (FP),Y
-   LDY   #$96
-   LDA   (FP),Y
-   LDY   #$9E
+   LDY   #$9F
    STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$98
-   LDA   (FP),Y
-   LDY   #$A0
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$9A
-   LDA   (FP),Y
-   LDY   #$A2
+   LDY   #$A1
    STA   (FP),Y
    LDY   #$9B
    LDA   (FP),Y
    LDY   #$A3
    STA   (FP),Y
+   LDY   #$75
+   STA   (FP),Y
+   LDY   #$A5
+   STA   (FP),Y
    LDY   #$9C
    LDA   (FP),Y
    LDY   #$A4
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$75
-   STA   (FP),Y
-   LDY   #$A4
-   LDA   (FP),Y
    LDY   #$76
    STA   (FP),Y
-   LDY   #$A3
-   LDA   (FP),Y
-   LDY   #$A5
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$A6
    STA   (FP),Y
    ORA   #$00
@@ -2352,13 +2316,11 @@ target_long_bitshift:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDX   #$16
 .shift_loop@78:
@@ -2372,16 +2334,12 @@ target_long_bitshift:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@78
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    LDY   #$02
@@ -2475,16 +2433,12 @@ target_long_bitshift:
    BNE   .shift_loop@85
    LDY   #$01
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   LDY   #$02
+   STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
    ORA   #$00
@@ -2641,8 +2595,6 @@ target_long_bitshift:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    LDA   #$21
    STA   HARGS+4
@@ -3072,22 +3024,21 @@ target_unsigned_bitwise:
    SBC   #$03
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@107
    LDA   #$00
    JMP   .sx_done@108
 .sx_neg@107:
    LDA   #$FF
 .sx_done@108:
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3354,16 +3305,14 @@ target_unsigned_bitwise:
    LDA   #$E2
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2E
+   STA   (FP),Y
+   LDY   #$2B
    LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2E
-   STA   (FP),Y
    LDA   #$F0
-   INY
+   LDY   #$2F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3443,16 +3392,12 @@ target_unsigned_bitwise:
    LDA   (FP),Y
    LDY   #$43
    STA   (FP),Y
+   LDY   #$31
+   STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
    LDY   #$44
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$31
-   STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
    LDY   #$32
    STA   (FP),Y
    LDY   #$43
@@ -3729,21 +3674,15 @@ target_unsigned_bitshift:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDX   #$03
 .shift_loop@123:
@@ -3844,14 +3783,8 @@ target_unsigned_bitshift:
    INY
    STA   (FP),Y
    STA   HARGS
-   LDY   #$10
-   LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    LDA   #$2C
    STA   HARGS+4

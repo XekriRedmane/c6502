@@ -115,6 +115,54 @@ TEST_CASE("licm leaves a store whose dst the loop writes again") {
   CHECK(run(instrs) == instrs);
 }
 
+TEST_CASE("licm leaves a store to a pointer's high byte that a LoadAddress writes") {
+  // The `LoadAddress` writes p and p+1, so a hoisted `p+1 = #$42` would
+  // leave the address's high byte in p+1 from the second pass on.
+  const Instrs instrs = {
+      ir::Label{.name = ".loop_start"},
+      imm_mov(0x42, ir::Data{.name = "p", .offset = 1}),
+      mov(ir::Data{.name = "p", .offset = 1}, kA),
+      mov(kA, data("out")),
+      ir::LoadAddress{.src = data("arr"), .dst = data("p")},
+      mov(data("counter"), kA),
+      ir::Branch{.cond = ir::NE{}, .target = ".loop_start"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm leaves a store to a byte that a Pop writes") {
+  const Instrs instrs = {
+      ir::Label{.name = ".loop_start"},
+      imm_mov(0x42, data("slot")),
+      mov(data("slot"), kA),
+      mov(kA, data("out")),
+      mov(data("other"), kA),
+      ir::Push{.src = kA},
+      ir::Pop{.dst = data("slot")},
+      mov(data("counter"), kA),
+      ir::Branch{.cond = ir::NE{}, .target = ".loop_start"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm leaves a store to a ZP byte that the loop writes with an offset") {
+  // ZP($90)+1 is ZP($91).
+  const Instrs instrs = {
+      ir::Label{.name = ".loop_start"},
+      imm_mov(0x42, ir::ZP{.address = 0x91, .offset = 0}),
+      mov(ir::ZP{.address = 0x91, .offset = 0}, kA),
+      mov(kA, data("out")),
+      mov(data("other"), kA),
+      mov(kA, ir::ZP{.address = 0x90, .offset = 1}),
+      mov(data("counter"), kA),
+      ir::Branch{.cond = ir::NE{}, .target = ".loop_start"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
 TEST_CASE("licm hoists a constant store to a ZP byte") {
   const Instrs instrs = {
       ir::Label{.name = ".loop_start"},

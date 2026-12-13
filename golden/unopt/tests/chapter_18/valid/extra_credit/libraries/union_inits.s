@@ -384,10 +384,8 @@ validate_nested:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$0F
-   LDA   (FP),Y
    CMP   #$09
-   INY
+   LDY   #$10
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@11
@@ -441,12 +439,10 @@ validate_nested:
    ADC   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -540,13 +536,11 @@ validate_nested:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$0F
-   STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$10
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

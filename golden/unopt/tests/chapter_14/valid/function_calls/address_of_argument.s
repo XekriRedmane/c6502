@@ -38,15 +38,11 @@ addr_of_arg:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   STA   DPTR
    DEY
    LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
    STA   DPTR+1
    LDA   #$0A
    LDY   #$00
@@ -134,15 +130,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
@@ -217,15 +212,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$0C
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y

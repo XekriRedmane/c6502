@@ -328,11 +328,11 @@ main:
    TAY
    LDA   __local_main__2
    ADC   #$00
-   STA   __local_main__0
+   TAX
    TYA
    LDY   #$00
    STA   (gp7),Y
-   LDA   __local_main__0
+   TXA
    INY
    STA   (gp7),Y
    LDA   z3

@@ -209,12 +209,10 @@ floor_enemy_draw:
    ADC   (FP),Y
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$28
@@ -272,12 +270,10 @@ floor_enemy_draw:
    ADC   (FP),Y
    LDY   #$33
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$34
@@ -303,13 +299,11 @@ floor_enemy_draw:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3D
+   STA   (FP),Y
+   LDY   #$3A
    LDA   (FP),Y
    LDY   #$3C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3D
    STA   (FP),Y
    LDY   #$38
    LDA   (FP),Y
@@ -323,16 +317,14 @@ floor_enemy_draw:
    ORA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   DEY
+   LDY   #$41
+   STA   (FP),Y
+   LDY   #$3E
    LDA   (FP),Y
    LDY   #$40
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$41
-   STA   (FP),Y
    LDA   #$01
-   INY
+   LDY   #$42
    STA   (FP),Y
    LDA   #$05
    INY

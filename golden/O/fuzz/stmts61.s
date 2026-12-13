@@ -16,7 +16,6 @@ __local_main__1	EQU	$86
 __local_main__2	EQU	$87
 __local_main__l16	EQU	$88
 __local_f9__l11	EQU	$89
-__local_f9__0	EQU	$8A
 __local_mix__2	EQU	$8F
 
 ; @zp-link-meta-begin
@@ -261,11 +260,11 @@ f9:
    BNE   .switch@0_break
    LDY   #$00
    LDA   (gp8),Y
-   STA   __local_f9__0
+   TAX
    SEC
    SBC   #$01
    STA   (gp8),Y
-   LDA   __local_f9__0
+   TXA
    EOR   #$FF
    STA   __zpabi_mix__v_0
    LDA   #$00

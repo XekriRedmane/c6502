@@ -57,12 +57,10 @@ int_array:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -80,12 +78,10 @@ int_array:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -103,12 +99,10 @@ int_array:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -126,12 +120,10 @@ int_array:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
@@ -149,12 +141,10 @@ int_array:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -200,20 +190,14 @@ int_array:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -292,12 +276,10 @@ int_array:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -459,20 +441,14 @@ int_array:
    SBC   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$37
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$39
@@ -551,12 +527,10 @@ int_array:
    ADC   (FP),Y
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$41
@@ -704,12 +678,10 @@ int_array:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -734,13 +706,11 @@ int_array:
    ADC   (FP),Y
    LDY   #$52
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$51
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   LDY   #$52
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    CLC
    LDA   FP
@@ -929,15 +899,11 @@ int_array:
    LDA   (FP),Y
    LDY   #$67
    STA   (FP),Y
+   STA   HARGS
    LDY   #$64
    LDA   (FP),Y
    LDY   #$68
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
@@ -963,13 +929,11 @@ int_array:
    SBC   (FP),Y
    LDY   #$6C
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$6B
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   LDY   #$6C
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1179,15 +1143,11 @@ int_array:
    LDA   (FP),Y
    LDY   #$89
    STA   (FP),Y
+   STA   HARGS
    LDY   #$82
    LDA   (FP),Y
    LDY   #$8A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
@@ -1213,13 +1173,11 @@ int_array:
    ADC   (FP),Y
    LDY   #$8E
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$8D
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   LDY   #$8E
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1421,13 +1379,11 @@ double_array:
    LDA   #>@3.arr
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
@@ -1451,20 +1407,14 @@ double_array:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -1585,12 +1535,10 @@ double_array:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -1791,20 +1739,14 @@ double_array:
    SBC   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$2B
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2D
@@ -1925,12 +1867,10 @@ double_array:
    ADC   (FP),Y
    LDY   #$3A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3B
@@ -2118,12 +2058,10 @@ double_array:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$08
    STA   HARGS+2
    LDA   #$00
@@ -2148,13 +2086,11 @@ double_array:
    ADC   (FP),Y
    LDY   #$52
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$51
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$52
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #<@3.arr
    LDY   #$53
@@ -2382,15 +2318,11 @@ double_array:
    LDA   (FP),Y
    LDY   #$6D
    STA   (FP),Y
+   STA   HARGS
    LDY   #$6A
    LDA   (FP),Y
    LDY   #$6E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$08
    STA   HARGS+2
@@ -2416,13 +2348,11 @@ double_array:
    SBC   (FP),Y
    LDY   #$72
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$71
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$72
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #<@3.arr
    LDY   #$73
@@ -2672,15 +2602,11 @@ double_array:
    LDA   (FP),Y
    LDY   #$95
    STA   (FP),Y
+   STA   HARGS
    LDY   #$8E
    LDA   (FP),Y
    LDY   #$96
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$08
    STA   HARGS+2
@@ -2706,13 +2632,11 @@ double_array:
    ADC   (FP),Y
    LDY   #$9A
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$99
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$9A
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #<@3.arr
    LDY   #$9B
@@ -2953,16 +2877,12 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@24
@@ -3001,16 +2921,12 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .if_end@25

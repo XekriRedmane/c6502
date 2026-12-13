@@ -29,16 +29,12 @@ truncate:
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDY   #$12
@@ -558,15 +554,14 @@ main:
    LDA   #$01
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$26
-   STA   (FP),Y
-   CMP   #$00
    BNE   .cmp_true@11
    DEY
    LDA   (FP),Y

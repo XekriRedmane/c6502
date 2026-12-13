@@ -668,9 +668,9 @@ test_static:
    STA   HARGS+7
    JSR   dadd
    LDA   HARGS+17
-   STA   __local_test_static__6
+   TAX
    LDA   HARGS+18
-   STA   __local_test_static__5
+   PHA
    LDA   HARGS+19
    STA   __local_test_static__4
    LDA   HARGS+20
@@ -684,10 +684,10 @@ test_static:
    LDA   HARGS+16
    LDY   #$00
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__6
+   TXA
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__5
+   PLA
    INY
    STA   (@16.stat_ptr),Y
    LDA   __local_test_static__4
@@ -778,18 +778,18 @@ test_static:
    BPL   .test_static@reroll@8
    JSR   d2l
    LDA   HARGS+9
-   STA   __local_test_static__2
+   TAX
    LDA   HARGS+10
-   STA   __local_test_static__1
+   PHA
    LDA   HARGS+11
    STA   __local_test_static__0
    LDA   HARGS+8
    LDY   #$09
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__2
+   TXA
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__1
+   PLA
    INY
    STA   (@16.stat_ptr),Y
    LDA   __local_test_static__0

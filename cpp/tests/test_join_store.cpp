@@ -62,6 +62,12 @@ TEST_CASE("join_store leaves the join alone") {
     const std::string text = diamond(kJoin, kT, kT, "", R"(Branch(NE ".end") )");
     CHECK(run(text) == expect(text));
   }
+  SUBCASE("a store through a pointer after an arm's store") {
+    // The pointer may point at M, which the join's copy would no longer
+    // write after it.
+    const std::string text = diamond(kJoin, kT, kT, "Mov(Imm(0) IndirectZpY(144) false) ");
+    CHECK(run(text) == expect(text));
+  }
   SUBCASE("a call after an arm's store") {
     // The call might read M, which would now be written before it.
     const std::string text = diamond(kJoin, kT, kT, R"(Call("k" [] [] None) )");

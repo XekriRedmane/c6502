@@ -59,13 +59,11 @@ main:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
 .if_end@0:
    LDA   #$00
@@ -90,16 +88,15 @@ main:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
    JMP   .main@first_if
 .if_end@1:
+   LDY   #$02
    LDA   (FP),Y
    TAX
    DEY

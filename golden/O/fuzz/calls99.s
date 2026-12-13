@@ -859,10 +859,8 @@ f2:
    STA   $87
    LDY   #$0C
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $88
@@ -872,10 +870,8 @@ f2:
 .inc_done@3:
    LDY   #$0C
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $87
    LDY   #$00
    STA   (DPTR),Y
@@ -926,10 +922,8 @@ f2:
    STA   HARGS+2
    LDY   #$0C
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   HARGS+3

@@ -230,12 +230,10 @@ display_status_bar:
    LDA   #>STATUS_BORDER_DATA
    INY
    STA   (FP),Y
+   STA   TEXT_STREAM_PTR+1
    DEY
    LDA   (FP),Y
    STA   TEXT_STREAM_PTR
-   INY
-   LDA   (FP),Y
-   STA   TEXT_STREAM_PTR+1
    JSR   text_renderer_no_pause
    JSR   print_ctrl_ab
    LDA   #$17
@@ -276,13 +274,11 @@ display_status_bar:
    LDA   #>S_PRESS_BUTTON
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0D
+   STA   (FP),Y
+   LDY   #$0A
    LDA   (FP),Y
    LDY   #$0C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
@@ -292,13 +288,11 @@ display_status_bar:
    LDA   #>S_PRESS_SPACE
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0D
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$0C
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$0D
    STA   (FP),Y
 .cond_end@1:
    SEC
@@ -308,7 +302,6 @@ display_status_bar:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -926,12 +919,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -963,12 +954,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1000,12 +989,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1037,12 +1024,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1074,12 +1059,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1111,12 +1094,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1148,12 +1129,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1185,12 +1164,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1222,12 +1199,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -1240,12 +1215,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$39
@@ -1273,16 +1246,14 @@ display_char_stats:
    AND   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   DEY
+   LDY   #$41
+   STA   (FP),Y
+   LDY   #$3E
    LDA   (FP),Y
    LDY   #$40
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$41
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$42
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1331,12 +1302,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$48
@@ -1364,16 +1333,14 @@ display_char_stats:
    AND   (FP),Y
    LDY   #$4E
    STA   (FP),Y
-   DEY
+   LDY   #$50
+   STA   (FP),Y
+   LDY   #$4D
    LDA   (FP),Y
    LDY   #$4F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$50
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$51
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1422,12 +1389,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$57
@@ -1466,16 +1431,14 @@ display_char_stats:
    ADC   #$00
    LDY   #$5F
    STA   (FP),Y
-   DEY
+   LDY   #$61
+   STA   (FP),Y
+   LDY   #$5E
    LDA   (FP),Y
    LDY   #$60
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$61
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$62
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1524,12 +1487,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$68
@@ -1568,16 +1529,14 @@ display_char_stats:
    ADC   #$00
    LDY   #$70
    STA   (FP),Y
-   DEY
+   LDY   #$72
+   STA   (FP),Y
+   LDY   #$6F
    LDA   (FP),Y
    LDY   #$71
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$72
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$73
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1626,12 +1585,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$79
@@ -1659,16 +1616,14 @@ display_char_stats:
    AND   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   DEY
+   LDY   #$81
+   STA   (FP),Y
+   LDY   #$7E
    LDA   (FP),Y
    LDY   #$80
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$81
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$82
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1717,12 +1672,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$88
@@ -1750,16 +1703,14 @@ display_char_stats:
    AND   (FP),Y
    LDY   #$8E
    STA   (FP),Y
-   DEY
+   LDY   #$90
+   STA   (FP),Y
+   LDY   #$8D
    LDA   (FP),Y
    LDY   #$8F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$90
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$91
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1808,12 +1759,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$97
@@ -1841,16 +1790,14 @@ display_char_stats:
    AND   (FP),Y
    LDY   #$9D
    STA   (FP),Y
-   DEY
+   LDY   #$9F
+   STA   (FP),Y
+   LDY   #$9C
    LDA   (FP),Y
    LDY   #$9E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$9F
-   STA   (FP),Y
    LDA   #<STATS_TEMPLATE
-   INY
+   LDY   #$A0
    STA   (FP),Y
    LDA   #>STATS_TEMPLATE
    INY
@@ -1899,12 +1846,10 @@ display_char_stats:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A6
@@ -1982,12 +1927,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$B1
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$B2
@@ -2053,12 +1996,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$BE
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$BF
@@ -2134,12 +2075,10 @@ display_char_stats:
    ADC   #$00
    LDY   #$CB
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   SPACE
    LDY   #$00
    STA   (DPTR),Y
@@ -2214,13 +2153,11 @@ display_char_stats:
    LDA   #>STATS_PROMPT_JOYSTICK
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$D9
+   STA   (FP),Y
+   LDY   #$D6
    LDA   (FP),Y
    LDY   #$D8
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$D9
    STA   (FP),Y
    JMP   .cond_end@12
 .cond_else@11:
@@ -2230,13 +2167,11 @@ display_char_stats:
    LDA   #>STATS_PROMPT_KEYBOARD
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$D9
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$D8
-   STA   (FP),Y
-   LDY   #$DB
-   LDA   (FP),Y
-   LDY   #$D9
    STA   (FP),Y
 .cond_end@12:
    SEC
@@ -2246,7 +2181,6 @@ display_char_stats:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y

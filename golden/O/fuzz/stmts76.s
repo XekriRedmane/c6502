@@ -34,8 +34,6 @@ __local_f18__l25	EQU	$92
 __local_f9__p12	EQU	$93
 __local_f9__0	EQU	$94
 __local_f9__1	EQU	$95
-__local_f9__3	EQU	$97
-__local_f9__4	EQU	$98
 __local_mix__2	EQU	$9B
 
 ; @zp-link-meta-begin
@@ -266,13 +264,11 @@ f9:
    SEC
    SBC   __zpabi_f9__p11_0
    AND   #$5A
-   BNE   .lb_skip@0
-   JMP   .if_end@2
-.lb_skip@0:
+   BEQ   .if_end@2
    LDA   g1
-   STA   __local_f9__4
+   TAX
    LDA   g1+1
-   STA   __local_f9__3
+   PHA
    LDA   g1+2
    STA   __zpabi_mix__v_1
    LDA   g1+3
@@ -285,11 +281,11 @@ f9:
    ORA   #$05
    STA   __local_f9__0
    STA   (gp7),Y
-   LDA   __local_f9__4
+   TXA
    CLC
    ADC   __local_f9__0
    STA   __local_f9__0
-   LDA   __local_f9__3
+   PLA
    ADC   __local_f9__p12
    STA   __local_f9__p12
    BCC   .carry_inc@0
@@ -417,12 +413,12 @@ f27:
    STA   __local_f27__l32
    LDA   #$FF
    EOR   z4
-   STA   __local_f27__1
+   TAX
    LDA   #$7F
    EOR   z4+1
    LDY   #$01
    STA   (__local_f27__pp28),Y
-   LDA   __local_f27__1
+   TXA
    DEY
    STA   (__local_f27__pp28),Y
    LDA   gs6+8

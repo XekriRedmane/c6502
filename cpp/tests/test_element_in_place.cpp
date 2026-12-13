@@ -121,6 +121,13 @@ TEST_CASE("element_in_place leaves the slot alone") {
     instrs[0] = mov(kE, kA, true);
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("the function takes the slot's address with a LoadAddress") {
+    // The store of 9 through the pointer changes the slot, which the
+    // compare then reads.
+    const Instrs instrs = timer({ir::LoadAddress{.src = kT, .dst = ir::ZP{.address = 0x80}},
+                                 mov(imm(9), ir::IndirectZp{.address = 0x80, .offset = 0})});
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("no slot map") {
     const Instrs instrs = timer({});
     CHECK(run(instrs, nullptr) == instrs);

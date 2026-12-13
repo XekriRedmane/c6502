@@ -257,7 +257,7 @@ __local_pop__1	EQU	$FE
 __local_dump_buffer_to_printer__2	EQU	$FF
 __local_instr_insert_obj__5	EQU	$FF
 __local_push__value_0	EQU	$FF
-__main_size	EQU	$015E
+__main_size	EQU	$015C
 BUFF_AREA	EQU	$0200
 __tables_size	EQU	$0200
 __text_rest_size	EQU	$0726
@@ -265,13 +265,13 @@ SLOT1_SCRATCH	EQU	$0779
 __main_load	EQU	$0800
 __main_start	EQU	$0800
 restart	EQU	$0800
-__main_end	EQU	$095E
-__main_load_end	EQU	$095E
-__text_load	EQU	$095E
-__text_start	EQU	$095E
-__text_size	EQU	$0F39
-__text_end	EQU	$1897
-__text_load_end	EQU	$1897
+__main_end	EQU	$095C
+__main_load_end	EQU	$095C
+__text_load	EQU	$095C
+__text_start	EQU	$095C
+__text_size	EQU	$0F37
+__text_end	EQU	$1893
+__text_load_end	EQU	$1893
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -360,13 +360,13 @@ main:
    TYA
    CLC
    ADC   #$01
-   STA   __local_main__sector
+   TAX
    STA   (NEXT_PAGE_TABLE),Y
    TYA
    SEC
    SBC   #$01
    STA   (PREV_PAGE_TABLE),Y
-   LDA   __local_main__sector
+   TXA
    CMP   #$80
    BNE   .main@rot@1
    LDA   #$FF
@@ -500,9 +500,9 @@ main:
    JSR   do_instruction
    JMP   .loop@4_start
 
-; Disassembly of section .text at $095E
+; Disassembly of section .text at $095C
    SEG   text
-   ORG   $095E
+   ORG   $095C
 push:
    SUBROUTINE
    STA   __local_dump_buffer_to_printer__2
@@ -713,15 +713,15 @@ do_0op:
    BCS   .default@16
    ASL
    TAY
-   LDA   $0ABB,Y
+   LDA   $0AB9,Y
    PHA
    LDA   .jtab@0,Y
    PHA
    RTS
 .jtab@0:
-   DC.B  $D1, $0A, $D8, $0A, $E1, $10, $DE, $0A
-   DC.B  $F0, $0A, $CA, $31, $5F, $32, $FF, $2B
-   DC.B  $E7, $0A, $84, $09, $05, $2C, $EA, $11
+   DC.B  $CF, $0A, $D6, $0A, $DF, $10, $DC, $0A
+   DC.B  $EE, $0A, $CA, $31, $5F, $32, $FF, $2B
+   DC.B  $E5, $0A, $82, $09, $05, $2C, $E8, $11
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -750,16 +750,16 @@ do_1op:
 .lb_skip@0:
    ASL
    TAY
-   LDA   $0B07,Y
+   LDA   $0B05,Y
    PHA
    LDA   .jtab@1,Y
    PHA
    RTS
 .jtab@1:
-   DC.B  $25, $0B, $1A, $14, $D3, $14, $DF, $14
-   DC.B  $94, $16, $78, $0A, $93, $0A, $33, $0B
-   DC.B  $1B, $2C, $C8, $12, $3B, $0B, $40, $0B
-   DC.B  $45, $0B, $50, $0B, $58, $0B, $60, $0B
+   DC.B  $23, $0B, $16, $14, $CF, $14, $DB, $14
+   DC.B  $90, $16, $76, $0A, $91, $0A, $31, $0B
+   DC.B  $1B, $2C, $C6, $12, $39, $0B, $3E, $0B
+   DC.B  $43, $0B, $4E, $0B, $56, $0B, $5E, $0B
 .case@18:
    TXA
    ORA   OPERANDS
@@ -813,15 +813,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B81,Y
+   LDA   $0B7F,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $93, $0B, $22, $0C, $4F, $0C, $BE, $16
-   DC.B  $A4, $2D, $70, $0C, $75, $0C, $21, $18
-   DC.B  $7C, $0C, $83, $0C
+   DC.B  $91, $0B, $20, $0C, $4D, $0C, $BA, $16
+   DC.B  $A4, $2D, $6E, $0C, $73, $0C, $1D, $18
+   DC.B  $7A, $0C, $81, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -1132,19 +1132,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DB0,Y
+   LDA   $0DAE,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $E0, $0D, $41, $0E, $54, $0E
-   DC.B  $60, $0E, $6C, $0E, $ED, $14, $7F, $0E
-   DC.B  $9C, $0E, $AC, $0E, $49, $15, $58, $15
-   DC.B  $6C, $15, $B9, $0E, $07, $13, $C6, $0E
-   DC.B  $DF, $0E, $C3, $15, $20, $16, $5E, $16
-   DC.B  $F6, $0E, $04, $0F, $52, $17, $CB, $17
-   DC.B  $09, $18
+   DC.B  $1B, $2C, $DE, $0D, $3F, $0E, $52, $0E
+   DC.B  $5E, $0E, $6A, $0E, $E9, $14, $7D, $0E
+   DC.B  $9A, $0E, $AA, $0E, $45, $15, $54, $15
+   DC.B  $68, $15, $B7, $0E, $05, $13, $C4, $0E
+   DC.B  $DD, $0E, $BF, $15, $1C, $16, $5A, $16
+   DC.B  $F4, $0E, $02, $0F, $4E, $17, $C7, $17
+   DC.B  $05, $18
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1979,7 +1979,7 @@ instr_insert_obj:
    SUBROUTINE
    JSR   instr_remove_obj
    LDA   OPERANDS
-   STA   __local_dump_buffer_to_printer__2
+   PHA
    JSR   get_object_addr
    LDA   get_object_addr@ret
    STA   __local_divu16__i
@@ -1992,7 +1992,7 @@ instr_insert_obj:
    LDY   #$06
    LDA   (get_object_addr@ret),Y
    STA   __local_branch__hi
-   LDA   __local_dump_buffer_to_printer__2
+   PLA
    STA   (get_object_addr@ret),Y
    LDA   __local_branch__hi
    BEQ   .if_end@3

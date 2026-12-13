@@ -1725,13 +1725,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$66
+   STA   (FP),Y
+   LDY   #$6B
    LDA   (FP),Y
    LDY   #$65
-   STA   (FP),Y
-   LDY   #$6C
-   LDA   (FP),Y
-   LDY   #$66
    STA   (FP),Y
 .loop@2_start:
    LDY   #$65
@@ -1745,16 +1743,12 @@ main:
    ADC   #$00
    LDY   #$6E
    STA   (FP),Y
-   DEY
+   LDY   #$66
+   STA   (FP),Y
+   LDY   #$6D
    LDA   (FP),Y
    LDY   #$65
    STA   (FP),Y
-   LDY   #$6E
-   LDA   (FP),Y
-   LDY   #$66
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BNE   .loop@2_break
@@ -1854,16 +1848,12 @@ main:
    INY
    STA   (FP),Y
 .cond_end@32:
-   DEY
+   LDY   #$66
+   STA   (FP),Y
+   LDY   #$71
    LDA   (FP),Y
    LDY   #$65
    STA   (FP),Y
-   LDY   #$72
-   LDA   (FP),Y
-   LDY   #$66
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .lnot_true@30

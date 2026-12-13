@@ -26,7 +26,6 @@ __zpabi_mix__v_1	EQU	$8C
 __zpabi_mix__v_2	EQU	$8D
 __zpabi_mix__v_3	EQU	$8E
 __local_f26__l32	EQU	$8F
-__local_main__0	EQU	$8F
 __local_f26__1	EQU	$91
 __local_f26__p29	EQU	$92
 __local_main__3	EQU	$92
@@ -793,11 +792,11 @@ main:
    EOR   #$20
    SEC
    SBC   #$20
-   STA   __local_main__0
+   TAX
    TYA
    LDY   #$00
    STA   (gp10),Y
-   LDA   __local_main__0
+   TXA
    INY
    STA   (gp10),Y
    INC   __local_main__i38

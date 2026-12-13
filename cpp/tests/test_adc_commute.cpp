@@ -161,6 +161,11 @@ TEST_CASE("adc_commute reloads a parked byte from where it came when A changes b
                         sta(ix("hi", "Y")) + lda("Imm(169)") + kClc + adc(t) + kRtsA;
     CHECK(run_slots(text) == expect(text));
   }
+  SUBCASE("kept where a store through a pointer may write the source") {
+    const string text = lda(ix("hi", "X")) + sta(t) + lda(data("q")) +
+                        sta("IndirectZpY(144)") + lda("Imm(169)") + kClc + adc(t) + kRtsA;
+    CHECK(run_slots(text) == expect(text));
+  }
   SUBCASE("kept where the source is at a fixed address") {
     const string text = lda(data("q")) + sta(t) + lda(data("r")) + sta(data("__local_f__p")) +
                         lda("Imm(169)") + kClc + adc(t) + kRtsA;

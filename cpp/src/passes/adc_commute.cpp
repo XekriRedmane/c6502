@@ -108,26 +108,6 @@ bool maybe_aliases(const ir::Type_operand& op, const ir::Type_operand& temp,
   return is_memory_kind(op) && may_alias(op, temp, ctx);
 }
 
-bool accesses_alias(const ir::Type_instruction& instr, const ir::Type_operand& temp,
-                    const AsmContext& ctx) {
-  if (const auto* m = as<ir::Mov>(instr)) {
-    return maybe_aliases(m->src, temp, ctx) || maybe_aliases(m->dst, temp, ctx);
-  }
-  if (const auto* i = as<ir::Inc>(instr)) {
-    return maybe_aliases(i->dst, temp, ctx);
-  }
-  if (const auto* d = as<ir::Dec>(instr)) {
-    return maybe_aliases(d->dst, temp, ctx);
-  }
-  if (const auto* c = as<ir::Compare>(instr)) {
-    return maybe_aliases(c->left, temp, ctx) || maybe_aliases(c->right, temp, ctx);
-  }
-  if (const auto* b = as<ir::BitTest>(instr)) {
-    return maybe_aliases(b->src, temp, ctx);
-  }
-  return false;
-}
-
 // Returns whether `instr` may sit in the band between the spill and the
 // load.
 bool is_preserving(const ir::Type_instruction& instr, const ir::Type_operand& temp,
@@ -136,7 +116,8 @@ bool is_preserving(const ir::Type_instruction& instr, const ir::Type_operand& te
            ir::BitTest>(instr)) {
     return false;
   }
-  return !writes_a(instr) && !accesses_alias(instr, temp, ctx);
+  return !writes_a(instr) && !reads_memory(instr, temp, ctx) &&
+         !writes_memory(instr, temp, ctx);
 }
 
 // A match of the window: the LDA to drop or replace, the operation to
@@ -371,9 +352,6 @@ std::optional<JoinMatch> try_match_join(const Instructions& instrs, std::size_t 
                    .split = std::move(split)};
 }
 
-bool writes_memory_alias(const ir::Type_instruction& instr, const ir::Type_operand& mem,
-                         const AsmContext& ctx);
-
 // The second load of a reload match is at most this many instructions
 // after the store.
 constexpr std::size_t kReloadBand = 16;
@@ -412,14 +390,12 @@ std::optional<Match> try_match_reload(const Instructions& instrs, const LabelMap
         return Match{j, k, k, std::get<ir::Mov>(ins).src};
       }
     }
-    bool reads_temp = false;
-    for_each_operand<false>(ins, [&](const ir::Type_operand& op) {
-      reads_temp = reads_temp || maybe_aliases(op, temp, ctx);
-    });
+    const bool touches_temp =
+        reads_memory(ins, temp, ctx) || writes_memory(ins, temp, ctx);
     if (!isa<ir::Mov, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::ClearCarry,
              ir::SetCarry, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight,
              ir::RotateLeft, ir::RotateRight, ir::Compare, ir::BitTest>(ins) ||
-        reads_temp || writes_memory_alias(ins, src, ctx) || (effects(ins).writes & reg) != 0) {
+        touches_temp || writes_memory(ins, src, ctx) || (effects(ins).writes & reg) != 0) {
       return std::nullopt;
     }
   }
@@ -513,27 +489,6 @@ char index_reg(const ir::Type_operand& op) {
   return 0;
 }
 
-bool writes_memory_alias(const ir::Type_instruction& instr, const ir::Type_operand& mem,
-                         const AsmContext& ctx) {
-  const ir::Type_operand* dst = nullptr;
-  if (const auto* m = as<ir::Mov>(instr)) {
-    dst = &m->dst;
-  } else if (const auto* i = as<ir::Inc>(instr)) {
-    dst = &i->dst;
-  } else if (const auto* d = as<ir::Dec>(instr)) {
-    dst = &d->dst;
-  } else if (const auto* asl = as<ir::ArithmeticShiftLeft>(instr)) {
-    dst = &asl->dst;
-  } else if (const auto* lsr = as<ir::LogicalShiftRight>(instr)) {
-    dst = &lsr->dst;
-  } else if (const auto* rol = as<ir::RotateLeft>(instr)) {
-    dst = &rol->dst;
-  } else if (const auto* ror = as<ir::RotateRight>(instr)) {
-    dst = &ror->dst;
-  }
-  return dst != nullptr && maybe_aliases(*dst, mem, ctx);
-}
-
 bool is_straight(const ir::Type_instruction& instr) {
   return isa<ir::Mov, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::Compare,
              ir::BitTest, ir::ClearCarry, ir::SetCarry, ir::Inc, ir::Dec,
@@ -570,7 +525,7 @@ std::optional<ir::Type_operand> register_holding(const Instructions& instrs,
         return *reg_op;
       }
     }
-    if (writes_memory_alias(ins, mem, ctx)) {
+    if (writes_memory(ins, mem, ctx)) {
       return std::nullopt;
     }
   }

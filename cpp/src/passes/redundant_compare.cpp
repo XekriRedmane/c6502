@@ -279,7 +279,7 @@ Rewrites carry_of_add(Instrs instrs, const LabelMap& labels, const AsmContext& c
     while (c < n) {
       const auto* st = as<ir::Mov>(instrs[c]);
       if (!(st != nullptr && is_a(st->src) && !st->is_volatile && !isa<ir::Reg>(st->dst) &&
-            !may_alias(st->dst, m, ctx))) {
+            !writes_memory(instrs[c], m, ctx))) {
         break;
       }
       ++c;
@@ -310,12 +310,11 @@ Rewrites carry_of_add(Instrs instrs, const LabelMap& labels, const AsmContext& c
 
 bool plain_byte(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP, ir::Imm>(op); }
 
-// Returns whether a `Mov` in `instrs[from, to)` may write `m`.
+// Returns whether an instruction in `instrs[from, to)` may write `m`.
 bool written_between(Instrs instrs, std::size_t from, std::size_t to, const ir::Type_operand& m,
                      const AsmContext& ctx) {
   for (std::size_t j = from; j < to; ++j) {
-    const auto* mov = as<ir::Mov>(instrs[j]);
-    if (mov != nullptr && !isa<ir::Reg>(mov->dst) && may_alias(mov->dst, m, ctx)) {
+    if (writes_memory(instrs[j], m, ctx)) {
       return true;
     }
   }

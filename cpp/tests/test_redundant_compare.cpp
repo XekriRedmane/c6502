@@ -261,6 +261,25 @@ TEST_CASE("redundant_compare sends a branch on a known sign past the test of it"
   }
 }
 
+TEST_CASE("redundant_compare takes the borrow of a subtraction past stores that miss its operands") {
+  auto instrs = [](const std::string& between, bool folded) {
+    std::string text = R"(Mov(Data("x" 0) Reg(A) false) SetCarry Sub(Data("y" 0) Reg(A)) )"
+                       "Mov(Reg(A) ZP(133 0) false) " +
+                       between;
+    if (!folded) {
+      text += R"(Mov(Data("x" 0) Reg(A) false) Compare(Reg(A) Data("y" 0)) )";
+    }
+    return text + branch("CC", ".l") + "Inc(ZP(146 0)) " + label(".l") + kRet;
+  };
+  SUBCASE("the compare goes") {
+    CHECK(run(instrs("", false)) == expect(instrs("", true)));
+  }
+  SUBCASE("kept when a store through a pointer may write x") {
+    const std::string text = instrs("Mov(Reg(A) IndirectZpY(144) false) ", false);
+    CHECK(run(text) == expect(text));
+  }
+}
+
 TEST_CASE("redundant_compare keeps a compare of a subtraction's operands in the other order") {
   // The compare of `y` with `x` after `x - y` sets C from `y - x`.
   const std::string text =

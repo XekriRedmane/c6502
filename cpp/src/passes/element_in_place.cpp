@@ -361,7 +361,8 @@ bool writes_whole(const ir::Type_instruction& ins, const ir::Type_operand& t) {
 std::vector<std::size_t> sites(const ir::Function& fn, const SymbolAddrs& slots) {
   const auto& instrs = fn.instructions;
   const std::string prefix = local_slot_prefix(fn.name);
-  const NameSet taken = named_labels(instrs);
+  NameSet taken = named_labels(instrs);
+  taken.merge(asm_dead_store::collect_address_taken_names(instrs));
   std::vector<std::size_t> out;
   for (std::size_t i = 0; i + 2 < instrs.size(); ++i) {
     const auto& step = instrs[i];
@@ -389,12 +390,16 @@ std::vector<std::size_t> sites(const ir::Function& fn, const SymbolAddrs& slots)
 
 std::optional<std::vector<ir::Type_instruction>> rewrite_pair(
     const std::vector<ir::Type_instruction>& instrs, const std::vector<std::size_t>& indices,
-    const AsmContext& ctx, const SymbolAddrs& slots) {
+    const AsmContext& ctx, const SymbolAddrs& slots, const std::string& fn_name) {
   const ir::Type_operand t = rmw_dst(instrs[indices[0]]);
   const ir::Type_operand e = std::get<ir::Mov>(instrs[indices[0] + 2]).dst;
   const Pair pair{.t = t, .e = e, .ctx = ctx, .slots = slots};
   const LabelMap labels(instrs);
   const NameSet named = named_labels(instrs);
+  const NameSet taken = asm_dead_store::collect_address_taken_names(instrs);
+  const std::string prefix = local_slot_prefix(fn_name);
+  const MayAliasOptions options{
+      .zp_slot_symbols = &slots, .local_prefix = prefix, .address_taken = &taken};
   const auto facts = pair.facts(instrs, labels, named);
   auto holds_te = [&](std::size_t j) { return facts[j] && (*facts[j] & kTE) != 0; };
   std::vector<std::size_t> good;
@@ -428,7 +433,7 @@ std::optional<std::vector<ir::Type_instruction>> rewrite_pair(
     if (isa<ir::Phi, ir::FunctionPrologue, ir::AllocateStack, ir::DecimalArith>(ins)) {
       return std::nullopt;
     }
-    if (asm_dead_store::reads(ins, t, ctx, &slots, true)) {
+    if (reads_memory(ins, t, ctx, options)) {
       if (!holds_te(j) || !pair.rewritten(ins)) {
         return std::nullopt;
       }
@@ -512,7 +517,7 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
     }
   }
   for (const auto& [key, indices] : by_pair) {
-    if (auto out = rewrite_pair(instrs, indices, ctx, slots)) {
+    if (auto out = rewrite_pair(instrs, indices, ctx, slots, fn.name)) {
       fn.instructions = std::move(*out);
       return;
     }

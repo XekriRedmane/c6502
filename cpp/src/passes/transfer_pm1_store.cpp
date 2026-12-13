@@ -275,7 +275,7 @@ bool rewrite_pm1_stores(Instructions& instrs) {
 
 asm_ast::Program apply_transfer_pm1_store(asm_ast::Program prog,
                                           const AsmContext& ctx) {
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
+  const AsmContext inner = ctx.with_pointer_proof_of(prog);
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       rewrite_pm1_stores(fn->instructions);

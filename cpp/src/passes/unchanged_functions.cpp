@@ -2,8 +2,6 @@
 
 #include <utility>
 
-#include "passes/asm_aliasing.h"
-
 namespace c6502::passes {
 
 namespace ir = ::c6502::asm_ast;
@@ -77,11 +75,10 @@ ir::Program rewrite_functions(
   if (unchanged != nullptr && unchanged->unchanged(prog)) {
     return prog;
   }
-  NameSet proof = unreachable_by_pointer(prog);
+  const AsmContext inner = ctx.with_pointer_proof_of(prog);
   if (unchanged != nullptr) {
-    unchanged->start(proof);
+    unchanged->start(*inner.pointer_proof);
   }
-  const AsmContext inner = ctx.with_pointer_proof(std::move(proof));
   return rewrite_each(std::move(prog), unchanged,
                       [&](ir::Function& fn) { return rewrite(fn, inner); });
 }

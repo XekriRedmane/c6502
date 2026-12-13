@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+#include <optional>
 #include <set>
 #include <string_view>
 #include <vector>
@@ -74,6 +76,19 @@ bool moves_address(const asm_ast::Type_instruction& instr, const asm_ast::Type_o
 // `__local_F__*` or `__zpabi_F__*` of a function `F` defined in the
 // unit, unless another function's name could own it too.
 NameSet unreachable_by_pointer(const asm_ast::Program& prog);
+
+// Keeps the pointer proof of the last program it was given. Comparing
+// a program with the last one costs about a tenth of computing the
+// proof again.
+class PointerProofs {
+ public:
+  // Returns `unreachable_by_pointer(prog)`.
+  std::shared_ptr<const NameSet> of(const asm_ast::Program& prog);
+
+ private:
+  std::optional<asm_ast::Program> program_;
+  std::shared_ptr<const NameSet> proof_;
+};
 
 // The names a function's instructions call, take the address of, and
 // name in `Data` operands, which `unreachable_by_pointer` reads.

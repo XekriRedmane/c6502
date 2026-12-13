@@ -5,6 +5,7 @@
 
 #include "asm_text.h"
 #include "doctest.h"
+#include "passes/asm_aliasing.h"
 #include "passes/unchanged_functions.h"
 
 namespace {
@@ -117,4 +118,15 @@ TEST_CASE("rewrite_functions without a context skips the functions an earlier ru
   prog = two_functions(R"(Mov(ImmLabelLow("s" 0) Reg(A) false))");
   prog = rewrite_functions(std::move(prog), &memo, none);
   CHECK(seen == std::vector<std::string>{"g"});
+}
+
+TEST_CASE("PointerProofs gives the proof of the program it's given") {
+  c6502::passes::PointerProofs proofs;
+  ir::Program prog = two_functions();
+  const auto first = proofs.of(prog);
+  CHECK(*first == c6502::passes::unreachable_by_pointer(prog));
+  CHECK(*first == NameSet{"s"});
+  CHECK(proofs.of(prog).get() == first.get());
+  CHECK(proofs.of(two_functions(R"(Mov(ImmLabelLow("s" 0) Reg(A) false))"))->empty());
+  CHECK(*proofs.of(prog) == NameSet{"s"});
 }

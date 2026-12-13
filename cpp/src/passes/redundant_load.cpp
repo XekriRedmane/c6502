@@ -1626,7 +1626,7 @@ void Pass::rewrite_function(ir::Function& fn) {
 asm_ast::Program apply_redundant_load_elimination(asm_ast::Program prog,
                                                   const AsmContext& ctx,
                                                   const SymbolAddrs* zp_symbol_addrs) {
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
+  const AsmContext inner = ctx.with_pointer_proof_of(prog);
   Pass pass(inner, zp_symbol_addrs);
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {

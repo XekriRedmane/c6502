@@ -46,6 +46,7 @@
 #include "errors.h"
 #include "pass_order.h"
 #include "passes/adc_commute.h"
+#include "passes/asm_aliasing.h"
 #include "passes/and_sign_bit_branch.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_dump.h"
@@ -117,10 +118,12 @@ namespace c6502::passes {
 
 namespace ir = ::c6502::asm_ast;
 
-std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
+std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
                                       const SymbolAddrs* zp_slot_symbols,
                                       const SymbolAddrs* zp_global_symbols,
                                       const NameSet& noreturn) {
+  AsmContext ctx = outer;
+  ctx.proofs = std::make_shared<PointerProofs>();
   auto zp_cells = std::make_shared<SymbolAddrs>();
   if (zp_slot_symbols != nullptr) {
     *zp_cells = *zp_slot_symbols;

@@ -35,7 +35,9 @@
 //     from each are different bytes.
 //   * An indirect form and a `Data` name of the installed pointer proof
 //     don't alias. The proof is empty unless a pass installs one from
-//     `unreachable_by_pointer`.
+//     `unreachable_by_pointer`. Nor do an indirect form and a byte of the
+//     function's own `__local_` slots whose address it doesn't take,
+//     when the options name them.
 //   * Indirect and Indirect alias when their offsets are equal (both
 //     through DPTR).
 //   * IndirectZp and IndirectZp alias when they have the same base and
@@ -47,6 +49,28 @@
 //   * Indirect / IndirectY and Frame / Stack alias, since the program
 //     may pass `&local`, which points DPTR into the frame.
 //   * Anything else may alias.
+//
+// The locations of asm_effects.h other than an operand's byte follow
+// these rules.
+//
+//   * Any byte may alias every operand.
+//   * A call's bytes may alias every operand. A direct call's bytes,
+//     which are those of a call that isn't through `icall`, don't
+//     alias a `Data` byte of the caller's own `__local_` slots whose
+//     address it doesn't take, when the options name them, and a
+//     direct call's reads don't alias DPTR. The zero-page plan gives a
+//     function no byte that a function it calls uses, and a function
+//     called directly writes DPTR before it reads it. A call through
+//     `icall` reads DPTR, which holds the address it jumps to, and it
+//     isn't taken to leave the caller's slots alone, as in
+//     asm_dead_store.
+//   * The hardware stack, page 1, aliases an `IndexedData` operand and
+//     a `Data` byte only when the object has a fixed address in page 1.
+//     No object the compiler or the linker places is there, and no
+//     pointer the program forms points there, so the indirect forms,
+//     the frame, the soft stack, and zero page don't alias it.
+//   * Any byte of an object aliases what an `IndexedData` operand on it
+//     would alias.
 #include "passes/asm_aliasing.h"
 
 #include <algorithm>
@@ -54,6 +78,7 @@
 
 #include "passes/asm_operands.h"
 #include "passes/slot_prefix.h"
+#include "rtlib/helpers.h"
 
 namespace c6502::passes {
 
@@ -150,6 +175,15 @@ bool zp_bytes_alias(const ir::Data& a, const ir::Data& b, const AsmContext& ctx,
     return *addr_a == *addr_b;
   }
   return true;
+}
+
+// Returns whether `d` is a byte of the calling function's own
+// `__local_` slots whose address it doesn't take, when the options name
+// them. Only the function names its slots, so no pointer and no
+// function it calls reaches such a byte.
+bool own_private_slot(const ir::Data& d, const MayAliasOptions& options) {
+  return !options.local_prefix.empty() && options.address_taken != nullptr &&
+         d.name.starts_with(options.local_prefix) && !options.address_taken->contains(d.name);
 }
 
 }  // namespace
@@ -256,7 +290,11 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
       return false;
     }
   }
-  if (is_indirect(a) && db != nullptr && ctx.in_pointer_proof(db->name)) {
+  if (is_indirect(a) && db != nullptr &&
+      (ctx.in_pointer_proof(db->name) || own_private_slot(*db, options))) {
+    return false;
+  }
+  if (is_indirect(b) && da != nullptr && own_private_slot(*da, options)) {
     return false;
   }
   if (is_indirect(b) && da != nullptr && ctx.in_pointer_proof(da->name)) {
@@ -315,6 +353,122 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
     return false;
   }
   return true;
+}
+
+namespace {
+
+bool is_memory_operand(const ir::Type_operand& op) {
+  return isa<ir::Stack, ir::Frame, ir::Data, ir::Indirect, ir::IndirectY, ir::IndirectZp,
+             ir::IndirectZpY, ir::ZP, ir::Pseudo, ir::IndexedData>(op);
+}
+
+// Returns whether a fixed object's bytes from `name+offset` to 255
+// bytes past it (`span`) may reach page 1.
+bool fixed_in_page_one(const AsmContext& ctx, const std::string& name, asdl::Int offset,
+                       asdl::Int span) {
+  if (ctx.fixed == nullptr) {
+    return false;
+  }
+  const auto it = ctx.fixed->find(name);
+  if (it == ctx.fixed->end()) {
+    return false;
+  }
+  const asdl::Int lo = it->second + offset;
+  return lo <= 0x1FF && lo + span >= 0x100;
+}
+
+}  // namespace
+
+bool may_alias(const MemLoc& loc, const ir::Type_operand& op, const AsmContext& ctx,
+               const MayAliasOptions& options) {
+  if (!is_memory_operand(op)) {
+    return false;
+  }
+  using K = MemLoc::Kind;
+  switch (loc.kind) {
+    case K::kOperand:
+      return may_alias(loc.op, op, ctx, options);
+    case K::kObject: {
+      const auto& d = std::get<ir::Data>(loc.op);
+      return may_alias(ir::IndexedData{.name = d.name, .offset = 0, .index = ir::X{}}, op, ctx,
+                       options);
+    }
+    case K::kHardwareStack:
+      if (const auto* d = as<ir::Data>(op)) {
+        return fixed_in_page_one(ctx, d->name, d->offset, 0);
+      }
+      if (const auto* x = as<ir::IndexedData>(op)) {
+        return ctx.fixed == nullptr || !ctx.fixed->contains(x->name) ||
+               fixed_in_page_one(ctx, x->name, x->offset, 0xFF);
+      }
+      return isa<ir::Pseudo>(op);
+    case K::kCallRead:
+    case K::kCallWrite: {
+      const auto* d = as<ir::Data>(op);
+      if (d == nullptr) {
+        return true;
+      }
+      const bool direct = std::get<ir::Data>(loc.op).name != rtlib::kIcall;
+      if (direct && own_private_slot(*d, options)) {
+        return false;
+      }
+      return !(loc.kind == K::kCallRead && d->name == "DPTR" && direct);
+    }
+    case K::kAny:
+      return true;
+  }
+  return true;
+}
+
+bool writes_memory(const ir::Type_instruction& instr, const ir::Type_operand& op,
+                   const AsmContext& ctx, const MayAliasOptions& options) {
+  if (!is_memory_operand(op)) {
+    return false;
+  }
+  for (const MemLoc& w : memory_effects(instr).writes) {
+    if (may_alias(w, op, ctx, options)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool reads_memory(const ir::Type_instruction& instr, const ir::Type_operand& op,
+                  const AsmContext& ctx, const MayAliasOptions& options) {
+  if (!is_memory_operand(op)) {
+    return false;
+  }
+  for (const MemLoc& r : memory_effects(instr).reads) {
+    if (may_alias(r, op, ctx, options)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool moves_address(const ir::Type_instruction& instr, const ir::Type_operand& op,
+                   const AsmContext& ctx, const MayAliasOptions& options) {
+  Locs index = 0;
+  if (const auto* x = as<ir::IndexedData>(op)) {
+    index = loc_of(x->index);
+  } else if (isa<ir::IndirectY, ir::IndirectZpY>(op)) {
+    index = kLocY;
+  }
+  if ((effects(instr).writes & index) != 0) {
+    return true;
+  }
+  const std::vector<MemLoc> bases = address_bytes(op);
+  if (bases.empty()) {
+    return false;
+  }
+  for (const MemLoc& w : memory_effects(instr).writes) {
+    for (const MemLoc& b : bases) {
+      if (may_alias(w, b.op, ctx, options)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 std::vector<ir::Type_operand> instruction_operands(const ir::Type_instruction& ins) {

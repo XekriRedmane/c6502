@@ -81,10 +81,74 @@ bool is_x_indexed(const ir::Type_operand& op) {
   return d != nullptr && isa<ir::X>(d->index);
 }
 
+bool is_memory_operand(const ir::Type_operand& op) {
+  return is_memory(op) || isa<ir::IndexedData>(op);
+}
+
+ir::Type_operand data(const char* name, asdl::Int offset) {
+  return ir::Data{.name = name, .offset = offset};
+}
+
+// Returns the operand of the byte `k` bytes after the one `op` names,
+// as `shift_offset` in asm_emit.cpp does.
+ir::Type_operand shifted(const ir::Type_operand& op, asdl::Int k) {
+  switch (ir::kind(op)) {
+    case ir::Kind_operand::Frame:
+      return ir::Frame{.offset = std::get<ir::Frame>(op).offset + k};
+    case ir::Kind_operand::Stack:
+      return ir::Stack{.offset = std::get<ir::Stack>(op).offset + k};
+    case ir::Kind_operand::Data: {
+      const auto& d = std::get<ir::Data>(op);
+      return ir::Data{.name = d.name, .offset = d.offset + k};
+    }
+    case ir::Kind_operand::ZP: {
+      const auto& z = std::get<ir::ZP>(op);
+      return ir::ZP{.address = z.address, .offset = z.offset + k};
+    }
+    case ir::Kind_operand::Pseudo: {
+      const auto& p = std::get<ir::Pseudo>(op);
+      return ir::Pseudo{.name = p.name, .offset = p.offset + k};
+    }
+    default:
+      return op;
+  }
+}
+
+MemLoc hardware_stack() { return MemLoc{.kind = MemLoc::Kind::kHardwareStack}; }
+
 // The effects of a run of 6502 instructions, one added at a time in the
-// order the emitter writes them.
+// order the emitter writes them. The memory it reads and writes is
+// recorded in `mem` when that isn't null.
 class Code {
  public:
+  explicit Code(MemEffects* mem = nullptr) : mem_(mem) {}
+
+  // Records a read or a write of the memory operand `op` and the read of
+  // the bytes its address comes from. Does nothing for a register or an
+  // immediate.
+  void read_mem(const ir::Type_operand& op) {
+    if (mem_ != nullptr && is_memory_operand(op)) {
+      for (MemLoc& l : address_bytes(op)) {
+        add(mem_->reads, std::move(l));
+      }
+      add(mem_->reads, operand_loc(op));
+    }
+  }
+  void write_mem(const ir::Type_operand& op) {
+    if (mem_ != nullptr && is_memory_operand(op)) {
+      for (MemLoc& l : address_bytes(op)) {
+        add(mem_->reads, std::move(l));
+      }
+      add(mem_->writes, operand_loc(op));
+    }
+  }
+  void read_loc(MemLoc l) {
+    if (mem_ != nullptr) add(mem_->reads, std::move(l));
+  }
+  void write_loc(MemLoc l) {
+    if (mem_ != nullptr) add(mem_->writes, std::move(l));
+  }
+
   // One instruction that reads `reads`, writes `writes`, and, when it
   // writes N and Z, sets them from the register `nz` (0 for anything
   // else).
@@ -109,10 +173,12 @@ class Code {
   void load(Locs reg, const ir::Type_operand& src) {
     setup(src);
     op(index_of(src), reg | kLocNZ, reg);
+    read_mem(src);
   }
   void store(Locs reg, const ir::Type_operand& dst) {
     setup(dst);
     op(reg | index_of(dst), 0, 0);
+    write_mem(dst);
   }
   // An `ADC`, `SBC`, `AND`, `ORA`, `EOR`, or `CMP` of `src` into A, from
   // `acc_arith_src`, which reads `reads` besides and writes `writes`.
@@ -124,6 +190,7 @@ class Code {
     }
     setup(src);
     op(reads | index_of(src), writes, nz);
+    read_mem(src);
   }
   void invalid() { invalid_ = true; }
   Effects done() const {
@@ -132,10 +199,22 @@ class Code {
     }
     return e_;
   }
+  void done_memory() {
+    if (invalid_ && mem_ != nullptr) {
+      *mem_ = MemEffects{.reads = {MemLoc{}}, .writes = {MemLoc{}}};
+    }
+  }
 
  private:
+  static void add(std::vector<MemLoc>& out, MemLoc l) {
+    if (std::find(out.begin(), out.end(), l) == out.end()) {
+      out.push_back(std::move(l));
+    }
+  }
+
   Effects e_;
   bool invalid_ = false;
+  MemEffects* mem_;
 };
 
 // `Emitter::mov`, case for case and in its order.
@@ -223,6 +302,8 @@ void shift(Code& code, const ir::Type_operand& dst, bool rotate) {
     code.op(kLocA | c, kLocA | kLocNZ | kLocC, kLocA);
   } else if (is_absolute(dst) || is_x_indexed(dst)) {
     code.op(c | index_of(dst), kLocNZ | kLocC, 0);
+    code.read_mem(dst);
+    code.write_mem(dst);
   } else if (isa<ir::Stack, ir::Frame>(dst)) {
     code.load(kLocA, dst);
     code.op(kLocA | c, kLocA | kLocNZ | kLocC, kLocA);
@@ -239,6 +320,8 @@ void step(Code& code, const ir::Type_operand& dst) {
     code.op(r, r | kLocNZ, r);
   } else if (is_absolute(dst) || is_x_indexed(dst)) {
     code.op(index_of(dst), kLocNZ, 0);
+    code.read_mem(dst);
+    code.write_mem(dst);
   } else {
     code.invalid();
   }
@@ -262,12 +345,14 @@ void compare(Code& code, const ir::Type_operand& left, const ir::Type_operand& r
     if (isa<ir::Indirect>(right)) {
       code.setup(right);
       code.op(kLocA, kLocNZ | kLocC, nz);
+      code.read_mem(right);
       return;
     }
     code.acc(right, kLocA, kLocNZ | kLocC, nz);
     return;
   }
   code.op(r, kLocNZ | kLocC, nz);
+  code.read_mem(right);
 }
 
 // `Emitter::load_address`: the address's low byte, then its high byte.
@@ -280,16 +365,19 @@ void load_address(Code& code, const ir::Type_operand& src, const ir::Type_operan
   if (isa<ir::Data>(src)) {
     for (int k = 0; k < 2; ++k) {
       code.op(0, kLocA | kLocNZ, kLocA);
-      code.store(kLocA, dst);
+      code.store(kLocA, shifted(dst, k));
     }
     return;
   }
   if (isa<ir::Frame, ir::Pseudo>(src)) {
     code.op(0, kLocC, 0);
     for (int k = 0; k < 2; ++k) {
+      // `LDA FP+k`. A `Pseudo` whose address is taken becomes a frame
+      // slot.
       code.op(0, kLocA | kLocNZ, kLocA);
+      code.read_loc(operand_loc(data("FP", k)));
       code.op(kLocA | kLocC, kLocA | kLocNZ | kLocC | kLocV, kLocA);
-      code.store(kLocA, dst);
+      code.store(kLocA, shifted(dst, k));
     }
     return;
   }
@@ -303,26 +391,56 @@ void prologue(Code& code, const ir::FunctionPrologue& p) {
   if (p.arg_bytes + p.local_bytes == 0) {
     return;
   }
-  const ir::Type_operand data = ir::Data{.name = "SSP", .offset = 0};
-  const ir::Type_operand stack = ir::Stack{.offset = 1};
+  // The code lowers SSP by `drop` and makes FP equal to it, so a byte it
+  // stores through either is the byte `drop` below that offset from SSP
+  // on entry.
+  const asdl::Int drop = p.local_bytes + 2;
   code.op(0, kLocC, 0);
   for (int k = 0; k < 2; ++k) {
-    code.load(kLocA, data);
+    code.load(kLocA, data("SSP", k));
     code.op(kLocA | kLocC, kLocA | kLocNZ | kLocC | kLocV, kLocA);
-    code.store(kLocA, data);
+    code.store(kLocA, data("SSP", k));
   }
   for (int k = 0; k < 2; ++k) {
-    code.load(kLocA, data);
-    code.store(kLocA, stack);
+    code.load(kLocA, data("FP", k));
+    code.store(kLocA, ir::Stack{.offset = p.local_bytes + 1 + k - drop});
   }
   for (int k = 0; k < 2; ++k) {
-    code.load(kLocA, data);
-    code.store(kLocA, data);
+    code.load(kLocA, data("SSP", k));
+    code.store(kLocA, data("FP", k));
   }
-  for (std::size_t k = 0; k < p.callee_saved_addrs.size(); ++k) {
-    code.load(kLocA, data);
-    code.store(kLocA, ir::Frame{.offset = 1});
+  for (std::size_t i = 0; i < p.callee_saved_addrs.size(); ++i) {
+    code.load(kLocA, ir::ZP{.address = p.callee_saved_addrs[i], .offset = 0});
+    code.store(kLocA, ir::Stack{.offset = static_cast<asdl::Int>(i) + 1 - drop});
   }
+}
+
+// The memory of `Ret`'s teardown (`ret` in asm_to_asm2.cpp) and its
+// `RTS`. `effects` leaves the teardown's registers out.
+void ret_memory(Code& code, const ir::Ret& r) {
+  const auto rts = [&] { code.read_loc(hardware_stack()); };
+  if (r.arg_bytes + r.local_bytes == 0) {
+    rts();
+    return;
+  }
+  if (r.save_a || r.save_x || r.save_y || r.save_c) {
+    code.write_loc(hardware_stack());
+    code.read_loc(hardware_stack());
+  }
+  for (std::size_t i = 0; i < r.callee_saved_addrs.size(); ++i) {
+    code.read_mem(ir::Frame{.offset = static_cast<asdl::Int>(i) + 1});
+    code.write_mem(ir::ZP{.address = r.callee_saved_addrs[i], .offset = 0});
+  }
+  for (int k = 0; k < 2; ++k) {
+    code.read_mem(data("FP", k));
+    code.write_mem(data("SSP", k));
+  }
+  for (int k = 0; k < 2; ++k) {
+    code.read_mem(ir::Frame{.offset = r.local_bytes + 1 + k});
+  }
+  code.write_mem(data("FP", 1));
+  code.write_mem(data("FP", 0));
+  rts();
 }
 
 // `SED`, a `CLC` or `SEC`, an `LDA`, `ADC` or `SBC`, and `STA` per byte,
@@ -337,10 +455,9 @@ void decimal(Code& code, const ir::DecimalArith& d) {
   }
 }
 
-}  // namespace
-
-Effects effects(const ir::Type_instruction& instr) {
-  Code code;
+// Adds the code of `instr` to `code`, in the order the emitter writes
+// it.
+void describe(const ir::Type_instruction& instr, Code& code) {
   using K = ir::Kind_instruction;
   switch (ir::kind(instr)) {
     case K::Mov: {
@@ -397,6 +514,7 @@ Effects effects(const ir::Type_instruction& instr) {
     case K::BitTest:
       if (is_absolute(std::get<ir::BitTest>(instr).src)) {
         code.op(kLocA, kLocNZ | kLocV, 0);
+        code.read_mem(std::get<ir::BitTest>(instr).src);
       } else {
         code.invalid();
       }
@@ -422,6 +540,7 @@ Effects effects(const ir::Type_instruction& instr) {
     case K::Push:
       if (loc_of(std::get<ir::Push>(instr).src) == kLocA) {
         code.op(kLocA, 0, 0);
+        code.write_loc(hardware_stack());
       } else {
         code.invalid();
       }
@@ -429,6 +548,7 @@ Effects effects(const ir::Type_instruction& instr) {
     case K::Pop:
       if (loc_of(std::get<ir::Pop>(instr).dst) == kLocA) {
         code.op(0, kLocA | kLocNZ, kLocA);
+        code.read_loc(hardware_stack());
       } else {
         code.invalid();
       }
@@ -452,6 +572,10 @@ Effects effects(const ir::Type_instruction& instr) {
         writes |= kLocY;
       }
       code.op(names_loc(c.reg_args), writes, 0);
+      // The `JSR` and the function it calls.
+      const ir::Type_operand callee = ir::Data{.name = c.name, .offset = 0};
+      code.read_loc(MemLoc{.kind = MemLoc::Kind::kCallRead, .op = callee});
+      code.write_loc(MemLoc{.kind = MemLoc::Kind::kCallWrite, .op = callee});
       break;
     }
     case K::Jump:
@@ -462,6 +586,7 @@ Effects effects(const ir::Type_instruction& instr) {
       code.op((r.save_a ? kLocA : 0) | (r.save_x ? kLocX : 0) | (r.save_y ? kLocY : 0) |
                   (r.save_c ? kLocC : 0),
               0, 0);
+      code.read_loc(hardware_stack());
       break;
     }
     case K::Ret: {
@@ -469,6 +594,7 @@ Effects effects(const ir::Type_instruction& instr) {
       code.op((r.save_a ? kLocA : 0) | (r.save_x ? kLocX : 0) | (r.save_y ? kLocY : 0) |
                   (r.save_c ? kLocC : 0),
               0, 0);
+      ret_memory(code, r);
       break;
     }
     case K::FunctionPrologue:
@@ -477,6 +603,10 @@ Effects effects(const ir::Type_instruction& instr) {
     case K::AllocateStack:
       if (std::get<ir::AllocateStack>(instr).bytes != 0) {
         code.op(0, kLocA | kLocNZ | kLocC | kLocV, kLocA);
+        for (int k = 0; k < 2; ++k) {
+          code.read_mem(data("SSP", k));
+          code.write_mem(data("SSP", k));
+        }
       }
       break;
     case K::DecimalArith:
@@ -484,10 +614,14 @@ Effects effects(const ir::Type_instruction& instr) {
       break;
     case K::JumpTable: {
       // `ASL; TAY` (`TAX`), then loads of A pushed for the `RTS`.
-      const Locs index = std::get<ir::JumpTable>(instr).index == "X" ? kLocX : kLocY;
+      const auto& t = std::get<ir::JumpTable>(instr);
+      const Locs index = t.index == "X" ? kLocX : kLocY;
       code.op(kLocA, kLocA | kLocNZ | kLocC, kLocA);
       code.transfer(kLocA, index);
       code.op(index, kLocA | kLocNZ, kLocA);
+      code.read_loc(MemLoc{.kind = MemLoc::Kind::kObject, .op = data(t.table.c_str(), 0)});
+      code.write_loc(hardware_stack());
+      code.read_loc(hardware_stack());
       break;
     }
     case K::Phi: {
@@ -495,8 +629,10 @@ Effects effects(const ir::Type_instruction& instr) {
       Locs reads = 0;
       for (const auto& arg : p.args) {
         reads |= loc_of(std::get<ir::AsmPhiArg>(arg).source);
+        code.read_mem(std::get<ir::AsmPhiArg>(arg).source);
       }
       code.op(reads, loc_of(p.dst), 0);
+      code.write_mem(p.dst);
       break;
     }
     case K::StackPointerToX:
@@ -511,14 +647,69 @@ Effects effects(const ir::Type_instruction& instr) {
                      ir::Data{.name = "SSP", .offset = 0});
       }
       break;
+    case K::JumpIndirect: {
+      // `JMP (src)` reads the target's address from `src` and the byte
+      // after it.
+      const auto& src = std::get<ir::JumpIndirect>(instr).src;
+      code.read_mem(src);
+      code.read_mem(shifted(src, 1));
+      break;
+    }
     case K::Label:
     case K::Branch:
-    case K::JumpIndirect:
     case K::SetDecimal:
     case K::ClearDecimal:
       break;
   }
+}
+
+}  // namespace
+
+Effects effects(const ir::Type_instruction& instr) {
+  Code code;
+  describe(instr, code);
   return code.done();
+}
+
+MemEffects memory_effects(const ir::Type_instruction& instr) {
+  MemEffects out;
+  Code code(&out);
+  describe(instr, code);
+  code.done_memory();
+  return out;
+}
+
+MemLoc operand_loc(const ir::Type_operand& op) {
+  if (const auto* z = as<ir::ZP>(op)) {
+    return MemLoc{.kind = MemLoc::Kind::kOperand,
+                  .op = ir::ZP{.address = z->address + z->offset, .offset = 0}};
+  }
+  return MemLoc{.kind = MemLoc::Kind::kOperand, .op = op};
+}
+
+std::vector<MemLoc> address_bytes(const ir::Type_operand& op) {
+  const auto pair = [](const char* name) {
+    return std::vector<MemLoc>{operand_loc(data(name, 0)), operand_loc(data(name, 1))};
+  };
+  switch (ir::kind(op)) {
+    case ir::Kind_operand::Frame:
+      return pair("FP");
+    case ir::Kind_operand::Stack:
+      return pair("SSP");
+    case ir::Kind_operand::Indirect:
+    case ir::Kind_operand::IndirectY:
+      return pair("DPTR");
+    case ir::Kind_operand::IndirectZp:
+    case ir::Kind_operand::IndirectZpY: {
+      const auto* p = as<ir::IndirectZp>(op);
+      const asdl::Int a = p != nullptr ? p->address : std::get<ir::IndirectZpY>(op).address;
+      // `(zp),Y` reads the pointer's high byte from `zp+1` in page 0.
+      return {operand_loc(ir::ZP{.address = a, .offset = 0}),
+              operand_loc(ir::ZP{.address = (a + 1) & 0xFF, .offset = 0})};
+    }
+    default:
+      return {};
+  }
 }
 
 bool writes_a(const ir::Type_instruction& instr) { return (effects(instr).writes & kLocA) != 0; }

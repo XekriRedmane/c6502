@@ -238,8 +238,8 @@ Word select(const Bit& c, const Word& t, const Word& f) {
   return out;
 }
 
-Machine::Machine(std::string code, std::uint16_t origin)
-    : previous_(current), code_(std::move(code)), origin_(origin) {
+Machine::Machine(std::string code, std::uint16_t origin, bool fixed_code)
+    : previous_(current), code_(std::move(code)), origin_(origin), fixed_code_(fixed_code) {
   current = &bdd_;
   start();
 }
@@ -286,20 +286,24 @@ Byte Machine::read(const Word& addr) {
   std::uint16_t k = 0;
   if (addr.known(k) && k >= origin_ && k - origin_ < code_.size()) {
     value = Byte(static_cast<std::uint8_t>(code_[k - origin_]));
+    if (fixed_code_) return value;
   } else {
-    const auto it = std::find_if(loads_.begin(), loads_.end(),
-                                 [&](const auto& l) { return l.first.b == addr.b; });
-    if (it != loads_.end()) {
-      value = it->second;
-    } else {
-      value = fresh(Source::kMemory, support_of(addr));
-      loads_.emplace_back(addr, value);
-    }
+    value = initial(addr);
+    reads_.push_back(addr);
   }
   for (const Write& w : writes_) {
     const Bit same = addr == w.addr;
     if (same.n != kFalse) value = Byte(select(same, w.value, value));
   }
+  return value;
+}
+
+Byte Machine::initial(const Word& addr) {
+  const auto it =
+      std::find_if(loads_.begin(), loads_.end(), [&](const auto& l) { return l.first.b == addr.b; });
+  if (it != loads_.end()) return it->second;
+  const Byte value = fresh(Source::kMemory, support_of(addr));
+  loads_.emplace_back(addr, value);
   return value;
 }
 
@@ -346,6 +350,7 @@ std::vector<Outcome> Machine::run_all(int step_limit) {
     next_choice_ = 0;
     cond_ = kTrue;
     writes_.clear();
+    reads_.clear();
     a = a0_;
     x = x0_;
     y = y0_;
@@ -358,7 +363,7 @@ std::vector<Outcome> Machine::run_all(int step_limit) {
       ++pc;
       sim::Core<Machine>::execute(*this, op);
     }
-    out.push_back({cond_, a, x, y, sp, p, writes_});
+    out.push_back({cond_, a, x, y, sp, p, writes_, reads_});
   }
   return out;
 }

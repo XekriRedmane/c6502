@@ -9,6 +9,7 @@
 #pragma once
 
 #include <cstdint>
+#include <vector>
 
 #include "asm_ast.h"
 
@@ -70,5 +71,70 @@ bool writes_y(const asm_ast::Type_instruction& instr);
 // before. An instruction that writes neither N nor Z keeps the answer,
 // unless it writes the register.
 bool nz_from_after(const asm_ast::Type_instruction& instr, Locs reg, bool before);
+
+// Bytes of memory that the code of an instruction reads or writes.
+// Each location is given by the state at the instruction's start, so a
+// `Frame` byte is FP plus its offset for the value FP has before the
+// code runs, even where the code moves FP.
+struct MemLoc {
+  enum class Kind : std::uint8_t {
+    // The byte `op` names, which is a `Data`, `Pseudo`, `ZP`, `Frame`,
+    // `Stack`, `Indirect`, `IndirectY`, `IndirectZp`, or `IndirectZpY`
+    // operand, or the byte an `IndexedData` operand reaches with the
+    // index register's value at the start. A `ZP` byte has its offset
+    // folded into its address, so `ZP($80)+1` and `ZP($81)` are written
+    // alike. A `Frame` byte is FP plus the offset and a `Stack` byte SSP
+    // plus the offset, so a negative offset names a byte below them.
+    kOperand,
+    // Any byte of the object that `op`, a `Data`, names.
+    kObject,
+    // A byte of the hardware stack, page 1.
+    kHardwareStack,
+    // A byte that a called function may read. That is any byte but the
+    // caller's own `__local_` slots whose address it doesn't take, and
+    // but DPTR when the call isn't through `icall`, since a function
+    // called directly doesn't read DPTR before writing it.
+    kCallRead,
+    // A byte that a called function may write: any byte but the
+    // caller's own `__local_` slots whose address it doesn't take.
+    kCallWrite,
+    // Any byte.
+    kAny,
+  };
+  Kind kind = Kind::kAny;
+  asm_ast::Type_operand op = asm_ast::Imm{};
+
+  bool operator==(const MemLoc&) const = default;
+};
+
+// The memory the code of an instruction reads and writes, from its
+// start until control reaches the next instruction or leaves the
+// function. A `Call` takes in the called function, which runs before
+// control comes back. A `Jump` out of the function, a `Return`, and a
+// `Ret` leave the function, so the bytes that the code after them reads
+// aren't listed. A pass that follows control flow takes those from
+// where the control goes, as it does at a return.
+struct MemEffects {
+  // The bytes read, including the hidden ones: FP for a `Frame` byte,
+  // SSP for a `Stack` byte, DPTR for `Indirect` and `IndirectY`, and the
+  // pointer's two zero-page bytes for `IndirectZp` and `IndirectZpY`.
+  std::vector<MemLoc> reads;
+  std::vector<MemLoc> writes;
+};
+
+// Returns the memory effects of `instr`. An operand form the emitter
+// rejects counts as reading and writing any byte, as `effects` counts
+// it as reading and writing every register.
+MemEffects memory_effects(const asm_ast::Type_instruction& instr);
+
+// Returns the bytes that the address of the memory operand `op` is
+// read from, such as FP for a `Frame` byte, and none for a byte with a
+// fixed address. The index register of an `IndexedData`, `IndirectY`,
+// or `IndirectZpY` operand is a register that `effects` follows.
+std::vector<MemLoc> address_bytes(const asm_ast::Type_operand& op);
+
+// Returns the location of the byte the memory operand `op` names, with
+// a `ZP` operand's offset folded into its address.
+MemLoc operand_loc(const asm_ast::Type_operand& op);
 
 }  // namespace c6502::passes

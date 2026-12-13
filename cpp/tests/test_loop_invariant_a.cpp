@@ -160,6 +160,13 @@ TEST_CASE("loop_invariant_a leaves loops it can't rewrite") {
     const Instrs instrs = search_loop({ir::Inc{.dst = kKey}});
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a store through a pointer in the loop") {
+    // The pointer may point at the key.
+    const Instrs instrs = search_loop(
+        {ir::Mov{.src = ir::Imm{.value = 0}, .dst = ir::IndirectZpY{.address = 144},
+                 .is_volatile = false}});
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("a call in the loop") {
     const Instrs instrs = search_loop({ir::Call{.name = "g"}});
     CHECK(run(instrs) == instrs);

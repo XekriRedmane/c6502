@@ -44,7 +44,7 @@
 //   Branch(EQ|NE, _)`, with `k` a `Data` / `ZP` operand and `x` an
 //   operand CMP can address.
 // - No instruction in the range writes anything that may alias `k`
-//   (`may_alias`), and the range has no `Call`.
+//   (`writes_memory`), and the range has no `Call`.
 // - A reload on a taken branch edge P -> S needs a new label in front
 //   of S's label. That's only possible when the instruction before S's
 //   label never falls through (a `Jump`, `Return`, or `Ret`), so the
@@ -76,8 +76,6 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
-#include "passes/asm_operands.h"
-#include "passes/decimal_arith.h"
 
 namespace c6502::passes {
 
@@ -114,37 +112,6 @@ const std::string* target(const ir::Type_instruction& instr) {
 bool touches_a(const ir::Type_instruction& instr) {
   const Effects e = effects(instr);
   return ((e.reads | e.writes) & kLocA) != 0;
-}
-
-std::vector<ir::Type_operand> written_memory(const ir::Type_instruction& instr) {
-  if (const auto* da = as<ir::DecimalArith>(instr)) {
-    return decimal_arith::writes(*da);
-  }
-  // A `LoadAddress` writes the two bytes of a pointer, from `dst` on.
-  if (const auto* la = as<ir::LoadAddress>(instr)) {
-    if (const auto* d = as<ir::Data>(la->dst)) {
-      return {la->dst, ir::Data{.name = d->name, .offset = d->offset + 1}};
-    }
-    if (const auto* z = as<ir::ZP>(la->dst)) {
-      return {la->dst, ir::ZP{.address = z->address, .offset = z->offset + 1}};
-    }
-    if (const auto* f = as<ir::Frame>(la->dst)) {
-      return {la->dst, ir::Frame{.offset = f->offset + 1}};
-    }
-    if (const auto* s = as<ir::Stack>(la->dst)) {
-      return {la->dst, ir::Stack{.offset = s->offset + 1}};
-    }
-    return {la->dst};
-  }
-  if (isa<ir::Mov, ir::Pop, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft,
-          ir::LogicalShiftRight, ir::RotateLeft, ir::RotateRight>(instr)) {
-    const ir::Type_operand& dst = *dst_operand(instr);
-    if (isa<ir::Reg>(dst)) {
-      return {};
-    }
-    return {dst};
-  }
-  return {};
 }
 
 std::optional<std::size_t> find_label(const LabelIndex& label_at, const std::string& name) {
@@ -255,10 +222,8 @@ std::optional<InstrList> try_loop(const InstrList& instrs, std::size_t h, std::s
     if (isa<ir::Call, ir::FunctionPrologue, ir::AllocateStack, ir::Ret>(ins)) {
       return std::nullopt;
     }
-    for (const auto& w : written_memory(ins)) {
-      if (may_alias(w, k, ctx, alias_options)) {
-        return std::nullopt;
-      }
+    if (writes_memory(ins, k, ctx, alias_options)) {
+      return std::nullopt;
     }
   }
 

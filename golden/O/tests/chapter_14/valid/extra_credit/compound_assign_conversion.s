@@ -2,11 +2,7 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
-__local_main__2	EQU	$82
-__local_main__3	EQU	$83
-__local_main__4	EQU	$84
 __local_main__6	EQU	$86
 __local_main__7	EQU	$87
 __local_main__8	EQU	$88
@@ -59,42 +55,28 @@ main:
    LDA   #$40
    STA   HARGS+15
    JSR   dmul
-   LDA   HARGS+17
-   TAX
-   LDA   HARGS+18
-   PHA
-   LDA   HARGS+19
-   STA   __local_main__4
-   LDA   HARGS+20
-   STA   __local_main__3
-   LDA   HARGS+21
-   STA   __local_main__2
-   LDA   HARGS+22
-   STA   __local_main__1
-   LDA   HARGS+23
-   STA   __local_main__0
    LDA   HARGS+16
    LDY   #$00
    STA   (__local_main__8),Y
-   TXA
+   LDA   HARGS+17
    INY
    STA   (__local_main__8),Y
-   PLA
+   LDA   HARGS+18
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__4
+   LDA   HARGS+19
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__3
+   LDA   HARGS+20
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__2
+   LDA   HARGS+21
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__1
+   LDA   HARGS+22
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__0
+   LDA   HARGS+23
    INY
    STA   (__local_main__8),Y
    LDA   __local_main__d+7
@@ -143,12 +125,13 @@ main:
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
-   LDA   HARGS+13
-   LDY   #$01
-   STA   (__local_main__6),Y
    LDA   HARGS+12
-   DEY
+   LDY   #$00
    STA   (__local_main__6),Y
+   LDA   HARGS+13
+   INY
+   STA   (__local_main__6),Y
+   DEY
    LDA   (__local_main__6),Y
    STA   __local_main__1
    INY

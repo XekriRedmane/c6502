@@ -44,11 +44,11 @@ main:
    STA   HARGS+2
    STY   HARGS+3
    JSR   sdivmod16
-   LDA   HARGS+5
-   LDY   #$01
-   STA   (__local_main__6),Y
    LDA   HARGS+4
-   DEY
+   LDY   #$00
+   STA   (__local_main__6),Y
+   LDA   HARGS+5
+   INY
    STA   (__local_main__6),Y
    LDA   __local_main__x+1
    BNE   .jcmp_skip@4
@@ -60,6 +60,7 @@ main:
    LDA   #$05
    RTS
 .if_end@4:
+   DEY
    LDA   (__local_main__6),Y
    STA   HARGS
    INY
@@ -70,11 +71,11 @@ main:
    LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   HARGS+7
-   LDY   #$01
-   STA   (__local_main__6),Y
    LDA   HARGS+6
-   DEY
+   LDY   #$00
+   STA   (__local_main__6),Y
+   LDA   HARGS+7
+   INY
    STA   (__local_main__6),Y
    LDA   __local_main__x+1
    BNE   .jcmp_skip@5

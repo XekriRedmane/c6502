@@ -38,7 +38,6 @@ __local_f20__p21_1	EQU	$92
 __local_f20__0	EQU	$93
 __local_f20__1	EQU	$94
 __local_f20__i27	EQU	$95
-__local_f20__2	EQU	$96
 __local_mix__2	EQU	$9A
 
 ; @zp-link-meta-begin
@@ -441,12 +440,6 @@ f20:
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
-   LDA   HARGS+8
-   STA   __local_f20__2
-   LDA   HARGS+9
-   STA   __local_f20__i27
-   LDA   HARGS+10
-   TAX
    LDA   HARGS+11
    AND   #$01
    EOR   #$01
@@ -455,19 +448,19 @@ f20:
    LDA   HARGS+8
    LDY   #$00
    STA   (__zpabi_f20__pp23_0),Y
-   LDA   __local_f20__i27
+   LDA   HARGS+9
    INY
    STA   (__zpabi_f20__pp23_0),Y
-   TXA
+   LDA   HARGS+10
    INY
    STA   (__zpabi_f20__pp23_0),Y
    LDA   __local_f20__0
    INY
    STA   (__zpabi_f20__pp23_0),Y
    LDA   #$7F
-   ORA   __local_f20__2
+   ORA   HARGS+8
    STA   z4
-   LDA   __local_f20__i27
+   LDA   HARGS+9
    STA   z4+1
    LDA   #$01
    STA   __local_f20__i27

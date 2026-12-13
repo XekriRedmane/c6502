@@ -768,14 +768,13 @@ f10:
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
-   STA   __local_f10__1
    LDY   #$00
    STA   (gp8),Y
    LDA   HARGS+5
    INY
    STA   (gp8),Y
    LDA   __zpabi_f10__p11_0
-   ORA   __local_f10__1
+   ORA   HARGS+4
    RTS
 .switch@2_break:
    LDA   __local_f10__w18

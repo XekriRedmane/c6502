@@ -667,42 +667,28 @@ test_static:
    LDA   __local_test_static__0
    STA   HARGS+7
    JSR   dadd
-   LDA   HARGS+17
-   TAX
-   LDA   HARGS+18
-   PHA
-   LDA   HARGS+19
-   STA   __local_test_static__4
-   LDA   HARGS+20
-   STA   __local_test_static__3
-   LDA   HARGS+21
-   STA   __local_test_static__2
-   LDA   HARGS+22
-   STA   __local_test_static__1
-   LDA   HARGS+23
-   STA   __local_test_static__0
    LDA   HARGS+16
    LDY   #$00
    STA   (@16.stat_ptr),Y
-   TXA
+   LDA   HARGS+17
    INY
    STA   (@16.stat_ptr),Y
-   PLA
+   LDA   HARGS+18
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__4
+   LDA   HARGS+19
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__3
+   LDA   HARGS+20
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__2
+   LDA   HARGS+21
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__1
+   LDA   HARGS+22
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__0
+   LDA   HARGS+23
    INY
    STA   (@16.stat_ptr),Y
    LDA   #$7F
@@ -777,22 +763,16 @@ test_static:
    DEX
    BPL   .test_static@reroll@8
    JSR   d2l
-   LDA   HARGS+9
-   TAX
-   LDA   HARGS+10
-   PHA
-   LDA   HARGS+11
-   STA   __local_test_static__0
    LDA   HARGS+8
    LDY   #$09
    STA   (@16.stat_ptr),Y
-   TXA
+   LDA   HARGS+9
    INY
    STA   (@16.stat_ptr),Y
-   PLA
+   LDA   HARGS+10
    INY
    STA   (@16.stat_ptr),Y
-   LDA   __local_test_static__0
+   LDA   HARGS+11
    INY
    STA   (@16.stat_ptr),Y
    LDA   #<@17.chr

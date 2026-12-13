@@ -13,7 +13,6 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
-#include "passes/zp_slot_naming.h"
 
 namespace c6502::passes {
 
@@ -306,13 +305,11 @@ class Pass {
       : ctx_(ctx),
         slots_(zp_slot_symbols != nullptr ? *zp_slot_symbols : SymbolAddrs{}),
         runtime_(runtime_zp_addrs(ctx)),
-        unaliased_statics_(collect_unaliased_statics(prog)) {}
+        proof_ctx_(ctx.with_pointer_proof(unreachable_by_pointer(prog))) {}
 
   void rewrite_function(ir::Function& fn) const;
 
  private:
-  static NameSet collect_unaliased_statics(const ir::Program& prog);
-
   void rewrite_uses(InstrVec& out, const std::string& fn_name) const;
   std::vector<std::size_t> eligible_uses(const InstrVec& out, std::size_t i,
                                          const ir::Type_operand& recomp,
@@ -322,8 +319,6 @@ class Pass {
                  std::size_t def_idx, std::size_t use_idx) const;
   bool pointer_unchanged(const ir::Type_operand& recomp, const InstrVec& instrs,
                          std::size_t def_idx, std::size_t use_idx) const;
-  bool store_may_reach(const ir::Type_operand& dst,
-                       const ir::Type_operand& recomp) const;
   bool is_zero_page_name(const std::string& name) const;
   bool costs_more(const ir::Type_operand& recomp, const std::string& local_name) const;
   bool store_dies(const InstrVec& instrs, const std::vector<std::size_t>& uses,
@@ -335,56 +330,10 @@ class Pass {
   const AsmContext& ctx_;
   SymbolAddrs slots_;
   SymbolAddrs runtime_;
-  // The internal statics whose address the unit never takes, which no
-  // store through a pointer can reach.
-  NameSet unaliased_statics_;
+  // The context with the unit's pointer proof installed, for the alias
+  // query.
+  AsmContext proof_ctx_;
 };
-
-NameSet Pass::collect_unaliased_statics(const ir::Program& prog) {
-  NameSet statics;
-  NameSet taken;
-  for (const auto& tl : prog.top_level) {
-    if (const auto* sv = as<ir::StaticVariable>(tl)) {
-      if (!sv->is_global) {
-        statics.insert(sv->name);
-      }
-      for (const auto& init : sv->init) {
-        if (const auto* a = as<ir::AddressInit>(init)) {
-          taken.insert(a->name);
-        } else if (const auto* b = as<ir::AddressByteInit>(init)) {
-          taken.insert(b->name);
-        }
-      }
-    } else if (const auto* fn = as<ir::Function>(tl)) {
-      for (const auto& instr : fn->instructions) {
-        if (const auto* la = as<ir::LoadAddress>(instr)) {
-          if (const auto* d = as<ir::Data>(la->src)) {
-            taken.insert(d->name);
-          }
-        }
-        const auto visit = [&](const ir::Type_operand& op) {
-          if (const auto* lo = as<ir::ImmLabelLow>(op)) {
-            taken.insert(lo->name);
-          } else if (const auto* hi = as<ir::ImmLabelHigh>(op)) {
-            taken.insert(hi->name);
-          }
-        };
-        if (const auto* phi = as<ir::Phi>(instr)) {
-          visit(phi->dst);
-        } else {
-          for_each_operand<true>(instr, visit);
-        }
-      }
-    }
-  }
-  NameSet out;
-  for (const auto& name : statics) {
-    if (taken.find(name) == taken.end()) {
-      out.insert(name);
-    }
-  }
-  return out;
-}
 
 bool Pass::is_zero_page_name(const std::string& name) const {
   auto it = slots_.find(name);
@@ -511,41 +460,6 @@ bool Pass::store_dies(const InstrVec& instrs, const std::vector<std::size_t>& us
   return escaped.find(local_name) == escaped.end();
 }
 
-bool Pass::store_may_reach(const ir::Type_operand& dst,
-                           const ir::Type_operand& recomp) const {
-  const auto* idx = as<ir::IndexedData>(dst);
-  if (isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(dst) ||
-      (idx != nullptr && idx->name.empty())) {
-    const std::string& name = operand_name(recomp);
-    return name.empty() || unaliased_statics_.find(name) == unaliased_statics_.end();
-  }
-  // Each byte of a zp_abi parameter has a slot symbol of its own, and an
-  // access through the first byte's name, with an offset or an index,
-  // reaches the others, which `may_alias` works out.
-  if (isa<ir::Data, ir::IndexedData>(dst)) {
-    const std::string& name = operand_name(dst);
-    return name.starts_with("__zpabi_") && name != operand_name(recomp) &&
-           slot_owner_prefix(name) == slot_owner_prefix(operand_name(recomp)) &&
-           may_alias(dst, recomp, ctx_);
-  }
-  if (isa<ir::Reg, ir::Frame, ir::Stack>(dst)) {
-    return false;
-  }
-  return may_alias(dst, recomp, ctx_);
-}
-
-// Returns whether a store to `dst` may change the byte `recomp` reads,
-// when both name the same object: always for an element indexed by a
-// register, and for two plain bytes only at the same offset.
-bool writes_same_byte(const ir::Type_operand& dst, const ir::Type_operand& recomp) {
-  if (!isa<ir::Data, ir::IndexedData>(dst) || operand_name(dst) != operand_name(recomp)) {
-    return false;
-  }
-  const auto* a = as<ir::Data>(dst);
-  const auto* b = as<ir::Data>(recomp);
-  return a == nullptr || b == nullptr || a->offset == b->offset;
-}
-
 // Returns whether the byte `recomp` reads through a pointer is the same
 // at `use_idx` as at `def_idx`. Nothing in between may call, write Y, or
 // write either byte of the pointer, and the only memory it may write is
@@ -602,11 +516,10 @@ bool Pass::can_remat(const ir::Type_operand& recomp, const InstrVec& instrs,
   if (!isa<ir::Data, ir::IndexedData>(recomp)) {
     return false;
   }
+  const MayAliasOptions options{.zp_slot_symbols = &slots_};
   for (std::size_t k = def_idx + 1; k < use_idx; ++k) {
-    for (const auto& dst : dsts_of(instrs[k])) {
-      if (store_may_reach(dst, recomp) || writes_same_byte(dst, recomp)) {
-        return false;
-      }
+    if (writes_memory(instrs[k], recomp, proof_ctx_, options)) {
+      return false;
     }
   }
   for (std::size_t k = def_idx + 1; k < use_idx; ++k) {

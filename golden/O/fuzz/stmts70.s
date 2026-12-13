@@ -387,22 +387,16 @@ main:
    LDA   #$06
    STA   HARGS+4
    JSR   asl32
-   LDA   HARGS+6
-   TAX
-   LDA   HARGS+7
-   PHA
-   LDA   HARGS+8
-   STA   __local_main__0
    LDA   HARGS+5
    LDY   #$00
    STA   (gp7),Y
-   TXA
+   LDA   HARGS+6
    INY
    STA   (gp7),Y
-   PLA
+   LDA   HARGS+7
    INY
    STA   (gp7),Y
-   LDA   __local_main__0
+   LDA   HARGS+8
    INY
    STA   (gp7),Y
 .case@13:

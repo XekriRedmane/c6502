@@ -9,14 +9,11 @@ __local_increment_struct__1	EQU	$81
 __local_print_struct_msg__ptr	EQU	$81
 __zpabi_check_struct__expected_i_1	EQU	$81
 __zpabi_create_struct__d_1	EQU	$81
-__local_increment_struct__2	EQU	$82
 __local_print_struct_msg__1	EQU	$82
 __zpabi_check_struct__expected_d_0	EQU	$82
 __zpabi_create_struct__d_2	EQU	$82
-__local_increment_struct__3	EQU	$83
 __zpabi_check_struct__expected_d_1	EQU	$83
 __zpabi_create_struct__d_3	EQU	$83
-__local_increment_struct__4	EQU	$84
 __zpabi_check_struct__expected_d_2	EQU	$84
 __zpabi_create_struct__d_4	EQU	$84
 __zpabi_check_struct__expected_d_3	EQU	$85
@@ -196,42 +193,28 @@ increment_struct:
    LDA   #$3F
    STA   HARGS+15
    JSR   dadd
-   LDA   HARGS+17
-   TAX
-   LDA   HARGS+18
-   PHA
-   LDA   HARGS+19
-   STA   __local_increment_struct__4
-   LDA   HARGS+20
-   STA   __local_increment_struct__3
-   LDA   HARGS+21
-   STA   __local_increment_struct__2
-   LDA   HARGS+22
-   STA   __local_increment_struct__1
-   LDA   HARGS+23
-   STA   __local_increment_struct__0
    LDA   HARGS+16
    LDY   #$02
    STA   (__local_increment_struct__ptr),Y
-   TXA
+   LDA   HARGS+17
    INY
    STA   (__local_increment_struct__ptr),Y
-   PLA
+   LDA   HARGS+18
    INY
    STA   (__local_increment_struct__ptr),Y
-   LDA   __local_increment_struct__4
+   LDA   HARGS+19
    INY
    STA   (__local_increment_struct__ptr),Y
-   LDA   __local_increment_struct__3
+   LDA   HARGS+20
    INY
    STA   (__local_increment_struct__ptr),Y
-   LDA   __local_increment_struct__2
+   LDA   HARGS+21
    INY
    STA   (__local_increment_struct__ptr),Y
-   LDA   __local_increment_struct__1
+   LDA   HARGS+22
    INY
    STA   (__local_increment_struct__ptr),Y
-   LDA   __local_increment_struct__0
+   LDA   HARGS+23
    INY
    STA   (__local_increment_struct__ptr),Y
    RTS

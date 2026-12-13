@@ -256,8 +256,6 @@ f2:
    LDA   HARGS+5
    STA   HARGS+1
    JSR   mul8
-   LDA   HARGS+2
-   STA   __local_f2__r_4
    PLA
    LDY   #$00
    STA   (__local_f2__2),Y
@@ -270,7 +268,7 @@ f2:
    LDA   __local_f2__r_3
    INY
    STA   (__local_f2__2),Y
-   LDA   __local_f2__r_4
+   LDA   HARGS+2
    INY
    STA   (__local_f2__2),Y
    LDA   #$64

@@ -122,6 +122,14 @@ take their facts from it. `copy_first` and `asm_remat` take their
 store checks from `writes_memory` with the unit's pointer proof.
 
 Still to do in step 4:
+- The analysis makes an -O compile of all of Ultima I's units 19%
+  slower than before the memory facts (16.4 s against 13.8 s on
+  13 Dec 2026), and out_world.c 24% slower. mem_const_prop builds it
+  for every function on every peephole sweep. Each `MemFact` holds its
+  location as an operand, whose symbol name is a heap string, so every
+  copy of a state into `before_` allocates. Interning the locations
+  to small integers, as `SymbolBytes` does for the symbol bytes, would make
+  a state cheap to copy.
 - The cap of 24 memory facts drops facts in functions with many frame
   or pointer stores. Raising it to 64 made golden/unopt 18.8 KB
   smaller, and its cost in compile time hasn't been measured.

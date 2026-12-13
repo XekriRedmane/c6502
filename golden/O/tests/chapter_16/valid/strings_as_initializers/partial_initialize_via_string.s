@@ -84,7 +84,7 @@ test_static_nested:
    LDA   #$00
    STA   __local_test_static_nested__j_0
    STA   __local_test_static_nested__j_1
-   BEQ   .loop@1_start
+   CLC
 .test_static_nested@rot@0:
    LDA   __local_test_static_nested__j_0
    ADC   __local_test_static_nested__1

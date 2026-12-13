@@ -14,8 +14,9 @@ main:
 
    LDY   #$00
    LDX   #$00
-   BEQ   .loop@0_continue
+   CLC
 .main@rot@0:
+   TYA
    ADC   #$02
    TAY
    BCC   .loop@0_continue
@@ -25,6 +26,6 @@ main:
    TXA
    EOR   #$80
    SBC   #$80
-   TYA
    BCC   .main@rot@0
+   TYA
    RTS

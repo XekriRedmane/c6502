@@ -61,7 +61,7 @@ validate_has_union_array:
    STA   __local_validate_has_union_array__i_0
    LDY   #$00
    STY   __local_validate_has_union_array__i_1
-   BEQ   .loop@0_start
+   CLC
 .validate_has_union_array@rot@0:
    LDA   #$61
    ADC   __local_validate_has_union_array__i_0

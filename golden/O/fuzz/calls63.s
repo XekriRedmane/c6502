@@ -755,8 +755,9 @@ f2:
    LDA   #$00
    STA   __local_f2__it_0
    STA   __local_f2__it_1
-   BEQ   .loop@2_start
+   CLC
 .f2@rot@2:
+   LDA   __local_f2__10
    ORA   __local_f2__9
    ORA   __local_f2__8
    ORA   __local_f2__7
@@ -793,8 +794,8 @@ f2:
    LDA   __local_f2__it_1
    EOR   #$80
    SBC   #$80
-   LDA   __local_f2__10
    BCC   .f2@rot@2
+   LDA   __local_f2__10
    RTS
 
 f2@run1:

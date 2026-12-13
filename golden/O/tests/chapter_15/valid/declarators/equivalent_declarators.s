@@ -135,7 +135,6 @@ test_array_of_pointers:
    LDA   #$00
    STA   __local_test_array_of_pointers__i_0
    LDY   #$00
-   BEQ   .loop@1_start
 .test_array_of_pointers@rot@0:
    LDA   __local_test_array_of_pointers__i_0
    ASL
@@ -188,7 +187,6 @@ test_array_of_pointers:
    LDA   #$00
    STA   __local_test_array_of_pointers__2
    STA   __local_test_array_of_pointers__i_1
-   BEQ   .loop@2_start
 .test_array_of_pointers@rot@1:
    LDA   __local_test_array_of_pointers__2
    ASL

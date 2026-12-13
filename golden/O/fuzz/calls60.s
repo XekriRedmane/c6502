@@ -355,7 +355,6 @@ f1:
    STA   __local_f1__it_0
    LDY   #$00
    STY   __local_f1__it_1
-   BEQ   .loop@2_start
 .f1@rot@1:
    LDA   g0
    CMP   __local_f1__p0

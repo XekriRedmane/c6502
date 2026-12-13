@@ -302,8 +302,8 @@ f1:
    LDA   #$00
    STA   __local_f1__it_0
    STA   __local_f1__it_1
-   BEQ   .loop@0_start
 .f1@rot@0:
+   LDA   __local_f1__l0
    BMI   .sx_neg@17
    LDA   #$00
    BEQ   .sx_done@18
@@ -351,8 +351,8 @@ f1:
    LDA   __local_f1__it_1
    EOR   #$80
    SBC   #$80
-   LDA   __local_f1__l0
    BCC   .f1@rot@0
+   LDA   __local_f1__l0
    BMI   .sx_neg@20
    LDA   #$00
    BEQ   .sx_done@21

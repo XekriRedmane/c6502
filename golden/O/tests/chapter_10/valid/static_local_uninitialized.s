@@ -32,9 +32,6 @@ main:
    LDA   #$00
    STA   __local_main__i_0
    STA   __local_main__i_1
-   LDY   #$00
-   TAX
-   BEQ   .loop@0_start
 .main@rot@0:
    JSR   foo
    TAY

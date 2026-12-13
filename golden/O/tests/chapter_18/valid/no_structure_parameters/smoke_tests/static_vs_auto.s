@@ -15,7 +15,6 @@ main:
 
    LDY   #$00
    LDX   #$00
-   BEQ   .loop@0_start
 .main@rot@0:
    INC   @2.stat
    BNE   .inc_done@0

@@ -189,6 +189,10 @@ class KnownStateAnalysis {
   // Returns the state on the way from the `Branch` or `Jump` at
   // `instrs[i]` to its target.
   KnownState taken(std::size_t i) const;
+  // Returns the state after `instr`, which falls through, from the state
+  // `s`, with the symbols' bytes numbered as in this analysis's states.
+  // `instr` needn't be one of the function's instructions.
+  KnownState step(const asm_ast::Type_instruction& instr, const KnownState& s) const;
 
   // Returns the constant byte that `reg` holds in `s`.
   std::optional<int> constant(const KnownState& s, Locs reg) const;

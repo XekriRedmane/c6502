@@ -632,8 +632,6 @@ f2:
    LDA   #>f5
    STA   DPTR+1
    JSR   icall
-   STA   $81
-   STX   $80
    EOR   $C5
    STA   $C3
    TXA
@@ -656,8 +654,8 @@ f2:
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .loop@2_start
 .f2@rot@1:
+   LDA   g2
    STA   $81
    LDA   #$03
    SEC
@@ -713,8 +711,8 @@ f2:
    LDA   $C0
    EOR   #$80
    SBC   #$80
-   LDA   g2
    BCC   .f2@rot@1
+   LDA   g2
    CLC
    ADC   $C3
    STA   g2

@@ -103,7 +103,6 @@ main:
 .if_end@0:
    STA   __local_main__i_0
    STA   __local_main__j
-   BEQ   .loop@0_start
 .main@rot@0:
    LDA   __local_main__j
    BNE   .jcmp_skip@0
@@ -194,6 +193,41 @@ main:
    LDX   #$00
    LDA   #$03
    RTS
+.loop@1_break:
+   LDX   #$00
+   TXA
+   RTS
+.if_end@4:
+   LDA   #$00
+   STA   __local_main__6
+   STA   __local_main__i_1
+   LDA   #$FF
+   STA   __local_main__expected.1.iv0_0
+.loop@1_start:
+   STA   __local_main__expected.1.iv0_1
+   LDA   __local_main__6
+   CMP   #$04
+   LDA   __local_main__i_1
+   EOR   #$80
+   SBC   #$80
+   BCS   .loop@1_break
+   LDA   #>__local_main__nested_arr
+   STA   __local_main__5
+   LDA   __local_main__6
+   ASL
+   STA   __local_main__1
+   ASL
+   CLC
+   ADC   __local_main__1
+   CLC
+   ADC   #<__local_main__nested_arr
+   STA   __local_main__i_0
+   BCC   .carry_inc@0
+   INC   __local_main__5
+.carry_inc@0:
+   LDA   #$00
+   STA   __local_main__j
+   TAX
 .main@rot@1:
    LDA   __local_main__i_1
    BNE   .main@jthread@1
@@ -250,39 +284,3 @@ main:
    LDA   __local_main__expected.1.iv0_1
    ADC   #$FF
    JMP   .loop@1_start
-.loop@1_break:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@4:
-   LDA   #$00
-   STA   __local_main__6
-   STA   __local_main__i_1
-   LDA   #$FF
-   STA   __local_main__expected.1.iv0_0
-.loop@1_start:
-   STA   __local_main__expected.1.iv0_1
-   LDA   __local_main__6
-   CMP   #$04
-   LDA   __local_main__i_1
-   EOR   #$80
-   SBC   #$80
-   BCS   .loop@1_break
-   LDA   #>__local_main__nested_arr
-   STA   __local_main__5
-   LDA   __local_main__6
-   ASL
-   STA   __local_main__1
-   ASL
-   CLC
-   ADC   __local_main__1
-   CLC
-   ADC   #<__local_main__nested_arr
-   STA   __local_main__i_0
-   BCC   .carry_inc@0
-   INC   __local_main__5
-.carry_inc@0:
-   LDA   #$00
-   STA   __local_main__j
-   TAX
-   BEQ   .loop@2_start

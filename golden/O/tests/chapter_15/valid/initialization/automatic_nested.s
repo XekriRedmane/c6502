@@ -56,14 +56,14 @@ __local_test_partial__first_half_only	EQU	$92
 ; call main -> test_simple
 ; call test_non_constant_and_type_conversion -> three
 ; call test_preserve_stack -> three
-; item test_simple section=.text local=false zero=false into=test_simple@tail0
-; item test_simple@tail0 section=.text local=true zero=false
+; item test_simple section=.text local=false zero=false
 ; item test_partial section=.text local=false zero=false
 ; item test_non_constant_and_type_conversion section=.text local=false zero=false
 ; item test_non_constant_and_type_conversion@run0 section=.text local=true zero=false
 ; item three section=.text local=false zero=false
 ; item test_preserve_stack section=.text local=false zero=false
-; item main section=.text local=false zero=false
+; item main section=.text local=false zero=false into=test_simple@tail0
+; item test_simple@tail0 section=.text local=true zero=false
 ; item @9.x section=.data local=true zero=false
 ; item one section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=12
@@ -108,7 +108,12 @@ test_simple:
    LDA   __local_test_simple__i_1
    EOR   #$80
    SBC   #$80
-   BCS   .loop@0_break
+   BCC   .test_simple@reach@0
+.loop@0_break:
+   LDX   #$00
+   LDA   #$01
+   RTS
+.test_simple@reach@0:
    LDA   #>__local_test_simple__arr
    STA   __local_test_simple__8
    LDA   __local_test_simple__i_0
@@ -139,26 +144,6 @@ test_simple:
    LDA   #$00
    STA   __local_test_simple__j_0
    STA   __local_test_simple__j_1
-   BEQ   .loop@1_start
-.if_end@0:
-   INC   __local_test_simple__j_0
-   BNE   .loop@1_start
-   INC   __local_test_simple__j_1
-.loop@1_start:
-   LDA   __local_test_simple__j_0
-   CMP   #$03
-   LDA   __local_test_simple__j_1
-   EOR   #$80
-   SBC   #$80
-   BCC   .test_simple@rot@0
-   INC   __local_test_simple__i_0
-   BNE   .loop@0_start
-   INC   __local_test_simple__i_1
-   BCS   .loop@0_start
-.loop@0_break:
-   LDX   #$00
-   LDA   #$01
-   RTS
 .test_simple@rot@0:
    LDA   __local_test_simple__j_0
    ASL
@@ -192,13 +177,23 @@ test_simple:
    CMP   __local_test_simple__0
    BEQ   .if_end@0
 .jcmp_skip@0:
-
-test_simple@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
+   JMP   test_simple@tail0
+.if_end@0:
+   INC   __local_test_simple__j_0
+   BNE   .loop@1_start
+   INC   __local_test_simple__j_1
+.loop@1_start:
+   LDA   __local_test_simple__j_0
+   CMP   #$03
+   LDA   __local_test_simple__j_1
+   EOR   #$80
+   SBC   #$80
+   BCC   .test_simple@rot@0
+   INC   __local_test_simple__i_0
+   BNE   .lb_skip@0
+   INC   __local_test_simple__i_1
+.lb_skip@0:
+   JMP   .loop@0_start
 
 test_partial:
    SUBROUTINE
@@ -676,7 +671,13 @@ main:
    LDA   #$04
    RTS
 .if_end@32:
-   JMP   test_simple@tail0
+
+test_simple@tail0:
+   SUBROUTINE
+
+   LDX   #$00
+   TXA
+   RTS
 
 @9.x:
    DC.W  $0064

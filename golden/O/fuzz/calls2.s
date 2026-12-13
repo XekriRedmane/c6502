@@ -143,7 +143,6 @@ f1:
    LDA   #$00
    STA   __local_f1__it_0
    STA   __local_f1__it_1
-   BEQ   .loop@1_start
 .f1@rot@1:
    JSR   f2
    DC.B  $48, $45, $4C, $4C, $4F, $00

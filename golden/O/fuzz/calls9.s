@@ -312,7 +312,6 @@ f3:
    STA   __local_f3__l0_3
    STA   __local_f3__it_0
    STA   __local_f3__it_1
-   BEQ   .loop@0_start
 .f3@rot@0:
    JSR   f5
    CLC

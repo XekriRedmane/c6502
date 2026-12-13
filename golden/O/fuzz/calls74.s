@@ -382,7 +382,6 @@ f1:
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .loop@0_start
 .f1@rot@0:
    SEC
    LDA   SSP

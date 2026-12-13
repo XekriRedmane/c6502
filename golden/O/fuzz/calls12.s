@@ -691,26 +691,9 @@ f3:
    LDA   $C0
    EOR   #$80
    SBC   #$80
-   BCC   .f3@reach@0
-.loop@1_break:
-   LDA   g1
-   CLC
-   ADC   $C5
-   STA   g1
-   LDA   g1+1
-   ADC   $C4
-   STA   g1+1
-   LDA   g1+2
-   ADC   $C3
-   STA   g1+2
-   LDA   g1+3
-   ADC   $C2
-   STA   g1+3
-   LDA   #$00
-   STA   $C1
-   STA   $C0
-   JMP   .loop@2_start
-.f3@reach@0:
+   BCC   .lb_skip@1
+   JMP   .loop@1_break
+.lb_skip@1:
    LDA   $C9
    EOR   #$01
    STA   $82
@@ -795,6 +778,24 @@ f3:
    INC   $C0
 .lb_skip@0:
    JMP   .loop@1_start
+.loop@1_break:
+   LDA   g1
+   CLC
+   ADC   $C5
+   STA   g1
+   LDA   g1+1
+   ADC   $C4
+   STA   g1+1
+   LDA   g1+2
+   ADC   $C3
+   STA   g1+2
+   LDA   g1+3
+   ADC   $C2
+   STA   g1+3
+   LDA   #$00
+   STA   $C1
+   STA   $C0
+   CLC
 .f3@rot@1:
    LDA   g1
    STA   $80

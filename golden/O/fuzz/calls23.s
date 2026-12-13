@@ -1642,7 +1642,6 @@ f0:
    LDA   #$00
    STA   $C1
    STA   $C0
-   BEQ   .loop@2_start
 .f0@rot@0:
    CLC
    LDA   FP

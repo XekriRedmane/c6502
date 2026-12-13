@@ -532,7 +532,6 @@ f2:
    LDA   #$00
    STA   __local_f2__it_0
    STA   __local_f2__it_1
-   BEQ   .loop@0_start
 .f2@rot@0:
    LDA   g0
    ORA   g0+1

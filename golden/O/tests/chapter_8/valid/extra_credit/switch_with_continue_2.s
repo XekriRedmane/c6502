@@ -21,7 +21,6 @@ main:
    TAX
    STA   __local_main__i_0
    STA   __local_main__i_1
-   BEQ   .loop@0_start
 .main@rot@0:
    LDA   __local_main__i_0
    STA   HARGS

@@ -20,7 +20,6 @@ main:
    LDA   #$00
    STA   __local_main__i
    LDY   #$00
-   BEQ   .loop@2_start
 .main@rot@0:
    INC   __local_main__sum
    BNE   .inc_done@0

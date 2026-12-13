@@ -344,8 +344,8 @@ div_by_7:
    STA   __local_div_by_7__x
    LDA   #$01
    STA   __local_div_by_7__d_1
-   BNE   .loop@0_start
 .div_by_7@rot@0:
+   TXA
    ASL
    TAX
    LDA   __local_div_by_7__n
@@ -363,13 +363,12 @@ div_by_7:
 .if_end@0:
    LSR   __local_div_by_7__d_1
    ROR   __local_div_by_7__x
-.loop@0_start:
    LDA   __local_div_by_7__x
    CMP   #$07
    LDA   __local_div_by_7__d_1
    SBC   #$00
-   TXA
    BCS   .div_by_7@rot@0
+   TXA
    SEC
    SBC   #$05
    LDY   #$00

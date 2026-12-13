@@ -568,7 +568,6 @@ f3:
    BNE   .f3@rot@0
    STA   __local_f3__it_0
    STA   __local_f3__it_1
-   BEQ   .loop@1_start
 .f3@rot@1:
    LDA   __local_f3__p0_0
    AND   #$03

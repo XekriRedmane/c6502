@@ -226,7 +226,6 @@ f4:
    STA   __local_f4__box5+1
    STA   __local_f4__it_0
    STA   __local_f4__it_1
-   BEQ   .loop@0_start
 .f4@rot@0:
    LDA   #$00
    CMP   __zpabi_f4__p2_0

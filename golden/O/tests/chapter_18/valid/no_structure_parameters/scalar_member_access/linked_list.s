@@ -192,7 +192,6 @@ main:
    LDA   #$00
    STA   __local_main__i
    TAX
-   BEQ   .loop@1_start
 .main@rot@0:
    LDA   __local_main__i
    ASL
@@ -239,7 +238,6 @@ main:
 .inc_done@1:
    LDA   __local_main__0
    STA   __local_main__elem
-.loop@1_start:
    LDA   __local_main__i
    CMP   #$04
    TXA

@@ -200,7 +200,6 @@ f1:
    LDA   #$00
    STA   __local_f1__it_0
    STA   __local_f1__it_1
-   BEQ   .loop@0_start
 .f1@rot@0:
    LDA   #$07
    STA   __zpabi_f2__p0_0

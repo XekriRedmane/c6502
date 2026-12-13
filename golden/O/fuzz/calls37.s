@@ -456,8 +456,8 @@ f0:
    LDA   #$00
    STA   __local_f0__1
    STA   __local_f0__it_1
-   BEQ   .loop@2_start
 .f0@rot@2:
+   LDA   g0
    STA   HARGS+1
    LDA   __local_f0__l2_0
    STA   HARGS
@@ -492,8 +492,8 @@ f0:
    LDA   __local_f0__it_1
    EOR   #$80
    SBC   #$80
-   LDA   g0
    BCC   .f0@rot@2
+   LDA   g0
    CLC
    ADC   __local_f0__l2_0
    STA   g0
@@ -510,7 +510,6 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__1
-   BEQ   .loop@3_start
 .f0@rot@3:
    LDA   __zpabi_f0__p2_0
    ORA   #$01

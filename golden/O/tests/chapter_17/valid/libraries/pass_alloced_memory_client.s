@@ -34,7 +34,6 @@ main:
    STA   __local_main__i
    TAX
    LDY   #$00
-   BEQ   .loop@0_start
 .main@rot@0:
    LDA   (__local_main__1),Y
    BEQ   .if_end@0
@@ -71,7 +70,6 @@ main:
    STA   __local_main__i
    TAX
    LDY   #$00
-   BEQ   .loop@1_start
 .main@rot@1:
    LDA   (__local_main__1),Y
    CMP   #$63

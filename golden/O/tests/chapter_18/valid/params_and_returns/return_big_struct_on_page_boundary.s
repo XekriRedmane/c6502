@@ -84,7 +84,6 @@ main:
    STA   __local_main__x+17
    LDY   #$00
    LDX   #$00
-   BEQ   .loop@0_start
 .main@rot@0:
    LDA   __local_main__x,Y
    CPX   #$00

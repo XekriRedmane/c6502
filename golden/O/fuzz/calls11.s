@@ -548,7 +548,6 @@ f1:
    STA   __local_f1__box5+1
    STA   __local_f1__t0_1
    STA   __local_f1__t0_0
-   BEQ   .loop@2_start
 .f1@rot@1:
    LDX   #>__local_f1__box5
    LDA   #<__local_f1__box5
@@ -717,7 +716,6 @@ f0:
    STA   __local_f0__r_3
    LDY   #$00
    STY   __local_f0__it_1
-   BEQ   .loop@3_start
 .f0@rot@2:
    JSR   f4
    LDA   HARGS+8

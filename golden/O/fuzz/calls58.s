@@ -307,7 +307,7 @@ f0:
    LDA   #$00
    STA   __local_f0__it_0
    STA   __local_f0__it_1
-   BEQ   .loop@2_start
+   CLC
 .f0@rot@0:
    LDA   __zpabi_f0__p1_0
    JSR   f2

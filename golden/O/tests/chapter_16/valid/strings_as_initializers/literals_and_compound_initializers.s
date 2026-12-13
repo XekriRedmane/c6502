@@ -37,7 +37,6 @@ main:
    STA   __local_main__auto_array+5
    STA   __local_main__i_0
    LDY   #$00
-   BEQ   .loop@0_start
 .main@rot@1:
    LDA   __local_main__i_0
    ASL
@@ -46,7 +45,7 @@ main:
    LDA   #$00
    STA   __local_main__2
    STA   __local_main__j_0
-   BEQ   .loop@1_start
+   CLC
 .main@rot@0:
    LDA   __local_main__2
    ADC   __local_main__3
@@ -97,7 +96,6 @@ main:
    LDA   #$00
    STA   __local_main__4
    STA   __local_main__i_1
-   BEQ   .loop@2_start
 .main@rot@3:
    LDA   __local_main__4
    ASL
@@ -113,7 +111,7 @@ main:
    LDA   #$00
    STA   __local_main__j_0
    STA   __local_main__j_1
-   BEQ   .loop@3_start
+   CLC
 .main@rot@2:
    LDY   __local_main__j_0
    TYA

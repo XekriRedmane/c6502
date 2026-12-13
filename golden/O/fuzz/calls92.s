@@ -468,7 +468,6 @@ f2:
    STA   __local_f2__l3_1
    STA   __local_f2__it_0
    STA   __local_f2__it_1
-   BEQ   .loop@1_start
 .f2@rot@1:
    LDX   #>__local_f2__box4
    LDA   #<__local_f2__box4

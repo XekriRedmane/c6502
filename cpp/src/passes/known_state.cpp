@@ -1197,6 +1197,10 @@ KnownState KnownStateAnalysis::taken(std::size_t i) const {
   return before_.at(i);
 }
 
+KnownState KnownStateAnalysis::step(const ir::Type_instruction& instr, const KnownState& s) const {
+  return transfer(instr, s, symbols_, options_);
+}
+
 std::optional<int> KnownStateAnalysis::constant(const KnownState& s, Locs reg) const {
   if (!s.reached) {
     return std::nullopt;

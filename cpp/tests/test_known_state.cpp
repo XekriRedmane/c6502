@@ -18,6 +18,15 @@
 // The refinement is proven the same way, with the branch's condition
 // on the starting flags added to the input condition, and the join by
 // checking that each of its two inputs implies each fact it gives.
+//
+// The memory facts are proven the same way, with a fact about a byte
+// imposed on the symbolic memory. Their proof assumes what
+// test_memory_effects.cpp assumes, from memory_addresses.h. FP, SSP,
+// DPTR, and the pointer at $80 hold an address from $0100 to $FEFF
+// (`sane_pointers`), and two bytes are apart only by a proven address
+// or by one of the conventions named there, such as
+// `kSoftStackAboveZeroPage`. It runs with no pointer proof installed,
+// so it doesn't cover the alias rules that rest on one.
 #include <algorithm>
 #include <atomic>
 #include <cstdint>

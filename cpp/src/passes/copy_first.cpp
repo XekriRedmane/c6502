@@ -106,18 +106,20 @@ std::optional<std::pair<std::vector<ir::Type_instruction>, std::size_t>> rewrite
   if (end == k + 1) {
     return std::nullopt;
   }
+  // The first stores mustn't change M, which the second load reads, and
+  // the second stores, which move ahead of the first, mustn't write M or
+  // a byte the first stores write.
   for (std::size_t s = j; s < k; ++s) {
-    if (may_alias(*store_of(instrs[s]), *m, ctx)) {
+    if (writes_memory(instrs[s], *m, ctx)) {
       return std::nullopt;
     }
   }
   for (std::size_t s = k + 1; s < end; ++s) {
-    const ir::Type_operand& d2 = *store_of(instrs[s]);
-    if (may_alias(d2, *m, ctx)) {
+    if (writes_memory(instrs[s], *m, ctx)) {
       return std::nullopt;
     }
     for (std::size_t t = j; t < k; ++t) {
-      if (may_alias(d2, *store_of(instrs[t]), ctx)) {
+      if (writes_memory(instrs[s], *store_of(instrs[t]), ctx)) {
         return std::nullopt;
       }
     }
@@ -162,9 +164,10 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
 }  // namespace
 
 asm_ast::Program apply_copy_first(asm_ast::Program prog, const AsmContext& ctx) {
+  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, ctx);
+      rewrite_function(*fn, inner);
     }
   }
   return prog;

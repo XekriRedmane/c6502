@@ -287,3 +287,13 @@ TEST_CASE("asm_aliasing: test_divide_shapes.py::TestStoresAndIndexedAccesses::te
   CHECK(alias(zp(0x84), indexed));
   CHECK_FALSE(alias(data("__local_f__e"), indexed));
 }
+
+TEST_CASE("asm_aliasing: an index on a parameter's first byte reaches its other bytes") {
+  // `u.d = 9` for a 12-byte zp_abi parameter `u` is `STA __zpabi_f__u_0,Y`
+  // with Y = 11, and a copy of `u` then reads `__zpabi_f__u_11` by name.
+  const ir::Type_operand indexed = idata("__zpabi_f__u_0", 0, ir::Y{});
+  CHECK(alias(data("__zpabi_f__u_11"), indexed));
+  CHECK(alias(indexed, data("__zpabi_f__u_11")));
+  CHECK_FALSE(alias(data("__zpabi_g__u_11"), indexed));
+  CHECK_FALSE(alias(data("__local_f__t"), indexed));
+}

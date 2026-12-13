@@ -255,14 +255,18 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   if (db != nullptr && xa != nullptr && xa->name == db->name) {
     return true;
   }
-  // A slot symbol (`__local_*`, `__zpabi_*`) against an IndexedData,
-  // which names a static or a raw address of $0100 or above, can't
-  // alias, by the reasoning of the ZP rule above.
-  if (da != nullptr && xb != nullptr && is_zp_symbol(da->name)) {
-    return false;
-  }
-  if (db != nullptr && xa != nullptr && is_zp_symbol(db->name)) {
-    return false;
+  // A slot symbol (`__local_*`, `__zpabi_*`) against an IndexedData
+  // that names a static or a raw address of $0100 or above can't
+  // alias, by the reasoning of the ZP rule above. The exception is two
+  // parameter slots of one function, since each byte of a zp_abi
+  // parameter has a slot symbol of its own and an indexed access names
+  // the first byte's symbol, so `__zpabi_f__p_0,Y` with Y = 2 is the
+  // byte `__zpabi_f__p_2`.
+  for (const auto& [d, x] : {std::pair{da, xb}, std::pair{db, xa}}) {
+    if (d != nullptr && x != nullptr && is_zp_symbol(d->name)) {
+      const std::string_view owner = param_slot_owner(d->name);
+      return !owner.empty() && owner == param_slot_owner(x->name);
+    }
   }
   // A user zero-page object named by a `Data` operand, such as Lode
   // Runner's `GAME_COLNUM` at $85, against an indexed access to an

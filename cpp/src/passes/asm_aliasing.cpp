@@ -330,7 +330,9 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   // A frame or soft-stack byte is reached through FP or SSP, which are
   // pointers into the soft stack, and an indexed access to another object
   // adds the index to that object's address. Neither reaches an object
-  // of the pointer proof.
+  // of the pointer proof. Two parameter slots of one function are bytes
+  // of one parameter, which an index on the first byte's name reaches,
+  // as the slot-symbol rule above says.
   for (const auto& [p, d, x] : {std::tuple{&a, db, xb}, std::tuple{&b, da, xa}}) {
     const std::string* name = d != nullptr ? &d->name : x != nullptr ? &x->name : nullptr;
     if (name == nullptr || !ctx.in_pointer_proof(*name)) {
@@ -339,7 +341,10 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
     if (isa<ir::Frame, ir::Stack>(*p)) {
       return false;
     }
-    if (const auto* other = as<ir::IndexedData>(*p); other != nullptr && other->name != *name) {
+    const auto* other = as<ir::IndexedData>(*p);
+    if (other != nullptr && other->name != *name &&
+        (param_slot_owner(*name).empty() ||
+         param_slot_owner(*name) != param_slot_owner(other->name))) {
       return false;
     }
   }

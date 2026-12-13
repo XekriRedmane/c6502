@@ -239,6 +239,16 @@ TEST_CASE("asm_aliasing: the frame, the soft stack, and another object's index d
   CHECK(alias(data("T@lo", 3), idata("T@lo"), proof));
 }
 
+TEST_CASE("asm_aliasing: an index on a parameter's first byte reaches a byte of the pointer proof") {
+  // `u.d = 9` on `struct { char a[11]; char d; } u`, a parameter passed
+  // in zero page, is `LDY #11; STA __zpabi_f__u_0,Y`, and `g = u` then
+  // reads the byte as `__zpabi_f__u_11`.
+  const AsmContext proof = kCtx.with_pointer_proof({"__zpabi_f__u_11"});
+  CHECK(alias(idata("__zpabi_f__u_0", 0, ir::Y{}), data("__zpabi_f__u_11"), proof));
+  CHECK(alias(data("__zpabi_f__u_11"), idata("__zpabi_f__u_0", 0, ir::Y{}), proof));
+  CHECK_FALSE(alias(data("__zpabi_f__u_11"), idata("other", 0, ir::Y{}), proof));
+}
+
 namespace {
 
 // The context of `TestUserZeroPageObjectAgainstIndexed`'s `setUp`, with

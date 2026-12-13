@@ -42,31 +42,27 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #<@2.arr
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>@2.arr
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDA   #$02
    CMP   #$04
@@ -76,7 +72,7 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY

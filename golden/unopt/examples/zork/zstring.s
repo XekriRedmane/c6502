@@ -121,18 +121,16 @@ print_zstring:
    ROL
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$04
    LDA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$07
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$06
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -149,12 +147,10 @@ print_zstring:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -321,12 +317,10 @@ print_zstring:
    ADC   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2A
@@ -372,12 +366,10 @@ print_zstring:
    ADC   (FP),Y
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$35
@@ -387,13 +379,11 @@ print_zstring:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
@@ -407,16 +397,14 @@ print_zstring:
    ORA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
-   DEY
+   LDY   #$3D
+   STA   (FP),Y
+   LDY   #$3A
    LDA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3D
-   STA   (FP),Y
    LDA   LOCKED_ALPHABET
-   INY
+   LDY   #$3E
    STA   (FP),Y
    LDA   ZDECOMPRESS_STATE
    INY
@@ -1254,12 +1242,10 @@ get_next_zchar:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
@@ -1326,16 +1312,14 @@ get_next_zchar:
    TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   ZCHARS
-   INY
-   LDA   (FP),Y
    STA   ZCHARS+1
    INY
    STA   (FP),Y
+   LDY   #$11
+   LDA   (FP),Y
+   STA   ZCHARS
    LDA   #$00
-   INY
+   LDY   #$14
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1524,12 +1508,10 @@ get_next_zchar:
    ADC   #$00
    LDY   #$39
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y

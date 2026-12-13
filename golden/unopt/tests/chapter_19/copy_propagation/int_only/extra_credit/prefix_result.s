@@ -111,16 +111,12 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$05
@@ -130,21 +126,15 @@ target:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    JSR   set_globvar
    LDY   #$09
@@ -181,13 +171,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    JSR   f
    LDY   #$0F
@@ -195,13 +183,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y

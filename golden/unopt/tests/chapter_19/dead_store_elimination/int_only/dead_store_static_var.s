@@ -113,13 +113,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   i+1
    BNE   .cmp_true@0
@@ -131,7 +129,7 @@ main:
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -247,18 +245,16 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$01
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

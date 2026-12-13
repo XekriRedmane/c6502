@@ -479,7 +479,6 @@ poll_inputs:
    INY
    STA   (FP),Y
    STA   GAME_ROWNUM
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -932,16 +931,14 @@ reset_game:
    LDA   #>SPLASH_SCREEN
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$04
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$08
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -999,16 +996,14 @@ reset_game:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$13
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1032,13 +1027,11 @@ reset_game:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$07
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -1119,12 +1112,10 @@ reset_game:
    ADC   (FP),Y
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$00
@@ -1969,7 +1960,6 @@ level_cleared:
    LDA   LEVELNUM
    LDY   #$01
    STA   (FP),Y
-   LDA   LEVELNUM
    CLC
    ADC   #$01
    INY
@@ -1978,7 +1968,6 @@ level_cleared:
    LDA   DISK_LEVEL_LOC
    INY
    STA   (FP),Y
-   LDA   DISK_LEVEL_LOC
    CLC
    ADC   #$01
    INY
@@ -2012,7 +2001,6 @@ level_cleared:
    LDA   LIVES
    INY
    STA   (FP),Y
-   LDA   LIVES
    CLC
    ADC   #$01
    INY
@@ -2164,20 +2152,14 @@ init_game_data:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   SCORE+2
+   STA   SCORE+3
    LDY   #$01
    LDA   (FP),Y
    STA   SCORE
-   INY
-   LDA   (FP),Y
    STA   SCORE+1
-   INY
-   LDA   (FP),Y
-   STA   SCORE+2
-   INY
-   LDA   (FP),Y
-   STA   SCORE+3
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    STA   GUARD_PATTERN_OFFSET
    INY
@@ -2194,14 +2176,12 @@ init_game_data:
    LDA   #>DEMO_MOVES
    INY
    STA   (FP),Y
+   STA   DEMO_PTR+1
    DEY
    LDA   (FP),Y
    STA   DEMO_PTR
-   INY
-   LDA   (FP),Y
-   STA   DEMO_PTR+1
    LDA   #$05
-   INY
+   LDY   #$0B
    STA   (FP),Y
    STA   LIVES
    LDA   GAME_MODE
@@ -2312,7 +2292,6 @@ init_game_data:
    LDA   LIVES
    INY
    STA   (FP),Y
-   LDA   LIVES
    SEC
    SBC   #$01
    INY

@@ -82,12 +82,10 @@ test_add_constant_to_pointer:
    ADC   #$00
    LDY   #$38
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$33
    LDA   (FP),Y
    LDY   #$00
@@ -150,12 +148,10 @@ test_add_constant_to_pointer:
    ADC   (FP),Y
    LDY   #$41
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -187,12 +183,10 @@ test_add_constant_to_pointer:
    ADC   #$00
    LDY   #$47
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$42
    LDA   (FP),Y
    LDY   #$00
@@ -220,12 +214,10 @@ test_add_constant_to_pointer:
    ADC   #$00
    LDY   #$49
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -266,20 +258,14 @@ test_add_constant_to_pointer:
    ADC   (FP),Y
    LDY   #$4F
    STA   (FP),Y
-   DEY
+   LDY   #$51
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$4E
    LDA   (FP),Y
    LDY   #$50
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$51
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$52
@@ -426,12 +412,10 @@ test_add_negative_index:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -484,12 +468,10 @@ test_add_negative_index:
    ADC   (FP),Y
    LDY   #$25
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -507,12 +489,10 @@ test_add_negative_index:
    ADC   #$00
    LDY   #$27
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$2A
    LDY   #$00
    STA   (DPTR),Y
@@ -530,12 +510,10 @@ test_add_negative_index:
    ADC   #$00
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -572,29 +550,25 @@ test_add_negative_index:
    ADC   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   DEY
+   LDY   #$31
+   STA   (FP),Y
+   LDY   #$2E
    LDA   (FP),Y
    LDY   #$30
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$31
    STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$0A
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -619,20 +593,14 @@ test_add_negative_index:
    ADC   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3A
@@ -739,12 +707,10 @@ test_add_pointer_to_int:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
@@ -762,12 +728,10 @@ test_add_pointer_to_int:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$63
    LDY   #$00
    STA   (DPTR),Y
@@ -785,12 +749,10 @@ test_add_pointer_to_int:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -830,13 +792,11 @@ test_add_pointer_to_int:
    ADC   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$19
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
    STA   (FP),Y
    CLC
    LDA   FP
@@ -868,13 +828,11 @@ test_add_pointer_to_int:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
+   LDY   #$22
+   STA   (FP),Y
+   LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$22
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
@@ -1037,12 +995,10 @@ test_add_different_index_types:
    ADC   (FP),Y
    LDY   #$5F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1069,12 +1025,10 @@ test_add_different_index_types:
    ADC   #$00
    LDY   #$63
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1140,12 +1094,10 @@ test_add_different_index_types:
    ADC   (FP),Y
    LDY   #$6C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1183,13 +1135,11 @@ test_add_different_index_types:
    ADC   (FP),Y
    LDY   #$72
    STA   (FP),Y
-   DEY
+   LDY   #$74
+   STA   (FP),Y
+   LDY   #$71
    LDA   (FP),Y
    LDY   #$73
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$74
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1229,13 +1179,11 @@ test_add_different_index_types:
    ADC   (FP),Y
    LDY   #$7C
    STA   (FP),Y
-   DEY
+   LDY   #$7E
+   STA   (FP),Y
+   LDY   #$7B
    LDA   (FP),Y
    LDY   #$7D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$7E
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1268,13 +1216,11 @@ test_add_different_index_types:
    ADC   (FP),Y
    LDY   #$84
    STA   (FP),Y
-   DEY
+   LDY   #$86
+   STA   (FP),Y
+   LDY   #$83
    LDA   (FP),Y
    LDY   #$85
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$86
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1314,13 +1260,11 @@ test_add_different_index_types:
    ADC   (FP),Y
    LDY   #$8E
    STA   (FP),Y
-   DEY
+   LDY   #$90
+   STA   (FP),Y
+   LDY   #$8D
    LDA   (FP),Y
    LDY   #$8F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$90
    STA   (FP),Y
    LDY   #$74
    LDA   (FP),Y
@@ -1591,18 +1535,16 @@ test_add_complex_expressions:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$03
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1679,13 +1621,11 @@ test_add_complex_expressions:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
    STA   (FP),Y
    JMP   .cond_end@13
 .cond_else@12:
@@ -1716,13 +1656,11 @@ test_add_complex_expressions:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$13
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$14
    STA   (FP),Y
 .cond_end@13:
    LDY   #$0D
@@ -1755,16 +1693,14 @@ test_add_complex_expressions:
    ADC   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
+   LDY   #$1E
+   STA   (FP),Y
+   LDY   #$1B
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
    LDA   #<@18.arr
-   INY
+   LDY   #$1F
    STA   (FP),Y
    LDA   #>@18.arr
    INY
@@ -2099,12 +2035,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -2122,12 +2056,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -2145,12 +2077,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -2168,12 +2098,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
@@ -2191,12 +2119,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -2214,12 +2140,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
@@ -2237,12 +2161,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$08
    LDY   #$00
    STA   (DPTR),Y
@@ -2260,12 +2182,10 @@ test_add_multi_dimensional:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
@@ -2309,20 +2229,14 @@ test_add_multi_dimensional:
    ADC   (FP),Y
    LDY   #$2A
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2D
@@ -2430,12 +2344,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -2453,12 +2365,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -2476,12 +2386,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -2499,12 +2407,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
@@ -2522,12 +2428,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -2545,12 +2449,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
@@ -2568,12 +2470,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$08
    LDY   #$00
    STA   (DPTR),Y
@@ -2591,12 +2491,10 @@ test_add_to_subarray_pointer:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
@@ -2634,13 +2532,11 @@ test_add_to_subarray_pointer:
    ADC   (FP),Y
    LDY   #$2A
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$2B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
    STA   (FP),Y
    LDA   @25.index
    STA   HARGS
@@ -2670,20 +2566,14 @@ test_add_to_subarray_pointer:
    ADC   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$33
@@ -2829,12 +2719,10 @@ test_subtract_from_pointer:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$00
@@ -2876,12 +2764,10 @@ test_subtract_from_pointer:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$21
    LDA   (FP),Y
    LDY   #$00
@@ -2923,12 +2809,10 @@ test_subtract_from_pointer:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$27
    LDA   (FP),Y
    LDY   #$00
@@ -2970,12 +2854,10 @@ test_subtract_from_pointer:
    ADC   #$00
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2D
    LDA   (FP),Y
    LDY   #$00
@@ -3023,13 +2905,11 @@ test_subtract_from_pointer:
    ADC   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   DEY
+   LDY   #$3A
+   STA   (FP),Y
+   LDY   #$37
    LDA   (FP),Y
    LDY   #$39
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3A
    STA   (FP),Y
    LDA   @31.index
    STA   HARGS
@@ -3059,20 +2939,14 @@ test_subtract_from_pointer:
    SBC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
-   DEY
+   LDY   #$40
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$3D
    LDA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$40
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$41
@@ -3216,12 +3090,10 @@ test_subtract_negative_index:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$65
    LDY   #$00
    STA   (DPTR),Y
@@ -3239,12 +3111,10 @@ test_subtract_negative_index:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -3262,12 +3132,10 @@ test_subtract_negative_index:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -3285,12 +3153,10 @@ test_subtract_negative_index:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -3315,12 +3181,10 @@ test_subtract_negative_index:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -3345,20 +3209,14 @@ test_subtract_negative_index:
    SBC   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
+   LDY   #$1E
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$1B
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1F
@@ -3469,12 +3327,10 @@ test_subtract_different_index_types:
    ADC   (FP),Y
    LDY   #$5F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3501,12 +3357,10 @@ test_subtract_different_index_types:
    ADC   #$00
    LDY   #$63
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3572,12 +3426,10 @@ test_subtract_different_index_types:
    ADC   (FP),Y
    LDY   #$6C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3615,13 +3467,11 @@ test_subtract_different_index_types:
    ADC   (FP),Y
    LDY   #$72
    STA   (FP),Y
-   DEY
+   LDY   #$74
+   STA   (FP),Y
+   LDY   #$71
    LDA   (FP),Y
    LDY   #$73
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$74
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
@@ -3645,16 +3495,14 @@ test_subtract_different_index_types:
    SBC   (FP),Y
    LDY   #$78
    STA   (FP),Y
-   DEY
+   LDY   #$7A
+   STA   (FP),Y
+   LDY   #$77
    LDA   (FP),Y
    LDY   #$79
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$7A
-   STA   (FP),Y
    LDA   #$05
-   INY
+   LDY   #$7B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3682,13 +3530,11 @@ test_subtract_different_index_types:
    SBC   (FP),Y
    LDY   #$80
    STA   (FP),Y
-   DEY
+   LDY   #$82
+   STA   (FP),Y
+   LDY   #$7F
    LDA   (FP),Y
    LDY   #$81
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$82
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
@@ -3712,16 +3558,14 @@ test_subtract_different_index_types:
    SBC   (FP),Y
    LDY   #$86
    STA   (FP),Y
-   DEY
+   LDY   #$88
+   STA   (FP),Y
+   LDY   #$85
    LDA   (FP),Y
    LDY   #$87
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$88
-   STA   (FP),Y
    LDA   #$05
-   INY
+   LDY   #$89
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3749,13 +3593,11 @@ test_subtract_different_index_types:
    SBC   (FP),Y
    LDY   #$8E
    STA   (FP),Y
-   DEY
+   LDY   #$90
+   STA   (FP),Y
+   LDY   #$8D
    LDA   (FP),Y
    LDY   #$8F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$90
    STA   (FP),Y
    LDY   #$7A
    LDA   (FP),Y
@@ -4045,13 +3887,11 @@ test_subtract_complex_expressions:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    JMP   .cond_end@25
 .cond_else@24:
@@ -4082,13 +3922,11 @@ test_subtract_complex_expressions:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
 .cond_end@25:
    SEC
@@ -4114,14 +3952,10 @@ test_subtract_complex_expressions:
    LDA   HARGS+4
    LDY   #$0D
    STA   (FP),Y
+   STA   HARGS
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
@@ -4147,20 +3981,14 @@ test_subtract_complex_expressions:
    SBC   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$15
@@ -4268,12 +4096,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -4291,12 +4117,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -4314,12 +4138,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -4337,12 +4159,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
@@ -4360,12 +4180,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -4383,12 +4201,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
@@ -4406,12 +4222,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$08
    LDY   #$00
    STA   (DPTR),Y
@@ -4429,12 +4243,10 @@ test_subtract_multi_dimensional:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
@@ -4472,13 +4284,11 @@ test_subtract_multi_dimensional:
    ADC   (FP),Y
    LDY   #$2A
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$2B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
    STA   (FP),Y
    LDA   @45.index
    STA   HARGS
@@ -4508,20 +4318,14 @@ test_subtract_multi_dimensional:
    SBC   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   STA   DPTR+1
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$33

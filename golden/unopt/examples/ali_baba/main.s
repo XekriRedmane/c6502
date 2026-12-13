@@ -241,14 +241,12 @@ main:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   CHAR_PTR+1
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-   INY
-   LDA   (FP),Y
-   STA   CHAR_PTR+1
    LDA   TOTAL_MOB_COUNT
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
@@ -287,12 +285,10 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -430,14 +426,11 @@ main:
    ADC   (FP),Y
    LDY   #$24
    STA   (FP),Y
+   STA   CHAR_PTR+1
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-   INY
-   LDA   (FP),Y
-   STA   CHAR_PTR+1
-   STA   DPTR+1
-   LDA   CHAR_PTR
    STA   DPTR
    LDY   #$00
    LDA   (CHAR_PTR),Y
@@ -458,13 +451,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$2B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -625,12 +616,10 @@ check_mob_needs_turn:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -707,12 +696,10 @@ check_mob_needs_turn:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$12
@@ -784,12 +771,10 @@ check_mob_needs_turn:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -907,13 +892,11 @@ start_mob_turn:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -933,16 +916,12 @@ start_mob_turn:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$04
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
    STA   CHAR_SPRITE
@@ -1062,13 +1041,11 @@ process_mob_groups:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -1155,27 +1132,22 @@ process_mob_groups:
    TXA
    INY
    STA   (FP),Y
+   STA   ENTITY_PTR+1
    DEY
    LDA   (FP),Y
    STA   ENTITY_PTR
-   INY
-   LDA   (FP),Y
-   STA   ENTITY_PTR+1
-   LDA   ENTITY_PTR
    CLC
    ADC   #$02
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$13
@@ -1190,12 +1162,10 @@ process_mob_groups:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -1346,12 +1316,10 @@ toggle_sound:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$04
    LDA   (FP),Y
    LDY   #$00
@@ -1387,12 +1355,10 @@ toggle_sound:
    ADC   #$00
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0B
    LDA   (FP),Y
    LDY   #$00
@@ -1429,12 +1395,10 @@ toggle_sound:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$12
    LDA   (FP),Y
    LDY   #$00
@@ -1470,12 +1434,10 @@ toggle_sound:
    ADC   #$00
    LDY   #$1F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$19
    LDA   (FP),Y
    LDY   #$00
@@ -1556,12 +1518,10 @@ settings_display_init:
    ADC   #$00
    LDY   #$07
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -1597,12 +1557,10 @@ settings_display_init:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$08
    LDA   (FP),Y
    LDY   #$00
@@ -1638,12 +1596,10 @@ settings_display_init:
    ADC   #$00
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -1940,12 +1896,10 @@ attract_screen:
    TXA
    INY
    STA   (FP),Y
+   STA   MOB_PTR+1
    DEY
    LDA   (FP),Y
    STA   MOB_PTR
-   INY
-   LDA   (FP),Y
-   STA   MOB_PTR+1
    JSR   scene_setup
    LDA   #$00
    LDY   #$06

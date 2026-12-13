@@ -77,13 +77,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    JSR   get_internal_struct
    LDY   #$07
@@ -91,13 +89,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    SEC
    LDA   SSP

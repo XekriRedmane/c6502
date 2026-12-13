@@ -40,16 +40,12 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .lnot_true@1

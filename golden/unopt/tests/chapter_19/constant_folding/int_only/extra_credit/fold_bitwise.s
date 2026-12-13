@@ -28,46 +28,28 @@ target_and:
    LDA   #$0F
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$03
    STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
-   STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
+   LDA   #$00
+   DEY
+   STA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
    INY
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+17
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -113,14 +95,12 @@ target_or:
    LDA   #$FF
    LDY   #$01
    STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$0F
-   INY
+   DEY
+   STA   (FP),Y
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
@@ -134,26 +114,16 @@ target_or:
    LDY   #$01
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
-   STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    INY
    LDA   (FP),Y
+   STA   HARGS+17
    STA   HARGS+19
-   INY
+   LDY   #$05
    LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -164,7 +134,7 @@ target_or:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -233,14 +203,8 @@ target_xor:
    INY
    LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -251,7 +215,7 @@ target_xor:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY

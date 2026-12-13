@@ -237,13 +237,11 @@ main:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y

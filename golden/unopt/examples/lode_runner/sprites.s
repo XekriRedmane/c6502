@@ -146,13 +146,11 @@ shifted_pixels:
    ADC   #$00
    LDY   #$02
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
@@ -174,12 +172,10 @@ shifted_pixels:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -189,13 +185,11 @@ shifted_pixels:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0D
+   STA   (FP),Y
+   LDY   #$0A
    LDA   (FP),Y
    LDY   #$0C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
@@ -217,12 +211,10 @@ shifted_pixels:
    ADC   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$12
@@ -314,14 +306,11 @@ compute_shifted_sprite:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+2
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$00
-   STA   HARGS+2
    LDA   #$01
    STA   HARGS+3
    JSR   mul16
@@ -344,16 +333,14 @@ compute_shifted_sprite:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>SPRITE_DATA
    INY
@@ -409,16 +396,14 @@ compute_shifted_sprite:
    ADC   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   DEY
+   LDY   #$19
+   STA   (FP),Y
+   LDY   #$16
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$1A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -462,12 +447,10 @@ compute_shifted_sprite:
    ADC   #$00
    LDY   #$21
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$22
@@ -497,16 +480,12 @@ compute_shifted_sprite:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$26
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$27
    STA   (FP),Y
@@ -515,12 +494,10 @@ compute_shifted_sprite:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -551,12 +528,10 @@ compute_shifted_sprite:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -587,12 +562,10 @@ compute_shifted_sprite:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$35
@@ -622,16 +595,14 @@ compute_shifted_sprite:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
-   STA   (FP),Y
    LDA   #<BLOCK_DATA
-   INY
+   LDY   #$3A
    STA   (FP),Y
    LDA   #>BLOCK_DATA
    INY
@@ -676,12 +647,10 @@ compute_shifted_sprite:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$45
@@ -696,12 +665,10 @@ compute_shifted_sprite:
    ADC   #$00
    LDY   #$47
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$48
@@ -755,12 +722,10 @@ compute_shifted_sprite:
    ADC   #$00
    LDY   #$51
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$52
@@ -802,13 +767,11 @@ compute_shifted_sprite:
    ADC   (FP),Y
    LDY   #$59
    STA   (FP),Y
-   DEY
+   LDY   #$19
+   STA   (FP),Y
+   LDY   #$58
    LDA   (FP),Y
    LDY   #$18
-   STA   (FP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$19
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -1049,16 +1012,12 @@ draw_sprite:
    ADC   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   DEY
+   LDY   #$27
+   STA   (FP),Y
+   LDY   #$24
    LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$28
    STA   (FP),Y
@@ -1067,12 +1026,10 @@ draw_sprite:
    ADC   #$00
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2A
@@ -1147,13 +1104,10 @@ draw_sprite:
    ADC   #$00
    LDY   #$3B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$39
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1199,12 +1153,10 @@ draw_sprite:
    ADC   #$00
    LDY   #$41
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$42
@@ -1280,13 +1232,11 @@ draw_sprite:
    ADC   #$00
    LDY   #$53
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$51
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1318,13 +1268,11 @@ draw_sprite:
    ADC   #$00
    LDY   #$59
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$57
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1339,12 +1287,10 @@ draw_sprite:
    ADC   #$00
    LDY   #$5B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5C
@@ -1420,13 +1366,11 @@ draw_sprite:
    ADC   #$00
    LDY   #$6D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$6B
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1785,16 +1729,12 @@ erase_sprite_at_pixel_coords:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1D
+   STA   (FP),Y
+   LDY   #$1A
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
    DEY
@@ -1803,16 +1743,14 @@ erase_sprite_at_pixel_coords:
    ADC   #$20
    LDY   #$1F
    STA   (FP),Y
-   DEY
+   LDY   #$21
+   STA   (FP),Y
+   LDY   #$1E
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$22
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1906,12 +1844,10 @@ erase_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$35
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$36
@@ -2002,12 +1938,10 @@ erase_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$4A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4B
@@ -2053,12 +1987,10 @@ erase_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$54
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$50
    LDA   (FP),Y
    LDY   #$00
@@ -2316,16 +2248,12 @@ draw_sprite_at_pixel_coords:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1F
+   STA   (FP),Y
+   LDY   #$1C
    LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
    DEY
@@ -2334,16 +2262,14 @@ draw_sprite_at_pixel_coords:
    ADC   #$20
    LDY   #$21
    STA   (FP),Y
-   DEY
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$20
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$24
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2437,12 +2363,10 @@ draw_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$37
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$38
@@ -2472,12 +2396,10 @@ draw_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -2596,12 +2518,10 @@ draw_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$58
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$59
@@ -2671,10 +2591,8 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$57
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$68
    LDA   (FP),Y
    LDY   #$00

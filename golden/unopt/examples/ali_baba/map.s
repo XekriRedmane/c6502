@@ -217,13 +217,11 @@ load_map_tiles:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDX   #$05
 .shift_loop@0:
@@ -747,13 +745,11 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -788,10 +784,8 @@ draw_map_entities:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
@@ -894,12 +888,10 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1B
@@ -918,13 +910,11 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1042,14 +1032,14 @@ draw_map_entities:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$30
-   STA   (FP),Y
    CMP   ENTITY_NONE+1
    BNE   .thread@0
    DEY
@@ -1146,12 +1136,10 @@ draw_map_entities:
    ADC   #$00
    LDY   #$39
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3A
@@ -1353,12 +1341,10 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1C
    LDA   (FP),Y
    LDY   #$00
@@ -1420,12 +1406,10 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5A
@@ -1446,18 +1430,16 @@ draw_map_entities:
    TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$5D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$5E
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$5B
+   LDA   (FP),Y
+   LDY   #$5D
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$60
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1482,12 +1464,10 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$66
@@ -1508,16 +1488,12 @@ draw_map_entities:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$6A
+   STA   (FP),Y
+   LDY   #$67
    LDA   (FP),Y
    LDY   #$69
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$6A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$6B
    STA   (FP),Y
    STA   FONT_CHARNUM
@@ -1557,12 +1533,10 @@ draw_map_entities:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$72
@@ -1766,12 +1740,10 @@ enter_location:
    LDA   #>CANDIDATE_POS
    INY
    STA   (FP),Y
+   STA   ENTITY_PTR+1
    DEY
    LDA   (FP),Y
    STA   ENTITY_PTR
-   INY
-   LDA   (FP),Y
-   STA   ENTITY_PTR+1
    JSR   find_nearest_event
    LDY   #$0C
    STA   (FP),Y
@@ -1785,12 +1757,10 @@ enter_location:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -1870,12 +1840,10 @@ enter_location:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$20
@@ -1896,16 +1864,12 @@ enter_location:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$24
+   STA   (FP),Y
+   LDY   #$21
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
    STA   VIEW_MIN_COL
@@ -1930,12 +1894,10 @@ enter_location:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2B
@@ -1956,16 +1918,12 @@ enter_location:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2F
+   STA   (FP),Y
+   LDY   #$2C
    LDA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$30
    STA   (FP),Y
    STA   VIEW_MAX_COL
@@ -2091,12 +2049,10 @@ enter_location:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$46
@@ -2202,26 +2158,20 @@ check_at_boundary:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$08
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2614,16 +2564,12 @@ scene_setup:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$03
    LDY   #$05
@@ -2633,12 +2579,10 @@ scene_setup:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -2659,13 +2603,11 @@ scene_setup:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$08
    LDA   (FP),Y
    LDY   #$0A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -2678,12 +2620,10 @@ scene_setup:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -2704,13 +2644,11 @@ scene_setup:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$11
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
@@ -2980,13 +2918,11 @@ scene_setup:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$4A
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3017,12 +2953,10 @@ scene_setup:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3070,12 +3004,10 @@ scene_setup:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$58
@@ -3150,12 +3082,10 @@ rwts_dispatch:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$10
    LDA   (FP),Y
    LDY   #$00
@@ -3174,13 +3104,11 @@ rwts_dispatch:
    ADC   #$00
    LDY   #$07
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$05
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3422,12 +3350,10 @@ integrity_fail:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$02
    LDA   (FP),Y
    LDY   #$00
@@ -3488,13 +3414,11 @@ load_scene_data:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$02
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3587,12 +3511,10 @@ load_scene_from_disk:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$03
    LDA   (FP),Y
    LDY   #$00
@@ -3638,12 +3560,10 @@ load_scene_from_disk:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$0D
    STA   HARGS+2
    LDA   #$00
@@ -3652,12 +3572,10 @@ load_scene_from_disk:
    LDA   HARGS+6
    LDY   #$11
    STA   (FP),Y
-   LDA   HARGS+7
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$13
+   STA   (FP),Y
+   LDA   HARGS+7
+   DEY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -3670,13 +3588,11 @@ load_scene_from_disk:
    ADC   #$00
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$13
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3693,12 +3609,10 @@ load_scene_from_disk:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$0D
    STA   HARGS+2
    LDA   #$00
@@ -3738,13 +3652,11 @@ load_scene_from_disk:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3955,12 +3867,10 @@ scene_loop:
    LDA   #>SCENE_TEXT_DATA
    INY
    STA   (FP),Y
+   STA   TEXT_STREAM_PTR+1
    DEY
    LDA   (FP),Y
    STA   TEXT_STREAM_PTR
-   INY
-   LDA   (FP),Y
-   STA   TEXT_STREAM_PTR+1
    JSR   text_renderer
    LDA   #$03
    LDY   #$0E

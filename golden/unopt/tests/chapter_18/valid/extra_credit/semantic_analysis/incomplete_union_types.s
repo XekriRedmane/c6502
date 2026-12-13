@@ -135,15 +135,11 @@ test_block_scope_forward_decl:
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   STA   DPTR
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
@@ -282,10 +278,8 @@ test_block_scope_forward_decl:
    BNE   .or_true@0
    LDY   #$01
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$31
@@ -572,16 +566,14 @@ test_use_incomplete_union_pointers:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -653,13 +645,11 @@ test_use_incomplete_union_pointers:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -679,12 +669,10 @@ test_use_incomplete_union_pointers:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1D
@@ -702,12 +690,10 @@ test_use_incomplete_union_pointers:
    ADC   #$00
    LDY   #$1F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$20
@@ -917,14 +903,14 @@ test_use_incomplete_union_pointers:
    LDY   #$2E
    STA   (FP),Y
 .cond_end@13:
-   DEY
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$30
-   STA   (FP),Y
    LDY   #$18
    CMP   (FP),Y
    BNE   .cmp_true@29

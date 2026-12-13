@@ -840,10 +840,8 @@ f2:
    STA   $81
    LDY   #$0F
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $80
@@ -856,10 +854,8 @@ f2:
    STA   $80
    LDY   #$0F
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
@@ -909,10 +905,8 @@ f2:
    STA   $81
    LDY   #$0F
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $80
@@ -1022,11 +1016,10 @@ f2:
    LDA   $C8
    LDY   #$01
    STA   (SSP),Y
-   LDA   $CB
-   INY
+   LDY   #$03
    STA   (SSP),Y
-   LDA   $C8
-   INY
+   LDA   $CB
+   DEY
    STA   (SSP),Y
    LDA   $80
    STA   DPTR
@@ -1184,10 +1177,8 @@ f1:
    STA   $83
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -1204,10 +1195,8 @@ f1:
    STA   $80
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
@@ -1243,10 +1232,8 @@ f1:
    STA   $80
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDY   #$09
@@ -1314,10 +1301,8 @@ f1:
    STA   HARGS+1
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   $C3
@@ -1386,10 +1371,8 @@ f1:
    STA   $81
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $80
@@ -1577,10 +1560,8 @@ f0:
    STA   $80
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $81
@@ -1593,10 +1574,8 @@ f0:
 .carry_inc@0:
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $80
    LDY   #$00
    STA   (DPTR),Y
@@ -1663,13 +1642,8 @@ f0:
    LDA   #$00
    STA   $C1
    STA   $C0
-.loop@2_start:
-   LDA   $C1
-   CMP   #$03
-   LDA   $C0
-   EOR   #$80
-   SBC   #$80
-   BCS   .loop@2_break
+   BEQ   .loop@2_start
+.f0@rot@0:
    CLC
    LDA   FP
    ADC   #$06
@@ -1688,10 +1662,8 @@ f0:
    STA   $80
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   $80
@@ -1721,8 +1693,13 @@ f0:
    INC   $C1
    BNE   .loop@2_start
    INC   $C0
-   JMP   .loop@2_start
-.loop@2_break:
+.loop@2_start:
+   LDA   $C1
+   CMP   #$03
+   LDA   $C0
+   EOR   #$80
+   SBC   #$80
+   BCC   .f0@rot@0
    LDY   #$06
    LDA   (FP),Y
    CLC

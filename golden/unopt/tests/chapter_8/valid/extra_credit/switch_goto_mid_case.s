@@ -39,14 +39,14 @@ main:
    ADC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$06
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

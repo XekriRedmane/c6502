@@ -80,28 +80,20 @@ target_add:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -194,28 +186,20 @@ target_sub:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -308,28 +292,20 @@ target_mult:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -423,28 +399,20 @@ target_div:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -545,28 +513,20 @@ target_div_underflow:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -1244,30 +1204,16 @@ target_negate_zero:
    EOR   #$80
    INY
    STA   (FP),Y
+   STA   HARGS+23
    LDY   #$01
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -1277,7 +1223,7 @@ target_negate_zero:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -1363,28 +1309,20 @@ target_infinity:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC

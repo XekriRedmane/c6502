@@ -60,12 +60,10 @@ test_copy_from_member_pointer:
    ADC   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -111,16 +109,14 @@ test_copy_from_member_pointer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$19
+   STA   (FP),Y
+   LDY   #$16
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
    LDA   #$64
-   INY
+   LDY   #$1A
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
@@ -143,12 +139,10 @@ test_copy_from_member_pointer:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -197,12 +191,10 @@ test_copy_from_member_pointer:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$00
@@ -222,12 +214,10 @@ test_copy_from_member_pointer:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$25
@@ -417,12 +407,10 @@ test_copy_from_member_pointer:
    ADC   #$00
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -431,22 +419,21 @@ test_copy_from_member_pointer:
    LDA   (DPTR),Y
    LDY   #$40
    STA   (FP),Y
-   DEY
+   LDY   #$42
+   STA   (FP),Y
+   LDY   #$3F
    LDA   (FP),Y
    LDY   #$41
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$42
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@3
    LDA   #$00
    JMP   .sx_done@4
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   INY
+   LDY   #$43
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -624,12 +611,10 @@ test_copy_to_member_pointer:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$00
@@ -707,16 +692,12 @@ test_copy_to_member_pointer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$02
    LDY   #$1D
@@ -726,12 +707,10 @@ test_copy_to_member_pointer:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -783,12 +762,10 @@ test_copy_to_member_pointer:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -885,12 +862,10 @@ test_copy_to_member_pointer:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2F
@@ -899,22 +874,21 @@ test_copy_to_member_pointer:
    LDA   (DPTR),Y
    LDY   #$30
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@13
    LDA   #$00
    JMP   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   INY
+   LDY   #$33
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1014,12 +988,10 @@ test_copy_to_member_pointer:
    ADC   #$00
    LDY   #$3B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3C
@@ -1173,12 +1145,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$00
@@ -1256,16 +1226,14 @@ test_copy_from_nested_member_pointer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
    LDA   #$01
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1344,12 +1312,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00
@@ -1395,12 +1361,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2E
@@ -1409,12 +1373,10 @@ test_copy_from_nested_member_pointer:
    LDA   (DPTR),Y
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2B
    LDA   (FP),Y
    LDY   #$00
@@ -1433,12 +1395,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$33
@@ -1458,12 +1418,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$30
    LDA   (FP),Y
    LDY   #$00
@@ -1479,12 +1437,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$38
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$39
@@ -1504,12 +1460,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$3C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1541,12 +1495,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -1577,12 +1529,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$58
    LDY   #$00
    STA   (DPTR),Y
@@ -1600,12 +1550,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$46
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$47
@@ -1625,12 +1573,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$4A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4B
@@ -1818,12 +1764,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$64
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$65
@@ -1958,12 +1902,10 @@ test_copy_from_nested_member_pointer:
    ADC   #$00
    LDY   #$72
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$73
@@ -2117,12 +2059,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$00
@@ -2200,16 +2140,14 @@ test_copy_to_nested_member_pointer:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
    LDA   #$01
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2288,12 +2226,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00
@@ -2313,12 +2249,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2B
@@ -2338,12 +2272,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -2395,12 +2327,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$31
@@ -2420,12 +2350,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$35
@@ -2511,12 +2439,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$41
@@ -2547,12 +2473,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$46
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$47
@@ -2561,22 +2485,21 @@ test_copy_to_nested_member_pointer:
    LDA   (DPTR),Y
    LDY   #$48
    STA   (FP),Y
-   DEY
+   LDY   #$4A
+   STA   (FP),Y
+   LDY   #$47
    LDA   (FP),Y
    LDY   #$49
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$4A
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@38
    LDA   #$00
    JMP   .sx_done@39
 .sx_neg@38:
    LDA   #$FF
 .sx_done@39:
-   INY
+   LDY   #$4B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2664,12 +2587,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$52
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$53
@@ -2678,12 +2599,10 @@ test_copy_to_nested_member_pointer:
    LDA   (DPTR),Y
    LDY   #$54
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$55
@@ -2701,12 +2620,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$57
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$58
@@ -2726,12 +2643,10 @@ test_copy_to_nested_member_pointer:
    ADC   #$00
    LDY   #$5B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5C
@@ -2900,12 +2815,10 @@ test_mixed_nested_access:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2981,16 +2894,14 @@ test_mixed_nested_access:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$27
+   STA   (FP),Y
+   LDY   #$24
    LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
    LDA   #$FF
-   INY
+   LDY   #$28
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3106,12 +3017,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$39
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$34
    LDA   (FP),Y
    LDY   #$00
@@ -3143,12 +3052,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -3157,12 +3064,10 @@ test_mixed_nested_access:
    LDA   (DPTR),Y
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$00
@@ -3190,12 +3095,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$45
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$46
@@ -3215,12 +3118,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$49
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$41
    LDA   (FP),Y
    LDY   #$00
@@ -3265,12 +3166,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$55
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$56
@@ -3290,12 +3189,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$59
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$00
@@ -3357,12 +3254,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$5F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$60
@@ -3393,12 +3288,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$65
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$5A
    LDA   (FP),Y
    LDY   #$00
@@ -3430,12 +3323,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$6A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$66
    LDA   (FP),Y
    LDY   #$00
@@ -3474,12 +3365,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$71
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$6B
    LDA   (FP),Y
    LDY   #$00
@@ -3603,12 +3492,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$83
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$80
    LDA   (FP),Y
    LDY   #$00
@@ -3631,12 +3518,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$86
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$87
@@ -3645,12 +3530,10 @@ test_mixed_nested_access:
    LDA   (DPTR),Y
    LDY   #$88
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$84
    LDA   (FP),Y
    LDY   #$00
@@ -3669,12 +3552,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$8B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$8C
@@ -3694,12 +3575,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$8F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$89
    LDA   (FP),Y
    LDY   #$00
@@ -3726,12 +3605,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$93
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3795,12 +3672,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$9B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$94
    LDA   (FP),Y
    LDY   #$00
@@ -3851,12 +3726,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$A3
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A4
@@ -3902,12 +3775,10 @@ test_mixed_nested_access:
    ADC   (FP),Y
    LDY   #$AC
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$AD
@@ -3925,13 +3796,11 @@ test_mixed_nested_access:
    ADC   (FP),Y
    LDY   #$AF
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$AD
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -3958,12 +3827,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$B3
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$B4
@@ -3983,12 +3850,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$B7
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$B8
@@ -4084,12 +3949,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$C5
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$C6
@@ -4120,12 +3983,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$CB
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$CC
@@ -4234,12 +4095,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$D7
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$D8
@@ -4248,12 +4107,10 @@ test_mixed_nested_access:
    LDA   (DPTR),Y
    LDY   #$D9
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$DA
@@ -4304,12 +4161,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$E2
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$E3
@@ -4329,12 +4184,10 @@ test_mixed_nested_access:
    ADC   #$00
    LDY   #$E6
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$E7
@@ -4503,12 +4356,10 @@ test_member_from_cast:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$0A
    LDY   #$00
    STA   (DPTR),Y
@@ -4584,16 +4435,12 @@ test_member_from_cast:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$02
    LDY   #$1B
@@ -4603,12 +4450,10 @@ test_member_from_cast:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    DEY
@@ -4660,12 +4505,10 @@ test_member_from_cast:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1F
@@ -4759,12 +4602,10 @@ test_member_from_cast:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2D

@@ -55,13 +55,11 @@ main:
    SBC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -87,13 +85,11 @@ main:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:
@@ -168,17 +164,13 @@ main:
    SBC   #$00
    LDY   #$10
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   INY
+   LDY   #$01
+   STA   (FP),Y
+   LDY   #$10
    ORA   (FP),Y
    BEQ   .loop@1_break
    LDY   #$03
@@ -200,13 +192,11 @@ main:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .loop@1_continue
 .loop@1_break:

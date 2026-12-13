@@ -43,6 +43,8 @@ main:
    EOR   #$80
    INY
    STA   (FP),Y
+   LDY   #$10
+   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$09
@@ -59,12 +61,8 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
    LDA   x
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   x+1
    INY
@@ -91,25 +89,13 @@ main:
    LDY   #$09
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
-   INY
+   LDY   #$10
    LDA   (FP),Y
    STA   HARGS+7
    INY

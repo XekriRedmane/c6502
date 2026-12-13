@@ -290,12 +290,10 @@ test_nested_ints:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -304,22 +302,21 @@ test_nested_ints:
    LDA   (DPTR),Y
    LDY   #$0D
    STA   (FP),Y
-   DEY
+   LDY   #$0F
+   STA   (FP),Y
+   LDY   #$0C
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@5
    LDA   #$00
    JMP   .sx_done@6
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
-   INY
+   LDY   #$10
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -402,12 +399,10 @@ test_nested_ints:
    ADC   #$00
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -610,12 +605,10 @@ test_flattened_ints:
    ADC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -624,22 +617,21 @@ test_flattened_ints:
    LDA   (DPTR),Y
    LDY   #$0D
    STA   (FP),Y
-   DEY
+   LDY   #$0F
+   STA   (FP),Y
+   LDY   #$0C
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@15
    LDA   #$00
    JMP   .sx_done@16
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
-   INY
+   LDY   #$10
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -711,12 +703,10 @@ test_flattened_ints:
    ADC   #$00
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -877,22 +867,21 @@ test_large:
    LDA   (DPTR),Y
    LDY   #$04
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@23
    LDA   #$00
    JMP   .sx_done@24
 .sx_neg@23:
    LDA   #$FF
 .sx_done@24:
-   INY
+   LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -945,12 +934,10 @@ test_large:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0F
@@ -1263,12 +1250,10 @@ test_two_ints:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -1424,12 +1409,10 @@ test_nested_double:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -1686,12 +1669,10 @@ test_two_eightbytes:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$11
@@ -1929,12 +1910,10 @@ test_pass_in_memory:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$11
@@ -2088,12 +2067,10 @@ test_pass_in_memory:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -2102,22 +2079,21 @@ test_pass_in_memory:
    LDA   (DPTR),Y
    LDY   #$2A
    STA   (FP),Y
-   DEY
+   LDY   #$2C
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$2C
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@51
    LDA   #$00
    JMP   .sx_done@52
 .sx_neg@51:
    LDA   #$FF
 .sx_done@52:
-   INY
+   LDY   #$2D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2212,12 +2188,10 @@ test_pass_in_memory:
    ADC   #$00
    LDY   #$3A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3B

@@ -4,12 +4,9 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 g1	EQU	$26
 g0	EQU	$28
-__local_f2__0	EQU	$80
 __zpabi_f1__pp_0	EQU	$80
 __zpabi_f1__pp_1	EQU	$81
-__local_f2__2	EQU	$82
 __zpabi_f1__p0_0	EQU	$82
-__local_f2__3	EQU	$83
 __zpabi_f1__p0_1	EQU	$83
 __local_sfwd__k	EQU	$84
 __zpabi_f1__p0_2	EQU	$84
@@ -150,26 +147,21 @@ f2:
    SEC
    LDA   #$00
    SBC   g1
-   STA   __local_f2__0
    JSR   sfwd
    DC.B  $00
-   LDA   g0
-   STA   __local_f2__3
-   LDA   g0+1
-   STA   __local_f2__2
    LDY   #$07
    LDA   (FP),Y
-   STA   __local_f2__0
+   TAX
    LDA   #$7F
    INY
    AND   (FP),Y
    TAY
-   LDA   __local_f2__0
+   TXA
    SEC
-   SBC   __local_f2__3
+   SBC   g0
    PHA
    TYA
-   SBC   __local_f2__2
+   SBC   g0+1
    TAX
    PLA
 

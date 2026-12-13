@@ -425,10 +425,8 @@ f2:
    STA   $83
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -452,10 +450,8 @@ f2:
    STA   $80
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y

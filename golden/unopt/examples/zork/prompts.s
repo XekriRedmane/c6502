@@ -321,9 +321,7 @@ get_prompted_number_from_user:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .if_end@0
-.lb_skip@0:
+   BEQ   .if_end@0
    LDA   #<prompts
    INY
    STA   (FP),Y
@@ -377,12 +375,10 @@ get_prompted_number_from_user:
    ADC   #$00
    LDY   #$31
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -578,9 +574,9 @@ please_insert_save_diskette:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .loop@0_start
-.lb_skip@3:
+.lb_skip@2:
    LDA   #<prompts
    INY
    STA   (FP),Y
@@ -620,12 +616,10 @@ please_insert_save_diskette:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$06
    LDA   (FP),Y
    LDY   #$00
@@ -736,9 +730,9 @@ please_insert_save_diskette:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .loop@1_start
-.lb_skip@2:
+.lb_skip@1:
    LDY   #$06
    LDA   (FP),Y
    LDY   #$25
@@ -791,12 +785,10 @@ please_insert_save_diskette:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2B
    LDA   (FP),Y
    LDY   #$00
@@ -840,12 +832,10 @@ please_insert_save_diskette:
    ADC   #$00
    LDY   #$37
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$06
    LDA   (FP),Y
    LDY   #$00
@@ -956,9 +946,9 @@ please_insert_save_diskette:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .loop@2_start
-.lb_skip@1:
+.lb_skip@0:
    LDY   #$06
    LDA   (FP),Y
    LDY   #$44
@@ -997,12 +987,10 @@ please_insert_save_diskette:
    ADC   #$00
    LDY   #$4C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$48
    LDA   (FP),Y
    LDY   #$00
@@ -1046,12 +1034,10 @@ please_insert_save_diskette:
    ADC   #$00
    LDY   #$54
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$06
    LDA   (FP),Y
    LDY   #$00
@@ -1166,12 +1152,10 @@ please_insert_save_diskette:
    ADC   #$00
    LDY   #$64
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$65
@@ -1210,21 +1194,15 @@ please_insert_save_diskette:
    SBC   #$00
    LDY   #$6D
    STA   (FP),Y
-   DEY
+   LDY   #$6F
+   STA   (FP),Y
+   LDY   #$71
+   STA   (FP),Y
+   LDY   #$6C
    LDA   (FP),Y
    LDY   #$6E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$6F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$70
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$71
    STA   (FP),Y
    JSR   dump_buffer_with_more
    LDY   #$71
@@ -1296,12 +1274,10 @@ please_reinsert_game_diskette:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -1347,12 +1323,10 @@ please_reinsert_game_diskette:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -1399,9 +1373,9 @@ please_reinsert_game_diskette:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    JMP   .if_end@9
-.lb_skip@4:
+.lb_skip@3:
    JSR   dump_buffer_with_more
    LDA   #<sReinsertGameDiskette
    LDY   #$15
@@ -1513,12 +1487,10 @@ please_reinsert_game_diskette:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$20
    LDA   (FP),Y
    LDY   #$00
@@ -1543,12 +1515,10 @@ please_reinsert_game_diskette:
    ADC   #$00
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$25
    LDA   (FP),Y
    LDY   #$00

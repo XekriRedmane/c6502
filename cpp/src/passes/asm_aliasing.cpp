@@ -5,8 +5,9 @@
 // true. These are the refinements over a model where anything indirect
 // may alias anything.
 //
-//   * Frame / Stack and ZP never alias. FP and SSP point into the soft
-//     stack, a region of main RAM well above zero page ($0800 and up by
+//   * Frame / Stack and ZP never alias, nor Frame / Stack and a `Data`
+//     byte of a zero-page symbol. FP and SSP point into the soft stack,
+//     a region of main RAM well above zero page ($0800 and up by
 //     c6502's convention), and offsets of 0 to 255 from them never reach
 //     [0, 0xFF].
 //   * The indirect forms and a ZP byte in the register allocator's pool
@@ -275,6 +276,14 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   }
   if (isa<ir::Frame, ir::Stack>(b) && za != nullptr) {
     return false;
+  }
+  // The same holds for a `Data` byte of a zero-page symbol, such as FP
+  // itself.
+  for (const auto& [f, d] : {std::pair{&a, db}, std::pair{&b, da}}) {
+    if (isa<ir::Frame, ir::Stack>(*f) && d != nullptr &&
+        (is_zp_symbol(d->name) || ctx.is_user_zp_global(d->name))) {
+      return false;
+    }
   }
   if (is_indirect(a) && zb != nullptr &&
       !ctx.is_user_zp_byte(zb->address + zb->offset)) {

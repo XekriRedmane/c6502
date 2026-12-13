@@ -36,14 +36,10 @@ main:
    LDA   HARGS+4
    LDY   #$01
    STA   (FP),Y
+   STA   HARGS
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$04
    STA   HARGS+2

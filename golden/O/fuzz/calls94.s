@@ -5,7 +5,6 @@ DPTR	EQU	$24
 g0	EQU	$26
 __local_f3__0	EQU	$80
 __zpabi_f0__p1_0	EQU	$80
-__local_f3__1	EQU	$81
 __zpabi_f0__p1_1	EQU	$81
 __zpabi_f1__p1_0	EQU	$82
 __zpabi_f1__p1_1	EQU	$83
@@ -79,23 +78,19 @@ f3:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f3__1
+   TAX
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f3__0
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_f3__1
+   TXA
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$03

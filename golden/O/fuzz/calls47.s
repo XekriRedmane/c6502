@@ -188,7 +188,6 @@ f4:
    STA   __local_f4__4
    LDA   (FP),Y
    EOR   (FP),Y
-   STA   __local_f4__0
    JSR   ssum
    DC.B  $C1, $FF, $00
    STA   __local_f4__3

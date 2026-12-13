@@ -35,12 +35,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+1
    LDY   #$01
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$06
    STA   HARGS+2
    LDA   #$00
@@ -80,20 +78,14 @@ main:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   STA   HARGS+1
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00

@@ -348,14 +348,8 @@ return_extended_uint:
    INY
    LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -366,7 +360,7 @@ return_extended_uint:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -434,20 +428,10 @@ return_extended_int:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -458,7 +442,7 @@ return_extended_int:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -951,22 +935,21 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@20
    LDA   #$00
    JMP   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
-   INY
+   LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1679,22 +1662,21 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$72
+   STA   (FP),Y
+   LDY   #$6F
    LDA   (FP),Y
    LDY   #$71
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$72
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@39
    LDA   #$00
    JMP   .sx_done@40
 .sx_neg@39:
    LDA   #$FF
 .sx_done@40:
-   INY
+   LDY   #$73
    STA   (FP),Y
    INY
    STA   (FP),Y

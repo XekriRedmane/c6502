@@ -57,12 +57,10 @@ main:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -96,16 +94,12 @@ main:
    LDA   (DPTR),Y
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    SEC
    INY
    LDA   (FP),Y
@@ -221,12 +215,10 @@ main:
    ADC   #$00
    LDY   #$35
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -313,12 +305,10 @@ main:
    ADC   #$00
    LDY   #$43
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$44
@@ -452,15 +442,11 @@ main:
    LDA   HARGS+8
    LDY   #$54
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDA   HARGS+9
    LDY   #$55
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    JMP   .switch@0_break
@@ -519,12 +505,10 @@ main:
    ADC   #$00
    LDY   #$5B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -611,12 +595,10 @@ main:
    ADC   #$00
    LDY   #$69
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$6A
@@ -750,15 +732,11 @@ main:
    LDA   HARGS+8
    LDY   #$7A
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDA   HARGS+9
    LDY   #$7B
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    JMP   .switch@0_break
@@ -815,12 +793,10 @@ main:
    ADC   #$00
    LDY   #$81
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -905,12 +881,10 @@ main:
    ADC   #$00
    LDY   #$8F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$90
@@ -1044,15 +1018,11 @@ main:
    LDA   HARGS+8
    LDY   #$A0
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDA   HARGS+9
    LDY   #$A1
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
 .switch@0_break:

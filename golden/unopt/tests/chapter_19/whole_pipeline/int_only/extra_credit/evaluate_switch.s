@@ -46,13 +46,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -184,13 +182,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$14
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    JMP   .switch@0_break
 .case@3:
@@ -208,6 +204,8 @@ target:
    INY
    STA   (FP),Y
 .switch@0_break:
+   LDY   #$06
+   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

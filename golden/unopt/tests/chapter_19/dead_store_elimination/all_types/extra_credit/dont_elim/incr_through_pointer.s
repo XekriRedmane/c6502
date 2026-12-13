@@ -51,10 +51,8 @@ f:
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$03
    LDA   (FP),Y
    LDY   #$00

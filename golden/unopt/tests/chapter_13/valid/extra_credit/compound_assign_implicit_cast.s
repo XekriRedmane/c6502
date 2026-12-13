@@ -241,14 +241,8 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    JSR   ull2d
    LDA   HARGS+8
@@ -494,12 +488,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$37
@@ -618,15 +610,11 @@ main:
    LDA   HARGS+8
    LDY   #$47
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$35
    STA   (FP),Y
+   LDA   HARGS+9
    LDY   #$48
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$36
    STA   (FP),Y
    CMP   #$00

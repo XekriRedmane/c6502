@@ -37,14 +37,12 @@ main:
    JSR   umul8x8
    LDY   #$04
    STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
    LDA   HARGS+1
-   DEY
+   LDY   #$03
    STA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y

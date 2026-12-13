@@ -238,8 +238,8 @@ f3:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   STA   __local_f3__0
-   STA   __local_f3__compound_literal
+   TAX
+   PHA
    LDA   __local_f3__2
    LDY   #$04
    EOR   (FP),Y
@@ -248,11 +248,11 @@ f3:
    INY
    EOR   (FP),Y
    STA   __local_f3__1
-   LDA   __local_f3__0
+   TXA
    INY
    EOR   (FP),Y
    STA   __local_f3__0
-   LDA   __local_f3__compound_literal
+   PLA
    INY
    EOR   (FP),Y
    STA   __local_f3__compound_literal

@@ -347,7 +347,6 @@ __zpabi_test_uneven_union_array__u_8	EQU	$88
 __zpabi_test_union_array__u_8	EQU	$88
 __zpabi_test_xmm_and_gp__u_8	EQU	$88
 __zpabi_test_xmm_and_gp_nested__u_8	EQU	$88
-__local_pass_params_and_return_in_mem__result_8	EQU	$89
 __local_return_one_double__1	EQU	$89
 __local_return_one_int_nested__1	EQU	$89
 __local_return_scalar_and_struct__0	EQU	$89
@@ -1370,10 +1369,6 @@ pass_params_and_return_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_pass_params_and_return_in_mem__result_9+1
-   LDA   __local_pass_params_and_return_in_mem__result_9
-   STA   DPTR
-   LDA   __local_pass_params_and_return_in_mem__result_8
-   STA   DPTR+1
    LDY   #$00
    LDA   (__local_pass_params_and_return_in_mem__result_9),Y
    STA   __local_pass_params_and_return_in_mem__result_10
@@ -1421,24 +1416,6 @@ pass_params_and_return_in_mem:
    LDA   #$FB
    JSR   exit
 .if_end@16:
-   LDA   #$49
-   STA   __local_pass_params_and_return_in_mem__result_8
-   LDA   #$4A
-   STA   __local_pass_params_and_return_in_mem__result_9
-   LDA   #$4B
-   STA   __local_pass_params_and_return_in_mem__result_10
-   LDA   #$4C
-   STA   __local_pass_params_and_return_in_mem__result_11
-   LDA   #$4D
-   STA   __local_pass_params_and_return_in_mem__result_12
-   LDA   #$4E
-   STA   __local_pass_params_and_return_in_mem__result_13
-   LDA   #$4F
-   STA   __local_pass_params_and_return_in_mem__result_14
-   LDA   #$50
-   STA   __local_pass_params_and_return_in_mem__result_15
-   LDA   #$51
-   STA   __local_pass_params_and_return_in_mem__result_16
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR

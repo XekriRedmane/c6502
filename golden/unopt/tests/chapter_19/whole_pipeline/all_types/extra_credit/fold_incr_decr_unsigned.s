@@ -46,14 +46,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -66,8 +58,12 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
+   LDY   #$01
    LDA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    SEC
    SBC   #$01
    LDY   #$11
@@ -893,20 +889,10 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -1239,20 +1225,10 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -1294,30 +1270,16 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
    LDY   #$C9
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
-   STA   HARGS+18
-   INY
-   LDA   (FP),Y
-   STA   HARGS+19
-   INY
-   LDA   (FP),Y
-   STA   HARGS+20
-   INY
-   LDA   (FP),Y
-   STA   HARGS+21
-   INY
-   LDA   (FP),Y
-   STA   HARGS+22
-   INY
-   LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -1327,7 +1289,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$D1
    LDA   (FP),Y
    TAX
    INY
@@ -1386,28 +1348,20 @@ main:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC

@@ -127,14 +127,8 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -145,7 +139,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY
@@ -353,20 +347,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -408,30 +392,16 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
    LDY   #$23
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
-   STA   HARGS+18
-   INY
-   LDA   (FP),Y
-   STA   HARGS+19
-   INY
-   LDA   (FP),Y
-   STA   HARGS+20
-   INY
-   LDA   (FP),Y
-   STA   HARGS+21
-   INY
-   LDA   (FP),Y
-   STA   HARGS+22
-   INY
-   LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -441,7 +411,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2B
    LDA   (FP),Y
    TAX
    INY

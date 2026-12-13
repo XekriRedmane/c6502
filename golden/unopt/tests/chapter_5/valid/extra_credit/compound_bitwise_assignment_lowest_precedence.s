@@ -70,16 +70,12 @@ main:
    AND   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BNE   .or_true@2
@@ -111,13 +107,11 @@ main:
    EOR   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #$0E
    LDY   #$0D
@@ -161,13 +155,11 @@ main:
    ORA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDA   #$10
    LDY   #$13

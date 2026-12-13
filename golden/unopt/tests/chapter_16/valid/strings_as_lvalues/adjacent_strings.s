@@ -31,13 +31,11 @@ main:
    LDA   #>str@0
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -46,7 +44,6 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y

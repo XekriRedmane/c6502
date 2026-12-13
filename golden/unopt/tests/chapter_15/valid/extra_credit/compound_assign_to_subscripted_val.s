@@ -82,12 +82,10 @@ main:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -145,10 +143,8 @@ main:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$13
    LDA   (FP),Y
    LDY   #$00
@@ -247,12 +243,10 @@ main:
    ADC   (FP),Y
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$23
@@ -531,25 +525,19 @@ main:
    ADC   (FP),Y
    LDY   #$48
    STA   (FP),Y
-   DEY
+   LDY   #$4A
+   STA   (FP),Y
+   LDY   #$47
    LDA   (FP),Y
    LDY   #$49
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4A
-   STA   (FP),Y
    LDA   long_idx
-   INY
+   LDY   #$4B
    STA   (FP),Y
+   STA   HARGS
    LDA   long_idx+1
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$04
    STA   HARGS+2
@@ -575,12 +563,10 @@ main:
    ADC   (FP),Y
    LDY   #$50
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$51
@@ -632,8 +618,6 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
@@ -768,8 +752,6 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8
@@ -800,15 +782,11 @@ main:
    LDA   (FP),Y
    LDY   #$6B
    STA   (FP),Y
+   STA   HARGS
    LDY   #$68
    LDA   (FP),Y
    LDY   #$6C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$04
    STA   HARGS+2
@@ -834,12 +812,10 @@ main:
    ADC   (FP),Y
    LDY   #$70
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$71
@@ -1063,15 +1039,13 @@ main:
    LDA   (FP),Y
    LDY   #$91
    STA   (FP),Y
+   LDY   #$93
+   STA   (FP),Y
+   STA   HARGS
    LDY   #$8E
    LDA   (FP),Y
    LDY   #$92
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$93
-   STA   (FP),Y
-   STA   HARGS
    LDA   #$04
    STA   HARGS+1
    JSR   mul8
@@ -1096,12 +1070,10 @@ main:
    ADC   (FP),Y
    LDY   #$98
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$99
@@ -1153,8 +1125,6 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12

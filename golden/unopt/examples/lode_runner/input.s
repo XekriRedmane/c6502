@@ -289,12 +289,10 @@ read_paddles:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0D
@@ -305,10 +303,8 @@ read_paddles:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0E
    LDA   (FP),Y
    LDY   #$00
@@ -353,12 +349,10 @@ read_paddles:
    ADC   #$00
    LDY   #$17
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$18
@@ -369,10 +363,8 @@ read_paddles:
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$19
    LDA   (FP),Y
    LDY   #$00
@@ -1056,7 +1048,6 @@ read_joystick_for_command:
 .if_end@10:
 .if_end@8:
    STA   KEY_COMMAND
-   LDA   (FP),Y
    STA   KEY_COMMAND_LR
 
    ; epilogue
@@ -1231,12 +1222,10 @@ check_for_mode_1_input:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -1251,12 +1240,10 @@ check_for_mode_1_input:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1D
@@ -1271,12 +1258,10 @@ check_for_mode_1_input:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DEMO_PTR+1
    DEY
    LDA   (FP),Y
    STA   DEMO_PTR
-   INY
-   LDA   (FP),Y
-   STA   DEMO_PTR+1
 .if_end@23:
    LDA   DEMO_MOVE
    LDY   #$20
@@ -1336,7 +1321,6 @@ check_for_mode_1_input:
    LDA   DEMO_MOVE_TURNS
    INY
    STA   (FP),Y
-   LDA   DEMO_MOVE_TURNS
    SEC
    SBC   #$01
    INY
@@ -1890,7 +1874,6 @@ check_for_input:
    LDA   LIVES
    LDY   #$2D
    STA   (FP),Y
-   LDA   LIVES
    CLC
    ADC   #$01
    INY
@@ -1899,7 +1882,6 @@ check_for_input:
    LDA   LEVELNUM
    INY
    STA   (FP),Y
-   LDA   LEVELNUM
    CLC
    ADC   #$01
    INY
@@ -1908,7 +1890,6 @@ check_for_input:
    LDA   DISK_LEVEL_LOC
    INY
    STA   (FP),Y
-   LDA   DISK_LEVEL_LOC
    CLC
    ADC   #$01
    INY
@@ -1991,7 +1972,6 @@ check_for_input:
    LDA   LIVES
    INY
    STA   (FP),Y
-   LDA   LIVES
    CLC
    ADC   #$01
    INY
@@ -2129,15 +2109,13 @@ check_for_input:
    EOR   #$FF
    LDY   #$5A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$5B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$5C
    STA   (FP),Y
    STA   ENABLE_SOUND
+   LDY   #$59
+   LDA   (FP),Y
+   LDY   #$5B
+   STA   (FP),Y
    JMP   .loop@2_start
 .case@11:
    LDA   #$CA
@@ -2180,7 +2158,6 @@ check_for_input:
    LDA   FRAME_PERIOD
    INY
    STA   (FP),Y
-   LDA   FRAME_PERIOD
    CLC
    ADC   #$01
    INY
@@ -2216,7 +2193,6 @@ check_for_input:
    LDA   FRAME_PERIOD
    INY
    STA   (FP),Y
-   LDA   FRAME_PERIOD
    SEC
    SBC   #$01
    INY
@@ -2287,7 +2263,6 @@ check_for_input:
    LDY   #$06
    LDA   (FP),Y
    STA   KEY_COMMAND
-   LDA   (FP),Y
    STA   KEY_COMMAND_LR
 .if_end@30:
 
@@ -2606,12 +2581,10 @@ return_handler:
    ADC   (FP),Y
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$33
@@ -2663,7 +2636,6 @@ return_handler:
    LDA   GAME_COLNUM
    LDY   #$3A
    STA   (FP),Y
-   LDA   GAME_COLNUM
    SEC
    SBC   #$01
    INY
@@ -2674,7 +2646,6 @@ return_handler:
    LDA   GAME_ROWNUM
    LDY   #$3C
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    SEC
    SBC   #$01
    INY
@@ -3762,13 +3733,11 @@ wait_for_key:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .cond_end@60
 .cond_else@59:
@@ -3779,7 +3748,7 @@ wait_for_key:
    INY
    STA   (FP),Y
 .cond_end@60:
-   DEY
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
@@ -4139,9 +4108,10 @@ detect_lack_of_joystick:
    INY
    STA   (FP),Y
 .loop@30_start:
-   CMP   #$00
+   LDY   #$03
+   LDA   (FP),Y
    BNE   .cmp_true@90
-   LDY   #$02
+   DEY
    LDA   (FP),Y
    BNE   .cmp_true@90
    LDA   #$00
@@ -4217,13 +4187,11 @@ detect_lack_of_joystick:
    SBC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$02
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$03
    STA   (FP),Y
    JMP   .loop@30_start
 .loop@30_break:

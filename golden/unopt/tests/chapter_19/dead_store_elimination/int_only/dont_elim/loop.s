@@ -46,14 +46,6 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -66,8 +58,14 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
+   LDY   #$01
+   LDA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$01
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -131,14 +129,6 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -148,6 +138,12 @@ fib:
    INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$21
+   LDA   (FP),Y
+   LDY   #$29
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -669,22 +665,21 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@16
    LDA   #$00
    JMP   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
-   INY
+   LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -705,20 +700,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
-   INY
-   LDA   (FP),Y
    STA   HARGS+20
-   INY
-   LDA   (FP),Y
    STA   HARGS+21
-   INY
-   LDA   (FP),Y
    STA   HARGS+22
-   INY
-   LDA   (FP),Y
    STA   HARGS+23
 
    ; epilogue
@@ -729,7 +714,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$23
    LDA   (FP),Y
    TAX
    INY

@@ -13,7 +13,6 @@ __local_f2__2	EQU	$82
 __zpabi_f1__p1_2	EQU	$82
 __local_f2__3	EQU	$83
 __zpabi_f1__p1_3	EQU	$83
-__local_f2__4	EQU	$84
 __zpabi_f1__py	EQU	$84
 __local_f1__0	EQU	$85
 
@@ -79,7 +78,7 @@ f2:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   __local_f2__4
+   TAX
    LDY   #$03
    LDA   (FP),Y
    AND   (FP),Y
@@ -96,7 +95,7 @@ f2:
    LDA   (FP),Y
    AND   (FP),Y
    STA   __local_f2__0
-   LDA   __local_f2__4
+   TXA
    CMP   __local_f2__0
    BNE   .thread@0
    CMP   __local_f2__1
@@ -365,10 +364,8 @@ f0:
    STA   $88
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $87
@@ -382,10 +379,8 @@ f0:
    STA   $85
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $86
    LDY   #$00
    STA   (DPTR),Y
@@ -468,10 +463,8 @@ f0:
    STA   __zpabi_f1__py
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   #$00
@@ -492,12 +485,11 @@ f0:
    STA   $86
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
+   STA   $85
    ORA   $86
    BNE   .or_true@4
    LDA   g0
@@ -510,22 +502,16 @@ f0:
    STA   $87
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   $86
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   $85
    LDA   $87
    EOR   $86
    STA   $86

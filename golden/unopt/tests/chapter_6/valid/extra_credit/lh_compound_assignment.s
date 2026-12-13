@@ -42,17 +42,13 @@ main:
    SBC   #$00
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
    LDY   #$02
    STA   (FP),Y
    INY
    LDA   (FP),Y
-   INY
+   LDY   #$01
+   STA   (FP),Y
+   LDY   #$04
    ORA   (FP),Y
    BEQ   .cond_else@0
    LDY   #$01
@@ -69,23 +65,15 @@ main:
    LDA   HARGS+4
    LDY   #$05
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   LDA   HARGS+5
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDY   #$02
+   STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
    JMP   .cond_end@1

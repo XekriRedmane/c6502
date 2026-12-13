@@ -89,7 +89,6 @@ f5:
    STA   __local_f5__3
    STA   __local_f5__2
    STA   __local_f5__1
-   STA   __local_f5__0
    LDA   (FP),Y
    STA   __local_f5__5
    LDA   __local_f5__3
@@ -407,10 +406,8 @@ f4:
    STA   $80
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -428,10 +425,8 @@ f4:
    STA   $80
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
@@ -461,10 +456,8 @@ f4:
    STA   $80
    LDY   #$07
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   $80

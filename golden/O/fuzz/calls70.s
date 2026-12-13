@@ -101,7 +101,6 @@ rec:
    ASL
    ASL
    ASL
-   STA   __local_rec__0
    SEC
    SBC   (FP),Y
    STA   __local_rec__4
@@ -114,11 +113,11 @@ rec:
 .jcmp_neg@0:
    LDY   #$05
    LDA   (FP),Y
-   STA   __local_rec__0
+   PHA
    INY
    LDA   (FP),Y
    LDX   #$00
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -147,17 +146,17 @@ rec:
    LDY   #$05
    LDA   (FP),Y
    ASL
-   STA   __local_rec__2
+   TAX
    INY
    LDA   (FP),Y
    ROL
-   STA   __local_rec__3
-   LDA   __local_rec__2
+   PHA
+   TXA
    CLC
    DEY
    ADC   (FP),Y
    STA   __local_rec__1
-   LDA   __local_rec__3
+   PLA
    INY
    ADC   (FP),Y
    STA   __local_rec__0
@@ -173,7 +172,7 @@ rec:
    LDA   __local_rec__0
    INY
    ADC   (FP),Y
-   STA   __local_rec__0
+   TAX
    DEY
    LDA   (FP),Y
    SEC
@@ -183,7 +182,7 @@ rec:
    LDA   (FP),Y
    SBC   #$00
    STA   __local_rec__2
-   LDA   __local_rec__0
+   TXA
    AND   #$03
    STA   __local_rec__0
    LDA   __local_rec__4

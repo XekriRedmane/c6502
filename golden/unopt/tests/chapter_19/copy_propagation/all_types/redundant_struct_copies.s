@@ -344,12 +344,10 @@ target:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2B
@@ -358,12 +356,10 @@ target:
    LDA   (DPTR),Y
    LDY   #$2C
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$2D
@@ -482,12 +478,10 @@ target:
    ADC   #$00
    LDY   #$40
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$41
@@ -496,12 +490,10 @@ target:
    LDA   (DPTR),Y
    LDY   #$42
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$43
@@ -602,28 +594,20 @@ target:
    STA   (FP),Y
    LDY   #$4B
    LDA   (FP),Y
-   STA   HARGS+16
    INY
    LDA   (FP),Y
-   STA   HARGS+17
    INY
    LDA   (FP),Y
-   STA   HARGS+18
    INY
    LDA   (FP),Y
-   STA   HARGS+19
    INY
    LDA   (FP),Y
-   STA   HARGS+20
    INY
    LDA   (FP),Y
-   STA   HARGS+21
    INY
    LDA   (FP),Y
-   STA   HARGS+22
    INY
    LDA   (FP),Y
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -710,12 +694,10 @@ main:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y

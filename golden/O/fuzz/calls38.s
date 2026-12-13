@@ -8,7 +8,6 @@ __local_f5__compound_literal	EQU	$80
 __zpabi_f0__p0_0	EQU	$80
 __local_f5__0	EQU	$81
 __zpabi_f0__p0_1	EQU	$81
-__local_f5__1	EQU	$82
 __zpabi_f0__p0_2	EQU	$82
 __local_f5__2	EQU	$83
 __zpabi_f0__p0_3	EQU	$83
@@ -212,14 +211,6 @@ f5:
    STA   __local_f5__4
    STA   __local_f5__3
    LDA   g0
-   STA   __local_f5__2
-   LDA   g0+1
-   STA   __local_f5__1
-   LDA   g0+2
-   STA   __local_f5__0
-   LDA   g0+3
-   STA   __local_f5__compound_literal
-   LDA   g0
    CMP   __local_f5__6
    LDA   g0+1
    SBC   __local_f5__5
@@ -241,29 +232,25 @@ f5:
    STA   __local_f5__2
    LDY   #$08
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f5__1
+   TAX
    LDY   #$03
    LDA   (FP),Y
    ORA   __local_f5__3
    CLC
    ADC   __local_f5__2
-   STA   __local_f5__0
-   LDA   __local_f5__1
+   PHA
+   TXA
    ADC   __local_f5__7
    STA   __local_f5__compound_literal
    LDY   #$08
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_f5__0
+   PLA
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$08
@@ -286,10 +273,8 @@ f5:
    STA   HARGS+1
    LDY   #$08
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    LDA   __local_f5__3
@@ -302,7 +287,6 @@ f5:
    JSR   ssum
    DC.B  $C1, $FF, $00
    LDA   g1
-   STA   __local_f5__compound_literal
    JSR   sfwd
    DC.B  $7F, $05, $78, $00
    LDY   #$04
@@ -433,10 +417,8 @@ f4:
    STA   $83
    LDY   #$18
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -593,11 +575,10 @@ f4:
    LDA   $C5
    ADC   $80
    STA   $80
-   LDA   $C3
-   LDY   #$07
+   LDY   #$08
    STA   (FP),Y
-   LDA   $80
-   INY
+   LDA   $C3
+   DEY
    STA   (FP),Y
    LDA   #<f5
    STA   $C0

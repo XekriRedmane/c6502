@@ -55,17 +55,14 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
    LDA   #$54
    BEQ   .and_false@0
-   DEY
    LDA   (FP),Y
    INY
    ORA   (FP),Y
@@ -79,7 +76,7 @@ main:
    JMP   .and_end@1
 .and_false@0:
    LDA   #$00
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -310,13 +307,11 @@ main:
    INY
    STA   (FP),Y
 .cond_end@9:
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -338,13 +333,11 @@ main:
    INY
    STA   (FP),Y
 .cond_end@11:
-   DEY
+   LDY   #$20
+   STA   (FP),Y
+   LDY   #$1D
    LDA   (FP),Y
    LDY   #$1F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$20
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -490,13 +483,11 @@ main:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$29
    LDA   (FP),Y
    LDY   #$25
-   STA   (FP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$26
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:

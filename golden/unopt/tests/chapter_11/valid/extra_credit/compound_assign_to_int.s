@@ -34,16 +34,14 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
    LDA   #$7F
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -56,13 +54,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -136,16 +132,12 @@ main:
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    CMP   #$00
@@ -314,20 +306,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    LDY   #$21
    LDA   (FP),Y
@@ -382,16 +364,12 @@ main:
    LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
+   LDY   #$05
+   STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
    DEY
@@ -572,20 +550,10 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
    STA   HARGS+4
-   INY
-   LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
-   INY
-   LDA   (FP),Y
    STA   HARGS+7
    LDA   #$E8
    STA   HARGS+8
@@ -628,16 +596,12 @@ main:
    LDA   (FP),Y
    LDY   #$51
    STA   (FP),Y
+   LDY   #$09
+   STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$52
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$52
-   LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    CMP   #$00

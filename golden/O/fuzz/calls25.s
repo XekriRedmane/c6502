@@ -7,7 +7,6 @@ g0	EQU	$28
 tcount	EQU	$29
 __local_f5__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
-__local_f5__1	EQU	$81
 __local_ssum__t_1	EQU	$81
 __zpabi_f2__p0_1	EQU	$81
 __local_ssum__t_0	EQU	$82
@@ -174,23 +173,19 @@ f5:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f5__1
+   TAX
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f5__0
    LDY   #$0A
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDA   __local_f5__1
+   TXA
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0A

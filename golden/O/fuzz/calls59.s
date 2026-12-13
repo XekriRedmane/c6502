@@ -320,10 +320,8 @@ f3:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   STA   __local_f3__2
    STA   __local_f3__1
    AND   #$3F
-   STA   __local_f3__0
    CMP   g0+4
    BNE   .or_true@1
    LDA   __local_f3__1
@@ -350,19 +348,15 @@ f3:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f3__6
+   TAX
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f3__5
    DEY
-   STY   __local_f3__2
-   STY   __local_f3__1
    LDA   __local_f3__7
    CLC
    SBC   g0
@@ -374,7 +368,7 @@ f3:
    SBC   g0+3
    TYA
    SBC   g0+4
-   LDA   __local_f3__6
+   TXA
    ADC   #$00
    STA   __local_f3__0
    BCC   .carry_inc@1
@@ -382,10 +376,8 @@ f3:
 .carry_inc@1:
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   __local_f3__0
    LDY   #$00
    STA   (DPTR),Y
@@ -616,11 +608,11 @@ f2:
    LDA   $8B
    ADC   $84
    STA   $84
-   LDA   $81
-   LDY   #$07
-   STA   (FP),Y
    LDA   $80
-   INY
+   LDY   #$08
+   STA   (FP),Y
+   LDA   $81
+   DEY
    STA   (FP),Y
    LDA   #<f3
    STA   $82

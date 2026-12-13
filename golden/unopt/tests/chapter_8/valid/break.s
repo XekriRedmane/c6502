@@ -45,15 +45,15 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
 .loop@0_start:
+   LDY   #$04
+   LDA   (FP),Y
    ASL
    LDA   #$00
    ROL
@@ -78,16 +78,13 @@ main:
    SBC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
    LDA   #$00
-   DEY
    CMP   (FP),Y
    INY
    SBC   (FP),Y
@@ -119,13 +116,11 @@ main:
    ADC   #$00
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

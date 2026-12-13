@@ -64,13 +64,11 @@ main:
    SBC   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    LDA   #$05
    LDY   #$07
@@ -111,13 +109,11 @@ main:
    SBC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
 .if_end@1:
 .if_end@0:

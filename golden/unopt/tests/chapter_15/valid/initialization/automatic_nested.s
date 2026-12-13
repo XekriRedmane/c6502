@@ -57,12 +57,10 @@ test_simple:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -80,12 +78,10 @@ test_simple:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -103,12 +99,10 @@ test_simple:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -126,12 +120,10 @@ test_simple:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
@@ -149,12 +141,10 @@ test_simple:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -172,12 +162,10 @@ test_simple:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$07
    LDY   #$00
    STA   (DPTR),Y
@@ -195,12 +183,10 @@ test_simple:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$08
    LDY   #$00
    STA   (DPTR),Y
@@ -218,12 +204,10 @@ test_simple:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$09
    LDY   #$00
    STA   (DPTR),Y
@@ -235,10 +219,8 @@ test_simple:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$25
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$26
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@0
@@ -265,10 +247,8 @@ test_simple:
    INY
    STA   (FP),Y
 .loop@1_start:
-   LDY   #$29
-   LDA   (FP),Y
    CMP   #$03
-   INY
+   LDY   #$2A
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@1
@@ -356,12 +336,10 @@ test_simple:
    ADC   (FP),Y
    LDY   #$3A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3B
@@ -474,13 +452,11 @@ test_simple:
    ADC   #$00
    LDY   #$46
    STA   (FP),Y
-   DEY
+   LDY   #$2A
+   STA   (FP),Y
+   LDY   #$45
    LDA   (FP),Y
    LDY   #$29
-   STA   (FP),Y
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$2A
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -495,13 +471,11 @@ test_simple:
    ADC   #$00
    LDY   #$48
    STA   (FP),Y
-   DEY
+   LDY   #$26
+   STA   (FP),Y
+   LDY   #$47
    LDA   (FP),Y
    LDY   #$25
-   STA   (FP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$26
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -586,12 +560,10 @@ test_partial:
    ADC   #$00
    LDY   #$64
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -609,12 +581,10 @@ test_partial:
    ADC   #$00
    LDY   #$66
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
@@ -667,12 +637,10 @@ test_partial:
    ADC   (FP),Y
    LDY   #$6F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -690,12 +658,10 @@ test_partial:
    ADC   #$00
    LDY   #$71
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
@@ -713,12 +679,10 @@ test_partial:
    ADC   #$00
    LDY   #$73
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
@@ -736,12 +700,10 @@ test_partial:
    ADC   #$00
    LDY   #$75
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
@@ -794,12 +756,10 @@ test_partial:
    ADC   (FP),Y
    LDY   #$7E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -817,10 +777,8 @@ test_partial:
    INY
    STA   (FP),Y
 .loop@2_start:
-   LDY   #$81
-   LDA   (FP),Y
    CMP   #$04
-   INY
+   LDY   #$82
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@5
@@ -847,10 +805,8 @@ test_partial:
    INY
    STA   (FP),Y
 .loop@3_start:
-   LDY   #$85
-   LDA   (FP),Y
    CMP   #$02
-   INY
+   LDY   #$86
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@6
@@ -877,10 +833,8 @@ test_partial:
    INY
    STA   (FP),Y
 .loop@4_start:
-   LDY   #$89
-   LDA   (FP),Y
    CMP   #$06
-   INY
+   LDY   #$8A
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@7
@@ -997,12 +951,10 @@ test_partial:
    ADC   (FP),Y
    LDY   #$A0
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A1
@@ -1011,13 +963,11 @@ test_partial:
    LDA   (DPTR),Y
    LDY   #$A2
    STA   (FP),Y
-   DEY
+   LDY   #$A4
+   STA   (FP),Y
+   LDY   #$A1
    LDA   (FP),Y
    LDY   #$A3
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$A4
    STA   (FP),Y
    LDA   #$01
    LDY   #$81
@@ -1219,13 +1169,11 @@ test_partial:
    ADC   #$00
    LDY   #$B2
    STA   (FP),Y
-   DEY
+   LDY   #$80
+   STA   (FP),Y
+   LDY   #$B1
    LDA   (FP),Y
    LDY   #$7F
-   STA   (FP),Y
-   LDY   #$B2
-   LDA   (FP),Y
-   LDY   #$80
    STA   (FP),Y
 .if_end@7:
    LDY   #$89
@@ -1239,13 +1187,11 @@ test_partial:
    ADC   #$00
    LDY   #$B4
    STA   (FP),Y
-   DEY
+   LDY   #$8A
+   STA   (FP),Y
+   LDY   #$B3
    LDA   (FP),Y
    LDY   #$89
-   STA   (FP),Y
-   LDY   #$B4
-   LDA   (FP),Y
-   LDY   #$8A
    STA   (FP),Y
    JMP   .loop@4_start
 .loop@4_break:
@@ -1260,13 +1206,11 @@ test_partial:
    ADC   #$00
    LDY   #$B6
    STA   (FP),Y
-   DEY
+   LDY   #$86
+   STA   (FP),Y
+   LDY   #$B5
    LDA   (FP),Y
    LDY   #$85
-   STA   (FP),Y
-   LDY   #$B6
-   LDA   (FP),Y
-   LDY   #$86
    STA   (FP),Y
    JMP   .loop@3_start
 .loop@3_break:
@@ -1281,13 +1225,11 @@ test_partial:
    ADC   #$00
    LDY   #$B8
    STA   (FP),Y
-   DEY
+   LDY   #$82
+   STA   (FP),Y
+   LDY   #$B7
    LDA   (FP),Y
    LDY   #$81
-   STA   (FP),Y
-   LDY   #$B8
-   LDA   (FP),Y
-   LDY   #$82
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
@@ -1349,18 +1291,16 @@ test_non_constant_and_type_conversion:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$03
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1477,14 +1417,10 @@ test_non_constant_and_type_conversion:
    LDA   HARGS+4
    LDY   #$45
    STA   (FP),Y
+   STA   HARGS
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
@@ -1522,12 +1458,10 @@ test_non_constant_and_type_conversion:
    ADC   #$00
    LDY   #$50
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$47
    LDA   (FP),Y
    LDY   #$00
@@ -1621,12 +1555,10 @@ test_non_constant_and_type_conversion:
    ADC   #$00
    LDY   #$5E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$55
    LDA   (FP),Y
    LDY   #$00
@@ -1705,12 +1637,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$67
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1770,12 +1700,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$71
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$72
@@ -1902,12 +1830,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$85
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$86
@@ -2089,12 +2015,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$A3
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A4
@@ -2265,12 +2189,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$B9
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$BA
@@ -2375,12 +2297,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$CB
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$CC
@@ -2504,12 +2424,10 @@ test_non_constant_and_type_conversion:
    ADC   (FP),Y
    LDY   #$DF
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$E0
@@ -2675,13 +2593,11 @@ test_preserve_stack:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   one
    STA   HARGS
@@ -2864,12 +2780,10 @@ test_preserve_stack:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2B
    LDA   (FP),Y
    LDY   #$00
@@ -2889,12 +2803,10 @@ test_preserve_stack:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3074,12 +2986,10 @@ test_preserve_stack:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$45
@@ -3164,12 +3074,10 @@ test_preserve_stack:
    ADC   (FP),Y
    LDY   #$52
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$53
@@ -3272,12 +3180,10 @@ test_preserve_stack:
    ADC   (FP),Y
    LDY   #$62
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$63

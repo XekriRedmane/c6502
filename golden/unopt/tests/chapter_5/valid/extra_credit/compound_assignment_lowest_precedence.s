@@ -71,16 +71,12 @@ main:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .and_false@2
@@ -116,15 +112,11 @@ main:
    LDA   HARGS+4
    LDY   #$0B
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   HARGS+5
    LDY   #$0C
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDA   #$0E
@@ -170,13 +162,11 @@ main:
    SBC   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$0E
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$0E
    STA   (FP),Y
    LDA   #$10
    LDY   #$13
@@ -224,15 +214,11 @@ main:
    LDA   HARGS+4
    LDY   #$17
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
+   LDA   HARGS+5
    LDY   #$18
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
    LDY   #$02

@@ -192,13 +192,11 @@ main:
    ADC   #$00
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
 .switch@0_break:
    LDY   #$06

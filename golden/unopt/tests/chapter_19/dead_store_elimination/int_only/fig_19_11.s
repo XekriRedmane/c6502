@@ -56,13 +56,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .if_end@0
 .if_else@1:
@@ -72,15 +70,15 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
 .if_end@0:
+   INY
+   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

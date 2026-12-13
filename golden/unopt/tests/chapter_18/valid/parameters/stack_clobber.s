@@ -256,12 +256,10 @@ pass_longword:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -276,12 +274,10 @@ pass_longword:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -296,12 +292,10 @@ pass_longword:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -316,12 +310,10 @@ pass_longword:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -336,12 +328,10 @@ pass_longword:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -356,12 +346,10 @@ pass_longword:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -376,12 +364,10 @@ pass_longword:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -396,12 +382,10 @@ pass_longword:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -416,12 +400,10 @@ pass_longword:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -436,12 +418,10 @@ pass_longword:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -456,12 +436,10 @@ pass_longword:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -476,12 +454,10 @@ pass_longword:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -496,12 +472,10 @@ pass_longword:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -516,12 +490,10 @@ pass_longword:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -536,12 +508,10 @@ pass_longword:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -843,12 +813,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -863,12 +831,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -883,12 +849,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -903,12 +867,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -923,12 +885,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -943,12 +903,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -963,12 +921,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -983,12 +939,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -1003,12 +957,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -1023,12 +975,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -1043,12 +993,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -1063,12 +1011,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -1083,12 +1029,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -1103,12 +1047,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -1123,12 +1065,10 @@ pass_quadword:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -1442,12 +1382,10 @@ pass_double:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -1462,12 +1400,10 @@ pass_double:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -1482,12 +1418,10 @@ pass_double:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -1502,12 +1436,10 @@ pass_double:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -1522,12 +1454,10 @@ pass_double:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -1542,12 +1472,10 @@ pass_double:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -1562,12 +1490,10 @@ pass_double:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -1582,12 +1508,10 @@ pass_double:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -1602,12 +1526,10 @@ pass_double:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -1622,12 +1544,10 @@ pass_double:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -1642,12 +1562,10 @@ pass_double:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -1662,12 +1580,10 @@ pass_double:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -1682,12 +1598,10 @@ pass_double:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -1702,12 +1616,10 @@ pass_double:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -1722,12 +1634,10 @@ pass_double:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2016,12 +1926,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -2036,12 +1944,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -2056,12 +1962,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -2076,12 +1980,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -2096,12 +1998,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -2116,12 +2016,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -2136,12 +2034,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -2156,12 +2052,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -2176,12 +2070,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -2196,12 +2088,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -2216,12 +2106,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -2236,12 +2124,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -2256,12 +2142,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -2276,12 +2160,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -2296,12 +2178,10 @@ pass_twelve_bytes:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -2602,12 +2482,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -2622,12 +2500,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -2642,12 +2518,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -2662,12 +2536,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -2682,12 +2554,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -2702,12 +2572,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -2722,12 +2590,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -2742,12 +2608,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -2762,12 +2626,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -2782,12 +2644,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -2802,12 +2662,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -2822,12 +2680,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -2842,12 +2698,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -2862,12 +2716,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -2882,12 +2734,10 @@ pass_struct_in_mem:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3248,12 +3098,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -3268,12 +3116,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -3288,12 +3134,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -3308,12 +3152,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -3328,12 +3170,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -3348,12 +3188,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -3368,12 +3206,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -3388,12 +3224,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -3408,12 +3242,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -3428,12 +3260,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -3448,12 +3278,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -3468,12 +3296,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -3488,12 +3314,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -3508,12 +3332,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -3528,12 +3350,10 @@ pass_irregular_struct:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -3807,12 +3627,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$14
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
@@ -3827,12 +3645,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
@@ -3847,12 +3663,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$18
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
@@ -3867,12 +3681,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$1A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
@@ -3887,12 +3699,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
@@ -3907,12 +3717,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$1E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
@@ -3927,12 +3735,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
@@ -3947,12 +3753,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$22
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
@@ -3967,12 +3771,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
@@ -3987,12 +3789,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$26
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
@@ -4007,12 +3807,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
@@ -4027,12 +3825,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
@@ -4047,12 +3843,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
@@ -4067,12 +3861,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$2E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
@@ -4087,12 +3879,10 @@ pass_irregular_memory_struct:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y

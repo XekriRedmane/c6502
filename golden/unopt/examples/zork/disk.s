@@ -121,12 +121,10 @@ do_rwts_on_sector:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2A
    LDA   (FP),Y
    LDY   #$00
@@ -148,12 +146,10 @@ do_rwts_on_sector:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   disk_buffer
    LDY   #$00
    STA   (DPTR),Y
@@ -180,12 +176,10 @@ do_rwts_on_sector:
    ADC   #$00
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$09
    LDA   (FP),Y
    LDY   #$00
@@ -203,13 +197,11 @@ do_rwts_on_sector:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$13
+   STA   (FP),Y
+   LDY   #$10
    LDA   (FP),Y
    LDY   #$12
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$13
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -230,9 +222,7 @@ do_rwts_on_sector:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BEQ   .loop@0_break
    LDA   SECTORS_PER_TRACK
    INY
    STA   (FP),Y
@@ -252,13 +242,11 @@ do_rwts_on_sector:
    SBC   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   DEY
+   LDY   #$0F
+   STA   (FP),Y
+   LDY   #$18
    LDA   (FP),Y
    LDY   #$0E
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$0F
    STA   (FP),Y
    LDA   #<iob
    LDY   #$1A
@@ -277,12 +265,10 @@ do_rwts_on_sector:
    ADC   #$00
    LDY   #$1D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1E
@@ -293,10 +279,8 @@ do_rwts_on_sector:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1F
    LDA   (FP),Y
    LDY   #$00
@@ -324,12 +308,10 @@ do_rwts_on_sector:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$20
    LDA   (FP),Y
    LDY   #$00
@@ -469,12 +451,10 @@ inc_sector_and_read:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   disk_sector+1
    DEY
    LDA   (FP),Y
    STA   disk_sector
-   INY
-   LDA   (FP),Y
-   STA   disk_sector+1
    JSR   read_from_sector
    LDY   #$05
    STA   (FP),Y
@@ -527,12 +507,10 @@ read_next_sector:
    LDA   #>BUFF_AREA
    INY
    STA   (FP),Y
+   STA   disk_buffer+1
    DEY
    LDA   (FP),Y
    STA   disk_buffer
-   INY
-   LDA   (FP),Y
-   STA   disk_buffer+1
    JSR   inc_sector_and_read
    LDY   #$03
    STA   (FP),Y
@@ -596,12 +574,10 @@ write_to_sector:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -610,16 +586,14 @@ write_to_sector:
    LDA   (DPTR),Y
    LDY   #$06
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
    LDA   #<dct
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #>dct
    INY
@@ -635,12 +609,10 @@ write_to_sector:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$EF
    LDY   #$00
    STA   (DPTR),Y
@@ -684,12 +656,10 @@ write_to_sector:
    ADC   #$00
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$07
    LDA   (FP),Y
    LDY   #$00
@@ -758,12 +728,10 @@ inc_sector_and_write:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   disk_sector+1
    DEY
    LDA   (FP),Y
    STA   disk_sector
-   INY
-   LDA   (FP),Y
-   STA   disk_sector+1
    JSR   write_to_sector
    LDY   #$05
    STA   (FP),Y
@@ -816,12 +784,10 @@ write_next_sector:
    LDA   #>BUFF_AREA
    INY
    STA   (FP),Y
+   STA   disk_buffer+1
    DEY
    LDA   (FP),Y
    STA   disk_buffer
-   INY
-   LDA   (FP),Y
-   STA   disk_buffer+1
    JSR   inc_sector_and_write
    LDY   #$03
    STA   (FP),Y

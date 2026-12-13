@@ -184,7 +184,6 @@ move_guards:
    INY
    STA   (FP),Y
    STA   GUARD_PHASE
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1347,12 +1346,10 @@ check_for_gold_picked_up_by_guard:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -1535,12 +1532,10 @@ check_for_gold_picked_up_by_guard:
    ADC   (FP),Y
    LDY   #$3C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2D
    LDA   (FP),Y
    LDY   #$00
@@ -1693,7 +1688,6 @@ guard_drop_gold:
    INY
    STA   (FP),Y
    STA   GUARD_GOLD_TIMER
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1758,14 +1752,10 @@ guard_drop_gold:
    LDA   GUARD_LOC_ROW
    INY
    STA   (FP),Y
+   STA   GAME_ROWNUM
    LDA   GUARD_LOC_COL
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   GAME_ROWNUM
-   INY
-   LDA   (FP),Y
    STA   GAME_COLNUM
    LDA   #$00
    INY
@@ -1832,12 +1822,10 @@ guard_drop_gold:
    ADC   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1E
@@ -1935,12 +1923,10 @@ guard_drop_gold:
    ADC   (FP),Y
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$23
    LDA   (FP),Y
    LDY   #$00
@@ -1951,7 +1937,6 @@ guard_drop_gold:
    LDA   GUARD_GOLD_TIMER
    LDY   #$33
    STA   (FP),Y
-   LDA   GUARD_GOLD_TIMER
    SEC
    SBC   #$01
    INY
@@ -2005,7 +1990,6 @@ inc_guard_anim_state:
    LDY   #$01
    STA   (FP),Y
    STA   GUARD_ANIM_STATE
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -2222,7 +2206,6 @@ nudge_guard_towards_exact_column:
    LDA   GUARD_X_ADJ
    INY
    STA   (FP),Y
-   LDA   GUARD_X_ADJ
    CLC
    ADC   #$01
    INY
@@ -2233,7 +2216,6 @@ nudge_guard_towards_exact_column:
    LDA   GUARD_X_ADJ
    LDY   #$0B
    STA   (FP),Y
-   LDA   GUARD_X_ADJ
    SEC
    SBC   #$01
    INY
@@ -2357,7 +2339,6 @@ nudge_guard_towards_exact_row:
    LDA   GUARD_Y_ADJ
    INY
    STA   (FP),Y
-   LDA   GUARD_Y_ADJ
    CLC
    ADC   #$01
    INY
@@ -2368,7 +2349,6 @@ nudge_guard_towards_exact_row:
    LDA   GUARD_Y_ADJ
    LDY   #$0B
    STA   (FP),Y
-   LDA   GUARD_Y_ADJ
    SEC
    SBC   #$01
    INY
@@ -2482,12 +2462,10 @@ leave_cell:
    ADC   (FP),Y
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -2532,17 +2510,13 @@ leave_cell:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$17
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
 .cond_end@25:
-   DEY
-   LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    LDA   #$00
@@ -2610,12 +2584,10 @@ leave_cell:
    ADC   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$00
@@ -2726,12 +2698,10 @@ enter_cell:
    ADC   (FP),Y
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -2844,12 +2814,10 @@ enter_cell:
    ADC   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$00
@@ -3124,12 +3092,10 @@ guard_is_supported:
    ADC   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$12
@@ -3396,12 +3362,10 @@ guard_is_supported:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -3455,12 +3419,10 @@ guard_is_supported:
    ADC   (FP),Y
    LDY   #$3A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3B
@@ -3629,12 +3591,10 @@ guard_is_supported:
    ADC   #$00
    LDY   #$4F
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -3688,12 +3648,10 @@ guard_is_supported:
    ADC   (FP),Y
    LDY   #$5A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5B
@@ -3781,7 +3739,6 @@ guard_fall_into_row_below:
    LDY   #$03
    STA   (FP),Y
    STA   GUARD_LOC_ROW
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3849,12 +3806,10 @@ guard_fall_into_row_below:
    ADC   (FP),Y
    LDY   #$13
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$14
@@ -4024,12 +3979,10 @@ guard_fall_into_row_below:
    ADC   (FP),Y
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$35
@@ -4127,12 +4080,10 @@ guard_fall_into_row_below:
    ADC   (FP),Y
    LDY   #$49
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$00
@@ -4205,12 +4156,10 @@ guard_fall_into_row_below:
    ADC   (FP),Y
    LDY   #$59
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$00
@@ -4221,7 +4170,6 @@ guard_fall_into_row_below:
    LDA   GOLD_COUNT
    LDY   #$5A
    STA   (FP),Y
-   LDA   GOLD_COUNT
    SEC
    SBC   #$01
    INY
@@ -4344,7 +4292,6 @@ guard_fall:
    INY
    STA   (FP),Y
    STA   GUARD_Y_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -4467,12 +4414,10 @@ guard_fall:
    ADC   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$21
@@ -4533,7 +4478,6 @@ guard_fall:
    LDA   GOLD_COUNT
    INY
    STA   (FP),Y
-   LDA   GOLD_COUNT
    SEC
    SBC   #$01
    INY
@@ -4631,7 +4575,6 @@ guard_do_nothing:
    LDA   GUARD_GOLD_TIMER
    INY
    STA   (FP),Y
-   LDA   GUARD_GOLD_TIMER
    CLC
    ADC   #$01
    INY
@@ -4751,12 +4694,10 @@ guard_blocked_above:
    SBC   #$00
    LDY   #$0B
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -4809,12 +4750,10 @@ guard_blocked_above:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -5105,7 +5044,6 @@ try_guard_move_up:
    INY
    STA   (FP),Y
    STA   GUARD_Y_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -5349,12 +5287,10 @@ try_guard_move_down:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -5408,12 +5344,10 @@ try_guard_move_down:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -5562,7 +5496,6 @@ try_guard_move_down:
    LDY   #$2E
    STA   (FP),Y
    STA   GUARD_Y_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -5852,12 +5785,10 @@ try_guard_move_left:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -6056,12 +5987,10 @@ try_guard_move_left:
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -6141,7 +6070,6 @@ try_guard_move_left:
    INY
    STA   (FP),Y
    STA   GUARD_X_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -6276,12 +6204,10 @@ try_guard_move_left:
    ADC   (FP),Y
    LDY   #$5D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5E
@@ -6555,12 +6481,10 @@ try_guard_move_right:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -6759,12 +6683,10 @@ try_guard_move_right:
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -6844,7 +6766,6 @@ try_guard_move_right:
    INY
    STA   (FP),Y
    STA   GUARD_X_ADJ
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -6981,12 +6902,10 @@ try_guard_move_right:
    ADC   (FP),Y
    LDY   #$5C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5D
@@ -7248,7 +7167,6 @@ move_guard:
    LDY   #$01
    STA   (FP),Y
    STA   GUARD_NUM
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -7300,7 +7218,6 @@ move_guard:
    LDA   GUARD_GOLD_TIMER
    INY
    STA   (FP),Y
-   LDA   GUARD_GOLD_TIMER
    SEC
    SBC   #$01
    INY
@@ -7910,12 +7827,10 @@ guard_find_candidate_row_above:
    ADC   (FP),Y
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -8082,12 +7997,10 @@ guard_find_candidate_row_above:
    ADC   (FP),Y
    LDY   #$2C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2D
@@ -8185,12 +8098,10 @@ guard_find_candidate_row_above:
    ADC   (FP),Y
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$40
@@ -8423,12 +8334,10 @@ guard_find_candidate_row_above:
    ADC   (FP),Y
    LDY   #$63
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$64
@@ -8526,12 +8435,10 @@ guard_find_candidate_row_above:
    ADC   (FP),Y
    LDY   #$76
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$77
@@ -8785,12 +8692,10 @@ guard_find_candidate_row_below:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -8844,12 +8749,10 @@ guard_find_candidate_row_below:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -9013,12 +8916,10 @@ guard_find_candidate_row_below:
    ADC   (FP),Y
    LDY   #$30
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$31
@@ -9155,12 +9056,10 @@ guard_find_candidate_row_below:
    ADC   (FP),Y
    LDY   #$4B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$4C
@@ -9300,12 +9199,10 @@ guard_find_candidate_row_below:
    ADC   #$00
    LDY   #$61
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -9370,12 +9267,10 @@ guard_find_candidate_row_below:
    ADC   (FP),Y
    LDY   #$6E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$6F
@@ -9566,12 +9461,10 @@ guard_find_candidate_row_below:
    ADC   (FP),Y
    LDY   #$8B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$8C
@@ -9626,12 +9519,10 @@ guard_find_candidate_row_below:
    ADC   #$00
    LDY   #$96
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -9696,12 +9587,10 @@ guard_find_candidate_row_below:
    ADC   (FP),Y
    LDY   #$A3
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$A4
@@ -9984,12 +9873,10 @@ guard_left_col_limit:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -10219,12 +10106,10 @@ guard_left_col_limit:
    ADC   #$00
    LDY   #$39
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -10278,12 +10163,10 @@ guard_left_col_limit:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$45
@@ -10471,12 +10354,10 @@ guard_right_col_limit:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -10706,12 +10587,10 @@ guard_right_col_limit:
    ADC   #$00
    LDY   #$39
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -10765,12 +10644,10 @@ guard_right_col_limit:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$45
@@ -10990,12 +10867,10 @@ consider_column:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -11049,12 +10924,10 @@ consider_column:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -11274,12 +11147,10 @@ consider_column:
    ADC   (FP),Y
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -11484,12 +11355,10 @@ guard_can_cross:
    ADC   (FP),Y
    LDY   #$0F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -11656,12 +11525,10 @@ guard_can_cross:
    ADC   #$00
    LDY   #$27
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$1C
    STA   HARGS+2
    LDA   #$00
@@ -11715,12 +11582,10 @@ guard_can_cross:
    ADC   (FP),Y
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$33
@@ -12223,12 +12088,10 @@ determine_guard_move:
    ADC   (FP),Y
    LDY   #$11
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$12

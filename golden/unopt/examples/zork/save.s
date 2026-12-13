@@ -131,12 +131,10 @@ copy_data_to_buff:
    ADC   (FP),Y
    LDY   #$06
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -284,12 +282,10 @@ copy_data_from_buff:
    ADC   (FP),Y
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$06
    LDA   (FP),Y
    LDY   #$00
@@ -382,14 +378,12 @@ instr_save:
    TXA
    INY
    STA   (FP),Y
+   STA   disk_sector+1
    DEY
    LDA   (FP),Y
    STA   disk_sector
-   INY
-   LDA   (FP),Y
-   STA   disk_sector+1
    LDA   #$00
-   INY
+   LDY   #$03
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -401,12 +395,10 @@ instr_save:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -638,12 +630,10 @@ instr_save:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$24
@@ -686,12 +676,9 @@ instr_save:
    ADC   #$01
    INY
    STA   (FP),Y
+   STA   disk_buffer+1
    DEY
    LDA   (FP),Y
-   STA   disk_buffer
-   INY
-   LDA   (FP),Y
-   STA   disk_buffer+1
    LDY   #$2A
    LDA   (FP),Y
    SEC
@@ -818,12 +805,10 @@ instr_restore:
    TXA
    INY
    STA   (FP),Y
+   STA   disk_sector+1
    DEY
    LDA   (FP),Y
    STA   disk_sector
-   INY
-   LDA   (FP),Y
-   STA   disk_sector+1
    JSR   read_next_sector
    LDY   #$03
    STA   (FP),Y
@@ -844,12 +829,10 @@ instr_restore:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$08
@@ -921,12 +904,10 @@ instr_restore:
    ADC   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$17
@@ -1142,12 +1123,10 @@ instr_restore:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$32
@@ -1190,12 +1169,9 @@ instr_restore:
    ADC   #$01
    INY
    STA   (FP),Y
+   STA   disk_buffer+1
    DEY
    LDA   (FP),Y
-   STA   disk_buffer
-   INY
-   LDA   (FP),Y
-   STA   disk_buffer+1
    LDY   #$38
    LDA   (FP),Y
    SEC
@@ -1247,12 +1223,10 @@ instr_restore:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$18
    LDA   (FP),Y
    LDY   #$00

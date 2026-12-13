@@ -117,21 +117,14 @@ push:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   Z_SP+1
    DEY
    LDA   (FP),Y
    STA   Z_SP
-   INY
-   LDA   (FP),Y
-   STA   Z_SP+1
    LDY   #$14
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDA   Z_SP
-   STA   DPTR
-   LDA   Z_SP+1
-   STA   DPTR+1
-   LDA   (FP),Y
    LDY   #$00
    STA   (Z_SP),Y
    LDA   Z_SP
@@ -149,12 +142,10 @@ push:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   Z_SP+1
    DEY
    LDA   (FP),Y
    STA   Z_SP
-   INY
-   LDA   (FP),Y
-   STA   Z_SP+1
    LDY   #$15
    LDA   (FP),Y
    LDY   #$0A
@@ -166,11 +157,6 @@ push:
    LDA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDA   Z_SP
-   STA   DPTR
-   LDA   Z_SP+1
-   STA   DPTR+1
-   LDA   (FP),Y
    LDY   #$00
    STA   (Z_SP),Y
    LDA   STACK_COUNT
@@ -179,7 +165,6 @@ push:
    LDY   #$0D
    STA   (FP),Y
    STA   STACK_COUNT
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -259,13 +244,11 @@ pop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$03
    STA   (FP),Y
@@ -280,12 +263,10 @@ pop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -301,19 +282,16 @@ pop:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   Z_SP+1
    DEY
    LDA   (FP),Y
    STA   Z_SP
-   INY
-   LDA   (FP),Y
-   STA   Z_SP+1
    LDA   STACK_COUNT
    SEC
    SBC   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    STA   STACK_COUNT
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -360,13 +338,11 @@ pop:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$17
+   STA   (FP),Y
+   LDY   #$14
    LDA   (FP),Y
    LDY   #$16
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$17
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -542,13 +518,11 @@ get_nonstack_var:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
@@ -626,17 +600,14 @@ get_nonstack_var:
    ROL
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$29
+   STA   (FP),Y
+   LDY   #$26
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
    LDA   GLOBAL_ZVARS_ADDR
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$2A
    STA   (FP),Y
@@ -645,16 +616,12 @@ get_nonstack_var:
    ADC   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   DEY
+   LDY   #$2D
+   STA   (FP),Y
+   LDY   #$2A
    LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$2E
    STA   (FP),Y
@@ -663,12 +630,10 @@ get_nonstack_var:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$30
@@ -696,12 +661,10 @@ get_nonstack_var:
    ADC   #$00
    LDY   #$36
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -711,13 +674,11 @@ get_nonstack_var:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3B
+   STA   (FP),Y
+   LDY   #$38
    LDA   (FP),Y
    LDY   #$3A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3B
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
@@ -948,17 +909,14 @@ set_nonstack_var:
    ROL
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$21
+   STA   (FP),Y
+   LDY   #$1E
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
    LDA   GLOBAL_ZVARS_ADDR
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$22
    STA   (FP),Y
@@ -967,13 +925,11 @@ set_nonstack_var:
    ADC   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
+   LDY   #$25
+   STA   (FP),Y
+   LDY   #$22
    LDA   (FP),Y
    LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
@@ -996,13 +952,11 @@ set_nonstack_var:
    ADC   #$00
    LDY   #$2A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1021,13 +975,11 @@ set_nonstack_var:
    ADC   #$00
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -1103,13 +1055,11 @@ var_get:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1118,7 +1068,6 @@ var_get:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1490,13 +1439,11 @@ get_const_word:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0C
+   STA   (FP),Y
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$0B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -1761,13 +1708,11 @@ return_value:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$12
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$11
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -1878,13 +1823,11 @@ return_value:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$2A
+   STA   (FP),Y
+   LDY   #$27
    LDA   (FP),Y
    LDY   #$29
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2A
    STA   (FP),Y
    JSR   pop
    LDY   #$2B
@@ -1892,25 +1835,21 @@ return_value:
    TXA
    INY
    STA   (FP),Y
+   STA   FRAME_Z_SP+1
    DEY
    LDA   (FP),Y
    STA   FRAME_Z_SP
-   INY
-   LDA   (FP),Y
-   STA   FRAME_Z_SP+1
    JSR   pop
    LDY   #$2D
    STA   (FP),Y
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$30
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
@@ -1944,12 +1883,10 @@ return_value:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$35
    LDA   (FP),Y
    LDY   #$00
@@ -1986,12 +1923,10 @@ return_value:
    ADC   #$00
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3B
    LDA   (FP),Y
    LDY   #$00
@@ -2078,13 +2013,11 @@ branch_to_offset:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$04
    LDA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$07
    STA   (FP),Y
    LDY   #$63
    LDA   (FP),Y
@@ -2111,13 +2044,11 @@ branch_to_offset:
    ADC   #$01
    LDY   #$0B
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$0A
    LDA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$07
    STA   (FP),Y
 .if_end@10:
    LDA   #<Z_PC
@@ -2126,12 +2057,10 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0E
@@ -2234,13 +2163,11 @@ branch_to_offset:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDY   #$23
    LDA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$07
    STA   (FP),Y
 .if_end@11:
    LDY   #$07
@@ -2273,12 +2200,10 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$29
@@ -2303,13 +2228,11 @@ branch_to_offset:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$30
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
@@ -2329,12 +2252,10 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$31
    LDA   (FP),Y
    LDY   #$00
@@ -2368,12 +2289,10 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$37
@@ -2404,12 +2323,10 @@ branch_to_offset:
    ADC   #$00
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -2438,16 +2355,12 @@ branch_to_offset:
    ORA   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   DEY
+   LDY   #$47
+   STA   (FP),Y
+   LDY   #$44
    LDA   (FP),Y
    LDY   #$46
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$47
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    LDY   #$06
    ADC   (FP),Y
@@ -2459,16 +2372,12 @@ branch_to_offset:
    ADC   (FP),Y
    LDY   #$49
    STA   (FP),Y
-   DEY
+   LDY   #$47
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$46
    STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$47
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$4B
    STA   (FP),Y
    LDA   #$00
@@ -2481,13 +2390,11 @@ branch_to_offset:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$4F
+   STA   (FP),Y
+   LDY   #$4C
    LDA   (FP),Y
    LDY   #$4E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4F
    STA   (FP),Y
    LDY   #$4A
    LDA   (FP),Y
@@ -2507,12 +2414,10 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$50
    LDA   (FP),Y
    LDY   #$00
@@ -2568,12 +2473,10 @@ branch_to_offset:
    ADC   #$00
    LDY   #$5F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$5B
    LDA   (FP),Y
    LDY   #$00
@@ -2791,21 +2694,15 @@ branch:
    LDA   #$00
    LDY   #$1F
    STA   (FP),Y
-   DEY
+   LDY   #$21
+   STA   (FP),Y
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$1E
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$22
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
    STA   (FP),Y
    JMP   .if_end@15
 .if_else@16:
@@ -2871,15 +2768,13 @@ branch:
    ORA   #$C0
    LDY   #$32
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$33
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$34
    STA   (FP),Y
    LDY   #$29
+   STA   (FP),Y
+   LDY   #$31
+   LDA   (FP),Y
+   LDY   #$33
    STA   (FP),Y
 .if_end@17:
    LDY   #$29
@@ -2903,13 +2798,11 @@ branch:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3C
+   STA   (FP),Y
+   LDY   #$39
    LDA   (FP),Y
    LDY   #$3B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3C
    STA   (FP),Y
    LDY   #$37
    LDA   (FP),Y
@@ -2923,16 +2816,15 @@ branch:
    ORA   (FP),Y
    LDY   #$3E
    STA   (FP),Y
-   DEY
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$3D
    LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDY   #$3E
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
 .if_end@15:
-   CMP   #$00
+   INY
+   LDA   (FP),Y
    BNE   .thread@1
    DEY
    LDA   (FP),Y
@@ -3174,12 +3066,10 @@ instr_call:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -3210,13 +3100,11 @@ instr_call:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$11
+   STA   (FP),Y
+   LDY   #$0E
    LDA   (FP),Y
    LDY   #$10
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$11
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
@@ -3266,12 +3154,10 @@ instr_call:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$16
@@ -3302,12 +3188,10 @@ instr_call:
    ADC   #$00
    LDY   #$1D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1E
@@ -3359,13 +3243,13 @@ instr_call:
    LDA   OPERANDS
    INY
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   LDA   OPERANDS+1
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
    ASL
    STA   (FP),Y
    DEY
@@ -3380,12 +3264,10 @@ instr_call:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$28
    LDA   (FP),Y
    LDY   #$00
@@ -3429,12 +3311,10 @@ instr_call:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$30
    LDA   (FP),Y
    LDY   #$00
@@ -3526,13 +3406,11 @@ instr_call:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$4D
+   STA   (FP),Y
+   LDY   #$4A
    LDA   (FP),Y
    LDY   #$4C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4D
    STA   (FP),Y
    LDY   #$44
    LDA   (FP),Y
@@ -3741,13 +3619,11 @@ instr_call:
    LDA   OPERANDS+3,X
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$77
+   STA   (FP),Y
+   LDY   #$74
    LDA   (FP),Y
    LDY   #$76
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$77
    STA   (FP),Y
    LDY   #$6B
    LDA   (FP),Y
@@ -3911,14 +3787,12 @@ inc_var:
    LDA   OPERANDS
    LDY   #$01
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   OPERANDS+1
+   LDY   #$02
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -3927,6 +3801,7 @@ inc_var:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDY   #$04
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -3947,13 +3822,11 @@ inc_var:
    ADC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -4030,14 +3903,12 @@ dec_var:
    LDA   OPERANDS
    LDY   #$01
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   OPERANDS+1
+   LDY   #$02
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -4046,6 +3917,7 @@ dec_var:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDY   #$04
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -4066,13 +3938,11 @@ dec_var:
    SBC   #$00
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -4535,15 +4405,11 @@ do_1op:
    LDA   OPERANDS
    LDY   #$01
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   OPERANDS+1
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDY   #$36
@@ -5146,29 +5012,21 @@ do_2op:
    LDA   OPERANDS
    LDY   #$01
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   OPERANDS+1
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDA   OPERANDS+2
    INY
    STA   (FP),Y
-   LDA   OPERANDS+3
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   LDA   OPERANDS+3
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
    LDY   #$A0
@@ -6082,13 +5940,11 @@ do_2op:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$76
+   STA   (FP),Y
+   LDY   #$73
    LDA   (FP),Y
    LDY   #$75
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$76
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -6137,13 +5993,11 @@ do_2op:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$7F
+   STA   (FP),Y
+   LDY   #$7C
    LDA   (FP),Y
    LDY   #$7E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$7F
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -6563,15 +6417,11 @@ do_var:
    LDA   OPERANDS
    LDY   #$01
    STA   (FP),Y
-   LDA   OPERANDS+1
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   OPERANDS+1
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDY   #$46
@@ -6817,13 +6667,13 @@ do_var:
    LDA   OPERANDS+2
    INY
    STA   (FP),Y
-   LDA   OPERANDS+3
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
+   LDA   OPERANDS+3
+   DEY
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
    ASL
    STA   (FP),Y
    DEY
@@ -6832,13 +6682,11 @@ do_var:
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   DEY
+   LDY   #$24
+   STA   (FP),Y
+   LDY   #$21
    LDA   (FP),Y
    LDY   #$23
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
@@ -6853,16 +6701,14 @@ do_var:
    ADC   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   DEY
+   LDY   #$28
+   STA   (FP),Y
+   LDY   #$25
    LDA   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$28
-   STA   (FP),Y
    LDA   OPERANDS+4
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   OPERANDS+5
    INY
@@ -6886,25 +6732,21 @@ do_var:
    ADC   #$00
    LDY   #$2F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
    LDA   OPERANDS+4
    LDY   #$30
    STA   (FP),Y
-   LDA   OPERANDS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$32
+   STA   (FP),Y
+   LDA   OPERANDS+5
+   DEY
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
@@ -6917,13 +6759,11 @@ do_var:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$32
+   DEY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -6932,15 +6772,13 @@ do_var:
    LDA   OPERANDS+4
    LDY   #$35
    STA   (FP),Y
-   LDA   OPERANDS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$37
    STA   (FP),Y
+   LDA   OPERANDS+5
+   DEY
+   STA   (FP),Y
    LDA   OPERANDS+2
-   INY
+   LDY   #$38
    STA   (FP),Y
    LDA   OPERANDS+3
    INY
@@ -6958,17 +6796,14 @@ do_var:
    ADC   (FP),Y
    LDY   #$3B
    STA   (FP),Y
-   DEY
+   LDY   #$3D
+   STA   (FP),Y
+   LDY   #$3A
    LDA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3D
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
@@ -6977,12 +6812,10 @@ do_var:
    ADC   (FP),Y
    LDY   #$3F
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$37
    LDA   (FP),Y
    LDY   #$00
@@ -7136,7 +6969,6 @@ do_instruction:
    INY
    STA   (FP),Y
    STA   CURR_OPCODE
-   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -7194,13 +7026,11 @@ do_instruction:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$0F
+   STA   (FP),Y
+   LDY   #$0C
    LDA   (FP),Y
    LDY   #$0E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
    STA   (FP),Y
    JMP   .cond_end@31
 .cond_else@30:
@@ -7212,25 +7042,17 @@ do_instruction:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$0F
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
 .cond_end@31:
-   DEY
-   LDA   (FP),Y
    STA   OPERANDS
    INY
    LDA   (FP),Y
@@ -7263,13 +7085,11 @@ do_instruction:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
    STA   (FP),Y
    JMP   .cond_end@33
 .cond_else@32:
@@ -7281,25 +7101,17 @@ do_instruction:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$21
+   STA   (FP),Y
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$1E
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
 .cond_end@33:
-   DEY
-   LDA   (FP),Y
    STA   OPERANDS+2
    INY
    LDA   (FP),Y
@@ -7442,13 +7254,11 @@ do_instruction:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$36
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
    JMP   .if_end@35
 .if_else@36:
@@ -7486,13 +7296,11 @@ do_instruction:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$3F
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
    JMP   .if_end@37
 .if_else@38:
@@ -7502,13 +7310,11 @@ do_instruction:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$41
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
 .if_end@37:
 .if_end@35:
@@ -7710,13 +7516,11 @@ do_instruction:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$61
+   STA   (FP),Y
+   LDY   #$5E
    LDA   (FP),Y
    LDY   #$60
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$61
    STA   (FP),Y
    JMP   .if_end@40
 .if_else@41:
@@ -7752,13 +7556,11 @@ do_instruction:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$61
+   STA   (FP),Y
+   LDY   #$66
    LDA   (FP),Y
    LDY   #$60
-   STA   (FP),Y
-   LDY   #$67
-   LDA   (FP),Y
-   LDY   #$61
    STA   (FP),Y
    JMP   .if_end@42
 .if_else@43:
@@ -7798,13 +7600,11 @@ do_instruction:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$61
+   STA   (FP),Y
+   LDY   #$6D
    LDA   (FP),Y
    LDY   #$60
-   STA   (FP),Y
-   LDY   #$6E
-   LDA   (FP),Y
-   LDY   #$61
    STA   (FP),Y
 .if_end@42:
 .if_end@40:
@@ -7835,7 +7635,6 @@ do_instruction:
    LDA   OPERAND_COUNT
    LDY   #$73
    STA   (FP),Y
-   LDA   OPERAND_COUNT
    CLC
    ADC   #$01
    INY

@@ -59,13 +59,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
 .switch@0_break:
    LDY   #$01

@@ -38,15 +38,11 @@ main:
    LDA   HARGS+6
    LDY   #$01
    STA   (FP),Y
-   LDA   HARGS+7
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDA   HARGS+7
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    JMP   .cond_end@1
@@ -58,14 +54,14 @@ main:
    INY
    STA   (FP),Y
 .cond_end@1:
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

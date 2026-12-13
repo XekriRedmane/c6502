@@ -44,16 +44,13 @@ main:
    ADC   #$00
    LDY   #$04
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
    LDA   #$0A
-   DEY
    CMP   (FP),Y
    LDA   #$00
    INY
@@ -95,14 +92,14 @@ main:
    SBC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$0A
+   INY
    LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
    ASL
    LDA   #$00
    ROL
@@ -189,14 +186,14 @@ main:
    INY
    STA   (FP),Y
 .and_end@3:
-   DEY
+   LDY   #$16
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   DEY
+   INY
    LDA   (FP),Y
-   LDY   #$16
-   STA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

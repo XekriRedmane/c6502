@@ -274,13 +274,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$06
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$06
    STA   (FP),Y
 .cond_end@3:
    LDA   i+1
@@ -356,13 +354,11 @@ main:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$10
    STA   (FP),Y
    JMP   .cond_end@6
 .cond_else@5:
@@ -375,7 +371,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$02
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

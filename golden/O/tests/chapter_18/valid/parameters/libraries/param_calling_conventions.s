@@ -71,7 +71,6 @@ __zpabi_pass_later_structs_in_regs__m_8	EQU	$88
 __zpabi_pass_small_structs__two_xmm_struct_8	EQU	$88
 __zpabi_pass_uneven_struct_in_mem__struct1_8	EQU	$88
 __zpabi_structs_and_scalars__d_4	EQU	$88
-__local_struct_in_mem__9	EQU	$89
 __zpabi_a_bunch_of_arguments__param_1	EQU	$89
 __zpabi_pass_borderline_struct_in_memory__i_x_0	EQU	$89
 __zpabi_pass_later_structs_in_regs__m_9	EQU	$89
@@ -557,20 +556,20 @@ struct_in_mem:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$40
-   BEQ   .lb_skip@2
-.lb_skip@3:
-   JMP   .struct_in_mem@jthread@1
+   BEQ   .lb_skip@1
 .lb_skip@2:
+   JMP   .struct_in_mem@jthread@1
+.lb_skip@1:
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    DEY
    LDA   (FP),Y
    BNE   .struct_in_mem@jthread@1
@@ -687,9 +686,7 @@ struct_in_mem:
    JSR   strcmp
    STX   __local_struct_in_mem__0
    ORA   __local_struct_in_mem__0
-   BEQ   .lb_skip@1
-   JMP   .struct_in_mem@jthread@2
-.lb_skip@1:
+   BNE   .struct_in_mem@jthread@2
    CLC
    LDA   FP
    ADC   #$1B
@@ -697,10 +694,6 @@ struct_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_struct_in_mem__8+1
-   LDA   __local_struct_in_mem__8
-   STA   DPTR
-   LDA   __local_struct_in_mem__9
-   STA   DPTR+1
    LDY   #$00
    LDA   (__local_struct_in_mem__8),Y
    STA   __local_struct_in_mem__7
@@ -724,7 +717,6 @@ struct_in_mem:
    STA   __local_struct_in_mem__1
    INY
    LDA   (__local_struct_in_mem__8),Y
-   STA   __local_struct_in_mem__0
    CMP   #$3F
    BNE   .struct_in_mem@jthread@2
    LDA   __local_struct_in_mem__1
@@ -862,25 +854,25 @@ struct_in_mem:
    LDA   (__local_struct_in_mem__8),Y
    CMP   #$40
    BEQ   .lb_skip@0
-.lb_skip@4:
+.lb_skip@3:
    JMP   .struct_in_mem@jthread@3
 .lb_skip@0:
    LDA   __local_struct_in_mem__1
    CMP   #$4B
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    LDA   __local_struct_in_mem__2
    CMP   #$C0
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    LDA   __local_struct_in_mem__3
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    LDA   __local_struct_in_mem__4
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    LDA   __local_struct_in_mem__5
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    LDA   __local_struct_in_mem__6
-   BNE   .lb_skip@4
+   BNE   .struct_in_mem@jthread@3
    LDA   __local_struct_in_mem__7
-   BNE   .lb_skip@4
+   BNE   .struct_in_mem@jthread@3
    CLC
    LDA   FP
    ADC   #$2E
@@ -888,10 +880,6 @@ struct_in_mem:
    LDA   FP+1
    ADC   #$00
    STA   __local_struct_in_mem__8+1
-   LDA   __local_struct_in_mem__8
-   STA   DPTR
-   LDA   __local_struct_in_mem__9
-   STA   DPTR+1
    INY
    LDA   (__local_struct_in_mem__8),Y
    STA   __local_struct_in_mem__7
@@ -915,7 +903,6 @@ struct_in_mem:
    STA   __local_struct_in_mem__1
    INY
    LDA   (__local_struct_in_mem__8),Y
-   STA   __local_struct_in_mem__0
    CMP   #$40
    BNE   .struct_in_mem@jthread@3
    LDA   __local_struct_in_mem__1

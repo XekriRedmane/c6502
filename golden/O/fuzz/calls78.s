@@ -89,7 +89,6 @@ f3:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   STA   __local_f3__0
    STA   HARGS
    STA   HARGS+1
    JSR   mul8

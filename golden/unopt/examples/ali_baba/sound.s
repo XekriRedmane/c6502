@@ -319,7 +319,6 @@ play_low_tone:
    LDA   tone_padding
    LDY   #$04
    STA   (FP),Y
-   LDA   tone_padding
    CLC
    ADC   #$01
    INY
@@ -339,15 +338,12 @@ play_low_tone:
    LDA   tone_padding
    LDY   #$07
    STA   (FP),Y
-   LDA   tone_padding
    CLC
    ADC   #$01
    INY
    STA   (FP),Y
-   STA   tone_padding
    INY
    STA   (FP),Y
-   LDA   tone_padding
    CLC
    ADC   #$01
    INY
@@ -376,9 +372,7 @@ play_low_tone:
    LDY   #$10
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lb_skip@0
-   JMP   .loop@3_start
-.lb_skip@0:
+   BNE   .loop@3_start
 
    ; epilogue
    CLC
@@ -591,14 +585,10 @@ tune_player:
    LDA   TUNE_TABLE,X
    INY
    STA   (FP),Y
+   STA   TUNE_PC
    LDA   TUNE_TABLE+1,X
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   TUNE_PC
-   INY
-   LDA   (FP),Y
    STA   TUNE_PC+1
    LDA   #$00
    INY
@@ -609,11 +599,6 @@ tune_player:
    STA   (FP),Y
    STA   TUNE_PRNG_MASK
 .loop@6_start:
-   LDA   TUNE_PC
-.vthread@0:
-   STA   DPTR
-   LDA   TUNE_PC+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (TUNE_PC),Y
    LDY   #$25
@@ -647,9 +632,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@13
+   BNE   .lb_skip@12
    JMP   .if_else@4
-.lb_skip@13:
+.lb_skip@12:
    LDY   #$26
    LDA   (FP),Y
    LDY   #$2B
@@ -710,18 +695,12 @@ tune_player:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   TUNE_PC+1
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   TUNE_PC
-   INY
-   LDA   (FP),Y
-   STA   TUNE_PC+1
-   DEY
-   LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3A
@@ -729,9 +708,9 @@ tune_player:
    INY
    STA   (FP),Y
    LDA   SOUND_ON
-   BNE   .lb_skip@12
+   BNE   .lb_skip@11
    JMP   .if_end@5
-.lb_skip@12:
+.lb_skip@11:
    LDA   TUNE_ACTION_VEC+1
    CMP   PLAY_LOW_TONE_ADDR+1
    BNE   .thread@0
@@ -803,9 +782,9 @@ tune_player:
    STA   (FP),Y
 .if_end@5:
    LDA   BORDER_ANIM_ON
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JSR   border_anim_step
-.lb_skip@1:
+.lb_skip@0:
    JMP   .if_end@3
 .if_else@4:
    LDY   #$26
@@ -833,9 +812,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@10
    JMP   .case@8
-.lb_skip@11:
+.lb_skip@10:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$20
@@ -854,9 +833,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@9
    JMP   .case@9
-.lb_skip@10:
+.lb_skip@9:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$21
@@ -875,9 +854,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@8
    JMP   .case@10
-.lb_skip@9:
+.lb_skip@8:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$22
@@ -896,9 +875,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@8
+   BEQ   .lb_skip@7
    JMP   .case@11
-.lb_skip@8:
+.lb_skip@7:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$23
@@ -917,9 +896,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@6
    JMP   .case@12
-.lb_skip@7:
+.lb_skip@6:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$24
@@ -938,9 +917,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@5
    JMP   .case@13
-.lb_skip@6:
+.lb_skip@5:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$25
@@ -959,9 +938,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@4
    JMP   .case@14
-.lb_skip@5:
+.lb_skip@4:
    LDY   #$3E
    LDA   (FP),Y
    CMP   #$26
@@ -980,9 +959,9 @@ tune_player:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .case@15
-.lb_skip@4:
+.lb_skip@3:
    JMP   .default@16
 .case@8:
    LDA   TUNE_PC
@@ -1000,16 +979,14 @@ tune_player:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   TUNE_PC+1
    DEY
    LDA   (FP),Y
    STA   TUNE_PC
-   INY
-   LDA   (FP),Y
-   STA   TUNE_PC+1
-   STA   TUNE_LOOP_ADDR+1
-   LDA   TUNE_PC
    STA   TUNE_LOOP_ADDR
-   JMP   .vthread@0
+   LDA   TUNE_PC+1
+   STA   TUNE_LOOP_ADDR+1
+   JMP   .loop@6_start
 .case@9:
    LDA   TUNE_PC
    LDY   #$54
@@ -1026,16 +1003,14 @@ tune_player:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   TUNE_PC+1
    DEY
    LDA   (FP),Y
    STA   TUNE_PC
-   INY
-   LDA   (FP),Y
-   STA   TUNE_PC+1
-   STA   TUNE_GOSUB_ADDR+1
-   LDA   TUNE_PC
    STA   TUNE_GOSUB_ADDR
-   JMP   .vthread@0
+   LDA   TUNE_PC+1
+   STA   TUNE_GOSUB_ADDR+1
+   JMP   .loop@6_start
 .case@10:
    LDA   TUNE_GOSUB_ADDR
    STA   TUNE_PC
@@ -1159,18 +1134,16 @@ tune_player:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   TUNE_PC+1
    DEY
    LDA   (FP),Y
    STA   TUNE_PC
-   INY
-   LDA   (FP),Y
-   STA   TUNE_PC+1
    LDA   ATTRACT_FLAG
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .if_end@10
-.lb_skip@3:
+.lb_skip@2:
    LDA   KBD
-   INY
+   LDY   #$67
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1212,9 +1185,9 @@ tune_player:
    RTS
 .if_end@11:
    LDA   INPUT_MODE
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@12
-.lb_skip@2:
+.lb_skip@1:
    LDA   BUTN
    INY
    STA   (FP),Y

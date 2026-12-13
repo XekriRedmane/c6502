@@ -275,13 +275,11 @@ refresh_hit_entities:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$3A
+   STA   (FP),Y
+   LDY   #$37
    LDA   (FP),Y
    LDY   #$39
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3A
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
@@ -295,16 +293,14 @@ refresh_hit_entities:
    ORA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
-   DEY
+   LDY   #$3E
+   STA   (FP),Y
+   LDY   #$3B
    LDA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3E
-   STA   (FP),Y
    LDA   #$07
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   #$05
    INY

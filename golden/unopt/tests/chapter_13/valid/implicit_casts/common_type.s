@@ -100,28 +100,20 @@ lt:
    STA   HARGS+7
    LDY   #$01
    LDA   (FP),Y
-   STA   HARGS+8
    INY
    LDA   (FP),Y
-   STA   HARGS+9
    INY
    LDA   (FP),Y
-   STA   HARGS+10
    INY
    LDA   (FP),Y
-   STA   HARGS+11
    INY
    LDA   (FP),Y
-   STA   HARGS+12
    INY
    LDA   (FP),Y
-   STA   HARGS+13
    INY
    LDA   (FP),Y
-   STA   HARGS+14
    INY
    LDA   (FP),Y
-   STA   HARGS+15
    JSR   dlt
    LDA   HARGS+16
    LDY   #$09
@@ -205,22 +197,21 @@ tern_double_flag:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@0
    LDA   #$00
    JMP   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   INY
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -260,8 +251,6 @@ tern_double_flag:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    JSR   ul2d
    LDA   HARGS+4
@@ -585,15 +574,11 @@ multiply:
    LDA   HARGS+8
    LDY   #$11
    STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
+   LDA   HARGS+9
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
    CMP   #$00

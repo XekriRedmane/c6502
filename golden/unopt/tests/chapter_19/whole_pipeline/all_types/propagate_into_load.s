@@ -31,23 +31,18 @@ target:
    LDA   #>i
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   glob
+   STA   DPTR
    INY
    LDA   (FP),Y
    STA   glob+1
    STA   DPTR+1
-   LDA   glob
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05

@@ -48,15 +48,11 @@ target:
    LDA   HARGS+4
    LDY   #$03
    STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
+   LDA   HARGS+5
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
    LDX   #$00

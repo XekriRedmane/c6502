@@ -111,13 +111,11 @@ step_pos:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$19
+   STA   (FP),Y
+   LDY   #$16
    LDA   (FP),Y
    LDY   #$18
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
@@ -131,16 +129,12 @@ step_pos:
    ORA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
+   LDY   #$1D
+   STA   (FP),Y
+   LDY   #$1A
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
    ADC   #$03
    LDY   #$1E
@@ -150,16 +144,12 @@ step_pos:
    ADC   #$00
    LDY   #$1F
    STA   (FP),Y
-   DEY
+   LDY   #$1D
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
    LDY   #$2C

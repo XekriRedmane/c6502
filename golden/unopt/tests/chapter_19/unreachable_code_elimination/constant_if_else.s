@@ -40,13 +40,11 @@ target:
    TXA
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .if_end@0
 .if_else@1:
@@ -57,7 +55,7 @@ target:
    INY
    STA   (FP),Y
 .if_end@0:
-   DEY
+   LDY   #$03
    LDA   (FP),Y
    CLC
    ADC   #$05

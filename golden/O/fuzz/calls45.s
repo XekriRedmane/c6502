@@ -8,9 +8,7 @@ __local_f4__compound_literal	EQU	$80
 __local_main__0	EQU	$80
 __local_f4__0	EQU	$81
 __local_main__1	EQU	$81
-__local_f4__1	EQU	$82
 __local_main__2	EQU	$82
-__local_f4__2	EQU	$83
 __local_main__3	EQU	$83
 __local_f4__3	EQU	$84
 __local_main__4	EQU	$84
@@ -100,7 +98,6 @@ rec:
    ASL
    ASL
    ASL
-   STA   __local_rec__0
    SEC
    SBC   (FP),Y
    STA   __local_rec__4
@@ -113,11 +110,11 @@ rec:
 .jcmp_neg@0:
    LDY   #$05
    LDA   (FP),Y
-   STA   __local_rec__0
+   PHA
    INY
    LDA   (FP),Y
    LDX   #$00
-   LDA   __local_rec__0
+   PLA
 
    ; epilogue
    PHA
@@ -146,17 +143,17 @@ rec:
    LDY   #$05
    LDA   (FP),Y
    ASL
-   STA   __local_rec__2
+   TAX
    INY
    LDA   (FP),Y
    ROL
-   STA   __local_rec__3
-   LDA   __local_rec__2
+   PHA
+   TXA
    CLC
    DEY
    ADC   (FP),Y
    STA   __local_rec__1
-   LDA   __local_rec__3
+   PLA
    INY
    ADC   (FP),Y
    STA   __local_rec__0
@@ -172,7 +169,7 @@ rec:
    LDA   __local_rec__0
    INY
    ADC   (FP),Y
-   STA   __local_rec__0
+   TAX
    DEY
    LDA   (FP),Y
    SEC
@@ -182,7 +179,7 @@ rec:
    LDA   (FP),Y
    SBC   #$00
    STA   __local_rec__2
-   LDA   __local_rec__0
+   TXA
    AND   #$03
    STA   __local_rec__0
    LDA   __local_rec__4
@@ -300,7 +297,6 @@ f4:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f4__compound_literal
    AND   #$07
    TAX
    LDA   #$01
@@ -323,16 +319,14 @@ f4:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   __local_f4__2
+   TAX
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f4__1
+   PHA
    LDA   g0
    CLC
    LDY   #$0A
@@ -342,19 +336,17 @@ f4:
    INY
    ADC   (FP),Y
    STA   __local_f4__compound_literal
-   LDA   __local_f4__2
+   TXA
    CLC
    ADC   __local_f4__0
    STA   __local_f4__0
-   LDA   __local_f4__1
+   PLA
    ADC   __local_f4__compound_literal
    STA   __local_f4__compound_literal
    LDY   #$03
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   __local_f4__0
    LDY   #$00
    STA   (DPTR),Y
@@ -711,10 +703,8 @@ f1:
    STA   $83
    LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
@@ -736,10 +726,8 @@ f1:
    STA   $80
    LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDA   $81
    LDY   #$00
    STA   (DPTR),Y
@@ -962,10 +950,8 @@ f1:
    STA   $81
    LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (DPTR),Y
    STA   $80

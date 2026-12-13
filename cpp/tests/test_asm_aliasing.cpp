@@ -106,6 +106,17 @@ TEST_CASE("asm_aliasing: TestFrameStackVsZp::test_stack_does_not_alias_zp") {
   CHECK_FALSE(alias(zp(0x90), stack(0)));
 }
 
+// The runtime's bytes and a function's slots are zero-page symbols, so
+// the same holds for them. Another `Data` byte isn't kept apart.
+TEST_CASE("asm_aliasing: Frame and Stack don't alias a zero-page symbol's byte") {
+  CHECK_FALSE(alias(frame(0), data("DPTR", 1)));
+  CHECK_FALSE(alias(data("HARGS", 3), stack(2)));
+  CHECK_FALSE(alias(frame(4), data("__local_f__t")));
+  CHECK_FALSE(alias(data("__zpabi_g__x"), frame(1)));
+  CHECK(alias(frame(0), data("g")));
+  CHECK(alias(data("g"), stack(0)));
+}
+
 // Indirect and IndirectY go through DPTR, which holds a user pointer.
 // No user pointer points into the register allocator's pool ($80-$FF by
 // default), because a local whose address is taken goes to the frame.

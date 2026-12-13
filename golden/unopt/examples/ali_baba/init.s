@@ -1915,12 +1915,10 @@ init_game_display:
    LDA   #>UI_TEXT_STREAM
    INY
    STA   (FP),Y
+   STA   TEXT_STREAM_PTR+1
    DEY
    LDA   (FP),Y
    STA   TEXT_STREAM_PTR
-   INY
-   LDA   (FP),Y
-   STA   TEXT_STREAM_PTR+1
    JSR   text_renderer
    LDA   #$00
    LDY   #$04
@@ -2296,12 +2294,10 @@ init_game_state:
    ADC   #$00
    LDY   #$07
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$03
    LDA   (FP),Y
    LDY   #$00
@@ -2637,12 +2633,10 @@ init_mob_count:
    ADC   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   STA   CHAR_PTR+1
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-   INY
-   LDA   (FP),Y
-   STA   CHAR_PTR+1
 .loop@10_continue:
    LDA   CHAR_PTR
    STA   DPTR
@@ -2691,12 +2685,10 @@ init_mob_count:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$10
@@ -2757,14 +2749,12 @@ init_mob_count:
    ADC   (FP),Y
    LDY   #$1E
    STA   (FP),Y
+   STA   CHAR_PTR+1
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-   INY
-   LDA   (FP),Y
-   STA   CHAR_PTR+1
    LDA   TOTAL_MOB_COUNT
-   INY
+   LDY   #$1F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2809,12 +2799,10 @@ init_mob_count:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   CHAR_PTR+1
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-   INY
-   LDA   (FP),Y
-   STA   CHAR_PTR+1
 .lb_skip@8:
    JMP   .loop@10_continue
 .loop@10_break:
@@ -2865,12 +2853,10 @@ init_disk_iob:
    LDA   #>RWTS_IOB
    INY
    STA   (FP),Y
+   STA   RWTS_IOB_PTR+1
    DEY
    LDA   (FP),Y
    STA   RWTS_IOB_PTR
-   INY
-   LDA   (FP),Y
-   STA   RWTS_IOB_PTR+1
 
    ; epilogue
    CLC
@@ -2880,7 +2866,7 @@ init_disk_iob:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY
@@ -2935,9 +2921,7 @@ clear_hires_page1:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@10
-   JMP   .loop@11_break
-.lb_skip@10:
+   BEQ   .loop@11_break
    LDA   #$00
    INY
    STA   (FP),Y
@@ -2967,12 +2951,10 @@ clear_hires_page1:
    ADC   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$05
    LDA   (FP),Y
    LDY   #$00
@@ -2996,13 +2978,11 @@ clear_hires_page1:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$0E
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@11_start
 .loop@11_break:
@@ -3080,18 +3060,12 @@ game_init:
    INY
    STA   (FP),Y
    STA   LOCATION_STYLE
-   LDA   ENTITY_PTR
-   INY
+   LDY   #$08
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   ENTITY_PTR
-   INY
-   LDA   (FP),Y
    STA   ENTITY_PTR+1
+   LDA   ENTITY_PTR
+   DEY
+   STA   (FP),Y
    JSR   select_input_mode
    SEC
    LDA   SSP

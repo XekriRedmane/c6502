@@ -90,14 +90,14 @@ target:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$0A
+   INY
    LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

@@ -195,12 +195,10 @@ clear_page:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$09
    LDA   (FP),Y
    LDY   #$00
@@ -246,13 +244,11 @@ clear_page:
    ADC   #$01
    LDY   #$14
    STA   (FP),Y
-   DEY
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$19
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$1A
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -468,13 +464,11 @@ put_status_draw:
    LDA   #>HGR2
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
@@ -484,17 +478,13 @@ put_status_draw:
    LDA   #>HGR1
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
 .cond_end@1:
-   DEY
-   LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
    LDY   #$08
@@ -512,13 +502,11 @@ put_status_draw:
    ADC   #$03
    LDY   #$0E
    STA   (FP),Y
-   DEY
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$10
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -531,13 +519,11 @@ put_status_draw:
    ADC   #$07
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -550,13 +536,11 @@ put_status_draw:
    ADC   #$0B
    LDY   #$16
    STA   (FP),Y
-   DEY
+   LDY   #$18
+   STA   (FP),Y
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -569,16 +553,14 @@ put_status_draw:
    ADC   #$0F
    LDY   #$1A
    STA   (FP),Y
-   DEY
+   LDY   #$1C
+   STA   (FP),Y
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
    LDA   #$27
-   INY
+   LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -606,12 +588,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$23
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1F
    LDA   (FP),Y
    LDY   #$00
@@ -639,12 +619,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$24
    LDA   (FP),Y
    LDY   #$00
@@ -672,12 +650,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$29
    LDA   (FP),Y
    LDY   #$00
@@ -705,12 +681,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$32
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$2E
    LDA   (FP),Y
    LDY   #$00
@@ -748,12 +722,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$39
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$35
    LDA   (FP),Y
    LDY   #$00
@@ -781,12 +753,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$00
@@ -814,12 +784,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$43
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$3F
    LDA   (FP),Y
    LDY   #$00
@@ -847,12 +815,10 @@ put_status_draw:
    ADC   (FP),Y
    LDY   #$48
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$44
    LDA   (FP),Y
    LDY   #$00
@@ -1002,13 +968,11 @@ row_to_addr:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   LDY   #$05
    LDA   (FP),Y
    LDY   #$07
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -1049,16 +1013,12 @@ row_to_addr:
    ORA   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$14
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
    LDA   #$00
@@ -1695,9 +1655,7 @@ to_decimal3:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@4
-   JMP   .loop@4_break
-.lb_skip@4:
+   BEQ   .loop@4_break
    LDA   #<DIGITS
    INY
    STA   (FP),Y
@@ -1714,12 +1672,10 @@ to_decimal3:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -1730,10 +1686,8 @@ to_decimal3:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$00
@@ -1794,9 +1748,7 @@ to_decimal3:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@3
-   JMP   .loop@5_break
-.lb_skip@3:
+   BEQ   .loop@5_break
    LDA   #<DIGITS
    INY
    STA   (FP),Y
@@ -1814,12 +1766,10 @@ to_decimal3:
    ADC   #$00
    LDY   #$19
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
@@ -1830,10 +1780,8 @@ to_decimal3:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$00
@@ -1963,7 +1911,6 @@ draw_at_cursor:
    LDA   GAME_COLNUM
    LDY   #$05
    STA   (FP),Y
-   LDA   GAME_COLNUM
    CLC
    ADC   #$01
    INY
@@ -2287,9 +2234,9 @@ char_to_sprite_num:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
+   BNE   .lb_skip@3
    JMP   .loop@6_break
-.lb_skip@5:
+.lb_skip@3:
    LDY   #$2F
    LDA   (FP),Y
    LDY   #$1B
@@ -2553,7 +2500,6 @@ newline:
    LDA   GAME_ROWNUM
    LDY   #$01
    STA   (FP),Y
-   LDA   GAME_ROWNUM
    CLC
    ADC   #$01
    INY
@@ -2637,15 +2583,11 @@ put_string:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@6
-   JMP   .loop@7_break
-.lb_skip@6:
+   BEQ   .loop@7_break
    LDY   #$12
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$06
@@ -2660,13 +2602,11 @@ put_string:
    ORA   #$80
    LDY   #$09
    STA   (FP),Y
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$08
    LDA   (FP),Y
    LDY   #$0A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2675,6 +2615,7 @@ put_string:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -2698,13 +2639,11 @@ put_string:
    ADC   #$00
    LDY   #$0F
    STA   (FP),Y
-   DEY
+   LDY   #$13
+   STA   (FP),Y
+   LDY   #$0E
    LDA   (FP),Y
    LDY   #$12
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$13
    STA   (FP),Y
    JMP   .loop@7_start
 .loop@7_break:

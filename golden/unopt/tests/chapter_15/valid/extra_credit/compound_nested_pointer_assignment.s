@@ -31,13 +31,11 @@ main:
    LDA   #>nested_arr
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #$50
    STA   HARGS
@@ -61,13 +59,11 @@ main:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$07
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    LDA   #<nested_arr
    LDY   #$09
@@ -215,12 +211,10 @@ main:
    ADC   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1D
@@ -363,13 +357,11 @@ main:
    ADC   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$2F
    LDA   (FP),Y
    LDY   #$31
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$32
    STA   (FP),Y
    LDA   #$14
    STA   HARGS
@@ -393,13 +385,11 @@ main:
    SBC   (FP),Y
    LDY   #$36
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$35
    LDA   (FP),Y
    LDY   #$31
-   STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$32
    STA   (FP),Y
    LDA   #$14
    STA   HARGS
@@ -445,12 +435,10 @@ main:
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$3F
@@ -630,15 +618,11 @@ main:
    LDA   (FP),Y
    LDY   #$5D
    STA   (FP),Y
+   STA   HARGS
    LDY   #$5A
    LDA   (FP),Y
    LDY   #$5E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
    STA   HARGS+1
    LDA   #$14
    STA   HARGS+2
@@ -664,13 +648,11 @@ main:
    ADC   (FP),Y
    LDY   #$62
    STA   (FP),Y
-   DEY
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$61
    LDA   (FP),Y
    LDY   #$31
-   STA   (FP),Y
-   LDY   #$62
-   LDA   (FP),Y
-   LDY   #$32
    STA   (FP),Y
    LDA   #<nested_arr
    LDY   #$63
@@ -783,12 +765,10 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    DEY
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$14
    STA   HARGS+2
    LDA   #$00
@@ -835,12 +815,10 @@ main:
    ADC   (FP),Y
    LDY   #$78
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$79

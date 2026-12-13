@@ -56,12 +56,10 @@ target:
    ADC   #$00
    LDY   #$8E
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
@@ -114,12 +112,10 @@ target:
    ADC   (FP),Y
    LDY   #$97
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -137,12 +133,10 @@ target:
    ADC   #$00
    LDY   #$99
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
@@ -195,12 +189,10 @@ target:
    ADC   (FP),Y
    LDY   #$A2
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -246,13 +238,11 @@ target:
    ADC   (FP),Y
    LDY   #$AA
    STA   (FP),Y
-   DEY
+   LDY   #$A6
+   STA   (FP),Y
+   LDY   #$A9
    LDA   (FP),Y
    LDY   #$A5
-   STA   (FP),Y
-   LDY   #$AA
-   LDA   (FP),Y
-   LDY   #$A6
    STA   (FP),Y
    LDA   #$2E
    STA   HARGS
@@ -276,12 +266,10 @@ target:
    ADC   (FP),Y
    LDY   #$AE
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$AF

@@ -46,13 +46,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   INY
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .main@end
 .if_end@0:

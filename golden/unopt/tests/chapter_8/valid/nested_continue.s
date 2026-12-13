@@ -36,6 +36,8 @@ main:
    INY
    STA   (FP),Y
 .loop@0_continue:
+   LDY   #$02
+   LDA   (FP),Y
    ASL
    LDA   #$00
    ROL
@@ -95,20 +97,14 @@ main:
    ADC   #$00
    LDY   #$0C
    STA   (FP),Y
-   DEY
+   LDY   #$08
+   STA   (FP),Y
+   STA   HARGS+1
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$02
    STA   HARGS+2
    LDA   #$00
@@ -136,13 +132,11 @@ main:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
-   DEY
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$04
    STA   (FP),Y
    JMP   .loop@1_continue
 .loop@1_break:
@@ -157,13 +151,11 @@ main:
    SBC   #$00
    LDY   #$12
    STA   (FP),Y
-   DEY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$01
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:

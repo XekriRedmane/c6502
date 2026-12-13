@@ -520,8 +520,7 @@ std::size_t value_count(const std::string& name, const std::string& value) {
   // The helpers whose values are lists, one value per field. A CFG is
   // one value, and so is the count of operands.
   static const std::set<std::string> kLists = {
-      "instruction_operands", "read_operands", "write_operand",
-      "ptr_source_reads", "successors", "instruction_size",
+      "instruction_operands", "read_operands", "ptr_source_reads", "successors", "instruction_size",
       "instruction_size_zp", "label_map", "function_names_called",
       "function_names_taken", "function_names_seen",
       "collect_address_taken_names", "runtime_zp_addrs",

@@ -7427,6 +7427,48 @@ TEST_CASE("redundant_load: TestSwapPairsThroughPointer.test_swapped_when_the_sto
       "])\n");
 }
 
+// A store through `IndirectZp` or into the frame or the soft stack is
+// written with an `LDY #off` first, so swapping it with a group that
+// reads Y, or with another such store while the code after reads Y,
+// changes the Y that is read. `rot` in test_struct_return.cpp read the
+// wrong byte of its parameter this way.
+TEST_CASE("redundant_load: TestSwapPairs.test_kept_when_a_store_sets_y_that_is_read") {
+  const char* const kept_for_load =
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(Imm(7) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"g\" 0) false)\n"
+      "    Mov(IndexedData(\"t\" 0 Y) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__local_f__q\" 0) false)\n"
+      "    Mov(Imm(7) Reg(A) false)\n"
+      "    Mov(Reg(A) IndirectZp(144 0) false)\n"
+      "    Mov(Imm(1) Reg(A) false)\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "  StaticVariable(\"t\" false [])\n"
+      "])\n";
+  const char* const kept_for_later_read =
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(Imm(7) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"g\" 0) false)\n"
+      "    Mov(Data(\"__local_f__q\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Stack(2) false)\n"
+      "    Mov(Imm(7) Reg(A) false)\n"
+      "    Mov(Reg(A) Frame(0) false)\n"
+      "    Mov(IndexedData(\"t\" 0 Y) Reg(A) false)\n"
+      "    Return(true false false false)\n"
+      "  ])\n"
+      "  StaticVariable(\"t\" false [])\n"
+      "])\n";
+  for (const char* program : {kept_for_load, kept_for_later_read}) {
+    check_pass_case("redundant_load",
+                    "{\"args\": [], \"kwargs\": {\"zp_symbol_addrs\": {\"dict\": [[\"__local_f__q\", 132], [\"__local_f__p\", 144]]}}}",
+                    "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+                    program, program);
+  }
+}
+
 TEST_CASE("redundant_load: TestTransferBack.test_tax_txa") {
   check_pass_case(
       "redundant_load",

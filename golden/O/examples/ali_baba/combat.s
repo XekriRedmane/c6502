@@ -18,7 +18,6 @@ BASL	EQU	$28
 DOS_ZP	EQU	$2A
 DISK_VM_ZP	EQU	$50
 __local_handle_mob_encounter__courage	EQU	$80
-__local_process_entity_script__0	EQU	$80
 __local_select_combat_target__0	EQU	$80
 __zpabi_modify_char_stats__amount_0	EQU	$80
 __zpabi_num_to_decimal__out_0	EQU	$80
@@ -1752,14 +1751,14 @@ process_entity_script:
 
    LDY   #$00
    LDA   (MOB_PTR),Y
-   STA   __local_process_entity_script__0
+   PHA
    LDA   #$FE
    STA   (MOB_PTR),Y
    LDX   #$00
    LDA   #$07
    JSR   tune_player
    JSR   dispatch_on_mode
-   LDA   __local_process_entity_script__0
+   PLA
    JMP   draw_char_at_pos
 
 get_entity_threat:

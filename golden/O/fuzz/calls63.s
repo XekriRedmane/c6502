@@ -521,12 +521,12 @@ f4:
    LDA   (__zpabi_f4__pp_0),Y
    CLC
    ADC   g0
-   STA   __local_f4__compound_literal
+   TAX
    INY
    LDA   (__zpabi_f4__pp_0),Y
    ADC   g0+1
    STA   (__zpabi_f4__pp_0),Y
-   LDA   __local_f4__compound_literal
+   TXA
    DEY
    STA   (__zpabi_f4__pp_0),Y
    LDA   __local_f4__pc

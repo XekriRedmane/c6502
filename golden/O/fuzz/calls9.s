@@ -288,12 +288,12 @@ f3:
    CLC
    LDY   #$00
    ADC   (__local_f3__pp),Y
-   STA   __local_f3__1
+   TAX
    INY
    LDA   (__local_f3__pp),Y
    ADC   #$00
    STA   (__local_f3__pp),Y
-   LDA   __local_f3__1
+   TXA
    DEY
    STA   (__local_f3__pp),Y
    LDA   __local_f3__l0_2

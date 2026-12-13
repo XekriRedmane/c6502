@@ -346,7 +346,7 @@ f3:
    ASL
    TYA
    ROL
-   STA   __local_f3__compound_literal_4
+   PHA
    LDA   g1
    STA   __local_f3__pc
    TXA
@@ -358,7 +358,7 @@ f3:
    STA   (__local_f3__0),Y
    INY
    STA   (__local_f3__0),Y
-   LDA   __local_f3__compound_literal_4
+   PLA
    INY
    STA   (__local_f3__0),Y
    LDA   __local_f3__pc

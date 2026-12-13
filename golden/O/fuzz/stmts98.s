@@ -293,11 +293,11 @@ f10:
    ORA   #$05
    STA   g2
    LDA   g2+1
-   STA   __local_f10__0
+   TAX
    LDA   g2
    LDY   #$00
    STA   (__zpabi_f10__pp12_0),Y
-   LDA   __local_f10__0
+   TXA
    INY
    STA   (__zpabi_f10__pp12_0),Y
    JMP   .if_end@0

@@ -32,7 +32,6 @@ __local_f0__1	EQU	$9B
 __local_f0__box2	EQU	$9C
 __local_f2__0	EQU	$A0
 __local_rec__0	EQU	$A0
-__local_f2__1	EQU	$A1
 __local_rec__1	EQU	$A1
 __local_f2__2	EQU	$A2
 __local_rec__2	EQU	$A2
@@ -342,7 +341,7 @@ f4:
    STA   __local_f4__0
    PLA
    ADC   __local_f4__compound_literal
-   STA   __local_f4__compound_literal
+   TAX
    LDY   #$03
    LDA   (FP),Y
    INY
@@ -356,7 +355,7 @@ f4:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f4__compound_literal
+   TXA
    LDY   #$01
    STA   (DPTR),Y
    LDA   __local_f4__4
@@ -557,11 +556,11 @@ f2:
    LDA   __local_f2__3
    CLC
    ADC   g1
-   STA   __local_f2__1
+   TAX
    LDA   __local_f2__2
    ADC   __local_f2__0
    STA   (__local_f2__pp),Y
-   LDA   __local_f2__1
+   TXA
    DEY
    STA   (__local_f2__pp),Y
    LDA   g0
@@ -1183,10 +1182,10 @@ f0:
    STA   __local_f0__pc
    LDA   __local_f0__l0_0
    AND   g1
-   STA   __local_f0__r_5
+   TAX
    LDA   __local_f0__l0_1
    AND   __local_f0__pc
-   STA   __local_f0__pc
+   PHA
    LDA   g1
    LDY   #$00
    STA   (__local_f0__0),Y
@@ -1200,10 +1199,10 @@ f0:
    LDA   __local_f0__ps_0
    INY
    STA   (__local_f0__0),Y
-   LDA   __local_f0__r_5
+   TXA
    INY
    STA   (__local_f0__0),Y
-   LDA   __local_f0__pc
+   PLA
    INY
    STA   (__local_f0__0),Y
    JSR   inline_str_ret

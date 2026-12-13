@@ -689,11 +689,11 @@ f2:
 .or_end@4:
    CLC
    ADC   __local_f2__3
-   STA   __local_f2__1
+   TAX
    LDA   __local_f2__2
    ADC   #$00
    STA   (__local_f2__pp),Y
-   LDA   __local_f2__1
+   TXA
    DEY
    STA   (__local_f2__pp),Y
    LDY   #$00

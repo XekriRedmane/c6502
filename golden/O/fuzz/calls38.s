@@ -1295,7 +1295,7 @@ f0:
 .and_false@10:
    STA   __local_f0__r_5
 .and_end@11:
-   STA   __local_f0__r_6
+   TAX
    LDA   __local_f0__r_0
    LDY   #$00
    STA   (__local_f0__0),Y
@@ -1312,7 +1312,7 @@ f0:
    LDA   __local_f0__r_5
    INY
    STA   (__local_f0__0),Y
-   LDA   __local_f0__r_6
+   TXA
    INY
    STA   (__local_f0__0),Y
    PLA

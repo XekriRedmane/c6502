@@ -99,11 +99,11 @@ main:
    LDA   __local_main__3
    CLC
    ADC   #$01
-   STA   __local_main__1
+   TAX
    LDA   __local_main__2
    ADC   #$00
    STA   (__local_main__4),Y
-   LDA   __local_main__1
+   TXA
    DEY
    STA   (__local_main__4),Y
    LDA   __local_main__2

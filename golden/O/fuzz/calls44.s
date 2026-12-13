@@ -912,12 +912,12 @@ f0:
    LDA   __local_f0__1
    CLC
    ADC   __local_f0__2
-   STA   __local_f0__1
+   TAX
    LDA   __local_f0__0
    ADC   __local_f0__3
    LDY   #$01
    STA   (__local_f0__pp),Y
-   LDA   __local_f0__1
+   TXA
    DEY
    STA   (__local_f0__pp),Y
    LDA   (__local_f0__pp),Y

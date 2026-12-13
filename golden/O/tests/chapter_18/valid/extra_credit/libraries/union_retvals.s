@@ -278,7 +278,6 @@ __zpabi_test_union_array__u_6	EQU	$86
 __zpabi_test_xmm_and_gp__u_6	EQU	$86
 __zpabi_test_xmm_and_gp_nested__u_6	EQU	$86
 __local_pass_params_and_return_in_mem__result_10	EQU	$87
-__local_return_has_dbl_struct__result_8	EQU	$87
 __local_return_struct_with_union__0	EQU	$87
 __zpabi_pass_borderline_union__i5_1	EQU	$87
 __zpabi_pass_gp_union_in_memory__two_xmm_7	EQU	$87
@@ -844,7 +843,7 @@ return_has_dbl_struct:
    STX   __local_return_has_dbl_struct__1
    LDY   #$00
    TYA
-   STA   __local_return_has_dbl_struct__result_8
+   TAX
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
@@ -863,12 +862,11 @@ return_has_dbl_struct:
    LDA   #$40
    INY
    STA   (__local_return_has_dbl_struct__0),Y
-   LDA   __local_return_has_dbl_struct__result_8
+   TXA
    INY
    STA   (__local_return_has_dbl_struct__0),Y
    LDY   #$0C
    STA   (__local_return_has_dbl_struct__0),Y
-   LDA   #$00
    LDY   #$09
    STA   (__local_return_has_dbl_struct__0),Y
    INY

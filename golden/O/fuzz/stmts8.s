@@ -508,11 +508,11 @@ main:
 .case@9:
    LDY   #$00
    LDA   (gp9),Y
-   STA   __local_main__1
+   TAX
    CLC
    ADC   #$01
    STA   (gp9),Y
-   LDA   __local_main__1
+   TXA
    STA   g4
    JMP   .switch@7_break
 .default@10:

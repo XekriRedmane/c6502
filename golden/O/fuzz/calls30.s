@@ -358,12 +358,12 @@ f0:
    LDA   (__zpabi_f0__pp_0),Y
    CLC
    ADC   __local_f0__1
-   STA   __local_f0__1
+   PHA
    INY
    LDA   (__zpabi_f0__pp_0),Y
    ADC   __local_f0__0
    STA   (__zpabi_f0__pp_0),Y
-   LDA   __local_f0__1
+   PLA
    DEY
    STA   (__zpabi_f0__pp_0),Y
    CPX   g1

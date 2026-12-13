@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__1	EQU	$81
-__local_target__a	EQU	$82
 __local_target__stat_ptr	EQU	$83
 __local_target__0	EQU	$84
 
@@ -23,7 +22,7 @@ target:
    STA   __local_target__stat_ptr
    STX   __local_target__0
    LDA   stat
-   STA   __local_target__a
+   PHA
    LDX   stat+1
    LDA   #$08
    LDY   #$00
@@ -31,7 +30,7 @@ target:
    LDA   #$00
    INY
    STA   (__local_target__stat_ptr),Y
-   LDA   __local_target__a
+   PLA
    RTS
 
 main:

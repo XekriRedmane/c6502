@@ -14,7 +14,6 @@ __zpabi_mix__v_2	EQU	$82
 __zpabi_mix__v_3	EQU	$83
 __local_main__0	EQU	$84
 __local_main__l14	EQU	$85
-__local_main__1	EQU	$86
 __local_main__l13	EQU	$87
 __local_main__2	EQU	$88
 __local_f9__i12	EQU	$8C
@@ -388,18 +387,18 @@ main:
    BNE   .default@19
 .case@15:
    LDA   __local_main__l13
-   STA   __local_main__1
+   TAX
    LDA   __local_main__2
-   STA   __local_main__l14
+   PHA
    LDA   (gp8),Y
    CLC
    ADC   #$01
    STA   __local_main__0
    STA   (gp8),Y
-   LDA   __local_main__1
+   TXA
    ORA   __local_main__0
    STA   ga5+6
-   LDA   __local_main__l14
+   PLA
    STA   ga5+7
 .case@16:
 .case@17:

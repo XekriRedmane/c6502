@@ -381,7 +381,7 @@ f4:
 .lnot_true@6:
    LDA   #$01
 .lnot_end@7:
-   STA   __local_f4__r_5
+   TAX
    LDY   #$03
    LDA   (FP),Y
    STA   DPTR
@@ -403,7 +403,7 @@ f4:
    LDA   __local_f4__r_4
    INY
    STA   (DPTR),Y
-   LDA   __local_f4__r_5
+   TXA
    INY
    STA   (DPTR),Y
    LDA   #$00
@@ -606,7 +606,7 @@ f3:
    ASL
    LDA   #$00
    ROL
-   STA   __local_f3__r_4
+   TAX
    LDA   __local_f3__r_0
    LDY   #$00
    STA   (__zpabi_f3__0_0),Y
@@ -619,7 +619,7 @@ f3:
    LDA   __local_f3__r_3
    INY
    STA   (__zpabi_f3__0_0),Y
-   LDA   __local_f3__r_4
+   TXA
    INY
    STA   (__zpabi_f3__0_0),Y
    LDA   #$00

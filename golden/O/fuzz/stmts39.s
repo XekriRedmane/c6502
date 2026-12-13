@@ -24,7 +24,6 @@ __local_main__l23	EQU	$8A
 __local_f16__0	EQU	$8B
 __local_f16__1	EQU	$8C
 __local_f16__2	EQU	$8D
-__local_f16__3	EQU	$8E
 __local_f16__4	EQU	$8F
 __local_f16__l18	EQU	$90
 __local_f16__l19	EQU	$91
@@ -356,9 +355,9 @@ f16:
    STA   HARGS+4
    JSR   lsr32
    LDA   HARGS+5
-   STA   __local_f16__3
+   TAX
    LDA   HARGS+6
-   STA   __local_f16__2
+   PHA
    LDA   HARGS+7
    STA   __local_f16__1
    LDA   HARGS+8
@@ -366,7 +365,7 @@ f16:
    LDA   HARGS+5
    LDY   #$00
    STA   (gp8),Y
-   LDA   __local_f16__2
+   PLA
    INY
    STA   (gp8),Y
    LDA   __local_f16__1
@@ -375,7 +374,7 @@ f16:
    LDA   __local_f16__0
    INY
    STA   (gp8),Y
-   LDA   __local_f16__3
+   TXA
    LDY   #$00
    STA   (gp7),Y
    LDA   gs6+1

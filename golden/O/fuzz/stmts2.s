@@ -244,7 +244,7 @@ f9:
 .loop@0_start:
    LDY   #$00
    LDA   (gp8),Y
-   STA   __local_f9__3
+   TAX
    SEC
    SBC   #$01
    STA   __zpabi_mix__v_1
@@ -258,7 +258,7 @@ f9:
    LDA   __zpabi_mix__v_2
    INY
    STA   (gp8),Y
-   LDA   __local_f9__3
+   TXA
    AND   #$07
    BEQ   .switch@1_break
    CMP   #$02

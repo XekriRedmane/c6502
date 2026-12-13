@@ -250,7 +250,7 @@ main:
    LDA   HARGS+22
    STA   __local_main__1
    LDA   HARGS+23
-   STA   __local_main__0
+   TAX
    LDA   HARGS+16
    LDY   #$00
    STA   (__local_main__8),Y
@@ -272,7 +272,7 @@ main:
    LDA   __local_main__1
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__0
+   TXA
    INY
    STA   (__local_main__8),Y
    CMP   #$3F

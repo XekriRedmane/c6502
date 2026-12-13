@@ -25,7 +25,6 @@ __local_main__7	EQU	$8E
 __local_main__8	EQU	$8F
 __local_main__9	EQU	$90
 __local_main__m	EQU	$91
-__local_f0__r_2	EQU	$9C
 __local_f0__r_1	EQU	$9D
 __local_f0__0	EQU	$9F
 __local_f0__1	EQU	$A0
@@ -556,14 +555,14 @@ f0:
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:
-   STA   __local_f0__r_2
+   TAX
    LDA   HARGS+6
    LDY   #$00
    STA   (__local_f0__0),Y
    LDA   __local_f0__r_1
    INY
    STA   (__local_f0__0),Y
-   LDA   __local_f0__r_2
+   TXA
    INY
    STA   (__local_f0__0),Y
    INY

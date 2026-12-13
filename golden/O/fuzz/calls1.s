@@ -177,12 +177,12 @@ f2:
    LDA   __local_f2__l0
    CLC
    ADC   __local_f2__1
-   STA   __local_f2__l0
+   TAX
    LDA   __local_f2__0
    ADC   __local_f2__2
    LDY   #$01
    STA   (__local_f2__pp),Y
-   LDA   __local_f2__l0
+   TXA
    DEY
    STA   (__local_f2__pp),Y
    LDA   g0

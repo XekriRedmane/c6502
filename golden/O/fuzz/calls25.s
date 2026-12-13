@@ -5,7 +5,6 @@ DPTR	EQU	$24
 gv	EQU	$26
 g0	EQU	$28
 tcount	EQU	$29
-__local_f5__0	EQU	$80
 __zpabi_f2__p0_0	EQU	$80
 __local_ssum__t_1	EQU	$81
 __zpabi_f2__p0_1	EQU	$81
@@ -180,7 +179,7 @@ f5:
    LDA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   STA   __local_f5__0
+   PHA
    LDY   #$0A
    LDA   (FP),Y
    INY
@@ -194,7 +193,7 @@ f5:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f5__0
+   PLA
    LDY   #$01
    STA   (DPTR),Y
    LDX   #$00

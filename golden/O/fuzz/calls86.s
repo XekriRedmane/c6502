@@ -130,7 +130,7 @@ f2:
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
-   STA   __local_f2__compound_literal_5
+   TAX
    LDA   __local_f2__compound_literal_0
    LDY   #$00
    STA   (__local_f2__5),Y
@@ -145,7 +145,7 @@ f2:
    LDA   __zpabi_f2__p0_0
    INY
    STA   (__local_f2__5),Y
-   LDA   __local_f2__compound_literal_5
+   TXA
    INY
    STA   (__local_f2__5),Y
    LDA   #$00

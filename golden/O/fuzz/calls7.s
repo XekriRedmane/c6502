@@ -309,12 +309,12 @@ f4:
    LDA   (__zpabi_f4__pp_0),Y
    CLC
    ADC   __local_f4__1
-   STA   __local_f4__1
+   TAX
    INY
    LDA   (__zpabi_f4__pp_0),Y
    ADC   __local_f4__0
    STA   (__zpabi_f4__pp_0),Y
-   LDA   __local_f4__1
+   TXA
    DEY
    STA   (__zpabi_f4__pp_0),Y
    LDA   #$00
@@ -790,7 +790,7 @@ f1:
    LDA   HARGS+8
    STA   __local_f1__8
    LDA   HARGS+9
-   STA   __local_f1__1
+   PHA
    LDA   g0
    STA   __local_f1__7
    LDA   g0+1
@@ -799,12 +799,12 @@ f1:
    LDA   (__local_f1__l2_2),Y
    CLC
    ADC   __local_f1__7
-   STA   __local_f1__l2_0
+   TAX
    INY
    LDA   (__local_f1__l2_2),Y
    ADC   __local_f1__6
    STA   (__local_f1__l2_2),Y
-   LDA   __local_f1__l2_0
+   TXA
    DEY
    STA   (__local_f1__l2_2),Y
    LDA   __local_f1__7
@@ -835,7 +835,7 @@ f1:
    LDA   __local_f1__8
    EOR   #$E8
    STA   __zpabi_f4__p1_0
-   LDA   __local_f1__1
+   PLA
    EOR   #$03
    STA   __zpabi_f4__p1_1
    LDA   __local_f1__0

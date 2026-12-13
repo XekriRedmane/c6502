@@ -40,7 +40,6 @@ __local_f2__5	EQU	$9B
 __local_f2__p0	EQU	$9C
 __local_f2__box3	EQU	$9D
 __local_ssum__t_1	EQU	$A1
-__local_f3__1	EQU	$A2
 __local_ssum__t_0	EQU	$A2
 __local_ssum__2	EQU	$A5
 __local_ssum__s	EQU	$A6
@@ -148,12 +147,12 @@ f3:
    LDA   (__zpabi_f3__pp_0),Y
    CLC
    ADC   g1
-   STA   __local_f3__1
+   TAX
    INY
    LDA   (__zpabi_f3__pp_0),Y
    ADC   g1+1
    STA   (__zpabi_f3__pp_0),Y
-   LDA   __local_f3__1
+   TXA
    DEY
    STA   (__zpabi_f3__pp_0),Y
    SEC

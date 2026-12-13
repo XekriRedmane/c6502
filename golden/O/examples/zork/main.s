@@ -303,13 +303,13 @@ main:
    TYA
    CLC
    ADC   #$01
-   STA   __local_main__sector
+   TAX
    STA   (NEXT_PAGE_TABLE),Y
    TYA
    SEC
    SBC   #$01
    STA   (PREV_PAGE_TABLE),Y
-   LDA   __local_main__sector
+   TXA
    CMP   #$80
    BNE   .main@rot@1
    LDA   #$FF

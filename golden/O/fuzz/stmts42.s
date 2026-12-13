@@ -24,7 +24,6 @@ __local_main__2	EQU	$8A
 __local_main__4	EQU	$8C
 __local_main__l21	EQU	$8D
 __local_f11__p14	EQU	$8E
-__local_f11__0	EQU	$8F
 __local_f11__1	EQU	$90
 __local_f11__2	EQU	$91
 __local_f11__3	EQU	$92
@@ -309,11 +308,11 @@ f11:
    TAY
    LDA   #$00
    ADC   __local_f11__2
-   STA   __local_f11__0
+   TAX
    TYA
    LDY   #$00
    STA   (gp10),Y
-   LDA   __local_f11__0
+   TXA
    INY
    STA   (gp10),Y
 .if_end@0:

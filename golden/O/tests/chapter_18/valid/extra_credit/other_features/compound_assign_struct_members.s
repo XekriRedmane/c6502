@@ -318,9 +318,9 @@ main:
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+17
-   STA   __local_main__6
+   TAX
    LDA   HARGS+18
-   STA   __local_main__5
+   PHA
    LDA   HARGS+19
    STA   __local_main__4
    LDA   HARGS+20
@@ -334,10 +334,10 @@ main:
    LDA   HARGS+16
    LDY   #$00
    STA   (__local_main__8),Y
-   LDA   __local_main__6
+   TXA
    INY
    STA   (__local_main__8),Y
-   LDA   __local_main__5
+   PLA
    INY
    STA   (__local_main__8),Y
    LDA   __local_main__4

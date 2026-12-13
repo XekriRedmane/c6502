@@ -348,12 +348,12 @@ f5:
    LDA   (__zpabi_f5__pp_0),Y
    CLC
    ADC   __local_f5__1
-   STA   __local_f5__1
+   TAX
    INY
    LDA   (__zpabi_f5__pp_0),Y
    ADC   __local_f5__0
    STA   (__zpabi_f5__pp_0),Y
-   LDA   __local_f5__1
+   TXA
    DEY
    STA   (__zpabi_f5__pp_0),Y
    LDA   (__zpabi_f5__pp_0),Y
@@ -656,12 +656,12 @@ f2:
    LDA   (__local_f2__pp),Y
    CLC
    ADC   #$06
-   STA   __local_f2__1
+   TAX
    INY
    LDA   (__local_f2__pp),Y
    ADC   #$01
    STA   (__local_f2__pp),Y
-   LDA   __local_f2__1
+   TXA
    DEY
    STA   (__local_f2__pp),Y
    LDA   __zpabi_f2__p0_0

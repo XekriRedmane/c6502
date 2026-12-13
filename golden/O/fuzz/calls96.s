@@ -52,7 +52,6 @@ __local_f0__9	EQU	$A8
 __local_f0__10	EQU	$A9
 __local_f0__box2	EQU	$AA
 __local_f2__0	EQU	$AD
-__local_f2__1	EQU	$AE
 __local_f2__2	EQU	$AF
 __local_f2__3	EQU	$B0
 __local_f2__p2_1	EQU	$B1
@@ -146,11 +145,11 @@ f2:
 .or_end@3:
    CLC
    ADC   __local_f2__3
-   STA   __local_f2__1
+   TAX
    LDA   __local_f2__2
    ADC   #$00
    STA   (__zpabi_f2__pp_0),Y
-   LDA   __local_f2__1
+   TXA
    DEY
    STA   (__zpabi_f2__pp_0),Y
    LDA   (__zpabi_f2__pp_0),Y

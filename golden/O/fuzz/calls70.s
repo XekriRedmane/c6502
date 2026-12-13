@@ -317,11 +317,11 @@ f2:
    LDA   __local_f2__p1
    CLC
    ADC   __zpabi_f2__p2
-   STA   __local_f2__p1
+   TAX
    LDA   __local_f2__1
    ADC   __local_f2__0
    STA   (__zpabi_f2__pp_0),Y
-   LDA   __local_f2__p1
+   TXA
    DEY
    STA   (__zpabi_f2__pp_0),Y
    LDA   (__zpabi_f2__pp_0),Y

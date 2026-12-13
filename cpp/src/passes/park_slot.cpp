@@ -39,7 +39,6 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
-#include "passes/decimal_arith.h"
 #include "passes/slot_prefix.h"
 #include "rtlib/helpers.h"
 
@@ -71,57 +70,35 @@ bool loads_into_a(const ir::Type_instruction& ins, const ir::Data& slot) {
          ir::Type_operand(slot) == mov->src;
 }
 
-bool may_write(const ir::Type_instruction& ins, const ir::Type_operand& target,
-               const AsmContext& ctx, const MayAliasOptions& options) {
-  if (const auto* d = as<ir::DecimalArith>(ins)) {
-    for (const auto& op : d->dst) {
-      if (may_alias(op, target, ctx, options)) {
-        return true;
-      }
-    }
-    return false;
-  }
-  const auto dst = asm_dead_store::write_operand(ins);
-  return dst.has_value() && may_alias(*dst, target, ctx, options);
-}
-
 // Returns the index of the `LDA slot` that the `STA slot` at `s` pairs
 // with, or `s` when there is none the pass can take.
 std::size_t paired_load(Instrs instrs, std::size_t s, const ir::Data& slot,
-                        const AsmContext& ctx, const SymbolAddrs& slot_symbols) {
+                        const AsmContext& ctx, const MayAliasOptions& options) {
   const ir::Type_operand target = slot;
-  const MayAliasOptions options{.zp_slot_symbols = &slot_symbols};
   int depth = 0;
   for (std::size_t j = s + 1; j < instrs.size(); ++j) {
     const ir::Type_instruction& ins = instrs[j];
-    if (isa<ir::Push>(ins)) {
-      ++depth;
-      continue;
-    }
-    if (isa<ir::Pop>(ins)) {
-      if (--depth < 0) {
-        return s;
-      }
-      continue;
-    }
-    if (const auto* call = as<ir::Call>(ins)) {
-      if (rtlib::reads_return_address(call->name)) {
-        return s;
-      }
-      depth += builtin_functions::status_stack_change(call->name);
-      if (depth < 0) {
-        return s;
-      }
-      continue;
-    }
     if (isa<ir::Label, ir::Branch, ir::Jump, ir::JumpTable, ir::Ret, ir::Return,
             ir::FunctionPrologue, ir::AllocateStack, ir::StackPointerToX, ir::Phi>(ins)) {
       return s;
     }
-    if (asm_dead_store::reads(ins, target, ctx, &slot_symbols, true)) {
+    if (isa<ir::Push>(ins)) {
+      ++depth;
+    } else if (isa<ir::Pop>(ins)) {
+      --depth;
+    } else if (const auto* call = as<ir::Call>(ins)) {
+      if (rtlib::reads_return_address(call->name)) {
+        return s;
+      }
+      depth += builtin_functions::status_stack_change(call->name);
+    }
+    if (depth < 0) {
+      return s;
+    }
+    if (reads_memory(ins, target, ctx, options)) {
       return depth == 0 && loads_into_a(ins, slot) ? j : s;
     }
-    if (may_write(ins, target, ctx, options)) {
+    if (writes_memory(ins, target, ctx, options)) {
       return s;
     }
   }
@@ -163,7 +140,9 @@ void park_in_function(ir::Function& fn, const AsmContext& ctx,
       continue;
     }
     const ir::Data slot = *found;
-    const std::size_t l = paired_load(instrs, s, slot, ctx, slot_symbols);
+    const MayAliasOptions options{
+        .zp_slot_symbols = &slot_symbols, .local_prefix = prefix, .address_taken = &taken};
+    const std::size_t l = paired_load(instrs, s, slot, ctx, options);
     if (l == s || !asm_dead_store::is_dead_cfg(instrs, l, labels, ctx, &slot_symbols, prefix,
                                                taken, slot)) {
       continue;

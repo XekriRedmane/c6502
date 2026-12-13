@@ -715,12 +715,12 @@ f0:
    LDA   (__zpabi_f0__pp_0),Y
    CLC
    ADC   __zpabi_f0__p1_0
-   STA   __local_f0__1
+   TAX
    INY
    LDA   (__zpabi_f0__pp_0),Y
    ADC   __zpabi_f0__p1_1
    STA   (__zpabi_f0__pp_0),Y
-   LDA   __local_f0__1
+   TXA
    DEY
    STA   (__zpabi_f0__pp_0),Y
    LDY   #$00

@@ -32,7 +32,6 @@ __local_test_function_declaration__3	EQU	$8D
 __local_test_derived_types__4	EQU	$8E
 __local_test_function_declaration__outer_struct	EQU	$8E
 __local_test_derived_types__5	EQU	$8F
-__local_copy_struct__0	EQU	$90
 __local_test_derived_types__6	EQU	$90
 __local_test_derived_types__7	EQU	$91
 __local_copy_struct__2	EQU	$92
@@ -171,12 +170,12 @@ copy_struct:
    STA   DPTR
    LDY   #$01
    LDA   (__local_copy_struct__arg),Y
-   STA   __local_copy_struct__0
+   PHA
    STX   DPTR+1
    DEY
    LDA   (__local_copy_struct__arg),Y
    STA   (__local_copy_struct__2),Y
-   LDA   __local_copy_struct__0
+   PLA
    INY
    STA   (DPTR),Y
    LDA   __local_copy_struct__2

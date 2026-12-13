@@ -831,12 +831,12 @@ f0:
    LDA   (__local_f0__pp),Y
    CLC
    ADC   HARGS+24
-   STA   __local_f0__1
+   TAX
    INY
    LDA   (__local_f0__pp),Y
    ADC   HARGS+25
    STA   (__local_f0__pp),Y
-   LDA   __local_f0__1
+   TXA
    DEY
    STA   (__local_f0__pp),Y
    LDA   __local_f0__8

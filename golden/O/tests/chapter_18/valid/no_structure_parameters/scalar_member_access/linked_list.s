@@ -18,7 +18,6 @@ __local_main__4	EQU	$8C
 __local_main__arr	EQU	$8D
 __local_array_to_list__0	EQU	$95
 __local_array_to_list__1	EQU	$96
-__local_array_to_list__2	EQU	$97
 __local_array_to_list__i_1	EQU	$99
 __local_array_to_list__i_0	EQU	$9A
 __local_array_to_list__current	EQU	$9B
@@ -51,12 +50,12 @@ array_to_list:
    STA   DPTR
    LDY   #$01
    LDA   (__local_array_to_list__array),Y
-   STA   __local_array_to_list__0
+   PHA
    STX   DPTR+1
    DEY
    LDA   (__local_array_to_list__array),Y
    STA   (__local_array_to_list__5),Y
-   LDA   __local_array_to_list__0
+   PLA
    INY
    STA   (DPTR),Y
    LDA   __local_array_to_list__5
@@ -120,7 +119,7 @@ array_to_list:
    STA   (DPTR),Y
    LDY   #$01
    LDA   (__local_array_to_list__array),Y
-   STA   __local_array_to_list__2
+   TAX
    INY
    LDA   (__local_array_to_list__current),Y
    STA   __local_array_to_list__0
@@ -130,7 +129,7 @@ array_to_list:
    LDY   #$00
    LDA   (__local_array_to_list__array),Y
    STA   (__local_array_to_list__0),Y
-   LDA   __local_array_to_list__2
+   TXA
    INY
    STA   (__local_array_to_list__0),Y
    INY

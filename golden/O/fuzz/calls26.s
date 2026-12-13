@@ -493,10 +493,10 @@ f1:
    STA   __local_f1__r_5
    TYA
    SBC   g1+1
-   STA   __local_f1__l0_3
+   TAX
    LDA   g0
    ORA   __local_f1__r_5
-   STA   __local_f1__r_5
+   PHA
    LDA   #$01
    LDY   #$00
    STA   (__zpabi_f1__0_0),Y
@@ -510,10 +510,10 @@ f1:
    LDA   __local_f1__p1
    INY
    STA   (__zpabi_f1__0_0),Y
-   LDA   __local_f1__r_5
+   PLA
    INY
    STA   (__zpabi_f1__0_0),Y
-   LDA   __local_f1__l0_3
+   TXA
    INY
    STA   (__zpabi_f1__0_0),Y
    LDA   __local_f1__1

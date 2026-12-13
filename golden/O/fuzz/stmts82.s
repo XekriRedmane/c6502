@@ -12,7 +12,6 @@ __zpabi_mix__v_1	EQU	$85
 __zpabi_mix__v_2	EQU	$86
 __zpabi_mix__v_3	EQU	$87
 __local_main__0	EQU	$88
-__local_main__4	EQU	$8C
 __local_main__l16	EQU	$8D
 __local_main__5	EQU	$8E
 __local_f8__l12	EQU	$8F
@@ -303,12 +302,12 @@ main:
    STA   __zpabi_f8__p10_3
    TYA
    JSR   f8
-   STA   __local_main__4
+   TAX
    LDY   #$00
    LDA   (gp7),Y
    EOR   #$03
    STA   (gp7),Y
-   LDA   __local_main__4
+   TXA
    SEC
    SBC   #$01
    STA   g3

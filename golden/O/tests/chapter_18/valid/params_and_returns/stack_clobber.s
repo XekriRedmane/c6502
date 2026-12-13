@@ -133,7 +133,6 @@ __local_validate_two_int_struct__code_1	EQU	$A7
 __local_validate_irregular_stack_struct__1	EQU	$A8
 __local_validate_two_int_struct__code_0	EQU	$A8
 __local_validate_irregular_stack_struct__i	EQU	$AA
-__local_return_two_xmm_struct__retval_8	EQU	$AB
 __local_validate_irregular_stack_struct__code_1	EQU	$AB
 __local_validate_irregular_stack_struct__code_0	EQU	$AC
 __local_validate_two_doubles_struct__code	EQU	$AC
@@ -765,7 +764,7 @@ return_two_xmm_struct:
    STX   __local_return_two_xmm_struct__1
    LDY   #$00
    TYA
-   STA   __local_return_two_xmm_struct__retval_8
+   TAX
    STA   (__local_return_two_xmm_struct__0),Y
    INY
    STA   (__local_return_two_xmm_struct__0),Y
@@ -784,12 +783,11 @@ return_two_xmm_struct:
    LDA   #$40
    INY
    STA   (__local_return_two_xmm_struct__0),Y
-   LDA   __local_return_two_xmm_struct__retval_8
+   TXA
    INY
    STA   (__local_return_two_xmm_struct__0),Y
    LDY   #$0C
    STA   (__local_return_two_xmm_struct__0),Y
-   LDA   #$00
    LDY   #$09
    STA   (__local_return_two_xmm_struct__0),Y
    INY

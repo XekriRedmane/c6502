@@ -5,7 +5,6 @@ DPTR	EQU	$24
 gv	EQU	$26
 g0	EQU	$28
 tcount	EQU	$29
-__local_f5__0	EQU	$80
 __zpabi_f0__pp_0	EQU	$80
 __zpabi_f3__p0_0	EQU	$80
 __local_f2__l0_3	EQU	$81
@@ -26,7 +25,6 @@ __zpabi_f3__p1_0	EQU	$84
 __local_f2__1	EQU	$85
 __local_f5__5	EQU	$85
 __zpabi_f3__p1_1	EQU	$85
-__local_f0__4	EQU	$86
 __local_f2__pp	EQU	$86
 __zpabi_f3__p2_0	EQU	$86
 __local_f0__5	EQU	$87
@@ -116,7 +114,7 @@ f5:
    PLA
    INY
    ADC   (FP),Y
-   STA   __local_f5__0
+   TAX
    LDY   #$03
    LDA   (FP),Y
    INY
@@ -130,7 +128,7 @@ f5:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f5__0
+   TXA
    LDY   #$01
    STA   (DPTR),Y
    LDY   #$03
@@ -518,13 +516,14 @@ f0:
    CMP   __local_f0__p0_1
    BNE   .cmp_true@6
    LDA   g0
-   LDX   #$00
    CMP   __local_f0__p0_0
+   BNE   .cmp_true@6
+   LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
-   LDX   #$01
+   LDA   #$01
 .cmp_end@7:
-   STX   __local_f0__4
+   TAX
    LDA   __local_f0__6
    CLC
    ADC   __local_f0__p0_0
@@ -536,15 +535,15 @@ f0:
    LDA   (__zpabi_f0__pp_0),Y
    CLC
    ADC   __local_f0__1
-   STA   __local_f0__1
+   PHA
    INY
    LDA   (__zpabi_f0__pp_0),Y
    ADC   __local_f0__0
    STA   (__zpabi_f0__pp_0),Y
-   LDA   __local_f0__1
+   PLA
    DEY
    STA   (__zpabi_f0__pp_0),Y
-   LDA   __local_f0__4
+   TXA
    CMP   __local_f0__5
    BNE   .cmp_end@11
    SEC

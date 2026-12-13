@@ -406,11 +406,11 @@ f6:
    LDA   __local_f6__2
    CLC
    ADC   #$01
-   STA   __local_f6__1
+   TAX
    LDA   __local_f6__i14
    ADC   #$00
    STA   (__zpabi_f6__pp8_0),Y
-   LDA   __local_f6__1
+   TXA
    DEY
    STA   (__zpabi_f6__pp8_0),Y
    LDA   __local_f6__2

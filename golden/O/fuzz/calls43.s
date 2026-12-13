@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_f2__0	EQU	$80
 __zpabi_f0__p0	EQU	$80
 __zpabi_f0__p1_0	EQU	$81
 __zpabi_f0__p1_1	EQU	$82
@@ -80,7 +79,7 @@ f2:
    TAX
    TYA
    ADC   g1+1
-   STA   __local_f2__0
+   PHA
    LDY   #$03
    LDA   (FP),Y
    INY
@@ -94,7 +93,7 @@ f2:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f2__0
+   PLA
    LDY   #$01
    STA   (DPTR),Y
    LDA   #$00

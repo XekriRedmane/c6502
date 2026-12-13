@@ -5,7 +5,6 @@
 #include <optional>
 #include <set>
 #include <string>
-#include <type_traits>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -45,85 +44,35 @@ bool zp_pointer_staging(const ir::Type_operand& src, const ir::Type_operand& dst
 }
 
 // Returns the `Data` or `ZP` operand that identifies the cell `op`
-// names, or nothing for any other operand.
+// names, with a `ZP` byte's offset folded into its address, or nothing
+// for any other operand.
 std::optional<ir::Type_operand> operand_key(const ir::Type_operand& op) {
   if (isa<ir::Data, ir::ZP>(op)) {
-    return op;
+    return operand_loc(op).op;
   }
   return std::nullopt;
 }
 
-template <class T>
-constexpr bool kHasOperandDst = requires(const T& t) {
-  requires std::is_same_v<std::remove_cvref_t<decltype(t.dst)>, ir::Type_operand>;
-};
-
-// Returns the destination operand of an instruction kind whose `dst`
-// is one operand, or null.
-const ir::Type_operand* dst_of(const ir::Type_instruction& inst) {
-  return std::visit(
-      [](const auto& i) -> const ir::Type_operand* {
-        if constexpr (kHasOperandDst<std::remove_cvref_t<decltype(i)>>) {
-          return &i.dst;
-        } else {
-          return nullptr;
-        }
-      },
-      inst);
-}
-
-// Returns the key of the `Data` / `ZP` cell that `inst` writes, or
-// nothing when `inst` writes no such cell.
-std::optional<ir::Type_operand> written_data_key(const ir::Type_instruction& inst) {
-  switch (ir::kind(inst)) {
-    case ir::Kind_instruction::Mov:
-    case ir::Kind_instruction::Add:
-    case ir::Kind_instruction::Sub:
-    case ir::Kind_instruction::And:
-    case ir::Kind_instruction::Or:
-    case ir::Kind_instruction::Inc:
-    case ir::Kind_instruction::Dec:
-    case ir::Kind_instruction::Xor:
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-    case ir::Kind_instruction::LogicalShiftRight:
-    case ir::Kind_instruction::RotateLeft:
-    case ir::Kind_instruction::RotateRight:
-    case ir::Kind_instruction::LoadAddress:
-      return operand_key(*dst_of(inst));
-    default:
-      return std::nullopt;
+// Returns the key of the `Data` or `ZP` byte that the write `w` of
+// `memory_effects` names, or nothing for a write through a pointer, with
+// an index, or by a call.
+std::optional<ir::Type_operand> written_key(const MemLoc& w) {
+  if (w.kind == MemLoc::Kind::kOperand && isa<ir::Data, ir::ZP>(w.op)) {
+    return w.op;
   }
+  return std::nullopt;
 }
 
-// Returns whether `inst` stores through a pointer or with an index
-// register to a location that may be `cell`. Direct `Data` / `ZP`
-// writes are counted exactly by `written_data_key`.
+// Returns whether `inst` may write `cell` other than as a `Data` or
+// `ZP` byte, whose writes are counted exactly by key.
 bool may_write(const ir::Type_instruction& inst, const ir::Type_operand& cell,
                const AsmContext& ctx) {
-  switch (ir::kind(inst)) {
-    case ir::Kind_instruction::Mov:
-    case ir::Kind_instruction::Add:
-    case ir::Kind_instruction::Sub:
-    case ir::Kind_instruction::And:
-    case ir::Kind_instruction::Or:
-    case ir::Kind_instruction::Xor:
-    case ir::Kind_instruction::Inc:
-    case ir::Kind_instruction::Dec:
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-    case ir::Kind_instruction::LogicalShiftRight:
-    case ir::Kind_instruction::RotateLeft:
-    case ir::Kind_instruction::RotateRight:
-    case ir::Kind_instruction::LoadAddress:
-    case ir::Kind_instruction::Pop:
-      break;
-    default:
-      return false;
+  for (const MemLoc& w : memory_effects(inst).writes) {
+    if (!written_key(w) && may_alias(w, cell, ctx)) {
+      return true;
+    }
   }
-  const ir::Type_operand& dst = *dst_of(inst);
-  if (isa<ir::Reg, ir::Data, ir::ZP>(dst)) {
-    return false;
-  }
-  return may_alias(dst, cell, ctx);
+  return false;
 }
 
 // A hoistable store found at an index: the number of instructions it
@@ -172,7 +121,7 @@ bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
                             std::size_t k, std::size_t span_len,
                             const std::string& fn_name, const AsmContext& ctx) {
   const std::size_t last = k + span_len - 1;
-  const ir::Type_operand& dst = *dst_of(instrs[last]);
+  const ir::Type_operand& dst = std::get<ir::Mov>(instrs[last]).dst;
   if (!(a_dead_at(instrs, labels, header_idx) &&
         flags_dead_at(instrs, labels, header_idx) &&
         a_dead_at(instrs, labels, last + 1) &&
@@ -206,7 +155,7 @@ bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
     }
     const bool done_p = done[p - header_idx] != 0;
     const bool out = p == last ? true : done_p;
-    if (!done_p && asm_dead_store::reads(instrs[p], dst, ctx)) {
+    if (!done_p && reads_memory(instrs[p], dst, ctx)) {
       return false;
     }
     if (isa<ir::Ret, ir::Return>(instrs[p])) {
@@ -261,16 +210,16 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
     return 0;
   };
   for (std::size_t k = header_idx; k <= back_edge_idx; ++k) {
-    if (auto key = written_data_key(instrs[k])) {
-      bool found = false;
-      for (auto& [kk, n] : write_count) {
-        if (kk == *key) {
-          ++n;
-          found = true;
-          break;
-        }
+    for (const MemLoc& w : memory_effects(instrs[k]).writes) {
+      const auto key = written_key(w);
+      if (!key) {
+        continue;
       }
-      if (!found) {
+      const auto it = std::find_if(write_count.begin(), write_count.end(),
+                                   [&](const auto& entry) { return entry.first == *key; });
+      if (it != write_count.end()) {
+        ++it->second;
+      } else {
         write_count.emplace_back(*key, 1);
       }
     }
@@ -287,7 +236,7 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
     if (candidate->src_key && count_of(*candidate->src_key) != 0) {
       continue;
     }
-    const ir::Type_operand& last_dst = *dst_of(instrs[k + span_len - 1]);
+    const ir::Type_operand& last_dst = std::get<ir::Mov>(instrs[k + span_len - 1]).dst;
     const ir::Type_operand& first_src = std::get<ir::Mov>(instrs[k]).src;
     if (candidate->src_key && zp_pointer_staging(first_src, last_dst, zp_cells)) {
       continue;

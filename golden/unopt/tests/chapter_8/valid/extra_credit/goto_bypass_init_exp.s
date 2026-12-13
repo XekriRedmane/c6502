@@ -49,6 +49,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .loop@0_break
    LDA   #$00
    BNE   .cmp_end@2

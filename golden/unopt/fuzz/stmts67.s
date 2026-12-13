@@ -4031,10 +4031,10 @@ main:
    STA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   STA   z5+1
    DEY
    STA   (FP),Y
    STA   z5
+   STA   z5+1
    JSR   fin0
    JSR   fin1
    JSR   fin2

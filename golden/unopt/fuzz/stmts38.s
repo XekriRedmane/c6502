@@ -1136,10 +1136,7 @@ f10:
    LDY   #$30
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@17
-   LDA   #$00
-   JMP   .sx_done@18
-.sx_neg@17:
+   BPL   .sx_done@18
    LDA   #$FF
 .sx_done@18:
    INY
@@ -2312,7 +2309,10 @@ f20:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$7F
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #$00
    INY

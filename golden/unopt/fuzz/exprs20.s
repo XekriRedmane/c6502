@@ -1185,8 +1185,9 @@ check:
    LDY   #$26
    CMP   (FP),Y
    BNE   .cmp_true@41
-   LDA   #$07
-   DEY
+   LDY   #$22
+   LDA   (FP),Y
+   LDY   #$25
    CMP   (FP),Y
    BNE   .cmp_true@41
    LDA   #$00

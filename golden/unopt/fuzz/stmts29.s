@@ -1819,12 +1819,14 @@ f12:
    STA   (FP),Y
    LDY   #$63
    LDA   (FP),Y
-   AND   #$07
+   LDY   #$65
+   AND   (FP),Y
    LDY   #$67
    STA   (FP),Y
    LDY   #$64
    LDA   (FP),Y
-   LDA   #$00
+   LDY   #$66
+   AND   (FP),Y
    LDY   #$68
    STA   (FP),Y
    DEY
@@ -1843,6 +1845,8 @@ f12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .switch@3_break
    LDY   #$67
    LDA   (FP),Y
@@ -1860,6 +1864,8 @@ f12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
 .switch@3_break:
 .if_end@0:
    LDY   #$71

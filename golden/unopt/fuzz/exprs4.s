@@ -1489,8 +1489,10 @@ check:
    LDA   (FP),Y
    LDY   #$44
    STA   (FP),Y
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    BNE   .cmp_true@62
+   DEY
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@62
@@ -1506,6 +1508,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@16
    LDY   #$01
    LDA   (FP),Y

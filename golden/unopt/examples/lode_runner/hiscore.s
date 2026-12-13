@@ -1054,8 +1054,6 @@ beats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_end@4
 .lb_skip@3:

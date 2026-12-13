@@ -1146,12 +1146,14 @@ f9:
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
-   LDA   #$00
+   LDY   #$42
+   AND   (FP),Y
    LDY   #$46
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDA   #$00
+   LDY   #$43
+   AND   (FP),Y
    LDY   #$47
    STA   (FP),Y
    LDY   #$44
@@ -1344,11 +1346,14 @@ f9:
    LDY   #$65
    LDA   (FP),Y
    SEC
+   LDY   #$67
+   SBC   (FP),Y
    LDY   #$69
    STA   (FP),Y
    LDY   #$66
    LDA   (FP),Y
-   SBC   #$00
+   LDY   #$68
+   SBC   (FP),Y
    LDY   #$6A
    STA   (FP),Y
    DEY
@@ -1369,7 +1374,8 @@ f9:
    DEY
    CMP   (FP),Y
    LDA   g1+1
-   SBC   #$00
+   INY
+   SBC   (FP),Y
    BVC   .cmp_novf@25
    EOR   #$80
 .cmp_novf@25:
@@ -1377,7 +1383,7 @@ f9:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$6D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1388,8 +1394,12 @@ f9:
    LDA   (FP),Y
    LDY   #$6F
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@26
    LDA   #$00
-   BPL   .sx_done@27
+   JMP   .sx_done@27
+.sx_neg@26:
    LDA   #$FF
 .sx_done@27:
    LDY   #$71
@@ -1407,12 +1417,17 @@ f9:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   #$00
-   INY
+   LDY   #$70
+   LDA   (FP),Y
+   LDY   #$02
    STA   (SSP),Y
-   INY
+   LDY   #$71
+   LDA   (FP),Y
+   LDY   #$03
    STA   (SSP),Y
-   INY
+   LDY   #$72
+   LDA   (FP),Y
+   LDY   #$04
    STA   (SSP),Y
    JSR   mix
    LDA   g4
@@ -1427,9 +1442,10 @@ f9:
    SBC   #$01
    LDY   #$75
    STA   (FP),Y
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
    SBC   #$00
-   INY
+   LDY   #$76
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1451,11 +1467,15 @@ f9:
    STA   (FP),Y
    LDY   #$78
    LDA   (FP),Y
-   AND   #$03
+   LDY   #$7A
+   AND   (FP),Y
    LDY   #$7C
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$79
+   LDA   (FP),Y
+   LDY   #$7B
+   AND   (FP),Y
+   LDY   #$7D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1482,7 +1502,8 @@ f9:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@28
    EOR   #$80
@@ -1490,18 +1511,20 @@ f9:
    ASL
    LDA   #$00
    ROL
-   LDY   #$82
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@1_start
 .lb_skip@0:
    LDA   ga6+2
-   LDY   #$84
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

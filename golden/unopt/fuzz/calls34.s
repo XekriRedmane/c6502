@@ -1149,10 +1149,13 @@ f3:
    LDA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$34
+   LDA   (FP),Y
+   LDY   #$38
    STA   (FP),Y
-   INY
+   LDY   #$35
+   LDA   (FP),Y
+   LDY   #$39
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1176,6 +1179,12 @@ f3:
 .or_end@5:
    LDY   #$37
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   INY
+   ORA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lnot_true@38
    LDA   #$00
    JMP   .lnot_end@39

@@ -790,8 +790,9 @@ f8:
    STA   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   LDA   #$00
-   DEY
+   LDY   #$23
+   LDA   (FP),Y
+   LDY   #$25
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
@@ -814,8 +815,12 @@ f8:
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@2
    LDA   #$00
-   BPL   .sx_done@3
+   JMP   .sx_done@3
+.sx_neg@2:
    LDA   #$FF
 .sx_done@3:
    LDY   #$2B
@@ -834,11 +839,19 @@ f8:
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$2A
+   LDA   (FP),Y
+   LDY   #$32
+   STA   (FP),Y
+   LDY   #$2B
+   LDA   (FP),Y
+   LDY   #$33
+   STA   (FP),Y
+   ORA   #$80
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
+   LDY   #$2D
+   LDA   (FP),Y
    LDY   #$35
    STA   (FP),Y
    INY
@@ -846,9 +859,6 @@ f8:
    INY
    STA   (FP),Y
    INY
-   STA   (FP),Y
-   LDA   #$80
-   LDY   #$34
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y

@@ -346,7 +346,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@5
+   BEQ   .vthread@4
    LDX   #$00
    LDA   #$08
 
@@ -373,7 +373,7 @@ main:
    TAX
    PLA
    RTS
-.vthread@5:
+.vthread@4:
    LDA   zero
    ORA   zero+1
    ORA   zero+2
@@ -743,8 +743,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@31
    LDX   #$00
    LDA   #$0F
@@ -784,14 +783,14 @@ main:
    BNE   .or_true@32
    LDA   #$00
    BNE   .or_true@32
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    JMP   .or_end@33
 .or_true@32:
    LDA   #$01
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -847,9 +846,13 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
+   ORA   (FP),Y
    BEQ   .lnot_true@20
    LDA   #$00
+   JMP   .lnot_end@21
 .lnot_true@20:
+   LDA   #$01
+.lnot_end@21:
    INY
    STA   (FP),Y
    LDA   #$00

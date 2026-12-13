@@ -67,7 +67,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .case@7
 .lb_skip@0:
@@ -203,6 +206,7 @@ main:
    RTS
 .case@7:
    LDX   #$00
+   TXA
 
    ; epilogue
    PHA
@@ -229,6 +233,7 @@ main:
    RTS
 .default@8:
    LDX   #$00
+   TXA
 
    ; epilogue
    PHA

@@ -1209,8 +1209,9 @@ check:
    LDA   #$00
    INY
    SBC   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$24
+   LDA   (FP),Y
+   LDY   #$2C
    SBC   (FP),Y
    LDA   #$00
    ROL

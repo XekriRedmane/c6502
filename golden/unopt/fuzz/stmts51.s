@@ -1004,12 +1004,8 @@ f10:
    LDA   #$B4
    DEY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@12
    LDA   #$00
-   JMP   .sx_done@13
-.sx_neg@12:
+   BPL   .sx_done@13
    LDA   #$FF
 .sx_done@13:
    LDY   #$33
@@ -1025,11 +1021,8 @@ f10:
    INY
    STA   (FP),Y
    LDA   #$00
-   LDY   #$31
-   AND   (FP),Y
-   LDY   #$39
+   INY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$32
    AND   (FP),Y
    LDY   #$3A
@@ -2254,8 +2247,7 @@ f23:
    INY
    STA   (FP),Y
 .cond_end@7:
-   LDY   #$21
-   LDA   (FP),Y
+   LDA   #$72
    LDY   #$2B
    STA   (FP),Y
    LDY   #$61

@@ -1069,11 +1069,13 @@ check:
    LDA   #$01
    BNE   .cmp_end@40
    LDA   #$00
+   LDY   #$1D
+   CMP   (FP),Y
    BEQ   .cmp_end@40
 .cmp_true@39:
    LDA   #$01
 .cmp_end@40:
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY

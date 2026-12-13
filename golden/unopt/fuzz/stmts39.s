@@ -1099,13 +1099,17 @@ f9:
    ORA   (FP),Y
    LDY   #$5B
    STA   (FP),Y
+   LDY   #$55
+   LDA   (FP),Y
+   LDY   #$5A
+   ORA   (FP),Y
+   LDY   #$5C
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    LDY   #$5D
    STA   (FP),Y
    LDY   #$6C
-   STA   (FP),Y
-   LDY   #$55
-   LDA   (FP),Y
-   LDY   #$5C
    STA   (FP),Y
    JMP   .switch@0_break
 .if_else@4:
@@ -2235,11 +2239,13 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .default@13
 .lb_skip@6:
    LDA   #$7F
-   LDY   #$B9
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2247,12 +2253,14 @@ f16:
    INY
    STA   (FP),Y
    SEC
-   SBC   #$7F
-   INY
+   DEY
+   SBC   (FP),Y
+   LDY   #$BC
    STA   (FP),Y
    LDA   #$00
-   SBC   #$00
-   INY
+   DEY
+   SBC   (FP),Y
+   LDY   #$BD
    STA   (FP),Y
    LDA   #$07
    INY
@@ -2288,6 +2296,8 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@10
    LDY   #$C0
    LDA   (FP),Y
@@ -2305,6 +2315,8 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@11
 .case@10:
 .case@11:

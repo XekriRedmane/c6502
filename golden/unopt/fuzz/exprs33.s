@@ -1443,7 +1443,8 @@ check:
    BNE   .cmp_end@46
    LDY   #$42
    LDA   (FP),Y
-   CMP   #$FF
+   LDY   #$45
+   CMP   (FP),Y
    BEQ   .cmp_true@45
    LDA   #$00
    JMP   .cmp_end@46
@@ -1741,7 +1742,8 @@ check:
    LDA   (FP),Y
    CMP   #$05
    BNE   .cmp_true@66
-   LDA   #$EE
+   DEY
+   LDA   (FP),Y
    CMP   #$EE
    BNE   .cmp_true@66
    LDA   #$00
@@ -1749,7 +1751,7 @@ check:
 .cmp_true@66:
    LDA   #$01
 .cmp_end@67:
-   INY
+   LDY   #$78
    STA   (FP),Y
    LDA   #$00
    INY

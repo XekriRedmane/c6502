@@ -1385,7 +1385,7 @@ main:
    INY
    STA   (FP),Y
    ORA   #$00
-   BEQ   .thread@0
+   BEQ   .cond_else@1
    LDA   #$00
    STA   HARGS
    LDY   #$01
@@ -1425,7 +1425,12 @@ main:
    LDY   #$16
    STA   (FP),Y
    JMP   .cond_end@2
-.thread@0:
+.cond_else@1:
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
+   BNE   .or_true@3
    LDA   g2
    ORA   g2+1
    BNE   .or_true@3
@@ -1449,8 +1454,12 @@ main:
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@18
    LDA   #$00
-   BPL   .sx_done@19
+   JMP   .sx_done@19
+.sx_neg@18:
    LDA   #$FF
 .sx_done@19:
    LDY   #$1B
@@ -1461,10 +1470,13 @@ main:
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$1A
+   LDA   (FP),Y
+   LDY   #$14
    STA   (FP),Y
-   INY
+   LDY   #$1B
+   LDA   (FP),Y
+   LDY   #$15
    STA   (FP),Y
    INY
    STA   (FP),Y

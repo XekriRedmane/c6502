@@ -166,24 +166,29 @@ main:
    PLA
    RTS
 .if_end@1:
-   LDA   #$FF
+   LDY   #$05
+   LDA   (FP),Y
    SEC
    SBC   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
-   LDA   #$FF
+   LDY   #$06
+   LDA   (FP),Y
    SBC   #$00
-   INY
+   LDY   #$1A
    STA   (FP),Y
-   LDA   #$FF
+   LDY   #$07
+   LDA   (FP),Y
    SBC   #$00
-   INY
+   LDY   #$1B
    STA   (FP),Y
-   LDA   #$FF
+   LDY   #$08
+   LDA   (FP),Y
    SBC   #$00
-   INY
+   LDY   #$1C
    STA   (FP),Y
-   LDA   #$FE
+   LDY   #$19
+   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    LDY   #$1A
@@ -207,7 +212,8 @@ main:
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@10
-   LDA   #$FE
+   DEY
+   LDA   (FP),Y
    CMP   #$FE
    BNE   .cmp_true@10
    LDA   #$00
@@ -222,6 +228,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -260,7 +268,8 @@ main:
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@13
-   LDA   #$FE
+   DEY
+   LDA   (FP),Y
    CMP   #$FE
    BNE   .cmp_true@13
    LDA   #$00
@@ -275,6 +284,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -304,7 +315,7 @@ main:
    RTS
 .if_end@3:
    LDA   #$FE
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$FF
    INY
@@ -322,11 +333,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FE
-   INY
+   LDY   #$21
+   LDA   (FP),Y
+   LDY   #$29
    STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$22
+   LDA   (FP),Y
+   LDY   #$2A
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
@@ -346,14 +359,16 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FE
+   LDY   #$21
+   LDA   (FP),Y
    CLC
    ADC   #$01
-   INY
+   LDY   #$31
    STA   (FP),Y
-   LDA   #$FF
+   LDY   #$22
+   LDA   (FP),Y
    ADC   #$00
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
@@ -448,6 +463,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -516,6 +533,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06

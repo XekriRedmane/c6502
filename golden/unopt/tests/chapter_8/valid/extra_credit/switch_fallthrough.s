@@ -118,6 +118,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@4
    JMP   .switch@0_break
 .case@1:

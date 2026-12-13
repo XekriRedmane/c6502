@@ -1753,10 +1753,7 @@ f12:
    LDY   #$A2
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@18
-   LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
+   BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
    INY
@@ -4320,8 +4317,12 @@ main:
    LDA   (FP),Y
    LDY   #$B7
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@87
    LDA   #$00
-   BPL   .sx_done@88
+   JMP   .sx_done@88
+.sx_neg@87:
    LDA   #$FF
 .sx_done@88:
    LDY   #$B9

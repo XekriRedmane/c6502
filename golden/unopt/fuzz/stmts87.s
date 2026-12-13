@@ -1776,7 +1776,9 @@ f11:
    LDA   #$00
    INY
    STA   (SSP),Y
-   INY
+   LDY   #$93
+   LDA   (FP),Y
+   LDY   #$03
    STA   (SSP),Y
    LDY   #$94
    LDA   (FP),Y

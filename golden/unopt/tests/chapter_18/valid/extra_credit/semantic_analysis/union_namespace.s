@@ -392,7 +392,8 @@ test_shared_member_names:
    BNE   .cmp_true@8
    LDY   #$48
    LDA   (FP),Y
-   CMP   #$FF
+   LDY   #$4A
+   CMP   (FP),Y
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9

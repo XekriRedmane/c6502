@@ -745,10 +745,8 @@ main:
    BNE   .cmp_true@20
    LDY   #$3E
    LDA   (FP),Y
-   LDY   #$46
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$3D
+   DEY
    LDA   (FP),Y
    BNE   .cmp_true@20
    DEY
@@ -797,8 +795,6 @@ main:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$4F
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -845,15 +841,15 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$00
+   STA   HARGS+16
+   STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDA   #$00
-   STA   HARGS+16
-   STA   HARGS+17
 
    ; epilogue
    CLC

@@ -718,8 +718,6 @@ f0:
    LDY   #$25
    LDA   (FP),Y
    CLC
-   LDY   #$2B
-   ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
    LDY   #$26

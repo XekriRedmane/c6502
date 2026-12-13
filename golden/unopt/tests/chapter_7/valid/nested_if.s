@@ -39,7 +39,8 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$02
+   DEY
+   LDA   (FP),Y
 
    ; epilogue
    PHA

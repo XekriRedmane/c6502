@@ -2050,10 +2050,7 @@ f1:
    LDY   #$28
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@63
-   LDA   #$00
-   JMP   .sx_done@64
-.sx_neg@63:
+   BPL   .sx_done@64
    LDA   #$FF
 .sx_done@64:
    INY

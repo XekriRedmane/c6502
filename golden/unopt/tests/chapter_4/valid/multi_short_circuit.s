@@ -77,7 +77,6 @@ main:
    STA   (FP),Y
 .or_end@1:
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA

@@ -1376,14 +1376,15 @@ check:
    CMP   #$39
    BNE   .cmp_true@42
    LDA   #$FF
-   CMP   #$93
+   LDY   #$2B
+   CMP   (FP),Y
    BNE   .cmp_true@42
    LDA   #$00
    JMP   .cmp_end@43
 .cmp_true@42:
    LDA   #$01
 .cmp_end@43:
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2017,7 +2018,8 @@ check:
    LDA   #$80
    BNE   .thread@2
    LDA   #$00
-   CMP   #$FF
+   LDY   #$9C
+   CMP   (FP),Y
    BEQ   .cmp_true@83
 .thread@2:
    LDA   #$00
@@ -2025,10 +2027,14 @@ check:
 .cmp_true@83:
    LDA   #$01
 .cmp_end@84:
-   INY
+   LDY   #$A0
    STA   (FP),Y
    LDA   #$00
    INY
+   STA   (FP),Y
+   LDY   #$A3
+   STA   (FP),Y
+   LDY   #$A5
    STA   (FP),Y
    LDY   #$97
    LDA   (FP),Y
@@ -2037,13 +2043,7 @@ check:
    LDY   #$A4
    STA   (FP),Y
    LDA   #$00
-   DEY
-   STA   (FP),Y
-   LDY   #$A5
-   STA   (FP),Y
-   ORA   #$00
    BNE   .cmp_true@86
-   DEY
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@86
@@ -2165,6 +2165,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@25
    LDY   #$01
    LDA   (FP),Y

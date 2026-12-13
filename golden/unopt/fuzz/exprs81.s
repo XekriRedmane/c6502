@@ -1942,7 +1942,10 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@20
    LDY   #$01
    LDA   (FP),Y

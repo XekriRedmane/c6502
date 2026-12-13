@@ -78,7 +78,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .vthread@1
    LDX   #$00
    LDA   #$02
@@ -107,11 +107,12 @@ main:
    PLA
    RTS
 .vthread@1:
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .cmp_true@6
    LDX   #$00
    LDA   #$03
@@ -146,7 +147,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .vthread@2
    LDX   #$00
    LDA   #$04
@@ -180,7 +184,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .cmp_true@10
    LDX   #$00
    LDA   #$05
@@ -215,7 +219,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .cmp_true@12
    LDX   #$00
    LDA   #$06
@@ -244,12 +251,16 @@ main:
    PLA
    RTS
 .cmp_true@12:
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .vthread@3
    LDX   #$00
    LDA   #$07
@@ -283,7 +294,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .cmp_true@16
    LDX   #$00
    LDA   #$08
@@ -318,7 +329,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .cmp_true@18
    LDX   #$00
    LDA   #$09
@@ -347,12 +361,16 @@ main:
    PLA
    RTS
 .cmp_true@18:
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .cmp_true@20
    LDX   #$00
    LDA   #$0A
@@ -381,12 +399,16 @@ main:
    PLA
    RTS
 .cmp_true@20:
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .cmp_true@22
    LDX   #$00
    LDA   #$0B
@@ -415,12 +437,16 @@ main:
    PLA
    RTS
 .cmp_true@22:
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    LDA   #$0C

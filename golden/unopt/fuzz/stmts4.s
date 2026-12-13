@@ -1578,11 +1578,15 @@ f16:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   AND   #$07
+   LDY   #$26
+   AND   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$25
+   LDA   (FP),Y
+   LDY   #$27
+   AND   (FP),Y
+   LDY   #$29
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1600,6 +1604,8 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@5
    LDY   #$28
    LDA   (FP),Y
@@ -1617,6 +1623,8 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .switch@4_break
 .lb_skip@2:
@@ -1642,10 +1650,14 @@ f16:
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   LDA   #$FF
+   DEY
+   LDA   (FP),Y
    BMI   .sx_neg@27
    LDA   #$00
+   JMP   .sx_done@28
 .sx_neg@27:
+   LDA   #$FF
+.sx_done@28:
    LDY   #$33
    STA   (FP),Y
    INY
@@ -1695,8 +1707,12 @@ f16:
    LDA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@29
    LDA   #$00
-   BPL   .sx_done@30
+   JMP   .sx_done@30
+.sx_neg@29:
    LDA   #$FF
 .sx_done@30:
    LDY   #$3D
@@ -1755,7 +1771,8 @@ f16:
    DEY
    LDA   (FP),Y
    CMP   #$03
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@31
    EOR   #$80
@@ -1763,18 +1780,20 @@ f16:
    ASL
    LDA   #$00
    ROL
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .loop@8_break
    LDA   z5
    SEC
    SBC   #$03
-   LDY   #$47
+   INY
    STA   (FP),Y
    LDA   z5+1
    SBC   #$00
@@ -1871,7 +1890,8 @@ f16:
    DEY
    LDA   (FP),Y
    CMP   #$04
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@32
    EOR   #$80
@@ -1879,18 +1899,20 @@ f16:
    ASL
    LDA   #$00
    ROL
-   LDY   #$56
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .loop@2_start
 .lb_skip@1:
    LDA   #<gs7
-   LDY   #$58
+   INY
    STA   (FP),Y
    LDA   #>gs7
    INY

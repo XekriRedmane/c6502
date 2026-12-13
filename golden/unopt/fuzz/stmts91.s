@@ -1122,6 +1122,8 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .loop@0_continue
 .lb_skip@1:
@@ -1141,6 +1143,8 @@ f6:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
 .switch@5_break:
    LDA   #$64
    LDY   #$66
@@ -1199,11 +1203,13 @@ f6:
 .sx_done@22:
    INY
    STA   (FP),Y
-   LDA   #$7F
-   DEY
+   LDY   #$6A
+   LDA   (FP),Y
+   LDY   #$71
    CMP   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$6B
+   LDA   (FP),Y
+   LDY   #$72
    SBC   (FP),Y
    BVC   .cmp_novf@23
    EOR   #$80

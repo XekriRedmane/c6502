@@ -353,10 +353,7 @@ f3:
    LDY   #$0E
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@2
-   LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
+   BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
    INY

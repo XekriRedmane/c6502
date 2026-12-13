@@ -2899,7 +2899,9 @@ f0:
    STA   (FP),Y
    LDA   #$03
    BNE   .thread@1
-   LDA   #$E8
+   LDY   #$01
+   LDA   (FP),Y
+   LDY   #$05
    CMP   (FP),Y
    BEQ   .cmp_true@87
 .thread@1:
@@ -3937,8 +3939,6 @@ main:
    STA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
    LDA   #$00
    LDY   #$18
    STA   (FP),Y
@@ -3962,10 +3962,21 @@ main:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   INY
+   LDY   #$1D
+   EOR   (FP),Y
+   LDY   #$21
    STA   (FP),Y
-   INY
+   LDA   #$00
+   LDY   #$1E
+   EOR   (FP),Y
+   LDY   #$22
    STA   (FP),Y
+   LDY   #$1F
+   LDA   (FP),Y
+   LDY   #$23
+   STA   (FP),Y
+   LDY   #$20
+   LDA   (FP),Y
    LDY   #$24
    STA   (FP),Y
    TAX

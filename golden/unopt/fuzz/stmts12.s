@@ -2555,10 +2555,9 @@ f23:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$A6
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS
-   INY
+   LDY   #$A7
    LDA   (FP),Y
    STA   HARGS+1
    LDA   #$03

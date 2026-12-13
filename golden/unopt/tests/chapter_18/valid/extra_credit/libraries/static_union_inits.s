@@ -57,7 +57,8 @@ validate_simple:
    BNE   .cmp_end@1
    LDY   #$04
    LDA   (FP),Y
-   CMP   #$D9
+   LDY   #$06
+   CMP   (FP),Y
    BEQ   .cmp_true@0
    LDA   #$00
    JMP   .cmp_end@1
@@ -77,8 +78,10 @@ validate_simple:
    LDA   #>s
    INY
    STA   (FP),Y
+   STA   DPTR+1
    DEY
    LDA   (FP),Y
+   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -106,9 +109,11 @@ validate_simple:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   LDY   #$10
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

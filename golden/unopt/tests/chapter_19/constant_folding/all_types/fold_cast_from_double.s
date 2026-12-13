@@ -381,7 +381,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -474,7 +477,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -568,7 +574,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07

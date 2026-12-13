@@ -1628,7 +1628,9 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
+   SEC
+   LDA   #$00
+   SBC   #$80
    LDA   #$00
    ROL
    INY
@@ -1662,14 +1664,9 @@ f2:
    INY
    STA   (FP),Y
    ORA   #$00
-   BNE   .thread@1
-   LDA   #$00
+   BNE   .cmp_end@51
    CMP   #$01
-   BEQ   .cmp_true@50
-.thread@1:
-   LDA   #$00
-   JMP   .cmp_end@51
-.cmp_true@50:
+   BNE   .cmp_end@51
    LDA   #$01
 .cmp_end@51:
    INY
@@ -1696,7 +1693,9 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   INY
+   LDY   #$1B
+   LDA   (FP),Y
+   LDY   #$1F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1718,13 +1717,15 @@ f2:
    CMP   #$80
    BNE   .cmp_true@55
    LDA   #$01
+   LDY   #$05
+   CMP   (FP),Y
    BNE   .cmp_end@56
    LDA   #$00
    JMP   .cmp_end@56
 .cmp_true@55:
    LDA   #$01
 .cmp_end@56:
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   #$00
    INY

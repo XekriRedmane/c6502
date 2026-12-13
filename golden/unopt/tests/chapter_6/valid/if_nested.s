@@ -44,7 +44,10 @@ main:
    STA   (FP),Y
    JMP   .if_end@0
 .if_else@1:
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@2
    LDA   #$02
    DEY

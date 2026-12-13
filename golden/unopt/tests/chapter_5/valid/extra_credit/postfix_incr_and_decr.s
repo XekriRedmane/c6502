@@ -163,6 +163,8 @@ main:
 .and_end@3:
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$00
    BNE   .thread@3
@@ -175,13 +177,17 @@ main:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .and_false@0
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00

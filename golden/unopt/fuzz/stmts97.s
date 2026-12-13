@@ -1383,6 +1383,8 @@ f14:
    BNE   .cmp_true@20
    LDY   #$18
    LDA   (FP),Y
+   LDY   #$09
+   CMP   (FP),Y
    BNE   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21

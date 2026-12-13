@@ -1683,15 +1683,15 @@ f17:
    EOR   #$FF
    INY
    STA   (FP),Y
-   LDY   #$43
-   STA   (FP),Y
    LDA   #$00
-   DEY
+   INY
    STA   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   DEY
+   STA   (FP),Y
    LDA   #<gs7
-   INY
+   LDY   #$45
    STA   (FP),Y
    LDA   #>gs7
    INY
@@ -2568,10 +2568,15 @@ main:
    BNE   .cmp_true@65
    CMP   #$01
    BNE   .cmp_true@65
-   ORA   #$00
+   LDY   #$31
+   LDA   (FP),Y
+   LDY   #$35
+   CMP   (FP),Y
    BNE   .cmp_true@65
    LDY   #$30
    LDA   (FP),Y
+   LDY   #$34
+   CMP   (FP),Y
    BNE   .cmp_true@65
    LDA   #$00
    JMP   .cmp_end@66

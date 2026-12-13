@@ -195,8 +195,7 @@ f5:
    STA   (FP),Y
    LDY   #$49
    LDA   (FP),Y
-   LDY   #$24
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    LDA   g2

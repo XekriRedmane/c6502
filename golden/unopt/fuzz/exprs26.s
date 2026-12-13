@@ -484,7 +484,7 @@ ckd10:
    LDA   #$98
    INY
    STA   (FP),Y
-   CMP   #$98
+   CMP   (FP),Y
    BNE   .cmp_true@18
    LDA   #$4A
    CMP   #$4A
@@ -501,9 +501,11 @@ ckd10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   LDY   #$1C
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1734,6 +1736,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@24
    LDY   #$01
    LDA   (FP),Y

@@ -1459,7 +1459,8 @@ check:
    STA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    LDY   #$02

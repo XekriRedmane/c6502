@@ -48,7 +48,6 @@ main:
    STA   (FP),Y
 .case@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

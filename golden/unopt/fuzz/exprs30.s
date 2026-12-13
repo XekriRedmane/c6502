@@ -1270,11 +1270,11 @@ check:
    TAX
    BEQ   .shift_done@44
 .shift_loop@43:
-   LDA   #$00
-   ASL
-   LDA   #$00
-   ROR
    LDY   #$3A
+   LDA   (FP),Y
+   ASL
+   LDA   (FP),Y
+   ROR
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1285,9 +1285,11 @@ check:
 .shift_done@44:
    LDY   #$39
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .and_false@16
    LDA   #$01
-   LDY   #$3B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1359,7 +1361,10 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@21
    LDY   #$01
    LDA   (FP),Y
@@ -1595,6 +1600,8 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@23
    LDY   #$01
    LDA   (FP),Y

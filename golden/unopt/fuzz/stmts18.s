@@ -3240,7 +3240,8 @@ main:
    SBC   (FP),Y
    LDY   #$60
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$59
+   LDA   (FP),Y
    LDY   #$5D
    SBC   (FP),Y
    LDY   #$61
@@ -3775,19 +3776,15 @@ main:
    STA   (FP),Y
    LDY   #$BE
    STA   (FP),Y
-   LDA   #$00
-   DEY
-   STA   (FP),Y
-   AND   #$3F
-   LDY   #$BF
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$C0
    STA   (FP),Y
    LDA   #$00
+   LDY   #$BD
+   STA   (FP),Y
+   LDY   #$BF
+   STA   (FP),Y
    EOR   #$20
-   INY
+   LDY   #$C1
    STA   (FP),Y
    DEY
    LDA   (FP),Y

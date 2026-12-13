@@ -496,6 +496,8 @@ f3:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
+   LDY   #$29
+   LDA   (FP),Y
    STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
@@ -1868,10 +1870,11 @@ f1:
    SBC   (FP),Y
    DEY
    LDA   (FP),Y
-   SBC   #$FF
+   LDY   #$2E
+   SBC   (FP),Y
    LDA   #$00
    ROL
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2894,8 +2897,9 @@ f0:
    LDA   g0
    INY
    STA   (SSP),Y
-   LDA   #$64
-   INY
+   LDY   #$65
+   LDA   (FP),Y
+   LDY   #$07
    STA   (SSP),Y
    JSR   f2
    LDA   HARGS+8

@@ -979,6 +979,8 @@ test_copy_to_member_pointer:
 .or_end@8:
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    TXA
@@ -994,7 +996,7 @@ test_copy_to_member_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1021,7 +1023,7 @@ test_copy_to_member_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2560,6 +2562,8 @@ test_copy_to_nested_member_pointer:
 .or_end@20:
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@21
    LDX   #$00
    TXA
@@ -2575,7 +2579,7 @@ test_copy_to_nested_member_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5F
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2602,7 +2606,7 @@ test_copy_to_nested_member_pointer:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5F
+   INY
    LDA   (FP),Y
    TAX
    INY

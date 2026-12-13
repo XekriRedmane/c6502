@@ -1607,18 +1607,25 @@ main:
    LDA   #$00
    CMP   #$FF
    BNE   .cmp_true@41
-   LDA   #$FF
-   CMP   #$FF
+   DEY
+   CMP   (FP),Y
    BNE   .cmp_true@41
-   LDA   #$9C
-   CMP   #$9C
+   LDY   #$6C
+   LDA   (FP),Y
+   LDY   #$72
+   CMP   (FP),Y
+   BNE   .cmp_true@41
+   LDY   #$6B
+   LDA   (FP),Y
+   LDY   #$71
+   CMP   (FP),Y
    BNE   .cmp_true@41
    LDA   #$00
    JMP   .cmp_end@42
 .cmp_true@41:
    LDA   #$01
 .cmp_end@42:
-   INY
+   LDY   #$75
    STA   (FP),Y
    LDA   #$00
    INY

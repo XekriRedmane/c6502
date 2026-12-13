@@ -705,7 +705,9 @@ main:
    LDA   #$00
    INY
    STA   (SSP),Y
-   INY
+   LDY   #$48
+   LDA   (FP),Y
+   LDY   #$0A
    STA   (SSP),Y
    LDY   #$49
    LDA   (FP),Y

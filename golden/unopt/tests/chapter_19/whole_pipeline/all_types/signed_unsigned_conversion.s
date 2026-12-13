@@ -551,11 +551,13 @@ main:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   CMP   #$FF
+   LDY   #$0C
+   CMP   (FP),Y
    BNE   .cmp_true@7
-   DEY
+   LDY   #$09
    LDA   (FP),Y
-   CMP   #$FE
+   LDY   #$0B
+   CMP   (FP),Y
    BNE   .cmp_true@7
    LDA   #$00
    JMP   .cmp_end@8
@@ -569,6 +571,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$02
@@ -676,22 +680,37 @@ main:
    STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
-   CMP   #$E0
+   LDY   #$22
+   CMP   (FP),Y
    BNE   .cmp_true@12
-   CMP   #$00
+   DEY
+   CMP   (FP),Y
+   BNE   .cmp_true@12
+   DEY
+   CMP   (FP),Y
+   BNE   .cmp_true@12
+   DEY
+   CMP   (FP),Y
    BNE   .cmp_true@12
    LDY   #$16
    LDA   (FP),Y
+   LDY   #$1E
+   CMP   (FP),Y
    BNE   .cmp_true@12
-   DEY
+   LDY   #$15
    LDA   (FP),Y
+   LDY   #$1D
+   CMP   (FP),Y
    BNE   .cmp_true@12
-   DEY
+   LDY   #$14
    LDA   (FP),Y
+   LDY   #$1C
+   CMP   (FP),Y
    BNE   .cmp_true@12
-   DEY
+   LDY   #$13
    LDA   (FP),Y
-   CMP   #$17
+   LDY   #$1B
+   CMP   (FP),Y
    BNE   .cmp_true@12
    LDA   #$00
    JMP   .cmp_end@13
@@ -705,6 +724,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$03
@@ -801,7 +822,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$04

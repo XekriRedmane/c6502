@@ -2059,6 +2059,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@13
    LDY   #$23
    LDA   (FP),Y

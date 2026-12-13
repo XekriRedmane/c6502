@@ -2010,12 +2010,14 @@ main:
    AND   (FP),Y
    LDY   #$5D
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$52
+   LDA   (FP),Y
    LDY   #$5A
    AND   (FP),Y
    LDY   #$5E
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$53
+   LDA   (FP),Y
    LDY   #$5B
    AND   (FP),Y
    LDY   #$5F

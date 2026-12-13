@@ -1604,12 +1604,7 @@ f14:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$57
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$5E
+   INY
    STA   (FP),Y
    LDY   #$42
    STA   (FP),Y
@@ -1631,6 +1626,11 @@ f14:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$3A
+   LDA   (FP),Y
+   LDY   #$57
+   STA   (FP),Y
+   LDA   #$00
    SEC
    LDY   #$03
    SBC   (FP),Y
@@ -1666,7 +1666,8 @@ f14:
    SBC   (FP),Y
    LDY   #$52
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$4B
+   LDA   (FP),Y
    LDY   #$0A
    SBC   (FP),Y
    LDY   #$53

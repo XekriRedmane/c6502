@@ -3486,8 +3486,9 @@ check_combat_eligibility:
    AND   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   LDA   #$00
-   DEY
+   LDY   #$28
+   LDA   (FP),Y
+   LDY   #$2A
    AND   (FP),Y
    LDY   #$2C
    STA   (FP),Y
@@ -3495,9 +3496,8 @@ check_combat_eligibility:
    LDA   (FP),Y
    LDY   #$2B
    CMP   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$2C
+   LDA   #$00
+   INY
    SBC   (FP),Y
    BVC   .cmp_novf@45
    EOR   #$80
@@ -3513,8 +3513,6 @@ check_combat_eligibility:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@34
 
    ; epilogue
@@ -3538,7 +3536,7 @@ check_combat_eligibility:
    LDA   ENTITY_PTR
    CLC
    ADC   #$03
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDA   ENTITY_PTR+1
    ADC   #$00

@@ -429,10 +429,10 @@ f2:
    STA   $82
    LDA   #$FF
 .or_true@11:
-   LDA   #$01
 .or_end@12:
+   LDA   $83
    CLC
-   ADC   $83
+   ADC   #$01
    STA   $81
    LDA   $82
    ADC   #$00

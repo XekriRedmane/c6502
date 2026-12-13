@@ -1071,14 +1071,17 @@ f13:
    STA   (FP),Y
    LDA   #$AC
    BNE   .or_true@0
-   LDA   #$30
-   INY
+   LDY   #$05
+   LDA   (FP),Y
+   LDY   #$0A
    STA   (FP),Y
-   LDA   #$F0
-   INY
+   LDY   #$06
+   LDA   (FP),Y
+   LDY   #$0B
    STA   (FP),Y
-   LDA   #$C2
-   INY
+   LDY   #$07
+   LDA   (FP),Y
+   LDY   #$0C
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@10
@@ -1089,23 +1092,27 @@ f13:
 .sx_done@11:
    INY
    STA   (FP),Y
-   LDA   #$30
+   LDY   #$0A
+   LDA   (FP),Y
    CLC
    LDY   #$8D
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDA   #$F0
+   LDY   #$0B
+   LDA   (FP),Y
    LDY   #$8E
    ADC   (FP),Y
    LDY   #$0F
    STA   (FP),Y
-   LDA   #$C2
+   LDY   #$0C
+   LDA   (FP),Y
    LDY   #$8F
    ADC   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   LDA   #$FF
+   LDY   #$0D
+   LDA   (FP),Y
    LDY   #$90
    ADC   (FP),Y
    LDY   #$11
@@ -2677,6 +2684,8 @@ main:
    BNE   .thread@0
    LDY   #$1D
    LDA   (FP),Y
+   LDY   #$23
+   CMP   (FP),Y
    BEQ   .cmp_true@44
 .thread@0:
    LDA   #$00

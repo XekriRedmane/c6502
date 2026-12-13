@@ -1637,8 +1637,10 @@ check:
    LDA   v4+1
    INY
    STA   (FP),Y
-   LDA   v4+2
-   INY
+   LDY   #$7E
+   LDA   (FP),Y
+   ORA   v4+2
+   LDY   #$81
    STA   (FP),Y
    LDY   #$7F
    LDA   (FP),Y

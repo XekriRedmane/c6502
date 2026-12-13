@@ -963,10 +963,7 @@ f1:
    LDY   #$1D
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@29
-   LDA   #$00
-   JMP   .sx_done@30
-.sx_neg@29:
+   BPL   .sx_done@30
    LDA   #$FF
 .sx_done@30:
    INY
@@ -977,9 +974,8 @@ f1:
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$21
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y

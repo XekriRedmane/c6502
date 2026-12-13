@@ -184,9 +184,11 @@ ckd8:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   LDY   #$21
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

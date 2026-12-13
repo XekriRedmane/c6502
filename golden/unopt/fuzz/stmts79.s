@@ -1066,7 +1066,6 @@ f7:
    LDA   (FP),Y
    LDY   #$5F
    STA   (FP),Y
-   STA   HARGS+8
    LDA   #$00
    INY
    STA   (FP),Y
@@ -1075,8 +1074,12 @@ f7:
    INY
    STA   (FP),Y
    STA   HARGS+9
-   STA   HARGS+10
+   LDY   #$00
+   STY   HARGS+10
    STA   HARGS+11
+   LDY   #$5F
+   LDA   (FP),Y
+   STA   HARGS+8
 
    ; epilogue
    CLC

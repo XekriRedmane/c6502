@@ -1512,8 +1512,9 @@ f2:
    STA   HARGS+3
    LDY   #$01
    STY   HARGS+4
-   STA   HARGS+5
-   STA   HARGS+6
+   DEY
+   STY   HARGS+5
+   STY   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8

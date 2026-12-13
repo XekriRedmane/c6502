@@ -2481,6 +2481,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@12
    LDY   #$21
    LDA   (FP),Y
@@ -2671,8 +2673,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$7F
-   DEY
+   LDY   #$3D
+   LDA   (FP),Y
+   LDY   #$3F
    AND   (FP),Y
    LDY   #$41
    STA   (FP),Y

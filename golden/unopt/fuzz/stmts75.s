@@ -2137,6 +2137,8 @@ f19:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@9
 .lb_skip@3:

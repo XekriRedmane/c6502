@@ -2,8 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__i_1	EQU	$80
-__local_main__i_0	EQU	$81
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__i_1,__local_main__i_0 indirect=false in_cycle=false
@@ -14,27 +12,6 @@ __local_main__i_0	EQU	$81
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_main__i_0
-   STA   __local_main__i_1
-.main@target:
-   LDA   __local_main__i_0
-   ORA   __local_main__i_1
-   BNE   .if_end@0
-   TAX
-   LDA   #$01
-   RTS
-.if_end@0:
-   INC   __local_main__i_0
-   BNE   .loop@0_start
-   INC   __local_main__i_1
-.loop@0_start:
-   LDA   __local_main__i_0
-   CMP   #$0A
-   LDA   __local_main__i_1
-   EOR   #$80
-   SBC   #$80
-   BCC   .main@target
    LDX   #$00
-   TXA
+   LDA   #$01
    RTS

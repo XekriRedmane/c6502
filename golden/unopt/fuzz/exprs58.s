@@ -1039,13 +1039,15 @@ ckd11:
    AND   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$1B
+   LDA   (FP),Y
    CMP   #$FF
-   BNE   .cmp_end@37
-   LDY   #$1A
+   BNE   .thread@0
+   DEY
    LDA   (FP),Y
    CMP   #$FF
    BEQ   .cmp_true@36
+.thread@0:
    LDA   #$00
    JMP   .cmp_end@37
 .cmp_true@36:
@@ -1108,14 +1110,15 @@ ckd11:
    CMP   (FP),Y
    BNE   .cmp_true@43
    LDA   #$D6
-   CMP   #$D6
+   DEY
+   CMP   (FP),Y
    BNE   .cmp_true@43
    LDA   #$00
    JMP   .cmp_end@44
 .cmp_true@43:
    LDA   #$01
 .cmp_end@44:
-   INY
+   LDY   #$34
    STA   (FP),Y
    LDA   #$00
    INY

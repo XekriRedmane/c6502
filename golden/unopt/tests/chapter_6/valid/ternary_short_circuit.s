@@ -57,8 +57,9 @@ main:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$02
-   DEY
+   LDY   #$03
+   LDA   (FP),Y
+   LDY   #$05
    STA   (FP),Y
 .cond_end@1:
    LDX   #$00

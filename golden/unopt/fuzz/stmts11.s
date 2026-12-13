@@ -729,8 +729,9 @@ f7:
    EOR   #$81
    LDY   #$2A
    STA   (FP),Y
-   LDA   #$00
-   INY
+   DEY
+   LDA   (FP),Y
+   LDY   #$2B
    STA   (FP),Y
    DEY
    LDA   (FP),Y

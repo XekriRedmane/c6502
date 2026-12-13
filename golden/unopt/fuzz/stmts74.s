@@ -872,10 +872,7 @@ f8:
    LDY   #$27
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@5
-   LDA   #$00
-   JMP   .sx_done@6
-.sx_neg@5:
+   BPL   .sx_done@6
    LDA   #$FF
 .sx_done@6:
    INY

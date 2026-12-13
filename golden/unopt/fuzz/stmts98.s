@@ -2272,10 +2272,12 @@ f16:
    STA   (FP),Y
    LDY   #$6C
    STA   (FP),Y
-   LDA   #$3F
-   DEY
+   LDY   #$69
+   LDA   (FP),Y
+   LDY   #$6B
    STA   (FP),Y
-   LDA   #$26
+   DEY
+   LDA   (FP),Y
    BMI   .sx_neg@33
    LDA   #$00
    JMP   .sx_done@34
@@ -2292,14 +2294,17 @@ f16:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$3F
+   LDY   #$6B
+   LDA   (FP),Y
    LDY   #$62
    STA   (FP),Y
-   LDA   #$26
-   INY
+   LDY   #$6C
+   LDA   (FP),Y
+   LDY   #$63
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$6D
+   LDA   (FP),Y
+   LDY   #$64
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -1214,11 +1214,13 @@ f8:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .default@6
 .lb_skip@0:
    LDA   g3
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   g3+1
    INY

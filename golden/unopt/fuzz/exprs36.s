@@ -820,9 +820,11 @@ ckd11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$69
-   LDY   #$1C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -837,7 +839,8 @@ ckd11:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   CMP   #$69
+   LDY   #$1F
+   CMP   (FP),Y
    BNE   .cmp_true@35
    LDA   #$00
    JMP   .cmp_end@36

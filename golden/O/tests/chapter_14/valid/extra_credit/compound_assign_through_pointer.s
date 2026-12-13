@@ -39,10 +39,11 @@ main:
    SEC
 .vthread@1:
    STA   HARGS
-   STY   HARGS+1
-   LDA   #$09
-   STA   HARGS+2
-   STY   HARGS+3
+   TYA
+   STA   HARGS+1
+   LDY   #$09
+   STY   HARGS+2
+   STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
    LDY   #$00

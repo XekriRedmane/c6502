@@ -1614,9 +1614,10 @@ test_sizeof:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .cmp_true@33
    LDX   #$00
+   TXA
 
    ; epilogue
    PHA
@@ -1648,7 +1649,10 @@ test_sizeof:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    TXA
@@ -1678,6 +1682,7 @@ test_sizeof:
    RTS
 .if_end@11:
    LDX   #$00
+   LDA   #$01
 
    ; epilogue
    PHA

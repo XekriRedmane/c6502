@@ -163,7 +163,8 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
+   DEY
+   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -176,7 +177,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY

@@ -1188,10 +1188,7 @@ f9:
    DEY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@6
-   LDA   #$00
-   JMP   .sx_done@7
-.sx_neg@6:
+   BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
    LDY   #$47
@@ -1237,27 +1234,37 @@ f9:
    INY
    STA   (FP),Y
    LDA   z6
-   EOR   #$FF
-   INY
+   LDY   #$49
+   EOR   (FP),Y
+   LDY   #$4D
    STA   (FP),Y
    LDA   z6+1
-   INY
+   LDY   #$4A
+   EOR   (FP),Y
+   LDY   #$4E
    STA   (FP),Y
    LDA   z6+2
-   INY
+   LDY   #$4B
+   EOR   (FP),Y
+   LDY   #$4F
    STA   (FP),Y
    LDA   z6+3
-   INY
+   LDY   #$4C
+   EOR   (FP),Y
+   LDY   #$50
    STA   (FP),Y
    LDY   #$4D
    LDA   (FP),Y
    STA   z6
    INY
    LDA   (FP),Y
+   STA   z6+1
    INY
    LDA   (FP),Y
+   STA   z6+2
    INY
    LDA   (FP),Y
+   STA   z6+3
    LDY   #$4D
    LDA   (FP),Y
    LDY   #$51

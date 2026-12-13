@@ -1670,10 +1670,12 @@ f17:
    STA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   LDA   #$7F
-   DEY
+   INY
+   LDA   (FP),Y
+   LDY   #$2B
    STA   (FP),Y
 .cond_end@5:
+   LDA   #$FF
    LDY   #$2F
    STA   (FP),Y
    LDA   #$00

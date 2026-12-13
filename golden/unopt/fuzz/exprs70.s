@@ -2138,8 +2138,12 @@ check:
    LDA   (FP),Y
    LDY   #$97
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@86
    LDA   #$00
-   BPL   .sx_done@87
+   JMP   .sx_done@87
+.sx_neg@86:
    LDA   #$FF
 .sx_done@87:
    LDY   #$99

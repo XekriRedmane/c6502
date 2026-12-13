@@ -819,9 +819,10 @@ f9:
    SBC   #$01
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
    SBC   #$00
-   INY
+   LDY   #$1F
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1556,10 +1557,7 @@ f9:
    LDY   #$A2
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@18
-   LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
+   BPL   .sx_done@19
    LDA   #$FF
 .sx_done@19:
    INY

@@ -1264,11 +1264,13 @@ f14:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .switch@0_break
 .lb_skip@0:
    LDA   #$00
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -1659,15 +1659,10 @@ check:
 .and_end@16:
    LDY   #$50
    STA   (FP),Y
-   LDY   #$4D
-   LDA   (FP),Y
-   LDY   #$4F
+   DEY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@58
-   LDA   #$00
-   JMP   .cmp_end@59
-.cmp_true@58:
+   BEQ   .cmp_end@59
    LDA   #$01
 .cmp_end@59:
    LDY   #$51

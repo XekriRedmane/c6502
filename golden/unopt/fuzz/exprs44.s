@@ -2498,8 +2498,10 @@ check:
    LDA   (FP),Y
    LDY   #$6B
    STA   (FP),Y
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    BNE   .cmp_true@90
+   DEY
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@90

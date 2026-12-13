@@ -2410,6 +2410,8 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@6
    LDY   #$5C
    LDA   (FP),Y
@@ -2427,6 +2429,8 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@7
    LDY   #$5C
    LDA   (FP),Y
@@ -2444,6 +2448,8 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@8
    JMP   .default@9
 .case@6:

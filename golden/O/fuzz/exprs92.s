@@ -368,11 +368,9 @@ check:
    LDA   __zpabi_check__v1_0
    CMP   #$80
    LDA   #$00
-   SEC
    STA   __local_check__fail_0
-   SBC   #$00
-.if_end@12:
    STA   __local_check__fail_1
+.if_end@12:
    LDA   __zpabi_check__v0_0
    STA   HARGS
    LDA   __zpabi_check__v0_1

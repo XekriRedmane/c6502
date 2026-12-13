@@ -1280,16 +1280,19 @@ f9:
    INY
    STA   (FP),Y
    LDA   g1+5
-   SBC   #$00
-   INY
+   LDY   #$56
+   SBC   (FP),Y
+   LDY   #$5E
    STA   (FP),Y
    LDA   g1+6
-   SBC   #$00
-   INY
+   LDY   #$57
+   SBC   (FP),Y
+   LDY   #$5F
    STA   (FP),Y
    LDA   g1+7
-   SBC   #$00
-   INY
+   LDY   #$58
+   SBC   (FP),Y
+   LDY   #$60
    STA   (FP),Y
    LDY   #$59
    LDA   (FP),Y
@@ -1832,11 +1835,13 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_else@5
 .lb_skip@2:
    LDA   #<gs7
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   #>gs7
    INY

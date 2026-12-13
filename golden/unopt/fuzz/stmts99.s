@@ -922,6 +922,8 @@ f12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@1
    LDY   #$17
    LDA   (FP),Y
@@ -3562,8 +3564,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$37
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$00
@@ -3600,12 +3601,12 @@ main:
    LDA   #$00
    LDY   #$01
    STA   (SSP),Y
+   LDY   #$03
+   STA   (SSP),Y
    LDA   #$FF
-   INY
+   DEY
    STA   (SSP),Y
    LDA   #$00
-   INY
-   STA   (SSP),Y
 .xjump@0:
    LDY   #$04
    STA   (SSP),Y

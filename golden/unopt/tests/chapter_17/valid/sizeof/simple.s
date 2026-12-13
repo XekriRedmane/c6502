@@ -71,7 +71,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -101,6 +101,7 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
+   TXA
 
    ; epilogue
    PHA

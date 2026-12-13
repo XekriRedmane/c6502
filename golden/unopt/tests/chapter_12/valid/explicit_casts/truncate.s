@@ -1133,17 +1133,22 @@ main:
    BNE   .cmp_true@27
    LDA   #$01
    BNE   .cmp_end@28
-   LDA   #$00
+   LDY   #$36
+   LDA   (FP),Y
+   LDY   #$3A
+   CMP   (FP),Y
    BNE   .cmp_true@27
-   LDA   #$05
-   CMP   #$05
+   LDY   #$35
+   LDA   (FP),Y
+   LDY   #$39
+   CMP   (FP),Y
    BNE   .cmp_true@27
    LDA   #$00
    JMP   .cmp_end@28
 .cmp_true@27:
    LDA   #$01
 .cmp_end@28:
-   INY
+   LDY   #$3D
    STA   (FP),Y
    LDA   #$00
    INY

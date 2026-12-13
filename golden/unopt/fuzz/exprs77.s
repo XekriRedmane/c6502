@@ -1390,14 +1390,18 @@ check:
    STA   (FP),Y
    ORA   #$00
    BEQ   .if_end@12
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDA   #$01
+   LDY   #$01
+   LDA   (FP),Y
+   ORA   #$01
    LDY   #$09
    STA   (FP),Y
    LDY   #$01
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   LDY   #$02
    STA   (FP),Y
 .if_end@12:
    LDA   v1

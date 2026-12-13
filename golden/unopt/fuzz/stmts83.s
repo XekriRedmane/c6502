@@ -1739,14 +1739,18 @@ main:
    ORA   (FP),Y
    LDY   #$57
    STA   (FP),Y
-   LDY   #$59
-   STA   (FP),Y
    LDY   #$54
    LDA   (FP),Y
+   LDY   #$56
+   ORA   (FP),Y
    LDY   #$58
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$59
+   STA   (FP),Y
    LDA   #<gs6
-   LDY   #$5A
+   INY
    STA   (FP),Y
    LDA   #>gs6
    INY
@@ -1784,7 +1788,8 @@ main:
    DEY
    LDA   (FP),Y
    CMP   #$01
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@57
    EOR   #$80
@@ -1792,13 +1797,15 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$62
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .loop@15_break
    LDY   #$5F
    LDA   (FP),Y

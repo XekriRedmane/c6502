@@ -362,6 +362,9 @@ ckd9:
    DEY
    CMP   (FP),Y
    BNE   .cmp_true@16
+   DEY
+   CMP   (FP),Y
+   BNE   .cmp_true@16
    ORA   #$00
    BEQ   .cmp_end@17
 .cmp_true@16:

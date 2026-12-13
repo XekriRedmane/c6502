@@ -107,7 +107,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .vthread@0
    LDX   #$00
    LDA   #$03
@@ -141,7 +144,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
+   ORA   (FP),Y
    BEQ   .cmp_true@8
    LDX   #$00
    LDA   #$04
@@ -176,7 +179,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -205,6 +211,7 @@ main:
    PLA
    RTS
 .if_end@4:
+   LDA   #$01
    INY
    STA   (FP),Y
    CLC
@@ -222,7 +229,8 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   #$01
+   LDY   #$0B
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -234,8 +242,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   INY
+   DEY
+   LDA   (FP),Y
+   LDY   #$1B
    STA   (FP),Y
    CLC
    LDA   FP
@@ -252,7 +261,8 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   #$FF
+   LDY   #$1B
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$02
@@ -273,7 +283,8 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDA   #$02
+   DEY
+   LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$12
@@ -318,7 +329,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   ADC   #$00
+   LDY   #$44
+   ADC   (FP),Y
    LDY   #$4A
    STA   (FP),Y
    STA   DPTR+1
@@ -344,7 +356,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .cmp_true@12
    LDX   #$00
    LDA   #$06
@@ -379,7 +394,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .cmp_true@14
    LDX   #$00
    LDA   #$07
@@ -408,12 +426,16 @@ main:
    PLA
    RTS
 .cmp_true@14:
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$08

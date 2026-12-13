@@ -133,7 +133,8 @@ main:
    BNE   .cmp_true@2
    LDY   #$13
    LDA   (FP),Y
-   CMP   #$8F
+   LDY   #$15
+   CMP   (FP),Y
    BNE   .cmp_true@2
    LDA   #$00
    JMP   .cmp_end@3
@@ -174,35 +175,44 @@ main:
    PLA
    RTS
 .if_end@1:
-   LDA   #$8C
-   INY
+   LDY   #$06
+   LDA   (FP),Y
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$8C
-   DEY
+   LDY   #$19
+   LDA   (FP),Y
+   LDY   #$1B
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@5
    LDA   #$00
-   BPL   .sx_done@6
+   JMP   .sx_done@6
+.sx_neg@5:
    LDA   #$FF
 .sx_done@6:
    LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$8C
+   LDY   #$1B
+   LDA   (FP),Y
    EOR   #$E9
-   INY
+   LDY   #$1F
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$1C
+   LDA   (FP),Y
    EOR   #$03
-   INY
+   LDY   #$20
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$1D
+   LDA   (FP),Y
+   LDY   #$21
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -121,11 +121,16 @@ target:
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDA   #$03
-   DEY
+   LDY   #$1F
+   LDA   (FP),Y
+   LDY   #$21
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@2
    LDA   #$00
-   BPL   .sx_done@3
+   JMP   .sx_done@3
+.sx_neg@2:
    LDA   #$FF
 .sx_done@3:
    LDY   #$23

@@ -159,10 +159,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$FF
-   CMP   #$FF
+   CMP   (FP),Y
    BNE   .thread@2
    LDA   #$FE
-   CMP   #$FE
+   DEY
+   CMP   (FP),Y
    BEQ   .cmp_true@8
 .thread@2:
    LDA   #$00
@@ -170,7 +171,7 @@ main:
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -210,9 +211,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

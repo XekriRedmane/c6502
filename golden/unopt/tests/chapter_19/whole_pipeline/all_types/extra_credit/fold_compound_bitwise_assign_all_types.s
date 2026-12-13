@@ -2318,7 +2318,10 @@ target_long_bitshift:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@16
    LDX   #$00
    LDA   #$02
@@ -2386,7 +2389,10 @@ target_long_bitshift:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    LDA   #$03
@@ -2526,7 +2532,10 @@ target_long_bitshift:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@18
    LDX   #$00
    LDA   #$04
@@ -2701,23 +2710,37 @@ target_long_bitshift:
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
-   CMP   #$FF
+   LDY   #$42
+   CMP   (FP),Y
    BNE   .cmp_true@104
-   CMP   #$E7
+   DEY
+   CMP   (FP),Y
+   BNE   .cmp_true@104
+   DEY
+   CMP   (FP),Y
+   BNE   .cmp_true@104
+   DEY
+   CMP   (FP),Y
    BNE   .cmp_true@104
    LDY   #$36
    LDA   (FP),Y
-   CMP   #$E3
+   LDY   #$3E
+   CMP   (FP),Y
    BNE   .cmp_true@104
-   DEY
+   LDY   #$35
    LDA   (FP),Y
-   CMP   #$80
+   LDY   #$3D
+   CMP   (FP),Y
    BNE   .cmp_true@104
-   DEY
+   LDY   #$34
    LDA   (FP),Y
+   LDY   #$3C
+   CMP   (FP),Y
    BNE   .cmp_true@104
-   DEY
+   LDY   #$33
    LDA   (FP),Y
+   LDY   #$3B
+   CMP   (FP),Y
    BNE   .cmp_true@104
    LDA   #$00
    JMP   .cmp_end@105

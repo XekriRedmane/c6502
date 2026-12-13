@@ -1137,13 +1137,15 @@ check:
    LDY   #$27
    LDA   (FP),Y
    CLC
-   SBC   #$02
-   INY
+   LDY   #$29
+   SBC   (FP),Y
+   DEY
    LDA   (FP),Y
-   SBC   #$00
+   LDY   #$2A
+   SBC   (FP),Y
    LDA   #$00
    ROL
-   LDY   #$2B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1154,8 +1156,12 @@ check:
    LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@37
    LDA   #$00
-   BPL   .sx_done@38
+   JMP   .sx_done@38
+.sx_neg@37:
    LDA   #$FF
 .sx_done@38:
    LDY   #$2F

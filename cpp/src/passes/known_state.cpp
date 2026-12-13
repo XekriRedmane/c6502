@@ -653,9 +653,23 @@ std::optional<int> imm_byte(const ir::Type_operand& op) {
   return std::nullopt;
 }
 
-// Adds the result of `ADC #k` (or `SBC #k`) when A and C are known.
+// Returns the constant byte that the operand `op` of an ALU instruction
+// reads in the state `s` before it: an immediate's, or that of a byte of
+// memory that `s` knows holds a constant.
+std::optional<int> operand_byte(const ir::Type_operand& op, const KnownState& s) {
+  if (const std::optional<int> k = imm_byte(op)) {
+    return k;
+  }
+  if (const MemFact* f = find_fact(s, op); f != nullptr && f->value >= 0 && f->value <= 255) {
+    return static_cast<int>(f->value);
+  }
+  return std::nullopt;
+}
+
+// Adds the result of `ADC k` (or `SBC k`) when A, C, and the operand
+// are known.
 void add_arith(KnownState& out, const ir::Type_operand& src, bool subtract, const KnownState& s) {
-  const std::optional<int> k = imm_byte(src);
+  const std::optional<int> k = operand_byte(src, s);
   const std::optional<int> a = constant_of(s, kLocA);
   if (!k || !a || s.c < 0) {
     return;
@@ -670,7 +684,7 @@ void add_arith(KnownState& out, const ir::Type_operand& src, bool subtract, cons
 
 void add_logic(KnownState& out, Locs dst, const ir::Type_operand& src, ir::Kind_instruction kind,
                const KnownState& s) {
-  const std::optional<int> k = imm_byte(src);
+  const std::optional<int> k = operand_byte(src, s);
   if (dst != kLocA || !k) {
     return;
   }
@@ -778,7 +792,7 @@ void add_step(KnownState& out, const ir::Type_operand& dst, int by, const KnownS
 
 void add_compare(KnownState& out, const ir::Compare& c, const KnownState& s) {
   const Locs r = loc_of(c.left);
-  const std::optional<int> k = imm_byte(c.right);
+  const std::optional<int> k = operand_byte(c.right, s);
   if (r == 0 || !k) {
     return;
   }

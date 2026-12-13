@@ -3972,16 +3972,16 @@ f0:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
+   LDY   #$00
+   STY   HARGS+5
+   STY   HARGS+6
+   STA   HARGS+7
    LDY   #$07
    LDA   (FP),Y
    STA   HARGS
    LDY   #$13
    LDA   (FP),Y
    STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
    LDY   #$17

@@ -1369,7 +1369,9 @@ f10:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
    ORA   (FP),Y
    LDA   #$00
    LDY   #$76

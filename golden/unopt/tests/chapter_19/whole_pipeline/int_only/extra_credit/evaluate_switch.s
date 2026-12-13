@@ -159,8 +159,9 @@ target:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$FE
-   DEY
+   LDY   #$14
+   LDA   (FP),Y
+   LDY   #$05
    STA   (FP),Y
    JMP   .switch@0_break
 .case@3:

@@ -1273,9 +1273,8 @@ f8:
    SBC   (FP),Y
    LDY   #$6E
    STA   (FP),Y
-   LDY   #$6B
-   LDA   (FP),Y
-   LDY   #$6D
+   LDA   #$00
+   DEY
    SBC   (FP),Y
    LDY   #$6F
    STA   (FP),Y
@@ -1323,9 +1322,10 @@ f8:
    DEY
    LDA   (FP),Y
    ASL
-   LDA   #$00
+   INY
+   LDA   (FP),Y
    ROL
-   LDY   #$78
+   INY
    STA   (FP),Y
    LDY   #$7A
    STA   (FP),Y

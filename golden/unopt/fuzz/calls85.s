@@ -1871,8 +1871,9 @@ f1:
    LDA   (FP),Y
    LDY   #$06
    STA   (SSP),Y
-   LDA   #$FE
-   INY
+   LDY   #$85
+   LDA   (FP),Y
+   LDY   #$07
    STA   (SSP),Y
    LDY   #$86
    LDA   (FP),Y

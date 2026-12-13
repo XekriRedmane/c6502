@@ -48,7 +48,7 @@ main:
    LDA   #$01
    DEY
    STA   (FP),Y
-   ORA   #$08
+   LDA   #$09
    LDY   #$09
    STA   (FP),Y
    LDA   #$00

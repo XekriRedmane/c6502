@@ -75,14 +75,16 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
    SEC
    SBC   #$01
-   INY
+   LDY   #$05
    STA   (FP),Y
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
    SBC   #$00
-   INY
+   LDY   #$06
    STA   (FP),Y
    CLC
    LDA   #$00
@@ -92,7 +94,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -122,6 +127,7 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
+   TXA
 
    ; epilogue
    PHA

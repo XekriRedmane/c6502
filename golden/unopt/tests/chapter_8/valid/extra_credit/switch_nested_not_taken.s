@@ -41,15 +41,23 @@ main:
    STA   (FP),Y
    ORA   #$00
    BEQ   .default@5
-   BNE   .cmp_end@3
+   LDY   #$01
+   LDA   (FP),Y
+   BEQ   .cmp_true@2
+   LDA   #$00
+   JMP   .cmp_end@3
+.cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .default@4
    LDX   #$00
    TXA

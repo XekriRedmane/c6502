@@ -891,26 +891,41 @@ f4:
    LDA   #$07
    INY
    STA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   LDY   #$25
-   STA   (FP),Y
-   LDA   #$00
+   LDY   #$1A
+   LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   INY
+   LDY   #$1B
+   LDA   (FP),Y
+   LDY   #$1F
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$1D
+   LDA   (FP),Y
+   LDY   #$21
+   STA   (FP),Y
+   LDY   #$1E
+   LDA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   INY
+   LDY   #$1F
+   LDA   (FP),Y
+   LDY   #$23
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$21
+   LDA   (FP),Y
+   LDY   #$25
+   STA   (FP),Y
+   LDY   #$22
+   LDA   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   INY
+   LDY   #$23
+   LDA   (FP),Y
+   LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y

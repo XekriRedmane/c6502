@@ -65,7 +65,8 @@ main:
    STA   (FP),Y
    LDA   #$01
    BNE   .case@1
-   LDA   #$05
+   LDY   #$07
+   LDA   (FP),Y
    CMP   #$06
    BEQ   .cmp_true@2
    LDA   #$00
@@ -73,12 +74,15 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
+   DEY
+   LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@2
    JMP   .switch@0_break
 .case@1:
@@ -90,6 +94,7 @@ main:
    STA   (FP),Y
    JMP   .switch@0_break
 .case@2:
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY

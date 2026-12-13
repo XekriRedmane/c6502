@@ -2749,9 +2749,10 @@ f2:
    EOR   g1+2
    INY
    STA   (FP),Y
-   LDA   #$00
+   LDY   #$4F
+   LDA   (FP),Y
    EOR   g1+3
-   INY
+   LDY   #$55
    STA   (FP),Y
    LDY   #$50
    LDA   (FP),Y

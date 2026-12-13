@@ -1201,11 +1201,14 @@ f1:
    INY
    STA   (FP),Y
    LDA   g0
-   EOR   #$FF
-   INY
+   LDY   #$37
+   EOR   (FP),Y
+   LDY   #$3B
    STA   (FP),Y
    LDA   g0+1
-   INY
+   LDY   #$38
+   EOR   (FP),Y
+   LDY   #$3C
    STA   (FP),Y
    LDA   g0+2
    LDY   #$39

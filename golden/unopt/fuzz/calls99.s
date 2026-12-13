@@ -1024,7 +1024,9 @@ f4:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
+   LDY   #$1A
+   AND   (FP),Y
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$03
    INY
@@ -3899,8 +3901,6 @@ main:
    STA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
-   LDY   #$2E
-   STA   (FP),Y
    LDA   #$00
    LDY   #$23
    STA   (FP),Y
@@ -3924,10 +3924,21 @@ main:
    STA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   INY
+   LDY   #$28
+   EOR   (FP),Y
+   LDY   #$2C
    STA   (FP),Y
-   INY
+   LDA   #$00
+   LDY   #$29
+   EOR   (FP),Y
+   LDY   #$2D
    STA   (FP),Y
+   LDY   #$2A
+   LDA   (FP),Y
+   LDY   #$2E
+   STA   (FP),Y
+   LDY   #$2B
+   LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
    TAX

@@ -2441,8 +2441,9 @@ f13:
    AND   (FP),Y
    LDY   #$89
    STA   (FP),Y
-   LDA   #$00
-   DEY
+   LDY   #$86
+   LDA   (FP),Y
+   LDY   #$88
    AND   (FP),Y
    LDY   #$8A
    STA   (FP),Y

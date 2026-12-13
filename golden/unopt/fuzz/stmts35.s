@@ -1682,12 +1682,17 @@ f16:
    LDA   #$00
    CMP   #$80
    BNE   .cmp_end@22
-   LDA   #$01
+   LDY   #$1A
+   LDA   (FP),Y
+   LDY   #$1C
+   CMP   (FP),Y
    BEQ   .cmp_true@21
    LDA   #$00
+   JMP   .cmp_end@22
 .cmp_true@21:
+   LDA   #$01
 .cmp_end@22:
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY

@@ -1689,6 +1689,8 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .case@2
    JMP   .switch@0_break
 .case@1:
@@ -1758,7 +1760,8 @@ f10:
    STA   (FP),Y
    LDY   #$7B
    LDA   (FP),Y
-   ADC   #$00
+   LDY   #$7E
+   ADC   (FP),Y
    LDY   #$80
    STA   (FP),Y
    DEY
@@ -2099,11 +2102,13 @@ f18:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$04
-   STA   (SSP),Y
    LDY   #$38
    LDA   (FP),Y
    LDY   #$03
+   STA   (SSP),Y
+   LDY   #$43
+   LDA   (FP),Y
+   LDY   #$04
    STA   (SSP),Y
    JSR   f10
    LDY   #$44

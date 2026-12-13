@@ -5894,6 +5894,8 @@ resolve_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BEQ   .if_end@64
    LDY   #$11
    LDA   (FP),Y

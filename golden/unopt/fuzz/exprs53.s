@@ -1332,10 +1332,7 @@ check:
    LDY   #$10
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@48
-   LDA   #$00
-   JMP   .sx_done@49
-.sx_neg@48:
+   BPL   .sx_done@49
    LDA   #$FF
 .sx_done@49:
    INY

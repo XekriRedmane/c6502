@@ -467,8 +467,6 @@ main:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .loop@1_break
 .lb_skip@3:

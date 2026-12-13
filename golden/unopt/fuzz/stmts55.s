@@ -1109,10 +1109,17 @@ f8:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDY   #$7B
+   LDA   (FP),Y
    STA   HARGS
+   INY
+   LDA   (FP),Y
    STA   HARGS+1
-   LDY   #$01
-   STY   HARGS+2
+   INY
+   LDA   (FP),Y
+   STA   HARGS+2
+   INY
+   LDA   (FP),Y
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6

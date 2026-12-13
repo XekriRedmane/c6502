@@ -1919,10 +1919,7 @@ f13:
    DEY
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@42
-   LDA   #$00
-   JMP   .sx_done@43
-.sx_neg@42:
+   BPL   .sx_done@43
    LDA   #$FF
 .sx_done@43:
    LDY   #$47
@@ -2570,9 +2567,13 @@ main:
    BNE   .cmp_true@69
    LDY   #$0C
    LDA   (FP),Y
+   LDY   #$10
+   CMP   (FP),Y
    BNE   .cmp_true@69
-   DEY
+   LDY   #$0B
    LDA   (FP),Y
+   LDY   #$0F
+   CMP   (FP),Y
    BNE   .cmp_true@69
    LDA   #$00
    JMP   .cmp_end@70

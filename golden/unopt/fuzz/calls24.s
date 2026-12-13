@@ -1153,21 +1153,26 @@ f2:
    EOR   #$FC
    LDY   #$25
    STA   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
    LDA   #$00
    DEY
+   EOR   (FP),Y
+   LDY   #$26
    STA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   ORA   #$00
+   LDY   #$25
+   LDA   (FP),Y
+   LDY   #$27
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    BMI   .sx_neg@25
    LDA   #$00
    JMP   .sx_done@26
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:
-   INY
+   LDY   #$29
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2028,9 +2033,10 @@ f1:
    SBC   #$FF
    LDY   #$2F
    STA   (FP),Y
-   LDA   #$00
+   DEY
+   LDA   (FP),Y
    SBC   #$7F
-   INY
+   LDY   #$30
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
@@ -2637,10 +2643,7 @@ f0:
    LDY   #$26
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@54
-   LDA   #$00
-   JMP   .sx_done@55
-.sx_neg@54:
+   BPL   .sx_done@55
    LDA   #$FF
 .sx_done@55:
    INY

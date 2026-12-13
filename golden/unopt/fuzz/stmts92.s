@@ -1517,11 +1517,16 @@ f6:
    STA   (FP),Y
    LDY   #$A5
    STA   (FP),Y
-   LDA   #$06
-   DEY
+   LDY   #$A2
+   LDA   (FP),Y
+   LDY   #$A4
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   BMI   .sx_neg@16
    LDA   #$00
-   BPL   .sx_done@17
+   JMP   .sx_done@17
+.sx_neg@16:
    LDA   #$FF
 .sx_done@17:
    LDY   #$A6
@@ -1545,15 +1550,19 @@ f6:
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDA   #$06
+   LDY   #$A4
+   LDA   (FP),Y
    STA   HARGS+8
-   TYA
+   INY
+   LDA   (FP),Y
    STA   HARGS+9
+   INY
+   LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
    ASL
-   TYA
+   LDA   #$00
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+13

@@ -46,8 +46,8 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    CLC
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80

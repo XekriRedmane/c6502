@@ -912,10 +912,8 @@ main:
    BNE   .cmp_true@32
    LDY   #$2E
    LDA   (FP),Y
-   LDY   #$AE
-   CMP   (FP),Y
    BNE   .cmp_true@32
-   LDY   #$2D
+   DEY
    LDA   (FP),Y
    BNE   .cmp_true@32
    DEY

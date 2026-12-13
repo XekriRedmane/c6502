@@ -1838,6 +1838,8 @@ f16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@5
    LDY   #$29
    LDA   (FP),Y

@@ -1111,9 +1111,10 @@ target:
    BNE   .thread@3
    LDY   #$3D
    LDA   (FP),Y
-   CMP   #$01
+   LDY   #$C3
+   CMP   (FP),Y
    BNE   .thread@3
-   DEY
+   LDY   #$3C
    LDA   (FP),Y
    CMP   #$2C
    BNE   .thread@3
@@ -1150,11 +1151,13 @@ target:
 .and_end@3:
    DEY
    LDA   (FP),Y
+   INY
+   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .and_false@0
 .lb_skip@0:
    LDA   #$27
-   LDY   #$CD
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1197,8 +1200,10 @@ target:
    BNE   .thread@4
    LDY   #$4E
    LDA   (FP),Y
+   LDY   #$D0
+   CMP   (FP),Y
    BNE   .thread@4
-   DEY
+   LDY   #$4D
    LDA   (FP),Y
    BNE   .thread@4
    DEY
@@ -1264,15 +1269,15 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$00
+   STA   HARGS+16
+   STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDA   #$00
-   STA   HARGS+16
-   STA   HARGS+17
 
    ; epilogue
    CLC

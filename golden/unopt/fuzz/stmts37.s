@@ -1067,10 +1067,7 @@ f9:
    INY
    STA   (FP),Y
    ORA   #$00
-   BEQ   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   BNE   .cmp_end@19
    LDA   #$01
 .cmp_end@19:
    INY
@@ -1079,6 +1076,7 @@ f9:
    INY
    STA   (FP),Y
    LDA   #$01
+   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .switch@0_break
 .lb_skip@0:

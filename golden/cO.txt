@@ -17086,9 +17086,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `udivmod64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=udivmod64=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 6defc450f8ff6fffb7093fdc6989a18ba04971cbd2e89d055aaa93c56e411e64 11888
+file prog_t sha256 f7a785c9bc00a76b08ffd661e52bc463a2c957ed82c8d3698a2b21b4efcb31a7 11876
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9e32764a8f240a9f3d292b2b7c42fcf0be53c9f3318f6383aedcb7020bc9e8b2 35716
+file unit.o sha256 2ba6a94720fe3f4720e88c681ecfd61a38b498812e4a118c3cf04a83bc70b104 35540
 end
 job golden/fuzz/exprs18.c
 run ["c6502", "golden/fuzz/exprs18.c", "-c", "-O", "-o", "unit.o"]

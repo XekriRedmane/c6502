@@ -36,6 +36,10 @@ TEST_CASE("carry_recompute_drop drops a shift that sets C to what it holds") {
   CHECK(run(chain()) == expect(kHead + kTail));
 }
 
+TEST_CASE("carry_recompute_drop drops the shift after a label that only the code before it reaches") {
+  CHECK(run(chain(R"(Label(".l"))")) == expect(kHead + R"(Label(".l") )" + kTail));
+}
+
 TEST_CASE("carry_recompute_drop keeps the shift") {
   SUBCASE("the byte changes") {
     CHECK(run(chain(R"(Inc(Data("S" 0)))")) == expect(chain(R"(Inc(Data("S" 0)))")));
@@ -47,8 +51,9 @@ TEST_CASE("carry_recompute_drop keeps the shift") {
   SUBCASE("C changes") {
     CHECK(run(chain("ClearCarry")) == expect(chain("ClearCarry")));
   }
-  SUBCASE("a label") {
-    CHECK(run(chain(R"(Label(".l"))")) == expect(chain(R"(Label(".l"))")));
+  SUBCASE("a label that a branch reaches") {
+    const std::string text = R"(Branch(NE ".l") )" + chain(R"(Label(".l"))");
+    CHECK(run(text) == expect(text));
   }
   SUBCASE("A is read") {
     // The shifted value is stored, so the shift has to stay.

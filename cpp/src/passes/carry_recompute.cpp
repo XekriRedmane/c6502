@@ -1,14 +1,18 @@
+// Drops an `LDA M; ASL A` (or `ROL A`, `LSR A`, `ROR A`) that sets C to
+// the bit of M that C already holds, when A, N, and Z are dead after it.
+// `KnownStateAnalysis` (known_state.h) gives the bit of M that C holds,
+// which an earlier shift of A holding M's value leaves there.
 #include "passes/carry_recompute.h"
 
 #include <cstddef>
-#include <optional>
+#include <cstdint>
 #include <utility>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
-#include "passes/asm_operands.h"
+#include "passes/known_state.h"
 
 namespace c6502::passes {
 
@@ -16,122 +20,49 @@ namespace {
 
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
-using ::c6502::asdl::isa;
 
-// The bit of `Fact::byte` that C holds: bit 7 after `ASL` or `ROL A`,
-// and bit 0 after `LSR` or `ROR A`.
-enum class Kind { kNone, kBit7, kBit0 };
-
-struct Fact {
-  Kind kind = Kind::kNone;
-  ir::Type_operand byte;
-};
-
-bool is_mem(const ir::Type_operand& op) { return isa<ir::Data, ir::ZP>(op); }
-
-struct Written {
-  enum { kNothing, kOperand, kUnknown } what = kNothing;
-  ir::Type_operand op;
-};
-
-Written writes(const ir::Type_instruction& ins) {
-  if (isa<ir::Call, ir::FunctionPrologue, ir::AllocateStack, ir::LoadAddress,
-          ir::DecimalArith>(ins)) {
-    return {Written::kUnknown, {}};
-  }
-  const ir::Type_operand* dst = dst_operand(ins);
-  if (dst == nullptr || isa<ir::Reg>(*dst)) {
-    return {};
-  }
-  if (isa<ir::Mov, ir::Pop, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::RotateLeft,
-          ir::LogicalShiftRight, ir::RotateRight>(ins)) {
-    return {Written::kOperand, *dst};
-  }
-  return {};
-}
-
-Kind shift_kind(const ir::Type_instruction& ins) {
+// Returns the bit that a shift or rotate of A puts in C, or 0 for any
+// other instruction.
+std::uint8_t shift_bit(const ir::Type_instruction& ins) {
   if (const auto* s = as<ir::ArithmeticShiftLeft>(ins); s && is_reg_a(s->dst)) {
-    return Kind::kBit7;
+    return kCarryBit7;
   }
   if (const auto* s = as<ir::RotateLeft>(ins); s && is_reg_a(s->dst)) {
-    return Kind::kBit7;
+    return kCarryBit7;
   }
   if (const auto* s = as<ir::LogicalShiftRight>(ins); s && is_reg_a(s->dst)) {
-    return Kind::kBit0;
+    return kCarryBit0;
   }
   if (const auto* s = as<ir::RotateRight>(ins); s && is_reg_a(s->dst)) {
-    return Kind::kBit0;
+    return kCarryBit0;
   }
-  return Kind::kNone;
+  return 0;
 }
 
 void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slots) {
   const auto& instrs = fn.instructions;
-  const LabelMap labels(instrs);
   std::vector<bool> drop(instrs.size(), false);
   bool any = false;
-  std::optional<Fact> fact;
-  std::optional<ir::Type_operand> a_src;
-  std::size_t i = 0;
-  while (i < instrs.size()) {
-    const ir::Type_instruction& ins = instrs[i];
-    if (const auto* m = as<ir::Mov>(ins);
-        m != nullptr && is_reg_a(m->dst) && !m->is_volatile && is_mem(m->src) &&
-        i + 1 < instrs.size()) {
-      const Kind k = shift_kind(instrs[i + 1]);
-      if (k != Kind::kNone && fact && fact->kind == k && fact->byte == m->src &&
-          a_dead_at(instrs, labels, i + 2) && flags_dead_at(instrs, labels, i + 2)) {
-        drop[i] = drop[i + 1] = true;
-        any = true;
-        i += 2;
+  {
+    const KnownStateAnalysis known(
+        instrs, KnownStateOptions{.ctx = &ctx, .alias = MayAliasOptions{.zp_slot_symbols = slots}});
+    const LabelMap labels(instrs);
+    for (std::size_t i = 0; i + 1 < instrs.size(); ++i) {
+      const auto* m = as<ir::Mov>(instrs[i]);
+      if (m == nullptr || m->is_volatile || !is_reg_a(m->dst)) {
         continue;
       }
-    }
-    if (isa<ir::Label, ir::Jump, ir::Return, ir::Ret>(ins)) {
-      fact.reset();
-      a_src.reset();
-    } else if (const Kind kind = shift_kind(ins); kind != Kind::kNone) {
-      if (a_src) {
-        fact = Fact{kind, *a_src};
-      } else {
-        fact.reset();
-      }
-      a_src.reset();
-    } else {
-      if ((effects(ins).writes & kLocC) != 0) {
-        fact.reset();
-      }
-      const Written written = writes(ins);
-      if (written.what != Written::kNothing) {
-        std::optional<ir::Type_operand> held_list[2];
-        if (fact) {
-          held_list[0] = fact->byte;
-        }
-        held_list[1] = a_src;
-        for (const auto& held : held_list) {
-          if (held && (written.what == Written::kUnknown ||
-                       may_alias(written.op, *held, ctx, {.zp_slot_symbols = slots}))) {
-            if (fact && *held == fact->byte) {
-              fact.reset();
-            }
-            if (*held == a_src) {
-              a_src.reset();
-            }
-          }
-        }
-      }
-      if (const auto* m = as<ir::Mov>(ins); m != nullptr && is_reg_a(m->dst)) {
-        if (is_mem(m->src) && !m->is_volatile) {
-          a_src = m->src;
-        } else {
-          a_src.reset();
-        }
-      } else if (writes_a(ins)) {
-        a_src.reset();
+      // The load may write only A, N, and Z, which are dead after the
+      // shift, so that dropping it changes nothing else.
+      const std::uint8_t bit = shift_bit(instrs[i + 1]);
+      if (bit != 0 && (known.effects_of(i).writes & ~(kLocA | kLocNZ)) == 0 &&
+          known.carry_bit(known.before(i), m->src) == bit && a_dead_at(instrs, labels, i + 2) &&
+          flags_dead_at(instrs, labels, i + 2)) {
+        drop[i] = drop[i + 1] = true;
+        any = true;
+        ++i;
       }
     }
-    ++i;
   }
   if (!any) {
     return;
@@ -150,9 +81,10 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
 
 asm_ast::Program apply_carry_recompute_drop(asm_ast::Program prog, const AsmContext& ctx,
                                             const SymbolAddrs* zp_slot_symbols) {
+  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, ctx, zp_slot_symbols);
+      rewrite_function(*fn, inner, zp_slot_symbols);
     }
   }
   return prog;

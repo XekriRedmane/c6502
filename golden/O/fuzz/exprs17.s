@@ -402,8 +402,6 @@ check:
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:
-   STA   __local_check__10
-   STA   __local_check__9
    STA   __local_check__8
    CMP   #$01
    SBC   #$00
@@ -492,10 +490,6 @@ check:
    STA   __local_check__3
    LDA   __local_check__8
    LSR
-   LDA   __local_check__9
-   ROR
-   LDA   __local_check__10
-   ROR
    LDA   __local_check__v3
    ROR
    TYA

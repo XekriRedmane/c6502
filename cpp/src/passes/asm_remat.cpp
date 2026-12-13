@@ -13,6 +13,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/zp_slot_naming.h"
 
 namespace c6502::passes {
 
@@ -518,8 +519,14 @@ bool Pass::store_may_reach(const ir::Type_operand& dst,
     const std::string& name = operand_name(recomp);
     return name.empty() || unaliased_statics_.find(name) == unaliased_statics_.end();
   }
+  // Each byte of a zp_abi parameter has a slot symbol of its own, and an
+  // access through the first byte's name, with an offset or an index,
+  // reaches the others, which `may_alias` works out.
   if (isa<ir::Data, ir::IndexedData>(dst)) {
-    return false;
+    const std::string& name = operand_name(dst);
+    return name.starts_with("__zpabi_") && name != operand_name(recomp) &&
+           slot_owner_prefix(name) == slot_owner_prefix(operand_name(recomp)) &&
+           may_alias(dst, recomp, ctx_);
   }
   if (isa<ir::Reg, ir::Frame, ir::Stack>(dst)) {
     return false;

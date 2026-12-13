@@ -167,21 +167,6 @@ std::vector<std::string> unused(const MemEffects& listed, sym::Machine& m,
   return out;
 }
 
-bool is_return(const ir::Type_instruction& instr) { return isa<ir::Ret, ir::Return>(instr); }
-
-// Returns the bytes of `instr`'s code, or none when the emitter rejects
-// it. The bytes of a return stop before its `RTS`, since the symbolic
-// machine throws `sym::Unsupported` at a jump to an address that differs
-// between states.
-std::optional<std::string> run_code(const ir::Type_instruction& instr) {
-  std::optional<std::string> code = code_of(instr);
-  if (code && is_return(instr)) {
-    REQUIRE(code->back() == '\x60');
-    code->pop_back();
-  }
-  return code;
-}
-
 bool is_any(const MemEffects& e) {
   return e.reads == std::vector<MemLoc>{MemLoc{}} && e.writes == std::vector<MemLoc>{MemLoc{}};
 }

@@ -39,4 +39,11 @@ std::vector<asm_ast::Type_instruction> returns();
 // or none when the lowering, the emitter, or the assembler rejects it.
 std::optional<std::string> code_of(const asm_ast::Type_instruction& instr);
 
+bool is_return(const asm_ast::Type_instruction& instr);
+
+// Returns `code_of(instr)`, without the `RTS` that ends a return's
+// code, since the symbolic machine throws `sym::Unsupported` at a jump
+// to an address that differs between states.
+std::optional<std::string> run_code(const asm_ast::Type_instruction& instr);
+
 }  // namespace c6502::emitted_forms

@@ -24,7 +24,6 @@ namespace ir = c6502::asm_ast;
 namespace sym = c6502::symbolic;
 using namespace c6502::passes;
 using c6502::asdl::as;
-using c6502::asdl::isa;
 using c6502::sim::Cpu;
 using namespace c6502::emitted_forms;
 
@@ -293,25 +292,10 @@ Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes,
   return out;
 }
 
-bool is_return(const ir::Type_instruction& instr) { return isa<ir::Ret, ir::Return>(instr); }
-
 std::vector<ir::Type_instruction> forms() {
   std::vector<ir::Type_instruction> out = instructions();
   for (auto& r : returns()) out.push_back(std::move(r));
   return out;
-}
-
-// Returns the bytes of `instr`'s code, or none when the emitter rejects
-// it. The bytes of a return stop before its `RTS`, since the symbolic
-// machine throws `sym::Unsupported` at a jump to an address that differs
-// between states.
-std::optional<std::string> run_code(const ir::Type_instruction& instr) {
-  std::optional<std::string> code = code_of(instr);
-  if (code && is_return(instr)) {
-    REQUIRE(code->back() == '\x60');
-    code->pop_back();
-  }
-  return code;
 }
 
 // Returns the registers and the carry that hold a return's result. The

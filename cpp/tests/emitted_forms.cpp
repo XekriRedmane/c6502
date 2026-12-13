@@ -176,4 +176,15 @@ std::optional<std::string> code_of(const ir::Type_instruction& instr) {
   }
 }
 
+bool is_return(const ir::Type_instruction& instr) { return asdl::isa<ir::Ret, ir::Return>(instr); }
+
+std::optional<std::string> run_code(const ir::Type_instruction& instr) {
+  std::optional<std::string> code = code_of(instr);
+  if (code && is_return(instr)) {
+    REQUIRE(code->back() == '\x60');
+    code->pop_back();
+  }
+  return code;
+}
+
 }  // namespace c6502::emitted_forms

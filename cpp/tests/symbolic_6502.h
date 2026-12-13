@@ -203,6 +203,7 @@ class Machine {
   const Byte& start_x() const { return x0_; }
   const Byte& start_y() const { return y0_; }
   const Byte& start_p() const { return p0_; }
+  const Byte& start_sp() const { return sp0_; }
 
   // Returns the sources that `n` depends on, through the addresses of
   // the memory bytes it reads as well.

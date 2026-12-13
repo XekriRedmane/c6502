@@ -148,20 +148,8 @@ Walk walk(const ir::Function& fn, bool entry, const CalleeOk& callee_ok,
         cur.reset();
         continue;
       }
-      if (isa<ir::Return>(ins)) {
-        if (!*cur) {
-          out.ok = false;
-          out.bad.push_back(i);
-        }
-        cur.reset();
-        continue;
-      }
-      if (const auto* r = as<ir::Ret>(ins)) {
-        // A frame teardown ends with `PLA` when it keeps a byte result in
-        // A, and is a bare `RTS` when there is no frame.
-        const bool bare = r->arg_bytes + r->local_bytes == 0;
-        const bool kept = bare ? *cur : r->save_a && !r->save_x;
-        if (!kept) {
+      if (isa<ir::Return, ir::Ret>(ins)) {
+        if (!nz_from_after(ins, kLocA, *cur)) {
           out.ok = false;
           out.bad.push_back(i);
         }
@@ -350,7 +338,7 @@ asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised
         fn->instructions.insert(pos, {std::move(call), set_nz});
         continue;
       }
-      if (const auto* r = as<ir::Ret>(*pos); r != nullptr && r->arg_bytes + r->local_bytes != 0) {
+      if (!nz_from_after(*pos, kLocA, true)) {
         throw InternalError("function '" + fn->name +
                             "' returns its byte with N and Z set from it, but its frame "
                             "teardown doesn't keep the byte in A");

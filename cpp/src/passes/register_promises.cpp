@@ -48,20 +48,6 @@ bool contains(const std::vector<std::string>& names, std::string_view name) {
 
 bool has_frame(const ir::Ret& r) { return r.arg_bytes + r.local_bytes != 0; }
 
-// Returns whether `ins`, which isn't a call or a jump, may write `r`.
-// `effects` gives a `Ret` no writes, so the writes of its teardown are
-// counted here.
-bool writes_itself(const ir::Type_instruction& ins, std::string_view r) {
-  const bool x = r == "X";
-  if (const auto* ret = as<ir::Ret>(ins)) {
-    // The teardown reads the frame through `(FP),Y` and carries FP's low
-    // byte in X, and it gives X back only when X holds a result's high
-    // byte.
-    return has_frame(*ret) && (!x || !ret->save_x);
-  }
-  return (effects(ins).writes & (x ? kLocX : kLocY)) != 0;
-}
-
 // Whether each function the unit defines may write X and Y by the time
 // it returns, once every function keeps its promise.
 using Summaries = std::map<std::string, std::array<bool, 2>, std::less<>>;
@@ -135,7 +121,7 @@ class Analysis {
         }
         continue;
       }
-      if (writes_itself(ins, r)) {
+      if ((effects(ins).writes & (r == "X" ? kLocX : kLocY)) != 0) {
         return true;
       }
     }

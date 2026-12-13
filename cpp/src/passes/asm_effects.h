@@ -32,12 +32,16 @@ struct Effects {
   // it writes them. A call, a tail call, and a return also read the
   // registers and the carry that pass an argument or a result
   // (`reg_args`, `save_a`, `save_x`, `save_y`, `save_c`), and a `Phi`
-  // reads its register sources.
+  // reads its register sources. A `Ret` with a frame and `save_x` also
+  // reads A, which its teardown pushes with X and whose pull sets N and
+  // Z last.
   Locs reads = 0;
   // The registers and flags the code writes. A `Call` writes every one
-  // but the registers it preserves (`call_preserves`). A `Jump`, a
-  // `Return`, and a `Ret` write none, since control leaves the function
-  // at them or goes to a label.
+  // but the registers it preserves (`call_preserves`). A `Ret` with a
+  // frame writes every one but those its teardown restores from the
+  // hardware stack and doesn't change again before the `RTS`. A `Jump`,
+  // a `Return`, and a `Ret` with no frame write none, since their code
+  // is a lone `JMP` or `RTS`.
   Locs writes = 0;
   // The registers that hold the value N and Z were last set from, such
   // as the register of a load, an ALU operation, or a compare with 0,

@@ -45,13 +45,23 @@ cpp/src/passes/asm_effects.h gives the registers and flags an IR
 instruction's emitted code reads and writes, and which register N and
 Z reflect. `kills_*`, `sets_flags`, `writes_*`, and `nz_from_after`
 are built on it. cpp/tests/test_asm_effects.cpp proves the table on
-the 371 forms the emitter accepts, for every starting state, by
+the 427 forms the emitter accepts, for every starting state, by
 running their code on a symbolic 6502 (cpp/tests/symbolic_6502.h)
 that executes `sim::Core`, the semantics `sim::Cpu` executes, on
 bytes whose bits are BDDs. No solver is involved, because a BDD is
 canonical, so equality and dependence are read off the diagrams.
 It also runs each form in `sim::Cpu` from 48 random states, which
 shows that every write and read the table claims happens.
+The forms include the 64 of `Ret` and `Return`, with each choice of
+the result's registers and carry, with no frame and with two frames.
+For a `Ret` with a frame, the table gives what its teardown leaves
+different for the caller, which is A, X, Y, and the flags, apart from
+those that hold the result. The proof takes FP to point into page 5 for these,
+since in a state with FP in page 1 the teardown's read of the frame
+could take the status it pushed. It refutes seven wrong tables for
+the teardown, such as one without the write of X.
+register_promises and nz_return take a teardown's writes and its N
+and Z from the table.
 About 35 asm passes take their register and flag facts from it, and
 their private predicates are gone. Moving asm_liveness's register
 reads and flag walks onto it dropped 804 `CMP #$00` and 48 `CPX #$00`
@@ -62,10 +72,11 @@ and writes, as `MemLoc`s. A location is an operand's byte, a byte the
 code reaches without naming it (FP, SSP, DPTR, a pointer's two bytes,
 and the byte at $80), the hardware stack, or the bytes a call may read
 or write. cpp/tests/test_memory_effects.cpp proves on the symbolic
-6502, for the 366 forms the emitter accepts, that the code writes no
+6502, for the 427 forms the emitter accepts, that the code writes no
 byte outside the listed writes and reads no byte outside the listed
 reads, with FP, SSP, DPTR, and the pointer at $80 holding $0100 to
-$FEFF. It refutes eleven tables that each miss a byte. The same file
+$FEFF. It refutes fifteen tables that each miss a byte, four of them
+for a frame teardown. The same file
 proves each answer of `may_alias` that two bytes are apart, or names
 the assumption behind it. The assumptions are that FP and SSP point at
 $0800 or above, that a frame and the bytes passed on the soft stack
@@ -92,8 +103,6 @@ Still to do in steps 2 and 3:
   `Compare(Pseudo, Pseudo)`, which the emitter rejects. Until then the
   register allocator and `apply_coloring` read registers with
   `operands_read_index_reg` and `index_reg_dead_before_allocation`.
-- `Ret`'s teardown, which overwrites X and Y and which the table and
-  its proof leave out, so register_promises counts it itself.
 - Passes that keep a rule of their own on purpose: short_jumps and
   `sets_up_y` model code size and setups, counter_to_index_reg treats
   `Ret`, `Return`, and the compound atoms as barriers, and

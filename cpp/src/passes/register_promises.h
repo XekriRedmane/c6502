@@ -19,8 +19,8 @@
 //   function reads at its entry or its exit. Each sequence leaves the
 //   carry as it was, and N and Z from A when A is live, so a carry
 //   return or an N and Z return (nz_return.h) keeps its flags. A frame
-//   teardown (`Ret`) writes X and Y, so a `Ret` is spelled out and the
-//   register comes back after it.
+//   teardown (`Ret`) writes X and Y unless they hold the result, so a
+//   `Ret` is spelled out and the register comes back after it.
 //
 // The pushed byte sits above the return address, so the runtime helpers
 // that find their caller's return address there (`inline_str_arg` and

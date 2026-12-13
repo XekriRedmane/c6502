@@ -167,19 +167,6 @@ std::vector<std::string> unused(const MemEffects& listed, sym::Machine& m,
   return out;
 }
 
-// The forms of `Ret`, whose code the proof runs up to its `RTS`.
-std::vector<ir::Type_instruction> rets() {
-  return {ir::Ret{.arg_bytes = 1, .local_bytes = 2},
-          ir::Ret{.arg_bytes = 2, .local_bytes = 0, .save_a = true},
-          ir::Ret{.arg_bytes = 0,
-                  .local_bytes = 4,
-                  .save_a = true,
-                  .save_x = true,
-                  .callee_saved_addrs = {0x90, 0x91},
-                  .save_c = true,
-                  .save_y = true}};
-}
-
 bool is_any(const MemEffects& e) {
   return e.reads == std::vector<MemLoc>{MemLoc{}} && e.writes == std::vector<MemLoc>{MemLoc{}};
 }
@@ -192,12 +179,8 @@ std::vector<std::string> prove(const std::string& code, const MemEffects& listed
 }
 
 std::vector<std::string> prove(const ir::Type_instruction& instr, const MemEffects& listed) {
-  std::optional<std::string> code = code_of(instr);
+  const std::optional<std::string> code = run_code(instr);
   REQUIRE(code.has_value());
-  if (isa<ir::Ret>(instr)) {
-    REQUIRE(code->back() == '\x60');
-    code->pop_back();
-  }
   return prove(*code, listed);
 }
 
@@ -222,19 +205,16 @@ TEST_CASE("memory effects: proven for every starting state of the emitted code")
   int proven = 0;
   int rejected = 0;
   std::vector<ir::Type_instruction> forms = instructions();
-  for (const auto& r : rets()) forms.push_back(r);
+  for (auto& r : returns()) forms.push_back(std::move(r));
   for (const ir::Type_instruction& instr : forms) {
     CAPTURE(name_of(instr));
     const MemEffects e = memory_effects(instr);
-    std::optional<std::string> code = code_of(instr);
+    const std::optional<std::string> code = run_code(instr);
     if (!code) {
       ++rejected;
+      CHECK_FALSE(is_return(instr));
       CHECK(is_any(e));
       continue;
-    }
-    if (isa<ir::Ret>(instr)) {
-      REQUIRE(code->back() == '\x60');
-      code->pop_back();
     }
     sym::Machine m(*code, kCode, true);
     std::vector<sym::Outcome> outcomes;
@@ -247,7 +227,7 @@ TEST_CASE("memory effects: proven for every starting state of the emitted code")
     const std::vector<std::string> wrong = refuted(e, m, outcomes);
     CHECK(wrong.empty());
     for (const std::string& w : wrong) MESSAGE(w);
-    if (!isa<ir::Ret>(instr)) {
+    if (!is_return(instr)) {
       const std::vector<std::string> loose = unused(e, m, outcomes);
       CHECK(loose.empty());
       for (const std::string& w : loose) MESSAGE(w);
@@ -277,6 +257,13 @@ TEST_CASE("memory effects: the proof refutes a table that misses a byte") {
   const auto byte = [](ir::Type_operand op) { return operand_loc(op); };
   const ir::Type_operand frame3 = ir::Frame{.offset = 3};
   const ir::Type_operand o = ir::Data{.name = "o", .offset = 0};
+  const ir::Type_instruction teardown =
+      ir::Ret{.arg_bytes = 1, .local_bytes = 3, .save_a = true, .callee_saved_addrs = {0x90}};
+  const MemEffects torn = memory_effects(teardown);
+  const auto without = [](std::vector<MemLoc> locs, const MemLoc& l) {
+    REQUIRE(std::erase(locs, l) == 1);
+    return locs;
+  };
   struct Mutant {
     const char* what;
     ir::Type_instruction instr;
@@ -311,6 +298,18 @@ TEST_CASE("memory effects: the proof refutes a table that misses a byte") {
                                      byte(ir::Data{.name = "FP", .offset = 0}),
                                      byte(ir::Data{.name = "FP", .offset = 1}),
                                      byte(ir::Stack{.offset = -4})}},
+      {.what = "a frame teardown listed without its write of SSP's high byte",
+       .instr = teardown,
+       .writes = without(torn.writes, byte(ir::Data{.name = "SSP", .offset = 1}))},
+      {.what = "a frame teardown listed without its restore of a callee-saved byte",
+       .instr = teardown,
+       .writes = without(torn.writes, byte(ir::ZP{.address = 0x90}))},
+      {.what = "a frame teardown listed without its read of the saved FP",
+       .instr = teardown,
+       .reads = without(torn.reads, byte(ir::Frame{.offset = 4}))},
+      {.what = "a frame teardown of a byte in A listed without its push",
+       .instr = teardown,
+       .writes = without(torn.writes, MemLoc{.kind = MemLoc::Kind::kHardwareStack})},
   };
   for (const Mutant& mutant : mutants) {
     const std::string what = mutant.what;

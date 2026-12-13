@@ -3,13 +3,12 @@
 #include <cstddef>
 #include <iterator>
 #include <optional>
-#include <type_traits>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
+#include "passes/known_state.h"
 
 namespace c6502::passes {
 
@@ -34,24 +33,6 @@ ir::Type_instruction step_of(bool increment, const ir::Type_operand& reg) {
     return ir::Inc{.dst = reg};
   }
   return ir::Dec{.dst = reg};
-}
-
-template <class T>
-concept HasOperandDst =
-    requires(const T& t) { t.dst; } &&
-    std::is_same_v<std::remove_cvref_t<decltype(std::declval<const T&>().dst)>,
-                   ir::Type_operand>;
-
-const ir::Type_operand* dst_of(const ir::Type_instruction& ins) {
-  return std::visit(
-      [](const auto& i) -> const ir::Type_operand* {
-        if constexpr (HasOperandDst<std::decay_t<decltype(i)>>) {
-          return &i.dst;
-        } else {
-          return nullptr;
-        }
-      },
-      ins);
 }
 
 struct Step {
@@ -89,89 +70,6 @@ bool is_transfer(const ir::Type_instruction* ins, bool (*src_test)(const ir::Typ
          is_reg(m->dst, dst_test);
 }
 
-bool is_indirect(const ir::Type_operand& op) {
-  return isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY, ir::Frame,
-             ir::Stack, ir::IndexedData>(op);
-}
-
-bool holds(const Instructions& instrs, std::size_t i, const ir::Type_operand& reg,
-           const ir::Type_operand& mem, const NameSet& unaliased,
-           const AsmContext& ctx) {
-  const bool is_y = is_reg(reg, [](const ir::Type_reg& r) { return isa<ir::Y>(r); });
-  const auto* mem_data = as<ir::Data>(mem);
-  const bool is_private = mem_data != nullptr && unaliased.contains(mem_data->name);
-  for (std::size_t k = i; k-- > 0;) {
-    const ir::Type_instruction& ins = instrs[k];
-    if (isa<ir::Label, ir::Jump, ir::Branch, ir::Return, ir::Ret, ir::Call,
-            ir::FunctionPrologue, ir::AllocateStack, ir::LoadAddress,
-            ir::DecimalArith>(ins)) {
-      return false;
-    }
-    if (const auto* m = as<ir::Mov>(ins);
-        m != nullptr && m->dst == reg && m->src == mem && !m->is_volatile) {
-      return true;
-    }
-    const ir::Type_operand* dst = dst_of(ins);
-    if ((is_y ? kills_y(ins) : kills_x(ins)) || (is_y && sets_up_y(ins)) ||
-        (dst != nullptr && *dst == reg)) {
-      return false;
-    }
-    if (dst == nullptr || isa<ir::Reg>(*dst)) {
-      continue;
-    }
-    if (is_indirect(*dst)) {
-      if (!is_private) {
-        return false;
-      }
-      const auto* indexed = as<ir::IndexedData>(*dst);
-      if (indexed != nullptr && indexed->name == mem_data->name) {
-        return false;
-      }
-      continue;
-    }
-    if (*dst == mem || may_alias(*dst, mem, ctx)) {
-      return false;
-    }
-  }
-  return false;
-}
-
-bool rewrite_index_steps(Instructions& instrs, const NameSet& unaliased,
-                         const AsmContext& ctx) {
-  bool changed = false;
-  std::size_t i = 0;
-  while (i + 3 < instrs.size()) {
-    const auto* load = as<ir::Mov>(instrs[i]);
-    const auto* move = as<ir::Mov>(instrs[i + 3]);
-    if (!(load != nullptr && !load->is_volatile && is_reg(load->dst, reg_is_a) &&
-          isa<ir::Data, ir::ZP>(load->src) && move != nullptr &&
-          is_reg(move->src, reg_is_a) && is_reg(move->dst, reg_is_index))) {
-      ++i;
-      continue;
-    }
-    const auto step = small_step(instrs[i + 1], instrs[i + 2]);
-    if (!step) {
-      ++i;
-      continue;
-    }
-    const ir::Type_operand reg = move->dst;
-    const ir::Type_operand mem = load->src;
-    const std::size_t after = i + 4;
-    if (!(holds(instrs, i, reg, mem, unaliased, ctx) && a_dead_at(instrs, after) &&
-          c_dead_at(instrs, after) && v_dead_at(instrs, after))) {
-      ++i;
-      continue;
-    }
-    Instructions steps(static_cast<std::size_t>(step->k), step_of(step->increment, reg));
-    instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(i),
-                 instrs.begin() + static_cast<std::ptrdiff_t>(i + 4));
-    instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(i), steps.begin(), steps.end());
-    changed = true;
-    ++i;
-  }
-  return changed;
-}
-
 void splice(Instructions& instrs, std::size_t begin, std::size_t end,
             Instructions replacement) {
   instrs.erase(instrs.begin() + static_cast<std::ptrdiff_t>(begin),
@@ -179,6 +77,43 @@ void splice(Instructions& instrs, std::size_t begin, std::size_t end,
   instrs.insert(instrs.begin() + static_cast<std::ptrdiff_t>(begin),
                 std::make_move_iterator(replacement.begin()),
                 std::make_move_iterator(replacement.end()));
+}
+
+// Rewrites `LDA M; CLC; ADC #k; TAX` (or `SEC; SBC #k`, or `TAY`) as k
+// `INX` (`DEX`, `INY`, `DEY`) when X already holds M, which
+// `KnownStateAnalysis` gives, and A, C, and V are dead after it.
+bool rewrite_index_steps(Instructions& instrs, const AsmContext& ctx) {
+  std::vector<std::pair<std::size_t, Instructions>> edits;
+  {
+    const KnownStateAnalysis known(instrs, KnownStateOptions{.ctx = &ctx});
+    std::size_t i = 0;
+    while (i + 3 < instrs.size()) {
+      const auto* load = as<ir::Mov>(instrs[i]);
+      const auto* move = as<ir::Mov>(instrs[i + 3]);
+      const auto step = small_step(instrs[i + 1], instrs[i + 2]);
+      if (!(load != nullptr && !load->is_volatile && is_reg(load->dst, reg_is_a) &&
+            isa<ir::Data, ir::ZP>(load->src) && move != nullptr &&
+            is_reg(move->src, reg_is_a) && is_reg(move->dst, reg_is_index) && step)) {
+        ++i;
+        continue;
+      }
+      const ir::Type_operand reg = move->dst;
+      const Locs held = isa<ir::X>(std::get<ir::Reg>(reg).reg) ? kLocX : kLocY;
+      const std::size_t after = i + 4;
+      if (!(known.holds(known.before(i), held, load->src) && a_dead_at(instrs, after) &&
+            c_dead_at(instrs, after) && v_dead_at(instrs, after))) {
+        ++i;
+        continue;
+      }
+      edits.emplace_back(i, Instructions(static_cast<std::size_t>(step->k),
+                                         step_of(step->increment, reg)));
+      i = after;
+    }
+  }
+  for (auto it = edits.rbegin(); it != edits.rend(); ++it) {
+    splice(instrs, it->first, it->first + 4, std::move(it->second));
+  }
+  return !edits.empty();
 }
 
 bool rewrite_steps_across_transfer(Instructions& instrs) {
@@ -336,11 +271,11 @@ bool rewrite_pm1_stores(Instructions& instrs) {
 
 asm_ast::Program apply_transfer_pm1_store(asm_ast::Program prog,
                                           const AsmContext& ctx) {
-  const NameSet unaliased = unreachable_by_pointer(prog);
+  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       rewrite_pm1_stores(fn->instructions);
-      rewrite_index_steps(fn->instructions, unaliased, ctx);
+      rewrite_index_steps(fn->instructions, inner);
       rewrite_steps_across_transfer(fn->instructions);
       rewrite_step_then_reload(fn->instructions);
     }

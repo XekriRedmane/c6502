@@ -12,6 +12,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/known_state.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -341,9 +342,14 @@ asm_ast::Program apply_carry_return_tails(asm_ast::Program prog) {
   });
 }
 
-asm_ast::Program apply_carry_const_fold(asm_ast::Program prog) {
-  return map_functions(std::move(prog), [](const InstrList& instrs, const ir::Function&) {
-    return fold_const_compares(instrs);
+asm_ast::Program apply_carry_const_fold(asm_ast::Program prog, UnchangedFunctions* unchanged) {
+  return rewrite_functions(std::move(prog), unchanged, [](ir::Function& fn) {
+    auto instrs = fold_const_compares(fn.instructions);
+    if (!instrs) {
+      return false;
+    }
+    fn.instructions = std::move(*instrs);
+    return true;
   });
 }
 

@@ -2,6 +2,7 @@
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -16,8 +17,11 @@ namespace c6502::passes {
 // `AND`, `ORA`, `EOR`, or `CMP` of A, which is rewritten only when the
 // store then goes. Reads are looked for past a branch out of the block.
 // `zp_slot_symbols`, which may be null, maps each slot symbol to its
-// zero-page address.
+// zero-page address. `unchanged`, when not null, holds the functions
+// that earlier runs with the same `ctx` and `zp_slot_symbols` left as
+// they were, which this run skips.
 asm_ast::Program apply_remat(asm_ast::Program prog, const AsmContext& ctx,
-                             const SymbolAddrs* zp_slot_symbols = nullptr);
+                             const SymbolAddrs* zp_slot_symbols = nullptr,
+                             UnchangedFunctions* unchanged = nullptr);
 
 }  // namespace c6502::passes

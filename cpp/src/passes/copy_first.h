@@ -2,6 +2,7 @@
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -11,7 +12,10 @@ namespace c6502::passes {
 // each op works on A alone (a shift or rotate of A, `CLC`, `SEC`, or an
 // `AND`, `ORA`, `EOR`, `ADC`, or `SBC` of a constant), no store
 // overlaps M or a store of the other group, and A, N, and Z are dead
-// after the last store. The statics come back unchanged.
-asm_ast::Program apply_copy_first(asm_ast::Program prog, const AsmContext& ctx);
+// after the last store. The statics come back unchanged. `unchanged`,
+// when not null, holds the functions that earlier runs with the same
+// `ctx` left as they were, which this run skips.
+asm_ast::Program apply_copy_first(asm_ast::Program prog, const AsmContext& ctx,
+                                  UnchangedFunctions* unchanged = nullptr);
 
 }  // namespace c6502::passes

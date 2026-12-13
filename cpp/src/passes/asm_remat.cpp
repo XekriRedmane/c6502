@@ -13,6 +13,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -301,13 +302,15 @@ const std::string& operand_name(const ir::Type_operand& op) {
 
 class Pass {
  public:
-  Pass(const ir::Program& prog, const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols)
+  // `proof_ctx` is `ctx` with the pointer proof of the program.
+  Pass(const AsmContext& ctx, const AsmContext& proof_ctx, const SymbolAddrs* zp_slot_symbols)
       : ctx_(ctx),
         slots_(zp_slot_symbols != nullptr ? *zp_slot_symbols : SymbolAddrs{}),
         runtime_(runtime_zp_addrs(ctx)),
-        proof_ctx_(ctx.with_pointer_proof(unreachable_by_pointer(prog))) {}
+        proof_ctx_(proof_ctx) {}
 
-  void rewrite_function(ir::Function& fn) const;
+  // Returns whether it changed `fn`.
+  bool rewrite_function(ir::Function& fn) const;
 
  private:
   void rewrite_uses(InstrVec& out, const std::string& fn_name) const;
@@ -679,23 +682,29 @@ InstrVec Pass::drop_dead_stage_dsts(InstrVec instrs) const {
   return out;
 }
 
-void Pass::rewrite_function(ir::Function& fn) const {
+bool Pass::rewrite_function(ir::Function& fn) const {
   InstrVec out = fn.instructions;
   rewrite_uses(out, fn.name);
-  fn.instructions = drop_dead_stage_dsts(std::move(out));
+  out = drop_dead_stage_dsts(std::move(out));
+  if (out == fn.instructions) {
+    return false;
+  }
+  fn.instructions = std::move(out);
+  return true;
 }
 
 }  // namespace
 
 asm_ast::Program apply_remat(asm_ast::Program prog, const AsmContext& ctx,
-                             const SymbolAddrs* zp_slot_symbols) {
-  const Pass pass(prog, ctx, zp_slot_symbols);
-  for (auto& tl : prog.top_level) {
-    if (auto* fn = as<ir::Function>(tl)) {
-      pass.rewrite_function(*fn);
-    }
-  }
-  return prog;
+                             const SymbolAddrs* zp_slot_symbols, UnchangedFunctions* unchanged) {
+  std::optional<Pass> pass;
+  return rewrite_functions(std::move(prog), ctx, unchanged,
+                           [&](ir::Function& fn, const AsmContext& proof_ctx) {
+                             if (!pass) {
+                               pass.emplace(ctx, proof_ctx, zp_slot_symbols);
+                             }
+                             return pass->rewrite_function(fn);
+                           });
 }
 
 }  // namespace c6502::passes

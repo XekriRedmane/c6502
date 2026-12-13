@@ -107,6 +107,7 @@
 #include "passes/tail_merge.h"
 #include "passes/transfer_past_branch.h"
 #include "passes/transfer_pm1_store.h"
+#include "passes/unchanged_functions.h"
 #include "passes/unreachable_drop.h"
 #include "passes/via_a_store_fold.h"
 #include "passes/volatile_void_read_cmp.h"
@@ -169,10 +170,16 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"redundant_store",
        [ctx](P p) { return apply_redundant_store_elimination(std::move(p), ctx); }},
       {"constant_store_order", [](P p) { return apply_constant_store_order(std::move(p)); }},
-      {"copy_first", [ctx](P p) { return apply_copy_first(std::move(p), ctx); }},
+      {"copy_first",
+       [ctx, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_copy_first(std::move(p), ctx, unchanged.get());
+       }},
       {"join_store",
        [ctx, slots](P p) { return apply_join_store(std::move(p), ctx, slots); }},
-      {"remat", [ctx, slots](P p) { return apply_remat(std::move(p), ctx, slots); }},
+      {"remat",
+       [ctx, slots, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_remat(std::move(p), ctx, slots, unchanged.get());
+       }},
       {"asm_dead_store",
        [ctx, slots](P p) { return apply_asm_dead_store(std::move(p), ctx, slots); }},
       {"loop_constant_a", [](P p) { return apply_loop_constant_a(std::move(p)); }},
@@ -195,14 +202,21 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"dec_branch_indirect_y_fold",
        [](P p) { return apply_dec_branch_indirect_y_fold(std::move(p)); }},
       {"mem_const_prop",
-       [ctx, slots](P p) { return apply_mem_const_prop(std::move(p), ctx, slots); }},
+       [ctx, slots, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_mem_const_prop(std::move(p), ctx, slots, unchanged.get());
+       }},
       {"const_arith_fold", [ctx](P p) { return apply_const_arith_fold(std::move(p), ctx); }},
       {"eor_cancel", [](P p) { return apply_eor_cancel(std::move(p)); }},
       {"label_offset_fold", [](P p) { return apply_label_offset_fold(std::move(p)); }},
       {"carry_recompute_drop",
-       [ctx, slots](P p) { return apply_carry_recompute_drop(std::move(p), ctx, slots); }},
+       [ctx, slots, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_carry_recompute_drop(std::move(p), ctx, slots, unchanged.get());
+       }},
       {"carry_return_tails", [](P p) { return apply_carry_return_tails(std::move(p)); }},
-      {"carry_const_fold", [](P p) { return apply_carry_const_fold(std::move(p)); }},
+      {"carry_const_fold",
+       [unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_carry_const_fold(std::move(p), unchanged.get());
+       }},
       {"carry_branch_fold",
        [ctx, slots](P p) { return apply_carry_branch_fold(std::move(p), ctx, slots); }},
       {"compare_unswap",
@@ -211,8 +225,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
       {"and_sign_bit_branch", [](P p) { return apply_and_sign_bit_branch(std::move(p)); }},
       {"self_store_drop", [](P p) { return apply_self_store_drop(std::move(p)); }},
       {"pointer_self_store_drop",
-       [ctx, zp_cells, zp_addrs](P p) {
-         return apply_pointer_self_store_drop(std::move(p), ctx, zp_addrs);
+       [ctx, zp_cells, zp_addrs, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_pointer_self_store_drop(std::move(p), ctx, zp_addrs, unchanged.get());
        }},
       {"redundant_compare",
        [ctx](P p) { return apply_redundant_compare(std::move(p), ctx); }},

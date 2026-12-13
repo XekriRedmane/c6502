@@ -54,6 +54,7 @@
 #include "passes/asm_operands.h"
 #include "passes/known_state.h"
 #include "passes/slot_prefix.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -129,7 +130,8 @@ std::optional<ir::Mov> reload(const ir::Function& fn, const LabelMap& labels, st
   return ir::Mov{.src = std::move(*through), .dst = ins->dst};
 }
 
-void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs, const AsmContext& ctx) {
+// Returns whether it changed `fn`.
+bool rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs, const AsmContext& ctx) {
   const auto& instrs = fn.instructions;
   // Both rewrites need a byte read or written through a pointer, and
   // most functions have none, which saves building the analysis.
@@ -140,7 +142,7 @@ void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs, const AsmCo
     });
   }
   if (!through_pointer) {
-    return;
+    return false;
   }
   const MayAliasOptions alias{.zp_slot_symbols = &zp_addrs};
   std::vector<ir::Type_instruction> out;
@@ -165,26 +167,25 @@ void rewrite_function(ir::Function& fn, const SymbolAddrs& zp_addrs, const AsmCo
   if (changed) {
     fn.instructions = std::move(out);
   }
+  return changed;
 }
 
 }  // namespace
 
 asm_ast::Program apply_pointer_self_store_drop(asm_ast::Program prog,
                                                const AsmContext& ctx,
-                                               const SymbolAddrs* zp_symbol_addrs) {
+                                               const SymbolAddrs* zp_symbol_addrs,
+                                               UnchangedFunctions* unchanged) {
   SymbolAddrs addrs = runtime_zp_addrs(ctx);
   if (zp_symbol_addrs != nullptr) {
     for (const auto& [name, addr] : *zp_symbol_addrs) {
       addrs[name] = addr;
     }
   }
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
-  for (auto& tl : prog.top_level) {
-    if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, addrs, inner);
-    }
-  }
-  return prog;
+  return rewrite_functions(std::move(prog), ctx, unchanged,
+                           [&](ir::Function& fn, const AsmContext& inner) {
+                             return rewrite_function(fn, addrs, inner);
+                           });
 }
 
 }  // namespace c6502::passes

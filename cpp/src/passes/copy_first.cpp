@@ -7,6 +7,7 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -138,7 +139,8 @@ std::optional<std::pair<std::vector<ir::Type_instruction>, std::size_t>> rewrite
   return std::make_pair(std::move(out), end);
 }
 
-void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
+// Returns whether it changed `fn`.
+bool rewrite_function(ir::Function& fn, const AsmContext& ctx) {
   const Instrs instrs = fn.instructions;
   const LabelMap labels(instrs);
   std::vector<ir::Type_instruction> out;
@@ -159,18 +161,17 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx) {
   if (changed) {
     fn.instructions = std::move(out);
   }
+  return changed;
 }
 
 }  // namespace
 
-asm_ast::Program apply_copy_first(asm_ast::Program prog, const AsmContext& ctx) {
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
-  for (auto& tl : prog.top_level) {
-    if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, inner);
-    }
-  }
-  return prog;
+asm_ast::Program apply_copy_first(asm_ast::Program prog, const AsmContext& ctx,
+                                  UnchangedFunctions* unchanged) {
+  return rewrite_functions(std::move(prog), ctx, unchanged,
+                           [](ir::Function& fn, const AsmContext& inner) {
+                             return rewrite_function(fn, inner);
+                           });
 }
 
 }  // namespace c6502::passes

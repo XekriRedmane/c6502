@@ -10,7 +10,6 @@
 #include <optional>
 #include <random>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 #include "asm_ast.h"
@@ -228,8 +227,9 @@ Locs locs_of(const std::vector<bool>& sources) {
 // it started, and `w` is in page 1 at SP or one of the three bytes
 // below it. Nothing after the code reads a byte there, so what it holds
 // is no effect of the code. A `Ret`'s teardown pushes the registers
-// and the status of the result there.
-bool pulled_back(const sym::Machine& m, const sym::Outcome& o, const sym::Write& w) {
+// and the status of the result there. Only the states in `assume` count.
+bool pulled_back(const sym::Machine& m, const sym::Outcome& o, const sym::Write& w,
+                 sym::Node assume) {
   sym::Bdd& d = sym::bdd();
   if (o.sp.b != m.start_sp().b) return false;
   sym::Node pushed = sym::kFalse;
@@ -238,28 +238,37 @@ bool pulled_back(const sym::Machine& m, const sym::Outcome& o, const sym::Write&
         ((sym::Word(m.start_sp()) - sym::Word(k)) & sym::Word(0xFF)) | sym::Word(0x100);
     pushed = d.or_(pushed, (w.addr == at).n);
   }
-  return d.and_(o.cond, d.not_(pushed)) == sym::kFalse;
+  return d.and_(assume, d.and_(o.cond, d.not_(pushed))) == sym::kFalse;
 }
 
-Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
+// Returns what `outcomes` prove in the states where `assume` holds, which
+// must name only bytes of memory. A register or flag is a dependence of
+// a bit `f` in those states exactly when it's in the support of
+// `assume` and `f`, since `assume` doesn't name it.
+Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes,
+             sym::Node assume = sym::kTrue) {
   sym::Bdd& d = sym::bdd();
   Proven out;
   const auto depends = [&](const std::vector<sym::Node>& bits) {
     Locs locs = 0;
-    for (const sym::Node n : bits) locs |= locs_of(m.depends_on(n));
+    for (const sym::Node n : bits) locs |= locs_of(m.depends_on(d.and_(assume, n)));
     return locs;
+  };
+  const auto assumed = [&](std::vector<sym::Node> bits) {
+    for (sym::Node& n : bits) n = d.and_(assume, n);
+    return bits;
   };
   // Each register's and flag's final bits as one function over every
   // way: the bit of the way whose condition holds.
   std::vector<sym::Node> merged[7];
   for (int i = 0; i < 7; ++i) {
     const Locs loc = kEach[i];
-    const auto start = bits_of(m.start_a(), m.start_x(), m.start_y(), m.start_p(), loc);
+    const auto start = assumed(bits_of(m.start_a(), m.start_x(), m.start_y(), m.start_p(), loc));
     merged[i].assign(start.size(), sym::kFalse);
     for (const sym::Outcome& o : outcomes) {
       const auto bits = bits_of(o.a, o.x, o.y, o.p, loc);
       for (std::size_t k = 0; k < bits.size(); ++k) {
-        merged[i][k] = d.or_(merged[i][k], d.and_(o.cond, bits[k]));
+        merged[i][k] = d.or_(merged[i][k], d.and_(d.and_(assume, o.cond), bits[k]));
       }
     }
     if (merged[i] != start) out.changed |= loc;
@@ -267,7 +276,7 @@ Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
   }
   for (const sym::Outcome& o : outcomes) {
     for (const sym::Write& w : o.writes) {
-      if (pulled_back(m, o, w)) continue;
+      if (pulled_back(m, o, w, assume)) continue;
       out.write_depends |= depends({w.addr.b.begin(), w.addr.b.end()}) |
                            depends({w.value.b.begin(), w.value.b.end()}) | depends({o.cond});
     }
@@ -277,6 +286,7 @@ Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes) {
   for (int r = 0; r < 3; ++r) {
     sym::Node zero = sym::kTrue;
     for (const sym::Node bit : merged[r]) zero = d.and_(zero, d.not_(bit));
+    zero = d.and_(assume, zero);
     if (n[0] == merged[r][7] && z[0] == zero) out.nz |= kEach[r];
   }
   return out;
@@ -313,37 +323,6 @@ Locs result_of(const ir::Type_instruction& instr) {
   return 0;
 }
 
-// Returns `outcomes` in the states where FP's high byte is $05, the page
-// `random_state` gives the frame. A frame teardown pushes the status and
-// then reads the frame through `(FP),Y`, and with FP in page 1 the read
-// could take the pushed status, which would make X and A depend on N,
-// Z, and V. FP points at the soft stack, which lies above page 1.
-std::vector<sym::Outcome> with_frame_in_page_5(sym::Machine& m, std::vector<sym::Outcome> outcomes) {
-  sym::Bdd& d = sym::bdd();
-  const sym::Byte fp_high = m.initial(sym::Word(static_cast<int>(kAddresses.at("FP") + 1)));
-  std::vector<std::int8_t> values(static_cast<std::size_t>(d.var_count()), -1);
-  for (int k = 0; k < 8; ++k) {
-    values[static_cast<std::size_t>(d.var_of(fp_high.b[k]))] = static_cast<std::int8_t>((0x05 >> k) & 1);
-  }
-  std::unordered_map<sym::Node, sym::Node> memo;
-  const auto fix = [&](auto& bits) {
-    for (sym::Node& n : bits.b) n = d.restrict(n, values, memo);
-  };
-  for (sym::Outcome& o : outcomes) {
-    o.cond = d.restrict(o.cond, values, memo);
-    fix(o.a);
-    fix(o.x);
-    fix(o.y);
-    fix(o.sp);
-    fix(o.p);
-    for (sym::Write& w : o.writes) {
-      fix(w.addr);
-      fix(w.value);
-    }
-  }
-  return outcomes;
-}
-
 // Returns what the symbolic runs of the code of `instr` prove, or none
 // when the emitter rejects `instr`. Throws `sym::Unsupported` when the
 // symbolic machine can't follow the code.
@@ -351,9 +330,18 @@ std::optional<Proven> prove(const ir::Type_instruction& instr) {
   const std::optional<std::string> code = run_code(instr);
   if (!code) return std::nullopt;
   sym::Machine m(*code, kCode);
-  std::vector<sym::Outcome> outcomes = m.run_all();
-  if (is_return(instr)) outcomes = with_frame_in_page_5(m, std::move(outcomes));
-  return prove(m, outcomes);
+  const std::vector<sym::Outcome> outcomes = m.run_all();
+  if (!is_return(instr)) return prove(m, outcomes);
+  // A frame teardown pushes the status and then reads the frame through
+  // `(FP),Y`. With FP in page 1 the read could take the pushed status,
+  // which would make X and A depend on N, Z, and V, so the proof takes
+  // FP at $0800 or above (`kSoftStackAboveZeroPage`), where a bit of
+  // FP's high byte from bit 3 up is set.
+  sym::Bdd& d = sym::bdd();
+  const sym::Byte fp_high = m.initial(sym::Word(static_cast<int>(kAddresses.at("FP") + 1)));
+  sym::Node above = sym::kFalse;
+  for (int k = 3; k < 8; ++k) above = d.or_(above, fp_high.b[k]);
+  return prove(m, outcomes, above);
 }
 
 // Returns the claims of `e` that `p` refutes. SP and memory aren't
@@ -385,8 +373,7 @@ std::vector<std::string> refuted(const Effects& e, const Proven& p) {
 TEST_CASE("effects: proven for every starting state of the emitted code") {
   // The symbolic machine starts with decimal mode clear, as the code
   // the compiler writes runs, and with SP and memory unknown. The code of
-  // a return is proven for the states with FP in page 5
-  // (`with_frame_in_page_5`).
+  // a return is proven for the states with FP at $0800 or above.
   int proven = 0;
   int rejected = 0;
   const std::vector<ir::Type_instruction> all = forms();

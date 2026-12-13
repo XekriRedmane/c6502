@@ -1,6 +1,8 @@
 #include "passes/known_state.h"
 
+#include <algorithm>
 #include <functional>
+#include <numeric>
 #include <set>
 #include <string>
 #include <utility>
@@ -35,6 +37,7 @@ int reg_index(Locs reg) { return reg == kLocA ? 0 : reg == kLocX ? 1 : 2; }
 namespace {
 
 constexpr Locs kRegs[3] = {kLocA, kLocX, kLocY};
+constexpr Locs kRegMask = kLocA | kLocX | kLocY;
 
 // The pair bit of two different registers.
 std::uint8_t pair(Locs r, Locs s) {
@@ -57,6 +60,97 @@ KnownByte imm_value(const ir::Type_operand& op, SymbolBytes& symbols) {
 }
 
 KnownState unreached() { return KnownState{}; }
+
+// Orders two operands of fact locations, for the order of
+// `KnownState::mem`.
+int compare_ops(const ir::Type_operand& a, const ir::Type_operand& b) {
+  if (a.index() != b.index()) {
+    return a.index() < b.index() ? -1 : 1;
+  }
+  const auto num = [](asdl::Int x, asdl::Int y) { return x < y ? -1 : x > y ? 1 : 0; };
+  const auto text = [](const std::string& x, const std::string& y) {
+    const int c = x.compare(y);
+    return c < 0 ? -1 : c > 0 ? 1 : 0;
+  };
+  switch (ir::kind(a)) {
+    case ir::Kind_operand::Data: {
+      const auto& x = std::get<ir::Data>(a);
+      const auto& y = std::get<ir::Data>(b);
+      const int c = text(x.name, y.name);
+      return c != 0 ? c : num(x.offset, y.offset);
+    }
+    case ir::Kind_operand::ZP: {
+      const auto& x = std::get<ir::ZP>(a);
+      const auto& y = std::get<ir::ZP>(b);
+      const int c = num(x.address, y.address);
+      return c != 0 ? c : num(x.offset, y.offset);
+    }
+    case ir::Kind_operand::Frame:
+      return num(std::get<ir::Frame>(a).offset, std::get<ir::Frame>(b).offset);
+    case ir::Kind_operand::Stack:
+      return num(std::get<ir::Stack>(a).offset, std::get<ir::Stack>(b).offset);
+    case ir::Kind_operand::Indirect:
+      return num(std::get<ir::Indirect>(a).offset, std::get<ir::Indirect>(b).offset);
+    case ir::Kind_operand::IndirectZp: {
+      const auto& x = std::get<ir::IndirectZp>(a);
+      const auto& y = std::get<ir::IndirectZp>(b);
+      const int c = num(x.address, y.address);
+      return c != 0 ? c : num(x.offset, y.offset);
+    }
+    case ir::Kind_operand::IndirectZpY:
+      return num(std::get<ir::IndirectZpY>(a).address, std::get<ir::IndirectZpY>(b).address);
+    case ir::Kind_operand::IndexedData: {
+      const auto& x = std::get<ir::IndexedData>(a);
+      const auto& y = std::get<ir::IndexedData>(b);
+      int c = text(x.name, y.name);
+      if (c == 0) c = num(x.offset, y.offset);
+      if (c == 0 && x.index.index() != y.index.index()) {
+        c = x.index.index() < y.index.index() ? -1 : 1;
+      }
+      return c;
+    }
+    default:
+      return 0;
+  }
+}
+
+// The register an access of `op` indexes by, or 0.
+Locs index_reg(const ir::Type_operand& op) {
+  if (const auto* d = as<ir::IndexedData>(op)) {
+    return loc_of(d->index);
+  }
+  return isa<ir::IndirectY, ir::IndirectZpY>(op) ? kLocY : 0;
+}
+
+// Returns whether code with the effects `e` and `me` may change which
+// byte `op` names, by writing its index register or a byte its address
+// is read from.
+bool moves(const ir::Type_operand& op, const Effects& e, const MemEffects& me,
+           const KnownStateOptions& o) {
+  if ((e.writes & index_reg(op)) != 0) {
+    return true;
+  }
+  for (const MemLoc& b : address_bytes(op)) {
+    for (const MemLoc& w : me.writes) {
+      if (may_alias(w, b.op, *o.ctx, o.alias)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+// Returns whether code with the effects `e` and `me` may change the
+// byte `op` names, or which byte it names.
+bool may_change(const ir::Type_operand& op, const Effects& e, const MemEffects& me,
+                const KnownStateOptions& o) {
+  for (const MemLoc& w : me.writes) {
+    if (may_alias(w, op, *o.ctx, o.alias)) {
+      return true;
+    }
+  }
+  return moves(op, e, me, o);
+}
 
 void forget(KnownState& s, Locs w) {
   for (const Locs r : kRegs) {
@@ -88,6 +182,19 @@ void forget(KnownState& s, Locs w) {
   if ((w & kLocV) != 0) {
     s.v = -1;
   }
+  if ((w & (kLocA | kLocC)) != 0) {
+    s.a_ff_if_cc = false;
+  }
+  for (MemFact& f : s.mem) {
+    f.regs &= static_cast<Locs>(~w);
+    if ((w & kLocNZ) != 0) {
+      f.nz = false;
+    }
+    if ((w & kLocC) != 0) {
+      f.carry = 0;
+      f.zero_if_cc = false;
+    }
+  }
 }
 
 // Sets a flag to `value`, and returns false when the state already
@@ -100,14 +207,25 @@ bool set_flag(std::int8_t& flag, int value) {
   return true;
 }
 
-// Adds the facts that follow from the others, such as the value of a
-// register equal to one of known value, or the N and Z of a known
-// value. Returns the state no path reaches when two facts contradict
-// each other.
-KnownState settle(KnownState s) {
-  if (!s.reached) {
-    return s;
+// Takes `b` into the value `into` of bytes known to be equal, and
+// returns false when the two are different constants. A constant wins
+// over a symbol's byte, since both hold.
+bool merge_value(KnownByte& into, KnownByte b) {
+  if (b == kUnknownByte || b == into) {
+    return true;
   }
+  if (into == kUnknownByte || (is_constant(b) && !is_constant(into))) {
+    into = b;
+    return true;
+  }
+  return !(is_constant(b) && is_constant(into));
+}
+
+// Adds the facts about the registers that follow from the others, such
+// as the value of a register equal to one of known value, or the N and
+// Z of a known value. Returns false when two facts contradict each
+// other.
+bool settle_registers(KnownState& s) {
   for (int round = 0; round < 2; ++round) {
     for (int i = 0; i < 3; ++i) {
       for (int j = i + 1; j < 3; ++j) {
@@ -120,7 +238,7 @@ KnownState settle(KnownState s) {
           } else if (bj == kUnknownByte) {
             bj = bi;
           } else if (bi != bj && is_constant(bi) && is_constant(bj)) {
-            return unreached();
+            return false;
           }
         } else if (bi != kUnknownByte && bi == bj) {
           s.same |= p;
@@ -154,11 +272,212 @@ KnownState settle(KnownState s) {
       continue;
     }
     if ((s.nz & kRegs[i]) != 0 && !(set_flag(s.n, b >> 7) && set_flag(s.z, b == 0))) {
-      return unreached();
+      return false;
     }
     if ((s.cmp & kRegs[i]) != 0 && !set_flag(s.z, b == s.cmp_k)) {
+      return false;
+    }
+  }
+  if (s.a_ff_if_cc) {
+    // A holds $FF if C is clear, so C is set if A holds anything else.
+    KnownByte& a = s.reg[0];
+    if (s.c == 0 && !merge_value(a, 0xFF)) {
+      return false;
+    }
+    if (is_constant(a) && a != 0xFF && !set_flag(s.c, 1)) {
+      return false;
+    }
+    if (s.c == 1 || a == 0xFF) {
+      s.a_ff_if_cc = false;
+    }
+  }
+  return true;
+}
+
+// Gathers the facts about memory into classes of bytes of one value,
+// gives each fact of a class everything known about the value, and
+// puts the facts in their order. Returns false when two facts
+// contradict each other.
+bool settle_memory(KnownState& s) {
+  std::vector<MemFact>& mem = s.mem;
+  const std::size_t n = mem.size();
+  if (n == 0) {
+    return true;
+  }
+  for (MemFact& f : mem) {
+    for (int i = 0; i < 3; ++i) {
+      for (int j = 0; j < 3; ++j) {
+        if (i != j && (f.regs & kRegs[i]) != 0 && (s.same & pair(kRegs[i], kRegs[j])) != 0) {
+          f.regs |= kRegs[j];
+        }
+      }
+    }
+  }
+  std::vector<std::size_t> parent(n);
+  std::iota(parent.begin(), parent.end(), std::size_t{0});
+  const auto root = [&](std::size_t i) {
+    while (parent[i] != i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  for (std::size_t i = 0; i < n; ++i) {
+    for (std::size_t j = i + 1; j < n; ++j) {
+      const MemFact& a = mem[i];
+      const MemFact& b = mem[j];
+      if ((a.cls != 0 && a.cls == b.cls) || (a.regs & b.regs) != 0 ||
+          (a.value != kUnknownByte && a.value == b.value)) {
+        parent[root(j)] = root(i);
+      }
+    }
+  }
+  struct Value {
+    KnownByte value = kUnknownByte;
+    Locs regs = 0;
+    bool nz = false;
+    std::uint8_t carry = 0;
+    bool carry_mixed = false;
+    bool zero_if_cc = false;
+    std::size_t size = 0;
+  };
+  std::vector<Value> values(n);
+  for (std::size_t i = 0; i < n; ++i) {
+    Value& v = values[root(i)];
+    const MemFact& f = mem[i];
+    ++v.size;
+    if (!merge_value(v.value, f.value)) {
+      return false;
+    }
+    v.regs |= f.regs;
+    v.nz = v.nz || f.nz;
+    v.zero_if_cc = v.zero_if_cc || f.zero_if_cc;
+    if (f.carry != 0) {
+      if (v.carry == 0) {
+        v.carry = f.carry;
+      } else if (v.carry != f.carry) {
+        v.carry_mixed = true;
+      }
+    }
+  }
+  for (std::size_t i = 0; i < n; ++i) {
+    if (root(i) != i) {
+      continue;
+    }
+    Value& v = values[i];
+    for (int r = 0; r < 3; ++r) {
+      if ((v.regs & kRegs[r]) != 0 && !merge_value(v.value, s.reg[r])) {
+        return false;
+      }
+    }
+    if (v.value != kUnknownByte) {
+      for (int r = 0; r < 3; ++r) {
+        if (s.reg[r] == v.value) {
+          v.regs |= kRegs[r];
+        }
+      }
+    }
+    for (int r = 0; r < 3; ++r) {
+      if ((v.regs & kRegs[r]) == 0) {
+        continue;
+      }
+      if (s.reg[r] == kUnknownByte || (is_constant(v.value) && !is_constant(s.reg[r]))) {
+        s.reg[r] = v.value;
+      }
+      for (int q = r + 1; q < 3; ++q) {
+        if ((v.regs & kRegs[q]) != 0) {
+          s.same |= pair(kRegs[r], kRegs[q]);
+        }
+      }
+    }
+    if ((v.regs & s.nz) != 0) {
+      v.nz = true;
+    }
+    if (v.nz) {
+      s.nz |= v.regs;
+    }
+    if (v.carry_mixed) {
+      v.carry = 0;
+    }
+    if (v.zero_if_cc) {
+      // The value is 0 if C is clear, so C is set if it's anything else.
+      if (s.c == 0 && !merge_value(v.value, 0)) {
+        return false;
+      }
+      if (is_constant(v.value) && v.value != 0 && !set_flag(s.c, 1)) {
+        return false;
+      }
+      if (s.c == 1 || v.value == 0) {
+        v.zero_if_cc = false;
+      }
+    }
+    if (is_constant(v.value)) {
+      if (v.nz && !(set_flag(s.n, v.value >> 7) && set_flag(s.z, v.value == 0))) {
+        return false;
+      }
+      if (v.carry != 0 && !set_flag(s.c, v.carry == kCarryBit7 ? v.value >> 7 : v.value & 1)) {
+        return false;
+      }
+    }
+  }
+  // Each fact with the root of its class, in the order of the facts'
+  // locations, without those that say nothing.
+  std::vector<std::pair<MemFact, std::size_t>> kept;
+  kept.reserve(n);
+  for (std::size_t i = 0; i < n; ++i) {
+    const std::size_t r = root(i);
+    const Value& v = values[r];
+    if (v.size == 1 && v.value == kUnknownByte && v.regs == 0 && !v.nz && v.carry == 0 && !v.zero_if_cc) {
+      continue;
+    }
+    MemFact f = std::move(mem[i]);
+    f.value = v.value;
+    f.regs = v.regs;
+    f.nz = v.nz;
+    f.carry = v.carry;
+    f.zero_if_cc = v.zero_if_cc;
+    kept.emplace_back(std::move(f), r);
+  }
+  std::sort(kept.begin(), kept.end(), [](const auto& a, const auto& b) {
+    return compare_ops(a.first.loc.op, b.first.loc.op) < 0;
+  });
+  if (kept.size() > kMaxMemFacts) {
+    kept.resize(kMaxMemFacts);
+  }
+  // Classes are numbered in the order of their first facts, and a class
+  // with one fact has none.
+  std::vector<std::size_t> count(n, 0);
+  for (const auto& [f, r] : kept) {
+    ++count[r];
+  }
+  std::vector<std::uint8_t> number(n, 0);
+  std::uint8_t next = 1;
+  mem.clear();
+  for (auto& [f, r] : kept) {
+    if (count[r] >= 2 && number[r] == 0) {
+      number[r] = next++;
+    }
+    f.cls = number[r];
+    mem.push_back(std::move(f));
+  }
+  return true;
+}
+
+// Adds the facts that follow from the others. Returns the state no path
+// reaches when two facts contradict each other.
+KnownState settle(KnownState s) {
+  if (!s.reached) {
+    return s;
+  }
+  // A round of the memory facts can add register facts, and the
+  // registers' round after it can join two classes.
+  for (int round = 0; round < 2; ++round) {
+    if (!settle_registers(s) || !settle_memory(s)) {
       return unreached();
     }
+  }
+  if (!settle_registers(s)) {
+    return unreached();
   }
   return s;
 }
@@ -175,6 +494,27 @@ void set_reg(KnownState& s, Locs reg, KnownByte b) { s.reg[reg_index(reg)] = b; 
 
 void set_reg(KnownState& s, Locs reg, int value) {
   s.reg[reg_index(reg)] = static_cast<KnownByte>(value & 0xFF);
+}
+
+// Returns the fact of `s` at `loc`, adding an empty one when there is
+// none. The facts are out of order until `settle`.
+MemFact& fact_at(KnownState& s, const MemLoc& loc) {
+  for (MemFact& f : s.mem) {
+    if (f.loc == loc) {
+      return f;
+    }
+  }
+  s.mem.push_back(MemFact{.loc = loc});
+  return s.mem.back();
+}
+
+const MemFact* fact_in(const KnownState& s, const MemLoc& loc) {
+  for (const MemFact& f : s.mem) {
+    if (f.loc == loc) {
+      return &f;
+    }
+  }
+  return nullptr;
 }
 
 // Adds what the code of a `Mov` writes, given the state `s` before it
@@ -216,6 +556,94 @@ void add_mov(KnownState& out, const ir::Mov& m, const Effects& e, const KnownSta
       out.same |= pair(kLocA, from);
     }
   }
+}
+
+// Adds what the code of a `Mov` that isn't volatile writes to memory or
+// loads from it, after the facts it may change are gone from `out`.
+void add_mov_memory(KnownState& out, const ir::Mov& m, const Effects& e, const MemEffects& me,
+                    SymbolBytes& symbols, const KnownStateOptions& o) {
+  if (m.src == m.dst) {
+    return;
+  }
+  const Locs d = loc_of(m.dst);
+  const Locs from = loc_of(m.src);
+  const bool immediate = isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(m.src);
+  const std::optional<MemLoc> src_loc = fact_loc(m.src);
+  // A load into a register, `LDA m`, or the load of a memory-to-memory
+  // move, `LDA m; STA n`, leaves the register holding the byte.
+  const Locs loaded = d != 0 ? d : (src_loc && (e.writes & kLocA) != 0 ? kLocA : 0);
+  if (src_loc && loaded != 0 && !may_change(m.src, e, me, o)) {
+    fact_at(out, *src_loc).regs |= loaded;
+  }
+  if (d != 0) {
+    return;
+  }
+  const std::optional<MemLoc> dst_loc = fact_loc(m.dst);
+  if (!dst_loc || moves(m.dst, e, me, o)) {
+    return;
+  }
+  // The registers that hold the stored value after the code.
+  Locs carriers = 0;
+  if (immediate || src_loc) {
+    carriers = e.writes & kLocA;
+  } else if (from != 0) {
+    carriers = static_cast<Locs>((from & ~e.writes) | (from != kLocA ? (e.writes & kLocA) : 0));
+  }
+  MemFact& f = fact_at(out, *dst_loc);
+  f.regs |= carriers;
+  if (immediate) {
+    f.value = imm_value(m.src, symbols);
+  }
+}
+
+// Returns the operand of the byte after the one `op` names, for the
+// second byte of a `LoadAddress`, or none.
+std::optional<ir::Type_operand> next_byte(const ir::Type_operand& op) {
+  switch (ir::kind(op)) {
+    case ir::Kind_operand::Data: {
+      const auto& d = std::get<ir::Data>(op);
+      return ir::Data{.name = d.name, .offset = d.offset + 1};
+    }
+    case ir::Kind_operand::ZP: {
+      const auto& z = std::get<ir::ZP>(op);
+      return ir::ZP{.address = z.address, .offset = z.offset + 1};
+    }
+    case ir::Kind_operand::Frame:
+      return ir::Frame{.offset = std::get<ir::Frame>(op).offset + 1};
+    case ir::Kind_operand::Stack:
+      return ir::Stack{.offset = std::get<ir::Stack>(op).offset + 1};
+    default:
+      return std::nullopt;
+  }
+}
+
+// `LDA #<(name+off); STA lo; LDA #>(name+off); STA hi`.
+void add_load_address(KnownState& out, const ir::LoadAddress& l, const Effects& e,
+                      const MemEffects& me, SymbolBytes& symbols, const KnownStateOptions& o) {
+  const auto* src = as<ir::Data>(l.src);
+  if (src == nullptr) {
+    return;
+  }
+  const KnownByte lo = symbols.intern(ir::ImmLabelLow{.name = src->name, .offset = src->offset});
+  const KnownByte hi = symbols.intern(ir::ImmLabelHigh{.name = src->name, .offset = src->offset});
+  set_reg(out, kLocA, hi);
+  const std::optional<ir::Type_operand> dst_hi = next_byte(l.dst);
+  if (!dst_hi) {
+    return;
+  }
+  const std::optional<MemLoc> lo_loc = fact_loc(l.dst);
+  const std::optional<MemLoc> hi_loc = fact_loc(*dst_hi);
+  if (!lo_loc || !hi_loc || moves(l.dst, e, me, o) || moves(*dst_hi, e, me, o)) {
+    return;
+  }
+  // The store of the high byte comes after that of the low byte, so the
+  // low byte keeps its value unless the two are one byte.
+  if (!(*lo_loc == *hi_loc) && !may_alias(*hi_loc, l.dst, *o.ctx, o.alias)) {
+    fact_at(out, *lo_loc).value = lo;
+  }
+  MemFact& f = fact_at(out, *hi_loc);
+  f.value = hi;
+  f.regs |= kLocA;
 }
 
 std::optional<int> imm_byte(const ir::Type_operand& op) {
@@ -263,34 +691,88 @@ void add_logic(KnownState& out, Locs dst, const ir::Type_operand& src, ir::Kind_
   set_reg(out, kLocA, kind == K::And ? (*a & *k) : kind == K::Or ? (*a | *k) : (*a ^ *k));
 }
 
-void add_shift(KnownState& out, const ir::Type_operand& dst, ir::Kind_instruction kind,
-               const KnownState& s) {
+// Returns the result of a shift or rotate of `v`, and its carry out,
+// when the carry in `c` is known or not needed.
+std::optional<std::pair<int, int>> shifted_value(int v, ir::Kind_instruction kind, int c) {
   using K = ir::Kind_instruction;
-  const std::optional<int> a = constant_of(s, kLocA);
-  if (loc_of(dst) != kLocA || !a) {
-    return;
-  }
   const bool rotate = kind == K::RotateLeft || kind == K::RotateRight;
-  if (rotate && s.c < 0) {
+  if (rotate && c < 0) {
+    return std::nullopt;
+  }
+  const int in = rotate ? c : 0;
+  if (kind == K::ArithmeticShiftLeft || kind == K::RotateLeft) {
+    return std::pair{((v << 1) | in) & 0xFF, v >> 7};
+  }
+  return std::pair{(v >> 1) | (in << 7), v & 1};
+}
+
+void add_shift(KnownState& out, const ir::Type_operand& dst, ir::Kind_instruction kind,
+               const KnownState& s, const Effects& e, const MemEffects& me,
+               const KnownStateOptions& o) {
+  using K = ir::Kind_instruction;
+  if (loc_of(dst) == kLocA) {
+    if (const std::optional<int> a = constant_of(s, kLocA)) {
+      if (const auto r = shifted_value(*a, kind, s.c)) {
+        set_reg(out, kLocA, r->first);
+        out.c = static_cast<std::int8_t>(r->second);
+      }
+    }
+    // C holds a bit of the value A held, which the bytes of A's class
+    // still hold.
+    const std::uint8_t bit =
+        kind == K::ArithmeticShiftLeft || kind == K::RotateLeft ? kCarryBit7 : kCarryBit0;
+    for (const MemFact& g : s.mem) {
+      if ((g.regs & kLocA) != 0) {
+        for (MemFact& f : out.mem) {
+          if (f.loc == g.loc) {
+            f.carry = bit;
+          }
+        }
+      }
+    }
     return;
   }
-  const int in = rotate ? s.c : 0;
-  if (kind == K::ArithmeticShiftLeft || kind == K::RotateLeft) {
-    set_reg(out, kLocA, (*a << 1) | in);
-    out.c = static_cast<std::int8_t>(*a >> 7);
-  } else {
-    set_reg(out, kLocA, (*a >> 1) | (in << 7));
-    out.c = static_cast<std::int8_t>(*a & 1);
+  if (o.ctx == nullptr) {
+    return;
+  }
+  const std::optional<MemLoc> loc = fact_loc(dst);
+  if (!loc || moves(dst, e, me, o)) {
+    return;
+  }
+  MemFact& f = fact_at(out, *loc);
+  // A shift of a `Frame` or `Stack` byte goes through A, and the `LDY`
+  // of the store sets N and Z after it.
+  f.nz = !isa<ir::Frame, ir::Stack>(dst);
+  const MemFact* old = fact_in(s, *loc);
+  if (old != nullptr && is_constant(old->value)) {
+    if (const auto r = shifted_value(old->value, kind, s.c)) {
+      f.value = static_cast<KnownByte>(r->first);
+      out.c = static_cast<std::int8_t>(r->second);
+    }
   }
 }
 
-void add_step(KnownState& out, const ir::Type_operand& dst, int by, const KnownState& s) {
+void add_step(KnownState& out, const ir::Type_operand& dst, int by, const KnownState& s,
+              const Effects& e, const MemEffects& me, const KnownStateOptions& o) {
   const Locs r = loc_of(dst);
-  if (r != kLocX && r != kLocY) {
+  if (r == kLocX || r == kLocY) {
+    if (const std::optional<int> v = constant_of(s, r)) {
+      set_reg(out, r, *v + by);
+    }
     return;
   }
-  if (const std::optional<int> v = constant_of(s, r)) {
-    set_reg(out, r, *v + by);
+  if (r != 0 || o.ctx == nullptr) {
+    return;
+  }
+  const std::optional<MemLoc> loc = fact_loc(dst);
+  if (!loc || moves(dst, e, me, o)) {
+    return;
+  }
+  MemFact& f = fact_at(out, *loc);
+  f.nz = true;
+  const MemFact* old = fact_in(s, *loc);
+  if (old != nullptr && is_constant(old->value)) {
+    f.value = static_cast<KnownByte>((old->value + by) & 0xFF);
   }
 }
 
@@ -307,36 +789,100 @@ void add_compare(KnownState& out, const ir::Compare& c, const KnownState& s) {
   }
 }
 
+// Forgets every fact about a byte that code with the effects `e` and
+// `me` may write, or whose address it may change.
+void forget_memory(KnownState& out, const Effects& e, const MemEffects& me,
+                   const KnownStateOptions& o) {
+  std::erase_if(out.mem, [&](const MemFact& f) { return may_change(f.loc.op, e, me, o); });
+}
+
 }  // namespace
+
+std::optional<MemLoc> fact_loc(const ir::Type_operand& op) {
+  if (!isa<ir::Data, ir::ZP, ir::Frame, ir::Stack, ir::Indirect, ir::IndirectY, ir::IndirectZp,
+           ir::IndirectZpY, ir::IndexedData>(op)) {
+    return std::nullopt;
+  }
+  return operand_loc(op);
+}
+
+const MemFact* find_fact(const KnownState& s, const ir::Type_operand& op) {
+  if (!s.reached || s.mem.empty()) {
+    return nullptr;
+  }
+  const std::optional<MemLoc> loc = fact_loc(op);
+  return loc ? fact_in(s, *loc) : nullptr;
+}
 
 KnownState entry_state() { return KnownState{.reached = true}; }
 
 KnownState transfer(const ir::Type_instruction& instr, const KnownState& s, SymbolBytes& symbols,
                     const KnownStateOptions& options) {
+  const MemEffects me = options.ctx != nullptr ? memory_effects(instr) : MemEffects{};
+  return transfer(instr, effects(instr), me, s, symbols, options);
+}
+
+KnownState transfer(const ir::Type_instruction& instr, const Effects& e, const MemEffects& me,
+                    const KnownState& s, SymbolBytes& symbols, const KnownStateOptions& options) {
   if (!s.reached) {
     return s;
   }
-  const Effects e = effects(instr);
   if (e.reads == kLocAll) {
     // A form the emitter rejects.
     return entry_state();
   }
   KnownState out = s;
   forget(out, e.writes);
+  if (options.ctx == nullptr) {
+    out.mem.clear();
+  } else {
+    forget_memory(out, e, me, options);
+  }
   if ((e.writes & kLocNZ) != 0) {
     out.nz = e.nz;
   }
   using K = ir::Kind_instruction;
   const K kind = ir::kind(instr);
   switch (kind) {
-    case K::Mov:
-      add_mov(out, std::get<ir::Mov>(instr), e, s, symbols);
+    case K::Mov: {
+      const auto& m = std::get<ir::Mov>(instr);
+      add_mov(out, m, e, s, symbols);
+      if (options.ctx == nullptr) {
+        break;
+      }
+      if (m.is_volatile) {
+        for (const ir::Type_operand* op : {&m.src, &m.dst}) {
+          std::erase_if(out.mem, [&](const MemFact& f) {
+            return may_alias(f.loc, *op, *options.ctx, options.alias);
+          });
+        }
+      } else {
+        add_mov_memory(out, m, e, me, symbols, options);
+      }
+      break;
+    }
+    case K::LoadAddress:
+      if (options.ctx != nullptr) {
+        add_load_address(out, std::get<ir::LoadAddress>(instr), e, me, symbols, options);
+      } else if (const auto* src = as<ir::Data>(std::get<ir::LoadAddress>(instr).src)) {
+        set_reg(out, kLocA, symbols.intern(ir::ImmLabelHigh{.name = src->name, .offset = src->offset}));
+      }
       break;
     case K::Add:
       add_arith(out, std::get<ir::Add>(instr).src, false, s);
       break;
     case K::Sub:
       add_arith(out, std::get<ir::Sub>(instr).src, true, s);
+      if (imm_byte(std::get<ir::Sub>(instr).src) == 0) {
+        // `SBC #0` clears C only when C was clear and A held 0, and A then
+        // holds $FF.
+        out.a_ff_if_cc = true;
+        for (const MemFact& g : s.mem) {
+          if ((g.regs & kLocA) != 0) {
+            fact_at(out, g.loc).zero_if_cc = true;
+          }
+        }
+      }
       break;
     case K::And: {
       const auto& a = std::get<ir::And>(instr);
@@ -357,22 +903,22 @@ KnownState transfer(const ir::Type_instruction& instr, const KnownState& s, Symb
       add_compare(out, std::get<ir::Compare>(instr), s);
       break;
     case K::Inc:
-      add_step(out, std::get<ir::Inc>(instr).dst, 1, s);
+      add_step(out, std::get<ir::Inc>(instr).dst, 1, s, e, me, options);
       break;
     case K::Dec:
-      add_step(out, std::get<ir::Dec>(instr).dst, -1, s);
+      add_step(out, std::get<ir::Dec>(instr).dst, -1, s, e, me, options);
       break;
     case K::ArithmeticShiftLeft:
-      add_shift(out, std::get<ir::ArithmeticShiftLeft>(instr).dst, kind, s);
+      add_shift(out, std::get<ir::ArithmeticShiftLeft>(instr).dst, kind, s, e, me, options);
       break;
     case K::LogicalShiftRight:
-      add_shift(out, std::get<ir::LogicalShiftRight>(instr).dst, kind, s);
+      add_shift(out, std::get<ir::LogicalShiftRight>(instr).dst, kind, s, e, me, options);
       break;
     case K::RotateLeft:
-      add_shift(out, std::get<ir::RotateLeft>(instr).dst, kind, s);
+      add_shift(out, std::get<ir::RotateLeft>(instr).dst, kind, s, e, me, options);
       break;
     case K::RotateRight:
-      add_shift(out, std::get<ir::RotateRight>(instr).dst, kind, s);
+      add_shift(out, std::get<ir::RotateRight>(instr).dst, kind, s, e, me, options);
       break;
     case K::SetCarry:
       out.c = 1;
@@ -389,7 +935,7 @@ KnownState transfer(const ir::Type_instruction& instr, const KnownState& s, Symb
     default:
       break;
   }
-  return settle(out);
+  return settle(std::move(out));
 }
 
 KnownState refine(const KnownState& s, const ir::Type_condition& cond, bool taken) {
@@ -455,8 +1001,17 @@ KnownState refine(const KnownState& s, const ir::Type_condition& cond, bool take
         b = want;
       }
     }
+    // So does every byte N and Z came from.
+    for (MemFact& f : out.mem) {
+      if (f.nz) {
+        if (is_constant(f.value) && f.value != 0) {
+          return unreached();
+        }
+        f.value = 0;
+      }
+    }
   }
-  return settle(out);
+  return settle(std::move(out));
 }
 
 KnownState join(const KnownState& s, const KnownState& t) {
@@ -481,12 +1036,50 @@ KnownState join(const KnownState& s, const KnownState& t) {
     out.cmp = s.cmp & t.cmp;
     out.cmp_k = s.cmp_k;
   }
-  return settle(out);
+  out.a_ff_if_cc = s.a_ff_if_cc && t.a_ff_if_cc;
+  // Both lists are in the order of their locations. Two bytes are of one
+  // class in the join when they are of one class in both states.
+  std::vector<std::pair<std::uint8_t, std::uint8_t>> classes;
+  std::size_t j = 0;
+  for (const MemFact& f : s.mem) {
+    while (j < t.mem.size() && compare_ops(t.mem[j].loc.op, f.loc.op) < 0) {
+      ++j;
+    }
+    if (j == t.mem.size() || !(t.mem[j].loc == f.loc)) {
+      continue;
+    }
+    const MemFact& g = t.mem[j];
+    MemFact h{.loc = f.loc};
+    h.value = f.value == g.value ? f.value : kUnknownByte;
+    h.regs = f.regs & g.regs;
+    h.nz = f.nz && g.nz;
+    h.carry = f.carry == g.carry ? f.carry : 0;
+    h.zero_if_cc = f.zero_if_cc && g.zero_if_cc;
+    if (f.cls != 0 && g.cls != 0) {
+      const std::pair<std::uint8_t, std::uint8_t> key{f.cls, g.cls};
+      auto it = std::find(classes.begin(), classes.end(), key);
+      if (it == classes.end()) {
+        classes.push_back(key);
+        it = classes.end() - 1;
+      }
+      h.cls = static_cast<std::uint8_t>(it - classes.begin() + 1);
+    }
+    out.mem.push_back(std::move(h));
+  }
+  return settle(std::move(out));
 }
 
 KnownStateAnalysis::KnownStateAnalysis(Instrs instrs, KnownStateOptions options)
     : instrs_(instrs), options_(options), before_(instrs.size()) {
   const std::size_t n = instrs.size();
+  effects_.reserve(n);
+  memory_.resize(n);
+  for (std::size_t i = 0; i < n; ++i) {
+    effects_.push_back(effects(instrs[i]));
+    if (options_.ctx != nullptr) {
+      memory_[i] = memory_effects(instrs[i]);
+    }
+  }
   const LabelMap labels(instrs);
   // The labels that a jump table or an operand names, which control can
   // reach from anywhere.
@@ -521,10 +1114,20 @@ KnownStateAnalysis::KnownStateAnalysis(Instrs instrs, KnownStateOptions options)
   }
   // `into` only loses facts from one sweep to the next, so the sweeps
   // end. In the last sweep no way into a label adds to what `into`
-  // holds, so the state at each label holds on every way into it.
+  // holds, so the state at each label holds on every way into it. The
+  // sweeps stop at a limit all the same, and the labels then start with
+  // nothing known, which holds on every way into them.
+  constexpr int kMaxSweeps = 64;
   bool changed = true;
-  while (changed) {
+  for (int sweep = 0; changed; ++sweep) {
     changed = false;
+    if (sweep == kMaxSweeps) {
+      for (std::size_t i = 0; i < n; ++i) {
+        if (isa<ir::Label>(instrs[i])) {
+          into[i] = entry_state();
+        }
+      }
+    }
     const auto send = [&](long to, const KnownState& s) {
       if (to < 0) {
         return;
@@ -551,8 +1154,11 @@ KnownStateAnalysis::KnownStateAnalysis(Instrs instrs, KnownStateOptions options)
       } else if (isa<ir::Return, ir::Ret, ir::JumpTable, ir::JumpIndirect>(ins)) {
         cur = unreached();
       } else {
-        cur = transfer(ins, cur, symbols_, options_);
+        cur = transfer(ins, effects_[i], memory_[i], cur, symbols_, options_);
       }
+    }
+    if (sweep >= kMaxSweeps) {
+      break;
     }
   }
 }
@@ -566,7 +1172,7 @@ KnownState KnownStateAnalysis::after(std::size_t i) const {
   if (isa<ir::Jump, ir::Return, ir::Ret, ir::JumpTable, ir::JumpIndirect>(ins)) {
     return unreached();
   }
-  return transfer(ins, s, symbols_, options_);
+  return transfer(ins, effects_[i], memory_[i], s, symbols_, options_);
 }
 
 KnownState KnownStateAnalysis::taken(std::size_t i) const {
@@ -612,7 +1218,67 @@ bool KnownStateAnalysis::holds(const KnownState& s, Locs reg, const ir::Type_ope
   if (isa<ir::ImmLabelLow, ir::ImmLabelHigh>(op)) {
     return b != kUnknownByte && b == symbols_.find(op);
   }
-  return false;
+  const MemFact* f = find_fact(s, op);
+  return f != nullptr && (f->regs & reg) != 0;
+}
+
+std::optional<ir::Type_operand> KnownStateAnalysis::mem_value(const KnownState& s,
+                                                              const ir::Type_operand& byte) const {
+  const MemFact* f = find_fact(s, byte);
+  if (f == nullptr || f->value == kUnknownByte) {
+    return std::nullopt;
+  }
+  if (is_constant(f->value)) {
+    return ir::Imm{.value = f->value};
+  }
+  return symbols_.operand(f->value);
+}
+
+bool KnownStateAnalysis::mem_holds(const KnownState& s, const ir::Type_operand& byte,
+                                   const ir::Type_operand& op) const {
+  const MemFact* f = find_fact(s, byte);
+  if (f == nullptr) {
+    return false;
+  }
+  if (const Locs r = loc_of(op); r != 0) {
+    return (f->regs & r) != 0;
+  }
+  if (const std::optional<int> k = imm_byte(op)) {
+    return f->value == *k;
+  }
+  if (isa<ir::ImmLabelLow, ir::ImmLabelHigh>(op)) {
+    return f->value != kUnknownByte && f->value == symbols_.find(op);
+  }
+  const MemFact* g = find_fact(s, op);
+  if (g == nullptr) {
+    return false;
+  }
+  return g == f || (f->cls != 0 && f->cls == g->cls);
+}
+
+std::vector<ir::Type_operand> KnownStateAnalysis::same_bytes(const KnownState& s,
+                                                             const ir::Type_operand& byte) const {
+  std::vector<ir::Type_operand> out;
+  const MemFact* f = find_fact(s, byte);
+  if (f == nullptr || f->cls == 0) {
+    return out;
+  }
+  for (const MemFact& g : s.mem) {
+    if (&g != f && g.cls == f->cls) {
+      out.push_back(g.loc.op);
+    }
+  }
+  return out;
+}
+
+bool KnownStateAnalysis::nz_from(const KnownState& s, const ir::Type_operand& byte) const {
+  const MemFact* f = find_fact(s, byte);
+  return f != nullptr && f->nz;
+}
+
+std::uint8_t KnownStateAnalysis::carry_bit(const KnownState& s, const ir::Type_operand& byte) const {
+  const MemFact* f = find_fact(s, byte);
+  return f != nullptr ? f->carry : 0;
 }
 
 }  // namespace c6502::passes

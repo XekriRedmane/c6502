@@ -40,6 +40,7 @@
 #include "asm_ast.h"
 #include "doctest.h"
 #include "emitted_forms.h"
+#include "memory_addresses.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "symbolic_6502.h"
@@ -48,6 +49,7 @@ namespace ir = c6502::asm_ast;
 namespace sym = c6502::symbolic;
 using namespace c6502::passes;
 using namespace c6502::emitted_forms;
+using namespace c6502::memory_addresses;
 using c6502::asdl::as;
 using c6502::asdl::isa;
 
@@ -64,64 +66,16 @@ class Addresses {
  public:
   explicit Addresses(sym::Machine& m) : m_(m) {}
 
-  // The two bytes at `z` and `z+1` in page 0, the way `(zp),Y` reads a
-  // pointer.
-  sym::Word pointer(c6502::asdl::Int z) {
-    const sym::Byte lo = m_.initial(sym::Word(static_cast<int>(z & 0xFF)));
-    const sym::Byte hi = m_.initial(sym::Word(static_cast<int>((z + 1) & 0xFF)));
-    return sym::Word(lo) | (sym::Word(hi) << 8);
-  }
-
-  static sym::Word constant(c6502::asdl::Int v) { return sym::Word(static_cast<int>(v & 0xFFFF)); }
-
-  // Returns the address of the byte the operand names, or none for an
-  // operand that names no byte.
+  // Returns the address of the byte the operand names in the starting
+  // state, or none for an operand that names no byte.
   std::optional<sym::Word> of(const ir::Type_operand& op) {
-    const auto symbol = [](const std::string& name) { return kAddresses.at(name); };
-    switch (ir::kind(op)) {
-      case ir::Kind_operand::Data: {
-        const auto& d = std::get<ir::Data>(op);
-        return constant(symbol(d.name) + d.offset);
-      }
-      case ir::Kind_operand::ZP: {
-        const auto& z = std::get<ir::ZP>(op);
-        return constant(z.address + z.offset);
-      }
-      case ir::Kind_operand::Frame:
-        return pointer(symbol("FP")) + constant(std::get<ir::Frame>(op).offset);
-      case ir::Kind_operand::Stack:
-        return pointer(symbol("SSP")) + constant(std::get<ir::Stack>(op).offset);
-      case ir::Kind_operand::Indirect:
-        return pointer(symbol("DPTR")) + constant(std::get<ir::Indirect>(op).offset);
-      case ir::Kind_operand::IndirectY:
-        return pointer(symbol("DPTR")) + sym::Word(m_.start_y());
-      case ir::Kind_operand::IndirectZp: {
-        const auto& p = std::get<ir::IndirectZp>(op);
-        return pointer(p.address) + constant(p.offset);
-      }
-      case ir::Kind_operand::IndirectZpY:
-        return pointer(std::get<ir::IndirectZpY>(op).address) + sym::Word(m_.start_y());
-      case ir::Kind_operand::IndexedData: {
-        const auto& x = std::get<ir::IndexedData>(op);
-        const sym::Byte& index = isa<ir::X>(x.index) ? m_.start_x() : m_.start_y();
-        return constant(symbol(x.name) + x.offset) + sym::Word(index);
-      }
-      default:
-        return std::nullopt;
-    }
+    return address_of(op, start(), m_.start_x(), m_.start_y());
   }
 
   // Returns the states in which FP, SSP, DPTR, and the pointer at $80
   // hold an address from $0100 to $FEFF, the first condition at the top
   // of this file.
-  sym::Node assumption() {
-    sym::Bdd& d = sym::bdd();
-    sym::Node out = sym::kTrue;
-    for (const char* name : {"SSP", "FP", "DPTR"}) {
-      out = d.and_(out, sane(kAddresses.at(name)));
-    }
-    return d.and_(out, sane(0x80));
-  }
+  sym::Node assumption() { return sane_pointers(start()); }
 
   // Returns the states in which the location `loc` names the byte at
   // `addr`.
@@ -157,12 +111,8 @@ class Addresses {
   }
 
  private:
-  // Returns the states in which the pointer at `z` is from $0100 to
-  // $FEFF.
-  sym::Node sane(c6502::asdl::Int z) {
-    const sym::Byte hi = m_.initial(sym::Word(static_cast<int>((z + 1) & 0xFF)));
-    sym::Bdd& d = sym::bdd();
-    return d.and_(d.not_((sym::Word(hi) == sym::Word(0)).n), d.not_((sym::Word(hi) == sym::Word(0xFF)).n));
+  Reader start() {
+    return [this](const sym::Word& addr) { return m_.initial(addr); };
   }
 
   sym::Machine& m_;
@@ -377,25 +327,6 @@ TEST_CASE("memory effects: the proof refutes a table that misses a byte") {
 
 namespace {
 
-// Returns the convention that keeps two byte operands apart when their
-// addresses can be equal, or null when none does.
-const char* assumption(const ir::Type_operand& a, const ir::Type_operand& b) {
-  for (const auto& [p, q] : {std::pair{&a, &b}, std::pair{&b, &a}}) {
-    const auto* d = as<ir::Data>(*q);
-    const bool zero_page = isa<ir::ZP>(*q) || (d != nullptr && is_zp_symbol(d->name));
-    if (isa<ir::Frame, ir::Stack>(*p) && zero_page) {
-      return "FP and SSP point into the soft stack, at $0800 or above";
-    }
-    if (isa<ir::Frame>(*p) && isa<ir::Stack>(*q)) {
-      return "a frame's bytes and the bytes passed on the soft stack are apart";
-    }
-    if (isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(*p) && zero_page) {
-      return "no pointer points into the register allocator's pool or at the runtime's bytes";
-    }
-  }
-  return nullptr;
-}
-
 std::vector<ir::Type_operand> byte_operands() {
   std::vector<ir::Type_operand> out;
   for (const ir::Type_operand& op : operands()) {
@@ -461,10 +392,8 @@ TEST_CASE("memory effects: each answer of may_alias that two bytes are apart is 
   for (const ir::Type_operand& b : ops) {
     CAPTURE(name_of(b));
     if (may_alias(stack, b, ctx)) continue;
-    if (isa<ir::Frame, ir::Stack>(b)) {
-      ++assumed["FP and SSP point into the soft stack, at $0800 or above"];
-    } else if (isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(b)) {
-      ++assumed["no pointer points into page 1"];
+    if (const char* why = assumption(stack, b)) {
+      ++assumed[why];
     } else {
       CHECK((page_one == *addresses.of(b)).n == sym::kFalse);
       ++proven;

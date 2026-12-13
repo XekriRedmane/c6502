@@ -22,6 +22,7 @@
 #include <atomic>
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <optional>
 #include <random>
 #include <string>
@@ -33,6 +34,8 @@
 #include "asm_ast.h"
 #include "doctest.h"
 #include "emitted_forms.h"
+#include "memory_addresses.h"
+#include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "passes/known_state.h"
 #include "symbolic_6502.h"
@@ -41,6 +44,7 @@ namespace ir = c6502::asm_ast;
 namespace sym = c6502::symbolic;
 using namespace c6502::passes;
 using namespace c6502::emitted_forms;
+namespace addr = c6502::memory_addresses;
 
 namespace {
 
@@ -124,17 +128,49 @@ int symbol_value(const ir::Type_operand& op) {
 // Y, and N, Z, C, V), and its value. The names are made only for a
 // fact that fails.
 struct Fact {
-  enum Kind { kUnreached, kReg, kSame, kFlag, kNz, kCmp } kind;
+  enum Kind {
+    kUnreached,
+    kReg,
+    kSame,
+    kFlag,
+    kNz,
+    kCmp,
+    kAFfIfCc,
+    kMemValue,
+    kMemReg,
+    kMemNz,
+    kMemCarry,
+    kMemZeroIfCc,
+    kMemSame
+  } kind;
   int which = 0;
   int other = 0;
   int value = 0;
   sym::Node holds = sym::kFalse;
+  // The bytes of a fact about memory.
+  const ir::Type_operand* byte = nullptr;
+  const ir::Type_operand* other_byte = nullptr;
 };
 
 std::string fact_name(const Fact& f) {
   const char* regs[3] = {"A", "X", "Y"};
   const char* flags[4] = {"N", "Z", "C", "V"};
+  const auto byte = [](const ir::Type_operand* op) { return c6502::asdl::dump(*op); };
   switch (f.kind) {
+    case Fact::kMemValue:
+      return byte(f.byte) + " = " + std::to_string(f.value);
+    case Fact::kMemReg:
+      return byte(f.byte) + " == " + regs[f.which];
+    case Fact::kMemNz:
+      return "N and Z from " + byte(f.byte);
+    case Fact::kMemCarry:
+      return std::string("C = bit ") + (f.value == kCarryBit7 ? "7" : "0") + " of " + byte(f.byte);
+    case Fact::kMemZeroIfCc:
+      return byte(f.byte) + " = 0 if C is clear";
+    case Fact::kAFfIfCc:
+      return "A = $FF if C is clear";
+    case Fact::kMemSame:
+      return byte(f.byte) + " == " + byte(f.other_byte);
     case Fact::kUnreached:
       return "unreached";
     case Fact::kReg:
@@ -192,6 +228,9 @@ std::vector<Fact> facts(const KnownState& s, const Bits& b, const SymbolBytes& s
       out.push_back(
           {.kind = Fact::kCmp, .which = r, .value = s.cmp_k, .holds = iff(b.z, byte_is(b.reg[r], s.cmp_k))});
     }
+  }
+  if (s.a_ff_if_cc) {
+    out.push_back({.kind = Fact::kAFfIfCc, .holds = d.or_(b.c, byte_is(b.reg[0], 0xFF))});
   }
   return out;
 }
@@ -265,6 +304,12 @@ std::string describe(const KnownState& s, const SymbolBytes& symbols) {
   out += "same=" + std::to_string(s.same) + " n=" + std::to_string(s.n) + " z=" + std::to_string(s.z) +
          " c=" + std::to_string(s.c) + " v=" + std::to_string(s.v) + " nz=" + std::to_string(s.nz) +
          " cmp=" + std::to_string(s.cmp) + "/" + std::to_string(s.cmp_k);
+  if (s.a_ff_if_cc) out += " A=$FF if C clear";
+  for (const MemFact& f : s.mem) {
+    out += " [" + c6502::asdl::dump(f.loc.op) + " v=" + std::to_string(f.value) + " regs=" + std::to_string(f.regs) +
+           " nz=" + std::to_string(f.nz) + " carry=" + std::to_string(f.carry) +
+           " zcc=" + std::to_string(f.zero_if_cc) + " cls=" + std::to_string(f.cls) + "]";
+  }
   return out;
 }
 
@@ -278,7 +323,7 @@ struct Concrete {
 // each fact kept or left out at random. The registers are often equal,
 // and N and Z often come from a register or from a compare, so that the
 // relations between them appear.
-KnownState random_facts(std::mt19937& rng, const SymbolBytes& symbols) {
+KnownState random_facts(std::mt19937& rng, const SymbolBytes& symbols, Concrete* drawn = nullptr) {
   std::uniform_int_distribution<int> byte(0, 255);
   std::uniform_int_distribution<int> coin(0, 1);
   std::uniform_int_distribution<int> small(0, 3);
@@ -335,6 +380,8 @@ KnownState random_facts(std::mt19937& rng, const SymbolBytes& symbols) {
     if ((m.reg[r] == cmp_k) == (m.z == 1) && coin(rng)) s.cmp |= kRegLocs[r];
   }
   s.cmp_k = s.cmp != 0 ? static_cast<std::uint8_t>(cmp_k) : 0;
+  if ((m.c == 1 || m.reg[0] == 0xFF) && small(rng) == 0) s.a_ff_if_cc = true;
+  if (drawn != nullptr) *drawn = m;
   return s;
 }
 
@@ -391,6 +438,9 @@ std::vector<KnownState> family(const SymbolBytes& symbols, int random_count, boo
     s.nz = mask;
     out.push_back(s);
   }
+  KnownState ff = top;
+  ff.a_ff_if_cc = true;
+  out.push_back(ff);
   std::mt19937 rng(6502);
   for (int i = 0; i < random_count; ++i) out.push_back(random_facts(rng, symbols));
   return out;
@@ -418,6 +468,9 @@ struct FormResult {
   std::vector<std::string> failures;
   // Why the symbolic machine couldn't follow the code, if it couldn't.
   std::string unsupported;
+  // The writes that a convention of the alias query kept apart from a
+  // byte of a fact, by convention.
+  std::map<std::string, int> assumed;
 };
 
 FormResult prove_code(const ir::Type_instruction& instr, const std::optional<std::string>& code,
@@ -425,7 +478,10 @@ FormResult prove_code(const ir::Type_instruction& instr, const std::optional<std
   FormResult out;
   if (!code) return out;
   out.emitted = true;
-  sym::Machine m(*code, kCode);
+  // No store lands in the code, as in test_memory_effects.cpp. Without
+  // that, the store through SSP that a `LoadAddress` into a `Stack` byte
+  // makes could change the operand of the `LDA #>` after it.
+  sym::Machine m(*code, kCode, true);
   const std::vector<sym::Outcome> outcomes = m.run_all();
   const Bits start = start_bits(m);
   const Bits end = final_bits(outcomes);
@@ -451,10 +507,13 @@ FormResult prove_code(const ir::Type_instruction& instr, const std::optional<std
   return out;
 }
 
+using Prover = std::function<FormResult(const ir::Type_instruction&, const std::optional<std::string>&,
+                                         const Transfer&, const std::vector<KnownState>&)>;
+
 // Proves each of `forms` on threads of its own, since each symbolic
 // machine has its BDD to itself.
 std::vector<FormResult> prove_forms(const std::vector<ir::Type_instruction>& forms, const Transfer& fn,
-                                    const std::vector<KnownState>& inputs) {
+                                    const std::vector<KnownState>& inputs, const Prover& prover = prove_code) {
   std::vector<std::optional<std::string>> codes;
   for (const auto& instr : forms) codes.push_back(code_of(instr));
   std::vector<FormResult> results(forms.size());
@@ -465,7 +524,7 @@ std::vector<FormResult> prove_forms(const std::vector<ir::Type_instruction>& for
     pool.emplace_back([&] {
       for (std::size_t i = next++; i < forms.size(); i = next++) {
         try {
-          results[i] = prove_code(forms[i], codes[i], fn, inputs);
+          results[i] = prover(forms[i], codes[i], fn, inputs);
         } catch (const sym::Unsupported& u) {
           results[i].emitted = true;
           results[i].unsupported = u.what();
@@ -784,6 +843,655 @@ TEST_CASE("known_state: the proof refutes wrong transfer functions, refinements,
 
 namespace {
 
+const AsmContext kContext;
+
+KnownStateOptions memory_options() { return KnownStateOptions{.ctx = &kContext}; }
+
+KnownState memory_transfer(const ir::Type_instruction& instr, const KnownState& s, SymbolBytes& symbols) {
+  return transfer(instr, s, symbols, memory_options());
+}
+
+// Returns `s` with its facts settled and in order, which `join` takes.
+KnownState settled(const KnownState& s) {
+  SymbolBytes symbols = symbol_table();
+  return transfer(ir::Label{.name = "here"}, s, symbols, memory_options());
+}
+
+// The bytes the memory facts of the proof are about: every byte operand
+// of the forms, the second bytes that a `LoadAddress` writes, another
+// byte of an object, a byte of FP, and a byte of the pointer at $80.
+std::vector<ir::Type_operand> fact_bytes() {
+  std::vector<ir::Type_operand> out;
+  for (const ir::Type_operand& op : operands()) {
+    if (fact_loc(op)) out.push_back(op);
+  }
+  for (ir::Type_operand op :
+       {ir::Type_operand{ir::Data{.name = "m", .offset = 2}}, ir::Type_operand{ir::ZP{.address = 0x82, .offset = 2}},
+        ir::Type_operand{ir::Frame{.offset = 4}}, ir::Type_operand{ir::Stack{.offset = 4}},
+        ir::Type_operand{ir::Data{.name = "o", .offset = 0}}, ir::Type_operand{ir::Data{.name = "FP", .offset = 0}},
+        ir::Type_operand{ir::ZP{.address = 0x80, .offset = 0}}}) {
+    out.push_back(std::move(op));
+  }
+  return out;
+}
+
+// The bytes of memory in the starting state and at the end of a run,
+// as the symbolic machine `m` gives them.
+class Memory {
+ public:
+  // Matches each write of `outcomes` to the location of `listed` whose
+  // address is the same wherever `sane` holds. The address of the second
+  // byte a `LoadAddress` stores through FP reads FP again after the first
+  // store, which changes FP when FP holds $FFFF, so the two addresses are
+  // equal only under `sane`.
+  Memory(sym::Machine& m, const std::vector<sym::Outcome>& outcomes, const MemEffects& listed, sym::Node sane)
+      : m_(m), outcomes_(outcomes) {
+    sym::Bdd& d = sym::bdd();
+    const addr::Reader start = [this](const sym::Word& a) { return m_.initial(a); };
+    for (const sym::Outcome& o : outcomes_) {
+      std::vector<std::optional<MemLoc>> locs;
+      for (const sym::Write& w : o.writes) {
+        std::optional<MemLoc> found;
+        for (const MemLoc& l : listed.writes) {
+          if (l.kind == MemLoc::Kind::kOperand) {
+            const std::optional<sym::Word> a = addr::address_of(l.op, start, m_.start_x(), m_.start_y());
+            if (a && (a->b == w.addr.b || d.and_(d.and_(sane, o.cond), d.not_((*a == w.addr).n)) == sym::kFalse)) {
+              found = l;
+            }
+          } else if (l.kind == MemLoc::Kind::kHardwareStack && ((w.addr >> 8) == sym::Word(1)).n == sym::kTrue) {
+            found = l;
+          }
+          if (found) break;
+        }
+        locs.push_back(found);
+      }
+      write_locs_.push_back(std::move(locs));
+    }
+  }
+
+  // The byte `op` names in the starting state.
+  const sym::Byte& start(const ir::Type_operand& op) {
+    const std::string key = c6502::asdl::dump(op);
+    if (const auto it = starts_.find(key); it != starts_.end()) return it->second;
+    const addr::Reader start = [this](const sym::Word& a) { return m_.initial(a); };
+    return starts_.emplace(key, m_.initial(*addr::address_of(op, start, m_.start_x(), m_.start_y())))
+        .first->second;
+  }
+
+  // The byte `op` names at the end, on whichever way the run took.
+  const sym::Byte& end(const ir::Type_operand& op) {
+    const std::string key = c6502::asdl::dump(op);
+    if (const auto it = ends_.find(key); it != ends_.end()) return it->second;
+    sym::Bdd& d = sym::bdd();
+    sym::Byte out(0);
+    for (std::size_t o = 0; o < outcomes_.size(); ++o) {
+      const sym::Byte v = end_in(o, op);
+      for (int i = 0; i < 8; ++i) out.b[i] = d.or_(out.b[i], d.and_(outcomes_[o].cond, v.b[i]));
+    }
+    return ends_.emplace(key, out).first->second;
+  }
+
+  std::map<std::string, int> assumed;
+
+ private:
+  // The operand of the zero-page byte at `a`, by its runtime name where
+  // it has one.
+  static ir::Type_operand byte_at(int a) {
+    for (const char* name : {"SSP", "FP", "DPTR"}) {
+      const auto base = static_cast<int>(kAddresses.at(name));
+      if (a == base || a == base + 1) return ir::Data{.name = name, .offset = a - base};
+    }
+    const auto hargs = static_cast<int>(kAddresses.at("HARGS"));
+    if (a >= hargs && a < hargs + 32) return ir::Data{.name = "HARGS", .offset = a - hargs};
+    return ir::ZP{.address = a, .offset = 0};
+  }
+
+  // The byte `op` names at the end of the way `o`. A write that a
+  // convention of the alias query keeps apart from `op` is taken not to
+  // reach it, which is that convention's claim.
+  sym::Byte end_in(std::size_t o, const ir::Type_operand& op) {
+    const sym::Outcome& out = outcomes_[o];
+    const addr::Reader read = [&](const sym::Word& a) {
+      std::uint16_t k = 0;
+      if (a.known(k) && k < 0x100) return end_in(o, byte_at(k));
+      return m_.initial(a);
+    };
+    const sym::Word a = *addr::address_of(op, read, out.x, out.y);
+    sym::Byte v = m_.initial(a);
+    for (std::size_t j = 0; j < out.writes.size(); ++j) {
+      const std::optional<MemLoc>& l = write_locs_[o][j];
+      if (l && !may_alias(*l, op, kContext)) {
+        if (const char* why = addr::assumption(*l, op)) {
+          ++assumed[why];
+          continue;
+        }
+      }
+      const sym::Bit same = a == out.writes[j].addr;
+      if (same.n != sym::kFalse) v = sym::Byte(sym::select(same, out.writes[j].value, v));
+    }
+    return v;
+  }
+
+  sym::Machine& m_;
+  const std::vector<sym::Outcome>& outcomes_;
+  std::vector<std::vector<std::optional<MemLoc>>> write_locs_;
+  // The bytes by operand, since `Machine::initial` walks the whole BDD
+  // for each new byte.
+  std::map<std::string, sym::Byte> starts_;
+  std::map<std::string, sym::Byte> ends_;
+};
+
+using ByteOf = std::function<sym::Byte(const ir::Type_operand&)>;
+
+// Returns each memory fact of `s` as a condition on the registers and
+// flags `b` and the bytes `byte` gives.
+std::vector<Fact> memory_facts(const KnownState& s, const Bits& b, const ByteOf& byte, const SymbolBytes& symbols) {
+  std::vector<Fact> out;
+  if (!s.reached) return out;
+  sym::Bdd& d = sym::bdd();
+  for (std::size_t i = 0; i < s.mem.size(); ++i) {
+    const MemFact& f = s.mem[i];
+    const sym::Byte v = byte(f.loc.op);
+    if (f.value != kUnknownByte) {
+      const int value = f.value < 256 ? f.value : symbol_value(symbols.operand(f.value));
+      out.push_back({.kind = Fact::kMemValue, .value = value, .holds = byte_is(v, value), .byte = &f.loc.op});
+    }
+    for (int r = 0; r < 3; ++r) {
+      if ((f.regs & kRegLocs[r]) != 0) {
+        out.push_back({.kind = Fact::kMemReg, .which = r, .holds = bytes_equal(v, b.reg[r]), .byte = &f.loc.op});
+      }
+    }
+    if (f.nz) {
+      out.push_back(
+          {.kind = Fact::kMemNz, .holds = d.and_(iff(b.n, v.b[7]), iff(b.z, byte_is(v, 0))), .byte = &f.loc.op});
+    }
+    if (f.carry != 0) {
+      out.push_back({.kind = Fact::kMemCarry,
+                     .value = f.carry,
+                     .holds = iff(b.c, f.carry == kCarryBit7 ? v.b[7] : v.b[0]),
+                     .byte = &f.loc.op});
+    }
+    if (f.zero_if_cc) {
+      out.push_back({.kind = Fact::kMemZeroIfCc, .holds = d.or_(b.c, byte_is(v, 0)), .byte = &f.loc.op});
+    }
+    for (std::size_t j = i + 1; j < s.mem.size(); ++j) {
+      const MemFact& g = s.mem[j];
+      if (f.cls != 0 && g.cls == f.cls) {
+        out.push_back(
+            {.kind = Fact::kMemSame, .holds = bytes_equal(v, byte(g.loc.op)), .byte = &f.loc.op, .other_byte = &g.loc.op});
+      }
+    }
+  }
+  return out;
+}
+
+sym::Byte restrict_byte(const sym::Byte& v, const std::vector<std::int8_t>& values,
+                        std::unordered_map<sym::Node, sym::Node>& memo) {
+  sym::Byte out;
+  for (int i = 0; i < 8; ++i) out.b[i] = sym::bdd().restrict(v.b[i], values, memo);
+  return out;
+}
+
+// Returns the condition that the facts of `s` and `assumed` put on the
+// starting state, with the constants `values` of `s` set. Each fact is
+// restricted before the conjunction. The variables of every memory byte
+// come after those of the registers, so the conjunction of "m == A" and
+// "o == X" before the restriction carries A and X down to m and o, and
+// it reached millions of nodes.
+sym::Node precondition(const KnownState& s, const Bits& start, Memory& memory, const SymbolBytes& symbols,
+                       sym::Node assumed, const std::vector<std::int8_t>& values,
+                       std::unordered_map<sym::Node, sym::Node>& memo) {
+  sym::Bdd& d = sym::bdd();
+  sym::Node out = d.restrict(assumed, values, memo);
+  std::vector<Fact> all = relations(s, start);
+  const std::vector<Fact> mem = memory_facts(s, start, [&](const auto& op) { return memory.start(op); }, symbols);
+  all.insert(all.end(), mem.begin(), mem.end());
+  for (const Fact& f : all) {
+    if (out == sym::kFalse) break;
+    out = d.and_(out, d.restrict(f.holds, values, memo));
+  }
+  return out;
+}
+
+// Proves `fn` on the code of `instr` for each input, with the facts
+// about memory. `extra` adds a condition on the starting state.
+FormResult prove_memory_code(const ir::Type_instruction& instr, const std::optional<std::string>& code,
+                             const Transfer& fn, const std::vector<KnownState>& inputs,
+                             const std::function<sym::Node(sym::Machine&, Memory&)>& extra) {
+  FormResult out;
+  if (!code) return out;
+  out.emitted = true;
+  sym::Machine m(*code, kCode, true);
+  const std::vector<sym::Outcome> outcomes = m.run_all();
+  const Bits start = start_bits(m);
+  const Bits end = final_bits(outcomes);
+  const sym::Node sane = addr::sane_pointers([&](const sym::Word& a) { return m.initial(a); });
+  Memory memory(m, outcomes, memory_effects(instr), sane);
+  const sym::Node assumed = sym::bdd().and_(sane, extra ? extra(m, memory) : sym::kTrue);
+  SymbolBytes symbols = symbol_table();
+  std::unordered_map<sym::Node, sym::Node> memo;
+  for (const KnownState& s : inputs) {
+    const std::vector<std::int8_t> values = constants(s, start, symbols);
+    memo.clear();
+    const sym::Node pre = precondition(s, start, memory, symbols, assumed, values, memo);
+    if (pre == sym::kFalse) continue;
+    ++out.states;
+    const KnownState t = fn(instr, s, symbols);
+    const Bits post_bits = restricted(end, values, memo);
+    std::vector<Fact> post = facts(t, post_bits, symbols);
+    const std::vector<Fact> mem_post =
+        memory_facts(t, post_bits, [&](const auto& op) { return restrict_byte(memory.end(op), values, memo); }, symbols);
+    post.insert(post.end(), mem_post.begin(), mem_post.end());
+    out.facts += static_cast<int>(post.size());
+    for (const std::string& f : unproven(pre, post)) {
+      if (out.failures.size() < 4) {
+        out.failures.push_back(f + " after " + describe(s, symbols) + " gives " + describe(t, symbols));
+      }
+    }
+  }
+  out.assumed = memory.assumed;
+  return out;
+}
+
+FormResult prove_memory_form(const ir::Type_instruction& instr, const std::optional<std::string>& code,
+                             const Transfer& fn, const std::vector<KnownState>& inputs) {
+  return prove_memory_code(instr, code, fn, inputs, nullptr);
+}
+
+// A state of facts that hold in one random machine state, with facts
+// about a few of `bytes` besides those of `random_facts`.
+KnownState random_memory_facts(std::mt19937& rng, const SymbolBytes& symbols, const std::vector<ir::Type_operand>& bytes) {
+  std::uniform_int_distribution<int> coin(0, 1);
+  const auto pick = [&](int choices) { return std::uniform_int_distribution<int>(0, choices - 1)(rng); };
+  Concrete c;
+  KnownState s = random_facts(rng, symbols, &c);
+  const int count = 1 + pick(4);
+  std::vector<int> chosen;
+  std::vector<int> values;
+  for (int k = 0; k < count; ++k) {
+    const int i = pick(static_cast<int>(bytes.size()));
+    if (std::find(chosen.begin(), chosen.end(), i) != chosen.end()) continue;
+    chosen.push_back(i);
+    // Often equal to a register or to another chosen byte, so that the
+    // relations between them appear.
+    const int special[] = {0, 1, 0x7F, 0x80, 0xFF};
+    int v = 0;
+    switch (pick(4)) {
+      case 0:
+        v = c.reg[pick(3)];
+        break;
+      case 1:
+        v = values.empty() ? special[pick(5)] : values[pick(static_cast<int>(values.size()))];
+        break;
+      case 2:
+        v = special[pick(5)];
+        break;
+      default:
+        v = pick(256);
+    }
+    values.push_back(v);
+  }
+  std::vector<int> distinct;
+  // Bytes are tied to at most one register whose value `s` doesn't give,
+  // which keeps the proof's conditions small, as `precondition` says.
+  int unknown_tied = -1;
+  for (std::size_t k = 0; k < chosen.size(); ++k) {
+    const int v = values[k];
+    MemFact f{.loc = *fact_loc(bytes[chosen[k]])};
+    if (coin(rng)) f.value = static_cast<KnownByte>(v);
+    for (int r = 0; r < 3; ++r) {
+      if (c.reg[r] != v || !coin(rng)) continue;
+      if (s.reg[r] == kUnknownByte) {
+        if (unknown_tied >= 0 && unknown_tied != r) continue;
+        unknown_tied = r;
+      }
+      f.regs |= kRegLocs[r];
+    }
+    if ((v >> 7) == c.n && (v == 0) == (c.z == 1) && coin(rng)) f.nz = true;
+    if (coin(rng)) {
+      if ((v >> 7) == c.c) {
+        f.carry = kCarryBit7;
+      } else if ((v & 1) == c.c) {
+        f.carry = kCarryBit0;
+      }
+    }
+    if ((c.c == 1 || v == 0) && coin(rng)) f.zero_if_cc = true;
+    if (coin(rng)) {
+      auto it = std::find(distinct.begin(), distinct.end(), v);
+      if (it == distinct.end()) {
+        distinct.push_back(v);
+        it = distinct.end() - 1;
+      }
+      f.cls = static_cast<std::uint8_t>(it - distinct.begin() + 1);
+    }
+    s.mem.push_back(f);
+  }
+  return s;
+}
+
+// The input states of the memory proof: each fact alone about each of
+// `fact_bytes`, each pair of the bytes equal, and random states.
+std::vector<KnownState> memory_family(const SymbolBytes& symbols, int random_count) {
+  std::vector<KnownState> out;
+  const std::vector<ir::Type_operand> bytes = fact_bytes();
+  const KnownState top = entry_state();
+  for (const ir::Type_operand& op : bytes) {
+    const MemLoc loc = *fact_loc(op);
+    for (const KnownByte v : {KnownByte{0}, KnownByte{1}, KnownByte{5}, KnownByte{0x7F}, KnownByte{0x80},
+                              KnownByte{0xFF}, KnownByte{256}, KnownByte{257}}) {
+      KnownState s = top;
+      s.mem.push_back(MemFact{.loc = loc, .value = v});
+      out.push_back(std::move(s));
+    }
+    for (const Locs r : kRegLocs) {
+      KnownState s = top;
+      s.mem.push_back(MemFact{.loc = loc, .regs = r});
+      out.push_back(std::move(s));
+    }
+    for (const std::uint8_t carry : {kCarryBit0, kCarryBit7}) {
+      KnownState s = top;
+      s.mem.push_back(MemFact{.loc = loc, .carry = carry});
+      out.push_back(std::move(s));
+    }
+    KnownState s = top;
+    s.mem.push_back(MemFact{.loc = loc, .nz = true});
+    out.push_back(std::move(s));
+    s = top;
+    s.mem.push_back(MemFact{.loc = loc, .zero_if_cc = true});
+    out.push_back(std::move(s));
+  }
+  for (std::size_t i = 0; i < bytes.size(); ++i) {
+    for (std::size_t j = i + 1; j < bytes.size(); ++j) {
+      KnownState s = top;
+      s.mem.push_back(MemFact{.loc = *fact_loc(bytes[i]), .cls = 1});
+      s.mem.push_back(MemFact{.loc = *fact_loc(bytes[j]), .cls = 1});
+      out.push_back(std::move(s));
+    }
+  }
+  std::mt19937 rng(6800);
+  for (int i = 0; i < random_count; ++i) out.push_back(random_memory_facts(rng, symbols, bytes));
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("known_state: the facts about memory are proven on the emitted code of every form") {
+  SymbolBytes symbols = symbol_table();
+  const std::vector<KnownState> inputs = memory_family(symbols, 250);
+  const std::vector<ir::Type_instruction> forms = instructions();
+  const std::vector<FormResult> results = prove_forms(forms, memory_transfer, inputs, prove_memory_form);
+  int proven = 0;
+  int rejected = 0;
+  long long states = 0;
+  long long fact_count = 0;
+  std::map<std::string, int> assumed;
+  for (std::size_t i = 0; i < forms.size(); ++i) {
+    CAPTURE(name_of(forms[i]));
+    const FormResult& r = results[i];
+    if (!r.unsupported.empty()) {
+      FAIL_CHECK(r.unsupported);
+      continue;
+    }
+    if (!r.emitted) {
+      ++rejected;
+      continue;
+    }
+    for (const std::string& f : r.failures) MESSAGE(f);
+    CHECK(r.failures.empty());
+    if (r.failures.empty()) ++proven;
+    states += r.states;
+    fact_count += r.facts;
+    for (const auto& [why, n] : r.assumed) assumed[why] += n;
+  }
+  MESSAGE("forms proven: " << proven << ", forms the emitter rejects: " << rejected << ", input states: " << states
+                           << ", facts proven: " << fact_count);
+  for (const auto& [why, n] : assumed) MESSAGE("writes kept apart from a fact's byte, " << n << ": " << why);
+  CHECK(proven + rejected == static_cast<int>(forms.size()));
+}
+
+namespace {
+
+// Returns the failures of the refinement over the memory family.
+std::vector<std::string> prove_memory_refine(const Refine& fn, const std::vector<KnownState>& inputs) {
+  sym::Machine m("", kCode, true);
+  const Bits b = start_bits(m);
+  const std::vector<sym::Outcome> none;
+  Memory memory(m, none, MemEffects{}, sym::kTrue);
+  const sym::Node sane = addr::sane_pointers([&](const sym::Word& a) { return m.initial(a); });
+  SymbolBytes symbols = symbol_table();
+  std::unordered_map<sym::Node, sym::Node> memo;
+  std::vector<std::string> out;
+  for (const KnownState& s : inputs) {
+    const std::vector<std::int8_t> values = constants(s, b, symbols);
+    memo.clear();
+    const sym::Node pre = precondition(s, b, memory, symbols, sane, values, memo);
+    if (pre == sym::kFalse) continue;
+    const Bits rb = restricted(b, values, memo);
+    const ByteOf byte = [&](const ir::Type_operand& op) { return restrict_byte(memory.start(op), values, memo); };
+    for (const ir::Type_condition& cond : kConditions) {
+      for (const bool taken : {false, true}) {
+        const KnownState t = fn(s, cond, taken);
+        std::vector<Fact> post = facts(t, rb, symbols);
+        const std::vector<Fact> mem_post = memory_facts(t, rb, byte, symbols);
+        post.insert(post.end(), mem_post.begin(), mem_post.end());
+        for (const std::string& f : unproven(sym::bdd().and_(pre, takes(cond, taken, rb)), post)) {
+          if (out.size() < 4) {
+            out.push_back(f + " on the way " + (taken ? "taken" : "not taken") + " of " + c6502::asdl::dump(cond) +
+                          " after " + describe(s, symbols));
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// Pairs of settled states for the join, the second sharing some facts
+// about memory with the first.
+std::vector<std::pair<KnownState, KnownState>> memory_join_pairs(const SymbolBytes& symbols, int count) {
+  std::vector<std::pair<KnownState, KnownState>> out;
+  std::mt19937 rng(6809);
+  std::uniform_int_distribution<int> coin(0, 1);
+  const std::vector<ir::Type_operand> bytes = fact_bytes();
+  while (static_cast<int>(out.size()) < count) {
+    const KnownState s = settled(random_memory_facts(rng, symbols, bytes));
+    KnownState t = random_memory_facts(rng, symbols, bytes);
+    if (coin(rng)) t.reg = s.reg;
+    for (const MemFact& f : s.mem) {
+      if (coin(rng)) {
+        std::erase_if(t.mem, [&](const MemFact& g) { return g.loc == f.loc; });
+        t.mem.push_back(f);
+      }
+    }
+    t = settled(t);
+    if (!s.reached || !t.reached) continue;
+    out.emplace_back(s, t);
+  }
+  return out;
+}
+
+std::vector<std::string> prove_memory_join(const Join& fn, const std::vector<std::pair<KnownState, KnownState>>& pairs) {
+  sym::Machine m("", kCode, true);
+  const Bits b = start_bits(m);
+  const std::vector<sym::Outcome> none;
+  Memory memory(m, none, MemEffects{}, sym::kTrue);
+  const sym::Node sane = addr::sane_pointers([&](const sym::Word& a) { return m.initial(a); });
+  SymbolBytes symbols = symbol_table();
+  std::unordered_map<sym::Node, sym::Node> memo;
+  std::vector<std::string> out;
+  for (const auto& [s, t] : pairs) {
+    const KnownState j = fn(s, t);
+    for (const KnownState* in : {&s, &t}) {
+      const std::vector<std::int8_t> values = constants(*in, b, symbols);
+      memo.clear();
+      const sym::Node pre = precondition(*in, b, memory, symbols, sane, values, memo);
+      if (pre == sym::kFalse) continue;
+      const ByteOf byte = [&](const ir::Type_operand& op) { return restrict_byte(memory.start(op), values, memo); };
+      const Bits rb = restricted(b, values, memo);
+      std::vector<Fact> post = facts(j, rb, symbols);
+      const std::vector<Fact> mem_post = memory_facts(j, rb, byte, symbols);
+      post.insert(post.end(), mem_post.begin(), mem_post.end());
+      for (const std::string& f : unproven(pre, post)) {
+        if (out.size() < 4) out.push_back(f + " in the join of " + describe(s, symbols) + " and " + describe(t, symbols));
+      }
+    }
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("known_state: the branch refinement and the join are proven with facts about memory") {
+  SymbolBytes symbols = symbol_table();
+  const std::vector<std::string> refine_failures = prove_memory_refine(refine, memory_family(symbols, 400));
+  for (const std::string& f : refine_failures) MESSAGE(f);
+  CHECK(refine_failures.empty());
+  const std::vector<std::string> join_failures = prove_memory_join(join, memory_join_pairs(symbols, 1500));
+  for (const std::string& f : join_failures) MESSAGE(f);
+  CHECK(join_failures.empty());
+}
+
+TEST_CASE("known_state: the proof refutes wrong facts about memory") {
+  SymbolBytes table = symbol_table();
+  const std::vector<KnownState> inputs = memory_family(table, 60);
+  const ir::Type_operand m1 = ir::Data{.name = "m", .offset = 1};
+  const ir::Type_operand frame3 = ir::Frame{.offset = 3};
+  const ir::Type_operand pointed = ir::IndirectZpY{.address = 0x80};
+  // Returns a transfer that, after the real one, puts back the facts of
+  // the input about `byte` that `keep` selects.
+  const auto keeping = [](ir::Type_operand byte, std::function<void(const MemFact&, MemFact&)> keep) {
+    return [byte, keep](const ir::Type_instruction& i, const KnownState& s, SymbolBytes& sy) {
+      KnownState t = memory_transfer(i, s, sy);
+      const MemFact* old = find_fact(s, byte);
+      if (old == nullptr || !t.reached) return t;
+      for (MemFact& f : t.mem) {
+        if (f.loc == old->loc) {
+          keep(*old, f);
+          return t;
+        }
+      }
+      MemFact f{.loc = old->loc};
+      keep(*old, f);
+      t.mem.push_back(f);
+      return t;
+    };
+  };
+  struct Mutant {
+    const char* what;
+    std::function<bool(const ir::Type_instruction&)> forms;
+    Transfer fn;
+  };
+  const Mutant mutants[] = {
+      {"keeps m = k across a store through (zp),Y, which may point at m",
+       [&](const auto& i) { return is_mov(i, [&](const ir::Mov& m) { return m.dst == pointed; }); },
+       keeping(m1, [](const MemFact& old, MemFact& f) { f.value = old.value; })},
+      {"keeps A == m across a store of X to m",
+       [&](const auto& i) { return is_mov(i, [&](const ir::Mov& m) { return m.src == kX && m.dst == m1; }); },
+       keeping(m1, [](const MemFact& old, MemFact& f) { f.regs |= old.regs & kLocA; })},
+      {"keeps A == (zp),Y across an INY, which moves the byte",
+       [](const auto& i) {
+         const auto* inc = c6502::asdl::as<ir::Inc>(i);
+         return inc != nullptr && inc->dst == kY;
+       },
+       keeping(pointed, [](const MemFact& old, MemFact& f) { f.regs |= old.regs & kLocA; })},
+      {"keeps a fact about a frame byte across a prologue, which moves FP",
+       [](const auto& i) {
+         const auto* p = c6502::asdl::as<ir::FunctionPrologue>(i);
+         return p != nullptr && p->local_bytes != 0;
+       },
+       keeping(frame3, [](const MemFact& old, MemFact& f) { f.value = old.value; })},
+      {"takes N and Z from a frame byte after a shift of it, whose store's LDY sets them",
+       [&](const auto& i) {
+         const auto* a = c6502::asdl::as<ir::ArithmeticShiftLeft>(i);
+         return a != nullptr && a->dst == frame3;
+       },
+       [&](const ir::Type_instruction& i, const KnownState& s, SymbolBytes& sy) {
+         KnownState t = memory_transfer(i, s, sy);
+         if (t.reached) t.mem.push_back(MemFact{.loc = *fact_loc(frame3), .nz = true});
+         return t;
+       }},
+      {"keeps m = 0 if C is clear across a CLC",
+       [](const auto& i) { return c6502::asdl::isa<ir::ClearCarry>(i); },
+       keeping(m1, [](const MemFact& old, MemFact& f) { f.zero_if_cc = old.zero_if_cc; })},
+      {"keeps A = $FF if C is clear across a CLC",
+       [](const auto& i) { return c6502::asdl::isa<ir::ClearCarry>(i); },
+       [](const ir::Type_instruction& i, const KnownState& s, SymbolBytes& sy) {
+         KnownState t = memory_transfer(i, s, sy);
+         if (t.reached && s.a_ff_if_cc) t.a_ff_if_cc = true;
+         return t;
+       }},
+  };
+  for (const Mutant& mutant : mutants) {
+    CAPTURE(mutant.what);
+    const std::vector<ir::Type_instruction> forms = forms_where(mutant.forms);
+    REQUIRE(!forms.empty());
+    int refuted = 0;
+    for (const FormResult& r : prove_forms(forms, memory_transfer, inputs, prove_memory_form)) {
+      for (const std::string& f : r.failures) MESSAGE(f);
+      CHECK((r.failures.empty() && r.unsupported.empty()));
+    }
+    for (const FormResult& r : prove_forms(forms, mutant.fn, inputs, prove_memory_form)) {
+      if (!r.failures.empty()) ++refuted;
+    }
+    CHECK(refuted > 0);
+  }
+
+  // A call whose callee stores 0 through the pointer at $80, which the
+  // caller set to the address of its frame byte. The symbolic machine
+  // can't follow the `RTS` after a store that may reach the return
+  // address, so the callee's body runs in place of the `JSR`.
+  const ir::Type_instruction call = ir::Call{.name = "g"};
+  const std::string body = {'\xA0', '\x00', '\xA9', '\x00', '\x91', '\x80'};
+  KnownState frame_known = entry_state();
+  frame_known.mem.push_back(MemFact{.loc = *fact_loc(frame3), .value = 5});
+  const auto given_frame = [&](sym::Machine& m, Memory&) {
+    const addr::Reader start = [&](const sym::Word& a) { return m.initial(a); };
+    const sym::Word p = *addr::address_of(ir::IndirectZp{.address = 0x80, .offset = 0}, start, m.start_x(), m.start_y());
+    const sym::Word f = *addr::address_of(frame3, start, m.start_x(), m.start_y());
+    return (p == f).n;
+  };
+  const FormResult kept = prove_memory_code(
+      call, body,
+      [&](const ir::Type_instruction& i, const KnownState& s, SymbolBytes& sy) {
+        KnownState t = memory_transfer(i, s, sy);
+        t.mem = s.mem;
+        return t;
+      },
+      {frame_known}, given_frame);
+  CHECK(kept.states == 1);
+  CHECK(!kept.failures.empty());
+  const FormResult forgot = prove_memory_code(call, body, memory_transfer, {frame_known}, given_frame);
+  CHECK(forgot.states == 1);
+  CHECK(forgot.failures.empty());
+  CHECK(find_fact(memory_transfer(call, frame_known, table), frame3) == nullptr);
+
+  CHECK(!prove_memory_refine(
+             [](const KnownState& s, const ir::Type_condition& cond, bool taken) {
+               // Takes the bytes N and Z came from to hold 0 on the way
+               // where Z is clear.
+               KnownState t = refine(s, cond, taken);
+               if (t.reached && c6502::asdl::isa<ir::NE>(cond) && taken) {
+                 for (MemFact& f : t.mem) {
+                   if (f.nz) f.value = 0;
+                 }
+               }
+               return t;
+             },
+             inputs)
+             .empty());
+  CHECK(!prove_memory_join(
+             [](const KnownState& s, const KnownState& t) {
+               // Keeps the first state's facts about memory.
+               KnownState j = join(s, t);
+               if (j.reached) j.mem = s.mem;
+               return j;
+             },
+             memory_join_pairs(table, 300))
+             .empty());
+}
+
+namespace {
+
 std::vector<ir::Type_instruction> parse_body(std::initializer_list<ir::Type_instruction> body) { return body; }
 
 }  // namespace
@@ -818,6 +1526,87 @@ TEST_CASE("known_state: the analysis follows values across labels and branches")
   CHECK(join(a.before(6), a.after(5)) == a.before(6));
   CHECK(join(a.before(6), a.taken(3)) == a.before(6));
   CHECK(join(a.before(4), a.taken(1)) == a.before(4));
+}
+
+TEST_CASE("known_state: the analysis follows bytes of memory across stores, branches, and labels") {
+  const ir::Type_operand m = ir::Data{.name = "m", .offset = 0};
+  const ir::Type_operand o = ir::Data{.name = "o", .offset = 0};
+  const ir::Type_operand pointed = ir::IndirectZpY{.address = 0x80};
+  // o gets the value of m through A. On the way where Z is set, all
+  // three are 0. One way into `.zero` then stores 7 in m through X, so
+  // only o == A is known at the label. The store through ($80),Y may
+  // reach m and o.
+  const std::vector<ir::Type_instruction> body = parse_body({
+      ir::Mov{.src = m, .dst = kA},                         // 0
+      ir::Mov{.src = kA, .dst = o},                         // 1
+      ir::Branch{.cond = ir::EQ{}, .target = "zero"},       // 2
+      ir::Mov{.src = ir::Imm{.value = 7}, .dst = kX},       // 3
+      ir::Mov{.src = kX, .dst = m},                         // 4
+      ir::Label{.name = "zero"},                            // 5
+      ir::Mov{.src = kA, .dst = pointed},                   // 6
+      ir::Return{.save_a = true},                           // 7
+  });
+  const KnownStateAnalysis a(body, memory_options());
+  CHECK(a.mem_holds(a.before(2), o, m));
+  CHECK(a.holds(a.before(2), kLocA, o));
+  CHECK(a.same_bytes(a.before(2), o) == std::vector<ir::Type_operand>{m});
+  CHECK(a.nz_from(a.before(2), o));
+  CHECK(a.mem_value(a.taken(2), m) == ir::Type_operand{ir::Imm{.value = 0}});
+  CHECK(a.mem_value(a.taken(2), o) == ir::Type_operand{ir::Imm{.value = 0}});
+  CHECK(!a.mem_value(a.before(3), o));
+  CHECK(a.mem_value(a.after(4), m) == ir::Type_operand{ir::Imm{.value = 7}});
+  CHECK(a.mem_holds(a.after(4), m, kX));
+  CHECK(!a.mem_holds(a.after(4), m, kA));
+  CHECK(a.mem_holds(a.after(4), o, kA));
+  CHECK(a.mem_holds(a.before(5), o, kA));
+  CHECK(!a.mem_value(a.before(5), m));
+  CHECK(!a.mem_holds(a.after(6), o, kA));
+  CHECK(!a.mem_holds(a.after(6), m, kA));
+  CHECK(a.mem_holds(a.after(6), pointed, kA));
+  CHECK(join(a.before(5), a.after(4)) == a.before(5));
+  CHECK(join(a.before(5), a.taken(2)) == a.before(5));
+  // Without a context, memory isn't followed.
+  const KnownStateAnalysis plain(body);
+  CHECK(!plain.mem_holds(plain.before(2), o, m));
+  CHECK(!plain.holds(plain.before(2), kLocA, o));
+}
+
+TEST_CASE("known_state: the way where SBC #0 clears C has the byte A held at 0") {
+  const ir::Type_operand m = ir::Data{.name = "m", .offset = 0};
+  const ir::Type_operand o = ir::Data{.name = "o", .offset = 0};
+  const std::vector<ir::Type_instruction> body = parse_body({
+      ir::Mov{.src = m, .dst = kA},                             // 0
+      ir::Sub{.src = ir::Imm{.value = 0}, .dst = kA},           // 1
+      ir::Branch{.cond = ir::CS{}, .target = "done"},           // 2
+      ir::Mov{.src = kA, .dst = o},                             // 3
+      ir::Label{.name = "done"},                                // 4
+      ir::Return{},                                             // 5
+  });
+  const KnownStateAnalysis a(body, memory_options());
+  CHECK(a.mem_value(a.before(3), m) == ir::Type_operand{ir::Imm{.value = 0}});
+  CHECK(a.constant(a.before(3), kLocA) == 0xFF);
+  CHECK(!a.mem_value(a.taken(2), m));
+  CHECK(!a.constant(a.taken(2), kLocA));
+}
+
+TEST_CASE("known_state: a volatile access keeps no fact about the byte") {
+  const ir::Type_operand m = ir::Data{.name = "m", .offset = 0};
+  const ir::Type_operand o = ir::Data{.name = "o", .offset = 0};
+  const std::vector<ir::Type_instruction> body = parse_body({
+      ir::Mov{.src = ir::Imm{.value = 5}, .dst = m},                       // 0
+      ir::Mov{.src = m, .dst = kA, .is_volatile = true},                   // 1
+      ir::Mov{.src = kA, .dst = o},                                        // 2
+      ir::Mov{.src = ir::Imm{.value = 3}, .dst = o, .is_volatile = true},  // 3
+      ir::Return{.save_a = true},                                          // 4
+  });
+  const KnownStateAnalysis a(body, memory_options());
+  CHECK(a.mem_value(a.before(1), m) == ir::Type_operand{ir::Imm{.value = 5}});
+  CHECK(!a.mem_value(a.after(1), m));
+  CHECK(!a.constant(a.after(1), kLocA));
+  CHECK(!a.holds(a.after(1), kLocA, m));
+  CHECK(a.mem_holds(a.after(2), o, kA));
+  CHECK(!a.mem_holds(a.after(3), o, kA));
+  CHECK(!a.mem_value(a.after(3), o));
 }
 
 TEST_CASE("known_state: a loop's back edge takes away what the loop changes") {

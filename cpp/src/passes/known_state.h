@@ -1,18 +1,24 @@
-// A forward dataflow analysis of what A, X, Y, and the flags N, Z, C,
-// and V hold before each instruction of a function's asm IR, as the
-// code that `asm_to_asm2` and `asm_emit` write for it runs.
+// A forward dataflow analysis of what A, X, Y, the flags N, Z, C, and
+// V, and bytes of memory hold before each instruction of a function's
+// asm IR, as the code that `asm_to_asm2` and `asm_emit` write for it
+// runs.
 //
 // The transfer function of an instruction first forgets every fact
 // about a register or flag that `effects` (asm_effects.h) says the
-// instruction's code writes, and then adds the facts it can show about
-// the values written. A case the transfer function leaves out therefore
-// loses facts and never makes one up. At a label the facts are those
-// that hold on every way into it. cpp/tests/test_known_state.cpp proves
-// the transfer function, the branch refinement, and the join on the
-// emitted code of every instruction form, for every starting state that
-// satisfies the facts before it.
+// instruction's code writes, every fact about a byte that
+// `memory_effects` says it may write by the alias query of
+// asm_aliasing.h, and every fact about a byte whose address it may
+// change. Then it adds the facts it can show about the values written.
+// A case the transfer function leaves out therefore loses facts and
+// never makes one up. At a label the facts are those that hold on every
+// way into it. cpp/tests/test_known_state.cpp proves the transfer
+// function, the branch refinement, and the join on the emitted code of
+// every instruction form, for every starting state that satisfies the
+// facts before it and the conventions the alias query takes.
 //
-// Memory isn't followed.
+// A volatile access makes no fact, and the analysis forgets every fact
+// about a byte that a volatile access may reach, since such a byte can
+// change between two accesses.
 #pragma once
 
 #include <array>
@@ -22,6 +28,7 @@
 #include <vector>
 
 #include "asm_ast.h"
+#include "passes/asm_aliasing.h"
 #include "passes/asm_context.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
@@ -50,6 +57,37 @@ class SymbolBytes {
   std::vector<asm_ast::Type_operand> ops_;
 };
 
+// The bit of a byte's value that C holds, as `ASL A` or `ROL A` (bit
+// 7) and `LSR A` or `ROR A` (bit 0) of A holding the byte leave it.
+inline constexpr std::uint8_t kCarryBit0 = 1;
+inline constexpr std::uint8_t kCarryBit7 = 2;
+
+// What is known of one byte of memory. A fact names the byte by the
+// location `operand_loc` gives its operand, so that `ZP($80)+1` and
+// `ZP($81)` name one byte, and the byte is the one the location names
+// with the registers and memory as they are at the point.
+struct MemFact {
+  MemLoc loc;
+  // The byte's value.
+  KnownByte value = kUnknownByte;
+  // The registers that hold the byte's value.
+  Locs regs = 0;
+  // Whether N and Z were set from the byte's value.
+  bool nz = false;
+  // The bit of the byte's value that C holds: 0, `kCarryBit0`, or
+  // `kCarryBit7`.
+  std::uint8_t carry = 0;
+  // Whether the byte holds 0 when C is clear, as an `SBC #0` of A
+  // holding the byte leaves C. The `SBC #0` clears C only when C was
+  // clear before it and A held 0.
+  bool zero_if_cc = false;
+  // The facts with the same class, when it isn't 0, are of bytes that
+  // hold the same value.
+  std::uint8_t cls = 0;
+
+  bool operator==(const MemFact&) const = default;
+};
+
 // What is known at one point of a function.
 struct KnownState {
   // Whether some path from the function's entry reaches the point. A
@@ -74,9 +112,18 @@ struct KnownState {
   // `cmp` is empty.
   Locs cmp = 0;
   std::uint8_t cmp_k = 0;
+  // Whether A holds $FF when C is clear, as an `SBC #0` leaves them.
+  bool a_ff_if_cc = false;
+  // The bytes of memory something is known of, in the order of their
+  // locations, at most `kMaxMemFacts` of them. A fact says what its byte
+  // holds and which registers and other bytes hold the same value, and
+  // the facts of one value all say the same about it.
+  std::vector<MemFact> mem;
 
   bool operator==(const KnownState&) const = default;
 };
+
+inline constexpr std::size_t kMaxMemFacts = 24;
 
 inline constexpr std::uint8_t kSameAX = 1;
 inline constexpr std::uint8_t kSameAY = 2;
@@ -95,12 +142,30 @@ struct KnownStateOptions {
   // `apply_nz_returns` makes them do, so that N and Z reflect A after a
   // call of one. Null before that pass has run.
   const NameSet* nz_returns = nullptr;
+  // The context and the options of the alias query that the analysis
+  // forgets the facts about memory by. Without a context, memory isn't
+  // followed.
+  const AsmContext* ctx = nullptr;
+  MayAliasOptions alias;
 };
+
+// Returns the location a fact about the byte that `op` names has, or
+// none when `op` isn't a byte the analysis follows.
+std::optional<MemLoc> fact_loc(const asm_ast::Type_operand& op);
+
+// Returns the fact of `s` about the byte that `op` names, or null.
+const MemFact* find_fact(const KnownState& s, const asm_ast::Type_operand& op);
 
 // Returns the state after `instr`, which falls through, from the state
 // `s` before it. `symbols` takes the symbols' bytes that `instr` loads.
 KnownState transfer(const asm_ast::Type_instruction& instr, const KnownState& s,
                     SymbolBytes& symbols, const KnownStateOptions& options = {});
+
+// Returns the same, with the instruction's effects and memory effects
+// given.
+KnownState transfer(const asm_ast::Type_instruction& instr, const Effects& e,
+                    const MemEffects& me, const KnownState& s, SymbolBytes& symbols,
+                    const KnownStateOptions& options);
 
 // Returns the state on the way out of a branch on `cond` in the state
 // `s`, where the branch is taken when `taken` is set and falls through
@@ -131,13 +196,39 @@ class KnownStateAnalysis {
   // `ImmLabelLow`, or an `ImmLabelHigh`.
   std::optional<asm_ast::Type_operand> value(const KnownState& s, Locs reg) const;
   // Returns whether `reg` holds the value of `op` in `s`, where `op` is
-  // an `Imm`, an `ImmLabelLow`, an `ImmLabelHigh`, or a register.
+  // an `Imm`, an `ImmLabelLow`, an `ImmLabelHigh`, a register, or a byte
+  // of memory.
   bool holds(const KnownState& s, Locs reg, const asm_ast::Type_operand& op) const;
+
+  // Returns the value the byte of memory `byte` holds in `s`, as an
+  // `Imm`, an `ImmLabelLow`, or an `ImmLabelHigh`.
+  std::optional<asm_ast::Type_operand> mem_value(const KnownState& s,
+                                                 const asm_ast::Type_operand& byte) const;
+  // Returns whether the byte of memory `byte` holds the value of `op` in
+  // `s`, where `op` is what `holds` takes.
+  bool mem_holds(const KnownState& s, const asm_ast::Type_operand& byte,
+                 const asm_ast::Type_operand& op) const;
+  // Returns the other bytes of memory that hold the same value as
+  // `byte` in `s`, as operands.
+  std::vector<asm_ast::Type_operand> same_bytes(const KnownState& s,
+                                                const asm_ast::Type_operand& byte) const;
+  // Returns whether N and Z were set from the value the byte of memory
+  // `byte` holds in `s`.
+  bool nz_from(const KnownState& s, const asm_ast::Type_operand& byte) const;
+  // Returns the bit of the value of the byte of memory `byte` that C
+  // holds in `s`: 0, `kCarryBit0`, or `kCarryBit7`.
+  std::uint8_t carry_bit(const KnownState& s, const asm_ast::Type_operand& byte) const;
+
+  // Returns the effects and the memory effects of `instrs[i]`.
+  const Effects& effects_of(std::size_t i) const { return effects_.at(i); }
+  const MemEffects& memory_of(std::size_t i) const { return memory_.at(i); }
 
  private:
   Instrs instrs_;
   KnownStateOptions options_;
   mutable SymbolBytes symbols_;
+  std::vector<Effects> effects_;
+  std::vector<MemEffects> memory_;
   std::vector<KnownState> before_;
 };
 

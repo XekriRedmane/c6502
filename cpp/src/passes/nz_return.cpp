@@ -338,8 +338,6 @@ asm_ast::Program apply_nz_returns(asm_ast::Program prog, const NameSet& promised
         fn->instructions.insert(pos, {std::move(call), set_nz});
         continue;
       }
-      // The `TAX`, `TAY`, or `ORA #0` sets N and Z from A, and a frame
-      // teardown after it may set them from something else.
       if (!nz_from_after(*pos, kLocA, true)) {
         throw InternalError("function '" + fn->name +
                             "' returns its byte with N and Z set from it, but its frame "

@@ -170,8 +170,9 @@ std::vector<std::string> unused(const MemEffects& listed, sym::Machine& m,
 bool is_return(const ir::Type_instruction& instr) { return isa<ir::Ret, ir::Return>(instr); }
 
 // Returns the bytes of `instr`'s code, or none when the emitter rejects
-// it. The code of a return runs up to its `RTS`, which the symbolic
-// machine can't follow to an address that differs between states.
+// it. The bytes of a return stop before its `RTS`, since the symbolic
+// machine throws `sym::Unsupported` at a jump to an address that differs
+// between states.
 std::optional<std::string> run_code(const ir::Type_instruction& instr) {
   std::optional<std::string> code = code_of(instr);
   if (code && is_return(instr)) {

@@ -415,19 +415,20 @@ void prologue(Code& code, const ir::FunctionPrologue& p) {
 }
 
 // The registers and flags of `Ret`'s teardown (`ret` in asm_to_asm2.cpp)
-// and its `RTS`. `Code` follows no values, so it can't see that a
-// register pushed and pulled back keeps its value, and the teardown is
-// given whole.
+// and its `RTS`, given as one operation. `Code` follows no values, so
+// a teardown described one instruction at a time would count a register
+// that it pushes and pulls back as written.
 //
 // The teardown pushes the registers and the carry that hold the result
 // (`save_a`, `save_x`, `save_y`, `save_c`) and pulls them back after its
-// arithmetic on SSP and FP, so the caller finds them as they were. A
-// `save_x` pushes A too. The `CLC; ADC` writes C and V, and the `PHP`
-// and `PLP` around it give a carry return both back. The `(FP),Y` reads
-// leave Y holding the slot's offset, and X carries FP's low byte. N and
-// Z come from the last `PLA`, or from the `PLA; TAY` of Y, or from the
-// `TXA` that copies FP's low byte. A carry return that keeps no
-// register pulls the status last, which gives N and Z back as well.
+// arithmetic on SSP and FP, so they hold at the `RTS` what they held at
+// the start. A `save_x` pushes A too. The `CLC; ADC` writes C and V, and
+// the `PHP` and `PLP` around it restore both for a carry return. The
+// `(FP),Y` reads leave Y holding the slot's offset, and X carries FP's
+// low byte. N and Z come from the last `PLA` when A is kept, from the
+// `PLA; TAY` when Y is kept and A isn't, and otherwise from the `TXA`
+// that copies FP's low byte, except in a carry return that keeps no
+// register, whose last `PLP` restores N and Z.
 void ret(Code& code, const ir::Ret& r) {
   const Locs result = (r.save_a ? kLocA : 0) | (r.save_x ? kLocX : 0) |
                       (r.save_y ? kLocY : 0) | (r.save_c ? kLocC : 0);

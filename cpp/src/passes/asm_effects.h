@@ -38,12 +38,10 @@ struct Effects {
   Locs reads = 0;
   // The registers and flags the code writes. A `Call` writes every one
   // but the registers it preserves (`call_preserves`). A `Ret` with a
-  // frame writes what its teardown leaves different from the start for
-  // the caller to find after the `RTS`, which is every register and flag
-  // but those that hold the result. A `Jump` and a `Return` write none,
-  // since control leaves the function at them or goes to a label. A
-  // `Return` is a lone `RTS`, because prologue_synthesis turns each one
-  // that a frame has to be torn down at into a `Ret`.
+  // frame writes every one but those its teardown restores from the
+  // hardware stack and doesn't change again before the `RTS`. A `Jump`,
+  // a `Return`, and a `Ret` with no frame write none, since their code
+  // is a lone `JMP` or `RTS`.
   Locs writes = 0;
   // The registers that hold the value N and Z were last set from, such
   // as the register of a load, an ALU operation, or a compare with 0,

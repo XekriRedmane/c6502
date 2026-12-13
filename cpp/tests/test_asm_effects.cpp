@@ -222,12 +222,12 @@ Locs locs_of(const std::vector<bool>& sources) {
   return out;
 }
 
-// Returns whether the write `w` on the way `o` lands, in every state of
-// the way, on a byte that the code pushes and pulls back: SP ends where
-// it started, and `w` is in page 1 at SP or one of the three bytes
-// below it. Nothing after the code reads a byte there, so what it holds
-// is no effect of the code. A `Ret`'s teardown pushes the registers
-// and the status of the result there. Only the states in `assume` count.
+// Returns whether `o` ends with SP where it started and the write `w` on
+// it lands, in every state of `assume` that takes `o`, in page 1 at SP
+// or one of the three bytes below it. Those bytes are free stack once
+// the code ends and nothing after it reads them, so what `w` leaves
+// there is no effect of the code. A `Ret`'s teardown pushes the
+// registers and the status of the result there, four bytes at most.
 bool pulled_back(const sym::Machine& m, const sym::Outcome& o, const sym::Write& w,
                  sym::Node assume) {
   sym::Bdd& d = sym::bdd();
@@ -241,10 +241,10 @@ bool pulled_back(const sym::Machine& m, const sym::Outcome& o, const sym::Write&
   return d.and_(assume, d.and_(o.cond, d.not_(pushed))) == sym::kFalse;
 }
 
-// Returns what `outcomes` prove in the states where `assume` holds, which
-// must name only bytes of memory. A register or flag is a dependence of
-// a bit `f` in those states exactly when it's in the support of
-// `assume` and `f`, since `assume` doesn't name it.
+// Returns what `outcomes` prove in the states where `assume` is true.
+// `assume` must name only bytes of memory. A register or flag is then a
+// dependence of a bit `f` in those states exactly when it's in the
+// support of `assume && f`, since `assume` doesn't name it.
 Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes,
              sym::Node assume = sym::kTrue) {
   sym::Bdd& d = sym::bdd();
@@ -259,7 +259,8 @@ Proven prove(const sym::Machine& m, const std::vector<sym::Outcome>& outcomes,
     return bits;
   };
   // Each register's and flag's final bits as one function over every
-  // way: the bit of the way whose condition holds.
+  // way. In a state of `assume` a bit is the bit of the way taken there,
+  // and outside `assume` it's 0.
   std::vector<sym::Node> merged[7];
   for (int i = 0; i < 7; ++i) {
     const Locs loc = kEach[i];
@@ -301,8 +302,9 @@ std::vector<ir::Type_instruction> forms() {
 }
 
 // Returns the bytes of `instr`'s code, or none when the emitter rejects
-// it. The code of a return runs up to its `RTS`, which the symbolic
-// machine can't follow to an address that differs between states.
+// it. The bytes of a return stop before its `RTS`, since the symbolic
+// machine throws `sym::Unsupported` at a jump to an address that differs
+// between states.
 std::optional<std::string> run_code(const ir::Type_instruction& instr) {
   std::optional<std::string> code = code_of(instr);
   if (code && is_return(instr)) {
@@ -312,8 +314,8 @@ std::optional<std::string> run_code(const ir::Type_instruction& instr) {
   return code;
 }
 
-// The registers and the carry that a return leaves for the caller, which
-// reads them after the `RTS`, where no run of the code sees the read.
+// Returns the registers and the carry that hold a return's result. The
+// caller reads them after the `RTS`, outside the code that a run covers.
 Locs result_of(const ir::Type_instruction& instr) {
   const auto locs = [](bool a, bool x, bool y, bool c) {
     return static_cast<Locs>((a ? kLocA : 0) | (x ? kLocX : 0) | (y ? kLocY : 0) | (c ? kLocC : 0));
@@ -332,11 +334,11 @@ std::optional<Proven> prove(const ir::Type_instruction& instr) {
   sym::Machine m(*code, kCode);
   const std::vector<sym::Outcome> outcomes = m.run_all();
   if (!is_return(instr)) return prove(m, outcomes);
-  // A frame teardown pushes the status and then reads the frame through
-  // `(FP),Y`. With FP in page 1 the read could take the pushed status,
-  // which would make X and A depend on N, Z, and V, so the proof takes
-  // FP at $0800 or above (`kSoftStackAboveZeroPage`), where a bit of
-  // FP's high byte from bit 3 up is set.
+  // The teardown of a carry return pushes the status and then reads the
+  // frame through `(FP),Y`. With FP in page 1 a read could take the
+  // pushed status and make the bytes it loads depend on N, Z, and V, so
+  // the proof takes FP at $0800 or above (`kSoftStackAboveZeroPage`),
+  // where a bit of FP's high byte from bit 3 up is set.
   sym::Bdd& d = sym::bdd();
   const sym::Byte fp_high = m.initial(sym::Word(static_cast<int>(kAddresses.at("FP") + 1)));
   sym::Node above = sym::kFalse;

@@ -110,7 +110,7 @@ the table.
 cpp/src/passes/known_state.h gives `KnownStateAnalysis`, which follows
 the constants and symbol bytes in A, X, and Y, which registers are
 equal, C, V, N, and Z, which register N and Z reflect, and up to
-`kMaxMemFacts` (24) facts about bytes of memory: a byte's value, the
+`kMaxMemFacts` (64) facts about bytes of memory: a byte's value, the
 registers and other bytes that hold the same value, and the bit of it
 that C holds. cpp/tests/test_known_state.cpp proves its transfer
 function, memory facts included, on the emitted forms with the
@@ -122,17 +122,15 @@ take their facts from it. `copy_first` and `asm_remat` take their
 store checks from `writes_memory` with the unit's pointer proof.
 
 Still to do in step 4:
-- The analysis makes an -O compile of all of Ultima I's units 19%
-  slower than before the memory facts (16.4 s against 13.8 s on
-  13 Dec 2026), and out_world.c 24% slower. mem_const_prop builds it
-  for every function on every peephole sweep. Each `MemFact` holds its
-  location as an operand, whose symbol name is a heap string, so every
-  copy of a state into `before_` allocates. Interning the locations
-  to small integers, as `SymbolBytes` does for the symbol bytes, would make
-  a state cheap to copy.
-- The cap of 24 memory facts drops facts in functions with many frame
-  or pointer stores. Raising it to 64 made golden/unopt 18.8 KB
-  smaller, and its cost in compile time hasn't been measured.
+- check-golden takes 19% longer than before the memory facts (92 s
+  against 77 s, the medians of three runs on 13 Dec 2026), while an -O
+  compile of all of Ultima I's units takes 3% more CPU time and
+  out_world.c 2% more. The passes of the peephole sweep that build the
+  analysis skip the functions they left unchanged on an earlier run
+  (`UnchangedFunctions` in cpp/src/passes/unchanged_functions.h), which
+  saves most of the work on a large unit. The small programs of golden/
+  have few functions, and most of those change in each sweep. Where the
+  rest of check-golden's time goes hasn't been measured.
 - A pass that leaves an instruction at an unreached point as it is
   keeps dead code unrewritten in the unoptimized build, which has no
   pass that drops unreachable code. Deciding more branches made

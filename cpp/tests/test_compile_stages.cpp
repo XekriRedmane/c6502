@@ -67,10 +67,9 @@ add1:
    ADC   #$01
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -129,7 +128,7 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$02
    STA   (SSP),Y
    JSR   add1
    LDY   #$02

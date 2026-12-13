@@ -55,6 +55,7 @@
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
 #include "passes/known_state.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -159,8 +160,10 @@ std::optional<std::optional<ir::Type_instruction>> known_store(const ir::Type_in
   return std::nullopt;
 }
 
-void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols) {
+// Returns whether it changed `fn`.
+bool rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols) {
   Instructions out;
+  bool changed = false;
   {
     const KnownStateAnalysis known(
         fn.instructions,
@@ -171,29 +174,32 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
       const KnownState& s = known.before(i);
       if (auto rewritten = substitute(instr, known, s)) {
         out.push_back(std::move(*rewritten));
+        changed = true;
       } else if (auto kept = known_store(instr, known, s)) {
         if (*kept) {
           out.push_back(std::move(**kept));
         }
+        changed = true;
       } else {
         out.push_back(instr);
       }
     }
   }
-  fn.instructions = std::move(out);
+  if (changed) {
+    fn.instructions = std::move(out);
+  }
+  return changed;
 }
 
 }  // namespace
 
 asm_ast::Program apply_mem_const_prop(asm_ast::Program prog, const AsmContext& ctx,
-                                      const SymbolAddrs* zp_slot_symbols) {
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
-  for (auto& tl : prog.top_level) {
-    if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, inner, zp_slot_symbols);
-    }
-  }
-  return prog;
+                                      const SymbolAddrs* zp_slot_symbols,
+                                      UnchangedFunctions* unchanged) {
+  return rewrite_functions(std::move(prog), ctx, unchanged,
+                           [&](ir::Function& fn, const AsmContext& inner) {
+                             return rewrite_function(fn, inner, zp_slot_symbols);
+                           });
 }
 
 }  // namespace c6502::passes

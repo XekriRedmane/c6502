@@ -2950,9 +2950,9 @@ random_in_range:
    TAX
    BEQ   .shift_done@40
 .shift_loop@39:
-   LDY   #$42
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   LDY   #$42
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3194,8 +3194,7 @@ compute_checksum:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$24
    STA   (FP),Y
    LDY   #$35

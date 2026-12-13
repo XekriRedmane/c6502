@@ -312,10 +312,9 @@ check_round_trip:
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   LDY   #$1C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@4
-   LDY   #$15
+   DEY
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@4

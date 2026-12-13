@@ -8,6 +8,10 @@
 
 #include "asdl/runtime.h"
 
+namespace c6502::asm_ast {
+struct Program;
+}
+
 namespace c6502::passes {
 
 using NameSet = std::set<std::string, std::less<>>;
@@ -15,6 +19,8 @@ using NameSet = std::set<std::string, std::less<>>;
 using SymbolAddrs = std::map<std::string, asdl::Int, std::less<>>;
 
 using RegisterPromises = std::map<std::string, NameSet, std::less<>>;
+
+class PointerProofs;
 
 // Where the runtime's zero-page block goes. The defaults are the
 // classic layout, SSP at $00, FP at $02, a 32-byte HARGS at $04, and
@@ -55,7 +61,8 @@ struct UserZpGlobals {
 };
 
 // The context of an asm pass. The tables it holds are shared and never
-// changed, so a copy is cheap.
+// changed, so a copy is cheap. `proofs` is the one exception, a cache
+// whose answers depend only on the program it's asked about.
 struct AsmContext {
   RuntimeLayout layout;
   // Never null. A default context has no user zero-page globals.
@@ -75,6 +82,9 @@ struct AsmContext {
   // `preserves_y` returns unchanged, by name, or null when there are
   // none (passes/register_promises.h).
   std::shared_ptr<const RegisterPromises> promises;
+  // The cache of pointer proofs that `with_pointer_proof_of` reads, or
+  // null, in which case each call computes the proof.
+  std::shared_ptr<PointerProofs> proofs;
 
   bool is_user_zp_global(std::string_view name) const;
   // Returns the address of the user zero-page global `name` in the
@@ -103,6 +113,10 @@ struct AsmContext {
   // Returns a copy of this context with `names` installed as the
   // pointer proof.
   AsmContext with_pointer_proof(NameSet names) const;
+
+  // Returns a copy of this context with the pointer proof of `prog`
+  // (`unreachable_by_pointer`) installed.
+  AsmContext with_pointer_proof_of(const asm_ast::Program& prog) const;
 
   // Returns a copy of this context with `names` as the functions that
   // return with N and Z set from their byte.

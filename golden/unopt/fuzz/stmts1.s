@@ -1121,30 +1121,23 @@ f10:
    LDY   #$6B
    LDA   (FP),Y
    CMP   z4
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+3
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+4
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+5
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+6
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   z4+7
    LDA   #$00
    ROL
-   INY
+   LDY   #$73
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2380,10 +2373,8 @@ f29:
    LDY   #$47
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
    LDA   #$00
+   STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
    LDY   #$86
@@ -2615,9 +2606,8 @@ f29:
    LDA   @21.s36+3
    INY
    STA   (SSP),Y
-   LDY   #$68
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$02
+   INY
    STA   (SSP),Y
    LDY   #$69
    LDA   (FP),Y

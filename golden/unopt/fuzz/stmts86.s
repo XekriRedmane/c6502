@@ -2758,33 +2758,21 @@ f27:
    STA   (FP),Y
    LDY   #$CE
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$70
    LDA   (FP),Y
    LDY   #$CD
-   STA   (FP),Y
-   LDY   #$72
-   LDA   (FP),Y
-   LDY   #$CF
-   STA   (FP),Y
-   LDY   #$73
-   LDA   (FP),Y
-   LDY   #$D0
-   STA   (FP),Y
-   LDY   #$74
-   LDA   (FP),Y
-   LDY   #$D1
-   STA   (FP),Y
-   LDY   #$75
-   LDA   (FP),Y
-   LDY   #$D2
-   STA   (FP),Y
-   LDY   #$76
-   LDA   (FP),Y
-   LDY   #$D3
-   STA   (FP),Y
-   LDY   #$77
-   LDA   (FP),Y
-   LDY   #$D4
    STA   (FP),Y
    LDA   gp8
    STA   DPTR
@@ -2824,12 +2812,8 @@ f27:
    LDA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@49
    LDA   #$00
-   JMP   .sx_done@50
-.sx_neg@49:
+   BPL   .sx_done@50
    LDA   #$FF
 .sx_done@50:
    LDY   #$81
@@ -2850,52 +2834,23 @@ f27:
    ORA   (FP),Y
    LDY   #$87
    STA   (FP),Y
-   LDY   #$80
-   LDA   (FP),Y
-   LDY   #$88
-   STA   (FP),Y
-   LDY   #$72
-   LDA   (FP),Y
-   LDY   #$81
-   ORA   (FP),Y
-   LDY   #$89
-   STA   (FP),Y
-   LDY   #$73
-   LDA   (FP),Y
-   LDY   #$82
-   ORA   (FP),Y
-   LDY   #$8A
-   STA   (FP),Y
-   LDY   #$74
-   LDA   (FP),Y
-   LDY   #$83
-   ORA   (FP),Y
-   LDY   #$8B
-   STA   (FP),Y
-   LDY   #$75
-   LDA   (FP),Y
-   LDY   #$84
-   ORA   (FP),Y
-   LDY   #$8C
-   STA   (FP),Y
-   LDY   #$76
-   LDA   (FP),Y
-   LDY   #$85
-   ORA   (FP),Y
-   LDY   #$8D
-   STA   (FP),Y
-   LDY   #$77
-   LDA   (FP),Y
-   LDY   #$86
-   ORA   (FP),Y
-   LDY   #$8E
-   STA   (FP),Y
-   LDY   #$87
-   LDA   (FP),Y
    LDY   #$8F
    STA   (FP),Y
+   LDA   #$00
    LDY   #$88
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$90
    STA   (FP),Y
    TAX

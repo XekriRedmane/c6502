@@ -251,8 +251,7 @@ get_object_addr:
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$22
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$24
    STA   (FP),Y
    DEY
@@ -1879,8 +1878,6 @@ attr_ptr_and_mask:
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
-   LDY   #$30
-   ORA   (FP),Y
    LDY   #$32
    STA   (FP),Y
    TAX
@@ -2447,10 +2444,9 @@ get_property_ptr:
    ADC   #$01
    LDY   #$28
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$29
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2938,20 +2934,17 @@ instr_get_prop:
    STA   (FP),Y
    LDY   #$25
    STA   (FP),Y
+   LDY   #$27
+   STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
-   LDY   #$24
-   ORA   (FP),Y
    LDY   #$26
    STA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
+   DEY
    ADC   (FP),Y
    LDY   #$29
    STA   (FP),Y
@@ -2999,10 +2992,9 @@ instr_get_prop:
    SBC   #$02
    LDY   #$35
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$36
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3022,8 +3014,7 @@ instr_get_prop:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$39
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3B
    STA   (FP),Y
    STA   DPTR+1
@@ -3059,10 +3050,9 @@ instr_get_prop:
    SBC   #$01
    LDY   #$43
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$44
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3082,8 +3072,7 @@ instr_get_prop:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$47
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$49
    STA   (FP),Y
    STA   DPTR+1
@@ -3105,16 +3094,10 @@ instr_get_prop:
    LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$4D
-   ORA   (FP),Y
    LDY   #$4F
    STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
-   LDY   #$4E
-   ORA   (FP),Y
    LDY   #$50
    STA   (FP),Y
    SEC
@@ -3389,8 +3372,6 @@ instr_get_prop:
    STA   (FP),Y
    LDY   #$6D
    LDA   (FP),Y
-   LDY   #$7B
-   ORA   (FP),Y
    LDY   #$7D
    STA   (FP),Y
    SEC

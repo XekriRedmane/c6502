@@ -269,7 +269,6 @@ target_long_subtraction:
    LDA   #$AC
    INY
    STA   (FP),Y
-   STA   HARGS+8
    LDA   #$FF
    INY
    STA   (FP),Y
@@ -278,7 +277,10 @@ target_long_subtraction:
    INY
    STA   (FP),Y
    STA   HARGS+9
-   STA   HARGS+10
+   LDY   #$AC
+   STY   HARGS+8
+   LDY   #$FF
+   STY   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -289,7 +291,7 @@ target_long_subtraction:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY

@@ -689,7 +689,7 @@ ckd11:
    LDA   #$00
    INY
    STA   (FP),Y
-   CMP   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@26
    LDY   #$14
    LDA   (FP),Y
@@ -707,11 +707,9 @@ ckd11:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$00
-   INY
+   LDY   #$1E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1358,12 +1356,8 @@ check:
    LDA   (FP),Y
    LDY   #$49
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@50
    LDA   #$00
-   JMP   .sx_done@51
-.sx_neg@50:
+   BPL   .sx_done@51
    LDA   #$FF
 .sx_done@51:
    LDY   #$4B
@@ -1374,22 +1368,18 @@ check:
    LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$4E
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$4B
-   LDA   (FP),Y
-   LDY   #$4F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@52
-   LDY   #$4E
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@52
-   DEY
+   LDY   #$4D
    LDA   (FP),Y
    BNE   .cmp_true@52
    LDA   #$00
@@ -1404,8 +1394,6 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDY   #$01
    LDA   (FP),Y
@@ -1459,8 +1447,6 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDY   #$01
    LDA   (FP),Y
@@ -1488,12 +1474,8 @@ check:
    LDA   (FP),Y
    LDY   #$5F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@58
    LDA   #$00
-   JMP   .sx_done@59
-.sx_neg@58:
+   BPL   .sx_done@59
    LDA   #$FF
 .sx_done@59:
    LDY   #$61
@@ -1501,18 +1483,13 @@ check:
    INY
    STA   (FP),Y
    LDA   v0+3
-   CMP   (FP),Y
    BNE   .cmp_true@60
    LDA   v0+2
-   DEY
-   CMP   (FP),Y
    BNE   .cmp_true@60
    LDA   v0+1
-   DEY
-   CMP   (FP),Y
    BNE   .cmp_true@60
    LDA   v0
-   DEY
+   LDY   #$5F
    CMP   (FP),Y
    BNE   .cmp_true@60
    LDA   #$00
@@ -1531,12 +1508,8 @@ check:
    LDA   (FP),Y
    LDY   #$65
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@63
    LDA   #$00
-   JMP   .sx_done@64
-.sx_neg@63:
+   BPL   .sx_done@64
    LDA   #$FF
 .sx_done@64:
    LDY   #$67

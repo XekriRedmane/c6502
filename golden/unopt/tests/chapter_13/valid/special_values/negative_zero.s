@@ -705,33 +705,20 @@ main:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$0A
+   INY
    STA   (SSP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$0B
+   INY
    STA   (SSP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (SSP),Y
-   LDY   #$4B
-   LDA   (FP),Y
-   LDY   #$0D
+   INY
    STA   (SSP),Y
-   LDY   #$4C
-   LDA   (FP),Y
-   LDY   #$0E
+   INY
    STA   (SSP),Y
-   LDY   #$4D
-   LDA   (FP),Y
-   LDY   #$0F
+   INY
    STA   (SSP),Y
-   LDY   #$4E
-   LDA   (FP),Y
-   LDY   #$10
+   LDA   #$80
+   INY
    STA   (SSP),Y
    JSR   copysign
    LDA   HARGS+16
@@ -826,21 +813,15 @@ main:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$63
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$64
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
-   LDY   #$65
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$14
+   INY
    STA   (SSP),Y
-   LDY   #$66
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$C0
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -938,10 +919,9 @@ main:
    STA   (FP),Y
    LDY   #$5E
    LDA   (FP),Y
-   LDY   #$7E
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .cmp_true@12
-   LDY   #$5D
+   DEY
    LDA   (FP),Y
    CMP   #$10
    BNE   .cmp_true@12

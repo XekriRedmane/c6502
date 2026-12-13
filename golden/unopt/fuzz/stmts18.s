@@ -3236,51 +3236,40 @@ main:
    INY
    STA   (FP),Y
    SEC
-   LDY   #$5C
-   SBC   (FP),Y
-   LDY   #$60
+   SBC   #$0C
+   INY
    STA   (FP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$5D
-   SBC   (FP),Y
-   LDY   #$61
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$5A
-   LDA   (FP),Y
-   LDY   #$5E
-   SBC   (FP),Y
-   LDY   #$62
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$5F
-   SBC   (FP),Y
-   LDY   #$63
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDY   #$52
    LDA   (FP),Y
    CLC
-   LDY   #$60
-   ADC   (FP),Y
+   ADC   #$F4
    LDY   #$64
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
-   LDY   #$61
-   ADC   (FP),Y
+   ADC   #$FF
    LDY   #$65
    STA   (FP),Y
    LDY   #$54
    LDA   (FP),Y
-   LDY   #$62
-   ADC   (FP),Y
+   ADC   #$FF
    LDY   #$66
    STA   (FP),Y
    LDY   #$55
    LDA   (FP),Y
-   LDY   #$63
-   ADC   (FP),Y
+   ADC   #$FF
    LDY   #$67
    STA   (FP),Y
    LDY   #$64

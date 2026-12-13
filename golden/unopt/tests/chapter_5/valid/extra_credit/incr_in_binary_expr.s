@@ -171,8 +171,7 @@ main:
    STA   (FP),Y
 .and_end@1:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -185,7 +184,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1B
+   INY
    LDA   (FP),Y
    TAX
    INY

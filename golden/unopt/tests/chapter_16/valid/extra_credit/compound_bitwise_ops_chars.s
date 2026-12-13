@@ -677,11 +677,11 @@ do_unsigned_ops:
    INY
    STA   (FP),Y
    LDA   #$00
-   EOR   x+2
+   EOR   #$FF
    INY
    STA   (FP),Y
    LDA   #$00
-   EOR   x+3
+   EOR   #$FF
    INY
    STA   (FP),Y
    LDY   #$36
@@ -1474,8 +1474,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -1507,7 +1505,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1B
-   INY
+   LDY   #$69
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1552,8 +1550,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -1585,7 +1581,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1B
-   INY
+   LDY   #$72
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1631,8 +1627,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -1664,7 +1658,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1B
-   INY
+   LDY   #$7B
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1709,8 +1703,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -1742,7 +1734,7 @@ main:
    CLC
    LDA   FP
    ADC   #$1B
-   INY
+   LDY   #$84
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1787,8 +1779,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$09
@@ -1804,7 +1794,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$8D
    LDA   (FP),Y
    TAX
    INY
@@ -1831,7 +1821,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$8D
    LDA   (FP),Y
    TAX
    INY

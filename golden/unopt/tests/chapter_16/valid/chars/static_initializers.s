@@ -707,8 +707,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDX   #$00
    LDA   #$0D
@@ -724,7 +722,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$39
    LDA   (FP),Y
    TAX
    INY
@@ -751,7 +749,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$39
    LDA   (FP),Y
    TAX
    INY

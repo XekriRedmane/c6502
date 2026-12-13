@@ -1398,16 +1398,11 @@ f14:
    STA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
+   LDA   #$01
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@23
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@24
-.sx_neg@23:
+   BPL   .sx_done@24
    LDA   #$FF
 .sx_done@24:
    LDY   #$20
@@ -1421,21 +1416,15 @@ f14:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$1E
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   gp8

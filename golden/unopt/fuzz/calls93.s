@@ -1003,20 +1003,14 @@ f5:
    STA   (FP),Y
    LDY   #$4C
    LDA   (FP),Y
-   LDY   #$54
-   ORA   (FP),Y
    LDY   #$58
    STA   (FP),Y
    LDY   #$4D
    LDA   (FP),Y
-   LDY   #$55
-   ORA   (FP),Y
    LDY   #$59
    STA   (FP),Y
    LDY   #$4E
    LDA   (FP),Y
-   LDY   #$56
-   ORA   (FP),Y
    LDY   #$5A
    STA   (FP),Y
    LDY   #$57
@@ -1295,10 +1289,7 @@ f4:
    LDY   #$32
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@32
-   LDA   #$00
-   JMP   .sx_done@33
-.sx_neg@32:
+   BPL   .sx_done@33
    LDA   #$FF
 .sx_done@33:
    INY
@@ -1328,16 +1319,13 @@ f4:
    CMP   (FP),Y
    LDY   #$36
    LDA   (FP),Y
-   LDY   #$32
-   SBC   (FP),Y
-   LDY   #$37
+   SBC   #$00
+   INY
    LDA   (FP),Y
-   LDY   #$33
-   SBC   (FP),Y
-   LDY   #$38
+   SBC   #$00
+   INY
    LDA   (FP),Y
-   LDY   #$34
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@36
    EOR   #$80
 .cmp_novf@36:
@@ -1345,7 +1333,7 @@ f4:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$39
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1356,12 +1344,8 @@ f4:
    LDA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@37
    LDA   #$00
-   JMP   .sx_done@38
-.sx_neg@37:
+   BPL   .sx_done@38
    LDA   #$FF
 .sx_done@38:
    LDY   #$3D
@@ -1372,13 +1356,10 @@ f4:
    LDA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$40
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$41
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1395,12 +1376,8 @@ f4:
    LDA   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@39
    LDA   #$00
-   JMP   .sx_done@40
-.sx_neg@39:
+   BPL   .sx_done@40
    LDA   #$FF
 .sx_done@40:
    LDY   #$47
@@ -1434,8 +1411,7 @@ f4:
    INY
    LDA   (FP),Y
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
@@ -2492,11 +2468,7 @@ f3:
    LDA   (FP),Y
    LDY   #$96
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
 
    ; epilogue
    PHA

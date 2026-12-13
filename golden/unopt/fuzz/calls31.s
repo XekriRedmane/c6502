@@ -1260,9 +1260,9 @@ f0:
    TAX
    BEQ   .shift_done@26
 .shift_loop@25:
-   LDY   #$28
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   LDY   #$28
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1300,8 +1300,6 @@ f0:
    STA   (FP),Y
    LDY   #$5D
    LDA   (FP),Y
-   LDY   #$2C
-   ORA   (FP),Y
    LDY   #$30
    STA   (FP),Y
    LDA   #$07
@@ -1320,46 +1318,40 @@ f0:
    STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
-   LDY   #$31
-   AND   (FP),Y
+   AND   #$07
    LDY   #$35
    STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
-   LDY   #$32
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$36
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$33
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$37
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
-   LDY   #$34
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$38
+   STA   (FP),Y
+   LDY   #$3A
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
    LDY   #$39
-   STA   (FP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$3A
    STA   (FP),Y
    LDY   #$35
    LDA   (FP),Y
    TAX
    BEQ   .shift_done@30
 .shift_loop@29:
-   LDY   #$3A
-   LDA   (FP),Y
+   LDA   #$00
    ASL
-   LDA   (FP),Y
+   LDA   #$00
    ROR
+   LDY   #$3A
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1374,9 +1366,8 @@ f0:
    STA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$3C
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$3E
    STA   (FP),Y
@@ -1400,13 +1391,10 @@ f0:
    LDA   #$01
    INY
    STA   (FP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$44
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$45
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1429,13 +1417,10 @@ f0:
    LDA   #$05
    LDY   #$43
    STA   (FP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$44
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$45
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1449,20 +1434,17 @@ f0:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$44
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4C
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
-   LDY   #$45
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4D
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   LDY   #$46
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4E
    STA   (FP),Y
    LDY   #$4B

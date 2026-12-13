@@ -876,10 +876,9 @@ f2:
    CLC
    LDY   #$25
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$26
+   INY
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
@@ -890,8 +889,7 @@ f2:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   LDY   #$26
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$28
    STA   (FP),Y
    LDY   #$5A
@@ -1516,17 +1514,14 @@ f1:
    LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   LDY   #$04
    STA   (SSP),Y
    LDY   #$3E
    LDA   (FP),Y
    LDY   #$03
-   STA   (SSP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$04
    STA   (SSP),Y
    JSR   f3
    LDA   #$00

@@ -1203,9 +1203,8 @@ f1:
    STA   (FP),Y
    LDY   #$68
    CMP   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$69
+   LDA   #$00
+   INY
    SBC   (FP),Y
    LDA   #$00
    ROL
@@ -1223,8 +1222,7 @@ f1:
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$26
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$28
    STA   (FP),Y
    LDY   #$6A

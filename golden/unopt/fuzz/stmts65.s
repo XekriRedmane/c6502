@@ -2208,25 +2208,15 @@ main:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$09
+   INY
    STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$0A
+   INY
    STA   (SSP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$0B
+   INY
    STA   (SSP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (SSP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$0D
+   INY
    STA   (SSP),Y
    LDY   #$2F
    LDA   (FP),Y

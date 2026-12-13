@@ -428,17 +428,13 @@ divu16:
    ORA   (FP),Y
    LDY   #$24
    STA   (FP),Y
+   LDY   #$03
+   STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   LDY   #$23
-   ORA   (FP),Y
    LDY   #$25
    STA   (FP),Y
    LDY   #$04
-   STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$03
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y

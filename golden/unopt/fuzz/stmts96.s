@@ -2102,13 +2102,11 @@ f18:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
+   LDY   #$04
+   STA   (SSP),Y
    LDY   #$38
    LDA   (FP),Y
    LDY   #$03
-   STA   (SSP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$04
    STA   (SSP),Y
    JSR   f10
    LDY   #$44

@@ -1304,23 +1304,16 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$11
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
    STA   z5

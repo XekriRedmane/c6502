@@ -1295,11 +1295,9 @@ f1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (SSP),Y
    LDA   #$00
+   INY
+   STA   (SSP),Y
    INY
    STA   (SSP),Y
    INY
@@ -1487,8 +1485,7 @@ f1:
    ADC   (FP),Y
    LDY   #$54
    STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$4D
    ADC   (FP),Y
    LDY   #$55
@@ -2273,15 +2270,9 @@ main:
    STA   (FP),Y
    LDY   #$3E
    LDA   (FP),Y
-   LDY   #$42
-   EOR   (FP),Y
    LDY   #$46
    STA   (FP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$43
-   EOR   (FP),Y
-   LDY   #$47
+   INY
    STA   (FP),Y
    LDY   #$38
    LDA   (FP),Y

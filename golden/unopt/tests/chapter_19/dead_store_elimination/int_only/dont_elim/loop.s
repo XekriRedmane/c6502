@@ -123,8 +123,7 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$2B
-   STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -135,9 +134,9 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$29
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -312,12 +311,14 @@ fib:
    LDY   #$29
    LDA   (FP),Y
    CLC
-   ADC   #$01
+   LDY   #$41
+   ADC   (FP),Y
    LDY   #$49
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
-   ADC   #$00
+   LDY   #$42
+   ADC   (FP),Y
    LDY   #$4A
    STA   (FP),Y
    LDY   #$2B
@@ -327,32 +328,27 @@ fib:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$44
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4C
    STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
-   LDY   #$45
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4D
    STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
-   LDY   #$46
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4E
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$47
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4F
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
-   LDY   #$48
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$50
    STA   (FP),Y
    LDY   #$49

@@ -1076,7 +1076,6 @@ f9:
    INY
    STA   (FP),Y
    LDA   #$01
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .switch@0_break
 .lb_skip@0:
@@ -3579,26 +3578,21 @@ main:
    LDY   #$83
    LDA   (FP),Y
    SEC
-   LDY   #$91
-   SBC   (FP),Y
    LDY   #$95
    STA   (FP),Y
    LDY   #$84
    LDA   (FP),Y
-   LDY   #$92
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$96
    STA   (FP),Y
    LDY   #$85
    LDA   (FP),Y
-   LDY   #$93
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$97
    STA   (FP),Y
    LDY   #$86
    LDA   (FP),Y
-   LDY   #$94
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$98
    STA   (FP),Y
    LDY   #$95
@@ -3617,14 +3611,12 @@ main:
    STA   (FP),Y
    LDY   #$99
    LDA   (FP),Y
-   LDY   #$9B
-   AND   (FP),Y
+   AND   #$07
    LDY   #$9D
    STA   (FP),Y
    LDY   #$9A
    LDA   (FP),Y
-   LDY   #$9C
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$9E
    STA   (FP),Y
    DEY
@@ -3643,8 +3635,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@23
    LDY   #$9D
    LDA   (FP),Y
@@ -3662,8 +3652,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@8
    JMP   .case@24
 .lb_skip@8:
@@ -3683,8 +3671,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@7
    JMP   .case@25
 .lb_skip@7:
@@ -3704,8 +3690,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    JMP   .case@26
 .lb_skip@6:

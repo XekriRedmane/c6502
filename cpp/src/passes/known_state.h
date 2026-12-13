@@ -36,13 +36,20 @@
 namespace c6502::passes {
 
 // A byte a register is known to hold: `kUnknownByte`, a constant from 0
-// to 255, or 256 plus the index of a symbol's byte in `SymbolBytes`.
+// to 255, or 256 plus the index of a symbol's byte in `StateNames`.
 using KnownByte = std::int16_t;
 inline constexpr KnownByte kUnknownByte = -1;
 
-// The `ImmLabelLow` and `ImmLabelHigh` operands that the known bytes of
-// one analysis name, numbered in the order they're met.
-class SymbolBytes {
+// The location of a byte of memory that a fact is about, as its number
+// in `StateNames`.
+using LocId = std::uint16_t;
+
+// The operands that the states of one analysis name by number. These
+// are the `ImmLabelLow` and `ImmLabelHigh` operands of the known bytes
+// and the locations of the bytes of memory that facts are about. Each
+// is numbered in the order it's met, which keeps a state free of
+// strings and cheap to copy.
+class StateNames {
  public:
   // Returns the known byte of an `ImmLabelLow` or `ImmLabelHigh`
   // operand, adding it to the table when it's new.
@@ -53,8 +60,24 @@ class SymbolBytes {
   // Returns the operand of a known byte of 256 or more.
   const asm_ast::Type_operand& operand(KnownByte b) const { return ops_.at(b - 256); }
 
+  // Returns the number of a location that `fact_loc` gives, adding it to
+  // the table when it's new.
+  LocId intern_loc(const MemLoc& loc);
+  // Returns the number of `loc` when the table has it.
+  std::optional<LocId> find_loc(const MemLoc& loc) const;
+  const MemLoc& loc(LocId id) const { return locs_[id]; }
+  // Returns the place of location `id` in the order of the locations'
+  // operands, which is the order of `KnownState::mem`. Numbering a new
+  // location moves the places of others but keeps their order.
+  std::uint16_t rank(LocId id) const { return rank_[id]; }
+
  private:
   std::vector<asm_ast::Type_operand> ops_;
+  std::vector<MemLoc> locs_;
+  // `sorted_` holds the numbers of `locs_` in the order of their
+  // operands, and `rank_` holds the place of each number in `sorted_`.
+  std::vector<LocId> sorted_;
+  std::vector<std::uint16_t> rank_;
 };
 
 // The bit of a byte's value that C holds, as `ASL A` or `ROL A` (bit
@@ -63,11 +86,12 @@ inline constexpr std::uint8_t kCarryBit0 = 1;
 inline constexpr std::uint8_t kCarryBit7 = 2;
 
 // What is known of one byte of memory. A fact names the byte by the
-// location `operand_loc` gives its operand, so that `ZP($80)+1` and
-// `ZP($81)` name one byte, and the byte is the one the location names
-// with the registers and memory as they are at the point.
+// number in `StateNames` of the location `operand_loc` gives its
+// operand, so that `ZP($80)+1` and `ZP($81)` name one byte, and the byte
+// is the one the location names with the registers and memory as they
+// are at the point.
 struct MemFact {
-  MemLoc loc;
+  LocId loc = 0;
   // The byte's value.
   KnownByte value = kUnknownByte;
   // The registers that hold the byte's value.
@@ -124,10 +148,10 @@ struct KnownState {
 };
 
 // Bounds the memory facts a state keeps, since mem_const_prop builds
-// the analysis for every function on every sweep and each state is
-// copied at every instruction. A fact over the cap is dropped, which
-// loses a rewrite and never makes a wrong one.
-inline constexpr std::size_t kMaxMemFacts = 24;
+// the analysis for every function a peephole sweep changes and each
+// state is copied at every instruction. A fact over the cap is dropped,
+// which loses a rewrite and never makes a wrong one.
+inline constexpr std::size_t kMaxMemFacts = 64;
 
 inline constexpr std::uint8_t kSameAX = 1;
 inline constexpr std::uint8_t kSameAY = 2;
@@ -158,26 +182,29 @@ struct KnownStateOptions {
 std::optional<MemLoc> fact_loc(const asm_ast::Type_operand& op);
 
 // Returns the fact of `s` about the byte that `op` names, or null.
-const MemFact* find_fact(const KnownState& s, const asm_ast::Type_operand& op);
+const MemFact* find_fact(const KnownState& s, const asm_ast::Type_operand& op,
+                         const StateNames& names);
 
 // Returns the state after `instr`, which falls through, from the state
-// `s` before it. `symbols` takes the symbols' bytes that `instr` loads.
+// `s` before it. `names` numbers the symbols' bytes and the locations of
+// `s` and of the result, and takes those that `instr` adds.
 KnownState transfer(const asm_ast::Type_instruction& instr, const KnownState& s,
-                    SymbolBytes& symbols, const KnownStateOptions& options = {});
+                    StateNames& names, const KnownStateOptions& options = {});
 
 // Returns the same, with the instruction's effects and memory effects
 // given.
 KnownState transfer(const asm_ast::Type_instruction& instr, const Effects& e,
-                    const MemEffects& me, const KnownState& s, SymbolBytes& symbols,
+                    const MemEffects& me, const KnownState& s, StateNames& names,
                     const KnownStateOptions& options);
 
 // Returns the state on the way out of a branch on `cond` in the state
 // `s`, where the branch is taken when `taken` is set and falls through
 // otherwise. A way that the facts of `s` rule out isn't reached.
-KnownState refine(const KnownState& s, const asm_ast::Type_condition& cond, bool taken);
+KnownState refine(const KnownState& s, const asm_ast::Type_condition& cond, bool taken,
+                  const StateNames& names);
 
 // Returns the facts that hold in both `s` and `t`.
-KnownState join(const KnownState& s, const KnownState& t);
+KnownState join(const KnownState& s, const KnownState& t, const StateNames& names);
 
 // The states of one function. It keeps a view of the instructions, which
 // have to outlive it and stay unchanged while it's used.
@@ -194,7 +221,8 @@ class KnownStateAnalysis {
   // `instrs[i]` to its target.
   KnownState taken(std::size_t i) const;
   // Returns the state after `instr`, which falls through, from the state
-  // `s`, with the symbols' bytes numbered as in this analysis's states.
+  // `s`, with the symbols' bytes and the locations numbered as in this
+  // analysis's states.
   // `instr` needn't be one of the function's instructions.
   KnownState step(const asm_ast::Type_instruction& instr, const KnownState& s) const;
 
@@ -231,10 +259,14 @@ class KnownStateAnalysis {
   const Effects& effects_of(std::size_t i) const { return effects_.at(i); }
   const MemEffects& memory_of(std::size_t i) const { return memory_.at(i); }
 
+  // Returns the table that this analysis's states name their symbols'
+  // bytes and locations by, for `join` and `refine`.
+  const StateNames& names() const { return names_; }
+
  private:
   Instrs instrs_;
   KnownStateOptions options_;
-  mutable SymbolBytes symbols_;
+  mutable StateNames names_;
   std::vector<Effects> effects_;
   std::vector<MemEffects> memory_;
   std::vector<KnownState> before_;

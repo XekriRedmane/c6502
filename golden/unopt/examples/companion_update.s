@@ -172,16 +172,10 @@ compute_screen_x:
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$29
-   ORA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   LDY   #$2A
-   ORA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
    LDY   #$2E
@@ -815,8 +809,6 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDY   #$54
    LDA   (FP),Y
@@ -828,8 +820,7 @@ entity_proximity:
    DEY
    LDA   (FP),Y
    CMP   #$38
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
@@ -837,18 +828,16 @@ entity_proximity:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$3B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$3D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -863,11 +852,9 @@ entity_proximity:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    LDA   #$00
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
@@ -912,8 +899,6 @@ entity_proximity:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@11
    LDY   #$54
    LDA   (FP),Y
@@ -925,8 +910,7 @@ entity_proximity:
    DEY
    LDA   (FP),Y
    CMP   #$58
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@19
    EOR   #$80
@@ -934,18 +918,16 @@ entity_proximity:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$49
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@11
    LDA   #$01
-   INY
+   LDY   #$4B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -960,11 +942,9 @@ entity_proximity:
 .and_end@12:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    LDA   #$00
-   INY
+   LDY   #$4D
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
@@ -1765,23 +1745,20 @@ player_catch:
    LDY   #$27
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@27
    EOR   #$80
 .cmp_novf@27:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@24
 
    ; epilogue
@@ -1803,7 +1780,7 @@ player_catch:
    RTS
 .if_end@24:
    LDA   #$FF
-   INY
+   LDY   #$2B
    STA   (FP),Y
    STA   hit_flag
 
@@ -2848,15 +2825,11 @@ drift_step:
    AND   #$80
    LDY   #$39
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$3A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@40
    LDY   #$31
    LDA   (FP),Y

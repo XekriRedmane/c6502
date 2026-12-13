@@ -374,20 +374,13 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDY   #$08
+   STY   HARGS+4
+   LDY   #$00
+   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32

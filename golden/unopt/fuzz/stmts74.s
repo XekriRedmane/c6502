@@ -1442,39 +1442,26 @@ f12:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1B
-   EOR   (FP),Y
-   LDY   #$1F
+   EOR   #$FF
+   INY
    STA   (FP),Y
    LDA   #$00
-   LDY   #$1C
-   EOR   (FP),Y
-   LDY   #$20
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$1D
-   EOR   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$1E
-   EOR   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$23
-   STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   g4
+   EOR   #$7F
    INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$FF
+   INY
+   STA   (FP),Y
+   LDA   #$7F
+   INY
+   STA   (FP),Y
+   LDA   #$FF
+   STA   g4
    LDA   (FP),Y
    STA   g4+1
    LDA   #<ga5

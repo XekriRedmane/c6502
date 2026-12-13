@@ -29,7 +29,12 @@ main:
    LDA   #$00
    STA   __local_main__d
    STA   __local_main__d+1
+   STA   __local_main__d+2
+   STA   __local_main__d+3
+   STA   __local_main__d+4
+   STA   __local_main__d+5
    LDA   #$40
+   STA   __local_main__d+7
    SEC
    LDA   #$24
    SEC
@@ -75,15 +80,9 @@ main:
    LDA   #$07
    RTS
 .if_end@6:
-   TYA
-   STA   __local_main__d+2
-   STA   __local_main__d+3
-   STA   __local_main__d+4
-   STA   __local_main__d+5
    LDA   #$14
    STA   __local_main__d+6
    LDA   #$40
-   STA   __local_main__d+7
    SEC
    LDA   #$14
    SEC

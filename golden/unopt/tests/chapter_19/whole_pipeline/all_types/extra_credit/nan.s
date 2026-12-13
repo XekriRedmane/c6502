@@ -1335,8 +1335,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@22
    LDX   #$00
    LDA   #$07
@@ -1394,8 +1392,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@23
    LDX   #$00
    LDA   #$08
@@ -1411,7 +1407,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$63
    LDA   (FP),Y
    TAX
    INY
@@ -1438,7 +1434,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$63
    LDA   (FP),Y
    TAX
    INY

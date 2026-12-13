@@ -314,16 +314,7 @@ test_auto:
    TXA
    RTS
 .vthread@1:
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STA   HARGS+2
    JSR   test_auto@run3
-   TYA
-   STA   HARGS+8
-   STY   HARGS+9
-   JSR   test_auto@run1
 .test_auto@reroll@2:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -348,7 +339,7 @@ test_auto:
    STA   HARGS+2
    LDA   __local_test_auto__autom_12
    STA   HARGS+3
-   JSR   test_auto@run0
+   JSR   test_auto@run1
    LDY   #$00
    LDA   (__local_test_auto__autom_13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
@@ -421,16 +412,14 @@ test_auto@run4:
 test_auto@run3:
    SUBROUTINE
 
+   LDA   #$00
+   STA   HARGS
+   LDY   #$00
+   STY   HARGS+1
+   STA   HARGS+2
    LDA   #$A2
-   STA   HARGS+3
-   LDA   #$94
-   STA   HARGS+4
-   LDA   #$1A
-   STA   HARGS+5
-   LDA   #$8D
-   STA   HARGS+6
-   LDA   #$42
-   STA   HARGS+7
+   JSR   test_auto@run0
+   LDX   #$07
    RTS
 
 test_auto@run2:
@@ -452,24 +441,6 @@ test_auto@run2:
 test_auto@run1:
    SUBROUTINE
 
-   STA   HARGS+10
-   LDA   #$20
-   STA   HARGS+11
-   LDA   #$5F
-   STA   HARGS+12
-   LDA   #$A0
-   STA   HARGS+13
-   LDA   #$22
-   STA   HARGS+14
-   LDA   #$42
-   STA   HARGS+15
-   JSR   ddiv
-   LDX   #$07
-   RTS
-
-test_auto@run0:
-   SUBROUTINE
-
    JSR   l2d
    LDA   HARGS+4
    STA   __zpabi_accept_params__l_cast_0
@@ -488,6 +459,34 @@ test_auto@run0:
    LDA   HARGS+11
    STA   __zpabi_accept_params__l_cast_7
    RTS
+
+test_auto@run0:
+   SUBROUTINE
+
+   STA   HARGS+3
+   LDA   #$94
+   STA   HARGS+4
+   LDA   #$1A
+   STA   HARGS+5
+   LDA   #$8D
+   STA   HARGS+6
+   LDA   #$42
+   STA   HARGS+7
+   TYA
+   STA   HARGS+8
+   STY   HARGS+9
+   STA   HARGS+10
+   LDA   #$20
+   STA   HARGS+11
+   LDA   #$5F
+   STA   HARGS+12
+   LDA   #$A0
+   STA   HARGS+13
+   LDA   #$22
+   STA   HARGS+14
+   LDA   #$42
+   STA   HARGS+15
+   JMP   ddiv
 
 test_static:
    SUBROUTINE
@@ -579,13 +578,6 @@ test_static:
    CMP   #$64
    BNE   .test_static@jthread@2
    JSR   test_auto@run3
-   LDA   #$00
-   STA   HARGS+2
-   STA   HARGS
-   STA   HARGS+1
-   STA   HARGS+8
-   STA   HARGS+9
-   JSR   test_auto@run1
 .test_static@reroll@4:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -608,7 +600,7 @@ test_static:
    STA   HARGS,X
    DEX
    BPL   .test_static@reroll@5
-   JSR   test_auto@run0
+   JSR   test_auto@run1
    LDA   @12.stat+13
    STA   __local_test_static__13
    LDA   @12.stat+14

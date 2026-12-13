@@ -2918,9 +2918,8 @@ f0:
    LDA   (FP),Y
    LDY   #$0A
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   f1
    LDY   #$10

@@ -431,8 +431,6 @@ manhattan_distance:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@2
    LDY   #$14
    LDA   (FP),Y
@@ -455,11 +453,9 @@ manhattan_distance:
    SBC   (FP),Y
    LDY   #$35
    STA   (FP),Y
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$34
-   SBC   (FP),Y
-   LDY   #$36
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDY   #$38
    STA   (FP),Y
@@ -490,11 +486,9 @@ manhattan_distance:
    SBC   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$3C
-   SBC   (FP),Y
-   LDY   #$3E
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDY   #$38
    STA   (FP),Y
@@ -528,11 +522,9 @@ manhattan_distance:
    ADC   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$44
-   ADC   (FP),Y
-   LDY   #$46
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

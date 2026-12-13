@@ -1020,9 +1020,8 @@ f9:
    LDY   #$30
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$31
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDY   #$33
    STA   (FP),Y

@@ -393,8 +393,6 @@ f5:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$41
-   LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
 
@@ -523,9 +521,8 @@ tail_g:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$10
+   LDA   #$B4
+   INY
    STA   (SSP),Y
    LDA   gp
    STA   DPTR
@@ -678,9 +675,8 @@ tail_p:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$10
+   LDA   #$B4
+   INY
    STA   (SSP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -1669,11 +1665,9 @@ f1:
    ADC   (FP),Y
    LDY   #$32
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2F
-   ADC   (FP),Y
-   LDY   #$33
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1721,11 +1715,9 @@ f1:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDA   #$01
-   INY
+   LDY   #$3A
    STA   (FP),Y
    LDA   #$00
    INY

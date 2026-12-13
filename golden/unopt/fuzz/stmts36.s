@@ -834,8 +834,7 @@ f9:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$1A
    STA   (FP),Y
    ORA   #$00
@@ -853,66 +852,42 @@ f9:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   AND   #$07
-   LDY   #$1E
+   INY
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CMP   #$01
-   BEQ   .cmp_true@10
-   LDA   #$00
-   JMP   .cmp_end@11
-.cmp_true@10:
+   BNE   .cmp_end@11
    LDA   #$01
 .cmp_end@11:
-   LDY   #$20
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .case@2
-   LDY   #$1E
-   LDA   (FP),Y
    CMP   #$02
-   BEQ   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   BNE   .cmp_end@13
    LDA   #$01
 .cmp_end@13:
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .case@3
-   LDY   #$1E
-   LDA   (FP),Y
    CMP   #$03
-   BEQ   .cmp_true@14
-   LDA   #$00
-   JMP   .cmp_end@15
-.cmp_true@14:
+   BNE   .cmp_end@15
    LDA   #$01
 .cmp_end@15:
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .lb_skip@0
    JMP   .default@5
 .case@2:
@@ -936,14 +911,16 @@ f9:
    STA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   DEY
+   LDY   #$27
+   STA   (FP),Y
+   INY
+   LDA   (FP),Y
+   LDY   #$2A
    STA   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   INY
-   STA   (FP),Y
 .cond_end@1:
-   DEY
+   LDY   #$26
    LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
@@ -1013,8 +990,9 @@ f9:
    ADC   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   LDA   #$00
-   DEY
+   LDY   #$31
+   LDA   (FP),Y
+   LDY   #$37
    ADC   (FP),Y
    LDY   #$39
    STA   (FP),Y
@@ -1044,10 +1022,13 @@ f9:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDA   #$00
-   INY
+   LDY   #$3C
+   LDA   (FP),Y
+   LDY   #$03
    STA   (SSP),Y
-   INY
+   LDY   #$3D
+   LDA   (FP),Y
+   LDY   #$04
    STA   (SSP),Y
    JSR   mix
    JMP   .switch@1_break
@@ -2059,8 +2040,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@13
    LDY   #$23
    LDA   (FP),Y
@@ -2078,8 +2057,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@14
    JMP   .switch@12_break
 .case@13:

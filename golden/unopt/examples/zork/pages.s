@@ -544,11 +544,9 @@ find_index_of_page_table:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@3
    LDA   #$01
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDA   #$00
    INY
@@ -563,8 +561,6 @@ find_index_of_page_table:
 .and_end@4:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    CLC
    LDA   FP
@@ -1116,8 +1112,6 @@ get_next_code_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@9
    LDY   #$3C
    LDA   (FP),Y
@@ -1136,28 +1130,24 @@ get_next_code_byte:
    LDA   (FP),Y
    LDY   #$48
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$49
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
 .cmp_novf@17:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@9
    LDA   #$01
-   INY
+   LDY   #$4C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1172,8 +1162,6 @@ get_next_code_byte:
 .and_end@10:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .if_end@11
 .lb_skip@2:
@@ -2211,8 +2199,6 @@ get_next_code_byte2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@19
    LDY   #$3C
    LDA   (FP),Y
@@ -2231,28 +2217,24 @@ get_next_code_byte2:
    LDA   (FP),Y
    LDY   #$48
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$49
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@27
    EOR   #$80
 .cmp_novf@27:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@19
    LDA   #$01
-   INY
+   LDY   #$4C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2267,8 +2249,6 @@ get_next_code_byte2:
 .and_end@20:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    JMP   .if_end@21
 .lb_skip@6:

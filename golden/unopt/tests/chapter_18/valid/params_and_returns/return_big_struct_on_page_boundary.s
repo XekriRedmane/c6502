@@ -383,8 +383,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .loop@0_break
 .lb_skip@4:
@@ -415,8 +413,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$2D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$31
    STA   (FP),Y
    STA   DPTR+1
@@ -449,10 +446,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@2
-   LDY   #$33
+   DEY
    LDA   (FP),Y
    LDY   #$36
    STA   (FP),Y
@@ -467,10 +462,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$39
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@4
    LDY   #$36
    LDA   (FP),Y
@@ -487,15 +480,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .lb_skip@3
    JMP   .if_end@1
 .lb_skip@3:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -541,8 +530,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@5
    LDY   #$33
    LDA   (FP),Y
@@ -559,10 +546,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$41
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@10
    LDY   #$3E
    LDA   (FP),Y
@@ -579,10 +564,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .lb_skip@2
    JMP   .if_end@4
 .lb_skip@2:
@@ -633,8 +615,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@8
    LDY   #$33
    LDA   (FP),Y
@@ -651,10 +631,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$49
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@16
    LDY   #$46
    LDA   (FP),Y
@@ -671,10 +649,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .lb_skip@1
    JMP   .if_end@7
 .lb_skip@1:
@@ -725,8 +700,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@11
    LDY   #$33
    LDA   (FP),Y
@@ -751,8 +724,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@10
 .lb_skip@0:
@@ -810,8 +781,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$54
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$58
    STA   (FP),Y
    STA   DPTR+1

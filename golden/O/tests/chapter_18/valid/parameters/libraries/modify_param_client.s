@@ -96,6 +96,8 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
+   LDA   __local_main__s_inner+1
+   STA   __local_main__s_o_9
    LDA   __local_main__s_inner+4
    STA   __local_main__s_o_14
    LDA   __local_main__s_inner+5
@@ -141,7 +143,6 @@ main:
    STA   __local_main__s_o_7
    LDA   #$05
    STA   __local_main__s_o_8
-   STY   __local_main__s_o_9
    LDA   #<__local_main__s_inner
    STA   __local_main__s_o_10
    LDA   #>__local_main__s_inner

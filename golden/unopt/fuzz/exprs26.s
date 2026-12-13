@@ -484,7 +484,7 @@ ckd10:
    LDA   #$98
    INY
    STA   (FP),Y
-   CMP   (FP),Y
+   CMP   #$98
    BNE   .cmp_true@18
    LDA   #$4A
    CMP   #$4A
@@ -499,12 +499,8 @@ ckd10:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .or_true@4
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -519,8 +515,6 @@ ckd10:
    STA   (FP),Y
 .or_end@5:
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -533,7 +527,7 @@ ckd10:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1E
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1736,8 +1730,6 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@24
    LDY   #$01
    LDA   (FP),Y
@@ -1791,8 +1783,6 @@ check:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@25
    LDY   #$01
    LDA   (FP),Y

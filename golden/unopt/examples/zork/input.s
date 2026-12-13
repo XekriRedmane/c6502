@@ -669,8 +669,6 @@ read_line:
 .and_end@4:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDY   #$39
    LDA   (FP),Y
@@ -2349,18 +2347,12 @@ z_compress:
    ORA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$36
-   ORA   (FP),Y
-   LDY   #$38
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   DEY
+   LDY   #$2F
    LDA   (FP),Y
+   LDY   #$38
+   STA   (FP),Y
    ORA   #$80
    LDY   #$3A
    STA   (FP),Y
@@ -3537,27 +3529,19 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$2C
-   ORA   (FP),Y
    LDY   #$2E
+   STA   (FP),Y
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$32
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   LDY   #$2D
-   ORA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
    LDY   #$31
    STA   (FP),Y
    LDY   #$33
-   STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$30
-   STA   (FP),Y
-   LDY   #$32
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
@@ -3614,8 +3598,7 @@ match_dictionary_word:
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
-   LDY   #$3F
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$41
    STA   (FP),Y
    LDY   #$3B
@@ -3653,8 +3636,6 @@ match_dictionary_word:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@37
    LDY   #$3A
    LDA   (FP),Y
@@ -3690,10 +3671,8 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$4B
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4C
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@55
    EOR   #$80
 .cmp_novf@55:
@@ -3701,18 +3680,16 @@ match_dictionary_word:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$4D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@37
    LDA   #$00
-   INY
+   LDY   #$4F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3748,8 +3725,7 @@ match_dictionary_word:
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
-   LDY   #$52
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$54
    STA   (FP),Y
    LDY   #$3B
@@ -3926,10 +3902,6 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   LDY   #$78
-   LDA   (FP),Y
-   LDY   #$7F
-   ORA   (FP),Y
    LDY   #$81
    STA   (FP),Y
    LDY   #$79
@@ -4013,8 +3985,6 @@ match_dictionary_word:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@13
    JMP   .if_end@41
 .lb_skip@13:
@@ -4079,10 +4049,6 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$95
    STA   (FP),Y
-   LDY   #$8E
-   LDA   (FP),Y
-   LDY   #$95
-   ORA   (FP),Y
    LDY   #$97
    STA   (FP),Y
    LDY   #$8F
@@ -4166,8 +4132,6 @@ match_dictionary_word:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@43
    LDY   #$3A
    LDA   (FP),Y
@@ -4225,8 +4189,7 @@ match_dictionary_word:
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
-   LDY   #$A2
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$A4
    STA   (FP),Y
    LDY   #$3B
@@ -4271,8 +4234,6 @@ match_dictionary_word:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@12
    JMP   .loop@9_start
 .lb_skip@12:
@@ -4290,7 +4251,7 @@ match_dictionary_word:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$A9
    LDA   (FP),Y
    TAX
    INY

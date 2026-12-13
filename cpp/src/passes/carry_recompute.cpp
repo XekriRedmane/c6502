@@ -40,7 +40,8 @@ std::uint8_t shift_bit(const ir::Type_instruction& ins) {
   return 0;
 }
 
-void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slots) {
+// Returns whether it changed `fn`.
+bool rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* slots) {
   const auto& instrs = fn.instructions;
   std::vector<bool> drop(instrs.size(), false);
   bool any = false;
@@ -73,7 +74,7 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
     }
   }
   if (!any) {
-    return;
+    return false;
   }
   std::vector<ir::Type_instruction> out;
   out.reserve(instrs.size());
@@ -83,19 +84,18 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs
     }
   }
   fn.instructions = std::move(out);
+  return true;
 }
 
 }  // namespace
 
 asm_ast::Program apply_carry_recompute_drop(asm_ast::Program prog, const AsmContext& ctx,
-                                            const SymbolAddrs* zp_slot_symbols) {
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
-  for (auto& tl : prog.top_level) {
-    if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, inner, zp_slot_symbols);
-    }
-  }
-  return prog;
+                                            const SymbolAddrs* zp_slot_symbols,
+                                            UnchangedFunctions* unchanged) {
+  return rewrite_functions(std::move(prog), ctx, unchanged,
+                           [&](ir::Function& fn, const AsmContext& inner) {
+                             return rewrite_function(fn, inner, zp_slot_symbols);
+                           });
 }
 
 }  // namespace c6502::passes

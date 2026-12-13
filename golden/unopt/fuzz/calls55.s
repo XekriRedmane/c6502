@@ -468,8 +468,7 @@ f2:
    INY
    LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -2459,12 +2458,8 @@ f0:
    LDA   (FP),Y
    LDY   #$A9
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@66
    LDA   #$00
-   JMP   .sx_done@67
-.sx_neg@66:
+   BPL   .sx_done@67
    LDA   #$FF
 .sx_done@67:
    LDY   #$AB
@@ -2492,12 +2487,8 @@ f0:
    LDA   (FP),Y
    LDY   #$B3
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@68
    LDA   #$00
-   JMP   .sx_done@69
-.sx_neg@68:
+   BPL   .sx_done@69
    LDA   #$FF
 .sx_done@69:
    LDY   #$B5
@@ -2511,19 +2502,16 @@ f0:
    SBC   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   LDY   #$B4
-   SBC   (FP),Y
-   LDY   #$29
+   SBC   #$00
+   INY
    LDA   (FP),Y
-   LDY   #$B5
-   SBC   (FP),Y
-   LDY   #$2A
+   SBC   #$00
+   INY
    LDA   (FP),Y
-   LDY   #$B6
-   SBC   (FP),Y
+   SBC   #$00
    LDA   #$00
    ROL
-   INY
+   LDY   #$B7
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2534,12 +2522,8 @@ f0:
    LDA   (FP),Y
    LDY   #$B9
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@70
    LDA   #$00
-   JMP   .sx_done@71
-.sx_neg@70:
+   BPL   .sx_done@71
    LDA   #$FF
 .sx_done@71:
    LDY   #$BB
@@ -2559,12 +2543,8 @@ f0:
    LDA   (FP),Y
    LDY   #$BF
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@72
    LDA   #$00
-   JMP   .sx_done@73
-.sx_neg@72:
+   BPL   .sx_done@73
    LDA   #$FF
 .sx_done@73:
    LDY   #$C1
@@ -2573,20 +2553,14 @@ f0:
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
-   LDY   #$C2
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$29
+   DEY
    LDA   (FP),Y
-   LDY   #$C1
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$28
+   DEY
    LDA   (FP),Y
-   LDY   #$C0
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$27
+   DEY
    LDA   (FP),Y
    LDY   #$BF
    CMP   (FP),Y
@@ -2649,65 +2623,38 @@ f0:
    LDA   (FP),Y
    LDY   #$09
    STA   (SSP),Y
-   LDY   #$A0
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$A1
-   LDA   (FP),Y
-   LDY   #$0B
+   INY
    STA   (SSP),Y
-   LDY   #$A2
-   LDA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (SSP),Y
-   LDY   #$A3
-   LDA   (FP),Y
-   LDY   #$0D
+   INY
    STA   (SSP),Y
-   LDY   #$A4
-   LDA   (FP),Y
-   LDY   #$0E
+   INY
    STA   (SSP),Y
-   LDY   #$A5
-   LDA   (FP),Y
-   LDY   #$0F
+   INY
    STA   (SSP),Y
-   LDY   #$A6
-   LDA   (FP),Y
-   LDY   #$10
+   INY
+   STA   (SSP),Y
+   LDY   #$12
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
    STA   (SSP),Y
    LDY   #$A9
    LDA   (FP),Y
    LDY   #$11
-   STA   (SSP),Y
-   LDY   #$AA
-   LDA   (FP),Y
-   LDY   #$12
-   STA   (SSP),Y
-   LDY   #$AB
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (SSP),Y
-   LDY   #$AC
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (SSP),Y
-   LDY   #$AD
-   LDA   (FP),Y
-   LDY   #$15
-   STA   (SSP),Y
-   LDY   #$AE
-   LDA   (FP),Y
-   LDY   #$16
-   STA   (SSP),Y
-   LDY   #$AF
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (SSP),Y
-   LDY   #$B0
-   LDA   (FP),Y
-   LDY   #$18
    STA   (SSP),Y
    LDY   #$B9
    LDA   (FP),Y

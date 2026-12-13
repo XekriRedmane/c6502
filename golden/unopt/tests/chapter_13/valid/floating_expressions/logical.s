@@ -346,7 +346,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@4
+   BEQ   .vthread@5
    LDX   #$00
    LDA   #$08
 
@@ -373,7 +373,7 @@ main:
    TAX
    PLA
    RTS
-.vthread@4:
+.vthread@5:
    LDA   zero
    ORA   zero+1
    ORA   zero+2
@@ -846,22 +846,15 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   ORA   (FP),Y
    BEQ   .lnot_true@20
    LDA   #$00
-   JMP   .lnot_end@21
 .lnot_true@20:
-   LDA   #$01
-.lnot_end@21:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@37
    LDX   #$00
    LDA   #$11
@@ -891,7 +884,6 @@ main:
    RTS
 .if_end@37:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

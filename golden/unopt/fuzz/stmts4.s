@@ -2413,9 +2413,8 @@ main:
 .cond_end@3:
    LDY   #$25
    STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$26
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDA   gp8
    STA   DPTR
@@ -2474,17 +2473,14 @@ main:
    LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
+   STA   (SSP),Y
+   LDY   #$04
    STA   (SSP),Y
    LDY   #$25
    LDA   (FP),Y
    LDY   #$03
-   STA   (SSP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$04
    STA   (SSP),Y
    LDY   #$2E
    LDA   (FP),Y

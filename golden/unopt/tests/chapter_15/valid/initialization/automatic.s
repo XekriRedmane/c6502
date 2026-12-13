@@ -4348,9 +4348,7 @@ main:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    LDY   #$1B
    LDA   (FP),Y

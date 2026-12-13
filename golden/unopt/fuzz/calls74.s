@@ -353,30 +353,24 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$07
-   INY
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDA   #$00
    LDY   #$20
+   STA   (FP),Y
+   LDA   #$07
+   DEY
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$22
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   TAX
+   LDX   #$07
    BEQ   .shift_done@9
 .shift_loop@8:
-   LDY   #$22
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   LDY   #$22
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -398,13 +392,11 @@ f2:
    LDA   #$00
    INY
    STA   (SSP),Y
+   LDY   #$04
+   STA   (SSP),Y
    LDY   #$21
    LDA   (FP),Y
    LDY   #$03
-   STA   (SSP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$04
    STA   (SSP),Y
    JSR   rec
    LDY   #$23
@@ -1069,8 +1061,7 @@ f0:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$36
    ADC   (FP),Y
    LDY   #$1C
@@ -1148,9 +1139,8 @@ f0:
    ORA   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2A
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

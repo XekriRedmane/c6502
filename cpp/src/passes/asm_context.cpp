@@ -2,6 +2,8 @@
 
 #include <utility>
 
+#include "passes/asm_aliasing.h"
+
 namespace c6502::passes {
 
 const asdl::Int* RuntimeLayout::addr(std::string_view name) const {
@@ -87,6 +89,13 @@ AsmContext AsmContext::with_nz_returns(NameSet names) const {
 AsmContext AsmContext::with_pointer_proof(NameSet names) const {
   AsmContext out = *this;
   out.pointer_proof = std::make_shared<const NameSet>(std::move(names));
+  return out;
+}
+
+AsmContext AsmContext::with_pointer_proof_of(const asm_ast::Program& prog) const {
+  AsmContext out = *this;
+  out.pointer_proof = proofs != nullptr ? proofs->of(prog)
+                                        : std::make_shared<const NameSet>(unreachable_by_pointer(prog));
   return out;
 }
 

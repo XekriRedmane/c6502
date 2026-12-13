@@ -1396,19 +1396,14 @@ f8:
    EOR   #$01
    LDY   #$76
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$77
+   LDA   #$0A
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   SEC
-   SBC   #$01
-   LDY   #$78
+   LDA   #$00
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$0A
 
    ; epilogue
    PHA
@@ -1421,7 +1416,7 @@ f8:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$79
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2282,17 +2277,11 @@ main:
    LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$02
+   INY
    STA   (SSP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 .if_end@3:

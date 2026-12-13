@@ -801,8 +801,7 @@ f1:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$2C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$30
    STA   (FP),Y
    LDY   #$2D
@@ -874,18 +873,16 @@ f1:
    INY
    STA   (FP),Y
    LDA   g1
-   LDY   #$39
-   CMP   (FP),Y
+   CMP   #$01
    LDA   g1+1
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    LDA   g1+2
    SBC   #$00
    LDA   g1+3
    SBC   #$00
    LDA   #$00
    ROL
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -994,9 +991,8 @@ f1:
    LDA   (FP),Y
    LDY   #$0A
    STA   (SSP),Y
-   LDY   #$4D
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (SSP),Y
    LDY   #$33
    LDA   (FP),Y
@@ -1759,20 +1755,12 @@ f0:
    AND   #$07
    INY
    STA   (FP),Y
-   LDA   g1+1
-   LDY   #$49
-   AND   (FP),Y
-   LDY   #$4D
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDA   g1+2
-   LDY   #$4A
-   AND   (FP),Y
-   LDY   #$4E
+   INY
    STA   (FP),Y
-   LDA   g1+3
-   LDY   #$4B
-   AND   (FP),Y
-   LDY   #$4F
+   INY
    STA   (FP),Y
    LDA   g0
    STA   HARGS

@@ -1293,8 +1293,7 @@ get_level_from_keyboard:
    DEY
    LDA   (FP),Y
    CMP   #$96
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@25
    EOR   #$80
@@ -1303,7 +1302,7 @@ get_level_from_keyboard:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$7A
    STA   (FP),Y
    LDA   #$00
    INY

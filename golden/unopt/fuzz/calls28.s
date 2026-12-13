@@ -955,13 +955,11 @@ f0:
    LDA   (FP),Y
    LDY   #$08
    STA   (SSP),Y
-   LDY   #$55
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$7F
+   INY
    STA   (SSP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   f1
    LDA   #$00

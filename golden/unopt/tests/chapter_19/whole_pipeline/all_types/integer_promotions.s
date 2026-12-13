@@ -121,16 +121,11 @@ target:
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
+   LDA   #$03
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@2
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
+   BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
    LDY   #$23
@@ -149,32 +144,17 @@ target:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$19
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
-   STA   HARGS+6
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   HARGS+2
+   STY   HARGS+3
+   STY   HARGS+4
+   STY   HARGS+5
+   STY   HARGS+6
    STA   HARGS+7
-   LDY   #$21
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
-   STA   HARGS+9
-   INY
-   LDA   (FP),Y
+   LDY   #$03
+   STY   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
@@ -297,9 +277,8 @@ target:
    INY
    STA   (FP),Y
    LDA   #$00
-   LDY   #$48
-   ADC   (FP),Y
-   LDY   #$50
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   #$0C
    INY
@@ -309,16 +288,11 @@ target:
    STA   (FP),Y
    LDY   #$54
    STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$53
-   STA   (FP),Y
+   LDA   #$0C
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@6
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@7
-.sx_neg@6:
+   BPL   .sx_done@7
    LDA   #$FF
 .sx_done@7:
    LDY   #$55
@@ -333,38 +307,22 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
+   LDA   #$90
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$01
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
-   STA   HARGS+6
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   HARGS+3
+   STY   HARGS+4
+   STY   HARGS+5
+   STY   HARGS+6
    STA   HARGS+7
-   LDY   #$53
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
-   STA   HARGS+9
-   INY
-   LDA   (FP),Y
+   LDY   #$0C
+   STY   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12

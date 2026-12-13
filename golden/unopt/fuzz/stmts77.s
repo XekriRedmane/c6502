@@ -1307,14 +1307,10 @@ f16:
    STA   (FP),Y
    LDY   #$37
    LDA   (FP),Y
-   LDY   #$3D
-   ORA   (FP),Y
    LDY   #$41
    STA   (FP),Y
    LDY   #$38
    LDA   (FP),Y
-   LDY   #$3E
-   ORA   (FP),Y
    LDY   #$42
    STA   (FP),Y
    LDY   #$3F

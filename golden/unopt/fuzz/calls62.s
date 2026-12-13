@@ -1289,9 +1289,7 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1320,10 +1318,7 @@ f1:
    LDY   #$2A
    STA   (FP),Y
    ORA   #$00
-   BMI   .sx_neg@22
-   LDA   #$00
-   JMP   .sx_done@23
-.sx_neg@22:
+   BPL   .sx_done@23
    LDA   #$FF
 .sx_done@23:
    INY
@@ -1333,21 +1328,13 @@ f1:
    LDY   #$21
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$29
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
+   LDY   #$FF
+   STY   HARGS+4
    STA   HARGS+5
-   INY
-   LDA   (FP),Y
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
@@ -1583,20 +1570,15 @@ f1:
    LDA   #$00
    INY
    STA   (SSP),Y
+   LDY   #$05
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
    LDY   #$50
    LDA   (FP),Y
    LDY   #$04
-   STA   (SSP),Y
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$07
    STA   (SSP),Y
    LDY   #$54
    LDA   (FP),Y

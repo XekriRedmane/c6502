@@ -176,15 +176,12 @@ f5:
    LDY   #$20
    LDA   (FP),Y
    CLC
-   LDY   #$22
-   ADC   (FP),Y
+   ADC   #$01
    LDY   #$24
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$23
-   ADC   (FP),Y
-   LDY   #$25
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$27
    STA   (FP),Y
@@ -270,8 +267,7 @@ f5:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$2E
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$2F
@@ -1563,14 +1559,12 @@ f2:
    STA   (FP),Y
    LDY   #$57
    LDA   (FP),Y
-   LDY   #$30
-   AND   (FP),Y
+   AND   #$07
    LDY   #$34
    STA   (FP),Y
    LDY   #$58
    LDA   (FP),Y
-   LDY   #$31
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    LDY   #$59
@@ -1583,13 +1577,11 @@ f2:
    LDA   #$00
    LDY   #$37
    STA   (FP),Y
+   LDY   #$39
+   STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
    LDY   #$38
-   STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$39
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
@@ -1696,9 +1688,8 @@ f2:
    LDA   (FP),Y
    LDY   #$0A
    STA   (SSP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   f4
    LDA   #$00
@@ -2048,24 +2039,21 @@ f1:
    LDA   #$00
    LDY   #$25
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$26
+   INY
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$27
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
    TAX
    BEQ   .shift_done@63
 .shift_loop@62:
-   LDY   #$27
-   LDA   (FP),Y
+   LDA   #$FF
    ASL
-   LDA   (FP),Y
+   LDA   #$FF
    ROR
+   LDY   #$27
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2078,9 +2066,8 @@ f1:
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$29
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$9A
    LDA   (FP),Y
@@ -3036,14 +3023,11 @@ f0:
    INY
    STA   (FP),Y
    LDA   g0
-   LDY   #$3D
-   ORA   (FP),Y
-   LDY   #$41
+   ORA   #$01
+   INY
    STA   (FP),Y
    LDA   g0+1
-   LDY   #$3E
-   ORA   (FP),Y
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   g0+2
    INY

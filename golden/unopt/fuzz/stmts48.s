@@ -1246,25 +1246,18 @@ f14:
    LDA   (FP),Y
    LDY   #$04
    STA   (SSP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$02
+   INY
    STA   (SSP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$80
+   INY
    STA   (SSP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$09
+   INY
    STA   (SSP),Y
    LDY   #$1F
    LDA   (FP),Y
@@ -2001,14 +1994,12 @@ f21:
    LDY   #$1B
    LDA   (FP),Y
    CLC
-   LDY   #$1F
-   ADC   (FP),Y
+   ADC   #$03
    LDY   #$23
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$20
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$24
    STA   (FP),Y
    LDY   #$1D

@@ -922,8 +922,6 @@ f12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
    LDY   #$17
    LDA   (FP),Y
@@ -941,8 +939,6 @@ f12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@5
    JMP   .case@2
 .lb_skip@5:
@@ -962,8 +958,6 @@ f12:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@4
    JMP   .switch@0_break
 .lb_skip@4:
@@ -1073,20 +1067,14 @@ f12:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$2D
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$30
-   LDA   (FP),Y
    JMP   .xjump@1
 .default@4:
    LDA   #$07
@@ -1115,23 +1103,16 @@ f12:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$39
    STA   (FP),Y
-   CMP   #$07
-   INY
-   LDA   (FP),Y
-   LDY   #$32
-   SBC   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$33
-   SBC   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$34
-   SBC   (FP),Y
+   SEC
+   LDA   #$00
+   SBC   #$00
+   LDA   #$00
+   SBC   #$00
+   LDA   #$00
+   SBC   #$00
    LDA   #$00
    ROL
    LDY   #$3D
@@ -1141,16 +1122,11 @@ f12:
    STA   (FP),Y
    LDY   #$40
    STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$3F
-   STA   (FP),Y
+   LDA   #$01
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@14
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@15
-.sx_neg@14:
+   BPL   .sx_done@15
    LDA   #$FF
 .sx_done@15:
    LDY   #$41
@@ -1164,21 +1140,15 @@ f12:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$3F
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$40
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   g1
@@ -2010,8 +1980,7 @@ f21:
    STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
-   LDY   #$39
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3B
    STA   (FP),Y
    LDY   #$3D

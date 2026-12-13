@@ -1743,23 +1743,17 @@ main:
    INY
    LDA   (FP),Y
    SBC   g2+1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   g2+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   g2+3
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   g2+4
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   g2+5
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   g2+6
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   g2+7
    BVC   .cmp_novf@20
    EOR   #$80
@@ -1768,7 +1762,7 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1781,15 +1775,11 @@ main:
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
-   LDY   #$2B
-   AND   (FP),Y
+   AND   #$07
    LDY   #$2D
    STA   (FP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$2C
-   AND   (FP),Y
-   LDY   #$2E
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1807,22 +1797,18 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .switch@2_break
    LDA   g1
    BEQ   .cond_else@6
    LDA   #$00
-   INY
+   LDY   #$31
    STA   (FP),Y
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
    LDY   #$33
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$01
+   LDY   #$32
    STA   (FP),Y
    JMP   .cond_end@7
 .cond_else@6:
@@ -1842,28 +1828,24 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$33
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$31
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .cond_end@7:
-   LDY   #$31
-   LDA   (FP),Y
-   LDY   #$39
-   STA   (FP),Y
-   LDY   #$11
-   STA   (FP),Y
-   LDY   #$32
-   LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    LDY   #$12
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$39
+   STA   (FP),Y
+   LDY   #$11
    STA   (FP),Y
 .switch@2_break:
    LDA   #$01
@@ -1921,12 +1903,8 @@ main:
    LDA   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@25
    LDA   #$00
-   JMP   .sx_done@26
-.sx_neg@25:
+   BPL   .sx_done@26
    LDA   #$FF
 .sx_done@26:
    LDY   #$47

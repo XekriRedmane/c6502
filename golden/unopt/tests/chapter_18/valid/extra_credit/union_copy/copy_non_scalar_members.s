@@ -1376,11 +1376,9 @@ test_arrow:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@9
    LDA   #$00
-   INY
+   LDY   #$55
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1395,8 +1393,6 @@ test_arrow:
 .or_end@10:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    TXA
@@ -1428,7 +1424,7 @@ test_arrow:
    SEC
    LDA   #$00
    SBC   #$0F
-   INY
+   LDY   #$57
    STA   (FP),Y
    LDA   #$00
    SBC   #$27

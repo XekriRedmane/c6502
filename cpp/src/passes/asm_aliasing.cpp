@@ -610,6 +610,14 @@ NameSet unreachable_by_pointer(const ir::Program& prog) {
   return out;
 }
 
+std::shared_ptr<const NameSet> PointerProofs::of(const ir::Program& prog) {
+  if (!(program_ && *program_ == prog)) {
+    proof_ = std::make_shared<const NameSet>(unreachable_by_pointer(prog));
+    program_ = prog;
+  }
+  return proof_;
+}
+
 bool through_slot_pointer(const ir::Type_instruction& ins,
                           const std::set<asdl::Int>& slot_addrs) {
   bool found = false;

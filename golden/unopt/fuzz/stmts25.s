@@ -819,10 +819,9 @@ f9:
    SBC   #$01
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1578,13 +1577,9 @@ f9:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$A3
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$A4
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 .switch@7_break:
@@ -2065,15 +2060,13 @@ f23:
    LDY   #$20
    STA   (FP),Y
    LDA   #$7F
-   DEY
-   EOR   (FP),Y
-   LDY   #$21
+   EOR   #$FF
+   INY
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$22
+   LDA   #$00
+   DEY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -2101,13 +2094,11 @@ f23:
    LDA   @16.s30+1
    INY
    STA   (SSP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$80
+   INY
    STA   (SSP),Y
    LDY   #$24
    LDA   (FP),Y

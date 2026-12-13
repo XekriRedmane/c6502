@@ -1587,9 +1587,8 @@ f17:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$FF
+   INY
    STA   (SSP),Y
    JSR   f9
    LDA   HARGS+8
@@ -1701,9 +1700,8 @@ f17:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3A
+   LDA   #$00
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1722,9 +1720,7 @@ f17:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
    JSR   f9
    LDA   HARGS+8

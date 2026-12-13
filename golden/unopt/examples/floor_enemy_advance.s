@@ -448,11 +448,9 @@ floor_enemy_advance:
    SBC   (FP),Y
    LDY   #$59
    STA   (FP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$58
-   SBC   (FP),Y
-   LDY   #$5A
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -636,11 +634,9 @@ floor_enemy_advance:
    ADC   (FP),Y
    LDY   #$81
    STA   (FP),Y
-   LDY   #$7E
-   LDA   (FP),Y
-   LDY   #$80
-   ADC   (FP),Y
-   LDY   #$82
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

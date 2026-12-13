@@ -927,14 +927,10 @@ f4:
    STA   (FP),Y
    LDY   #$5B
    LDA   (FP),Y
-   LDY   #$2F
-   ORA   (FP),Y
    LDY   #$33
    STA   (FP),Y
    LDY   #$5C
    LDA   (FP),Y
-   LDY   #$30
-   ORA   (FP),Y
    LDY   #$34
    STA   (FP),Y
    LDY   #$29
@@ -2868,8 +2864,7 @@ f0:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$2D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$31
    STA   (FP),Y
    DEY

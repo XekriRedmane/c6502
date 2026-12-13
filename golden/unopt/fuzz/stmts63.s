@@ -1733,8 +1733,6 @@ f14:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$58
-   LDA   (FP),Y
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
@@ -2410,8 +2408,6 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@6
    LDY   #$5C
    LDA   (FP),Y
@@ -2429,8 +2425,6 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@7
    LDY   #$5C
    LDA   (FP),Y
@@ -2448,8 +2442,6 @@ f22:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@8
    JMP   .default@9
 .case@6:
@@ -2601,38 +2593,27 @@ f22:
    LDA   (FP),Y
    LDY   #$89
    STA   (FP),Y
-   LDY   #$83
-   LDA   (FP),Y
-   LDY   #$8A
-   STA   (FP),Y
-   LDY   #$84
-   LDA   (FP),Y
-   LDY   #$8B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   AND   #$07
-   INY
-   STA   (FP),Y
-   LDY   #$89
-   LDA   (FP),Y
    STA   HARGS+16
+   LDA   #$00
    INY
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   LDY   #$8F
-   LDA   (FP),Y
-   STA   HARGS+22
+   LDY   #$00
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
 
    ; epilogue
    CLC
@@ -2642,7 +2623,7 @@ f22:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$90
    LDA   (FP),Y
    TAX
    INY
@@ -2831,9 +2812,7 @@ main:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   z3

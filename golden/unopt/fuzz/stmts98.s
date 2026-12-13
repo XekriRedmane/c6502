@@ -1061,12 +1061,10 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDA   g2
    ORA   #$05
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   g2+1
    INY
@@ -1129,14 +1127,12 @@ f10:
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
-   LDY   #$34
-   AND   (FP),Y
+   AND   #$07
    LDY   #$36
    STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
-   LDY   #$35
-   AND   (FP),Y
+   LDA   #$00
    LDY   #$37
    STA   (FP),Y
    DEY
@@ -1155,8 +1151,6 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
    LDY   #$36
    LDA   (FP),Y
@@ -1174,8 +1168,6 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
    LDY   #$36
    LDA   (FP),Y
@@ -1193,8 +1185,6 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .case@3
 .lb_skip@3:
@@ -1214,8 +1204,6 @@ f10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .case@4
 .lb_skip@2:
@@ -1345,26 +1333,22 @@ f10:
    LDY   #$4F
    LDA   (FP),Y
    CLC
-   LDY   #$55
-   ADC   (FP),Y
+   ADC   #$80
    LDY   #$59
    STA   (FP),Y
    LDY   #$50
    LDA   (FP),Y
-   LDY   #$56
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5A
    STA   (FP),Y
    LDY   #$51
    LDA   (FP),Y
-   LDY   #$57
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5B
    STA   (FP),Y
    LDY   #$52
    LDA   (FP),Y
-   LDY   #$58
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$5C
    STA   (FP),Y
    LDY   #$59

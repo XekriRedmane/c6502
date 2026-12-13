@@ -2590,13 +2590,10 @@ f18:
    INY
    LDA   (FP),Y
    STA   HARGS+7
-   INY
-   LDA   (FP),Y
+   LDA   #$01
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
-   STA   HARGS+9
    LDA   #$00
+   STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12

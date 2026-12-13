@@ -120,11 +120,12 @@ __local_test_auto_arrow__in	EQU	$D3
 ; call test_array_of_struct_pointers -> calloc
 ; call test_array_of_structs -> malloc
 ; call test_mixed -> malloc
-; item test_auto_dot section=.text local=false zero=false
+; item test_auto_dot section=.text local=false zero=false into=test_auto_dot@tail2
+; item test_auto_dot@tail2 section=.text local=true zero=false
 ; item test_auto_dot@run4 section=.text local=true zero=false
 ; item test_static_dot section=.text local=false zero=false
-; item test_auto_arrow section=.text local=false zero=false into=test_auto_arrow@tail1
-; item test_auto_arrow@tail1 section=.text local=true zero=false
+; item test_auto_arrow section=.text local=false zero=false into=test_auto_arrow@tail3
+; item test_auto_arrow@tail3 section=.text local=true zero=false
 ; item test_static_arrow section=.text local=false zero=false
 ; item test_mixed section=.text local=false zero=false
 ; item test_mixed@run5 section=.text local=true zero=false into=test_mixed@run1
@@ -135,9 +136,8 @@ __local_test_auto_arrow__in	EQU	$D3
 ; item test_array_of_struct_pointers@run0 section=.text local=true zero=false
 ; item test_array_of_struct_pointers@run2 section=.text local=true zero=false
 ; item main section=.text local=false zero=false into=test_auto_dot@tail0
-; item test_auto_dot@tail0 section=.text local=true zero=false into=test_auto_dot@tail0@tail2
-; item test_auto_dot@tail0@tail2 section=.text local=true zero=false into=test_auto_dot@tail0@tail2@tail3
-; item test_auto_dot@tail0@tail2@tail3 section=.text local=true zero=false
+; item test_auto_dot@tail0 section=.text local=true zero=false into=test_auto_dot@tail0@tail1
+; item test_auto_dot@tail0@tail1 section=.text local=true zero=false
 ; item ptr_target section=.bss local=false zero=true
 ; item @5.s section=.bss local=true zero=true
 ; item @11.in section=.bss local=true zero=true
@@ -189,6 +189,10 @@ test_auto_dot:
 .jcmp_skip@1:
    JMP   test_auto_dot@tail0
 .if_end@7:
+
+test_auto_dot@tail2:
+   SUBROUTINE
+
    TAX
    LDA   #$01
    RTS
@@ -288,11 +292,9 @@ test_static_dot:
    LDA   HARGS+2
    BEQ   .if_end@15
 .jcmp_skip@3:
-   JMP   test_auto_dot@tail0@tail2
+   JMP   test_auto_dot@tail0@tail1
 .if_end@15:
-   TAX
-   LDA   #$01
-   RTS
+   JMP   test_auto_dot@tail2
 
 test_auto_arrow:
    SUBROUTINE
@@ -362,14 +364,8 @@ test_auto_arrow:
    STA   __local_test_auto_arrow__s+16
    LDA   #$FF
    SEC
-   LDA   __local_test_auto_arrow__s+51
-   CMP   #$FF
-   BNE   .test_auto_arrow@jthread@0
-   LDA   __local_test_auto_arrow__s+50
-   CMP   #$FB
-   BEQ   .if_end@18
-.test_auto_arrow@jthread@0:
-   JMP   test_auto_dot@tail0
+   LDA   #$FB
+   SEC
 .if_end@18:
    LDA   __local_test_auto_arrow__s+4
    STA   __local_test_auto_arrow__8
@@ -431,7 +427,7 @@ test_auto_arrow:
    TYA
    BEQ   .if_end@25
 .test_auto_arrow@jthread@3:
-   JMP   test_auto_dot@tail0@tail2
+   JMP   test_auto_dot@tail0
 .if_end@25:
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
@@ -454,10 +450,10 @@ test_auto_arrow:
    CMP   #$78
    BEQ   .if_end@28
 .tail@0:
-   JMP   test_auto_dot@tail0@tail2@tail3
+   JMP   test_auto_dot@tail0@tail1
 .if_end@28:
 
-test_auto_arrow@tail1:
+test_auto_arrow@tail3:
    SUBROUTINE
 
    LDX   #$00
@@ -745,7 +741,7 @@ test_static_arrow:
    LDA   __local_test_static_arrow__7
    BEQ   .if_end@38
 .test_static_arrow@jthread@3:
-   JMP   test_auto_dot@tail0@tail2
+   JMP   test_auto_dot@tail0@tail1
 .if_end@38:
    LDY   #$05
    LDA   (@13.s_ptr),Y
@@ -826,9 +822,11 @@ test_static_arrow:
    CMP   #$0A
    BEQ   .if_end@41
 .tail@1:
-   JMP   test_auto_dot@tail0@tail2@tail3
+   LDX   #$00
+   TXA
+   RTS
 .if_end@41:
-   JMP   test_auto_arrow@tail1
+   JMP   test_auto_arrow@tail3
 
 test_mixed:
    SUBROUTINE
@@ -974,7 +972,7 @@ test_mixed:
    ORA   (__local_test_mixed__out_4),Y
    BEQ   .if_end@49
 .test_mixed@jthread@2:
-   JMP   test_auto_dot@tail0@tail2
+   JMP   test_auto_dot@tail0@tail1
 .if_end@49:
    LDA   __local_test_mixed__out_13
    CMP   #$C0
@@ -1034,7 +1032,9 @@ test_mixed:
    CMP   #<__local_test_mixed__i
    BEQ   .if_end@64
 .test_mixed@jthread@9:
-   JMP   test_auto_dot@tail0@tail2@tail3
+   LDX   #$00
+   TXA
+   RTS
 .if_end@64:
    LDA   #$05
    LDY   #$00
@@ -1054,7 +1054,7 @@ test_mixed:
    TXA
    RTS
 .if_end@66:
-   JMP   test_auto_arrow@tail1
+   JMP   test_auto_arrow@tail3
 
 test_mixed@run5:
    SUBROUTINE
@@ -1184,31 +1184,16 @@ test_array_of_structs:
    LDA   (__local_test_array_of_structs__0),Y
    CMP   #$40
    BNE   .test_array_of_structs@jthread@4
-   INY
+   LDY   #$0A
    LDA   (__local_test_array_of_structs__8),Y
-   INY
+   DEY
    ORA   (__local_test_array_of_structs__8),Y
-   BNE   .test_array_of_structs@jthread@4
-   LDY   #$00
-   LDA   #$40
-   SEC
-   LDA   #$3E
-   SEC
-   TYA
-   LDA   #$23
-   SEC
-   LDA   #$40
-   SEC
-   LDA   #$44
-   SEC
-   TYA
-   LDA   #$24
-   SEC
-   BNE   .if_end@78
-.test_array_of_structs@jthread@4:
+   BEQ   .if_end@78
    JMP   test_auto_dot@tail0
+.test_array_of_structs@jthread@4:
+   JMP   test_auto_dot@tail0@tail1
 .if_end@78:
-   JMP   test_auto_arrow@tail1
+   JMP   test_auto_dot@tail2
 
 test_array_of_struct_pointers:
    SUBROUTINE
@@ -1453,7 +1438,7 @@ test_array_of_struct_pointers:
    ORA   (__local_test_array_of_struct_pointers__8),Y
    BEQ   .if_end@84
 .test_array_of_struct_pointers@jthread@1:
-   JMP   test_auto_dot@tail0@tail2
+   JMP   test_auto_dot@tail0@tail1
 .if_end@84:
    LDY   #$34
    LDA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
@@ -1498,7 +1483,9 @@ test_array_of_struct_pointers:
    LDA   __local_test_array_of_struct_pointers__7
    BEQ   .if_end@85
 .jcmp_skip@7:
-   JMP   test_auto_dot@tail0@tail2@tail3
+   LDX   #$00
+   TXA
+   RTS
 .if_end@85:
    LDY   #$1C
    LDA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
@@ -1827,9 +1814,7 @@ test_array_of_struct_pointers:
    TXA
    RTS
 .if_end@114:
-   TAX
-   LDA   #$01
-   RTS
+   JMP   test_auto_dot@tail2
 .if_end@102:
    LDY   #$01
    LDA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
@@ -1935,9 +1920,7 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@115
-   TAX
-   LDA   #$01
-   RTS
+   JMP   test_auto_dot@tail2
 .if_end@115:
    JSR   test_static_dot
    STX   __local_main__0
@@ -1991,10 +1974,7 @@ main:
 test_auto_dot@tail0:
    SUBROUTINE
 
-test_auto_dot@tail0@tail2:
-   SUBROUTINE
-
-test_auto_dot@tail0@tail2@tail3:
+test_auto_dot@tail0@tail1:
    SUBROUTINE
 
    LDX   #$00

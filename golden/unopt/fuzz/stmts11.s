@@ -729,9 +729,8 @@ f7:
    EOR   #$81
    LDY   #$2A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2B
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -759,15 +758,11 @@ f7:
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$31
-   AND   (FP),Y
+   AND   #$03
    LDY   #$33
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$32
-   AND   (FP),Y
-   LDY   #$34
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -788,29 +783,22 @@ f7:
    EOR   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$38
-   EOR   (FP),Y
+   LDY   #$0D
+   STA   (FP),Y
+   LDA   #$00
    LDY   #$3A
    STA   (FP),Y
    LDY   #$0E
-   STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$0D
    STA   (FP),Y
    JMP   .loop@2_continue
 .loop@2_break:
    LDY   #$0D
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$FF
-   STA   HARGS+2
    LDA   #$00
+   STA   HARGS+1
+   LDY   #$FF
+   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

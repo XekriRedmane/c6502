@@ -444,11 +444,9 @@ f3:
    ADC   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$28
-   ADC   (FP),Y
-   LDY   #$2A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -481,8 +479,7 @@ f3:
    EOR   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$06
    EOR   (FP),Y
    LDY   #$30
@@ -1857,9 +1854,8 @@ f0:
    LDY   #$1D
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$1E
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y

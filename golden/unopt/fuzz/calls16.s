@@ -1964,21 +1964,17 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
+   LDA   #$07
    LDY   #$1B
    CMP   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$1C
+   LDA   #$00
+   INY
    SBC   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$1D
+   LDA   #$00
+   INY
    SBC   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$1E
+   LDA   #$00
+   INY
    SBC   (FP),Y
    BVC   .cmp_novf@54
    EOR   #$80
@@ -2001,8 +1997,7 @@ f0:
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$26
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$28
    STA   (FP),Y
    LDY   #$9B

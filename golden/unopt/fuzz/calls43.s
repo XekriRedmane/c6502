@@ -692,26 +692,16 @@ f0:
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   AND   #$7F
-   LDY   #$1F
-   STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   LDA   #$00
    LDY   #$1E
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$22
+   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -734,9 +724,8 @@ f0:
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$29
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -759,12 +748,8 @@ f0:
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@28
    LDA   #$00
-   JMP   .sx_done@29
-.sx_neg@28:
+   BPL   .sx_done@29
    LDA   #$FF
 .sx_done@29:
    LDY   #$31
@@ -773,14 +758,10 @@ f0:
    LDA   (FP),Y
    LDY   #$32
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$33
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$31
-   LDA   (FP),Y
-   AND   #$7F
-   LDY   #$34
+   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -799,17 +780,13 @@ f0:
    EOR   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$36
    EOR   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$37
-   EOR   (FP),Y
-   LDY   #$3A
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$32
    LDA   (FP),Y
@@ -818,17 +795,14 @@ f0:
    ADC   (FP),Y
    LDY   #$3B
    STA   (FP),Y
-   LDY   #$33
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$39
    ADC   (FP),Y
    LDY   #$3C
    STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$3A
-   ADC   (FP),Y
-   LDY   #$3D
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
@@ -867,8 +841,7 @@ f0:
    ADC   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   LDY   #$43
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$40
    ADC   (FP),Y
    LDY   #$46

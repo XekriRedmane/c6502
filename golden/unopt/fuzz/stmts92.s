@@ -2078,13 +2078,10 @@ f11:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDY   #$02
@@ -2545,55 +2542,29 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   z3+1
-   LDY   #$1B
-   AND   (FP),Y
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   z3+2
-   LDY   #$1C
-   AND   (FP),Y
-   LDY   #$24
+   AND   #$01
+   INY
    STA   (FP),Y
-   LDA   z3+3
-   LDY   #$1D
-   AND   (FP),Y
-   LDY   #$25
-   STA   (FP),Y
-   LDA   z3+4
-   LDY   #$1E
-   AND   (FP),Y
-   LDY   #$26
-   STA   (FP),Y
-   LDA   z3+5
-   LDY   #$1F
-   AND   (FP),Y
-   LDY   #$27
-   STA   (FP),Y
-   LDA   z3+6
-   LDY   #$20
-   AND   (FP),Y
-   LDY   #$28
-   STA   (FP),Y
-   LDA   z3+7
-   LDY   #$21
-   AND   (FP),Y
-   LDY   #$29
-   STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$2A
-   STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$2B
-   STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
+   LDA   #$00
    LDY   #$25
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
    SEC
@@ -2603,21 +2574,16 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$2A
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$02
+   INY
+   STA   (SSP),Y
+   LDY   #$04
    STA   (SSP),Y
    LDY   #$2C
    LDA   (FP),Y
    LDY   #$03
-   STA   (SSP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$04
    STA   (SSP),Y
    JSR   mix
    LDA   #$00
@@ -3144,9 +3110,7 @@ main:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$A7
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
    JSR   f11
    LDA   HARGS+16
@@ -3262,24 +3226,19 @@ main:
    STA   (FP),Y
    LDA   z3
    STA   HARGS
-   LDA   z3+1
-   STA   HARGS+1
-   LDA   z3+2
-   STA   HARGS+2
-   LDA   z3+3
-   STA   HARGS+3
-   LDA   z3+4
-   STA   HARGS+4
-   LDA   z3+5
-   STA   HARGS+5
-   LDA   z3+6
-   STA   HARGS+6
-   LDA   z3+7
-   STA   HARGS+7
-   LDA   #$05
-   STA   HARGS+8
    LDA   #$00
-   STA   HARGS+9
+   STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
+   STY   HARGS+3
+   STY   HARGS+4
+   STY   HARGS+5
+   STY   HARGS+6
+   STA   HARGS+7
+   LDY   #$05
+   STY   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12

@@ -725,25 +725,17 @@ main:
    STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y
-   LDY   #$4A
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$41
+   DEY
    LDA   (FP),Y
-   LDY   #$49
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$40
+   DEY
    LDA   (FP),Y
-   LDY   #$48
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$3F
+   DEY
    LDA   (FP),Y
-   LDY   #$47
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$3E
+   DEY
    LDA   (FP),Y
    BNE   .cmp_true@20
    DEY

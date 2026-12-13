@@ -579,7 +579,7 @@ asm_ast::Program apply_adc_commute(asm_ast::Program prog, const AsmContext& ctx,
 
 asm_ast::Program apply_register_copy_commute(asm_ast::Program prog,
                                              const AsmContext& ctx) {
-  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
+  const AsmContext inner = ctx.with_pointer_proof_of(prog);
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       register_copy_function(*fn, inner);

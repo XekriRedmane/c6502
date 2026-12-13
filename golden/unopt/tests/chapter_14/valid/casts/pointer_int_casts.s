@@ -149,13 +149,11 @@ pointer_to_int:
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -168,25 +166,13 @@ pointer_to_int:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$10
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$0F
-   CMP   (FP),Y
+   LDA   #$00
    BNE   .cmp_true@5
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$0E
-   CMP   (FP),Y
    BNE   .cmp_true@5
-   LDY   #$09
+   DEY
    LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
    BNE   .cmp_true@5
    LDA   #$00
    JMP   .cmp_end@6
@@ -277,21 +263,17 @@ cast_long_round_trip:
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDA   l+3
-   CMP   (FP),Y
    BNE   .thread@1
    LDA   l+2
-   DEY
-   CMP   (FP),Y
    BNE   .thread@1
    LDA   l+1
-   DEY
+   LDY   #$0A
    CMP   (FP),Y
    BNE   .thread@1
    LDA   l
@@ -388,9 +370,8 @@ cast_ulong_round_trip:
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -586,8 +567,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -639,8 +618,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -692,8 +669,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -745,8 +720,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -798,8 +771,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -815,7 +786,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY
@@ -842,7 +813,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY

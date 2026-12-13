@@ -38,47 +38,29 @@ main:
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@0
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
-   LDY   #$02
-   LDA   (FP),Y
-   BNE   .thread@1
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
    CMP   #$01
    BEQ   .cmp_true@3
-.thread@1:
    LDA   #$00
-   JMP   .cmp_end@4
 .cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@2
    JMP   .default@3
 .case@1:
@@ -109,15 +91,11 @@ main:
    PLA
    RTS
 .case@2:
-   LDY   #$01
-   LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$02
-   STA   HARGS+2
    LDA   #$00
+   STA   HARGS+1
+   LDY   #$02
+   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

@@ -80,8 +80,7 @@ read_nested:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -220,8 +219,7 @@ write_nested:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -349,8 +347,7 @@ read_nested_negated:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$0A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0C
    STA   (FP),Y
    STA   DPTR+1
@@ -489,8 +486,7 @@ get_nested_addr:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    LDY   #$16
@@ -593,8 +589,7 @@ read_static_nested:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$06
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$08
    STA   (FP),Y
    LDY   #$1D
@@ -622,8 +617,7 @@ read_static_nested:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0E
    STA   (FP),Y
    LDY   #$1F
@@ -651,8 +645,7 @@ read_static_nested:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$12
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$14
    STA   (FP),Y
    STA   DPTR+1
@@ -853,8 +846,7 @@ write_nested_complex:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$0A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0C
    STA   (FP),Y
    LDY   #$19
@@ -882,8 +874,7 @@ write_nested_complex:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$10
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$12
    STA   (FP),Y
    STA   DPTR+1
@@ -1218,8 +1209,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -1293,13 +1282,10 @@ main:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$FF
+   INY
    STA   (SSP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    JSR   write_nested
    LDY   #$23
@@ -1382,13 +1368,11 @@ main:
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
-   LDY   #$32
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@14
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
-   LDY   #$31
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@14
    LDA   #$00
    JMP   .cmp_end@15
@@ -1402,8 +1386,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -1517,8 +1499,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -1672,8 +1652,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -1754,8 +1732,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -1922,8 +1898,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -1955,7 +1929,7 @@ main:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$69
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2091,8 +2065,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -2108,7 +2080,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$7F
    LDA   (FP),Y
    TAX
    INY
@@ -2135,7 +2107,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$7F
    LDA   (FP),Y
    TAX
    INY

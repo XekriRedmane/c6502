@@ -60,29 +60,24 @@ get_100_zeroed_bytes:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$64
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDY   #$06
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$01
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$09
@@ -177,21 +172,15 @@ fill_100_bytes:
    LDA   (FP),Y
    LDY   #$04
    STA   (SSP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$64
+   INY
    STA   (SSP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    JSR   memset
    LDY   #$05

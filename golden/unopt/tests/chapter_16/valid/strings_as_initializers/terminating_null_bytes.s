@@ -49,11 +49,9 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDA   @2.flat+1
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -76,11 +74,9 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -95,11 +91,9 @@ test_flat_static_with_null_byte:
 .and_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   @2.flat+2
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -122,11 +116,9 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
@@ -141,11 +133,9 @@ test_flat_static_with_null_byte:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   @2.flat+3
-   INY
+   LDY   #$14
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -167,11 +157,9 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
@@ -258,11 +246,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    LDA   @3.nested+1
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -285,11 +271,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@18
    LDA   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -304,11 +288,9 @@ test_nested_static_with_null_byte:
 .and_end@19:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@16
    LDA   @3.nested+2
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -331,11 +313,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@16
    LDA   #$01
-   INY
+   LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
@@ -350,11 +330,9 @@ test_nested_static_with_null_byte:
 .and_end@17:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@14
    LDA   @3.nested+3
-   INY
+   LDY   #$14
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -376,11 +354,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@14
    LDA   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
@@ -395,11 +371,9 @@ test_nested_static_with_null_byte:
 .and_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@12
    LDA   @3.nested+4
-   INY
+   LDY   #$1B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -422,11 +396,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@12
    LDA   #$01
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDA   #$00
    INY
@@ -441,11 +413,9 @@ test_nested_static_with_null_byte:
 .and_end@13:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDA   @3.nested+5
-   INY
+   LDY   #$22
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -468,11 +438,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDA   #$01
-   INY
+   LDY   #$27
    STA   (FP),Y
    LDA   #$00
    INY
@@ -487,11 +455,9 @@ test_nested_static_with_null_byte:
 .and_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   @3.nested+6
-   INY
+   LDY   #$29
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -514,11 +480,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$2E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -533,11 +497,9 @@ test_nested_static_with_null_byte:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDA   @3.nested+7
-   INY
+   LDY   #$30
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -559,11 +521,9 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDA   #$01
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    INY
@@ -710,13 +670,11 @@ test_flat_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@20
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -761,11 +719,9 @@ test_flat_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@20
    LDA   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1064,8 +1020,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .and_false@34
 .lb_skip@6:
@@ -1161,11 +1115,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@34
    LDA   #$01
-   INY
+   LDY   #$3B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1180,8 +1132,6 @@ test_nested_auto_with_null_byte:
 .and_end@35:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .and_false@32
 .lb_skip@5:
@@ -1277,11 +1227,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@32
    LDA   #$01
-   INY
+   LDY   #$4E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1296,8 +1244,6 @@ test_nested_auto_with_null_byte:
 .and_end@33:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .and_false@30
 .lb_skip@4:
@@ -1393,11 +1339,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@30
    LDA   #$01
-   INY
+   LDY   #$61
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1412,8 +1356,6 @@ test_nested_auto_with_null_byte:
 .and_end@31:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .and_false@28
 .lb_skip@3:
@@ -1509,11 +1451,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@28
    LDA   #$01
-   INY
+   LDY   #$74
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1528,8 +1468,6 @@ test_nested_auto_with_null_byte:
 .and_end@29:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .and_false@26
 .lb_skip@2:
@@ -1625,11 +1563,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@26
    LDA   #$01
-   INY
+   LDY   #$87
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1644,8 +1580,6 @@ test_nested_auto_with_null_byte:
 .and_end@27:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .and_false@24
 .lb_skip@1:
@@ -1741,11 +1675,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@24
    LDA   #$01
-   INY
+   LDY   #$9A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1760,8 +1692,6 @@ test_nested_auto_with_null_byte:
 .and_end@25:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .and_false@22
 .lb_skip@0:
@@ -1857,11 +1787,9 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@22
    LDA   #$01
-   INY
+   LDY   #$AD
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1948,11 +1876,9 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@40
    LDA   @6.letters+1
-   INY
+   LDY   #$06
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1975,11 +1901,9 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@40
    LDA   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1994,11 +1918,9 @@ test_flat_static_without_null_byte:
 .and_end@41:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@38
    LDA   @6.letters+2
-   INY
+   LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2021,11 +1943,9 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@38
    LDA   #$01
-   INY
+   LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2040,11 +1960,9 @@ test_flat_static_without_null_byte:
 .and_end@39:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@36
    LDA   @6.letters+3
-   INY
+   LDY   #$14
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2067,11 +1985,9 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@36
    LDA   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2344,11 +2260,9 @@ test_nested_static_without_null_byte:
 .or_end@47:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@44
    LDA   #<str@2
-   INY
+   LDY   #$27
    STA   (FP),Y
    LDA   #>str@2
    INY
@@ -2403,11 +2317,9 @@ test_nested_static_without_null_byte:
 .or_end@45:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@42
    LDA   #<str@3
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #>str@3
    INY
@@ -2462,15 +2374,13 @@ test_nested_static_without_null_byte:
 .or_end@43:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@52
    LDA   #$00
    JMP   .lnot_end@53
 .lnot_true@52:
    LDA   #$01
 .lnot_end@53:
-   INY
+   LDY   #$33
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2536,9 +2446,8 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -2623,9 +2532,8 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$13
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -2638,13 +2546,11 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$16
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@0
-   LDY   #$03
+   DEY
    LDA   (FP),Y
-   LDY   #$15
-   CMP   (FP),Y
+   CMP   #$FF
    BEQ   .cmp_true@54
 .thread@0:
    LDA   #$00
@@ -2659,45 +2565,31 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@56
    SEC
    LDA   #$00
    SBC   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$1A
-   CMP   (FP),Y
-   BNE   .thread@1
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$19
-   CMP   (FP),Y
+   LDA   #$FF
+   CMP   #$FF
    BEQ   .cmp_true@57
-.thread@1:
    LDA   #$00
    JMP   .cmp_end@58
 .cmp_true@57:
    LDA   #$01
 .cmp_end@58:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@56
    LDA   #$01
+   BEQ   .and_false@56
    INY
    STA   (FP),Y
    LDA   #$00
@@ -2713,13 +2605,11 @@ test_flat_auto_without_null_byte:
 .and_end@57:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@54
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$1F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2764,11 +2654,9 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@54
    LDA   #$01
-   INY
+   LDY   #$28
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2783,13 +2671,11 @@ test_flat_auto_without_null_byte:
 .and_end@55:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@52
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2835,11 +2721,9 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@52
    LDA   #$01
-   INY
+   LDY   #$33
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2854,13 +2738,11 @@ test_flat_auto_without_null_byte:
 .and_end@53:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@50
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2906,11 +2788,9 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@50
    LDA   #$01
-   INY
+   LDY   #$3E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2925,13 +2805,11 @@ test_flat_auto_without_null_byte:
 .and_end@51:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@48
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$40
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2977,11 +2855,9 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@48
    LDA   #$01
-   INY
+   LDY   #$49
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3430,11 +3306,9 @@ test_nested_auto_without_null_byte:
 .or_end@63:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@60
    LDA   #<str@6
-   INY
+   LDY   #$42
    STA   (FP),Y
    LDA   #>str@6
    INY
@@ -3489,11 +3363,9 @@ test_nested_auto_without_null_byte:
 .or_end@61:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@58
    LDA   #<str@7
-   INY
+   LDY   #$48
    STA   (FP),Y
    LDA   #>str@7
    INY
@@ -3548,15 +3420,13 @@ test_nested_auto_without_null_byte:
 .or_end@59:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@68
    LDA   #$00
    JMP   .lnot_end@69
 .lnot_true@68:
    LDA   #$01
 .lnot_end@69:
-   INY
+   LDY   #$4E
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3634,8 +3504,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@64
    LDX   #$00
    LDA   #$01
@@ -3687,8 +3555,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@65
    LDX   #$00
    LDA   #$02
@@ -3740,8 +3606,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@66
    LDX   #$00
    LDA   #$03
@@ -3793,8 +3657,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@67
    LDX   #$00
    LDA   #$04
@@ -3846,8 +3708,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@68
    LDX   #$00
    LDA   #$05
@@ -3899,8 +3759,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@69
    LDX   #$00
    LDA   #$06
@@ -3952,8 +3810,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@70
    LDX   #$00
    LDA   #$07
@@ -4005,8 +3861,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@71
    LDX   #$00
    LDA   #$08
@@ -4022,7 +3876,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$21
    LDA   (FP),Y
    TAX
    INY
@@ -4049,7 +3903,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$21
    LDA   (FP),Y
    TAX
    INY

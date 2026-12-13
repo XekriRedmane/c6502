@@ -908,7 +908,6 @@ f1:
    BNE   .shift_loop@34
 .shift_done@35:
    LDX   $81
-   LDA   $80
 
    ; epilogue
    PHA

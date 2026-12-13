@@ -285,16 +285,9 @@ f16:
    STA   __zpabi_f9__p11_1
    JSR   f16@run5
    JSR   f9
-   LDA   #$00
-.sx_done@7:
-   TAY
-   CLC
-   ADC   #$FF
-   TAX
-   TYA
-   ADC   #$7F
+   LDA   #$7F
    STA   z6+1
-   TXA
+   LDA   #$FF
    STA   z6
    LDA   #$00
    STA   z6+2

@@ -40,9 +40,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   TAX
+   LDX   #$10
    BEQ   .shift_done@1
 .shift_loop@0:
    LDY   #$03
@@ -56,8 +54,6 @@ main:
    DEX
    BNE   .shift_loop@0
 .shift_done@1:
-   LDY   #$04
-   LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
    ASL

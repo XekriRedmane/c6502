@@ -829,17 +829,14 @@ f0:
    LDA   #$00
    INY
    STA   (SSP),Y
+   LDY   #$04
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
+   INY
+   STA   (SSP),Y
    LDA   $83
-   INY
-   STA   (SSP),Y
-   LDA   $82
-   INY
-   STA   (SSP),Y
-   LDA   $81
-   INY
-   STA   (SSP),Y
-   LDA   $80
-   INY
+   LDY   #$03
    STA   (SSP),Y
    JSR   f1
    LDA   $C3

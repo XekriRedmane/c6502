@@ -38,13 +38,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@0
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -79,16 +75,14 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SEC
    SBC   #$01
-   LDY   #$05
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    CLC
    LDA   #$00
@@ -98,10 +92,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -131,7 +122,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

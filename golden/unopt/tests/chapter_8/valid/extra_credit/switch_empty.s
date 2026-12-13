@@ -31,43 +31,34 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$0A
    CLC
    ADC   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$0B
+   DEY
    STA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$05
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
+   LDA   #$0C
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDX   #$00
 
    ; epilogue
    PHA

@@ -31,22 +31,19 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$03
    CLC
    ADC   #$05
-   LDY   #$03
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$08
+   DEY
    STA   (FP),Y
    LDX   #$00
    TXA

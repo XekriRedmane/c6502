@@ -96,9 +96,7 @@ switch_on_uint:
    LDA   __zpabi_switch_on_uint__ui_0
    CMP   #$F6
    BEQ   .case@2
-   LDA   __zpabi_switch_on_uint__ui_3
-   BNE   .default@4
-   LDA   __zpabi_switch_on_uint__ui_2
+   LDA   #$00
 .vthread@0:
    CMP   #$02
    BNE   .default@4

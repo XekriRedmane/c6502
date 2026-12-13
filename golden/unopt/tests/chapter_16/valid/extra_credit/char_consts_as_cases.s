@@ -43,8 +43,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
    LDA   @0.i+1
    BNE   .thread@1
@@ -57,15 +55,13 @@ main:
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
    LDA   @0.i+1
    BNE   .thread@2
@@ -78,15 +74,13 @@ main:
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@3
    LDA   @0.i+1
    CMP   #$07
@@ -100,15 +94,13 @@ main:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@4
    JMP   .default@5
 .case@1:
@@ -223,15 +215,14 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
 
    ; epilogue
    PHA
@@ -244,7 +235,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY

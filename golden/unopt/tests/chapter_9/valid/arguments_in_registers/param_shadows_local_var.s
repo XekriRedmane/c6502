@@ -38,11 +38,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$0A
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$00
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   f
    LDY   #$03
@@ -69,15 +69,13 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@3
    LDA   #$00
    JMP   .lnot_end@4
 .lnot_true@3:
    LDA   #$01
 .lnot_end@4:
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY

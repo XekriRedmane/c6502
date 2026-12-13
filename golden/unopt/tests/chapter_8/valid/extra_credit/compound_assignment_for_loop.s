@@ -39,17 +39,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$01
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
@@ -74,12 +69,10 @@ main:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   LDY   #$07
-   CMP   (FP),Y
-   LDY   #$02
+   CMP   #$9C
+   INY
    LDA   (FP),Y
-   LDY   #$08
-   SBC   (FP),Y
+   SBC   #$FF
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
@@ -87,15 +80,13 @@ main:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDY   #$01
    LDA   (FP),Y
@@ -127,13 +118,11 @@ main:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$0E
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@0
-   LDY   #$01
+   DEY
    LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
+   CMP   #$99
    BEQ   .cmp_true@1
 .thread@0:
    LDA   #$00

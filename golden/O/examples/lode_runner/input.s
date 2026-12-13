@@ -65,7 +65,6 @@ DEMO_MOVE	EQU	$AA
 DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
-__local_past_threshold__threshold	EQU	$B0
 __local_past_threshold__reading	EQU	$B1
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
@@ -312,12 +311,11 @@ past_threshold:
    SUBROUTINE
 
    STA   __local_past_threshold__reading
-   STX   __local_past_threshold__threshold
    TXA
    CMP   #$2E
    BNE   .if_end@3
    LDA   __local_past_threshold__reading
-   CMP   __local_past_threshold__threshold
+   CMP   #$2E
    RTS
 .if_end@3:
    CLC

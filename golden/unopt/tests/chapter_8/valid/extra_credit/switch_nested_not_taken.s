@@ -39,28 +39,17 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .default@5
-   LDY   #$01
-   LDA   (FP),Y
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BNE   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .default@4
    LDX   #$00
    TXA
@@ -123,8 +112,7 @@ main:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$02
 
    ; epilogue
    PHA

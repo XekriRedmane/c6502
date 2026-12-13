@@ -52,8 +52,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .default@2
    LDX   #$00
    LDA   #$01

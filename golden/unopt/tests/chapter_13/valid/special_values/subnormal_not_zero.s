@@ -250,29 +250,24 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$C4
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$13
+   INY
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   multiply_by_large_num
    LDA   HARGS+16
@@ -341,8 +336,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$02

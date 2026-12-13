@@ -152,13 +152,11 @@ main:
    STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@0
-   LDY   #$15
+   DEY
    LDA   (FP),Y
-   LDY   #$17
-   CMP   (FP),Y
+   CMP   #$FD
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00

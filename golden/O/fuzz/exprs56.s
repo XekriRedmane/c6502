@@ -295,12 +295,7 @@ check:
    DEX
    BNE   .shift_loop@3
 .shift_done@4:
-   LDA   __local_check__0
-   ORA   __local_check__1
-   BEQ   .if_end@16
-   LDA   __local_check__fail
-   ORA   #$04
-   STA   __local_check__fail
+   ORA   #$00
 .if_end@16:
    LDA   __zpabi_check__v1_0
    CMP   __zpabi_check__v5_0

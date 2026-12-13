@@ -127,8 +127,7 @@ copy_data_to_buff:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$06
    STA   (FP),Y
    STA   DPTR+1
@@ -186,8 +185,6 @@ copy_data_to_buff:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -278,8 +275,7 @@ copy_data_from_buff:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR+1
@@ -322,8 +318,6 @@ copy_data_from_buff:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .loop@1_start
 .lb_skip@1:
@@ -403,16 +397,12 @@ instr_save:
    LDA   (DPTR),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0A
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    TAX
    LDY   #$07
@@ -456,9 +446,8 @@ instr_save:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$03
+   INY
    STA   (SSP),Y
    JSR   copy_data_to_buff
    LDY   #$10
@@ -493,9 +482,8 @@ instr_save:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$1E
+   INY
    STA   (SSP),Y
    JSR   copy_data_to_buff
    LDY   #$14
@@ -522,9 +510,8 @@ instr_save:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$06
+   INY
    STA   (SSP),Y
    JSR   copy_data_to_buff
    LDY   #$16
@@ -533,9 +520,10 @@ instr_save:
    LDY   #$17
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lb_skip@5
-   JMP   .instr_save@fail
+   BEQ   .lb_skip@4
 .lb_skip@5:
+   JMP   .instr_save@fail
+.lb_skip@4:
    LDA   #$00
    INY
    STA   (FP),Y
@@ -554,13 +542,10 @@ instr_save:
    LDA   #$02
    INY
    STA   (SSP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   copy_data_to_buff
    LDY   #$1A
@@ -569,9 +554,7 @@ instr_save:
    LDY   #$1B
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lb_skip@4
-   JMP   .instr_save@fail
-.lb_skip@4:
+   BNE   .lb_skip@5
    LDA   #$80
    INY
    STA   (FP),Y
@@ -591,21 +574,17 @@ instr_save:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$1C
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$68
+   INY
    STA   (SSP),Y
    JSR   copy_data_to_buff
    LDY   #$20
@@ -649,10 +628,9 @@ instr_save:
    ADC   #$01
    LDY   #$27
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$28
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -707,8 +685,6 @@ instr_save:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@2_start
    JSR   inc_sector_and_write
    LDY   #$33
@@ -813,9 +789,9 @@ instr_restore:
    LDY   #$03
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@9
    JMP   .instr_restore@fail
-.lb_skip@10:
+.lb_skip@9:
    LDA   #$00
    INY
    STA   (FP),Y
@@ -842,16 +818,11 @@ instr_restore:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    TAX
    LDA   BUFF_AREA,X
@@ -867,7 +838,7 @@ instr_restore:
    LDY   #$0F
    CMP   (FP),Y
    BNE   .cmp_true@6
-   LDA   #$00
+   TXA
    JMP   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -879,30 +850,26 @@ instr_restore:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@8
    JMP   .instr_restore@fail
-.lb_skip@9:
+.lb_skip@8:
    LDA   #$10
    CLC
    ADC   #$01
-   INY
+   LDY   #$13
    STA   (FP),Y
-   LDA   #$00
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$15
+   ADC   #$11
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$16
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -914,9 +881,8 @@ instr_restore:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$19
+   TXA
+   INY
    STA   (FP),Y
    CLC
    ADC   #$01
@@ -948,13 +914,11 @@ instr_restore:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$01
+   INY
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$03
+   INY
    STA   (SSP),Y
    JSR   copy_data_from_buff
    LDY   #$1E
@@ -993,9 +957,8 @@ instr_restore:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$1E
+   INY
    STA   (SSP),Y
    JSR   copy_data_from_buff
    LDY   #$23
@@ -1022,9 +985,8 @@ instr_restore:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$06
+   INY
    STA   (SSP),Y
    JSR   copy_data_from_buff
    LDY   #$25
@@ -1033,9 +995,10 @@ instr_restore:
    LDY   #$26
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lb_skip@8
+   BEQ   .lb_skip@7
+.lb_skip@10:
    JMP   .instr_restore@fail
-.lb_skip@8:
+.lb_skip@7:
    LDA   #$00
    INY
    STA   (FP),Y
@@ -1054,13 +1017,10 @@ instr_restore:
    LDA   #$02
    INY
    STA   (SSP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   copy_data_from_buff
    LDY   #$29
@@ -1069,9 +1029,7 @@ instr_restore:
    LDY   #$2A
    STA   (FP),Y
    ORA   #$00
-   BEQ   .lb_skip@7
-   JMP   .instr_restore@fail
-.lb_skip@7:
+   BNE   .lb_skip@10
    LDA   #$80
    INY
    STA   (FP),Y
@@ -1091,21 +1049,17 @@ instr_restore:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$2B
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$68
+   INY
    STA   (SSP),Y
    JSR   copy_data_from_buff
    LDY   #$2F
@@ -1142,10 +1096,9 @@ instr_restore:
    ADC   #$01
    LDY   #$35
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$36
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1200,13 +1153,11 @@ instr_restore:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@3_start
    LDA   #$10
    CLC
    ADC   #$01
-   INY
+   LDY   #$41
    STA   (FP),Y
    LDA   #$00
    ADC   #$00
@@ -1214,14 +1165,12 @@ instr_restore:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$43
+   ADC   #$11
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$44
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY

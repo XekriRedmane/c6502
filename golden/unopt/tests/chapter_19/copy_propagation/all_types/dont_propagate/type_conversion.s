@@ -135,14 +135,10 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+7
-   INY
-   LDA   (FP),Y
+   LDA   #$64
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
@@ -274,18 +270,13 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
+   LDA   #$38
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$FF
    BMI   .sx_neg@2
    LDA   #$00
-   JMP   .sx_done@3
 .sx_neg@2:
-   LDA   #$FF
-.sx_done@3:
    LDY   #$05
    STA   (FP),Y
    INY
@@ -305,37 +296,23 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$38
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$FF
+   INY
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    JSR   target
    LDA   HARGS+16
@@ -391,43 +368,31 @@ main:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$1A
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$11
+   DEY
    LDA   (FP),Y
-   LDY   #$19
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$10
+   DEY
    LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
-   LDY   #$17
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
-   LDY   #$16
-   CMP   (FP),Y
+   CMP   #$02
    BNE   .thread@0
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$15
-   CMP   (FP),Y
+   CMP   #$8F
    BNE   .thread@0
-   LDY   #$0C
+   DEY
    LDA   (FP),Y
-   LDY   #$14
-   CMP   (FP),Y
+   CMP   #$5C
    BNE   .thread@0
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
-   LDY   #$13
-   CMP   (FP),Y
+   CMP   #$26
    BEQ   .cmp_true@6
 .thread@0:
    LDA   #$00
@@ -446,12 +411,8 @@ main:
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@9
    LDA   #$00
-   JMP   .sx_done@10
-.sx_neg@9:
+   BPL   .sx_done@10
    LDA   #$FF
 .sx_done@10:
    LDY   #$1F
@@ -469,11 +430,8 @@ main:
    LDY   #$1D
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20

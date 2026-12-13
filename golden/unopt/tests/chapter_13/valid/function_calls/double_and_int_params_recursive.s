@@ -106,8 +106,6 @@ fun:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@0
 .lb_skip@0:
@@ -707,8 +705,6 @@ fun:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$02
@@ -770,8 +766,6 @@ fun:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$03
@@ -913,8 +907,6 @@ fun:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$0B
@@ -1055,8 +1047,6 @@ fun:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$0C
@@ -1072,7 +1062,7 @@ fun:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY
@@ -1099,7 +1089,7 @@ fun:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY

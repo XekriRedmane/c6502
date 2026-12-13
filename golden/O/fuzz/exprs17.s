@@ -433,6 +433,7 @@ check:
 .and_false@13:
 .and_end@14:
    LDY   #$00
+   STY   __local_check__fail_0
    EOR   #$FF
    CLC
    ADC   __zpabi_check__v4_0
@@ -460,14 +461,14 @@ check:
 .carry_inc@0:
    ORA   __local_check__6
    BNE   .check@ssa_block@4
-   STA   __local_check__fail_0
+   STY   __local_check__fail_1
    BEQ   .if_end@15
 .check@ssa_block@4:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
-.if_end@15:
    STA   __local_check__fail_1
+.if_end@15:
    LDA   __zpabi_check__v1_3
    BNE   .if_end@16
    LDA   __zpabi_check__v1_2
@@ -481,7 +482,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
-   STY   __local_check__fail_1
 .if_end@16:
    LDA   __zpabi_check__v2_0
    SEC
@@ -533,6 +533,14 @@ check:
 .and_false@18:
 .and_end@19:
    STA   __local_check__15
+   TYA
+   STA   __local_check__14
+   STY   __local_check__13
+   STY   __local_check__12
+   STY   __local_check__11
+   STY   __local_check__10
+   STY   __local_check__9
+   STA   __local_check__8
    LDA   __zpabi_check__v4_0
    EOR   __zpabi_check__v4_0
    TAX
@@ -648,14 +656,6 @@ check:
    LDA   #$01
 .or_end@23:
    STA   __local_check__15
-   TYA
-   STA   __local_check__14
-   STY   __local_check__13
-   STY   __local_check__12
-   STY   __local_check__11
-   STY   __local_check__10
-   STY   __local_check__9
-   STA   __local_check__8
    LDA   __local_check__v3
    EOR   #$FF
    STA   __local_check__7

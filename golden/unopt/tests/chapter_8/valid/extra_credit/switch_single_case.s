@@ -31,27 +31,19 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
    CMP   #$01
    BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   LDY   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .switch@0_break
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

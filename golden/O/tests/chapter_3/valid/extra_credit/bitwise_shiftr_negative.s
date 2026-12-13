@@ -20,7 +20,7 @@ main:
    STA   __local_main__1
    LDX   #$1E
 .shift_loop@0:
-   LDA   __local_main__1
+   LDA   #$FF
    ASL
    ROR   __local_main__1
    ROR   __local_main__0

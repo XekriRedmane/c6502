@@ -53,8 +53,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDY   #$01
    LDA   (FP),Y
@@ -112,8 +110,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    SEC
    LDA   SSP

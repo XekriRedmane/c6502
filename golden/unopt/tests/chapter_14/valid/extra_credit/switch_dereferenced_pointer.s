@@ -160,12 +160,10 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .case@1
 .lb_skip@2:
-   LDY   #$0A
+   DEY
    LDA   (FP),Y
    BNE   .thread@1
    DEY
@@ -203,8 +201,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .case@2
 .lb_skip@1:
@@ -247,8 +243,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .case@3
 .lb_skip@0:
@@ -293,8 +287,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@4
    JMP   .default@5
 .case@1:
@@ -393,7 +385,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY
@@ -420,7 +412,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY

@@ -132,8 +132,6 @@ set_page_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
 
    ; epilogue
@@ -155,7 +153,7 @@ set_page_first:
    RTS
 .if_end@0:
    LDA   FIRST_Z_PAGE
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
@@ -172,9 +170,8 @@ set_page_first:
    LDY   #$0A
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$0B
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -200,9 +197,8 @@ set_page_first:
    LDY   #$10
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$11
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -226,9 +222,8 @@ set_page_first:
    LDY   #$14
    STA   (FP),Y
    LDA   PREV_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$15
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -257,16 +252,14 @@ set_page_first:
    LDY   #$1B
    STA   (FP),Y
    LDA   PREV_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$1C
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$18
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$17
@@ -283,9 +276,8 @@ set_page_first:
    LDY   #$1F
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$20
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -309,9 +301,8 @@ set_page_first:
    LDY   #$23
    STA   (FP),Y
    LDA   PREV_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$24
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -343,8 +334,6 @@ set_page_first:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@2
    LDY   #$17
    LDA   (FP),Y
@@ -365,9 +354,8 @@ set_page_first:
    LDY   #$2B
    STA   (FP),Y
    LDA   PREV_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$2C
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -461,9 +449,8 @@ find_index_of_page_table:
    LDY   #$0C
    STA   (FP),Y
    LDA   PAGE_L_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$0D
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -502,11 +489,7 @@ find_index_of_page_table:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@1
-   JMP   .and_false@3
-.lb_skip@1:
+   BEQ   .and_false@3
    LDY   #$08
    LDA   (FP),Y
    LDY   #$15
@@ -521,9 +504,8 @@ find_index_of_page_table:
    LDY   #$17
    STA   (FP),Y
    LDA   PAGE_H_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$18
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -687,8 +669,6 @@ find_index_of_page_table:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -780,9 +760,9 @@ get_next_code_byte:
 
 .loop@1_start:
    LDA   ZCODE_PAGE_VALID
-   BNE   .lb_skip@5
+   BNE   .lb_skip@4
    JMP   .if_end@6
-.lb_skip@5:
+.lb_skip@4:
    LDA   #<Z_PC
    LDY   #$01
    STA   (FP),Y
@@ -813,10 +793,8 @@ get_next_code_byte:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -890,13 +868,11 @@ get_next_code_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    JMP   .if_end@7
-.lb_skip@4:
+.lb_skip@3:
    LDA   #$00
-   INY
+   LDY   #$16
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID
    LDA   #<Z_PC
@@ -905,10 +881,8 @@ get_next_code_byte:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -935,11 +909,9 @@ get_next_code_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDA   #<Z_PC
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #>Z_PC
    INY
@@ -991,9 +963,8 @@ get_next_code_byte:
    LDY   #$25
    STA   (FP),Y
    LDA   ZCODE_PAGE_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$26
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1086,28 +1057,22 @@ get_next_code_byte:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$35
-   ORA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$36
-   ORA   (FP),Y
-   LDY   #$38
-   STA   (FP),Y
-   LDY   #$3A
-   STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$36
+   LDA   (FP),Y
+   LDY   #$38
+   STA   (FP),Y
+   LDY   #$3A
+   STA   (FP),Y
    LDA   #<Z_PC
-   INY
+   LDY   #$3D
    STA   (FP),Y
    LDA   #>Z_PC
    INY
@@ -1209,9 +1174,9 @@ get_next_code_byte:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .if_end@11
-.lb_skip@3:
+.lb_skip@2:
    SEC
    LDA   SSP
    SBC   #$02
@@ -1289,9 +1254,9 @@ get_next_code_byte:
    LDY   #$59
    STA   (FP),Y
    ORA   #$00
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@13
-.lb_skip@2:
+.lb_skip@1:
    CLC
    LDA   FP
    ADC   #$50
@@ -1339,11 +1304,9 @@ get_next_code_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
    LDA   #$00
-   INY
+   LDY   #$63
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID2
 .if_end@14:
@@ -1374,9 +1337,7 @@ get_next_code_byte:
    STA   (FP),Y
    LDA   HIGH_MEM_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$6A
+   INY
    STA   (FP),Y
    LDA   HIGH_MEM_ADDR+1
    DEY
@@ -1411,9 +1372,8 @@ get_next_code_byte:
    LDY   #$70
    STA   (FP),Y
    LDA   PAGE_L_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$71
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1461,9 +1421,8 @@ get_next_code_byte:
    LDY   #$79
    STA   (FP),Y
    LDA   PAGE_H_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$7A
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1504,11 +1463,9 @@ get_next_code_byte:
    ADC   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$7E
-   ADC   (FP),Y
-   LDY   #$80
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1546,11 +1503,9 @@ get_next_code_byte:
    ADC   (FP),Y
    LDY   #$89
    STA   (FP),Y
-   LDY   #$83
-   LDA   (FP),Y
-   LDY   #$88
-   ADC   (FP),Y
-   LDY   #$8A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1644,11 +1599,9 @@ load_address:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$00
    LDY   #$08
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID2
@@ -1844,16 +1797,10 @@ get_next_code_word:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0B
-   ORA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$0C
-   ORA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
    TAX
@@ -1908,9 +1855,9 @@ get_next_code_byte2:
 
 .loop@2_start:
    LDA   ZCODE_PAGE_VALID2
-   BNE   .lb_skip@9
+   BNE   .lb_skip@8
    JMP   .if_end@16
-.lb_skip@9:
+.lb_skip@8:
    LDA   #<Z_PC2
    LDY   #$01
    STA   (FP),Y
@@ -1941,10 +1888,8 @@ get_next_code_byte2:
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -2018,13 +1963,11 @@ get_next_code_byte2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@8
+   BNE   .lb_skip@7
    JMP   .if_end@17
-.lb_skip@8:
+.lb_skip@7:
    LDA   #$00
-   INY
+   LDY   #$16
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID2
    LDA   #<Z_PC2
@@ -2033,10 +1976,8 @@ get_next_code_byte2:
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$19
@@ -2063,11 +2004,9 @@ get_next_code_byte2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDA   #<Z_PC2
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #>Z_PC2
    INY
@@ -2119,9 +2058,8 @@ get_next_code_byte2:
    LDY   #$25
    STA   (FP),Y
    LDA   ZCODE_PAGE_ADDR2+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$26
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -2214,28 +2152,22 @@ get_next_code_byte2:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$35
-   ORA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$36
-   ORA   (FP),Y
-   LDY   #$38
-   STA   (FP),Y
-   LDY   #$3A
-   STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$36
+   LDA   (FP),Y
+   LDY   #$38
+   STA   (FP),Y
+   LDY   #$3A
+   STA   (FP),Y
    LDA   #<Z_PC2
-   INY
+   LDY   #$3D
    STA   (FP),Y
    LDA   #>Z_PC2
    INY
@@ -2337,9 +2269,9 @@ get_next_code_byte2:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@7
+   BEQ   .lb_skip@6
    JMP   .if_end@21
-.lb_skip@7:
+.lb_skip@6:
    SEC
    LDA   SSP
    SBC   #$02
@@ -2417,9 +2349,9 @@ get_next_code_byte2:
    LDY   #$59
    STA   (FP),Y
    ORA   #$00
-   BNE   .lb_skip@6
+   BNE   .lb_skip@5
    JMP   .if_end@23
-.lb_skip@6:
+.lb_skip@5:
    CLC
    LDA   FP
    ADC   #$50
@@ -2467,11 +2399,9 @@ get_next_code_byte2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@24
    LDA   #$00
-   INY
+   LDY   #$63
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID
 .if_end@24:
@@ -2502,9 +2432,7 @@ get_next_code_byte2:
    STA   (FP),Y
    LDA   HIGH_MEM_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$6A
+   INY
    STA   (FP),Y
    LDA   HIGH_MEM_ADDR+1
    DEY
@@ -2539,9 +2467,8 @@ get_next_code_byte2:
    LDY   #$70
    STA   (FP),Y
    LDA   PAGE_L_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$71
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -2589,9 +2516,8 @@ get_next_code_byte2:
    LDY   #$79
    STA   (FP),Y
    LDA   PAGE_H_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$7A
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -2632,11 +2558,9 @@ get_next_code_byte2:
    ADC   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$7E
-   ADC   (FP),Y
-   LDY   #$80
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2674,11 +2598,9 @@ get_next_code_byte2:
    ADC   (FP),Y
    LDY   #$89
    STA   (FP),Y
-   LDY   #$83
-   LDA   (FP),Y
-   LDY   #$88
-   ADC   (FP),Y
-   LDY   #$8A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y

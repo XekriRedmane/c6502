@@ -39,14 +39,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@0
 .main@return_a:
-   LDY   #$02
-   LDA   (FP),Y
    TAX
 
    ; epilogue

@@ -34,11 +34,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$02
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_else@1
    LDA   #$02
-   DEY
+   LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
@@ -46,19 +45,16 @@ main:
    JMP   .if_end@0
 .if_else@1:
    LDA   #$03
-   DEY
+   LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .if_end@0:
-   INY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_else@3
    LDA   #$04
-   DEY
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -66,28 +62,23 @@ main:
    JMP   .if_end@2
 .if_else@3:
    LDA   #$05
-   DEY
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
 .if_end@2:
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$03
    CLC
-   LDY   #$03
-   ADC   (FP),Y
-   LDY   #$05
+   ADC   #$05
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$08
 
    ; epilogue
    PHA
@@ -100,7 +91,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY

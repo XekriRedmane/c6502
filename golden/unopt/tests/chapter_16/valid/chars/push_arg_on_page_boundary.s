@@ -38,10 +38,9 @@ foo:
    ADC   #$01
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    TAX
    DEY

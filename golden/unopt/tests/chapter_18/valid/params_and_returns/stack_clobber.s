@@ -285,13 +285,11 @@ validate_one_int_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
    LDA   #<one_int_struct
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>one_int_struct
    INY
@@ -314,8 +312,7 @@ validate_one_int_struct:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0B
    STA   (FP),Y
    STA   DPTR+1
@@ -882,9 +879,8 @@ return_two_int_struct:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$14
+   LDY   #$00
    STA   (DPTR),Y
    LDA   #$15
    LDY   #$13
@@ -904,8 +900,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$15
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$16
@@ -926,8 +921,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$16
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$17
@@ -948,8 +942,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$17
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$18
@@ -970,8 +963,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$18
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$19
@@ -992,8 +984,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$19
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$1A
@@ -1014,8 +1005,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$1A
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$1B
@@ -1036,8 +1026,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$1B
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$1C
@@ -1058,8 +1047,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$1C
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$1D
@@ -1080,8 +1068,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$1D
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$1E
@@ -1102,8 +1089,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$1E
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$1F
@@ -1124,8 +1110,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$1F
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$20
@@ -1146,8 +1131,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$20
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$21
@@ -1168,8 +1152,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$21
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$22
@@ -1190,8 +1173,7 @@ return_two_int_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$22
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$3F
@@ -1324,13 +1306,11 @@ validate_two_int_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #<two_int_struct
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>two_int_struct
    INY
@@ -1353,8 +1333,7 @@ validate_two_int_struct:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0B
    STA   (FP),Y
    STA   DPTR+1
@@ -1381,9 +1360,7 @@ validate_two_int_struct:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$10
+   LDA   #$00
    CMP   (FP),Y
    BNE   .cmp_true@2
    LDY   #$0D
@@ -1403,8 +1380,6 @@ validate_two_int_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    SEC
    LDA   SSP
@@ -2159,8 +2134,6 @@ validate_one_double_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    SEC
    LDA   SSP
@@ -2942,13 +2915,11 @@ validate_two_doubles_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .or_true@4
 .lb_skip@2:
    LDA   #<two_doubles_struct
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #>two_doubles_struct
    INY
@@ -3037,11 +3008,9 @@ validate_two_doubles_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   INY
+   LDY   #$1B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3056,8 +3025,6 @@ validate_two_doubles_struct:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    SEC
    LDA   SSP
@@ -3621,9 +3588,8 @@ return_mixed_struct:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$7D
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -3778,13 +3744,11 @@ validate_mixed_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .or_true@7
 .lb_skip@3:
    LDA   #<mixed_struct
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #>mixed_struct
    INY
@@ -3873,11 +3837,9 @@ validate_mixed_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDA   #$00
-   INY
+   LDY   #$16
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3892,8 +3854,6 @@ validate_mixed_struct:
 .or_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    SEC
    LDA   SSP
@@ -4436,9 +4396,8 @@ return_stack_struct:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$5A
+   LDY   #$00
    STA   (DPTR),Y
    LDA   #$5B
    LDY   #$20
@@ -4458,8 +4417,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$5B
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$5C
@@ -4480,8 +4438,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$5C
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$5D
@@ -4502,8 +4459,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$5D
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$5E
@@ -4524,8 +4480,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$5E
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$5F
@@ -4546,8 +4501,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$5F
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$60
@@ -4568,8 +4522,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$60
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$61
@@ -4590,8 +4543,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$61
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$62
@@ -4612,8 +4564,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$63
@@ -4634,8 +4585,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$63
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$64
@@ -4656,8 +4606,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$65
@@ -4678,8 +4627,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$65
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$66
@@ -4700,8 +4648,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$67
@@ -4722,8 +4669,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$67
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$68
@@ -4744,8 +4690,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$69
@@ -4766,8 +4711,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$69
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$6A
@@ -4788,8 +4732,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$6B
@@ -4810,8 +4753,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$6B
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$6C
@@ -4832,8 +4774,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$6C
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$6D
@@ -4854,8 +4795,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$6D
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$6E
@@ -4876,8 +4816,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$6E
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$6F
@@ -4898,8 +4837,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$6F
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$70
@@ -4920,8 +4858,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$70
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$71
@@ -4942,8 +4879,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$71
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$72
@@ -4964,8 +4900,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$72
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$73
@@ -4986,8 +4921,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$73
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$74
@@ -5008,8 +4942,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$74
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$75
@@ -5030,8 +4963,7 @@ return_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$75
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$73
@@ -5216,13 +5148,11 @@ validate_stack_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .loop@2_break
 .lb_skip@4:
    LDA   #<stack_struct
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>stack_struct
    INY
@@ -5245,8 +5175,7 @@ validate_stack_struct:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0B
    STA   (FP),Y
    STA   DPTR+1
@@ -5273,9 +5202,7 @@ validate_stack_struct:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$10
+   LDA   #$00
    CMP   (FP),Y
    BNE   .cmp_true@20
    LDY   #$0D
@@ -5295,8 +5222,6 @@ validate_stack_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    SEC
    LDA   SSP
@@ -5915,9 +5840,8 @@ return_irregular_stack_struct:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$46
+   LDY   #$00
    STA   (DPTR),Y
    LDA   #$47
    LDY   #$17
@@ -5937,8 +5861,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$47
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$48
@@ -5959,8 +5882,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$48
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$49
@@ -5981,8 +5903,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$49
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$4A
@@ -6003,8 +5924,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$4A
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$4B
@@ -6025,8 +5945,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$4B
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$4C
@@ -6047,8 +5966,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$4C
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$4D
@@ -6069,8 +5987,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$4D
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$4E
@@ -6091,8 +6008,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$4E
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$4F
@@ -6113,8 +6029,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$4F
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$50
@@ -6135,8 +6050,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$50
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$51
@@ -6157,8 +6071,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$51
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$52
@@ -6179,8 +6092,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$52
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$53
@@ -6201,8 +6113,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$53
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$54
@@ -6223,8 +6134,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$54
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$55
@@ -6245,8 +6155,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$55
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$56
@@ -6267,8 +6176,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$56
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$57
@@ -6289,8 +6197,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$57
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$58
@@ -6311,8 +6218,7 @@ return_irregular_stack_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$58
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$4F
@@ -6461,13 +6367,11 @@ validate_irregular_stack_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .loop@3_break
 .lb_skip@5:
    LDA   #<irregular_stack_struct
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #>irregular_stack_struct
    INY
@@ -6490,8 +6394,7 @@ validate_irregular_stack_struct:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$09
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0B
    STA   (FP),Y
    STA   DPTR+1
@@ -6518,9 +6421,7 @@ validate_irregular_stack_struct:
    ADC   #$00
    LDY   #$10
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$10
+   LDA   #$00
    CMP   (FP),Y
    BNE   .cmp_true@24
    LDY   #$0D
@@ -6540,8 +6441,6 @@ validate_irregular_stack_struct:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    SEC
    LDA   SSP

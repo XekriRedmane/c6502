@@ -180,8 +180,7 @@ do_rwts_on_sector:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
    LDA   disk_sector
@@ -209,22 +208,19 @@ do_rwts_on_sector:
    CMP   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   LDY   #$13
-   SBC   (FP),Y
+   SBC   #$00
    LDA   #$00
    ROL
-   INY
+   LDY   #$14
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDA   SECTORS_PER_TRACK
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #$00
    INY
@@ -238,8 +234,7 @@ do_rwts_on_sector:
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   LDY   #$17
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$19
    STA   (FP),Y
    LDY   #$0F
@@ -386,7 +381,7 @@ read_from_sector:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    STA   (SSP),Y
    JSR   do_rwts_on_sector
    LDA   #$00
@@ -508,8 +503,7 @@ read_next_sector:
    INY
    STA   (FP),Y
    STA   disk_buffer+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    STA   disk_buffer
    JSR   inc_sector_and_read
    LDY   #$03
@@ -629,7 +623,7 @@ write_to_sector:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$01
    STA   (SSP),Y
    JSR   do_rwts_on_sector
@@ -785,8 +779,7 @@ write_next_sector:
    INY
    STA   (FP),Y
    STA   disk_buffer+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    STA   disk_buffer
    JSR   inc_sector_and_write
    LDY   #$03

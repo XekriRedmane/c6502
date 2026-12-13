@@ -34,11 +34,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   CMP   #$01
-   INY
-   LDA   (FP),Y
+   SEC
+   LDA   #$FF
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -53,8 +50,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -67,7 +62,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY

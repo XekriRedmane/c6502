@@ -61,13 +61,11 @@ special_inactive_draw:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$06
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$06
+   INY
    STA   (SSP),Y
    LDY   #$05
    LDA   (FP),Y

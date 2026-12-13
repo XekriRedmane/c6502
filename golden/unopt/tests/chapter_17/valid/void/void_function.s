@@ -37,8 +37,6 @@ set_foo_to_positive_num:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
 
    ; epilogue
@@ -49,7 +47,7 @@ set_foo_to_positive_num:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$03
    LDA   (FP),Y
    TAX
    INY
@@ -127,11 +125,11 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$FE
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$FF
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   set_foo_to_positive_num
    LDA   foo
@@ -195,8 +193,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$02
@@ -212,7 +208,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY

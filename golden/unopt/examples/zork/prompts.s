@@ -141,8 +141,7 @@ get_prompted_number_from_user:
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
-   LDY   #$08
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0A
    STA   (FP),Y
    LDA   #$0F
@@ -163,9 +162,8 @@ get_prompted_number_from_user:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$0F
+   INY
    STA   (SSP),Y
    JSR   print_ascii_string
    JSR   dump_buffer_line
@@ -201,9 +199,8 @@ get_prompted_number_from_user:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$0A
+   INY
    STA   (SSP),Y
    JSR   cout_string
    LDA   #<prompts
@@ -244,8 +241,7 @@ get_prompted_number_from_user:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$18
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1A
    STA   (FP),Y
    DEY
@@ -277,9 +273,8 @@ get_prompted_number_from_user:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$01
+   INY
    STA   (SSP),Y
    JSR   cout_string
    LDA   #$FF
@@ -319,11 +314,9 @@ get_prompted_number_from_user:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDA   #<prompts
-   INY
+   LDY   #$26
    STA   (FP),Y
    LDA   #>prompts
    INY
@@ -360,8 +353,7 @@ get_prompted_number_from_user:
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
-   LDY   #$2D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2F
    STA   (FP),Y
    DEY
@@ -398,10 +390,8 @@ get_prompted_number_from_user:
    AND   #$7F
    LDY   #$35
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$36
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -475,8 +465,8 @@ please_insert_save_diskette:
    INY
    LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$1C
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   print_ascii_string
    JSR   dump_buffer_with_more
@@ -491,7 +481,7 @@ please_insert_save_diskette:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$01
    STA   (SSP),Y
    JSR   get_prompted_number_from_user
@@ -507,8 +497,7 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$30
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -516,15 +505,13 @@ please_insert_save_diskette:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@1
    LDY   #$06
    LDA   (FP),Y
@@ -536,8 +523,7 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$38
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
@@ -546,18 +532,16 @@ please_insert_save_diskette:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@1
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -572,13 +556,11 @@ please_insert_save_diskette:
 .or_end@2:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .loop@0_start
 .lb_skip@2:
    LDA   #<prompts
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #>prompts
    INY
@@ -647,7 +629,7 @@ please_insert_save_diskette:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
    JSR   get_prompted_number_from_user
@@ -663,8 +645,7 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$31
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -672,15 +653,13 @@ please_insert_save_diskette:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@3
    LDY   #$06
    LDA   (FP),Y
@@ -692,8 +671,7 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$38
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80
@@ -702,18 +680,16 @@ please_insert_save_diskette:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@3
    LDA   #$00
-   INY
+   LDY   #$23
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -728,8 +704,6 @@ please_insert_save_diskette:
 .or_end@4:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .loop@1_start
 .lb_skip@1:
@@ -745,10 +719,8 @@ please_insert_save_diskette:
    AND   #$07
    LDY   #$27
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$28
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -863,7 +835,7 @@ please_insert_save_diskette:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
    JSR   get_prompted_number_from_user
@@ -879,8 +851,7 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$31
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6
    EOR   #$80
@@ -888,15 +859,13 @@ please_insert_save_diskette:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$3C
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@5
    LDY   #$06
    LDA   (FP),Y
@@ -908,8 +877,7 @@ please_insert_save_diskette:
    DEY
    LDA   (FP),Y
    CMP   #$33
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -918,18 +886,16 @@ please_insert_save_diskette:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$40
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@5
    LDA   #$00
-   INY
+   LDY   #$42
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -944,8 +910,6 @@ please_insert_save_diskette:
 .or_end@6:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@2_start
 .lb_skip@0:
@@ -961,17 +925,13 @@ please_insert_save_diskette:
    AND   #$03
    LDY   #$46
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$47
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
+   LDA   #$00
+   DEY
+   STA   (FP),Y
    LDA   #<iob
-   INY
+   LDY   #$49
    STA   (FP),Y
    LDA   #>iob
    INY
@@ -1080,9 +1040,8 @@ please_insert_save_diskette:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$23
+   INY
    STA   (SSP),Y
    JSR   print_ascii_string
    JSR   dump_buffer_line
@@ -1110,11 +1069,9 @@ please_insert_save_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@3_start
    LDA   #<prompts
-   INY
+   LDY   #$5D
    STA   (FP),Y
    LDA   #>prompts
    INY
@@ -1170,10 +1127,8 @@ please_insert_save_diskette:
    AND   #$07
    LDY   #$68
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$69
+   INY
    STA   (FP),Y
    LDA   #$40
    STA   HARGS
@@ -1303,11 +1258,9 @@ please_reinsert_game_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@7
    LDA   #<iob
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   #>iob
    INY
@@ -1352,11 +1305,9 @@ please_reinsert_game_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@7
    LDA   #$01
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1371,8 +1322,6 @@ please_reinsert_game_diskette:
 .and_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .if_end@9
 .lb_skip@3:
@@ -1401,9 +1350,8 @@ please_reinsert_game_diskette:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$1F
+   INY
    STA   (SSP),Y
    JSR   print_ascii_string
 .loop@4_start:
@@ -1432,9 +1380,8 @@ please_reinsert_game_diskette:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$26
+   INY
    STA   (SSP),Y
    JSR   print_ascii_string
    JSR   dump_buffer_line
@@ -1462,8 +1409,6 @@ please_reinsert_game_diskette:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@4_start
    JSR   dump_buffer_with_more
 .if_end@9:
@@ -1491,8 +1436,7 @@ please_reinsert_game_diskette:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$20
-   LDA   (FP),Y
+   LDA   #$60
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$01
@@ -1519,8 +1463,7 @@ please_reinsert_game_diskette:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$25
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
 

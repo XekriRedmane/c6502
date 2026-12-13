@@ -379,9 +379,8 @@ f4:
    DEX
    BNE   .shift_loop@25
 .shift_done@26:
-   STA   __local_f4__0
    LDA   g0
-   CMP   __local_f4__0
+   CMP   #$00
    LDA   __local_f4__1
    SBC   #$00
    BVC   .cmp_novf@27

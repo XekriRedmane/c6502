@@ -38,8 +38,7 @@ sizeof_adjusted_param:
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$02
    STA   HARGS+8
 
    ; epilogue
@@ -50,7 +49,7 @@ sizeof_adjusted_param:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -95,13 +94,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@2
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -127,16 +122,12 @@ main:
    PLA
    RTS
 .cmp_true@2:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .vthread@0
    LDX   #$00
    LDA   #$02
@@ -170,7 +161,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -252,23 +243,16 @@ main:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$16
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$11
+   DEY
    LDA   (FP),Y
-   LDY   #$15
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$10
+   DEY
    LDA   (FP),Y
-   LDY   #$14
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
-   LDY   #$13
-   CMP   (FP),Y
+   CMP   #$08
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -282,8 +266,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -299,7 +281,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY
@@ -326,7 +308,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY

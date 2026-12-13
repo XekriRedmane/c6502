@@ -37,10 +37,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
    LDA   #$03
    CMP   #$01
@@ -55,10 +52,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@2
    LDA   #$03
    CMP   #$03
@@ -73,10 +67,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@3
    LDA   #$03
    CMP   #$05
@@ -91,15 +82,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@4
    JMP   .switch@0_break
 .case@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -207,7 +194,6 @@ main:
    RTS
 .switch@0_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

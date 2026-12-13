@@ -49,9 +49,8 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$F6
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -101,8 +100,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$13
-   LDA   (FP),Y
+   LDA   #$F5
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$14
@@ -153,8 +151,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$19
-   LDA   (FP),Y
+   LDA   #$F4
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1A
@@ -298,8 +295,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -437,13 +432,11 @@ main:
    STA   (FP),Y
    LDY   #$44
    LDA   (FP),Y
-   LDY   #$46
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@3
-   LDY   #$43
+   DEY
    LDA   (FP),Y
-   LDY   #$45
-   CMP   (FP),Y
+   CMP   #$FE
    BNE   .cmp_true@3
    LDA   #$00
    JMP   .cmp_end@4
@@ -457,8 +450,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -595,13 +586,11 @@ main:
    STA   (FP),Y
    LDY   #$5A
    LDA   (FP),Y
-   LDY   #$5C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@6
-   LDY   #$59
+   DEY
    LDA   (FP),Y
-   LDY   #$5B
-   CMP   (FP),Y
+   CMP   #$FE
    BNE   .cmp_true@6
    LDA   #$00
    JMP   .cmp_end@7
@@ -615,8 +604,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -768,8 +755,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -887,8 +872,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -904,7 +887,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$7D
    LDA   (FP),Y
    TAX
    INY
@@ -931,7 +914,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$7D
    LDA   (FP),Y
    TAX
    INY

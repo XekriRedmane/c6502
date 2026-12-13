@@ -85,8 +85,6 @@ print_alphabet:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    JSR   print_alphabet
    LDY   #$09

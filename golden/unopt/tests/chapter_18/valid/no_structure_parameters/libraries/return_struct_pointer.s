@@ -42,17 +42,15 @@ make_struct_inner:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$0A
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   malloc
    LDY   #$05
@@ -226,17 +224,15 @@ make_struct_outer:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$0C
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   malloc
    LDY   #$05
@@ -497,17 +493,15 @@ make_struct_outermost:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$10
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   malloc
    LDY   #$05

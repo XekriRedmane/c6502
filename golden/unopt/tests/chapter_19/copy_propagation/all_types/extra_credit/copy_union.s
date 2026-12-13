@@ -67,41 +67,32 @@ callee:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
+   LDA   #$9C
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$FF
    BMI   .sx_neg@0
    LDA   #$00
-   JMP   .sx_done@1
 .sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
    LDY   #$0B
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$0C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@2
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$0B
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@2
-   LDY   #$04
+   DEY
    LDA   (FP),Y
-   LDY   #$0A
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@2
-   LDY   #$03
+   DEY
    LDA   (FP),Y
-   LDY   #$09
-   CMP   (FP),Y
+   CMP   #$9C
    BNE   .cmp_true@2
    LDA   #$00
    JMP   .cmp_end@3
@@ -115,8 +106,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -148,7 +137,7 @@ callee:
    CLC
    LDA   FP
    ADC   #$23
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -187,41 +176,32 @@ callee:
    STA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
+   LDA   #$9C
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$FF
    BMI   .sx_neg@5
    LDA   #$00
-   JMP   .sx_done@6
 .sx_neg@5:
-   LDA   #$FF
-.sx_done@6:
    LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$1A
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@7
-   LDY   #$13
+   DEY
    LDA   (FP),Y
-   LDY   #$19
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@7
-   LDY   #$12
+   DEY
    LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@7
-   LDY   #$11
+   DEY
    LDA   (FP),Y
-   LDY   #$17
-   CMP   (FP),Y
+   CMP   #$9C
    BNE   .cmp_true@7
    LDA   #$00
    JMP   .cmp_end@8
@@ -235,8 +215,6 @@ callee:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -252,7 +230,7 @@ callee:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY
@@ -279,7 +257,7 @@ callee:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1D
    LDA   (FP),Y
    TAX
    INY
@@ -348,18 +326,13 @@ target:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
+   LDA   #$9C
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$FF
    BMI   .sx_neg@10
    LDA   #$00
-   JMP   .sx_done@11
 .sx_neg@10:
-   LDA   #$FF
-.sx_done@11:
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -379,8 +352,7 @@ target:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$9C
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0A

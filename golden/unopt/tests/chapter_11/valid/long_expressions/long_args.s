@@ -111,8 +111,6 @@ test_sum:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -178,8 +176,6 @@ test_sum:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -195,7 +191,7 @@ test_sum:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -222,7 +218,7 @@ test_sum:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY

@@ -36,21 +36,13 @@ __local_test_static__0	EQU	$9E
 __local_test_static__1	EQU	$9F
 __local_test_auto__2	EQU	$A0
 __local_test_auto__autom_13	EQU	$A2
-__local_test_static__4	EQU	$A2
 __local_test_auto__autom_14	EQU	$A3
-__local_test_static__5	EQU	$A3
 __local_test_auto__autom_12	EQU	$A4
-__local_test_static__6	EQU	$A4
 __local_test_auto__autom_11	EQU	$A5
-__local_test_static__7	EQU	$A5
 __local_test_auto__autom_10	EQU	$A6
-__local_test_static__8	EQU	$A6
 __local_test_auto__autom_9	EQU	$A7
-__local_test_static__9	EQU	$A7
 __local_test_auto__autom_8	EQU	$A8
-__local_test_static__10	EQU	$A8
 __local_test_auto__autom_7	EQU	$A9
-__local_test_static__11	EQU	$A9
 __local_test_auto__autom_6	EQU	$AA
 __local_test_auto__autom_5	EQU	$AB
 __local_test_static__13	EQU	$AB
@@ -83,6 +75,7 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; item accept_params section=.text local=false zero=false
 ; item test_auto section=.text local=false zero=false into=test_auto@tail0
 ; item test_auto@tail0 section=.text local=true zero=false
+; item test_auto@run4 section=.text local=true zero=false
 ; item test_auto@run3 section=.text local=true zero=false
 ; item test_auto@run2 section=.text local=true zero=false
 ; item test_auto@run1 section=.text local=true zero=false
@@ -260,7 +253,7 @@ test_auto:
    STA   HARGS,X
    DEX
    BPL   .test_auto@reroll@1
-   JSR   test_auto@run3
+   JSR   test_auto@run4
    LDA   HARGS+8
    STA   __local_test_auto__autom_9
    LDA   HARGS+9
@@ -321,22 +314,16 @@ test_auto:
    TXA
    RTS
 .vthread@1:
-   LDA   __local_test_auto__autom_0
+   LDA   #$00
    STA   HARGS
-   LDA   __local_test_auto__autom_1
-   STA   HARGS+1
-   LDA   __local_test_auto__autom_2
+   LDY   #$00
+   STY   HARGS+1
    STA   HARGS+2
-   LDA   __local_test_auto__autom_3
-   STA   HARGS+3
-   LDA   __local_test_auto__autom_4
-   STA   HARGS+4
-   LDA   __local_test_auto__autom_5
-   STA   HARGS+5
-   LDA   __local_test_auto__autom_6
-   STA   HARGS+6
-   LDA   __local_test_auto__autom_7
-   JSR   test_auto@run0
+   JSR   test_auto@run3
+   TYA
+   STA   HARGS+8
+   STY   HARGS+9
+   JSR   test_auto@run1
 .test_auto@reroll@2:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -361,7 +348,7 @@ test_auto:
    STA   HARGS+2
    LDA   __local_test_auto__autom_12
    STA   HARGS+3
-   JSR   test_auto@run1
+   JSR   test_auto@run0
    LDY   #$00
    LDA   (__local_test_auto__autom_13),Y
    STA   __zpabi_accept_params__dereferenced_ptr_0
@@ -420,7 +407,7 @@ test_auto@tail0:
    LDA   #$01
    RTS
 
-test_auto@run3:
+test_auto@run4:
    SUBROUTINE
 
    LDA   #$04
@@ -430,6 +417,21 @@ test_auto@run3:
    STA   HARGS+6
    STA   HARGS+7
    JMP   sdivmod32
+
+test_auto@run3:
+   SUBROUTINE
+
+   LDA   #$A2
+   STA   HARGS+3
+   LDA   #$94
+   STA   HARGS+4
+   LDA   #$1A
+   STA   HARGS+5
+   LDA   #$8D
+   STA   HARGS+6
+   LDA   #$42
+   STA   HARGS+7
+   RTS
 
 test_auto@run2:
    SUBROUTINE
@@ -450,6 +452,24 @@ test_auto@run2:
 test_auto@run1:
    SUBROUTINE
 
+   STA   HARGS+10
+   LDA   #$20
+   STA   HARGS+11
+   LDA   #$5F
+   STA   HARGS+12
+   LDA   #$A0
+   STA   HARGS+13
+   LDA   #$22
+   STA   HARGS+14
+   LDA   #$42
+   STA   HARGS+15
+   JSR   ddiv
+   LDX   #$07
+   RTS
+
+test_auto@run0:
+   SUBROUTINE
+
    JSR   l2d
    LDA   HARGS+4
    STA   __zpabi_accept_params__l_cast_0
@@ -467,28 +487,6 @@ test_auto@run1:
    STA   __zpabi_accept_params__l_cast_6
    LDA   HARGS+11
    STA   __zpabi_accept_params__l_cast_7
-   RTS
-
-test_auto@run0:
-   SUBROUTINE
-
-   STA   HARGS+7
-   LDA   #$00
-   STA   HARGS+8
-   STA   HARGS+9
-   STA   HARGS+10
-   LDA   #$20
-   STA   HARGS+11
-   LDA   #$5F
-   STA   HARGS+12
-   LDA   #$A0
-   STA   HARGS+13
-   LDA   #$22
-   STA   HARGS+14
-   LDA   #$42
-   STA   HARGS+15
-   JSR   ddiv
-   LDX   #$07
    RTS
 
 test_static:
@@ -516,7 +514,7 @@ test_static:
    STA   HARGS,X
    DEX
    BPL   .test_static@reroll@2
-   JSR   test_auto@run3
+   JSR   test_auto@run4
    LDX   #$03
 .test_static@reroll@3:
    LDA   HARGS+8,X
@@ -527,41 +525,26 @@ test_static:
    STA   @12.stat+13
    LDA   #>@13.chr
    STA   @12.stat+14
-   LDA   @12.stat
-   STA   __local_test_static__11
-   LDA   @12.stat+1
-   STA   __local_test_static__10
-   LDA   @12.stat+2
-   STA   __local_test_static__9
-   LDA   @12.stat+3
-   STA   __local_test_static__8
-   LDA   @12.stat+4
-   STA   __local_test_static__7
-   LDA   @12.stat+5
-   STA   __local_test_static__6
-   LDA   @12.stat+6
-   STA   __local_test_static__5
    LDA   @12.stat+7
-   STA   __local_test_static__4
    CMP   #$42
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__5
+   LDA   @12.stat+6
    CMP   #$8D
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__6
+   LDA   @12.stat+5
    CMP   #$1A
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__7
+   LDA   @12.stat+4
    CMP   #$94
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__8
+   LDA   @12.stat+3
    CMP   #$A2
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__9
+   LDA   @12.stat+2
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__10
+   LDA   @12.stat+1
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__11
+   LDA   @12.stat
    BNE   .test_static@jthread@2
    LDA   @12.stat+8
    CMP   #$7F
@@ -585,34 +568,8 @@ test_static:
    BNE   .test_static@jthread@2
    LDA   __local_test_static__0
    CMP   #<@13.chr
-   BEQ   .if_end@33
-.test_static@jthread@2:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@33:
-   LDA   __local_test_static__4
-   CMP   #$42
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__5
-   CMP   #$8D
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__6
-   CMP   #$1A
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__7
-   CMP   #$94
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__8
-   CMP   #$A2
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__9
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__10
-   BNE   .test_static@jthread@3
-   LDA   __local_test_static__11
    BEQ   .if_end@36
-.test_static@jthread@3:
+.test_static@jthread@2:
    LDX   #$00
    TXA
    RTS
@@ -621,22 +578,14 @@ test_static:
    LDA   (__local_test_static__0),Y
    CMP   #$64
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__11
-   STA   HARGS
-   LDA   __local_test_static__10
-   STA   HARGS+1
-   LDA   __local_test_static__9
+   JSR   test_auto@run3
+   LDA   #$00
    STA   HARGS+2
-   LDA   __local_test_static__8
-   STA   HARGS+3
-   LDA   __local_test_static__7
-   STA   HARGS+4
-   LDA   __local_test_static__6
-   STA   HARGS+5
-   LDA   __local_test_static__5
-   STA   HARGS+6
-   LDA   __local_test_static__4
-   JSR   test_auto@run0
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+8
+   STA   HARGS+9
+   JSR   test_auto@run1
 .test_static@reroll@4:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -659,7 +608,7 @@ test_static:
    STA   HARGS,X
    DEX
    BPL   .test_static@reroll@5
-   JSR   test_auto@run1
+   JSR   test_auto@run0
    LDA   @12.stat+13
    STA   __local_test_static__13
    LDA   @12.stat+14

@@ -38,24 +38,18 @@ main:
    SBC   #$01
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$FF
+   DEY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$00
    BEQ   .if_else@1
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -81,35 +75,25 @@ main:
    PLA
    RTS
 .if_else@1:
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$07
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
    SEC
    SBC   #$01
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   SBC   #$00
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
    INY
-   ORA   (FP),Y
+   STA   (FP),Y
+   LDA   #$FF
+   SBC   #$00
+   INY
+   STA   (FP),Y
+   LDY   #$02
+   STA   (FP),Y
+   LDA   #$FE
+   DEY
+   STA   (FP),Y
+   LDA   #$FF
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$01

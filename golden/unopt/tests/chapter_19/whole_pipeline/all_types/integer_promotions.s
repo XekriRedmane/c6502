@@ -35,9 +35,8 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$78
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -54,25 +53,19 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$78
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
+   LDA   #$78
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@0
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@1
-.sx_neg@0:
+   BPL   .sx_done@1
    LDA   #$FF
 .sx_done@1:
    LDY   #$11
@@ -87,74 +80,52 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$78
    CLC
-   LDY   #$0F
-   ADC   (FP),Y
-   LDY   #$17
+   ADC   #$78
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$10
-   ADC   (FP),Y
-   LDY   #$18
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$11
-   ADC   (FP),Y
-   LDY   #$19
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$12
-   ADC   (FP),Y
-   LDY   #$1A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$13
-   ADC   (FP),Y
-   LDY   #$1B
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$14
-   ADC   (FP),Y
-   LDY   #$1C
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$15
-   ADC   (FP),Y
-   LDY   #$1D
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$16
-   ADC   (FP),Y
-   LDY   #$1E
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$1F
+   LDA   #$03
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
+   LDA   #$03
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@2
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
+   BPL   .sx_done@3
    LDA   #$FF
 .sx_done@3:
    LDY   #$23
@@ -169,13 +140,11 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
+   LDA   #$F0
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    STA   HARGS+2
    INY
@@ -248,9 +217,8 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$37
+   LDA   #$C8
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -267,25 +235,19 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
-   LDY   #$3F
+   LDA   #$C8
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$42
    STA   (FP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$41
-   STA   (FP),Y
+   LDA   #$C8
    DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@4
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@5
-.sx_neg@4:
+   BPL   .sx_done@5
    LDA   #$FF
 .sx_done@5:
    LDY   #$43
@@ -300,58 +262,42 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
+   LDA   #$C8
    CLC
-   LDY   #$41
-   ADC   (FP),Y
-   LDY   #$49
+   ADC   #$C8
+   INY
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$42
-   ADC   (FP),Y
-   LDY   #$4A
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$43
-   ADC   (FP),Y
-   LDY   #$4B
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$44
-   ADC   (FP),Y
-   LDY   #$4C
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$45
-   ADC   (FP),Y
-   LDY   #$4D
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$46
-   ADC   (FP),Y
-   LDY   #$4E
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$47
-   ADC   (FP),Y
-   LDY   #$4F
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
-   LDY   #$3E
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$48
    ADC   (FP),Y
    LDY   #$50
    STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$51
+   LDA   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -474,8 +420,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -527,8 +471,6 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -544,7 +486,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$6D
    LDA   (FP),Y
    TAX
    INY
@@ -571,7 +513,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$6D
    LDA   (FP),Y
    TAX
    INY

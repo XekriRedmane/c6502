@@ -42,17 +42,13 @@ target_add:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$E7
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   LDA   #$03
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
+   LDA   #$80
    STA   HARGS+11
 
    ; epilogue
@@ -118,74 +114,56 @@ target_sub:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$E8
    SEC
    SBC   #$2F
-   LDY   #$09
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$03
    SBC   #$F8
-   LDY   #$0A
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$FF
-   LDY   #$0B
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$FF
-   LDY   #$0C
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$FF
-   LDY   #$0D
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$FF
-   LDY   #$0E
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$FF
-   LDY   #$0F
+   INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$7F
-   LDY   #$10
+   INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$11
+   LDA   #$B9
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$12
+   LDA   #$0B
+   INY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$13
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$14
+   INY
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$B9
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   LDA   #$0B
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+10
-   INY
-   LDA   (FP),Y
    STA   HARGS+11
 
    ; epilogue
@@ -262,16 +240,11 @@ target_mult:
    LDY   #$00
    STY   HARGS+6
    STA   HARGS+7
-   INY
-   LDA   (FP),Y
-   STA   HARGS+8
-   INY
-   LDA   (FP),Y
+   LDY   #$04
+   STY   HARGS+8
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
-   LDY   #$05
-   LDA   (FP),Y
    STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
@@ -638,33 +611,21 @@ target_complement:
    EOR   #$FF
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   STA   HARGS+8
+   LDA   #$A9
    INY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$AA
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+9
+   LDY   #$A9
+   STY   HARGS+8
    INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
+   STY   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -675,7 +636,7 @@ target_complement:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -740,33 +701,21 @@ target_neg:
    SBC   #$7F
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   STA   HARGS+8
+   LDA   #$5C
    INY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
+   LDY   #$5C
+   STY   HARGS+8
+   LDY   #$00
+   STY   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -777,7 +726,7 @@ target_neg:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0D
    LDA   (FP),Y
    TAX
    INY
@@ -822,8 +771,6 @@ target_not:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -836,7 +783,7 @@ target_not:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -892,8 +839,7 @@ target_eq:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -906,7 +852,7 @@ target_eq:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -963,43 +909,23 @@ target_neq:
    INY
    STA   (FP),Y
    LDA   #$01
-   CMP   (FP),Y
    BNE   .cmp_end@12
    LDA   #$00
-   DEY
-   CMP   (FP),Y
    BNE   .cmp_true@11
    LDA   #$30
-   DEY
-   CMP   (FP),Y
    BNE   .cmp_true@11
    LDA   #$00
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
    BEQ   .cmp_end@12
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -1012,7 +938,7 @@ target_neq:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1074,8 +1000,6 @@ target_gt:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -1088,7 +1012,7 @@ target_gt:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1143,8 +1067,7 @@ target_ge:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -1157,7 +1080,7 @@ target_ge:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1211,8 +1134,6 @@ target_lt:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -1225,7 +1146,7 @@ target_lt:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1281,20 +1202,14 @@ target_le:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   CMP   #$80
-   LDY   #$05
-   LDA   (FP),Y
+   CLC
+   LDA   #$00
    SBC   #$00
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@19
    EOR   #$80
@@ -1309,8 +1224,6 @@ target_le:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -1323,7 +1236,7 @@ target_le:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0B
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1431,8 +1344,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -1523,8 +1434,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -1625,10 +1534,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -1731,8 +1637,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -1800,8 +1704,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -1892,8 +1794,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -1984,8 +1884,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -2037,8 +1935,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -2090,8 +1986,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$09
@@ -2143,8 +2037,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    LDA   #$0A
@@ -2234,8 +2126,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    LDA   #$0C

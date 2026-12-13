@@ -96,10 +96,7 @@ main:
    ORA   __local_main__i_1
    ORA   __local_main__i_2
    ORA   __local_main__i_3
-   ORA   __local_main__i_4
-   ORA   __local_main__i_5
-   ORA   __local_main__i_6
-   BEQ   .loop@0_break
+   BEQ   .if_end@2
    INC   __local_main__sum_0
    BNE   .inc_done@0
    INC   __local_main__sum_1
@@ -112,18 +109,8 @@ main:
    ROR   __local_main__i_2
    ROR   __local_main__i_1
    ROR   __local_main__i_0
-   LDA   __local_main__i_7
-   BPL   .main@rot@0
-.loop@0_break:
-   LDA   a+7
-   BNE   .jcmp_skip@0
-   LDA   a
-   CMP   #$04
-   BEQ   .if_end@2
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$03
-   RTS
+   LDA   #$00
+   BEQ   .main@rot@0
 .if_end@2:
    LDA   #$01
    STA   __zpabi_my_function__x_0

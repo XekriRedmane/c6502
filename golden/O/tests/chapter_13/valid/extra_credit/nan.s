@@ -499,9 +499,6 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BNE   .loop@2_start
-   LDA   __local_main__nan_is_nonzero_0
-   ORA   __local_main__nan_is_nonzero_1
-   BNE   .if_end@30
    TAX
    LDA   #$0D
    RTS

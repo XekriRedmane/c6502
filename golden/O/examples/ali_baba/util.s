@@ -986,10 +986,7 @@ cold_restart:
 .loop@10_break:
    LDA   #$01
    STA   __local_cold_restart__p
-   LDY   #$A5
-   STY   __local_cold_restart__0
-   LDY   #$00
-   BEQ   .loop@11_start
+   BNE   .loop@11_start
 .cold_restart@rot@6:
    LDA   #$A5
    STA   (__local_cold_restart__p),Y

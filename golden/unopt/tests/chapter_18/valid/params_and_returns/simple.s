@@ -362,8 +362,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
    CLC

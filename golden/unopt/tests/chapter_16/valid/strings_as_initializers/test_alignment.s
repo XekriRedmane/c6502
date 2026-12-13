@@ -46,9 +46,8 @@ check_aligment:
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$00
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -72,20 +71,13 @@ check_aligment:
    INY
    LDA   (FP),Y
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
+   LDY   #$10
+   STY   HARGS+4
+   LDY   #$00
+   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
@@ -116,23 +108,15 @@ check_aligment:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   LDY   #$14
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
-   LDY   #$13
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
-   LDY   #$12
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$11
-   CMP   (FP),Y
    BEQ   .cmp_true@4
 .thread@0:
    LDA   #$00
@@ -237,8 +221,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -268,7 +250,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<nested_static
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #>nested_static
    INY
@@ -311,8 +293,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -388,8 +368,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -465,8 +443,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -482,7 +458,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY
@@ -509,7 +485,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$4D
    LDA   (FP),Y
    TAX
    INY

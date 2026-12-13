@@ -22,6 +22,7 @@ __local_main__15	EQU	$8F
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
+; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item inf section=.data local=false zero=false
 ; item very_large section=.data local=false zero=false
@@ -61,12 +62,11 @@ main:
    STA   HARGS,X
    DEX
    BPL   .main@reroll@0
-   LDX   #$07
-.main@reroll@1:
-   LDA   inf,X
-   STA   HARGS+8,X
-   DEX
-   BPL   .main@reroll@1
+   JSR   main@run1
+   LDA   #$F0
+   STA   HARGS+14
+   LDA   #$7F
+   STA   HARGS+15
    JSR   dlt
    LDA   HARGS+16
    BNE   .if_end@1
@@ -75,19 +75,12 @@ main:
    RTS
 .if_end@1:
    LDX   #$07
-.main@reroll@2:
+.main@reroll@1:
    LDA   very_large,X
    STA   HARGS,X
    DEX
-   BPL   .main@reroll@2
-   LDA   #$00
-   STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
+   BPL   .main@reroll@1
+   JSR   main@run1
    LDA   #$24
    STA   HARGS+14
    LDA   #$40
@@ -126,11 +119,11 @@ main:
    LDA   #$3F
    STA   HARGS+7
    LDX   #$07
-.main@reroll@3:
+.main@reroll@2:
    LDA   zero,X
    STA   HARGS+8,X
    DEX
-   BPL   .main@reroll@3
+   BPL   .main@reroll@2
    JSR   ddiv
    LDA   HARGS+23
    CMP   inf+7
@@ -182,11 +175,11 @@ main:
    LDA   #$BF
    STA   HARGS+7
    LDX   #$07
-.main@reroll@4:
+.main@reroll@3:
    LDA   zero,X
    STA   HARGS+8,X
    DEX
-   BPL   .main@reroll@4
+   BPL   .main@reroll@3
    JSR   ddiv
    LDA   HARGS+16
    STA   __local_main__7
@@ -205,11 +198,11 @@ main:
    LDA   HARGS+23
    STA   __local_main__0
    LDX   #$06
-.main@reroll@5:
+.main@reroll@4:
    LDA   very_large,X
    STA   HARGS+8,X
    DEX
-   BPL   .main@reroll@5
+   BPL   .main@reroll@4
    LDA   very_large+7
    EOR   #$80
    STA   HARGS+15
@@ -267,6 +260,19 @@ main:
 .if_end@5:
    LDX   #$00
    TXA
+   RTS
+
+main@run1:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
+   STY   HARGS+10
+   STY   HARGS+11
+   STY   HARGS+12
+   STA   HARGS+13
    RTS
 
 main@run0:

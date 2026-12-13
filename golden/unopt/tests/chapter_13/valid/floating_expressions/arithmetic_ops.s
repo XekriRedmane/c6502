@@ -1035,43 +1035,30 @@ complex_expression:
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$28
-   CMP   (FP),Y
+   CMP   #$C0
    BNE   .thread@4
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
+   CMP   #$7F
    BNE   .thread@4
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
+   CMP   #$90
    BNE   .thread@4
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$25
-   CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
-   LDY   #$24
-   CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
-   LDY   #$23
-   CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
-   LDY   #$22
-   CMP   (FP),Y
    BNE   .thread@4
-   LDY   #$19
+   DEY
    LDA   (FP),Y
-   LDY   #$21
-   CMP   (FP),Y
    BEQ   .cmp_true@14
 .thread@4:
    LDA   #$00
@@ -1157,8 +1144,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -1210,8 +1195,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -1263,8 +1246,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -1316,8 +1297,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -1369,8 +1348,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -1422,8 +1399,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -1439,7 +1414,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY
@@ -1466,7 +1441,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY

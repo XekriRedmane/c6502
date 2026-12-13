@@ -23,19 +23,6 @@ main:
    LDY   #$04
    ORA   #$00
    CPY   #$04
-.if_end@1:
-   LDA   #$F5
-   EOR   #$0B
-   STA   __local_main__arr_0
-   LDA   #$FF
-   SEC
-   LDA   __local_main__arr_0
-   CMP   #$FE
-   BEQ   .if_end@2
-.jcmp_skip@2:
-   LDX   #$00
-   LDA   #$03
-   RTS
 .if_end@2:
    LDA   #$78
    STA   __local_main__arr_1
@@ -43,14 +30,11 @@ main:
    STA   __local_main__arr_0
    LDX   #$03
 .shift_loop@3:
-   LDA   __local_main__arr_0
    ASL
    ROR   __local_main__arr_0
    ROR   __local_main__arr_1
    DEX
    BNE   .shift_loop@3
-   LDA   __local_main__arr_0
-   BNE   .jcmp_skip@5
    LDA   __local_main__arr_1
    CMP   #$0F
    BEQ   .if_end@3
@@ -65,14 +49,9 @@ main:
    ROL   __local_main__arr_11
    ASL   __local_main__arr_10
    ROL   __local_main__arr_11
-   BNE   .jcmp_skip@6
-   LDA   __local_main__arr_10
-   CMP   #$60
-   BEQ   .if_end@4
-.jcmp_skip@6:
-   LDX   #$00
-   LDA   #$05
-   RTS
+   LDA   #$00
+   LDA   #$60
+   SEC
 .if_end@4:
    LDX   #$00
    TXA

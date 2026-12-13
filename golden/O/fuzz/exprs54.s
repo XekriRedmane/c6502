@@ -526,17 +526,11 @@ check:
    LDA   #$00
    EOR   __local_check__fail_1
    PHA
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_check__fail_0
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_check__fail_1
    TYA
-   EOR   __local_check__fail_0
+   EOR   #$FF
    STA   __local_check__1
    TXA
-   EOR   __local_check__fail_1
+   EOR   #$FF
    STA   __local_check__0
    PLA
    CMP   #$73
@@ -575,8 +569,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@13:
    LDA   __local_check__v0
    BNE   .and_false@14

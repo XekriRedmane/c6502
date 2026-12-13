@@ -42,17 +42,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$FD
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$FE
+   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4
@@ -72,13 +67,10 @@ main:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$08
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$07
-   CMP   (FP),Y
+   CMP   #$06
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00

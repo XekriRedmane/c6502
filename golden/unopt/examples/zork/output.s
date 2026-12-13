@@ -128,8 +128,6 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    JSR   dump_buffer_with_more
 
@@ -161,8 +159,7 @@ buffer_char:
    DEY
    LDA   (FP),Y
    CMP   #$20
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -170,15 +167,13 @@ buffer_char:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
 
    ; epilogue
@@ -209,8 +204,7 @@ buffer_char:
    DEY
    LDA   (FP),Y
    CMP   #$60
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
@@ -219,15 +213,13 @@ buffer_char:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDY   #$4F
    LDA   (FP),Y
@@ -239,8 +231,7 @@ buffer_char:
    DEY
    LDA   (FP),Y
    CMP   #$80
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -248,18 +239,16 @@ buffer_char:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
@@ -274,8 +263,6 @@ buffer_char:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDY   #$4F
    LDA   (FP),Y
@@ -290,10 +277,9 @@ buffer_char:
    SBC   #$20
    LDY   #$16
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -316,9 +302,8 @@ buffer_char:
    STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$1C
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -354,25 +339,21 @@ buffer_char:
    LDA   (FP),Y
    LDY   #$24
    CMP   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$25
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80
 .cmp_novf@5:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$26
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDY   #$01
    LDA   (FP),Y
@@ -387,10 +368,9 @@ buffer_char:
    ADC   #$01
    LDY   #$2A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$2B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -453,8 +433,6 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@0_break
    LDY   #$01
    LDA   (FP),Y
@@ -484,13 +462,9 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BEQ   .loop@0_start
    LDA   WNDWDTH
-   INY
+   LDY   #$3A
    STA   (FP),Y
    LDY   #$01
    STA   (FP),Y
@@ -526,10 +500,8 @@ buffer_char:
    LDA   (FP),Y
    LDY   #$3D
    CMP   (FP),Y
-   LDY   #$41
-   LDA   (FP),Y
-   LDY   #$3E
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:
@@ -543,8 +515,6 @@ buffer_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
 
    ; epilogue
@@ -638,14 +608,12 @@ dump_buffer_line:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$03
+   ADC   #$11
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$04
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -665,15 +633,11 @@ dump_buffer_line:
    AND   #$01
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    JSR   dump_buffer_to_printer
 .if_end@9:
@@ -749,11 +713,9 @@ dump_buffer_to_printer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDA   #$01
-   INY
+   LDY   #$07
    STA   (FP),Y
    STA   printer_card_initialized_flag
    LDA   #$09
@@ -811,8 +773,6 @@ dump_buffer_to_printer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@2_break
    LDY   #$0E
    LDA   (FP),Y
@@ -933,8 +893,6 @@ dump_buffer_to_screen:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@3_break
    LDY   #$02
    LDA   (FP),Y
@@ -1032,10 +990,8 @@ dump_buffer_with_more:
    LDA   (FP),Y
    LDY   #$05
    CMP   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$06
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@17
    EOR   #$80
 .cmp_novf@17:
@@ -1043,20 +999,18 @@ dump_buffer_with_more:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@1
+   BNE   .lb_skip@0
    JMP   .if_end@11
-.lb_skip@1:
+.lb_skip@0:
    LDA   #$3F
-   INY
+   LDY   #$09
    STA   (FP),Y
    STA   INVFLG
    LDA   #<string_more
@@ -1083,9 +1037,8 @@ dump_buffer_with_more:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$06
+   INY
    STA   (SSP),Y
    JSR   cout_string
    LDA   #$FF
@@ -1109,10 +1062,9 @@ dump_buffer_with_more:
    SBC   #$06
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1134,10 +1086,9 @@ dump_buffer_with_more:
    ADC   #$01
    LDY   #$18
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$19
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1181,11 +1132,9 @@ dump_buffer_with_more:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDA   #$8D
-   INY
+   LDY   #$23
    STA   (FP),Y
    JSR   COUT1
 .if_end@12:
@@ -1200,14 +1149,12 @@ dump_buffer_with_more:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$26
+   ADC   #$11
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$27
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1227,18 +1174,14 @@ dump_buffer_with_more:
    AND   #$01
    LDY   #$2B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$2C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
    LDA   CSW
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   CSW+1
    INY
@@ -1329,7 +1272,7 @@ new_line:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0D
    STA   (SSP),Y
    JSR   buffer_char
    LDA   #$0A
@@ -1342,7 +1285,7 @@ new_line:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0A
    DEY
    STA   (SSP),Y
    JSR   buffer_char
@@ -1409,8 +1352,7 @@ cout_string:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$06
    STA   (FP),Y
    STA   DPTR+1
@@ -1431,9 +1373,8 @@ cout_string:
    ORA   #$80
    LDY   #$0A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1478,11 +1419,9 @@ cout_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .loop@4_start
-.lb_skip@2:
+.lb_skip@1:
 
    ; epilogue
    CLC
@@ -1492,7 +1431,7 @@ cout_string:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$14
    LDA   (FP),Y
    TAX
    INY
@@ -1546,8 +1485,7 @@ print_ascii_string:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$06
    STA   (FP),Y
    STA   DPTR+1
@@ -1607,11 +1545,9 @@ print_ascii_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .loop@5_start
-.lb_skip@3:
+.lb_skip@2:
 
    ; epilogue
    CLC
@@ -1621,7 +1557,7 @@ print_ascii_string:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0F
    LDA   (FP),Y
    TAX
    INY

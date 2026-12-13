@@ -113,8 +113,7 @@ integer_types:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    JSR   umul8x8
    LDY   #$14
    STA   (FP),Y
@@ -160,8 +159,7 @@ integer_types:
    STA   (FP),Y
    LDA   #$02
    STA   HARGS
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    JSR   umul8x8
    LDY   #$1E
    STA   (FP),Y
@@ -221,8 +219,6 @@ integer_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -273,8 +269,6 @@ integer_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -325,8 +319,6 @@ integer_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -377,8 +369,6 @@ integer_types:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -394,7 +384,7 @@ integer_types:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2D
    LDA   (FP),Y
    TAX
    INY
@@ -421,7 +411,7 @@ integer_types:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2D
    LDA   (FP),Y
    TAX
    INY
@@ -528,8 +518,6 @@ reverse_subscript:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -630,8 +618,6 @@ reverse_subscript:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -726,8 +712,6 @@ reverse_subscript:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -743,7 +727,7 @@ reverse_subscript:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -770,7 +754,7 @@ reverse_subscript:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -871,8 +855,6 @@ subscript_static:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -902,7 +884,7 @@ subscript_static:
    RTS
 .if_end@7:
    LDA   static_array+8
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   static_array+9
    INY
@@ -967,8 +949,6 @@ subscript_static:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$09
@@ -998,7 +978,7 @@ subscript_static:
    RTS
 .if_end@8:
    LDA   static_array+16
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   static_array+17
    INY
@@ -1063,8 +1043,6 @@ subscript_static:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    LDA   #$0A
@@ -1080,7 +1058,7 @@ subscript_static:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -1107,7 +1085,7 @@ subscript_static:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -1279,8 +1257,6 @@ update_element:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    LDA   #$0B
@@ -1296,7 +1272,7 @@ update_element:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY
@@ -1323,7 +1299,7 @@ update_element:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY
@@ -1482,8 +1458,6 @@ check_increment_static_element:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    LDA   #$0C
@@ -1606,8 +1580,6 @@ check_increment_static_element:
 .or_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@12
    LDA   #$02
    STA   HARGS
@@ -1663,8 +1635,6 @@ check_increment_static_element:
 .or_end@13:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    LDX   #$00
    LDA   #$0D
@@ -1727,8 +1697,6 @@ check_increment_static_element:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    LDA   #$0E
@@ -1809,8 +1777,6 @@ check_increment_static_element:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDX   #$00
    LDA   #$0F
@@ -1826,7 +1792,7 @@ check_increment_static_element:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$31
    LDA   (FP),Y
    TAX
    INY
@@ -1853,7 +1819,7 @@ check_increment_static_element:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$31
    LDA   (FP),Y
    TAX
    INY
@@ -1919,8 +1885,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$03
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$13
    STA   (FP),Y
    STA   DPTR+1
@@ -2066,8 +2031,7 @@ main:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$1E
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1F
@@ -2111,8 +2075,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$34
-   LDA   (FP),Y
+   LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$35
@@ -2156,8 +2119,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$3A
-   LDA   (FP),Y
+   LDA   #$68
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$3B
@@ -2201,8 +2163,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$40
-   LDA   (FP),Y
+   LDA   #$6A
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$41
@@ -2255,21 +2216,15 @@ main:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$6A
+   INY
    STA   (SSP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
    JSR   reverse_subscript
    LDY   #$4C
@@ -2390,8 +2345,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$52
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$6C
    STA   (FP),Y
    STA   DPTR+1

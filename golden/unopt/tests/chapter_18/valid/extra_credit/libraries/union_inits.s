@@ -346,10 +346,7 @@ validate_nested:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@0
    LDX   #$00
    TXA
@@ -401,8 +398,6 @@ validate_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -435,8 +430,7 @@ validate_nested:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$17
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$19
    STA   (FP),Y
    STA   DPTR+1
@@ -460,22 +454,18 @@ validate_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    SEC
    LDY   #$0F
    SBC   (FP),Y
    LDY   #$1F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$10
    SBC   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$20
+   LDA   #$00
    CMP   (FP),Y
    BNE   .cmp_true@12
    LDY   #$1B
@@ -495,8 +485,6 @@ validate_nested:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    TXA
@@ -677,10 +665,7 @@ validate_nested_partial:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@2
    LDX   #$00
    TXA

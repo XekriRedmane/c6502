@@ -180,10 +180,9 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$14
    STA   @4.y
-   INY
+   LDY   #$02
    LDA   (FP),Y
    STA   @4.y+1
    INY
@@ -204,7 +203,7 @@ target:
    INY
    LDA   (FP),Y
    STA   @4.y+7
-   LDA   @4.y
+   LDA   #$14
    STA   @3.x
    LDA   @4.y+1
    STA   @3.x+1
@@ -244,10 +243,9 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$64
    STA   @4.y
-   INY
+   LDY   #$0A
    LDA   (FP),Y
    STA   @4.y+1
    INY
@@ -268,7 +266,7 @@ target:
    INY
    LDA   (FP),Y
    STA   @4.y+7
-   LDA   @4.y
+   LDA   #$64
    STA   @3.x
    LDA   @4.y+1
    STA   @3.x+1
@@ -450,29 +448,22 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$00
    LDY   #$01
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   target
    LDA   HARGS+16
@@ -555,43 +546,28 @@ main:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$20
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$17
+   DEY
    LDA   (FP),Y
-   LDY   #$1F
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$16
+   DEY
    LDA   (FP),Y
-   LDY   #$1E
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$15
+   DEY
    LDA   (FP),Y
-   LDY   #$1D
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$14
+   DEY
    LDA   (FP),Y
-   LDY   #$1C
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$13
+   DEY
    LDA   (FP),Y
-   LDY   #$1B
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$12
+   DEY
    LDA   (FP),Y
-   LDY   #$1A
-   CMP   (FP),Y
    BNE   .cmp_true@8
-   LDY   #$11
+   DEY
    LDA   (FP),Y
-   LDY   #$19
-   CMP   (FP),Y
+   CMP   #$C8
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -805,43 +781,28 @@ main:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$42
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$17
+   DEY
    LDA   (FP),Y
-   LDY   #$41
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$16
+   DEY
    LDA   (FP),Y
-   LDY   #$40
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$15
+   DEY
    LDA   (FP),Y
-   LDY   #$3F
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$14
+   DEY
    LDA   (FP),Y
-   LDY   #$3E
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$13
+   DEY
    LDA   (FP),Y
-   LDY   #$3D
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$12
+   DEY
    LDA   (FP),Y
-   LDY   #$3C
-   CMP   (FP),Y
    BNE   .cmp_true@17
-   LDY   #$11
+   DEY
    LDA   (FP),Y
-   LDY   #$3B
-   CMP   (FP),Y
+   CMP   #$28
    BNE   .cmp_true@17
    LDA   #$00
    JMP   .cmp_end@18

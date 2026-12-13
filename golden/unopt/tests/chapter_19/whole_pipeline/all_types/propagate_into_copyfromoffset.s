@@ -62,9 +62,8 @@ target:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$64
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -131,8 +130,7 @@ target:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$1B
-   LDA   (FP),Y
+   LDA   #$C8
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1C
@@ -410,43 +408,28 @@ main:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$10
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$07
+   DEY
    LDA   (FP),Y
-   LDY   #$0F
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$06
+   DEY
    LDA   (FP),Y
-   LDY   #$0E
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$04
+   DEY
    LDA   (FP),Y
-   LDY   #$0C
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$03
+   DEY
    LDA   (FP),Y
-   LDY   #$0B
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$02
+   DEY
    LDA   (FP),Y
-   LDY   #$0A
-   CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$01
+   DEY
    LDA   (FP),Y
-   LDY   #$09
-   CMP   (FP),Y
+   CMP   #$C8
    BNE   .cmp_true@6
    LDA   #$00
    JMP   .cmp_end@7
@@ -460,11 +443,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDA   #$01
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
@@ -485,14 +466,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
+   LDA   #$01
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -584,43 +561,28 @@ main:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   LDY   #$2C
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$23
+   DEY
    LDA   (FP),Y
-   LDY   #$2B
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$22
+   DEY
    LDA   (FP),Y
-   LDY   #$2A
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$21
+   DEY
    LDA   (FP),Y
-   LDY   #$29
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$20
+   DEY
    LDA   (FP),Y
-   LDY   #$28
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
    BNE   .cmp_true@13
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$25
-   CMP   (FP),Y
+   CMP   #$64
    BNE   .cmp_true@13
    LDA   #$00
    JMP   .cmp_end@14
@@ -634,11 +596,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$02
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -659,14 +619,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
+   LDA   #$02
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -794,18 +750,13 @@ main:
    BNE   .cmp_true@20
    LDY   #$3D
    LDA   (FP),Y
-   LDY   #$45
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$3C
+   DEY
    LDA   (FP),Y
-   LDY   #$44
-   CMP   (FP),Y
    BNE   .cmp_true@20
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
-   LDY   #$43
-   CMP   (FP),Y
+   CMP   #$C8
    BNE   .cmp_true@20
    LDA   #$00
    JMP   .cmp_end@21
@@ -819,11 +770,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDA   #$03
-   INY
+   LDY   #$4D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -844,13 +793,11 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$4D
-   LDA   (FP),Y
+   LDA   #$03
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
+   LDY   #$4F
    LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
@@ -904,8 +851,7 @@ main:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDY   #$55
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+16
    STA   HARGS+17
 
@@ -917,7 +863,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$5D
+   INY
    LDA   (FP),Y
    TAX
    INY

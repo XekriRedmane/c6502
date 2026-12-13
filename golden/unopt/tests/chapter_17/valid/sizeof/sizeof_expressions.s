@@ -38,10 +38,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .vthread@0
    LDX   #$00
    LDA   #$02
@@ -70,12 +67,11 @@ main:
    PLA
    RTS
 .vthread@0:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$03
@@ -125,21 +121,15 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$05
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   malloc
    LDY   #$09
@@ -166,10 +156,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$04
@@ -227,10 +214,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@10
    LDX   #$00
    LDA   #$05
@@ -259,16 +243,12 @@ main:
    PLA
    RTS
 .cmp_true@10:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .vthread@1
    LDX   #$00
    LDA   #$06
@@ -302,7 +282,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$07
@@ -332,7 +312,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

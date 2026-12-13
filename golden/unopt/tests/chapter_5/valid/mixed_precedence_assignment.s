@@ -36,18 +36,15 @@ main:
    INY
    STA   (FP),Y
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$01
+   DEY
    STA   (FP),Y
    LDA   #$03
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$01
+   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

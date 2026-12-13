@@ -41,9 +41,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@0
-   JMP   .loop@0_break
-.lb_skip@0:
+   BEQ   .loop@0_break
    LDA   #$0A
    INY
    STA   (FP),Y
@@ -53,14 +51,12 @@ main:
    LDY   #$03
    LDA   (FP),Y
    SEC
-   LDY   #$05
-   SBC   (FP),Y
+   SBC   #$0A
    LDY   #$07
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$06
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$08
    STA   (FP),Y
    LDY   #$04
@@ -131,8 +127,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDY   #$04
    LDA   (FP),Y
@@ -153,11 +147,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY

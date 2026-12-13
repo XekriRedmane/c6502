@@ -591,14 +591,11 @@ check:
    TYA
    EOR   __local_check__1
    STA   __local_check__1
-   TYA
-   EOR   #$02
-   STA   __local_check__0
    TXA
    ORA   __local_check__3
    ORA   __local_check__2
    ORA   __local_check__1
-   ORA   __local_check__0
+   ORA   #$02
    BNE   .if_end@24
    LDA   __local_check__fail_0
    ORA   #$40

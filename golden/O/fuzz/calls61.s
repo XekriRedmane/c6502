@@ -348,19 +348,15 @@ f5:
    LDA   (__zpabi_f5__pp_0),Y
    CLC
    ADC   __local_f5__1
-   TAX
-   INY
-   LDA   (__zpabi_f5__pp_0),Y
-   ADC   __local_f5__0
-   STA   (__zpabi_f5__pp_0),Y
-   TXA
-   DEY
-   STA   (__zpabi_f5__pp_0),Y
-   LDA   (__zpabi_f5__pp_0),Y
    STA   __local_f5__1
    INY
    LDA   (__zpabi_f5__pp_0),Y
+   ADC   __local_f5__0
    STA   __local_f5__0
+   STA   (__zpabi_f5__pp_0),Y
+   LDA   __local_f5__1
+   DEY
+   STA   (__zpabi_f5__pp_0),Y
    LDA   __zpabi_f5__p3_0
    EOR   __local_f5__1
    STA   __local_f5__1
@@ -375,6 +371,7 @@ f5:
    SBC   #$00
    STA   SSP+1
    LDA   #$03
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY

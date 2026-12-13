@@ -126,8 +126,6 @@ mulu16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -143,8 +141,6 @@ mulu16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDY   #$01
    LDA   (FP),Y
@@ -204,7 +200,7 @@ mulu16:
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:
-   LDY   #$02
+   DEY
    LDA   (FP),Y
    TAX
    DEY
@@ -295,13 +291,11 @@ divu16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -322,8 +316,6 @@ divu16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDY   #$03
    LDA   (FP),Y
@@ -397,19 +389,15 @@ divu16:
    ORA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   LDY   #$01
+   STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$1B
-   ORA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$03
+   INY
    LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
@@ -575,8 +563,6 @@ check_sign:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    SEC
    LDA   #$00
@@ -670,8 +656,6 @@ store_with_sign:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    SEC
    LDA   #$00
@@ -817,8 +801,6 @@ instr_mul:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@5
    LDY   #$09
    LDA   (FP),Y
@@ -860,8 +842,6 @@ instr_mul:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@7
    LDY   #$09
    LDA   (FP),Y
@@ -1051,10 +1031,8 @@ instr_div:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@9
-   LDY   #$0A
+   DEY
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
@@ -1094,8 +1072,6 @@ instr_div:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@11
    LDY   #$0A
    LDA   (FP),Y
@@ -1518,11 +1494,9 @@ print_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDA   #$2D
-   INY
+   LDY   #$05
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1531,7 +1505,7 @@ print_number:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$2D
    LDY   #$01
    STA   (SSP),Y
    JSR   buffer_char
@@ -1629,8 +1603,7 @@ print_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$16
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1A
    STA   (FP),Y
    STA   DPTR+1
@@ -1669,8 +1642,6 @@ print_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .loop@2_start
 .lb_skip@3:
@@ -1719,8 +1690,7 @@ print_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$25
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$29
    STA   (FP),Y
    STA   DPTR+1
@@ -1742,10 +1712,9 @@ print_number:
    ADC   #$30
    LDY   #$2D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$2E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1784,8 +1753,6 @@ print_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .loop@3_start
 .lb_skip@2:
@@ -1798,7 +1765,7 @@ print_number:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$34
    LDA   (FP),Y
    TAX
    INY

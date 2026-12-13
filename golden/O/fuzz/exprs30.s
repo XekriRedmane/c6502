@@ -267,15 +267,8 @@ check:
    DEX
    BNE   .shift_loop@12
 .shift_done@13:
-   LDA   __local_check__fail_1
-   BNE   .check@ssa_block@3
-   STA   __local_check__fail_0
-   BEQ   .if_end@14
-.check@ssa_block@3:
-   LDA   #$01
-   STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
 .if_end@14:
    LDA   v3+3
    CMP   #$22
@@ -290,11 +283,8 @@ check:
    CMP   #$BD
    BEQ   .if_end@15
 .jcmp_skip@14:
-   LDA   __local_check__fail_0
-   ORA   #$02
+   LDA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@15:
    LDA   v5
    AND   #$02

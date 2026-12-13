@@ -611,16 +611,15 @@ main:
 .main@rot@0:
    LDA   z7
    AND   #$01
+   LDY   #$00
+   STY   z7+1
    EOR   #$81
    STA   z7
-   LDA   #$00
-   STA   z7+1
-   LDA   __local_main__2
-   EOR   z7
+   EOR   __local_main__2
    BEQ   .if_end@5
    DEC   __local_main__l39
    BMI   .sx_neg@12
-   LDA   #$00
+   TYA
    BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
@@ -631,7 +630,7 @@ main:
    STA   __zpabi_mix__v_0
    LDA   __zpabi_mix__v_1
    BMI   .sx_neg@14
-   LDA   #$00
+   TYA
    BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF

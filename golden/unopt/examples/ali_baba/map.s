@@ -225,9 +225,9 @@ load_map_tiles:
    STA   (FP),Y
    LDX   #$05
 .shift_loop@0:
-   LDY   #$04
-   LDA   (FP),Y
+   LDA   #$00
    LSR
+   LDY   #$04
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -238,19 +238,16 @@ load_map_tiles:
    AND   #$03
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$06
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$00
+   LDY   #$06
+   STA   (FP),Y
    LDA   TILE_BLINK_CHAR
    STA   BLINK_ALT_CHAR
+   LDY   #$08
    LDA   (FP),Y
    INY
    STA   (FP),Y
@@ -321,10 +318,9 @@ fill_map:
    SBC   #$01
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -343,10 +339,9 @@ fill_map:
    SBC   #$01
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -392,13 +387,11 @@ fill_map:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@0
 .lb_skip@0:
    LDA   MAP_WIDTH
-   INY
+   LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
@@ -409,10 +402,9 @@ fill_map:
    SBC   #$01
    LDY   #$14
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -450,8 +442,6 @@ fill_map:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
 
    ; epilogue
@@ -772,15 +762,10 @@ draw_map_entities:
    ORA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
-   ORA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0A
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -811,13 +796,11 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@6
    JMP   .if_end@2
-.lb_skip@7:
+.lb_skip@6:
    LDA   LOCATION_STYLE
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -834,11 +817,8 @@ draw_map_entities:
    AND   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$12
-   AND   (FP),Y
-   LDY   #$14
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -855,8 +835,6 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@4
    JSR   set_cursor_row21
    LDA   #$0F
@@ -869,7 +847,7 @@ draw_map_entities:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$0F
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message
@@ -914,8 +892,7 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDA   VIEW_MIN_ROW
@@ -936,10 +913,8 @@ draw_map_entities:
    LDA   (FP),Y
    LDY   #$20
    CMP   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$21
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:
@@ -954,11 +929,9 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@6
+   BNE   .lb_skip@5
    JMP   .loop@1_break
-.lb_skip@6:
+.lb_skip@5:
    LDA   VIEW_MIN_COL
    STA   FONT_COL
 .loop@2_start:
@@ -977,10 +950,8 @@ draw_map_entities:
    LDA   (FP),Y
    LDY   #$26
    CMP   (FP),Y
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$27
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@11
    EOR   #$80
 .cmp_novf@11:
@@ -995,11 +966,9 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@5
+   BNE   .lb_skip@4
    JMP   .loop@2_break
-.lb_skip@5:
+.lb_skip@4:
    SEC
    LDA   SSP
    SBC   #$02
@@ -1059,10 +1028,8 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@5
-   LDY   #$30
+   DEY
    LDA   (FP),Y
    CMP   ENTITY_EDGE+1
    BNE   .thread@1
@@ -1083,11 +1050,9 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@5
    LDA   #$00
-   INY
+   LDY   #$35
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1102,11 +1067,9 @@ draw_map_entities:
 .or_end@6:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .loop@2_continue
-.lb_skip@4:
+.lb_skip@3:
    SEC
    LDA   SSP
    SBC   #$02
@@ -1167,11 +1130,9 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .and_false@8
-.lb_skip@3:
+.lb_skip@2:
    LDY   #$3B
    LDA   (FP),Y
    LDY   #$40
@@ -1182,8 +1143,7 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    CMP   #$80
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@20
    EOR   #$80
@@ -1191,15 +1151,13 @@ draw_map_entities:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$42
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@10
    LDY   #$3B
    LDA   (FP),Y
@@ -1211,8 +1169,7 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    CMP   #$C0
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@21
    EOR   #$80
@@ -1221,18 +1178,16 @@ draw_map_entities:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$46
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@10
    LDA   #$00
-   INY
+   LDY   #$48
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1247,11 +1202,9 @@ draw_map_entities:
 .or_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1266,8 +1219,6 @@ draw_map_entities:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    JSR   set_cursor_row21
    SEC
@@ -1371,8 +1322,6 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@13
 
    ; epilogue
@@ -1519,15 +1468,11 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@2
-   JMP   .or_true@14
-.lb_skip@2:
+   BNE   .or_true@14
    LDA   MOB_PTR
    CLC
    ADC   #$0C
-   INY
+   LDY   #$70
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -1558,11 +1503,8 @@ draw_map_entities:
    AND   (FP),Y
    LDY   #$77
    STA   (FP),Y
-   LDY   #$74
-   LDA   (FP),Y
-   LDY   #$76
-   AND   (FP),Y
-   LDY   #$78
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1579,11 +1521,9 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@14
    LDA   #$00
-   INY
+   LDY   #$7B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1598,8 +1538,6 @@ draw_map_entities:
 .or_end@15:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@17
    JSR   set_cursor_row21
    JSR   print_member_name
@@ -1625,8 +1563,6 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .loop@3_start
 .lb_skip@1:
@@ -1639,7 +1575,7 @@ draw_map_entities:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$7F
    LDA   (FP),Y
    TAX
    INY
@@ -1704,8 +1640,6 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
 
    ; epilogue
@@ -1782,14 +1716,6 @@ enter_location:
    AND   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$13
-   AND   (FP),Y
-   LDY   #$15
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
    INY
@@ -1797,7 +1723,9 @@ enter_location:
    INY
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$15
+   STA   (FP),Y
+   LDY   #$19
    STA   (FP),Y
    LDA   LOCATION_STYLE
    INY
@@ -1822,8 +1750,6 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDY   #$17
    LDA   (FP),Y
@@ -1957,10 +1883,8 @@ enter_location:
    LDA   (FP),Y
    LDY   #$34
    CMP   (FP),Y
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$35
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@35
    EOR   #$80
 .cmp_novf@35:
@@ -1975,8 +1899,6 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@4_break
    LDA   VIEW_MIN_COL
    STA   FONT_COL
@@ -1996,10 +1918,8 @@ enter_location:
    LDA   (FP),Y
    LDY   #$3A
    CMP   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$3B
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@36
    EOR   #$80
 .cmp_novf@36:
@@ -2014,8 +1934,6 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@5_break
    JSR   draw_map_col
    LDA   FONT_COL
@@ -2074,11 +1992,8 @@ enter_location:
    AND   (FP),Y
    LDY   #$4B
    STA   (FP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$4A
-   AND   (FP),Y
-   LDY   #$4C
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2095,8 +2010,6 @@ enter_location:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@20
    JSR   draw_map_entities
 .if_end@20:
@@ -2209,8 +2122,6 @@ check_at_boundary:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@25
    LDY   #$06
    LDA   (FP),Y
@@ -2242,11 +2153,9 @@ check_at_boundary:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@25
    LDA   #$00
-   INY
+   LDY   #$17
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2261,8 +2170,6 @@ check_at_boundary:
 .or_end@26:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@23
    LDY   #$0A
    LDA   (FP),Y
@@ -2294,11 +2201,9 @@ check_at_boundary:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@23
    LDA   #$00
-   INY
+   LDY   #$1F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2313,8 +2218,6 @@ check_at_boundary:
 .or_end@24:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@21
    LDY   #$0A
    LDA   (FP),Y
@@ -2346,11 +2249,9 @@ check_at_boundary:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@21
    LDA   #$00
-   INY
+   LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2365,8 +2266,6 @@ check_at_boundary:
 .or_end@22:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@27
    LDX   ENTITY_EDGE+1
    LDA   ENTITY_EDGE
@@ -2382,7 +2281,7 @@ check_at_boundary:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$29
    LDA   (FP),Y
    TAX
    INY
@@ -2409,7 +2308,7 @@ check_at_boundary:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$29
    LDA   (FP),Y
    TAX
    INY
@@ -2470,11 +2369,9 @@ setup_scene_display:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@28
    LDA   #$14
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
@@ -2491,13 +2388,11 @@ setup_scene_display:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$08
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   tune_player
 .if_end@28:
@@ -2665,10 +2560,9 @@ scene_setup:
    ADC   #$01
    LDY   #$16
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2689,10 +2583,9 @@ scene_setup:
    ADC   #$01
    LDY   #$1C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$1D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2795,8 +2688,7 @@ scene_setup:
    STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
-   LDY   #$33
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$35
    STA   (FP),Y
    DEY
@@ -2833,11 +2725,9 @@ scene_setup:
    SBC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$3D
-   SBC   (FP),Y
-   LDY   #$3F
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2881,8 +2771,7 @@ scene_setup:
    STA   (FP),Y
    LDY   #$39
    LDA   (FP),Y
-   LDY   #$45
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$47
    STA   (FP),Y
    DEY
@@ -2992,13 +2881,11 @@ scene_setup:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@29
    LDA   MOB_PTR
    CLC
    ADC   #$03
-   INY
+   LDY   #$56
    STA   (FP),Y
    LDA   MOB_PTR+1
    ADC   #$00
@@ -3108,8 +2995,7 @@ rwts_dispatch:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
@@ -3138,15 +3024,13 @@ rwts_dispatch:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$1E
+   INY
    STA   (FP),Y
    TAX
-   LDY   #$0A
-   LDA   (FP),Y
+   LDA   #$00
    STA   DOS_ZP,X
-   DEY
+   LDY   #$09
    LDA   (FP),Y
 
    ; epilogue
@@ -3201,7 +3085,7 @@ disk_read:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    STA   (SSP),Y
    JSR   rwts_dispatch
    LDY   #$02
@@ -3259,7 +3143,7 @@ disk_write:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$02
    STA   (SSP),Y
    JSR   rwts_dispatch
    LDY   #$02
@@ -3332,10 +3216,9 @@ integrity_fail:
    ADC   #$01
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -3418,8 +3301,7 @@ load_scene_data:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$00
@@ -3432,7 +3314,7 @@ load_scene_data:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
    JSR   rwts_dispatch
@@ -3515,8 +3397,7 @@ load_scene_from_disk:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$04
@@ -3543,11 +3424,9 @@ load_scene_from_disk:
    ADC   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$0A
-   ADC   (FP),Y
-   LDY   #$0C
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3699,8 +3578,6 @@ load_scene_from_disk:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@6_continue
    LDA   #$01
 
@@ -3713,7 +3590,7 @@ load_scene_from_disk:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$29
    LDA   (FP),Y
    TAX
    INY
@@ -3801,11 +3678,8 @@ scene_loop:
    AND   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
-   AND   (FP),Y
-   LDY   #$07
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3822,8 +3696,6 @@ scene_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@32
    JSR   load_scene_data
 .if_end@32:
@@ -3854,7 +3726,7 @@ scene_loop:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$1B
    LDY   #$01
    STA   (SSP),Y
    JSR   display_message
@@ -3868,8 +3740,7 @@ scene_loop:
    INY
    STA   (FP),Y
    STA   TEXT_STREAM_PTR+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    STA   TEXT_STREAM_PTR
    JSR   text_renderer
    LDA   #$03
@@ -3885,13 +3756,11 @@ scene_loop:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   tune_player
    LDA   SCENE_TEXT_DATA+255
@@ -3917,11 +3786,9 @@ scene_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@7_break
    LDA   SCENE_TEXT_DATA+255
-   INY
+   LDY   #$15
    STA   (FP),Y
    STA   SCENE_NUMBER
    JMP   .loop@7_start

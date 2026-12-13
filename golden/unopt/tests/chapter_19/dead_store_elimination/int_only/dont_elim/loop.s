@@ -46,8 +46,7 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -58,14 +57,14 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$01
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -86,29 +85,24 @@ fib:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$1B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -318,20 +312,17 @@ fib:
    LDY   #$29
    LDA   (FP),Y
    CLC
-   LDY   #$41
-   ADC   (FP),Y
+   ADC   #$01
    LDY   #$49
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
-   LDY   #$42
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4A
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   LDY   #$43
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$4B
    STA   (FP),Y
    LDY   #$2C
@@ -441,8 +432,6 @@ fib:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -540,29 +529,23 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$14
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   fib
    LDA   HARGS+16
@@ -616,43 +599,29 @@ main:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
-   LDY   #$17
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
-   LDY   #$16
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$15
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0C
+   DEY
    LDA   (FP),Y
-   LDY   #$14
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
-   LDY   #$13
-   CMP   (FP),Y
    BNE   .thread@0
-   LDY   #$0A
+   DEY
    LDA   (FP),Y
-   LDY   #$12
-   CMP   (FP),Y
+   CMP   #$2A
    BNE   .thread@0
-   LDY   #$09
+   DEY
    LDA   (FP),Y
-   LDY   #$11
-   CMP   (FP),Y
+   CMP   #$C2
    BEQ   .cmp_true@13
 .thread@0:
    LDA   #$00
@@ -671,12 +640,8 @@ main:
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@16
    LDA   #$00
-   JMP   .sx_done@17
-.sx_neg@16:
+   BPL   .sx_done@17
    LDA   #$FF
 .sx_done@17:
    LDY   #$1D
@@ -694,11 +659,8 @@ main:
    LDY   #$1B
    LDA   (FP),Y
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20

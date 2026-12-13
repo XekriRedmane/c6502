@@ -168,8 +168,7 @@ shifted_pixels:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$06
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$08
    STA   (FP),Y
    STA   DPTR+1
@@ -207,8 +206,7 @@ shifted_pixels:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$0F
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$11
    STA   (FP),Y
    STA   DPTR+1
@@ -233,14 +231,10 @@ shifted_pixels:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$15
-   ORA   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$16
-   ORA   (FP),Y
    LDY   #$18
    STA   (FP),Y
    TAX
@@ -392,8 +386,7 @@ compute_shifted_sprite:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   LDY   #$15
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$17
    STA   (FP),Y
    LDY   #$19
@@ -416,8 +409,7 @@ compute_shifted_sprite:
    DEY
    LDA   (FP),Y
    CMP   #$21
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -425,15 +417,13 @@ compute_shifted_sprite:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -620,10 +610,9 @@ compute_shifted_sprite:
    ADC   #$01
    LDY   #$3E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$3F
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -643,8 +632,7 @@ compute_shifted_sprite:
    STA   (FP),Y
    LDY   #$3B
    LDA   (FP),Y
-   LDY   #$42
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$44
    STA   (FP),Y
    STA   DPTR+1
@@ -691,15 +679,10 @@ compute_shifted_sprite:
    ORA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$4A
-   ORA   (FP),Y
-   LDY   #$4E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$4F
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$43
    LDA   (FP),Y
@@ -786,10 +769,9 @@ compute_shifted_sprite:
    ADC   #$03
    LDY   #$5C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$5D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -950,8 +932,7 @@ draw_sprite:
    DEY
    LDA   (FP),Y
    CMP   #$21
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@1
    EOR   #$80
@@ -959,15 +940,13 @@ draw_sprite:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@1_break
 .lb_skip@2:
@@ -1008,8 +987,7 @@ draw_sprite:
    STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
-   LDY   #$23
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$25
    STA   (FP),Y
    LDY   #$27
@@ -1052,11 +1030,8 @@ draw_sprite:
    AND   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$2E
-   AND   (FP),Y
-   LDY   #$30
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -1084,15 +1059,10 @@ draw_sprite:
    ORA   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$36
-   ORA   (FP),Y
-   LDY   #$38
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$39
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$26
    LDA   (FP),Y
@@ -1121,8 +1091,7 @@ draw_sprite:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -1130,15 +1099,13 @@ draw_sprite:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$3E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_else@1
 .lb_skip@1:
@@ -1179,11 +1146,8 @@ draw_sprite:
    AND   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$46
-   AND   (FP),Y
-   LDY   #$48
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -1211,15 +1175,10 @@ draw_sprite:
    ORA   (FP),Y
    LDY   #$4F
    STA   (FP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$4E
-   ORA   (FP),Y
-   LDY   #$50
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$51
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$26
    LDA   (FP),Y
@@ -1313,11 +1272,8 @@ draw_sprite:
    AND   (FP),Y
    LDY   #$61
    STA   (FP),Y
-   LDY   #$5E
-   LDA   (FP),Y
-   LDY   #$60
-   AND   (FP),Y
-   LDY   #$62
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
@@ -1345,15 +1301,10 @@ draw_sprite:
    ORA   (FP),Y
    LDY   #$69
    STA   (FP),Y
-   LDY   #$62
-   LDA   (FP),Y
-   LDY   #$68
-   ORA   (FP),Y
-   LDY   #$6A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$6B
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$26
    LDA   (FP),Y
@@ -1398,10 +1349,9 @@ draw_sprite:
    ADC   #$03
    LDY   #$72
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$73
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1466,7 +1416,7 @@ draw_sprite_page1:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   (FP),Y
+   LDA   #$20
    INY
    STA   (SSP),Y
    JSR   draw_sprite
@@ -1525,7 +1475,7 @@ draw_sprite_page2:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   (FP),Y
+   LDA   #$40
    INY
    STA   (SSP),Y
    JSR   draw_sprite
@@ -1630,8 +1580,7 @@ erase_sprite_at_pixel_coords:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
@@ -1639,18 +1588,16 @@ erase_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@2
    LDA   #$02
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1658,7 +1605,7 @@ erase_sprite_at_pixel_coords:
    JMP   .cond_end@3
 .cond_else@2:
    LDA   #$03
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1684,8 +1631,7 @@ erase_sprite_at_pixel_coords:
    DEY
    LDA   (FP),Y
    CMP   #$21
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -1693,20 +1639,18 @@ erase_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .loop@2_break
 .lb_skip@4:
    LDA   #$20
-   INY
+   LDY   #$19
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1719,9 +1663,8 @@ erase_sprite_at_pixel_coords:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$20
+   INY
    STA   (SSP),Y
    JSR   row_to_addr
    LDY   #$1A
@@ -1771,25 +1714,21 @@ erase_sprite_at_pixel_coords:
    LDA   (FP),Y
    LDY   #$26
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$27
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80
 .cmp_novf@5:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$28
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .loop@3_break
 .lb_skip@3:
@@ -1814,11 +1753,9 @@ erase_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$2D
-   ADC   (FP),Y
-   LDY   #$2F
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1840,8 +1777,7 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   LDY   #$33
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$35
    STA   (FP),Y
    STA   DPTR+1
@@ -1878,9 +1814,8 @@ erase_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$3C
+   LDA   #$00
+   DEY
    ADC   (FP),Y
    LDY   #$3E
    STA   (FP),Y
@@ -1912,9 +1847,8 @@ erase_sprite_at_pixel_coords:
    AND   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$44
+   LDA   #$00
+   DEY
    AND   (FP),Y
    LDY   #$46
    STA   (FP),Y
@@ -2030,10 +1964,9 @@ erase_sprite_at_pixel_coords:
    ADC   #$03
    LDY   #$5B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$5C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2149,8 +2082,7 @@ draw_sprite_at_pixel_coords:
    DEY
    LDA   (FP),Y
    CMP   #$05
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6
    EOR   #$80
@@ -2158,18 +2090,16 @@ draw_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@4
    LDA   #$02
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2177,7 +2107,7 @@ draw_sprite_at_pixel_coords:
    JMP   .cond_end@5
 .cond_else@4:
    LDA   #$03
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2203,8 +2133,7 @@ draw_sprite_at_pixel_coords:
    DEY
    LDA   (FP),Y
    CMP   #$21
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
@@ -2212,20 +2141,18 @@ draw_sprite_at_pixel_coords:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .loop@4_break
 .lb_skip@6:
    LDA   #$20
-   INY
+   LDY   #$1B
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2238,9 +2165,8 @@ draw_sprite_at_pixel_coords:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$20
+   INY
    STA   (SSP),Y
    JSR   row_to_addr
    LDY   #$1C
@@ -2290,25 +2216,21 @@ draw_sprite_at_pixel_coords:
    LDA   (FP),Y
    LDY   #$28
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$29
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .loop@5_break
 .lb_skip@5:
@@ -2333,11 +2255,9 @@ draw_sprite_at_pixel_coords:
    ADC   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$2F
-   ADC   (FP),Y
-   LDY   #$31
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2359,8 +2279,7 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$1F
    LDA   (FP),Y
-   LDY   #$35
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$37
    STA   (FP),Y
    STA   DPTR+1
@@ -2392,8 +2311,7 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
-   LDY   #$3C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3E
    STA   (FP),Y
    STA   DPTR+1
@@ -2415,9 +2333,8 @@ draw_sprite_at_pixel_coords:
    EOR   (FP),Y
    LDY   #$42
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$41
+   LDA   #$00
+   DEY
    EOR   (FP),Y
    LDY   #$43
    STA   (FP),Y
@@ -2632,10 +2549,9 @@ draw_sprite_at_pixel_coords:
    ADC   #$03
    LDY   #$6F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$70
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2743,9 +2659,8 @@ screen_row_for:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0C
+   LDA   #$00
+   DEY
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
@@ -2849,9 +2764,8 @@ half_screen_col_for:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0C
+   LDA   #$00
+   DEY
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y

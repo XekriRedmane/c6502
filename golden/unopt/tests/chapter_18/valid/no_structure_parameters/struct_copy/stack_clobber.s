@@ -48,8 +48,6 @@ validate_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -92,9 +90,7 @@ validate_array:
    ADC   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$00
    CMP   (FP),Y
    BNE   .cmp_true@1
    LDY   #$08
@@ -114,8 +110,6 @@ validate_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    SEC
    LDA   SSP
@@ -229,10 +223,9 @@ increment_y:
    ADC   #$03
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -257,7 +250,6 @@ increment_y:
    STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
@@ -298,10 +290,9 @@ increment_y:
    ADC   #$03
    LDY   #$16
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -368,10 +359,9 @@ increment_y:
    ADC   #$03
    LDY   #$24
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$25
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1686,9 +1676,8 @@ test_copy_to_offset:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$78
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$09
    LDA   (FP),Y
@@ -1855,8 +1844,6 @@ test_copy_to_offset:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    SEC
    LDA   SSP

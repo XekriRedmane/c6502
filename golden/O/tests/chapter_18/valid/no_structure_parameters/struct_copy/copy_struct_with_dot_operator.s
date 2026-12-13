@@ -189,10 +189,10 @@ test_copy_from_conditional:
 .cond_end@55:
    STA   __local_test_copy_from_conditional__small_struct_4
    LDA   __local_test_copy_from_conditional__small_struct_0
-   BNE   .test_copy_from_conditional@jthread@3
+   BNE   .test_copy_from_conditional@jthread@7
    LDA   __local_test_copy_from_conditional__small_struct_1
    CMP   #$01
-   BNE   .test_copy_from_conditional@jthread@3
+   BNE   .test_copy_from_conditional@jthread@7
    LDA   __local_test_copy_from_conditional__small_struct_2
    CMP   #$02
    BNE   .test_copy_from_conditional@jthread@7
@@ -201,53 +201,23 @@ test_copy_from_conditional:
    BNE   .test_copy_from_conditional@jthread@7
    LDA   __local_test_copy_from_conditional__small_struct_4
    CMP   #$04
-   BEQ   .if_end@64
-.test_copy_from_conditional@jthread@3:
-   JMP   test_copy_from_member@tail1
-.if_end@64:
+   BNE   .test_copy_from_conditional@jthread@7
    LDA   @12.t
    ORA   @12.t+1
-   BEQ   .cond_else@65
+   BEQ   .test_copy_from_conditional@jthread@7
    LDA   #$7F
-   STA   __local_test_copy_from_conditional__small_struct_0
+   SEC
    LDA   #$80
-   STA   __local_test_copy_from_conditional__small_struct_1
+   SEC
    LDA   #$3D
-   STA   __local_test_copy_from_conditional__small_struct_2
+   SEC
    LDA   #$3E
-   STA   __local_test_copy_from_conditional__small_struct_3
+   SEC
    LDA   #$3F
-   BNE   .cond_end@66
-.cond_else@65:
-   STA   __local_test_copy_from_conditional__small_struct_0
-   LDA   #$01
-   STA   __local_test_copy_from_conditional__small_struct_1
-   LDA   #$02
-   STA   __local_test_copy_from_conditional__small_struct_2
-   LDA   #$03
-   STA   __local_test_copy_from_conditional__small_struct_3
-   LDA   #$04
-.cond_end@66:
-   STA   __local_test_copy_from_conditional__small_struct_4
-   LDA   __local_test_copy_from_conditional__small_struct_0
-   CMP   #$7F
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_1
-   CMP   #$80
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_2
-   CMP   #$3D
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_3
-   CMP   #$3E
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_4
-   CMP   #$3F
-   BEQ   .if_end@75
+   SEC
+   BNE   .if_end@75
 .test_copy_from_conditional@jthread@7:
-   LDX   #$00
-   TXA
-   RTS
+   JMP   test_copy_from_member@tail1
 .if_end@75:
    JMP   test_copy_from_member@tail0
 

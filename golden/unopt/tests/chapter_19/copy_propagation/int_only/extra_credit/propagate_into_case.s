@@ -109,9 +109,7 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@0
+   BNE   .default@3
    LDY   #$12
    LDA   (FP),Y
    LDY   #$07
@@ -130,10 +128,8 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    CMP   #$02
    BEQ   .cmp_true@2
@@ -149,10 +145,7 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
-.lb_skip@0:
    JMP   .default@3
 .case@1:
    LDA   #$14
@@ -170,11 +163,11 @@ target:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$0A
    LDY   #$01
-   LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$00
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   callee
    LDY   #$0C
@@ -193,10 +186,8 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   globvar
-   INY
    LDA   (FP),Y
    STA   globvar+1
 .switch@0_break:
@@ -286,8 +277,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    TXA
@@ -303,7 +292,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY
@@ -330,7 +319,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$05
    LDA   (FP),Y
    TAX
    INY

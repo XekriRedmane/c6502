@@ -404,16 +404,13 @@ f2:
    BNE   .or_true@9
    LDA   #$FF
    STA   $85
-   STA   $84
-   BNE   .sx_neg@5
+   BNE   .or_end@10
 .or_true@9:
    LDA   #$FE
    STA   $85
    LDA   #$FF
+.or_end@10:
    STA   $84
-.sx_neg@5:
-   STA   $81
-   STA   $80
    INY
    LDA   (FP),Y
    STA   DPTR
@@ -431,14 +428,6 @@ f2:
    LDA   (DPTR),Y
    STA   $82
    LDA   #$FF
-   ORA   $81
-   ORA   $80
-   BNE   .or_true@11
-   LDY   #$09
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .or_end@12
 .or_true@11:
    LDA   #$01
 .or_end@12:
@@ -617,14 +606,8 @@ f1:
    TXA
    ADC   $C0
    STA   $85
-   LDA   #$00
-   STA   $84
    LDA   g1
    STA   $82
-   LDA   #$01
-   STA   $81
-   LDA   #$00
-   STA   $80
    LDY   #$05
    LDA   (FP),Y
    STA   DPTR
@@ -637,7 +620,7 @@ f1:
    LDA   $85
    INY
    STA   (DPTR),Y
-   LDA   $84
+   LDA   #$00
    INY
    STA   (DPTR),Y
    INY
@@ -645,10 +628,10 @@ f1:
    LDA   $82
    INY
    STA   (DPTR),Y
-   LDA   $81
+   LDA   #$01
    INY
    STA   (DPTR),Y
-   LDA   $80
+   LDA   #$00
    INY
    STA   (DPTR),Y
 

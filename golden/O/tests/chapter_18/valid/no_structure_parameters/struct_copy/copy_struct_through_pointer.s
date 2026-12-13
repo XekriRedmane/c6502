@@ -21,23 +21,19 @@ __local_test_copy_from_array_elem__1	EQU	$87
 __local_test_copy_to_and_from_array_elem__1	EQU	$87
 __local_test_copy_to_and_from_pointer__1	EQU	$87
 __local_test_copy_to_pointer__y_7	EQU	$87
-__local_test_copy_array_element_with_padding__elem_4	EQU	$88
 __local_test_copy_from_pointer__2	EQU	$88
 __local_test_copy_to_and_from_array_elem__2	EQU	$88
 __local_test_copy_to_and_from_pointer__2	EQU	$88
 __local_test_copy_to_pointer__y_6	EQU	$88
-__local_test_copy_array_element_with_padding__elem_3	EQU	$89
 __local_test_copy_from_pointer__3	EQU	$89
 __local_test_copy_to_and_from_array_elem__3	EQU	$89
 __local_test_copy_to_and_from_pointer__3	EQU	$89
 __local_test_copy_to_pointer__y_5	EQU	$89
-__local_test_copy_array_element_with_padding__elem_2	EQU	$8A
 __local_test_copy_from_array_elem__x	EQU	$8A
 __local_test_copy_from_pointer__x	EQU	$8A
 __local_test_copy_to_and_from_array_elem__4	EQU	$8A
 __local_test_copy_to_and_from_pointer__4	EQU	$8A
 __local_test_copy_to_pointer__0	EQU	$8A
-__local_test_copy_array_element_with_padding__elem_1	EQU	$8B
 __local_test_copy_to_and_from_array_elem__5	EQU	$8B
 __local_test_copy_to_and_from_pointer__5	EQU	$8B
 __local_test_copy_to_pointer__1	EQU	$8B
@@ -770,12 +766,6 @@ test_copy_array_element_with_padding:
    STA   __local_test_copy_array_element_with_padding__arr+13
    LDA   #$08
    STA   __local_test_copy_array_element_with_padding__arr+14
-   LDA   #$09
-   LDY   #$00
-   STY   __local_test_copy_array_element_with_padding__elem_1
-   STA   __local_test_copy_array_element_with_padding__elem_2
-   STY   __local_test_copy_array_element_with_padding__elem_3
-   STA   __local_test_copy_array_element_with_padding__elem_4
    LDA   #>__local_test_copy_array_element_with_padding__arr
    STA   __local_test_copy_array_element_with_padding__1
    LDA   #<__local_test_copy_array_element_with_padding__arr
@@ -789,17 +779,18 @@ test_copy_array_element_with_padding:
    LDA   __local_test_copy_array_element_with_padding__1
    STA   DPTR+1
    LDA   #$09
+   LDY   #$00
    STA   (__local_test_copy_array_element_with_padding__0),Y
-   LDA   __local_test_copy_array_element_with_padding__elem_1
+   LDA   #$00
    INY
    STA   (DPTR),Y
-   LDA   __local_test_copy_array_element_with_padding__elem_2
+   LDA   #$09
    INY
    STA   (DPTR),Y
-   LDA   __local_test_copy_array_element_with_padding__elem_3
+   LDA   #$00
    INY
    STA   (DPTR),Y
-   LDA   __local_test_copy_array_element_with_padding__elem_4
+   LDA   #$09
    INY
    STA   (DPTR),Y
    LDA   __local_test_copy_array_element_with_padding__arr

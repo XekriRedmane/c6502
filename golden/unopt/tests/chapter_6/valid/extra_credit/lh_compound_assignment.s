@@ -31,35 +31,28 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$0A
    SEC
    SBC   #$01
-   LDY   #$03
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$09
+   DEY
    STA   (FP),Y
-   LDY   #$04
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .cond_else@0
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$09
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$02
-   STA   HARGS+2
    LDA   #$00
+   STA   HARGS+1
+   INY
+   STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4

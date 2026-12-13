@@ -58,13 +58,11 @@ paint_hud_strip_p1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@0_break
 .lb_skip@2:
    LDA   #$00
-   INY
+   LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -77,8 +75,7 @@ paint_hud_strip_p1:
    DEY
    LDA   (FP),Y
    CMP   #$07
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
@@ -86,15 +83,13 @@ paint_hud_strip_p1:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
@@ -122,9 +117,8 @@ paint_hud_strip_p1:
    LDY   #$13
    STA   (FP),Y
    LDA   HUD_STRIP_SRC+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$14
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -171,30 +165,26 @@ paint_hud_strip_p1:
    LDA   (FP),Y
    LDY   #$1F
    CMP   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$20
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
 .cmp_novf@3:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@2_break
 .lb_skip@0:
    LDA   #<HUD_ROW_GROUPS
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   #>HUD_ROW_GROUPS
    INY
@@ -231,8 +221,7 @@ paint_hud_strip_p1:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   LDY   #$2A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2C
    STA   (FP),Y
    LDY   #$18
@@ -260,8 +249,7 @@ paint_hud_strip_p1:
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$31
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$33
    STA   (FP),Y
    STA   DPTR+1

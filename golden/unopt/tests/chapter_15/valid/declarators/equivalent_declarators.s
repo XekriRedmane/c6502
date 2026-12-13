@@ -48,8 +48,6 @@ test_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -138,8 +136,6 @@ test_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -375,8 +371,6 @@ test_ptr_to_arr:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -392,7 +386,7 @@ test_ptr_to_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY
@@ -419,7 +413,7 @@ test_ptr_to_arr:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY
@@ -477,8 +471,6 @@ test_array_of_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@1_break
 .lb_skip@2:
@@ -639,8 +631,6 @@ test_array_of_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -670,7 +660,7 @@ test_array_of_pointers:
    RTS
 .if_end@4:
    LDA   #$00
-   INY
+   LDY   #$17
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -692,8 +682,6 @@ test_array_of_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@2_break
 .lb_skip@1:
@@ -767,8 +755,6 @@ test_array_of_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06

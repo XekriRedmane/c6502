@@ -52,11 +52,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    LDA   x
-   INY
+   LDY   #$07
    STA   (FP),Y
    CMP   #$00
    BEQ   .cmp_true@0
@@ -72,10 +70,8 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@2
@@ -91,8 +87,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
    LDY   #$07
    LDA   (FP),Y
@@ -110,8 +104,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@3
 .lb_skip@0:
    JMP   .default@4
@@ -184,7 +176,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY

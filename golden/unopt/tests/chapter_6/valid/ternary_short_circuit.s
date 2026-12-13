@@ -35,43 +35,34 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .cond_else@0
    LDA   #$01
-   INY
+   BEQ   .cond_else@0
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$01
+   DEY
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
    LDA   #$02
-   INY
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$02
+   DEY
    STA   (FP),Y
 .cond_end@1:
-   DEY
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$01
 
    ; epilogue
    PHA

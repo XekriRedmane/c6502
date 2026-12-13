@@ -103,15 +103,7 @@ main:
    LDA   __local_main__7
    CMP   #$04
    BEQ   .case@3
-   LDA   __local_main__0
-   BNE   .default@5
-   LDA   __local_main__1
-   BNE   .default@5
-   LDA   __local_main__2
-   BNE   .default@5
-   LDA   __local_main__3
-   BNE   .default@5
-   LDA   __local_main__4
+   LDA   #$00
 .vthread@4:
    CMP   #$FF
    BNE   .default@5

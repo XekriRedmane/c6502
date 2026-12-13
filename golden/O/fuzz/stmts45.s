@@ -231,9 +231,9 @@ f7:
    LDY   #$00
    STA   (gp6),Y
    LDA   g3
+   DEY
+   STY   HARGS+1
    STA   HARGS
-   LDA   @2.s10
-   STA   HARGS+1
    JSR   mul8
    LDA   HARGS+2
    RTS

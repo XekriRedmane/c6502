@@ -21,7 +21,6 @@ __local_test_arrow__2	EQU	$8D
 __local_test_arrow__3	EQU	$8E
 __local_test_arrow__4	EQU	$8F
 __local_test_arrow__small_union_1	EQU	$90
-__local_test_dot__my_struct	EQU	$90
 __local_test_arrow__5	EQU	$91
 __local_test_arrow__another_union_0	EQU	$92
 __local_test_arrow__another_union_1	EQU	$93
@@ -51,7 +50,6 @@ test_dot:
 
    LDY   #$FF
    TYA
-   STA   __local_test_dot__my_struct+3
    STA   @7.my_union
    STA   @7.my_union+1
    STA   @7.my_union+2
@@ -69,28 +67,11 @@ test_dot:
    SEC
    LDA   #$A0
    SEC
-   LDA   __local_test_dot__my_struct+3
-   CMP   #$FF
-   BNE   .tail@0
    CPY   #$FF
-   SEC
-.if_end@2:
-   TXA
-   LDA   @7.my_union+6
-   CMP   #$01
-   BNE   .tail@0
-   LDA   @7.my_union+5
-   CMP   #$86
-   BNE   .test_dot@jthread@1
-   LDA   @7.my_union+4
-   CMP   #$A0
-   BNE   .tail@0
    LDA   #$2D
    STA   @7.my_union
    INY
    STY   @7.my_union+1
-   TXA
-   LDA   #$2D
    SEC
    LDX   #$08
 .copy@5:
@@ -199,12 +180,6 @@ test_arrow:
    LDA   (__local_test_arrow__3),Y
    STA   __local_test_arrow__another_union_1
    DEY
-   LDA   (__local_test_arrow__6),Y
-   STA   __local_test_arrow__3
-   INY
-   LDA   (__local_test_arrow__6),Y
-   STA   __local_test_arrow__4
-   DEY
    LDA   (__local_test_arrow__3),Y
    STA   __local_test_arrow__small_union_1
    INY
@@ -227,7 +202,6 @@ test_arrow:
    STA   DPTR
    INY
    LDA   (__local_test_arrow__6),Y
-   STA   __local_test_arrow__4
    STA   DPTR+1
    LDA   #$F1
    DEY

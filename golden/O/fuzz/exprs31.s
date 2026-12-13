@@ -324,8 +324,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@18:
    LDA   __local_check__v2
    ORA   #$07

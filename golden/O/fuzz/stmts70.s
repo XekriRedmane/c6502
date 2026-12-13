@@ -203,13 +203,12 @@ f8:
    JSR   fin0@run1
    LDY   #$00
    LDA   (gp7),Y
+   STA   __local_f8__0
    AND   #$07
    CMP   #$04
    BEQ   .case@1
    CMP   #$05
    BNE   .switch@0_break
-   LDA   (gp7),Y
-   STA   __local_f8__0
    INY
    LDA   (gp7),Y
    STA   __local_f8__3

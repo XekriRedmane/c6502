@@ -387,7 +387,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   STX   __local_check__fail_1
 .if_end@15:
    TYA
    ORA   __zpabi_check__v2_0

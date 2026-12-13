@@ -150,15 +150,9 @@ main:
    LDA   #$01
    RTS
 .vthread@0:
-   STA   __local_main__1
    TXA
-   LDA   __local_main__1
-   CMP   #$03
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
+   LDA   #$03
+   SEC
 .if_end@1:
    LDA   #$00
    STA   __zpabi_two_pointers__val_0

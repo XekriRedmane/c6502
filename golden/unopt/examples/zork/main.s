@@ -184,8 +184,6 @@ locate_last_ram_page:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .loop@0_start
 .lb_skip@1:
@@ -205,8 +203,7 @@ locate_last_ram_page:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    LDY   #$0B
@@ -256,8 +253,6 @@ locate_last_ram_page:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -275,9 +270,8 @@ locate_last_ram_page:
    STA   (FP),Y
    LDY   #$26
    STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$25
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -378,11 +372,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@1_break
    LDA   #$00
-   INY
+   LDY   #$0C
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -396,8 +388,7 @@ main:
    LDY   #$0F
    STA   (FP),Y
    TAX
-   LDY   #$0C
-   LDA   (FP),Y
+   LDA   #$00
    STA   LOCAL_ZVARS,X
    LDY   #$07
    LDA   (FP),Y
@@ -522,19 +513,16 @@ main:
    LDY   #$27
    STA   (FP),Y
    LDA   PAGE_L_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$28
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$24
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    LDY   #$23
@@ -551,16 +539,14 @@ main:
    LDY   #$2C
    STA   (FP),Y
    LDA   PAGE_H_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$2D
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$29
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$23
@@ -576,10 +562,9 @@ main:
    ADC   #$01
    LDY   #$30
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$31
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -599,9 +584,8 @@ main:
    LDY   #$35
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$36
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -624,10 +608,9 @@ main:
    SBC   #$01
    LDY   #$39
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$3A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -647,9 +630,8 @@ main:
    LDY   #$3E
    STA   (FP),Y
    LDA   PREV_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$3F
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -690,13 +672,11 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .loop@2_start
 .lb_skip@3:
    LDA   #$FF
-   INY
+   LDY   #$46
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE
    CLC
@@ -711,8 +691,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$00
@@ -762,21 +741,18 @@ main:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$51
+   ADC   #$05
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$52
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$4E
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDA   Z_HEADER_ADDR
@@ -807,10 +783,9 @@ main:
    ADC   #$01
    LDY   #$58
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$59
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -851,8 +826,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@3_break
 .lb_skip@2:
@@ -889,9 +862,7 @@ main:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$6B
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
    DEY
@@ -948,15 +919,11 @@ main:
    AND   #$01
    LDY   #$75
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$76
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    JSR   internal_error
 .if_end@4:
@@ -1000,14 +967,12 @@ main:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$80
+   ADC   #$07
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$81
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1028,16 +993,10 @@ main:
    LDA   (FP),Y
    LDY   #$85
    STA   (FP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$85
-   ORA   (FP),Y
    LDY   #$87
    STA   (FP),Y
    LDY   #$7D
    LDA   (FP),Y
-   LDY   #$86
-   ORA   (FP),Y
    LDY   #$88
    STA   (FP),Y
    LDA   #<Z_PC
@@ -1082,8 +1041,7 @@ main:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$8B
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDA   Z_HEADER_ADDR
@@ -1126,14 +1084,12 @@ main:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$99
+   ADC   #$0D
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$9A
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1154,26 +1110,19 @@ main:
    LDA   (FP),Y
    LDY   #$9E
    STA   (FP),Y
-   LDY   #$95
-   LDA   (FP),Y
-   LDY   #$9E
-   ORA   (FP),Y
    LDY   #$A0
+   STA   (FP),Y
+   LDY   #$A2
    STA   (FP),Y
    LDY   #$96
    LDA   (FP),Y
-   LDY   #$9F
-   ORA   (FP),Y
    LDY   #$A1
    STA   (FP),Y
    LDY   #$A3
    STA   (FP),Y
-   LDY   #$A0
-   LDA   (FP),Y
-   LDY   #$A2
-   STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
+   DEY
    ADC   (FP),Y
    LDY   #$A4
    STA   (FP),Y
@@ -1226,14 +1175,12 @@ main:
    STA   (FP),Y
    LDA   Z_HEADER_ADDR
    CLC
-   DEY
-   ADC   (FP),Y
-   LDY   #$AF
+   ADC   #$19
+   INY
    STA   (FP),Y
    LDA   Z_HEADER_ADDR+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$B0
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1254,10 +1201,6 @@ main:
    LDA   (FP),Y
    LDY   #$B4
    STA   (FP),Y
-   LDY   #$AB
-   LDA   (FP),Y
-   LDY   #$B4
-   ORA   (FP),Y
    LDY   #$B6
    STA   (FP),Y
    LDY   #$AC
@@ -1352,25 +1295,21 @@ main:
    LDA   (FP),Y
    LDY   #$CC
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$CD
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
 .cmp_novf@10:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$CE
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    JSR   internal_error
 .if_end@5:
@@ -1395,11 +1334,9 @@ main:
    SBC   (FP),Y
    LDY   #$D4
    STA   (FP),Y
-   LDY   #$D1
-   LDA   (FP),Y
-   LDY   #$D3
-   SBC   (FP),Y
-   LDY   #$D5
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1418,10 +1355,9 @@ main:
    ADC   #$01
    LDY   #$DA
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$DB
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1448,16 +1384,14 @@ main:
    LDY   #$E0
    STA   (FP),Y
    LDA   NEXT_PAGE_TABLE+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$E1
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$DD
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
 .loop@4_start:
@@ -1516,8 +1450,8 @@ instr_quit:
    INY
    LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$14
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   print_ascii_string
    JSR   dump_buffer_with_more
@@ -1569,8 +1503,8 @@ internal_error:
    INY
    LDA   (FP),Y
    STA   (SSP),Y
+   LDA   #$14
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   print_ascii_string
    JSR   dump_buffer_with_more

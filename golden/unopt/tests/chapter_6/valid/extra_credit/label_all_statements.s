@@ -34,19 +34,15 @@ main:
 .main@label_if:
    LDY   #$01
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .main@label_empty
    LDA   #$00
-   DEY
    STA   (FP),Y
    INY
    STA   (FP),Y
    JMP   .main@label_if
 .main@label_return:
    TAX
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$64
 
    ; epilogue
    PHA
@@ -73,7 +69,6 @@ main:
    RTS
 .main@label_empty:
    LDA   #$64
-   DEY
    STA   (FP),Y
    LDA   #$00
    INY

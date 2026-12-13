@@ -38,29 +38,21 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   CMP   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   SBC   (FP),Y
+   SEC
+   LDA   #$FF
+   SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
    ASL
    LDA   #$00
    ROL
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cond_else@0
    LDA   #$04
    INY
@@ -78,8 +70,7 @@ main:
    STA   (FP),Y
 .cond_end@1:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$04
 
    ; epilogue
    PHA
@@ -92,7 +83,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY

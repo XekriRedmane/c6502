@@ -33,90 +33,63 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$01
+   DEY
    STA   (FP),Y
    SEC
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$01
    LDA   #$00
    ROL
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .lb_skip@0
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$01
+   INY
    STA   (FP),Y
    CMP   #$00
    BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$01
    CMP   #$02
    BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@3
 .cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@2
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$01
    CMP   #$03
    BEQ   .cmp_true@4
    LDA   #$00
-   JMP   .cmp_end@5
 .cmp_true@4:
-   LDA   #$01
-.cmp_end@5:
-   LDY   #$0C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@3
 .lb_skip@0:
    JMP   .switch@0_break
 .case@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -143,7 +116,6 @@ main:
    RTS
 .case@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -170,7 +142,6 @@ main:
    RTS
 .case@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

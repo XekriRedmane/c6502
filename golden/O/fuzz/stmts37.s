@@ -624,7 +624,7 @@ main:
    STA   HARGS
    LDA   gs8+2
    STA   HARGS+1
-   LDA   gs8+3
+   LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
    LDA   #$05
@@ -646,10 +646,10 @@ main:
    LDA   gs8+2
    ADC   #$00
    STA   __zpabi_mix__v_1
-   LDA   gs8+3
+   LDA   #$00
    ADC   #$00
    STA   __zpabi_mix__v_2
-   LDA   gs8+4
+   LDA   #$00
    ADC   #$00
    JSR   fin2@run5
    JMP   .switch@16_break
@@ -658,7 +658,7 @@ main:
    STA   HARGS
    LDA   gs8+2
    STA   HARGS+1
-   LDA   gs8+3
+   LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
    LDA   #$03

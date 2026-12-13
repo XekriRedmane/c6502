@@ -67,8 +67,7 @@ target:
    INY
    STA   (FP),Y
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$0A
 
    ; epilogue
    PHA

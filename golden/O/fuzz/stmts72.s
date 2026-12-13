@@ -319,6 +319,7 @@ f8:
    STA   z4+1
    LDA   z4
    AND   #$07
+   STA   __local_f8__w13
    BEQ   .case@1
    CMP   #$01
    BEQ   .case@4
@@ -328,7 +329,6 @@ f8:
    LDA   #$00
    BEQ   .switch@0_break
 .case@1:
-   STA   __local_f8__w13
 .loop@2_start:
    LDA   g3
    BMI   .sx_neg@12

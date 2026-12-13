@@ -607,8 +607,12 @@ f3:
    CLC
    JSR   f4
    EOR   __local_f3__8
+   STA   __local_f3__3
+   LDA   #$00
+   STA   __local_f3__0
+   LDA   g0
    CLC
-   ADC   g0
+   ADC   __local_f3__3
    STA   g0
    TXA
    ADC   g0+1
@@ -642,9 +646,8 @@ f3:
    JSR   f3@run1
    BEQ   .and_false@8
    LDA   #$01
-.and_false@8:
-.and_end@9:
    STA   __local_f3__0
+.and_false@8:
    LDA   __local_f3__1
    CMP   __local_f3__0
    LDA   #$00

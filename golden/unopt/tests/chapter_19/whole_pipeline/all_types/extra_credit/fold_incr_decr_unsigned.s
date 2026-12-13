@@ -46,8 +46,7 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -58,187 +57,124 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    SEC
    SBC   #$01
-   LDY   #$11
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$14
+   INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$09
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$0D
-   STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$0E
-   STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$10
+   INY
    STA   (FP),Y
    INY
-   LDA   (FP),Y
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$1A
+   INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$1B
+   INY
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$1C
+   INY
    STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$1D
+   INY
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$1E
+   INY
    STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$1F
+   INY
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$20
+   INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$21
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$22
+   INY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$23
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$24
+   INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$25
+   INY
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$26
+   INY
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$27
+   INY
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$28
+   INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
    SEC
    SBC   #$01
-   LDY   #$29
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$2A
+   INY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$2B
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$2C
+   INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$2D
+   INY
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$2E
+   INY
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$2F
+   INY
    STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   #$00
-   LDY   #$30
+   INY
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y
@@ -276,33 +212,19 @@ target:
    LDA   (FP),Y
    LDY   #$31
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
-   LDY   #$32
+   INY
    STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$33
+   INY
    STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$34
+   INY
    STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$35
+   INY
    STA   (FP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$36
+   INY
    STA   (FP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$37
+   INY
    STA   (FP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #$FF
    INY
@@ -650,13 +572,11 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .and_false@2
 .lb_skip@3:
    LDA   #$FF
-   INY
+   LDY   #$7B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -880,10 +800,9 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$95
-   LDA   (FP),Y
+   LDA   #$01
    STA   HARGS+16
-   INY
+   LDY   #$96
    LDA   (FP),Y
    STA   HARGS+17
    INY
@@ -1216,10 +1135,9 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$C1
-   LDA   (FP),Y
+   LDA   #$02
    STA   HARGS+16
-   INY
+   LDY   #$C2
    LDA   (FP),Y
    STA   HARGS+17
    INY
@@ -1276,8 +1194,7 @@ target:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDY   #$C9
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+16
    STA   HARGS+17
 
@@ -1289,7 +1206,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$D1
+   INY
    LDA   (FP),Y
    TAX
    INY

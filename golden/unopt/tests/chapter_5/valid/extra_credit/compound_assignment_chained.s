@@ -59,9 +59,8 @@ main:
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0B
+   LDA   #$E7
+   DEY
    STA   (FP),Y
    LDA   #$00
    LDY   #$0D
@@ -82,21 +81,15 @@ main:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$F9
+   DEY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
+   LDA   #$E7
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
+   LDY   #$F9
+   STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
@@ -218,8 +211,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDY   #$04
    LDA   (FP),Y
@@ -242,11 +233,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDA   #$01
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -261,13 +250,11 @@ main:
 .and_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    SEC
    LDA   #$00
    SBC   #$08
-   INY
+   LDY   #$23
    STA   (FP),Y
    LDA   #$00
    SBC   #$07
@@ -275,13 +262,11 @@ main:
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
-   LDY   #$24
-   CMP   (FP),Y
+   CMP   #$F8
    BNE   .thread@2
-   LDY   #$05
+   DEY
    LDA   (FP),Y
-   LDY   #$23
-   CMP   (FP),Y
+   CMP   #$F8
    BEQ   .cmp_true@6
 .thread@2:
    LDA   #$00
@@ -296,11 +281,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$27
    STA   (FP),Y
    LDA   #$00
    INY
@@ -315,13 +298,11 @@ main:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    SEC
    LDA   #$00
    SBC   #$12
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -329,13 +310,11 @@ main:
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
-   LDY   #$2A
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@3
-   LDY   #$07
+   DEY
    LDA   (FP),Y
-   LDY   #$29
-   CMP   (FP),Y
+   CMP   #$EE
    BEQ   .cmp_true@9
 .thread@3:
    LDA   #$00
@@ -350,11 +329,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@6
    LDA   #$01
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -369,13 +346,11 @@ main:
 .and_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    SEC
    LDA   #$00
    SBC   #$04
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -383,13 +358,11 @@ main:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$30
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@4
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
-   LDY   #$2F
-   CMP   (FP),Y
+   CMP   #$FC
    BEQ   .cmp_true@12
 .thread@4:
    LDA   #$00
@@ -404,11 +377,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
-   INY
+   LDY   #$33
    STA   (FP),Y
    LDA   #$00
    INY
@@ -423,13 +394,11 @@ main:
 .and_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    SEC
    LDA   #$00
    SBC   #$07
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -437,13 +406,11 @@ main:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$36
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .thread@5
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$35
-   CMP   (FP),Y
+   CMP   #$F9
    BEQ   .cmp_true@15
 .thread@5:
    LDA   #$00
@@ -458,11 +425,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@2
    LDA   #$01
-   INY
+   LDY   #$39
    STA   (FP),Y
    LDA   #$00
    INY
@@ -477,8 +442,6 @@ main:
 .and_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDY   #$10
    LDA   (FP),Y
@@ -501,11 +464,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   INY
+   LDY   #$3D
    STA   (FP),Y
    LDA   #$00
    INY

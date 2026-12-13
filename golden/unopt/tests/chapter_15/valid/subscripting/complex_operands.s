@@ -137,8 +137,7 @@ assign_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$12
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$16
    STA   (FP),Y
    STA   DPTR+1
@@ -178,8 +177,6 @@ assign_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -208,7 +205,7 @@ assign_in_index:
    PLA
    RTS
 .if_end@0:
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
    BNE   .cmp_true@3
    DEY
@@ -227,8 +224,6 @@ assign_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -244,7 +239,7 @@ assign_in_index:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -271,7 +266,7 @@ assign_in_index:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$1F
    LDA   (FP),Y
    TAX
    INY
@@ -482,8 +477,7 @@ funcall_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$12
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$16
    STA   (FP),Y
    STA   DPTR+1
@@ -544,8 +538,7 @@ funcall_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$20
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$24
    STA   (FP),Y
    STA   DPTR+1
@@ -585,8 +578,6 @@ funcall_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -615,7 +606,7 @@ funcall_in_index:
    PLA
    RTS
 .if_end@2:
-   LDY   #$28
+   DEY
    LDA   (FP),Y
    BNE   .cmp_true@9
    DEY
@@ -634,8 +625,6 @@ funcall_in_index:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -651,7 +640,7 @@ funcall_in_index:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2D
    LDA   (FP),Y
    TAX
    INY
@@ -678,7 +667,7 @@ funcall_in_index:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$2D
    LDA   (FP),Y
    TAX
    INY
@@ -890,9 +879,8 @@ check_subscript_inception:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$04
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -935,8 +923,7 @@ check_subscript_inception:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$17
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$18
@@ -980,8 +967,7 @@ check_subscript_inception:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$1D
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1E
@@ -1025,8 +1011,7 @@ check_subscript_inception:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$23
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$24
@@ -1154,8 +1139,6 @@ check_subscript_inception:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -1187,7 +1170,7 @@ check_subscript_inception:
    CLC
    LDA   FP
    ADC   #$05
-   INY
+   LDY   #$39
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1254,8 +1237,6 @@ check_subscript_inception:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -1271,7 +1252,7 @@ check_subscript_inception:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$41
    LDA   (FP),Y
    TAX
    INY
@@ -1298,7 +1279,7 @@ check_subscript_inception:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$41
    LDA   (FP),Y
    TAX
    INY
@@ -1483,8 +1464,6 @@ subscript_function_result:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -1500,7 +1479,7 @@ subscript_function_result:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -1527,7 +1506,7 @@ subscript_function_result:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -1633,8 +1612,6 @@ negate_subscript:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -1650,7 +1627,7 @@ negate_subscript:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1677,7 +1654,7 @@ negate_subscript:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY
@@ -1728,11 +1705,10 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$FF
    DEY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   assign_in_index
    LDY   #$03

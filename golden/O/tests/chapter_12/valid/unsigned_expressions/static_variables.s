@@ -25,13 +25,13 @@ main:
    BNE   .jcmp_skip@0
    LDA   x+3
    CMP   #$7F
-   BNE   .jcmp_skip@0
+   BNE   .main@jthread@0
    LDA   x+2
    CMP   #$FF
-   BNE   .jcmp_skip@0
+   BNE   .main@jthread@0
    LDA   x+1
    CMP   #$FF
-   BNE   .jcmp_skip@0
+   BNE   .main@jthread@0
    LDA   x
    CMP   #$FB
    BEQ   .if_end@0
@@ -44,37 +44,25 @@ main:
    ADC   #$0A
    STA   x
    INC   x+1
-   BNE   .carry_inc@0
+   BNE   .if_end@1
    INC   x+2
-   BNE   .carry_inc@0
+   BNE   .if_end@1
    INC   x+3
-   BNE   .carry_inc@0
+   BNE   .if_end@1
    INC   x+4
-   BNE   .carry_inc@0
+   BNE   .if_end@1
    INC   x+5
-   BNE   .carry_inc@0
+   BNE   .if_end@1
    INC   x+6
-   BNE   .carry_inc@0
+   BNE   .if_end@1
    INC   x+7
-.carry_inc@0:
-   LDA   x+7
-   BNE   .main@jthread@0
-   LDA   x+6
-   BNE   .main@jthread@0
-   LDA   x+5
-   BNE   .main@jthread@0
-   LDA   x+4
-   BNE   .main@jthread@0
-   LDA   x+3
-   CMP   #$80
-   BNE   .main@jthread@0
-   LDA   x+2
-   BNE   .main@jthread@0
-   LDA   x+1
-   BNE   .main@jthread@0
-   LDA   x
-   CMP   #$05
-   BNE   .main@jthread@0
+   LDA   #$00
+   LDA   #$80
+   SEC
+   LDA   #$00
+   LDA   #$05
+   SEC
+.if_end@1:
    LDA   zero_long
    ORA   zero_long+1
    ORA   zero_long+2

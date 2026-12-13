@@ -76,27 +76,13 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__9
    CMP   __local_main__0
-   BEQ   .if_end@0
+   BEQ   .vthread@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@0:
+.vthread@0:
    TYA
-   STA   __local_main__7
-   STA   __local_main__2
-   LDA   #$3F
-   SEC
-   LDA   #$F0
-   SEC
-   LDA   __local_main__2
-   BNE   .jcmp_skip@1
-   LDA   __local_main__7
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
 .if_end@1:
    LDA   __local_main__9
    CLC
@@ -137,27 +123,16 @@ main:
    BNE   .jcmp_skip@3
    LDA   __local_main__8
    CMP   __local_main__0
-   BEQ   .if_end@3
+   BEQ   .vthread@1
 .jcmp_skip@3:
    LDX   #$00
    LDA   #$04
    RTS
-.if_end@3:
+.vthread@1:
    TYA
-   STA   __local_main__7
-   STA   __local_main__1
-   LDA   #$40
-   SEC
-   LDA   __local_main__1
-   BNE   .jcmp_skip@4
-   LDA   __local_main__7
-   BEQ   .if_end@4
-.jcmp_skip@4:
-   LDX   #$00
-   LDA   #$05
-   RTS
 .if_end@4:
    LDA   __local_main__8
+   SEC
    SBC   #$08
    STA   __local_main__10
    BCS   .carry_inc@4

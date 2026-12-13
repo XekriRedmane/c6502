@@ -98,26 +98,22 @@ test_static_local:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@0
    LDA   #$00
    JMP   .lnot_end@1
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@3
    LDA   #<str@0
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #>str@0
    INY
@@ -357,11 +353,9 @@ test_static_local_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@5
    LDA   #$04
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
@@ -377,21 +371,15 @@ test_static_local_pointer:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$04
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   malloc
    LDY   #$07
@@ -411,7 +399,7 @@ test_static_local_pointer:
    STA   DPTR
    LDA   @10.struct_ptr+1
    STA   DPTR+1
-   LDY   #$00
+   DEY
    LDA   (DPTR),Y
    LDY   #$09
    STA   (FP),Y
@@ -601,10 +589,9 @@ f1:
    ADC   #$01
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -616,10 +603,8 @@ f1:
    LDA   #>g
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    DEY
    LDA   (FP),Y
    LDY   #$00
@@ -660,10 +645,9 @@ f1:
    ADC   #$01
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$13
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -730,10 +714,9 @@ f1:
    ADC   #$01
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$21
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -835,9 +818,8 @@ f2:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$06
@@ -886,9 +868,8 @@ f2:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$0F
@@ -937,9 +918,8 @@ f2:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$18
@@ -1020,9 +1000,8 @@ test_global_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
-   DEY
+   LDA   #$41
+   LDY   #$00
    STA   (DPTR),Y
    LDA   #$42
    LDY   #$04
@@ -1048,8 +1027,7 @@ test_global_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$04
-   LDA   (FP),Y
+   LDA   #$42
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$43
@@ -1076,8 +1054,7 @@ test_global_struct:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$43
    LDY   #$00
    STA   (DPTR),Y
    JSR   f1
@@ -1144,10 +1121,9 @@ f3:
    ADC   #$01
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1188,10 +1164,9 @@ f3:
    ADC   #$01
    LDY   #$0C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1242,10 +1217,9 @@ f3:
    ADC   #$01
    LDY   #$16
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$17
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1333,9 +1307,8 @@ f4:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   DEY
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$04
@@ -1376,9 +1349,8 @@ f4:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$0B
@@ -1419,9 +1391,8 @@ f4:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   putchar
    LDY   #$12
@@ -1522,21 +1493,15 @@ test_global_struct_pointer:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   malloc
    LDY   #$07
@@ -1557,7 +1522,7 @@ test_global_struct_pointer:
    STA   DPTR
    LDA   g_ptr+1
    STA   DPTR+1
-   LDA   (FP),Y
+   LDA   #$61
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$62
@@ -1576,8 +1541,7 @@ test_global_struct_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$63
@@ -1596,8 +1560,7 @@ test_global_struct_pointer:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$63
    LDY   #$00
    STA   (DPTR),Y
    JSR   f3

@@ -39,9 +39,8 @@ check_args:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$F4
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -69,9 +68,8 @@ check_args:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
+   LDA   #$EC
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -85,9 +83,8 @@ check_args:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$15
+   LDA   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -99,9 +96,8 @@ check_args:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$17
+   LDA   #$05
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@0
    LDA   #$00
@@ -146,9 +142,8 @@ check_args:
    PLA
    RTS
 .if_end@0:
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$1B
+   LDA   #$F4
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@2
@@ -177,9 +172,8 @@ check_args:
    LDY   #$1E
    CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$1D
+   LDA   #$F4
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@6
    LDA   #$00
@@ -224,9 +218,8 @@ check_args:
    PLA
    RTS
 .if_end@1:
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$21
+   LDA   #$75
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -285,9 +278,8 @@ check_args:
    PLA
    RTS
 .if_end@2:
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$27
+   LDA   #$FE
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -346,9 +338,8 @@ check_args:
    PLA
    RTS
 .if_end@3:
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$2D
+   LDA   #$01
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -407,9 +398,8 @@ check_args:
    PLA
    RTS
 .if_end@4:
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$33
+   LDA   #$EC
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -468,9 +458,8 @@ check_args:
    PLA
    RTS
 .if_end@5:
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$39
+   LDA   #$3C
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@17
@@ -546,9 +535,8 @@ check_args:
    PLA
    RTS
 .if_end@6:
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$3F
+   LDA   #$64
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -670,9 +658,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$F4
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -700,9 +687,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
+   LDA   #$EC
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -723,33 +709,26 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$02
-   LDA   (FP),Y
-   DEY
+   LDA   #$05
+   LDY   #$01
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$F4
+   INY
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$75
+   INY
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$04
+   LDA   #$FE
+   INY
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$05
+   LDA   #$01
+   INY
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$EC
+   INY
    STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$3C
+   INY
    STA   (SSP),Y
    LDY   #$14
    LDA   (FP),Y

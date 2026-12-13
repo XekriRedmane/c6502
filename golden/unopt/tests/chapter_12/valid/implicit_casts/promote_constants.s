@@ -101,29 +101,19 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
    CMP   negative_one
-   INY
-   LDA   (FP),Y
    SBC   negative_one+1
-   INY
-   LDA   (FP),Y
+   LDA   #$04
    SBC   negative_one+2
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   negative_one+3
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   negative_one+4
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   negative_one+5
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   negative_one+6
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   negative_one+7
    BVC   .cmp_novf@0
    EOR   #$80
@@ -139,8 +129,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -172,7 +160,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$0A
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    SBC   #$80
@@ -186,21 +174,16 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$17
+   LDA   #$F6
+   INY
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$18
+   LDA   #$7F
+   INY
    STA   (FP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$19
+   LDA   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$1A
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@1
@@ -217,29 +200,21 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
+   LDA   #$F6
    CMP   zero
-   INY
-   LDA   (FP),Y
+   LDA   #$7F
    SBC   zero+1
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   zero+2
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   zero+3
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   zero+4
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   zero+5
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   zero+6
-   INY
-   LDA   (FP),Y
+   LDA   #$FF
    SBC   zero+7
    BVC   .cmp_novf@3
    EOR   #$80
@@ -255,8 +230,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -288,7 +261,7 @@ main:
    LDA   #$03
    CLC
    ADC   #$FD
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    ADC   #$FF
@@ -318,12 +291,8 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDY   #$21
+   LDY   #$23
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
    INY
    ORA   (FP),Y
    INY

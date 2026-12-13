@@ -45,8 +45,6 @@ switch_on_int:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@1
    LDY   #$0A
    LDA   (FP),Y
@@ -68,8 +66,6 @@ switch_on_int:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@2
    LDY   #$0A
    LDA   (FP),Y
@@ -92,8 +88,6 @@ switch_on_int:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .case@3
    JMP   .default@4
 .case@1:
@@ -165,7 +159,7 @@ switch_on_int:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$07
    LDA   (FP),Y
    TAX
    INY
@@ -192,7 +186,7 @@ switch_on_int:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$07
    LDA   (FP),Y
    TAX
    INY
@@ -263,8 +257,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -329,8 +321,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -362,7 +352,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -375,13 +365,10 @@ main:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   INY
    STA   (SSP),Y
    JSR   switch_on_int
    LDY   #$0B
@@ -407,8 +394,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -474,8 +459,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -491,7 +474,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY
@@ -518,7 +501,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$13
    LDA   (FP),Y
    TAX
    INY

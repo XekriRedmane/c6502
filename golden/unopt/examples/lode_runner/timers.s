@@ -158,8 +158,6 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
 
    ; epilogue
@@ -181,7 +179,7 @@ guard_resurrections:
    RTS
 .if_end@0:
    LDA   GUARD_NUM
-   INY
+   LDY   #$06
    STA   (FP),Y
 .loop@0_start:
    LDY   #$01
@@ -219,8 +217,6 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .loop@0_continue
 .lb_skip@3:
@@ -243,8 +239,7 @@ guard_resurrections:
    LDY   #$12
    STA   (FP),Y
    TAX
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$7F
    STA   GUARD_GOLD_TIMERS,X
    LDY   #$01
    LDA   (FP),Y
@@ -309,8 +304,7 @@ guard_resurrections:
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$21
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$23
    STA   (FP),Y
    STA   DPTR+1
@@ -357,13 +351,11 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_else@3
 .lb_skip@2:
    LDA   #$01
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -377,11 +369,10 @@ guard_resurrections:
    LDY   #$2E
    STA   (FP),Y
    TAX
-   LDY   #$2B
-   LDA   (FP),Y
+   LDA   #$01
    STA   GUARD_RESURRECTION_TIMERS,X
    LDA   #$00
-   LDY   #$2F
+   INY
    STA   (FP),Y
    LDA   #>LEVEL_MAP
    INY
@@ -439,8 +430,7 @@ guard_resurrections:
    STA   (FP),Y
    LDY   #$36
    LDA   (FP),Y
-   LDY   #$3B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$3D
    STA   (FP),Y
    STA   DPTR+1
@@ -471,13 +461,11 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_end@2
 .lb_skip@1:
    LDA   #$08
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   #$00
    INY
@@ -538,8 +526,7 @@ guard_resurrections:
    STA   (FP),Y
    LDY   #$4B
    LDA   (FP),Y
-   LDY   #$50
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$52
    STA   (FP),Y
    STA   DPTR+1
@@ -560,7 +547,7 @@ guard_resurrections:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page2
@@ -579,11 +566,9 @@ guard_resurrections:
    LDY   #$57
    STA   (FP),Y
    TAX
-   LDY   #$54
-   LDA   (FP),Y
-   STA   GUARD_GOLD_TIMERS,X
    LDA   #$00
-   LDY   #$58
+   STA   GUARD_GOLD_TIMERS,X
+   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -597,11 +582,10 @@ guard_resurrections:
    LDY   #$5B
    STA   (FP),Y
    TAX
-   LDY   #$58
-   LDA   (FP),Y
+   LDA   #$00
    STA   GUARD_RESURRECTION_TIMERS,X
    LDA   #$08
-   LDY   #$5C
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -610,7 +594,7 @@ guard_resurrections:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$08
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page1
@@ -661,11 +645,9 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@6
    LDA   #$39
-   INY
+   LDY   #$63
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -674,7 +656,7 @@ guard_resurrections:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$39
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page2
@@ -688,7 +670,7 @@ guard_resurrections:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$39
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_guard_sprite
@@ -717,11 +699,9 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDA   #$3A
-   INY
+   LDY   #$69
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -730,7 +710,7 @@ guard_resurrections:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$3A
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page2
@@ -744,7 +724,7 @@ guard_resurrections:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$3A
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_guard_sprite
@@ -780,8 +760,6 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_start
 .lb_skip@0:
@@ -876,8 +854,6 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDY   #$01
    LDA   (FP),Y
@@ -922,11 +898,9 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@8
    LDA   #$01
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #$00
    INY
@@ -941,8 +915,6 @@ kill_guard_in_hole:
 .and_end@9:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .if_end@10
 .lb_skip@6:
@@ -984,11 +956,9 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDA   GOLD_COUNT
-   INY
+   LDY   #$21
    STA   (FP),Y
    SEC
    SBC   #$01
@@ -1011,8 +981,7 @@ kill_guard_in_hole:
    LDY   #$26
    STA   (FP),Y
    TAX
-   LDY   #$23
-   LDA   (FP),Y
+   LDA   #$7F
    STA   GUARD_GOLD_TIMERS,X
    LDY   #$01
    LDA   (FP),Y
@@ -1083,8 +1052,7 @@ kill_guard_in_hole:
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$34
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$36
    STA   (FP),Y
    STA   DPTR+1
@@ -1115,13 +1083,11 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@2_break
    LDA   GUARD_RESURRECT_COL
    CLC
    ADC   #$01
-   INY
+   LDY   #$3C
    STA   (FP),Y
    STA   GUARD_RESURRECT_COL
    INY
@@ -1133,26 +1099,23 @@ kill_guard_in_hole:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@4
    LDA   GAME_ROWNUM
-   INY
+   LDY   #$41
    STA   (FP),Y
    CLC
    ADC   #$01
@@ -1209,11 +1172,10 @@ kill_guard_in_hole:
    LDY   #$4D
    STA   (FP),Y
    TAX
-   LDY   #$4A
-   LDA   (FP),Y
+   LDA   #$14
    STA   GUARD_RESURRECTION_TIMERS,X
    LDA   #$02
-   LDY   #$4E
+   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -1227,11 +1189,9 @@ kill_guard_in_hole:
    LDY   #$51
    STA   (FP),Y
    TAX
-   LDY   #$4E
-   LDA   (FP),Y
-   STA   GUARD_Y_ADJS,X
    LDA   #$02
-   LDY   #$52
+   STA   GUARD_Y_ADJS,X
+   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -1245,11 +1205,10 @@ kill_guard_in_hole:
    LDY   #$55
    STA   (FP),Y
    TAX
-   LDY   #$52
-   LDA   (FP),Y
+   LDA   #$02
    STA   GUARD_X_ADJS,X
    LDA   #$00
-   LDY   #$56
+   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -1263,8 +1222,7 @@ kill_guard_in_hole:
    LDY   #$59
    STA   (FP),Y
    TAX
-   LDY   #$56
-   LDA   (FP),Y
+   LDA   #$00
    STA   GUARD_ANIM_STATES,X
    SEC
    LDA   SSP
@@ -1330,8 +1288,6 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@5
    JMP   .loop@1_start
 .lb_skip@5:
@@ -1346,7 +1302,7 @@ kill_guard_in_hole:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$5F
    LDA   (FP),Y
    TAX
    INY
@@ -1443,8 +1399,7 @@ draw_brick:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   LDY   #$0E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$10
    STA   (FP),Y
    STA   DPTR+1
@@ -1465,7 +1420,7 @@ draw_brick:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page1
@@ -1479,7 +1434,7 @@ draw_brick:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
    JSR   draw_sprite_page2
@@ -1623,8 +1578,7 @@ fill_hole:
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
-   LDY   #$17
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$19
    STA   (FP),Y
    STA   DPTR+1
@@ -1658,11 +1612,9 @@ fill_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@14
    LDA   ALIVE
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1701,13 +1653,11 @@ fill_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@7
    JMP   .if_else@16
 .lb_skip@7:
    LDA   #$01
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1770,8 +1720,7 @@ fill_hole:
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
-   LDY   #$36
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$38
    STA   (FP),Y
    STA   DPTR+1
@@ -1845,11 +1794,9 @@ fill_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@18
    LDA   GOLD_COUNT
-   INY
+   LDY   #$3E
    STA   (FP),Y
    SEC
    SBC   #$01
@@ -1932,26 +1879,23 @@ handle_timers:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@31
    EOR   #$80
 .cmp_novf@31:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDA   #$00
-   INY
+   LDY   #$06
    STA   (FP),Y
    STA   GUARD_RESURRECT_COL
 .if_end@19:
@@ -1985,8 +1929,6 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@10
    JMP   .loop@3_break
 .lb_skip@10:
@@ -2025,13 +1967,11 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@9
    JMP   .loop@3_continue
 .lb_skip@9:
    LDA   #<BRICK_FILL_TIMERS
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #>BRICK_FILL_TIMERS
    INY
@@ -2061,8 +2001,7 @@ handle_timers:
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$1C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1E
    STA   (FP),Y
    STA   DPTR+1
@@ -2109,8 +2048,6 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@21
    SEC
    LDA   SSP
@@ -2181,8 +2118,6 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@22
    LDY   #$21
    LDA   (FP),Y
@@ -2207,11 +2142,9 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@22
    LDA   #$00
-   INY
+   LDY   #$36
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2226,8 +2159,6 @@ handle_timers:
 .or_end@23:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@8
    JMP   .if_end@24
 .lb_skip@8:
@@ -2254,11 +2185,9 @@ handle_timers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .cond_else@25
    LDA   #$37
-   INY
+   LDY   #$3C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2266,7 +2195,7 @@ handle_timers:
    JMP   .cond_end@26
 .cond_else@25:
    LDA   #$38
-   INY
+   LDY   #$3C
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2325,8 +2254,7 @@ handle_timers:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$3F
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$01
    STA   (SSP),Y
    LDY   #$43

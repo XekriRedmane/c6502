@@ -43,13 +43,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@2
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA
@@ -75,16 +71,12 @@ main:
    PLA
    RTS
 .cmp_true@2:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@4
    LDX   #$00
    LDA   #$02
@@ -113,16 +105,12 @@ main:
    PLA
    RTS
 .cmp_true@4:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@6
    LDX   #$00
    LDA   #$03
@@ -151,16 +139,12 @@ main:
    PLA
    RTS
 .cmp_true@6:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@8
    LDX   #$00
    LDA   #$04
@@ -189,16 +173,12 @@ main:
    PLA
    RTS
 .cmp_true@8:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@10
    LDX   #$00
    LDA   #$05
@@ -227,16 +207,12 @@ main:
    PLA
    RTS
 .cmp_true@10:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06

@@ -429,26 +429,14 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .vthread@0:
-   LDA   #$FF
-.sx_neg@16:
-   TAY
-   STA   __local_check__0
-   EOR   #$FF
-   STA   __local_check__3
-   LDA   #$FF
-   EOR   #$7F
-   STA   __local_check__2
-   TYA
-   EOR   #$3F
-   STA   __local_check__1
    LDA   __zpabi_check__v5_0
-   CMP   __local_check__3
+   CMP   #$00
    LDA   __zpabi_check__v5_1
-   SBC   __local_check__2
+   SBC   #$80
    LDA   __zpabi_check__v5_2
-   SBC   __local_check__1
+   SBC   #$C0
    LDA   __zpabi_check__v5_3
-   SBC   __local_check__0
+   SBC   #$FF
    BCC   .if_end@17
    LDA   __local_check__fail_0
    ORA   #$20

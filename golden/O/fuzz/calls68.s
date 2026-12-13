@@ -891,13 +891,12 @@ f0:
    STA   __local_f0__l0_0
    LDA   #$00
    EOR   __local_f0__pc
+   STA   __local_f0__pc
    JMP   .cond_end@3
 .cond_else@2:
    LDA   #$05
    STA   __local_f0__l0_0
-   LDA   #$00
 .cond_end@3:
-   STA   __local_f0__pc
    LDA   __local_f0__p0_0
    CLC
    ADC   __local_f0__l0_0

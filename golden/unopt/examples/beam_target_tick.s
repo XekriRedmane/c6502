@@ -52,8 +52,6 @@ beam_target_tick:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .if_end@0
 .lb_skip@2:
@@ -122,9 +120,8 @@ beam_target_tick:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0A
+   INY
    STA   (SSP),Y
    JSR   snd_delay_up
 .if_end@0:
@@ -141,15 +138,11 @@ beam_target_tick:
    AND   #$80
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_end@1
 .lb_skip@1:
@@ -165,19 +158,15 @@ beam_target_tick:
    AND   #$0F
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$1A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$00
+   LDY   #$1A
+   STA   (FP),Y
    LDA   beam_y
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -219,11 +208,9 @@ beam_target_tick:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDA   #$00
-   INY
+   LDY   #$27
    STA   (FP),Y
    STA   beam_state
 
@@ -257,10 +244,9 @@ beam_target_tick:
    ADC   #$02
    LDY   #$2A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$2B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -280,13 +266,11 @@ beam_target_tick:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$10
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0A
+   INY
    STA   (SSP),Y
    JSR   snd_delay_down
 
@@ -330,8 +314,6 @@ beam_target_tick:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .if_end@3
 .lb_skip@0:
@@ -363,10 +345,9 @@ beam_target_tick:
    ADC   #$01
    LDY   #$3A
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$3B
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -402,8 +383,6 @@ beam_target_tick:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDY   #$12
    LDA   (FP),Y
@@ -417,9 +396,8 @@ beam_target_tick:
    ORA   #$F0
    LDY   #$46
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$47
+   LDA   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -457,10 +435,9 @@ beam_target_tick:
    SBC   #$02
    LDY   #$4B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$4C
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -480,13 +457,11 @@ beam_target_tick:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   DEY
-   LDA   (FP),Y
+   LDA   #$10
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$4F
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$0A
+   INY
    STA   (SSP),Y
    JSR   snd_delay_up
 
@@ -530,8 +505,6 @@ beam_target_tick:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDY   #$5B
    LDA   (FP),Y

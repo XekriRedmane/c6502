@@ -35,9 +35,7 @@ __local_f1__0	EQU	$8C
 __local_f0__2	EQU	$8D
 __local_f0__3	EQU	$8E
 __local_f0__4	EQU	$8F
-__local_f1__3	EQU	$8F
 __local_f0__5	EQU	$90
-__local_f1__4	EQU	$90
 __local_f0__6	EQU	$91
 __local_f1__5	EQU	$91
 __local_f0__7	EQU	$92
@@ -671,12 +669,6 @@ f1:
    LDA   g1
    EOR   #$FF
    STA   __local_f1__5
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_f1__4
-.sx_neg@32:
-.sx_done@33:
-   STA   __local_f1__3
    LDA   #$02
    SEC
    SBC   __local_f1__11
@@ -692,9 +684,8 @@ f1:
    STA   __zpabi_f2__p2
    LDA   __local_f1__5
    STA   __zpabi_f2__p0_0
-   LDA   __local_f1__4
+   LDA   #$FF
    STA   __zpabi_f2__p0_1
-   LDA   __local_f1__3
    STA   __zpabi_f2__p0_2
    STA   __zpabi_f2__p0_3
    STA   __zpabi_f2__p0_4

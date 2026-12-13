@@ -51,13 +51,11 @@ clear_page1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@1_break
 .lb_skip@1:
    LDA   #$00
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDY   #$02
    LDA   (FP),Y
@@ -99,8 +97,7 @@ clear_page1:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$0E
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$10
    STA   (FP),Y
    STA   DPTR+1
@@ -151,9 +148,8 @@ clear_page1:
    LDY   #$01
    LDA   (FP),Y
    STA   (SSP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   interlace_fill_p1
    LDY   #$01
@@ -187,8 +183,6 @@ clear_page1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@0_break
    LDY   #$01
    LDA   (FP),Y
@@ -220,9 +214,8 @@ clear_page1:
    LDY   #$22
    STA   (FP),Y
    LDA   TEXT_STRIP_SRC+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$23
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -255,8 +248,6 @@ clear_page1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@3_break
 .lb_skip@0:
@@ -300,8 +291,7 @@ clear_page1:
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$31
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$33
    STA   (FP),Y
    STA   DPTR+1
@@ -361,8 +351,6 @@ clear_page1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@2_break
    LDY   #$1F
    LDA   (FP),Y

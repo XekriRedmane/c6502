@@ -35,8 +35,6 @@ main:
 .if_end@0:
    LDA   #$04
    STA   a
-   LDA   #$00
-   STA   a+1
    JSR   return_a
    CLC
    ADC   #$03

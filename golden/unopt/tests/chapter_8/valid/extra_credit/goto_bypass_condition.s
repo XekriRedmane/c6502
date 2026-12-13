@@ -67,8 +67,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .main@while_start
    LDA   #$00
    BNE   .loop@0_start

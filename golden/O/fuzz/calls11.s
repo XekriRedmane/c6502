@@ -756,7 +756,6 @@ f0:
 .and_end@15:
    AND   g0
    STA   __local_f0__r_0
-   STY   __local_f0__r_1
    LDA   __local_f0__0
    CMP   g2
    BNE   .cmp_true@15
@@ -794,7 +793,7 @@ f0:
    LDA   __local_f0__r_0
    LDY   #$00
    STA   (__local_f0__1),Y
-   LDA   __local_f0__r_1
+   LDA   #$00
    INY
    STA   (__local_f0__1),Y
    INY

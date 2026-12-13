@@ -30,7 +30,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .main@target
+   JMP   .cmp_true@1
 .loop@0_start:
    CMP   #$0A
    LDY   #$02
@@ -49,19 +49,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
-.main@target:
-   LDY   #$02
-   LDA   (FP),Y
-   BNE   .thread@0
-   DEY
-   LDA   (FP),Y
-   BEQ   .cmp_true@1
-.thread@0:
    LDA   #$00
-   JMP   .cmp_end@2
+   BNE   .cmp_end@2
 .cmp_true@1:
    LDA   #$01
 .cmp_end@2:
@@ -70,13 +60,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@0
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

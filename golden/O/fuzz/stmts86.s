@@ -455,41 +455,6 @@ f27:
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
-.f27@rot@0:
-   LDA   g2
-   SEC
-   SBC   #$FF
-   STA   __local_f27__0
-   LDA   __local_f27__2
-   BEQ   .if_else@7
-   LDA   __local_f27__0
-   AND   #$05
-   ORA   #$01
-   LDX   #$00
-   RTS
-.if_else@7:
-   LDA   ga6+2
-   EOR   #$03
-   STA   ga6+2
-   SEC
-   SBC   __local_f27__2
-   STA   g3
-   LDA   #$00
-   STA   g3+1
-   STA   g3+2
-   STA   g3+3
-   LDX   __local_f27__2
-.loop@6_continue:
-   TXA
-   CLC
-   ADC   #$01
-   STA   __local_f27__2
-   CPX   #$04
-   BCC   .f27@rot@0
-.vthread@1:
-   LDA   #$00
-   TAX
-   RTS
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
@@ -557,7 +522,23 @@ f27:
 .and_end@5:
    JSR   f18@run5
    LDX   #$00
-   JMP   .loop@6_continue
+.loop@6_continue:
+   INX
+   STX   __local_f27__2
+   LDA   g2
+   SEC
+   SBC   #$FF
+   STA   __local_f27__0
+   LDA   #$01
+   LDA   __local_f27__0
+   AND   #$05
+   ORA   #$01
+   LDX   #$00
+   RTS
+.vthread@1:
+   LDA   #$00
+   TAX
+   RTS
 
 main:
    SUBROUTINE

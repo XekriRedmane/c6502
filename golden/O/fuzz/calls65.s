@@ -87,17 +87,6 @@ f5:
    DEX
    BNE   .shift_loop@2
 .shift_done@3:
-   LDA   __local_f5__0
-   AND   #$07
-   TAX
-   BEQ   .shift_done@5
-.shift_loop@4:
-   LDA   __local_f5__2
-   ASL
-   ROR   __local_f5__2
-   ROR   __local_f5__p0
-   DEX
-   BNE   .shift_loop@4
 .shift_done@5:
    LDA   __local_f5__2
    BMI   .sx_neg@6

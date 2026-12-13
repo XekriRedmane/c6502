@@ -50,10 +50,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
    LDA   #$03
    CMP   #$01
@@ -68,11 +65,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .default@4
+   ORA   #$00
+   BNE   .case@3
    LDA   #$03
    CMP   #$03
    BEQ   .cmp_true@4
@@ -86,15 +80,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@3
    JMP   .default@4
 .case@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -159,7 +149,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@6
    LDA   #$04
    CMP   #$04
@@ -174,15 +164,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@7
    JMP   .default@8
 .case@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -208,7 +194,6 @@ main:
    PLA
    RTS
 .case@7:
-   LDA   #$01
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -249,12 +234,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .default@12
    LDA   #$01
+   BEQ   .default@12
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -289,17 +270,8 @@ main:
    PLA
    RTS
 .loop@10_break:
-   LDY   #$01
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@5
-   INY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@5
    LDA   #$01
+   BEQ   .and_false@5
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -313,18 +285,9 @@ main:
    INY
    STA   (FP),Y
 .and_end@6:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@3
-   LDY   #$05
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@3
    LDA   #$01
-   LDY   #$1B
+   BEQ   .and_false@3
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -332,14 +295,13 @@ main:
    JMP   .and_end@4
 .and_false@3:
    LDA   #$00
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_end@4:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
 
    ; epilogue
    PHA
@@ -352,7 +314,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY

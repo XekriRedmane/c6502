@@ -37,10 +37,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@1
    LDA   #$04
    CMP   #$04
@@ -55,15 +52,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BNE   .case@2
    JMP   .switch@0_break
 .case@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -116,8 +109,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@3_break
    LDY   #$07
    LDA   (FP),Y

@@ -191,15 +191,11 @@ f4:
    INY
    LDA   (__zpabi_f4__pp_0),Y
    ADC   __zpabi_f4__p1_1
+   STA   __zpabi_f5__p1_1
    STA   (__zpabi_f4__pp_0),Y
    LDA   __zpabi_f5__p1_0
    DEY
    STA   (__zpabi_f4__pp_0),Y
-   LDA   (__zpabi_f4__pp_0),Y
-   STA   __zpabi_f5__p1_0
-   INY
-   LDA   (__zpabi_f4__pp_0),Y
-   STA   __zpabi_f5__p1_1
    LDA   g0
    EOR   __zpabi_f5__p1_0
    STA   __zpabi_f5__p1_0

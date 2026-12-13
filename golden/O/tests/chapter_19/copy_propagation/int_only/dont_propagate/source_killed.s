@@ -26,20 +26,10 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__y_0
    CMP   #$0A
-   BEQ   .if_end@0
+   BEQ   .if_end@1
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
-   RTS
-.if_end@0:
-   LDA   x+1
-   BNE   .jcmp_skip@1
-   LDA   x
-   CMP   #$04
-   BEQ   .if_end@1
-.jcmp_skip@1:
-   LDX   #$00
-   LDA   #$02
    RTS
 .if_end@1:
    LDX   #$00

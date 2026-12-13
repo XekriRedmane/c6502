@@ -344,18 +344,15 @@ check:
    BNE   .shift_loop@10
 .shift_done@11:
    LDA   __local_check__2
-   CMP   __local_check__0
    BEQ   .check@asm_ssa_block@2
 .xjump@0:
-   LDA   #$00
-   BEQ   .if_end@14
+   BNE   .if_end@14
 .check@asm_ssa_block@2:
    LDA   HARGS+1
-   CMP   __local_check__fail
    BNE   .xjump@0
    LDA   #$01
-.if_end@14:
    STA   __local_check__fail
+.if_end@14:
    LDY   #$00
    LDA   v2
    STA   __local_check__0

@@ -54,9 +54,8 @@ return_in_mem:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$01
+   LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
    LDA   (FP),Y
@@ -99,8 +98,7 @@ return_in_mem:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$13
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$14
@@ -144,8 +142,7 @@ return_in_mem:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$19
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$1A

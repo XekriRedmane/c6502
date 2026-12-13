@@ -66,13 +66,11 @@ validate_struct_param:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    CLC
    LDA   FP
    ADC   #$13
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -119,11 +117,9 @@ validate_struct_param:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -138,8 +134,6 @@ validate_struct_param:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    TXA
@@ -155,7 +149,7 @@ validate_struct_param:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -182,7 +176,7 @@ validate_struct_param:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY

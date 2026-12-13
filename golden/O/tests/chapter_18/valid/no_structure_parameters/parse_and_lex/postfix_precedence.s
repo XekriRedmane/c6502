@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__array_20	EQU	$81
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__array_21,__local_main__array_20 indirect=false in_cycle=false
@@ -13,19 +12,12 @@ __local_main__array_20	EQU	$81
 main:
    SUBROUTINE
 
-   LDA   #$00
-   SEC
-   SBC   #$0B
-   STA   __local_main__array_20
+   CLC
    LDA   #$00
    SBC   #$00
    SEC
-   LDA   __local_main__array_20
-   CMP   #$F5
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@1
+   LDA   #$F5
+   SEC
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:

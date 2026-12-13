@@ -843,7 +843,6 @@ return_has_dbl_struct:
    STX   __local_return_has_dbl_struct__1
    LDY   #$00
    TYA
-   TAX
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
@@ -862,19 +861,19 @@ return_has_dbl_struct:
    LDA   #$40
    INY
    STA   (__local_return_has_dbl_struct__0),Y
-   TXA
+   LDA   #$00
    INY
    STA   (__local_return_has_dbl_struct__0),Y
-   LDY   #$0C
+   INY
    STA   (__local_return_has_dbl_struct__0),Y
-   LDY   #$09
+   INY
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$85
-   LDY   #$0D
+   INY
    STA   (__local_return_has_dbl_struct__0),Y
    LDA   #$BA
    INY

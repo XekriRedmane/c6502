@@ -367,6 +367,7 @@ check:
    STA   __local_check__0
    LDA   v4
    AND   v2
+   STY   __local_check__r_1
    EOR   #$FF
    CLC
    ADC   __local_check__3
@@ -401,10 +402,7 @@ check:
    LDA   v1
    AND   v4
    TAX
-   LDA   #$00
-   STA   __local_check__r_1
-   STA   __local_check__r_0
-   CPX   #$00
+   STY   __local_check__r_0
    BEQ   .shift_done@12
 .shift_loop@11:
    ASL   __local_check__r_1
@@ -412,25 +410,8 @@ check:
    DEX
    BNE   .shift_loop@11
 .shift_done@12:
-   LDA   __local_check__r_0
-   BMI   .sx_neg@13
    TYA
-   BEQ   .sx_done@14
-.sx_neg@13:
-   LDA   #$FF
-.sx_done@14:
-   STA   __local_check__r_2
-   STA   __local_check__r_3
-   LDA   __local_check__r_1
-   ORA   __local_check__r_0
-   ORA   __local_check__r_2
-   ORA   __local_check__r_3
-   BEQ   .if_end@21
-   LDA   __local_check__fail
-   ORA   #$80
-   STA   __local_check__fail
 .if_end@21:
-   TYA
    LDA   __local_check__fail
    RTS
 

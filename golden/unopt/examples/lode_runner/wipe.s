@@ -205,8 +205,6 @@ div_by_7:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
@@ -249,8 +247,6 @@ div_by_7:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDY   #$05
    LDA   (FP),Y
@@ -315,10 +311,9 @@ div_by_7:
    SBC   #$05
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$21
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -452,11 +447,9 @@ step_right:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$00
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
@@ -473,8 +466,7 @@ step_right:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$10
@@ -580,11 +572,9 @@ step_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@3
    LDA   #$06
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
@@ -601,8 +591,7 @@ step_left:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$13
@@ -720,8 +709,7 @@ draw_wipe_block:
    DEY
    LDA   (FP),Y
    CMP   #$28
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@6
    EOR   #$80
@@ -730,15 +718,13 @@ draw_wipe_block:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
 
    ; epilogue
@@ -760,7 +746,7 @@ draw_wipe_block:
    RTS
 .if_end@4:
    LDA   wipe_dir
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
@@ -780,8 +766,6 @@ draw_wipe_block:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .if_else@6
 .lb_skip@1:
@@ -807,8 +791,7 @@ draw_wipe_block:
    STA   (FP),Y
    LDY   #$41
    LDA   (FP),Y
-   LDY   #$0C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0E
    STA   (FP),Y
    STA   DPTR+1
@@ -869,15 +852,10 @@ draw_wipe_block:
    AND   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
-   AND   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$1D
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -913,8 +891,7 @@ draw_wipe_block:
    STA   (FP),Y
    LDY   #$41
    LDA   (FP),Y
-   LDY   #$20
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$22
    STA   (FP),Y
    STA   DPTR+1
@@ -944,11 +921,8 @@ draw_wipe_block:
    LDA   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   CLC
-   ADC   #$20
-   LDY   #$28
+   LDA   #$20
+   INY
    STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
@@ -959,8 +933,7 @@ draw_wipe_block:
    STA   (FP),Y
    LDY   #$41
    LDA   (FP),Y
-   LDY   #$28
-   ADC   (FP),Y
+   ADC   #$20
    LDY   #$2A
    STA   (FP),Y
    STA   DPTR+1
@@ -1019,11 +992,8 @@ draw_wipe_block:
    AND   (FP),Y
    LDY   #$37
    STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$36
-   AND   (FP),Y
-   LDY   #$38
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
@@ -1123,8 +1093,6 @@ draw_wipe_row:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
 
    ; epilogue
@@ -1163,9 +1131,8 @@ draw_wipe_row:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$20
+   INY
    STA   (SSP),Y
    JSR   row_to_addr
    LDY   #$07
@@ -1532,9 +1499,8 @@ iris_wipe_step:
    LDY   #$0E
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$0F
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1562,9 +1528,8 @@ iris_wipe_step:
    LDY   #$12
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$13
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1586,9 +1551,8 @@ iris_wipe_step:
    LDY   #$16
    STA   (FP),Y
    LDA   #$00
-   DEY
-   SBC   (FP),Y
-   LDY   #$17
+   SBC   #$00
+   INY
    STA   (FP),Y
    LDA   #<col_minus_x
    INY
@@ -1744,9 +1708,8 @@ iris_wipe_step:
    LDY   #$2E
    STA   (FP),Y
    LDA   #$00
-   DEY
-   ADC   (FP),Y
-   LDY   #$2F
+   ADC   #$00
+   INY
    STA   (FP),Y
    LDA   #<col_plus_x
    INY
@@ -1797,10 +1760,8 @@ iris_wipe_step:
    LDA   (FP),Y
    LDY   #$32
    CMP   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$33
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@9
    EOR   #$80
 .cmp_novf@9:
@@ -1814,8 +1775,6 @@ iris_wipe_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
 
    ; epilogue
@@ -1868,8 +1827,6 @@ iris_wipe_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
 
    ; epilogue
@@ -1902,8 +1859,6 @@ iris_wipe_step:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@11
    LDY   #$03
    LDA   (FP),Y
@@ -1982,11 +1937,9 @@ iris_wipe_step:
    SBC   (FP),Y
    LDY   #$4C
    STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$4B
-   SBC   (FP),Y
-   LDY   #$4D
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2276,11 +2229,9 @@ iris_wipe:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@12
    LDA   #$00
-   INY
+   LDY   #$05
    STA   (FP),Y
    STA   wipe_dir
    LDA   #$AA
@@ -2329,8 +2280,6 @@ iris_wipe:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@2_start
 .if_end@12:
    LDA   #$01
@@ -2389,8 +2338,6 @@ iris_wipe:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@3_start
 
    ; epilogue
@@ -2401,7 +2348,7 @@ iris_wipe:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$15
    LDA   (FP),Y
    TAX
    INY
@@ -2446,8 +2393,7 @@ show_anim_line:
    DEY
    LDA   (FP),Y
    CMP   #$5F
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@18
    EOR   #$80
@@ -2455,20 +2401,18 @@ show_anim_line:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@4
+   BNE   .lb_skip@3
    JMP   .loop@4_break
-.lb_skip@4:
+.lb_skip@3:
    LDA   #$20
-   INY
+   LDY   #$06
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2480,9 +2424,8 @@ show_anim_line:
    LDA   GAME_ROWNUM
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$20
+   INY
    STA   (SSP),Y
    JSR   row_to_addr
    LDY   #$07
@@ -2578,8 +2521,7 @@ show_anim_line:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$19
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1B
    STA   (FP),Y
    LDY   #$1D
@@ -2602,8 +2544,7 @@ show_anim_line:
    DEY
    LDA   (FP),Y
    CMP   #$0E
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@19
    EOR   #$80
@@ -2611,18 +2552,16 @@ show_anim_line:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$22
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .loop@5_break
-.lb_skip@3:
+.lb_skip@2:
    LDY   #$1F
    LDA   (FP),Y
    LDY   #$24
@@ -2639,8 +2578,7 @@ show_anim_line:
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
-   LDY   #$25
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$27
    STA   (FP),Y
    STA   DPTR+1
@@ -2667,8 +2605,7 @@ show_anim_line:
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
-   LDY   #$2A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2C
    STA   (FP),Y
    STA   DPTR+1
@@ -2731,8 +2668,6 @@ show_anim_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@6_keep1_break
 .keep@1_lo:
 .loop@7_keep2_start:
@@ -2791,13 +2726,9 @@ show_anim_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@2
-   JMP   .and_false@15
-.lb_skip@2:
+   BEQ   .and_false@15
    LDA   BUTN1
-   INY
+   LDY   #$41
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2809,18 +2740,14 @@ show_anim_line:
    AND   #$80
    LDY   #$44
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$45
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@17
    LDA   BUTN0
-   INY
+   LDY   #$46
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2832,18 +2759,14 @@ show_anim_line:
    AND   #$80
    LDY   #$49
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$4A
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@17
    LDA   #$00
-   INY
+   LDY   #$4B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2858,11 +2781,9 @@ show_anim_line:
 .or_end@18:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@15
    LDA   #$01
-   INY
+   LDY   #$4D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2877,11 +2798,9 @@ show_anim_line:
 .and_end@16:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@13
    LDA   KBD
-   INY
+   LDY   #$4F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2893,18 +2812,14 @@ show_anim_line:
    AND   #$80
    LDY   #$52
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDA   #$00
-   LDY   #$53
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@13
    LDA   #$00
-   INY
+   LDY   #$54
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2919,11 +2834,9 @@ show_anim_line:
 .or_end@14:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDA   KBD
-   INY
+   LDY   #$56
    STA   (FP),Y
    STA   game_over_key
    STA   KBDSTRB
@@ -3012,8 +2925,7 @@ spinning_game_over:
    DEY
    LDA   (FP),Y
    CMP   #$14
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@24
    EOR   #$80
@@ -3021,18 +2933,16 @@ spinning_game_over:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@6
    JMP   .loop@9_break
-.lb_skip@7:
+.lb_skip@6:
    LDY   #$03
    LDA   (FP),Y
    LDY   #$08
@@ -3121,8 +3031,7 @@ spinning_game_over:
    DEY
    LDA   (FP),Y
    CMP   #$64
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@25
    EOR   #$80
@@ -3130,20 +3039,18 @@ spinning_game_over:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@5
    JMP   .loop@8_start
-.lb_skip@6:
+.lb_skip@5:
    LDA   #$00
-   INY
+   LDY   #$15
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3156,8 +3063,7 @@ spinning_game_over:
    DEY
    LDA   (FP),Y
    CMP   #$06
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@26
    EOR   #$80
@@ -3165,18 +3071,16 @@ spinning_game_over:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@5
+   BNE   .lb_skip@4
    JMP   .loop@10_break
-.lb_skip@5:
+.lb_skip@4:
    LDY   #$16
    LDA   (FP),Y
    LDY   #$1B

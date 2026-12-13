@@ -429,11 +429,10 @@ main:
    LDA   z7
    AND   #$81
    STA   z7
-   LDA   #$00
-   STA   z7+1
-   ORA   z7
-   BEQ   .if_end@1
    LDY   #$00
+   STY   z7+1
+   ORA   #$00
+   BEQ   .if_end@1
    LDA   (gp10),Y
    STA   __local_main__0
    INY

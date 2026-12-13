@@ -359,8 +359,7 @@ hrcg_row_address:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$1C
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$1E
    STA   (FP),Y
    LDY   #$32
@@ -385,8 +384,7 @@ hrcg_row_address:
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
-   LDY   #$22
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$24
    STA   (FP),Y
    DEY
@@ -417,16 +415,10 @@ hrcg_row_address:
    LDA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$2B
-   ORA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
-   LDY   #$2C
-   ORA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
    TAX
@@ -493,7 +485,7 @@ hrcg_fill_line:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   (FP),Y
+   LDA   #$00
    INY
    STA   (SSP),Y
    JSR   hrcg_row_address
@@ -522,8 +514,7 @@ hrcg_fill_line:
    DEY
    LDA   (FP),Y
    CMP   #$08
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
@@ -531,15 +522,13 @@ hrcg_fill_line:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$0A
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@1
    JMP   .loop@0_break
 .lb_skip@1:
@@ -578,8 +567,7 @@ hrcg_fill_line:
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   LDY   #$11
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$13
    STA   (FP),Y
    STA   DPTR+1
@@ -613,30 +601,26 @@ hrcg_fill_line:
    LDA   (FP),Y
    LDY   #$17
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$18
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@1
    EOR   #$80
 .cmp_novf@1:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@1_start
 .lb_skip@0:
    LDA   HRCG_SCAN_LINE
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDA   HRCG_SCAN_LINE+1
    INY
@@ -758,25 +742,21 @@ hrcg_clear_from:
    LDA   (FP),Y
    LDY   #$05
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$06
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@2_start
 
    ; epilogue
@@ -787,7 +767,7 @@ hrcg_clear_from:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -834,10 +814,9 @@ hrcg_scroll_up:
    ADC   #$01
    LDY   #$04
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   WNDBTM
    INY
@@ -851,28 +830,25 @@ hrcg_scroll_up:
    CMP   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$07
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
 .cmp_novf@3:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    JMP   .loop@3_break
 .lb_skip@4:
    LDA   #$00
-   INY
+   LDY   #$0A
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -884,9 +860,8 @@ hrcg_scroll_up:
    LDY   #$01
    LDA   (FP),Y
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   hrcg_row_address
    LDY   #$0B
@@ -913,10 +888,9 @@ hrcg_scroll_up:
    ADC   #$01
    LDY   #$11
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -936,9 +910,8 @@ hrcg_scroll_up:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   hrcg_row_address
    LDY   #$15
@@ -966,8 +939,7 @@ hrcg_scroll_up:
    DEY
    LDA   (FP),Y
    CMP   #$08
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@4
    EOR   #$80
@@ -975,20 +947,18 @@ hrcg_scroll_up:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .loop@4_break
 .lb_skip@3:
    LDA   #$00
-   INY
+   LDY   #$1F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1008,25 +978,21 @@ hrcg_scroll_up:
    LDA   (FP),Y
    LDY   #$23
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@5
    EOR   #$80
 .cmp_novf@5:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@2
    JMP   .loop@5_break
 .lb_skip@2:
@@ -1046,8 +1012,7 @@ hrcg_scroll_up:
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
-   LDY   #$28
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2A
    STA   (FP),Y
    STA   DPTR+1
@@ -1074,8 +1039,7 @@ hrcg_scroll_up:
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
-   LDY   #$2D
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2F
    STA   (FP),Y
    STA   DPTR+1
@@ -1184,10 +1148,9 @@ hrcg_scroll_up:
    SBC   #$01
    LDY   #$40
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$41
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1207,9 +1170,8 @@ hrcg_scroll_up:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   hrcg_fill_line
 
@@ -1274,32 +1236,28 @@ hrcg_line_feed:
    LDA   (FP),Y
    LDY   #$04
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@6
    EOR   #$80
 .cmp_novf@6:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@1
    LDA   TEXT_ROW
    JSR   VTABZ
    JMP   .if_end@0
 .if_else@1:
    LDA   #<hrcg
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #>hrcg
    INY
@@ -1404,25 +1362,21 @@ hrcg_advance_cursor:
    LDA   (FP),Y
    LDY   #$04
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$05
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@7
    EOR   #$80
 .cmp_novf@7:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
 
    ; epilogue
@@ -1444,7 +1398,7 @@ hrcg_advance_cursor:
    RTS
 .if_end@4:
    LDA   #$00
-   INY
+   LDY   #$08
    STA   (FP),Y
    STA   TEXT_COL
    JSR   hrcg_line_feed
@@ -1502,10 +1456,9 @@ hrcg_draw_char:
    SBC   #$20
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$04
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1550,8 +1503,7 @@ hrcg_draw_char:
    DEY
    LDA   (FP),Y
    CMP   #$41
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@8
    EOR   #$80
@@ -1560,18 +1512,16 @@ hrcg_draw_char:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@7
    LDA   #$01
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1586,8 +1536,6 @@ hrcg_draw_char:
 .and_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@5
    LDY   #$4B
    LDA   (FP),Y
@@ -1600,8 +1548,7 @@ hrcg_draw_char:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@9
    EOR   #$80
 .cmp_novf@9:
@@ -1609,18 +1556,16 @@ hrcg_draw_char:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$14
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@5
    LDA   #$01
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1635,8 +1580,6 @@ hrcg_draw_char:
 .and_end@6:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDY   #$4B
    LDA   (FP),Y
@@ -1746,9 +1689,8 @@ hrcg_draw_char:
    LDY   #$2C
    STA   (FP),Y
    LDA   BASL+1
-   DEY
-   ADC   (FP),Y
-   LDY   #$2D
+   ADC   #$00
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1772,8 +1714,7 @@ hrcg_draw_char:
    DEY
    LDA   (FP),Y
    CMP   #$08
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@10
    EOR   #$80
@@ -1781,15 +1722,13 @@ hrcg_draw_char:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@5
    JMP   .loop@6_break
 .lb_skip@5:
@@ -1809,8 +1748,7 @@ hrcg_draw_char:
    STA   (FP),Y
    LDY   #$25
    LDA   (FP),Y
-   LDY   #$35
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$37
    STA   (FP),Y
    STA   DPTR+1
@@ -1851,15 +1789,10 @@ hrcg_draw_char:
    EOR   (FP),Y
    LDY   #$40
    STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$3F
-   EOR   (FP),Y
-   LDY   #$41
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$42
+   STA   (FP),Y
+   LDA   #$00
+   DEY
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
@@ -1960,8 +1893,7 @@ hrcg_select_font:
    DEY
    LDA   (FP),Y
    CMP   #$31
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@11
    EOR   #$80
@@ -1970,15 +1902,13 @@ hrcg_select_font:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDY   #$21
    LDA   (FP),Y
@@ -1991,8 +1921,7 @@ hrcg_select_font:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@12
    EOR   #$80
 .cmp_novf@12:
@@ -2000,18 +1929,16 @@ hrcg_select_font:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .and_false@10
    LDA   #$01
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2026,13 +1953,11 @@ hrcg_select_font:
 .and_end@11:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@6
    JMP   .if_else@13
 .lb_skip@6:
    LDA   #<FONT_DATA
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>FONT_DATA
    INY
@@ -2050,10 +1975,9 @@ hrcg_select_font:
    SBC   #$31
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    STA   HARGS+1
    DEY
@@ -2205,15 +2129,13 @@ hrcg_save:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .lb_skip@8
+   BNE   .lb_skip@7
    JMP   .if_end@14
-.lb_skip@8:
+.lb_skip@7:
    LDA   #$01
    STA   hrcg_saved_valid
    LDA   #$05
-   INY
+   LDY   #$03
    STA   (FP),Y
 .copy@15:
    SEC
@@ -2240,8 +2162,7 @@ hrcg_save:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$05
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$09
    STA   (FP),Y
    STA   DPTR+1
@@ -2267,8 +2188,7 @@ hrcg_save:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$05
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0E
    STA   (FP),Y
    STA   DPTR+1
@@ -2281,9 +2201,7 @@ hrcg_save:
    STA   (DPTR),Y
    LDY   #$03
    LDA   (FP),Y
-   BEQ   .lb_skip@7
-   JMP   .copy@15
-.lb_skip@7:
+   BNE   .copy@15
 .if_end@14:
    LDA   TEXT_COL
    STA   hrcg_saved_ch
@@ -2351,10 +2269,8 @@ hrcg_restore_column:
    LDA   (FP),Y
    LDY   #$02
    CMP   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$03
-   SBC   (FP),Y
+   LDA   #$00
+   SBC   #$00
    BVC   .cmp_novf@15
    EOR   #$80
 .cmp_novf@15:
@@ -2369,8 +2285,6 @@ hrcg_restore_column:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    JSR   hrcg_line_feed
 .if_end@16:
@@ -2429,8 +2343,6 @@ hrcg_restore:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
 
    ; epilogue
@@ -2452,7 +2364,7 @@ hrcg_restore:
    RTS
 .if_end@17:
    LDA   #$05
-   INY
+   LDY   #$03
    STA   (FP),Y
 .copy@18:
    SEC
@@ -2479,8 +2391,7 @@ hrcg_restore:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$05
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$09
    STA   (FP),Y
    STA   DPTR+1
@@ -2506,8 +2417,7 @@ hrcg_restore:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$05
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$0E
    STA   (FP),Y
    STA   DPTR+1
@@ -2520,9 +2430,7 @@ hrcg_restore:
    STA   (DPTR),Y
    LDY   #$03
    LDA   (FP),Y
-   BEQ   .lb_skip@9
-   JMP   .copy@18
-.lb_skip@9:
+   BNE   .copy@18
    LDA   #$00
    STA   hrcg_saved_valid
    LDY   #$0F
@@ -2590,11 +2498,9 @@ hrcg_set_top_left:
    ADC   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2610,8 +2516,7 @@ hrcg_set_top_left:
    DEY
    LDA   (FP),Y
    CMP   #$28
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@18
    EOR   #$80
@@ -2620,18 +2525,16 @@ hrcg_set_top_left:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@19
    LDA   #$27
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -2658,11 +2561,9 @@ hrcg_set_top_left:
    SBC   (FP),Y
    LDY   #$12
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
-   SBC   (FP),Y
-   LDY   #$13
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2684,8 +2585,7 @@ hrcg_set_top_left:
    DEY
    LDA   (FP),Y
    CMP   #$18
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@19
    EOR   #$80
@@ -2694,18 +2594,16 @@ hrcg_set_top_left:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@20
    LDA   #$17
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDY   #$16
    STA   (FP),Y
@@ -2727,8 +2625,6 @@ hrcg_set_top_left:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@21
    LDY   #$16
    LDA   (FP),Y
@@ -2790,8 +2686,7 @@ hrcg_shifted_control:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   LDY   #$03
-   CMP   (FP),Y
+   CMP   #$13
    BEQ   .cmp_true@22
    LDA   #$00
    JMP   .cmp_end@23
@@ -2805,11 +2700,9 @@ hrcg_shifted_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@23
    LDA   #<hrcg
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #>hrcg
    INY
@@ -2848,8 +2741,7 @@ hrcg_shifted_control:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
+   CMP   #$17
    BEQ   .cmp_true@24
    LDA   #$00
    JMP   .cmp_end@25
@@ -2863,11 +2755,9 @@ hrcg_shifted_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@24
    LDA   #<hrcg
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   #>hrcg
    INY
@@ -2956,11 +2846,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@21
+   BEQ   .lb_skip@19
    JMP   .case@8
-.lb_skip@21:
+.lb_skip@19:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$02
@@ -2977,11 +2865,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@20
+   BEQ   .lb_skip@18
    JMP   .case@9
-.lb_skip@20:
+.lb_skip@18:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$03
@@ -2998,11 +2884,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@19
+   BEQ   .lb_skip@17
    JMP   .case@10
-.lb_skip@19:
+.lb_skip@17:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$04
@@ -3019,11 +2903,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@18
+   BEQ   .lb_skip@16
    JMP   .case@11
-.lb_skip@18:
+.lb_skip@16:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$06
@@ -3040,11 +2922,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@17
+   BEQ   .lb_skip@15
    JMP   .case@12
-.lb_skip@17:
+.lb_skip@15:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$09
@@ -3061,11 +2941,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@16
+   BEQ   .lb_skip@14
    JMP   .case@13
-.lb_skip@16:
+.lb_skip@14:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0B
@@ -3082,11 +2960,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@15
+   BEQ   .lb_skip@13
    JMP   .case@14
-.lb_skip@15:
+.lb_skip@13:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0C
@@ -3103,11 +2979,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@14
+   BEQ   .lb_skip@12
    JMP   .case@15
-.lb_skip@14:
+.lb_skip@12:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0E
@@ -3124,11 +2998,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@13
+   BEQ   .lb_skip@11
    JMP   .case@16
-.lb_skip@13:
+.lb_skip@11:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$0F
@@ -3145,11 +3017,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@10
    JMP   .case@17
-.lb_skip@12:
+.lb_skip@10:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$10
@@ -3166,11 +3036,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@11
+   BEQ   .lb_skip@9
    JMP   .case@18
-.lb_skip@11:
+.lb_skip@9:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$16
@@ -3187,11 +3055,9 @@ hrcg_control:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@8
    JMP   .case@19
-.lb_skip@10:
+.lb_skip@8:
    JMP   .switch@7_break
 .case@8:
    LDA   #$80
@@ -3239,8 +3105,7 @@ hrcg_control:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$7F
    LDY   #$00
    STA   (DPTR),Y
    JMP   .switch@7_break
@@ -3265,6 +3130,7 @@ hrcg_control:
    STA   DPTR+1
    DEY
    LDA   (FP),Y
+.xjump@0:
    STA   DPTR
    LDA   #$00
    LDY   #$00
@@ -3309,12 +3175,7 @@ hrcg_control:
    STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   JMP   .switch@7_break
+   JMP   .xjump@0
 .case@17:
    LDA   #$40
    LDY   #$2A
@@ -3340,9 +3201,8 @@ hrcg_control:
    LDA   WNDTOP
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
    JSR   hrcg_clear_from
    JSR   HOME
@@ -3410,8 +3270,7 @@ hrcg_init:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDA   #<hrcg
@@ -3488,11 +3347,9 @@ hrcg_init:
    ADC   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$11
-   ADC   (FP),Y
-   LDY   #$15
+   LDA   #$00
+   ADC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3609,19 +3466,15 @@ hrcg_cout:
    AND   #$7F
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$00
+   LDY   #$04
+   STA   (FP),Y
    LDA   hrcg_next
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3650,8 +3503,6 @@ hrcg_cout:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@26
    SEC
    LDA   SSP
@@ -3677,8 +3528,7 @@ hrcg_cout:
    DEY
    LDA   (FP),Y
    CMP   #$20
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@52
    EOR   #$80
@@ -3687,15 +3537,13 @@ hrcg_cout:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@28
    LDY   #$07
    LDA   (FP),Y
@@ -3719,9 +3567,7 @@ hrcg_cout:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lb_skip@22
+   BEQ   .lb_skip@20
    SEC
    LDA   SSP
    SBC   #$02
@@ -3738,7 +3584,7 @@ hrcg_cout:
    LDY   #$02
    STA   (SSP),Y
    JSR   hrcg_draw_char
-.lb_skip@22:
+.lb_skip@20:
    JMP   .if_end@27
 .if_else@28:
    LDY   #$06
@@ -3751,8 +3597,7 @@ hrcg_cout:
    DEY
    LDA   (FP),Y
    CMP   #$1B
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@55
    EOR   #$80
@@ -3760,15 +3605,13 @@ hrcg_cout:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@30
    LDY   #$07
    LDA   (FP),Y
@@ -3793,8 +3636,6 @@ hrcg_cout:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_else@32
    SEC
    LDA   SSP

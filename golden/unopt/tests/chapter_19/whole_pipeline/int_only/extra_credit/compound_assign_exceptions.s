@@ -47,17 +47,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$03
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -91,17 +87,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$19
+   LDA   #$0A
+   INY
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$1A
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -270,29 +262,16 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
+   LDA   #$03
    STA   HARGS
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+1
-   INY
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   INY
-   LDA   (FP),Y
-   STA   HARGS+4
-   INY
-   LDA   (FP),Y
-   STA   HARGS+5
-   INY
-   LDA   (FP),Y
-   STA   HARGS+6
-   INY
-   LDA   (FP),Y
+   LDY   #$00
+   STY   HARGS+2
+   STY   HARGS+3
+   STY   HARGS+4
+   STY   HARGS+5
+   STY   HARGS+6
    STA   HARGS+7
    LDY   #$45
    LDA   (FP),Y
@@ -408,12 +387,9 @@ main:
    INY
    LDA   (FP),Y
    STA   HARGS+7
-   LDY   #$55
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+8
    STA   HARGS+9
-   LDY   #$57
-   LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
@@ -502,44 +478,37 @@ main:
    LDY   #$29
    LDA   (FP),Y
    CLC
-   LDY   #$65
-   ADC   (FP),Y
+   ADC   #$0A
    LDY   #$6D
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
-   LDY   #$66
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$6E
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
-   LDY   #$67
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$6F
    STA   (FP),Y
    LDY   #$2C
    LDA   (FP),Y
-   LDY   #$68
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$70
    STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
-   LDY   #$69
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$71
    STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
-   LDY   #$6A
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$72
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$6B
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$73
    STA   (FP),Y
    LDY   #$30
@@ -708,43 +677,28 @@ main:
    STA   (FP),Y
    LDY   #$10
    LDA   (FP),Y
-   LDY   #$8C
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$0F
+   DEY
    LDA   (FP),Y
-   LDY   #$8B
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$0E
+   DEY
    LDA   (FP),Y
-   LDY   #$8A
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$0D
+   DEY
    LDA   (FP),Y
-   LDY   #$89
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$0C
+   DEY
    LDA   (FP),Y
-   LDY   #$88
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$0B
+   DEY
    LDA   (FP),Y
-   LDY   #$87
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$0A
+   DEY
    LDA   (FP),Y
-   LDY   #$86
-   CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$09
+   DEY
    LDA   (FP),Y
-   LDY   #$85
-   CMP   (FP),Y
+   CMP   #$03
    BNE   .cmp_true@18
    LDA   #$00
    JMP   .cmp_end@19
@@ -758,11 +712,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDA   #$01
-   INY
+   LDY   #$8F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -783,14 +735,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$8F
-   LDA   (FP),Y
+   LDA   #$01
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -840,43 +788,28 @@ main:
    STA   (FP),Y
    LDY   #$20
    LDA   (FP),Y
-   LDY   #$9E
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
-   LDY   #$9D
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
-   LDY   #$9C
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$9B
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
-   LDY   #$9A
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
-   LDY   #$99
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$1A
+   DEY
    LDA   (FP),Y
-   LDY   #$98
-   CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$19
+   DEY
    LDA   (FP),Y
-   LDY   #$97
-   CMP   (FP),Y
+   CMP   #$0A
    BNE   .cmp_true@25
    LDA   #$00
    JMP   .cmp_end@26
@@ -890,11 +823,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDA   #$02
-   INY
+   LDY   #$A1
    STA   (FP),Y
    LDA   #$00
    INY
@@ -915,14 +846,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$A1
-   LDA   (FP),Y
+   LDA   #$02
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -990,28 +917,22 @@ main:
    BNE   .cmp_true@32
    LDY   #$2D
    LDA   (FP),Y
-   LDY   #$AD
-   CMP   (FP),Y
    BNE   .cmp_true@32
-   LDY   #$2C
+   DEY
    LDA   (FP),Y
-   LDY   #$AC
-   CMP   (FP),Y
+   CMP   #$7F
    BNE   .cmp_true@32
-   LDY   #$2B
+   DEY
    LDA   (FP),Y
-   LDY   #$AB
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@32
-   LDY   #$2A
+   DEY
    LDA   (FP),Y
-   LDY   #$AA
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@32
-   LDY   #$29
+   DEY
    LDA   (FP),Y
-   LDY   #$A9
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@32
    LDA   #$00
    JMP   .cmp_end@33
@@ -1025,11 +946,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDA   #$03
-   INY
+   LDY   #$B3
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1050,14 +969,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$B3
-   LDA   (FP),Y
+   LDA   #$03
    STA   HARGS+16
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
@@ -1100,21 +1015,16 @@ main:
    SBC   #$7F
    INY
    STA   (FP),Y
-   LDY   #$BB
-   LDA   (FP),Y
-   LDY   #$BF
+   LDA   #$01
+   INY
    STA   (FP),Y
-   LDY   #$BC
-   LDA   (FP),Y
-   LDY   #$C0
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$BD
-   LDA   (FP),Y
-   LDY   #$C1
+   INY
    STA   (FP),Y
-   LDY   #$BE
-   LDA   (FP),Y
-   LDY   #$C2
+   LDA   #$80
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@37
@@ -1208,10 +1118,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$C9
-   LDA   (FP),Y
+   LDA   #$04
    STA   HARGS+16
-   INY
+   LDY   #$CA
    LDA   (FP),Y
    STA   HARGS+17
    INY
@@ -1268,8 +1177,7 @@ main:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDY   #$D1
-   LDA   (FP),Y
+   LDA   #$00
    STA   HARGS+16
    STA   HARGS+17
 
@@ -1281,7 +1189,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$D9
+   INY
    LDA   (FP),Y
    TAX
    INY

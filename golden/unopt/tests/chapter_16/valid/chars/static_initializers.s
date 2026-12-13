@@ -46,8 +46,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -77,7 +75,7 @@ main:
    RTS
 .if_end@0:
    LDA   from_double
-   INY
+   LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
@@ -98,8 +96,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -129,7 +125,7 @@ main:
    RTS
 .if_end@1:
    LDA   from_uint
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   from_uint
    BMI   .sx_neg@4
@@ -151,13 +147,11 @@ main:
    STA   (FP),Y
    LDY   #$0A
    LDA   (FP),Y
-   LDY   #$0C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@6
-   LDY   #$09
+   DEY
    LDA   (FP),Y
-   LDY   #$0B
-   CMP   (FP),Y
+   CMP   #$81
    BNE   .cmp_true@6
    LDA   #$00
    JMP   .cmp_end@7
@@ -171,8 +165,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -202,7 +194,7 @@ main:
    RTS
 .if_end@2:
    LDA   from_ulong
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY
@@ -223,8 +215,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -254,7 +244,7 @@ main:
    RTS
 .if_end@3:
    LDA   schar_from_uint
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   schar_from_uint
    BMI   .sx_neg@11
@@ -276,13 +266,11 @@ main:
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
-   LDY   #$16
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@13
-   LDY   #$13
+   DEY
    LDA   (FP),Y
-   LDY   #$15
-   CMP   (FP),Y
+   CMP   #$FA
    BNE   .cmp_true@13
    LDA   #$00
    JMP   .cmp_end@14
@@ -296,8 +284,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -327,7 +313,7 @@ main:
    RTS
 .if_end@4:
    LDA   schar_from_ulong
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   schar_from_ulong
    BMI   .sx_neg@16
@@ -356,8 +342,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -387,7 +371,7 @@ main:
    RTS
 .if_end@5:
    LDA   schar_from_double
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   schar_from_double
    BMI   .sx_neg@21
@@ -415,8 +399,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -446,7 +428,7 @@ main:
    RTS
 .if_end@6:
    LDA   uchar_from_int
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDA   #$00
    INY
@@ -467,8 +449,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -498,7 +478,7 @@ main:
    RTS
 .if_end@7:
    LDA   uchar_from_uint
-   INY
+   LDY   #$25
    STA   (FP),Y
    LDA   #$00
    INY
@@ -519,8 +499,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$09
@@ -550,7 +528,7 @@ main:
    RTS
 .if_end@8:
    LDA   uchar_from_ulong
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #$00
    INY
@@ -571,8 +549,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@9
    LDX   #$00
    LDA   #$0A
@@ -602,7 +578,7 @@ main:
    RTS
 .if_end@9:
    LDA   uchar_from_double
-   INY
+   LDY   #$2D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -623,8 +599,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@10
    LDX   #$00
    LDA   #$0B
@@ -654,7 +628,7 @@ main:
    RTS
 .if_end@10:
    LDA   schar_from_long
-   INY
+   LDY   #$31
    STA   (FP),Y
    LDA   schar_from_long
    BMI   .sx_neg@34
@@ -683,8 +657,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    LDA   #$0C
@@ -714,7 +686,7 @@ main:
    RTS
 .if_end@11:
    LDA   uchar_from_long
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   #$00
    INY

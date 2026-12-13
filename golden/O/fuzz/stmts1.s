@@ -429,9 +429,7 @@ f29:
    ROL   __local_f29__l34+1
    DEX
    BNE   .shift_loop@10
-   LDA   __local_f29__w37
    STA   __zpabi_f17__p19_0
-   LDA   #$00
    STA   __zpabi_f17__p19_1
    STA   __zpabi_f17__p19_2
    STA   __zpabi_f17__p19_3

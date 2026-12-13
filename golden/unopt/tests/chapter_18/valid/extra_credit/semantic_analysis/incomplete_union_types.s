@@ -44,21 +44,17 @@ test_block_scope_forward_decl:
    SBC   #$05
    INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$07
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
+   LDA   #$1F
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$0A
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0A
+   LDA   #$FA
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@0
@@ -90,8 +86,7 @@ test_block_scope_forward_decl:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$08
@@ -190,21 +185,17 @@ test_block_scope_forward_decl:
    SBC   #$05
    INY
    STA   (FP),Y
-   LDY   #$23
-   LDA   (FP),Y
-   LDY   #$27
+   LDA   #$00
+   INY
    STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$28
+   LDA   #$1F
+   INY
    STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$29
+   LDA   #$0A
+   INY
    STA   (FP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$2A
+   LDA   #$FA
+   INY
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@2
@@ -223,43 +214,34 @@ test_block_scope_forward_decl:
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   LDY   #$2E
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@4
-   LDY   #$21
+   DEY
    LDA   (FP),Y
-   LDY   #$2D
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@4
-   LDY   #$20
+   DEY
    LDA   (FP),Y
-   LDY   #$2C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@4
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
-   LDY   #$2B
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@4
-   LDY   #$1E
+   DEY
    LDA   (FP),Y
-   LDY   #$2A
-   CMP   (FP),Y
+   CMP   #$FA
    BNE   .cmp_true@4
-   LDY   #$1D
+   DEY
    LDA   (FP),Y
-   LDY   #$29
-   CMP   (FP),Y
+   CMP   #$0A
    BNE   .cmp_true@4
-   LDY   #$1C
+   DEY
    LDA   (FP),Y
-   LDY   #$28
-   CMP   (FP),Y
+   CMP   #$1F
    BNE   .cmp_true@4
-   LDY   #$1B
+   DEY
    LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
    BNE   .cmp_true@4
    LDA   #$00
    JMP   .cmp_end@5
@@ -273,8 +255,6 @@ test_block_scope_forward_decl:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDY   #$01
    LDA   (FP),Y
@@ -304,11 +284,9 @@ test_block_scope_forward_decl:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$36
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -323,8 +301,6 @@ test_block_scope_forward_decl:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    TXA
@@ -340,7 +316,7 @@ test_block_scope_forward_decl:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$38
    LDA   (FP),Y
    TAX
    INY
@@ -367,7 +343,7 @@ test_block_scope_forward_decl:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$38
    LDA   (FP),Y
    TAX
    INY
@@ -421,11 +397,9 @@ use_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDA   #<str@0
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #>str@0
    INY
@@ -536,29 +510,24 @@ test_use_incomplete_union_pointers:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
+   LDA   #$01
    LDY   #$01
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDA   #$00
+   INY
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
+   STA   (SSP),Y
+   LDY   #$06
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
-   STA   (SSP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$04
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$09
@@ -607,37 +576,24 @@ test_use_incomplete_union_pointers:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$0D
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$02
+   LDA   #$00
+   INY
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
    LDY   #$06
    STA   (SSP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$08
+   INY
+   STA   (SSP),Y
+   LDA   #$04
+   LDY   #$05
    STA   (SSP),Y
    JSR   calloc
    LDY   #$15
@@ -716,8 +672,6 @@ test_use_incomplete_union_pointers:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    TXA
@@ -765,8 +719,6 @@ test_use_incomplete_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@9
    LDY   #$18
    LDA   (FP),Y
@@ -787,11 +739,9 @@ test_use_incomplete_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@9
    LDA   #$00
-   INY
+   LDY   #$27
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -806,8 +756,6 @@ test_use_incomplete_union_pointers:
 .or_end@10:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDY   #$0C
    LDA   (FP),Y
@@ -832,11 +780,9 @@ test_use_incomplete_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@7
    LDA   #$00
-   INY
+   LDY   #$2B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -851,8 +797,6 @@ test_use_incomplete_union_pointers:
 .or_end@8:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@11
    LDX   #$00
    TXA
@@ -931,8 +875,6 @@ test_use_incomplete_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@14
    LDX   #$00
    TXA
@@ -1086,8 +1028,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@16
    LDX   #$00
    LDA   #$01
@@ -1139,8 +1079,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@17
    LDX   #$00
    LDA   #$02
@@ -1156,7 +1094,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY
@@ -1183,7 +1121,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$09
    LDA   (FP),Y
    TAX
    INY

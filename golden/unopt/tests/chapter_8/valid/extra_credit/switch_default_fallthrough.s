@@ -40,22 +40,15 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BNE   .case@2
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
    STA   (FP),Y
 .case@2:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   TXA
 
    ; epilogue
    PHA

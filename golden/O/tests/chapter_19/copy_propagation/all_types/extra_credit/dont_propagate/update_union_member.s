@@ -19,7 +19,7 @@ main:
    STY   @0.u1+1
    STY   @0.u1+2
    STY   @0.u1+3
-   LDA   @0.u1
+   LDA   #$03
    LDX   @0.u1+1
    RTS
 

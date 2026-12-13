@@ -37,7 +37,6 @@ __local_display_shop__ev	EQU	$84
 __local_find_nearest_event__nearest_dist	EQU	$84
 __local_shop_buy_handler__4	EQU	$84
 __local_display_shop__2	EQU	$85
-__local_evaluate_direction__0	EQU	$85
 __local_shop_buy_handler__5	EQU	$85
 __local_evaluate_direction__test_pos	EQU	$86
 __local_find_nearest_event__1	EQU	$86
@@ -640,10 +639,7 @@ evaluate_direction:
    JSR   find_entity_at_pos
    STA   __local_evaluate_direction__2
    TXA
-   AND   #$80
-   STA   __local_evaluate_direction__0
-   BNE   .evaluate_direction@jthread@1
-   TXA
+   BMI   .evaluate_direction@jthread@1
    ORA   __local_evaluate_direction__2
    BNE   .if_end@21
 .evaluate_direction@jthread@1:
@@ -651,8 +647,7 @@ evaluate_direction:
 .if_end@21:
    TXA
    BEQ   .if_else@25
-   LDA   __local_evaluate_direction__0
-   BNE   .if_else@25
+   LDA   #$00
    LDA   __local_evaluate_direction__2
    JSR   event_penalty
    LDX   __local_evaluate_direction__dir

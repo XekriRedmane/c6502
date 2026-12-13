@@ -498,12 +498,12 @@ main:
    EOR   $C0
    STA   $87
    LDA   #$00
+   STA   $86
    STA   $89
    LDA   $88
    EOR   tcount
    STA   $88
    LDA   #$00
-   STA   $86
    STA   $85
    LDA   $C5
    EOR   $88

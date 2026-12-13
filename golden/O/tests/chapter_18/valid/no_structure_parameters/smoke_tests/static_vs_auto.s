@@ -2,10 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$82
-__local_main__1	EQU	$83
-__local_main__autom_3	EQU	$84
-__local_main__autom_1	EQU	$85
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__autom_2,__local_main__autom_0,__local_main__0,__local_main__1,__local_main__autom_3,__local_main__autom_1 indirect=false in_cycle=false
@@ -19,22 +15,8 @@ main:
 
    LDY   #$00
    LDX   #$00
-.loop@0_start:
-   CPY   #$0A
-   TXA
-   EOR   #$80
-   SBC   #$80
-   BCS   .loop@0_break
-   LDA   #$00
-   STA   __local_main__autom_1
-   STA   __local_main__autom_3
-   LDA   #$01
-   ADC   #$01
-   STA   __local_main__1
-.carry_inc@0:
-   ADC   #$01
-   STA   __local_main__0
-.carry_inc@1:
+   BEQ   .loop@0_start
+.main@rot@0:
    INC   @2.stat
    BNE   .inc_done@0
    INC   @2.stat+1
@@ -56,33 +38,21 @@ main:
    BNE   .main@jthread@0
    LDA   @2.stat+2
    CMP   #$0C
-   BEQ   .if_end@3
+   BEQ   .if_end@0
 .main@jthread@0:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@3:
-   LDA   __local_main__autom_1
-   BNE   .main@jthread@1
-   LDA   __local_main__1
-   CMP   #$02
-   BNE   .main@jthread@1
-   LDA   __local_main__autom_3
-   BNE   .main@jthread@1
-   LDA   __local_main__0
-   CMP   #$03
-   BEQ   .if_end@6
-.main@jthread@1:
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_end@6:
 .if_end@0:
    INY
    BNE   .loop@0_start
    INX
-   BVC   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   CPY   #$0A
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .main@rot@0
    LDX   #$00
    TXA
    RTS

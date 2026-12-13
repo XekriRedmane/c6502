@@ -48,8 +48,6 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
 
    ; epilogue
@@ -82,13 +80,6 @@ beam_target_draw:
    AND   #$0F
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDA   #$00
-   LDY   #$09
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    INY
@@ -96,7 +87,9 @@ beam_target_draw:
    INY
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$09
+   STA   (FP),Y
+   LDY   #$0D
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -124,11 +117,9 @@ beam_target_draw:
    SBC   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$13
-   SBC   (FP),Y
-   LDY   #$15
+   LDA   #$00
+   SBC   #$00
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -156,8 +147,6 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
 
    ; epilogue
@@ -310,8 +299,6 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@3
    JMP   .loop@0_break
 .lb_skip@3:
@@ -356,13 +343,11 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .loop@0_continue
 .lb_skip@2:
    TXA
-   INY
+   LDY   #$38
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@11
@@ -405,23 +390,20 @@ beam_target_draw:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@13
    EOR   #$80
 .cmp_novf@13:
    ASL
    LDA   #$00
    ROL
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
 .lb_skip@4:
    JMP   .loop@0_continue
@@ -437,8 +419,7 @@ beam_target_draw:
    DEY
    CMP   (FP),Y
    LDA   #$00
-   INY
-   SBC   (FP),Y
+   SBC   #$00
    BVC   .cmp_novf@14
    EOR   #$80
 .cmp_novf@14:
@@ -446,15 +427,13 @@ beam_target_draw:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$47
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .lb_skip@4
    LDY   #$2B
    LDA   (FP),Y
@@ -514,13 +493,11 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .loop@0_continue
 .lb_skip@0:
    LDA   beam_y
-   INY
+   LDY   #$54
    STA   (FP),Y
    LDA   #$00
    INY
@@ -531,10 +508,9 @@ beam_target_draw:
    ADC   #$03
    LDY   #$56
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$00
    ADC   #$00
-   LDY   #$57
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -573,11 +549,9 @@ beam_target_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .loop@0_continue
    LDA   #$00
-   INY
+   LDY   #$5F
    STA   (FP),Y
    TXA
    INY

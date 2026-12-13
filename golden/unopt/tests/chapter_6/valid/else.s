@@ -30,7 +30,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_else@1
    LDX   #$00
    LDA   #$01

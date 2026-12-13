@@ -1,15 +1,17 @@
 #pragma once
 
 #include "asm_ast.h"
+#include "passes/asm_context.h"
 
 namespace c6502::passes {
 
-// Follows, within each basic block, the immediate that each `Data` and
-// `ZP` byte is known to hold, and replaces a later read of the byte in
-// an operand that takes an immediate (`LDA`, `AND`, `ORA`, `ADC`, `SBC`,
-// `CMP`) with the immediate, and drops a store of the value the byte
-// already holds. The comment at the top of
-// mem_const_prop.cpp gives the rules.
-asm_ast::Program apply_mem_const_prop(asm_ast::Program prog);
+// Replaces a read of a byte of memory that `KnownStateAnalysis` knows to
+// hold an immediate, in an operand that takes one (`LDA`, `AND`, `ORA`,
+// `ADC`, `SBC`, `CMP`, `EOR`), with the immediate, and drops a store of
+// the value the byte already holds. `zp_slot_symbols` places the
+// zero-page slots for the alias query, or is null. The comment at the
+// top of mem_const_prop.cpp gives the rules.
+asm_ast::Program apply_mem_const_prop(asm_ast::Program prog, const AsmContext& ctx,
+                                      const SymbolAddrs* zp_slot_symbols);
 
 }  // namespace c6502::passes

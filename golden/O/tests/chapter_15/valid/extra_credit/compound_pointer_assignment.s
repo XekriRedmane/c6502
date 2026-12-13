@@ -348,7 +348,6 @@ double_array:
    STA   __local_double_array__1
    INY
    LDA   (__local_double_array__8),Y
-   STA   __local_double_array__0
    CMP   #$40
    BNE   .jcmp_skip@13
    LDA   __local_double_array__1
@@ -365,33 +364,10 @@ double_array:
    LDA   __local_double_array__6
    BNE   .jcmp_skip@13
    LDA   __local_double_array__7
-   BEQ   .if_end@15
+   BEQ   .if_end@16
 .jcmp_skip@13:
    LDX   #$00
    LDA   #$04
-   RTS
-.if_end@15:
-   LDA   __local_double_array__0
-   CMP   #$40
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__1
-   CMP   #$08
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__2
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__3
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__4
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__5
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__6
-   BNE   .jcmp_skip@14
-   LDA   __local_double_array__7
-   BEQ   .if_end@16
-.jcmp_skip@14:
-   LDX   #$00
-   LDA   #$05
    RTS
 .if_end@16:
    LDA   __local_double_array__9

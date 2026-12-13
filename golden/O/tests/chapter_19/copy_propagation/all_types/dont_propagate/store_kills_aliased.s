@@ -127,7 +127,6 @@ main:
 .if_end@3:
    LDA   #$00
    STA   __local_main__i
-   STA   __local_main__i+1
    LDA   #$02
    STA   __zpabi_aliased_src__x_0
    JSR   main@run1
@@ -177,7 +176,6 @@ main:
 .if_end@7:
    LDA   #$00
    STA   __local_main__i
-   STA   __local_main__i+1
    JSR   main@run0
    LDA   #$01
    JSR   aliased_dst

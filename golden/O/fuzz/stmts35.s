@@ -48,7 +48,6 @@ __local_main__7	EQU	$A9
 __local_main__l31	EQU	$AA
 __local_main__l29	EQU	$AE
 __local_main__l32	EQU	$AF
-__local_f24__0	EQU	$B1
 __local_f24__4	EQU	$B5
 __local_f24__5	EQU	$B6
 __local_f24__6	EQU	$B7
@@ -420,23 +419,13 @@ f24:
    STA   __local_f24__10
    STA   __local_f24__9
    STA   __local_f24__8
-   LDA   #$80
-.sx_neg@8:
-   LDA   #$FF
-.sx_done@9:
-   STA   __local_f24__0
    SEC
    LDA   #$00
    SBC   #$80
    STA   __local_f24__7
    LDA   #$00
-   SBC   __local_f24__0
+   SBC   #$FF
    STA   __local_f24__6
-   BMI   .sx_neg@10
-   LDA   #$00
-   BEQ   .sx_done@11
-.sx_neg@10:
-   LDA   #$FF
 .sx_done@11:
    STA   __local_f24__5
    STA   __local_f24__4

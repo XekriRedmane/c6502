@@ -87,8 +87,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .main@lbl
    LDY   #$02
    LDA   (FP),Y

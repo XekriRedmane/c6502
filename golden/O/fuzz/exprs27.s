@@ -226,8 +226,8 @@ check:
 
    LDA   #$00
    STA   __local_check__fail_0
-.if_end@12:
    STA   __local_check__fail_1
+.if_end@12:
    LDA   v3
    CMP   #$01
    LDA   v3+1
@@ -296,19 +296,9 @@ check:
    BPL   .check@reroll@0
    JSR   check@run1
    JSR   mul64
-   CLC
-   LDA   #$00
-   ROL
    LDY   #$00
-   EOR   #$FF
    SEC
-   ADC   v3
-   STA   __local_check__2
-   LDA   v3+1
-   SBC   #$00
-   STA   __local_check__1
    LDA   v3+2
-   SBC   #$00
    STA   __local_check__0
    LDA   v3+3
    SBC   #$00
@@ -321,9 +311,9 @@ check:
    BNE   .jcmp_skip@6
    LDA   __local_check__0
    BNE   .jcmp_skip@6
-   LDA   __local_check__1
+   LDA   v3+1
    BNE   .jcmp_skip@6
-   LDA   __local_check__2
+   LDA   v3
    CMP   #$0E
    BEQ   .if_end@15
 .jcmp_skip@6:

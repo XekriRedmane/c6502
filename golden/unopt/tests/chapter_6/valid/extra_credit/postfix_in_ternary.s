@@ -31,68 +31,50 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$0A
    SEC
    SBC   #$0A
-   LDY   #$03
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   SBC   #$00
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    INY
-   ORA   (FP),Y
-   BEQ   .cond_else@0
+   STA   (FP),Y
    LDA   #$00
+   SBC   #$00
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   BEQ   .cond_else@0
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$0A
+   DEY
+   STA   (FP),Y
    SEC
    SBC   #$01
    LDY   #$09
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   LDA   #$00
    SBC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$01
+   LDA   #$09
+   DEY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
+   LDA   #$0A
    LDY   #$05
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$06
+   LDA   #$00
+   INY
    STA   (FP),Y
 .cond_end@1:
-   LDY   #$02
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
+   LDX   #$00
+   LDA   #$09
 
    ; epilogue
    PHA

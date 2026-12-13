@@ -35,57 +35,53 @@ main:
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   LDA   #$42
    ASL
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   ROL
-   STA   (FP),Y
    DEY
-   LDA   (FP),Y
-   ASL
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    ROL
+   INY
    STA   (FP),Y
+   LDA   #$84
+   ASL
    DEY
-   LDA   (FP),Y
-   ASL
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$00
    ROL
+   INY
+   STA   (FP),Y
+   LDA   #$08
+   ASL
+   DEY
+   STA   (FP),Y
+   LDA   #$01
+   ROL
+   INY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    ASL
-   LDA   (FP),Y
+   LDA   #$02
    ROR
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$10
+   DEY
    STA   (FP),Y
    ROR
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   LDA   #$01
    ASL
-   LDA   (FP),Y
+   LDA   #$01
    ROR
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ROR
-   STA   (FP),Y
    INY
-   LDA   (FP),Y
-   TAX
+   STA   (FP),Y
+   LDA   #$08
+   ROR
    DEY
-   LDA   (FP),Y
+   STA   (FP),Y
+   LDX   #$00
+   LDA   #$84
 
    ; epilogue
    PHA

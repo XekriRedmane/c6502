@@ -96,6 +96,10 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
+   LDA   __local_main__s_inner+4
+   STA   __local_main__s_o_14
+   LDA   __local_main__s_inner+5
+   STA   __local_main__s_o_15
    LDA   __local_main__s_inner+7
    CMP   #$40
    BNE   .main@jthread@0
@@ -147,8 +151,6 @@ main:
    LDA   #$03
    STA   __local_main__s_o_13
    TYA
-   STA   __local_main__s_o_14
-   STY   __local_main__s_o_15
    STY   __zpabi_modify_nested_struct__s_0
    STY   __zpabi_modify_nested_struct__s_1
    STY   __zpabi_modify_nested_struct__s_2

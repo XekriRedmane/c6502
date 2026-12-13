@@ -37,24 +37,18 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
+   LDA   #$03
    CLC
-   LDY   #$03
-   ADC   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
-   ADC   (FP),Y
-   LDY   #$06
+   ADC   #$04
+   INY
    STA   (FP),Y
    LDA   #$00
-   DEY
-   CMP   (FP),Y
+   ADC   #$00
    INY
-   SBC   (FP),Y
+   STA   (FP),Y
+   LDA   #$00
+   CLC
+   SBC   #$00
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
@@ -66,10 +60,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@0
    JSR   foo
    LDY   #$09
@@ -116,15 +107,13 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lnot_true@4
    LDA   #$00
    JMP   .lnot_end@5
 .lnot_true@4:
    LDA   #$01
 .lnot_end@5:
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    INY

@@ -46,13 +46,11 @@ target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDA   j
    SEC
    SBC   #$01
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   j+1
    SBC   #$00

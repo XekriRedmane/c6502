@@ -390,8 +390,8 @@ main:
    AND   #$03
    STA   __zpabi_mix__v_0
    LDA   #$00
+   STA   ga8+9
    LDY   #$00
-   STY   ga8+9
    STY   ga8+10
    STY   ga8+11
    STY   __zpabi_mix__v_1

@@ -43,9 +43,8 @@ test_copy_from_member:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$61
+   LDY   #$00
    STA   (DPTR),Y
    LDA   #$62
    LDY   #$07
@@ -65,8 +64,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$62
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$63
@@ -87,8 +85,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$63
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -100,9 +97,8 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
+   LDA   #$FF
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -119,8 +115,7 @@ test_copy_from_member:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$0F
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -132,9 +127,8 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -151,8 +145,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -164,9 +157,8 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1E
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -183,8 +175,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -196,9 +187,8 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -215,8 +205,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -228,9 +217,8 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$28
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
@@ -247,8 +235,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$64
@@ -269,8 +256,7 @@ test_copy_from_member:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$2B
-   LDA   (FP),Y
+   LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$65
@@ -291,8 +277,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$65
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$66
@@ -313,8 +298,7 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$66
    LDY   #$00
    STA   (DPTR),Y
    LDA   #<@0.big_struct
@@ -415,13 +399,11 @@ test_copy_from_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    CLC
    LDA   FP
    ADC   #$10
-   INY
+   LDY   #$45
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -475,11 +457,9 @@ test_copy_from_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@6
    LDA   #$00
-   INY
+   LDY   #$4E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -494,15 +474,13 @@ test_copy_from_member:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@2
    JMP   .or_true@4
 .lb_skip@2:
    CLC
    LDA   FP
    ADC   #$10
-   INY
+   LDY   #$50
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -566,11 +544,9 @@ test_copy_from_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   INY
+   LDY   #$5B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -585,15 +561,13 @@ test_copy_from_member:
 .or_end@5:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@1
    JMP   .or_true@2
 .lb_skip@1:
    CLC
    LDA   FP
    ADC   #$10
-   INY
+   LDY   #$5D
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -658,11 +632,9 @@ test_copy_from_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@2
    LDA   #$00
-   INY
+   LDY   #$68
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -677,15 +649,13 @@ test_copy_from_member:
 .or_end@3:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@0
    JMP   .or_true@0
 .lb_skip@0:
    CLC
    LDA   FP
    ADC   #$10
-   INY
+   LDY   #$6A
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -750,11 +720,9 @@ test_copy_from_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@0
    LDA   #$00
-   INY
+   LDY   #$75
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -769,8 +737,6 @@ test_copy_from_member:
 .or_end@1:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    TXA
@@ -802,7 +768,7 @@ test_copy_from_member:
    CLC
    LDA   FP
    ADC   #$02
-   INY
+   LDY   #$77
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -847,13 +813,11 @@ test_copy_from_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@17
    CLC
    LDA   FP
    ADC   #$02
-   INY
+   LDY   #$80
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1289,9 +1253,8 @@ test_copy_to_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FF
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -1308,8 +1271,7 @@ test_copy_to_member:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -1321,9 +1283,8 @@ test_copy_to_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$FE
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -1340,8 +1301,7 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -1353,9 +1313,8 @@ test_copy_to_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
+   LDA   #$FD
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -1372,8 +1331,7 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FD
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -1385,9 +1343,8 @@ test_copy_to_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$17
+   LDA   #$FC
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -1404,8 +1361,7 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FC
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -1417,9 +1373,8 @@ test_copy_to_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1C
+   LDA   #$FB
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -1436,8 +1391,7 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FB
    LDY   #$00
    STA   (DPTR),Y
    LDA   #<@4.big_struct
@@ -1506,13 +1460,11 @@ test_copy_to_member:
    STA   (FP),Y
    LDY   #$25
    LDA   (FP),Y
-   LDY   #$27
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@39
-   LDY   #$24
+   DEY
    LDA   (FP),Y
-   LDY   #$26
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@39
    LDA   #$00
    JMP   .cmp_end@40
@@ -1526,13 +1478,11 @@ test_copy_to_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@6
    JMP   .or_true@26
 .lb_skip@6:
    LDA   #<@4.big_struct
-   INY
+   LDY   #$2A
    STA   (FP),Y
    LDA   #>@4.big_struct
    INY
@@ -1578,13 +1528,11 @@ test_copy_to_member:
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
-   LDY   #$32
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@44
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
-   LDY   #$31
-   CMP   (FP),Y
+   CMP   #$FE
    BNE   .cmp_true@44
    LDA   #$00
    JMP   .cmp_end@45
@@ -1598,11 +1546,9 @@ test_copy_to_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@26
    LDA   #$00
-   INY
+   LDY   #$35
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1617,13 +1563,11 @@ test_copy_to_member:
 .or_end@27:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@5
    JMP   .or_true@24
 .lb_skip@5:
    LDA   #<@4.big_struct
-   INY
+   LDY   #$37
    STA   (FP),Y
    LDA   #>@4.big_struct
    INY
@@ -1679,13 +1623,11 @@ test_copy_to_member:
    STA   (FP),Y
    LDY   #$3F
    LDA   (FP),Y
-   LDY   #$41
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@49
-   LDY   #$3E
+   DEY
    LDA   (FP),Y
-   LDY   #$40
-   CMP   (FP),Y
+   CMP   #$FD
    BNE   .cmp_true@49
    LDA   #$00
    JMP   .cmp_end@50
@@ -1699,11 +1641,9 @@ test_copy_to_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@24
    LDA   #$00
-   INY
+   LDY   #$44
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1718,13 +1658,11 @@ test_copy_to_member:
 .or_end@25:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@4
    JMP   .or_true@22
 .lb_skip@4:
    LDA   #<@4.big_struct
-   INY
+   LDY   #$46
    STA   (FP),Y
    LDA   #>@4.big_struct
    INY
@@ -1781,13 +1719,11 @@ test_copy_to_member:
    STA   (FP),Y
    LDY   #$4E
    LDA   (FP),Y
-   LDY   #$50
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@54
-   LDY   #$4D
+   DEY
    LDA   (FP),Y
-   LDY   #$4F
-   CMP   (FP),Y
+   CMP   #$FC
    BNE   .cmp_true@54
    LDA   #$00
    JMP   .cmp_end@55
@@ -1801,11 +1737,9 @@ test_copy_to_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@22
    LDA   #$00
-   INY
+   LDY   #$53
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1820,13 +1754,11 @@ test_copy_to_member:
 .or_end@23:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@3
    JMP   .or_true@20
 .lb_skip@3:
    LDA   #<@4.big_struct
-   INY
+   LDY   #$55
    STA   (FP),Y
    LDA   #>@4.big_struct
    INY
@@ -1883,13 +1815,11 @@ test_copy_to_member:
    STA   (FP),Y
    LDY   #$5D
    LDA   (FP),Y
-   LDY   #$5F
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@59
-   LDY   #$5C
+   DEY
    LDA   (FP),Y
-   LDY   #$5E
-   CMP   (FP),Y
+   CMP   #$FB
    BNE   .cmp_true@59
    LDA   #$00
    JMP   .cmp_end@60
@@ -1903,11 +1833,9 @@ test_copy_to_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@20
    LDA   #$00
-   INY
+   LDY   #$62
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1922,8 +1850,6 @@ test_copy_to_member:
 .or_end@21:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@28
    LDX   #$00
    TXA
@@ -1953,7 +1879,7 @@ test_copy_to_member:
    RTS
 .if_end@28:
    LDA   #<@4.big_struct
-   INY
+   LDY   #$64
    STA   (FP),Y
    LDA   #>@4.big_struct
    INY
@@ -2022,8 +1948,6 @@ test_copy_to_member:
 .or_end@30:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@31
    LDX   #$00
    TXA
@@ -2039,7 +1963,7 @@ test_copy_to_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$70
    LDA   (FP),Y
    TAX
    INY
@@ -2066,7 +1990,7 @@ test_copy_to_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$70
    LDA   (FP),Y
    TAX
    INY
@@ -2110,9 +2034,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
+   LDA   #$FF
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -2129,8 +2052,7 @@ test_copy_from_nested_member:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$03
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -2142,9 +2064,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$11
+   LDA   #$FE
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2161,8 +2082,7 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FE
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -2174,9 +2094,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
+   LDA   #$FD
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2193,8 +2112,7 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FD
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -2206,9 +2124,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
+   LDA   #$FC
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2225,8 +2142,7 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FC
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -2238,9 +2154,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$20
+   LDA   #$FB
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2257,8 +2172,7 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FB
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -2270,9 +2184,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
+   LDA   #$FA
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2289,8 +2202,7 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$FA
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -2302,9 +2214,8 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2A
+   LDA   #$F9
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -2321,8 +2232,7 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F9
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$0D
@@ -2431,13 +2341,11 @@ test_copy_from_nested_member:
    STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
-   LDY   #$3C
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@64
-   LDY   #$39
+   DEY
    LDA   (FP),Y
-   LDY   #$3B
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@64
    LDA   #$00
    JMP   .cmp_end@65
@@ -2451,13 +2359,11 @@ test_copy_from_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@10
    JMP   .or_true@38
 .lb_skip@10:
    LDA   #<@7.small_struct
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   #>@7.small_struct
    INY
@@ -2503,13 +2409,11 @@ test_copy_from_nested_member:
    STA   (FP),Y
    LDY   #$45
    LDA   (FP),Y
-   LDY   #$47
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@69
-   LDY   #$44
+   DEY
    LDA   (FP),Y
-   LDY   #$46
-   CMP   (FP),Y
+   CMP   #$FE
    BNE   .cmp_true@69
    LDA   #$00
    JMP   .cmp_end@70
@@ -2523,11 +2427,9 @@ test_copy_from_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@38
    LDA   #$00
-   INY
+   LDY   #$4A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2542,13 +2444,11 @@ test_copy_from_nested_member:
 .or_end@39:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@9
    JMP   .or_true@36
 .lb_skip@9:
    LDA   #<@7.small_struct
-   INY
+   LDY   #$4C
    STA   (FP),Y
    LDA   #>@7.small_struct
    INY
@@ -2604,13 +2504,11 @@ test_copy_from_nested_member:
    STA   (FP),Y
    LDY   #$54
    LDA   (FP),Y
-   LDY   #$56
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@74
-   LDY   #$53
+   DEY
    LDA   (FP),Y
-   LDY   #$55
-   CMP   (FP),Y
+   CMP   #$FD
    BNE   .cmp_true@74
    LDA   #$00
    JMP   .cmp_end@75
@@ -2624,11 +2522,9 @@ test_copy_from_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@36
    LDA   #$00
-   INY
+   LDY   #$59
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2643,13 +2539,11 @@ test_copy_from_nested_member:
 .or_end@37:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@8
    JMP   .or_true@34
 .lb_skip@8:
    LDA   #<@7.small_struct
-   INY
+   LDY   #$5B
    STA   (FP),Y
    LDA   #>@7.small_struct
    INY
@@ -2706,13 +2600,11 @@ test_copy_from_nested_member:
    STA   (FP),Y
    LDY   #$63
    LDA   (FP),Y
-   LDY   #$65
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@79
-   LDY   #$62
+   DEY
    LDA   (FP),Y
-   LDY   #$64
-   CMP   (FP),Y
+   CMP   #$FC
    BNE   .cmp_true@79
    LDA   #$00
    JMP   .cmp_end@80
@@ -2726,11 +2618,9 @@ test_copy_from_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@34
    LDA   #$00
-   INY
+   LDY   #$68
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2745,13 +2635,11 @@ test_copy_from_nested_member:
 .or_end@35:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@7
    JMP   .or_true@32
 .lb_skip@7:
    LDA   #<@7.small_struct
-   INY
+   LDY   #$6A
    STA   (FP),Y
    LDA   #>@7.small_struct
    INY
@@ -2808,13 +2696,11 @@ test_copy_from_nested_member:
    STA   (FP),Y
    LDY   #$72
    LDA   (FP),Y
-   LDY   #$74
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@84
-   LDY   #$71
+   DEY
    LDA   (FP),Y
-   LDY   #$73
-   CMP   (FP),Y
+   CMP   #$FB
    BNE   .cmp_true@84
    LDA   #$00
    JMP   .cmp_end@85
@@ -2828,11 +2714,9 @@ test_copy_from_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@32
    LDA   #$00
-   INY
+   LDY   #$77
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2847,8 +2731,6 @@ test_copy_from_nested_member:
 .or_end@33:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@40
    LDX   #$00
    TXA
@@ -2864,7 +2746,7 @@ test_copy_from_nested_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$79
    LDA   (FP),Y
    TAX
    INY
@@ -2891,7 +2773,7 @@ test_copy_from_nested_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$79
    LDA   (FP),Y
    TAX
    INY
@@ -3011,8 +2893,7 @@ test_copy_to_nested_member:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$10
-   LDA   (FP),Y
+   LDA   #$FF
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$11
@@ -3097,13 +2978,11 @@ test_copy_to_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@47
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$1D
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3157,11 +3036,9 @@ test_copy_to_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@47
    LDA   #$00
-   INY
+   LDY   #$26
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3176,15 +3053,13 @@ test_copy_to_nested_member:
 .or_end@48:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@13
    JMP   .or_true@45
 .lb_skip@13:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$28
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3248,11 +3123,9 @@ test_copy_to_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@45
    LDA   #$00
-   INY
+   LDY   #$33
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3267,15 +3140,13 @@ test_copy_to_nested_member:
 .or_end@46:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@12
    JMP   .or_true@43
 .lb_skip@12:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$35
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3340,11 +3211,9 @@ test_copy_to_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@43
    LDA   #$00
-   INY
+   LDY   #$40
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3359,15 +3228,13 @@ test_copy_to_nested_member:
 .or_end@44:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@11
    JMP   .or_true@41
 .lb_skip@11:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$42
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3432,11 +3299,9 @@ test_copy_to_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@41
    LDA   #$00
-   INY
+   LDY   #$4D
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3451,8 +3316,6 @@ test_copy_to_nested_member:
 .or_end@42:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@49
    LDX   #$00
    TXA
@@ -3484,7 +3347,7 @@ test_copy_to_nested_member:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$4F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3557,8 +3420,6 @@ test_copy_to_nested_member:
 .or_end@51:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@52
    LDX   #$00
    TXA
@@ -3590,7 +3451,7 @@ test_copy_to_nested_member:
    CLC
    LDA   FP
    ADC   #$01
-   INY
+   LDY   #$5B
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -3630,13 +3491,11 @@ test_copy_to_nested_member:
    STA   (FP),Y
    LDY   #$60
    LDA   (FP),Y
-   LDY   #$62
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@112
-   LDY   #$5F
+   DEY
    LDA   (FP),Y
-   LDY   #$61
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@112
    LDA   #$00
    JMP   .cmp_end@113
@@ -3650,8 +3509,6 @@ test_copy_to_nested_member:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@53
    LDX   #$00
    TXA
@@ -3667,7 +3524,7 @@ test_copy_to_nested_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$65
    LDA   (FP),Y
    TAX
    INY
@@ -3694,7 +3551,7 @@ test_copy_to_nested_member:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$65
    LDA   (FP),Y
    TAX
    INY
@@ -3747,9 +3604,8 @@ test_copy_from_conditional:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$7F
+   LDY   #$00
    STA   (DPTR),Y
    SEC
    LDA   #$00
@@ -3760,9 +3616,8 @@ test_copy_from_conditional:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$80
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -3779,8 +3634,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$3D
@@ -3801,8 +3655,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$3D
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$3E
@@ -3823,8 +3676,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$3E
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$3F
@@ -3845,8 +3697,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$3F
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -3858,9 +3709,8 @@ test_copy_from_conditional:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
+   LDA   #$F6
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -3877,8 +3727,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F6
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -3890,9 +3739,8 @@ test_copy_from_conditional:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$20
+   LDA   #$F5
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -3909,8 +3757,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F5
    LDY   #$00
    STA   (DPTR),Y
    CLC
@@ -3949,8 +3796,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$02
@@ -3971,8 +3817,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$02
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$03
@@ -3993,8 +3838,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$03
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$04
@@ -4015,8 +3859,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$04
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$05
@@ -4037,8 +3880,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$05
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$06
@@ -4059,8 +3901,7 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$06
    LDY   #$00
    STA   (DPTR),Y
    LDA   @13.f
@@ -4227,13 +4068,11 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@62
    CLC
    LDA   FP
    ADC   #$4C
-   INY
+   LDY   #$58
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4287,11 +4126,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@62
    LDA   #$00
-   INY
+   LDY   #$61
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4306,15 +4143,13 @@ test_copy_from_conditional:
 .or_end@63:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@20
    JMP   .or_true@60
 .lb_skip@20:
    CLC
    LDA   FP
    ADC   #$4C
-   INY
+   LDY   #$63
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4378,11 +4213,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@60
    LDA   #$00
-   INY
+   LDY   #$6E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4397,15 +4230,13 @@ test_copy_from_conditional:
 .or_end@61:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@19
    JMP   .or_true@58
 .lb_skip@19:
    CLC
    LDA   FP
    ADC   #$4C
-   INY
+   LDY   #$70
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4470,11 +4301,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@58
    LDA   #$00
-   INY
+   LDY   #$7B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4489,15 +4318,13 @@ test_copy_from_conditional:
 .or_end@59:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@18
    JMP   .or_true@56
 .lb_skip@18:
    CLC
    LDA   FP
    ADC   #$4C
-   INY
+   LDY   #$7D
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4562,11 +4389,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@56
    LDA   #$00
-   INY
+   LDY   #$88
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -4581,8 +4406,6 @@ test_copy_from_conditional:
 .or_end@57:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@64
    LDX   #$00
    TXA
@@ -4776,15 +4599,13 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@17
    JMP   .or_true@73
 .lb_skip@17:
    CLC
    LDA   FP
    ADC   #$4C
-   INY
+   LDY   #$9F
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -4836,8 +4657,7 @@ test_copy_from_conditional:
    BNE   .cmp_true@147
    LDY   #$A4
    LDA   (FP),Y
-   LDY   #$A6
-   CMP   (FP),Y
+   CMP   #$80
    BNE   .cmp_true@147
    LDA   #$00
    JMP   .cmp_end@148
@@ -4942,11 +4762,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@71
    LDA   #$00
-   INY
+   LDY   #$B7
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5034,11 +4852,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@69
    LDA   #$00
-   INY
+   LDY   #$C4
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5126,11 +4942,9 @@ test_copy_from_conditional:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@67
    LDA   #$00
-   INY
+   LDY   #$D1
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5242,9 +5056,8 @@ test_copy_from_assignment:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDY   #$01
-   LDA   (FP),Y
-   DEY
+   LDA   #$7F
+   LDY   #$00
    STA   (DPTR),Y
    SEC
    LDA   #$00
@@ -5255,9 +5068,8 @@ test_copy_from_assignment:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
+   LDA   #$80
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -5274,8 +5086,7 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$80
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$3D
@@ -5296,8 +5107,7 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$3D
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$3E
@@ -5318,8 +5128,7 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$3E
    LDY   #$00
    STA   (DPTR),Y
    LDA   #$3F
@@ -5340,8 +5149,7 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$3F
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -5353,9 +5161,8 @@ test_copy_from_assignment:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
+   LDA   #$F6
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -5372,8 +5179,7 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F6
    LDY   #$00
    STA   (DPTR),Y
    SEC
@@ -5385,9 +5191,8 @@ test_copy_from_assignment:
    SBC   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$20
+   LDA   #$F5
+   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -5404,8 +5209,7 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   DEY
-   LDA   (FP),Y
+   LDA   #$F5
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$02
@@ -5457,8 +5261,7 @@ test_copy_from_assignment:
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y
-   LDY   #$27
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$29
    STA   (FP),Y
    STA   DPTR+1
@@ -5484,8 +5287,7 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$27
-   ADC   (FP),Y
+   ADC   #$00
    LDY   #$2E
    STA   (FP),Y
    STA   DPTR+1
@@ -5542,13 +5344,11 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@30
    JMP   .or_true@83
 .lb_skip@30:
    LDA   #<@17.small_struct
-   INY
+   LDY   #$36
    STA   (FP),Y
    LDA   #>@17.small_struct
    INY
@@ -5594,13 +5394,11 @@ test_copy_from_assignment:
    STA   (FP),Y
    LDY   #$3C
    LDA   (FP),Y
-   LDY   #$3E
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@172
-   LDY   #$3B
+   DEY
    LDA   (FP),Y
-   LDY   #$3D
-   CMP   (FP),Y
+   CMP   #$80
    BNE   .cmp_true@172
    LDA   #$00
    JMP   .cmp_end@173
@@ -5614,11 +5412,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@83
    LDA   #$00
-   INY
+   LDY   #$41
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5633,13 +5429,11 @@ test_copy_from_assignment:
 .or_end@84:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@29
    JMP   .or_true@81
 .lb_skip@29:
    LDA   #<@17.small_struct
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   #>@17.small_struct
    INY
@@ -5702,11 +5496,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@81
    LDA   #$00
-   INY
+   LDY   #$4E
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5721,13 +5513,11 @@ test_copy_from_assignment:
 .or_end@82:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@28
    JMP   .or_true@79
 .lb_skip@28:
    LDA   #<@17.small_struct
-   INY
+   LDY   #$50
    STA   (FP),Y
    LDA   #>@17.small_struct
    INY
@@ -5791,11 +5581,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@79
    LDA   #$00
-   INY
+   LDY   #$5B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5810,13 +5598,11 @@ test_copy_from_assignment:
 .or_end@80:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@27
    JMP   .or_true@77
 .lb_skip@27:
    LDA   #<@17.small_struct
-   INY
+   LDY   #$5D
    STA   (FP),Y
    LDA   #>@17.small_struct
    INY
@@ -5880,11 +5666,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@77
    LDA   #$00
-   INY
+   LDY   #$68
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -5899,8 +5683,6 @@ test_copy_from_assignment:
 .or_end@78:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@85
    LDX   #$00
    TXA
@@ -5930,7 +5712,7 @@ test_copy_from_assignment:
    RTS
 .if_end@85:
    LDA   #<@16.big_struct2
-   INY
+   LDY   #$6A
    STA   (FP),Y
    LDA   #>@16.big_struct2
    INY
@@ -5972,13 +5754,11 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@26
    JMP   .or_true@96
 .lb_skip@26:
    LDA   #<@16.big_struct2
-   INY
+   LDY   #$71
    STA   (FP),Y
    LDA   #>@16.big_struct2
    INY
@@ -6024,13 +5804,11 @@ test_copy_from_assignment:
    STA   (FP),Y
    LDY   #$77
    LDA   (FP),Y
-   LDY   #$79
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@197
-   LDY   #$76
+   DEY
    LDA   (FP),Y
-   LDY   #$78
-   CMP   (FP),Y
+   CMP   #$80
    BNE   .cmp_true@197
    LDA   #$00
    JMP   .cmp_end@198
@@ -6044,11 +5822,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@96
    LDA   #$00
-   INY
+   LDY   #$7C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6063,13 +5839,11 @@ test_copy_from_assignment:
 .or_end@97:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@25
    JMP   .or_true@94
 .lb_skip@25:
    LDA   #<@16.big_struct2
-   INY
+   LDY   #$7E
    STA   (FP),Y
    LDA   #>@16.big_struct2
    INY
@@ -6132,11 +5906,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@94
    LDA   #$00
-   INY
+   LDY   #$89
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6151,13 +5923,11 @@ test_copy_from_assignment:
 .or_end@95:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@24
    JMP   .or_true@92
 .lb_skip@24:
    LDA   #<@16.big_struct2
-   INY
+   LDY   #$8B
    STA   (FP),Y
    LDA   #>@16.big_struct2
    INY
@@ -6221,11 +5991,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@92
    LDA   #$00
-   INY
+   LDY   #$96
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6240,13 +6008,11 @@ test_copy_from_assignment:
 .or_end@93:
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .lb_skip@23
    JMP   .or_true@90
 .lb_skip@23:
    LDA   #<@16.big_struct2
-   INY
+   LDY   #$98
    STA   (FP),Y
    LDA   #>@16.big_struct2
    INY
@@ -6310,11 +6076,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@90
    LDA   #$00
-   INY
+   LDY   #$A3
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6381,13 +6145,11 @@ test_copy_from_assignment:
    STA   (FP),Y
    LDY   #$AB
    LDA   (FP),Y
-   LDY   #$AD
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@217
-   LDY   #$AA
+   DEY
    LDA   (FP),Y
-   LDY   #$AC
-   CMP   (FP),Y
+   CMP   #$F6
    BNE   .cmp_true@217
    LDA   #$00
    JMP   .cmp_end@218
@@ -6401,11 +6163,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@88
    LDA   #$00
-   INY
+   LDY   #$B0
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6472,13 +6232,11 @@ test_copy_from_assignment:
    STA   (FP),Y
    LDY   #$B8
    LDA   (FP),Y
-   LDY   #$BA
-   CMP   (FP),Y
+   CMP   #$FF
    BNE   .cmp_true@222
-   LDY   #$B7
+   DEY
    LDA   (FP),Y
-   LDY   #$B9
-   CMP   (FP),Y
+   CMP   #$F5
    BNE   .cmp_true@222
    LDA   #$00
    JMP   .cmp_end@223
@@ -6492,11 +6250,9 @@ test_copy_from_assignment:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BNE   .or_true@86
    LDA   #$00
-   INY
+   LDY   #$BD
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -6613,8 +6369,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@99
    LDX   #$00
    LDA   #$01
@@ -6666,8 +6420,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@100
    LDX   #$00
    LDA   #$02
@@ -6719,8 +6471,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@101
    LDX   #$00
    LDA   #$03
@@ -6772,8 +6522,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@102
    LDX   #$00
    LDA   #$04
@@ -6825,8 +6573,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@103
    LDX   #$00
    LDA   #$06
@@ -6878,8 +6624,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@104
    LDX   #$00
    LDA   #$07
@@ -6895,7 +6639,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY
@@ -6922,7 +6666,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY

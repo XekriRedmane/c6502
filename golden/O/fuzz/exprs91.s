@@ -302,8 +302,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@15:
    JSR   check@run0
    BEQ   .lnot_true@4
@@ -356,19 +354,10 @@ check:
    LDA   #$00
    STA   HARGS+3
    LDA   v0
-   STA   __local_check__3
+   PHA
    STA   HARGS+4
    JSR   asl32
-   CLC
-   LDA   #$00
-   ROL
-   EOR   #$FF
-   SEC
-   ADC   __local_check__3
-   STA   __local_check__1
-   LDA   #$00
-   SBC   #$00
-   ORA   __local_check__1
+   PLA
    BEQ   .if_end@19
    LDA   __local_check__fail_0
    ORA   #$08

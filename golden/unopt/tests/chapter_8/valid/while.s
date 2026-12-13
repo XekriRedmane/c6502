@@ -48,8 +48,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .loop@0_break
    LDY   #$01
    LDA   (FP),Y
@@ -70,7 +68,7 @@ main:
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:
-   LDY   #$02
+   DEY
    LDA   (FP),Y
    TAX
    DEY

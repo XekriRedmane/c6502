@@ -2084,7 +2084,7 @@ handle_event_slot:
    STA   EVENT_SUB_VALUE
    LDA   __local_handle_event_slot__1
    AND   #$E0
-   ORA   EVENT_SUB_VALUE
+   ORA   #$1E
    LDY   #$02
    STA   (__local_handle_event_slot__ev),Y
    BNE   .if_end@145

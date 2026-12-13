@@ -35,10 +35,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .vthread@0
    LDX   #$00
    LDA   #$01
@@ -67,12 +64,11 @@ main:
    PLA
    RTS
 .vthread@0:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .vthread@1
    LDX   #$00
    LDA   #$02
@@ -101,12 +97,11 @@ main:
    PLA
    RTS
 .vthread@1:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .cmp_true@6
    LDX   #$00
    LDA   #$03
@@ -141,10 +136,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@8
    LDX   #$00
    LDA   #$04
@@ -173,16 +165,12 @@ main:
    PLA
    RTS
 .cmp_true@8:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@10
    LDX   #$00
    LDA   #$05
@@ -211,16 +199,12 @@ main:
    PLA
    RTS
 .cmp_true@10:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cmp_true@12
    LDX   #$00
    LDA   #$06
@@ -249,16 +233,12 @@ main:
    PLA
    RTS
 .cmp_true@12:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .vthread@2
    LDX   #$00
    LDA   #$07
@@ -292,7 +272,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   (FP),Y
+   ORA   #$00
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -322,7 +302,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

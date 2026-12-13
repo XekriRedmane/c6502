@@ -31,10 +31,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$0A
    BNE   .or_true@0
    LDA   #$00
    BNE   .or_true@0
@@ -42,7 +39,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@1
+   JMP   .vthread@0
 .or_true@0:
    LDA   #$01
    INY
@@ -50,12 +47,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .cond_else@2
+.vthread@0:
    LDA   #$14
    INY
    STA   (FP),Y
@@ -71,8 +65,7 @@ main:
    STA   (FP),Y
 .cond_end@3:
    TAX
-   DEY
-   LDA   (FP),Y
+   LDA   #$14
 
    ; epilogue
    PHA
@@ -85,7 +78,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$07
+   INY
    LDA   (FP),Y
    TAX
    INY

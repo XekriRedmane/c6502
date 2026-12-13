@@ -84,8 +84,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -115,7 +113,7 @@ main:
    RTS
 .if_end@0:
    LDA   #<@0.chars
-   INY
+   LDY   #$0B
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -174,8 +172,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
@@ -205,7 +201,7 @@ main:
    RTS
 .if_end@1:
    LDA   #<@0.chars
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -264,8 +260,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
@@ -295,7 +289,7 @@ main:
    RTS
 .if_end@2:
    LDA   #<@0.chars
-   INY
+   LDY   #$1F
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -354,8 +348,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
@@ -385,7 +377,7 @@ main:
    RTS
 .if_end@3:
    LDA   #<@0.chars
-   INY
+   LDY   #$29
    STA   (FP),Y
    LDA   #>@0.chars
    INY
@@ -436,15 +428,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$32
-   CMP   (FP),Y
+   LDA   #$00
+   CMP   #$FF
    BNE   .cmp_true@8
    LDY   #$2F
    LDA   (FP),Y
-   LDY   #$31
-   CMP   (FP),Y
+   CMP   #$80
    BNE   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
@@ -456,10 +445,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
+   LDA   #$01
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
@@ -512,8 +498,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@5
    LDX   #$00
    LDA   #$06
@@ -543,7 +527,7 @@ main:
    RTS
 .if_end@5:
    LDA   @0.chars+1
-   INY
+   LDY   #$3A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -566,8 +550,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -597,7 +579,7 @@ main:
    RTS
 .if_end@6:
    LDA   @0.chars+2
-   INY
+   LDY   #$3F
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -620,8 +602,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
@@ -651,7 +631,7 @@ main:
    RTS
 .if_end@7:
    LDA   @0.chars+3
-   INY
+   LDY   #$44
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -674,8 +654,6 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   INY
-   ORA   (FP),Y
    BEQ   .if_end@8
    LDX   #$00
    LDA   #$09
@@ -705,7 +683,7 @@ main:
    RTS
 .if_end@8:
    LDA   @0.chars+4
-   INY
+   LDY   #$49
    STA   (FP),Y
    INY
    STA   (FP),Y

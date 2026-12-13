@@ -1,10 +1,9 @@
-// Forward propagation of the immediates that memory bytes hold, within
-// a basic block.
+// Propagation of the immediates that memory bytes hold.
 //
-// The pass follows the value of each named byte (`Data(name, offset)`
-// and `ZP(addr, offset)`) within a basic block while the byte is known
-// to hold an immediate, and puts the immediate in place of a later read
-// of the byte in an operand that takes an `Imm`.
+// The pass takes what each byte of memory holds before each instruction
+// from `KnownStateAnalysis` (known_state.h), and puts the immediate in
+// place of a read of a byte known to hold one, in an operand that takes
+// an `Imm`.
 //
 // The case that motivated it
 //
@@ -21,51 +20,25 @@
 // 0, it becomes `ORA #$00`, which `const_arith_fold` then drops as an
 // identity, and the store to `M_hi` is left dead for `asm_dead_store`.
 //
-// The state, kept for one basic block
-//
-//   * `a_value` is the immediate A holds when that is known. A
-//     `Mov(Imm, A)` sets it, and so does a `Mov(Imm, <mem>)`, which
-//     `asm_emit` writes as `LDA #imm; STA mem`. Any other write of A
-//     in the code `asm_emit` writes (asm_effects.h) clears it.
-//   * `mem_value` maps each tracked byte to the immediate it holds. A
-//     `Mov(Reg(A), <mem>)` records A's value when it is known, a
-//     `Mov(Imm(c), <mem>)` records `c`, and a write of a byte that may
-//     alias a tracked one removes that one.
-//
 // The substitution
 //
-// Each instruction's source operands are looked up before the state is
-// updated for it, and a `Data(name, k)` or `ZP(addr, k)` whose value is
-// known becomes that `Imm`. Only the operands that take an `Imm` are
-// candidates: the source of a `Mov` into A, of an `And`, `Or`, `Add`,
-// or `Sub`, the source of an `Xor` other than A, and the right side of
-// a `Compare`.
+// Only the operands that take an `Imm` are candidates: the source of a
+// `Mov` into A, of an `And`, `Or`, `Add`, or `Sub`, the source of an
+// `Xor` other than A, and the right side of a `Compare`. A volatile
+// `Mov` keeps its source, and the analysis keeps no fact about a byte a
+// volatile access may reach.
 //
-// A store of the immediate its byte already holds goes. `LDA #k; STA m`
-// keeps its `LDA #k`, which later passes drop when A and the flags are
-// dead, and a `STA m` of A holding that value goes whole.
+// A store of the value its byte already holds goes, when its code writes
+// no register or flag that the code left in its place doesn't write
+// alike. `LDA #k; STA m` keeps its `LDA #k`, which later passes drop when
+// A and the flags are dead, and a `STA m` of a register holding the
+// byte's value goes whole. A store through FP, SSP, or DPTR loads Y
+// first, and keeping or dropping it would leave Y different, which moves
+// the byte a later `(zp),Y` names, so it stays.
 //
-// The boundaries of a block
-//
-// The state goes on past a `Branch`, since only the branch reaches the
-// instruction after it, with what the flags that didn't take the branch
-// prove (`add_branch_facts`). All state is cleared at
-//
-//   * a `Label`, since control may arrive there from anywhere,
-//   * a `Jump`, `Return`, or `Ret`, which leave the block,
-//   * a `Call`, since the routine called may write any memory,
-//   * a `LoadAddress`, `FunctionPrologue`, `AllocateStack`, or
-//     `DecimalArith`, compound instructions that `asm_to_asm2` expands
-//     later and whose inner states the pass doesn't follow.
-//
-// Aliasing
-//
-// The model is conservative. A write whose destination isn't a definite
-// `Data` or `ZP` byte removes every tracked byte. A write through
-// `IndexedData(name, off, X)` removes every `Data(name, *)`, since the
-// index can reach any byte of the range. A write through `Frame`,
-// `Stack`, or `Indirect`, the soft-stack and indirect-Y modes, removes
-// everything, since the address it writes isn't known.
+// What the analysis proves past a branch, such as the 0 that `LDA m;
+// BNE` leaves in m on the way that falls through, or the 0 in m on the
+// way past `LDA m; SBC #0; BCS`, is substituted like any other fact.
 //
 // Where it runs
 //
@@ -74,19 +47,19 @@
 // `replace_pseudoregisters`, so no `Pseudo` is left, and before
 // `expand_long_branches`. It changes no branch.
 //
-// The substitutions and the updates are functions of the input alone,
-// so a second run gives the same program, which the fixed point needs.
+// Each rewrite leaves the registers, the flags, and memory as the
+// instruction did, so the analysis of the input holds for the output
+// too, and the rewrites of one run don't depend on each other.
 #include "passes/mem_const_prop.h"
 
 #include <cstddef>
-#include <map>
 #include <optional>
-#include <string>
-#include <tuple>
 #include <utility>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
+#include "passes/known_state.h"
 
 namespace c6502::passes {
 
@@ -98,78 +71,32 @@ using ::c6502::asdl::isa;
 using K = ir::Kind_instruction;
 using Instructions = std::vector<ir::Type_instruction>;
 
-using MemKey = std::tuple<int, std::string, long long, long long>;
-
-struct BlockState {
-  std::optional<int> a_value;
-  std::map<MemKey, int> mem_value;
-
-  void reset() {
-    a_value.reset();
-    mem_value.clear();
-  }
-};
-
-std::optional<MemKey> mem_key(const ir::Type_operand& op) {
-  if (const auto* d = as<ir::Data>(op)) {
-    return MemKey{0, d->name, 0, static_cast<long long>(d->offset)};
-  }
-  if (const auto* z = as<ir::ZP>(op)) {
-    return MemKey{1, std::string(), static_cast<long long>(z->address),
-                  static_cast<long long>(z->offset)};
-  }
-  return std::nullopt;
-}
-
-std::optional<ir::Type_operand> substitute_source(const ir::Type_operand& op,
-                                                  const BlockState& state) {
-  const auto key = mem_key(op);
-  if (!key) {
-    return std::nullopt;
-  }
-  const auto it = state.mem_value.find(*key);
-  if (it == state.mem_value.end()) {
-    return std::nullopt;
-  }
-  return ir::Imm{.value = it->second};
-}
-
 bool is_reg_a(const ir::Type_operand& op) {
   const auto* r = as<ir::Reg>(op);
   return r != nullptr && isa<ir::A>(r->reg);
 }
 
-bool is_block_boundary(const ir::Type_instruction& instr) {
-  return isa<ir::Label, ir::Jump, ir::Branch, ir::Ret, ir::Return, ir::Call,
-             ir::LoadAddress, ir::FunctionPrologue, ir::AllocateStack,
-             ir::DecimalArith>(instr);
-}
-
 int low_byte(asdl::Int v) { return static_cast<int>(asdl::floor_mod(v, 256)); }
 
-void invalidate_alias(BlockState& state, const ir::Type_operand& dst) {
-  if (isa<ir::Data, ir::ZP>(dst)) {
-    state.mem_value.erase(*mem_key(dst));
-    return;
+// Returns the `Imm` that the byte of memory `op` holds in `s`.
+std::optional<ir::Type_operand> known_imm(const KnownStateAnalysis& known, const KnownState& s,
+                                          const ir::Type_operand& op) {
+  if (!fact_loc(op)) {
+    return std::nullopt;
   }
-  if (const auto* idx = as<ir::IndexedData>(dst)) {
-    for (auto it = state.mem_value.begin(); it != state.mem_value.end();) {
-      if (std::get<0>(it->first) == 0 && std::get<1>(it->first) == idx->name) {
-        it = state.mem_value.erase(it);
-      } else {
-        ++it;
-      }
-    }
-    return;
+  std::optional<ir::Type_operand> v = known.mem_value(s, op);
+  if (!v || !isa<ir::Imm>(*v)) {
+    return std::nullopt;
   }
-  state.mem_value.clear();
+  return v;
 }
 
 std::optional<ir::Type_instruction> substitute(const ir::Type_instruction& instr,
-                                               const BlockState& state) {
+                                               const KnownStateAnalysis& known,
+                                               const KnownState& s) {
   if (const auto* mov = as<ir::Mov>(instr)) {
     if (!mov->is_volatile && is_reg_a(mov->dst)) {
-      if (auto src = substitute_source(mov->src, state)) {
+      if (auto src = known_imm(known, s, mov->src)) {
         return ir::Mov{.src = std::move(*src), .dst = mov->dst};
       }
     }
@@ -201,7 +128,7 @@ std::optional<ir::Type_instruction> substitute(const ir::Type_instruction& instr
     default:
       return std::nullopt;
   }
-  auto imm = substitute_source(*src, state);
+  auto imm = known_imm(known, s, *src);
   if (!imm) {
     return std::nullopt;
   }
@@ -209,248 +136,66 @@ std::optional<ir::Type_instruction> substitute(const ir::Type_instruction& instr
   return out;
 }
 
-const ir::Type_operand* written_dst(const ir::Type_instruction& instr) {
-  switch (ir::kind(instr)) {
-    case K::Add:
-      return &std::get<ir::Add>(instr).dst;
-    case K::Sub:
-      return &std::get<ir::Sub>(instr).dst;
-    case K::Xor:
-      return &std::get<ir::Xor>(instr).dst;
-    case K::Inc:
-      return &std::get<ir::Inc>(instr).dst;
-    case K::Dec:
-      return &std::get<ir::Dec>(instr).dst;
-    case K::ArithmeticShiftLeft:
-      return &std::get<ir::ArithmeticShiftLeft>(instr).dst;
-    case K::LogicalShiftRight:
-      return &std::get<ir::LogicalShiftRight>(instr).dst;
-    case K::RotateLeft:
-      return &std::get<ir::RotateLeft>(instr).dst;
-    case K::RotateRight:
-      return &std::get<ir::RotateRight>(instr).dst;
-    default:
-      return nullptr;
-  }
-}
-
-void update_state(const ir::Type_instruction& instr, BlockState& state) {
-  if (const auto* pop = as<ir::Pop>(instr)) {
-    if (is_reg_a(pop->dst)) {
-      state.a_value.reset();
-    } else if (!isa<ir::Reg>(pop->dst)) {
-      invalidate_alias(state, pop->dst);
-    }
-    return;
-  }
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    if (mov->is_volatile) {
-      state.a_value.reset();
-      if (!is_reg_a(mov->dst)) {
-        invalidate_alias(state, mov->dst);
-      }
-      return;
-    }
-    if (is_reg_a(mov->dst)) {
-      if (const auto* imm = as<ir::Imm>(mov->src)) {
-        state.a_value = low_byte(imm->value);
-      } else {
-        state.a_value.reset();
-      }
-      return;
-    }
-    if (const auto* imm = as<ir::Imm>(mov->src); imm != nullptr && !isa<ir::Reg>(mov->dst)) {
-      state.a_value = low_byte(imm->value);
-    } else if (writes_a(instr)) {
-      state.a_value.reset();
-    }
-    const auto key = mem_key(mov->dst);
-    if (!key) {
-      if (isa<ir::Reg>(mov->dst)) {
-        return;
-      }
-      invalidate_alias(state, mov->dst);
-      return;
-    }
-    if (const auto* imm = as<ir::Imm>(mov->src)) {
-      state.mem_value[*key] = low_byte(imm->value);
-      return;
-    }
-    if (is_reg_a(mov->src) && state.a_value) {
-      state.mem_value[*key] = *state.a_value;
-      return;
-    }
-    state.mem_value.erase(*key);
-    return;
-  }
-  switch (ir::kind(instr)) {
-    case K::And:
-    case K::Or: {
-      const bool is_and = isa<ir::And>(instr);
-      const ir::Type_operand& src =
-          is_and ? std::get<ir::And>(instr).src : std::get<ir::Or>(instr).src;
-      const ir::Type_operand& dst =
-          is_and ? std::get<ir::And>(instr).dst : std::get<ir::Or>(instr).dst;
-      if (is_reg_a(dst)) {
-        const auto* imm = as<ir::Imm>(src);
-        if (state.a_value && imm != nullptr) {
-          const int c = low_byte(imm->value);
-          state.a_value = is_and ? (*state.a_value & c) : (*state.a_value | c);
-        } else {
-          state.a_value.reset();
-        }
-        return;
-      }
-      invalidate_alias(state, dst);
-      return;
-    }
-    case K::Add:
-    case K::Sub:
-    case K::Xor:
-    case K::Inc:
-    case K::Dec:
-    case K::ArithmeticShiftLeft:
-    case K::LogicalShiftRight:
-    case K::RotateLeft:
-    case K::RotateRight: {
-      const ir::Type_operand& dst = *written_dst(instr);
-      if (is_reg_a(dst)) {
-        state.a_value.reset();
-        return;
-      }
-      invalidate_alias(state, dst);
-      return;
-    }
-    default:
-      return;
-  }
-}
-
-// Returns the byte that the non-volatile load into A at `instr` reads,
-// or none.
-std::optional<MemKey> loaded_byte(const ir::Type_instruction& instr) {
-  const auto* mov = as<ir::Mov>(instr);
-  if (mov == nullptr || mov->is_volatile || !is_reg_a(mov->dst)) {
-    return std::nullopt;
-  }
-  return mem_key(mov->src);
-}
-
-bool is_imm(const ir::Type_operand& op, asdl::Int value) {
-  const auto* imm = as<ir::Imm>(op);
-  return imm != nullptr && imm->value == value;
-}
-
-// Adds to `state` what the branch at `instrs[i]` proves on the way past
-// it, where the flags it reads are the ones that don't take it.
-//
-//   LDA m; BNE                  m and A are 0
-//   LDA m; CMP #k; BNE          m and A are k
-//   LDA m; SBC #0; BCS          m is 0 and A is $FF
-//
-// `SBC #0` clears the carry only when the carry was clear before it and
-// m is 0.
-void add_branch_facts(const Instructions& instrs, std::size_t i, BlockState& state) {
-  const auto& br = std::get<ir::Branch>(instrs[i]);
-  if (i < 1) {
-    return;
-  }
-  const ir::Type_instruction& prev = instrs[i - 1];
-  if (isa<ir::NE>(br.cond)) {
-    if (const auto key = loaded_byte(prev)) {
-      state.a_value = 0;
-      state.mem_value[*key] = 0;
-      return;
-    }
-    const auto* cmp = as<ir::Compare>(prev);
-    const auto* k = cmp != nullptr ? as<ir::Imm>(cmp->right) : nullptr;
-    if (k == nullptr || !is_reg_a(cmp->left)) {
-      return;
-    }
-    state.a_value = low_byte(k->value);
-    if (i >= 2) {
-      if (const auto key = loaded_byte(instrs[i - 2])) {
-        state.mem_value[*key] = low_byte(k->value);
-      }
-    }
-    return;
-  }
-  if (isa<ir::CS>(br.cond) && i >= 2) {
-    const auto* sub = as<ir::Sub>(prev);
-    if (sub == nullptr || !is_reg_a(sub->dst) || !is_imm(sub->src, 0)) {
-      return;
-    }
-    if (const auto key = loaded_byte(instrs[i - 2])) {
-      state.a_value = 0xFF;
-      state.mem_value[*key] = 0;
-    }
-  }
-}
-
 // Returns none when the store at `instr` stays, and otherwise what
-// replaces it. A store of the constant its byte already holds becomes
-// the `LDA #k` of its `LDA #k; STA m`, which sets A and the flags as
-// before. A `STA m` of A holding the byte's value becomes nothing.
+// replaces it, where an empty instruction drops the store.
 std::optional<std::optional<ir::Type_instruction>> known_store(const ir::Type_instruction& instr,
-                                                               const BlockState& state) {
+                                                               const KnownStateAnalysis& known,
+                                                               const KnownState& s) {
   const auto* mov = as<ir::Mov>(instr);
-  if (mov == nullptr || mov->is_volatile) {
+  if (mov == nullptr || mov->is_volatile || !fact_loc(mov->dst)) {
     return std::nullopt;
   }
-  const auto key = mem_key(mov->dst);
-  if (!key) {
-    return std::nullopt;
+  const Effects e = effects(instr);
+  if (isa<ir::Imm>(mov->src)) {
+    const std::optional<ir::Type_operand> held = known_imm(known, s, mov->dst);
+    if (!held || low_byte(std::get<ir::Imm>(*held).value) != low_byte(std::get<ir::Imm>(mov->src).value)) {
+      return std::nullopt;
+    }
+    ir::Type_instruction load = ir::Mov{.src = mov->src, .dst = ir::Reg{.reg = ir::A{}}};
+    const Effects le = effects(load);
+    if (le.writes != e.writes || le.nz != e.nz) {
+      return std::nullopt;
+    }
+    return std::optional<ir::Type_instruction>(std::move(load));
   }
-  const auto held = state.mem_value.find(*key);
-  if (held == state.mem_value.end()) {
-    return std::nullopt;
-  }
-  if (const auto* imm = as<ir::Imm>(mov->src); imm != nullptr && low_byte(imm->value) == held->second) {
-    return std::optional<ir::Type_instruction>(
-        ir::Mov{.src = mov->src, .dst = ir::Reg{.reg = ir::A{}}});
-  }
-  if (is_reg_a(mov->src) && state.a_value == held->second) {
+  if (isa<ir::Reg>(mov->src) && e.writes == 0 && known.mem_holds(s, mov->dst, mov->src)) {
     return std::optional<ir::Type_instruction>();
   }
   return std::nullopt;
 }
 
-void rewrite_function(ir::Function& fn) {
-  BlockState state;
+void rewrite_function(ir::Function& fn, const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols) {
   Instructions out;
-  out.reserve(fn.instructions.size());
-  for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
-    ir::Type_instruction instr = std::move(fn.instructions[i]);
-    if (isa<ir::Branch>(instr)) {
-      out.push_back(std::move(instr));
-      add_branch_facts(out, out.size() - 1, state);
-      continue;
-    }
-    if (is_block_boundary(instr)) {
-      state.reset();
-      out.push_back(std::move(instr));
-      continue;
-    }
-    if (auto rewritten = substitute(instr, state)) {
-      instr = std::move(*rewritten);
-    } else if (auto kept = known_store(instr, state)) {
-      if (!*kept) {
-        continue;
+  {
+    const KnownStateAnalysis known(
+        fn.instructions,
+        KnownStateOptions{.ctx = &ctx, .alias = MayAliasOptions{.zp_slot_symbols = zp_slot_symbols}});
+    out.reserve(fn.instructions.size());
+    for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+      const ir::Type_instruction& instr = fn.instructions[i];
+      const KnownState& s = known.before(i);
+      if (auto rewritten = substitute(instr, known, s)) {
+        out.push_back(std::move(*rewritten));
+      } else if (auto kept = known_store(instr, known, s)) {
+        if (*kept) {
+          out.push_back(std::move(**kept));
+        }
+      } else {
+        out.push_back(instr);
       }
-      instr = std::move(**kept);
     }
-    update_state(instr, state);
-    out.push_back(std::move(instr));
   }
   fn.instructions = std::move(out);
 }
 
 }  // namespace
 
-asm_ast::Program apply_mem_const_prop(asm_ast::Program prog) {
+asm_ast::Program apply_mem_const_prop(asm_ast::Program prog, const AsmContext& ctx,
+                                      const SymbolAddrs* zp_slot_symbols) {
+  const AsmContext inner = ctx.with_pointer_proof(unreachable_by_pointer(prog));
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn);
+      rewrite_function(*fn, inner, zp_slot_symbols);
     }
   }
   return prog;

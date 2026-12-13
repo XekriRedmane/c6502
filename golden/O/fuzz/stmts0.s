@@ -303,21 +303,21 @@ main:
    STA   (gp7),Y
    LDA   #$02
    STA   z4
-   LDA   #$00
-   INY
-   STA   (gp7),Y
-   INY
-   STA   (gp7),Y
-   INY
-   STA   (gp7),Y
-   LDY   #$00
    LDA   (gp7),Y
-   STA   g1
+   TAX
    LDA   #$00
+   INY
+   STA   (gp7),Y
+   INY
+   STA   (gp7),Y
+   INY
+   STA   (gp7),Y
    STA   g1+1
    STA   g1+2
    STA   g1+3
-   BEQ   .if_end@4
+   TXA
+   STA   g1
+   JMP   .if_end@4
 .if_else@5:
    LDA   __local_main__l17
    CMP   gs6+2

@@ -262,12 +262,6 @@ main:
    LDA   #$02
    RTS
 .if_end@3:
-   STA   __local_main__d
-   STA   __local_main__d+1
-   STA   __local_main__d+2
-   STA   __local_main__d+3
-   STA   __local_main__d+4
-   STA   __local_main__d+5
    STA   __local_main__d+6
    STA   __local_main__d+7
    JSR   kill_aliased

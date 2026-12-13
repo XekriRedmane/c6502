@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__auto2_1	EQU	$83
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__auto3_1,__local_main__auto3_0,__local_main__auto2_2,__local_main__auto2_1,__local_main__auto2_0,__local_main__auto1_4,__local_main__auto1_3,__local_main__auto1_2,__local_main__auto1_1,__local_main__auto1_0 indirect=false in_cycle=false
@@ -58,9 +57,6 @@ main:
    LDA   #$03
    RTS
 .if_end@18:
-   SEC
-   SBC   static1
-   STA   __local_main__auto2_1
    LDY   #$61
    LDA   #$FC
    SEC
@@ -69,18 +65,6 @@ main:
    LDA   #$04
    SEC
    LDA   #$00
-.if_end@27:
-   LDA   static1+2
-   BNE   .main@jthread@13
-   LDA   __local_main__auto2_1
-   CMP   #$FF
-   BNE   .main@jthread@13
-   LDA   #$00
-   BEQ   .if_end@32
-.main@jthread@13:
-   LDX   #$00
-   LDA   #$05
-   RTS
 .if_end@32:
    CPY   #$61
    ORA   #$00

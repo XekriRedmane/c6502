@@ -61,7 +61,6 @@ TEST_CASE("rewrite_functions skips the functions an earlier run left as they wer
   UnchangedFunctions memo;
   ir::Program prog = two_functions();
   CHECK(visited(prog, &memo) == std::vector<std::string>{"f", "g"});
-  // Nothing changed the program since, so the run does nothing.
   CHECK(visited(prog, &memo).empty());
   // Another pass changes `g`, which leaves the proof as it was.
   prog = two_functions("Mov(Imm(1) Reg(A) false)");

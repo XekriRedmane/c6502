@@ -82,10 +82,8 @@ struct AsmContext {
   // `preserves_y` returns unchanged, by name, or null when there are
   // none (passes/register_promises.h).
   std::shared_ptr<const RegisterPromises> promises;
-  // The pointer proof of the last program `with_pointer_proof_of` was
-  // given, or null, in which case each call computes the proof. The
-  // peephole sweep installs one, since most of its passes meet the
-  // program that the pass before left as it was.
+  // The cache of pointer proofs that `with_pointer_proof_of` reads, or
+  // null, in which case each call computes the proof.
   std::shared_ptr<PointerProofs> proofs;
 
   bool is_user_zp_global(std::string_view name) const;

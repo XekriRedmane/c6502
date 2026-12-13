@@ -12,18 +12,15 @@ namespace c6502::passes {
 
 // The functions that one pass of the peephole sweep left as they were,
 // kept from one run of the pass to the next, so that the pass skips a
-// function that nothing has changed since. Most functions settle a
-// sweep or two before the fixed point does, and the sweep is run to a
-// fixed point five times, so most runs of a pass meet functions it has
-// already seen. Only a pass whose result for a function follows from
-// the function, the options the sweep made the pass with, and the
-// pointer proof (`unreachable_by_pointer`) may use it, since that pass
-// gives the same result for the same input.
+// function that nothing has changed since. Only a pass whose result for
+// a function follows from the function, the options the sweep made the
+// pass with, and the pointer proof (`unreachable_by_pointer`) may use
+// it.
 class UnchangedFunctions {
  public:
   // Returns whether the last run of the pass left all of `prog`, as it
-  // is now, as it was. The run that `prog` is the input of would then
-  // leave it too, and needn't compute the pointer proof.
+  // is now, as it was. A run on `prog` would then leave it too, so the
+  // run is skipped before the pointer proof is computed.
   bool unchanged(const asm_ast::Program& prog) const { return program_ && *program_ == prog; }
   // Starts a run under the pointer proof `proof`. A proof that differs
   // from the last run's forgets the functions.

@@ -44,11 +44,11 @@ inline constexpr KnownByte kUnknownByte = -1;
 // in `StateNames`.
 using LocId = std::uint16_t;
 
-// The operands that the states of one analysis name by number: the
-// `ImmLabelLow` and `ImmLabelHigh` operands of the known bytes, and the
-// locations of the bytes of memory that facts are about. Each is
-// numbered in the order it's met, which keeps a state free of strings
-// and cheap to copy.
+// The operands that the states of one analysis name by number. These
+// are the `ImmLabelLow` and `ImmLabelHigh` operands of the known bytes
+// and the locations of the bytes of memory that facts are about. Each
+// is numbered in the order it's met, which keeps a state free of
+// strings and cheap to copy.
 class StateNames {
  public:
   // Returns the known byte of an `ImmLabelLow` or `ImmLabelHigh`
@@ -74,7 +74,8 @@ class StateNames {
  private:
   std::vector<asm_ast::Type_operand> ops_;
   std::vector<MemLoc> locs_;
-  // The numbers of `locs_` in their order, and the place of each.
+  // `sorted_` holds the numbers of `locs_` in the order of their
+  // operands, and `rank_` holds the place of each number in `sorted_`.
   std::vector<LocId> sorted_;
   std::vector<std::uint16_t> rank_;
 };
@@ -148,8 +149,8 @@ struct KnownState {
 
 // Bounds the memory facts a state keeps, since mem_const_prop builds
 // the analysis for every function a peephole sweep changes and each
-// state is copied at every instruction. A fact over the cap is dropped, which
-// loses a rewrite and never makes a wrong one.
+// state is copied at every instruction. A fact over the cap is dropped,
+// which loses a rewrite and never makes a wrong one.
 inline constexpr std::size_t kMaxMemFacts = 64;
 
 inline constexpr std::uint8_t kSameAX = 1;

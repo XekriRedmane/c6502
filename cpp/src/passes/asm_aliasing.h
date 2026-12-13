@@ -77,9 +77,7 @@ bool moves_address(const asm_ast::Type_instruction& instr, const asm_ast::Type_o
 // unit, unless another function's name could own it too.
 NameSet unreachable_by_pointer(const asm_ast::Program& prog);
 
-// Keeps the pointer proof of the last program it was given. Comparing
-// a program with the last one costs about a tenth of computing the
-// proof again.
+// Keeps the pointer proof of the last program it was given.
 class PointerProofs {
  public:
   // Returns `unreachable_by_pointer(prog)`.

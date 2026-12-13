@@ -25,8 +25,8 @@
 // DPTR, and the pointer at $80 hold an address from $0100 to $FEFF
 // (`sane_pointers`), and two bytes are apart only by a proven address
 // or by one of the conventions named there, such as
-// `kSoftStackAboveZeroPage`. It runs with no pointer proof installed,
-// so it doesn't cover the alias rules that rest on one.
+// `kSoftStackAboveZeroPage`. The memory proof runs with no pointer
+// proof installed, so it doesn't cover the alias rules that rest on one.
 #include <algorithm>
 #include <atomic>
 #include <cstdint>

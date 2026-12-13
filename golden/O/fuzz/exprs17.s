@@ -664,7 +664,7 @@ check:
    STA   __local_check__6
    BMI   .sx_neg@19
    TYA
-   JMP   .sx_done@20
+   BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
 .sx_done@20:

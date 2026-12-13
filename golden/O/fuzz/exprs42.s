@@ -386,7 +386,7 @@ check:
    ORA   __zpabi_check__v1_1
    BEQ   .lnot_true@16
    TYA
-   JMP   .lnot_end@17
+   BEQ   .lnot_end@17
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:

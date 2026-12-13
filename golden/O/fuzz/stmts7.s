@@ -216,7 +216,7 @@ f6:
    STA   __local_f6__2
    STA   __local_f6__l12
    TAX
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .f6@rot@1:
    LDA   gs5+2
    BNE   .loop@1_break

@@ -387,7 +387,7 @@ main:
    STA   __zpabi_f11__p13_0
    BMI   .sx_neg@12
    TYA
-   JMP   .sx_done@13
+   BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:

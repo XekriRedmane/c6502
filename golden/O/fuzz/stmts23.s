@@ -520,7 +520,7 @@ main:
    STA   __local_main__2
    BMI   .sx_neg@20
    TYA
-   JMP   .sx_done@21
+   BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
@@ -530,7 +530,7 @@ main:
    STA   __local_main__2
    BMI   .sx_neg@22
    TYA
-   JMP   .sx_done@23
+   BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF
 .sx_done@23:

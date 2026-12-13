@@ -543,7 +543,7 @@ main:
    LDA   @34.s_static+1
    BMI   .sx_neg@25
    TYA
-   BCS   .sx_done@26
+   BEQ   .sx_done@26
 .sx_neg@25:
    LDA   #$FF
 .sx_done@26:

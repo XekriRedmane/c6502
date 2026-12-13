@@ -249,7 +249,7 @@ f16:
    STA   __local_f16__l20_0
    BMI   .sx_neg@4
    TYA
-   BCC   .sx_done@5
+   BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:

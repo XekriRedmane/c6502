@@ -547,7 +547,7 @@ f18:
    RTS
 .if_end@6:
    TAX
-   JMP   .loop@2_continue
+   BEQ   .loop@2_continue
 .f18@rot@0:
    TAX
 .loop@2_continue:

@@ -177,7 +177,7 @@ main:
    LDA   __local_main__7
    BMI   .sx_neg@2
    TYA
-   JMP   .sx_done@3
+   BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:

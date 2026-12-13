@@ -376,7 +376,7 @@ main:
    LDA   z5
    BMI   .sx_neg@18
    TYA
-   JMP   .sx_done@19
+   BEQ   .sx_done@19
 .sx_neg@18:
    LDA   #$FF
 .sx_done@19:

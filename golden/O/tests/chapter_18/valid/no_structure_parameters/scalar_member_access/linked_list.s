@@ -193,7 +193,7 @@ main:
    LDA   #$00
    STA   __local_main__i
    TAX
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .main@rot@0:
    LDA   __local_main__i
    ASL

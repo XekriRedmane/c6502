@@ -64,7 +64,7 @@ main:
    STA   __local_main__array_18
    TAX
    LDY   #$00
-   JMP   .loop@0_start
+   BEQ   .loop@0_start
 .main@rot@0:
    LDA   (__local_main__array_17),Y
    BEQ   .if_end@7

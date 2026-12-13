@@ -283,7 +283,7 @@ check:
    ORA   v3+1
    BEQ   .vthread@1
    TYA
-   JMP   .if_end@13
+   BEQ   .if_end@13
 .vthread@1:
    LDA   __local_check__fail
    ORA   #$02
@@ -310,7 +310,7 @@ check:
    LDA   v4
    BMI   .sx_neg@14
    TYA
-   JMP   .sx_done@15
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -346,7 +346,7 @@ check:
    LDA   v5
    BEQ   .lnot_true@21
    TYA
-   JMP   .lnot_end@22
+   BEQ   .lnot_end@22
 .lnot_true@21:
    LDA   #$01
 .lnot_end@22:

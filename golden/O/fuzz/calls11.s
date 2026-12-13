@@ -762,7 +762,7 @@ f0:
    CMP   g2
    BNE   .cmp_true@15
    TYA
-   JMP   .cmp_end@16
+   BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
@@ -770,7 +770,7 @@ f0:
    LDA   __local_f0__l0_0
    BMI   .sx_neg@17
    TYA
-   JMP   .sx_done@18
+   BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:

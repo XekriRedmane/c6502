@@ -199,7 +199,7 @@ test_add_negative_index:
    BEQ   .cmp_true@3
 .thread@1:
    TYA
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:

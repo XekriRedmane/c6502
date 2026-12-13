@@ -474,7 +474,7 @@ f0:
    STA   __local_f0__l0_0
    BMI   .sx_neg@26
    TYA
-   JMP   .sx_done@27
+   BEQ   .sx_done@27
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:

@@ -313,7 +313,7 @@ check:
    LDA   v4+1
    BMI   .sx_neg@12
    TXA
-   JMP   .sx_done@13
+   BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
@@ -362,7 +362,7 @@ check:
    LDA   v0
    BMI   .sx_neg@15
    TXA
-   JMP   .sx_done@16
+   BEQ   .sx_done@16
 .sx_neg@15:
    LDA   #$FF
 .sx_done@16:
@@ -465,7 +465,7 @@ check:
    LDA   v2
    BMI   .sx_neg@21
    TXA
-   JMP   .sx_done@22
+   BEQ   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
@@ -484,7 +484,7 @@ check:
    LDA   v2
    BMI   .sx_neg@24
    TXA
-   JMP   .sx_done@25
+   BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF
 .sx_done@25:
@@ -553,7 +553,7 @@ check:
    LDA   v0
    BMI   .sx_neg@28
    TXA
-   JMP   .sx_done@29
+   BEQ   .sx_done@29
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:

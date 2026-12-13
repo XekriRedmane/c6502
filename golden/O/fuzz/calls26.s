@@ -166,7 +166,7 @@ f3:
    TXA
    BMI   .sx_neg@2
    TYA
-   JMP   .sx_done@3
+   BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
@@ -267,7 +267,7 @@ f2:
    ADC   __local_f2__0
    STA   __local_f2__l0
    DEY
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .f2@rot@1:
    CLC
    ADC   __local_f2__l0

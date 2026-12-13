@@ -587,7 +587,7 @@ main:
    STA   gs4+2
    BMI   .sx_neg@9
    TXA
-   JMP   .sx_done@10
+   BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
 .sx_done@10:

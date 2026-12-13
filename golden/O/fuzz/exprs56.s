@@ -337,7 +337,7 @@ check:
    ORA   __local_check__v0_1
    BEQ   .lnot_true@5
    TYA
-   JMP   .lnot_end@6
+   BEQ   .lnot_end@6
 .lnot_true@5:
    LDA   #$01
 .lnot_end@6:

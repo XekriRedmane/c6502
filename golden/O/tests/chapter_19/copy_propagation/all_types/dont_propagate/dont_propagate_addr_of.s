@@ -23,7 +23,7 @@ main:
    BEQ   .cmp_true@0
 .thread@0:
    TYA
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:

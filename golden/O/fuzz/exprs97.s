@@ -313,7 +313,7 @@ check:
    LDA   __zpabi_check__v5
    BMI   .sx_neg@6
    TXA
-   JMP   .sx_done@7
+   BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
@@ -350,7 +350,7 @@ check:
    CMP   #$01
    BNE   .cmp_true@9
    TXA
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:

@@ -321,7 +321,7 @@ check:
    CMP   v0
    BEQ   .cmp_true@3
    TXA
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:

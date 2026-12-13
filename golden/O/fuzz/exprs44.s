@@ -564,7 +564,7 @@ check:
    TYA
    BMI   .sx_neg@17
    TXA
-   JMP   .sx_done@18
+   BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
@@ -576,7 +576,7 @@ check:
    CMP   __zpabi_check__v2_0
    BEQ   .cmp_true@19
    TXA
-   JMP   .cmp_end@20
+   BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:

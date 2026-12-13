@@ -467,7 +467,7 @@ check:
    LDA   v1
    BMI   .sx_neg@21
    TXA
-   JMP   .sx_done@22
+   BEQ   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
@@ -493,7 +493,7 @@ check:
    BEQ   .cmp_true@23
 .thread@0:
    TXA
-   JMP   .cmp_end@24
+   BEQ   .cmp_end@24
 .cmp_true@23:
    LDA   #$01
 .cmp_end@24:
@@ -535,7 +535,7 @@ check:
    LDA   v4+1
    BMI   .sx_neg@27
    TXA
-   JMP   .sx_done@28
+   BEQ   .sx_done@28
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:

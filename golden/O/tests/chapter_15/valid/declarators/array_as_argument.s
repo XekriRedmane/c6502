@@ -285,4 +285,4 @@ main:
    LDA   #$00
    STA   __local_main__j
    TAX
-   JMP   .loop@2_start
+   BEQ   .loop@2_start

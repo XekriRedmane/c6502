@@ -380,7 +380,7 @@ check:
    LDA   __local_check__v5
    BMI   .sx_neg@12
    TYA
-   JMP   .sx_done@13
+   BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
@@ -388,7 +388,7 @@ check:
    LDA   __local_check__v5
    BMI   .sx_neg@14
    TYA
-   JMP   .sx_done@15
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -425,7 +425,7 @@ check:
    STA   __local_check__6
    BMI   .sx_neg@16
    TYA
-   JMP   .sx_done@17
+   BEQ   .sx_done@17
 .sx_neg@16:
    TXA
 .sx_done@17:
@@ -470,7 +470,7 @@ check:
    CMP   #$80
    BEQ   .cmp_true@21
    TYA
-   JMP   .cmp_end@22
+   BEQ   .cmp_end@22
 .cmp_true@21:
    LDA   #$01
 .cmp_end@22:

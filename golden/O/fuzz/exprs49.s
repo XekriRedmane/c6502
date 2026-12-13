@@ -361,7 +361,7 @@ check:
    STA   __local_check__0
    BMI   .sx_neg@12
    TYA
-   JMP   .sx_done@13
+   BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
@@ -369,7 +369,7 @@ check:
    LDA   v1+1
    BMI   .sx_neg@14
    TYA
-   JMP   .sx_done@15
+   BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
@@ -379,7 +379,7 @@ check:
    LDA   v3+1
    BMI   .sx_neg@16
    TYA
-   JMP   .sx_done@17
+   BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
 .sx_done@17:
@@ -399,7 +399,7 @@ check:
    BEQ   .cmp_true@18
 .thread@0:
    TYA
-   JMP   .cmp_end@19
+   BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
@@ -422,7 +422,7 @@ check:
    CMP   v0
    BNE   .cmp_true@23
    TYA
-   JMP   .cmp_end@24
+   BEQ   .cmp_end@24
 .cmp_true@23:
    LDA   #$01
 .cmp_end@24:
@@ -430,7 +430,7 @@ check:
    LDA   v2
    BEQ   .lnot_true@25
    TYA
-   JMP   .lnot_end@26
+   BEQ   .lnot_end@26
 .lnot_true@25:
    LDA   #$01
 .lnot_end@26:

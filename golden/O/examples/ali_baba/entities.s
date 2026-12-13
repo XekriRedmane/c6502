@@ -627,7 +627,7 @@ find_entity_at_pos:
    LDA   (CHAR_PTR),Y
    STA   __local_find_entity_at_pos__1
    LDY   #$00
-   JMP   .loop@1_start
+   BEQ   .loop@1_start
 .find_entity_at_pos@rot@1:
    CMP   __local_find_entity_at_pos__pos
    BNE   .if_end@1
@@ -895,7 +895,7 @@ follow_link:
    BNE   .cond_else@51
    LDY   #$00
    TAX
-   JMP   .cond_end@52
+   BEQ   .cond_end@52
 .cond_else@51:
    JSR   get_mob_data
    TAY

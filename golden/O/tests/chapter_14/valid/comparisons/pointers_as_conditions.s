@@ -90,7 +90,7 @@ main:
    LDA   #$00
    STA   __local_main__i
    TAX
-   JMP   .loop@0_continue
+   BEQ   .loop@0_continue
 .main@rot@1:
    LDA   __local_main__i
    CMP   #$0A

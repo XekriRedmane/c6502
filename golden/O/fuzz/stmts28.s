@@ -322,7 +322,7 @@ f15:
    STA   gs6+5
    BMI   .sx_neg@6
    TYA
-   JMP   .sx_done@7
+   BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:

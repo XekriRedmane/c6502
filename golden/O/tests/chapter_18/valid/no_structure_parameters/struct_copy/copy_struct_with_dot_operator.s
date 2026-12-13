@@ -153,7 +153,7 @@ test_copy_to_nested_member:
    CMP   #$36
    BNE   .jcmp_skip@0
    TYA
-   JMP   .if_end@53
+   BEQ   .if_end@53
 .jcmp_skip@0:
    JMP   test_copy_from_member@tail1
 .if_end@53:

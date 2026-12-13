@@ -245,7 +245,8 @@ main:
    ROL
    STA   gs6+8
    LDX   #$80
-   JMP   .loop@14_continue
+   LDY   #$00
+   BEQ   .loop@14_continue
 .main@rot@0:
    TXA
    LSR

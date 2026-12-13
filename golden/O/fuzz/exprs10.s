@@ -654,7 +654,7 @@ check:
    BEQ   .cmp_true@48
 .thread@1:
    TYA
-   JMP   .cmp_end@49
+   BEQ   .cmp_end@49
 .cmp_true@48:
    LDA   #$01
 .cmp_end@49:

@@ -489,7 +489,7 @@ f0:
    LDA   g0+1
    BMI   .sx_neg@13
    TYA
-   JMP   .sx_done@14
+   BEQ   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
 .sx_done@14:

@@ -81,7 +81,7 @@ main:
    INY
    BNE   .loop@0_start
    INX
-   JMP   .loop@0_start
+   BVC   .loop@0_start
 .loop@0_break:
    LDX   #$00
    TXA

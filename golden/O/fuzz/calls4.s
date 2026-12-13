@@ -268,7 +268,7 @@ f3:
    BNE   .or_true@1
 .f3@ssa_block@4:
    TAX
-   JMP   .or_end@2
+   BEQ   .or_end@2
 .or_true@1:
    LDX   #$01
 .or_end@2:

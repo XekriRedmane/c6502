@@ -48,8 +48,6 @@ Locs loc_of(R reg) {
   return 0;
 }
 
-// The effects the walks read: the table's, for code after register
-// allocation, or the stage's before it, when `homes` is set.
 struct Model {
   const PseudoHomes* homes = nullptr;
 

@@ -780,7 +780,8 @@ std::vector<std::string> pseudo_names(const ir::Type_instruction& instr) {
 }
 
 // The effects over every coloring of `instr` that the emitter takes, or
-// none when it takes none. Each pseudo takes a home of `homes`, the same
+// none when the emitter takes none or there are more than
+// `kMaxColorings`. Each pseudo takes a home of `homes`, the same
 // for every operand that names it. A byte of memory is a `Data` byte of
 // a name no operand has, which `effects` treats as `ZP` treats it, and a
 // frame slot is a `Frame` byte apart from every other pseudo's.
@@ -804,8 +805,6 @@ std::optional<EffectsBeforeAllocation> colored_effects(const ir::Type_instructio
   }
   std::optional<EffectsBeforeAllocation> out;
   std::vector<Homes> pick(names.size());
-  // Walks every choice of one home per name, as an odometer over the
-  // bits of `choices`.
   const auto lowest = [](Homes h) { return static_cast<Homes>(h & -h); };
   for (std::size_t k = 0; k < names.size(); ++k) pick[k] = lowest(choices[k]);
   while (true) {

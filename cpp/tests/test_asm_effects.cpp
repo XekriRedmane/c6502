@@ -552,8 +552,8 @@ bool allowed(const ProvenColoring& c, const PseudoHomes& homes) {
 
 constexpr EffectsBeforeAllocation kEverything{.reads = kLocAll, .writes = kLocAll};
 
-// Returns the stage's definition over `colorings` in `homes`. For each
-// copy it's the union of the table's reads and writes over the
+// Returns the effects before allocation that `colorings` define in
+// `homes`. For each copy it's the union of the table's reads and writes over the
 // colorings the emitter takes, with the intersection of their kills and
 // N and Z. A `Phi` is then the union of its copies, with no kills and no
 // N and Z. With no coloring the emitter takes, of some copy, it's
@@ -586,9 +586,10 @@ EffectsBeforeAllocation defined(const ir::Type_instruction& instr,
 // Returns the claims of `s` that the proof of some coloring the emitter
 // takes in `homes` refutes. In each, the locations the code changes must
 // be among the writes, and the locations a changed location or a memory
-// write depends on among the reads. A kill must be a location the code
-// overwrites in every state with a value that depends on no location
-// the kill names, and N and Z must reflect each register `s` names.
+// write depends on must be among the reads. No final value and no memory
+// write may depend on the starting value of a kill, which also means the
+// code overwrites each kill in every state. N and Z must reflect each
+// register `s.nz` names.
 std::vector<std::string> stage_refuted(const EffectsBeforeAllocation& s,
                                        const std::vector<ProvenColoring>& colorings,
                                        const PseudoHomes& homes) {
@@ -615,10 +616,11 @@ std::vector<std::string> stage_refuted(const EffectsBeforeAllocation& s,
 }  // namespace
 
 TEST_CASE("effects before allocation: proven for every coloring of every choice of homes") {
-  // The colored forms come from `colorings`, which puts a pseudo in each
-  // of its homes at an address no operand of the form has. Each home of
-  // the allocator's is an address of one of those kinds, and the code of
-  // each kind does the same thing at any address.
+  // The colored forms come from `colorings`, which puts a pseudo in X,
+  // in Y, or at a `ZP`, `Data`, or `Frame` address that no operand of the
+  // form has. Each home the allocator gives is X, Y, or an address of one
+  // of those kinds, and the code of each kind does the same thing at any
+  // address.
   std::vector<ir::Type_instruction> all = instructions_before_allocation();
   for (auto& phi : phis()) all.push_back(std::move(phi));
   std::map<std::string, std::optional<Proven>> cache;

@@ -39,8 +39,9 @@
 //
 // The low add leaves A holding X and C clear, so it becomes `Mov(X, A)`
 // and the `ClearCarry` moves down to the next `Add`. Only `Mov`s that
-// read neither C nor V and keep C may come between, in every home their
-// pseudos may take (`effects` before allocation), and the next `Add`
+// read neither C nor V and keep C may come between, with their pseudos
+// at an absolute address or in a frame slot (`effects` before
+// allocation with the default `PseudoHomes`), and the next `Add`
 // sets N, Z, C, and V as before. `Mov(X, A); ClearCarry;
 // Add(Imm(0), A)` folds the same way.
 #include "passes/optimization_asm/or_zero_absorb.h"

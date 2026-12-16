@@ -62,15 +62,15 @@ Locs loc_of(const asm_ast::Type_operand& op);
 
 // Returns the effects of `instr`. A `Pseudo` operand counts as a byte
 // of `Data`, without the `LDY` setup that a pseudo which becomes a frame
-// slot gets, so code before register allocation takes its effects from
-// the stage below. An operand form the emitter rejects counts as reading
-// and writing everything.
+// slot gets. Code before register allocation takes its effects from the
+// overload that takes `PseudoHomes`. An operand form the emitter rejects
+// counts as reading and writing everything.
 Effects effects(const asm_ast::Type_instruction& instr);
 
 // Returns the registers and flags `instr` writes without reading them
-// first, from its effects `e`. A `Call` kills every register it writes,
-// even one that passes an argument, since the callee reads the argument
-// before anything after the call can.
+// first, from its effects `e`. A `Call` kills every register and flag it
+// writes, even one that passes an argument, since the callee reads the
+// argument before anything after the call can.
 Locs kills(const asm_ast::Type_instruction& instr, const Effects& e);
 
 // Where the register allocator may put a pseudo: a byte that `LDA` and
@@ -102,8 +102,8 @@ struct PseudoHomes {
 
 // The effects of an instruction before register allocation, over every
 // coloring of its pseudos that `PseudoHomes` allows and the emitter
-// takes. A coloring the emitter rejects is one the allocator never
-// makes, since the compile would fail. With no pseudo, these are the
+// takes. A coloring the emitter rejects is left out, since a compile
+// that makes it fails and runs no code. With no pseudo, these are the
 // effects of the one form, with the kills of `kills`.
 struct EffectsBeforeAllocation {
   // The registers and flags some coloring reads before writing them.

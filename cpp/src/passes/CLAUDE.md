@@ -101,10 +101,12 @@ doesn't show.
   N and Z on the emitted code of every form for every starting state,
   and check in the simulator that each write and read it claims
   happens. A pass that runs before register allocation takes them from
-  `effects(instr, homes)` and the asm_liveness walks that take
-  `PseudoHomes`, which cover every home a pseudo may get, since a
-  pseudo in X, Y, or a frame slot emits different code from one in
-  memory.
+  `effects(instr, homes)` and from the asm_liveness walks that take
+  `PseudoHomes`, since a pseudo in a frame slot, X, or Y emits
+  different code from one at an absolute address. Such a pass gives
+  the default `PseudoHomes`, an absolute address or a frame slot for
+  every pseudo, and the register allocator checks each pin to X or Y
+  against those effects (`changes_live_state` in regalloc.cpp).
 - A pass that tests whether an instruction reads or writes a byte of
   memory calls `writes_memory`, `reads_memory`, or `overwrites` in
   asm_aliasing.h, which read `memory_effects`, and keeps no list of

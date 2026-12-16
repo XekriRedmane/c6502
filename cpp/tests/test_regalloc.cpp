@@ -690,8 +690,8 @@ TEST_CASE("regalloc: a spilled value's access loads Y") {
 TEST_CASE("regalloc: a name isn't pinned where its register's code changes a live A") {
   // `Mov(Reg(X), i)` is `STX i` with `i` in memory, and `TXA; TAY` with
   // `i` in Y, which overwrites the 5 in A that `k` takes next. The setup
-  // of `i` as an index gives it a Y hint, so it goes in X, where the move
-  // is no code at all.
+  // of `i` as an index gives it a Y hint, which the pin check refuses, so
+  // `i` falls back to X, where the move is no code at all.
   const auto c = color(R"(Mov(Imm(5) Reg(A) false) Mov(Reg(X) Pseudo("i" 0) false)
     Mov(Reg(A) Pseudo("k" 0) false) Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
     Mov(IndexedData("t" 0 Y) Reg(A) false) Mov(Pseudo("k" 0) Reg(A) false)

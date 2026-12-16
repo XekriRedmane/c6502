@@ -109,9 +109,10 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
   // set is projected through `rep_map` before the comparison.
   //
   // The writes and the reads of X and Y come from asm_effects.h, with
-  // every pseudo in memory, in the frame when it's in `frame_names`, as
-  // the IR is written. `changes_live_state` checks what a pinning changes
-  // apart from that.
+  // each pseudo in the home the IR is written for, a frame slot for a
+  // name in `frame_names` and an absolute address for every other name.
+  // `changes_live_state` checks how a pin to X or Y changes those
+  // effects.
   PseudoHomes homes{.others = kHomeAbsolute};
   if (frame_names != nullptr) {
     for (const std::string& name : *frame_names) {
@@ -266,23 +267,26 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     }
   }
 
-  // Returns whether putting `name` in `reg` changes, in an instruction
-  // that names it, a read or a write of some register or flag other than
-  // `reg` that's live after the instruction. The passes before the
-  // allocation read the effects of the pseudos in memory, and their code
-  // with a pseudo in a register can write less, as `LDX #5` doesn't write
-  // the A that `LDA #5; STA p` does, or more, as `Mov(Reg(X), p)` with
-  // `p` in Y is `TXA; TAY`, which writes the A that `STX p` keeps. The
-  // names already pinned keep their registers in both, and the walks
-  // that find what's live read the code with the pinning made. An
+  // Returns whether putting `name` in `reg` makes an instruction that
+  // names it read a register or flag other than `reg` that it didn't read
+  // before the pin, or changes whether it writes one. A changed write of
+  // the other index register or of V always counts, and a changed write
+  // of A, N and Z, or C counts only where that location is live after the
+  // instruction. The passes before the allocation read the effects of the
+  // pseudos in memory, and the code of an instruction with a pseudo in a
+  // register can write less, as `LDX #5` doesn't write the A that
+  // `LDA #5; STA p` does, or more, as `Mov(Reg(X), p)` with `p` in Y is
+  // `TXA; TAY`, which writes the A that `STX p` keeps. The names already
+  // pinned keep their registers with and without the pin, and the walks
+  // that find what's live read the code with the pin made. An
   // instruction that the emitter takes only with a pseudo in a register
   // is left out, since its effects in memory are taken as everything.
   //
-  // N and Z keep the same value in both where both reflect a register
-  // that neither writes, as they reflect A after the `ADC` of `ADC #0;
-  // STA p` and of `ADC #0; TAX`. What they reflect before the
-  // instruction is taken from the instruction before it, when every
-  // coloring of that one sets them.
+  // N and Z keep the same value with and without the pin where both
+  // codes leave them reflecting a register that neither code writes, as
+  // they reflect A after the `ADC` of `ADC #0; STA p` and of `ADC #0;
+  // TAX`. What they reflect before the instruction is taken from the
+  // instruction before it, when every coloring of that one sets them.
   const auto nz_after = [](const EffectsBeforeAllocation& e, Locs before) -> Locs {
     if ((e.kills & kLocNZ) == kLocNZ) {
       return e.nz;

@@ -162,8 +162,8 @@ TEST_CASE("the walks before allocation follow the homes a pseudo may take") {
   CHECK(x_dead_at(load, load_labels, 0, memory));
   CHECK_FALSE(x_dead_at(load, load_labels, 0, in_x));
   // In memory, `p` is stored through A, which kills A. In X it's
-  // `LDX #5`, which leaves A alone, so A is killed only when `p` can't be
-  // in X.
+  // `LDX #5` and in Y `LDY #5`, which leave A alone, so A is killed only
+  // when `p` can be in neither X nor Y.
   const List store = {mov(imm(5), p), ret(true)};
   const LabelMap store_labels(store);
   CHECK(a_dead_at(store, store_labels, 0, memory));

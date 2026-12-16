@@ -161,9 +161,6 @@ std::vector<Colored> colorings(const ir::Type_instruction& instr) {
     }
   });
   REQUIRE(names.size() <= 2);
-  // The k-th pseudo's homes, in the order the odometer below takes them,
-  // are the `ZP` bytes from $86 + 2k, the `Data` bytes from P or Q, the
-  // frame slot from 8 + 2k, X, and Y.
   const passes::Homes home_of_pick[] = {passes::kHomeAbsolute, passes::kHomeAbsolute,
                                         passes::kHomeFrame, passes::kHomeX, passes::kHomeY};
   std::vector<Colored> out;

@@ -183,9 +183,6 @@ std::vector<Colored> colorings(const ir::Type_instruction& instr) {
       {passes::kHomeX, [](std::size_t, asdl::Int) -> ir::Type_operand { return kX; }},
       {passes::kHomeY, [](std::size_t, asdl::Int) -> ir::Type_operand { return kY; }},
   };
-  // X and Y hold only a pseudo's byte at offset 0, so a pseudo named at
-  // another offset takes only the homes in memory, which come first.
-  constexpr std::size_t kInMemory = 3;
   std::vector<Colored> out;
   std::vector<std::size_t> pick(names.size(), 0);
   while (true) {
@@ -201,8 +198,13 @@ std::vector<Colored> colorings(const ir::Type_instruction& instr) {
     out.push_back(std::move(c));
     std::size_t k = 0;
     for (; k < names.size(); ++k) {
-      const std::size_t count = at_offset[names[k]] ? kInMemory : std::size(kPicks);
-      if (++pick[k] < count) break;
+      // X and Y hold only a pseudo's byte at offset 0, so a pseudo named
+      // at another offset skips them.
+      do {
+        ++pick[k];
+      } while (pick[k] < std::size(kPicks) && at_offset[names[k]] &&
+               (kPicks[pick[k]].home & passes::kHomesInMemory) == 0);
+      if (pick[k] < std::size(kPicks)) break;
       pick[k] = 0;
     }
     if (k == names.size()) break;

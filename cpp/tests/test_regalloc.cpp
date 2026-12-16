@@ -687,6 +687,18 @@ TEST_CASE("regalloc: a spilled value's access loads Y") {
   CHECK(tight.hwreg_assignments == OrderedMap<std::string, std::string>{{"i", "X"}});
 }
 
+TEST_CASE("regalloc: a name isn't pinned where its register's code changes a live A") {
+  // `Mov(Reg(X), i)` is `STX i` with `i` in memory, and `TXA; TAY` with
+  // `i` in Y, which overwrites the 5 in A that `k` takes next. The setup
+  // of `i` as an index gives it a Y hint, so it goes in X, where the move
+  // is no code at all.
+  const auto c = color(R"(Mov(Imm(5) Reg(A) false) Mov(Reg(X) Pseudo("i" 0) false)
+    Mov(Reg(A) Pseudo("k" 0) false) Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
+    Mov(IndexedData("t" 0 Y) Reg(A) false) Mov(Pseudo("k" 0) Reg(A) false)
+    Return(true false false false))");
+  CHECK(c.hwreg_assignments == OrderedMap<std::string, std::string>{{"i", "X"}});
+}
+
 TEST_CASE("regalloc: a recorded call pins only with the liveness") {
   // The pinning reads the liveness for the writes of X and Y in a live
   // range, so a record that gives the eligibility alone is refused.

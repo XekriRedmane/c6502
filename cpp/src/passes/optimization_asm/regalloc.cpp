@@ -56,6 +56,7 @@
 
 #include <algorithm>
 #include <map>
+#include <set>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -109,7 +110,8 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
   //
   // The writes and the reads of X and Y come from asm_effects.h, with
   // every pseudo in memory, in the frame when it's in `frame_names`, as
-  // the IR is written.
+  // the IR is written. `changes_live_state` checks what a pinning changes
+  // apart from that.
   PseudoHomes homes{.others = kHomeAbsolute};
   if (frame_names != nullptr) {
     for (const std::string& name : *frame_names) {
@@ -248,6 +250,89 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     return false;
   };
 
+  // The instructions that name each representative, by index in `all`,
+  // and the representative of each name.
+  std::map<std::string, std::vector<std::size_t>, std::less<>> naming;
+  std::map<std::string, std::string, std::less<>> rep_of;
+  for (std::size_t i = 0; i < all.size(); ++i) {
+    std::set<std::string, std::less<>> reps;
+    for (const auto* op : optimizer::all_operands_in(all[i])) {
+      if (const auto* p = asdl::as<ir::Pseudo>(*op)) {
+        reps.insert(rep_of.try_emplace(p->name, resolve_rep(p->name)).first->second);
+      }
+    }
+    for (const std::string& rep : reps) {
+      naming[rep].push_back(i);
+    }
+  }
+
+  // Returns whether putting `name` in `reg` changes, in an instruction
+  // that names it, a read or a write of some register or flag other than
+  // `reg` that's live after the instruction. The passes before the
+  // allocation read the effects of the pseudos in memory, and their code
+  // with a pseudo in a register can write less, as `LDX #5` doesn't write
+  // the A that `LDA #5; STA p` does, or more, as `Mov(Reg(X), p)` with
+  // `p` in Y is `TXA; TAY`, which writes the A that `STX p` keeps. The
+  // names already pinned keep their registers in both, and the walks
+  // that find what's live read the code with the pinning made. An
+  // instruction that the emitter takes only with a pseudo in a register
+  // is left out, since its effects in memory are taken as everything.
+  //
+  // N and Z keep the same value in both where both reflect a register
+  // that neither writes, as they reflect A after the `ADC` of `ADC #0;
+  // STA p` and of `ADC #0; TAX`. What they reflect before the
+  // instruction is taken from the instruction before it, when every
+  // coloring of that one sets them.
+  const auto nz_after = [](const EffectsBeforeAllocation& e, Locs before) -> Locs {
+    if ((e.kills & kLocNZ) == kLocNZ) {
+      return e.nz;
+    }
+    return (e.writes & kLocNZ) == 0 ? static_cast<Locs>(before & ~e.writes) : Locs{0};
+  };
+  const auto changes_live_state = [&](const std::string& name, char reg) {
+    const auto it = naming.find(name);
+    if (it == naming.end()) {
+      return false;
+    }
+    const Locs own = reg == 'X' ? kLocX : kLocY;
+    PseudoHomes before = homes;
+    PseudoHomes after = homes;
+    for (const auto& [n, rep] : rep_of) {
+      if (const std::string* letter = hwreg_assignments.find(rep)) {
+        const Homes h = *letter == "X" ? kHomeX : kHomeY;
+        before.named.insert_or_assign(n, h);
+        after.named.insert_or_assign(n, h);
+      } else if (rep == name) {
+        after.named.insert_or_assign(n, reg == 'X' ? kHomeX : kHomeY);
+      }
+    }
+    for (const std::size_t i : it->second) {
+      const EffectsBeforeAllocation was = effects(all[i], before);
+      if (was.reads == kLocAll) {
+        continue;
+      }
+      const EffectsBeforeAllocation is = effects(all[i], after);
+      const Locs reads = is.reads & ~was.reads & ~own;
+      Locs writes = (is.writes ^ was.writes) & ~own;
+      if ((writes & kLocNZ) != 0 && i > 0) {
+        const EffectsBeforeAllocation prev_was = effects(all[i - 1], before);
+        const EffectsBeforeAllocation prev_is = effects(all[i - 1], after);
+        const Locs nz = nz_after(prev_was, 0) & nz_after(prev_is, 0);
+        if ((nz_after(was, nz) & nz_after(is, nz) & ~(was.writes | is.writes)) != 0) {
+          writes &= static_cast<Locs>(~kLocNZ);
+        }
+      }
+      if (reads != 0 || (writes & (kLocX | kLocY | kLocV)) != 0) {
+        return true;
+      }
+      if (((writes & kLocA) != 0 && !a_dead_at(all, labels, i + 1, after)) ||
+          ((writes & kLocNZ) != 0 && !flags_dead_at(all, labels, i + 1, after)) ||
+          ((writes & kLocC) != 0 && !c_dead_at(all, labels, i + 1, after))) {
+        return true;
+      }
+    }
+    return false;
+  };
 
   const auto can_pin = [&](const std::string& name, char reg) {
     // The eligibility is per register: a name may go in X only when
@@ -277,7 +362,8 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
         return false;
       }
     }
-    if (clobbered_in_live_range(name, reg) || live_at_def(name, reg)) {
+    if (clobbered_in_live_range(name, reg) || live_at_def(name, reg) ||
+        changes_live_state(name, reg)) {
       return false;
     }
     return true;

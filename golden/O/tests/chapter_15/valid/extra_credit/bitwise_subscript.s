@@ -22,7 +22,6 @@ main:
    STA   __local_main__arr_11
    LDY   #$04
    ORA   #$00
-   CPY   #$04
 .if_end@2:
    LDA   #$78
    STA   __local_main__arr_1
@@ -38,7 +37,6 @@ main:
    LDA   __local_main__arr_1
    CMP   #$0F
    BEQ   .if_end@3
-.jcmp_skip@5:
    LDX   #$00
    TYA
    RTS
@@ -50,9 +48,5 @@ main:
    ASL   __local_main__arr_10
    ROL   __local_main__arr_11
    LDA   #$00
-   LDA   #$60
-   SEC
 .if_end@4:
-   LDX   #$00
-   TXA
    RTS

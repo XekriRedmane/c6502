@@ -28,7 +28,7 @@ do_ascend:
    SBC   #$04
    STA   player_col
    CMP   floor_ceil,X
-   BNE   .vthread@0
+   BNE   .if_end@1
    LDA   #$00
    STA   move_dir
 .tail@0:
@@ -37,7 +37,7 @@ do_ascend:
    JSR   sfx_tone
    DEC   beam_tick
    RTS
-.vthread@0:
+.if_end@1:
    CMP   floor_thresh,X
    BNE   .if_end@2
    TXA

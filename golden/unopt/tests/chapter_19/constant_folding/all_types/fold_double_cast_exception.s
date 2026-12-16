@@ -67,8 +67,6 @@ main:
    LDA   #$C8
    DEY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .cond_else@4
    LDA   #$00
    LDY   #$09
    STA   (FP),Y
@@ -89,28 +87,6 @@ main:
    LDA   #$40
    INY
    STA   (FP),Y
-   JMP   .cond_end@5
-.cond_else@4:
-   LDY   #$09
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$E0
-   INY
-   STA   (FP),Y
-   LDA   #$43
-   INY
-   STA   (FP),Y
-.cond_end@5:
    LDA   #$00
    STA   HARGS
    LDY   #$00
@@ -153,8 +129,6 @@ main:
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .cond_else@6
    LDA   #$C8
    INY
    STA   (FP),Y
@@ -172,33 +146,20 @@ main:
    LDA   #$C8
    INY
    STA   (FP),Y
+   LDY   #$21
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$1E
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .cond_end@7
-.cond_else@6:
-   LDA   #$00
-   LDY   #$1D
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.cond_end@7:
    LDY   #$22
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
-   STA   (FP),Y
-   LDA   #$C8
-   LDY   #$21
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y

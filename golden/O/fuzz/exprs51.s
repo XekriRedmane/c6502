@@ -468,10 +468,8 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
    LDA   #$00
-   BEQ   .vthread@0
 .if_end@20:
    LDA   #$00
-.vthread@0:
    SEC
    SBC   v3
    TAY

@@ -13,9 +13,6 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   LDA   #$03
-   SEC
 .if_end@1:
-   LDX   #$00
-   TXA
+   TAX
    RTS

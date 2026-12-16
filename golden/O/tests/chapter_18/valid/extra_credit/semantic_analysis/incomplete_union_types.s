@@ -47,15 +47,8 @@ test_block_scope_forward_decl:
 
    LDA   #$FF
    SEC
-   LDA   #$FA
-   SEC
-   LDA   #$0A
-   SEC
-   LDA   #$1F
-   SEC
-   LDA   #$00
 .if_end@2:
-   TAX
+   LDX   #$00
    LDA   #$01
    RTS
 

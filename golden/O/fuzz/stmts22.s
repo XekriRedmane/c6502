@@ -548,7 +548,6 @@ main:
    LDA   g2
    AND   #$03
    STA   g2
-   LDA   #$FF
    LDA   ga5
    AND   #$81
    STA   ga5
@@ -604,7 +603,6 @@ main:
    JSR   fin1@run1
    LDA   __local_main__0
    JSR   fin1@run2
-.if_end@1:
    LDY   #$00
    LDA   (gp7),Y
    CLC

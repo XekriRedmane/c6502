@@ -1130,14 +1130,15 @@ f1:
    STA   $81
    LDA   #$00
    CMP   g0+3
-   BNE   .cmp_end@38
+   BNE   .thread@0
    CMP   g0+2
-   BNE   .cmp_end@38
+   BNE   .thread@0
    CMP   g0+1
-   BNE   .cmp_end@38
+   BNE   .thread@0
    LDA   #$03
    CMP   g0
    BEQ   .cmp_true@37
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@38
 .cmp_true@37:

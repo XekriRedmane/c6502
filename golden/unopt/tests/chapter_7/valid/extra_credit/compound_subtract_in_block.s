@@ -44,8 +44,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@0
    LDA   #$05
    SEC
    SBC   #$04
@@ -79,8 +77,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@1
    LDA   #$05
    SEC
    SBC   #$04
@@ -95,8 +91,6 @@ main:
    LDA   #$01
    DEY
    STA   (FP),Y
-.if_end@1:
-.if_end@0:
    LDX   #$00
 
    ; epilogue

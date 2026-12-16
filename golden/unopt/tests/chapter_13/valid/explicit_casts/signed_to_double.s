@@ -564,22 +564,13 @@ main:
    LDA   #$41
    INY
    STA   (FP),Y
-   CMP   #$41
-   BNE   .cmp_true@6
-   LDA   #$CD
-   CMP   #$CD
-   BNE   .cmp_true@6
-   LDA   #$65
-   CMP   #$65
-   BNE   .cmp_true@6
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$00
-   BEQ   .cmp_end@7
-.cmp_true@6:
-   LDA   #$01
-.cmp_end@7:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

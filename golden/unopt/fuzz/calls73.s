@@ -1687,7 +1687,6 @@ f1:
    INY
    STA   (FP),Y
    LDX   #$04
-   BEQ   .shift_done@28
 .shift_loop@27:
    LDY   #$3F
    LDA   (FP),Y
@@ -1699,7 +1698,6 @@ f1:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@27
-.shift_done@28:
    LDY   #$14
    LDA   (FP),Y
    LDY   #$41
@@ -1709,20 +1707,14 @@ f1:
    STA   (FP),Y
    LDY   #$44
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$41
    LDA   (FP),Y
    LDY   #$43
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
-   LDY   #$45
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$43
-   LDA   (FP),Y
    LDY   #$89
    EOR   (FP),Y
    LDY   #$47
@@ -1774,17 +1766,13 @@ f1:
 .and_end@4:
    LDY   #$4F
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$4C
    LDA   (FP),Y
    LDY   #$4E
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@32
-   LDA   #$FF
-.sx_done@32:
-   LDY   #$50
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2005,17 +1993,14 @@ f1:
    STA   (FP),Y
    LDY   #$7D
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@33
    LDA   #$00
-   JMP   .sx_done@34
-.sx_neg@33:
-   LDA   #$FF
-.sx_done@34:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    LDY   #$76
    LDA   (FP),Y
    STA   HARGS
@@ -2024,9 +2009,6 @@ f1:
    LDA   #$03
    STA   HARGS+5
    LDA   #$00
-   STA   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
    STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32

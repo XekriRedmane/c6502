@@ -49,7 +49,6 @@ __local_main__l31	EQU	$AA
 __local_main__l29	EQU	$AE
 __local_main__l32	EQU	$AF
 __local_f24__4	EQU	$B5
-__local_f24__5	EQU	$B6
 __local_f24__6	EQU	$B7
 __local_f24__7	EQU	$B8
 __local_f24__8	EQU	$B9
@@ -426,9 +425,6 @@ f24:
    LDA   #$00
    SBC   #$FF
    STA   __local_f24__6
-.sx_done@11:
-   STA   __local_f24__5
-   STA   __local_f24__4
    LDX   #$03
 .f24@reroll@0:
    LDA   gs4+2,X
@@ -438,6 +434,8 @@ f24:
    LDA   #$05
    STA   HARGS+4
    LDA   #$00
+   PHA
+   STA   __local_f24__4
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
@@ -459,7 +457,7 @@ f24:
    STA   __zpabi_f16__p18_0
    LDA   __local_f24__6
    STA   __zpabi_f16__p18_1
-   LDA   __local_f24__5
+   PLA
    STA   __zpabi_f16__p18_2
    LDA   __local_f24__4
    JSR   f24@run5

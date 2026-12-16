@@ -1328,35 +1328,24 @@ check:
    STA   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$19
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@50
-   LDA   #$FF
-.sx_done@50:
-   LDY   #$16
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@51
-   ORA   #$00
-   BNE   .cmp_true@51
-   LDY   #$18
-   LDA   (FP),Y
+   SEC
+   SEC
    CMP   #$01
    BNE   .cmp_true@51
    LDA   #$00
@@ -1514,9 +1503,7 @@ check:
    LDA   (FP),Y
    LDY   #$2C
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@60
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@60
    LDA   #$00
    JMP   .cmp_end@61
@@ -1616,20 +1603,10 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$7F
-   CMP   #$7F
-   BNE   .cmp_true@66
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@66
-   LDA   #$00
-   JMP   .cmp_end@67
-.cmp_true@66:
-   LDA   #$01
-.cmp_end@67:
+   SEC
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -1803,9 +1780,7 @@ check:
    LDA   (FP),Y
    LDY   #$5A
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@78
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@78
    LDA   #$00
    JMP   .cmp_end@79
@@ -1854,13 +1829,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@83
-   LDA   #$00
-   JMP   .sx_done@84
-.sx_neg@83:
-   LDA   #$FF
-.sx_done@84:
    INY
    STA   (FP),Y
    LDY   #$62
@@ -1964,19 +1932,16 @@ check:
    STA   (FP),Y
    LDY   #$73
    STA   (FP),Y
+   LDY   #$75
+   STA   (FP),Y
    LDY   #$70
    LDA   (FP),Y
    LDY   #$72
    STA   (FP),Y
    LDY   #$74
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@95
-   DEY
-   LDA   (FP),Y
+   SEC
+   ORA   #$00
    BNE   .cmp_true@95
    LDA   #$00
    JMP   .cmp_end@96

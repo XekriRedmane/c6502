@@ -25,35 +25,16 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$03
-   BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@1
-   LDA   #$03
-   CMP   #$01
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@2
    LDA   #$03
    CMP   #$03
    BEQ   .cmp_true@4
@@ -88,59 +69,6 @@ main:
    ORA   (FP),Y
    BNE   .case@4
    JMP   .switch@0_break
-.case@1:
-   LDX   #$00
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$09
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.case@2:
-   LDX   #$00
-   LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$09
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
 .case@3:
    LDX   #$00
    LDA   #$03

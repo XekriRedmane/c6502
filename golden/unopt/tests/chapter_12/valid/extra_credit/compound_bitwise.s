@@ -120,26 +120,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FB
-   CMP   #$FB
-   BNE   .cmp_true@2
-   LDA   #$FA
-   CMP   #$FA
-   BNE   .cmp_true@2
-   LDA   #$F8
-   CMP   #$F8
-   BNE   .cmp_true@2
-   LDA   #$18
-   CMP   #$18
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$1B
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -231,26 +217,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FB
-   CMP   #$FB
-   BNE   .cmp_true@5
-   LDA   #$FA
-   CMP   #$FA
-   BNE   .cmp_true@5
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@5
-   LDA   #$18
-   CMP   #$18
-   BNE   .cmp_true@5
-   LDA   #$00
-   JMP   .cmp_end@6
-.cmp_true@5:
-   LDA   #$01
-.cmp_end@6:
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$2D
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -485,7 +457,7 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .vthread@0
+   BEQ   .if_end@3
    LDX   #$00
    LDA   #$04
 
@@ -512,7 +484,8 @@ main:
    TAX
    PLA
    RTS
-.vthread@0:
+.if_end@3:
+   SEC
    LDA   #$00
    LDY   #$59
    STA   (FP),Y

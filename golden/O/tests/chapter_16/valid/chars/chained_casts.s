@@ -18,7 +18,6 @@ main:
    LDA   ui
    CMP   #$A0
    BEQ   .if_end@1
-.jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS

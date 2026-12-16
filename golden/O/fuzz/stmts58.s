@@ -414,7 +414,6 @@ main:
    DEC   g2+1
 .carry_inc@2:
    LDX   #$01
-.main@rot@0:
    LDA   ga5+2
    ORA   #$5A
    STA   ga5+2

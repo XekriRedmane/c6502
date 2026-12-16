@@ -195,7 +195,9 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
       {"branch_through_jump", [](P p) { return apply_branch_through_jump(std::move(p)); }},
       {"branch_thread", [](P p) { return apply_branch_thread(std::move(p)); }},
       {"branch_value_thread",
-       [ctx](P p) { return apply_branch_value_thread(std::move(p), ctx); }},
+       [ctx, slots, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_branch_value_thread(std::move(p), ctx, slots, unchanged.get());
+       }},
       {"dec_register_peephole",
        [](P p) { return apply_dec_register_peephole(std::move(p)); }},
       {"transfer_past_branch", [](P p) { return apply_transfer_past_branch(std::move(p)); }},

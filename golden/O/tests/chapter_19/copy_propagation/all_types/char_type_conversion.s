@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_print_some_chars__d	EQU	$80
 __local_target__c	EQU	$83
-__local_callee__0	EQU	$84
 __local_print_some_chars__c	EQU	$84
 __local_callee__s	EQU	$85
 __local_print_some_chars__b	EQU	$85
@@ -68,19 +67,11 @@ callee:
    STA   __local_callee__c
    STX   __local_callee__s
    TXA
-   BMI   .sx_neg@0
-   LDA   #$00
-   BEQ   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   STA   __local_callee__0
-   LDA   #$00
-   CMP   __local_callee__0
-   BNE   .cmp_end@3
+   BMI   .thread@0
    LDA   __local_callee__c
    CMP   __local_callee__s
    BEQ   .cmp_true@2
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@3
 .cmp_true@2:

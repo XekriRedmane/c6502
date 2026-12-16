@@ -30,8 +30,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@0
    LDA   #$05
    INY
    STA   (FP),Y
@@ -60,7 +58,6 @@ main:
    LDA   #$0B
    DEY
    STA   (FP),Y
-.if_end@0:
    LDA   #$00
    BEQ   .if_end@1
 .main@other_if:

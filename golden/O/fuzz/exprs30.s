@@ -16,7 +16,6 @@ __local_check__r_2	EQU	$87
 __local_check__r_1	EQU	$88
 __local_ckd11__0	EQU	$88
 __local_check__r_0	EQU	$89
-__local_ckd9__1	EQU	$89
 __local_ckd11__2	EQU	$8A
 __local_ckd9__2	EQU	$8A
 __local_ckd11__7	EQU	$8F
@@ -101,12 +100,7 @@ ckd9:
    STA   __local_ckd9__2
    LDA   #$00
    SBC   #$00
-   STA   __local_ckd9__1
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@1:
-   LDA   __local_ckd9__1
+   BVS   .or_true@2
    CMP   #$FF
    BNE   .or_true@2
    LDA   __local_ckd9__2
@@ -116,10 +110,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -259,17 +250,15 @@ check:
    LDA   v5
    BEQ   .and_false@12
    LDX   #$01
+   BNE   .shift_loop@12
 .and_false@12:
-.and_end@13:
-   BEQ   .shift_done@13
+   BEQ   .vthread@6
 .shift_loop@12:
    LSR   __local_check__fail_1
    DEX
-   BNE   .shift_loop@12
-.shift_done@13:
+.vthread@6:
    LDA   #$00
    STA   __local_check__fail_0
-.if_end@14:
    LDA   v3+3
    CMP   #$22
    BNE   .jcmp_skip@14
@@ -389,8 +378,6 @@ check:
    BNE   .if_end@24
    LDA   v3
    CMP   #$80
-   BEQ   .if_end@24
-   LDA   #$00
 .if_end@24:
    LDA   v1
    BMI   .sx_neg@24

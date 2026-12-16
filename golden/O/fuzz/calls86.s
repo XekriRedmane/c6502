@@ -23,7 +23,6 @@ __zpabi_f1__p2_1	EQU	$89
 __zpabi_f2__p0_0	EQU	$8A
 __zpabi_f2__p0_1	EQU	$8B
 __zpabi_f2__p0_2	EQU	$8C
-__local_f1__0	EQU	$8D
 __local_f1__1	EQU	$8E
 __local_f0__it_1	EQU	$90
 __local_f1__it_1	EQU	$90
@@ -187,15 +186,12 @@ f1:
    LDA   __local_f1__it_0
    BEQ   .cond_else@0
    LDA   __local_f1__it_1
-   STA   __local_f1__0
-   JMP   .vthread@0
+   JMP   .cond_end@1
 .cond_else@0:
    LDA   #$05
-   STA   __local_f1__0
-   LDA   __local_f1__it_1
-.vthread@0:
+.cond_end@1:
    CLC
-   ADC   __local_f1__0
+   ADC   __local_f1__it_1
    STA   __local_f1__l0
    LDA   #$00
    STA   __local_f1__it_0

@@ -23,7 +23,6 @@ __local_f18__p19	EQU	$8D
 __local_main__l26	EQU	$8D
 __local_main__l27	EQU	$8E
 __local_f10__0	EQU	$91
-__local_f10__p11	EQU	$95
 __local_f10__l16	EQU	$96
 __local_f5__l8	EQU	$98
 __local_f5__pp6	EQU	$99
@@ -242,7 +241,7 @@ f5:
 f10:
    SUBROUTINE
 
-   STA   __local_f10__p11
+   PHA
    LDA   #$7F
    STA   __local_f10__l16
    LDX   #>__local_f10__l16
@@ -257,7 +256,6 @@ f10:
    LDA   HARGS+19
    STA   __zpabi_mix__v_3
    JSR   mix
-   LDA   #$FF
    LDA   gs4+2
    STA   __local_f10__0
    LDA   gs4+3
@@ -278,11 +276,10 @@ f10:
    STA   __zpabi_mix__v_0
    JSR   f10@run5
    JSR   mix
-.if_end@1:
    LDX   #>__local_f10__l16
    LDA   #<__local_f10__l16
    JSR   f5
-   LDA   __local_f10__p11
+   PLA
    SEC
    SBC   #$FF
    RTS

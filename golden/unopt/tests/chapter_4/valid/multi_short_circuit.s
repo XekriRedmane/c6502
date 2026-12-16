@@ -26,7 +26,6 @@ main:
    STA   FP+1
 
    LDA   #$00
-   BNE   .or_true@0
    BEQ   .and_false@2
    LDA   #$01
    STA   HARGS
@@ -61,21 +60,10 @@ main:
    INY
    STA   (FP),Y
 .and_end@3:
-   ORA   #$00
-   BNE   .or_true@0
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
-   LDA   #$01
-   LDY   #$05
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.or_end@1:
    TAX
 
    ; epilogue

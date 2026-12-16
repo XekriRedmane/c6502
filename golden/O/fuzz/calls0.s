@@ -578,16 +578,16 @@ f3:
    LDA   #$00
    STA   __local_f3__1
    CPX   #$00
-   BEQ   .shift_done@36
+   BEQ   .vthread@0
 .shift_loop@35:
    ASL   __local_f3__0
    ROL   __local_f3__1
    DEX
    BNE   .shift_loop@35
-.shift_done@36:
    LDA   __local_f3__1
    ORA   __local_f3__0
    BEQ   .cmp_end@37
+.vthread@0:
    LDA   #$01
 .cmp_end@37:
    STA   __local_f3__0

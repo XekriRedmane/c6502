@@ -25,40 +25,17 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   BEQ   .cond_else@0
-   LDA   #$02
-   BEQ   .cond_else@2
    LDA   #$03
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .cond_end@3
-.cond_else@2:
-   LDA   #$04
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.cond_end@3:
    LDY   #$04
    STA   (FP),Y
    LDA   #$03
    DEY
    STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   #$05
-   LDY   #$03
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.cond_end@1:
-   LDA   #$03
    LDY   #$05
    STA   (FP),Y
    LDA   #$00

@@ -3400,7 +3400,7 @@ move_loop:
    CMP   #$00
    BNE   .cmp_true@170
    LDA   #$00
-   BEQ   .cmp_end@171
+   JMP   .cmp_end@171
 .cmp_true@170:
    LDA   #$01
 .cmp_end@171:
@@ -3463,7 +3463,7 @@ move_loop:
    CMP   #$00
    BNE   .cmp_true@173
    LDA   #$00
-   BEQ   .cmp_end@174
+   JMP   .cmp_end@174
 .cmp_true@173:
    LDA   #$01
 .cmp_end@174:

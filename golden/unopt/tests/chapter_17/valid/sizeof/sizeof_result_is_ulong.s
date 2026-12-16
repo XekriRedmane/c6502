@@ -39,7 +39,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@0
    LDX   #$00
 
    ; epilogue
@@ -54,93 +53,6 @@ main:
    ADC   #$00
    STA   SSP+1
    LDY   #$09
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@0:
-   LDA   #$02
-   SEC
-   SBC   #$02
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   SEC
-   SBC   #$01
-   LDY   #$05
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   SBC   #$00
-   LDY   #$06
-   STA   (FP),Y
-   CLC
-   LDA   #$00
-   ROL
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@1
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@1:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY

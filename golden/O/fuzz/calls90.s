@@ -514,13 +514,12 @@ f0:
    LDA   #$00
    STA   __zpabi_f2__p0_1
    CPX   #$00
-   BEQ   .shift_done@18
+   BEQ   .sx_done@20
 .shift_loop@17:
    ASL   __local_f0__0
    ROL   __zpabi_f2__p0_1
    DEX
    BNE   .shift_loop@17
-.shift_done@18:
    LDA   __zpabi_f2__p0_1
    BMI   .sx_neg@19
    LDA   #$00

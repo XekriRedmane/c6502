@@ -43,9 +43,6 @@ main:
    LDA   #$01
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@0
-   LDA   #$01
    CLC
    ADC   #$01
    LDY   #$05
@@ -64,14 +61,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   #$00
-   LDY   #$07
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.cond_end@1:
    TAX
    LDA   #$02
 

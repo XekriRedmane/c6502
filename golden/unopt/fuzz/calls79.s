@@ -306,25 +306,12 @@ f3:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   g0
-   ORA   g0+1
-   BNE   .or_true@1
-   LDA   #$FF
-   BNE   .or_true@1
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@2
-.or_true@1:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@2:
    LDA   #$01
    CMP   #$02
    BNE   .cmp_true@3
@@ -391,20 +378,14 @@ f3:
    STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
-   LDY   #$1F
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
    INY
@@ -1109,31 +1090,24 @@ f1:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$12
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@42
-   LDA   #$FF
-.sx_done@42:
-   LDY   #$0F
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$FF
-   INY
+   LDY   #$15
    STA   (FP),Y
    LDY   #$17
    STA   (FP),Y
@@ -1142,17 +1116,14 @@ f1:
    STA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@43
    LDA   #$00
-   JMP   .sx_done@44
-.sx_neg@43:
-   LDA   #$FF
-.sx_done@44:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    LDY   #$11
    LDA   (FP),Y
    STA   HARGS
@@ -1161,9 +1132,6 @@ f1:
    LDA   #$7F
    STA   HARGS+5
    LDA   #$00
-   STA   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
    STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
@@ -1735,8 +1703,6 @@ f0:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   BEQ   .and_false@3
    LDA   g1
    BEQ   .and_false@3
    LDA   #$01

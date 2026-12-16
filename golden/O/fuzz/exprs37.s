@@ -405,7 +405,7 @@ check:
    BNE   .cmp_true@4
    LDA   #$01
    CMP   __local_check__3
-   BNE   .cmp_end@5
+   BNE   .cmp_true@4
    LDA   #$00
    BEQ   .cmp_end@5
 .cmp_true@4:

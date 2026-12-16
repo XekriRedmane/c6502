@@ -152,14 +152,7 @@ ckd8:
 .carry_inc@0:
    LDA   __local_ckd8__1
    ORA   __local_ckd8__0
-   BEQ   .cmp_true@5
-   LDA   #$00
-   BEQ   .cmp_end@4
-.cmp_true@5:
-   LDA   #$01
-.cmp_end@4:
-   LSR
-   BCS   .or_true@0
+   BEQ   .or_true@0
    LDA   __local_ckd8__2
    CMP   #$FF
    BNE   .or_true@0

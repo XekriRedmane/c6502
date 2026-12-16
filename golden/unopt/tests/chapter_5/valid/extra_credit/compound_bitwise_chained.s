@@ -93,19 +93,13 @@ main:
    DEY
    STA   (FP),Y
    LDX   #$01
-   BEQ   .shift_done@1
-.shift_loop@0:
-   LDA   #$01
    ASL
-   LDY   #$15
    STA   (FP),Y
    LDA   #$00
    ROL
    INY
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@0
-.shift_done@1:
    LDA   #$02
    LDY   #$0F
    STA   (FP),Y
@@ -118,7 +112,6 @@ main:
    DEY
    STA   (FP),Y
    LDX   #$02
-   BEQ   .shift_done@3
 .shift_loop@2:
    LDA   #$00
    ASL
@@ -132,7 +125,6 @@ main:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@2
-.shift_done@3:
    LDY   #$0D
    STA   (FP),Y
    LDA   #$00

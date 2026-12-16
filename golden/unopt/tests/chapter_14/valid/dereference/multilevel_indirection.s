@@ -95,20 +95,11 @@ main:
    LDA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDA   #$40
-   CMP   #$40
-   BNE   .cmp_true@0
-   LDA   #$24
-   CMP   #$24
-   BNE   .cmp_true@0
+   SEC
+   SEC
    LDA   #$00
-   BEQ   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

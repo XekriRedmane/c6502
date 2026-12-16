@@ -439,14 +439,15 @@ f19:
    LDA   #$00
    INY
    CMP   (__zpabi_f19__pp23_0),Y
-   BNE   .cmp_end@18
+   BNE   .thread@0
    CMP   __local_f19__0
-   BNE   .cmp_end@18
+   BNE   .thread@0
    CMP   __local_f19__1
-   BNE   .cmp_end@18
+   BNE   .thread@0
    LDA   #$02
    CMP   __local_f19__2
    BEQ   .cmp_true@17
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@18
 .cmp_true@17:
@@ -584,9 +585,7 @@ main:
    ORA   g4+2
    ORA   g4+3
    BEQ   .if_else@3
-   LDA   #$80
    LDA   #$00
-.lnot_end@30:
    STA   __zpabi_f12__p13_0
    LDY   #$00
    LDA   (gp10),Y

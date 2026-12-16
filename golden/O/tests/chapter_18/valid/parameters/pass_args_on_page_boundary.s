@@ -118,9 +118,9 @@ f:
    LDA   __zpabi_f__on_stack_0,Y
    STA   __local_f__0
    CPX   #$00
-   BNE   .if_else@1
+   BNE   .if_else@11
    CPY   #$02
-   BNE   .if_else@1
+   BNE   .vthread@0
    LDA   __local_f__2
    CMP   #$04
    BNE   .f@jthread@0
@@ -131,11 +131,9 @@ f:
    LDX   #$00
    LDA   #$01
    RTS
-.if_else@1:
-   CPX   #$00
-   BNE   .if_else@6
+.vthread@0:
    CPY   #$03
-   BNE   .if_else@6
+   BNE   .vthread@1
    LDA   __local_f__2
    CMP   #$05
    BNE   .f@jthread@1
@@ -146,9 +144,7 @@ f:
    LDX   #$00
    LDA   #$02
    RTS
-.if_else@6:
-   CPX   #$00
-   BNE   .if_else@11
+.vthread@1:
    CPY   #$08
    BNE   .if_else@11
    LDA   __local_f__2

@@ -19,19 +19,6 @@ main:
    LDA   #$00
    LDY   #$00
    SEC
-   LDA   #$80
-   SEC
-   TYA
-   LDA   #$63
-   SEC
-.if_end@0:
-   TYA
-   LDA   #$01
-   SEC
-   LDA   #$86
-   SEC
-   LDA   #$C4
-   SEC
 .if_end@2:
    LDA   #$02
    STA   HARGS

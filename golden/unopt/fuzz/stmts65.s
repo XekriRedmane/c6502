@@ -1056,20 +1056,15 @@ f7:
    STA   (FP),Y
    LDY   #$4A
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$47
    LDA   (FP),Y
    LDY   #$49
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
-   LDY   #$4B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   g1
-   LDY   #$49
    EOR   (FP),Y
    LDY   #$4D
    STA   (FP),Y
@@ -1371,13 +1366,6 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@24
-   LDA   #$00
-   JMP   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
    INY
    STA   (FP),Y
    LDA   ga5+1
@@ -1759,9 +1747,9 @@ f15:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@3
+   BNE   .lb_skip@2
    JMP   .loop@10_break
-.lb_skip@3:
+.lb_skip@2:
    LDA   g1
    LDY   #$3F
    STA   (FP),Y
@@ -1806,9 +1794,7 @@ f15:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@2
-   JMP   .if_end@0
-.lb_skip@2:
+   BEQ   .if_end@0
    LDA   #$E8
    INY
    STA   (FP),Y
@@ -1821,13 +1807,6 @@ f15:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@32
-   LDA   #$00
-   JMP   .sx_done@33
-.sx_neg@32:
-   LDA   #$FF
-.sx_done@33:
    INY
    STA   (FP),Y
    LDA   #$E8
@@ -1848,58 +1827,21 @@ f15:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$01
-   BNE   .cmp_end@35
-   LDA   #$01
-.cmp_end@35:
+   CLC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .switch@11_break
-   CMP   #$03
-   BNE   .cmp_end@37
-   LDA   #$01
-.cmp_end@37:
+   CLC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@13
-   CMP   #$07
-   BNE   .cmp_end@39
-   LDA   #$01
-.cmp_end@39:
+   CLC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .switch@11_break
-   JMP   .default@15
-.case@13:
-   LDA   g3
-   SEC
-   SBC   #$01
-   LDY   #$55
-   STA   (FP),Y
-   LDA   g3+1
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   g3
-   INY
-   LDA   (FP),Y
-   STA   g3+1
-.default@15:
-.switch@11_break:
 .if_end@0:
    LDY   #$3A
    LDA   (FP),Y

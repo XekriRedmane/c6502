@@ -499,7 +499,7 @@ check:
    BNE   .jcmp_skip@15
    LDA   v0
    CMP   #$FF
-   BEQ   .sx_neg@16
+   BEQ   .sx_done@17
 .jcmp_skip@15:
    LDA   __local_check__fail_0
    ORA   #$08

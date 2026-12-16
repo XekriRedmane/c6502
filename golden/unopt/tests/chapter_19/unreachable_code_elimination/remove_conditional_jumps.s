@@ -29,23 +29,12 @@ target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@0
-   LDA   #$05
-   BNE   .or_true@0
-   LDA   #$00
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    LDY   #$04
    STA   (FP),Y
    LDA   #$01
@@ -55,23 +44,11 @@ target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .and_false@2
-   LDA   #$00
-   BEQ   .and_false@2
-   LDA   #$01
-   LDY   #$05
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@3
-.and_false@2:
    LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@3:
    LDY   #$08
    STA   (FP),Y
    DEY

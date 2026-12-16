@@ -599,20 +599,16 @@ f7:
    STA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   LDY   #$0C
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #<gs4
-   INY
+   LDY   #$0E
    STA   (FP),Y
    LDA   #>gs4
    INY
@@ -1050,35 +1046,25 @@ f7:
    STA   (FP),Y
    LDY   #$5C
    STA   (FP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$5B
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$5B
-   LDA   (FP),Y
-   LDY   #$5F
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$60
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
-   LDY   #$5F
+   LDY   #$59
    LDA   (FP),Y
+   LDY   #$5B
+   STA   (FP),Y
+   LDY   #$5F
+   STA   (FP),Y
    STA   HARGS+8
 
    ; epilogue

@@ -440,13 +440,12 @@ instr_div:
    JMP   .if_end@8
 .vthread@1:
    CMP   #$04
-   BNE   .vthread@2
+   BNE   .if_else@11
    LSR   __local_instr_div__0
    ROR   __local_instr_div__quotient
    JMP   .xjump@1
 .if_else@11:
    LDA   __zpabi_check_sign__b_0
-.vthread@2:
    STA   __zpabi_divu16__divisor_0
    LDA   __zpabi_check_sign__b_1
    STA   __zpabi_divu16__divisor_1

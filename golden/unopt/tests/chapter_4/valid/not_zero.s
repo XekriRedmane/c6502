@@ -25,10 +25,7 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BNE   .lnot_end@1
    LDA   #$01
-.lnot_end@1:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00

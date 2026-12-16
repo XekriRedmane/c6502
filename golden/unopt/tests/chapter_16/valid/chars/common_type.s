@@ -253,17 +253,13 @@ uchar_gt_long:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
-   LDY   #$05
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y

@@ -1205,13 +1205,6 @@ f10:
    STA   z5+1
    LDY   #$44
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@30
-   LDA   #$00
-   JMP   .sx_done@31
-.sx_neg@30:
-   LDA   #$FF
-.sx_done@31:
    INY
    STA   (FP),Y
    INY
@@ -1447,21 +1440,16 @@ f12:
    STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@37
-   LDA   #$FF
-.sx_done@37:
-   LDY   #$1E
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   z6
    SEC
-   LDY   #$1C
    SBC   (FP),Y
    LDY   #$20
    STA   (FP),Y

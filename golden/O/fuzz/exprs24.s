@@ -316,12 +316,12 @@ check:
 .if_end@17:
    LDA   v1
    CMP   #$0F
-   BEQ   .vthread@1
+   BEQ   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
+.if_end@18:
    LDA   v1
-.vthread@1:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1

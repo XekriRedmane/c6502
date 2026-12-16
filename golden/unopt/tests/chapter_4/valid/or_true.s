@@ -42,24 +42,12 @@ main:
    INY
    STA   (FP),Y
 .or_end@1:
-   ORA   #$00
-   BNE   .or_true@2
-   LDA   #$03
-   BNE   .or_true@2
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@3
-.or_true@2:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@3:
    LDA   #$01
    CLC
    ADC   #$01

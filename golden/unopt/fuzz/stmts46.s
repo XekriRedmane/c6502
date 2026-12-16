@@ -918,9 +918,6 @@ f7:
    LDY   #$46
    STA   (FP),Y
    LDA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
    LDY   #$48
    STA   (FP),Y
    INY
@@ -933,7 +930,6 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$46
    AND   (FP),Y
    LDY   #$4E
@@ -1140,17 +1136,9 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@13
-   LDA   #$00
-   JMP   .sx_done@14
-.sx_neg@13:
-   LDA   #$FF
-.sx_done@14:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -1247,21 +1235,16 @@ main:
    STA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
-   LDY   #$10
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   g1
    CLC
-   LDY   #$0E
    ADC   (FP),Y
    LDY   #$12
    STA   (FP),Y

@@ -221,10 +221,7 @@ ckd10:
    TXA
    SBC   #$00
    STA   __local_ckd10__2
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
+   BVS   .or_true@4
    LDA   __local_ckd10__1
    ORA   __local_ckd10__4
    ORA   __local_ckd10__3
@@ -233,10 +230,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -445,17 +439,16 @@ check:
    LDA   v3
    BEQ   .and_false@16
    LDX   #$01
+   BNE   .shift_loop@27
 .and_false@16:
-.and_end@17:
-   BEQ   .shift_done@28
+   BEQ   .vthread@0
 .shift_loop@27:
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
-   BNE   .shift_loop@27
-.shift_done@28:
    LDA   __local_check__1
    BNE   .jcmp_skip@29
+.vthread@0:
    LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@18
@@ -512,7 +505,6 @@ check:
    STA   __local_check__2
    LDA   v2
    BMI   .jcmp_skip@35
-   TYA
    LDA   __local_check__2
    CMP   v2
    BEQ   .if_end@20

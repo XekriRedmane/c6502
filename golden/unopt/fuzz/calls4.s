@@ -1268,17 +1268,13 @@ f1:
    STA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
    LDY   #$2A
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@38
-   LDA   #$FF
-.sx_done@38:
-   LDY   #$2C
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1961,13 +1957,7 @@ main:
    LDA   #$01
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@57
    LDA   #$00
-   JMP   .sx_done@58
-.sx_neg@57:
-   LDA   #$FF
-.sx_done@58:
    INY
    STA   (FP),Y
    INY

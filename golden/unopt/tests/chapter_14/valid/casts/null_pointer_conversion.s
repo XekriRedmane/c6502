@@ -260,13 +260,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BEQ   .cmp_end@4
-   LDA   #$01
-.cmp_end@4:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -436,27 +432,13 @@ main:
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$0A
-   BEQ   .cond_else@7
    LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .cond_end@8
-.cond_else@7:
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-.cond_end@8:
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$00
    DEY
    STA   (FP),Y
    ORA   #$00

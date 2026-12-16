@@ -31,7 +31,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-.loop@0_start:
 .main@while_start:
    LDY   #$01
    LDA   (FP),Y
@@ -68,8 +67,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .main@while_start
-   LDA   #$00
-   BNE   .loop@0_start
    LDY   #$02
    LDA   (FP),Y
    TAX

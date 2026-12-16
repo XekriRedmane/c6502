@@ -957,10 +957,6 @@ f12:
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
    LDY   #$0E
    STA   (FP),Y
    INY
@@ -1746,25 +1742,18 @@ f12:
    STA   (FP),Y
    LDY   #$A1
    STA   (FP),Y
-   LDA   #$00
-   DEY
-   STA   (FP),Y
-   LDY   #$A2
-   STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$A1
-   LDA   (FP),Y
    LDY   #$BB
    STA   (FP),Y
    LDA   #$00
+   LDY   #$A0
+   STA   (FP),Y
+   LDY   #$A2
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$BC
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1998,25 +1987,14 @@ f19:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@24
+   LDY   #$18
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDA   #$7F
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
-   LDY   #$1A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3006,21 +2984,16 @@ f29:
    STA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@46
-   LDA   #$FF
-.sx_done@46:
-   LDY   #$20
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   z6
    SEC
-   LDY   #$1E
    SBC   (FP),Y
    LDY   #$22
    STA   (FP),Y
@@ -3286,28 +3259,21 @@ f29:
    STA   (FP),Y
    LDY   #$4F
    STA   (FP),Y
-   LDY   #$4C
-   LDA   (FP),Y
-   LDY   #$4E
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@55
-   LDA   #$FF
-.sx_done@55:
-   LDY   #$50
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$4E
-   LDA   (FP),Y
-   STA   HARGS+16
-   LDA   #$00
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
+   LDY   #$4C
+   LDA   (FP),Y
+   LDY   #$4E
+   STA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC
@@ -3614,17 +3580,13 @@ main:
    STA   (FP),Y
    LDY   #$37
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
    LDY   #$36
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@67
-   LDA   #$FF
-.sx_done@67:
-   LDY   #$38
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -3635,17 +3597,13 @@ main:
    STA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$3A
    LDA   (FP),Y
    LDY   #$3C
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@69
-   LDA   #$FF
-.sx_done@69:
-   LDY   #$3E
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDA   gp10
    STA   DPTR
@@ -4300,17 +4258,13 @@ main:
 .or_end@6:
    LDY   #$B8
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$B5
    LDA   (FP),Y
    LDY   #$B7
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@88
-   LDA   #$FF
-.sx_done@88:
-   LDY   #$B9
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y

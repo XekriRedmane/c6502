@@ -115,15 +115,7 @@ sign_extend:
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
-   LDY   #$15
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -135,10 +127,6 @@ sign_extend:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   STA   HARGS+16
-   LDA   #$00
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
@@ -146,6 +134,11 @@ sign_extend:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
+   LDY   #$11
+   LDA   (FP),Y
+   LDY   #$13
+   STA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC
@@ -493,21 +486,15 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@13
-   ORA   #$00
-   BNE   .cmp_true@13
-   LDA   #$64
-   CMP   #$64
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
-.cmp_true@13:
-   LDA   #$01
-.cmp_end@14:
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

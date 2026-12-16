@@ -37,7 +37,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@0
    CMP   #$01
    BEQ   .cmp_true@0
    LDA   #$00
@@ -47,24 +46,12 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_else@2
    LDA   #$03
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .if_end@1
-.if_else@2:
-   LDA   #$04
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.if_end@1:
-.if_end@0:
    LDX   #$00
    LDA   #$03
 

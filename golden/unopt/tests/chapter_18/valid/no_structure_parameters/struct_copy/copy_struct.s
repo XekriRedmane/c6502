@@ -1796,13 +1796,7 @@ test_conditional:
    LDA   #$16
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@27
    LDA   #$00
-   JMP   .sx_done@28
-.sx_neg@27:
-   LDA   #$FF
-.sx_done@28:
    INY
    STA   (FP),Y
    INY

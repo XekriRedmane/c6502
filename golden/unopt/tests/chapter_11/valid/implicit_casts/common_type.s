@@ -506,8 +506,6 @@ conditional:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   BEQ   .cond_else@0
    LDA   l
    LDY   #$01
    STA   (FP),Y
@@ -532,56 +530,6 @@ conditional:
    LDA   l+7
    INY
    STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   i
-   LDY   #$09
-   STA   (FP),Y
-   LDA   i+1
-   INY
-   STA   (FP),Y
-   LDA   i+1
-   BMI   .sx_neg@13
-   LDA   #$00
-   JMP   .sx_done@14
-.sx_neg@13:
-   LDA   #$FF
-.sx_done@14:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.cond_end@1:
    LDY   #$01
    LDA   (FP),Y
    LDY   #$11

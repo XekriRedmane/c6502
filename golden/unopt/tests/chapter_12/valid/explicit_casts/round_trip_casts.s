@@ -87,8 +87,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@0
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$10
    LDA   (FP),Y
    BNE   .cmp_true@0
@@ -214,6 +216,9 @@ main:
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@5
+   SEC
+   SEC
+   SEC
    LDY   #$10
    LDA   (FP),Y
    CMP   #$FF

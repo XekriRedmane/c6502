@@ -40,20 +40,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .thread@0
-   LDA   #$02
-   CMP   #$01
-   BEQ   .cmp_true@1
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@2
-.cmp_true@1:
-   LDA   #$01
-.cmp_end@2:
+   SEC
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX

@@ -1686,17 +1686,13 @@ f20:
    STA   (FP),Y
    LDY   #$24
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
    LDY   #$23
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@33
-   LDA   #$FF
-.sx_done@33:
-   LDY   #$25
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1705,7 +1701,6 @@ f20:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$23
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1897,25 +1892,14 @@ f20:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@36
+   LDY   #$48
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@37
-.sx_neg@36:
-   LDA   #$FF
-.sx_done@37:
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
-   LDA   #$7F
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@39
-   LDA   #$FF
-.sx_done@39:
-   LDY   #$4A
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2605,22 +2589,15 @@ f20:
 .and_end@4:
    LDY   #$D3
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
    LDY   #$D0
    LDA   (FP),Y
    LDY   #$D2
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@46
-   LDA   #$FF
-.sx_done@46:
-   LDY   #$D4
-   STA   (FP),Y
-   LDY   #$D2
-   LDA   (FP),Y
    STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
 
    ; epilogue
    CLC
@@ -3082,8 +3059,6 @@ main:
    LDA   #$00
    LDY   #$57
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@7
    LDA   #$7F
    INY
    STA   (FP),Y
@@ -3097,7 +3072,7 @@ main:
    JMP   .or_end@8
 .or_true@7:
    LDA   #$01
-   LDY   #$59
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

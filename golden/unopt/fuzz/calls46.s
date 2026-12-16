@@ -992,8 +992,6 @@ f1:
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
-   LDA   #$FF
-   BEQ   .and_false@0
    LDA   g0
    BEQ   .and_false@0
    LDA   #$01
@@ -1958,17 +1956,13 @@ main:
    STA   (FP),Y
    LDY   #$30
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@70
-   LDA   #$FF
-.sx_done@70:
-   LDY   #$31
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$29
    LDA   (FP),Y

@@ -281,10 +281,7 @@ check:
    LDY   #$00
    LDA   v3
    ORA   v3+1
-   BEQ   .vthread@1
-   TYA
-   BEQ   .if_end@13
-.vthread@1:
+   BNE   .if_end@13
    LDA   __local_check__fail
    ORA   #$02
    STA   __local_check__fail
@@ -326,15 +323,15 @@ check:
    LDA   #$00
    STA   __local_check__0
    CPX   #$00
-   BEQ   .shift_done@19
+   BEQ   .vthread@6
 .shift_loop@18:
    ASL   __local_check__r
    ROL   __local_check__0
    DEX
    BNE   .shift_loop@18
-.shift_done@19:
    LDA   __local_check__0
    BNE   .jcmp_skip@20
+.vthread@6:
    LDA   __local_check__r
    CMP   #$10
    BEQ   .if_end@16

@@ -15,7 +15,6 @@ __local_check__0	EQU	$87
 __local_check__1	EQU	$88
 __local_check__2	EQU	$89
 __local_ckd11__1	EQU	$89
-__local_ckd8__1	EQU	$89
 __local_check__3	EQU	$8A
 __local_ckd8__2	EQU	$8A
 
@@ -33,7 +32,8 @@ __local_ckd8__2	EQU	$8A
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -59,12 +59,7 @@ ckd8:
    STA   __local_ckd8__2
    LDA   v1+1
    ADC   #$5B
-   STA   __local_ckd8__1
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
-   LDA   __local_ckd8__1
+   BVS   .or_true@0
    CMP   #$DB
    BNE   .or_true@0
    LDA   __local_ckd8__2
@@ -74,8 +69,11 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
-.vthread@1:
    LDX   #$00
    RTS
 
@@ -92,9 +90,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -130,9 +126,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -181,16 +175,7 @@ check:
    EOR   v1
    STA   __local_check__r
    LDA   v1+1
-   BMI   .sx_neg@5
-   LDA   #$00
-   BEQ   .sx_done@6
-.sx_neg@5:
-   LDA   #$FF
-.sx_done@6:
-   AND   #$1F
-   CMP   #$1F
-   BNE   .jcmp_skip@7
-   LDA   v1+1
+   BPL   .jcmp_skip@7
    CMP   #$80
    BNE   .jcmp_skip@7
    LDA   __local_check__r
@@ -254,13 +239,12 @@ check:
    LDA   #$00
    STA   __local_check__3
    CPX   #$00
-   BEQ   .shift_done@9
+   BEQ   .sx_done@11
 .shift_loop@8:
    ASL   __local_check__2
    ROL   __local_check__3
    DEX
    BNE   .shift_loop@8
-.shift_done@9:
    LDA   __local_check__3
    BMI   .sx_neg@10
    LDA   #$00

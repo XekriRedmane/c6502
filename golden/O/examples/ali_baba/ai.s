@@ -647,7 +647,6 @@ evaluate_direction:
 .if_end@21:
    TXA
    BEQ   .if_else@25
-   LDA   #$00
    LDA   __local_evaluate_direction__2
    JSR   event_penalty
    LDX   __local_evaluate_direction__dir
@@ -781,10 +780,10 @@ ai_choose_target:
    LDY   #$00
    STY   AI_PREV_DIR
    CMP   #$02
-   BCS   .vthread@0
+   BCS   .if_end@34
    JSR   pick_random_member
    LDA   MOB_PTR+1
-   BEQ   .vthread@1
+   BEQ   .vthread@0
    JSR   set_cursor_row21
    LDA   #$24
    JSR   display_message
@@ -815,9 +814,9 @@ ai_choose_target:
    STA   (CHAR_PTR),Y
    INC   TOTAL_MOB_COUNT
    RTS
-.vthread@0:
+.if_end@34:
    BNE   .if_else@37
-.vthread@1:
+.vthread@0:
    LDY   #$06
    LDA   (ENTITY_PTR),Y
    AND   #$3F
@@ -1100,7 +1099,7 @@ shop_buy_handler:
    BCS   .loop@10_break
    LDA   __local_shop_buy_handler__4
    CMP   WEAPON_EFFECT_ADDRS+5,X
-   BNE   .vthread@2
+   BNE   .if_else@58
    LDA   __local_shop_buy_handler__5
    CMP   WEAPON_EFFECT_ADDRS,X
    BNE   .if_else@58
@@ -1128,7 +1127,6 @@ shop_buy_handler:
    JMP   .if_end@57
 .if_else@58:
    LDA   __local_shop_buy_handler__4
-.vthread@2:
    CMP   ARMOR_EFFECT_ADDRS+5,X
    BNE   .sink@1
    LDA   __local_shop_buy_handler__5

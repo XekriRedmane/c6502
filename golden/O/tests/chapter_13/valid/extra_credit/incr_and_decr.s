@@ -142,13 +142,11 @@ main:
    BNE   .jcmp_skip@2
    LDA   @0.d
    CMP   #$CD
-   BEQ   .vthread@0
+   BEQ   .if_end@3
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS
-.vthread@0:
-   SEC
 .if_end@3:
    STA   __local_main__7
    LDA   #$CC

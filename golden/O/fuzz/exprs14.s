@@ -423,12 +423,12 @@ check:
    BNE   .jcmp_skip@13
    LDA   HARGS+5
    CMP   #$FF
-   BEQ   .vthread@0
+   BEQ   .if_end@15
 .jcmp_skip@13:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
-.vthread@0:
+.if_end@15:
    LDA   __zpabi_check__v5_0
    CMP   #$00
    LDA   __zpabi_check__v5_1

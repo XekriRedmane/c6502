@@ -1054,13 +1054,7 @@ test_copy_to_and_from_pointer:
    LDA   #$03
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@18
    LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    INY
@@ -1356,13 +1350,7 @@ test_copy_to_and_from_pointer:
    LDA   #$03
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@23
    LDA   #$00
-   JMP   .sx_done@24
-.sx_neg@23:
-   LDA   #$FF
-.sx_done@24:
    INY
    STA   (FP),Y
    INY
@@ -1568,13 +1556,7 @@ test_copy_to_array_elem:
    LDA   #$4E
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@28
    LDA   #$00
-   JMP   .sx_done@29
-.sx_neg@28:
-   LDA   #$FF
-.sx_done@29:
    INY
    STA   (FP),Y
    INY
@@ -1871,13 +1853,7 @@ test_copy_to_array_elem:
    LDA   #$4E
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@33
    LDA   #$00
-   JMP   .sx_done@34
-.sx_neg@33:
-   LDA   #$FF
-.sx_done@34:
    INY
    STA   (FP),Y
    INY

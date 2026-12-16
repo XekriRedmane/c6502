@@ -25,14 +25,10 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   CMP   #$02
-   BEQ   .cmp_true@0
+   CLC
    LDA   #$00
-.cmp_true@0:
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX

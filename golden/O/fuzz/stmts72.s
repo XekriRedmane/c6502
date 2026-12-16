@@ -327,7 +327,7 @@ f8:
    BEQ   .case@5
 .xjump@0:
    LDA   #$00
-   BEQ   .switch@0_break
+   BEQ   .default@6
 .case@1:
 .loop@2_start:
    LDA   g3
@@ -365,7 +365,7 @@ f8:
    EOR   #$FF
    STA   gs6+10
    LDA   #$FF
-.switch@0_break:
+.default@6:
    STA   __local_f8__l11_0
    STA   __local_f8__l11_1
    LDA   z4

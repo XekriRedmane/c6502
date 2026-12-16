@@ -340,14 +340,15 @@ f8:
    STA   __local_f8__0
    LDA   #$00
    CMP   __local_f8__0
-   BNE   .cmp_end@19
+   BNE   .thread@0
    CMP   __local_f8__1
-   BNE   .cmp_end@19
+   BNE   .thread@0
    CMP   __local_f8__2
-   BNE   .cmp_end@19
+   BNE   .thread@0
    LDA   __local_f8__w14
    CMP   __local_f8__3
    BEQ   .cmp_true@18
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@19
 .cmp_true@18:

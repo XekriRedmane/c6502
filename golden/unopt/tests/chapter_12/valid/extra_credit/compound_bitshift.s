@@ -72,9 +72,7 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@2
+   SEC
    LDY   #$03
    LDA   (FP),Y
    CMP   #$FF

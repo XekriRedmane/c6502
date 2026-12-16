@@ -157,13 +157,8 @@ main:
    LDA   #$00
    STA   x+1518
    STA   x+1519
-   LDA   #$55
-   SEC
-   LDA   #$F0
-   SEC
 .if_end@3:
-   LDX   #$00
-   TXA
+   TAX
    RTS
 .if_end@0:
    LDA   #>(x+1812)

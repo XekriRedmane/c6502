@@ -379,13 +379,12 @@ f1:
    LDA   #$00
    STA   __local_f1__it_1
    CPX   #$00
-   BEQ   .shift_done@23
+   BEQ   .sx_done@25
 .shift_loop@22:
    ASL   __zpabi_f2__p0_0
    ROL   __local_f1__it_1
    DEX
    BNE   .shift_loop@22
-.shift_done@23:
    LDA   __local_f1__it_1
    BMI   .sx_neg@24
    LDA   #$00

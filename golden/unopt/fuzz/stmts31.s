@@ -806,9 +806,9 @@ f7:
    ORA   g2+5
    ORA   g2+6
    ORA   g2+7
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .if_end@0
-.lb_skip@2:
+.lb_skip@1:
    LDA   #$00
    LDY   #$0D
    STA   (FP),Y
@@ -840,10 +840,6 @@ f7:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .lb_skip@1
-   JMP   .loop@0_break
-.lb_skip@1:
    LDA   #<ga5
    INY
    STA   (FP),Y
@@ -963,7 +959,6 @@ f7:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-.loop@0_break:
    LDA   #$06
    LDY   #$7F
    STA   (FP),Y
@@ -1654,9 +1649,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .loop@5_start
-.lb_skip@3:
+.lb_skip@2:
    CLC
    LDA   FP
    ADC   #$02

@@ -24,18 +24,12 @@ __local_test_non_constant__arr_38	EQU	$8F
 __local_test_partial__1	EQU	$8F
 __local_test_type_conversion__arr_30	EQU	$8F
 __local_test_non_constant__arr_37	EQU	$90
-__local_test_type_conversion__arr_29	EQU	$90
 __local_test_non_constant__arr_36	EQU	$91
-__local_test_type_conversion__arr_28	EQU	$91
 __local_test_non_constant__arr_35	EQU	$92
 __local_test_partial__4	EQU	$92
-__local_test_type_conversion__arr_27	EQU	$92
 __local_test_non_constant__arr_34	EQU	$93
-__local_test_type_conversion__arr_26	EQU	$93
 __local_test_non_constant__arr_33	EQU	$94
-__local_test_type_conversion__arr_25	EQU	$94
 __local_test_non_constant__arr_32	EQU	$95
-__local_test_type_conversion__arr_24	EQU	$95
 __local_test_non_constant__arr_25	EQU	$96
 __local_test_partial__arr	EQU	$96
 __local_test_non_constant__arr_24	EQU	$97
@@ -84,20 +78,6 @@ __local_test_non_constant__arr_26	EQU	$B5
 
 test_simple:
    SUBROUTINE
-
-   LDA   #$00
-   LDY   #$00
-   SEC
-   LDA   #$FF
-   SEC
-   TYA
-   LDA   #$7F
-   SEC
-   LDA   #$FF
-   SEC
-   TYA
-   LDA   #$64
-   SEC
 
 test_simple@tail0:
    SUBROUTINE
@@ -414,16 +394,16 @@ test_non_constant:
    LDA   __zpabi_test_non_constant__negative_7billion_0
    BNE   .and_false@15
    LDA   __local_test_non_constant__arr_15
-   BNE   .and_false@15
-   LDA   HARGS+11
-   BNE   .and_false@15
-   LDA   HARGS+10
    BEQ   .test_non_constant@reach@0
 .and_false@15:
    TYA
    TAX
    RTS
 .test_non_constant@reach@0:
+   LDA   HARGS+11
+   BNE   .and_false@15
+   LDA   HARGS+10
+   BNE   .and_false@15
    LDA   HARGS+9
    BNE   .and_false@15
    LDA   HARGS+8
@@ -476,8 +456,9 @@ test_non_constant:
    BNE   .and_false@15
    LDA   __local_test_non_constant__arr_24
    CMP   #$02
-   BNE   .and_false@15
-   TYA
+   BEQ   .lb_skip@1
+   JMP   .and_false@15
+.lb_skip@1:
    JMP   test_simple@tail0
 
 three:
@@ -498,42 +479,7 @@ test_type_conversion:
    LDA   #$FF
    INY
    STA   (__local_test_type_conversion__ptr),Y
-   LDA   #$00
    DEY
-   SEC
-   SBC   global_one
-   STA   __local_test_type_conversion__arr_24
-   TYA
-   SBC   global_one+1
-   STA   __local_test_type_conversion__arr_25
-   TYA
-   SBC   global_one+2
-   STA   __local_test_type_conversion__arr_26
-   TYA
-   SBC   global_one+3
-   STA   __local_test_type_conversion__arr_27
-   TYA
-   SBC   global_one+4
-   STA   __local_test_type_conversion__arr_28
-   TYA
-   SBC   global_one+5
-   STA   __local_test_type_conversion__arr_29
-   TYA
-   SBC   global_one+6
-   STA   __local_test_type_conversion__arr_30
-   TYA
-   SBC   global_one+7
-   STA   __local_test_type_conversion__ptr
-   TYA
-   LDA   #$3B
-   SEC
-   LDA   #$9A
-   SEC
-   LDA   #$CA
-   SEC
-   TYA
-   LDA   #$FF
-.and_false@23:
    TYA
    TAX
    RTS
@@ -564,7 +510,6 @@ test_preserve_stack:
    LDA   __local_test_preserve_stack__arr_2
    CMP   #$04
    BNE   .and_false@31
-   LDA   #$00
    JMP   test_simple@tail0
 .and_false@31:
    LDA   #$00

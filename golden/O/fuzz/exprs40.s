@@ -455,12 +455,10 @@ check:
    TYA
    BEQ   .and_false@12
    LDA   #$01
-   STA   __local_check__fail_1
-   BNE   .vthread@1
 .and_false@12:
+.and_end@13:
    STA   __local_check__fail_1
    LDA   #$01
-.vthread@1:
    STA   HARGS
    LDA   #$80
    STA   HARGS+1
@@ -616,24 +614,15 @@ check:
    STA   __local_check__0
    LDA   __local_check__v1
    CMP   __local_check__0
-   BNE   .thread@0
+   BNE   .if_end@19
    CMP   __local_check__1
-   BNE   .thread@0
+   BNE   .if_end@19
    LDA   __local_check__v0_1
    CMP   __local_check__2
-   BNE   .thread@0
+   BNE   .if_end@19
    LDA   __local_check__v0_0
    CMP   __local_check__3
-   BEQ   .cmp_true@27
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@28
-.cmp_true@27:
-   LDA   #$01
-.cmp_end@28:
-   EOR   #$01
-   CMP   #$01
-   BEQ   .if_end@19
+   BNE   .if_end@19
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0

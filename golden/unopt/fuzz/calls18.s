@@ -488,25 +488,12 @@ f3:
    LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDA   g0
-   ORA   g0+1
-   BNE   .or_true@1
-   LDA   #$FF
-   BNE   .or_true@1
-   LDA   #$00
-   LDY   #$13
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@2
-.or_true@1:
    LDA   #$01
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@2:
    LDY   #$16
    STA   (FP),Y
    LDA   #$01
@@ -526,14 +513,10 @@ f3:
    LDA   (DPTR),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$01
-   CMP   #$01
-   BNE   .cmp_true@10
+   SEC
    LDA   #$00
-.cmp_true@10:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$17
@@ -849,17 +832,12 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .cmp_true@17
    LDA   #$01
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@18
+   BNE   .cmp_true@17
    LDA   #$00
-   JMP   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
-.cmp_end@18:
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
@@ -890,23 +868,12 @@ f2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .or_true@7
-   LDA   #$64
-   BNE   .or_true@7
-   LDA   #$00
-   LDY   #$0D
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@8
-.or_true@7:
    LDA   #$01
    LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@8:
    LDY   #$10
    STA   (FP),Y
    LDA   #$01
@@ -1207,27 +1174,15 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$07
-   BEQ   .cmp_true@28
-   LDA   #$00
-   JMP   .cmp_end@29
-.cmp_true@28:
-   LDA   #$01
-.cmp_end@29:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -1452,17 +1407,13 @@ f1:
 .cond_end@10:
    LDY   #$3F
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$3C
    LDA   (FP),Y
    LDY   #$3E
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@37
-   LDA   #$FF
-.sx_done@37:
-   LDY   #$40
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -2024,10 +1975,11 @@ f0:
    BEQ   .cond_else@13
    LDA   #$00
    CMP   g0+1
-   BNE   .cmp_end@46
+   BNE   .thread@0
    LDA   #$FF
    CMP   g0
    BEQ   .cmp_true@45
+.thread@0:
    LDA   #$00
    JMP   .cmp_end@46
 .cmp_true@45:

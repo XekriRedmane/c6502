@@ -36,27 +36,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_else@1
    DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .if_end@0
-.if_else@1:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@2
-   LDA   #$02
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.if_end@2:
-.if_end@0:
    LDX   #$00
    LDA   #$01
 

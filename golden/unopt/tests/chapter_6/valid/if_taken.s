@@ -36,13 +36,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@0
    DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.if_end@0:
    LDX   #$00
    LDA   #$01
 

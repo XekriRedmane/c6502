@@ -40,13 +40,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@2
    LDY   #$01
    STA   (FP),Y
    INY
    STA   (FP),Y
-.case@2:
    LDX   #$00
 
    ; epilogue

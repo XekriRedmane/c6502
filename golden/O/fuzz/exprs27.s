@@ -227,7 +227,6 @@ check:
    LDA   #$00
    STA   __local_check__fail_0
    STA   __local_check__fail_1
-.if_end@12:
    LDA   v3
    CMP   #$01
    LDA   v3+1

@@ -85,6 +85,31 @@ class StateNames {
 inline constexpr std::uint8_t kCarryBit0 = 1;
 inline constexpr std::uint8_t kCarryBit7 = 2;
 
+// Bounds the constants a byte is known to differ from, which keeps
+// `Excluded` to eight bytes. A chain `CMP #1; BEQ; CMP #2; BEQ; ...`
+// that falls through adds one for each compare.
+inline constexpr std::size_t kMaxExcluded = 7;
+
+// The constants that a byte whose value isn't known differs from, in
+// increasing order. On the way where Z is clear, the byte differs from
+// k after a `CMP #k` of it, and from 0 after an instruction whose N and
+// Z reflect it. Adding one to a full set drops the largest, which loses
+// a fact and never makes a wrong one.
+struct Excluded {
+  std::array<std::uint8_t, kMaxExcluded> values{};
+  std::uint8_t count = 0;
+
+  bool empty() const { return count == 0; }
+  bool contains(int k) const;
+  void add(int k);
+  void add(const Excluded& other);
+  void remove(int k);
+  // Keeps the constants that `other` holds too.
+  void keep_common(const Excluded& other);
+
+  bool operator==(const Excluded&) const = default;
+};
+
 // What is known of one byte of memory. A fact names the byte by the
 // number in `StateNames` of the location `operand_loc` gives its
 // operand, so that `ZP($80)+1` and `ZP($81)` name one byte, and the byte
@@ -108,6 +133,9 @@ struct MemFact {
   // The facts with the same class, when it isn't 0, are of bytes that
   // hold the same value.
   std::uint8_t cls = 0;
+  // The constants the byte differs from. The set is empty when `value`
+  // is a constant.
+  Excluded ne;
 
   bool operator==(const MemFact&) const = default;
 };
@@ -120,6 +148,9 @@ struct KnownState {
   bool reached = false;
   // The bytes A, X, and Y hold, indexed by `reg_index`.
   std::array<KnownByte, 3> reg = {kUnknownByte, kUnknownByte, kUnknownByte};
+  // The constants A, X, and Y differ from, indexed by `reg_index`. The
+  // set of a register that holds a constant is empty.
+  std::array<Excluded, 3> reg_ne{};
   // The pairs of registers that hold the same value, as `kSameAX`,
   // `kSameAY`, and `kSameXY`.
   std::uint8_t same = 0;
@@ -225,6 +256,9 @@ class KnownStateAnalysis {
   // analysis's states.
   // `instr` needn't be one of the function's instructions.
   KnownState step(const asm_ast::Type_instruction& instr, const KnownState& s) const;
+  // Returns the state after `instrs[i]`, which falls through, from the
+  // state `s` in place of the one before it.
+  KnownState step_at(std::size_t i, const KnownState& s) const;
 
   // Returns the constant byte that `reg` holds in `s`.
   std::optional<int> constant(const KnownState& s, Locs reg) const;

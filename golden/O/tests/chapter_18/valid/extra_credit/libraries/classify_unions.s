@@ -776,23 +776,17 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; call test_has_two_unions -> strcmp
 ; call test_lotsa_chars -> strcmp
 ; call test_uneven_union_array -> strcmp
-; item test_one_double section=.text local=false zero=false into=test_one_double@tail2
-; item test_one_double@tail2 section=.text local=true zero=false
-; item test_one_double@run0 section=.text local=true zero=false
+; item test_one_double section=.text local=false zero=false into=test_one_double@tail1
+; item test_one_double@tail1 section=.text local=true zero=false
 ; item test_has_union_with_double section=.text local=false zero=false
-; item test_has_union_with_double@tail1 section=.text local=true zero=false into=test_one_double@tail0
-; item test_one_double@tail0 section=.text local=true zero=false
-; item test_has_union_with_double@tail1@run1 section=.text local=true zero=false
 ; item test_has_struct_with_double section=.text local=false zero=false
 ; item test_one_int section=.text local=false zero=false
 ; item test_one_int_nested section=.text local=false zero=false
-; item test_one_int_nested@run2 section=.text local=true zero=false
-; item test_char_int_mixed section=.text local=false zero=false into=test_char_int_mixed@tail3
-; item test_char_int_mixed@tail3 section=.text local=true zero=false
+; item test_char_int_mixed section=.text local=false zero=false into=test_char_int_mixed@tail2
+; item test_char_int_mixed@tail2 section=.text local=true zero=false
 ; item test_has_union section=.text local=false zero=false
 ; item test_has_struct_with_ints section=.text local=false zero=false
 ; item test_two_doubles section=.text local=false zero=false
-; item test_two_doubles@run3 section=.text local=true zero=false
 ; item test_has_xmm_union section=.text local=false zero=false
 ; item test_dbl_struct section=.text local=false zero=false
 ; item test_has_dbl_struct section=.text local=false zero=false
@@ -812,7 +806,8 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; item test_small_struct_arr_and_dbl section=.text local=false zero=false
 ; item test_xmm_and_gp section=.text local=false zero=false
 ; item test_xmm_and_gp_nested section=.text local=false zero=false
-; item test_lotsa_doubles section=.text local=false zero=false
+; item test_lotsa_doubles section=.text local=false zero=false into=test_one_double@tail0
+; item test_one_double@tail0 section=.text local=true zero=false
 ; item test_lotsa_chars section=.text local=false zero=false
 ; item test_contains_large_struct section=.text local=false zero=false
 ; item test_contains_union_array section=.text local=false zero=false
@@ -852,29 +847,14 @@ test_one_double:
    BNE   .and_false@0
    LDA   __zpabi_test_one_double__u_0
    BNE   .and_false@0
-   JSR   test_one_double@run0
    JMP   test_one_double@tail0
 .and_false@0:
 
-test_one_double@tail2:
+test_one_double@tail1:
    SUBROUTINE
 
    LDA   #$00
    TAX
-   RTS
-
-test_one_double@run0:
-   SUBROUTINE
-
-   LDA   #$C1
-   SEC
-   LDA   #$41
-   SEC
-   LDA   #$E4
-   SEC
-   LDA   #$14
-   SEC
-   LDA   #$00
    RTS
 
 test_has_union_with_double:
@@ -904,42 +884,9 @@ test_has_union_with_double:
    LDA   __zpabi_test_has_union_with_double__s_0
    CMP   #$1D
    BNE   .and_false@2
-   JMP   test_has_union_with_double@tail1
+   JMP   test_one_double@tail0
 .and_false@2:
-   JMP   test_one_double@tail2
-
-test_has_union_with_double@tail1:
-   SUBROUTINE
-
-   JSR   test_has_union_with_double@tail1@run1
-
-test_one_double@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
-
-test_has_union_with_double@tail1@run1:
-   SUBROUTINE
-
-   LDA   #$49
-   SEC
-   LDA   #$E5
-   SEC
-   LDA   #$A6
-   SEC
-   LDA   #$28
-   SEC
-   LDA   #$DE
-   SEC
-   LDA   #$96
-   SEC
-   LDA   #$EE
-   SEC
-   LDA   #$1D
-   SEC
-   RTS
+   JMP   test_one_double@tail1
 
 test_has_struct_with_double:
    SUBROUTINE
@@ -968,10 +915,9 @@ test_has_struct_with_double:
    LDA   __zpabi_test_has_struct_with_double__u_0
    CMP   #$1D
    BNE   .and_false@4
-   JSR   test_has_union_with_double@tail1@run1
-   JMP   test_has_union_with_double@tail1
+   JMP   test_one_double@tail0
 .and_false@4:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_one_int:
    SUBROUTINE
@@ -996,7 +942,7 @@ test_one_int:
    BNE   .and_false@8
    JMP   test_one_double@tail0
 .and_false@8:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_one_int_nested:
    SUBROUTINE
@@ -1025,33 +971,9 @@ test_one_int_nested:
    LDA   __zpabi_test_one_int_nested__u_0
    CMP   #$6D
    BNE   .and_false@10
-   JSR   test_one_int_nested@run2
-   JSR   test_one_int_nested@run2
-   SEC
    JMP   test_one_double@tail0
 .and_false@10:
-   JMP   test_one_double@tail2
-
-test_one_int_nested@run2:
-   SUBROUTINE
-
-   SEC
-   LDA   #$4B
-   SEC
-   LDA   #$B1
-   SEC
-   LDA   #$F1
-   SEC
-   LDA   #$D0
-   SEC
-   LDA   #$78
-   SEC
-   LDA   #$F1
-   SEC
-   LDA   #$DD
-   SEC
-   LDA   #$6D
-   RTS
+   JMP   test_one_double@tail1
 
 test_char_int_mixed:
    SUBROUTINE
@@ -1064,7 +986,7 @@ test_char_int_mixed:
    LDA   #<__zpabi_test_char_int_mixed__u_0
    JSR   strcmp
 
-test_char_int_mixed@tail3:
+test_char_int_mixed@tail2:
    SUBROUTINE
 
    LDX   #$00
@@ -1074,12 +996,12 @@ test_char_int_mixed@tail3:
 test_has_union:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_has_struct_with_ints:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_two_doubles:
    SUBROUTINE
@@ -1120,20 +1042,9 @@ test_two_doubles:
    BNE   .and_false@22
    LDA   __zpabi_test_two_doubles__u_0+8
    BNE   .and_false@22
-   JSR   test_two_doubles@run3
    JMP   test_one_double@tail0
 .and_false@22:
-   JMP   test_one_double@tail2
-
-test_two_doubles@run3:
-   SUBROUTINE
-
-   LDA   #$40
-   SEC
-   LDA   #$24
-   SEC
-   LDA   #$00
-   RTS
+   JMP   test_one_double@tail1
 
 test_has_xmm_union:
    SUBROUTINE
@@ -1156,9 +1067,6 @@ test_has_xmm_union:
    BNE   .and_false@26
    LDA   __zpabi_test_has_xmm_union__u_0
    BNE   .and_false@26
-   JSR   test_two_doubles@run3
-   JSR   test_two_doubles@run3
-   JSR   test_two_doubles@run3
    LDA   __zpabi_test_has_xmm_union__u_0+15
    CMP   #$40
    BNE   .and_false@26
@@ -1179,7 +1087,7 @@ test_has_xmm_union:
    BNE   .and_false@26
    JMP   test_one_double@tail0
 .and_false@26:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_dbl_struct:
    SUBROUTINE
@@ -1204,7 +1112,6 @@ test_dbl_struct:
    BNE   .and_false@34
    LDA   __zpabi_test_dbl_struct__s_0
    BNE   .and_false@34
-   JSR   test_one_double@run0
    LDA   __zpabi_test_dbl_struct__s_0+15
    CMP   #$40
    BNE   .and_false@34
@@ -1231,7 +1138,7 @@ test_dbl_struct:
    BNE   .and_false@34
    JMP   test_one_double@tail0
 .and_false@34:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_has_dbl_struct:
    SUBROUTINE
@@ -1256,7 +1163,6 @@ test_has_dbl_struct:
    BNE   .and_false@38
    LDA   __zpabi_test_has_dbl_struct__u_0
    BNE   .and_false@38
-   JSR   test_one_double@run0
    LDA   __zpabi_test_has_dbl_struct__u_0+15
    CMP   #$40
    BNE   .and_false@38
@@ -1283,7 +1189,7 @@ test_has_dbl_struct:
    BNE   .and_false@38
    JMP   test_one_double@tail0
 .and_false@38:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_char_arr:
    SUBROUTINE
@@ -1295,12 +1201,12 @@ test_char_arr:
    LDX   #>__zpabi_test_char_arr__u_0
    LDA   #<__zpabi_test_char_arr__u_0
    JSR   strcmp
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_two_arrs:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_two_eightbyte_has_struct:
    SUBROUTINE
@@ -1321,14 +1227,15 @@ test_two_eightbyte_has_struct:
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+4
    CMP   #$2C
    BNE   .and_false@50
-   LDY   #$C8
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+7
    BNE   .and_false@50
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+6
-   BNE   .and_false@50
-   LDA   #$01
+   BEQ   .vthread@98
 .and_false@50:
-   JMP   test_one_double@tail2
+   LDA   #$00
+.vthread@98:
+   TAX
+   RTS
 
 test_two_structs:
    SUBROUTINE
@@ -1361,22 +1268,22 @@ test_two_structs:
    BNE   .and_false@56
    JMP   test_one_double@tail0
 .and_false@56:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_has_nine_byte_struct:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_has_uneven_union:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_has_other_unions:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_union_array:
    SUBROUTINE
@@ -1419,7 +1326,7 @@ test_union_array:
    BNE   .and_false@75
    JMP   test_one_double@tail0
 .and_false@75:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_uneven_union_array:
    SUBROUTINE
@@ -1455,7 +1362,7 @@ test_uneven_union_array:
    BNE   .and_false@77
    JMP   test_one_double@tail0
 .and_false@77:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_has_small_struct_array:
    SUBROUTINE
@@ -1522,7 +1429,7 @@ test_has_small_struct_array:
    BNE   .and_false@79
    JMP   test_one_double@tail0
 .and_false@79:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_gp_and_xmm:
    SUBROUTINE
@@ -1565,12 +1472,12 @@ test_gp_and_xmm:
    BNE   .and_false@89
    JMP   test_one_double@tail0
 .and_false@89:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_scalar_and_struct:
    SUBROUTINE
 
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 
 test_has_two_unions:
    SUBROUTINE
@@ -1606,7 +1513,7 @@ test_has_two_unions:
    LDA   __zpabi_test_has_two_unions__s_0+7
    BEQ   .if_end@94
 .jcmp_skip@0:
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 .if_end@94:
    TAX
    LDA   #$01
@@ -1653,7 +1560,7 @@ test_small_struct_arr_and_dbl:
    BNE   .and_false@95
    JMP   test_one_double@tail0
 .and_false@95:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_xmm_and_gp:
    SUBROUTINE
@@ -1684,7 +1591,7 @@ test_xmm_and_gp:
    BNE   .and_false@97
    JMP   test_one_double@tail0
 .and_false@97:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_xmm_and_gp_nested:
    SUBROUTINE
@@ -1715,7 +1622,7 @@ test_xmm_and_gp_nested:
    BNE   .and_false@99
    JMP   test_one_double@tail0
 .and_false@99:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_lotsa_doubles:
    SUBROUTINE
@@ -1727,7 +1634,7 @@ test_lotsa_doubles:
    CMP   #$58
    BEQ   .test_lotsa_doubles@reach@0
 .and_false@101:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 .test_lotsa_doubles@reach@0:
    LDA   __zpabi_test_lotsa_doubles__u_0+5
    CMP   #$C0
@@ -1780,7 +1687,13 @@ test_lotsa_doubles:
    BNE   .and_false@101
    LDA   __zpabi_test_lotsa_doubles__u_0+16
    BNE   .and_false@101
-   JMP   test_one_double@tail0
+
+test_one_double@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_lotsa_chars:
    SUBROUTINE
@@ -1850,7 +1763,7 @@ test_contains_large_struct:
    BNE   .and_false@105
    JMP   test_one_double@tail0
 .and_false@105:
-   JMP   test_one_double@tail2
+   JMP   test_one_double@tail1
 
 test_contains_union_array:
    SUBROUTINE
@@ -1960,7 +1873,7 @@ test_contains_union_array:
    LDA   __local_test_contains_union_array__a_8
    BEQ   .if_end@111
 .test_contains_union_array@jthread@0:
-   JMP   test_char_int_mixed@tail3
+   JMP   test_char_int_mixed@tail2
 .if_end@111:
    LDA   __local_test_contains_union_array__b_15
    CMP   #$BF

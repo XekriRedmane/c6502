@@ -94,8 +94,9 @@ std::string run_branch_thread(asm_ast::Program input, const AsmContext&,
 }
 
 std::string run_branch_value_thread(asm_ast::Program input, const AsmContext& ctx,
-                                    const json::Value&, const json::Value&) {
-  return asdl::dump(apply_branch_value_thread(std::move(input), ctx));
+                                    const json::Value&, const json::Value& kwargs) {
+  const auto slots = capture_args::symbol_addrs(kwargs.get("zp_slot_symbols"));
+  return asdl::dump(apply_branch_value_thread(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_tail_call(asm_ast::Program input, const AsmContext& ctx,

@@ -60,8 +60,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@0
    JSR   foo
    LDY   #$09
    STA   (FP),Y
@@ -74,7 +72,6 @@ main:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-.if_end@0:
    LDY   #$01
    LDA   (FP),Y
    CLC

@@ -1111,25 +1111,14 @@ f6:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@24
+   LDY   #$5B
+   STA   (FP),Y
    LDA   #$00
-   JMP   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$5C
    STA   (FP),Y
-   LDA   #$7F
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

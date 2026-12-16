@@ -53,17 +53,11 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .thread@0
-   LDA   #$00
-   BNE   .thread@0
-   LDA   #$80
-   CMP   #$80
-   BNE   .thread@0
+   SEC
+   SEC
    LDA   #$01
    CMP   #$01
    BEQ   .cmp_true@0
-.thread@0:
    LDA   #$00
 .cmp_true@0:
    INY

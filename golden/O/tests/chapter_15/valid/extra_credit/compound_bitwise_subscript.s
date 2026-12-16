@@ -34,13 +34,8 @@ main:
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0
-   LDA   #$0F
-   SEC
-   TYA
-.vthread@1:
-   LDA   #$0F
-   SEC
 .if_end@2:
+   LDA   #$0F
    STA   HARGS
    LDY   #$0F
    STY   HARGS+1

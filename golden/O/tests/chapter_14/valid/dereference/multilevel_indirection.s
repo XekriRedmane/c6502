@@ -36,16 +36,6 @@ main:
    LDA   #$40
    STA   __local_main__d+7
    SEC
-   LDA   #$24
-   SEC
-   LDA   #$00
-.vthread@0:
-   LDY   #$00
-   LDA   #$40
-   SEC
-   LDA   #$24
-   SEC
-   TYA
 .if_end@3:
    LDA   #>__local_main__d
    CMP   #>__local_main__d
@@ -84,14 +74,12 @@ main:
    STA   __local_main__d+6
    LDA   #$40
    SEC
-   LDA   #$14
-   SEC
-   TYA
 .if_end@9:
    LDA   #<__local_main__d
    STA   __local_main__8
    LDA   __local_main__d_ptr+1
    STA   __local_main__9
+   LDY   #$00
    LDA   (__local_main__8),Y
    STA   __local_main__7
    INY

@@ -49,7 +49,6 @@ __local_ckd10__0	EQU	$97
 __local_ckd9__0	EQU	$97
 __local_check__6	EQU	$98
 __local_ckd10__1	EQU	$98
-__local_ckd8__0	EQU	$98
 __local_ckd9__v3	EQU	$98
 __local_check__7	EQU	$99
 __local_ckd10__v0_1	EQU	$99
@@ -76,9 +75,9 @@ __local_check__v0_0	EQU	$9D
 ; call main -> check
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v1_0,__zpabi_ckd__v1_1,__zpabi_ckd__v1_2,__zpabi_ckd__v1_3 member=ckd10:__zpabi_ckd10__v1_0,__zpabi_ckd10__v1_1,__zpabi_ckd10__v1_2,__zpabi_ckd10__v1_3 member=ckd9:__zpabi_ckd9__v1_0,__zpabi_ckd9__v1_1,__zpabi_ckd9__v1_2,__zpabi_ckd9__v1_3 live=ckd:ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd9
-; item ckd8 section=.text local=false zero=false
-; item ckd9 section=.text local=false zero=false into=ckd9@tail0
-; item ckd9@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
+; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
@@ -112,20 +111,18 @@ ckd8:
    EOR   #$FF
    ADC   #$0F
    EOR   #$FF
-   STA   __local_ckd8__0
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
-   LDA   __local_ckd8__0
+   BVS   .or_true@0
    CMP   #$03
    BNE   .or_true@0
    LDA   #$00
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
-.vthread@1:
    LDX   #$00
    RTS
 
@@ -163,13 +160,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-
-ckd9@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -208,7 +199,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd9@tail0
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -225,7 +216,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd9@tail0
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -393,12 +384,11 @@ check:
 .if_end@13:
    LDA   #$00
    LDX   __zpabi_check__v1_0
-   BEQ   .shift_done@16
+   BEQ   .if_end@14
 .shift_loop@15:
    LSR
    DEX
    BNE   .shift_loop@15
-.shift_done@16:
    ORA   #$00
 .if_end@14:
    LDA   __zpabi_check__v5_1

@@ -6,9 +6,6 @@ DPTR	EQU	$24
 target:
    SUBROUTINE
 
-.loop@0_start:
-   LDA   #$00
-   BNE   .loop@0_start
    LDX   #$00
    LDA   #$63
    RTS

@@ -14,7 +14,6 @@ __local_check__r_2	EQU	$87
 __local_check__r_1	EQU	$88
 __local_check__r_0	EQU	$89
 __local_ckd10__1	EQU	$89
-__local_ckd11__1	EQU	$89
 __local_ckd8__1	EQU	$89
 __local_check__0	EQU	$8A
 __local_ckd11__2	EQU	$8A
@@ -191,12 +190,7 @@ ckd11:
    JSR   ckd11@run2
    STA   __local_ckd11__2
    JSR   ckd11@run2
-   STA   __local_ckd11__1
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@1:
-   LDA   __local_ckd11__1
+   BVS   .or_true@6
    CMP   #$FF
    BNE   .or_true@6
    LDA   __local_ckd11__2
@@ -224,10 +218,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11@run2:
    SUBROUTINE
@@ -384,15 +375,15 @@ check:
    LDA   #$00
    STA   __local_check__r_2
    CPX   #$00
-   BEQ   .shift_done@7
+   BEQ   .vthread@1
 .shift_loop@6:
    ASL   __local_check__r_3
    ROL   __local_check__r_2
    DEX
    BNE   .shift_loop@6
-.shift_done@7:
    LDA   __local_check__r_2
    BNE   .jcmp_skip@8
+.vthread@1:
    LDA   __local_check__r_3
    CMP   #$02
    BEQ   .if_end@17

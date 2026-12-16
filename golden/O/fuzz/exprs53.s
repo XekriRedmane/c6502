@@ -62,7 +62,6 @@ __local_check__2	EQU	$98
 __local_ckd11__0	EQU	$98
 __local_check__3	EQU	$99
 __local_ckd11__1	EQU	$99
-__local_ckd8__1	EQU	$99
 __local_ckd9__1	EQU	$99
 __local_check__4	EQU	$9A
 __local_ckd11__2	EQU	$9A
@@ -91,7 +90,8 @@ __local_ckd11__7	EQU	$9F
 ; share member=ckd:__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v0_2,__zpabi_ckd__v0_3 member=ckd10:__zpabi_ckd10__v0_0,__zpabi_ckd10__v0_1,__zpabi_ckd10__v0_2,__zpabi_ckd10__v0_3 member=ckd9:__zpabi_ckd9__v0_0,__zpabi_ckd9__v0_1,__zpabi_ckd9__v0_2,__zpabi_ckd9__v0_3 live=ckd:ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd9
 ; share member=ckd:__zpabi_ckd__v2_0,__zpabi_ckd__v2_1,__zpabi_ckd__v2_2,__zpabi_ckd__v2_3 member=ckd11:__zpabi_ckd11__v2_0,__zpabi_ckd11__v2_1,__zpabi_ckd11__v2_2,__zpabi_ckd11__v2_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11
 ; share member=ckd:__zpabi_ckd__v5_0,__zpabi_ckd__v5_1,__zpabi_ckd__v5_2,__zpabi_ckd__v5_3 member=ckd8:__zpabi_ckd8__v5_0,__zpabi_ckd8__v5_1,__zpabi_ckd8__v5_2,__zpabi_ckd8__v5_3 forward=ckd>ckd8
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd9@run1 section=.text local=true zero=false
 ; item ckd9@run0 section=.text local=true zero=false
@@ -118,12 +118,7 @@ ckd8:
    STA   __local_ckd8__2
    LDA   #$FF
    SBC   #$00
-   STA   __local_ckd8__1
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@3
-.vthread@1:
-   LDA   __local_ckd8__1
+   BVS   .or_true@0
    CMP   #$FF
    BNE   .or_true@0
    LDA   __local_ckd8__2
@@ -139,8 +134,11 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
-.vthread@3:
    LDX   #$00
    RTS
 
@@ -166,22 +164,14 @@ ckd9:
    ADC   #$13
    CLC
    ADC   __local_ckd9__1
-   STA   __local_ckd9__1
-   BVC   .vthread@2
-   LDA   #$01
-   BNE   .vthread@4
-.vthread@2:
-   LDA   __local_ckd9__1
+   BVS   .or_true@2
    CMP   #$1E
    BNE   .or_true@2
    LDA   #$00
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@4:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd9@run1:
    SUBROUTINE
@@ -233,9 +223,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -285,9 +273,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE

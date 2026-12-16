@@ -435,13 +435,12 @@ f1:
    LDA   #$00
    STA   $86
    LDX   $C0
-   BEQ   .shift_done@6
+   BEQ   .sx_done@8
 .shift_loop@5:
    ASL   $85
    ROL   $86
    DEX
    BNE   .shift_loop@5
-.shift_done@6:
    LDA   $86
    BMI   .sx_neg@7
    LDA   #$00

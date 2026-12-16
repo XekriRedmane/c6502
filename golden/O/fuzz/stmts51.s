@@ -301,13 +301,13 @@ f10:
    AND   #$5A
    AND   #$07
    CMP   #$05
-   BEQ   .vthread@0
+   BEQ   .case@5
    CMP   #$06
    BNE   .lb_skip@0
    JMP   .case@6
 .lb_skip@0:
    JMP   .default@7
-.vthread@0:
+.case@5:
    LDA   gs7+1
    AND   #$03
    LDY   #$00

@@ -12,7 +12,6 @@ __local_check__r_0	EQU	$86
 __local_ckd__0	EQU	$86
 __local_check__r_2	EQU	$87
 __local_check__0	EQU	$89
-__local_ckd10__1	EQU	$89
 __local_ckd8__1	EQU	$89
 __local_check__1	EQU	$8A
 __local_ckd10__2	EQU	$8A
@@ -35,9 +34,11 @@ __local_check__6	EQU	$8F
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail1
+; item ckd8@tail1 section=.text local=true zero=false
 ; item ckd8@run0 section=.text local=true zero=false
-; item ckd9 section=.text local=false zero=false
+; item ckd9 section=.text local=false zero=false into=ckd9@tail0
+; item ckd9@tail0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
@@ -108,6 +109,10 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail1:
+   SUBROUTINE
+
    LDA   #$01
    LDX   #$00
    RTS
@@ -125,6 +130,9 @@ ckd8@run0:
 ckd9:
    SUBROUTINE
 
+ckd9@tail0:
+   SUBROUTINE
+
    LDA   v2
    CMP   #$0D
    BNE   .or_true@2
@@ -132,9 +140,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail1
 
 ckd10:
    SUBROUTINE
@@ -164,12 +170,7 @@ ckd10:
    STA   __local_ckd10__2
    LDA   #$00
    SBC   #$00
-   STA   __local_ckd10__1
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@4
-.vthread@1:
-   LDA   __local_ckd10__1
+   BVS   .or_true@4
    CMP   #$FF
    BNE   .or_true@4
    LDA   __local_ckd10__2
@@ -179,29 +180,12 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@4:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail1
 
 ckd11:
    SUBROUTINE
 
-   LDA   #$00
-   CLC
-   ADC   #$00
-.vthread@2:
-   LDA   v2
-   CMP   #$0D
-   BNE   .or_true@6
-   LDA   #$00
-   TAX
-   RTS
-.or_true@6:
-   LDA   #$01
-.vthread@5:
-   LDX   #$00
-   RTS
+   JMP   ckd9@tail0
 
 ckd:
    SUBROUTINE
@@ -344,28 +328,28 @@ check:
    BNE   .jcmp_skip@11
    LDA   v4
    CMP   #$FF
-   BEQ   .vthread@0
+   BEQ   .if_end@17
 .jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
+.if_end@17:
    LDA   v4
-.vthread@0:
    ORA   v2
    STA   __local_check__0
    LDA   v4+3
    CMP   v4+3
-   BNE   .vthread@3
+   BNE   .check@ssa_block@7
    LDA   v4+2
    CMP   v4+2
-   BNE   .vthread@3
+   BNE   .check@ssa_block@7
    LDA   v4+1
    CMP   v4+1
-   BNE   .vthread@3
+   BNE   .check@ssa_block@7
    LDA   __local_check__0
    CMP   v4
    BEQ   .if_end@18
-.vthread@3:
+.check@ssa_block@7:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

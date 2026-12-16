@@ -1253,24 +1253,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@18
-   LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   LDA   #$00
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
    LDY   #$17
    STA   (FP),Y
    INY

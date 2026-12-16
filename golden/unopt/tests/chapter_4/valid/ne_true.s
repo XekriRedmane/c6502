@@ -44,8 +44,7 @@ main:
    INY
    STA   (FP),Y
    LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@0
+   SEC
    CMP   #$FE
    BNE   .cmp_true@0
    LDA   #$00

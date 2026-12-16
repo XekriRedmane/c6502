@@ -946,28 +946,21 @@ f9:
    STA   (FP),Y
    LDY   #$21
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$25
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
-   LDY   #$22
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
    LDY   #$24
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:

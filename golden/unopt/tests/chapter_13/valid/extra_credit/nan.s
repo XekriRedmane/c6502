@@ -474,19 +474,19 @@ main:
    LDA   #$00
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@4
+   BNE   .thread@1
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@4
+   BNE   .thread@1
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@4
+   BNE   .thread@1
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@4
+   BNE   .thread@1
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@4
+   BNE   .thread@1
    DEY
    CMP   (FP),Y
    BEQ   .cmp_true@3

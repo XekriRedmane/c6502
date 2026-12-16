@@ -204,25 +204,25 @@ f2:
    LDA   #$7F
    STA   __local_f2__0
    CPX   #$00
-   BEQ   .shift_done@13
+   BEQ   .thread@0
 .shift_loop@12:
    ASL   __local_f2__t0
    ROL   __local_f2__0
    DEX
    BNE   .shift_loop@12
-.shift_done@13:
    LDA   #$00
    CMP   __local_f2__0
-   BNE   .cmp_end@15
+   BNE   .thread@0
    LDA   __local_f2__1
    CMP   __local_f2__t0
-   BNE   .cmp_end@15
-   SEC
+   BEQ   .cmp_true@14
+.thread@0:
+   CLC
    PLA
    TAY
    RTS
-.cmp_end@15:
-   CLC
+.cmp_true@14:
+   SEC
    PLA
    TAY
    RTS

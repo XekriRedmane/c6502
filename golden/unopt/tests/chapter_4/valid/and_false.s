@@ -25,24 +25,11 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$0A
-   BEQ   .and_false@0
-   LDA   #$00
-   BEQ   .and_false@0
-   LDA   #$01
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
    LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    ORA   #$00
    BEQ   .and_false@2
    LDA   #$04

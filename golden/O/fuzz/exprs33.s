@@ -75,7 +75,6 @@ __local_ckd__0	EQU	$9A
 __local_check__1	EQU	$9B
 __local_check__2	EQU	$9C
 __local_check__3	EQU	$9D
-__local_ckd11__1	EQU	$9D
 __local_ckd8__1	EQU	$9D
 __local_check__4	EQU	$9E
 __local_ckd11__2	EQU	$9E
@@ -217,11 +216,7 @@ ckd11:
    STA   __local_ckd11__2
    LDA   __zpabi_ckd11__v2_3
    SBC   __zpabi_ckd11__v3_3
-   STA   __local_ckd11__1
    BVC   .or_true@6
-   LDA   #$01
-   SEC
-   LDA   __local_ckd11__1
    CMP   #$80
    BNE   .or_true@6
    LDA   __local_ckd11__2

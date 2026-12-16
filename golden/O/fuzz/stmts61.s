@@ -249,12 +249,9 @@ f9:
    JSR   fin0@run0
    LDA   #$02
    STA   g3
-   LDA   g1
-.cond_end@1:
-   STA   __local_f9__l11
    LDA   #$00
    SEC
-   SBC   __local_f9__l11
+   SBC   g1
    AND   #$07
    CMP   #$02
    BNE   .switch@0_break

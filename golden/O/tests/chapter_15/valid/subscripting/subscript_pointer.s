@@ -46,8 +46,6 @@ main:
    LDA   #$03
    STA   __local_main__a
    LDA   #$00
-   LDA   #$03
-   SEC
 .if_end@1:
    LDX   #>__local_main__ptr
    LDA   #<__local_main__ptr

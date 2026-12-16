@@ -122,11 +122,6 @@ test_nested_static_with_null_byte:
 test_flat_auto_with_null_byte:
    SUBROUTINE
 
-   LDA   #$78
-   LDY   #$00
-   SEC
-   TYA
-
 test_flat_static_with_null_byte@tail0:
    SUBROUTINE
 
@@ -137,18 +132,6 @@ test_flat_static_with_null_byte@tail0:
 test_nested_auto_with_null_byte:
    SUBROUTINE
 
-   LDY   #$64
-   LDA   #$61
-   SEC
-   LDA   #$00
-   LDA   #$62
-   SEC
-   LDA   #$00
-   LDA   #$63
-   SEC
-   LDA   #$00
-   CPY   #$64
-   ORA   #$00
    JMP   test_flat_static_with_null_byte@tail0
 
 test_flat_static_without_null_byte:
@@ -228,14 +211,6 @@ test_nested_static_without_null_byte:
 test_flat_auto_without_null_byte:
    SUBROUTINE
 
-   LDA   #$61
-   SEC
-   LDA   #$62
-   SEC
-   LDA   #$63
-   SEC
-   LDA   #$64
-   SEC
    JMP   test_flat_static_with_null_byte@tail0
 
 test_nested_auto_without_null_byte:

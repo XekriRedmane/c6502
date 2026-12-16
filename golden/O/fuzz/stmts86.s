@@ -353,13 +353,11 @@ f18:
    STA   __zpabi_mix__v_0
    LDA   @11.s24+1
    ADC   #$00
-   STA   __local_f18__0
-   LDA   #$00
-   CMP   __local_f18__0
-   BNE   .cmp_end@7
+   BNE   .thread@0
    LDA   __local_f18__i25
    CMP   __zpabi_mix__v_0
    BEQ   .cmp_true@6
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
@@ -491,7 +489,7 @@ f27:
    BVC   .jcmp_novf@14
    EOR   #$80
 .jcmp_novf@14:
-   BPL   .vthread@1
+   BPL   .vthread@0
    LDA   g1
    ASL
    ASL
@@ -522,20 +520,15 @@ f27:
 .and_end@5:
    JSR   f18@run5
    LDX   #$00
-.loop@6_continue:
    INX
-   STX   __local_f27__2
    LDA   g2
    SEC
    SBC   #$FF
-   STA   __local_f27__0
-   LDA   #$01
-   LDA   __local_f27__0
    AND   #$05
    ORA   #$01
    LDX   #$00
    RTS
-.vthread@1:
+.vthread@0:
    LDA   #$00
    TAX
    RTS

@@ -13,7 +13,6 @@ __local_main__arr	EQU	$88
 main:
    SUBROUTINE
 
-   LDY   #$FF
    LDA   #>__local_main__arr
    CMP   #>__local_main__arr
    BNE   .jcmp_skip@0
@@ -30,13 +29,11 @@ main:
    BNE   .jcmp_skip@1
    LDA   #<__local_main__arr
    CMP   #<__local_main__arr
-   BEQ   .if_end@1
+   BEQ   .jcmp_skip@2
 .jcmp_skip@1:
    LDX   #$00
    LDA   #$02
    RTS
-.if_end@1:
-   TYA
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$03

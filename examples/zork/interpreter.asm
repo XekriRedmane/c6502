@@ -1390,9 +1390,9 @@ find_index_of_page_table:
    RTS
 get_next_code_byte:
    SUBROUTINE
-.loop@1_start:
    LDA   ZCODE_PAGE_VALID
    BEQ   .if_end@6
+.vthread@0:
    LDY   Z_PC
    INC   Z_PC
    BNE   .if_end@7
@@ -1413,7 +1413,7 @@ get_next_code_byte:
    BNE   .if_else@12
    LDA   Z_PC+1
    CMP   NUM_IMAGE_PAGES
-   BCC   .vthread@0
+   BCC   .if_end@11
 .if_else@12:
    LDX   Z_PC+2
    LDA   __local_attr_ptr_and_mask__attr
@@ -1448,14 +1448,14 @@ get_next_code_byte:
    CLC
    ADC   NUM_IMAGE_PAGES
    CLC
-.vthread@0:
+.if_end@11:
    ADC   Z_HEADER_ADDR+1
    STA   ZCODE_PAGE_ADDR+1
    LDA   #$00
    STA   ZCODE_PAGE_ADDR
    LDA   #$FF
    STA   ZCODE_PAGE_VALID
-   JMP   .loop@1_start
+   JMP   .vthread@0
 get_next_code_byte@run0:
    SUBROUTINE
    STA   disk_sector+1
@@ -1496,9 +1496,9 @@ get_next_code_word:
    RTS
 get_next_code_byte2:
    SUBROUTINE
-.loop@2_start:
    LDA   ZCODE_PAGE_VALID2
    BEQ   .if_end@16
+.vthread@1:
    LDY   Z_PC2
    INC   Z_PC2
    BNE   .if_end@17
@@ -1519,7 +1519,7 @@ get_next_code_byte2:
    BNE   .if_else@22
    LDA   Z_PC2+1
    CMP   NUM_IMAGE_PAGES
-   BCC   .vthread@1
+   BCC   .if_end@21
 .if_else@22:
    LDX   Z_PC2+2
    LDA   __local_get_next_code_byte2__page
@@ -1554,14 +1554,14 @@ get_next_code_byte2:
    CLC
    ADC   NUM_IMAGE_PAGES
    CLC
-.vthread@1:
+.if_end@21:
    ADC   Z_HEADER_ADDR+1
    STA   ZCODE_PAGE_ADDR2+1
    LDA   #$00
    STA   ZCODE_PAGE_ADDR2
    LDA   #$FF
    STA   ZCODE_PAGE_VALID2
-   JMP   .loop@2_start
+   JMP   .vthread@1
 A_mod_3:
    SUBROUTINE
    JMP   .loop@1_continue
@@ -2206,12 +2206,11 @@ branch:
    BNE   .if_end@19
    LDA   __local_branch__condition
    CMP   #$01
-   BNE   .vthread@0
+   BNE   .if_end@19
    LDX   #$00
    JMP   return_value
 .if_end@19:
    LDA   __local_branch__condition
-.vthread@0:
    SEC
    SBC   #$02
    BCS   .carry_inc@3
@@ -2763,13 +2762,12 @@ instr_div:
    JMP   .if_end@8
 .vthread@1:
    CMP   #$04
-   BNE   .vthread@2
+   BNE   .if_else@11
    LSR   __local_get_next_code_byte2__page
    ROR   __local_instr_div__quotient
    JMP   .xjump@1
 .if_else@11:
    LDA   __local_dec_var__0
-.vthread@2:
    STA   __local_attr_ptr_and_mask__attr
    LDA   __local_get_dictionary_addr__0
    STA   __local_check_sign__a_0
@@ -3232,12 +3230,11 @@ instr_sread:
    LDA   input_count
    BNE   .if_end@48
    LDA   char_count
-   BNE   .vthread@0
+   BNE   .if_end@48
 .instr_sread@rts@0:
    RTS
 .if_end@48:
    LDA   char_count
-.vthread@0:
    CMP   #$06
    BNE   .i4@end
    BEQ   .i4_loop@4_continue

@@ -574,13 +574,7 @@ main:
    LDA   #$2A
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@11
    LDA   #$00
-   JMP   .sx_done@12
-.sx_neg@11:
-   LDA   #$FF
-.sx_done@12:
    INY
    STA   (FP),Y
    INY
@@ -632,15 +626,7 @@ main:
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$1B
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -652,10 +638,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   STA   HARGS+16
-   LDA   #$00
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
@@ -663,6 +645,11 @@ main:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
+   LDY   #$19
+   LDA   (FP),Y
+   LDY   #$1B
+   STA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC

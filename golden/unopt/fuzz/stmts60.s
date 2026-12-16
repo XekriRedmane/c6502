@@ -801,8 +801,6 @@ f9:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@0
    LDA   #<gs7
    INY
    STA   (FP),Y
@@ -845,7 +843,7 @@ f9:
    JMP   .or_end@1
 .or_true@0:
    LDA   #$01
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1572,13 +1570,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@24
    LDA   #$00
-   JMP   .sx_done@25
-.sx_neg@24:
-   LDA   #$FF
-.sx_done@25:
    INY
    STA   (FP),Y
    LDA   #$04

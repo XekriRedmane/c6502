@@ -50,10 +50,6 @@ main:
    STA   __local_main__0
    LDA   #$79
    SEC
-   LDA   #$86
-   SEC
-   LDA   #$FD
-   SEC
 .if_end@4:
    LDA   __local_main__2
    CMP   #$F6

@@ -114,17 +114,10 @@ ckd8:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cmp_end@4
-   LDA   #$01
-.cmp_end@4:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@0
    LDA   #$01
    INY
    STA   (FP),Y
@@ -136,8 +129,7 @@ ckd8:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@5
+   SEC
    LDY   #$14
    LDA   (FP),Y
    CMP   #$FF
@@ -387,13 +379,7 @@ ckd9:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@19
    LDA   #$00
-   JMP   .sx_done@20
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
    INY
    STA   (FP),Y
    LDY   #$1B
@@ -635,6 +621,10 @@ ckd10:
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@33
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$17
    LDA   (FP),Y
    CMP   #$FF
@@ -1313,10 +1303,6 @@ check:
    STA   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@49
-   LDA   #$FF
-.sx_done@49:
    INY
    STA   (FP),Y
    INY
@@ -1348,9 +1334,7 @@ check:
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@50
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@50
    LDA   #$00
    JMP   .cmp_end@51
@@ -1406,20 +1390,14 @@ check:
    STA   (FP),Y
    LDY   #$26
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@54
-   LDA   #$FF
-.sx_done@54:
-   LDY   #$27
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
    LDY   #$D7
    ORA   (FP),Y
    LDY   #$29
@@ -1538,9 +1516,6 @@ check:
    LDA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@58
-   LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@58
    LDA   #$00
@@ -1579,20 +1554,14 @@ check:
    STA   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@62
-   LDA   #$FF
-.sx_done@62:
-   LDY   #$48
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$01
+   LDA   #$FF
+   LDY   #$46
+   STA   (FP),Y
+   CLC
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -1604,7 +1573,7 @@ check:
    LDA   #$00
    ROL
    EOR   #$01
-   INY
+   LDY   #$4A
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1613,15 +1582,10 @@ check:
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@65
-   LDA   #$FF
-.sx_done@65:
    LDY   #$4E
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1707,18 +1671,10 @@ check:
    STA   (FP),Y
    LDY   #$60
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@66
-   LDA   #$00
-   JMP   .sx_done@67
-.sx_neg@66:
-   LDA   #$FF
-.sx_done@67:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$5F
    AND   (FP),Y
    LDY   #$63
@@ -2120,20 +2076,14 @@ check:
    STA   (FP),Y
    LDY   #$B0
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$AD
    LDA   (FP),Y
    LDY   #$AF
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@79
-   LDA   #$FF
-.sx_done@79:
-   LDY   #$B1
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$AF
-   LDA   (FP),Y
    LDY   #$DE
    CMP   (FP),Y
    LDA   #$00

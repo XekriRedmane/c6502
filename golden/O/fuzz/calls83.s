@@ -525,14 +525,15 @@ f0:
    STA   __local_f0__compound_literal
    LDA   #$00
    CMP   __zpabi_f0__p0_3
-   BNE   .cmp_end@6
+   BNE   .thread@0
    CMP   __zpabi_f0__p0_2
-   BNE   .cmp_end@6
+   BNE   .thread@0
    CMP   __zpabi_f0__p0_1
-   BNE   .cmp_end@6
+   BNE   .thread@0
    LDA   __local_f0__compound_literal
    CMP   __zpabi_f0__p0_0
    BEQ   .cmp_true@5
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@6
 .cmp_true@5:

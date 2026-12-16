@@ -418,14 +418,14 @@ f0:
    STA   __local_f0__1
    LDA   #$00
    CMP   g2+2
-   BNE   .vthread@0
+   BNE   .thread@1
    CMP   g2+1
-   BNE   .vthread@0
+   BNE   .thread@1
    LDA   #$01
    CMP   g2
    BEQ   .cmp_true@20
+.thread@1:
    LDA   #$00
-.vthread@0:
 .cmp_true@20:
    STA   __local_f0__r
    LDA   g1+1

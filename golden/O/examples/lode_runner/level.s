@@ -373,7 +373,8 @@ load_level:
    BEQ   .i0_case@6
    CMP   #$05
    BEQ   .i0_case@7
-   JMP   .vthread@0
+.lb_skip@0:
+   JMP   .sink@0
 .i0_case@3:
    LDA   LADDER_COUNT
    CMP   #$2D
@@ -388,7 +389,6 @@ load_level:
    BCC   .i0_draw_level_page2@remove
 .i0_case@4:
    INC   GOLD_COUNT
-.lb_skip@0:
    JMP   .sink@0
 .i0_case@5:
    LDA   GUARD_COUNT
@@ -450,7 +450,6 @@ load_level:
    STA   __local_load_level__sprite
 .sink@0:
    LDA   __local_load_level__sprite
-.vthread@0:
    JSR   draw_sprite_page2
    DEC   GAME_COLNUM
    LDA   GAME_COLNUM

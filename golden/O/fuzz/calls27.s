@@ -496,16 +496,16 @@ f2:
    STA   __local_f2__it_0
    LDA   #$00
    CMP   g0+3
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   g0+2
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   g0+1
-   BNE   .vthread@0
+   BNE   .thread@0
    LDA   #$01
    CMP   g0
    BEQ   .cmp_true@9
+.thread@0:
    LDA   #$00
-.vthread@0:
 .cmp_true@9:
    TAY
    LDA   g1

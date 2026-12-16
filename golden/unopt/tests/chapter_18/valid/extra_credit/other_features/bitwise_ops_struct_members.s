@@ -350,30 +350,26 @@ main:
    STA   (FP),Y
    LDY   #$51
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$4E
    LDA   (FP),Y
    LDY   #$50
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
-   LDY   #$52
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$1F
-   INY
+   LDY   #$58
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00

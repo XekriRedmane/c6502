@@ -1850,20 +1850,16 @@ main:
    STA   (FP),Y
    LDY   #$43
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$40
    LDA   (FP),Y
    LDY   #$42
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   LDY   #$44
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #<gs9
-   INY
+   LDY   #$46
    STA   (FP),Y
    LDA   #>gs9
    INY

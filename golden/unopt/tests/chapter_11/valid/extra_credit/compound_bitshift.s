@@ -471,24 +471,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@9
-   ORA   #$00
-   BNE   .cmp_true@9
-   LDA   #$60
-   CMP   #$60
-   BNE   .cmp_true@9
-   LDA   #$72
-   CMP   #$72
-   BNE   .cmp_true@9
-   LDA   #$00
-   BEQ   .cmp_end@10
-.cmp_true@9:
-   LDA   #$01
-.cmp_end@10:
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$2F
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

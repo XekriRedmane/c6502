@@ -2279,17 +2279,13 @@ f21:
    STA   (FP),Y
    LDY   #$33
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
    LDY   #$32
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@40
-   LDA   #$FF
-.sx_done@40:
-   LDY   #$34
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP

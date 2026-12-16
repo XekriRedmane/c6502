@@ -455,14 +455,7 @@ main:
    ORA   ga4+14
    ORA   ga4+13
    ORA   ga4+12
-   BEQ   .cmp_true@5
-   LDA   #$00
-   BEQ   .cmp_end@4
-.cmp_true@5:
-   LDA   #$01
-.cmp_end@4:
-   AND   #$07
-   BEQ   .switch@12_break
+   BNE   .switch@12_break
    LDA   #$02
    STA   HARGS
    LDA   #$00

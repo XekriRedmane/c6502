@@ -92,11 +92,6 @@ main:
    STA   __local_main__i_6
    STA   __local_main__i_7
 .main@rot@0:
-   ORA   __local_main__i_0
-   ORA   __local_main__i_1
-   ORA   __local_main__i_2
-   ORA   __local_main__i_3
-   BEQ   .if_end@2
    INC   __local_main__sum_0
    BNE   .inc_done@0
    INC   __local_main__sum_1
@@ -109,9 +104,11 @@ main:
    ROR   __local_main__i_2
    ROR   __local_main__i_1
    ROR   __local_main__i_0
-   LDA   #$00
-   BEQ   .main@rot@0
-.if_end@2:
+   LDA   __local_main__i_0
+   ORA   __local_main__i_1
+   ORA   __local_main__i_2
+   ORA   __local_main__i_3
+   BNE   .main@rot@0
    LDA   #$01
    STA   __zpabi_my_function__x_0
    LDA   #$02

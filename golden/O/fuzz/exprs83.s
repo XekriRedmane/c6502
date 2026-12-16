@@ -453,14 +453,15 @@ check:
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_end@14
+   BNE   .thread@1
    CMP   __local_check__1
-   BNE   .cmp_end@14
+   BNE   .thread@1
    CMP   __zpabi_check__v1_1
-   BNE   .cmp_end@14
+   BNE   .thread@1
    LDA   #$07
    CMP   __zpabi_check__v1_0
    BEQ   .cmp_true@13
+.thread@1:
    LDA   #$00
    BEQ   .cmp_end@14
 .cmp_true@13:

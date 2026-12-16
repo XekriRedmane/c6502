@@ -26,10 +26,10 @@ callee:
 
    STA   __local_callee__i_0
    TXA
-   BNE   .if_end@2
+   BNE   .if_end@5
    LDA   __local_callee__i_0
    CMP   #$03
-   BNE   .if_end@2
+   BNE   .vthread@0
    LDA   called_counter
    ORA   called_counter+1
    BNE   .if_end@5
@@ -39,10 +39,7 @@ callee:
    STA   called_counter+1
    LDA   #$01
    RTS
-.if_end@2:
-   TXA
-   BNE   .if_end@5
-   LDA   __local_callee__i_0
+.vthread@0:
    CMP   #$04
    BNE   .if_end@5
    LDA   called_counter+1

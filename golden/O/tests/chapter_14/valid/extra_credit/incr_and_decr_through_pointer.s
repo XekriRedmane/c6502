@@ -12,42 +12,11 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$0B
-   LDY   #$00
-   SEC
-.if_end@0:
-   TYA
-   LDA   #$0B
-   SEC
-.if_end@1:
-   LDA   #$0A
-   SEC
-.if_end@2:
-   TYA
-   LDA   #$0A
-   SEC
-.if_end@3:
-   TYA
-   LDA   #$0A
-   SEC
-.if_end@4:
-   TYA
-   LDA   #$0B
-   SEC
-.if_end@5:
-   TYA
-   LDA   #$0B
-   SEC
-.if_end@6:
-   TYA
-   LDA   #$0A
-   SEC
-.if_end@7:
-   DEY
    LDA   #$00
-.if_end@8:
-   TYA
+.vthread@1:
+   LDY   #$0A
+   ORA   #$00
 .jcmp_skip@8:
-   LDX   #$00
-   LDA   #$0A
+   TAX
+   TYA
    RTS

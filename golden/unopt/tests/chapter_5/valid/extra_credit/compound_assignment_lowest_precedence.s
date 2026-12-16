@@ -37,8 +37,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@0
    LDA   #$0C
    BNE   .or_true@0
    LDA   #$00
@@ -69,24 +67,11 @@ main:
    LDA   #$0B
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@2
-   LDA   #$00
-   BEQ   .and_false@2
-   LDA   #$01
-   LDY   #$09
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@3
-.and_false@2:
    LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@3:
    STA   HARGS+1
    LDY   #$0C
    STY   HARGS
@@ -160,23 +145,12 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .or_true@6
-   LDA   #$10
-   BNE   .or_true@6
-   LDA   #$00
-   LDY   #$15
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@7
-.or_true@6:
    LDA   #$01
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@7:
    STA   HARGS+1
    LDA   #$10
    STA   HARGS

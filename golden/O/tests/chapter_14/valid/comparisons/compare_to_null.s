@@ -44,10 +44,10 @@ main:
 .if_end@1:
    LDA   #<__local_main__x
    ORA   #>__local_main__x
-   BNE   .if_end@2
+   BNE   .if_end@3
    LDA   #$03
    RTS
-.if_end@2:
-   TXA
 .if_end@3:
+   LDX   #$00
+   TXA
    RTS

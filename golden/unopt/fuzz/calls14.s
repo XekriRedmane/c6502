@@ -278,10 +278,10 @@ f1:
    STA   (FP),Y
    LDA   #$00
    CMP   (FP),Y
-   BNE   .cmp_end@8
+   BNE   .thread@0
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@8
+   BNE   .thread@0
    LDY   #$04
    LDA   (FP),Y
    LDY   #$08
@@ -600,7 +600,7 @@ f0:
    LDA   #$00
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@13
+   BNE   .thread@1
    LDA   #$FF
    DEY
    CMP   (FP),Y

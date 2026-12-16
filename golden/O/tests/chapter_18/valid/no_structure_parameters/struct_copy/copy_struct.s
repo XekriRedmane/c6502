@@ -109,9 +109,6 @@ test_auto:
    LDA   __local_test_auto__y+5
    CMP   #$02
    BNE   .test_auto@jthread@2
-   LDY   #$00
-   LDA   #$14
-   SEC
    LDA   __local_test_auto__x_4
    CMP   #$FF
    BNE   .test_auto@jthread@2

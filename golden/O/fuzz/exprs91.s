@@ -13,7 +13,6 @@ __local_ckd__0	EQU	$86
 __local_check__1	EQU	$87
 __local_check__2	EQU	$88
 __local_check__3	EQU	$89
-__local_ckd11__1	EQU	$89
 __local_ckd11__2	EQU	$8A
 __local_ckd11__3	EQU	$8B
 __local_ckd9__3	EQU	$8B
@@ -142,11 +141,7 @@ ckd11:
    STA   __local_ckd11__2
    LDA   #$80
    SBC   #$00
-   STA   __local_ckd11__1
    BVC   .or_true@6
-   LDA   #$01
-   SEC
-   LDA   __local_ckd11__1
    CMP   #$7F
    BNE   .or_true@6
    LDA   __local_ckd11__2
@@ -313,12 +308,13 @@ check:
    STA   __local_check__3
    LDA   #$00
    CMP   v2+2
-   BNE   .cmp_end@7
+   BNE   .thread@0
    CMP   v2+1
-   BNE   .cmp_end@7
+   BNE   .thread@0
    LDA   v0
    CMP   v2
    BEQ   .cmp_true@6
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:

@@ -402,23 +402,22 @@ f17:
    RTS
 .if_end@2:
    CMP   ga6+23
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga6+22
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga6+21
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga6+20
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga6+19
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga6+18
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga6+17
    BNE   .thread@0
    CMP   ga6+16
    BEQ   .cmp_true@17
 .thread@0:
-.vthread@0:
    TAX
    RTS
 .cmp_true@17:

@@ -33,7 +33,6 @@ __local_main__3	EQU	$90
 __local_check__fail_1	EQU	$91
 __local_ckd__fail_1	EQU	$91
 __local_check__fail_0	EQU	$92
-__local_check__0	EQU	$93
 __local_ckd__0	EQU	$93
 __local_check__v1	EQU	$94
 __local_check__1	EQU	$95
@@ -45,7 +44,6 @@ __local_ckd__v0_0	EQU	$97
 __local_check__4	EQU	$98
 __local_check__5	EQU	$99
 __local_ckd10__v1	EQU	$99
-__local_ckd11__v1	EQU	$99
 __local_check__6	EQU	$9A
 __local_ckd10__v0_0	EQU	$9A
 __local_ckd11__0	EQU	$9A
@@ -66,7 +64,8 @@ __local_check__v0_0	EQU	$9D
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -105,6 +104,10 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
    LDX   #$00
    RTS
@@ -146,9 +149,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -158,12 +159,7 @@ ckd11:
    STA   __local_ckd11__0
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd11__v1
-   BVC   .vthread@2
-   LDA   #$01
-   BNE   .vthread@3
-.vthread@2:
-   LDA   __local_ckd11__v1
+   BVS   .or_true@6
    BNE   .or_true@6
    LDA   __local_ckd11__0
    CMP   #$11
@@ -172,10 +168,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-.vthread@3:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -269,12 +262,12 @@ check:
 .if_end@17:
    LDA   __zpabi_check__v3
    CMP   #$80
-   BEQ   .vthread@0
+   BEQ   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
+.if_end@18:
    LDA   __zpabi_check__v3
-.vthread@0:
    LDX   __local_check__v1
    BEQ   .shift_done@3
 .shift_loop@2:
@@ -400,7 +393,7 @@ check:
    BNE   .cmp_true@5
    LDA   #$01
    CMP   __zpabi_check__v4_1
-   BNE   .cmp_end@6
+   BNE   .cmp_true@5
    LDA   #$00
    CMP   __zpabi_check__v4_0
    BEQ   .cmp_end@6
@@ -414,20 +407,10 @@ check:
    STA   __local_check__v1
    LDA   #$00
    SBC   __local_check__v0_1
-   STA   __local_check__0
-   LDA   #$00
-   CMP   __local_check__0
-   BNE   .cmp_end@9
+   BNE   .if_end@21
    LDA   __local_check__1
    CMP   __local_check__v1
-   BEQ   .cmp_true@8
-   LDA   #$00
-   BEQ   .cmp_end@9
-.cmp_true@8:
-   LDA   #$01
-.cmp_end@9:
-   AND   #$3F
-   BEQ   .if_end@21
+   BNE   .if_end@21
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

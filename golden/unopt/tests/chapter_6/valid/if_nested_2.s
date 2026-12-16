@@ -54,15 +54,12 @@ main:
    EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$FF
-   BEQ   .if_end@2
    LDA   #$02
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.if_end@2:
 .if_end@0:
    LDX   #$00
    LDA   #$02

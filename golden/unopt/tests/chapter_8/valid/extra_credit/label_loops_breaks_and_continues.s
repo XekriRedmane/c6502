@@ -37,7 +37,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .loop@1_break
    CLC
    ADC   #$01
    INY
@@ -51,7 +50,6 @@ main:
    LDA   #$02
    DEY
    STA   (FP),Y
-.loop@1_break:
    LDA   #$00
    LDY   #$05
    STA   (FP),Y

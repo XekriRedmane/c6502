@@ -978,15 +978,10 @@ f1:
    INY
    STA   (FP),Y
 
-   LDA   g0
-   BNE   .and_false@8
-.and_false@8:
    LDA   #$00
-.and_end@9:
    STA   $C8
    STA   $81
    STA   $C7
-.or_end@11:
    STA   $C6
    LDA   g0
    STA   $80

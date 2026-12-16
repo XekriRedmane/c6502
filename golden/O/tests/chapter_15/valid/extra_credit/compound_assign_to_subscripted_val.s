@@ -250,12 +250,12 @@ main:
    BNE   .jcmp_skip@2
    LDA   unsigned_arr+8
    CMP   #$0D
-   BEQ   .vthread@0
+   BEQ   .if_end@3
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$04
    RTS
-.vthread@0:
+.if_end@3:
    LDA   idx
    CLC
    ADC   long_idx

@@ -446,7 +446,6 @@ main:
    ORA   __local_main__0
    BEQ   .if_end@3
    LDX   #$00
-.loop@8_continue:
    INX
 .if_end@3:
    JSR   fin0

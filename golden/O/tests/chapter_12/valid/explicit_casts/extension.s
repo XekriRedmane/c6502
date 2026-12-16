@@ -94,13 +94,13 @@ uint_to_long:
 
    LDA   #$00
    CMP   __zpabi_uint_to_long__expected_7
-   BNE   .cmp_end@6
+   BNE   .thread@1
    CMP   __zpabi_uint_to_long__expected_6
-   BNE   .cmp_end@6
+   BNE   .thread@1
    CMP   __zpabi_uint_to_long__expected_5
-   BNE   .cmp_end@6
+   BNE   .thread@1
    CMP   __zpabi_uint_to_long__expected_4
-   BNE   .cmp_end@6
+   BNE   .thread@1
    LDA   __zpabi_uint_to_long__ui_3
    CMP   __zpabi_uint_to_long__expected_3
    BNE   .thread@1
@@ -127,13 +127,13 @@ uint_to_ulong:
 
    LDA   #$00
    CMP   __zpabi_uint_to_ulong__expected_7
-   BNE   .cmp_end@9
+   BNE   .thread@2
    CMP   __zpabi_uint_to_ulong__expected_6
-   BNE   .cmp_end@9
+   BNE   .thread@2
    CMP   __zpabi_uint_to_ulong__expected_5
-   BNE   .cmp_end@9
+   BNE   .thread@2
    CMP   __zpabi_uint_to_ulong__expected_4
-   BNE   .cmp_end@9
+   BNE   .thread@2
    LDA   __zpabi_uint_to_ulong__ui_3
    CMP   __zpabi_uint_to_ulong__expected_3
    BNE   .thread@2

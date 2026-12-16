@@ -33,7 +33,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .and_false@0
+   JMP   .or_end@3
 .or_true@2:
    LDA   #$01
    LDY   #$01
@@ -41,24 +41,11 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .and_false@0
-   LDA   #$00
-   BEQ   .and_false@0
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
+.or_end@3:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    TAX
 
    ; epilogue

@@ -688,13 +688,9 @@ target_not:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   BEQ   .lnot_true@0
    LDA   #$00
-.lnot_true@0:
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX

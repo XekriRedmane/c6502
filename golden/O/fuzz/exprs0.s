@@ -769,12 +769,12 @@ check:
    BNE   .check@ssa_block@6
    LDA   #$00
    STA   __local_check__fail_0
-   BEQ   .vthread@0
+   BEQ   .if_end@17
 .check@ssa_block@6:
    LDA   #$02
    STA   __local_check__fail_0
    LDA   #$00
-.vthread@0:
+.if_end@17:
    STA   __local_check__fail_1
    LDY   #$FF
    CPY   #$FF

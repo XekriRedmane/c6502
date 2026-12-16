@@ -931,17 +931,13 @@ f7:
    STA   (FP),Y
    LDY   #$5A
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$57
    LDA   (FP),Y
    LDY   #$59
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
-   LDY   #$5B
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$92
    LDA   (FP),Y

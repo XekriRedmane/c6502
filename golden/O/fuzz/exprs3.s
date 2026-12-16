@@ -273,12 +273,8 @@ check:
    ASL
    TYA
    ROL
-   STA   __local_check__r_3
-   TYA
-   LDA   __local_check__r_3
    CMP   #$01
    BEQ   .if_end@15
-.jcmp_skip@7:
    LDA   __local_check__fail
    ORA   #$08
    STA   __local_check__fail
@@ -402,15 +398,16 @@ check:
    LDA   v1
    AND   v4
    TAX
-   STY   __local_check__r_0
-   BEQ   .shift_done@12
+   TYA
+   STA   __local_check__r_0
+   CPX   #$00
+   BEQ   .if_end@21
 .shift_loop@11:
    ASL   __local_check__r_1
    ROL   __local_check__r_0
    DEX
    BNE   .shift_loop@11
-.shift_done@12:
-   TYA
+   ORA   #$00
 .if_end@21:
    LDA   __local_check__fail
    RTS

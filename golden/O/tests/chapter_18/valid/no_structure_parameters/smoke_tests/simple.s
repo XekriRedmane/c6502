@@ -13,14 +13,6 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   LDY   #$00
-   SEC
-   LDA   #$01
-   SEC
-   TYA
-   LDA   #$02
-   SEC
 .if_end@2:
-   LDX   #$00
-   TXA
+   TAX
    RTS

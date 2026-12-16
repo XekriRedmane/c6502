@@ -123,7 +123,6 @@ test_jnz:
    ORA   (FP),Y
    BNE   .or_true@4
    LDA   #$00
-   BNE   .or_true@4
    LDY   #$01
    STA   (FP),Y
    INY

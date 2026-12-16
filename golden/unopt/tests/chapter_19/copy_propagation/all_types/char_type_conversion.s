@@ -195,12 +195,13 @@ callee:
    STA   (FP),Y
    LDA   #$00
    CMP   (FP),Y
-   BNE   .cmp_end@3
+   BNE   .thread@0
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    CMP   (FP),Y
    BEQ   .cmp_true@2
+.thread@0:
    LDA   #$00
    JMP   .cmp_end@3
 .cmp_true@2:

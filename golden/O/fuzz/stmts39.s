@@ -411,15 +411,7 @@ main:
    STA   __local_main__l23
    LDA   gs6+1
    STA   __local_main__2
-   LDA   z3
-   ORA   z3+1
-   ORA   z3+2
-   ORA   z3+3
-   BNE   .or_true@7
-   LDA   #$FF
-.or_true@7:
    LDX   #$01
-.or_end@8:
    LDY   gs6+3
    TYA
    ORA   gs6+4

@@ -44,52 +44,14 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .thread@0
-   LDA   #$0E
-   CMP   #$02
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   INY
-   STA   (FP),Y
+   SEC
+   SEC
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@2
-   LDX   #$00
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
    INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.case@2:
+   STA   (FP),Y
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

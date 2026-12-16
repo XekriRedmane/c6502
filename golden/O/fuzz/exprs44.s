@@ -315,12 +315,10 @@ ckd9:
    CMP   #$01
    BNE   .or_true@2
    LDA   #$00
-   BEQ   .tail@0
-.or_true@2:
-   LDA   #$01
-.tail@0:
-   LDX   #$00
+   TAX
    RTS
+.or_true@2:
+   JMP   ckd8@tail0
 
 ckd9@run1:
    SUBROUTINE
@@ -564,12 +562,12 @@ check:
    LDA   #$FF
 .sx_done@18:
    STA   __local_check__1
-   TXA
-   CMP   __zpabi_check__v2_1
-   BNE   .cmp_end@20
+   CPX   __zpabi_check__v2_1
+   BNE   .thread@0
    LDA   #$02
    CMP   __zpabi_check__v2_0
    BEQ   .cmp_true@19
+.thread@0:
    TXA
    BEQ   .cmp_end@20
 .cmp_true@19:

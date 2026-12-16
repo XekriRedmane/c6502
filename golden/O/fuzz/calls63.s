@@ -908,13 +908,12 @@ f1:
    LDA   #$00
    STA   $8F
    CPX   #$00
-   BEQ   .shift_done@18
+   BEQ   .sx_done@20
 .shift_loop@17:
    ASL   $8E
    ROL   $8F
    DEX
    BNE   .shift_loop@17
-.shift_done@18:
    LDA   $8F
    BMI   .sx_neg@19
    LDA   #$00
@@ -986,10 +985,10 @@ f1:
    LDA   #$00
    LDY   #$12
    CMP   (FP),Y
-   BNE   .cmp_end@27
+   BNE   .thread@2
    DEY
    CMP   (FP),Y
-   BNE   .cmp_end@27
+   BNE   .thread@2
    LDY   #$0C
    LDA   (FP),Y
    LDY   #$10

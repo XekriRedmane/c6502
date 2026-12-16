@@ -162,15 +162,12 @@ target:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@0
-   JMP   .vthread@0
+   JMP   .if_else@5
 .lb_skip@0:
-   LDA   #$00
-   BNE   .thread@0
    LDY   #$01
    LDA   (FP),Y
    CMP   #$04
    BEQ   .cmp_true@0
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:
@@ -184,13 +181,10 @@ target:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@10
-   LDA   #$00
-   BNE   .thread@1
    LDY   #$07
    LDA   (FP),Y
    CMP   #$09
    BEQ   .cmp_true@3
-.thread@1:
    LDA   #$00
    JMP   .cmp_end@4
 .cmp_true@3:
@@ -230,14 +224,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .thread@2
+   SEC
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$F5
    BEQ   .cmp_true@6
-.thread@2:
    LDA   #$00
    JMP   .cmp_end@7
 .cmp_true@6:
@@ -277,14 +268,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .thread@3
+   SEC
    LDY   #$15
    LDA   (FP),Y
    CMP   #$9B
    BEQ   .cmp_true@9
-.thread@3:
    LDA   #$00
    JMP   .cmp_end@10
 .cmp_true@9:
@@ -368,7 +356,7 @@ target:
    TAX
    PLA
    RTS
-.vthread@0:
+.if_else@5:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$03
@@ -386,13 +374,10 @@ target:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@17
-   LDA   #$00
-   BNE   .thread@5
    LDY   #$07
    LDA   (FP),Y
    CMP   #$0A
    BEQ   .cmp_true@15
-.thread@5:
    LDA   #$00
    JMP   .cmp_end@16
 .cmp_true@15:
@@ -432,14 +417,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .thread@6
+   SEC
    LDY   #$0F
    LDA   (FP),Y
    CMP   #$F4
    BEQ   .cmp_true@18
-.thread@6:
    LDA   #$00
    JMP   .cmp_end@19
 .cmp_true@18:
@@ -479,14 +461,11 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .thread@7
+   SEC
    LDY   #$15
    LDA   (FP),Y
    CMP   #$9C
    BEQ   .cmp_true@21
-.thread@7:
    LDA   #$00
    JMP   .cmp_end@22
 .cmp_true@21:

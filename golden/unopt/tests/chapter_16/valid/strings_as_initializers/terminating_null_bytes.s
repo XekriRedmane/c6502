@@ -2576,6 +2576,7 @@ test_flat_auto_without_null_byte:
    INY
    STA   (FP),Y
    LDA   #$FF
+   SEC
    CMP   #$FF
    BEQ   .cmp_true@57
    LDA   #$00
@@ -2589,7 +2590,6 @@ test_flat_auto_without_null_byte:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@56
    INY
    STA   (FP),Y
    LDA   #$00

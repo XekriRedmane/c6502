@@ -623,12 +623,11 @@ branch:
    BNE   .if_end@19
    LDA   __local_branch__condition
    CMP   #$01
-   BNE   .vthread@0
+   BNE   .if_end@19
    LDX   #$00
    JMP   return_value
 .if_end@19:
    LDA   __local_branch__condition
-.vthread@0:
    SEC
    SBC   #$02
    BCS   .carry_inc@3

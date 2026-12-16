@@ -3,11 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$80
-__local_test_copy_from_conditional__small_struct_4	EQU	$82
-__local_test_copy_from_conditional__small_struct_3	EQU	$83
-__local_test_copy_from_conditional__small_struct_2	EQU	$84
-__local_test_copy_from_conditional__small_struct_1	EQU	$85
-__local_test_copy_from_conditional__small_struct_0	EQU	$86
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
@@ -26,7 +21,6 @@ __local_test_copy_from_conditional__small_struct_0	EQU	$86
 ; item test_copy_from_member section=.text local=false zero=false into=test_copy_from_member@tail0
 ; item test_copy_from_member@tail0 section=.text local=true zero=false
 ; item test_copy_to_member section=.text local=false zero=false
-; item test_copy_to_member@run0 section=.text local=true zero=false
 ; item test_copy_from_nested_member section=.text local=false zero=false
 ; item test_copy_to_nested_member section=.text local=false zero=false
 ; item test_copy_from_conditional section=.text local=false zero=false
@@ -89,7 +83,6 @@ test_copy_to_member:
    STA   @4.big_struct+4
    LDA   #$FF
    STA   @4.big_struct
-   JSR   test_copy_to_member@run0
    LDA   @4.big_struct+5
    BNE   .test_copy_to_member@jthread@4
    LDA   @4.big_struct+6
@@ -99,20 +92,6 @@ test_copy_to_member:
 .if_end@31:
    TAX
    LDA   #$01
-   RTS
-
-test_copy_to_member@run0:
-   SUBROUTINE
-
-   SEC
-   LDA   #$FE
-   SEC
-   LDA   #$FD
-   SEC
-   LDA   #$FC
-   SEC
-   LDA   #$FB
-   SEC
    RTS
 
 test_copy_from_nested_member:
@@ -129,14 +108,13 @@ test_copy_from_nested_member:
    LDA   #$FB
    STA   @7.small_struct+4
    LDA   #$FF
-   JSR   test_copy_to_member@run0
+   SEC
 .if_end@40:
    JMP   test_copy_from_member@tail0
 
 test_copy_to_nested_member:
    SUBROUTINE
 
-   LDY   #$00
    LDA   @9.small_struct
    CMP   #$32
    BNE   .jcmp_skip@0
@@ -151,71 +129,25 @@ test_copy_to_nested_member:
    BNE   .jcmp_skip@0
    LDA   @9.small_struct+4
    CMP   #$36
-   BNE   .jcmp_skip@0
-   TYA
    BEQ   .if_end@53
-.jcmp_skip@0:
    JMP   test_copy_from_member@tail1
-.if_end@53:
-   TAX
-   LDA   #$01
+.jcmp_skip@0:
+   LDX   #$00
+   TXA
    RTS
+.if_end@53:
+   JMP   test_copy_from_member@tail0
 
 test_copy_from_conditional:
    SUBROUTINE
 
    LDA   @13.f
    ORA   @13.f+1
-   BEQ   .cond_else@54
-   LDA   #$7F
-   STA   __local_test_copy_from_conditional__small_struct_0
-   LDA   #$80
-   STA   __local_test_copy_from_conditional__small_struct_1
-   LDA   #$3D
-   STA   __local_test_copy_from_conditional__small_struct_2
-   LDA   #$3E
-   STA   __local_test_copy_from_conditional__small_struct_3
-   LDA   #$3F
-   BNE   .cond_end@55
-.cond_else@54:
-   STA   __local_test_copy_from_conditional__small_struct_0
-   LDA   #$01
-   STA   __local_test_copy_from_conditional__small_struct_1
-   LDA   #$02
-   STA   __local_test_copy_from_conditional__small_struct_2
-   LDA   #$03
-   STA   __local_test_copy_from_conditional__small_struct_3
-   LDA   #$04
-.cond_end@55:
-   STA   __local_test_copy_from_conditional__small_struct_4
-   LDA   __local_test_copy_from_conditional__small_struct_0
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_1
-   CMP   #$01
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_2
-   CMP   #$02
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_3
-   CMP   #$03
-   BNE   .test_copy_from_conditional@jthread@7
-   LDA   __local_test_copy_from_conditional__small_struct_4
-   CMP   #$04
    BNE   .test_copy_from_conditional@jthread@7
    LDA   @12.t
    ORA   @12.t+1
-   BEQ   .test_copy_from_conditional@jthread@7
-   LDA   #$7F
-   SEC
-   LDA   #$80
-   SEC
-   LDA   #$3D
-   SEC
-   LDA   #$3E
-   SEC
-   LDA   #$3F
-   SEC
    BNE   .if_end@75
+   CLC
 .test_copy_from_conditional@jthread@7:
    JMP   test_copy_from_member@tail1
 .if_end@75:

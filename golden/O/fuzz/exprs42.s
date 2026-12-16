@@ -28,7 +28,6 @@ __local_check__3	EQU	$8F
 __local_check__4	EQU	$90
 __local_ckd9__v0	EQU	$90
 __local_check__v2	EQU	$91
-__local_ckd10__v3	EQU	$91
 __local_ckd8__0	EQU	$91
 __local_ckd9__v4	EQU	$91
 __local_check__v0	EQU	$92
@@ -48,13 +47,15 @@ __local_ckd9__0	EQU	$92
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false into=ckd8@tail0@tail1
+; item ckd8@tail0@tail1 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
-; item ckd10@run0 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
+; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
@@ -84,11 +85,19 @@ ckd8:
    SEC
    SBC   __local_ckd8__0
    CMP   #$BE
+
+ckd8@tail0:
+   SUBROUTINE
+
    BNE   .or_true@0
    LDA   #$00
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0@tail1:
+   SUBROUTINE
+
    LDA   #$01
    LDX   #$00
    RTS
@@ -115,46 +124,20 @@ ckd9:
    TYA
    SBC   #$00
    STA   __local_ckd9__0
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@0:
+   BVS   .or_true@2
    LDA   __local_ckd9__v4
    ORA   __local_ckd9__0
    BNE   .or_true@2
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0@tail1
 
 ckd10:
    SUBROUTINE
 
-   STA   __local_ckd10__v3
-   SEC
-   JSR   ckd10@run0
-.vthread@1:
-   LDA   __local_ckd10__v3
    CMP   #$97
-   BNE   .or_true@4
-   LDA   #$00
-   TAX
-   RTS
-.or_true@4:
-   LDA   #$01
-.vthread@3:
-   LDX   #$00
-   RTS
-
-ckd10@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   SBC   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -190,9 +173,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0@tail1
 
 ckd:
    SUBROUTINE
@@ -267,7 +248,8 @@ check:
    SEC
    SBC   __local_check__v2
    STA   HARGS
-   JSR   ckd10@run0
+   LDA   #$00
+   SBC   #$00
    STA   HARGS+1
    LDA   #$FF
    STA   HARGS+2
@@ -279,10 +261,8 @@ check:
    SBC   __zpabi_check__v5_0
    LDA   #$00
    SBC   __zpabi_check__v5_1
-   JSR   ckd10@run0
-   JSR   ckd10@run0
-   JSR   ckd10@run0
-   JSR   ckd10@run0
+   JSR   check@run0
+   JSR   check@run0
    LDA   #$00
    ROL
    ORA   HARGS+4
@@ -415,6 +395,15 @@ check:
 .if_end@23:
    LDX   __local_check__fail_1
    LDA   __local_check__fail_0
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   SBC   #$00
+   LDA   #$00
+   SBC   #$00
    RTS
 
 main:

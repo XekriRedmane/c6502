@@ -41,52 +41,21 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$04
-   BEQ   .cond_else@0
-   LDA   #$09
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .vthread@0
-.cond_else@0:
-   LDA   #$07
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$08
    STA   (FP),Y
    LDA   #$09
-   BEQ   .cmp_true@0
-.vthread@0:
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   INY
+   DEY
    STA   (FP),Y
    LDA   #$00
+   LDY   #$09
+   STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@1
-   LDA   #$09
-   CMP   #$07
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@2
    LDA   #$09
    CMP   #$09
    BEQ   .cmp_true@4
@@ -122,40 +91,6 @@ main:
    ORA   (FP),Y
    BNE   .case@4
    JMP   .switch@0_break
-.case@1:
-   LDX   #$00
-   LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$14
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$13
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.case@2:
-   LDA   #$01
-   LDY   #$05
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
 .case@3:
    LDA   #$02
    LDY   #$05

@@ -19,7 +19,6 @@ __local_ckd10__0	EQU	$88
 __local_ckd11__0	EQU	$88
 __local_ckd9__0	EQU	$88
 __local_check__2	EQU	$89
-__local_ckd11__1	EQU	$89
 __local_ckd9__1	EQU	$89
 __local_check__3	EQU	$8A
 __local_ckd11__2	EQU	$8A
@@ -316,12 +315,7 @@ ckd11:
    STA   __local_ckd11__2
    LDA   #$FF
    SBC   #$00
-   STA   __local_ckd11__1
-   BVC   .vthread@2
-   LDA   #$01
-   BNE   .vthread@3
-.vthread@2:
-   LDA   __local_ckd11__1
+   BVS   .or_true@6
    CMP   #$FF
    BNE   .or_true@6
    LDA   __local_ckd11__2
@@ -337,10 +331,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-.vthread@3:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -496,13 +487,13 @@ check:
 .if_end@13:
    LDA   v0
    CMP   #$01
-   BEQ   .vthread@1
+   BEQ   .vthread@6
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
    LDA   v0
    BMI   .sx_neg@31
-.vthread@1:
+.vthread@6:
    LDA   #$00
    BEQ   .sx_done@32
 .sx_neg@31:
@@ -636,37 +627,20 @@ check:
 .carry_inc@1:
    LDA   __local_check__0
    AND   #$1F
-   LDY   #$00
-   ORA   #$00
-   BNE   .thread@1
+   BNE   .if_end@16
    LDA   __local_check__1
-   BNE   .thread@1
+   BNE   .if_end@16
    LDA   __local_check__2
-   BNE   .thread@1
+   BNE   .if_end@16
    LDA   __local_check__r
-   BNE   .thread@1
+   BNE   .if_end@16
    LDA   __local_check__3
-   BNE   .thread@1
+   BNE   .if_end@16
    LDA   __local_check__4
-   BNE   .thread@1
+   BNE   .if_end@16
    LDA   v0
    CMP   v1
-   BEQ   .cmp_true@48
-.thread@1:
-   TYA
-   BEQ   .cmp_end@49
-.cmp_true@48:
-   LDA   #$01
-.cmp_end@49:
-   EOR   #$FF
-   STA   __local_check__0
-   TYA
-   EOR   #$FF
-   SEC
-   LDA   __local_check__0
-   CMP   #$FF
-   BEQ   .if_end@16
-.jcmp_skip@51:
+   BNE   .if_end@16
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

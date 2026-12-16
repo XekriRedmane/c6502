@@ -324,20 +324,16 @@ f4:
 .and_end@1:
    LDY   #$04
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
-   LDY   #$05
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$07
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1325,13 +1321,7 @@ f2:
    LDA   #$7F
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@30
    LDA   #$00
-   JMP   .sx_done@31
-.sx_neg@30:
-   LDA   #$FF
-.sx_done@31:
    INY
    STA   (FP),Y
    INY
@@ -1615,20 +1605,14 @@ f2:
    STA   (FP),Y
    LDY   #$49
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$46
    LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@45
-   LDA   #$FF
-.sx_done@45:
-   LDY   #$4A
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$48
-   LDA   (FP),Y
    LDY   #$15
    ORA   (FP),Y
    LDY   #$4C
@@ -2042,28 +2026,21 @@ f1:
    STA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$1E
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@64
-   LDA   #$FF
-.sx_done@64:
-   LDY   #$1B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
    LDY   #$1D
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
@@ -3074,25 +3051,18 @@ f0:
 .or_end@11:
    LDY   #$75
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$72
    LDA   (FP),Y
    LDY   #$74
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@98
-   LDA   #$FF
-.sx_done@98:
-   LDY   #$76
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$74
-   LDA   (FP),Y
    STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -3354,17 +3324,13 @@ main:
    STA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
    LDY   #$2A
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@102
-   LDA   #$FF
-.sx_done@102:
-   LDY   #$2C
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y

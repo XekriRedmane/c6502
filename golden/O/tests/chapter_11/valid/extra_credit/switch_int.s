@@ -26,13 +26,9 @@ switch_on_int:
    BEQ   .case@1
 .jcmp_skip@0:
    CPX   #$01
-   BNE   .jcmp_skip@1
-   LDA   __local_switch_on_int__i_0
-   BEQ   .case@2
-.jcmp_skip@1:
-   CPX   #$01
    BNE   .default@4
    LDA   __local_switch_on_int__i_0
+   BEQ   .case@2
    CMP   #$FF
    BEQ   .case@3
    BNE   .default@4

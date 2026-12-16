@@ -34,10 +34,8 @@ test_same_name_var_member_and_tag:
    SUBROUTINE
 
    LDA   #$00
-   LDA   #$64
-   SEC
 .if_end@5:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 

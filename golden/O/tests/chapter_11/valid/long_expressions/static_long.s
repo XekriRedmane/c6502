@@ -73,9 +73,6 @@ main:
    STA   foo+5
    STA   foo+6
    STA   foo+7
-   LDA   #$40
-   SEC
-   LDA   #$00
    TAX
    LDA   #$01
    RTS

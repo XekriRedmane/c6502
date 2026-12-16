@@ -593,10 +593,11 @@ f0:
    TAY
    LDA   #$00
    CMP   g0+1
-   BNE   .cmp_end@17
+   BNE   .thread@0
    LDA   $C0
    CMP   g0
    BEQ   .cmp_true@16
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@17
 .cmp_true@16:

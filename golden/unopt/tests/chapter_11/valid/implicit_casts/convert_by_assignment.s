@@ -328,6 +328,11 @@ main:
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@7
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$0C
    LDA   (FP),Y
    BNE   .cmp_true@7
@@ -568,7 +573,7 @@ main:
    DEY
    STA   (FP),Y
    LDA   #$01
-   BNE   .cmp_end@16
+   BNE   .cmp_true@15
    LDA   (FP),Y
    CMP   #$02
    BNE   .cmp_true@15
@@ -582,8 +587,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
 
@@ -599,116 +602,6 @@ main:
    ADC   #$00
    STA   SSP+1
    LDY   #$35
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@2:
-   SEC
-   LDA   SSP
-   SBC   #$0A
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$00
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   #$01
-   INY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   INY
-   STA   (SSP),Y
-   JSR   truncate_on_assignment
-   LDY   #$31
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .lnot_true@18
-   LDA   #$00
-   JMP   .lnot_end@19
-.lnot_true@18:
-   LDA   #$01
-.lnot_end@19:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@3
-   LDX   #$00
-   LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$36
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@3:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$36
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY

@@ -62,7 +62,6 @@ __local_check__1	EQU	$98
 __local_ckd__v2	EQU	$98
 __local_ckd8__0	EQU	$99
 __local_ckd9__v2	EQU	$99
-__local_ckd10__v2	EQU	$9A
 __local_ckd11__1	EQU	$9A
 __local_ckd8__v2	EQU	$9A
 __local_ckd9__0	EQU	$9A
@@ -247,22 +246,14 @@ ckd10:
    EOR   #$FF
    ADC   #$06
    EOR   #$FF
-   STA   __local_ckd10__v2
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
-   LDA   __local_ckd10__v2
+   BVS   .or_true@4
    CMP   #$03
    BNE   .or_true@4
    LDA   #$00
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE

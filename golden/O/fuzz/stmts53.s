@@ -249,7 +249,7 @@ f10:
 .loop@0_start:
    LDA   __local_f10__i14
    CMP   #$03
-   BCS   .vthread@0
+   BCS   .loop@0_break
    LDY   #$00
    LDA   (gp9),Y
    STA   HARGS
@@ -274,7 +274,7 @@ f10:
    LDX   gs8+1
    LDY   gs8+2
    JMP   .cond_end@1
-.vthread@0:
+.loop@0_break:
    LDA   #$7F
    CLC
    ADC   g2

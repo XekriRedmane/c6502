@@ -417,14 +417,15 @@ check:
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_end@21
+   BNE   .thread@0
    CMP   __local_check__1
-   BNE   .cmp_end@21
+   BNE   .thread@0
    CMP   __local_check__2
-   BNE   .cmp_end@21
+   BNE   .thread@0
    LDA   #$80
    CMP   __local_check__v0
    BEQ   .cmp_true@20
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@21
 .cmp_true@20:

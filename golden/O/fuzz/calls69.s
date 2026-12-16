@@ -504,10 +504,11 @@ f0:
    STA   __local_f0__r_1
    LDA   #$00
    CMP   __zpabi_f0__p1_1
-   BNE   .cmp_end@6
+   BNE   .thread@1
    LDA   __local_f0__p0_0
    CMP   __local_f0__r_1
    BEQ   .cmp_true@5
+.thread@1:
    LDA   #$00
    BEQ   .cmp_end@6
 .cmp_true@5:

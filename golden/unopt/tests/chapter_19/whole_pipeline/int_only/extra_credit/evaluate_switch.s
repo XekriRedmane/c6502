@@ -64,40 +64,20 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .lb_skip@0
    LDA   #$0A
    INY
    STA   (FP),Y
-   CMP   #$01
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   INY
-   STA   (FP),Y
+   SEC
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@1
-   LDA   #$0A
-   CMP   #$02
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
    INY
    STA   (FP),Y
-   LDA   #$00
+   SEC
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .case@2
+   INY
+   STA   (FP),Y
    LDA   #$0A
    CMP   #$0A
    BEQ   .cmp_true@4
@@ -111,76 +91,11 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .case@3
-.lb_skip@0:
-   JMP   .default@4
-.case@1:
-   JSR   callee
-   LDY   #$12
+   LDY   #$05
    STA   (FP),Y
-   TXA
    INY
    STA   (FP),Y
    LDX   #$00
-   LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$17
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$16
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.case@2:
-   SEC
-   SBC   #$02
-   LDY   #$14
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   JMP   .switch@0_break
-.case@3:
-   LDA   #$00
-   LDY   #$05
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .switch@0_break
-.default@4:
-   LDA   #$E8
-   LDY   #$05
-   STA   (FP),Y
-   LDA   #$03
-   INY
-   STA   (FP),Y
-.switch@0_break:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

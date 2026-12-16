@@ -1088,22 +1088,22 @@ format_patch:
    LDA   DISK_IO+4,X
    STA   __local_format_patch__b
    BPL   .loop@34_start
-.vthread@0:
+.format_patch@check_d4:
    CMP   #$D4
    BNE   .format_patch@await_mark
 .loop@35_start:
    LDA   DISK_IO+4,X
    STA   __local_format_patch__b
    BPL   .loop@35_start
-.vthread@1:
+.format_patch@check_d5:
    CMP   #$D5
-   BNE   .vthread@0
+   BNE   .format_patch@check_d4
 .loop@36_start:
    LDA   DISK_IO+4,X
    STA   __local_format_patch__b
    BPL   .loop@36_start
    CMP   #$D6
-   BNE   .vthread@1
+   BNE   .format_patch@check_d5
    LDA   DISK_IO,X
    STA   __local_format_patch__0
    JSR   dont_manipulate_master_disk

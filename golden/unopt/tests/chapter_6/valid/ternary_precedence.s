@@ -39,7 +39,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .vthread@0
+   JMP   .or_end@1
 .or_true@0:
    LDA   #$01
    INY
@@ -47,23 +47,13 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .cond_else@2
-.vthread@0:
+.or_end@1:
    LDA   #$14
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .cond_end@3
-.cond_else@2:
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.cond_end@3:
    TAX
    LDA   #$14
 

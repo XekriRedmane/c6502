@@ -133,17 +133,13 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@2
-   LDA   #$00
-   BNE   .cmp_end@5
    LDA   #$01
-.cmp_end@5:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@2
    INY
    STA   (FP),Y
    LDA   #$00
@@ -160,17 +156,13 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@0
-   LDA   #$00
-   BNE   .cmp_end@7
    LDA   #$01
-.cmp_end@7:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00

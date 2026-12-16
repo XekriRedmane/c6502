@@ -519,20 +519,12 @@ main:
    STA   __zpabi_return_truncated_long__l_3
    JSR   return_truncated_long
    CMP   #$F6
-   BEQ   .if_end@14
+   BEQ   .if_end@29
    LDX   #$00
    LDA   #$0F
    RTS
-.if_end@14:
-   LDA   #$00
-   LDY   #$80
-   ORA   #$00
-   CPY   #$80
 .if_end@29:
    LDY   #$00
-.if_end@34:
-   LDA   #$FA
-   SEC
 .if_end@39:
    LDA   @32.uc_static
    BEQ   .if_end@40

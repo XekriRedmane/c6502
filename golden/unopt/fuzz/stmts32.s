@@ -840,10 +840,6 @@ f9:
    LDA   #$00
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    LDY   #$0D
    STA   (FP),Y
    INY

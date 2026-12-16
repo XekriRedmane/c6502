@@ -592,15 +592,10 @@ target_extend_uint_to_ulong:
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
    LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    STA   HARGS+8
    LDY   #$00
    STY   HARGS+9
@@ -960,55 +955,8 @@ target_truncate_long_to_uint:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@2
    LDX   #$00
    TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$20
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$1F
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@2:
-   LDY   #$13
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$14
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
-   LDY   #$1D
-   STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -1117,55 +1065,7 @@ target_truncate_ulong_to_int:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@3
    LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$1E
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$1D
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@3:
-   LDA   #$0A
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$0B
-   LDA   (FP),Y
-   STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
-   JSR   sdivmod16
-   LDA   HARGS+4
-   LDY   #$1B
-   STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA
@@ -1428,14 +1328,9 @@ target_char_int_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   CMP   #$01
-   BNE   .cmp_true@22
-   LDA   #$00
-.cmp_true@22:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -1499,8 +1394,6 @@ target_char_int_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@5
    LDX   #$00
    LDA   #$02
 
@@ -1516,287 +1409,6 @@ target_char_int_conversion:
    ADC   #$00
    STA   SSP+1
    LDY   #$3F
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@5:
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$2B
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@27
-   LDA   #$00
-   JMP   .sx_done@28
-.sx_neg@27:
-   LDA   #$FF
-.sx_done@28:
-   INY
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$2E
-   CMP   (FP),Y
-   BNE   .cmp_true@29
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$2D
-   CMP   (FP),Y
-   BNE   .cmp_true@29
-   LDA   #$00
-   JMP   .cmp_end@30
-.cmp_true@29:
-   LDA   #$01
-.cmp_end@30:
-   LDY   #$2F
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@6
-   LDX   #$00
-   LDA   #$03
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$40
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$3F
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@6:
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$31
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@32
-   LDA   #$00
-   JMP   .cmp_end@33
-.cmp_true@32:
-   LDA   #$01
-.cmp_end@33:
-   LDY   #$33
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@7
-   LDX   #$00
-   LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$40
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$3F
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@7:
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$35
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@34
-   LDA   #$00
-   JMP   .sx_done@35
-.sx_neg@34:
-   LDA   #$FF
-.sx_done@35:
-   INY
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@36
-   DEY
-   LDA   (FP),Y
-   CMP   #$7F
-   BNE   .cmp_true@36
-   LDA   #$00
-   JMP   .cmp_end@37
-.cmp_true@36:
-   LDA   #$01
-.cmp_end@37:
-   LDY   #$37
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@8
-   LDX   #$00
-   LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$40
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$3F
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@8:
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$39
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   SEC
-   SBC   #$80
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$3C
-   CMP   (FP),Y
-   BNE   .cmp_true@39
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$3B
-   CMP   (FP),Y
-   BNE   .cmp_true@39
-   LDA   #$00
-   JMP   .cmp_end@40
-.cmp_true@39:
-   LDA   #$01
-.cmp_end@40:
-   LDY   #$3D
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@9
-   LDX   #$00
-   LDA   #$06
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$40
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@9:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$40
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1950,17 +1562,9 @@ target_uchar_int_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@44
-   LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
-   LDA   #$01
-.cmp_end@45:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -1998,14 +1602,9 @@ target_uchar_int_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   CMP   #$01
-   BNE   .cmp_true@46
-   LDA   #$00
-.cmp_true@46:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -2043,17 +1642,9 @@ target_uchar_int_conversion:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$80
-   CMP   #$80
-   BNE   .cmp_true@48
-   LDA   #$00
-   JMP   .cmp_end@49
-.cmp_true@48:
-   LDA   #$01
-.cmp_end@49:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -2184,7 +1775,6 @@ target_char_uint_conversion:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@14
    LDX   #$00
 
    ; epilogue
@@ -2199,101 +1789,6 @@ target_char_uint_conversion:
    ADC   #$00
    STA   SSP+1
    LDY   #$13
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@14:
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@53
-   LDA   #$00
-   JMP   .sx_done@54
-.sx_neg@53:
-   LDA   #$FF
-.sx_done@54:
-   INY
-   STA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   BNE   .cmp_true@55
-   DEY
-   LDA   (FP),Y
-   CMP   #$7F
-   BNE   .cmp_true@55
-   LDA   #$00
-   JMP   .cmp_end@56
-.cmp_true@55:
-   LDA   #$01
-.cmp_end@56:
-   LDY   #$11
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@15
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$14
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@15:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$14
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2343,16 +1838,10 @@ target_uchar_uint_conversion:
    LDA   #$FF
    DEY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@58
+   SEC
    LDA   #$00
-   JMP   .cmp_end@59
-.cmp_true@58:
-   LDA   #$01
-.cmp_end@59:
    LDY   #$07
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -2876,39 +2365,20 @@ target_char_long_conversion:
    LDA   #$7F
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@74
-   LDA   #$00
-   JMP   .sx_done@75
-.sx_neg@74:
-   LDA   #$FF
-.sx_done@75:
-   INY
-   STA   (FP),Y
-   LDY   #$62
-   STA   (FP),Y
-   LDY   #$5F
-   LDA   (FP),Y
    LDY   #$61
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@76
    LDA   #$00
-   JMP   .sx_done@77
-.sx_neg@76:
-   LDA   #$FF
-.sx_done@77:
-   LDY   #$63
+   DEY
+   STA   (FP),Y
+   LDY   #$62
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@78
-   LDY   #$62
-   LDA   (FP),Y
-   BNE   .cmp_true@78
-   DEY
+   INY
+   STA   (FP),Y
+   SEC
+   SEC
+   LDY   #$61
    LDA   (FP),Y
    CMP   #$7F
    BNE   .cmp_true@78
@@ -3653,7 +3123,6 @@ target_char_ulong_conversion:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@26
    LDX   #$00
 
    ; epilogue
@@ -3668,109 +3137,6 @@ target_char_ulong_conversion:
    ADC   #$00
    STA   SSP+1
    LDY   #$1D
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@26:
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@101
-   LDA   #$00
-   JMP   .sx_done@102
-.sx_neg@101:
-   LDA   #$FF
-.sx_done@102:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   BNE   .cmp_true@103
-   LDY   #$09
-   LDA   (FP),Y
-   CMP   #$7F
-   BNE   .cmp_true@103
-   LDA   #$00
-   JMP   .cmp_end@104
-.cmp_true@103:
-   LDA   #$01
-.cmp_end@104:
-   LDY   #$1B
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@27
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$1E
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@27:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$1E
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY
@@ -3820,16 +3186,10 @@ target_uchar_ulong_conversion:
    LDA   #$FF
    DEY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@106
+   SEC
    LDA   #$00
-   JMP   .cmp_end@107
-.cmp_true@106:
-   LDA   #$01
-.cmp_end@107:
    LDY   #$07
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -3989,47 +3349,13 @@ main:
    LDY   #$0C
    LDA   (FP),Y
    CMP   #$FF
-   BNE   .cmp_true@110
-   CMP   #$AA
-   BNE   .cmp_true@110
-   LDY   #$12
-   CMP   (FP),Y
-   BNE   .cmp_true@110
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@110
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$10
-   CMP   (FP),Y
-   BNE   .cmp_true@110
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$0F
-   CMP   (FP),Y
-   BNE   .cmp_true@110
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$0E
-   CMP   (FP),Y
-   BNE   .cmp_true@110
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$0D
-   CMP   (FP),Y
-   BNE   .cmp_true@110
-   LDA   #$00
-   JMP   .cmp_end@111
-.cmp_true@110:
    LDA   #$01
-.cmp_end@111:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@29
    LDX   #$00
 
    ; epilogue
@@ -4044,814 +3370,6 @@ main:
    ADC   #$00
    STA   SSP+1
    LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@29:
-   JSR   target_extend_int_to_ulong
-   LDA   HARGS+8
-   LDY   #$17
-   STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   LDA   HARGS+10
-   INY
-   STA   (FP),Y
-   LDA   HARGS+11
-   INY
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@113
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@113
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@113
-   DEY
-   LDA   (FP),Y
-   CMP   #$10
-   BNE   .cmp_true@113
-   LDA   #$00
-   JMP   .cmp_end@114
-.cmp_true@113:
-   LDA   #$01
-.cmp_end@114:
-   LDY   #$1B
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@30
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@30:
-   JSR   target_extend_uint_to_long
-   LDA   HARGS+8
-   LDY   #$1D
-   STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   LDA   HARGS+10
-   INY
-   STA   (FP),Y
-   LDA   HARGS+11
-   INY
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@116
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@116
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@116
-   DEY
-   LDA   (FP),Y
-   CMP   #$02
-   BNE   .cmp_true@116
-   LDA   #$00
-   JMP   .cmp_end@117
-.cmp_true@116:
-   LDA   #$01
-.cmp_end@117:
-   LDY   #$21
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@31
-   LDX   #$00
-   LDA   #$03
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@31:
-   JSR   target_extend_uint_to_ulong
-   LDA   HARGS+8
-   LDY   #$23
-   STA   (FP),Y
-   LDA   HARGS+9
-   INY
-   STA   (FP),Y
-   LDA   HARGS+10
-   INY
-   STA   (FP),Y
-   LDA   HARGS+11
-   INY
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@119
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@119
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@119
-   DEY
-   LDA   (FP),Y
-   CMP   #$01
-   BNE   .cmp_true@119
-   LDA   #$00
-   JMP   .cmp_end@120
-.cmp_true@119:
-   LDA   #$01
-.cmp_end@120:
-   LDY   #$27
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@32
-   LDX   #$00
-   LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@32:
-   JSR   target_truncate_long_to_int
-   LDY   #$29
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$14
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$2C
-   CMP   (FP),Y
-   BNE   .cmp_true@122
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$2B
-   CMP   (FP),Y
-   BNE   .cmp_true@122
-   LDA   #$00
-   JMP   .cmp_end@123
-.cmp_true@122:
-   LDA   #$01
-.cmp_end@123:
-   LDY   #$2D
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@33
-   LDX   #$00
-   LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@33:
-   JSR   target_truncate_long_to_uint
-   LDY   #$2F
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$31
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$33
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   CMP   #$0C
-   BNE   .cmp_true@125
-   CMP   #$CC
-   BNE   .cmp_true@125
-   LDY   #$32
-   LDA   (FP),Y
-   CMP   #$CC
-   BNE   .cmp_true@125
-   DEY
-   LDA   (FP),Y
-   CMP   #$CC
-   BNE   .cmp_true@125
-   LDA   #$00
-   JMP   .cmp_end@126
-.cmp_true@125:
-   LDA   #$01
-.cmp_end@126:
-   LDY   #$35
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@34
-   LDX   #$00
-   LDA   #$06
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@34:
-   JSR   target_truncate_ulong_to_int
-   LDY   #$37
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$0A
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$3A
-   CMP   (FP),Y
-   BNE   .cmp_true@128
-   LDY   #$37
-   LDA   (FP),Y
-   LDY   #$39
-   CMP   (FP),Y
-   BNE   .cmp_true@128
-   LDA   #$00
-   JMP   .cmp_end@129
-.cmp_true@128:
-   LDA   #$01
-.cmp_end@129:
-   LDY   #$3B
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@35
-   LDX   #$00
-   LDA   #$07
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@35:
-   JSR   target_truncate_ulong_to_uint
-   LDY   #$3D
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   LDY   #$40
-   STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$3F
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$41
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   CMP   #$0C
-   BNE   .cmp_true@131
-   CMP   #$CC
-   BNE   .cmp_true@131
-   LDY   #$40
-   LDA   (FP),Y
-   CMP   #$CC
-   BNE   .cmp_true@131
-   DEY
-   LDA   (FP),Y
-   CMP   #$CC
-   BNE   .cmp_true@131
-   LDA   #$00
-   JMP   .cmp_end@132
-.cmp_true@131:
-   LDA   #$01
-.cmp_end@132:
-   LDY   #$43
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@36
-   LDX   #$00
-   LDA   #$08
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@36:
-   JSR   target_char_int_conversion
-   LDY   #$45
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@37
-   LDX   #$00
-   LDA   #$09
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@37:
-   JSR   target_uchar_int_conversion
-   LDY   #$47
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@38
-   LDX   #$00
-   LDA   #$0A
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@38:
-   JSR   target_char_uint_conversion
-   LDY   #$49
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@39
-   LDX   #$00
-   LDA   #$0B
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@39:
-   JSR   target_uchar_uint_conversion
-   LDY   #$4B
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@40
-   LDX   #$00
-   LDA   #$0C
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@40:
-   JSR   target_char_long_conversion
-   LDY   #$4D
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@41
-   LDX   #$00
-   LDA   #$0D
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@41:
-   JSR   target_uchar_long_conversion
-   LDY   #$4F
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@42
-   LDX   #$00
-   LDA   #$0E
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@42:
-   JSR   target_char_ulong_conversion
-   LDY   #$51
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@43
-   LDX   #$00
-   LDA   #$0F
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$55
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@43:
-   JSR   target_uchar_ulong_conversion
-   LDY   #$53
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@44
-   LDX   #$00
-   LDA   #$10
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@44:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$56
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY

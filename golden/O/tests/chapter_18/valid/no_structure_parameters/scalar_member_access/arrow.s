@@ -858,10 +858,10 @@ test_static:
    BNE   .test_static@jthread@2
    LDA   __local_test_static__1
    CMP   #<@17.chr
-   BEQ   .vthread@3
+   BEQ   .if_end@33
 .test_static@jthread@2:
    JMP   accept_params@tail1
-.vthread@3:
+.if_end@33:
    LDY   #$08
    LDA   (@16.stat_ptr),Y
    CMP   #$7F

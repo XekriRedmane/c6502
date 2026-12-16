@@ -121,9 +121,9 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; item test_add_multi_dimensional section=.text local=false zero=false
 ; item test_add_to_subarray_pointer section=.text local=false zero=false
 ; item test_subtract_from_pointer section=.text local=false zero=false
-; item test_subtract_negative_index section=.text local=false zero=false
-; item test_subtract_different_index_types section=.text local=false zero=false into=test_add_pointer_to_int@tail0
+; item test_subtract_negative_index section=.text local=false zero=false into=test_add_pointer_to_int@tail0
 ; item test_add_pointer_to_int@tail0 section=.text local=true zero=false
+; item test_subtract_different_index_types section=.text local=false zero=false
 ; item test_subtract_complex_expressions section=.text local=false zero=false
 ; item test_subtract_multi_dimensional section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -159,7 +159,6 @@ test_add_constant_to_pointer:
    LDA   __local_test_add_constant_to_pointer__4
    BNE   .clear@0
    LDY   #$00
-   SEC
    LDA   #$0D
    SEC
 .cmp_true@0:
@@ -234,9 +233,6 @@ test_add_pointer_to_int:
    LDA   __local_test_add_pointer_to_int__3
    CMP   __local_test_add_pointer_to_int__0
    BNE   .and_false@2
-   TYA
-   LDA   #$63
-   SEC
    JMP   test_add_pointer_to_int@tail0
 .and_false@2:
    TYA
@@ -658,11 +654,10 @@ test_subtract_from_pointer:
 test_subtract_negative_index:
    SUBROUTINE
 
-   LDY   #$67
-   LDA   #$00
-   CPY   #$67
+test_add_pointer_to_int@tail0:
+   SUBROUTINE
+
    LDA   #$01
-.cmp_end@16:
    LDX   #$00
    RTS
 
@@ -781,13 +776,7 @@ test_subtract_different_index_types:
    BEQ   .lb_skip@0
    JMP   .and_false@18
 .lb_skip@0:
-
-test_add_pointer_to_int@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   test_add_pointer_to_int@tail0
 
 test_subtract_complex_expressions:
    SUBROUTINE

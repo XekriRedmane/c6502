@@ -494,10 +494,11 @@ check:
 .if_end@17:
    LDA   #$01
    CMP   __zpabi_check__v3_1
-   BNE   .cmp_end@16
+   BNE   .cmp_true@15
    LDA   #$00
    CMP   __zpabi_check__v3_0
    BEQ   .cmp_end@16
+.cmp_true@15:
    LDA   #$01
 .cmp_end@16:
    STA   __local_check__0

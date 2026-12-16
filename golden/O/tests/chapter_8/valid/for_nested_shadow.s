@@ -22,10 +22,11 @@ main:
    LDA   #$64
    STA   __local_main__i
    LDX   #$00
-   BEQ   .loop@0_start
+   BEQ   .vthread@0
 .main@rot@0:
    ORA   __local_main__i
    BEQ   .loop@0_break
+.vthread@0:
    LDA   #$01
    CLC
    ADC   __local_main__k_0

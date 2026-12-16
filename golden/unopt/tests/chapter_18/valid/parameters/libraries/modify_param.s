@@ -1437,13 +1437,7 @@ modify_nested_struct:
    LDA   #$03
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@34
    LDA   #$00
-   JMP   .sx_done@35
-.sx_neg@34:
-   LDA   #$FF
-.sx_done@35:
    INY
    STA   (FP),Y
    INY

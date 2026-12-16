@@ -19,9 +19,9 @@ interlace_blit_p1:
    STA   __local_interlace_blit_p1__zp_blit_src
    STX   __local_interlace_blit_p1__1
    STY   __local_interlace_blit_p1__x
-   TYA
    LDY   #$00
-.vthread@0:
+.loop@0_start:
+   LDA   __local_interlace_blit_p1__x
    CMP   #$28
    BCC   .if_else@1
    TYA
@@ -211,6 +211,6 @@ interlace_blit_p1:
    LDA   __local_interlace_blit_p1__x
    CMP   __zpabi_interlace_blit_p1__zp_blit_x_end
    BEQ   .lb_skip@0
-   JMP   .vthread@0
+   JMP   .loop@0_start
 .lb_skip@0:
    RTS

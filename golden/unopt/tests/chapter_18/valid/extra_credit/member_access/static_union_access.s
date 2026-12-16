@@ -149,9 +149,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@0_start:
    CLC
-   LDA   #$00
    SBC   #$00
    BVC   .cmp_novf@3
    EOR   #$80
@@ -159,15 +157,11 @@ main:
    ASL
    LDA   #$00
    ROL
-   LDY   #$11
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .lb_skip@2
-   JMP   .loop@0_break
-.lb_skip@2:
    LDA   #<my_union
    INY
    STA   (FP),Y
@@ -229,8 +223,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
 
@@ -257,32 +249,6 @@ main:
    TAX
    PLA
    RTS
-.if_end@1:
-   LDY   #$0F
-   LDA   (FP),Y
-   CLC
-   ADC   #$01
-   LDY   #$21
-   STA   (FP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$22
-   STA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   JMP   .loop@0_start
-.loop@0_break:
-   LDA   #$04
-   LDY   #$23
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
 .loop@1_start:
    LDY   #$23
    LDA   (FP),Y

@@ -225,15 +225,15 @@ f0:
    LDA   #$03
    STA   __local_f0__3
    CPX   #$00
-   BEQ   .shift_done@5
+   BEQ   .vthread@0
 .shift_loop@4:
    ASL   __local_f0__pp
    ROL   __local_f0__3
    DEX
    BNE   .shift_loop@4
-.shift_done@5:
    LDA   __local_f0__3
    BMI   .sx_neg@6
+.vthread@0:
    LDA   #$00
    BEQ   .sx_done@7
 .sx_neg@6:

@@ -897,16 +897,12 @@ f10:
    STA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   LDA   #$03
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
-   LDY   #$16
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$03
+   LDY   #$14
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y

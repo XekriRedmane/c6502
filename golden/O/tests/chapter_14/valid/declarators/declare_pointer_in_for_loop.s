@@ -23,19 +23,15 @@ main:
    STA   __local_main__i
    LDY   #>__local_main__x
    STY   __local_main__0
-   JMP   .loop@0_start
-.main@rot@0:
+   ORA   __local_main__0
+   BEQ   .loop@0_break
    LDA   #$05
    LDY   #$00
    STA   (__local_main__i),Y
    LDA   #$00
    INY
    STA   (__local_main__i),Y
-   STA   __local_main__i
-   STA   __local_main__0
-.loop@0_start:
-   ORA   __local_main__0
-   BNE   .main@rot@0
+.loop@0_break:
    LDX   __local_main__x+1
    LDA   __local_main__x
    RTS

@@ -983,13 +983,7 @@ f11:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@10
    LDA   #$00
-   JMP   .sx_done@11
-.sx_neg@10:
-   LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    LDY   #$15
@@ -1004,17 +998,13 @@ f11:
    STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$1C
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
-   LDY   #$1E
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1023,7 +1013,6 @@ f11:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$1C
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -2425,19 +2414,15 @@ main:
    STA   (FP),Y
    LDY   #$A4
    STA   (FP),Y
-   LDA   #$80
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@45
-   LDA   #$FF
-.sx_done@45:
-   LDY   #$A5
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$80
+   LDY   #$A3
    STA   (FP),Y
    LDA   #$05
-   INY
+   LDY   #$A7
    STA   (FP),Y
    LDA   #$00
    INY

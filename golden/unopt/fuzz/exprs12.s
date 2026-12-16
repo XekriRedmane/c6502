@@ -2061,9 +2061,6 @@ check:
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@35
-   LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@35
    LDA   #$00
@@ -2481,9 +2478,7 @@ check:
    LDA   (FP),Y
    LDY   #$61
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@58
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@58
    LDA   #$00
    JMP   .cmp_end@59

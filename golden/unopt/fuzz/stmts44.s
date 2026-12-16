@@ -887,17 +887,13 @@ f9:
    STA   (FP),Y
    LDY   #$17
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
    LDY   #$16
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
-   LDY   #$18
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -906,7 +902,6 @@ f9:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$16
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1144,7 +1139,6 @@ f9:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .loop@0_break
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1191,7 +1185,6 @@ f9:
    STA   (FP),Y
    LDY   #$65
    STA   (FP),Y
-.loop@0_break:
    LDA   #<gs7
    LDY   #$49
    STA   (FP),Y

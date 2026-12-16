@@ -5,8 +5,6 @@ DPTR	EQU	$24
 __local_main__i	EQU	$80
 __local_main__0	EQU	$81
 __local_main__1	EQU	$82
-__local_main__ptr_0	EQU	$83
-__local_main__ptr_1	EQU	$84
 __local_main__x	EQU	$85
 
 ; @zp-link-meta-begin
@@ -28,10 +26,6 @@ get_null_pointer:
 main:
    SUBROUTINE
 
-   LDA   #<__local_main__x
-   STA   __local_main__ptr_0
-   LDA   #>__local_main__x
-   STA   __local_main__ptr_1
    JSR   get_null_pointer
    STA   __local_main__1
    STX   __local_main__i
@@ -91,25 +85,21 @@ main:
    STA   __local_main__i
    TAX
    BEQ   .loop@0_continue
-.main@rot@1:
+.main@rot@0:
    LDA   __local_main__i
    CMP   #$0A
    TXA
    EOR   #$80
    SBC   #$80
-   BCC   .if_end@14
-   LDA   #$00
-   STA   __local_main__ptr_0
-   STA   __local_main__ptr_1
-   BEQ   .loop@0_continue
-.if_end@14:
+   BCS   .loop@0_break
    INC   __local_main__i
    BNE   .loop@0_continue
    INX
 .loop@0_continue:
-   LDA   __local_main__ptr_0
-   ORA   __local_main__ptr_1
-   BNE   .main@rot@1
+   LDA   #<__local_main__x
+   ORA   #>__local_main__x
+   BNE   .main@rot@0
+.loop@0_break:
    CPX   #$00
    BNE   .jcmp_skip@0
    LDA   __local_main__i

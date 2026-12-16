@@ -1,10 +1,13 @@
 #include "passes/asm_effects.h"
 
 #include <algorithm>
+#include <bit>
+#include <optional>
 #include <string>
 #include <vector>
 
-#include "passes/decimal_arith.h"
+#include "passes/asm_operands.h"
+#include "passes/operand_rewrite.h"
 
 namespace c6502::passes {
 
@@ -193,6 +196,7 @@ class Code {
     read_mem(src);
   }
   void invalid() { invalid_ = true; }
+  bool rejected() const { return invalid_; }
   Effects done() const {
     if (invalid_) {
       return Effects{.reads = kLocAll, .writes = kLocAll, .nz = 0};
@@ -743,6 +747,132 @@ std::vector<MemLoc> address_bytes(const ir::Type_operand& op) {
     default:
       return {};
   }
+}
+
+Locs kills(const ir::Type_instruction& instr, const Effects& e) {
+  return isa<ir::Call>(instr) ? e.writes : static_cast<Locs>(e.writes & ~e.reads);
+}
+
+Homes PseudoHomes::of(const ir::Pseudo& p) const {
+  const Homes* h = named.find(p.name);
+  const Homes out = h != nullptr ? *h : others;
+  return p.offset == 0 ? out : static_cast<Homes>(out & kHomesInMemory);
+}
+
+namespace {
+
+// The most colorings `effects` with homes takes apart. With more, it
+// returns that the instruction reads and writes everything. A BCD chain
+// on bytes of six pseudos in memory has 64.
+constexpr std::size_t kMaxColorings = 256;
+
+// Returns the names of the pseudos `instr` names, each once, in the
+// order of its operands.
+std::vector<std::string> pseudo_names(const ir::Type_instruction& instr) {
+  std::vector<std::string> out;
+  auto note = [&](const ir::Type_operand& op) {
+    if (const auto* p = as<ir::Pseudo>(op)) {
+      if (std::find(out.begin(), out.end(), p->name) == out.end()) out.push_back(p->name);
+    }
+  };
+  for_each_operand<true>(instr, note);
+  return out;
+}
+
+// The effects over every coloring of `instr` that the emitter takes, or
+// none when it takes none. Each pseudo takes a home of `homes`, the same
+// for every operand that names it. A byte of memory is a `Data` byte of
+// a name no operand has, which `effects` treats as `ZP` treats it, and a
+// frame slot is a `Frame` byte apart from every other pseudo's.
+std::optional<EffectsBeforeAllocation> colored_effects(const ir::Type_instruction& instr,
+                                                       const PseudoHomes& homes) {
+  const std::vector<std::string> names = pseudo_names(instr);
+  std::vector<Homes> choices(names.size());
+  std::size_t count = 1;
+  for (std::size_t k = 0; k < names.size(); ++k) {
+    choices[k] = kHomesAny;
+    auto narrow = [&](const ir::Type_operand& op) {
+      if (const auto* p = as<ir::Pseudo>(op); p != nullptr && p->name == names[k]) {
+        choices[k] &= homes.of(*p);
+      }
+    };
+    for_each_operand<true>(instr, narrow);
+    count *= static_cast<std::size_t>(std::popcount(static_cast<unsigned>(choices[k])));
+  }
+  if (count == 0 || count > kMaxColorings) {
+    return std::nullopt;
+  }
+  std::optional<EffectsBeforeAllocation> out;
+  std::vector<Homes> pick(names.size());
+  // Walks every choice of one home per name, as an odometer over the
+  // bits of `choices`.
+  const auto lowest = [](Homes h) { return static_cast<Homes>(h & -h); };
+  for (std::size_t k = 0; k < names.size(); ++k) pick[k] = lowest(choices[k]);
+  while (true) {
+    ir::Type_instruction colored = instr;
+    for_each_operand_mut(colored, [&](ir::Type_operand& op) {
+      const auto* p = as<ir::Pseudo>(op);
+      if (p == nullptr) return;
+      const auto k = static_cast<std::size_t>(
+          std::find(names.begin(), names.end(), p->name) - names.begin());
+      switch (pick[k]) {
+        case kHomeAbsolute:
+          op = ir::Data{.name = "%" + p->name, .offset = p->offset};
+          break;
+        case kHomeFrame:
+          op = ir::Frame{.offset = static_cast<asdl::Int>(16 * k) + p->offset};
+          break;
+        case kHomeX:
+          op = ir::Reg{.reg = ir::X{}};
+          break;
+        default:
+          op = ir::Reg{.reg = ir::Y{}};
+      }
+    });
+    Code code;
+    describe(colored, code);
+    if (!code.rejected()) {
+      const Effects e = code.done();
+      const Locs k = kills(colored, e);
+      if (!out) {
+        out = EffectsBeforeAllocation{.reads = e.reads, .writes = e.writes, .kills = k, .nz = e.nz};
+      } else {
+        out->reads |= e.reads;
+        out->writes |= e.writes;
+        out->kills &= k;
+        out->nz &= e.nz;
+      }
+    }
+    std::size_t k = 0;
+    for (; k < names.size(); ++k) {
+      const Homes rest = static_cast<Homes>(choices[k] & ~(2 * pick[k] - 1));
+      if (rest != 0) {
+        pick[k] = lowest(rest);
+        break;
+      }
+      pick[k] = lowest(choices[k]);
+    }
+    if (k == names.size()) break;
+  }
+  return out;
+}
+
+}  // namespace
+
+EffectsBeforeAllocation effects(const ir::Type_instruction& instr, const PseudoHomes& homes) {
+  constexpr EffectsBeforeAllocation kAll{.reads = kLocAll, .writes = kLocAll};
+  if (const auto* phi = as<ir::Phi>(instr)) {
+    EffectsBeforeAllocation out;
+    for (const auto& a : phi->args) {
+      const ir::Type_instruction copy = ir::Mov{.src = std::get<ir::AsmPhiArg>(a).source, .dst = phi->dst};
+      const std::optional<EffectsBeforeAllocation> e = colored_effects(copy, homes);
+      if (!e) return kAll;
+      out.reads |= e->reads;
+      out.writes |= e->writes;
+    }
+    return out;
+  }
+  return colored_effects(instr, homes).value_or(kAll);
 }
 
 bool writes_a(const ir::Type_instruction& instr) { return (effects(instr).writes & kLocA) != 0; }

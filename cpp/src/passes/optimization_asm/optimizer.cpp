@@ -492,6 +492,7 @@ NameSet pool_safe_callees(const ir::Program& prog, const SymbolTable* symbols) {
 // allocator never colors a value to A, so a load into A stays a load.
 ir::Function explicit_index_tests(ir::Function fn) {
   const auto& instrs = fn.instructions;
+  const LabelMap labels(instrs);
   std::vector<ir::Type_instruction> out;
   bool changed = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
@@ -502,7 +503,7 @@ ir::Function explicit_index_tests(ir::Function fn) {
     if (br != nullptr && isa<ir::EQ, ir::NE, ir::MI, ir::PL>(br->cond) && reg != nullptr &&
         isa<ir::X, ir::Y>(reg->reg)) {
       const ir::Type_operand r = *reg;
-      if (c_dead_at(instrs, i)) {
+      if (c_dead_at(instrs, labels, i, PseudoHomes{})) {
         out.emplace_back(ir::Compare{.left = r, .right = ir::Imm{.value = 0}});
       } else {
         out.emplace_back(ir::Inc{.dst = r});

@@ -149,6 +149,34 @@ TEST_CASE("c_dead_at and v_dead_at follow one flag") {
   CHECK(v_dead_at(prologue, 0));
 }
 
+TEST_CASE("the walks before allocation follow the homes a pseudo may take") {
+  const ir::Type_operand p = ir::Pseudo{.name = "p", .offset = 0};
+  const PseudoHomes memory{};
+  PseudoHomes in_x{};
+  in_x.named.insert_or_assign("p", kHomeX);
+  PseudoHomes anywhere{};
+  anywhere.named.insert_or_assign("p", kHomesAny);
+  // `p` in X is read with `TXA`.
+  const List load = {mov(p, kA), ret(true)};
+  const LabelMap load_labels(load);
+  CHECK(x_dead_at(load, load_labels, 0, memory));
+  CHECK_FALSE(x_dead_at(load, load_labels, 0, in_x));
+  // In memory, `p` is stored through A, which kills A. In X it's
+  // `LDX #5`, which leaves A alone, so A is killed only when `p` can't be
+  // in X.
+  const List store = {mov(imm(5), p), ret(true)};
+  const LabelMap store_labels(store);
+  CHECK(a_dead_at(store, store_labels, 0, memory));
+  CHECK_FALSE(a_dead_at(store, store_labels, 0, anywhere));
+  // A frame slot's `LDY #off` writes Y.
+  PseudoHomes in_frame{};
+  in_frame.named.insert_or_assign("p", kHomeFrame);
+  const List keep_y = {mov(kA, p), ir::Return{.save_y = true}};
+  const LabelMap keep_y_labels(keep_y);
+  CHECK_FALSE(y_dead_at(keep_y, keep_y_labels, 0, memory));
+  CHECK(y_dead_at(keep_y, keep_y_labels, 0, in_frame));
+}
+
 TEST_CASE("c_dead_at: test_carry_return.py::TestCarryLiveAtReturn::test_liveness") {
   const List carry = {ir::SetCarry{}, ir::Return{.save_c = true}};
   CHECK_FALSE(c_dead_at(carry, 1));

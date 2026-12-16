@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "asm_ast.h"
+#include "ordered_map.h"
 
 namespace c6502::passes {
 
@@ -61,9 +62,69 @@ Locs loc_of(const asm_ast::Type_operand& op);
 
 // Returns the effects of `instr`. A `Pseudo` operand counts as a byte
 // of `Data`, without the `LDY` setup that a pseudo which becomes a frame
-// slot gets. An operand form the emitter rejects counts as reading and
-// writing everything.
+// slot gets, so code before register allocation takes its effects from
+// the stage below. An operand form the emitter rejects counts as reading
+// and writing everything.
 Effects effects(const asm_ast::Type_instruction& instr);
+
+// Returns the registers and flags `instr` writes without reading them
+// first, from its effects `e`. A `Call` kills every register it writes,
+// even one that passes an argument, since the callee reads the argument
+// before anything after the call can.
+Locs kills(const asm_ast::Type_instruction& instr, const Effects& e);
+
+// Where the register allocator may put a pseudo: a byte that `LDA` and
+// `STA` reach with zero-page or absolute addressing (`ZP`, or `Data` for
+// a slot or a static), a slot in the soft-stack frame, whose every
+// access the emitter writes after an `LDY #off`, or X or Y. Only a
+// pseudo of one byte at offset 0 goes in X or Y.
+using Homes = std::uint8_t;
+inline constexpr Homes kHomeAbsolute = 1;
+inline constexpr Homes kHomeFrame = 2;
+inline constexpr Homes kHomeX = 4;
+inline constexpr Homes kHomeY = 8;
+inline constexpr Homes kHomesInMemory = kHomeAbsolute | kHomeFrame;
+inline constexpr Homes kHomesAny = kHomesInMemory | kHomeX | kHomeY;
+
+// The homes each pseudo of a function may take. A pass before the
+// allocation, which has no coloring to go by, takes the default, a
+// byte of memory for every pseudo, since the IR is written for that
+// coloring, and the allocator puts a pseudo in X or Y only where its
+// own checks show that the register's code differs from the memory's in
+// nothing that's live.
+struct PseudoHomes {
+  Homes others = kHomesInMemory;
+  OrderedMap<std::string, Homes> named;
+
+  // Returns the homes of `p`, without X and Y for a byte at an offset.
+  Homes of(const asm_ast::Pseudo& p) const;
+};
+
+// The effects of an instruction before register allocation, over every
+// coloring of its pseudos that `PseudoHomes` allows and the emitter
+// takes. A coloring the emitter rejects is one the allocator never
+// makes, since the compile would fail. With no pseudo, these are the
+// effects of the one form, with the kills of `kills`.
+struct EffectsBeforeAllocation {
+  // The registers and flags some coloring reads before writing them.
+  Locs reads = 0;
+  // The registers and flags some coloring writes.
+  Locs writes = 0;
+  // The registers and flags every coloring kills.
+  Locs kills = 0;
+  // The registers whose value N and Z reflect in every coloring.
+  Locs nz = 0;
+
+  bool operator==(const EffectsBeforeAllocation&) const = default;
+};
+
+// Returns the effects of `instr` before register allocation. A `Phi`
+// counts as the move from each argument's source to its destination
+// that `from_ssa` puts on the edge, and kills nothing, since the moves
+// lie on the edges and a cycle among them goes through a temporary. When
+// the emitter rejects every coloring, or `instr` has more than 256
+// colorings, `instr` reads and writes everything and kills nothing.
+EffectsBeforeAllocation effects(const asm_ast::Type_instruction& instr, const PseudoHomes& homes);
 
 // Returns whether the code for `instr` may write A, X, or Y.
 bool writes_a(const asm_ast::Type_instruction& instr);

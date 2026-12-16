@@ -36,129 +36,31 @@ std::string_view reg_name(R reg) {
   return "";
 }
 
-bool reads_reg(const ir::Type_instruction& instr, R reg) {
+Locs loc_of(R reg) {
   switch (reg) {
     case R::kA:
-      return reads_a(instr);
+      return kLocA;
     case R::kX:
-      return reads_x(instr);
+      return kLocX;
     case R::kY:
-      return reads_y(instr);
+      return kLocY;
   }
-  return false;
+  return 0;
 }
 
-bool kills_reg(const ir::Type_instruction& instr, R reg) {
-  switch (reg) {
-    case R::kA:
-      return kills_a(instr);
-    case R::kX:
-      return kills_x(instr);
-    case R::kY:
-      return kills_y(instr);
-  }
-  return false;
-}
+// The effects the walks read: the table's, for code after register
+// allocation, or the stage's before it, when `homes` is set.
+struct Model {
+  const PseudoHomes* homes = nullptr;
 
-// Returns whether `op` uses the index register `reg` (X or Y) in its
-// addressing mode.
-bool operand_indexes_with(const ir::Type_operand& op, R reg) {
-  if (const auto* d = as<ir::IndexedData>(op)) {
-    return reg == R::kX ? isa<ir::X>(d->index) : isa<ir::Y>(d->index);
+  EffectsBeforeAllocation of(const ir::Type_instruction& instr) const {
+    if (homes != nullptr) {
+      return effects(instr, *homes);
+    }
+    const Effects e = effects(instr);
+    return {.reads = e.reads, .writes = e.writes, .kills = kills(instr, e), .nz = e.nz};
   }
-  return reg == R::kY && isa<ir::IndirectY, ir::IndirectZpY>(op);
-}
-
-bool is_reg(const ir::Type_operand& op, R reg) {
-  switch (reg) {
-    case R::kA:
-      return is_reg_a(op);
-    case R::kX:
-      return is_reg_x(op);
-    case R::kY:
-      return is_reg_y(op);
-  }
-  return false;
-}
-
-// Returns whether `instr` reads `reg`, judged by the shapes of its
-// operands (`operands_read_index_reg`).
-bool reads_index_reg(const ir::Type_instruction& instr, R reg) {
-  switch (ir::kind(instr)) {
-    case ir::Kind_instruction::Mov: {
-      const auto& m = std::get<ir::Mov>(instr);
-      return is_reg(m.src, reg) || operand_indexes_with(m.src, reg) ||
-             operand_indexes_with(m.dst, reg);
-    }
-    case ir::Kind_instruction::Push:
-      return is_reg(std::get<ir::Push>(instr).src, reg);
-    case ir::Kind_instruction::Compare: {
-      const auto& c = std::get<ir::Compare>(instr);
-      return is_reg(c.left, reg) || is_reg(c.right, reg) ||
-             operand_indexes_with(c.left, reg) ||
-             operand_indexes_with(c.right, reg);
-    }
-    case ir::Kind_instruction::Inc: {
-      const auto& dst = std::get<ir::Inc>(instr).dst;
-      return is_reg(dst, reg) || operand_indexes_with(dst, reg);
-    }
-    case ir::Kind_instruction::Dec: {
-      const auto& dst = std::get<ir::Dec>(instr).dst;
-      return is_reg(dst, reg) || operand_indexes_with(dst, reg);
-    }
-    case ir::Kind_instruction::Add: {
-      const auto& i = std::get<ir::Add>(instr);
-      return operand_indexes_with(i.src, reg) || operand_indexes_with(i.dst, reg);
-    }
-    case ir::Kind_instruction::Sub: {
-      const auto& i = std::get<ir::Sub>(instr);
-      return operand_indexes_with(i.src, reg) || operand_indexes_with(i.dst, reg);
-    }
-    case ir::Kind_instruction::And: {
-      const auto& i = std::get<ir::And>(instr);
-      return operand_indexes_with(i.src, reg) || operand_indexes_with(i.dst, reg);
-    }
-    case ir::Kind_instruction::Or: {
-      const auto& i = std::get<ir::Or>(instr);
-      return operand_indexes_with(i.src, reg) || operand_indexes_with(i.dst, reg);
-    }
-    case ir::Kind_instruction::Xor: {
-      const auto& i = std::get<ir::Xor>(instr);
-      return operand_indexes_with(i.src1, reg) ||
-             operand_indexes_with(i.src2, reg) || operand_indexes_with(i.dst, reg);
-    }
-    case ir::Kind_instruction::ArithmeticShiftLeft:
-      return operand_indexes_with(std::get<ir::ArithmeticShiftLeft>(instr).dst, reg);
-    case ir::Kind_instruction::LogicalShiftRight:
-      return operand_indexes_with(std::get<ir::LogicalShiftRight>(instr).dst, reg);
-    case ir::Kind_instruction::RotateLeft:
-      return operand_indexes_with(std::get<ir::RotateLeft>(instr).dst, reg);
-    case ir::Kind_instruction::RotateRight:
-      return operand_indexes_with(std::get<ir::RotateRight>(instr).dst, reg);
-    case ir::Kind_instruction::BitTest:
-      return operand_indexes_with(std::get<ir::BitTest>(instr).src, reg);
-    case ir::Kind_instruction::DecimalArith:
-      for (const auto& op : decimal_arith::operands(std::get<ir::DecimalArith>(instr))) {
-        if (operand_indexes_with(op, reg)) {
-          return true;
-        }
-      }
-      return false;
-    case ir::Kind_instruction::Phi:
-      for (const auto& arg : std::get<ir::Phi>(instr).args) {
-        if (is_reg(std::get<ir::AsmPhiArg>(arg).source, reg)) {
-          return true;
-        }
-      }
-      return false;
-    case ir::Kind_instruction::Call:
-      return contains(std::get<ir::Call>(instr).reg_args, reg_name(reg));
-    case ir::Kind_instruction::Jump:
-      return contains(std::get<ir::Jump>(instr).reg_args, reg_name(reg));
-    default:
-      return false;
-  }
-}
+};
 
 // Walks forward from `start` along the straight-line successors.
 // Returns false when this path reads `reg` before a kill, and true when
@@ -167,7 +69,7 @@ bool reads_index_reg(const ir::Type_instruction& instr, R reg) {
 // jump it pushes the successors on `stack` and returns true, and the
 // loop in `reg_dead_at` checks each one.
 bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
-                    std::vector<std::size_t>& stack, R reg, bool before_allocation) {
+                    std::vector<std::size_t>& stack, R reg, const Model& model) {
   std::size_t idx = start;
   while (idx < instrs.size()) {
     const ir::Type_instruction& instr = instrs[idx];
@@ -228,10 +130,11 @@ bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
       ++idx;
       continue;
     }
-    if (before_allocation ? reads_index_reg(instr, reg) : reads_reg(instr, reg)) {
+    const EffectsBeforeAllocation e = model.of(instr);
+    if ((e.reads & loc_of(reg)) != 0) {
       return false;
     }
-    if (kills_reg(instr, reg)) {
+    if ((e.kills & loc_of(reg)) != 0) {
       return true;
     }
     ++idx;
@@ -240,7 +143,7 @@ bool path_dead_from(Instrs instrs, std::size_t start, const LabelMap& labels,
 }
 
 bool reg_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, R reg,
-                 bool before_allocation = false) {
+                 const Model& model) {
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack{idx};
   while (!stack.empty()) {
@@ -249,7 +152,7 @@ bool reg_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, R reg,
     if (!visited.insert(j).second) {
       continue;
     }
-    if (!path_dead_from(instrs, j, labels, stack, reg, before_allocation)) {
+    if (!path_dead_from(instrs, j, labels, stack, reg, model)) {
       return false;
     }
   }
@@ -257,7 +160,8 @@ bool reg_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, R reg,
 }
 
 // The walk of `all_flags_dead_at`.
-bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
+bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
+                         const Model& model) {
   std::set<std::tuple<std::size_t, bool, bool>> visited;
   std::vector<std::tuple<std::size_t, bool, bool>> stack{{idx, true, true}};
   while (!stack.empty()) {
@@ -271,7 +175,7 @@ bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx)
       if (isa<ir::Branch>(instr)) {
         return false;
       }
-      const Effects e = effects(instr);
+      const EffectsBeforeAllocation e = model.of(instr);
       if (c && (e.reads & kLocC) != 0) {
         return false;
       }
@@ -285,8 +189,8 @@ bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx)
         }
         break;
       }
-      nz = nz && (e.writes & kLocNZ) != kLocNZ;
-      c = c && (e.writes & kLocC) == 0;
+      nz = nz && (e.kills & kLocNZ) != kLocNZ;
+      c = c && (e.kills & kLocC) == 0;
       ++i;
     }
   }
@@ -294,7 +198,8 @@ bool all_flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx)
 }
 
 // The walk of `flags_dead_at`.
-bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
+bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx,
+                     const Model& model) {
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack{idx};
   while (!stack.empty()) {
@@ -331,7 +236,7 @@ bool flags_dead_walk(Instrs instrs, const LabelMap& labels, std::size_t idx) {
         ++i;
         continue;
       }
-      if (sets_flags(instr)) {
+      if ((model.of(instr).kills & kLocNZ) == kLocNZ) {
         break;
       }
       ++i;
@@ -352,8 +257,8 @@ bool flag_branch(const ir::Type_condition& cond, Flag flag) {
 // Returns whether the flag `flag` is dead at `instrs[idx]`, on every
 // path forward until an instruction writes it. A `Return` or `Ret` ends
 // a path, and so does a tail call.
-bool one_flag_dead(Instrs instrs, const LabelMap& labels, std::size_t idx,
-                   Flag flag) {
+bool one_flag_dead(Instrs instrs, const LabelMap& labels, std::size_t idx, Flag flag,
+                   const Model& model) {
   std::unordered_set<std::size_t> visited;
   std::vector<std::size_t> stack{idx};
   while (!stack.empty()) {
@@ -361,7 +266,7 @@ bool one_flag_dead(Instrs instrs, const LabelMap& labels, std::size_t idx,
     stack.pop_back();
     while (i < instrs.size() && visited.insert(i).second) {
       const ir::Type_instruction& x = instrs[i];
-      const Effects e = effects(x);
+      const EffectsBeforeAllocation e = model.of(x);
       if ((e.reads & flag_loc(flag)) != 0) {
         return false;
       }
@@ -385,7 +290,7 @@ bool one_flag_dead(Instrs instrs, const LabelMap& labels, std::size_t idx,
         }
         break;
       }
-      if ((e.writes & flag_loc(flag)) != 0) {
+      if ((e.kills & flag_loc(flag)) != 0) {
         break;
       }
       ++i;
@@ -436,28 +341,31 @@ bool a_dead_at(Instrs instrs, std::size_t idx) {
   return a_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool a_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return reg_dead_at(instrs, labels, idx, R::kA);
+  return reg_dead_at(instrs, labels, idx, R::kA, Model{});
+}
+bool a_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx,
+               const PseudoHomes& homes) {
+  return reg_dead_at(instrs, labels, idx, R::kA, Model{.homes = &homes});
 }
 bool x_dead_at(Instrs instrs, std::size_t idx) {
   return x_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return reg_dead_at(instrs, labels, idx, R::kX);
+  return reg_dead_at(instrs, labels, idx, R::kX, Model{});
+}
+bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx,
+               const PseudoHomes& homes) {
+  return reg_dead_at(instrs, labels, idx, R::kX, Model{.homes = &homes});
 }
 bool y_dead_at(Instrs instrs, std::size_t idx) {
   return y_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return reg_dead_at(instrs, labels, idx, R::kY);
+  return reg_dead_at(instrs, labels, idx, R::kY, Model{});
 }
-
-bool operands_read_index_reg(const ir::Type_instruction& instr, char reg) {
-  return reads_index_reg(instr, reg == 'X' ? R::kX : R::kY);
-}
-
-bool index_reg_dead_before_allocation(Instrs instrs, const LabelMap& labels, std::size_t idx,
-                                      char reg) {
-  return reg_dead_at(instrs, labels, idx, reg == 'X' ? R::kX : R::kY, true);
+bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx,
+               const PseudoHomes& homes) {
+  return reg_dead_at(instrs, labels, idx, R::kY, Model{.homes = &homes});
 }
 
 bool reads_a(const ir::Type_instruction& instr) {
@@ -469,11 +377,7 @@ bool reads_a(const ir::Type_instruction& instr) {
 // walks test whether an instruction reads a register before they test
 // whether it kills it.
 bool kills(const ir::Type_instruction& instr, Locs loc) {
-  const Effects e = effects(instr);
-  if (isa<ir::Call>(instr)) {
-    return (e.writes & loc) != 0;
-  }
-  return (e.writes & loc) != 0 && (e.reads & loc) == 0;
+  return (kills(instr, effects(instr)) & loc) != 0;
 }
 
 bool kills_a(const ir::Type_instruction& instr) { return kills(instr, kLocA); }
@@ -530,25 +434,33 @@ bool flags_dead_at(Instrs instrs, std::size_t idx) {
   return flags_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return flags_dead_walk(instrs, labels, idx);
+  return flags_dead_walk(instrs, labels, idx, Model{});
+}
+bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx,
+                   const PseudoHomes& homes) {
+  return flags_dead_walk(instrs, labels, idx, Model{.homes = &homes});
 }
 bool all_flags_dead_at(Instrs instrs, std::size_t idx) {
   return all_flags_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return all_flags_dead_walk(instrs, labels, idx);
+  return all_flags_dead_walk(instrs, labels, idx, Model{});
 }
 bool c_dead_at(Instrs instrs, std::size_t idx) {
   return c_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool c_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return one_flag_dead(instrs, labels, idx, Flag::kC);
+  return one_flag_dead(instrs, labels, idx, Flag::kC, Model{});
+}
+bool c_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx,
+               const PseudoHomes& homes) {
+  return one_flag_dead(instrs, labels, idx, Flag::kC, Model{.homes = &homes});
 }
 bool v_dead_at(Instrs instrs, std::size_t idx) {
   return v_dead_at(instrs, LabelMap(instrs), idx);
 }
 bool v_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
-  return one_flag_dead(instrs, labels, idx, Flag::kV);
+  return one_flag_dead(instrs, labels, idx, Flag::kV, Model{});
 }
 
 bool sets_flags(const ir::Type_instruction& instr) {

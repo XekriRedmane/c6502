@@ -13,6 +13,7 @@
 #include "asm_ast.h"
 #include "doctest.h"
 #include "passes/asm_context.h"
+#include "passes/asm_effects.h"
 #include "passes/in_place_member_update.h"
 #include "passes/optimization_asm/apply_coloring.h"
 #include "passes/optimization_asm/regalloc.h"
@@ -195,10 +196,12 @@ TEST_CASE("param_registers: TestPrologue::test_y_stub_goes_before_the_prologue")
 TEST_CASE("asm_regalloc: TestFrameAccessWritesY::test_frame_name_counts_as_y_write") {
   // A pseudo that `replace_pseudoregisters` puts in the frame is read
   // with `LDY #off; LDA (FP),Y`.
+  namespace p = c6502::passes;
   const ir::Type_instruction read = mov(ir::Pseudo{.name = "@1.p0"}, kA);
-  CHECK(c6502::passes::instr_writes_hwregs(read, nullptr).empty());
-  const c6502::passes::NameSet frame_names = {"@1.p0"};
-  CHECK(c6502::passes::instr_writes_hwregs(read, &frame_names) == std::vector<char>{'Y'});
+  p::PseudoHomes homes{.others = p::kHomeAbsolute};
+  CHECK((p::effects(read, homes).writes & (p::kLocX | p::kLocY)) == 0);
+  homes.named.insert_or_assign("@1.p0", p::kHomeFrame);
+  CHECK((p::effects(read, homes).writes & (p::kLocX | p::kLocY)) == p::kLocY);
 }
 
 // --- tac_to_asm's shift loop ---

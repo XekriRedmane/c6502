@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "asm_ast.h"
+#include "passes/asm_effects.h"
 
 namespace c6502::passes {
 
@@ -62,17 +63,12 @@ bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 bool y_dead_at(Instrs instrs, std::size_t idx);
 bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 
-// Returns whether `instr` reads X (`reg` 'X') or Y (`reg` 'Y') as a
-// source, as the index of an `IndexedData` operand, as the offset of an
-// `IndirectY` / `IndirectZpY` operand, by `INX` / `DEX`, or as a call's
-// argument. The register allocator reads registers with this, because
-// it runs on forms the emitter rejects, such as `Add(Pseudo, Pseudo)`,
-// which `effects` takes to read every register.
-bool operands_read_index_reg(const asm_ast::Type_instruction& instr, char reg);
-// Returns whether X or Y is dead at `instrs[idx]`, by the walk of
-// `x_dead_at` with the reads of `operands_read_index_reg`.
-bool index_reg_dead_before_allocation(Instrs instrs, const LabelMap& labels, std::size_t idx,
-                                      char reg);
+// The walks of `a_dead_at`, `x_dead_at`, and `y_dead_at` on code before
+// register allocation, with the reads and kills of the effects that
+// asm_effects.h gives for the pseudos' `homes`.
+bool a_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, const PseudoHomes& homes);
+bool x_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, const PseudoHomes& homes);
+bool y_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, const PseudoHomes& homes);
 
 // Returns whether the code `asm_emit` writes for `instr` reads A before
 // it writes it (asm_effects.h).
@@ -122,6 +118,10 @@ bool passes_carry(const asm_ast::Type_instruction& instr);
 // both of their successors.
 bool flags_dead_at(Instrs instrs, std::size_t idx);
 bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
+// The same walk on code before register allocation (`a_dead_at` with
+// `homes`).
+bool flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx,
+                   const PseudoHomes& homes);
 
 // Returns whether every flag at `instrs[idx]` is dead. N and Z are
 // followed apart from C, since `CLC` and `SEC` write C alone. Any
@@ -137,6 +137,7 @@ bool all_flags_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
 // `JMP` out of the function (a tail call) ends the path.
 bool c_dead_at(Instrs instrs, std::size_t idx);
 bool c_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx);
+bool c_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx, const PseudoHomes& homes);
 
 // Returns whether the overflow flag at `instrs[idx]` is dead. Only BVC
 // and BVS read it.

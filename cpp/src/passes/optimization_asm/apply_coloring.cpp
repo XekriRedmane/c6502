@@ -367,12 +367,16 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
 // argument `Reg(R)` reads R, and when the Phi's destination is R, any
 // other argument writes it. `asm_liveness.x_dead_at` counts a `Reg(X)`
 // argument as a read on every edge, so an X that an `LDX #5` on one edge
-// writes for the Phi counts as a read of the X live on another edge.
+// writes for the Phi counts as a read of the X live on another edge. Any
+// other instruction reads and kills what asm_effects.h gives for it, with
+// the pseudos the coloring leaves in memory or in the frame.
 bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::size_t start,
                          char r) {
   const auto is_r = [&](const ir::Type_operand& op) {
     return isa<ir::Reg>(op) && reg_letter(op) == r;
   };
+  const Locs loc = r == 'X' ? kLocX : kLocY;
+  const PseudoHomes homes;
   std::string block;
   for (std::size_t k = start; k-- > 0;) {
     if (const auto* l = as<ir::Label>(instrs[k])) {
@@ -436,10 +440,11 @@ bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::si
         path_done = true;
         continue;
       }
-      if (operands_read_index_reg(ins, r)) {
+      const EffectsBeforeAllocation e = effects(ins, homes);
+      if ((e.reads & loc) != 0) {
         return false;
       }
-      if (r == 'X' ? kills_x(ins) : kills_y(ins)) {
+      if ((e.kills & loc) != 0) {
         path_done = true;
         continue;
       }

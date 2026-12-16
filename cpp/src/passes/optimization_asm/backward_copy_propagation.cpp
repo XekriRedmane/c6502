@@ -283,10 +283,11 @@ std::optional<Match> try_match_at(const std::vector<ir::Type_instruction>& instr
   if (!safe_relocation_range(instrs, *def_idx + 1, i, *d)) {
     return std::nullopt;
   }
-  if (!a_dead_at(instrs, labels, i + length)) {
+  const PseudoHomes homes;
+  if (!a_dead_at(instrs, labels, i + length, homes)) {
     return std::nullopt;
   }
-  if (!flags_dead_at(instrs, labels, i + length)) {
+  if (!flags_dead_at(instrs, labels, i + length, homes)) {
     return std::nullopt;
   }
   return Match{*def_idx, *d, length};

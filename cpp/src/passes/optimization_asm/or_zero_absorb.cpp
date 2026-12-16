@@ -38,14 +38,18 @@
 //     Add(hi2, Reg(A))         # ADC hi2
 //
 // The low add leaves A holding X and C clear, so it becomes `Mov(X, A)`
-// and the `ClearCarry` moves down to the next `Add`. Only `Mov`s may
-// come between, since they keep C and read no flag, and the next
-// `Add` sets N, Z, C, and V as before. `Mov(X, A); ClearCarry;
+// and the `ClearCarry` moves down to the next `Add`. Only `Mov`s that
+// read neither C nor V and keep C may come between, with their pseudos
+// at an absolute address or in a frame slot (`effects` before
+// allocation with the default `PseudoHomes`), and the next `Add`
+// sets N, Z, C, and V as before. `Mov(X, A); ClearCarry;
 // Add(Imm(0), A)` folds the same way.
 #include "passes/optimization_asm/or_zero_absorb.h"
 
 #include <optional>
 #include <vector>
+
+#include "passes/asm_effects.h"
 
 namespace c6502::passes {
 
@@ -106,8 +110,12 @@ std::optional<std::pair<ir::Mov, std::size_t>> try_zero_add(
   } else {
     return std::nullopt;
   }
+  const auto passes_carry_by = [](const ir::Type_instruction& instr) {
+    const EffectsBeforeAllocation e = effects(instr, PseudoHomes{});
+    return isa<ir::Mov>(instr) && (e.reads & (kLocC | kLocV)) == 0 && (e.writes & kLocC) == 0;
+  };
   std::size_t j = i + 3;
-  while (j < instrs.size() && isa<ir::Mov>(instrs[j])) {
+  while (j < instrs.size() && passes_carry_by(instrs[j])) {
     ++j;
   }
   const ir::Add* next = j < instrs.size() ? as<ir::Add>(instrs[j]) : nullptr;

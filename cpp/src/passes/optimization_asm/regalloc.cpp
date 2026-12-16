@@ -56,6 +56,7 @@
 
 #include <algorithm>
 #include <map>
+#include <set>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -72,93 +73,6 @@ namespace ir = ::c6502::asm_ast;
 namespace {
 
 using Position = std::pair<int, std::size_t>;
-
-void add_if_xy(std::vector<char>& out, const ir::Type_operand& dst) {
-  const auto* r = asdl::as<ir::Reg>(dst);
-  if (r == nullptr) {
-    return;
-  }
-  if (asdl::isa<ir::X>(r->reg)) {
-    out.push_back('X');
-  } else if (asdl::isa<ir::Y>(r->reg)) {
-    out.push_back('Y');
-  }
-}
-
-}  // namespace
-
-// Returns the registers X and Y that `instr` writes, as letters, for
-// the check of clobbers in a live range in `try_hwreg_assign`.
-//
-// What writes X or Y in the asm IR at this point of the pipeline:
-//
-//   * `Mov(_, Reg(X|Y))`, which is TAX / TAY / LDX / LDY with any
-//     addressing mode the emitter supports.
-//   * `Inc(Reg(X|Y))` / `Dec(Reg(X|Y))`, which is INX / INY / DEX / DEY.
-//   * `Pop(dst=Reg(X|Y))`, which tac_to_asm doesn't write today, but
-//     the IR allows it.
-//   * `Call`, X and Y, except a register the callee is declared to
-//     preserve (`asm_liveness.call_preserves`).
-//
-// Left out: `Mov(Reg(X|Y), _)`, `Push(src=Reg(X|Y))`, and
-// `Compare(Reg(X|Y), _)`, which read X or Y; Add, Sub, And, Or, Xor,
-// and the shifts and rotates, whose destination the IR's contract
-// limits to A; and Phi, whose destination is still a pseudo here.
-//
-// An operand lowered with its own `LDY #offset` (`Indirect`,
-// `IndirectZp`, `Frame`, `Stack`) counts as a write of Y. A load or
-// store through a pointer, such as `arr[i]` of an element of 8 bytes, is
-// already made of `Indirect` operands here. A `Pseudo` named in
-// `frame_names` counts too, since it becomes a `Frame` operand after the
-// allocation.
-std::vector<char> instr_writes_hwregs(const ir::Type_instruction& instr,
-                                      const NameSet* frame_names) {
-  std::vector<char> out;
-  if (asdl::isa<ir::DecimalArith>(instr)) {
-    // An operand of a BCD chain may still become a soft-stack slot,
-    // whose access loads Y, so the chain counts as writing Y.
-    return {'Y'};
-  }
-  for (const auto* op : optimizer::all_operands_in(instr)) {
-    if (asdl::isa<ir::Indirect, ir::IndirectZp, ir::Frame, ir::Stack>(*op)) {
-      out.push_back('Y');
-      break;
-    }
-    const auto* p = asdl::as<ir::Pseudo>(*op);
-    if (p != nullptr && frame_names != nullptr && frame_names->contains(p->name)) {
-      out.push_back('Y');
-      break;
-    }
-  }
-  using K = ir::Kind_instruction;
-  switch (ir::kind(instr)) {
-    case K::Mov:
-      add_if_xy(out, std::get<ir::Mov>(instr).dst);
-      break;
-    case K::Pop:
-      add_if_xy(out, std::get<ir::Pop>(instr).dst);
-      break;
-    case K::Inc:
-      add_if_xy(out, std::get<ir::Inc>(instr).dst);
-      break;
-    case K::Dec:
-      add_if_xy(out, std::get<ir::Dec>(instr).dst);
-      break;
-    case K::Call:
-      for (const char letter : {'X', 'Y'}) {
-        if (!call_preserves(instr, std::string(1, letter)) &&
-            std::find(out.begin(), out.end(), letter) == out.end()) {
-          out.push_back(letter);
-        }
-      }
-      break;
-    default:
-      break;
-  }
-  return out;
-}
-
-namespace {
 
 // Pins candidates to X or Y greedily before the coloring, adding to
 // `hwreg_assignments`. Each hinted candidate gets its preferred register
@@ -193,6 +107,18 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
   // The eligibility holds the representatives after coalescing, while
   // the liveness holds the SSA names before it, so each name of a live
   // set is projected through `rep_map` before the comparison.
+  //
+  // The writes and the reads of X and Y come from asm_effects.h, with
+  // each pseudo in the home the IR is written for, a frame slot for a
+  // name in `frame_names` and an absolute address for every other name.
+  // `changes_live_state` checks how a pin to X or Y changes those
+  // effects.
+  PseudoHomes homes{.others = kHomeAbsolute};
+  if (frame_names != nullptr) {
+    for (const std::string& name : *frame_names) {
+      homes.named.insert_or_assign(name, kHomeFrame);
+    }
+  }
   std::map<char, std::vector<Position>> clobber_positions{{'X', {}}, {'Y', {}}};
   // All the positions of each representative's definitions. A
   // representative of a coalesced class may have several (each SSA name
@@ -215,8 +141,11 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
     const int bid = static_cast<int>(b);
     const auto instrs = liveness.cfg.instructions(bid);
     for (std::size_t idx = 0; idx < instrs.size(); ++idx) {
-      for (const char letter : instr_writes_hwregs(instrs[idx], frame_names)) {
-        clobber_positions[letter].emplace_back(bid, idx);
+      const Locs writes = effects(instrs[idx], homes).writes;
+      for (const auto [letter, loc] : {std::pair{'X', kLocX}, std::pair{'Y', kLocY}}) {
+        if ((writes & loc) != 0) {
+          clobber_positions[letter].emplace_back(bid, idx);
+        }
       }
       for (const auto* d : liveness::defs_in(instrs[idx])) {
         def_positions_rep[resolve_rep(d->name)].emplace(bid, idx);
@@ -315,7 +244,94 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
       if (from >= all.size()) {
         continue;
       }
-      if (!index_reg_dead_before_allocation(all, labels, from, reg)) {
+      if (!(reg == 'X' ? x_dead_at(all, labels, from, homes) : y_dead_at(all, labels, from, homes))) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  // The instructions that name each representative, by index in `all`,
+  // and the representative of each name.
+  std::map<std::string, std::vector<std::size_t>, std::less<>> naming;
+  std::map<std::string, std::string, std::less<>> rep_of;
+  for (std::size_t i = 0; i < all.size(); ++i) {
+    std::set<std::string, std::less<>> reps;
+    for (const auto* op : optimizer::all_operands_in(all[i])) {
+      if (const auto* p = asdl::as<ir::Pseudo>(*op)) {
+        reps.insert(rep_of.try_emplace(p->name, resolve_rep(p->name)).first->second);
+      }
+    }
+    for (const std::string& rep : reps) {
+      naming[rep].push_back(i);
+    }
+  }
+
+  // Returns whether putting `name` in `reg` makes an instruction that
+  // names it read a register or flag other than `reg` that it didn't read
+  // before the pin, or changes whether it writes one. A changed write of
+  // the other index register or of V always counts, and a changed write
+  // of A, N and Z, or C counts only where that location is live after the
+  // instruction. The passes before the allocation read the effects of the
+  // pseudos in memory, and the code of an instruction with a pseudo in a
+  // register can write less, as `LDX #5` doesn't write the A that
+  // `LDA #5; STA p` does, or more, as `Mov(Reg(X), p)` with `p` in Y is
+  // `TXA; TAY`, which writes the A that `STX p` keeps. The names already
+  // pinned keep their registers with and without the pin, and the walks
+  // that find what's live read the code with the pin made. An
+  // instruction that the emitter takes only with a pseudo in a register
+  // is left out, since its effects in memory are taken as everything.
+  //
+  // N and Z keep the same value with and without the pin where both
+  // codes leave them reflecting a register that neither code writes, as
+  // they reflect A after the `ADC` of `ADC #0; STA p` and of `ADC #0;
+  // TAX`. What they reflect before the instruction is taken from the
+  // instruction before it, when every coloring of that one sets them.
+  const auto nz_after = [](const EffectsBeforeAllocation& e, Locs before) -> Locs {
+    if ((e.kills & kLocNZ) == kLocNZ) {
+      return e.nz;
+    }
+    return (e.writes & kLocNZ) == 0 ? static_cast<Locs>(before & ~e.writes) : Locs{0};
+  };
+  const auto changes_live_state = [&](const std::string& name, char reg) {
+    const auto it = naming.find(name);
+    if (it == naming.end()) {
+      return false;
+    }
+    const Locs own = reg == 'X' ? kLocX : kLocY;
+    PseudoHomes before = homes;
+    PseudoHomes after = homes;
+    for (const auto& [n, rep] : rep_of) {
+      if (const std::string* letter = hwreg_assignments.find(rep)) {
+        const Homes h = *letter == "X" ? kHomeX : kHomeY;
+        before.named.insert_or_assign(n, h);
+        after.named.insert_or_assign(n, h);
+      } else if (rep == name) {
+        after.named.insert_or_assign(n, reg == 'X' ? kHomeX : kHomeY);
+      }
+    }
+    for (const std::size_t i : it->second) {
+      const EffectsBeforeAllocation was = effects(all[i], before);
+      if (was.reads == kLocAll) {
+        continue;
+      }
+      const EffectsBeforeAllocation is = effects(all[i], after);
+      const Locs reads = is.reads & ~was.reads & ~own;
+      Locs writes = (is.writes ^ was.writes) & ~own;
+      if ((writes & kLocNZ) != 0 && i > 0) {
+        const EffectsBeforeAllocation prev_was = effects(all[i - 1], before);
+        const EffectsBeforeAllocation prev_is = effects(all[i - 1], after);
+        const Locs nz = nz_after(prev_was, 0) & nz_after(prev_is, 0);
+        if ((nz_after(was, nz) & nz_after(is, nz) & ~(was.writes | is.writes)) != 0) {
+          writes &= static_cast<Locs>(~kLocNZ);
+        }
+      }
+      if (reads != 0 || (writes & (kLocX | kLocY | kLocV)) != 0) {
+        return true;
+      }
+      if (((writes & kLocA) != 0 && !a_dead_at(all, labels, i + 1, after)) ||
+          ((writes & kLocNZ) != 0 && !flags_dead_at(all, labels, i + 1, after)) ||
+          ((writes & kLocC) != 0 && !c_dead_at(all, labels, i + 1, after))) {
         return true;
       }
     }
@@ -350,7 +366,8 @@ void try_hwreg_assign(const InterferenceGraph& graph, const HwRegEligibility& el
         return false;
       }
     }
-    if (clobbered_in_live_range(name, reg) || live_at_def(name, reg)) {
+    if (clobbered_in_live_range(name, reg) || live_at_def(name, reg) ||
+        changes_live_state(name, reg)) {
       return false;
     }
     return true;

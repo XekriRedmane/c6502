@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "asm_ast.h"
+#include "passes/asm_effects.h"
 
 namespace c6502::emitted_forms {
 
@@ -34,6 +35,29 @@ std::vector<asm_ast::Type_instruction> instructions();
 // whose teardown sets SSP more than 255 above FP. The code of each ends
 // with its `RTS`.
 std::vector<asm_ast::Type_instruction> returns();
+
+// The forms before register allocation: each form of `instructions()`
+// with a pseudo in one operand position or more, from `p` at offset 0,
+// `p` at offset 1, and `q` at offset 0. A `LoadAddress` of `p` and the
+// BCD chains on pseudos come too.
+std::vector<asm_ast::Type_instruction> instructions_before_allocation();
+
+// The `Phi`s before register allocation, each with a destination and
+// the sources of its arguments from `operands()` and the pseudos.
+std::vector<asm_ast::Type_instruction> phis();
+
+// One coloring of the pseudos of a form: the colored form, and the
+// home each pseudo has in it.
+struct Colored {
+  asm_ast::Type_instruction instr;
+  std::map<std::string, passes::Homes> homes;
+};
+
+// Returns every coloring of the pseudos of `instr`, each pseudo as a
+// `ZP` byte, a `Data` byte, a `Frame` slot, X, or Y, apart from X and Y
+// for a pseudo that some operand names at an offset. A pseudo's bytes
+// keep their offsets in memory, and no two pseudos share a byte.
+std::vector<Colored> colorings(const asm_ast::Type_instruction& instr);
 
 // Returns the bytes `asm_emit` writes for `instr`, to run at `kCode`,
 // or none when the lowering, the emitter, or the assembler rejects it.

@@ -32,8 +32,11 @@ bool outputs_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
   if (idx >= instrs.size()) {
     return true;
   }
-  return a_dead_at(instrs, labels, idx) && flags_dead_at(instrs, labels, idx) &&
-         c_dead_at(instrs, labels, idx);
+  // The pass runs before the register allocation too, where the
+  // pseudos' effects depend on their homes.
+  const PseudoHomes homes;
+  return a_dead_at(instrs, labels, idx, homes) && flags_dead_at(instrs, labels, idx, homes) &&
+         c_dead_at(instrs, labels, idx, homes);
 }
 
 std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::size_t start) {

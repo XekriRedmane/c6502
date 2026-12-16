@@ -129,8 +129,10 @@ ir::Function byte_dce(ir::Function fn, const StaticNames& statics) {
   while (true) {
     const UseSet uses = collect_pseudo_uses(fn);
     std::set<std::size_t> carry_read;
+    const LabelMap labels(fn.instructions);
     for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
-      if (isa<ir::DecimalArith>(fn.instructions[i]) && !c_dead_at(fn.instructions, i + 1)) {
+      if (isa<ir::DecimalArith>(fn.instructions[i]) &&
+          !c_dead_at(fn.instructions, labels, i + 1, PseudoHomes{})) {
         carry_read.insert(i);
       }
     }

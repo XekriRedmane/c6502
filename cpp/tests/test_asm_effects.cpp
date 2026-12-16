@@ -501,3 +501,223 @@ TEST_CASE("effects: every write and read the table claims happens in a run of th
   MESSAGE("forms run: " << ran);
   CHECK(ran > 0);
 }
+
+namespace {
+
+// One coloring of a form before allocation, with the table's entry for
+// its colored form and what the code of that form proves. A `Phi` has
+// the colorings of the copy from each of its arguments, and `copy`
+// numbers the argument.
+struct ProvenColoring {
+  std::size_t copy = 0;
+  std::map<std::string, Homes> homes;
+  Effects table;
+  Locs kills = 0;
+  // None when the emitter rejects the colored form.
+  std::optional<Proven> proven;
+};
+
+// Returns the colorings of `instr` with their proofs. `cache` keeps the
+// proof of each colored form by its dump, since forms share colored
+// forms. Throws `sym::Unsupported` when the symbolic machine can't
+// follow some code.
+std::vector<ProvenColoring> proven_colorings(const ir::Type_instruction& instr,
+                                             std::map<std::string, std::optional<Proven>>& cache) {
+  std::vector<ir::Type_instruction> copies;
+  if (const auto* phi = as<ir::Phi>(instr)) {
+    for (const auto& a : phi->args) {
+      copies.push_back(ir::Mov{.src = std::get<ir::AsmPhiArg>(a).source, .dst = phi->dst});
+    }
+  } else {
+    copies.push_back(instr);
+  }
+  std::vector<ProvenColoring> out;
+  for (std::size_t k = 0; k < copies.size(); ++k) {
+    for (const Colored& c : colorings(copies[k])) {
+      auto [it, fresh] = cache.try_emplace(name_of(c.instr));
+      if (fresh) it->second = prove(c.instr);
+      const Effects e = effects(c.instr);
+      out.push_back({.copy = k, .homes = c.homes, .table = e, .kills = kills(c.instr, e), .proven = it->second});
+    }
+  }
+  return out;
+}
+
+bool allowed(const ProvenColoring& c, const PseudoHomes& homes) {
+  for (const auto& [name, home] : c.homes) {
+    if ((home & homes.of(ir::Pseudo{.name = name, .offset = 0})) == 0) return false;
+  }
+  return true;
+}
+
+constexpr EffectsBeforeAllocation kEverything{.reads = kLocAll, .writes = kLocAll};
+
+// Returns the effects before allocation that `colorings` define in
+// `homes`. For each copy it's the union of the table's reads and writes over the
+// colorings the emitter takes, with the intersection of their kills and
+// N and Z. A `Phi` is then the union of its copies, with no kills and no
+// N and Z. With no coloring the emitter takes, of some copy, it's
+// everything.
+EffectsBeforeAllocation defined(const ir::Type_instruction& instr,
+                                const std::vector<ProvenColoring>& colorings,
+                                const PseudoHomes& homes) {
+  std::map<std::size_t, EffectsBeforeAllocation> per_copy;
+  for (const ProvenColoring& c : colorings) {
+    if (!allowed(c, homes) || !c.proven) continue;
+    const auto [it, first] = per_copy.try_emplace(
+        c.copy,
+        EffectsBeforeAllocation{.reads = c.table.reads, .writes = c.table.writes, .kills = c.kills, .nz = c.table.nz});
+    it->second.reads |= c.table.reads;
+    it->second.writes |= c.table.writes;
+    it->second.kills &= c.kills;
+    it->second.nz &= c.table.nz;
+  }
+  const std::size_t copies = as<ir::Phi>(instr) ? as<ir::Phi>(instr)->args.size() : 1;
+  if (per_copy.size() != copies) return kEverything;
+  if (!as<ir::Phi>(instr)) return per_copy.at(0);
+  EffectsBeforeAllocation out;
+  for (const auto& [k, e] : per_copy) {
+    out.reads |= e.reads;
+    out.writes |= e.writes;
+  }
+  return out;
+}
+
+// Returns the claims of `s` that the proof of some coloring the emitter
+// takes in `homes` refutes. In each, the locations the code changes must
+// be among the writes, and the locations a changed location or a memory
+// write depends on must be among the reads. No final value and no memory
+// write may depend on the starting value of a kill, which also means the
+// code overwrites each kill in every state. N and Z must reflect each
+// register `s.nz` names.
+std::vector<std::string> stage_refuted(const EffectsBeforeAllocation& s,
+                                       const std::vector<ProvenColoring>& colorings,
+                                       const PseudoHomes& homes) {
+  std::vector<std::string> out;
+  for (const ProvenColoring& c : colorings) {
+    if (!allowed(c, homes) || !c.proven) continue;
+    const Proven& p = *c.proven;
+    Locs read = p.write_depends;
+    Locs used = p.write_depends;
+    for (int i = 0; i < 7; ++i) {
+      if ((p.changed & kEach[i]) != 0) read |= p.depends[i];
+      used |= p.depends[i];
+    }
+    std::string where;
+    for (const auto& [name, home] : c.homes) where += " " + name + ":" + std::to_string(home);
+    if ((p.changed & ~s.writes) != 0) out.push_back("a changed location isn't written, in" + where);
+    if ((read & ~s.reads) != 0) out.push_back("a location read isn't among the reads, in" + where);
+    if ((s.kills & used) != 0) out.push_back("a kill's start value is used, in" + where);
+    if ((s.nz & ~p.nz) != 0) out.push_back("N and Z don't reflect a register named, in" + where);
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("effects before allocation: proven for every coloring of every choice of homes") {
+  // The colored forms come from `colorings`, which puts a pseudo in X,
+  // in Y, or at a `ZP`, `Data`, or `Frame` address that no operand of the
+  // form has. Each home the allocator gives is X, Y, or an address of one
+  // of those kinds, and the code of each kind does the same thing at any
+  // address.
+  std::vector<ir::Type_instruction> all = instructions_before_allocation();
+  for (auto& phi : phis()) all.push_back(std::move(phi));
+  std::map<std::string, std::optional<Proven>> cache;
+  int checked = 0;
+  for (const ir::Type_instruction& instr : all) {
+    CAPTURE(name_of(instr));
+    std::vector<ProvenColoring> proven;
+    try {
+      proven = proven_colorings(instr, cache);
+    } catch (const sym::Unsupported& u) {
+      FAIL_CHECK(u.what());
+      continue;
+    }
+    bool names_p = false;
+    bool names_q = false;
+    for (const ProvenColoring& c : proven) {
+      names_p = names_p || c.homes.contains("p");
+      names_q = names_q || c.homes.contains("q");
+    }
+    // `p` takes its homes from `named` and `q` from `others`.
+    for (Homes hp = names_p ? 1 : kHomesAny; hp <= kHomesAny; ++hp) {
+      for (Homes hq = names_q ? 1 : kHomesAny; hq <= kHomesAny; ++hq) {
+        PseudoHomes homes{.others = hq};
+        homes.named.insert_or_assign("p", hp);
+        const int p_homes = hp;
+        const int q_homes = hq;
+        CAPTURE(p_homes);
+        CAPTURE(q_homes);
+        const EffectsBeforeAllocation s = effects(instr, homes);
+        CHECK(s == defined(instr, proven, homes));
+        const std::vector<std::string> wrong = stage_refuted(s, proven, homes);
+        CHECK(wrong.empty());
+        for (const std::string& w : wrong) MESSAGE(w);
+        ++checked;
+      }
+    }
+  }
+  int rejected = 0;
+  for (const auto& [name, p] : cache) rejected += p ? 0 : 1;
+  MESSAGE("forms: " << all.size() << ", choices of homes checked: " << checked
+                    << ", colored forms proven: " << cache.size() - rejected
+                    << ", colored forms the emitter rejects: " << rejected);
+}
+
+TEST_CASE("effects before allocation: the proof refutes a stage that misses a write or a read, or claims a wrong kill or N and Z") {
+  struct Mutant {
+    const char* what;
+    ir::Type_instruction instr;
+    Locs drop_writes = 0;
+    Locs drop_reads = 0;
+    Locs add_kills = 0;
+    Locs nz = 0;
+  };
+  const ir::Type_operand p = ir::Pseudo{.name = "p", .offset = 0};
+  const ir::Type_operand q = ir::Pseudo{.name = "q", .offset = 0};
+  const Mutant mutants[] = {
+      {.what = "a store of A to a pseudo that leaves out the Y of a frame slot's `LDY #`",
+       .instr = ir::Mov{.src = kA, .dst = p},
+       .drop_writes = kLocY},
+      {.what = "a copy of X to a pseudo that leaves out the A of `TXA; TAY`",
+       .instr = ir::Mov{.src = kX, .dst = p},
+       .drop_writes = kLocA},
+      {.what = "a load of a pseudo into A that leaves X out of its reads",
+       .instr = ir::Mov{.src = p, .dst = kA},
+       .drop_reads = kLocX},
+      {.what = "a store of a constant to a pseudo that claims to kill A",
+       .instr = ir::Mov{.src = ir::Imm{.value = 5}, .dst = p},
+       .add_kills = kLocA},
+      {.what = "an increment of a pseudo that claims to kill X",
+       .instr = ir::Inc{.dst = p},
+       .add_kills = kLocX},
+      {.what = "an address load into a pseudo that claims to kill C",
+       .instr = ir::LoadAddress{.src = ir::Data{.name = "m", .offset = 2}, .dst = p},
+       .add_kills = kLocC},
+      {.what = "a copy between pseudos whose N and Z claim to reflect A",
+       .instr = ir::Mov{.src = p, .dst = q},
+       .nz = kLocA},
+      {.what = "a Phi of A and 5 into a pseudo that leaves Y out of its writes",
+       .instr = ir::Phi{.dst = p,
+                        .args = {ir::AsmPhiArg{.pred_label = ".a", .source = kA},
+                                 ir::AsmPhiArg{.pred_label = ".b", .source = ir::Imm{.value = 5}}}},
+       .drop_writes = kLocY},
+  };
+  std::map<std::string, std::optional<Proven>> cache;
+  const PseudoHomes homes{.others = kHomesAny};
+  for (const Mutant& mutant : mutants) {
+    const std::string what = mutant.what;
+    CAPTURE(what);
+    const std::vector<ProvenColoring> proven = proven_colorings(mutant.instr, cache);
+    const EffectsBeforeAllocation stage = effects(mutant.instr, homes);
+    EffectsBeforeAllocation s = stage;
+    s.writes = static_cast<Locs>(s.writes & ~mutant.drop_writes);
+    s.reads = static_cast<Locs>(s.reads & ~mutant.drop_reads);
+    s.kills = static_cast<Locs>(s.kills | mutant.add_kills);
+    s.nz = static_cast<Locs>(s.nz | mutant.nz);
+    REQUIRE(s != stage);
+    CHECK(stage_refuted(stage, proven, homes).empty());
+    CHECK(!stage_refuted(s, proven, homes).empty());
+  }
+}

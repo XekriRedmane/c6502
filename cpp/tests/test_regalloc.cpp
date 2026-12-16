@@ -554,7 +554,8 @@ TEST_CASE("regalloc: a register local that can't be pinned is an error") {
 TEST_CASE("regalloc: a register local is pinned to Y") {
   const OrderedMap<std::string, std::string> pins{{"P", "Y"}};
   const auto c = color(R"(Mov(Imm(0) Pseudo("P.b0.v1" 0) false) Inc(Pseudo("P.b0.v1" 0))
-                          Compare(Pseudo("P.b0.v1" 0) Imm(5)) Return(false false false false))",
+                          Mov(Pseudo("P.b0.v1" 0) Reg(A) false) Compare(Reg(A) Imm(5))
+                          Return(false false false false))",
                        &pins);
   CHECK(coloring_json(c) ==
         R"({"object": "passes.optimization.register_allocation.Coloring", "fields": {"assignments": {"dict": []}, "spilled": {"set": []}, "pool": {"object": "passes.optimization.pool.Pool", "fields": {"start": 128}}, "hwreg_assignments": {"dict": [["P.b0.v1", "Y"]]}}})");
@@ -661,13 +662,14 @@ TEST_CASE("regalloc: a read of a frame slot loads Y") {
 
 TEST_CASE("regalloc: a spilled value's access loads Y") {
   // With two free bytes, one of `a`, `b`, and `c` is spilled to a frame
-  // slot, whose compare loads Y while `i` is live, so `i` goes in X.
-  // With room for all three, `i` stays in Y.
+  // slot, whose load or compare loads Y while `i` is live, so `i` goes in
+  // X. With room for all three, `i` stays in Y.
   const auto fn = function(R"(Mov(Imm(0) Pseudo("i" 0) false) Mov(Pseudo("i" 0) Reg(A) false)
     Mov(Reg(A) Reg(Y) false) Mov(IndexedData("t" 0 Y) Reg(A) false)
     Mov(Imm(1) Pseudo("a" 0) false) Mov(Imm(2) Pseudo("b" 0) false)
-    Mov(Imm(3) Pseudo("c" 0) false) Compare(Pseudo("a" 0) Pseudo("b" 0))
-    Compare(Pseudo("c" 0) Imm(0)) Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
+    Mov(Imm(3) Pseudo("c" 0) false) Mov(Pseudo("a" 0) Reg(A) false)
+    Compare(Reg(A) Pseudo("b" 0)) Mov(Pseudo("c" 0) Reg(A) false) Compare(Reg(A) Imm(0))
+    Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
     Mov(IndexedData("t" 0 Y) Reg(A) false) Return(true false false false))");
   const auto live = passes::compute_liveness(fn);
   const auto g = passes::build_interference(fn, live);
@@ -683,6 +685,18 @@ TEST_CASE("regalloc: a spilled value's access loads Y") {
   const auto tight = color(0x82);
   CHECK(tight.spilled.size() == 1);
   CHECK(tight.hwreg_assignments == OrderedMap<std::string, std::string>{{"i", "X"}});
+}
+
+TEST_CASE("regalloc: a name isn't pinned where its register's code changes a live A") {
+  // `Mov(Reg(X), i)` is `STX i` with `i` in memory, and `TXA; TAY` with
+  // `i` in Y, which overwrites the 5 in A that `k` takes next. The setup
+  // of `i` as an index gives it a Y hint, which the pin check refuses, so
+  // `i` falls back to X, where the move is no code at all.
+  const auto c = color(R"(Mov(Imm(5) Reg(A) false) Mov(Reg(X) Pseudo("i" 0) false)
+    Mov(Reg(A) Pseudo("k" 0) false) Mov(Pseudo("i" 0) Reg(A) false) Mov(Reg(A) Reg(Y) false)
+    Mov(IndexedData("t" 0 Y) Reg(A) false) Mov(Pseudo("k" 0) Reg(A) false)
+    Return(true false false false))");
+  CHECK(c.hwreg_assignments == OrderedMap<std::string, std::string>{{"i", "X"}});
 }
 
 TEST_CASE("regalloc: a recorded call pins only with the liveness") {

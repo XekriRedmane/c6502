@@ -99,10 +99,6 @@ Still to do in steps 2 and 3:
   doesn't. redundant_load runs its own dataflow of the operands each
   register mirrors, with a dozen rewrites on it, and hasn't been
   examined for a move yet.
-- A stage for forms before register allocation, such as
-  `Compare(Pseudo, Pseudo)`, which the emitter rejects. Until then the
-  register allocator and `apply_coloring` read registers with
-  `operands_read_index_reg` and `index_reg_dead_before_allocation`.
 - Passes that keep a rule of their own on purpose: short_jumps and
   `sets_up_y` model code size and setups, counter_to_index_reg treats
   `Ret`, `Return`, and the compound atoms as barriers, and
@@ -112,9 +108,51 @@ Still to do in steps 2 and 3:
   branch_value_thread, shift_in_a, and a few other passes, which
   passes/CLAUDE.md warns MSVC miscompiled.
 
+`effects(instr, homes)` in asm_effects.h gives the effects of an
+instruction before register allocation, while its operands still name
+pseudos. `PseudoHomes` gives the homes each pseudo may take, which are
+an absolute byte (`ZP` or `Data`), a frame slot, X, and Y. The result
+is the union of the table's reads and writes over every coloring in
+those homes that the emitter accepts, with the intersection of their
+kills and of the registers N and Z reflect. A `Phi` counts as the
+union of the moves from its arguments, with no kills. The passes
+before allocation (sub1_test_zero_peephole, explicit_index_tests,
+backward_copy_propagation, byte_dce, absorb_zero_load, and
+apply_coloring) call it with the default homes, a byte of memory for
+every pseudo, since the IR is written for that coloring. The asm_liveness
+walks (`a_dead_at` and the others) take the homes as well. The
+register allocator calls it with the homes it has chosen, the frame
+for the names in `frame_names` and an absolute byte for the rest, for
+the writes of X and Y in a candidate's live range and for whether X or
+Y is live where the candidate is defined. Before it pins a pseudo to X
+or Y, it compares the effects of each instruction that names the
+pseudo with and without the pin, and refuses the pin when the
+register's code reads more, writes X, Y, or V differently, or changes
+A, N, Z, or C where one of them is live. For one, `Mov(Reg(X), p)` is
+`TXA; TAY` with `p` in Y, which overwrites A.
+
+cpp/tests/test_asm_effects.cpp proves the stage on the 335 forms of
+`instructions_before_allocation` and `phis` in
+cpp/tests/emitted_forms.h, for each of the 15 choices of homes for
+each of two pseudos, which makes 11,703 choices in all. It colors each
+form in every way the choice permits, with `ZP`, `Data`, and frame
+bytes and X and Y, and proves the 403 colored forms the emitter
+accepts on the symbolic 6502. For each, it checks that every location
+the code changes is among the stage's writes, that every location
+those changes and the memory writes depend on is among its reads, that
+no kill's starting value is used, and that N and Z reflect each
+register the stage names. It also checks that the stage equals its
+definition over those colorings, which shows that the table rejects
+the same colored forms as the emitter. It refutes eight wrong stages,
+such as one that leaves out the Y of a frame slot's `LDY #`, and one
+in which a store of a constant to a pseudo kills A, although `LDX #5`
+with the pseudo in X leaves A alone. The two cases take 4 seconds. The
+proof makes no assumption about memory, as the table's proof of the
+same forms makes none.
+
 `y_peephole` and the register allocator's liveness keep their own
 analyses, and only their questions about instruction effects go to
-the table.
+the table and the stage.
 
 cpp/src/passes/known_state.h gives `KnownStateAnalysis`, which follows
 the constants and symbol bytes in A, X, and Y, which registers are

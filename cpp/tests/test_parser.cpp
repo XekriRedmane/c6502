@@ -239,8 +239,8 @@ TEST_CASE("parser: a pointer converts to long") {
 }
 
 TEST_CASE("parser: a signed char converts to a pointer by sign extension") {
-  // `a` is a parameter, so that no pass learns its sign and drops the
-  // way that extends a negative value.
+  // `a` is a parameter, so that its sign isn't known to any pass, and
+  // the way that extends a negative value stays.
   const std::string text = codegen(
       "int *to_pointer(signed char a) {\n"
       "  return (int *)a;\n"

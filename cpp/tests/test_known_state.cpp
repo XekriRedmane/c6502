@@ -13,8 +13,8 @@
 // every constant in A with each value of C, every compare constant for
 // each register, each flag value, each set of equal registers and of
 // registers N and Z reflect, the symbols' bytes, each constant a
-// register differs from, alone and with the compare or load that Z
-// tests it by, and random states that combine those facts.
+// register differs from, alone and with Z testing the register for that
+// constant, and random states that combine those facts.
 //
 // The refinement is proven the same way, with the branch's condition
 // on the starting flags added to the input condition, and the join by
@@ -65,8 +65,8 @@ const ir::Type_operand kSymLow = ir::ImmLabelLow{.name = "o", .offset = 1};
 const ir::Type_operand kSymHigh = ir::ImmLabelHigh{.name = "o", .offset = 0};
 constexpr Locs kRegLocs[3] = {kLocA, kLocX, kLocY};
 
-// The bit of `KnownState::same` for registers `r` and `s`, numbered as
-// `reg_index` numbers them.
+// Returns the bit of `KnownState::same` for registers `r` and `s`,
+// numbered as `reg_index` numbers them.
 std::uint8_t pair_bit(int r, int s) {
   const int both = (1 << r) | (1 << s);
   return both == 3 ? kSameAX : both == 5 ? kSameAY : kSameXY;
@@ -420,9 +420,10 @@ KnownState random_facts(std::mt19937& rng, const StateNames& symbols, Concrete* 
   }
   s.cmp_k = s.cmp != 0 ? static_cast<std::uint8_t>(cmp_k) : 0;
   if ((m.c == 1 || m.reg[0] == 0xFF) && small(rng) == 0) s.a_ff_if_cc = true;
-  // Constants a register differs from, often 0 and the compare's
-  // constant, which Z tests for, and sometimes more than `Excluded`
-  // holds.
+  // A register sometimes differs from a few constants. Each is 0, the
+  // compare's constant, $FF, or a random byte, since `settle` tests the
+  // set for the first three, and the constants sometimes number more
+  // than `Excluded` holds.
   for (int r = 0; r < 3; ++r) {
     if (small(rng) != 0) continue;
     const int count = 1 + pick(static_cast<int>(kMaxExcluded) + 2);
@@ -439,11 +440,15 @@ KnownState random_facts(std::mt19937& rng, const StateNames& symbols, Concrete* 
 // The input states of the proof, each a state of facts that hold
 // together in some machine state.
 //
-// The compare constants are every k when `every_cmp_k` is set, and a
-// sample of them otherwise. The transfer function only keeps or drops a
-// compare's fact, and makes a new one from the instruction's own
-// constant, so it never reads the k of its input. The refinement reads
-// it, and its proof takes every k.
+// The compare constants, and the constants a register differs from, are
+// every k when `every_cmp_k` is set, and a sample of them otherwise. The
+// transfer function makes a new compare fact from the instruction's own
+// constant. It uses the k of its input only to test it for equality
+// with a register's constant or with a constant the register differs
+// from, and to add it to the constants a register differs from, so the
+// sample serves its proof. The sample holds 0 and $FF,
+// which `settle` tests a register's set for. The refinement reads k in
+// more ways, and its proof takes every k.
 std::vector<KnownState> family(const StateNames& symbols, int random_count, bool every_cmp_k) {
   std::vector<KnownState> out;
   const KnownState top = entry_state();
@@ -494,8 +499,11 @@ std::vector<KnownState> family(const StateNames& symbols, int random_count, bool
   out.push_back(ff);
   ff.reg_ne[0].add(0xFF);
   out.push_back(ff);
-  // A register that differs from k, alone, as Z clear after a compare
-  // with k leaves it, and as Z clear after a load leaves it for 0.
+  // Each register differs from k alone, and with Z testing it for k, as
+  // a `CMP #k` leaves it. It differs from 0 with N and Z reflecting it,
+  // as a load leaves it. Its last state fills its set and ties it to the
+  // next register, which differs from $40, so that merging the two sets
+  // overflows `Excluded`.
   for (int r = 0; r < 3; ++r) {
     for (int k = 0; k < 256; ++k) {
       if (!every_cmp_k && !(k % 37 == 0 || k == 1 || k == 0x7F || k == 0x80 || k == 0xFF)) continue;
@@ -703,9 +711,10 @@ std::vector<std::pair<KnownState, KnownState>> join_pairs(const StateNames& symb
     const KnownState s = random_facts(rng, symbols);
     Concrete drawn;
     KnownState t = random_facts(rng, symbols, &drawn);
-    // The second state differs from some of the constants the first
-    // gives, or from those the first differs from, where its own machine
-    // state allows.
+    // In some registers, the second state differs from the constant the
+    // first gives the register and from the constants the register
+    // differs from in the first, except a constant that the second
+    // state's drawn machine holds in the register.
     for (int r = 0; r < 3; ++r) {
       if (!coin(rng)) continue;
       Excluded from = s.reg_ne[r];
@@ -988,7 +997,8 @@ TEST_CASE("known_state: the proof refutes wrong transfer functions, refinements,
   CHECK(!prove_join(
              [&](const KnownState& s, const KnownState& t) {
                // Keeps the constants the second way's register differs
-               // from, one of which the first way's register holds.
+               // from, which can include the one the first way's register
+               // holds.
                KnownState j = join(s, t, table);
                if (j.reached && s.reached && t.reached) {
                  for (int r = 0; r < 3; ++r) {
@@ -1709,7 +1719,8 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
   CHECK(!prove_memory_join(
              [&](const KnownState& s, const KnownState& t) {
                // Keeps the constants a byte differs from on the second
-               // way, one of which the byte holds on the first.
+               // way, which can include the one the byte holds on the
+               // first.
                KnownState j = join(s, t, table);
                if (!j.reached) return j;
                for (MemFact& h : j.mem) {
@@ -1845,11 +1856,11 @@ TEST_CASE("known_state: a chain of compares that falls through leaves the byte d
   REQUIRE(find_fact(s, m, a.names()) != nullptr);
   CHECK(find_fact(s, m, a.names())->ne.contains(1));
   CHECK(find_fact(s, m, a.names())->ne.contains(2));
-  // A compare with 1 again finds Z clear.
+  // A compare with 1 again leaves Z clear.
   const KnownState again = a.step(ir::Compare{.left = kA, .right = ir::Imm{.value = 1}}, s);
   CHECK(again.z == 0);
   CHECK(!refine(again, ir::EQ{}, true, a.names()).reached);
-  // At `.one`, m is 1 on the way from the branch and differs from 1 and
+  // At `one`, m is 1 on the way from the branch and differs from 1 and
   // 2 on the way that falls in, so only m != 2 is known.
   const MemFact* at_one = find_fact(a.before(7), m, a.names());
   REQUIRE(at_one != nullptr);

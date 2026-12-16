@@ -90,10 +90,11 @@ inline constexpr std::uint8_t kCarryBit7 = 2;
 // that falls through adds one for each compare.
 inline constexpr std::size_t kMaxExcluded = 7;
 
-// The constants a byte whose value isn't known is known to differ from,
-// as the way where Z is clear after a `CMP #k` or a load leaves them, in
-// increasing order. Adding one to a full set drops the largest, which
-// loses a fact and never makes a wrong one.
+// The constants that a byte whose value isn't known differs from, in
+// increasing order. On the way where Z is clear, the byte differs from
+// k after a `CMP #k` of it, and from 0 after an instruction whose N and
+// Z reflect it. Adding one to a full set drops the largest, which loses
+// a fact and never makes a wrong one.
 struct Excluded {
   std::array<std::uint8_t, kMaxExcluded> values{};
   std::uint8_t count = 0;
@@ -132,8 +133,8 @@ struct MemFact {
   // The facts with the same class, when it isn't 0, are of bytes that
   // hold the same value.
   std::uint8_t cls = 0;
-  // The constants the byte differs from, which is empty when `value` is
-  // a constant.
+  // The constants the byte differs from. The set is empty when `value`
+  // is a constant.
   Excluded ne;
 
   bool operator==(const MemFact&) const = default;
@@ -147,8 +148,8 @@ struct KnownState {
   bool reached = false;
   // The bytes A, X, and Y hold, indexed by `reg_index`.
   std::array<KnownByte, 3> reg = {kUnknownByte, kUnknownByte, kUnknownByte};
-  // The constants A, X, and Y differ from, indexed by `reg_index`, which
-  // is empty for a register that holds a constant.
+  // The constants A, X, and Y differ from, indexed by `reg_index`. The
+  // set of a register that holds a constant is empty.
   std::array<Excluded, 3> reg_ne{};
   // The pairs of registers that hold the same value, as `kSameAX`,
   // `kSameAY`, and `kSameXY`.

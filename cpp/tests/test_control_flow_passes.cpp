@@ -255,8 +255,8 @@ TEST_CASE("branch_value_thread leaves a way into a keep loop on the loop's label
 
 TEST_CASE("branch_value_thread sends the way a branch falls through past a test it decides") {
   // Where the `BEQ .t` falls through, A is 0 after the `LDA #0`, so the
-  // `BEQ .z` is taken, and the `JMP .z` leaves the code between the two
-  // branches unreachable.
+  // `BEQ .z` is taken, and the `JMP .z` leaves the `LDA #0` and the
+  // `BEQ .z` unreachable.
   const auto in = function(R"(
     Mov(Data("b" 0) Reg(A) false) Compare(Reg(A) Imm(1)) Branch(EQ ".t")
     Mov(Imm(0) Reg(A) false) Branch(EQ ".z") Label(".t") Mov(Imm(5) Reg(A) false)

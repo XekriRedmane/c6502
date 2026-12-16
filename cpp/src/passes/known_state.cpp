@@ -355,8 +355,10 @@ bool settle_registers(KnownState& s) {
   if (s.cmp == 0) {
     s.cmp_k = 0;
   }
-  // Z is clear if a register it reflects differs from the value Z tests
-  // it for, and when Z is clear, each such register differs from it.
+  // Z tests a register that N and Z reflect for 0, and a compared
+  // register for `cmp_k`. Z is clear when such a register differs from
+  // the value Z tests it for, and when Z is clear, each such register
+  // differs from that value.
   for (int i = 0; i < 3; ++i) {
     const Excluded& ne = s.reg_ne[i];
     if ((((s.nz & kRegs[i]) != 0 && ne.contains(0)) || ((s.cmp & kRegs[i]) != 0 && ne.contains(s.cmp_k))) &&
@@ -399,7 +401,9 @@ bool settle_registers(KnownState& s) {
       s.a_ff_if_cc = false;
     }
   }
-  // A register's constant says everything its differences would.
+  // A register that holds a constant differs from every other constant,
+  // so its set is cleared, and a set that holds the constant itself
+  // makes the state unreachable.
   for (int i = 0; i < 3; ++i) {
     if (is_constant(s.reg[i])) {
       if (s.reg_ne[i].contains(s.reg[i])) {
@@ -556,7 +560,9 @@ bool settle_memory(KnownState& s, const StateNames& names) {
       }
       v.ne = Excluded{};
     } else if (v.nz) {
-      // As for the registers in `settle_registers`.
+      // Z is clear when a byte that N and Z reflect differs from 0, and
+      // the byte differs from 0 when Z is clear, as for a register in
+      // `settle_registers`.
       if (v.ne.contains(0) && !set_flag(s.z, 0)) {
         return false;
       }

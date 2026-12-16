@@ -10,11 +10,11 @@
 // new target when A, N, Z, and C each hold there what they hold on the
 // edge, or are dead there.
 //
-// The walk writes no memory and none of X, Y, and V, so a register or
-// flag holds the same value at both points when the two states give it
-// the same constant, or tie it the same way to the same byte of memory
-// or to X or Y. The byte is the same at both points, since neither its
-// address nor its value changes.
+// The instructions the walk passes over write no memory and none of X,
+// Y, and V, so a register or flag holds the same value at both points
+// when the two states give it the same constant, or tie it the same way
+// to the same byte of memory or to X or Y. That byte is the same at both
+// points, since neither its address nor its value changes.
 //
 // The labels it adds are numbered across the program, since the sim's
 // assembler rejects one name in two functions.
@@ -155,14 +155,16 @@ bool equivalent(Instrs instrs, const LabelMap& labels, std::size_t i, const Know
 // state `start` that it may retarget to. The point comes after a branch
 // the walk decided. A point before one only skips instructions that
 // recompute what the edge already holds, which saves a few cycles and
-// changes the shape of the code at the target. In fuzz/stmts92.c,
+// changes the shape of the code at the target. In golden/fuzz/stmts92.c,
 // skipping a `TXA` at the join of a conditional kept `join_store` from
 // merging the stores of its two arms, which cost 46 bytes.
 //
-// A `keep` loop's start and continue labels mark it for the linker, so
-// a way into the loop has to go through one of them. Once the walk has
-// passed such a label, the point it returns is just after a label of
-// the same loop.
+// `keep_loops` finds a `keep` loop again from its start and continue
+// labels, and `check_anchors` throws when a function loses all of them,
+// so a way into the loop that this pass makes goes to one of them. Once
+// the walk has passed such a label, it returns only a point just after
+// a label of that loop, and once it has passed labels of two loops, it
+// returns no point.
 std::optional<std::size_t> new_target(Instrs instrs, const LabelMap& labels, const KnownStateAnalysis& known,
                                       const KnownState& start, std::size_t at) {
   KnownState state = start;
@@ -231,11 +233,12 @@ std::optional<std::size_t> new_target(Instrs instrs, const LabelMap& labels, con
 // through, when the walk from the instruction after it decides a test,
 // and the labels that end the code the branch falls into include the
 // branch's target. A `JMP` after the branch then leaves that code
-// unreachable, and `branch_invert` folds the branch and the `JMP` into
-// one branch on the opposite condition. In fuzz/calls34.c, the way out
-// of a `&&` that stores 1 was sent past the test of the 1 first, and the
-// way that stores 0 fell through into its test, which no other rewrite
-// of this pass reaches.
+// unreachable, `unreachable_drop` drops it, and `branch_invert` folds
+// the branch and the `JMP` into one branch on the opposite condition.
+// In golden/fuzz/calls34.c, the way out of a `&&` that stores 1 was
+// sent past the test of the 1 first, and the way that stores 0 fell
+// through into its test. No other rewrite of this pass reaches a way
+// that falls through.
 std::optional<std::size_t> fall_target(Instrs instrs, const LabelMap& labels, const KnownStateAnalysis& known,
                                        std::size_t k) {
   const auto* br = as<ir::Branch>(instrs[k]);

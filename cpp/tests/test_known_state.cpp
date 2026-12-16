@@ -12,8 +12,9 @@
 // the constant false. The family holds every constant in each register,
 // every constant in A with each value of C, every compare constant for
 // each register, each flag value, each set of equal registers and of
-// registers N and Z reflect, the symbols' bytes, and random states
-// that combine those facts.
+// registers N and Z reflect, the symbols' bytes, each constant a
+// register differs from, alone and with the compare or load that Z
+// tests it by, and random states that combine those facts.
 //
 // The refinement is proven the same way, with the branch's condition
 // on the starting flags added to the input condition, and the join by
@@ -63,6 +64,13 @@ const ir::Type_operand kY = ir::Reg{.reg = ir::Y{}};
 const ir::Type_operand kSymLow = ir::ImmLabelLow{.name = "o", .offset = 1};
 const ir::Type_operand kSymHigh = ir::ImmLabelHigh{.name = "o", .offset = 0};
 constexpr Locs kRegLocs[3] = {kLocA, kLocX, kLocY};
+
+// The bit of `KnownState::same` for registers `r` and `s`, numbered as
+// `reg_index` numbers them.
+std::uint8_t pair_bit(int r, int s) {
+  const int both = (1 << r) | (1 << s);
+  return both == 3 ? kSameAX : both == 5 ? kSameAY : kSameXY;
+}
 
 // The registers and flags of one state of the symbolic machine.
 struct Bits {
@@ -150,7 +158,9 @@ struct Fact {
     kMemNz,
     kMemCarry,
     kMemZeroIfCc,
-    kMemSame
+    kMemSame,
+    kRegNe,
+    kMemNe
   } kind;
   int which = 0;
   int other = 0;
@@ -180,6 +190,10 @@ std::string fact_name(const Fact& f) {
       return "A = $FF if C is clear";
     case Fact::kMemSame:
       return byte(f.byte) + " == " + byte(f.other_byte);
+    case Fact::kMemNe:
+      return byte(f.byte) + " != " + std::to_string(f.value);
+    case Fact::kRegNe:
+      return std::string(regs[f.which]) + " != " + std::to_string(f.value);
     case Fact::kUnreached:
       return "unreached";
     case Fact::kReg:
@@ -209,6 +223,13 @@ std::vector<Fact> facts(const KnownState& s, const Bits& b, const StateNames& sy
     if (k == kUnknownByte) continue;
     const int value = k < 256 ? k : symbol_value(symbols.operand(k));
     out.push_back({.kind = Fact::kReg, .which = r, .value = value, .holds = byte_is(b.reg[r], value)});
+  }
+  for (int r = 0; r < 3; ++r) {
+    const Excluded& ne = s.reg_ne[r];
+    for (std::size_t i = 0; i < ne.count; ++i) {
+      out.push_back(
+          {.kind = Fact::kRegNe, .which = r, .value = ne.values[i], .holds = d.not_(byte_is(b.reg[r], ne.values[i]))});
+    }
   }
   const struct {
     std::uint8_t bit;
@@ -314,11 +335,19 @@ std::string describe(const KnownState& s, const StateNames& symbols) {
          " c=" + std::to_string(s.c) + " v=" + std::to_string(s.v) + " nz=" + std::to_string(s.nz) +
          " cmp=" + std::to_string(s.cmp) + "/" + std::to_string(s.cmp_k);
   if (s.a_ff_if_cc) out += " A=$FF if C clear";
+  const auto differs = [](const Excluded& ne) {
+    std::string text;
+    for (std::size_t i = 0; i < ne.count; ++i) text += " !=" + std::to_string(ne.values[i]);
+    return text;
+  };
+  for (int r = 0; r < 3; ++r) {
+    if (!s.reg_ne[r].empty()) out += std::string(" ") + names[r] + differs(s.reg_ne[r]);
+  }
   for (const MemFact& f : s.mem) {
     out += " [" + c6502::asdl::dump(symbols.loc(f.loc).op) + " v=" + std::to_string(f.value) +
            " regs=" + std::to_string(f.regs) +
            " nz=" + std::to_string(f.nz) + " carry=" + std::to_string(f.carry) +
-           " zcc=" + std::to_string(f.zero_if_cc) + " cls=" + std::to_string(f.cls) + "]";
+           " zcc=" + std::to_string(f.zero_if_cc) + " cls=" + std::to_string(f.cls) + differs(f.ne) + "]";
   }
   return out;
 }
@@ -391,6 +420,18 @@ KnownState random_facts(std::mt19937& rng, const StateNames& symbols, Concrete* 
   }
   s.cmp_k = s.cmp != 0 ? static_cast<std::uint8_t>(cmp_k) : 0;
   if ((m.c == 1 || m.reg[0] == 0xFF) && small(rng) == 0) s.a_ff_if_cc = true;
+  // Constants a register differs from, often 0 and the compare's
+  // constant, which Z tests for, and sometimes more than `Excluded`
+  // holds.
+  for (int r = 0; r < 3; ++r) {
+    if (small(rng) != 0) continue;
+    const int count = 1 + pick(static_cast<int>(kMaxExcluded) + 2);
+    for (int i = 0; i < count; ++i) {
+      const int choice = pick(4);
+      const int k = choice == 0 ? 0 : choice == 1 ? cmp_k : choice == 2 ? 0xFF : byte(rng);
+      if (k != m.reg[r]) s.reg_ne[r].add(k);
+    }
+  }
   if (drawn != nullptr) *drawn = m;
   return s;
 }
@@ -451,6 +492,30 @@ std::vector<KnownState> family(const StateNames& symbols, int random_count, bool
   KnownState ff = top;
   ff.a_ff_if_cc = true;
   out.push_back(ff);
+  ff.reg_ne[0].add(0xFF);
+  out.push_back(ff);
+  // A register that differs from k, alone, as Z clear after a compare
+  // with k leaves it, and as Z clear after a load leaves it for 0.
+  for (int r = 0; r < 3; ++r) {
+    for (int k = 0; k < 256; ++k) {
+      if (!every_cmp_k && !(k % 37 == 0 || k == 1 || k == 0x7F || k == 0x80 || k == 0xFF)) continue;
+      KnownState s = top;
+      s.reg_ne[r].add(k);
+      out.push_back(s);
+      s.cmp = kRegLocs[r];
+      s.cmp_k = static_cast<std::uint8_t>(k);
+      out.push_back(s);
+    }
+    KnownState s = top;
+    s.reg_ne[r].add(0);
+    s.nz = kRegLocs[r];
+    out.push_back(s);
+    s = top;
+    for (int k = 1; k <= static_cast<int>(kMaxExcluded); ++k) s.reg_ne[r].add(k);
+    s.reg_ne[(r + 1) % 3].add(0x40);
+    s.same = pair_bit(r, (r + 1) % 3);
+    out.push_back(s);
+  }
   std::mt19937 rng(6502);
   for (int i = 0; i < random_count; ++i) out.push_back(random_facts(rng, symbols));
   return out;
@@ -636,7 +701,19 @@ std::vector<std::pair<KnownState, KnownState>> join_pairs(const StateNames& symb
   std::uniform_int_distribution<int> coin(0, 1);
   for (int i = 0; i < count; ++i) {
     const KnownState s = random_facts(rng, symbols);
-    KnownState t = random_facts(rng, symbols);
+    Concrete drawn;
+    KnownState t = random_facts(rng, symbols, &drawn);
+    // The second state differs from some of the constants the first
+    // gives, or from those the first differs from, where its own machine
+    // state allows.
+    for (int r = 0; r < 3; ++r) {
+      if (!coin(rng)) continue;
+      Excluded from = s.reg_ne[r];
+      if (s.reg[r] >= 0 && s.reg[r] < 256) from.add(s.reg[r]);
+      for (std::size_t v = 0; v < from.count; ++v) {
+        if (from.values[v] != drawn.reg[r]) t.reg_ne[r].add(from.values[v]);
+      }
+    }
     if (coin(rng)) t.reg = s.reg;
     if (coin(rng)) t.same = s.same;
     if (coin(rng)) {
@@ -816,6 +893,35 @@ TEST_CASE("known_state: the proof refutes wrong transfer functions, refinements,
          }
          return t;
        }},
+      {"takes N to be A < k for a CMP #k, where N is bit 7 of A - k",
+       [](const auto& i) {
+         const auto* c = c6502::asdl::as<ir::Compare>(i);
+         return c != nullptr && c->left == kA && c6502::asdl::isa<ir::Imm>(c->right);
+       },
+       [](const auto& i, const KnownState& s, StateNames& sy) {
+         KnownState t = transfer(i, s, sy);
+         if (s.reg[0] >= 0 && s.reg[0] < 256) {
+           t.n = static_cast<std::int8_t>(s.reg[0] < std::get<ir::Imm>(std::get<ir::Compare>(i).right).value);
+         }
+         return t;
+       }},
+      {"keeps the constants X differs from across an INX",
+       [](const auto& i) {
+         const auto* inc = c6502::asdl::as<ir::Inc>(i);
+         return inc != nullptr && inc->dst == kX;
+       },
+       [](const auto& i, const KnownState& s, StateNames& sy) {
+         KnownState t = transfer(i, s, sy);
+         if (t.reached) t.reg_ne[1] = s.reg_ne[1];
+         return t;
+       }},
+      {"keeps the constants A differs from across a load of A",
+       [](const auto& i) { return is_mov(i, [](const ir::Mov& m) { return m.dst == kA && loc_of(m.src) == 0; }); },
+       [](const auto& i, const KnownState& s, StateNames& sy) {
+         KnownState t = transfer(i, s, sy);
+         if (t.reached) t.reg_ne[0] = s.reg_ne[0];
+         return t;
+       }},
       {"takes the carry out of LSR A from bit 7",
        [](const auto& i) {
          const auto* l = c6502::asdl::as<ir::LogicalShiftRight>(i);
@@ -856,11 +962,39 @@ TEST_CASE("known_state: the proof refutes wrong transfer functions, refinements,
              },
              inputs, &checked)
              .empty());
+  CHECK(!prove_refine(
+             [&](const KnownState& s, const ir::Type_condition& cond, bool taken) {
+               // Takes a register a compare tested to differ from the
+               // compared value on the way where Z is set.
+               KnownState t = refine(s, cond, taken, table);
+               if (t.reached && c6502::asdl::isa<ir::EQ>(cond) && taken) {
+                 for (int r = 0; r < 3; ++r) {
+                   if ((s.cmp & kRegLocs[r]) != 0) t.reg_ne[r].add(s.cmp_k);
+                 }
+               }
+               return t;
+             },
+             inputs, &checked)
+             .empty());
   CHECK(!prove_join(
              [&](const KnownState& s, const KnownState& t) {
                // Keeps the first state's A.
                KnownState j = join(s, t, table);
                if (j.reached && s.reached) j.reg[0] = s.reg[0];
+               return j;
+             },
+             join_pairs(table, 300))
+             .empty());
+  CHECK(!prove_join(
+             [&](const KnownState& s, const KnownState& t) {
+               // Keeps the constants the second way's register differs
+               // from, one of which the first way's register holds.
+               KnownState j = join(s, t, table);
+               if (j.reached && s.reached && t.reached) {
+                 for (int r = 0; r < 3; ++r) {
+                   if (j.reg[r] == kUnknownByte) j.reg_ne[r] = t.reg_ne[r];
+                 }
+               }
                return j;
              },
              join_pairs(table, 300))
@@ -1040,6 +1174,10 @@ std::vector<Fact> memory_facts(const KnownState& s, const Bits& b, const ByteOf&
     if (f.zero_if_cc) {
       out.push_back({.kind = Fact::kMemZeroIfCc, .holds = d.or_(b.c, byte_is(v, 0)), .byte = op});
     }
+    for (std::size_t k = 0; k < f.ne.count; ++k) {
+      out.push_back(
+          {.kind = Fact::kMemNe, .value = f.ne.values[k], .holds = d.not_(byte_is(v, f.ne.values[k])), .byte = op});
+    }
     for (std::size_t j = i + 1; j < s.mem.size(); ++j) {
       const MemFact& g = s.mem[j];
       if (f.cls != 0 && g.cls == f.cls) {
@@ -1182,6 +1320,14 @@ KnownState random_memory_facts(std::mt19937& rng, const StateNames& symbols, con
       }
     }
     if ((c.c == 1 || v == 0) && coin(rng)) f.zero_if_cc = true;
+    if (pick(3) == 0) {
+      const int ne_count = 1 + pick(3);
+      for (int n = 0; n < ne_count; ++n) {
+        const int choice = pick(3);
+        const int other = choice == 0 ? 0 : choice == 1 ? c.reg[pick(3)] : pick(256);
+        if (other != v) f.ne.add(other);
+      }
+    }
     if (coin(rng)) {
       auto it = std::find(distinct.begin(), distinct.end(), v);
       if (it == distinct.end()) {
@@ -1224,6 +1370,18 @@ std::vector<KnownState> memory_family(const StateNames& symbols, int random_coun
     out.push_back(std::move(s));
     s = top;
     s.mem.push_back(MemFact{.loc = loc, .zero_if_cc = true});
+    out.push_back(s);
+    s.mem.back().ne.add(0);
+    out.push_back(s);
+    for (const int k : {0, 1, 0x80, 0xFF}) {
+      s = top;
+      s.mem.push_back(MemFact{.loc = loc});
+      s.mem.back().ne.add(k);
+      out.push_back(s);
+    }
+    s.mem.back().ne = Excluded{};
+    s.mem.back().ne.add(0);
+    s.mem.back().nz = true;
     out.push_back(std::move(s));
   }
   for (std::size_t i = 0; i < bytes.size(); ++i) {
@@ -1327,6 +1485,11 @@ std::vector<std::pair<KnownState, KnownState>> memory_join_pairs(const StateName
       if (coin(rng)) {
         std::erase_if(t.mem, [&](const MemFact& g) { return g.loc == f.loc; });
         t.mem.push_back(f);
+      } else if (f.value >= 0 && f.value < 256 && coin(rng)) {
+        // The byte differs from the constant the first state gives it.
+        std::erase_if(t.mem, [&](const MemFact& g) { return g.loc == f.loc; });
+        t.mem.push_back(MemFact{.loc = f.loc});
+        t.mem.back().ne.add(f.value);
       }
     }
     t = settled(t);
@@ -1439,6 +1602,18 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
          if (t.reached) t.mem.push_back(MemFact{.loc = fact_id(sy, frame3), .nz = true});
          return t;
        }},
+      {"keeps m != k across a store of X to m",
+       [&](const auto& i) { return is_mov(i, [&](const ir::Mov& m) { return m.src == kX && m.dst == m1; }); },
+       keeping(m1, [](const MemFact& old, MemFact& f) { f.ne = old.ne; })},
+      {"keeps m != k across a store through (zp),Y, which may point at m",
+       [&](const auto& i) { return is_mov(i, [&](const ir::Mov& m) { return m.dst == pointed; }); },
+       keeping(m1, [](const MemFact& old, MemFact& f) { f.ne = old.ne; })},
+      {"keeps m != k across an INC m",
+       [&](const auto& i) {
+         const auto* inc = c6502::asdl::as<ir::Inc>(i);
+         return inc != nullptr && inc->dst == m1;
+       },
+       keeping(m1, [](const MemFact& old, MemFact& f) { f.ne = old.ne; })},
       {"keeps m = 0 if C is clear across a CLC",
        [](const auto& i) { return c6502::asdl::isa<ir::ClearCarry>(i); },
        keeping(m1, [](const MemFact& old, MemFact& f) { f.zero_if_cc = old.zero_if_cc; })},
@@ -1508,11 +1683,40 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
              },
              inputs)
              .empty());
+  CHECK(!prove_memory_refine(
+             [&](const KnownState& s, const ir::Type_condition& cond, bool taken) {
+               // Takes the bytes N and Z came from to differ from 0 on the
+               // way where Z is set.
+               KnownState t = refine(s, cond, taken, table);
+               if (t.reached && c6502::asdl::isa<ir::EQ>(cond) && taken) {
+                 for (MemFact& f : t.mem) {
+                   if (f.nz) f.ne.add(0);
+                 }
+               }
+               return t;
+             },
+             inputs)
+             .empty());
   CHECK(!prove_memory_join(
              [&](const KnownState& s, const KnownState& t) {
                // Keeps the first state's facts about memory.
                KnownState j = join(s, t, table);
                if (j.reached) j.mem = s.mem;
+               return j;
+             },
+             memory_join_pairs(table, 300))
+             .empty());
+  CHECK(!prove_memory_join(
+             [&](const KnownState& s, const KnownState& t) {
+               // Keeps the constants a byte differs from on the second
+               // way, one of which the byte holds on the first.
+               KnownState j = join(s, t, table);
+               if (!j.reached) return j;
+               for (MemFact& h : j.mem) {
+                 for (const MemFact& g : t.mem) {
+                   if (g.loc == h.loc && h.value == kUnknownByte) h.ne = g.ne;
+                 }
+               }
                return j;
              },
              memory_join_pairs(table, 300))
@@ -1616,6 +1820,44 @@ TEST_CASE("known_state: the way where SBC #0 clears C has the byte A held at 0")
   CHECK(a.constant(a.before(3), kLocA) == 0xFF);
   CHECK(!a.mem_value(a.taken(2), m));
   CHECK(!a.constant(a.taken(2), kLocA));
+}
+
+TEST_CASE("known_state: a chain of compares that falls through leaves the byte differing from each constant") {
+  const ir::Type_operand m = ir::Data{.name = "m", .offset = 0};
+  const std::vector<ir::Type_instruction> body = parse_body({
+      ir::Mov{.src = m, .dst = kA},                              // 0
+      ir::Compare{.left = kA, .right = ir::Imm{.value = 1}},     // 1
+      ir::Branch{.cond = ir::EQ{}, .target = "one"},             // 2
+      ir::Compare{.left = kA, .right = ir::Imm{.value = 2}},     // 3
+      ir::Branch{.cond = ir::EQ{}, .target = "two"},             // 4
+      ir::Mov{.src = ir::Imm{.value = 9}, .dst = kX},            // 5
+      ir::Label{.name = "one"},                                  // 6
+      ir::Mov{.src = m, .dst = kA},                              // 7
+      ir::Compare{.left = kA, .right = ir::Imm{.value = 2}},     // 8
+      ir::Branch{.cond = ir::EQ{}, .target = "two"},             // 9
+      ir::Label{.name = "two"},                                  // 10
+      ir::Return{},                                              // 11
+  });
+  const KnownStateAnalysis a(body, memory_options());
+  const KnownState& s = a.before(5);
+  CHECK(s.reg_ne[0].contains(1));
+  CHECK(s.reg_ne[0].contains(2));
+  REQUIRE(find_fact(s, m, a.names()) != nullptr);
+  CHECK(find_fact(s, m, a.names())->ne.contains(1));
+  CHECK(find_fact(s, m, a.names())->ne.contains(2));
+  // A compare with 1 again finds Z clear.
+  const KnownState again = a.step(ir::Compare{.left = kA, .right = ir::Imm{.value = 1}}, s);
+  CHECK(again.z == 0);
+  CHECK(!refine(again, ir::EQ{}, true, a.names()).reached);
+  // At `.one`, m is 1 on the way from the branch and differs from 1 and
+  // 2 on the way that falls in, so only m != 2 is known.
+  const MemFact* at_one = find_fact(a.before(7), m, a.names());
+  REQUIRE(at_one != nullptr);
+  CHECK(at_one->ne.contains(2));
+  CHECK(!at_one->ne.contains(1));
+  // The compare with 2 there leaves Z clear, which decides the branch.
+  CHECK(a.after(8).z == 0);
+  CHECK(!a.taken(9).reached);
 }
 
 TEST_CASE("known_state: a volatile access keeps no fact about the byte") {

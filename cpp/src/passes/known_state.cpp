@@ -36,6 +36,55 @@ KnownByte StateNames::find(const ir::Type_operand& op) const {
 
 int reg_index(Locs reg) { return reg == kLocA ? 0 : reg == kLocX ? 1 : 2; }
 
+bool Excluded::contains(int k) const {
+  const std::uint8_t* end = values.data() + count;
+  return std::find(values.data(), end, static_cast<std::uint8_t>(k)) != end;
+}
+
+void Excluded::add(int k) {
+  const auto v = static_cast<std::uint8_t>(k);
+  std::uint8_t* end = values.data() + count;
+  std::uint8_t* at = std::lower_bound(values.data(), end, v);
+  if (at != end && *at == v) {
+    return;
+  }
+  if (count == kMaxExcluded) {
+    if (at == end) {
+      return;
+    }
+    --end;
+  } else {
+    ++count;
+  }
+  std::copy_backward(at, end, end + 1);
+  *at = v;
+}
+
+void Excluded::add(const Excluded& other) {
+  for (std::size_t i = 0; i < other.count; ++i) {
+    add(other.values[i]);
+  }
+}
+
+void Excluded::remove(int k) {
+  std::uint8_t* end = values.data() + count;
+  std::uint8_t* at = std::find(values.data(), end, static_cast<std::uint8_t>(k));
+  if (at != end) {
+    std::copy(at + 1, end, at);
+    values[--count] = 0;
+  }
+}
+
+void Excluded::keep_common(const Excluded& other) {
+  Excluded out;
+  for (std::size_t i = 0; i < count; ++i) {
+    if (other.contains(values[i])) {
+      out.values[out.count++] = values[i];
+    }
+  }
+  *this = out;
+}
+
 namespace {
 
 constexpr Locs kRegs[3] = {kLocA, kLocX, kLocY};
@@ -195,6 +244,7 @@ void forget(KnownState& s, Locs w) {
       continue;
     }
     s.reg[reg_index(r)] = kUnknownByte;
+    s.reg_ne[reg_index(r)] = Excluded{};
     for (const Locs o : kRegs) {
       if (o != r) {
         s.same &= static_cast<std::uint8_t>(~pair(r, o));
@@ -270,6 +320,8 @@ bool settle_registers(KnownState& s) {
         KnownByte& bi = s.reg[i];
         KnownByte& bj = s.reg[j];
         if ((s.same & p) != 0) {
+          s.reg_ne[i].add(s.reg_ne[j]);
+          s.reg_ne[j] = s.reg_ne[i];
           if (bi == kUnknownByte) {
             bi = bj;
           } else if (bj == kUnknownByte) {
@@ -303,6 +355,25 @@ bool settle_registers(KnownState& s) {
   if (s.cmp == 0) {
     s.cmp_k = 0;
   }
+  // Z is clear if a register it reflects differs from the value Z tests
+  // it for, and when Z is clear, each such register differs from it.
+  for (int i = 0; i < 3; ++i) {
+    const Excluded& ne = s.reg_ne[i];
+    if ((((s.nz & kRegs[i]) != 0 && ne.contains(0)) || ((s.cmp & kRegs[i]) != 0 && ne.contains(s.cmp_k))) &&
+        !set_flag(s.z, 0)) {
+      return false;
+    }
+  }
+  if (s.z == 0) {
+    for (int i = 0; i < 3; ++i) {
+      if ((s.nz & kRegs[i]) != 0) {
+        s.reg_ne[i].add(0);
+      }
+      if ((s.cmp & kRegs[i]) != 0) {
+        s.reg_ne[i].add(s.cmp_k);
+      }
+    }
+  }
   for (int i = 0; i < 3; ++i) {
     const KnownByte b = s.reg[i];
     if (!is_constant(b)) {
@@ -321,11 +392,20 @@ bool settle_registers(KnownState& s) {
     if (s.c == 0 && !merge_value(a, 0xFF)) {
       return false;
     }
-    if (is_constant(a) && a != 0xFF && !set_flag(s.c, 1)) {
+    if (((is_constant(a) && a != 0xFF) || s.reg_ne[0].contains(0xFF)) && !set_flag(s.c, 1)) {
       return false;
     }
     if (s.c == 1 || a == 0xFF) {
       s.a_ff_if_cc = false;
+    }
+  }
+  // A register's constant says everything its differences would.
+  for (int i = 0; i < 3; ++i) {
+    if (is_constant(s.reg[i])) {
+      if (s.reg_ne[i].contains(s.reg[i])) {
+        return false;
+      }
+      s.reg_ne[i] = Excluded{};
     }
   }
   return true;
@@ -339,6 +419,7 @@ struct ClassValue {
   std::uint8_t carry = 0;
   bool carry_mixed = false;
   bool zero_if_cc = false;
+  Excluded ne;
   std::size_t size = 0;
 };
 
@@ -404,6 +485,7 @@ bool settle_memory(KnownState& s, const StateNames& names) {
     v.regs |= f.regs;
     v.nz = v.nz || f.nz;
     v.zero_if_cc = v.zero_if_cc || f.zero_if_cc;
+    v.ne.add(f.ne);
     if (f.carry != 0) {
       if (v.carry == 0) {
         v.carry = f.carry;
@@ -448,6 +530,11 @@ bool settle_memory(KnownState& s, const StateNames& names) {
     if (v.nz) {
       s.nz |= v.regs;
     }
+    for (int r = 0; r < 3; ++r) {
+      if ((v.regs & kRegs[r]) != 0) {
+        v.ne.add(s.reg_ne[r]);
+      }
+    }
     if (v.carry_mixed) {
       v.carry = 0;
     }
@@ -456,11 +543,30 @@ bool settle_memory(KnownState& s, const StateNames& names) {
       if (s.c == 0 && !merge_value(v.value, 0)) {
         return false;
       }
-      if (is_constant(v.value) && v.value != 0 && !set_flag(s.c, 1)) {
+      if (((is_constant(v.value) && v.value != 0) || v.ne.contains(0)) && !set_flag(s.c, 1)) {
         return false;
       }
       if (s.c == 1 || v.value == 0) {
         v.zero_if_cc = false;
+      }
+    }
+    if (is_constant(v.value)) {
+      if (v.ne.contains(v.value)) {
+        return false;
+      }
+      v.ne = Excluded{};
+    } else if (v.nz) {
+      // As for the registers in `settle_registers`.
+      if (v.ne.contains(0) && !set_flag(s.z, 0)) {
+        return false;
+      }
+      if (s.z == 0) {
+        v.ne.add(0);
+      }
+    }
+    for (int r = 0; r < 3; ++r) {
+      if ((v.regs & kRegs[r]) != 0) {
+        s.reg_ne[r].add(v.ne);
       }
     }
     if (is_constant(v.value)) {
@@ -477,7 +583,8 @@ bool settle_memory(KnownState& s, const StateNames& names) {
   for (std::size_t i = 0; i < n; ++i) {
     const std::size_t r = root(i);
     const ClassValue& v = values[r];
-    if (v.size == 1 && v.value == kUnknownByte && v.regs == 0 && !v.nz && v.carry == 0 && !v.zero_if_cc) {
+    if (v.size == 1 && v.value == kUnknownByte && v.regs == 0 && !v.nz && v.carry == 0 && !v.zero_if_cc &&
+        v.ne.empty()) {
       continue;
     }
     MemFact f = mem[i];
@@ -486,6 +593,7 @@ bool settle_memory(KnownState& s, const StateNames& names) {
     f.nz = v.nz;
     f.carry = v.carry;
     f.zero_if_cc = v.zero_if_cc;
+    f.ne = v.ne;
     kept.emplace_back(f, r);
   }
   std::sort(kept.begin(), kept.end(), [&](const auto& a, const auto& b) {
@@ -858,6 +966,7 @@ void add_compare(KnownState& out, const ir::Compare& c, const KnownState& s,
   out.cmp_k = static_cast<std::uint8_t>(*k);
   if (const std::optional<int> v = constant_of(s, r)) {
     out.c = static_cast<std::int8_t>(*v >= *k);
+    out.n = static_cast<std::int8_t>(((*v - *k) & 0x80) != 0);
   }
 }
 
@@ -1092,6 +1201,27 @@ KnownState refine(const KnownState& s, const ir::Type_condition& cond, bool take
   return settle(std::move(out), names);
 }
 
+namespace {
+
+// Returns the constants a byte differs from on both ways into a join,
+// where it holds `a` and differs from `a_ne` on one way, and holds `b`
+// and differs from `b_ne` on the other. A constant differs from every
+// other constant.
+Excluded join_ne(KnownByte a, const Excluded& a_ne, KnownByte b, const Excluded& b_ne) {
+  if (is_constant(a) && is_constant(b)) {
+    return Excluded{};
+  }
+  Excluded out = is_constant(a) ? b_ne : a_ne;
+  if (is_constant(a) || is_constant(b)) {
+    out.remove(is_constant(a) ? a : b);
+  } else {
+    out.keep_common(b_ne);
+  }
+  return out;
+}
+
+}  // namespace
+
 KnownState join(const KnownState& s, const KnownState& t, const StateNames& names) {
   if (!s.reached) {
     return t;
@@ -1102,6 +1232,7 @@ KnownState join(const KnownState& s, const KnownState& t, const StateNames& name
   KnownState out = entry_state();
   for (int i = 0; i < 3; ++i) {
     out.reg[i] = s.reg[i] == t.reg[i] ? s.reg[i] : kUnknownByte;
+    out.reg_ne[i] = join_ne(s.reg[i], s.reg_ne[i], t.reg[i], t.reg_ne[i]);
   }
   out.same = s.same & t.same;
   const auto meet = [](std::int8_t a, std::int8_t b) { return a == b ? a : std::int8_t{-1}; };
@@ -1133,6 +1264,7 @@ KnownState join(const KnownState& s, const KnownState& t, const StateNames& name
     h.nz = f.nz && g.nz;
     h.carry = f.carry == g.carry ? f.carry : 0;
     h.zero_if_cc = f.zero_if_cc && g.zero_if_cc;
+    h.ne = join_ne(f.value, f.ne, g.value, g.ne);
     if (f.cls != 0 && g.cls != 0) {
       const std::pair<std::uint8_t, std::uint8_t> key{f.cls, g.cls};
       auto it = std::find(classes.begin(), classes.end(), key);
@@ -1263,6 +1395,10 @@ KnownState KnownStateAnalysis::taken(std::size_t i) const {
 
 KnownState KnownStateAnalysis::step(const ir::Type_instruction& instr, const KnownState& s) const {
   return transfer(instr, s, names_, options_);
+}
+
+KnownState KnownStateAnalysis::step_at(std::size_t i, const KnownState& s) const {
+  return transfer(instrs_[i], effects_[i], memory_[i], s, names_, options_);
 }
 
 std::optional<int> KnownStateAnalysis::constant(const KnownState& s, Locs reg) const {

@@ -741,7 +741,7 @@ wait_for_key:
    LDA   cursor_sprite
    BEQ   .cond_else@59
    TAX
-   JMP   .cond_end@60
+   BNE   .cond_end@60
 .cond_else@59:
    LDX   #$0A
 .cond_end@60:

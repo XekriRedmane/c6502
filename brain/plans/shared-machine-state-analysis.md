@@ -90,10 +90,7 @@ reads or writes from them.
 
 Still to do in steps 2 and 3:
 - The passes that still follow values in memory with `may_alias`
-  themselves. branch_value_thread keeps facts that a byte differs from
-  a constant, which KnownStateAnalysis has no form for, and its
-  threading of `CMP #1; BEQ; CMP #2; BEQ` chains depends on them.
-  memory_value_propagation follows a slot that copies an `abs,X`
+  themselves. memory_value_propagation follows a slot that copies an `abs,X`
   element with X's identity, a stable pointer pair in DPTR, and the
   bytes a callee may write from call summaries, which the analysis
   doesn't. redundant_load runs its own dataflow of the operands each
@@ -105,7 +102,7 @@ Still to do in steps 2 and 3:
   dual_index_promotion's `reads_x_value` separates X as an index from
   X as a value.
 - The `std::visit` calls with generic lambdas in asm_licm,
-  branch_value_thread, shift_in_a, and a few other passes, which
+  shift_in_a, and a few other passes, which
   passes/CLAUDE.md warns MSVC miscompiled.
 
 `effects(instr, homes)` in asm_effects.h gives the effects of an
@@ -159,14 +156,29 @@ the constants and symbol bytes in A, X, and Y, which registers are
 equal, C, V, N, and Z, which register N and Z reflect, and up to
 `kMaxMemFacts` (64) facts about bytes of memory: a byte's value, the
 registers and other bytes that hold the same value, and the bit of it
-that C holds. cpp/tests/test_known_state.cpp proves its transfer
-function, memory facts included, on the emitted forms with the
-symbolic 6502, and its branch refinement and join, and refutes wrong
-versions of them. `carry_const_fold`, `branch_known_a`, `carry_known`,
-`short_jumps`, `mem_const_prop`, `carry_recompute`,
-`pointer_self_store`, `transfer_pm1_store`, and `rotate_loop_test`
-take their facts from it. `copy_first` and `asm_remat` take their
-store checks from `writes_memory` with the unit's pointer proof.
+that C holds. A register or a byte whose value isn't known can carry
+the constants it differs from, as an `Excluded` set of up to
+`kMaxExcluded` (7) of them. A `CMP #k` and a branch on Z add k on the
+way where Z is clear, and the analysis adds 0 where N and Z reflect a
+value and Z is clear. The constants spread through the registers and
+bytes known to be equal, and a join keeps the constants that both ways
+exclude, where a way on which the value is the constant c counts as
+excluding every constant but c. A state in which a set excludes the
+value its register or byte is known to hold is unreachable. The analysis also
+knows N after a `CMP #k` of a register whose value is a constant.
+cpp/tests/test_known_state.cpp proves its transfer function, memory
+facts and exclusions included, on the emitted forms with the symbolic
+6502, and its branch refinement and join, and refutes wrong versions
+of them, among them versions that keep "m differs from k" across a
+store to m, a store through `(zp),Y`, or an `INC m`.
+`carry_const_fold`, `branch_known_a`, `carry_known`, `short_jumps`,
+`mem_const_prop`, `carry_recompute`, `pointer_self_store`,
+`transfer_pm1_store`, `rotate_loop_test`, and `branch_value_thread`
+take their facts from it. `branch_value_thread` walks from a branch's
+target with the analysis's transfer function and refinement, and it
+takes a target only after it has decided a branch on the way.
+`copy_first` and `asm_remat` take their store checks from
+`writes_memory` with the unit's pointer proof.
 
 Still to do in step 4:
 - check-golden takes 19% longer than before the memory facts (92 s
@@ -178,6 +190,11 @@ Still to do in step 4:
   saves most of the work on a large unit. The small programs of golden/
   have few functions, and most of those change in each sweep. Where the
   rest of check-golden's time goes hasn't been measured.
+  `branch_value_thread` builds the analysis for each function it
+  doesn't skip, which made check-golden take 89 s against 81 s and an
+  -O compile of Ultima I take 2% more CPU time on 16 Dec 2026. An
+  unoptimized compile of the three games' units took 14% longer, and
+  building the analysis was about three quarters of the pass's time.
 - A pass that leaves an instruction at an unreached point as it is
   keeps dead code unrewritten in the unoptimized build, which has no
   pass that drops unreachable code. Deciding more branches made

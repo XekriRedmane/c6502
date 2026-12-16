@@ -161,10 +161,33 @@ std::vector<Colored> colorings(const ir::Type_instruction& instr) {
     }
   });
   REQUIRE(names.size() <= 2);
-  const passes::Homes home_of_pick[] = {passes::kHomeAbsolute, passes::kHomeAbsolute,
-                                        passes::kHomeFrame, passes::kHomeX, passes::kHomeY};
+  // Each home a pseudo takes, with the operand that stands for the k-th
+  // pseudo's byte at `offset` there.
+  struct Pick {
+    passes::Homes home;
+    ir::Type_operand (*operand)(std::size_t k, asdl::Int offset);
+  };
+  static constexpr Pick kPicks[] = {
+      {passes::kHomeAbsolute,
+       [](std::size_t k, asdl::Int offset) -> ir::Type_operand {
+         return ir::ZP{.address = 0x86 + 2 * static_cast<asdl::Int>(k), .offset = offset};
+       }},
+      {passes::kHomeAbsolute,
+       [](std::size_t k, asdl::Int offset) -> ir::Type_operand {
+         return ir::Data{.name = k == 0 ? "P" : "Q", .offset = offset};
+       }},
+      {passes::kHomeFrame,
+       [](std::size_t k, asdl::Int offset) -> ir::Type_operand {
+         return ir::Frame{.offset = 8 + 2 * static_cast<asdl::Int>(k) + offset};
+       }},
+      {passes::kHomeX, [](std::size_t, asdl::Int) -> ir::Type_operand { return kX; }},
+      {passes::kHomeY, [](std::size_t, asdl::Int) -> ir::Type_operand { return kY; }},
+  };
+  // X and Y hold only a pseudo's byte at offset 0, so a pseudo named at
+  // another offset takes only the homes in memory, which come first.
+  constexpr std::size_t kInMemory = 3;
   std::vector<Colored> out;
-  std::vector<int> pick(names.size(), 0);
+  std::vector<std::size_t> pick(names.size(), 0);
   while (true) {
     Colored c{.instr = instr};
     passes::for_each_operand_mut(c.instr, [&](ir::Type_operand& op) {
@@ -172,33 +195,14 @@ std::vector<Colored> colorings(const ir::Type_instruction& instr) {
       if (p == nullptr) return;
       const auto k = static_cast<std::size_t>(
           std::find(names.begin(), names.end(), p->name) - names.begin());
-      const auto twice_k = 2 * static_cast<asdl::Int>(k);
-      switch (pick[k]) {
-        case 0:
-          op = ir::ZP{.address = 0x86 + twice_k, .offset = p->offset};
-          break;
-        case 1:
-          op = ir::Data{.name = k == 0 ? "P" : "Q", .offset = p->offset};
-          break;
-        case 2:
-          op = ir::Frame{.offset = 8 + twice_k + p->offset};
-          break;
-        case 3:
-          op = kX;
-          break;
-        default:
-          op = kY;
-      }
+      op = kPicks[pick[k]].operand(k, p->offset);
     });
-    for (std::size_t k = 0; k < names.size(); ++k) c.homes[names[k]] = home_of_pick[pick[k]];
+    for (std::size_t k = 0; k < names.size(); ++k) c.homes[names[k]] = kPicks[pick[k]].home;
     out.push_back(std::move(c));
     std::size_t k = 0;
     for (; k < names.size(); ++k) {
-      const int last = at_offset[names[k]] ? 2 : 4;
-      if (pick[k] < last) {
-        ++pick[k];
-        break;
-      }
+      const std::size_t count = at_offset[names[k]] ? kInMemory : std::size(kPicks);
+      if (++pick[k] < count) break;
       pick[k] = 0;
     }
     if (k == names.size()) break;

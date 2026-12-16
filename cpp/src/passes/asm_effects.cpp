@@ -803,10 +803,14 @@ std::optional<EffectsBeforeAllocation> colored_effects(const ir::Type_instructio
   if (count == 0 || count > kMaxColorings) {
     return std::nullopt;
   }
+  std::vector<std::vector<Homes>> options(names.size());
+  for (std::size_t k = 0; k < names.size(); ++k) {
+    for (const Homes h : {kHomeAbsolute, kHomeFrame, kHomeX, kHomeY}) {
+      if ((choices[k] & h) != 0) options[k].push_back(h);
+    }
+  }
   std::optional<EffectsBeforeAllocation> out;
-  std::vector<Homes> pick(names.size());
-  const auto lowest = [](Homes h) { return static_cast<Homes>(h & -h); };
-  for (std::size_t k = 0; k < names.size(); ++k) pick[k] = lowest(choices[k]);
+  std::vector<std::size_t> at(names.size(), 0);
   while (true) {
     ir::Type_instruction colored = instr;
     for_each_operand_mut(colored, [&](ir::Type_operand& op) {
@@ -814,7 +818,7 @@ std::optional<EffectsBeforeAllocation> colored_effects(const ir::Type_instructio
       if (p == nullptr) return;
       const auto k = static_cast<std::size_t>(
           std::find(names.begin(), names.end(), p->name) - names.begin());
-      switch (pick[k]) {
+      switch (options[k][at[k]]) {
         case kHomeAbsolute:
           op = ir::Data{.name = "%" + p->name, .offset = p->offset};
           break;
@@ -844,12 +848,8 @@ std::optional<EffectsBeforeAllocation> colored_effects(const ir::Type_instructio
     }
     std::size_t k = 0;
     for (; k < names.size(); ++k) {
-      const Homes rest = static_cast<Homes>(choices[k] & ~(2 * pick[k] - 1));
-      if (rest != 0) {
-        pick[k] = lowest(rest);
-        break;
-      }
-      pick[k] = lowest(choices[k]);
+      if (++at[k] < options[k].size()) break;
+      at[k] = 0;
     }
     if (k == names.size()) break;
   }

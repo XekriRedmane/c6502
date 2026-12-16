@@ -111,7 +111,7 @@ main:
    STA   __local_main__7
    LDA   #$FF
    STA   __local_main__i+1
-.sx_done@2:
+.sx_neg@1:
    STA   HARGS+2
    STA   HARGS+3
    LDA   #$CE
@@ -220,10 +220,6 @@ main:
    STA   (__local_main__6),Y
    LDA   __local_main__i+1
    CMP   #$FF
-   BNE   .jcmp_skip@5
-   LDA   #$F6
-   CLC
-.jcmp_skip@5:
    LDX   #$00
    LDA   #$04
    RTS

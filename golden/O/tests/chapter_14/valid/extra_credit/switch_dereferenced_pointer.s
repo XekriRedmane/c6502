@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
@@ -59,43 +58,26 @@ main:
    STA   __local_main__1
    INY
    LDA   (__local_main__8),Y
-   STA   __local_main__0
-   BNE   .jcmp_skip@0
+   BNE   .default@5
    LDA   __local_main__1
-   BNE   .jcmp_skip@0
+   BNE   .default@5
    LDA   __local_main__2
-   BNE   .jcmp_skip@0
+   BNE   .default@5
    LDA   __local_main__3
-   BNE   .jcmp_skip@0
+   BNE   .default@5
    LDA   __local_main__4
-   BNE   .jcmp_skip@0
+   BNE   .vthread@7
    LDA   __local_main__5
-   BNE   .jcmp_skip@0
+   BNE   .vthread@5
    LDA   __local_main__6
-   BNE   .jcmp_skip@0
+   BNE   .default@5
    LDA   __local_main__7
    CMP   #$01
    BEQ   .case@1
-.jcmp_skip@0:
-   LDA   __local_main__0
-   BNE   .default@5
-   LDA   __local_main__1
-   BNE   .default@5
-   LDA   __local_main__2
-   BNE   .default@5
-   LDA   __local_main__3
-   BNE   .default@5
-   LDA   __local_main__4
-   BNE   .vthread@4
-   LDA   __local_main__5
-   BNE   .vthread@2
-   LDA   __local_main__6
-   BNE   .default@5
-   LDA   __local_main__7
    CMP   #$04
    BEQ   .case@2
    LDA   #$00
-.vthread@2:
+.vthread@5:
    CMP   #$01
    BNE   .default@5
    LDA   __local_main__6
@@ -104,7 +86,7 @@ main:
    CMP   #$04
    BEQ   .case@3
    LDA   #$00
-.vthread@4:
+.vthread@7:
    CMP   #$FF
    BNE   .default@5
    LDA   __local_main__5

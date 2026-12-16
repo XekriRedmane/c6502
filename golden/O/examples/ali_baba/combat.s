@@ -852,13 +852,13 @@ check_adjacent_threats:
    JSR   sum_hostile_at_pos
    LDA   __local_check_adjacent_threats__pos
    CMP   #$14
-   BCC   .vthread@1
+   BCC   .if_end@16
 .vthread@0:
    SEC
    SBC   #$14
    JSR   sum_hostile_at_pos
+.if_end@16:
    LDA   __local_check_adjacent_threats__pos
-.vthread@1:
    CMP   #$B4
    BCS   .if_end@17
    ADC   #$14
@@ -2249,9 +2249,8 @@ modify_char_stats:
    STA   STAT_LEVEL_BITS
    STA   __local_modify_char_stats__threshold_0
    STA   __local_modify_char_stats__threshold_1
-.loop@17_continue:
-   LDA   __local_modify_char_stats__levels
-   BEQ   .vthread@2
+   BEQ   .loop@17_continue
+.modify_char_stats@rot@4:
    LDA   __local_modify_char_stats__threshold_0
    CLC
    ADC   STAT_SCALE
@@ -2269,10 +2268,12 @@ modify_char_stats:
    CLC
    ADC   #$10
    STA   STAT_LEVEL_BITS
-   BNE   .loop@17_continue
+   BEQ   .loop@17_break
+.loop@17_continue:
+   LDA   __local_modify_char_stats__levels
+   BNE   .modify_char_stats@rot@4
 .loop@17_break:
    LDA   __local_modify_char_stats__levels
-.vthread@2:
    ORA   STAT_LEVEL_BITS
    STA   (__local_modify_char_stats__rec),Y
    RTS

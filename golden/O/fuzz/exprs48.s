@@ -366,13 +366,7 @@ check:
    STA   __local_check__fail_1
    LDA   v2
    EOR   #$FF
-   STA   __local_check__r_2
-   LDA   #$00
-   EOR   #$FF
-   SEC
-   LDA   __local_check__r_2
    BEQ   .if_end@13
-.jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0

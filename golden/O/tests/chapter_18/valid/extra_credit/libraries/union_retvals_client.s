@@ -771,14 +771,6 @@ main:
    LDA   __local_main__od+1
    BNE   .main@jthread@0
    LDA   __local_main__od
-   BNE   .main@jthread@0
-   LDA   #$40
-   SEC
-   LDA   #$6E
-   SEC
-   LDA   #$B0
-   SEC
-   LDA   #$00
    BEQ   .if_end@2
 .main@jthread@0:
    LDX   #$00

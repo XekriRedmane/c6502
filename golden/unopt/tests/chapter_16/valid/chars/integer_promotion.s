@@ -974,20 +974,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@27
-   LDA   #$80
-   CMP   #$80
-   BNE   .cmp_true@27
+   SEC
+   SEC
    LDA   #$00
-   JMP   .cmp_end@28
-.cmp_true@27:
-   LDA   #$01
-.cmp_end@28:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

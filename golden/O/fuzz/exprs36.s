@@ -282,15 +282,7 @@ check:
    STA   __local_check__fail_1
    LDA   __local_check__fail_0
    CMP   __local_check__fail_1
-   BNE   .cmp_true@10
-   LDA   #$00
-   BEQ   .cmp_end@11
-.cmp_true@10:
-   LDA   #$01
-.cmp_end@11:
-   ORA   #$80
-   CMP   #$81
-   BNE   .check@ssa_block@1
+   BEQ   .check@ssa_block@1
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@12
@@ -325,14 +317,8 @@ check:
    JSR   ckd8@run0
    AND   __local_check__1
    EOR   #$FF
-   STA   __local_check__1
-   LDA   #$00
-   EOR   #$FF
-   SEC
-   LDA   __local_check__1
    CMP   #$FF
    BEQ   .if_end@15
-.jcmp_skip@14:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0

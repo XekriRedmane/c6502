@@ -543,13 +543,13 @@ check:
    LDA   __zpabi_check__v1_1
    BNE   .jcmp_skip@17
    LDA   __zpabi_check__v1_0
-   BEQ   .vthread@0
+   BEQ   .if_end@17
 .jcmp_skip@17:
    LDA   __local_check__fail_0
    ORA   #$20
    STA   __local_check__fail_0
+.if_end@17:
    LDA   __zpabi_check__v1_0
-.vthread@0:
    STA   HARGS
    LDA   __zpabi_check__v1_1
    STA   HARGS+1

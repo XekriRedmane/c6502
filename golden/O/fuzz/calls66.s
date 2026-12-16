@@ -411,12 +411,10 @@ f0:
    ORA   g0+5
    BEQ   .and_false@7
    LDA   #$01
-   STA   $8A
-   BNE   .vthread@0
 .and_false@7:
+.and_end@8:
    STA   $8A
    LDA   #$01
-.vthread@0:
    LDY   #$13
    CMP   (FP),Y
    LDA   #$00

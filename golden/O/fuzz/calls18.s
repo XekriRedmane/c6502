@@ -262,10 +262,11 @@ f0:
    BEQ   .cond_else@13
    LDA   #$00
    CMP   g0+1
-   BNE   .cond_end@14
+   BNE   .thread@0
    LDA   #$FF
    CMP   g0
    BEQ   .cmp_true@2
+.thread@0:
    LDA   #$00
    BEQ   .cond_end@14
 .cmp_true@2:

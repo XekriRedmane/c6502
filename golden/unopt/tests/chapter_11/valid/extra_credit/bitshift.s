@@ -532,7 +532,6 @@ main:
    INY
    STA   (FP),Y
    LDX   #$03
-   BEQ   .shift_done@13
 .shift_loop@12:
    LDA   #$FF
    ASL
@@ -546,7 +545,6 @@ main:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@12
-.shift_done@13:
    SEC
    LDA   #$00
    SBC   #$10
@@ -556,9 +554,7 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@14
+   SEC
    LDY   #$43
    LDA   (FP),Y
    CMP   #$F0
@@ -644,17 +640,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@19
+   SEC
+   SEC
    LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
-   LDA   #$01
-.cmp_end@20:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

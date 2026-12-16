@@ -355,15 +355,15 @@ check:
    LDA   #$00
    STA   __local_check__0
    CPX   #$00
-   BEQ   .shift_done@11
+   BEQ   .vthread@0
 .shift_loop@10:
    ASL   __local_check__r_0
    ROL   __local_check__0
    DEX
    BNE   .shift_loop@10
-.shift_done@11:
    LDA   __local_check__0
    BNE   .jcmp_skip@12
+.vthread@0:
    LDA   __local_check__r_0
    CMP   #$02
    BEQ   .if_end@16

@@ -1086,10 +1086,6 @@ f8:
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
    LDY   #$46
    STA   (FP),Y
    INY
@@ -1102,7 +1098,6 @@ f8:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    CLC
    ADC   g1
    INY
@@ -1404,28 +1399,24 @@ f8:
    STA   (FP),Y
    LDY   #$8E
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$8B
    LDA   (FP),Y
    LDY   #$8D
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
-   LDY   #$8F
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #<gs6
-   INY
+   LDY   #$95
    STA   (FP),Y
    LDA   #>gs6
    INY

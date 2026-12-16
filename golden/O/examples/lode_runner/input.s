@@ -398,7 +398,7 @@ check_for_input:
 .loop@2_start:
    LDA   GAME_MODE
    CMP   #$01
-   BNE   .if_end@24
+   BNE   .sink@0
    LDA   KBD
    BMI   .check_for_input@jthread@0
    JSR   button_pressed
@@ -441,6 +441,8 @@ check_for_input:
    DEC   DEMO_MOVE_TURNS
    RTS
 .if_end@24:
+   STX   INPUT_MODE
+.sink@0:
    LDA   KBD
    STA   __local_check_for_input__g
    STA   KBDSTRB
@@ -461,15 +463,6 @@ check_for_input:
    LSR   ALIVE
    LSR   HI_SCORE_ELIGIBLE
    RTS
-.case@5:
-   LDA   LIVES
-   CMP   #$FF
-   BEQ   .if_end@27
-   INC   LIVES
-.if_end@27:
-   JSR   put_status_lives
-   LSR   HI_SCORE_ELIGIBLE
-   JMP   .loop@2_start
 .check_for_input@reach@0:
    CMP   #$80
    BEQ   .case@5
@@ -481,10 +474,12 @@ check_for_input:
    BEQ   .case@9
    CMP   #$93
    BEQ   .case@10
+   LDX   #$CA
    CMP   #$8A
-   BEQ   .case@11
+   BEQ   .if_end@24
+   LDX   #$CB
    CMP   #$8B
-   BEQ   .case@12
+   BEQ   .if_end@24
    CMP   #$88
    BEQ   .case@13
    CMP   #$95
@@ -496,6 +491,15 @@ check_for_input:
    CMP   #$8D
    BEQ   .case@17
    JMP   .switch@3_break
+.case@5:
+   LDA   LIVES
+   CMP   #$FF
+   BEQ   .if_end@27
+   INC   LIVES
+.if_end@27:
+   JSR   put_status_lives
+   LSR   HI_SCORE_ELIGIBLE
+   JMP   .loop@2_start
 .case@6:
 .loop@7_continue:
 .i2_loop@1_start:
@@ -504,7 +508,7 @@ check_for_input:
    STA   KBDSTRB
    CMP   #$9B
    BNE   .loop@7_continue
-   JMP   .loop@2_start
+   JMP   .sink@0
 .case@8:
    LDA   #$01
    STA   LIVES
@@ -517,40 +521,32 @@ check_for_input:
    LDA   ENABLE_SOUND
    EOR   #$FF
    STA   ENABLE_SOUND
-   JMP   .loop@2_start
-.case@11:
-   LDA   #$CA
-   STA   INPUT_MODE
-   JMP   .loop@2_start
-.case@12:
-   LDA   #$CB
-   STA   INPUT_MODE
-   JMP   .loop@2_start
+   JMP   .sink@0
 .case@13:
    LDA   FRAME_PERIOD
    CMP   #$0F
    BEQ   .lb_skip@0
    INC   FRAME_PERIOD
 .lb_skip@0:
-   JMP   .loop@2_start
+   JMP   .sink@0
 .case@14:
    LDA   FRAME_PERIOD
    BEQ   .lb_skip@1
    DEC   FRAME_PERIOD
 .lb_skip@1:
-   JMP   .loop@2_start
+   JMP   .sink@0
 .case@15:
    LDA   paddle_thresholds
    LDX   paddle_thresholds+1
    STX   paddle_thresholds
    STA   paddle_thresholds+1
-   JMP   .loop@2_start
+   JMP   .sink@0
 .case@16:
    LDA   paddle_thresholds+2
    LDX   paddle_thresholds+3
    STX   paddle_thresholds+2
    STA   paddle_thresholds+3
-   JMP   .loop@2_start
+   JMP   .sink@0
 .case@17:
    JSR   hi_score_screen
    LDA   #$FF

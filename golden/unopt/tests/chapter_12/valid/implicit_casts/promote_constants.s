@@ -291,13 +291,9 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lnot_true@4
    LDA   #$00
-.lnot_true@4:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

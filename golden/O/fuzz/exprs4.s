@@ -29,7 +29,6 @@ __local_ckd__0	EQU	$8D
 __local_check__1	EQU	$8E
 __local_ckd10__v4	EQU	$8F
 __local_ckd9__v4	EQU	$8F
-__local_ckd10__0	EQU	$90
 __local_ckd8__v5_0	EQU	$90
 __local_ckd9__0	EQU	$90
 __local_ckd10__1	EQU	$91
@@ -176,12 +175,7 @@ ckd10:
    STA   __local_ckd10__1
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd10__0
-   BVC   .vthread@3
-   LDA   #$01
-   BNE   .vthread@4
-.vthread@3:
-   LDA   __local_ckd10__0
+   BVS   .or_true@4
    CMP   #$01
    BNE   .or_true@4
    LDA   __local_ckd10__1
@@ -189,10 +183,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@4:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -335,10 +326,11 @@ check:
 .if_end@15:
    LDA   #$00
    CMP   __zpabi_check__v1_1
-   BNE   .cmp_end@14
+   BNE   .thread@1
    LDA   __local_check__v0
    CMP   __zpabi_check__v1_0
    BEQ   .cmp_true@13
+.thread@1:
    LDA   #$00
    BEQ   .cmp_end@14
 .cmp_true@13:

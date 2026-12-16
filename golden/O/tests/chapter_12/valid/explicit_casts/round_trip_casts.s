@@ -22,12 +22,12 @@ main:
    BNE   .jcmp_skip@0
    LDA   a
    CMP   #$A0
-   BEQ   .jcmp_skip@3
+   BEQ   .vthread@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.jcmp_skip@3:
+.vthread@0:
    LDX   #$00
    LDA   #$02
    RTS

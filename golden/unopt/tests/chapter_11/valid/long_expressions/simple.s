@@ -77,20 +77,13 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .thread@0
-   LDA   #$00
-   BNE   .thread@0
-   LDA   #$7F
-   CMP   #$7F
-   BNE   .thread@0
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .thread@0
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$FD
    CMP   #$FD
    BEQ   .cmp_true@0
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:

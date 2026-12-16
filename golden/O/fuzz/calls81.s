@@ -271,13 +271,12 @@ f2:
    LDA   #$00
    STA   __zpabi_f4__p1_1
    CPX   #$00
-   BEQ   .shift_done@2
+   BEQ   .sx_done@4
 .shift_loop@1:
    ASL   __zpabi_f4__p1_0
    ROL   __zpabi_f4__p1_1
    DEX
    BNE   .shift_loop@1
-.shift_done@2:
    LDA   __zpabi_f4__p1_1
    BMI   .sx_neg@3
    LDA   #$00

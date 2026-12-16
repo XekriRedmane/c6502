@@ -239,12 +239,14 @@ TEST_CASE("parser: a pointer converts to long") {
 }
 
 TEST_CASE("parser: a signed char converts to a pointer by sign extension") {
+  // `a` is a parameter, so that no pass learns its sign and drops the
+  // way that extends a negative value.
   const std::string text = codegen(
+      "int *to_pointer(signed char a) {\n"
+      "  return (int *)a;\n"
+      "}\n"
       "int main(void) {\n"
-      "  signed char a; int *p;\n"
-      "  a = 5;\n"
-      "  p = (int *)a;\n"
-      "  return 0;\n"
+      "  return to_pointer(5) != 0;\n"
       "}\n");
   CHECK(suite::contains(text, ".sx_neg@"));
   CHECK(suite::contains(text, "LDA   #$FF"));

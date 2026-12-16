@@ -9,7 +9,6 @@ __local_check__fail	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__r_1	EQU	$85
 __local_ckd__fail_0	EQU	$85
-__local_check__r_0	EQU	$86
 __local_ckd__0	EQU	$86
 __local_ckd8__0	EQU	$88
 __local_ckd9__0	EQU	$88
@@ -344,13 +343,7 @@ check:
 .if_end@15:
    LDA   v3
    EOR   #$FF
-   STA   __local_check__r_0
-   TXA
-   EOR   #$FF
-   SEC
-   LDA   __local_check__r_0
    BEQ   .if_end@16
-.jcmp_skip@5:
    LDA   __local_check__fail
    ORA   #$10
    STA   __local_check__fail

@@ -74,20 +74,14 @@ f3:
    STA   (FP),Y
    LDY   #$10
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
-   LDY   #$11
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
    CLC
    LDY   #$05
    ADC   (FP),Y
@@ -522,20 +516,15 @@ f2:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
-   LDY   #$05
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   g1
-   LDY   #$03
    CMP   (FP),Y
    LDA   g1+1
    SBC   #$00
@@ -556,28 +545,21 @@ f2:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$0E
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
-   LDY   #$0B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
    LDY   #$0D
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$43
    LDA   (FP),Y
@@ -1087,23 +1069,15 @@ f1:
    INY
    STA   (FP),Y
 .cond_end@3:
-   DEY
+   LDY   #$20
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$1D
    LDA   (FP),Y
    LDY   #$1F
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@27
-   LDA   #$00
-   JMP   .sx_done@28
-.sx_neg@27:
-   LDA   #$FF
-.sx_done@28:
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
@@ -1668,7 +1642,7 @@ f0:
    LDY   #$2B
    LDA   (FP),Y
    TAX
-   BEQ   .vthread@0
+   BEQ   .shift_done@51
 .shift_loop@50:
    LDA   #$00
    LSR
@@ -1680,9 +1654,7 @@ f0:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@50
-   LDA   #$00
-   BNE   .cmp_true@52
-.vthread@0:
+.shift_done@51:
    LDY   #$2D
    LDA   (FP),Y
    BNE   .cmp_true@52

@@ -527,13 +527,11 @@ check:
    STA   __local_check__1
    LDA   #$00
    SBC   #$00
-   STA   __local_check__0
-   LDA   #$00
-   CMP   __local_check__0
-   BNE   .cmp_end@23
+   BNE   .thread@0
    LDA   __zpabi_check__v4
    CMP   __local_check__1
    BEQ   .cmp_true@22
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@23
 .cmp_true@22:

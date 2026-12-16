@@ -780,12 +780,12 @@ f0:
    LDA   #$00
    INY
    CMP   (__zpabi_f0__pp_0),Y
-   BNE   .vthread@0
+   BNE   .thread@0
    LDA   #$01
    CMP   __local_f0__1
    BEQ   .cmp_true@20
+.thread@0:
    LDA   #$00
-.vthread@0:
 .cmp_true@20:
    STA   __local_f0__q
    LDA   __zpabi_f0__p1_1

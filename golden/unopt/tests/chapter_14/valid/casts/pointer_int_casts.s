@@ -166,8 +166,6 @@ pointer_to_int:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@5
    LDY   #$0A
    LDA   (FP),Y
    BNE   .cmp_true@5

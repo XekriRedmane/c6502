@@ -221,11 +221,11 @@ f7:
    JSR   fin0@run2
    LDX   #$00
    LDA   #$01
-.vthread@0:
+.loop@2_start:
    STA   gs6+1
    INX
    CPX   #$03
-   BCC   .vthread@0
+   BCC   .loop@2_start
    DEC   __local_f7__i16
    BNE   .f7@rot@0
    LDY   #$00

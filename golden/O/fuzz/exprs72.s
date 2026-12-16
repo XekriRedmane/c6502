@@ -239,20 +239,14 @@ ckd10:
    LDA   #$00
    SBC   __zpabi_ckd10__v3_1
    STA   __local_ckd10__0
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
+   BVS   .or_true@4
    LDA   __local_ckd10__1
    ORA   __local_ckd10__0
    BNE   .or_true@4
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE

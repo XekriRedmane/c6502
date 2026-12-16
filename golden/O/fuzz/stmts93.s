@@ -187,11 +187,11 @@ f7:
    STA   (__zpabi_f7__pp9_0),Y
    PLA
    BEQ   .cond_else@0
-   BPL   .vthread@0
+   BPL   .cond_end@1
    RTS
 .cond_else@0:
    LDA   (gp6),Y
-.vthread@0:
+.cond_end@1:
    RTS
 
 main:

@@ -2590,7 +2590,7 @@ branch:
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   JMP   .if_end@15
+   JMP   .vthread@0
 .if_else@16:
    LDY   #$02
    LDA   (FP),Y
@@ -2691,9 +2691,9 @@ branch:
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-.if_end@15:
    ORA   #$00
    BNE   .thread@1
+.vthread@0:
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@27

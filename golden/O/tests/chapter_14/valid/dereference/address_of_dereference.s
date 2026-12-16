@@ -13,9 +13,6 @@ main:
    SUBROUTINE
 
    LDA   #$00
-   LDY   #$00
-   ORA   #$00
-.if_end@0:
 .if_end@1:
    TAX
    RTS

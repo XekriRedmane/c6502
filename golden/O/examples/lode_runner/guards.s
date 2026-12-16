@@ -773,10 +773,10 @@ inc_guard_anim_state:
    STA   GUARD_ANIM_STATE
    TYA
    CMP   __local_inc_guard_anim_state__0
-   BCS   .vthread@0
+   BCS   .inc_guard_anim_state@jthread@0
    CPX   __local_inc_guard_anim_state__0
    BCS   .if_end@17
-.vthread@0:
+.inc_guard_anim_state@jthread@0:
    STA   GUARD_ANIM_STATE
 .if_end@17:
    RTS
@@ -857,12 +857,9 @@ guard_is_supported:
    BNE   .if_end@34
    LDA   GUARD_Y_ADJ
    CMP   #$02
-   BNE   .vthread@1
-   SEC
-   RTS
+   BEQ   .tail@0
 .if_end@34:
    LDA   GUARD_Y_ADJ
-.vthread@1:
    CMP   #$02
    BCC   .guard_is_supported@jthread@1
    CPX   #$0F
@@ -1501,23 +1498,22 @@ guard_find_candidate_row_below:
 .guard_find_candidate_row_below@jthread@0:
    TXA
    RTS
-.if_end@130:
-   LDA   LEVEL_BG@lo,X
-   STA   __local_guard_find_candidate_row_below__0
-   LDA   LEVEL_BG@hi,X
-   STA   __local_guard_find_candidate_row_below__1
-   LDA   (__local_guard_find_candidate_row_below__0),Y
-   BEQ   .loop@7_continue
-   TYA
-   BNE   .guard_find_candidate_row_below@asm_ssa_block@5
+.if_else@134:
+   INX
    STX   __local_guard_find_candidate_row_below__right_row
+   LDA   (__local_guard_find_candidate_row_below__2),Y
+   JSR   is_floor
+   BCC   .if_end@136
+   LDA   __local_guard_find_candidate_row_below__row
+   CMP   PLAYER_ROW
+   BCS   .loop@7_break
 .if_end@137:
 .if_end@136:
 .if_end@133:
-.if_end@132:
    LDA   __local_guard_find_candidate_row_below__col
    CMP   #$1B
    BCS   .if_end@142
+.vthread@0:
    LDX   __local_guard_find_candidate_row_below__right_row
    LDA   LEVEL_BG@lo,X
    STA   __local_guard_find_candidate_row_below__right_row
@@ -1547,6 +1543,17 @@ guard_find_candidate_row_below:
    JMP   .loop@7_start
 .loop@7_break:
    RTS
+.if_end@130:
+   LDA   LEVEL_BG@lo,X
+   STA   __local_guard_find_candidate_row_below__0
+   LDA   LEVEL_BG@hi,X
+   STA   __local_guard_find_candidate_row_below__1
+   LDA   (__local_guard_find_candidate_row_below__0),Y
+   BEQ   .loop@7_continue
+   TYA
+   BNE   .guard_find_candidate_row_below@asm_ssa_block@5
+   STX   __local_guard_find_candidate_row_below__right_row
+   BEQ   .vthread@0
 .guard_find_candidate_row_below@asm_ssa_block@5:
    DEY
    LDA   (__local_guard_find_candidate_row_below__0),Y
@@ -1558,16 +1565,6 @@ guard_find_candidate_row_below:
 .if_end@135:
    STA   __local_guard_find_candidate_row_below__right_row
    BCC   .if_end@133
-.if_else@134:
-   INX
-   STX   __local_guard_find_candidate_row_below__right_row
-   LDA   (__local_guard_find_candidate_row_below__2),Y
-   JSR   is_floor
-   BCC   .if_end@136
-   LDA   __local_guard_find_candidate_row_below__row
-   CMP   PLAYER_ROW
-   BCC   .if_end@137
-   RTS
 
 consider_column:
    SUBROUTINE

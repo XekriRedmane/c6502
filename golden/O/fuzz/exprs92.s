@@ -367,10 +367,6 @@ check:
    STY   __local_check__v2
    LDA   __zpabi_check__v1_0
    CMP   #$80
-   LDA   #$00
-   STA   __local_check__fail_0
-   STA   __local_check__fail_1
-.if_end@12:
    LDA   __zpabi_check__v0_0
    STA   HARGS
    LDA   __zpabi_check__v0_1
@@ -390,6 +386,8 @@ check:
    LDA   #$FF
    STA   HARGS+8
    LDA   #$00
+   STA   __local_check__fail_0
+   STA   __local_check__fail_1
    STA   HARGS+9
    LDY   #$00
    JSR   ckd11@run1
@@ -532,13 +530,13 @@ check:
    BNE   .jcmp_skip@11
    LDA   __zpabi_check__v4_0
    CMP   #$EF
-   BEQ   .vthread@0
+   BEQ   .if_end@17
 .jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
+.if_end@17:
    LDA   __zpabi_check__v4_0
-.vthread@0:
    CMP   #$01
    LDA   __zpabi_check__v4_1
    SBC   #$01

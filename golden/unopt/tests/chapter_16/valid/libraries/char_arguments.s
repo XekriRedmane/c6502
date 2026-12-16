@@ -440,13 +440,7 @@ check_args:
    LDA   #$3C
    LDY   #$39
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@17
    LDA   #$00
-   JMP   .sx_done@18
-.sx_neg@17:
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    LDY   #$4D

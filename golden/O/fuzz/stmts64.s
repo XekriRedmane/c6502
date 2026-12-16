@@ -279,7 +279,6 @@ f10:
    JMP   .switch@2_break
 .case@4:
    LDX   #$01
-.f10@rot@2:
    LDA   __local_f10__l15
    SEC
    SBC   #$01
@@ -327,9 +326,9 @@ main:
    LDA   __local_main__l21_2
    SBC   #$00
    STA   __local_main__l21_2
-   BCS   .vthread@0
+   BCS   .carry_inc@0
    DEC   __local_main__l21_3
-.vthread@0:
+.carry_inc@0:
    LDA   __local_main__l21_0
    STA   gs7+3
    LDA   __local_main__l21_1

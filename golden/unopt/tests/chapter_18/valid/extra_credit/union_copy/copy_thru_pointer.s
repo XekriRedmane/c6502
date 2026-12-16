@@ -1039,7 +1039,7 @@ test_copy_from_pointer:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .vthread@0
+   JMP   .or_end@10
 .or_true@9:
    LDA   #$01
    LDY   #$5D
@@ -1047,36 +1047,7 @@ test_copy_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@13
-.vthread@0:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$60
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@13:
+.or_end@10:
    LDX   #$00
 
    ; epilogue

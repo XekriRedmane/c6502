@@ -402,13 +402,12 @@ f1:
    LDA   #$00
    STA   __zpabi_f2__p2_1
    CPX   #$00
-   BEQ   .shift_done@5
+   BEQ   .sx_done@7
 .shift_loop@4:
    ASL   __local_f1__ps_1
    ROL   __zpabi_f2__p2_1
    DEX
    BNE   .shift_loop@4
-.shift_done@5:
    LDA   __zpabi_f2__p2_1
    BMI   .sx_neg@6
    LDA   #$00

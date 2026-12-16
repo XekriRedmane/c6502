@@ -624,7 +624,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .vthread@0
+   JMP   .or_end@7
 .or_true@6:
    LDA   #$01
    LDY   #$55
@@ -632,38 +632,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@8
-.vthread@0:
+.or_end@7:
    LDX   #$00
    LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$58
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@8:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

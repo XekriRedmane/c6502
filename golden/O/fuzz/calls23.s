@@ -648,11 +648,12 @@ f3:
    LDA   #$00
    LDY   #$05
    CMP   (FP),Y
-   BNE   .cmp_end@16
+   BNE   .thread@0
    LDA   #$02
    DEY
    CMP   (FP),Y
    BEQ   .cmp_true@15
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@16
 .cmp_true@15:

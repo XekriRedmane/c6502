@@ -46,8 +46,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .switch@0_break
    LDA   #$05
    INY
    STA   (FP),Y

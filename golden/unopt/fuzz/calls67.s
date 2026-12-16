@@ -282,8 +282,6 @@ f1:
    INY
    ORA   (FP),Y
    BEQ   .and_false@0
-   LDA   #$02
-   BEQ   .and_false@0
    LDA   #$01
    LDY   #$15
    STA   (FP),Y
@@ -441,25 +439,18 @@ f1:
 .and_end@3:
    LDY   #$28
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$25
    LDA   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
-   LDY   #$29
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$27
-   LDA   (FP),Y
    STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -988,17 +979,13 @@ f0:
    STA   (FP),Y
    LDY   #$56
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$53
    LDA   (FP),Y
    LDY   #$55
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
-   LDY   #$57
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y

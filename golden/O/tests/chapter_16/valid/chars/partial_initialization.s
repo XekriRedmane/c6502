@@ -51,23 +51,11 @@ main:
    LDA   static3+1
    BNE   .main@jthread@7
    LDA   static3+2
-   BEQ   .if_end@18
+   BEQ   .if_end@35
 .main@jthread@7:
    LDX   #$00
    LDA   #$03
    RTS
-.if_end@18:
-   LDY   #$61
-   LDA   #$FC
-   SEC
-   LDA   #$42
-   SEC
-   LDA   #$04
-   SEC
-   LDA   #$00
-.if_end@32:
-   CPY   #$61
-   ORA   #$00
 .if_end@35:
    TAX
    RTS

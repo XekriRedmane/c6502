@@ -754,10 +754,6 @@ f1:
    INY
    STA   (FP),Y
    LDX   #$01
-   BEQ   .shift_done@13
-.shift_loop@12:
-   LDY   #$04
-   LDA   (FP),Y
    LSR
    STA   (FP),Y
    DEY
@@ -765,10 +761,7 @@ f1:
    ROR
    STA   (FP),Y
    DEX
-   BNE   .shift_loop@12
-.shift_done@13:
    LDA   g1
-   LDY   #$03
    AND   (FP),Y
    LDY   #$05
    STA   (FP),Y
@@ -1798,17 +1791,13 @@ main:
    STA   (FP),Y
    LDY   #$36
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$33
    LDA   (FP),Y
    LDY   #$35
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@41
-   LDA   #$FF
-.sx_done@41:
-   LDY   #$37
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y

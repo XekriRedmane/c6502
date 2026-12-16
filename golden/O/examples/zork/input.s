@@ -651,12 +651,11 @@ instr_sread:
    LDA   input_count
    BNE   .if_end@48
    LDA   char_count
-   BNE   .vthread@0
+   BNE   .if_end@48
 .instr_sread@rts@0:
    RTS
 .if_end@48:
    LDA   char_count
-.vthread@0:
    CMP   #$06
    BNE   .if_end@49
    BEQ   .i4_loop@4_continue

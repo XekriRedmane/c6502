@@ -793,18 +793,11 @@ f8:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$11
+   STA   (FP),Y
    LDA   #$7F
-   INY
+   LDY   #$0F
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@4
-   LDA   #$00
-   JMP   .sx_done@5
-.sx_neg@4:
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    LDA   gp6

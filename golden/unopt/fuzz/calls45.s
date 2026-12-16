@@ -519,41 +519,28 @@ f4:
 .and_end@2:
    LDY   #$18
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$1C
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
-   LDY   #$19
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$01
-   INY
+   LDY   #$1F
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@14
    LDA   #$00
-   JMP   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    LDY   #$57
@@ -697,10 +684,6 @@ f4:
    STA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
    INY
    STA   (FP),Y
    INY
@@ -751,7 +734,6 @@ f4:
    LDY   #$43
    STA   (FP),Y
    LDX   #$07
-   BEQ   .shift_done@22
 .shift_loop@21:
    LDY   #$42
    LDA   (FP),Y
@@ -763,7 +745,6 @@ f4:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@21
-.shift_done@22:
    DEY
    LDA   (FP),Y
    LDY   #$44
@@ -1612,25 +1593,18 @@ f2:
    STA   (FP),Y
    LDY   #$31
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$2E
    LDA   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@37
-   LDA   #$FF
-.sx_done@37:
-   LDY   #$32
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$30
-   LDA   (FP),Y
    STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -1778,17 +1752,13 @@ f1:
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
    LDY   #$13
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@43
-   LDA   #$FF
-.sx_done@43:
-   LDY   #$15
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y

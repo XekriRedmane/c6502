@@ -896,7 +896,7 @@ get_entity_fontchar:
    CMP   #$00
    BNE   .cmp_true@13
    LDA   #$00
-   BEQ   .cmp_end@14
+   JMP   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:

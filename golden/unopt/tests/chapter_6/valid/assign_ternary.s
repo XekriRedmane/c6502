@@ -30,23 +30,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .cond_else@0
    LDA   #$02
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   #$03
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.cond_end@1:
    LDY   #$02
    STA   (FP),Y
    LDA   #$02

@@ -315,9 +315,9 @@ find_index_of_page_table:
 get_next_code_byte:
    SUBROUTINE
 
-.loop@1_start:
    LDA   ZCODE_PAGE_VALID
    BEQ   .if_end@6
+.vthread@0:
    LDY   Z_PC
    INC   Z_PC
    BNE   .if_end@7
@@ -338,7 +338,7 @@ get_next_code_byte:
    BNE   .if_else@12
    LDA   Z_PC+1
    CMP   NUM_IMAGE_PAGES
-   BCC   .vthread@0
+   BCC   .if_end@11
 .if_else@12:
    LDX   Z_PC+2
    LDA   __local_get_next_code_byte__page
@@ -373,14 +373,14 @@ get_next_code_byte:
    CLC
    ADC   NUM_IMAGE_PAGES
    CLC
-.vthread@0:
+.if_end@11:
    ADC   Z_HEADER_ADDR+1
    STA   ZCODE_PAGE_ADDR+1
    LDA   #$00
    STA   ZCODE_PAGE_ADDR
    LDA   #$FF
    STA   ZCODE_PAGE_VALID
-   JMP   .loop@1_start
+   JMP   .vthread@0
 
 get_next_code_byte@run0:
    SUBROUTINE
@@ -431,9 +431,9 @@ get_next_code_word:
 get_next_code_byte2:
    SUBROUTINE
 
-.loop@2_start:
    LDA   ZCODE_PAGE_VALID2
    BEQ   .if_end@16
+.vthread@1:
    LDY   Z_PC2
    INC   Z_PC2
    BNE   .if_end@17
@@ -454,7 +454,7 @@ get_next_code_byte2:
    BNE   .if_else@22
    LDA   Z_PC2+1
    CMP   NUM_IMAGE_PAGES
-   BCC   .vthread@1
+   BCC   .if_end@21
 .if_else@22:
    LDX   Z_PC2+2
    LDA   __local_get_next_code_byte2__page
@@ -489,11 +489,11 @@ get_next_code_byte2:
    CLC
    ADC   NUM_IMAGE_PAGES
    CLC
-.vthread@1:
+.if_end@21:
    ADC   Z_HEADER_ADDR+1
    STA   ZCODE_PAGE_ADDR2+1
    LDA   #$00
    STA   ZCODE_PAGE_ADDR2
    LDA   #$FF
    STA   ZCODE_PAGE_VALID2
-   JMP   .loop@2_start
+   JMP   .vthread@1

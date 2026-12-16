@@ -14,22 +14,8 @@ main:
 
    LDA   #$FF
    SEC
-   LDA   #$9C
-   SEC
 .if_end@0:
    LDY   #$00
-   LDA   #$C0
-   SEC
-   TYA
-.if_end@7:
-   LDY   #$66
-   LDA   #$C0
-   SEC
-   LDA   #$40
-   SEC
-   LDA   #$A6
-   SEC
-   CPY   #$66
 .if_end@8:
    LDX   #$00
    TXA

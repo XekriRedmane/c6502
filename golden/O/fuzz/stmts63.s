@@ -462,33 +462,34 @@ f22:
    LDY   #$00
    LDA   (gp6),Y
    AND   #$07
-   BEQ   .if_end@6
+   BEQ   .case@6
    CMP   #$04
    BEQ   .case@7
    CMP   #$06
    BEQ   .case@8
+.case@6:
 .case@7:
 .case@8:
 .if_end@7:
 .if_end@6:
    LDA   #$00
    CMP   ga4+6
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga4+5
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga4+4
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga4+3
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga4+2
-   BNE   .vthread@0
+   BNE   .thread@0
    CMP   ga4+1
-   BNE   .vthread@0
+   BNE   .thread@0
    LDA   #$01
    CMP   ga4
    BEQ   .cmp_true@20
+.thread@0:
    LDA   #$00
-.vthread@0:
 .cmp_true@20:
    STA   HARGS+16
    LDA   #$00

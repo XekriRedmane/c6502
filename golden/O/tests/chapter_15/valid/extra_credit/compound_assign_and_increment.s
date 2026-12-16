@@ -44,11 +44,6 @@ main:
    LDA   #$F7
    STA   __local_main__arr+4
    CPY   #$FF
-   SEC
-.if_end@0:
-   LDA   #$FE
-   CPY   #$FF
-   SEC
 .if_end@1:
    LDA   __local_main__4
    SBC   #$02

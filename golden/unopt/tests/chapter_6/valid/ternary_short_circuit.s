@@ -36,7 +36,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .cond_else@0
    DEY
    STA   (FP),Y
    LDA   #$00
@@ -47,23 +46,7 @@ main:
    LDA   #$01
    DEY
    STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   #$02
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-.cond_end@1:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

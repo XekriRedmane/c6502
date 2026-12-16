@@ -47,8 +47,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .and_false@0
    LDA   #$05
    CMP   #$05
    BEQ   .cmp_true@2
@@ -63,20 +61,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
-   LDY   #$09
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@1:
    TAX
    LDA   #$01
 

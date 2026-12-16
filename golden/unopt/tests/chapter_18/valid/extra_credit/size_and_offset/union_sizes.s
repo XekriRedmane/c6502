@@ -25,17 +25,10 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$0B
-   CMP   #$0B
-   BNE   .cmp_true@0
+   SEC
    LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -73,8 +66,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .cmp_true@4
    LDX   #$00
    LDA   #$02
 
@@ -101,195 +92,6 @@ main:
    TAX
    PLA
    RTS
-.cmp_true@4:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .vthread@0
-   LDX   #$00
-   LDA   #$03
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$52
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$51
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.vthread@0:
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   ORA   (FP),Y
-   BEQ   .cmp_true@8
-   LDX   #$00
-   LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$52
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$51
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.cmp_true@8:
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .if_end@4
-   LDX   #$00
-   LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$52
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$51
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@4:
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   CLC
-   LDA   FP
-   ADC   #$0C
-   LDY   #$17
-   STA   (FP),Y
-   LDA   FP+1
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   SEC
-   LDA   #$00
-   SBC   #$01
-   LDY   #$19
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
-   STA   (FP),Y
-   CLC
-   LDA   FP
-   ADC   #$1C
-   LDY   #$3D
-   STA   (FP),Y
-   LDA   FP+1
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   #$02
-   LDY   #$3F
-   STA   (FP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   CLC
-   ADC   #$01
-   LDY   #$40
-   STA   (FP),Y
-   LDY   #$3E
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$41
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDA   #$12
-   LDY   #$42
-   STA   (FP),Y
 .clear@5:
    SEC
    SBC   #$01
@@ -360,7 +162,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .cmp_true@12
+   BEQ   .if_end@6
    LDX   #$00
    LDA   #$06
 
@@ -387,8 +189,15 @@ main:
    TAX
    PLA
    RTS
+.if_end@6:
+   LDA   #$14
+   CMP   #$18
+   BNE   .cmp_true@12
+   LDA   #$00
+   JMP   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
+.cmp_end@13:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -398,7 +207,7 @@ main:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .cmp_true@14
+   BEQ   .if_end@7
    LDX   #$00
    LDA   #$07
 
@@ -425,8 +234,15 @@ main:
    TAX
    PLA
    RTS
+.if_end@7:
+   LDA   #$13
+   CMP   #$14
+   BNE   .cmp_true@14
+   LDA   #$00
+   JMP   .cmp_end@15
 .cmp_true@14:
    LDA   #$01
+.cmp_end@15:
    INY
    STA   (FP),Y
    LDA   #$00

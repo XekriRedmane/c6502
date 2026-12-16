@@ -112,24 +112,18 @@ f3:
    STA   (FP),Y
    LDY   #$13
    STA   (FP),Y
+   LDY   #$17
+   STA   (FP),Y
    LDA   #$00
-   DEY
+   LDY   #$12
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$18
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -149,13 +143,9 @@ f3:
    LDA   (DPTR),Y
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lnot_true@7
    LDA   #$00
-.lnot_true@7:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$1B
@@ -289,20 +279,16 @@ f2:
 .and_end@3:
    LDY   #$0A
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
-   LDY   #$0B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$01
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -481,17 +467,13 @@ f2:
    STA   (FP),Y
    LDY   #$34
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
    LDY   #$33
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
-   LDY   #$35
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$5A
    LDA   (FP),Y
@@ -1019,8 +1001,6 @@ f0:
    INY
    STA   (FP),Y
 .or_end@7:
-   ORA   #$00
-   BNE   .cmp_true@33
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
@@ -1384,7 +1364,6 @@ f0:
    LDY   #$41
    STA   (FP),Y
    LDX   #$03
-   BEQ   .shift_done@46
 .shift_loop@45:
    LDY   #$41
    LDA   (FP),Y
@@ -1398,7 +1377,6 @@ f0:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@45
-.shift_done@46:
    LDY   #$3C
    LDA   (FP),Y
    LDY   #$40

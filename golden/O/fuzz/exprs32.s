@@ -509,12 +509,12 @@ check:
 .if_end@13:
    STA   __local_check__fail_1
    LDA   __zpabi_check__v4
-   BNE   .vthread@2
+   BNE   .if_end@14
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
-   LDA   #$00
-.vthread@2:
+.if_end@14:
+   LDA   __zpabi_check__v4
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23

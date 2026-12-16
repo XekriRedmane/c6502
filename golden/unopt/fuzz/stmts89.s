@@ -1441,19 +1441,15 @@ f8:
    STA   (FP),Y
    LDY   #$7A
    STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
-   LDY   #$7B
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FF
+   LDY   #$79
    STA   (FP),Y
    LDA   #<gs6
-   INY
+   LDY   #$7D
    STA   (FP),Y
    LDA   #>gs6
    INY
@@ -2238,9 +2234,9 @@ f13:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@3
    JMP   .switch@6_break
-.lb_skip@6:
+.lb_skip@3:
    JMP   .default@9
 .case@7:
    LDA   #<ga5
@@ -2441,378 +2437,26 @@ f13:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$01
-   BNE   .cmp_end@44
-   LDA   #$01
-.cmp_end@44:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BNE   .case@11
-   CMP   #$03
-   BNE   .cmp_end@46
-   LDA   #$01
-.cmp_end@46:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BEQ   .lb_skip@5
-   JMP   .switch@10_break
-.lb_skip@5:
-   CMP   #$06
-   BNE   .cmp_end@48
-   LDA   #$01
-.cmp_end@48:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BEQ   .lb_skip@4
-   JMP   .case@13
-.lb_skip@4:
-   CMP   #$07
-   BNE   .cmp_end@50
-   LDA   #$01
-.cmp_end@50:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BEQ   .lb_skip@3
-   JMP   .case@14
-.lb_skip@3:
-   JMP   .default@15
-.case@11:
-   LDY   #$03
-   LDA   (FP),Y
-   STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   LDA   #$01
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   mul16
-   LDA   HARGS+4
-   LDY   #$93
-   STA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   LDY   #$95
-   STA   (FP),Y
-   LDA   HARGS+5
-   DEY
-   STA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$96
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDY   #$95
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (SSP),Y
-   LDY   #$96
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (SSP),Y
-   LDY   #$97
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (SSP),Y
-   LDY   #$98
-   LDA   (FP),Y
-.xjump@0:
-   LDY   #$04
-   STA   (SSP),Y
-   JSR   mix
-   JMP   .switch@10_break
-.case@13:
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$9A
-   STA   (FP),Y
-   LSR
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$99
-   STA   (FP),Y
-   ROR
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LSR
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ROR
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LSR
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ROR
-   STA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   LDY   #$9B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$9C
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #<gs6
-   INY
-   STA   (FP),Y
-   LDA   #>gs6
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
-   ADC   #$05
-   LDY   #$A1
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$A2
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$A3
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$A4
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$A5
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$A6
-   STA   (FP),Y
-   LDA   #<gs6
    INY
    STA   (FP),Y
-   LDA   #>gs6
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    CLC
-   ADC   #$05
-   LDY   #$A9
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$AA
+   INY
    STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$AB
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$AC
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$AD
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$AE
-   STA   (FP),Y
-   LDY   #$A3
-   LDA   (FP),Y
    CLC
-   LDY   #$AB
-   ADC   (FP),Y
-   LDY   #$AF
-   STA   (FP),Y
-   LDY   #$A4
-   LDA   (FP),Y
-   LDY   #$AC
-   ADC   (FP),Y
-   LDY   #$B0
-   STA   (FP),Y
-   LDY   #$A5
-   LDA   (FP),Y
-   LDY   #$AD
-   ADC   (FP),Y
-   LDY   #$B1
-   STA   (FP),Y
-   LDY   #$A6
-   LDA   (FP),Y
-   LDY   #$AE
-   ADC   (FP),Y
-   LDY   #$B2
-   STA   (FP),Y
-   LDY   #$9B
-   LDA   (FP),Y
-   LDY   #$AF
-   AND   (FP),Y
-   LDY   #$B3
-   STA   (FP),Y
-   LDY   #$9C
-   LDA   (FP),Y
-   LDY   #$B0
-   AND   (FP),Y
-   LDY   #$B4
-   STA   (FP),Y
-   LDY   #$9D
-   LDA   (FP),Y
-   LDY   #$B1
-   AND   (FP),Y
-   LDY   #$B5
-   STA   (FP),Y
-   LDY   #$9E
-   LDA   (FP),Y
-   LDY   #$B2
-   AND   (FP),Y
-   LDY   #$B6
-   STA   (FP),Y
-   SEC
-   LDA   SSP
-   SBC   #$04
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDY   #$B3
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (SSP),Y
-   LDY   #$B4
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (SSP),Y
-   LDY   #$B5
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (SSP),Y
-   LDY   #$B6
-   LDA   (FP),Y
-   JMP   .xjump@0
-.case@14:
-   LDA   g2
-   LDY   #$B7
-   STA   (FP),Y
-   LDA   g2+1
    INY
    STA   (FP),Y
-   LDA   g2+2
    INY
    STA   (FP),Y
-   LDA   g2+3
-   INY
-   STA   (FP),Y
-   LDA   g2+4
-   INY
-   STA   (FP),Y
-   LDA   g2
    CLC
-   ADC   #$01
    INY
    STA   (FP),Y
-   LDA   g2+1
-   ADC   #$00
    INY
    STA   (FP),Y
-   LDA   g2+2
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   LDA   g2+3
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   LDA   g2+4
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$BC
-   LDA   (FP),Y
-   LDY   #$C1
-   STA   (FP),Y
-   LDY   #$BD
-   LDA   (FP),Y
-   LDY   #$C2
-   STA   (FP),Y
-   LDY   #$BE
-   LDA   (FP),Y
-   LDY   #$C3
-   STA   (FP),Y
-   LDY   #$BF
-   LDA   (FP),Y
-   LDY   #$C4
-   STA   (FP),Y
-   LDY   #$C0
-   LDA   (FP),Y
-   AND   #$01
-   LDY   #$C5
-   STA   (FP),Y
-   LDY   #$C1
-   LDA   (FP),Y
-   STA   g2
-   INY
-   LDA   (FP),Y
-   STA   g2+1
-   INY
-   LDA   (FP),Y
-   STA   g2+2
-   INY
-   LDA   (FP),Y
-   STA   g2+3
-   INY
-   LDA   (FP),Y
-   STA   g2+4
-.default@15:
-.switch@10_break:
 .switch@6_break:
 .if_end@0:
    LDA   z4

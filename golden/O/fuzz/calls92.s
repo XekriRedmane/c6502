@@ -413,16 +413,17 @@ f2:
    PHA
    LDA   #$00
    CMP   __zpabi_f2__p0_4
-   BNE   .cmp_end@18
+   BNE   .thread@1
    CMP   __zpabi_f2__p0_3
-   BNE   .cmp_end@18
+   BNE   .thread@1
    CMP   __zpabi_f2__p0_2
-   BNE   .cmp_end@18
+   BNE   .thread@1
    CMP   __zpabi_f2__p0_1
-   BNE   .cmp_end@18
+   BNE   .thread@1
    LDA   g1
    CMP   __zpabi_f2__p0_0
    BEQ   .cmp_true@17
+.thread@1:
    LDA   #$00
    BEQ   .cmp_end@18
 .cmp_true@17:

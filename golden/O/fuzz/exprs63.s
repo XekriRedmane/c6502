@@ -16,7 +16,6 @@ __local_check__r_1	EQU	$88
 __local_check__r_0	EQU	$89
 __local_ckd10__1	EQU	$89
 __local_ckd11__1	EQU	$89
-__local_ckd8__1	EQU	$89
 __local_check__0	EQU	$8A
 __local_ckd8__2	EQU	$8A
 __local_check__1	EQU	$8B
@@ -54,7 +53,8 @@ __local_ckd10__17	EQU	$99
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd10@run2 section=.text local=true zero=false
@@ -90,12 +90,7 @@ ckd8:
    STA   __local_ckd8__2
    LDA   v4+3
    SBC   #$00
-   STA   __local_ckd8__1
-   BVC   .vthread@3
-   LDA   #$01
-   BNE   .vthread@4
-.vthread@3:
-   LDA   __local_ckd8__1
+   BVS   .or_true@0
    CMP   #$FF
    BNE   .or_true@0
    LDA   __local_ckd8__2
@@ -111,8 +106,11 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
-.vthread@4:
    LDX   #$00
    RTS
 
@@ -286,9 +284,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10@run2:
    SUBROUTINE
@@ -349,9 +345,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11@run0:
    SUBROUTINE
@@ -610,13 +604,12 @@ check:
    LDA   #$00
    STA   __local_check__r_0
    CPX   #$00
-   BEQ   .shift_done@19
+   BEQ   .sx_done@21
 .shift_loop@18:
    ASL   __local_check__r_1
    ROL   __local_check__r_0
    DEX
    BNE   .shift_loop@18
-.shift_done@19:
    LDA   __local_check__r_0
    BMI   .sx_neg@20
    LDA   #$00
@@ -655,20 +648,21 @@ check:
    STA   __local_check__r_3
    LDA   #$00
    CMP   __local_check__r_3
-   BNE   .cmp_end@26
+   BNE   .thread@0
    CMP   __local_check__r_2
-   BNE   .cmp_end@26
+   BNE   .thread@0
    CMP   __local_check__r_1
-   BNE   .cmp_end@26
+   BNE   .thread@0
    CMP   v3+3
-   BNE   .cmp_end@26
+   BNE   .thread@0
    CMP   v3+2
-   BNE   .cmp_end@26
+   BNE   .thread@0
    CMP   v3+1
-   BNE   .cmp_end@26
+   BNE   .thread@0
    LDA   #$80
    CMP   v3
    BEQ   .cmp_true@25
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@26
 .cmp_true@25:
@@ -715,13 +709,13 @@ check:
    BNE   .jcmp_skip@28
    LDA   v4
    CMP   #$01
-   BEQ   .vthread@2
+   BEQ   .if_end@18
 .jcmp_skip@28:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
+.if_end@18:
    LDA   v4
-.vthread@2:
    AND   v3
    TAX
    LDA   #$FF
@@ -740,14 +734,8 @@ check:
    BNE   .shift_loop@31
 .shift_done@32:
    EOR   #$FF
-   STA   __local_check__r_2
-   LDA   #$00
-   EOR   #$FF
-   SEC
-   LDA   __local_check__r_2
    CMP   #$FF
    BEQ   .if_end@19
-.jcmp_skip@33:
    LDA   __local_check__fail_0
    ORA   #$80
    STA   __local_check__fail_0

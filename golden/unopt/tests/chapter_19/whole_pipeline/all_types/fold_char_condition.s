@@ -171,16 +171,9 @@ target_not_true_char:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .lnot_true@4
    LDA   #$00
-   JMP   .lnot_end@5
-.lnot_true@4:
-   LDA   #$01
-.lnot_end@5:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -331,13 +324,7 @@ target_and_true_char:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@6
    LDA   #$00
-   JMP   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    LDA   #$2C
@@ -354,24 +341,12 @@ target_and_true_char:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$2C
-   BEQ   .and_false@2
-   LDA   #$22
-   BEQ   .and_false@2
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@3
-.and_false@2:
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@3:
    TAX
    LDA   #$01
 

@@ -293,13 +293,12 @@ check:
    STA   __local_check__0
    STA   __local_check__1
    CPX   #$00
-   BEQ   .shift_done@7
+   BEQ   .if_end@13
 .shift_loop@6:
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
    BNE   .shift_loop@6
-.shift_done@7:
    ORA   #$00
 .if_end@13:
    LDA   __zpabi_check__v4
@@ -359,13 +358,13 @@ check:
    CMP   #$80
    BNE   .jcmp_skip@10
    LDA   __zpabi_check__v2_0
-   BEQ   .vthread@0
+   BEQ   .if_end@18
 .jcmp_skip@10:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
+.if_end@18:
    LDA   __zpabi_check__v2_0
-.vthread@0:
    STA   HARGS
    LDA   __zpabi_check__v2_1
    STA   HARGS+1

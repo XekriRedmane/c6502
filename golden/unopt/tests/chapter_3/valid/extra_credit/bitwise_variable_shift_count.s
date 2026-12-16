@@ -71,7 +71,6 @@ main:
    INY
    STA   (FP),Y
    LDX   #$03
-   BEQ   .shift_done@3
 .shift_loop@2:
    LDA   #$00
    ASL
@@ -85,7 +84,6 @@ main:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@2
-.shift_done@3:
    LDY   #$03
    LDA   (FP),Y
    CLC

@@ -308,12 +308,12 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .vthread@1
+   BEQ   .vthread@2
 .test_auto@jthread@2:
    LDX   #$00
    TXA
    RTS
-.vthread@1:
+.vthread@2:
    JSR   test_auto@run3
 .test_auto@reroll@2:
    LDA   HARGS+16,X

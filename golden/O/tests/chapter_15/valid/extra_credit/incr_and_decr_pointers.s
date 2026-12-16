@@ -82,9 +82,6 @@ main:
    LDA   #$01
    RTS
 .vthread@0:
-   TYA
-.if_end@1:
-   LDA   __local_main__9
    CLC
    ADC   #$08
    STA   __local_main__8
@@ -129,9 +126,6 @@ main:
    LDA   #$04
    RTS
 .vthread@1:
-   TYA
-.if_end@4:
-   LDA   __local_main__8
    SEC
    SBC   #$08
    STA   __local_main__10

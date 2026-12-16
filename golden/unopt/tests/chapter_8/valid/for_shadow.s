@@ -128,7 +128,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00

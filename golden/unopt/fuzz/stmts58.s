@@ -2265,8 +2265,6 @@ main:
    LDA   #$FF
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@3
    LDA   ga5+4
    INY
    STA   (FP),Y
@@ -2297,25 +2295,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .cond_end@4
-.cond_else@3:
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$9A
-   STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$9B
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$9C
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$9D
-   STA   (FP),Y
-.cond_end@4:
    LDY   #$9A
    LDA   (FP),Y
    LDY   #$9E
@@ -2329,13 +2308,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@32
-   LDA   #$00
-   JMP   .sx_done@33
-.sx_neg@32:
-   LDA   #$FF
-.sx_done@33:
    INY
    STA   (FP),Y
    INY
@@ -2557,20 +2529,16 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$02
    LDY   #$CA
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@46
-   LDA   #$FF
-.sx_done@46:
-   LDY   #$CE
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$BE
    LDA   (FP),Y

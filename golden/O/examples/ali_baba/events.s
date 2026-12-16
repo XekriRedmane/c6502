@@ -880,11 +880,11 @@ pick_random_mob:
    SUBROUTINE
 
    LDA   TOTAL_MOB_COUNT
-   BNE   .vthread@0
+   BNE   .if_end@22
    JMP   pick_random_char
+.if_end@22:
 .loop@7_start:
    LDA   TOTAL_MOB_COUNT
-.vthread@0:
    JSR   random_in_range
    STA   __local_pick_random_mob__remaining
    BEQ   .loop@7_start

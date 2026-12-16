@@ -19,27 +19,15 @@ main:
    STA   __local_main__6
    LDA   #>__local_main__x
    STA   __local_main__7
-   LDA   #$0F
-   LDY   #$00
-   SEC
-.vthread@0:
-   TYA
+   LDA   #$00
+.if_end@0:
    STA   __local_main__x+1
-   LDA   #$03
-   SEC
-.if_end@1:
-   TYA
-   LDA   #$03
-   SEC
 .if_end@2:
-   LDA   #$12
-   STA   __local_main__x
-   TYA
-   LDA   #$12
-   SEC
-.vthread@1:
-   STA   HARGS
-   TYA
+   LDY   #$12
+   STY   __local_main__x
+   ORA   #$00
+.if_end@3:
+   STY   HARGS
    STA   HARGS+1
    LDY   #$09
    STY   HARGS+2

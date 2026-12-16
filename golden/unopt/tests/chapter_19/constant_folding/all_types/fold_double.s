@@ -650,16 +650,9 @@ target_not:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$FF
-   BEQ   .lnot_true@0
    LDA   #$00
-   JMP   .lnot_end@1
-.lnot_true@0:
-   LDA   #$01
-.lnot_end@1:
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -710,19 +703,16 @@ target_eq:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$3F
-   CMP   #$3F
-   BNE   .thread@0
-   LDA   #$B9
-   CMP   #$B9
-   BNE   .thread@0
-   LDA   #$99
-   CMP   #$99
-   BNE   .thread@0
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$9A
    CMP   #$9A
    BEQ   .cmp_true@2
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@3
 .cmp_true@2:
@@ -782,15 +772,16 @@ target_neq:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   LDA   #$01
    BNE   .cmp_true@5
-   LDA   #$01
-   BNE   .cmp_end@6
    LDA   #$00
-   JMP   .cmp_end@6
 .cmp_true@5:
-   LDA   #$01
-.cmp_end@6:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -1352,20 +1343,13 @@ target_compare_infininty:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$7F
-   CMP   #$7F
-   BNE   .thread@1
-   LDA   #$F0
-   CMP   #$F0
-   BNE   .thread@1
-   LDA   #$00
-   BEQ   .cmp_true@8
-.thread@1:
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$01
-.cmp_end@9:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00

@@ -47,16 +47,8 @@ main:
    LDA   #$FF
    STA   ul+1
    LDA   #$00
-   LDA   #$FB
-   SEC
-   LDA   #$FA
-   SEC
-   LDA   #$FF
-   SEC
-   LDA   #$18
-   SEC
-.vthread@0:
-   LDX   #$00
+.if_end@1:
+   TAX
    LDA   #$03
    RTS
 

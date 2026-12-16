@@ -93,37 +93,8 @@ main:
    LDA   #$FE
    DEY
    STA   (FP),Y
-   LDA   #$FF
-   BEQ   .if_end@2
    LDX   #$00
    LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$0B
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@2:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

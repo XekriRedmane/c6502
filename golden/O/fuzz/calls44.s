@@ -361,10 +361,10 @@ f5:
    BNE   .or_true@1
    LDA   g2
    ORA   g2+1
-   BEQ   .vthread@1
+   BEQ   .or_end@2
 .or_true@1:
    LDA   #$01
-.vthread@1:
+.or_end@2:
    CLC
    ADC   g1
    AND   #$07
@@ -829,12 +829,12 @@ f1:
 
    LDA   #$00
    CMP   g2+1
-   BNE   .vthread@0
+   BNE   .thread@0
    LDA   #$01
    CMP   g2
    BEQ   .cmp_true@10
+.thread@0:
    LDA   #$00
-.vthread@0:
 .cmp_true@10:
    STA   HARGS+8
    LDA   #$00

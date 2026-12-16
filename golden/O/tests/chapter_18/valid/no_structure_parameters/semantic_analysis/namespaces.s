@@ -18,8 +18,7 @@ __local_test_same_name_fun_member_and_tag__my_struct_0	EQU	$83
 ; call main -> test_shared_nested_member_names
 ; call test_same_name_fun_member_and_tag -> f
 ; item test_shared_member_names section=.text local=false zero=false
-; item test_shared_nested_member_names section=.text local=false zero=false into=test_shared_nested_member_names@tail0
-; item test_shared_nested_member_names@tail0 section=.text local=true zero=false
+; item test_shared_nested_member_names section=.text local=false zero=false
 ; item test_same_name_var_member_and_tag section=.text local=false zero=false
 ; item test_same_name_fun_member_and_tag section=.text local=false zero=false
 ; item f section=.text local=false zero=false
@@ -31,15 +30,8 @@ test_shared_member_names:
    SUBROUTINE
 
    LDY   #$00
-   LDA   #$01
-   SEC
-   LDA   #$40
-   SEC
-   LDA   #$08
-   SEC
-   TYA
 .if_end@2:
-   TAX
+   LDX   #$00
    LDA   #$01
    RTS
 
@@ -47,14 +39,8 @@ test_shared_nested_member_names:
    SUBROUTINE
 
    LDA   #$00
-   LDA   #$03
-   SEC
 .if_end@3:
-
-test_shared_nested_member_names@tail0:
-   SUBROUTINE
-
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 
@@ -62,10 +48,10 @@ test_same_name_var_member_and_tag:
    SUBROUTINE
 
    LDA   #$00
-   LDA   #$0A
-   SEC
 .if_end@4:
-   JMP   test_shared_nested_member_names@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 test_same_name_fun_member_and_tag:
    SUBROUTINE
@@ -82,7 +68,9 @@ test_same_name_fun_member_and_tag:
    TXA
    RTS
 .if_end@5:
-   JMP   test_shared_nested_member_names@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 
 f:
    SUBROUTINE

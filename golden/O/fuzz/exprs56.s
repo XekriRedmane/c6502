@@ -288,16 +288,16 @@ check:
    STA   __local_check__0
    STA   __local_check__1
    LDX   __zpabi_check__v1_0
-   BEQ   .shift_done@4
+   BEQ   .vthread@0
 .shift_loop@3:
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
    BNE   .shift_loop@3
-.shift_done@4:
    ORA   #$00
 .if_end@16:
    LDA   __zpabi_check__v1_0
+.vthread@0:
    CMP   __zpabi_check__v5_0
    LDA   __zpabi_check__v1_1
    SBC   __zpabi_check__v5_1

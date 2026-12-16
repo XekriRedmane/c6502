@@ -34,10 +34,7 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   BNE   .lnot_end@1
    LDA   #$01
-.lnot_end@1:
    INY
    STA   (FP),Y
    LDA   #$00

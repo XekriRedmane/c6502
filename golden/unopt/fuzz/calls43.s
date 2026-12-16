@@ -79,31 +79,24 @@ f2:
    STA   (FP),Y
    LDY   #$10
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$14
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   LDY   #$11
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$FC
-   INY
+   LDY   #$17
    STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
@@ -169,13 +162,8 @@ f2:
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
    LDY   #$22
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -678,23 +666,8 @@ f0:
    STA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$1A
+   INY
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
-   LDY   #$1C
-   STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$1D
-   STA   (FP),Y
-   LDY   #$20
-   STA   (FP),Y
-   LDA   #$00
    LDY   #$1E
    STA   (FP),Y
    INY
@@ -702,6 +675,14 @@ f0:
    LDY   #$21
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDY   #$18
+   LDA   (FP),Y
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$1D
+   STA   (FP),Y
+   LDY   #$20
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -744,24 +725,17 @@ f0:
    STA   (FP),Y
    LDY   #$30
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$33
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@29
-   LDA   #$FF
-.sx_done@29:
-   LDY   #$31
-   STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
    LDY   #$32
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y

@@ -30,15 +30,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .if_end@0
    LDA   #$01
    DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.if_end@0:
    LDX   #$00
    LDA   #$01
 

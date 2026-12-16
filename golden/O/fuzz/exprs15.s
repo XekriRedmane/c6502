@@ -145,12 +145,7 @@ ckd9:
    STA   __local_ckd9__1
    LDA   #$A6
    ADC   __local_ckd9__0
-   STA   __local_ckd9__v2
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@1:
-   LDA   __local_ckd9__v2
+   BVS   .or_true@2
    CMP   #$A6
    BNE   .or_true@2
    LDA   __local_ckd9__1
@@ -160,10 +155,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -463,13 +455,12 @@ check:
    LDA   #$00
    STA   __local_check__1
    CPX   #$00
-   BEQ   .shift_done@25
+   BEQ   .sx_done@27
 .shift_loop@24:
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
    BNE   .shift_loop@24
-.shift_done@25:
    LDA   __local_check__1
    BMI   .sx_neg@26
    LDA   #$00

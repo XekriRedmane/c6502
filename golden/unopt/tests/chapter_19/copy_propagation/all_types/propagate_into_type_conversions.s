@@ -41,9 +41,6 @@ target:
    DEY
    STA   (FP),Y
    LDA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    LDY   #$07
    STA   (FP),Y
    INY
@@ -56,10 +53,9 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FA
-   STA   HARGS
-   LDA   #$00
    STA   HARGS+1
+   LDY   #$FA
+   STY   HARGS
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4

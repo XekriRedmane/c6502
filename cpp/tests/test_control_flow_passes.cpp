@@ -175,14 +175,105 @@ TEST_CASE("branch_value_thread tests a byte once") {
   CHECK(dump(apply_branch_value_thread(in, kCtx)) == dump(want));
   SUBCASE("a store forgets what the branch decided") {
     const auto in2 = function(R"(
-      Mov(Data("b" 1) Reg(A) false) Branch(NE ".L") Mov(Reg(A) Data("b" 1) false)
+      Mov(Data("b" 1) Reg(A) false) Branch(NE ".L") Mov(Reg(X) Data("b" 1) false)
       Jump(".L" []) Label(".L") Mov(Data("b" 1) Reg(A) false) Branch(NE ".M")
       Return(false false false false) Label(".M") Return(false false false false))");
     const auto want2 = function(R"(
-      Mov(Data("b" 1) Reg(A) false) Branch(NE ".M") Mov(Reg(A) Data("b" 1) false)
+      Mov(Data("b" 1) Reg(A) false) Branch(NE ".M") Mov(Reg(X) Data("b" 1) false)
       Jump(".L" []) Label(".L") Mov(Data("b" 1) Reg(A) false) Branch(NE ".M")
       Return(false false false false) Label(".M") Return(false false false false))");
     CHECK(dump(apply_branch_value_thread(in2, kCtx)) == dump(want2));
+  }
+}
+
+TEST_CASE("branch_value_thread passes the compares that a chain fell through") {
+  // The `JMP .chain` comes where b differs from 1 and from 2, so it goes
+  // straight to the compare with 3. The `BNE .chain` comes where nothing
+  // is known of b.
+  const auto in = function(R"(
+    Mov(Data("c" 0) Reg(A) false) Branch(NE ".chain")
+    Mov(Data("b" 0) Reg(A) false) Compare(Reg(A) Imm(1)) Branch(EQ ".one")
+    Compare(Reg(A) Imm(2)) Branch(EQ ".one") Jump(".chain" []) Label(".one")
+    Return(false false false false) Label(".chain") Mov(Data("b" 0) Reg(A) false)
+    Compare(Reg(A) Imm(1)) Branch(EQ ".x") Compare(Reg(A) Imm(2)) Branch(EQ ".x")
+    Compare(Reg(A) Imm(3)) Branch(EQ ".x") Return(false false false false) Label(".x")
+    Return(true false false false))");
+  const auto want = function(R"(
+    Mov(Data("c" 0) Reg(A) false) Branch(NE ".chain")
+    Mov(Data("b" 0) Reg(A) false) Compare(Reg(A) Imm(1)) Branch(EQ ".one")
+    Compare(Reg(A) Imm(2)) Branch(EQ ".one") Jump(".vthread@0" []) Label(".one")
+    Return(false false false false) Label(".chain") Mov(Data("b" 0) Reg(A) false)
+    Compare(Reg(A) Imm(1)) Branch(EQ ".x") Compare(Reg(A) Imm(2)) Branch(EQ ".x")
+    Label(".vthread@0") Compare(Reg(A) Imm(3)) Branch(EQ ".x") Return(false false false false)
+    Label(".x") Return(true false false false))");
+  CHECK(dump(apply_branch_value_thread(in, kCtx)) == dump(want));
+}
+
+TEST_CASE("branch_value_thread sends a branch that is never taken to the next instruction") {
+  const auto in = function(R"(
+    Mov(Imm(1) Reg(A) false) Branch(EQ ".x") Return(true false false false) Label(".x")
+    Mov(Imm(2) Reg(A) false) Return(true false false false))");
+  const auto want = function(R"(
+    Mov(Imm(1) Reg(A) false) Branch(EQ ".vthread@0") Label(".vthread@0")
+    Return(true false false false) Label(".x") Mov(Imm(2) Reg(A) false)
+    Return(true false false false))");
+  CHECK(dump(apply_branch_value_thread(in, kCtx)) == dump(want));
+}
+
+TEST_CASE("branch_value_thread leaves a way into a keep loop on the loop's label") {
+  // A is 1 at the `JMP`, so the `BEQ` is decided, and the `JMP` could go
+  // straight to `.x`, which would leave `.top` with nothing that names it.
+  const auto with_target = [](const std::string& top) {
+    return function(R"(
+      Mov(Imm(1) Reg(A) false) Jump(")" + top + R"(" []) Label(")" + top + R"(")
+      Compare(Reg(A) Imm(1)) Branch(EQ ".x") Mov(Imm(2) Reg(A) false) Jump(")" + top + R"(" []) Label(".x")
+      Return(false false false false))");
+  };
+  const auto in = with_target(".loop@1_keep2_start");
+  CHECK(dump(apply_branch_value_thread(in, kCtx)) == dump(in));
+  const std::string threaded = dump(apply_branch_value_thread(with_target(".top"), kCtx));
+  CHECK(threaded.find("Jump(\".x\" [])") != std::string::npos);
+  SUBCASE("a loop the walk enters by a branch it decided") {
+    // The `JMP .a` reaches the loop's label through the `BEQ`, and the
+    // walk goes on past the loop's test to the `INC`, which has no label
+    // of the loop before it. The `BEQ .x` is never taken, so it goes to
+    // the `INC` in both programs.
+    const auto entered = [](const std::string& top) {
+      return function(R"(
+        Mov(Imm(1) Reg(A) false) Jump(".a" []) Label(".a") Compare(Reg(A) Imm(1))
+        Branch(EQ ")" + top + R"(") Return(false false false false) Label(")" + top + R"(")
+        Compare(Reg(A) Imm(2)) Branch(EQ ".x") Inc(Data("b" 0)) Jump(")" + top + R"(" [])
+        Label(".x") Return(false false false false))");
+    };
+    const std::string kept = dump(apply_branch_value_thread(entered(".loop@1_keep2_start"), kCtx));
+    CHECK(kept.find("Jump(\".loop@1_keep2_start\" [])") != std::string::npos);
+    CHECK(kept.find("Jump(\".vthread@") == std::string::npos);
+    const std::string free = dump(apply_branch_value_thread(entered(".top"), kCtx));
+    CHECK(free.find("Jump(\".vthread@0\" [])") != std::string::npos);
+  }
+}
+
+TEST_CASE("branch_value_thread sends the way a branch falls through past a test it decides") {
+  // Where the `BEQ .t` falls through, A is 0 after the `LDA #0`, so the
+  // `BEQ .z` is taken, and the `JMP .z` leaves the code between the two
+  // branches unreachable.
+  const auto in = function(R"(
+    Mov(Data("b" 0) Reg(A) false) Compare(Reg(A) Imm(1)) Branch(EQ ".t")
+    Mov(Imm(0) Reg(A) false) Branch(EQ ".z") Label(".t") Mov(Imm(5) Reg(A) false)
+    Return(true false false false) Label(".z") Return(false false false false))");
+  const auto want = function(R"(
+    Mov(Data("b" 0) Reg(A) false) Compare(Reg(A) Imm(1)) Branch(EQ ".t") Jump(".z" [])
+    Mov(Imm(0) Reg(A) false) Branch(EQ ".z") Label(".t") Mov(Imm(5) Reg(A) false)
+    Return(true false false false) Label(".z") Return(false false false false))");
+  CHECK(dump(apply_branch_value_thread(in, kCtx)) == dump(want));
+  SUBCASE("the code it falls into ends at another label") {
+    // `.u` may have other ways in, so a `JMP` would only add bytes.
+    const auto other = function(R"(
+      Mov(Data("b" 0) Reg(A) false) Compare(Reg(A) Imm(1)) Branch(EQ ".t")
+      Mov(Imm(0) Reg(A) false) Branch(EQ ".z") Label(".u") Label(".v") Return(false false false false)
+      Label(".t") Mov(Imm(5) Reg(A) false) Return(true false false false) Label(".z")
+      Return(false false false false))");
+    CHECK(dump(apply_branch_value_thread(other, kCtx)) == dump(other));
   }
 }
 

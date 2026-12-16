@@ -159,13 +159,7 @@ target:
    LDA   #$01
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@6
    LDA   #$00
-   JMP   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    INY
@@ -203,13 +197,7 @@ target:
    LDA   #$01
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@8
    LDA   #$00
-   JMP   .sx_done@9
-.sx_neg@8:
-   LDA   #$FF
-.sx_done@9:
    INY
    STA   (FP),Y
    INY
@@ -1015,13 +1003,7 @@ target:
    LDA   #$17
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@30
    LDA   #$00
-   JMP   .sx_done@31
-.sx_neg@30:
-   LDA   #$FF
-.sx_done@31:
    INY
    STA   (FP),Y
    INY

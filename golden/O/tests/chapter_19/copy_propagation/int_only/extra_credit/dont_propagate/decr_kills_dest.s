@@ -61,16 +61,12 @@ target:
    LDA   __local_target__x
    CMP   #$09
    BNE   .if_end@19
-   LDA   #$FF
-   SEC
    LDA   __local_target__y_0
    CMP   #$F5
    BNE   .if_end@19
-   LDA   #$FF
-   SEC
    LDA   #$9B
    SEC
-.xjump@0:
+.vthread@0:
    LDX   #$00
    TXA
    RTS
@@ -87,16 +83,16 @@ target:
    LDA   __local_target__x
    CMP   #$0A
    BNE   .if_end@19
-   LDA   #$FF
-   SEC
    LDA   __local_target__y_0
    CMP   #$F4
    BNE   .if_end@19
-   LDA   #$FF
-   SEC
    LDA   __local_target__z_0
    CMP   #$9C
-   BEQ   .xjump@0
+   BNE   .if_end@19
+.tail@0:
+   LDX   #$00
+   TXA
+   RTS
 .if_end@19:
    LDX   #$00
    LDA   #$01

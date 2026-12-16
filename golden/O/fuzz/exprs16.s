@@ -161,10 +161,7 @@ ckd10:
    STA   __local_ckd10__2
    JSR   ckd9@run0
    STA   __local_ckd10__1
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
+   BVS   .or_true@4
    LDA   __local_ckd10__8
    ORA   __local_ckd10__7
    ORA   __local_ckd10__6
@@ -177,10 +174,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -384,7 +378,7 @@ check:
    BNE   .cmp_true@9
    LDA   #$01
    CMP   v5+1
-   BNE   .cmp_end@10
+   BNE   .cmp_true@9
    LDA   #$00
    CMP   v5
    BEQ   .cmp_end@10

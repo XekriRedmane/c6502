@@ -801,24 +801,14 @@ f2:
    LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@19
-   LDA   #$00
-   JMP   .sx_done@20
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
    STA   HARGS+8
    LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -831,7 +821,7 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$3D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -1450,32 +1440,25 @@ f0:
 .or_end@5:
    LDY   #$06
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@43
-   LDA   #$FF
-.sx_done@43:
-   LDY   #$07
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
    LDY   #$09
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDA   g0
    AND   #$07
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1512,10 +1495,6 @@ f0:
    STA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@45
-   LDA   #$FF
-.sx_done@45:
    INY
    STA   (FP),Y
    INY
@@ -1726,17 +1705,13 @@ f0:
    STA   (FP),Y
    LDY   #$3C
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$39
    LDA   (FP),Y
    LDY   #$3B
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@52
-   LDA   #$FF
-.sx_done@52:
-   LDY   #$3D
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDA   g0
    LDY   #$1F
@@ -2259,17 +2234,13 @@ main:
    STA   (FP),Y
    LDY   #$2B
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$28
    LDA   (FP),Y
    LDY   #$2A
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@65
-   LDA   #$FF
-.sx_done@65:
-   LDY   #$2C
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$24
    LDA   (FP),Y

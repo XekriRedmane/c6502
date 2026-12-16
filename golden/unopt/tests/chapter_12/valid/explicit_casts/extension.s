@@ -793,20 +793,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .cmp_true@19
-   LDA   #$A0
-   CMP   #$A0
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
-   LDA   #$01
-.cmp_end@20:
+   SEC
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

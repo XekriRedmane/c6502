@@ -157,9 +157,9 @@ f1:
    STA   __local_f1__r
    LDA   #$00
    CMP   __local_f1__r
-   BNE   .cmp_end@4
+   BNE   .thread@0
    CMP   __local_f1__l1
-   BNE   .cmp_end@4
+   BNE   .thread@0
    LDA   g0+1
    CMP   __local_f1__0
    BNE   .thread@0

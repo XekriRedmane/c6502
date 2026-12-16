@@ -339,7 +339,7 @@ check_encounter:
    CMP   #$00
    BNE   .cmp_true@0
    LDA   #$00
-   BEQ   .cmp_end@1
+   JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -1765,7 +1765,7 @@ sum_hostile_at_pos:
    CMP   #$00
    BNE   .cmp_true@31
    LDA   #$00
-   BEQ   .cmp_end@32
+   JMP   .cmp_end@32
 .cmp_true@31:
    LDA   #$01
 .cmp_end@32:
@@ -4801,7 +4801,7 @@ find_attack_target:
    CMP   #$00
    BNE   .cmp_true@78
    LDA   #$00
-   BEQ   .cmp_end@79
+   JMP   .cmp_end@79
 .cmp_true@78:
    LDA   #$01
 .cmp_end@79:

@@ -30,87 +30,14 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .cmp_true@1
-.loop@0_start:
-   CMP   #$0A
-   LDY   #$02
-   LDA   (FP),Y
-   SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
-   ASL
-   LDA   #$00
-   ROL
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .loop@0_break
-   LDA   #$00
-   BNE   .cmp_end@2
-.cmp_true@1:
    LDA   #$01
-.cmp_end@2:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@0
    LDX   #$00
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$09
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@0:
-   LDY   #$01
-   LDA   (FP),Y
-   CLC
-   ADC   #$01
-   LDY   #$07
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$08
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   JMP   .loop@0_start
-.loop@0_break:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

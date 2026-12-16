@@ -62,17 +62,11 @@ test_dot:
    STA   @7.my_union+6
    LDX   #$00
    STX   @7.my_union+7
-   SEC
-   LDA   #$86
-   SEC
-   LDA   #$A0
-   SEC
-   CPY   #$FF
-   LDA   #$2D
-   STA   @7.my_union
-   INY
-   STY   @7.my_union+1
-   SEC
+   TXA
+.if_end@3:
+   STA   @7.my_union+1
+   LDY   #$2D
+   STY   @7.my_union
    LDX   #$08
 .copy@5:
    DEX
@@ -98,7 +92,6 @@ test_dot:
    BEQ   .if_end@8
 .test_dot@jthread@1:
    LDX   #$00
-.tail@0:
    TXA
    RTS
 .if_end@8:

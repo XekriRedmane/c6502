@@ -2,14 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__z_3	EQU	$84
-__local_main__z_2	EQU	$85
-__local_main__z_0	EQU	$87
-__local_main__y_3	EQU	$88
-__local_main__y_2	EQU	$89
-__local_main__y_0	EQU	$8B
-__local_main__x	EQU	$8C
-__local_main__w	EQU	$8D
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__z_7,__local_main__z_6,__local_main__z_5,__local_main__z_4,__local_main__z_3,__local_main__z_2,__local_main__z_1,__local_main__z_0,__local_main__y_3,__local_main__y_2,__local_main__y_1,__local_main__y_0,__local_main__x,__local_main__w indirect=false in_cycle=false
@@ -30,47 +22,14 @@ main:
    ORA   zero+5
    ORA   zero+6
    ORA   zero+7
-   BNE   .main@reach@0
-.main@asm_ssa_split@0:
-   LDA   #$03
-   STA   __local_main__w
-   LDA   #$0A
-   STA   __local_main__x
-   LDA   #$7F
-   STA   __local_main__y_3
-   LDA   #$01
-   STA   __local_main__z_0
-   LDA   #$00
-   STA   __local_main__z_2
-   LDA   #$80
-   STA   __local_main__z_3
-   LDA   #$FF
-   STA   __local_main__y_0
-   STA   __local_main__y_2
-   BNE   .if_end@0
-.main@reach@0:
+   BEQ   .if_end@4
    LDA   #$03
    JSR   main@run0
    LDA   HARGS+24
-   STA   __local_main__w
+   PHA
    LDA   #$0A
    JSR   main@run0
-   LDA   HARGS+16
-   STA   __local_main__x
-   LDA   #$09
-   STA   __local_main__y_0
-   LDA   #$00
-   STA   __local_main__y_2
-   LDA   #$80
-   STA   __local_main__y_3
-   LDA   #$F7
-   STA   __local_main__z_0
-   LDA   #$7F
-   STA   __local_main__z_3
-   LDA   #$FF
-   STA   __local_main__z_2
-.if_end@0:
-   LDA   __local_main__w
+   PLA
    CMP   #$03
    BEQ   .if_end@1
    LDX   #$01
@@ -88,38 +47,14 @@ main:
    STA   HARGS+23
    RTS
 .if_end@1:
-   LDA   __local_main__x
+   LDA   HARGS+16
    LDX   #$02
    CMP   #$0A
    BNE   .xjump@0
-.if_end@2:
-   LDA   __local_main__y_3
-   CMP   #$7F
-   BNE   .jcmp_skip@0
-   LDA   __local_main__y_2
-   CMP   #$FF
-   BNE   .jcmp_skip@0
-   SEC
-   LDA   __local_main__y_0
-   CMP   #$FF
-   BEQ   .vthread@0
 .jcmp_skip@0:
    LDX   #$03
    BNE   .xjump@0
-.vthread@0:
-   LDA   __local_main__z_3
-   CMP   #$80
-   BNE   .jcmp_skip@1
-   LDA   __local_main__z_2
-   BNE   .jcmp_skip@1
-   LDA   __local_main__z_0
-   CMP   #$01
-   BEQ   .if_end@4
-.jcmp_skip@1:
-   LDX   #$04
-   BNE   .xjump@0
 .if_end@4:
-   LDA   #$00
    STA   HARGS+16
    LDY   #$00
    STY   HARGS+17

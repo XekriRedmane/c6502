@@ -213,7 +213,6 @@ f6:
    BNE   .default@11
 .case@1:
    LDY   #$01
-.f6@rot@0:
    LDX   #$00
 .loop@3_start:
    LDA   z3

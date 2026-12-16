@@ -113,8 +113,6 @@ f:
    DEY
    LDA   (FP),Y
    BEQ   .loop@0_break
-   LDA   #$00
-   BNE   .loop@0_break
    JSR   callee
    LDY   #$05
    STA   (FP),Y

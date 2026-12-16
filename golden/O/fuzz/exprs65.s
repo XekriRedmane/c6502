@@ -478,13 +478,13 @@ check:
    BNE   .jcmp_skip@11
    LDA   __zpabi_check__v5_0
    CMP   #$FF
-   BEQ   .vthread@0
+   BEQ   .if_end@18
 .jcmp_skip@11:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
+.if_end@18:
    LDA   __zpabi_check__v5_0
-.vthread@0:
    AND   __local_check__v0_0
    TAY
    LDA   __zpabi_check__v5_1

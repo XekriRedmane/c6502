@@ -25,8 +25,6 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   BEQ   .and_false@0
    SEC
    LDA   #$00
    SBC   #$01
@@ -36,22 +34,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   BEQ   .and_false@0
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
-   LDY   #$03
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@1:
    TAX
    LDA   #$01
 

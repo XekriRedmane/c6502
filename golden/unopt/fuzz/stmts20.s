@@ -1498,17 +1498,13 @@ f22:
 .and_end@3:
    LDY   #$24
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$21
    LDA   (FP),Y
    LDY   #$23
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
-   LDY   #$25
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1517,7 +1513,6 @@ f22:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$23
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1819,15 +1814,7 @@ f22:
    STA   (FP),Y
    LDY   #$58
    STA   (FP),Y
-   LDY   #$55
-   LDA   (FP),Y
-   LDY   #$57
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
-   LDY   #$59
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1839,10 +1826,6 @@ f22:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   STA   HARGS+16
-   LDA   #$00
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
@@ -1850,6 +1833,11 @@ f22:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
+   LDY   #$55
+   LDA   (FP),Y
+   LDY   #$57
+   STA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC

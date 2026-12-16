@@ -2785,7 +2785,7 @@ test_preserve_stack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@0
+   BEQ   .if_end@22
    LDX   #$00
    TXA
 
@@ -2812,7 +2812,9 @@ test_preserve_stack:
    TAX
    PLA
    RTS
-.vthread@0:
+.if_end@22:
+   SEC
+   SEC
    LDA   #$00
    LDY   #$39
    STA   (FP),Y

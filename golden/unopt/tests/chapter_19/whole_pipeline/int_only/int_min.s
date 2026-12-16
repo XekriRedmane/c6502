@@ -226,13 +226,7 @@ main:
    LDA   #$7F
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@4
    LDA   #$00
-   JMP   .sx_done@5
-.sx_neg@4:
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY

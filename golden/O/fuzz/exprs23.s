@@ -340,10 +340,10 @@ check:
    STA   __local_check__fail_1
    TYA
    CMP   __local_check__fail_1
-   BNE   .vthread@0
+   BNE   .vthread@3
    LDA   __local_check__r
    BEQ   .check@ssa_block@1
-.vthread@0:
+.vthread@3:
    LDA   #$00
    STA   __local_check__fail_0
    BEQ   .if_end@12
@@ -665,10 +665,11 @@ check:
    STX   __local_check__0
    LDA   #$00
    CMP   __local_check__r
-   BNE   .cmp_end@56
+   BNE   .thread@3
    LDA   __local_check__3
    CMP   __local_check__1
    BEQ   .cmp_true@55
+.thread@3:
    LDA   #$00
    BEQ   .cmp_end@56
 .cmp_true@55:

@@ -383,9 +383,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@4
+   BNE   .lb_skip@1
    JMP   .loop@0_break
-.lb_skip@4:
+.lb_skip@1:
    CLC
    LDA   FP
    ADC   #$15
@@ -481,9 +481,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BNE   .lb_skip@3
-   JMP   .if_end@1
-.lb_skip@3:
    LDX   #$00
 
    ; epilogue
@@ -564,10 +561,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .lb_skip@2
-   JMP   .if_end@4
-.lb_skip@2:
    LDX   #$00
    LDA   #$02
 
@@ -649,10 +642,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .lb_skip@1
-   JMP   .if_end@7
-.lb_skip@1:
    LDX   #$00
    LDA   #$03
 
@@ -822,9 +811,6 @@ main:
    RTS
 .if_end@13:
 .if_end@10:
-.if_end@7:
-.if_end@4:
-.if_end@1:
    LDY   #$27
    LDA   (FP),Y
    CLC

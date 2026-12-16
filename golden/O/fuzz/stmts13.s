@@ -184,12 +184,11 @@ f6:
    CLC
    ADC   g1
    STA   g1
-   BEQ   .if_else@1
+   BEQ   .sx_done@3
    LDA   #$00
    STA   gs5+3
    LDA   #$80
    STA   gs5+4
-.if_else@1:
    LDA   g1
    BMI   .sx_neg@2
    LDA   #$00

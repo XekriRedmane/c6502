@@ -85,28 +85,18 @@ main:
    LDA   #$01
    DEY
    STA   (FP),Y
-   LDA   #$02
-   BEQ   .lnot_true@0
    LDA   #$00
-   JMP   .lnot_end@1
-.lnot_true@0:
-   LDA   #$01
-.lnot_end@1:
    LDY   #$0F
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$12
    STA   (FP),Y
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .thread@0
    LDA   #$02
    CMP   #$02
    BEQ   .cmp_true@2
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@3
 .cmp_true@2:
@@ -118,13 +108,8 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@4
-   LDA   #$00
-   BNE   .thread@1
-   LDA   #$01
    CMP   #$01
    BEQ   .cmp_true@5
-.thread@1:
    LDA   #$00
 .cmp_true@5:
    INY
@@ -133,24 +118,12 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@4
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .vthread@0
-.and_false@4:
-   LDA   #$00
-   LDY   #$17
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$01
-   BEQ   .and_false@2
-.vthread@0:
    SEC
-   LDA   #$00
    SBC   #$02
    INY
    STA   (FP),Y
@@ -158,13 +131,10 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BNE   .thread@2
+   SEC
    LDA   #$FE
    CMP   #$FE
    BEQ   .cmp_true@8
-.thread@2:
    LDA   #$00
    JMP   .cmp_end@9
 .cmp_true@8:
@@ -176,46 +146,23 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@2
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cmp_true@11
-.and_false@2:
-   LDA   #$00
-   LDY   #$1D
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$01
-   BEQ   .and_false@0
-   LDA   #$00
-   BNE   .cmp_end@12
-.cmp_true@11:
-   LDA   #$01
-.cmp_end@12:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
-   LDY   #$21
-   STA   (FP),Y
+   LDA   #$01
    INY
    STA   (FP),Y
-.and_end@1:
+   LDA   #$00
+   INY
+   STA   (FP),Y
    TAX
    LDA   #$01
 

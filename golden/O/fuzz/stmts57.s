@@ -487,7 +487,7 @@ main:
    JSR   f14
    LDA   __local_main__9
    AND   #$07
-   BEQ   .vthread@0
+   BEQ   .case@2
    CMP   #$01
    BEQ   .case@5
 .default@7:
@@ -503,7 +503,7 @@ main:
    TAX
    LDA   acc
    RTS
-.vthread@0:
+.case@2:
    LDA   gs8+3
    BMI   .sx_neg@26
    LDA   #$00

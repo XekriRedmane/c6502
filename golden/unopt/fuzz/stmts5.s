@@ -1025,8 +1025,6 @@ f8:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .loop@5_break
    LDY   #$5F
    LDA   (FP),Y
    LDY   #$3D
@@ -1067,7 +1065,6 @@ f8:
    INY
    STA   (SSP),Y
    JSR   mix
-.loop@5_break:
    LDY   #$5E
    LDA   (FP),Y
    LDY   #$43
@@ -1366,20 +1363,16 @@ main:
    STA   (FP),Y
    LDY   #$28
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$25
    LDA   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
-   LDY   #$29
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #<gs7
-   INY
+   LDY   #$2B
    STA   (FP),Y
    LDA   #>gs7
    INY
@@ -1670,17 +1663,13 @@ main:
    STA   (FP),Y
    LDY   #$65
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$62
    LDA   (FP),Y
    LDY   #$64
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
-   LDY   #$66
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$59
    LDA   (FP),Y

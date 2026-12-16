@@ -43,7 +43,6 @@ __local_ckd__v0	EQU	$94
 __local_check__v2	EQU	$95
 __local_ckd8__v0	EQU	$95
 __local_check__v0	EQU	$96
-__local_ckd11__0	EQU	$96
 __local_ckd8__0	EQU	$96
 __local_ckd11__1	EQU	$97
 __local_ckd8__1	EQU	$97
@@ -174,12 +173,7 @@ ckd11:
    STA   __local_ckd11__1
    LDA   #$00
    ADC   #$00
-   STA   __local_ckd11__0
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@1:
-   LDA   __local_ckd11__0
+   BVS   .or_true@6
    BNE   .or_true@6
    LDA   __local_ckd11__1
    CMP   #$B4
@@ -188,10 +182,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -364,12 +355,12 @@ check:
 .if_end@15:
    LDA   __local_check__v2
    CMP   #$80
-   BEQ   .vthread@0
+   BEQ   .if_end@16
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
+.if_end@16:
    LDA   __local_check__v2
-.vthread@0:
    ORA   __zpabi_check__v1_0
    TAY
    LDA   __zpabi_check__v1_0

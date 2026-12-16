@@ -79,7 +79,8 @@ __local_check__v1	EQU	$A1
 ; call main -> check
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v3_2,__zpabi_ckd__v3_3 member=ckd11:__zpabi_ckd11__v3_0,__zpabi_ckd11__v3_1,__zpabi_ckd11__v3_2,__zpabi_ckd11__v3_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11
-; item ckd8 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -159,6 +160,10 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
    LDX   #$00
    RTS
@@ -181,12 +186,7 @@ ckd9:
    STA   __local_ckd9__1
    LDA   #$00
    ADC   __local_ckd9__0
-   STA   __local_ckd9__v5
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@2
-.vthread@0:
-   LDA   __local_ckd9__v5
+   BVS   .or_true@2
    BNE   .or_true@2
    LDA   __local_ckd9__1
    CMP   #$02
@@ -195,10 +195,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@2:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -228,9 +225,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -258,22 +253,14 @@ ckd11:
    EOR   #$01
    CLC
    ADC   __local_ckd11__1
-   STA   __local_ckd11__1
-   BVC   .vthread@1
-   LDA   #$01
-   BNE   .vthread@3
-.vthread@1:
-   LDA   __local_ckd11__1
+   BVS   .or_true@6
    CMP   #$0A
    BNE   .or_true@6
    LDA   #$00
    TAX
    RTS
 .or_true@6:
-   LDA   #$01
-.vthread@3:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE

@@ -61,9 +61,6 @@ main:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDA   #$54
-   BEQ   .and_false@0
-   LDA   (FP),Y
    INY
    ORA   (FP),Y
    BEQ   .and_false@0
@@ -76,7 +73,7 @@ main:
    JMP   .and_end@1
 .and_false@0:
    LDA   #$00
-   LDY   #$0D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -134,7 +131,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .vthread@0
+   JMP   .or_end@4
 .or_true@3:
    LDA   #$01
    LDY   #$11
@@ -142,14 +139,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lnot_true@0
-.vthread@0:
-   LDA   #$00
-.lnot_true@0:
+.or_end@4:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

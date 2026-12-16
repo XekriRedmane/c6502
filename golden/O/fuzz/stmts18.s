@@ -517,10 +517,11 @@ f26:
    TAX
    LDA   #$00
    CMP   __zpabi_f26__p29_1
-   BNE   .cmp_end@22
+   BNE   .thread@0
    LDA   #$7F
    CMP   __zpabi_f26__p29_0
    BEQ   .cmp_true@21
+.thread@0:
    LDA   #$00
    BEQ   .cmp_end@22
 .cmp_true@21:

@@ -1762,25 +1762,21 @@ test_non_constant:
 .cond_end@14:
    LDY   #$70
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$6D
    LDA   (FP),Y
    LDY   #$6F
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
-   LDY   #$71
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
@@ -3820,7 +3816,7 @@ test_preserve_stack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@0
+   BEQ   .if_end@29
    LDX   #$00
    TXA
 
@@ -3847,7 +3843,9 @@ test_preserve_stack:
    TAX
    PLA
    RTS
-.vthread@0:
+.if_end@29:
+   SEC
+   SEC
    LDA   #$00
    LDY   #$37
    STA   (FP),Y

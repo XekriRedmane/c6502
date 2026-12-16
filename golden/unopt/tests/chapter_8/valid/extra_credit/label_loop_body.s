@@ -30,19 +30,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .main@label
-.loop@0_continue:
-   ORA   #$00
-   BEQ   .loop@0_break
-.main@label:
    LDA   #$01
-   LDY   #$01
+   DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .loop@0_continue
-.loop@0_break:
    LDX   #$00
    LDA   #$01
 
@@ -57,7 +50,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY

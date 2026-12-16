@@ -16,7 +16,6 @@ __local_check__r_0	EQU	$88
 __local_ckd11__0	EQU	$88
 __local_check__0	EQU	$89
 __local_ckd10__1	EQU	$89
-__local_ckd11__1	EQU	$89
 __local_ckd8__1	EQU	$89
 __local_ckd11__2	EQU	$8A
 __local_ckd8__2	EQU	$8A
@@ -342,11 +341,7 @@ ckd11:
    STA   __local_ckd11__2
    LDA   v5+1
    SBC   __local_ckd11__0
-   STA   __local_ckd11__1
    BVC   .or_true@6
-   LDA   #$01
-   SEC
-   LDA   __local_ckd11__1
    CMP   #$7F
    BNE   .or_true@6
    LDA   __local_ckd11__2

@@ -12,15 +12,7 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDY   #$99
    LDA   #$00
-   LDA   #$0A
-   SEC
-.vthread@1:
-   CPY   #$99
-   LDA   #$9A
-   SEC
 .if_end@2:
-   LDX   #$00
-   TXA
+   TAX
    RTS

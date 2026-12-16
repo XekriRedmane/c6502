@@ -49,8 +49,6 @@ main:
    ROR   y+1
    ROR   y
    CPY   #$FF
-   LDA   #$FD
-   SEC
 .if_end@1:
    LDX   #$00
    TXA

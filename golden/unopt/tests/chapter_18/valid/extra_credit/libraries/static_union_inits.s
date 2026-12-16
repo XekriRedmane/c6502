@@ -54,12 +54,13 @@ validate_simple:
    STA   (FP),Y
    LDA   #$00
    CMP   #$FF
-   BNE   .cmp_end@1
+   BNE   .thread@0
    LDY   #$04
    LDA   (FP),Y
    LDY   #$06
    CMP   (FP),Y
    BEQ   .cmp_true@0
+.thread@0:
    LDA   #$00
    JMP   .cmp_end@1
 .cmp_true@0:

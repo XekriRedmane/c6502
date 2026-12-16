@@ -37,27 +37,8 @@ main:
    RTS
 .if_end@0:
    LDY   #$00
-   LDA   #$61
-   SEC
-.if_end@1:
-   TYA
-   LDA   #$08
-   SEC
-.if_end@2:
-   TYA
-   LDA   #$21
-   SEC
-.if_end@3:
-   TYA
-   LDA   #$25
-   SEC
-.if_end@4:
-   TYA
-   LDA   #$7E
-   SEC
 .if_end@5:
-   LDX   #$00
-   TXA
+   TAX
    RTS
 
 d:

@@ -534,14 +534,13 @@ f0:
    LDA   g0
    BNE   .or_true@3
    STA   $82
-   STA   $81
-   BEQ   .vthread@0
+   BEQ   .vthread@3
 .or_true@3:
    LDA   #$01
    STA   $82
    LDA   #$00
+.vthread@3:
    STA   $81
-.vthread@0:
    LDA   $C0
    LDX   #$00
    CMP   #$64

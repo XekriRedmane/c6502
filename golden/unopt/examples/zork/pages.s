@@ -754,11 +754,11 @@ get_next_code_byte:
    LDA   SSP+1
    STA   FP+1
 
-.loop@1_start:
    LDA   ZCODE_PAGE_VALID
    BNE   .lb_skip@4
    JMP   .if_end@6
 .lb_skip@4:
+.vthread@0:
    LDA   #<Z_PC
    LDY   #$01
    STA   (FP),Y
@@ -1521,7 +1521,7 @@ get_next_code_byte:
    INY
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID
-   JMP   .loop@1_start
+   JMP   .vthread@0
 
 load_address:
    SUBROUTINE
@@ -1841,11 +1841,11 @@ get_next_code_byte2:
    LDA   SSP+1
    STA   FP+1
 
-.loop@2_start:
    LDA   ZCODE_PAGE_VALID2
    BNE   .lb_skip@8
    JMP   .if_end@16
 .lb_skip@8:
+.vthread@1:
    LDA   #<Z_PC2
    LDY   #$01
    STA   (FP),Y
@@ -2608,4 +2608,4 @@ get_next_code_byte2:
    INY
    STA   (FP),Y
    STA   ZCODE_PAGE_VALID2
-   JMP   .loop@2_start
+   JMP   .vthread@1

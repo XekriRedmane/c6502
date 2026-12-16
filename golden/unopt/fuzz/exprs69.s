@@ -566,6 +566,8 @@ ckd9:
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@21
+   SEC
+   SEC
    LDY   #$19
    LDA   (FP),Y
    CMP   #$FF
@@ -1499,13 +1501,7 @@ check:
    LDA   #$26
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@55
    LDA   #$00
-   JMP   .sx_done@56
-.sx_neg@55:
-   LDA   #$FF
-.sx_done@56:
    INY
    STA   (FP),Y
    INY
@@ -1540,9 +1536,6 @@ check:
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@60
-   LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@60
    LDA   #$00
@@ -1688,21 +1681,16 @@ check:
    STA   (FP),Y
    LDY   #$45
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y
    LDY   #$44
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@72
-   LDA   #$FF
-.sx_done@72:
-   LDY   #$46
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   v3
    SEC
-   LDY   #$44
    SBC   (FP),Y
    LDY   #$48
    STA   (FP),Y
@@ -2123,9 +2111,7 @@ check:
    LDA   (FP),Y
    LDY   #$8E
    STA   (FP),Y
-   LDA   #$00
-   BNE   .cmp_true@91
-   LDA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@91
    LDA   #$00
    JMP   .cmp_end@92

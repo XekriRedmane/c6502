@@ -598,12 +598,12 @@ check:
 .if_end@15:
    LDA   __local_check__v3
    CMP   #$FF
-   BEQ   .vthread@0
+   BEQ   .if_end@16
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
+.if_end@16:
    LDA   __local_check__v3
-.vthread@0:
    SEC
    SBC   __zpabi_check__v5
    BVC   .cmp_novf@20

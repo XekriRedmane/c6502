@@ -52,7 +52,6 @@ __local_modify_nested_struct__9	EQU	$9B
 modify_simple_struct:
    SUBROUTINE
 
-   LDA   #$00
    LDA   __zpabi_modify_simple_struct__s_0+9
    BNE   .modify_simple_struct@jthread@1
    LDA   __zpabi_modify_simple_struct__s_0+8
@@ -134,9 +133,6 @@ modify_nested_struct:
    LDA   #$00
    INY
    STA   (__local_modify_nested_struct__0),Y
-   ORA   #$00
-   LDA   #$C8
-   SEC
    LDA   __zpabi_modify_nested_struct__s_0+7
    CMP   #$40
    BEQ   .lb_skip@1
@@ -158,8 +154,6 @@ modify_nested_struct:
    BNE   .lb_skip@2
    LDA   __zpabi_modify_nested_struct__s_0
    BNE   .lb_skip@2
-   LDA   #$0A
-   SEC
    LDA   __zpabi_modify_nested_struct__s_0+10
    STA   __local_modify_nested_struct__8
    LDA   __zpabi_modify_nested_struct__s_0+11

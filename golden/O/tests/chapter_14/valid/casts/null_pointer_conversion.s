@@ -63,11 +63,10 @@ main:
 .if_end@1:
    LDA   i2
    ORA   i2+1
-   BEQ   .if_end@2
+   BEQ   .if_end@3
    LDX   #$00
    LDA   #$03
    RTS
-.if_end@2:
 .if_end@3:
    TAX
    JSR   expect_null_param

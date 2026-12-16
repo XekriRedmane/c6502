@@ -37,7 +37,6 @@ __local_ckd__0	EQU	$91
 __local_check__1	EQU	$92
 __local_check__2	EQU	$93
 __local_check__3	EQU	$94
-__local_ckd10__0	EQU	$94
 __local_ckd8__1	EQU	$94
 __local_check__4	EQU	$95
 __local_ckd10__1	EQU	$95
@@ -256,12 +255,7 @@ ckd10:
    JSR   ckd10@run3
    STA   __local_ckd10__1
    JSR   ckd10@run3
-   STA   __local_ckd10__0
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
-   LDA   __local_ckd10__0
+   BVS   .or_true@4
    CMP   #$FF
    BNE   .or_true@4
    LDA   __local_ckd10__1
@@ -276,10 +270,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10@run3:
    SUBROUTINE

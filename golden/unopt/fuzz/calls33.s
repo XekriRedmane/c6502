@@ -679,8 +679,6 @@ f2:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$07
-   BEQ   .and_false@7
    LDY   #$30
    LDA   (FP),Y
    INY
@@ -1063,28 +1061,21 @@ f1:
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$18
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
-   LDY   #$15
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
    LDY   #$17
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$7D
    LDA   (FP),Y
@@ -1407,20 +1398,14 @@ f1:
    STA   (FP),Y
    LDY   #$52
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$4F
    LDA   (FP),Y
    LDY   #$51
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
-   LDY   #$53
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
    AND   g2
    LDY   #$55
    STA   (FP),Y
@@ -1617,25 +1602,18 @@ f1:
    STA   (FP),Y
    LDY   #$78
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$75
    LDA   (FP),Y
    LDY   #$77
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@32
-   LDA   #$FF
-.sx_done@32:
-   LDY   #$79
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$77
-   LDA   (FP),Y
    STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
 
    ; epilogue
    CLC

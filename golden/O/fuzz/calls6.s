@@ -172,15 +172,14 @@ f2:
    BEQ   .cond_else@2
    LDA   g1
    STA   __local_f2__2
-   BPL   .vthread@0_sign
-   BMI   .vthread@0
+   BPL   .cond_end@3
+   BMI   .cond_end@3
 .cond_else@2:
    LDA   #$09
    STA   __local_f2__2
+.cond_end@3:
    LDA   g1
-.vthread@0:
    BMI   .sx_neg@5
-.vthread@0_sign:
    LDA   #$00
    BEQ   .sx_done@6
 .sx_neg@5:

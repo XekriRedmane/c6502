@@ -661,16 +661,16 @@ check:
    STA   __local_check__0
    STA   __local_check__1
    LDX   v2
-   BEQ   .shift_done@33
+   BEQ   .vthread@0
 .shift_loop@32:
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
    BNE   .shift_loop@32
-.shift_done@33:
    LDA   __local_check__0
    ORA   __local_check__1
    BEQ   .if_end@22
+.vthread@0:
    LDA   v1
    ORA   v1+1
    BEQ   .if_end@22

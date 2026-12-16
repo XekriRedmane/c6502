@@ -403,12 +403,12 @@ f2:
    BNE   .or_true@9
    LDA   #$FF
    STA   $85
-   BNE   .or_end@10
+   BNE   .sx_done@6
 .or_true@9:
    LDA   #$FE
    STA   $85
    LDA   #$FF
-.or_end@10:
+.sx_done@6:
    STA   $84
    INY
    LDA   (FP),Y

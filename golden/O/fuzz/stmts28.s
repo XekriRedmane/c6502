@@ -439,8 +439,7 @@ f22:
    LDA   __local_f22__l25
    ORA   __local_f22__l25+1
    BNE   .or_true@1
-   STA   __zpabi_f8__p9_0
-   BEQ   .vthread@0
+   BEQ   .or_end@2
 .loop@6_break:
    INC   __local_f22__i27
    BCS   .loop@5_start
@@ -460,9 +459,9 @@ f22:
    RTS
 .or_true@1:
    LDA   #$01
+.or_end@2:
    STA   __zpabi_f8__p9_0
    LDA   #$00
-.vthread@0:
    STA   __zpabi_f8__p9_1
    JSR   f15@run2
    LDA   #<__local_f22__l25

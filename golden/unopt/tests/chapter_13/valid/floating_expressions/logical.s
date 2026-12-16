@@ -315,8 +315,6 @@ main:
    ORA   non_zero+6
    ORA   non_zero+7
    BEQ   .and_false@8
-   LDA   #$FF
-   BEQ   .and_false@8
    LDA   #$01
    LDY   #$0B
    STA   (FP),Y
@@ -346,7 +344,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@5
+   BEQ   .vthread@1
    LDX   #$00
    LDA   #$08
 
@@ -373,7 +371,7 @@ main:
    TAX
    PLA
    RTS
-.vthread@5:
+.vthread@1:
    LDA   zero
    ORA   zero+1
    ORA   zero+2
@@ -436,8 +434,6 @@ main:
    ORA   rounded_to_zero+6
    ORA   rounded_to_zero+7
    BEQ   .and_false@14
-   LDA   #$FF
-   BEQ   .and_false@14
    LDA   #$01
    LDY   #$11
    STA   (FP),Y
@@ -454,7 +450,7 @@ main:
 .and_end@15:
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@0
+   BEQ   .vthread@3
    LDX   #$00
    LDA   #$0A
 
@@ -481,7 +477,7 @@ main:
    TAX
    PLA
    RTS
-.vthread@0:
+.vthread@3:
    LDA   zero
    ORA   zero+1
    ORA   zero+2
@@ -543,8 +539,6 @@ main:
    ORA   non_zero+5
    ORA   non_zero+6
    ORA   non_zero+7
-   BEQ   .and_false@20
-   LDA   #$05
    BEQ   .and_false@20
    LDA   #$01
    LDY   #$15
@@ -609,13 +603,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lnot_true@14
-   LDA   #$00
-.lnot_true@14:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -709,38 +698,14 @@ main:
    PLA
    RTS
 .if_end@28:
-   LDA   rounded_to_zero
-   ORA   rounded_to_zero+1
-   ORA   rounded_to_zero+2
-   ORA   rounded_to_zero+3
-   ORA   rounded_to_zero+4
-   ORA   rounded_to_zero+5
-   ORA   rounded_to_zero+6
-   ORA   rounded_to_zero+7
-   BNE   .or_true@29
-   LDA   #$FF
-   BNE   .or_true@29
-   LDA   #$00
-   LDY   #$1F
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .vthread@2
-.or_true@29:
    LDA   #$01
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lnot_true@16
-.vthread@2:
-   LDA   #$00
-.lnot_true@16:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -782,7 +747,6 @@ main:
    ORA   non_zero+7
    BNE   .or_true@32
    LDA   #$00
-   BNE   .or_true@32
    INY
    STA   (FP),Y
    INY
@@ -845,13 +809,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lnot_true@20
-   LDA   #$00
-.lnot_true@20:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

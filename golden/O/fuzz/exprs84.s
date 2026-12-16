@@ -178,12 +178,7 @@ ckd9:
    STA   __local_ckd9__2
    LDA   #$00
    ADC   __local_ckd9__0
-   STA   __local_ckd9__1
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
-   LDA   __local_ckd9__1
+   BVS   .or_true@2
    BNE   .or_true@2
    LDA   __local_ckd9__2
    BNE   .or_true@2
@@ -204,10 +199,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   LDA   #$01
-.vthread@1:
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd9@run1:
    SUBROUTINE

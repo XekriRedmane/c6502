@@ -251,13 +251,13 @@ extend_on_assignment:
 
    LDA   #$00
    CMP   __zpabi_extend_on_assignment__expected_7
-   BNE   .cmp_end@12
+   BNE   .thread@3
    CMP   __zpabi_extend_on_assignment__expected_6
-   BNE   .cmp_end@12
+   BNE   .thread@3
    CMP   __zpabi_extend_on_assignment__expected_5
-   BNE   .cmp_end@12
+   BNE   .thread@3
    CMP   __zpabi_extend_on_assignment__expected_4
-   BNE   .cmp_end@12
+   BNE   .thread@3
    LDA   __zpabi_extend_on_assignment__ui_3
    CMP   __zpabi_extend_on_assignment__expected_3
    BNE   .thread@3

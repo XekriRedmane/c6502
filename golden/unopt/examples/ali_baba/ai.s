@@ -1575,7 +1575,7 @@ evaluate_direction:
    CMP   #$00
    BNE   .cmp_true@19
    LDA   #$00
-   BEQ   .cmp_end@20
+   JMP   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:
@@ -1674,7 +1674,7 @@ evaluate_direction:
    CMP   #$00
    BNE   .cmp_true@25
    LDA   #$00
-   BEQ   .cmp_end@26
+   JMP   .cmp_end@26
 .cmp_true@25:
    LDA   #$01
 .cmp_end@26:

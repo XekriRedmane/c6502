@@ -246,7 +246,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .vthread@0
+   BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
 
@@ -273,7 +273,8 @@ main:
    TAX
    PLA
    RTS
-.vthread@0:
+.if_end@2:
+   SEC
    LDA   #$00
    LDY   #$1F
    STA   (FP),Y

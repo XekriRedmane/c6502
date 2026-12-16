@@ -207,25 +207,12 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   g1
-   ORA   g1+1
-   BNE   .or_true@0
-   LDA   #$03
-   BNE   .or_true@0
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    LDY   #$06
    STA   (FP),Y
    LDY   #$08
@@ -574,12 +561,13 @@ f2:
    LDA   #$00
    LDY   #$3E
    CMP   (FP),Y
-   BNE   .cmp_end@23
+   BNE   .thread@0
    LDY   #$39
    LDA   (FP),Y
    LDY   #$3D
    CMP   (FP),Y
    BEQ   .cmp_true@22
+.thread@0:
    LDA   #$00
    JMP   .cmp_end@23
 .cmp_true@22:
@@ -718,17 +706,13 @@ f1:
    STA   (FP),Y
    LDY   #$12
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$11
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
-   LDY   #$13
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
@@ -818,26 +802,20 @@ f1:
 .and_end@3:
    LDY   #$26
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$2A
+   STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@33
-   LDA   #$FF
-.sx_done@33:
-   LDY   #$27
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$25
-   LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
    LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$2B
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1038,13 +1016,7 @@ f1:
    STA   (FP),Y
    LDY   #$56
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@46
    LDA   #$00
-   JMP   .sx_done@47
-.sx_neg@46:
-   LDA   #$FF
-.sx_done@47:
    INY
    STA   (FP),Y
    INY
@@ -1745,25 +1717,18 @@ f0:
    STA   (FP),Y
    LDY   #$41
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$3E
    LDA   (FP),Y
    LDY   #$40
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@66
-   LDA   #$FF
-.sx_done@66:
-   LDY   #$42
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$40
-   LDA   (FP),Y
    STA   HARGS+8
-   LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
-   STA   HARGS+11
 
    ; epilogue
    CLC

@@ -731,6 +731,7 @@ move_loop:
 .loop@61_start:
    LDA   MOVE_POINTS
    BNE   .if_end@20
+.vthread@1:
    LDA   STEPS_TAKEN
    BNE   .move_loop@jthread@0
    LDA   CHAR_AI_MODE
@@ -800,10 +801,10 @@ move_loop:
    INC   STEPS_TAKEN
    LDA   __local_move_loop__dir
    CMP   #$02
-   BCS   .vthread@1
+   BCS   .if_else@36
    DEC   CURRENT_ROW
    BCC   .if_end@35
-.vthread@1:
+.if_else@36:
    BNE   .if_else@38
    INC   CURRENT_ROW
    BCS   .if_end@37
@@ -827,11 +828,12 @@ move_loop:
    BNE   .if_end@41
    JSR   commit_move
    JSR   check_threats_here
-   BNE   .lb_skip@0
+   BEQ   .lb_skip@0
+   JMP   .loop@61_start
+.lb_skip@0:
    STA   MOVE_POINTS
    STA   TURN_ACTIVE
-.lb_skip@0:
-   JMP   .loop@61_start
+   JMP   .vthread@1
 .if_end@41:
    TXA
    BPL   .if_end@43

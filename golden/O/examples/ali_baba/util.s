@@ -771,13 +771,13 @@ find_prev_pc:
    LDA   BROWSE_CHAR_INDEX
    STA   __local_find_prev_pc__start
    JSR   find_first_pc
+.loop@6_start:
    LDA   BROWSE_CHAR_INDEX
-.vthread@0:
    STA   __local_find_prev_pc__prev
    JSR   find_next_pc
    LDA   BROWSE_CHAR_INDEX
    CMP   __local_find_prev_pc__start
-   BNE   .vthread@0
+   BNE   .loop@6_start
    LDA   __local_find_prev_pc__prev
    STA   BROWSE_CHAR_INDEX
    JSR   get_mob_data
@@ -973,11 +973,11 @@ cold_restart:
 .loop@10_start:
    LDA   __local_cold_restart__0
    CMP   #$A5
-   BNE   .vthread@1
+   BNE   .jcmp_skip@13
    LDA   __local_cold_restart__p
    BEQ   .loop@10_break
-   LDA   #$A5
-.vthread@1:
+.jcmp_skip@13:
+   LDA   __local_cold_restart__0
    STA   (__local_cold_restart__p),Y
    INC   __local_cold_restart__p
    BNE   .loop@10_start

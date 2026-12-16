@@ -146,13 +146,10 @@ main:
    STA   x
    LDY   #$00
    STY   x+1
-   SEC
 .if_end@1:
    LDA   #$64
    STA   x
    TYA
-   LDA   #$64
-   SEC
 .if_end@2:
    LDA   w+3
    BNE   .jcmp_skip@2

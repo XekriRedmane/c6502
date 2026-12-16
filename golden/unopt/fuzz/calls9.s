@@ -222,8 +222,6 @@ f5:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$02
-   BEQ   .and_false@1
    LDA   g0
    ORA   g0+1
    BEQ   .and_false@1
@@ -427,17 +425,13 @@ f4:
    STA   (FP),Y
    LDY   #$16
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$13
    LDA   (FP),Y
    LDY   #$15
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
-   LDY   #$17
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDA   g2+3
    BNE   .thread@0
@@ -446,7 +440,6 @@ f4:
    LDA   g2+1
    BNE   .thread@0
    LDA   g2
-   LDY   #$15
    CMP   (FP),Y
    BEQ   .cmp_true@7
 .thread@0:
@@ -462,28 +455,21 @@ f4:
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$20
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
-   LDY   #$1D
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
    LDY   #$1F
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -648,31 +634,24 @@ f3:
 .or_end@6:
    LDY   #$0A
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$0E
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
-   LDY   #$0B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   g2
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   g2+1
    INY
@@ -1894,20 +1873,14 @@ f1:
    STA   (FP),Y
    LDY   #$37
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$34
    LDA   (FP),Y
    LDY   #$36
    STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
-   LDY   #$38
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    LDY   #$32

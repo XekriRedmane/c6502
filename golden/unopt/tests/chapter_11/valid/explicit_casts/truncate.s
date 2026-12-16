@@ -520,7 +520,7 @@ main:
    DEY
    STA   (FP),Y
    LDA   #$01
-   BNE   .cmp_end@12
+   BNE   .cmp_true@11
    LDA   (FP),Y
    CMP   #$05
    BNE   .cmp_true@11
@@ -534,37 +534,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@4
    LDX   #$00
    LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$2A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@4:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

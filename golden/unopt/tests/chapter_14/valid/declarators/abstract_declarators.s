@@ -30,17 +30,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BEQ   .cmp_end@1
-   LDA   #$01
-.cmp_end@1:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
-   BEQ   .cmp_end@3
+   BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
 
@@ -67,10 +63,9 @@ main:
    TAX
    PLA
    RTS
-.cmp_end@3:
+.if_end@0:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -106,17 +101,13 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$00
-   BEQ   .cmp_end@5
-   LDA   #$01
-.cmp_end@5:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
-   BEQ   .cmp_end@7
+   BEQ   .if_end@2
    LDX   #$00
    LDA   #$03
 
@@ -143,10 +134,9 @@ main:
    TAX
    PLA
    RTS
-.cmp_end@7:
+.if_end@2:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00

@@ -84,15 +84,15 @@ f3:
    LDA   #$7F
    STA   __local_f3__1
    CPX   #$00
-   BEQ   .shift_done@1
+   BEQ   .vthread@0
 .shift_loop@0:
    ASL   __local_f3__0
    ROL   __local_f3__1
    DEX
    BNE   .shift_loop@0
-.shift_done@1:
    LDA   __local_f3__1
    BMI   .sx_neg@2
+.vthread@0:
    LDA   #$00
    BEQ   .sx_done@3
 .sx_neg@2:

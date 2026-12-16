@@ -87,31 +87,25 @@ main:
 .main@rot@0:
    LDA   __local_main__x,Y
    CPX   #$00
-   BNE   .if_else@2
+   BNE   .if_else@11
    CPY   #$07
-   BNE   .if_else@2
+   BNE   .vthread@0
    LDX   #$00
    LDA   #$01
    RTS
-.if_else@2:
-   CPX   #$00
-   BNE   .if_else@5
+.vthread@0:
    CPY   #$08
-   BNE   .if_else@5
+   BNE   .vthread@1
    LDX   #$00
    LDA   #$02
    RTS
-.if_else@5:
-   CPX   #$00
-   BNE   .if_else@8
+.vthread@1:
    CPY   #$09
-   BNE   .if_else@8
+   BNE   .vthread@2
    LDX   #$00
    LDA   #$03
    RTS
-.if_else@8:
-   CPX   #$00
-   BNE   .if_else@11
+.vthread@2:
    CPY   #$11
    BNE   .if_else@11
    CMP   #$0C

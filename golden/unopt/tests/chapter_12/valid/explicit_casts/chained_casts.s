@@ -94,6 +94,10 @@ main:
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@2
+   SEC
+   SEC
+   SEC
+   SEC
    LDY   #$04
    LDA   (FP),Y
    CMP   #$FF
@@ -175,58 +179,14 @@ main:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@7
-   CMP   #$FF
-   BNE   .cmp_true@7
-   LDY   #$18
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@7
-   DEY
-   LDA   (FP),Y
-   CMP   #$A0
-   BNE   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
-.cmp_true@7:
    LDA   #$01
-.cmp_end@8:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@1
    LDX   #$00
    LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$22
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@1:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -35,8 +35,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$0A
-   BEQ   .if_end@0
    LDA   #$01
    INY
    STA   (FP),Y
@@ -47,14 +45,6 @@ main:
    STA   (FP),Y
    LDA   #$01
    DEY
-   STA   (FP),Y
-   JMP   .cmp_true@0
-.if_end@0:
-   LDA   #$09
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
    STA   (FP),Y
    LDA   #$0A
    CMP   #$0A
@@ -70,7 +60,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@1
    CMP   #$01
    BEQ   .cmp_true@2
    LDA   #$00
@@ -81,20 +70,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@1
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@2
-.and_false@1:
-   LDA   #$00
-   LDY   #$0B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@2:
    TAX
    LDA   #$01
 

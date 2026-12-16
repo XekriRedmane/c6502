@@ -110,10 +110,6 @@ test_copy_to_pointer:
    LDA   __local_test_copy_to_pointer__y_0
    CMP   #$EC
    BNE   .test_copy_to_pointer@jthread@3
-   LDA   #$FF
-   SEC
-   LDA   #$EC
-   SEC
    LDY   #$01
    LDA   (__local_test_copy_to_pointer__0),Y
    CMP   #$FF

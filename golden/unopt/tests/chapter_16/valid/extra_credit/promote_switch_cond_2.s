@@ -58,35 +58,7 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .default@2
    LDX   #$00
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.default@2:
-   LDX   #$00
-   TXA
 
    ; epilogue
    PHA

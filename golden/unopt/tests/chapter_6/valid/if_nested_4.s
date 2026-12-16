@@ -42,8 +42,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .if_end@0
    LDA   #$03
    STA   HARGS
    LDA   #$00
@@ -89,9 +87,6 @@ main:
    LDY   #$02
    STA   (FP),Y
 .if_end@1:
-.if_end@0:
-   LDY   #$02
-   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

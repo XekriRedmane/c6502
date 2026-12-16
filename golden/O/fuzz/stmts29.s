@@ -298,14 +298,14 @@ f10:
    CMP   #$01
    BEQ   .case@1
    CMP   #$03
-   BEQ   .vthread@0
+   BEQ   .case@2
    BNE   .switch@0_break
 .case@1:
    LDA   z5
    ORA   g3
    STA   gs8+1
    JMP   .switch@0_break
-.vthread@0:
+.case@2:
    LDA   z6
    ORA   #$03
    STA   z6

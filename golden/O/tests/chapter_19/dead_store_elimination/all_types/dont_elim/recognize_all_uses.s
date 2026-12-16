@@ -423,18 +423,16 @@ test_store:
    LDA   __zpabi_test_store__ptr1_1
    STA   __local_test_store__0
    TXA
-   BNE   .if_end@12
+   BNE   .test_store@asm_ssa_split@0
    LDA   __local_test_store__val_2
    CMP   #$01
-   BNE   .if_end@12
+   BNE   .vthread@0
    LDA   __zpabi_test_store__ptr2_0
    STA   __local_test_store__ptr1
    LDA   __zpabi_test_store__ptr2_1
    STA   __local_test_store__0
-.if_end@12:
-   TXA
-   BNE   .test_store@asm_ssa_split@0
-   LDA   __local_test_store__val_2
+   LDA   #$01
+.vthread@0:
    CMP   #$02
    BNE   .test_store@asm_ssa_split@0
    LDA   #$4D

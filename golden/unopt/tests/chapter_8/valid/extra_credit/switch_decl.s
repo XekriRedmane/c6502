@@ -48,8 +48,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .switch@0_break
    LDA   #$04
    INY
    STA   (FP),Y
@@ -69,7 +67,6 @@ main:
    LDA   #$04
    DEY
    STA   (FP),Y
-.switch@0_break:
    LDA   #$03
    CMP   #$03
    BEQ   .cmp_true@2
@@ -83,14 +80,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .and_false@0
-   LDA   #$00
-   BNE   .thread@0
    LDA   #$04
    CMP   #$04
    BEQ   .cmp_true@4
-.thread@0:
    LDA   #$00
    JMP   .cmp_end@5
 .cmp_true@4:
@@ -102,20 +94,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .and_false@0
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
-   LDY   #$0F
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@1:
    TAX
    LDA   #$01
 

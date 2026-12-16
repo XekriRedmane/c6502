@@ -259,7 +259,7 @@ main:
 .if_end@17:
    LDA   __local_main__0
    CMP   __local_main__0
-   BNE   .vthread@0
+   BNE   .if_end@18
    LDA   __local_main__1
    CMP   __local_main__1
    BNE   .if_end@18
@@ -286,7 +286,6 @@ main:
    RTS
 .if_end@18:
    LDA   __local_main__0
-.vthread@0:
    CMP   __local_main__0
    BNE   .if_end@19
    LDA   __local_main__1
@@ -309,13 +308,12 @@ main:
    BNE   .if_end@19
    LDA   __local_main__7
    CMP   __local_main__7
-   BNE   .vthread@1
+   BNE   .if_end@19
    LDX   #$00
    LDA   #$04
    RTS
 .if_end@19:
    LDA   __local_main__7
-.vthread@1:
    STA   __zpabi_double_isnan__d_0
    LDA   __local_main__6
    STA   __zpabi_double_isnan__d_1

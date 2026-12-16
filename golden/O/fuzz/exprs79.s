@@ -423,18 +423,11 @@ check:
    STA   __local_check__1
    LDA   __zpabi_check__v3_0
    ORA   __zpabi_check__v3_1
-   BNE   .or_true@22
-   TAX
-   BEQ   .or_end@23
-.or_true@22:
-   LDX   #$01
-.or_end@23:
    BEQ   .shift_done@11
-.shift_loop@10:
+   LDX   #$01
    LSR   __local_check__1
    ROR   __local_check__0
    DEX
-   BNE   .shift_loop@10
 .shift_done@11:
    SEC
    LDA   #$00

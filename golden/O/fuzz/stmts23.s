@@ -328,12 +328,7 @@ f16:
    STA   ga7+7
    LDA   #$81
    STA   __local_f16__l21
-   AND   #$07
-   CMP   #$03
-   CMP   #$05
-   CMP   #$06
-.case@2:
-.case@3:
+   CLC
    LDA   g1
    BMI   .sx_neg@14
    LDA   #$00
@@ -380,7 +375,6 @@ f16:
    INC   g3+1
 .inc_done@0:
 .if_end@1:
-.switch@0_break:
    LDA   __local_f16__p17
    RTS
 

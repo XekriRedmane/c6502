@@ -48,9 +48,9 @@ main:
    LDA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-.loop@0_start:
    CMP   #$00
    BNE   .cmp_true@0
+.vthread@0:
    LDY   #$05
    LDA   (FP),Y
    BNE   .cmp_true@0
@@ -83,7 +83,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   JMP   .loop@0_start
+   JMP   .vthread@0
 .loop@0_break:
    LDY   #$02
    LDA   (FP),Y

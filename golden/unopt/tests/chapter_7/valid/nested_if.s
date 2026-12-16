@@ -86,11 +86,6 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_else@3
-   LDA   #$00
-   BNE   .lnot_end@2
-   LDA   #$01
-.lnot_end@2:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -111,33 +106,6 @@ main:
    ADC   #$00
    STA   SSP+1
    INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_else@3:
-   LDX   #$00
-   LDA   #$05
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$0C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$0B
    LDA   (FP),Y
    TAX
    INY

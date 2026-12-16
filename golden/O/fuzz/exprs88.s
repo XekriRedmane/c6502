@@ -219,16 +219,16 @@ check:
 
    STY   __local_check__v1
    TYA
-   BEQ   .vthread@0
+   BEQ   .and_false@12
    LDA   #$01
+   STA   __local_check__fail_0
    BNE   .check@ssa_block@3
-.vthread@0:
+.and_false@12:
    STA   __local_check__fail_0
-   BEQ   .if_end@14
+   STA   __local_check__fail_1
+   BEQ   .sx_done@5
 .check@ssa_block@3:
-   STA   __local_check__fail_0
    LDA   #$00
-.if_end@14:
    STA   __local_check__fail_1
    TYA
    BMI   .sx_neg@4

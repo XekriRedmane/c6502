@@ -871,13 +871,11 @@ f0:
    STA   __local_f0__0
    LDA   __local_f0__3
    EOR   #$FF
-   STA   __local_f0__r_1
-   LDA   #$00
-   CMP   __local_f0__r_1
-   BNE   .cmp_end@43
+   BNE   .thread@2
    LDA   __local_f0__1
    CMP   __local_f0__0
    BEQ   .cmp_true@42
+.thread@2:
    LDA   #$00
    BEQ   .cmp_end@43
 .cmp_true@42:

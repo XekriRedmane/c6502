@@ -1384,8 +1384,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@1
    LDA   #$00
    STA   HARGS
    LDY   #$01
@@ -1424,63 +1422,6 @@ main:
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   JMP   .cond_end@2
-.cond_else@1:
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@3
-   LDA   g2
-   ORA   g2+1
-   BNE   .or_true@3
-   LDA   #$00
-   LDY   #$17
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@4
-.or_true@3:
-   LDA   #$01
-   LDY   #$17
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.or_end@4:
-   LDY   #$1A
-   STA   (FP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$19
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@18
-   LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
-   LDA   #$FF
-.sx_done@19:
-   LDY   #$1B
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$15
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.cond_end@2:
    LDY   #$13
    LDA   (FP),Y
    LDY   #$1D
@@ -1550,9 +1491,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@6
    JMP   .loop@8_break
-.lb_skip@7:
+.lb_skip@6:
    LDA   #$5A
    LDY   #$29
    STA   (FP),Y
@@ -1880,9 +1821,9 @@ main:
    LDA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
-   BNE   .lb_skip@6
+   BNE   .lb_skip@5
    JMP   .if_end@5
-.lb_skip@6:
+.lb_skip@5:
    LDA   g2
    STA   HARGS
    LDA   g2+1
@@ -1977,17 +1918,13 @@ main:
    STA   (FP),Y
    LDY   #$74
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$71
    LDA   (FP),Y
    LDY   #$73
-   STA   (FP),Y
-   LDA   #$00
-   BPL   .sx_done@36
-   LDA   #$FF
-.sx_done@36:
-   LDY   #$75
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
@@ -2015,9 +1952,9 @@ main:
    ORA   (FP),Y
    INY
    ORA   (FP),Y
-   BNE   .lb_skip@5
+   BNE   .lb_skip@4
    JMP   .loop@8_continue
-.lb_skip@5:
+.lb_skip@4:
    LDY   #$0D
    LDA   (FP),Y
    CLC
@@ -2037,9 +1974,9 @@ main:
    STA   (FP),Y
    LDY   #$7C
    ORA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .loop@8_break
-.lb_skip@4:
+.lb_skip@3:
    LDA   #$00
    INY
    STA   (FP),Y
@@ -2071,10 +2008,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .lb_skip@3
-   JMP   .loop@8_continue
-.lb_skip@3:
    LDA   #$80
    INY
    STA   (FP),Y

@@ -144,15 +144,11 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__i
    CMP   #$03
-   BEQ   .vthread@0
+   BEQ   .if_end@1
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.vthread@0:
-   TXA
-   LDA   #$03
-   SEC
 .if_end@1:
    LDA   #$00
    STA   __zpabi_two_pointers__val_0

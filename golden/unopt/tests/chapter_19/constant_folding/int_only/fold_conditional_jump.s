@@ -89,20 +89,11 @@ target_remove_jz:
    STA   FP+1
 
    LDA   #$01
-   BEQ   .and_false@2
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@3
-.and_false@2:
-   LDA   #$00
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@3:
    TAX
    LDA   #$01
 
@@ -219,24 +210,12 @@ target_remove_jnz:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BNE   .or_true@6
-   LDA   #$01
-   BNE   .or_true@6
-   LDA   #$00
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@7
-.or_true@6:
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@7:
    TAX
    LDA   #$01
 

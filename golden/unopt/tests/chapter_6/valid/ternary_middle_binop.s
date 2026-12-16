@@ -25,8 +25,6 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   BEQ   .cond_else@0
    LDA   #$03
    STA   HARGS
    LDA   #$00
@@ -40,28 +38,15 @@ main:
    STA   (FP),Y
    LDY   #$03
    STA   (FP),Y
+   LDY   #$05
+   STA   (FP),Y
    LDA   HARGS+7
-   DEY
+   LDY   #$02
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
-   LDA   #$04
-   LDY   #$03
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.cond_end@1:
    LDY   #$06
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

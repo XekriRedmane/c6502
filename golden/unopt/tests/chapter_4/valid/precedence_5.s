@@ -25,17 +25,12 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BNE   .cmp_end@1
    LDA   #$01
-.cmp_end@1:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .and_false@0
    LDA   #$02
    CLC
    ADC   #$01
@@ -59,20 +54,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .thread@0
-   LDA   #$03
-   CMP   #$01
-   BEQ   .cmp_true@3
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
+   SEC
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    ORA   #$00
@@ -85,8 +70,7 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -30,8 +30,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .loop@0_break
 .vthread@0:
    LDY   #$01
    LDA   (FP),Y
@@ -69,15 +67,12 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .vthread@0
-.loop@0_break:
    LDA   #$0A
    LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .loop@1_break
 .vthread@1:
    LDY   #$07
    LDA   (FP),Y
@@ -109,7 +104,6 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .vthread@1
-.loop@1_break:
    SEC
    LDA   #$00
    SBC   #$01

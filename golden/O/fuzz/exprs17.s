@@ -73,7 +73,6 @@ __local_ckd11__0	EQU	$9F
 __local_check__4	EQU	$A0
 __local_ckd10__1	EQU	$A0
 __local_ckd11__1	EQU	$A0
-__local_ckd8__1	EQU	$A0
 __local_ckd9__1	EQU	$A0
 __local_check__5	EQU	$A1
 __local_ckd10__2	EQU	$A1
@@ -116,9 +115,9 @@ __local_check__v0_0	EQU	$AF
 ; call main -> check
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v1_0,__zpabi_ckd__v1_1,__zpabi_ckd__v1_2,__zpabi_ckd__v1_3 member=ckd10:__zpabi_ckd10__v1_0,__zpabi_ckd10__v1_1,__zpabi_ckd10__v1_2,__zpabi_ckd10__v1_3 member=ckd11:__zpabi_ckd11__v1_0,__zpabi_ckd11__v1_1,__zpabi_ckd11__v1_2,__zpabi_ckd11__v1_3 member=ckd8:__zpabi_ckd8__v1_0,__zpabi_ckd8__v1_1,__zpabi_ckd8__v1_2,__zpabi_ckd8__v1_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd11 forward=ckd>ckd8
-; item ckd8 section=.text local=false zero=false
-; item ckd9 section=.text local=false zero=false into=ckd9@tail0
-; item ckd9@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false into=ckd8@tail0
+; item ckd8@tail0 section=.text local=true zero=false
+; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
@@ -143,12 +142,7 @@ ckd8:
    STA   __local_ckd8__2
    LDA   __zpabi_ckd8__v1_3
    SBC   #$FF
-   STA   __local_ckd8__1
-   BVC   .vthread@0
-   LDA   #$01
-   BNE   .vthread@1
-.vthread@0:
-   LDA   __local_ckd8__1
+   BVS   .or_true@0
    BNE   .or_true@0
    LDA   __local_ckd8__2
    BNE   .or_true@0
@@ -162,8 +156,11 @@ ckd8:
    TAX
    RTS
 .or_true@0:
+
+ckd8@tail0:
+   SUBROUTINE
+
    LDA   #$01
-.vthread@1:
    LDX   #$00
    RTS
 
@@ -205,13 +202,7 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-
-ckd9@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -250,7 +241,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd9@tail0
+   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -310,7 +301,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd9@tail0
+   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE

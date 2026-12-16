@@ -392,11 +392,11 @@ check:
    STY   __local_check__v5
    LDA   #$00
    CMP   __zpabi_check__v2_4
-   BNE   .cmp_end@5
+   BNE   .thread@0
    CMP   __zpabi_check__v2_3
-   BNE   .cmp_end@5
+   BNE   .thread@0
    CMP   __zpabi_check__v2_2
-   BNE   .cmp_end@5
+   BNE   .thread@0
    LDA   #$80
    CMP   __zpabi_check__v2_1
    BNE   .thread@0

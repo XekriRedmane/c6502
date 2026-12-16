@@ -265,20 +265,21 @@ f2:
    JSR   udivmod8
    LDA   #$00
    CMP   g0+6
-   BNE   .cmp_end@9
+   BNE   .thread@1
    CMP   g0+5
-   BNE   .cmp_end@9
+   BNE   .thread@1
    CMP   g0+4
-   BNE   .cmp_end@9
+   BNE   .thread@1
    CMP   g0+3
-   BNE   .cmp_end@9
+   BNE   .thread@1
    CMP   g0+2
-   BNE   .cmp_end@9
+   BNE   .thread@1
    CMP   g0+1
-   BNE   .cmp_end@9
+   BNE   .thread@1
    LDA   HARGS+3
    CMP   g0
    BEQ   .cmp_true@8
+.thread@1:
    LDA   #$00
    BEQ   .cmp_end@9
 .cmp_true@8:

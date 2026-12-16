@@ -456,9 +456,9 @@ check:
    STA   __local_check__0
    LDA   #$00
    CMP   __local_check__0
-   BNE   .cmp_end@15
+   BNE   .thread@0
    CMP   __local_check__1
-   BNE   .cmp_end@15
+   BNE   .thread@0
    LDA   __local_check__4
    CMP   __local_check__2
    BNE   .thread@0

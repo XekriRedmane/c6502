@@ -75,22 +75,12 @@ f3:
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   LDA   #$FF
-   BEQ   .and_false@0
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.and_end@1:
    LDY   #$10
    STA   (FP),Y
    LDA   #$01
@@ -232,13 +222,6 @@ f3:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@6
-   LDA   #$00
-   JMP   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    INY

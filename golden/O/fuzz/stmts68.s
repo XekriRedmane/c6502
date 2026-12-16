@@ -721,7 +721,6 @@ main:
    STA   __zpabi_mix__v_0
    STX   __zpabi_mix__v_1
    JSR   mix
-.if_end@9:
    JSR   fin0
    JSR   fin1
    JSR   fin2

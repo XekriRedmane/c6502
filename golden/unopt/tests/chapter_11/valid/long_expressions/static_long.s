@@ -109,25 +109,17 @@ main:
    STA   foo+5
    STA   foo+6
    STA   foo+7
-   BNE   .thread@1
-   LDA   #$40
-   CMP   #$40
-   BNE   .thread@1
-   LDA   #$00
-   BEQ   .cmp_true@3
-.thread@1:
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$01
-.cmp_end@4:
    LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BEQ   .if_end@1
    LDX   #$00
 
    ; epilogue
@@ -153,7 +145,6 @@ main:
    TAX
    PLA
    RTS
-.if_end@1:
 .if_end@0:
    LDX   #$00
    TXA

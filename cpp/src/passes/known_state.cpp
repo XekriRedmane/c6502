@@ -1,6 +1,8 @@
 #include "passes/known_state.h"
 
 #include <algorithm>
+#include <array>
+#include <cstdint>
 #include <functional>
 #include <limits>
 #include <numeric>
@@ -435,6 +437,7 @@ struct SettleSpace {
   std::vector<std::pair<MemFact, std::size_t>> kept;
   std::vector<std::size_t> count;
   std::vector<std::uint8_t> number;
+  std::vector<std::pair<KnownByte, std::size_t>> valued;
 };
 
 // Gathers the facts about memory into classes of bytes of one value,
@@ -467,14 +470,47 @@ bool settle_memory(KnownState& s, const StateNames& names) {
     }
     return i;
   };
+  // A class's root is its first fact, so that the classes are settled
+  // in the order of their first facts.
+  const auto unite = [&](std::size_t i, std::size_t j) {
+    const std::size_t ri = root(i);
+    const std::size_t rj = root(j);
+    parent[std::max(ri, rj)] = std::min(ri, rj);
+  };
+  // Two facts are in one class when they share a class number, a
+  // register, or a known value, so each fact joins the first fact with
+  // each of its own.
+  std::array<std::size_t, 256> first_of_cls;
+  first_of_cls.fill(n);
+  std::array<std::size_t, 3> first_of_reg{n, n, n};
+  std::vector<std::pair<KnownByte, std::size_t>>& valued = space.valued;
+  valued.clear();
   for (std::size_t i = 0; i < n; ++i) {
-    for (std::size_t j = i + 1; j < n; ++j) {
-      const MemFact& a = mem[i];
-      const MemFact& b = mem[j];
-      if ((a.cls != 0 && a.cls == b.cls) || (a.regs & b.regs) != 0 ||
-          (a.value != kUnknownByte && a.value == b.value)) {
-        parent[root(j)] = root(i);
+    const MemFact& f = mem[i];
+    if (f.cls != 0) {
+      if (first_of_cls[f.cls] == n) {
+        first_of_cls[f.cls] = i;
+      } else {
+        unite(first_of_cls[f.cls], i);
       }
+    }
+    for (int r = 0; r < 3; ++r) {
+      if ((f.regs & kRegs[r]) != 0) {
+        if (first_of_reg[r] == n) {
+          first_of_reg[r] = i;
+        } else {
+          unite(first_of_reg[r], i);
+        }
+      }
+    }
+    if (f.value != kUnknownByte) {
+      valued.emplace_back(f.value, i);
+    }
+  }
+  std::sort(valued.begin(), valued.end());
+  for (std::size_t k = 1; k < valued.size(); ++k) {
+    if (valued[k].first == valued[k - 1].first) {
+      unite(valued[k - 1].second, valued[k].second);
     }
   }
   std::vector<ClassValue>& values = space.values;
@@ -980,7 +1016,35 @@ void add_compare(KnownState& out, const ir::Compare& c, const KnownState& s,
 // `me` may write, or whose address it may change.
 void forget_memory(KnownState& out, const Effects& e, const MemEffects& me,
                    const StateNames& names, const KnownStateOptions& o) {
-  std::erase_if(out.mem, [&](const MemFact& f) { return may_change(names.loc(f.loc).op, e, me, o); });
+  if (me.writes.empty()) {
+    // Only a write of its index register then changes a fact's byte.
+    std::erase_if(out.mem, [&](const MemFact& f) { return (e.writes & index_reg(names.loc(f.loc).op)) != 0; });
+    return;
+  }
+  // Every `Frame` byte reads its address from FP, every `Stack` byte
+  // from SSP, and every `Indirect` or `IndirectY` byte from DPTR, so
+  // whether the writes reach that pointer is worked out once for each,
+  // at the first fact that needs it. -1 marks one not yet worked out.
+  std::array<std::int8_t, 3> pointer_written{-1, -1, -1};
+  const auto moved = [&](const ir::Type_operand& op) {
+    const int k = isa<ir::Frame>(op) ? 0 : isa<ir::Stack>(op) ? 1 : isa<ir::Indirect, ir::IndirectY>(op) ? 2 : -1;
+    if (k < 0) {
+      return moves(op, e, me, o);
+    }
+    if ((e.writes & index_reg(op)) != 0) {
+      return true;
+    }
+    if (pointer_written[k] < 0) {
+      pointer_written[k] = moves(op, Effects{}, me, o) ? 1 : 0;
+    }
+    return pointer_written[k] == 1;
+  };
+  std::erase_if(out.mem, [&](const MemFact& f) {
+    const ir::Type_operand& op = names.loc(f.loc).op;
+    return std::any_of(me.writes.begin(), me.writes.end(),
+                       [&](const MemLoc& w) { return may_alias(w, op, *o.ctx, o.alias); }) ||
+           moved(op);
+  });
 }
 
 }  // namespace

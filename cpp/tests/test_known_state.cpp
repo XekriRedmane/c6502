@@ -28,6 +28,14 @@
 // or by one of the conventions named there, such as
 // `kSoftStackAboveZeroPage`. The memory proof runs with no pointer
 // proof installed, so it doesn't cover the alias rules that rest on one.
+//
+// A call of a function with a summary of the bytes it may write
+// (call_writes.h) is proven by running a callee's code in place of the
+// `JSR`, with each form that writes memory as the callee's body. That
+// proof takes the conventions at the top of call_writes.h, such as that
+// a call comes back through the callee's return, and checks that the
+// summary is the same whether the form is in `g` itself or in a
+// function that `g` calls or tail-calls.
 #include <algorithm>
 #include <atomic>
 #include <cstdint>
@@ -47,6 +55,7 @@
 #include "memory_addresses.h"
 #include "passes/asm_aliasing.h"
 #include "passes/asm_effects.h"
+#include "passes/call_writes.h"
 #include "passes/known_state.h"
 #include "symbolic_6502.h"
 
@@ -1029,7 +1038,8 @@ KnownState settled(const KnownState& s) {
 
 // The bytes the memory facts of the proof are about: every byte operand
 // of the forms, the second bytes that a `LoadAddress` writes, another
-// byte of an object, a byte of FP, and a byte of the pointer at $80.
+// byte of an object, a byte of FP, a byte of the pointer at $80, and
+// both bytes of DPTR, which memory_value_propagation finds a copy of.
 std::vector<ir::Type_operand> fact_bytes() {
   std::vector<ir::Type_operand> out;
   for (const ir::Type_operand& op : operands()) {
@@ -1039,7 +1049,8 @@ std::vector<ir::Type_operand> fact_bytes() {
        {ir::Type_operand{ir::Data{.name = "m", .offset = 2}}, ir::Type_operand{ir::ZP{.address = 0x82, .offset = 2}},
         ir::Type_operand{ir::Frame{.offset = 4}}, ir::Type_operand{ir::Stack{.offset = 4}},
         ir::Type_operand{ir::Data{.name = "o", .offset = 0}}, ir::Type_operand{ir::Data{.name = "FP", .offset = 0}},
-        ir::Type_operand{ir::ZP{.address = 0x80, .offset = 0}}}) {
+        ir::Type_operand{ir::ZP{.address = 0x80, .offset = 0}}, ir::Type_operand{ir::Data{.name = "DPTR", .offset = 0}},
+        ir::Type_operand{ir::Data{.name = "DPTR", .offset = 1}}}) {
     out.push_back(std::move(op));
   }
   return out;
@@ -1228,10 +1239,13 @@ sym::Node precondition(const KnownState& s, const Bits& start, Memory& memory, c
 }
 
 // Proves `fn` on the code of `instr` for each input, with the facts
-// about memory. `extra` adds a condition on the starting state.
+// about memory. `extra` adds a condition on the starting state. The
+// code's writes are matched against `listed`, or against the memory
+// effects of `instr` when it is null.
 FormResult prove_memory_code(const ir::Type_instruction& instr, const std::optional<std::string>& code,
                              const Transfer& fn, const std::vector<KnownState>& inputs,
-                             const std::function<sym::Node(sym::Machine&, Memory&)>& extra) {
+                             const std::function<sym::Node(sym::Machine&, Memory&)>& extra,
+                             const MemEffects* listed = nullptr) {
   FormResult out;
   if (!code) return out;
   out.emitted = true;
@@ -1240,7 +1254,7 @@ FormResult prove_memory_code(const ir::Type_instruction& instr, const std::optio
   const Bits start = start_bits(m);
   const Bits end = final_bits(outcomes);
   const sym::Node sane = addr::sane_pointers([&](const sym::Word& a) { return m.initial(a); });
-  Memory memory(m, outcomes, memory_effects(instr), sane);
+  Memory memory(m, outcomes, listed != nullptr ? *listed : memory_effects(instr), sane);
   const sym::Node assumed = sym::bdd().and_(sane, extra ? extra(m, memory) : sym::kTrue);
   StateNames symbols = symbol_table();
   std::unordered_map<sym::Node, sym::Node> memo;
@@ -1559,6 +1573,10 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
   const ir::Type_operand m1 = ir::Data{.name = "m", .offset = 1};
   const ir::Type_operand frame3 = ir::Frame{.offset = 3};
   const ir::Type_operand pointed = ir::IndirectZpY{.address = 0x80};
+  // A store through the pointer at $80 with Y set to 2. The proof checks
+  // its address against tab+1,X in about a second, and against a store
+  // whose Y is unknown in minutes.
+  const ir::Type_operand pointed_2 = ir::IndirectZp{.address = 0x80, .offset = 2};
   // Returns a transfer that, after the real one, puts back the facts of
   // the input about `byte` that `keep` selects.
   const auto keeping = [](ir::Type_operand byte, std::function<void(const MemFact&, MemFact&)> keep) {
@@ -1578,12 +1596,45 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
       return t;
     };
   };
+  // Returns a transfer that, after the real one, puts back the bytes of
+  // the input that hold the same value as `byte`, as one class.
+  const auto keeping_class = [](ir::Type_operand byte) {
+    return [byte](const ir::Type_instruction& i, const KnownState& s, StateNames& sy) {
+      KnownState t = memory_transfer(i, s, sy);
+      const MemFact* old = find_fact(s, byte, sy);
+      if (old == nullptr || old->cls == 0 || !t.reached) return t;
+      for (const MemFact& f : s.mem) {
+        if (f.cls != old->cls) continue;
+        std::erase_if(t.mem, [&](const MemFact& g) { return g.loc == f.loc; });
+        t.mem.push_back(MemFact{.loc = f.loc, .cls = 99});
+      }
+      return t;
+    };
+  };
+  // A copy of the element tab+1,X in m+1. A fact about an element whose
+  // address moves with X is costly to check against the whole family,
+  // and this one state is enough to refute the mutants about it.
+  const ir::Type_operand tab_x = ir::IndexedData{.name = "tab", .offset = 1, .index = ir::X{}};
+  KnownState copied = entry_state();
+  copied.mem.push_back(MemFact{.loc = fact_id(table, tab_x), .cls = 1});
+  copied.mem.push_back(MemFact{.loc = fact_id(table, m1), .cls = 1});
+  const std::vector<KnownState> copy_inputs = {copied};
   struct Mutant {
     const char* what;
     std::function<bool(const ir::Type_instruction&)> forms;
     Transfer fn;
+    const std::vector<KnownState>* inputs = nullptr;
   };
   const Mutant mutants[] = {
+      {"keeps a copy of tab,X across an INX, which moves the element",
+       [](const auto& i) {
+         const auto* inc = c6502::asdl::as<ir::Inc>(i);
+         return inc != nullptr && inc->dst == kX;
+       },
+       keeping_class(tab_x), &copy_inputs},
+      {"keeps a copy of tab,X across a store through (zp),Y with Y = 2, which may point into tab",
+       [&](const auto& i) { return is_mov(i, [&](const ir::Mov& m) { return m.dst == pointed_2; }); },
+       keeping_class(tab_x), &copy_inputs},
       {"keeps m = k across a store through (zp),Y, which may point at m",
        [&](const auto& i) { return is_mov(i, [&](const ir::Mov& m) { return m.dst == pointed; }); },
        keeping(m1, [](const MemFact& old, MemFact& f) { f.value = old.value; })},
@@ -1639,12 +1690,13 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
     CAPTURE(mutant.what);
     const std::vector<ir::Type_instruction> forms = forms_where(mutant.forms);
     REQUIRE(!forms.empty());
+    const std::vector<KnownState>& given = mutant.inputs != nullptr ? *mutant.inputs : inputs;
     int refuted = 0;
-    for (const FormResult& r : prove_forms(forms, memory_transfer, inputs, prove_memory_form)) {
+    for (const FormResult& r : prove_forms(forms, memory_transfer, given, prove_memory_form)) {
       for (const std::string& f : r.failures) MESSAGE(f);
       CHECK((r.failures.empty() && r.unsupported.empty()));
     }
-    for (const FormResult& r : prove_forms(forms, mutant.fn, inputs, prove_memory_form)) {
+    for (const FormResult& r : prove_forms(forms, mutant.fn, given, prove_memory_form)) {
       if (!r.failures.empty()) ++refuted;
     }
     CHECK(refuted > 0);
@@ -1732,6 +1784,134 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
              },
              memory_join_pairs(table, 300))
              .empty());
+}
+
+namespace {
+
+ir::Type_top_level function_of(std::string name, std::vector<ir::Type_instruction> body) {
+  return ir::Function{.name = std::move(name), .is_global = true, .instructions = std::move(body)};
+}
+
+// The units in which a call of `g` runs `body` and returns: `g` holds
+// `body`, `g` calls `h`, which holds it, and `g` tail-calls `h`.
+std::vector<ir::Program> units_running(const ir::Type_instruction& body) {
+  const ir::Type_instruction ret = ir::Return{};
+  return {
+      ir::Program{.top_level = {function_of("g", {body, ret})}},
+      ir::Program{.top_level = {function_of("g", {ir::Call{.name = "h"}, ret}), function_of("h", {body, ret})}},
+      ir::Program{.top_level = {function_of("g", {ir::Jump{.target = "h"}}), function_of("h", {body, ret})}},
+  };
+}
+
+bool same_locs(const std::vector<MemLoc>& a, const std::vector<MemLoc>& b) {
+  const auto within = [](const std::vector<MemLoc>& x, const std::vector<MemLoc>& y) {
+    return std::all_of(x.begin(), x.end(), [&](const MemLoc& l) { return std::find(y.begin(), y.end(), l) != y.end(); });
+  };
+  return within(a, b) && within(b, a);
+}
+
+// A call of a function whose code is that of a form, and the unit's
+// summaries.
+struct SummaryCase {
+  ir::Type_instruction form;
+  CallWrites writes;
+};
+
+// Proves the transfer of `Call g` with each case's summaries, running
+// the form's code in place of the `JSR`, on threads of their own. The
+// code's writes are matched against the summary's locations, so that
+// the conventions of the alias query apply where the summary keeps a
+// write apart from a byte.
+std::vector<FormResult> prove_calls(const std::vector<SummaryCase>& cases, const std::vector<KnownState>& inputs) {
+  const ir::Type_instruction call = ir::Call{.name = "g"};
+  std::vector<FormResult> results(cases.size());
+  std::atomic<std::size_t> next = 0;
+  const unsigned threads = std::clamp(std::thread::hardware_concurrency(), 1u, 8u);
+  std::vector<std::thread> pool;
+  for (unsigned t = 0; t < threads; ++t) {
+    pool.emplace_back([&] {
+      for (std::size_t i = next++; i < cases.size(); i = next++) {
+        const CallWrites& w = cases[i].writes;
+        const Transfer fn = [&w](const ir::Type_instruction& instr, const KnownState& s, StateNames& sy) {
+          return transfer(instr, s, sy,
+                          KnownStateOptions{.ctx = &kContext, .alias = MayAliasOptions{.call_writes = &w}});
+        };
+        const MemEffects listed{.writes = w.at("g")};
+        try {
+          results[i] = prove_memory_code(call, code_of(cases[i].form), fn, inputs, nullptr, &listed);
+        } catch (const sym::Unsupported& u) {
+          results[i].emitted = true;
+          results[i].unsupported = u.what();
+        }
+      }
+    });
+  }
+  for (std::thread& t : pool) t.join();
+  return results;
+}
+
+}  // namespace
+
+// A call of a function with a summary (call_writes.h) keeps the facts
+// about the bytes the summary leaves out. The proof runs the callee's
+// code in place of the `JSR`, which takes the conventions at the top of
+// call_writes.h: the call runs the callee's instructions and those of
+// the functions it calls, and comes back through its return. The `JSR`
+// and the `RTS` move only S and page 1, which no fact here is about.
+// Each form whose code writes memory is a callee's body, and a callee
+// with no summary, such as one that stores through a pointer, keeps the
+// default answer that a call may write any byte.
+TEST_CASE("known_state: the facts about memory are proven across a call of a function with a summary") {
+  StateNames symbols = symbol_table();
+  const std::vector<KnownState> inputs = memory_family(symbols, 0);
+  std::vector<SummaryCase> cases;
+  int without = 0;
+  for (const ir::Type_instruction& form : instructions()) {
+    if (memory_effects(form).writes.empty() || !code_of(form)) continue;
+    const std::vector<ir::Program> units = units_running(form);
+    CallWrites w = call_writes(units[0], {});
+    if (!w.contains("g")) {
+      ++without;
+      continue;
+    }
+    // A summary takes in what the functions `g` calls and tail-calls
+    // write, so one proof covers the three units.
+    CAPTURE(name_of(form));
+    for (std::size_t u = 1; u < units.size(); ++u) {
+      const CallWrites wu = call_writes(units[u], {});
+      REQUIRE(wu.contains("g"));
+      CHECK(same_locs(wu.at("g"), w.at("g")));
+    }
+    cases.push_back({form, std::move(w)});
+  }
+  int proven = 0;
+  const std::vector<FormResult> results = prove_calls(cases, inputs);
+  for (std::size_t i = 0; i < cases.size(); ++i) {
+    CAPTURE(name_of(cases[i].form));
+    const FormResult& r = results[i];
+    CHECK(r.unsupported.empty());
+    for (const std::string& f : r.failures) MESSAGE(f);
+    CHECK(r.failures.empty());
+    if (r.failures.empty() && r.unsupported.empty()) ++proven;
+  }
+  MESSAGE("callee bodies proven: " << proven << ", without a summary: " << without);
+  CHECK(proven == static_cast<int>(cases.size()));
+  CHECK(proven > 50);
+
+  // Wrong summaries, for a callee that stores A into m.
+  const ir::Type_operand m1 = ir::Data{.name = "m", .offset = 1};
+  const ir::Type_instruction store_m = ir::Mov{.src = kA, .dst = m1};
+  const CallWrites right = call_writes(units_running(store_m)[0], {});
+  REQUIRE(right.contains("g"));
+  CallWrites without_m = right;
+  std::erase(without_m.at("g"), MemLoc{.kind = MemLoc::Kind::kOperand, .op = m1});
+  REQUIRE(without_m.at("g").size() + 1 == right.at("g").size());
+  // The summary of `g: JSR h; RTS` from `g`'s own writes alone.
+  const CallWrites own_only = {{"g", {MemLoc{.kind = MemLoc::Kind::kHardwareStack}}}};
+  for (const CallWrites* wrong : std::vector<const CallWrites*>{&without_m, &own_only}) {
+    const std::vector<FormResult> refuted = prove_calls({{store_m, *wrong}}, inputs);
+    CHECK(!refuted[0].failures.empty());
+  }
 }
 
 namespace {

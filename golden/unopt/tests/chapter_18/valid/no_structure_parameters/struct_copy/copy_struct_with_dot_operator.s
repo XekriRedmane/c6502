@@ -307,29 +307,22 @@ test_copy_from_member:
    LDA   #>@0.big_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @0.big_struct
    LDY   #$39
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$3A
+   LDA   @0.big_struct+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$3B
+   LDA   @0.big_struct+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$3C
+   LDA   @0.big_struct+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$3D
+   LDA   @0.big_struct+4
+   INY
    STA   (FP),Y
    LDY   #$39
    LDA   (FP),Y
@@ -1380,42 +1373,32 @@ test_copy_to_member:
    LDA   #>@4.big_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$04
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$05
+   STA   @4.big_struct
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$06
+   STA   @4.big_struct+1
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$07
+   STA   @4.big_struct+2
+   INY
    LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$08
+   STA   @4.big_struct+3
+   INY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
+   STA   @4.big_struct+4
    LDA   #<@4.big_struct
    LDY   #$21
    STA   (FP),Y
    LDA   #>@4.big_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @4.big_struct
    LDY   #$23
    STA   (FP),Y
    INY
@@ -2291,12 +2274,9 @@ test_copy_from_nested_member:
    LDA   #>@7.small_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @7.small_struct
    LDY   #$38
    STA   (FP),Y
    INY
@@ -5276,12 +5256,9 @@ test_copy_from_assignment:
    LDA   #>@17.small_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @17.small_struct
    LDY   #$31
    STA   (FP),Y
    INY
@@ -5686,12 +5663,9 @@ test_copy_from_assignment:
    LDA   #>@16.big_struct2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @16.big_struct2
    LDY   #$6C
    STA   (FP),Y
    INY

@@ -7,7 +7,6 @@ v0	EQU	$27
 v4	EQU	$28
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_check__fail_1	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__fail_0	EQU	$85
 __local_ckd__0	EQU	$86
@@ -246,15 +245,11 @@ check:
    SUBROUTINE
 
    LDA   v4
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   v3+1
    BNE   .jcmp_skip@8
    LDA   v3
@@ -285,15 +280,13 @@ check:
    STA   __local_check__r_0
 .and_end@17:
    AND   __local_check__r_0
-   TAX
-   LDA   #$00
-   LDY   #$00
-   STY   HARGS+1
-   STA   HARGS+2
-   TXA
    STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
    STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+4
    LDA   v2
    AND   v1
    STA   HARGS+8
@@ -335,15 +328,14 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@20:
-   LDY   #$00
    CLC
-   TYA
+   LDA   #$00
    ROL
    TAX
    LDA   #$02
    CPX   #$00
 .if_end@21:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

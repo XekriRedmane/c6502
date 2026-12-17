@@ -51,8 +51,8 @@ test_dot:
    LDY   #$FF
    TYA
    STA   @7.my_union
-   STA   @7.my_union+1
-   STA   @7.my_union+2
+   STY   @7.my_union+1
+   STY   @7.my_union+2
    STA   @7.my_union+3
    LDA   #$A0
    STA   @7.my_union+4
@@ -60,13 +60,12 @@ test_dot:
    STA   @7.my_union+5
    LDA   #$01
    STA   @7.my_union+6
-   LDX   #$00
-   STX   @7.my_union+7
-   TXA
+   LDA   #$00
+   STA   @7.my_union+7
 .if_end@3:
-   STA   @7.my_union+1
    LDY   #$2D
    STY   @7.my_union
+   STA   @7.my_union+1
    LDX   #$08
 .copy@5:
    DEX
@@ -112,15 +111,11 @@ test_arrow:
    STA   __zpabi_calloc__nmemb_0
    LDA   #$08
    JSR   test_arrow@run0
-   LDY   __local_test_arrow__6
-   STY   DPTR
-   LDY   __local_test_arrow__7
-   STY   DPTR+1
    LDY   #$00
    STA   (__local_test_arrow__6),Y
    TXA
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_arrow__6),Y
    LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$04
@@ -129,17 +124,15 @@ test_arrow:
    LDY   #$00
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__3
-   STA   DPTR
    INY
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__4
-   STA   DPTR+1
    PLA
    DEY
    STA   (__local_test_arrow__3),Y
    TXA
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_arrow__3),Y
    DEY
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__small_union_1
@@ -149,17 +142,15 @@ test_arrow:
    DEY
    LDA   (__local_test_arrow__small_union_1),Y
    STA   __local_test_arrow__3
-   STA   DPTR
    INY
    LDA   (__local_test_arrow__small_union_1),Y
    STA   __local_test_arrow__4
-   STA   DPTR+1
    LDA   #$B1
    DEY
    STA   (__local_test_arrow__3),Y
    LDA   #$68
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_arrow__3),Y
    DEY
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__3
@@ -192,22 +183,17 @@ test_arrow:
    BNE   .jcmp_skip@2
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__3
-   STA   DPTR
-   INY
-   LDA   (__local_test_arrow__6),Y
-   STA   DPTR+1
    LDA   #$F1
-   DEY
    STA   (__local_test_arrow__3),Y
    LDA   #$D8
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_arrow__3),Y
    LDA   __local_test_arrow__1
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_arrow__3),Y
    LDA   __local_test_arrow__2
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_arrow__3),Y
    LDY   #$00
    LDA   (__local_test_arrow__6),Y
    STA   __local_test_arrow__1

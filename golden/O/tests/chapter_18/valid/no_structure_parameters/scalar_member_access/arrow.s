@@ -69,7 +69,6 @@ __local_test_auto__4	EQU	$A8
 __local_test_static__10	EQU	$A8
 __local_test_auto__5	EQU	$A9
 __local_test_static__11	EQU	$A9
-__local_test_auto__autom_8	EQU	$AA
 __local_test_auto__autom_7	EQU	$AB
 __local_test_static__13	EQU	$AB
 __local_test_auto__autom_6	EQU	$AC
@@ -262,8 +261,6 @@ test_auto:
    STA   __local_test_auto__autom_6
    LDA   HARGS+23
    STA   __local_test_auto__autom_7
-   LDA   #$7F
-   STA   __local_test_auto__autom_8
    JSR   get_double
    LDA   HARGS+16
    STA   __local_test_auto__5
@@ -333,20 +330,8 @@ test_auto:
    DEX
    BPL   .test_auto@reroll@8
    JSR   d2l
-   LDA   HARGS+8
-   STA   __local_test_auto__autom_9
-   LDA   HARGS+9
-   STA   __local_test_auto__autom_10
-   LDA   HARGS+10
-   STA   __local_test_auto__autom_11
-   LDA   HARGS+11
-   STA   __local_test_auto__autom_12
    LDA   #$64
    STA   __local_test_auto__chr
-   LDA   #<__local_test_auto__chr
-   STA   __local_test_auto__autom_13
-   LDA   #>__local_test_auto__chr
-   STA   __local_test_auto__autom_14
    LDA   __local_test_auto__autom_7
    CMP   #$C2
    BNE   .test_auto@jthread@2
@@ -370,9 +355,6 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   __local_test_auto__autom_0
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_8
-   CMP   #$7F
-   BNE   .test_auto@jthread@2
    LDA   HARGS+11
    BNE   .test_auto@jthread@2
    LDA   HARGS+10
@@ -387,10 +369,10 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .vthread@1
+   BEQ   .if_end@25
 .test_auto@jthread@2:
    JMP   accept_params@tail1
-.vthread@1:
+.if_end@25:
    LDA   #$30
    STA   HARGS+1
    LDA   #$FD
@@ -419,61 +401,48 @@ test_auto:
    PHA
    LDA   HARGS+9
    STA   __local_test_auto__2
-   LDA   __local_test_auto__autom_8
-   ASL
-   PHA
-   LDA   #$00
-   ROL
-   STA   __local_test_auto__0
-   LDA   __local_test_auto__autom_9
+   LDA   #$3A
    STA   HARGS
-   LDA   __local_test_auto__autom_10
+   LDA   #$00
    STA   HARGS+1
-   LDA   __local_test_auto__autom_11
    STA   HARGS+2
-   LDA   __local_test_auto__autom_12
    STA   HARGS+3
    JSR   test_auto@run0
-   LDY   #$00
-   LDA   (__local_test_auto__autom_13),Y
+   LDA   __local_test_auto__chr
    STA   __zpabi_accept_params__dereferenced_ptr_0
-   PLA
+   LDA   #$FE
    STA   __zpabi_accept_params__c_doubled_0
-   LDA   __local_test_auto__0
-   STA   __zpabi_accept_params__c_doubled_1
    LDA   #$00
+   STA   __zpabi_accept_params__c_doubled_1
    STA   __zpabi_accept_params__dereferenced_ptr_1
-   LDA   __local_test_auto__autom_0
    STA   __zpabi_accept_params__d_0
-   LDA   __local_test_auto__autom_1
+   LDA   #$30
    STA   __zpabi_accept_params__d_1
-   LDA   __local_test_auto__autom_2
+   LDA   #$FD
    STA   __zpabi_accept_params__d_2
-   LDA   __local_test_auto__autom_3
+   LDA   #$A1
    STA   __zpabi_accept_params__d_3
-   LDA   __local_test_auto__autom_4
+   LDA   #$94
    STA   __zpabi_accept_params__d_4
-   LDA   __local_test_auto__autom_5
+   LDA   #$DA
    STA   __zpabi_accept_params__d_5
-   LDA   __local_test_auto__autom_6
+   LDA   #$7A
    STA   __zpabi_accept_params__d_6
-   LDA   __local_test_auto__autom_7
+   LDA   #$C2
    STA   __zpabi_accept_params__d_7
-   LDA   __local_test_auto__autom_8
+   LDA   #$7F
    STA   __zpabi_accept_params__c_0
    LDA   #$00
    STA   __zpabi_accept_params__c_1
-   LDA   __local_test_auto__autom_9
-   STA   __zpabi_accept_params__l_0
-   LDA   __local_test_auto__autom_10
-   STA   __zpabi_accept_params__l_1
-   LDA   __local_test_auto__autom_11
-   STA   __zpabi_accept_params__l_2
-   LDA   __local_test_auto__autom_12
+   LDY   #$3A
+   STY   __zpabi_accept_params__l_0
+   LDY   #$00
+   STY   __zpabi_accept_params__l_1
+   STY   __zpabi_accept_params__l_2
    STA   __zpabi_accept_params__l_3
-   LDA   __local_test_auto__autom_13
+   LDA   #<__local_test_auto__chr
    STA   __zpabi_accept_params__ptr_0
-   LDA   __local_test_auto__autom_14
+   LDA   #>__local_test_auto__chr
    STA   __zpabi_accept_params__ptr_1
    LDX   __local_test_auto__2
    PLA
@@ -858,19 +827,14 @@ test_static:
    BNE   .test_static@jthread@2
    LDA   __local_test_static__1
    CMP   #<@17.chr
-   BEQ   .if_end@33
+   BEQ   .vthread@3
 .test_static@jthread@2:
    JMP   accept_params@tail1
-.if_end@33:
+.vthread@3:
    LDY   #$08
    LDA   (@16.stat_ptr),Y
    CMP   #$7F
-   BEQ   .if_end@36
-.test_static@jthread@3:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@36:
+   BNE   .test_static@jthread@2
    LDY   #$0D
    LDA   (@16.stat_ptr),Y
    STA   __local_test_static__0
@@ -880,7 +844,7 @@ test_static:
    LDY   #$00
    LDA   (__local_test_static__0),Y
    CMP   #$64
-   BNE   .test_static@jthread@3
+   BNE   .test_static@jthread@2
    LDX   #$07
 .test_static@reroll@9:
    LDA   @15.stat,X

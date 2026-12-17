@@ -358,7 +358,7 @@ instr_save@run0:
    LDA   Z_HEADER_ADDR+1
    STA   disk_buffer+1
    LDY   #$0E
-   LDA   (Z_HEADER_ADDR),Y
+   LDA   (disk_buffer),Y
    RTS
 
 instr_restore:

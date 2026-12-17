@@ -680,13 +680,13 @@ tune_player:
    INY
    STA   (FP),Y
    STA   TUNE_PC+1
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   TUNE_PC
-   STA   DPTR
+   INY
+   LDA   (FP),Y
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (TUNE_PC),Y
    LDY   #$3A
    STA   (FP),Y
    INY

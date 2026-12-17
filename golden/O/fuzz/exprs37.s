@@ -319,7 +319,6 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
 .if_end@16:
-   STA   __local_check__fail_1
    SEC
    SBC   __zpabi_check__v0_0
    STA   HARGS+4
@@ -438,7 +437,7 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@22:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

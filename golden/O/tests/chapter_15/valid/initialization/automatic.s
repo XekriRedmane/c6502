@@ -64,9 +64,9 @@ __local_test_non_constant__arr_26	EQU	$B5
 ; call main -> test_type_conversion
 ; call test_non_constant -> three
 ; call test_preserve_stack -> three
-; item test_simple section=.text local=false zero=false into=test_simple@tail0
-; item test_simple@tail0 section=.text local=true zero=false
-; item test_partial section=.text local=false zero=false
+; item test_simple section=.text local=false zero=false
+; item test_partial section=.text local=false zero=false into=test_partial@tail0
+; item test_partial@tail0 section=.text local=true zero=false
 ; item test_non_constant section=.text local=false zero=false
 ; item three section=.text local=false zero=false
 ; item test_type_conversion section=.text local=false zero=false
@@ -79,11 +79,8 @@ __local_test_non_constant__arr_26	EQU	$B5
 test_simple:
    SUBROUTINE
 
-test_simple@tail0:
-   SUBROUTINE
-
-   LDA   #$01
    LDX   #$00
+   LDA   #$01
    RTS
 
 test_partial:
@@ -202,7 +199,13 @@ test_partial:
    BEQ   .lb_skip@0
    JMP   .and_false@5
 .lb_skip@0:
-   JMP   test_simple@tail0
+
+test_partial@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_non_constant:
    SUBROUTINE
@@ -459,7 +462,7 @@ test_non_constant:
    BEQ   .lb_skip@1
    JMP   .and_false@15
 .lb_skip@1:
-   JMP   test_simple@tail0
+   JMP   test_partial@tail0
 
 three:
    SUBROUTINE
@@ -510,7 +513,7 @@ test_preserve_stack:
    LDA   __local_test_preserve_stack__arr_2
    CMP   #$04
    BNE   .and_false@31
-   JMP   test_simple@tail0
+   JMP   test_partial@tail0
 .and_false@31:
    LDA   #$00
    TAX

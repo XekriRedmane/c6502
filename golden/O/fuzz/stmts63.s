@@ -645,10 +645,6 @@ main:
    STA   __zpabi_f22__p24_0
    LDA   g1+1
    STA   __local_main__4
-   LDA   gs5+5
-   STA   __local_main__3
-   LDA   gs5+6
-   STA   __local_main__2
    LDA   z3
    BMI   .sx_neg@30
    LDA   #$00
@@ -657,10 +653,10 @@ main:
    LDA   #$FF
 .sx_done@31:
    STA   __local_main__0
-   LDA   __local_main__2
+   LDA   gs5+6
    CMP   __local_main__0
    BNE   .thread@2
-   LDA   __local_main__3
+   LDA   gs5+5
    CMP   z3
    BEQ   .cmp_true@32
 .thread@2:
@@ -797,7 +793,6 @@ main:
    LDA   z3
    SEC
    SBC   #$FF
-   STA   __local_main__1
    STA   z3
    BMI   .sx_neg@35
    LDA   #$00
@@ -805,7 +800,7 @@ main:
 .sx_neg@35:
    LDA   #$FF
 .sx_done@36:
-   ORA   __local_main__1
+   ORA   z3
    BEQ   .if_end@11
    LDA   __local_main__i32
    EOR   #$FF

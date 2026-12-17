@@ -20,8 +20,6 @@ __local_f20__0	EQU	$88
 __local_main__l25	EQU	$88
 __local_f20__1	EQU	$89
 __local_f20__2	EQU	$8A
-__local_main__1	EQU	$8A
-__local_main__2	EQU	$8B
 __local_f20__l24	EQU	$8C
 __local_main__3	EQU	$8C
 __local_main__l27_1	EQU	$8D
@@ -362,14 +360,13 @@ f10:
    LDA   ga8+2
    SEC
    SBC   #$01
-   STA   __local_f10__0
    BCS   .carry_inc@0
    DEC   __local_f10__1
 .carry_inc@0:
    STA   ga8+2
    LDA   __local_f10__1
    STA   ga8+3
-   LDA   __local_f10__0
+   LDA   ga8+2
    EOR   g2
    STA   z6
    LDA   __local_f10__1
@@ -568,25 +565,6 @@ main:
    BEQ   .switch@2_break
    CMP   #$07
    BEQ   .case@6
-   BNE   .switch@2_break
-.case@4:
-   LDA   gs9+9
-   STA   __local_main__2
-   LDA   gs9+10
-   STA   __local_main__1
-   LDX   #$06
-.shift_loop@21:
-   ASL   z5
-   ROL   z5+1
-   DEX
-   BNE   .shift_loop@21
-   LDA   __local_main__2
-   SEC
-   SBC   z5
-   STA   __zpabi_mix__v_0
-   LDA   __local_main__1
-   SBC   z5+1
-   JSR   fin0@run2
 .loop@7_break:
 .switch@2_break:
    JSR   fin0
@@ -598,6 +576,22 @@ main:
    TAX
    LDA   acc
    RTS
+.case@4:
+   LDX   #$06
+.shift_loop@21:
+   ASL   z5
+   ROL   z5+1
+   DEX
+   BNE   .shift_loop@21
+   LDA   gs9+9
+   SEC
+   SBC   z5
+   STA   __zpabi_mix__v_0
+   LDA   gs9+10
+   SBC   z5+1
+   STA   __zpabi_mix__v_1
+   JSR   fin0@run0
+   JMP   .switch@2_break
 .case@6:
    LDA   ga8+1
    STA   __zpabi_mix__v_0

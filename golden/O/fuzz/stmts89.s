@@ -220,7 +220,6 @@ f8:
    ROR
    CLC
    ADC   z4
-   STA   __local_f8__1
    STA   z4
    BMI   .sx_neg@2
    LDA   #$00
@@ -229,7 +228,7 @@ f8:
    LDA   #$FF
 .sx_done@3:
    STA   __local_f8__0
-   LDA   __local_f8__1
+   LDA   z4
    EOR   #$02
    STA   __local_f8__1
    LDA   __local_f8__0
@@ -265,7 +264,6 @@ f8:
    ASL
    ASL
    ASL
-   STA   __zpabi_mix__v_3
    STA   z4
    BMI   .sx_neg@6
    LDA   #$00
@@ -278,7 +276,7 @@ f8:
    AND   #$0F
    STA   __local_f8__0
    LDA   #$01
-   EOR   __zpabi_mix__v_3
+   EOR   z4
    STA   __zpabi_mix__v_0
    LDA   #$00
    EOR   __zpabi_mix__v_2

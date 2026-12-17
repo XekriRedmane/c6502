@@ -8,7 +8,6 @@ v3	EQU	$28
 v4	EQU	$29
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_check__fail_1	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__fail_0	EQU	$85
 __local_check__r	EQU	$86
@@ -418,17 +417,13 @@ check:
    CMP   #$FF
    BNE   .jcmp_skip@23
    LDA   HARGS+8
+   LDX   #$00
    CMP   #$80
-   BNE   .jcmp_skip@23
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .jcmp_skip@23:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@12:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   v1
    BMI   .sx_neg@24
    LDA   #$00
@@ -724,7 +719,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

@@ -610,66 +610,50 @@ test_copy_from_pointer:
    LDA   #>@8.my_union
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$01
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$02
+   STA   @8.my_union
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$03
+   STA   @8.my_union+1
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$04
+   STA   @8.my_union+2
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$05
+   STA   @8.my_union+3
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$06
+   STA   @8.my_union+4
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$07
+   STA   @8.my_union+5
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$08
+   STA   @8.my_union+6
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$09
+   STA   @8.my_union+7
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$0A
+   STA   @8.my_union+8
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$0B
+   STA   @8.my_union+9
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$0C
+   STA   @8.my_union+10
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$0D
+   STA   @8.my_union+11
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$0E
+   STA   @8.my_union+12
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
+   STA   @8.my_union+13
    LDA   #<@8.my_union
    LDY   #$19
    STA   (FP),Y
@@ -678,67 +662,53 @@ test_copy_from_pointer:
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$1D
+   INY
+   LDA   (FP),Y
+   LDA   @8.my_union
+   INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$1E
+   LDA   @8.my_union+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$1F
+   LDA   @8.my_union+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$20
+   LDA   @8.my_union+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$21
+   LDA   @8.my_union+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$22
+   LDA   @8.my_union+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$23
+   LDA   @8.my_union+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$24
+   LDA   @8.my_union+7
+   INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (DPTR),Y
-   LDY   #$25
+   LDA   @8.my_union+8
+   INY
    STA   (FP),Y
-   LDY   #$09
-   LDA   (DPTR),Y
-   LDY   #$26
+   LDA   @8.my_union+9
+   INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (DPTR),Y
-   LDY   #$27
+   LDA   @8.my_union+10
+   INY
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (DPTR),Y
-   LDY   #$28
+   LDA   @8.my_union+11
+   INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (DPTR),Y
-   LDY   #$29
+   LDA   @8.my_union+12
+   INY
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (DPTR),Y
-   LDY   #$2A
+   LDA   @8.my_union+13
+   INY
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y

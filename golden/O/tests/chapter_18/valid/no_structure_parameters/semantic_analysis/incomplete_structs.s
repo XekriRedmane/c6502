@@ -164,31 +164,25 @@ make_struct:
    JSR   make_struct@run1
    STA   __local_make_struct__0
    STX   __local_make_struct__1
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$64
    LDY   #$00
    STA   (__local_make_struct__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct__0
-   STA   DPTR
-   STX   DPTR+1
-   LDA   #$C8
+   STA   (__local_make_struct__0),Y
    INY
    STA   (__local_make_struct__0),Y
-   LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_make_struct__0),Y
+   LDY   #$05
+   STA   (__local_make_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_make_struct__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_make_struct__0),Y
+   LDA   #$C8
+   LDY   #$04
+   STA   (__local_make_struct__0),Y
    LDA   __local_make_struct__0
    RTS
 

@@ -407,7 +407,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_one_read_rewritten") {
   check_pass_case(
       "memory_value_propagation",
       "{\"args\": [], \"kwargs\": {\"zp_symbol_addrs\": {\"dict\": [[\"OPS\", 130], [\"__local_f__t\", 144], [\"__zpabi_g__p\", 146]]}}}",
-      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[[\"OPS\",130]],\"user_zp_bytes\":[130,131]}",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
@@ -415,7 +415,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_one_read_rewritten") {
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
@@ -426,7 +426,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_one_read_rewritten") {
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
@@ -436,7 +436,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_read_that_stays_keeps_
   check_pass_case(
       "memory_value_propagation",
       "{\"args\": [], \"kwargs\": {\"zp_symbol_addrs\": {\"dict\": [[\"OPS\", 130], [\"__local_f__t\", 144], [\"__zpabi_g__p\", 146]]}}}",
-      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[[\"OPS\",130]],\"user_zp_bytes\":[130,131]}",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
@@ -444,12 +444,12 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_read_that_stays_keeps_
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Imm(5) Reg(X) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
@@ -460,12 +460,12 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_read_that_stays_keeps_
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Imm(5) Reg(X) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
@@ -475,7 +475,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_three_reads_left_alone
   check_pass_case(
       "memory_value_propagation",
       "{\"args\": [], \"kwargs\": {\"zp_symbol_addrs\": {\"dict\": [[\"OPS\", 130], [\"__local_f__t\", 144], [\"__zpabi_g__p\", 146]]}}}",
-      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[[\"OPS\",130]],\"user_zp_bytes\":[130,131]}",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
@@ -483,15 +483,15 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_three_reads_left_alone
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(2) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
@@ -502,15 +502,15 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_three_reads_left_alone
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(2) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
@@ -520,7 +520,7 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_two_reads_rewritten") 
   check_pass_case(
       "memory_value_propagation",
       "{\"args\": [], \"kwargs\": {\"zp_symbol_addrs\": {\"dict\": [[\"OPS\", 130], [\"__local_f__t\", 144], [\"__zpabi_g__p\", 146]]}}}",
-      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[[\"OPS\",130]],\"user_zp_bytes\":[130,131]}",
       "Program([\n"
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
@@ -528,11 +528,11 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_two_reads_rewritten") 
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(Data(\"__local_f__t\" 0) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n",
@@ -543,11 +543,11 @@ TEST_CASE("memory_value_propagation: TestDearerReads.test_two_reads_rewritten") 
       "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Mov(Imm(1) Reg(A) false)\n"
       "    Mov(Reg(A) Data(\"OPS\" 0) false)\n"
       "    Mov(IndexedData(\"arr\" 0 X) Reg(A) false)\n"
-      "    Mov(Reg(A) Data(\"OPS\" 1) false)\n"
+      "    Mov(Reg(A) ZP(16 0) false)\n"
       "    Return(false false false false)\n"
       "  ])\n"
       "])\n");
@@ -756,6 +756,44 @@ TEST_CASE("memory_value_propagation: TestSameBlockRewrite.test_indirecty_in_same
       "])\n");
 }
 
+// A store through DPTR may write DPTR itself, so the analysis keeps
+// DPTR's value past it only once the store names the label. Each store
+// rewritten lets the next one be, and one run rewrites them all.
+TEST_CASE("memory_value_propagation: one run rewrites every store through a pointer to a label") {
+  check_pass_case(
+      "memory_value_propagation",
+      "{\"args\": [], \"kwargs\": {}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}",
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(ImmLabelLow(\"g\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
+      "    Mov(ImmLabelHigh(\"g\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
+      "    Mov(ZP(16 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Indirect(0) false)\n"
+      "    Mov(ZP(17 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Indirect(1) false)\n"
+      "    Mov(ZP(18 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Indirect(2) false)\n"
+      "  ])\n"
+      "])\n",
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(ImmLabelLow(\"g\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"DPTR\" 0) false)\n"
+      "    Mov(ImmLabelHigh(\"g\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"DPTR\" 1) false)\n"
+      "    Mov(ZP(16 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"g\" 0) false)\n"
+      "    Mov(ZP(17 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"g\" 1) false)\n"
+      "    Mov(ZP(18 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"g\" 2) false)\n"
+      "  ])\n"
+      "])\n");
+}
+
 TEST_CASE("memory_value_propagation: TestSlotReadsFixedSource.test_copy_of_slot_left_alone") {
   check_pass_case(
       "memory_value_propagation",
@@ -939,7 +977,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_fact_used_withou
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    ClearCarry\n"
+      "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(ZP(132 0) Reg(A) false)\n"
       "    Return(true false false false)\n"
       "  ])\n"
@@ -948,7 +986,7 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_fact_used_withou
       "  Function(\"f\" true [] [\n"
       "    Mov(IndexedData(\"arr\" 0 Y) Reg(A) false)\n"
       "    Mov(Reg(A) ZP(132 0) false)\n"
-      "    ClearCarry\n"
+      "    Mov(Imm(0) Reg(A) false)\n"
       "    Mov(IndexedData(\"arr\" 0 Y) Reg(A) false)\n"
       "    Return(true false false false)\n"
       "  ])\n"

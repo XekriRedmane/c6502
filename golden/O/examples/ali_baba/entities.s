@@ -33,7 +33,6 @@ __local_get_entity_fontchar__0	EQU	$83
 __local_reorder_char__1	EQU	$83
 __local_find_entity_at_pos__ev	EQU	$84
 __local_get_entity_fontchar__1	EQU	$84
-__local_render_font_char_direct__0	EQU	$84
 __local_reorder_char__link	EQU	$84
 __local_find_entity_at_pos__1	EQU	$85
 __local_get_entity_fontchar__e	EQU	$85
@@ -576,16 +575,15 @@ render_font_char_direct:
    ASL
    CLC
    ADC   #$20
-   STA   __local_render_font_char_direct__0
    STA   s_PRINT_FONT_CHAR+4
    CLC
    ADC   #$01
    STA   s_PRINT_FONT_CHAR+5
-   LDA   __local_render_font_char_direct__0
+   LDA   s_PRINT_FONT_CHAR+4
    CLC
    ADC   #$02
    STA   s_PRINT_FONT_CHAR+7
-   LDA   __local_render_font_char_direct__0
+   LDA   s_PRINT_FONT_CHAR+4
    CLC
    ADC   #$03
    STA   s_PRINT_FONT_CHAR+8

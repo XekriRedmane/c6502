@@ -285,10 +285,11 @@ f16:
    STA   __zpabi_f9__p11_1
    JSR   f16@run5
    JSR   f9
-   LDA   #$7F
-   STA   z6+1
+   CLC
    LDA   #$FF
    STA   z6
+   LDA   #$7F
+   STA   z6+1
    LDA   #$00
    STA   z6+2
    STA   z6+3
@@ -328,7 +329,6 @@ f16:
    STA   ga7+7
    LDA   #$81
    STA   __local_f16__l21
-   CLC
    LDA   g1
    BMI   .sx_neg@14
    LDA   #$00

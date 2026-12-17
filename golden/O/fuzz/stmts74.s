@@ -23,7 +23,6 @@ __zpabi_f12__p15_4	EQU	$84
 __zpabi_f12__p15_5	EQU	$85
 __zpabi_f12__p15_6	EQU	$86
 __zpabi_f12__p15_7	EQU	$87
-__local_f8__4	EQU	$88
 __local_main__2	EQU	$8A
 __local_main__3	EQU	$8B
 __local_mix__2	EQU	$8F
@@ -203,7 +202,6 @@ f8:
    LDA   g2
    SEC
    SBC   #$03
-   STA   __local_f8__4
    STA   g2
    LDA   #$80
    CMP   ga5+8
@@ -219,7 +217,7 @@ f8:
    ASL
    LDA   #$00
    ROL
-   EOR   __local_f8__4
+   EOR   g2
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1

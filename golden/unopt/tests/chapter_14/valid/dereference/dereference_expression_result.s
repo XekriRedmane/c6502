@@ -361,21 +361,17 @@ main:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$1F
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   one
    LDY   #$23
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$24
+   LDA   one+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@9

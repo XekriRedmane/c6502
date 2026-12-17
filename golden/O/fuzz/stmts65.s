@@ -383,7 +383,6 @@ main:
    STA   __local_main__l25+2
    STA   __local_main__l25+3
    LDA   gs6+1
-   STA   __local_main__0
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
@@ -391,7 +390,7 @@ main:
    LDA   #$FF
 .sx_done@15:
    STA   HARGS+1
-   LDA   __local_main__0
+   LDA   gs6+1
    STA   HARGS
    LDA   #$02
    STA   HARGS+2

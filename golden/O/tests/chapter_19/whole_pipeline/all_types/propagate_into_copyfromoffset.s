@@ -7,7 +7,8 @@ DPTR	EQU	$24
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; def target params= locals=__local_target__loc_15,__local_target__loc_14,__local_target__loc_13,__local_target__loc_12,__local_target__loc_11,__local_target__loc_10,__local_target__loc_9,__local_target__loc_8,__local_target__loc_7,__local_target__loc_6,__local_target__loc_5,__local_target__loc_4,__local_target__loc_3,__local_target__loc_2,__local_target__loc_1,__local_target__loc_0 indirect=false in_cycle=false
 ; call main -> target
-; item target section=.text local=false zero=false
+; item target section=.text local=false zero=false into=target@tail0
+; item target@tail0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item glob section=.bss local=false zero=true
 ; runtime hargs_size=32 hargs_need=24
@@ -37,14 +38,19 @@ target:
    STY   glob+13
    STY   glob+14
    STA   glob+15
-   LDY   #$C8
-   STY   HARGS+16
+   LDA   #$C8
+   STA   HARGS+16
+   TYA
    STA   HARGS+17
-   STA   HARGS+18
-   STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
+
+target@tail0:
+   SUBROUTINE
+
+   STY   HARGS+18
+   STY   HARGS+19
+   STY   HARGS+20
+   STY   HARGS+21
+   STY   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -75,13 +81,7 @@ main:
    LDA   #$00
    STA   HARGS+17
    LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
-   RTS
+   JMP   target@tail0
 .if_end@0:
    LDA   glob+7
    BNE   .jcmp_skip@1

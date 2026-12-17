@@ -10,7 +10,6 @@ __zpabi_check__v5	EQU	$82
 __zpabi_ckd__v5	EQU	$82
 __local_main__2	EQU	$85
 __local_main__3	EQU	$86
-__local_check__fail_1	EQU	$87
 __local_ckd__fail_1	EQU	$87
 __local_check__fail_0	EQU	$88
 __local_check__0	EQU	$89
@@ -269,15 +268,11 @@ check:
    JSR   mul16
    LDA   HARGS+4
    ORA   HARGS+5
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v5
    JSR   ckd10@run0
    STA   __local_check__1
@@ -489,7 +484,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@25:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

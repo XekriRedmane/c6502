@@ -73,6 +73,7 @@ __local_f2__4	EQU	$B3
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
+; item f0@run2 section=.text local=true zero=false
 ; item f0@run1 section=.text local=true zero=false
 ; item f0@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -224,18 +225,17 @@ f0:
    STA   HARGS+8
    JSR   f0@run0
    JSR   lsr64
-   LDY   #$00
    LDA   g1
    CMP   HARGS+9
-   TYA
+   LDA   #$00
    SBC   HARGS+10
-   TYA
+   LDA   #$00
    SBC   HARGS+11
-   TYA
+   LDA   #$00
    SBC   HARGS+12
-   TYA
+   LDA   #$00
    SBC   HARGS+13
-   TYA
+   LDA   #$00
    ROL
    STA   __local_f0__compound_literal_0
    LDA   g1
@@ -252,14 +252,14 @@ f0:
    CLC
    ADC   __zpabi_f0__py
    STA   __local_f0__compound_literal_1
-   TYA
+   LDA   #$00
    ADC   #$00
    STA   __local_f0__compound_literal_2
    LDA   __local_f0__compound_literal_0
    CLC
    ADC   __local_f0__compound_literal_1
    STA   __local_f0__4
-   TYA
+   LDA   #$00
    ADC   __local_f0__compound_literal_2
    STA   __local_f0__3
    LDA   g0
@@ -274,10 +274,7 @@ f0:
    STA   HARGS,X
    DEX
    BPL   .f0@reroll@0
-   TYA
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   f0@run2
    JSR   asl64
    LDA   HARGS+13
    AND   #$03
@@ -349,12 +346,11 @@ f0:
    SEC
    SBC   #$01
    STA   __zpabi_f2__p0_1
-   LDY   #$00
    LDA   g1
    SEC
    SBC   __zpabi_f0__p0_0
    STA   __local_f0__compound_literal_1
-   TYA
+   LDA   #$00
    SBC   __zpabi_f0__p0_1
    AND   #$01
    LDX   __local_f0__compound_literal_1
@@ -366,9 +362,10 @@ f0:
    LDA   g0
    AND   g1
    STA   __zpabi_f2__p3_0
-   STY   __zpabi_f2__p3_1
-   STY   __zpabi_f2__p3_2
-   STY   __zpabi_f2__p3_3
+   LDA   #$00
+   STA   __zpabi_f2__p3_1
+   STA   __zpabi_f2__p3_2
+   STA   __zpabi_f2__p3_3
    LDA   #<__local_f0__box2
    STA   __zpabi_f2__pp_0
    LDA   #>__local_f0__box2
@@ -482,12 +479,19 @@ f0:
 .shift_done@10:
    AND   g1
    STA   __local_f0__compound_literal_1
-   LDA   #$00
-   STA   __local_f0__compound_literal_2
    JSR   inline_str_ret
    LDA   __local_f0__compound_literal_0
    LDX   __local_f0__compound_literal_1
-   LDY   __local_f0__compound_literal_2
+   LDY   #$00
+   RTS
+
+f0@run2:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    RTS
 
 f0@run1:
@@ -511,10 +515,7 @@ f0@run0:
    STA   HARGS+3
    LDA   __zpabi_f0__p0_4
    STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   f0@run2
    RTS
 
 main:

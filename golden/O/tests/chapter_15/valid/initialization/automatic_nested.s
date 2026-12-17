@@ -25,12 +25,9 @@ __local_test_partial__4	EQU	$88
 __local_test_simple__4	EQU	$88
 __local_test_partial__5	EQU	$89
 __local_test_simple__5	EQU	$89
-__local_test_non_constant_and_type_conversion__8	EQU	$8A
 __local_test_partial__j	EQU	$8A
 __local_test_simple__6	EQU	$8A
-__local_test_non_constant_and_type_conversion__9	EQU	$8B
 __local_test_partial__6	EQU	$8B
-__local_test_non_constant_and_type_conversion__negative_four	EQU	$8C
 __local_test_simple__8	EQU	$8C
 __local_test_partial__8	EQU	$8D
 __local_test_simple__i_1	EQU	$8D
@@ -389,14 +386,6 @@ test_partial:
 test_non_constant_and_type_conversion:
    SUBROUTINE
 
-   LDA   #$FC
-   STA   __local_test_non_constant_and_type_conversion__negative_four
-   LDA   #$FF
-   STA   __local_test_non_constant_and_type_conversion__negative_four+1
-   LDA   #<__local_test_non_constant_and_type_conversion__negative_four
-   STA   __local_test_non_constant_and_type_conversion__8
-   LDA   #>__local_test_non_constant_and_type_conversion__negative_four
-   STA   __local_test_non_constant_and_type_conversion__9
    JSR   test_non_constant_and_type_conversion@run0
    JSR   i2d
    LDA   HARGS+2
@@ -415,11 +404,9 @@ test_non_constant_and_type_conversion:
    STA   __local_test_non_constant_and_type_conversion__arr+6
    LDA   HARGS+9
    STA   __local_test_non_constant_and_type_conversion__arr+7
-   LDY   #$00
-   LDA   (__local_test_non_constant_and_type_conversion__8),Y
+   LDA   #$FC
    STA   HARGS+2
-   INY
-   LDA   (__local_test_non_constant_and_type_conversion__8),Y
+   LDA   #$FF
    STA   HARGS+3
    JSR   test_non_constant_and_type_conversion@run0
    JSR   sdivmod16

@@ -51,7 +51,6 @@ __local_f2__r_5	EQU	$A0
 __local_f2__r_4	EQU	$A1
 __local_f2__r_3	EQU	$A2
 __local_f2__r_2	EQU	$A3
-__local_f2__r_1	EQU	$A4
 __local_f2__1	EQU	$A7
 __local_f2__2	EQU	$A8
 __local_f2__3	EQU	$A9
@@ -245,10 +244,6 @@ f2:
    LDA   #$00
    ROL
    PHA
-   LDA   #$00
-   STA   __local_f2__r_1
-   STA   __local_f2__r_2
-   STA   __local_f2__r_3
    LDA   g1
    CLC
    ADC   __local_f2__1
@@ -259,13 +254,11 @@ f2:
    PLA
    LDY   #$00
    STA   (__local_f2__2),Y
-   LDA   __local_f2__r_1
+   LDA   #$00
    INY
    STA   (__local_f2__2),Y
-   LDA   __local_f2__r_2
    INY
    STA   (__local_f2__2),Y
-   LDA   __local_f2__r_3
    INY
    STA   (__local_f2__2),Y
    LDA   HARGS+2

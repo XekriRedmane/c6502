@@ -25,6 +25,12 @@ void UnchangedFunctions::keep(const ir::Function& fn) {
   }
 }
 
+void UnchangedFunctions::forget(std::string_view name) {
+  if (const auto it = functions_.find(name); it != functions_.end()) {
+    functions_.erase(it);
+  }
+}
+
 void UnchangedFunctions::finish(const ir::Program& prog, bool changed) {
   if (changed) {
     program_.reset();

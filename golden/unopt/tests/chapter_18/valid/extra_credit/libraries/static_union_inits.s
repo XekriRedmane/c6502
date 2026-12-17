@@ -31,12 +31,9 @@ validate_simple:
    LDA   #>s
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   s
    LDY   #$03
    STA   (FP),Y
    INY
@@ -181,12 +178,9 @@ validate_has_union:
    LDA   #>h
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   h
    LDY   #$03
    STA   (FP),Y
    INY
@@ -219,8 +213,7 @@ validate_has_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   h
    LDY   #$0A
    STA   (FP),Y
    INY
@@ -270,13 +263,11 @@ validate_has_union:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   h
    LDY   #$13
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$14
+   LDA   h+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@2
@@ -1087,41 +1078,31 @@ validate_uninitialized:
    LDA   #>all_zeros
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   all_zeros
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   all_zeros+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   all_zeros+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   all_zeros+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   all_zeros+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   all_zeros+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   all_zeros+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   all_zeros+7
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@33

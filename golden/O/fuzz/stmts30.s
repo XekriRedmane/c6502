@@ -36,7 +36,7 @@ __local_main__8	EQU	$8D
 __local_main__9	EQU	$8E
 __local_main__10	EQU	$8F
 __local_main__11	EQU	$90
-__local_main__15	EQU	$94
+__local_main__12	EQU	$91
 __local_main__16	EQU	$95
 __local_main__17	EQU	$96
 __local_f8__0	EQU	$97
@@ -554,7 +554,6 @@ main:
    LDA   ga6,X
    SEC
    SBC   #$03
-   STA   __local_main__15
    STA   ga6,X
    BMI   .sx_neg@27
    LDA   #$00
@@ -563,8 +562,8 @@ main:
    LDA   #$FF
 .sx_done@28:
    TAY
-   TAX
    PHA
+   STA   __local_main__12
    STA   __local_main__11
    STA   __local_main__10
    STA   __local_main__9
@@ -588,17 +587,17 @@ main:
    STA   __local_main__1
    JSR   main@run3
    STA   __local_main__0
-   LDA   __local_main__15
+   LDA   ga6,X
    SEC
    SBC   __local_main__7
    STA   __local_main__7
    TYA
    SBC   __local_main__6
    STA   __local_main__6
-   TXA
+   PLA
    SBC   __local_main__5
    STA   __local_main__5
-   PLA
+   LDA   __local_main__12
    SBC   __local_main__4
    STA   __local_main__4
    LDA   __local_main__11

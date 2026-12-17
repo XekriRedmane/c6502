@@ -45,7 +45,6 @@ __local_random_in_range__limit	EQU	$84
 __local_verify_integrity__1	EQU	$84
 __local_find_first_pc__1	EQU	$86
 __local_find_first_pc__2	EQU	$87
-__local_copy_pc_name_to_buf__m	EQU	$88
 __local_copy_pc_name_to_buf__i	EQU	$89
 __local_get_mob_data__0	EQU	$89
 __local_copy_pc_name_to_buf__0	EQU	$8A
@@ -733,15 +732,13 @@ find_next_pc:
 copy_pc_name_to_buf:
    SUBROUTINE
 
-   STA   __local_copy_pc_name_to_buf__m
-   STX   __local_copy_pc_name_to_buf__i
    STA   MOB_PTR
    STX   MOB_PTR+1
    LDY   #$00
-   LDA   (__local_copy_pc_name_to_buf__m),Y
+   LDA   (MOB_PTR),Y
    STA   __local_copy_pc_name_to_buf__0
    INY
-   LDA   (__local_copy_pc_name_to_buf__m),Y
+   LDA   (MOB_PTR),Y
    STA   __local_copy_pc_name_to_buf__1
    LDA   #$01
    STA   __local_copy_pc_name_to_buf__i

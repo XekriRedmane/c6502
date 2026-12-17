@@ -358,7 +358,7 @@ f10:
    ROR   __local_f10__l11_0
    ROR   __local_f10__l11_1
    LSR
-   STA   __local_f10__5
+   TAY
    ROR   __local_f10__4
    ROR   __local_f10__l11_0
    ROR   __local_f10__l11_1
@@ -368,13 +368,13 @@ f10:
    STA   ga6+5
    LDA   __local_f10__4
    STA   ga6+6
-   LDA   __local_f10__5
+   TYA
    STA   ga6+7
    LDA   __local_f10__l11_1
    ORA   #$01
-   ORA   __local_f10__l11_0
-   ORA   __local_f10__4
-   ORA   __local_f10__5
+   ORA   ga6+5
+   ORA   ga6+6
+   ORA   ga6+7
    BNE   .f10@ssa_block@2
    LDA   #$FF
    BNE   .if_end@2

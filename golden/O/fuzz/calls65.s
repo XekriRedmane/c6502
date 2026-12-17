@@ -87,6 +87,7 @@ f5:
    DEX
    BNE   .shift_loop@2
 .shift_done@3:
+   AND   #$07
 .shift_done@5:
    LDA   __local_f5__2
    BMI   .sx_neg@6

@@ -4,6 +4,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <string_view>
 
 #include "asm_ast.h"
 #include "passes/asm_context.h"
@@ -15,7 +16,8 @@ namespace c6502::passes {
 // function that nothing has changed since. Only a pass whose result for
 // a function follows from the function, the options the sweep made the
 // pass with, and the pointer proof (`unreachable_by_pointer`) may use
-// it.
+// it, or a pass that calls `forget` for a function when anything else
+// its result follows from changes.
 class UnchangedFunctions {
  public:
   // Returns whether the last run of the pass left all of `prog`, as it
@@ -30,6 +32,8 @@ class UnchangedFunctions {
   bool unchanged(const asm_ast::Function& fn) const;
   // Records that this run leaves `fn` as it was.
   void keep(const asm_ast::Function& fn);
+  // Forgets the function named `name`, so that the next run rewrites it.
+  void forget(std::string_view name);
   // Ends the run, whose result is `prog`, and which changed something
   // when `changed` is set.
   void finish(const asm_ast::Program& prog, bool changed);

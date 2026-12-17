@@ -31,17 +31,13 @@ test_static_local:
    LDA   #>@6.static_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   @6.static_struct
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   @6.static_struct+1
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -147,17 +143,13 @@ test_static_local:
    LDA   #>@6.static_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @6.static_struct
    LDY   #$15
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$16
+   LDA   @6.static_struct+1
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -256,18 +248,14 @@ test_static_local:
    LDA   #>@6.static_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$2B
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$2C
+   STA   @6.static_struct
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   @6.static_struct+1
    LDA   #<@6.static_struct
    LDY   #$25
    STA   (FP),Y
@@ -568,12 +556,9 @@ f1:
    LDA   #>g
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   g
    LDY   #$03
    STA   (FP),Y
    INY
@@ -605,8 +590,7 @@ f1:
    LDA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   g
    LDA   #<g
    LDY   #$0B
    STA   (FP),Y
@@ -792,12 +776,9 @@ f2:
    LDA   #>g
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   g
    LDY   #$03
    STA   (FP),Y
    INY
@@ -994,13 +975,10 @@ test_global_struct:
    LDA   #>g
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDA   #$41
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   g
    LDA   #$42
    LDY   #$04
    STA   (FP),Y

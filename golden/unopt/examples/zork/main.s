@@ -1005,18 +1005,14 @@ main:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$87
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$88
+   STA   Z_PC
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC+1
    LDA   #$00
    LDY   #$8B
    STA   (FP),Y

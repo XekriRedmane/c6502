@@ -160,42 +160,32 @@ test_dot:
    LDA   #>@7.my_union
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$01
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$02
+   STA   @7.my_union
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$03
+   STA   @7.my_union+1
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$04
+   STA   @7.my_union+2
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$05
+   STA   @7.my_union+3
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$06
+   STA   @7.my_union+4
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$07
+   STA   @7.my_union+5
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$08
+   STA   @7.my_union+6
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
+   STA   @7.my_union+7
    CLC
    LDA   FP
    ADC   #$01
@@ -488,41 +478,31 @@ test_dot:
    LDA   #>@7.my_union
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDA   #$2D
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   @7.my_union
    LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   @7.my_union+1
    LDA   #<@7.my_union
    LDY   #$43
    STA   (FP),Y
    LDA   #>@7.my_union
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @7.my_union
    LDY   #$45
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$46
+   LDA   @7.my_union+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$47
+   LDA   @7.my_union+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$48
+   LDA   @7.my_union+3
+   INY
    STA   (FP),Y
    LDY   #$45
    LDA   (FP),Y
@@ -747,17 +727,13 @@ test_dot:
    LDA   #>@8.another_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @8.another_struct
    LDY   #$67
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$68
+   LDA   @8.another_struct+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@19

@@ -101,30 +101,12 @@ test_ptr_to_arr:
    STA   ptr_to_arr
    LDY   #>@1.nested_arr
    STY   ptr_to_arr+1
-   STA   DPTR
-   STY   DPTR+1
    LDA   #$64
-   LDY   #$20
-   STA   (DPTR),Y
-   LDA   ptr_to_arr
-   STA   DPTR
-   LDA   ptr_to_arr+1
-   STA   DPTR+1
+   STA   @1.nested_arr+32
    LDA   #$00
-   INY
-   STA   (DPTR),Y
-   LDA   @1.nested_arr+33
-   BNE   .jcmp_skip@3
-   LDA   @1.nested_arr+32
-   CMP   #$64
-   BEQ   .if_end@2
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$03
-   RTS
+   STA   @1.nested_arr+33
 .if_end@2:
-   LDX   #$00
-   TXA
+   TAX
    RTS
 
 test_array_of_pointers:

@@ -337,11 +337,10 @@ main:
    TAY
    LDA   #$00
    SBC   __local_main__1
-   TAX
    STA   g1+1
    TYA
    STA   g1
-   TXA
+   LDA   g1+1
    BMI   .sx_neg@6
    LDA   #$00
    BEQ   .sx_done@7

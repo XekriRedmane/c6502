@@ -471,17 +471,13 @@ check:
    CMP   #$FF
    BNE   .jcmp_skip@15
    LDA   __local_check__fail_0
+   LDX   #$00
    CMP   #$7F
-   BNE   .jcmp_skip@15
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .jcmp_skip@15:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@12:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   v0
    STA   HARGS
    LDA   v0+1
@@ -601,7 +597,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@21:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

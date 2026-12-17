@@ -12,8 +12,6 @@ __zpabi_target__e_0	EQU	$86
 __zpabi_target__e_1	EQU	$87
 __local_target__a_1	EQU	$89
 __local_target__a_0	EQU	$8A
-__local_target__0	EQU	$8B
-__local_target__1	EQU	$8C
 __local_target__2	EQU	$8D
 __local_target__3	EQU	$8E
 __local_target__4	EQU	$8F
@@ -239,10 +237,6 @@ target:
    STA   __local_target__3
    LDA   HARGS+19
    STA   __local_target__2
-   LDA   HARGS+20
-   STA   __local_target__1
-   LDA   HARGS+21
-   STA   __local_target__0
    LDA   HARGS+22
    STA   __local_target__a_0
    LDA   HARGS+23
@@ -472,10 +466,10 @@ target:
    LDA   __local_target__2
    INY
    STA   (SSP),Y
-   LDA   __local_target__1
+   LDA   HARGS+20
    INY
    STA   (SSP),Y
-   LDA   __local_target__0
+   LDA   HARGS+21
    INY
    STA   (SSP),Y
    LDA   __local_target__a_0

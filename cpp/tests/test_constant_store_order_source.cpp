@@ -28,7 +28,7 @@ std::string piece(const std::string& text, const std::string& sep, std::size_t n
 
 }  // namespace
 
-TEST_CASE("constant_store_order: each table byte is loaded once and stored into the local and the global") {
+TEST_CASE("constant_store_order: each table byte is loaded once and stored into the global, after the local when one is kept") {
   const std::string text = suite::codegen(
       R"(
 #include <stdint.h>
@@ -74,7 +74,9 @@ int main(void) {
     const auto at = std::find_if(lines.begin(), lines.end(), is_load);
     REQUIRE(at != lines.end());
     REQUIRE(lines.end() - at > 2);
-    CHECK(at[1].rfind("   STA   __local_main__", 0) == 0);
-    CHECK(at[2] == "   STA   " + global);
+    // The local is left out when memory_value_propagation reads the
+    // global in its place.
+    const bool local = at[1].rfind("   STA   __local_main__", 0) == 0;
+    CHECK(at[local ? 2 : 1] == "   STA   " + global);
   }
 }

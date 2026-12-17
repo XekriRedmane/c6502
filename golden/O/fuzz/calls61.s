@@ -66,8 +66,6 @@ __local_f0__l0	EQU	$A6
 __local_f0__p2	EQU	$A7
 __local_f0__box5	EQU	$A8
 __local_f4__0	EQU	$AA
-__local_f4__2	EQU	$AC
-__local_f4__3	EQU	$AD
 __local_f4__4	EQU	$AE
 __local_f4__5	EQU	$AF
 __local_f4__6	EQU	$B0
@@ -457,10 +455,6 @@ f4:
    LDA   __local_f4__0
    SBC   __zpabi_f4__p1_1
    STA   __local_f4__4
-   LDA   #<__local_f4__box5
-   STA   __local_f4__2
-   LDA   #>__local_f4__box5
-   STA   __local_f4__3
    LDA   __zpabi_f4__p1_0
    ORA   #$01
    STA   HARGS+4
@@ -492,9 +486,9 @@ f4:
    STA   __zpabi_f5__p1_0
    LDA   __local_f4__4
    STA   __zpabi_f5__p1_1
-   LDA   __local_f4__2
+   LDA   #<__local_f4__box5
    STA   __zpabi_f5__pp_0
-   LDA   __local_f4__3
+   LDA   #>__local_f4__box5
    STA   __zpabi_f5__pp_1
    LDX   __local_f4__10
    LDA   __local_f4__p0
@@ -748,10 +742,6 @@ f1:
    LDA   g0+1
    STA   HARGS+3
    JSR   mul16
-   LDA   HARGS+4
-   STA   __local_f1__py
-   LDA   HARGS+5
-   STA   __local_f1__0
    SEC
    LDA   SSP
    SBC   #$04
@@ -765,10 +755,10 @@ f1:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   __local_f1__py
+   LDA   HARGS+4
    INY
    STA   (SSP),Y
-   LDA   __local_f1__0
+   LDA   HARGS+5
    INY
    STA   (SSP),Y
    JSR   rec
@@ -912,10 +902,6 @@ f0:
    LDA   #$00
    ROL
    STA   __local_f0__ps_1
-   LDA   #<__local_f0__box5
-   STA   __local_f0__0
-   LDA   #>__local_f0__box5
-   STA   __local_f0__ps_0
    LDA   __local_f0__p2
    ORA   #$01
    STA   HARGS+4
@@ -945,9 +931,9 @@ f0:
    LDA   #$00
    STA   __zpabi_f5__p1_0
    STA   __zpabi_f5__p1_1
-   LDA   __local_f0__0
+   LDA   #<__local_f0__box5
    STA   __zpabi_f5__pp_0
-   LDA   __local_f0__ps_0
+   LDA   #>__local_f0__box5
    STA   __zpabi_f5__pp_1
    LDX   #$00
    LDA   __local_f0__ps_1

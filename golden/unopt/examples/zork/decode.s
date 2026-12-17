@@ -1827,18 +1827,14 @@ return_value:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$35
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$36
+   STA   Z_PC
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC+1
    LDY   #$2A
    LDA   (FP),Y
    LDY   #$39
@@ -1993,28 +1989,22 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$0F
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$10
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   Z_PC+1
+   LDY   #$0F
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDY   #$63
    LDA   (FP),Y
@@ -2130,13 +2120,11 @@ branch_to_offset:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$29
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2A
+   LDA   Z_PC+1
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2176,12 +2164,9 @@ branch_to_offset:
    LDA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$32
+   STA   Z_PC
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
 
    ; epilogue
    CLC
@@ -2209,13 +2194,11 @@ branch_to_offset:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$37
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$38
+   LDA   Z_PC+1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2320,18 +2303,14 @@ branch_to_offset:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$50
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$51
+   STA   Z_PC
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC+1
    LDY   #$47
    LDA   (FP),Y
    LDY   #$54
@@ -2928,26 +2907,20 @@ instr_call:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$07
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$08
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   Z_PC+1
+   LDY   #$08
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$0B
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3010,17 +2983,13 @@ instr_call:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$16
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$17
+   LDA   Z_PC+1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3116,18 +3085,14 @@ instr_call:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$28
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$29
+   STA   Z_PC
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC+1
    LDA   OPERANDS
    LDY   #$2C
    STA   (FP),Y

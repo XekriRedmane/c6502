@@ -764,15 +764,11 @@ f0:
    ORA   __zpabi_f0__p3_1
    ORA   __zpabi_f0__p3_2
    ORA   __zpabi_f0__p3_3
-   BNE   .or_true@8
-   STA   __local_f0__it_0
    BEQ   .or_end@9
 .or_true@8:
    LDA   #$01
-   STA   __local_f0__it_0
-   LDA   #$00
 .or_end@9:
-   STA   __local_f0__it_1
+   STA   __local_f0__it_0
    LDA   g1
    BMI   .sx_neg@32
    LDA   #$00
@@ -794,7 +790,7 @@ f0:
    LDA   __local_f0__it_0
    AND   HARGS+4
    TAX
-   LDA   __local_f0__it_1
+   LDA   #$00
    AND   HARGS+5
    TAY
    LDA   __local_f0__1

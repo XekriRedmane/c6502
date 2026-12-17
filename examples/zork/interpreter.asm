@@ -230,31 +230,30 @@ __local_instr_insert_obj__0	EQU	$FA
 __local_print_ascii_string__i	EQU	$FA
 __local_store_with_sign__n_1	EQU	$FA
 __local_branch__offset_1	EQU	$FB
-__local_buffer_char__0	EQU	$FB
 __local_divu16__partial_1	EQU	$FB
+__local_dump_buffer_with_more__0	EQU	$FB
 __local_get_nonstack_var__var	EQU	$FB
 __local_instr_get_prop__y	EQU	$FB
 __local_instr_insert_obj__1	EQU	$FB
 __local_store_with_sign__n_0	EQU	$FB
 __local_branch__condition	EQU	$FC
 __local_divu16__0	EQU	$FC
-__local_dump_buffer_with_more__0	EQU	$FC
+__local_dump_buffer_to_printer__x	EQU	$FC
 __local_get_nonstack_var__0	EQU	$FC
 __local_instr_get_prop__1	EQU	$FC
 __local_instr_insert_obj__2	EQU	$FC
 __local_divu16__i	EQU	$FD
-__local_dump_buffer_to_printer__x	EQU	$FD
+__local_dump_buffer_to_printer__1	EQU	$FD
 __local_get_nonstack_var__1	EQU	$FD
 __local_instr_get_prop__2	EQU	$FD
 __local_instr_insert_obj__3	EQU	$FD
 __local_pop__0	EQU	$FD
 __local_divu16__quotient	EQU	$FE
-__local_dump_buffer_to_printer__1	EQU	$FE
+__local_dump_buffer_to_printer__2	EQU	$FE
 __local_get_nonstack_var__2	EQU	$FE
 __local_instr_get_prop__3	EQU	$FE
 __local_instr_insert_obj__4	EQU	$FE
 __local_pop__1	EQU	$FE
-__local_dump_buffer_to_printer__2	EQU	$FF
 __local_instr_insert_obj__5	EQU	$FF
 __local_push__value_0	EQU	$FF
 __main_size	EQU	$015C
@@ -269,9 +268,9 @@ __main_end	EQU	$095C
 __main_load_end	EQU	$095C
 __text_load	EQU	$095C
 __text_start	EQU	$095C
-__text_size	EQU	$0F37
-__text_end	EQU	$1893
-__text_load_end	EQU	$1893
+__text_size	EQU	$0F30
+__text_end	EQU	$188C
+__text_load_end	EQU	$188C
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -505,13 +504,13 @@ main:
    ORG   $095C
 push:
    SUBROUTINE
-   STA   __local_dump_buffer_to_printer__2
+   STA   __local_instr_insert_obj__5
    LDA   Z_SP
    BNE   .carry_inc@0
    DEC   Z_SP+1
 .carry_inc@0:
    DEC   Z_SP
-   LDA   __local_dump_buffer_to_printer__2
+   LDA   __local_instr_insert_obj__5
    LDY   #$00
    STA   (Z_SP),Y
    LDA   Z_SP
@@ -756,9 +755,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $23, $0B, $16, $14, $CF, $14, $DB, $14
-   DC.B  $90, $16, $76, $0A, $91, $0A, $31, $0B
-   DC.B  $1B, $2C, $C6, $12, $39, $0B, $3E, $0B
+   DC.B  $23, $0B, $0F, $14, $C8, $14, $D4, $14
+   DC.B  $89, $16, $76, $0A, $91, $0A, $31, $0B
+   DC.B  $1B, $2C, $BF, $12, $39, $0B, $3E, $0B
    DC.B  $43, $0B, $4E, $0B, $56, $0B, $5E, $0B
 .case@18:
    TXA
@@ -819,8 +818,8 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $91, $0B, $20, $0C, $4D, $0C, $BA, $16
-   DC.B  $A4, $2D, $6E, $0C, $73, $0C, $1D, $18
+   DC.B  $91, $0B, $20, $0C, $4D, $0C, $B3, $16
+   DC.B  $A4, $2D, $6E, $0C, $73, $0C, $16, $18
    DC.B  $7A, $0C, $81, $0C
 .case@61:
    LDA   OPERANDS
@@ -1139,12 +1138,12 @@ do_2op:
    RTS
 .jtab@2:
    DC.B  $1B, $2C, $DE, $0D, $3F, $0E, $52, $0E
-   DC.B  $5E, $0E, $6A, $0E, $E9, $14, $7D, $0E
-   DC.B  $9A, $0E, $AA, $0E, $45, $15, $54, $15
-   DC.B  $68, $15, $B7, $0E, $05, $13, $C4, $0E
-   DC.B  $DD, $0E, $BF, $15, $1C, $16, $5A, $16
-   DC.B  $F4, $0E, $02, $0F, $4E, $17, $C7, $17
-   DC.B  $05, $18
+   DC.B  $5E, $0E, $6A, $0E, $E2, $14, $7D, $0E
+   DC.B  $9A, $0E, $AA, $0E, $3E, $15, $4D, $15
+   DC.B  $61, $15, $B7, $0E, $FE, $12, $C4, $0E
+   DC.B  $DD, $0E, $B8, $15, $15, $16, $53, $16
+   DC.B  $F4, $0E, $02, $0F, $47, $17, $C0, $17
+   DC.B  $FE, $17
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1397,8 +1396,8 @@ get_next_code_byte:
    INC   Z_PC
    BNE   .if_end@7
    INC   Z_PC+1
-   LDX   #$00
-   STX   ZCODE_PAGE_VALID
+   LDA   #$00
+   STA   ZCODE_PAGE_VALID
    LDA   Z_PC+1
    BNE   .if_end@7
    INC   Z_PC+2
@@ -1503,8 +1502,8 @@ get_next_code_byte2:
    INC   Z_PC2
    BNE   .if_end@17
    INC   Z_PC2+1
-   LDX   #$00
-   STX   ZCODE_PAGE_VALID2
+   LDA   #$00
+   STA   ZCODE_PAGE_VALID2
    LDA   Z_PC2+1
    BNE   .if_end@17
    INC   Z_PC2+2
@@ -1681,9 +1680,9 @@ dump_buffer_to_screen:
 dump_buffer_to_printer:
    SUBROUTINE
    LDA   CSW
-   STA   __local_dump_buffer_to_printer__2
-   LDA   CSW+1
    STA   __local_divu16__quotient
+   LDA   CSW+1
+   STA   __local_divu16__i
    JSR   dump_buffer_to_printer@run0
    LDA   __bss_load
    BNE   .if_end@10
@@ -1704,17 +1703,17 @@ dump_buffer_to_printer:
    BEQ   .loop@2_start
 .dump_buffer_to_printer@rot@1:
    LDA   BUFF_AREA,X
-   STX   __local_divu16__i
+   STX   __local_branch__condition
    JSR   COUT
-   LDX   __local_divu16__i
+   LDX   __local_branch__condition
    INX
 .loop@2_start:
    CPX   BUFF_END
    BNE   .dump_buffer_to_printer@rot@1
    JSR   dump_buffer_to_printer@run1
-   LDA   __local_dump_buffer_to_printer__2
-   STA   CSW
    LDA   __local_divu16__quotient
+   STA   CSW
+   LDA   __local_divu16__i
    STA   CSW+1
    RTS
 dump_buffer_to_printer@run1:
@@ -1774,14 +1773,14 @@ dump_buffer_with_more:
    LDA   CSW
    PHA
    LDA   CSW+1
-   STA   __local_branch__condition
+   STA   __local_branch__offset_1
    JSR   dump_buffer_to_printer@run0
    LDA   #$8D
    JSR   COUT
    JSR   dump_buffer_to_printer@run1
    PLA
    STA   CSW
-   LDA   __local_branch__condition
+   LDA   __local_branch__offset_1
    STA   CSW+1
 .if_end@13:
    LDA   #$00
@@ -1830,16 +1829,12 @@ buffer_char:
    STX   BUFF_END
    JSR   dump_buffer_with_more
 .loop@1_start:
-   LDA   BUFF_LINE_LEN
-   CLC
-   ADC   #$01
-   STA   __local_branch__offset_1
-   STA   BUFF_LINE_LEN
+   INC   BUFF_LINE_LEN
    LDA   WNDWDTH
-   CMP   __local_branch__offset_1
+   CMP   BUFF_LINE_LEN
    BCC   .buffer_char@rts@0
 .if_end@8:
-   LDX   __local_branch__offset_1
+   LDX   BUFF_LINE_LEN
    LDA   BUFF_AREA,X
    LDX   BUFF_END
    INC   BUFF_END
@@ -3836,7 +3831,7 @@ instr_save@run0:
    LDA   Z_HEADER_ADDR+1
    STA   disk_buffer+1
    LDY   #$0E
-   LDA   (Z_HEADER_ADDR),Y
+   LDA   (disk_buffer),Y
    RTS
 instr_restore:
    SUBROUTINE

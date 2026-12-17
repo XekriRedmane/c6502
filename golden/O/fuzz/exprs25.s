@@ -316,17 +316,13 @@ check:
    SBC   __local_check__fail_1
    LDA   #$00
    ROL
+   LDX   #$00
    CMP   #$01
-   BNE   .check@ssa_block@1
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@12:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   __zpabi_check__v4
    BMI   .sx_neg@8
    LDA   #$00
@@ -565,7 +561,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

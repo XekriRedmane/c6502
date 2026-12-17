@@ -41,41 +41,31 @@ main:
    LDA   #>my_union
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   my_union
    LDY   #$05
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   my_union+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   my_union+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   my_union+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   my_union+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   my_union+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$0B
+   LDA   my_union+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0C
+   LDA   my_union+7
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@0
@@ -188,6 +178,7 @@ main:
    STA   DPTR+1
    DEY
    LDA   (FP),Y
+   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A

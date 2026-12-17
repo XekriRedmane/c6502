@@ -248,7 +248,6 @@ f8:
    STA   gs6+5
    AND   #$03
    JSR   f8@run2
-   STA   __local_f8__l12
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
@@ -257,7 +256,7 @@ f8:
 .sx_done@3:
    STA   __local_f8__0
    LDA   g3
-   ORA   __local_f8__l12
+   ORA   gs6+1
    TAY
    LDA   g3+1
    ORA   __local_f8__0

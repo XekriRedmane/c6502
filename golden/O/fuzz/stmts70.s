@@ -16,7 +16,6 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
-__local_main__3	EQU	$89
 __local_main__l16	EQU	$8A
 __local_main__l17	EQU	$8B
 __local_f8__0	EQU	$8F
@@ -296,10 +295,7 @@ main:
    BNE   .lb_skip@0
    JMP   .if_else@2
 .lb_skip@0:
-   LDA   gs5+1
-   STA   __local_main__3
    LDA   gs5+2
-   STA   __local_main__2
    BMI   .sx_neg@6
    LDA   #$00
    BEQ   .sx_done@7
@@ -308,8 +304,8 @@ main:
 .sx_done@7:
    STA   __local_main__1
    STA   __local_main__0
-   LDA   __local_main__3
-   ORA   __local_main__2
+   LDA   gs5+1
+   ORA   gs5+2
    ORA   __local_main__1
    ORA   __local_main__0
    BEQ   .if_end@3

@@ -16,9 +16,7 @@ __local_test_wonky_size__x_6	EQU	$84
 __local_test_conditional__y_7	EQU	$85
 __local_test_conditional__y_6	EQU	$86
 __local_test_conditional__y_5	EQU	$87
-__local_test_auto__x_4	EQU	$88
 __local_test_conditional__y_4	EQU	$88
-__local_test_auto__x_3	EQU	$89
 __local_test_conditional__y_3	EQU	$89
 __local_test_conditional__y_2	EQU	$8A
 __local_test_conditional__y_1	EQU	$8B
@@ -67,9 +65,6 @@ __local_test_conditional__z	EQU	$8F
 test_auto:
    SUBROUTINE
 
-   LDA   #$FF
-   STA   __local_test_auto__x_3
-   STA   __local_test_auto__x_4
    LDY   #$00
    STY   __local_test_auto__y+6
    STY   __local_test_auto__y+7
@@ -109,11 +104,7 @@ test_auto:
    LDA   __local_test_auto__y+5
    CMP   #$02
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__x_4
-   CMP   #$FF
-   BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__x_3
-   CMP   #$FF
+   LDY   #$00
    BEQ   .if_end@7
 .test_auto@jthread@2:
    JMP   test_auto@tail1

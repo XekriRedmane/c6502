@@ -785,17 +785,13 @@ validate_incomplete_var:
    LDA   #>incomplete_var
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   incomplete_var
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   incomplete_var+1
+   INY
    STA   (FP),Y
    LDA   #<str@0
    INY

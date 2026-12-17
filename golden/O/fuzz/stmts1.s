@@ -33,7 +33,6 @@ __zpabi_mix__v_3	EQU	$93
 __local_f29__0	EQU	$94
 __local_f29__1	EQU	$95
 __local_f29__w38	EQU	$97
-__local_f29__w37	EQU	$98
 __local_f29__l34	EQU	$99
 __local_f29__l35	EQU	$9B
 __local_f17__1	EQU	$9E
@@ -413,9 +412,6 @@ f29:
    LDA   __local_f29__0
    STA   g1
    LDA   #$00
-   STA   __local_f29__w37
-.loop@12_start:
-   AND   #$03
    ASL
    TAX
    LDA   ga7,X
@@ -440,16 +436,6 @@ f29:
    BNE   .cmp_true@12
    LDA   #$00
    BEQ   .cmp_end@13
-.if_end@9:
-   INC   __local_f29__w37
-   LDA   __local_f29__w37
-   BEQ   .loop@12_start
-   LDA   z5
-   ORA   #$05
-   STA   z5
-   LDX   __local_f29__l34+1
-   LDA   __local_f29__l34
-   RTS
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -511,6 +497,13 @@ f29:
    JSR   f17
    LDX   #$00
    LDA   #$03
+   RTS
+.if_end@9:
+   LDA   z5
+   ORA   #$05
+   STA   z5
+   LDX   __local_f29__l34+1
+   LDA   __local_f29__l34
    RTS
 
 main:

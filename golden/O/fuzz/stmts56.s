@@ -522,15 +522,9 @@ f26:
    LDA   __local_f26__1
    ORA   __local_f26__0
    BEQ   .if_end@4
-   LDA   __local_f26__l30
-   BMI   .sx_neg@25
    LDA   #$00
-   BEQ   .sx_done@26
-.sx_neg@25:
-   LDA   #$FF
 .sx_done@26:
    JSR   fin0@run0
-   LDA   __local_f26__l30
    JSR   fin0@run2
    LDA   z5
    SEC
@@ -542,27 +536,10 @@ f26:
    LDA   z5+2
    SBC   #$00
    STA   z5+2
-   BCS   .carry_inc@0
+   BCS   .default@24
    DEC   z5+3
-.carry_inc@0:
-   LDA   __local_f26__l30
-   AND   #$07
-   CMP   #$03
-   BNE   .default@24
-   LDA   __local_f26__l30
-   ASL
-   ASL
-   CLC
-   ADC   __local_f26__l30
-   STA   __local_f26__l30
-   STA   g2
-   BMI   .sx_neg@27
    LDA   #$00
-   BEQ   .sx_done@28
-.sx_neg@27:
-   LDA   #$FF
-.sx_done@28:
-   STA   g2+1
+   CMP   #$03
 .default@24:
    LDA   __local_f26__2
    STA   __zpabi_mix__v_0
@@ -630,7 +607,6 @@ main:
    LDA   gs7+3
    CLC
    ADC   #$FF
-   STA   __local_main__l35
    BCC   .carry_inc@1
    INC   __local_main__0
 .carry_inc@1:
@@ -638,7 +614,7 @@ main:
    LDA   __local_main__0
    STA   gs7+4
    LDA   g2
-   AND   __local_main__l35
+   AND   gs7+3
    STA   __zpabi_mix__v_0
    LDA   g2+1
    AND   __local_main__0

@@ -30,10 +30,8 @@ __zpabi_ckd8__v4_3	EQU	$8A
 __zpabi_ckd__v4_3	EQU	$8A
 __local_main__2	EQU	$8D
 __local_main__3	EQU	$8E
-__local_check__fail_1	EQU	$8F
 __local_ckd__fail_1	EQU	$8F
 __local_check__fail_0	EQU	$90
-__local_ckd__fail_0	EQU	$90
 __local_check__0	EQU	$91
 __local_ckd__0	EQU	$91
 __local_check__1	EQU	$92
@@ -192,12 +190,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -230,7 +224,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -281,15 +275,11 @@ check:
    ROL
    EOR   #$01
    AND   __local_check__3
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   #$7F
    STA   HARGS
    LDA   #$FF
@@ -399,7 +389,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

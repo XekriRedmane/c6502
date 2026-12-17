@@ -248,9 +248,6 @@ f2:
    AND   g1
    STA   $83
    LDA   #$00
-   EOR   #$04
-   SEC
-   SBC   #$04
    STA   $82
    LDA   g1
    AND   #$07
@@ -408,12 +405,8 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   LDY   #$00
    STA   $84
-   TYA
-   EOR   #$04
-   SEC
-   SBC   #$04
+   LDA   #$00
    STA   $83
    LDY   #$08
    LDA   (FP),Y
@@ -476,20 +469,15 @@ f0:
    CMP   $82
    BNE   .cmp_true@12
    LDA   $80
+   LDX   #$00
    LDY   #$08
    CMP   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
    BEQ   .cmp_end@13
 .cmp_true@12:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@13:
-   LDY   #$00
-   STA   $C3
-   TYA
-   EOR   #$04
-   SEC
-   SBC   #$04
+   STX   $C3
+   LDA   #$00
    STA   $C2
    LDA   g2
    STA   $81

@@ -85,21 +85,14 @@ __local_main__3	EQU	$A0
 __local_check__fail_1	EQU	$A1
 __local_ckd__fail_1	EQU	$A1
 __local_check__fail_0	EQU	$A2
-__local_ckd__fail_0	EQU	$A2
 __local_ckd__0	EQU	$A3
 __local_check__1	EQU	$A4
 __local_check__v5	EQU	$A5
 __local_ckd10__0	EQU	$A5
 __local_ckd11__1	EQU	$A6
-__local_check__3	EQU	$A7
-__local_check__4	EQU	$A8
-__local_check__5	EQU	$A9
 __local_ckd10__4	EQU	$A9
-__local_check__6	EQU	$AA
 __local_ckd10__5	EQU	$AA
-__local_check__7	EQU	$AB
 __local_ckd10__6	EQU	$AB
-__local_check__8	EQU	$AC
 __local_ckd10__7	EQU	$AC
 
 ; @zp-link-meta-begin
@@ -122,6 +115,7 @@ __local_ckd10__7	EQU	$AC
 ; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
+; item ckd10@run2 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd11@run1 section=.text local=true zero=false
 ; item ckd11@run0 section=.text local=true zero=false
@@ -198,14 +192,11 @@ ckd10:
    LDA   __zpabi_ckd10__v1_3
    SBC   #$00
    TAY
-   LDA   #$00
-   SBC   #$00
+   JSR   ckd10@run2
    TAX
-   LDA   #$00
-   SBC   #$00
+   JSR   ckd10@run2
    PHA
-   LDA   #$00
-   SBC   #$00
+   JSR   ckd10@run2
    STA   __local_ckd10__0
    SEC
    LDA   __local_ckd10__5
@@ -236,6 +227,13 @@ ckd10:
    RTS
 .or_true@4:
    JMP   ckd8@tail0
+
+ckd10@run2:
+   SUBROUTINE
+
+   LDA   #$00
+   SBC   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -347,12 +345,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -360,8 +354,6 @@ ckd:
    STX   __local_ckd__0
    ORA   __local_ckd__0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -383,7 +375,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -413,16 +405,12 @@ check:
    STA   __local_check__fail_1
    LDA   __zpabi_check__v3_0
    CMP   __local_check__fail_1
-   BCS   .check@ssa_block@2
    LDA   #$00
-   STA   __local_check__fail_0
-   BEQ   .if_end@13
+   BCC   .if_end@13
 .check@ssa_block@2:
    LDA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@13:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v4_0
    STA   HARGS
    LDA   #$FF
@@ -432,8 +420,7 @@ check:
    LDA   #$00
    SBC   HARGS+2
    STA   __local_check__1
-   LDA   #$00
-   SBC   #$00
+   JSR   ckd10@run2
    CMP   #$FF
    BNE   .jcmp_skip@7
    LDA   __local_check__1
@@ -447,19 +434,11 @@ check:
    LDA   __zpabi_check__v3_1
    AND   #$7F
    PHA
-   LDA   #$00
-   STA   __local_check__8
-   LDY   #$00
-   STY   __local_check__7
-   STY   __local_check__6
-   STY   __local_check__5
-   STA   __local_check__4
    LDA   __local_check__v5
    STA   HARGS
-   TYA
-   STA   __local_check__3
+   LDA   #$00
    STA   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __zpabi_check__v4_0
    STA   HARGS+4
@@ -475,18 +454,14 @@ check:
    SBC   HARGS+8
    PLA
    SBC   HARGS+9
-   LDA   __local_check__8
+   LDA   #$00
    SBC   HARGS+10
-   LDA   __local_check__7
+   LDA   #$00
    SBC   HARGS+11
-   LDA   __local_check__6
-   SBC   #$00
-   LDA   __local_check__5
-   SBC   #$00
-   LDA   __local_check__4
-   SBC   #$00
-   LDA   __local_check__3
-   SBC   #$00
+   JSR   ckd10@run2
+   JSR   ckd10@run2
+   JSR   ckd10@run2
+   JSR   ckd10@run2
    LDA   #$00
    ROL
    EOR   #$01
@@ -565,7 +540,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@21:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

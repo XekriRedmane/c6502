@@ -309,7 +309,6 @@ f17:
    LDA   __local_f17__1
    JSR   f17@run6
    LDA   gs7+1
-   STA   __zpabi_f10__p11_0
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
@@ -323,7 +322,7 @@ f17:
    LDA   __zpabi_f10__p11_1
    ROR
    STA   __zpabi_f10__p11_3
-   LDA   __zpabi_f10__p11_0
+   LDA   gs7+1
    ROR
    TAY
    LDA   #$00
@@ -331,7 +330,7 @@ f17:
    TAX
    LDA   #$00
    SEC
-   SBC   __zpabi_f10__p11_0
+   SBC   gs7+1
    STA   __zpabi_f10__p11_0
    TXA
    SBC   __zpabi_f10__p11_1

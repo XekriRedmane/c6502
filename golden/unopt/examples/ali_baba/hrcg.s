@@ -543,12 +543,9 @@ hrcg_fill_line:
    LDA   #>hrcg
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   hrcg
    LDY   #$0F
    STA   (FP),Y
    LDY   #$0C
@@ -1770,12 +1767,9 @@ hrcg_draw_char:
    LDA   #>hrcg
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   hrcg
    LDY   #$3D
    STA   (FP),Y
    INY
@@ -3101,13 +3095,10 @@ hrcg_control:
    LDA   #>hrcg
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDA   #$7F
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   hrcg
    JMP   .switch@7_break
 .case@14:
    LDA   #<hrcg
@@ -3130,7 +3121,6 @@ hrcg_control:
    STA   DPTR+1
    DEY
    LDA   (FP),Y
-.xjump@0:
    STA   DPTR
    LDA   #$00
    LDY   #$00
@@ -3172,10 +3162,11 @@ hrcg_control:
    LDA   #>hrcg
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   JMP   .xjump@0
+   LDA   #$00
+   STA   hrcg
+   JMP   .switch@7_break
 .case@17:
    LDA   #$40
    LDY   #$2A
@@ -3266,13 +3257,10 @@ hrcg_init:
    LDA   #>hrcg
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDA   #$00
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   hrcg
    LDA   #<hrcg
    LDY   #$06
    STA   (FP),Y

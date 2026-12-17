@@ -271,9 +271,9 @@ f2:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $84
+   LDA   #<f3
    STA   DPTR
-   LDA   $85
+   LDA   #>f3
    STA   DPTR+1
    JSR   icall
    LDA   $C1

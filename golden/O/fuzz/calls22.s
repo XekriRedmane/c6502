@@ -916,9 +916,9 @@ f0:
    LDA   (FP),Y
    LDY   #$10
    STA   (SSP),Y
-   LDA   $83
+   LDA   #<f3
    STA   DPTR
-   LDA   $84
+   LDA   #>f3
    STA   DPTR+1
    JSR   icall
    LDY   #$09

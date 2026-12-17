@@ -497,9 +497,9 @@ f4:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $85
+   LDA   #<f5
    STA   DPTR
-   LDA   $86
+   LDA   #>f5
    STA   DPTR+1
    JSR   icall
    EOR   $C0
@@ -677,9 +677,9 @@ f3:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $84
+   LDA   #<f5
    STA   DPTR
-   LDA   $85
+   LDA   #>f5
    STA   DPTR+1
    JSR   icall
    EOR   $C0
@@ -1001,7 +1001,7 @@ f1:
    TXA
    EOR   $C0
    STA   $80
-   LDA   $C2
+   LDA   #$00
    CLC
    ADC   $81
    STA   $C1

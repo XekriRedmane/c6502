@@ -520,17 +520,13 @@ f3:
    ORA   HARGS+20
    BEQ   .and_false@3
    LDA   #$01
-   STA   __local_f3__compound_literal_1
-   LDA   #$00
-   BEQ   .and_end@4
 .and_false@3:
-   STA   __local_f3__compound_literal_1
 .and_end@4:
-   STA   __local_f3__compound_literal_2
+   STA   __local_f3__compound_literal_1
    JSR   inline_str_ret
    LDA   __local_f3__compound_literal_0
    LDX   __local_f3__compound_literal_1
-   LDY   __local_f3__compound_literal_2
+   LDY   #$00
    RTS
 
 f2:
@@ -916,10 +912,6 @@ f0:
    LDA   #$00
    STA   HARGS+3
    JSR   mul16
-   LDA   HARGS+4
-   STA   __local_f0__pc
-   LDA   HARGS+5
-   STA   __local_f0__0
    SEC
    LDA   SSP
    SBC   #$04
@@ -933,10 +925,10 @@ f0:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   __local_f0__pc
+   LDA   HARGS+4
    INY
    STA   (SSP),Y
-   LDA   __local_f0__0
+   LDA   HARGS+5
    INY
    STA   (SSP),Y
    JSR   rec

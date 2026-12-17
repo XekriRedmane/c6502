@@ -329,10 +329,10 @@ f3:
    BNE   .or_true@1
    CMP   g0+2
    BNE   .or_true@1
-   LDA   __local_f3__10
+   LDA   g0+1
    CMP   g0+1
    BNE   .or_true@1
-   LDA   __local_f3__11
+   LDA   g0
    LDX   #$00
    CMP   g0
    BEQ   .or_end@2
@@ -356,17 +356,16 @@ f3:
    LDY   #$01
    LDA   (DPTR),Y
    STA   __local_f3__5
-   DEY
    LDA   __local_f3__7
    CLC
    SBC   g0
-   TYA
+   LDA   #$00
    SBC   g0+1
-   TYA
+   LDA   #$00
    SBC   g0+2
-   TYA
+   LDA   #$00
    SBC   g0+3
-   TYA
+   LDA   #$00
    SBC   g0+4
    TXA
    ADC   #$00
@@ -525,7 +524,6 @@ f2:
    EOR   #$FF
    STA   $8C
 .sx_neg@8:
-.sx_done@9:
    STA   $8B
    STA   $8A
    LDA   $8D
@@ -638,9 +636,9 @@ f2:
    LDA   $81
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   #<f3
    STA   DPTR
-   LDA   $83
+   LDA   #>f3
    STA   DPTR+1
    JSR   icall
    LDA   HARGS+8
@@ -885,6 +883,9 @@ f1:
    LDA   #$00
    ADC   g0+4
    AND   #$3F
+   STA   $80
+   LDA   #$00
+   CMP   $80
    BNE   .cmp_true@19
    CMP   $81
    BNE   .cmp_true@19
@@ -970,9 +971,9 @@ f1:
    LDA   $81
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   #<f3
    STA   DPTR
-   LDA   $83
+   LDA   #>f3
    STA   DPTR+1
    JSR   icall
    LDA   HARGS+8

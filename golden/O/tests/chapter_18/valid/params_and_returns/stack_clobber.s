@@ -4,111 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_strcmp__s2_0	EQU	$80
 __zpabi_strcmp__s2_1	EQU	$81
-__local_test_int_struct__bytes_15	EQU	$84
-__local_test_irregular_stack_struct__bytes_15	EQU	$84
-__local_test_mixed_struct__bytes_15	EQU	$84
-__local_test_one_double_struct__bytes_15	EQU	$84
-__local_test_stack_struct__bytes_15	EQU	$84
-__local_test_two_doubles_struct__bytes_15	EQU	$84
-__local_test_two_int_struct__bytes_15	EQU	$84
-__local_test_int_struct__bytes_14	EQU	$85
-__local_test_irregular_stack_struct__bytes_14	EQU	$85
-__local_test_mixed_struct__bytes_14	EQU	$85
-__local_test_one_double_struct__bytes_14	EQU	$85
-__local_test_stack_struct__bytes_14	EQU	$85
-__local_test_two_doubles_struct__bytes_14	EQU	$85
-__local_test_two_int_struct__bytes_14	EQU	$85
-__local_test_int_struct__bytes_13	EQU	$86
-__local_test_irregular_stack_struct__bytes_13	EQU	$86
-__local_test_mixed_struct__bytes_13	EQU	$86
-__local_test_one_double_struct__bytes_13	EQU	$86
-__local_test_stack_struct__bytes_13	EQU	$86
-__local_test_two_doubles_struct__bytes_13	EQU	$86
-__local_test_two_int_struct__bytes_13	EQU	$86
-__local_test_int_struct__bytes_12	EQU	$87
-__local_test_irregular_stack_struct__bytes_12	EQU	$87
-__local_test_mixed_struct__bytes_12	EQU	$87
-__local_test_one_double_struct__bytes_12	EQU	$87
-__local_test_stack_struct__bytes_12	EQU	$87
-__local_test_two_doubles_struct__bytes_12	EQU	$87
-__local_test_two_int_struct__bytes_12	EQU	$87
-__local_test_int_struct__bytes_11	EQU	$88
-__local_test_irregular_stack_struct__bytes_11	EQU	$88
-__local_test_mixed_struct__bytes_11	EQU	$88
-__local_test_one_double_struct__bytes_11	EQU	$88
-__local_test_stack_struct__bytes_11	EQU	$88
-__local_test_two_doubles_struct__bytes_11	EQU	$88
-__local_test_two_int_struct__bytes_11	EQU	$88
-__local_test_int_struct__bytes_10	EQU	$89
-__local_test_irregular_stack_struct__bytes_10	EQU	$89
-__local_test_mixed_struct__bytes_10	EQU	$89
-__local_test_one_double_struct__bytes_10	EQU	$89
-__local_test_stack_struct__bytes_10	EQU	$89
-__local_test_two_doubles_struct__bytes_10	EQU	$89
-__local_test_two_int_struct__bytes_10	EQU	$89
-__local_test_int_struct__bytes_9	EQU	$8A
-__local_test_irregular_stack_struct__bytes_9	EQU	$8A
-__local_test_mixed_struct__bytes_9	EQU	$8A
-__local_test_one_double_struct__bytes_9	EQU	$8A
-__local_test_stack_struct__bytes_9	EQU	$8A
-__local_test_two_doubles_struct__bytes_9	EQU	$8A
-__local_test_two_int_struct__bytes_9	EQU	$8A
-__local_test_int_struct__bytes_8	EQU	$8B
-__local_test_irregular_stack_struct__bytes_8	EQU	$8B
-__local_test_mixed_struct__bytes_8	EQU	$8B
-__local_test_one_double_struct__bytes_8	EQU	$8B
-__local_test_stack_struct__bytes_8	EQU	$8B
-__local_test_two_doubles_struct__bytes_8	EQU	$8B
-__local_test_two_int_struct__bytes_8	EQU	$8B
-__local_test_int_struct__bytes_7	EQU	$8C
-__local_test_irregular_stack_struct__bytes_7	EQU	$8C
-__local_test_mixed_struct__bytes_7	EQU	$8C
-__local_test_one_double_struct__bytes_7	EQU	$8C
-__local_test_stack_struct__bytes_7	EQU	$8C
-__local_test_two_doubles_struct__bytes_7	EQU	$8C
-__local_test_two_int_struct__bytes_7	EQU	$8C
-__local_test_int_struct__bytes_6	EQU	$8D
-__local_test_irregular_stack_struct__bytes_6	EQU	$8D
-__local_test_mixed_struct__bytes_6	EQU	$8D
-__local_test_one_double_struct__bytes_6	EQU	$8D
-__local_test_stack_struct__bytes_6	EQU	$8D
-__local_test_two_doubles_struct__bytes_6	EQU	$8D
-__local_test_two_int_struct__bytes_6	EQU	$8D
-__local_test_int_struct__bytes_5	EQU	$8E
-__local_test_irregular_stack_struct__bytes_5	EQU	$8E
-__local_test_mixed_struct__bytes_5	EQU	$8E
-__local_test_one_double_struct__bytes_5	EQU	$8E
-__local_test_stack_struct__bytes_5	EQU	$8E
-__local_test_two_doubles_struct__bytes_5	EQU	$8E
-__local_test_two_int_struct__bytes_5	EQU	$8E
-__local_test_int_struct__bytes_4	EQU	$8F
-__local_test_irregular_stack_struct__bytes_4	EQU	$8F
-__local_test_mixed_struct__bytes_4	EQU	$8F
-__local_test_one_double_struct__bytes_4	EQU	$8F
-__local_test_stack_struct__bytes_4	EQU	$8F
-__local_test_two_doubles_struct__bytes_4	EQU	$8F
-__local_test_two_int_struct__bytes_4	EQU	$8F
-__local_test_int_struct__bytes_3	EQU	$90
-__local_test_irregular_stack_struct__bytes_3	EQU	$90
-__local_test_mixed_struct__bytes_3	EQU	$90
-__local_test_one_double_struct__bytes_3	EQU	$90
-__local_test_stack_struct__bytes_3	EQU	$90
-__local_test_two_doubles_struct__bytes_3	EQU	$90
-__local_test_two_int_struct__bytes_3	EQU	$90
-__local_test_int_struct__bytes_2	EQU	$91
-__local_test_irregular_stack_struct__bytes_2	EQU	$91
-__local_test_mixed_struct__bytes_2	EQU	$91
-__local_test_one_double_struct__bytes_2	EQU	$91
-__local_test_stack_struct__bytes_2	EQU	$91
-__local_test_two_doubles_struct__bytes_2	EQU	$91
-__local_test_two_int_struct__bytes_2	EQU	$91
-__local_test_int_struct__bytes_1	EQU	$92
-__local_test_irregular_stack_struct__bytes_1	EQU	$92
-__local_test_mixed_struct__bytes_1	EQU	$92
-__local_test_one_double_struct__bytes_1	EQU	$92
-__local_test_stack_struct__bytes_1	EQU	$92
-__local_test_two_doubles_struct__bytes_1	EQU	$92
-__local_test_two_int_struct__bytes_1	EQU	$92
 __local_test_int_struct__addr_%29	EQU	$94
 __local_test_irregular_stack_struct__addr_%317	EQU	$94
 __local_test_mixed_struct__addr_%167	EQU	$94
@@ -220,6 +115,7 @@ __local_return_stack_struct__1	EQU	$CD
 ; item validate_one_int_struct section=.text local=false zero=false
 ; item test_int_struct section=.text local=false zero=false into=test_int_struct@tail0
 ; item test_int_struct@tail0 section=.text local=true zero=false
+; item test_int_struct@run1 section=.text local=true zero=false
 ; item test_int_struct@run0 section=.text local=true zero=false
 ; item return_two_int_struct section=.text local=false zero=false
 ; item validate_two_int_struct section=.text local=false zero=false
@@ -319,38 +215,6 @@ validate_one_int_struct:
 test_int_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_int_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_int_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_int_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_int_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_int_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_int_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_int_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_int_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_int_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_int_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_int_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_int_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_int_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_int_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_int_struct__bytes_15
    LDX   #>__local_test_int_struct__addr_%29
    LDA   #<__local_test_int_struct__addr_%29
    JSR   return_int_struct
@@ -368,38 +232,7 @@ test_int_struct:
    STA   one_int_struct+5
    LDA   __local_test_int_struct__addr_%29+6
    STA   one_int_struct+6
-   PLA
-   STA   to_validate
-   LDA   __local_test_int_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_int_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_int_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_int_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_int_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_int_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_int_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_int_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_int_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_int_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_int_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_int_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_int_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_int_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_int_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$01
    JSR   validate_stack_bytes
    LDX   #$00
@@ -413,11 +246,48 @@ test_int_struct@tail0:
    TXA
    RTS
 
+test_int_struct@run1:
+   SUBROUTINE
+
+   JSR   test_int_struct@run0
+   LDA   #$71
+   STA   to_validate+12
+   LDA   #$72
+   STA   to_validate+13
+   LDA   #$73
+   STA   to_validate+14
+   LDA   #$00
+   STA   to_validate+15
+   TAX
+   RTS
+
 test_int_struct@run0:
    SUBROUTINE
 
-   STA   to_validate+15
-   LDX   #$00
+   LDA   #$65
+   STA   to_validate
+   LDA   #$66
+   STA   to_validate+1
+   LDA   #$67
+   STA   to_validate+2
+   LDA   #$68
+   STA   to_validate+3
+   LDA   #$69
+   STA   to_validate+4
+   LDA   #$6A
+   STA   to_validate+5
+   LDA   #$6B
+   STA   to_validate+6
+   LDA   #$6C
+   STA   to_validate+7
+   LDA   #$6D
+   STA   to_validate+8
+   LDA   #$6E
+   STA   to_validate+9
+   LDA   #$6F
+   STA   to_validate+10
+   LDA   #$70
+   STA   to_validate+11
    RTS
 
 return_two_int_struct:
@@ -504,38 +374,6 @@ validate_two_int_struct:
 test_two_int_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_two_int_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_two_int_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_two_int_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_two_int_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_two_int_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_two_int_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_two_int_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_two_int_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_two_int_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_two_int_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_two_int_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_two_int_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_two_int_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_two_int_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_two_int_struct__bytes_15
    LDX   #>__local_test_two_int_struct__addr_%87
    LDA   #<__local_test_two_int_struct__addr_%87
    JSR   return_two_int_struct
@@ -569,38 +407,7 @@ test_two_int_struct:
    STA   two_int_struct+13
    LDA   __local_test_two_int_struct__addr_%87+14
    STA   two_int_struct+14
-   PLA
-   STA   to_validate
-   LDA   __local_test_two_int_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_two_int_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_two_int_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_two_int_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_two_int_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_two_int_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_two_int_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_two_int_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_two_int_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_two_int_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_two_int_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_two_int_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_two_int_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_two_int_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_two_int_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$03
    JSR   validate_stack_bytes
    LDX   #$00
@@ -667,38 +474,6 @@ validate_one_double_struct:
 test_one_double_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_one_double_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_one_double_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_one_double_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_one_double_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_one_double_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_one_double_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_one_double_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_one_double_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_one_double_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_one_double_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_one_double_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_one_double_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_one_double_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_one_double_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_one_double_struct__bytes_15
    LDX   #>__local_test_one_double_struct__addr_%109
    LDA   #<__local_test_one_double_struct__addr_%109
    JSR   return_one_xmm_struct
@@ -718,38 +493,7 @@ test_one_double_struct:
    STA   one_double_struct+6
    LDA   __local_test_one_double_struct__addr_%109+7
    STA   one_double_struct+7
-   PLA
-   STA   to_validate
-   LDA   __local_test_one_double_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_one_double_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_one_double_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_one_double_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_one_double_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_one_double_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_one_double_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_one_double_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_one_double_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_one_double_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_one_double_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_one_double_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_one_double_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_one_double_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_one_double_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$05
    JSR   validate_stack_bytes
    LDX   #$00
@@ -855,38 +599,6 @@ validate_two_doubles_struct:
 test_two_doubles_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_two_doubles_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_two_doubles_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_two_doubles_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_two_doubles_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_two_doubles_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_two_doubles_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_two_doubles_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_two_doubles_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_two_doubles_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_two_doubles_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_two_doubles_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_two_doubles_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_two_doubles_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_two_doubles_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_two_doubles_struct__bytes_15
    LDX   #>__local_test_two_doubles_struct__addr_%137
    LDA   #<__local_test_two_doubles_struct__addr_%137
    JSR   return_two_xmm_struct
@@ -922,38 +634,7 @@ test_two_doubles_struct:
    STA   two_doubles_struct+14
    LDA   __local_test_two_doubles_struct__addr_%137+15
    STA   two_doubles_struct+15
-   PLA
-   STA   to_validate
-   LDA   __local_test_two_doubles_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_two_doubles_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_two_doubles_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_two_doubles_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_two_doubles_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_two_doubles_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_two_doubles_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_two_doubles_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_two_doubles_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_two_doubles_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_two_doubles_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_two_doubles_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_two_doubles_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_two_doubles_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_two_doubles_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$07
    JSR   validate_stack_bytes
    LDX   #$00
@@ -1026,38 +707,6 @@ validate_mixed_struct:
 test_mixed_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_mixed_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_mixed_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_mixed_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_mixed_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_mixed_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_mixed_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_mixed_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_mixed_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_mixed_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_mixed_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_mixed_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_mixed_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_mixed_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_mixed_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_mixed_struct__bytes_15
    LDX   #>__local_test_mixed_struct__addr_%167
    LDA   #<__local_test_mixed_struct__addr_%167
    JSR   return_mixed_struct
@@ -1079,38 +728,7 @@ test_mixed_struct:
    STA   mixed_struct+7
    LDA   __local_test_mixed_struct__addr_%167+8
    STA   mixed_struct+8
-   PLA
-   STA   to_validate
-   LDA   __local_test_mixed_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_mixed_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_mixed_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_mixed_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_mixed_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_mixed_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_mixed_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_mixed_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_mixed_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_mixed_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_mixed_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_mixed_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_mixed_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_mixed_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_mixed_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$09
    JSR   validate_stack_bytes
    LDX   #$00
@@ -1241,38 +859,6 @@ validate_stack_struct:
 test_stack_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_stack_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_stack_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_stack_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_stack_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_stack_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_stack_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_stack_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_stack_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_stack_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_stack_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_stack_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_stack_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_stack_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_stack_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_stack_struct__bytes_15
    LDX   #>__local_test_stack_struct__addr_%251
    LDA   #<__local_test_stack_struct__addr_%251
    JSR   return_stack_struct
@@ -1332,38 +918,7 @@ test_stack_struct:
    STA   stack_struct+26
    LDA   __local_test_stack_struct__addr_%251+27
    STA   stack_struct+27
-   PLA
-   STA   to_validate
-   LDA   __local_test_stack_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_stack_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_stack_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_stack_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_stack_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_stack_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_stack_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_stack_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_stack_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_stack_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_stack_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_stack_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_stack_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_stack_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_stack_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$0B
    JSR   validate_stack_bytes
    LDX   #$00
@@ -1467,38 +1022,6 @@ validate_irregular_stack_struct:
 test_irregular_stack_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_test_irregular_stack_struct__bytes_1
-   LDA   #$67
-   STA   __local_test_irregular_stack_struct__bytes_2
-   LDA   #$68
-   STA   __local_test_irregular_stack_struct__bytes_3
-   LDA   #$69
-   STA   __local_test_irregular_stack_struct__bytes_4
-   LDA   #$6A
-   STA   __local_test_irregular_stack_struct__bytes_5
-   LDA   #$6B
-   STA   __local_test_irregular_stack_struct__bytes_6
-   LDA   #$6C
-   STA   __local_test_irregular_stack_struct__bytes_7
-   LDA   #$6D
-   STA   __local_test_irregular_stack_struct__bytes_8
-   LDA   #$6E
-   STA   __local_test_irregular_stack_struct__bytes_9
-   LDA   #$6F
-   STA   __local_test_irregular_stack_struct__bytes_10
-   LDA   #$70
-   STA   __local_test_irregular_stack_struct__bytes_11
-   LDA   #$71
-   STA   __local_test_irregular_stack_struct__bytes_12
-   LDA   #$72
-   STA   __local_test_irregular_stack_struct__bytes_13
-   LDA   #$73
-   STA   __local_test_irregular_stack_struct__bytes_14
-   LDA   #$00
-   STA   __local_test_irregular_stack_struct__bytes_15
    LDX   #>__local_test_irregular_stack_struct__addr_%317
    LDA   #<__local_test_irregular_stack_struct__addr_%317
    JSR   return_irregular_stack_struct
@@ -1540,38 +1063,7 @@ test_irregular_stack_struct:
    STA   irregular_stack_struct+17
    LDA   __local_test_irregular_stack_struct__addr_%317+18
    STA   irregular_stack_struct+18
-   PLA
-   STA   to_validate
-   LDA   __local_test_irregular_stack_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_test_irregular_stack_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_test_irregular_stack_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_test_irregular_stack_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_test_irregular_stack_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_test_irregular_stack_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_test_irregular_stack_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_test_irregular_stack_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_test_irregular_stack_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_test_irregular_stack_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_test_irregular_stack_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_test_irregular_stack_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_test_irregular_stack_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_test_irregular_stack_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_test_irregular_stack_struct__bytes_15
-   JSR   test_int_struct@run0
+   JSR   test_int_struct@run1
    LDA   #$0D
    JSR   validate_stack_bytes
    LDX   #$00

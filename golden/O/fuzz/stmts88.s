@@ -338,9 +338,6 @@ main:
    STA   __local_main__l17
    LDA   #$00
    STA   __local_main__i20
-   LDA   #$01
-   STA   __local_main__i20
-.main@rot@0:
    LDA   z6
    BMI   .sx_neg@6
    LDA   #$00
@@ -354,8 +351,6 @@ main:
    LDA   z6
    STA   __zpabi_mix__v_0
    JSR   mix
-   DEC   __local_main__i20
-   BNE   .main@rot@0
    LDA   gs9+5
    ORA   gs9+6
    BEQ   .cond_else@1

@@ -854,8 +854,6 @@ f0:
    LDA   g0+1
    AND   g2+1
    TAX
-   LDA   #$00
-   STA   __local_f0__1
    TYA
    EOR   #$FF
    STA   __local_f0__2
@@ -868,8 +866,8 @@ f0:
    BEQ   .or_end@6
 .or_true@5:
    LDA   #$01
-   STA   __local_f0__1
 .or_end@6:
+   STA   __local_f0__1
    LDA   g2+1
    CMP   g2+1
    BNE   .thread@1

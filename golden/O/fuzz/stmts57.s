@@ -375,15 +375,14 @@ f14:
    STA   gs8+3
    LDA   @8.s21
    AND   #$03
-   TAX
-   LDA   #$00
-   STA   @8.s21+1
-   STA   ga7+13
-   STA   ga7+14
-   STA   ga7+15
-   TXA
    STA   @8.s21
+   LDY   #$00
+   STY   @8.s21+1
    STA   ga7+12
+   TYA
+   STA   ga7+13
+   STY   ga7+14
+   STA   ga7+15
    LDA   #$68
    RTS
 

@@ -90,7 +90,6 @@ __local_consider_column__0	EQU	$BA
 __local_draw_guard_sprite__0	EQU	$BA
 __local_enter_cell__0	EQU	$BA
 __local_erase_guard__0	EQU	$BA
-__local_inc_guard_anim_state__0	EQU	$BA
 __local_leave_cell__0	EQU	$BA
 __local_check_for_gold_picked_up_by_guard__1	EQU	$BB
 __local_consider_column__1	EQU	$BB
@@ -765,16 +764,10 @@ guard_drop_gold:
 inc_guard_anim_state:
    SUBROUTINE
 
-   TAY
-   LDA   GUARD_ANIM_STATE
-   CLC
-   ADC   #$01
-   STA   __local_inc_guard_anim_state__0
-   STA   GUARD_ANIM_STATE
-   TYA
-   CMP   __local_inc_guard_anim_state__0
+   INC   GUARD_ANIM_STATE
+   CMP   GUARD_ANIM_STATE
    BCS   .inc_guard_anim_state@jthread@0
-   CPX   __local_inc_guard_anim_state__0
+   CPX   GUARD_ANIM_STATE
    BCS   .if_end@17
 .inc_guard_anim_state@jthread@0:
    STA   GUARD_ANIM_STATE

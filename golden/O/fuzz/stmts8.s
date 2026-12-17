@@ -402,26 +402,24 @@ f17:
    RTS
 .if_end@2:
    CMP   ga6+23
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+22
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+21
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+20
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+19
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+18
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+17
-   BNE   .thread@0
+   BNE   .cmp_end@18
    CMP   ga6+16
-   BEQ   .cmp_true@17
-.thread@0:
-   TAX
-   RTS
-.cmp_true@17:
+   BNE   .cmp_end@18
    LDA   #$01
+.cmp_end@18:
+   TAX
    RTS
 
 f22:
@@ -481,7 +479,6 @@ main:
    ASL
    ASL
    ASL
-   STA   __local_main__1
    STA   g4
    BMI   .sx_neg@20
    LDA   #$00
@@ -492,7 +489,7 @@ main:
    STA   __local_main__0
    LDA   #$01
    CLC
-   ADC   __local_main__1
+   ADC   g4
    STA   __local_main__1
    LDA   #$00
    ADC   __local_main__0

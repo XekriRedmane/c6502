@@ -33,149 +33,74 @@ __zpabi_take_longword__code_1	EQU	$83
 __zpabi_take_quadword__s_3	EQU	$83
 __zpabi_take_struct_in_mem__s_3	EQU	$83
 __zpabi_take_twelve_bytes__s_3	EQU	$83
-__local_pass_longword__bytes_15	EQU	$84
 __zpabi_take_double__s_4	EQU	$84
 __zpabi_take_irregular_memory_struct__s_4	EQU	$84
 __zpabi_take_irregular_struct__code_1	EQU	$84
 __zpabi_take_quadword__code_0	EQU	$84
 __zpabi_take_struct_in_mem__s_4	EQU	$84
 __zpabi_take_twelve_bytes__s_4	EQU	$84
-__local_pass_irregular_struct__bytes_15	EQU	$85
-__local_pass_longword__bytes_14	EQU	$85
 __zpabi_take_double__s_5	EQU	$85
 __zpabi_take_irregular_memory_struct__s_5	EQU	$85
 __zpabi_take_quadword__code_1	EQU	$85
 __zpabi_take_struct_in_mem__s_5	EQU	$85
 __zpabi_take_twelve_bytes__s_5	EQU	$85
-__local_pass_irregular_struct__bytes_14	EQU	$86
-__local_pass_longword__bytes_13	EQU	$86
-__local_pass_quadword__bytes_15	EQU	$86
 __zpabi_take_double__s_6	EQU	$86
 __zpabi_take_irregular_memory_struct__s_6	EQU	$86
 __zpabi_take_struct_in_mem__s_6	EQU	$86
 __zpabi_take_twelve_bytes__s_6	EQU	$86
-__local_pass_irregular_struct__bytes_13	EQU	$87
-__local_pass_longword__bytes_12	EQU	$87
-__local_pass_quadword__bytes_14	EQU	$87
 __zpabi_take_double__s_7	EQU	$87
 __zpabi_take_irregular_memory_struct__s_7	EQU	$87
 __zpabi_take_struct_in_mem__s_7	EQU	$87
 __zpabi_take_twelve_bytes__s_7	EQU	$87
-__local_pass_irregular_struct__bytes_12	EQU	$88
-__local_pass_longword__bytes_11	EQU	$88
-__local_pass_quadword__bytes_13	EQU	$88
 __zpabi_take_double__code_0	EQU	$88
 __zpabi_take_irregular_memory_struct__s_8	EQU	$88
 __zpabi_take_struct_in_mem__s_8	EQU	$88
 __zpabi_take_twelve_bytes__s_8	EQU	$88
-__local_pass_irregular_struct__bytes_11	EQU	$89
-__local_pass_longword__bytes_10	EQU	$89
-__local_pass_quadword__bytes_12	EQU	$89
 __zpabi_take_double__code_1	EQU	$89
 __zpabi_take_irregular_memory_struct__s_9	EQU	$89
 __zpabi_take_struct_in_mem__s_9	EQU	$89
 __zpabi_take_twelve_bytes__s_9	EQU	$89
-__local_pass_double__bytes_15	EQU	$8A
-__local_pass_irregular_struct__bytes_10	EQU	$8A
-__local_pass_longword__bytes_9	EQU	$8A
-__local_pass_quadword__bytes_11	EQU	$8A
 __zpabi_take_irregular_memory_struct__s_10	EQU	$8A
 __zpabi_take_struct_in_mem__s_10	EQU	$8A
 __zpabi_take_twelve_bytes__s_10	EQU	$8A
-__local_pass_double__bytes_14	EQU	$8B
-__local_pass_irregular_struct__bytes_9	EQU	$8B
-__local_pass_longword__bytes_8	EQU	$8B
-__local_pass_quadword__bytes_10	EQU	$8B
 __zpabi_take_irregular_memory_struct__s_11	EQU	$8B
 __zpabi_take_struct_in_mem__s_11	EQU	$8B
 __zpabi_take_twelve_bytes__s_11	EQU	$8B
-__local_pass_double__bytes_13	EQU	$8C
-__local_pass_irregular_struct__bytes_8	EQU	$8C
-__local_pass_longword__bytes_7	EQU	$8C
-__local_pass_quadword__bytes_9	EQU	$8C
 __zpabi_take_irregular_memory_struct__s_12	EQU	$8C
 __zpabi_take_struct_in_mem__s_12	EQU	$8C
 __zpabi_take_twelve_bytes__code_0	EQU	$8C
-__local_pass_double__bytes_12	EQU	$8D
-__local_pass_irregular_struct__bytes_7	EQU	$8D
-__local_pass_longword__bytes_6	EQU	$8D
-__local_pass_quadword__bytes_8	EQU	$8D
 __zpabi_take_irregular_memory_struct__s_13	EQU	$8D
 __zpabi_take_struct_in_mem__s_13	EQU	$8D
 __zpabi_take_twelve_bytes__code_1	EQU	$8D
-__local_pass_double__bytes_11	EQU	$8E
-__local_pass_irregular_struct__bytes_6	EQU	$8E
-__local_pass_longword__bytes_5	EQU	$8E
-__local_pass_quadword__bytes_7	EQU	$8E
-__local_pass_twelve_bytes__bytes_15	EQU	$8E
 __zpabi_take_irregular_memory_struct__s_14	EQU	$8E
 __zpabi_take_struct_in_mem__s_14	EQU	$8E
-__local_pass_double__bytes_10	EQU	$8F
-__local_pass_irregular_struct__bytes_5	EQU	$8F
-__local_pass_longword__bytes_4	EQU	$8F
-__local_pass_quadword__bytes_6	EQU	$8F
-__local_pass_twelve_bytes__bytes_14	EQU	$8F
 __zpabi_take_irregular_memory_struct__s_15	EQU	$8F
 __zpabi_take_struct_in_mem__s_15	EQU	$8F
-__local_pass_double__bytes_9	EQU	$90
-__local_pass_irregular_struct__bytes_4	EQU	$90
-__local_pass_longword__bytes_3	EQU	$90
-__local_pass_quadword__bytes_5	EQU	$90
-__local_pass_twelve_bytes__bytes_13	EQU	$90
 __zpabi_take_irregular_memory_struct__s_16	EQU	$90
 __zpabi_take_struct_in_mem__s_16	EQU	$90
-__local_pass_double__bytes_8	EQU	$91
-__local_pass_irregular_struct__bytes_3	EQU	$91
-__local_pass_longword__bytes_2	EQU	$91
-__local_pass_quadword__bytes_4	EQU	$91
-__local_pass_twelve_bytes__bytes_12	EQU	$91
 __zpabi_take_irregular_memory_struct__s_17	EQU	$91
 __zpabi_take_struct_in_mem__s_17	EQU	$91
-__local_pass_double__bytes_7	EQU	$92
-__local_pass_irregular_struct__bytes_2	EQU	$92
-__local_pass_longword__bytes_1	EQU	$92
-__local_pass_quadword__bytes_3	EQU	$92
-__local_pass_twelve_bytes__bytes_11	EQU	$92
 __zpabi_take_irregular_memory_struct__s_18	EQU	$92
 __zpabi_take_struct_in_mem__s_18	EQU	$92
-__local_pass_double__bytes_6	EQU	$93
-__local_pass_irregular_struct__bytes_1	EQU	$93
-__local_pass_quadword__bytes_2	EQU	$93
-__local_pass_twelve_bytes__bytes_10	EQU	$93
 __zpabi_take_irregular_memory_struct__s_19	EQU	$93
 __zpabi_take_struct_in_mem__s_19	EQU	$93
-__local_pass_double__bytes_5	EQU	$94
-__local_pass_quadword__bytes_1	EQU	$94
-__local_pass_twelve_bytes__bytes_9	EQU	$94
 __zpabi_take_irregular_memory_struct__s_20	EQU	$94
 __zpabi_take_struct_in_mem__s_20	EQU	$94
-__local_pass_double__bytes_4	EQU	$95
-__local_pass_twelve_bytes__bytes_8	EQU	$95
 __local_take_irregular_struct__0	EQU	$95
 __zpabi_take_irregular_memory_struct__s_21	EQU	$95
 __zpabi_take_struct_in_mem__s_21	EQU	$95
-__local_pass_double__bytes_3	EQU	$96
-__local_pass_twelve_bytes__bytes_7	EQU	$96
 __zpabi_take_irregular_memory_struct__s_22	EQU	$96
 __zpabi_take_struct_in_mem__s_22	EQU	$96
-__local_pass_double__bytes_2	EQU	$97
-__local_pass_twelve_bytes__bytes_6	EQU	$97
 __zpabi_take_irregular_memory_struct__s_23	EQU	$97
 __zpabi_take_struct_in_mem__s_23	EQU	$97
-__local_pass_double__bytes_1	EQU	$98
-__local_pass_twelve_bytes__bytes_5	EQU	$98
 __zpabi_take_irregular_memory_struct__s_24	EQU	$98
 __zpabi_take_struct_in_mem__s_24	EQU	$98
-__local_pass_twelve_bytes__bytes_4	EQU	$99
 __zpabi_take_irregular_memory_struct__s_25	EQU	$99
 __zpabi_take_struct_in_mem__s_25	EQU	$99
-__local_pass_twelve_bytes__bytes_3	EQU	$9A
 __zpabi_take_irregular_memory_struct__s_26	EQU	$9A
 __zpabi_take_struct_in_mem__s_26	EQU	$9A
-__local_pass_twelve_bytes__bytes_2	EQU	$9B
 __zpabi_take_irregular_memory_struct__code_0	EQU	$9B
 __zpabi_take_struct_in_mem__s_27	EQU	$9B
-__local_pass_twelve_bytes__bytes_1	EQU	$9C
 __zpabi_take_irregular_memory_struct__code_1	EQU	$9C
 __zpabi_take_struct_in_mem__s_28	EQU	$9C
 __local_take_irregular_memory_struct__0	EQU	$9D
@@ -187,36 +112,6 @@ __zpabi_take_struct_in_mem__code_0	EQU	$A0
 __zpabi_take_struct_in_mem__code_1	EQU	$A1
 __zpabi_strcmp__s2_0	EQU	$A2
 __zpabi_strcmp__s2_1	EQU	$A3
-__local_pass_irregular_memory_struct__bytes_15	EQU	$A4
-__local_pass_struct_in_mem__bytes_15	EQU	$A4
-__local_pass_irregular_memory_struct__bytes_14	EQU	$A5
-__local_pass_struct_in_mem__bytes_14	EQU	$A5
-__local_pass_irregular_memory_struct__bytes_13	EQU	$A6
-__local_pass_struct_in_mem__bytes_13	EQU	$A6
-__local_pass_irregular_memory_struct__bytes_12	EQU	$A7
-__local_pass_struct_in_mem__bytes_12	EQU	$A7
-__local_pass_irregular_memory_struct__bytes_11	EQU	$A8
-__local_pass_struct_in_mem__bytes_11	EQU	$A8
-__local_pass_irregular_memory_struct__bytes_10	EQU	$A9
-__local_pass_struct_in_mem__bytes_10	EQU	$A9
-__local_pass_irregular_memory_struct__bytes_9	EQU	$AA
-__local_pass_struct_in_mem__bytes_9	EQU	$AA
-__local_pass_irregular_memory_struct__bytes_8	EQU	$AB
-__local_pass_struct_in_mem__bytes_8	EQU	$AB
-__local_pass_irregular_memory_struct__bytes_7	EQU	$AC
-__local_pass_struct_in_mem__bytes_7	EQU	$AC
-__local_pass_irregular_memory_struct__bytes_6	EQU	$AD
-__local_pass_struct_in_mem__bytes_6	EQU	$AD
-__local_pass_irregular_memory_struct__bytes_5	EQU	$AE
-__local_pass_struct_in_mem__bytes_5	EQU	$AE
-__local_pass_irregular_memory_struct__bytes_4	EQU	$AF
-__local_pass_struct_in_mem__bytes_4	EQU	$AF
-__local_pass_irregular_memory_struct__bytes_3	EQU	$B0
-__local_pass_struct_in_mem__bytes_3	EQU	$B0
-__local_pass_irregular_memory_struct__bytes_2	EQU	$B1
-__local_pass_struct_in_mem__bytes_2	EQU	$B1
-__local_pass_irregular_memory_struct__bytes_1	EQU	$B2
-__local_pass_struct_in_mem__bytes_1	EQU	$B2
 __local_take_struct_in_mem__0	EQU	$B4
 
 ; @zp-link-meta-begin
@@ -276,6 +171,7 @@ __local_take_struct_in_mem__0	EQU	$B4
 ; item take_longword section=.text local=false zero=false
 ; item pass_longword section=.text local=false zero=false into=pass_longword@tail0
 ; item pass_longword@tail0 section=.text local=true zero=false
+; item pass_longword@run1 section=.text local=true zero=false
 ; item pass_longword@run0 section=.text local=true zero=false
 ; item take_quadword section=.text local=false zero=false
 ; item pass_quadword section=.text local=false zero=false
@@ -345,38 +241,6 @@ take_longword:
 pass_longword:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_longword__bytes_1
-   LDA   #$67
-   STA   __local_pass_longword__bytes_2
-   LDA   #$68
-   STA   __local_pass_longword__bytes_3
-   LDA   #$69
-   STA   __local_pass_longword__bytes_4
-   LDA   #$6A
-   STA   __local_pass_longword__bytes_5
-   LDA   #$6B
-   STA   __local_pass_longword__bytes_6
-   LDA   #$6C
-   STA   __local_pass_longword__bytes_7
-   LDA   #$6D
-   STA   __local_pass_longword__bytes_8
-   LDA   #$6E
-   STA   __local_pass_longword__bytes_9
-   LDA   #$6F
-   STA   __local_pass_longword__bytes_10
-   LDA   #$70
-   STA   __local_pass_longword__bytes_11
-   LDA   #$71
-   STA   __local_pass_longword__bytes_12
-   LDA   #$72
-   STA   __local_pass_longword__bytes_13
-   LDA   #$73
-   STA   __local_pass_longword__bytes_14
-   LDA   #$00
-   STA   __local_pass_longword__bytes_15
    LDA   @7.my_var
    STA   __zpabi_take_longword__s_0
    LDA   @7.my_var+1
@@ -386,38 +250,7 @@ pass_longword:
    LDA   #$00
    STA   __zpabi_take_longword__code_1
    JSR   take_longword
-   PLA
-   STA   to_validate
-   LDA   __local_pass_longword__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_longword__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_longword__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_longword__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_longword__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_longword__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_longword__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_longword__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_longword__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_longword__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_longword__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_longword__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_longword__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_longword__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_longword__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$02
 
 pass_longword@tail0:
@@ -428,11 +261,48 @@ pass_longword@tail0:
    TXA
    RTS
 
+pass_longword@run1:
+   SUBROUTINE
+
+   JSR   pass_longword@run0
+   LDA   #$71
+   STA   to_validate+12
+   LDA   #$72
+   STA   to_validate+13
+   LDA   #$73
+   STA   to_validate+14
+   LDA   #$00
+   STA   to_validate+15
+   TAX
+   RTS
+
 pass_longword@run0:
    SUBROUTINE
 
-   STA   to_validate+15
-   LDX   #$00
+   LDA   #$65
+   STA   to_validate
+   LDA   #$66
+   STA   to_validate+1
+   LDA   #$67
+   STA   to_validate+2
+   LDA   #$68
+   STA   to_validate+3
+   LDA   #$69
+   STA   to_validate+4
+   LDA   #$6A
+   STA   to_validate+5
+   LDA   #$6B
+   STA   to_validate+6
+   LDA   #$6C
+   STA   to_validate+7
+   LDA   #$6D
+   STA   to_validate+8
+   LDA   #$6E
+   STA   to_validate+9
+   LDA   #$6F
+   STA   to_validate+10
+   LDA   #$70
+   STA   to_validate+11
    RTS
 
 take_quadword:
@@ -457,38 +327,6 @@ take_quadword:
 pass_quadword:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_quadword__bytes_1
-   LDA   #$67
-   STA   __local_pass_quadword__bytes_2
-   LDA   #$68
-   STA   __local_pass_quadword__bytes_3
-   LDA   #$69
-   STA   __local_pass_quadword__bytes_4
-   LDA   #$6A
-   STA   __local_pass_quadword__bytes_5
-   LDA   #$6B
-   STA   __local_pass_quadword__bytes_6
-   LDA   #$6C
-   STA   __local_pass_quadword__bytes_7
-   LDA   #$6D
-   STA   __local_pass_quadword__bytes_8
-   LDA   #$6E
-   STA   __local_pass_quadword__bytes_9
-   LDA   #$6F
-   STA   __local_pass_quadword__bytes_10
-   LDA   #$70
-   STA   __local_pass_quadword__bytes_11
-   LDA   #$71
-   STA   __local_pass_quadword__bytes_12
-   LDA   #$72
-   STA   __local_pass_quadword__bytes_13
-   LDA   #$73
-   STA   __local_pass_quadword__bytes_14
-   LDA   #$00
-   STA   __local_pass_quadword__bytes_15
    LDA   @11.my_var
    STA   __zpabi_take_quadword__s_0
    LDA   @11.my_var+1
@@ -502,38 +340,7 @@ pass_quadword:
    LDA   #$00
    STA   __zpabi_take_quadword__code_1
    JSR   take_quadword
-   PLA
-   STA   to_validate
-   LDA   __local_pass_quadword__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_quadword__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_quadword__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_quadword__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_quadword__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_quadword__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_quadword__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_quadword__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_quadword__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_quadword__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_quadword__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_quadword__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_quadword__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_quadword__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_quadword__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$04
    JMP   pass_longword@tail0
 
@@ -568,38 +375,6 @@ take_double:
 pass_double:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_double__bytes_1
-   LDA   #$67
-   STA   __local_pass_double__bytes_2
-   LDA   #$68
-   STA   __local_pass_double__bytes_3
-   LDA   #$69
-   STA   __local_pass_double__bytes_4
-   LDA   #$6A
-   STA   __local_pass_double__bytes_5
-   LDA   #$6B
-   STA   __local_pass_double__bytes_6
-   LDA   #$6C
-   STA   __local_pass_double__bytes_7
-   LDA   #$6D
-   STA   __local_pass_double__bytes_8
-   LDA   #$6E
-   STA   __local_pass_double__bytes_9
-   LDA   #$6F
-   STA   __local_pass_double__bytes_10
-   LDA   #$70
-   STA   __local_pass_double__bytes_11
-   LDA   #$71
-   STA   __local_pass_double__bytes_12
-   LDA   #$72
-   STA   __local_pass_double__bytes_13
-   LDA   #$73
-   STA   __local_pass_double__bytes_14
-   LDA   #$00
-   STA   __local_pass_double__bytes_15
    LDA   @15.my_var
    STA   __zpabi_take_double__s_0
    LDA   @15.my_var+1
@@ -621,38 +396,7 @@ pass_double:
    LDA   #$00
    STA   __zpabi_take_double__code_1
    JSR   take_double
-   PLA
-   STA   to_validate
-   LDA   __local_pass_double__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_double__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_double__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_double__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_double__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_double__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_double__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_double__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_double__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_double__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_double__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_double__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_double__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_double__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_double__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$06
    JMP   pass_longword@tail0
 
@@ -678,38 +422,6 @@ take_twelve_bytes:
 pass_twelve_bytes:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_twelve_bytes__bytes_1
-   LDA   #$67
-   STA   __local_pass_twelve_bytes__bytes_2
-   LDA   #$68
-   STA   __local_pass_twelve_bytes__bytes_3
-   LDA   #$69
-   STA   __local_pass_twelve_bytes__bytes_4
-   LDA   #$6A
-   STA   __local_pass_twelve_bytes__bytes_5
-   LDA   #$6B
-   STA   __local_pass_twelve_bytes__bytes_6
-   LDA   #$6C
-   STA   __local_pass_twelve_bytes__bytes_7
-   LDA   #$6D
-   STA   __local_pass_twelve_bytes__bytes_8
-   LDA   #$6E
-   STA   __local_pass_twelve_bytes__bytes_9
-   LDA   #$6F
-   STA   __local_pass_twelve_bytes__bytes_10
-   LDA   #$70
-   STA   __local_pass_twelve_bytes__bytes_11
-   LDA   #$71
-   STA   __local_pass_twelve_bytes__bytes_12
-   LDA   #$72
-   STA   __local_pass_twelve_bytes__bytes_13
-   LDA   #$73
-   STA   __local_pass_twelve_bytes__bytes_14
-   LDA   #$00
-   STA   __local_pass_twelve_bytes__bytes_15
    LDA   @19.my_var
    STA   __zpabi_take_twelve_bytes__s_0
    LDA   @19.my_var+1
@@ -739,38 +451,7 @@ pass_twelve_bytes:
    LDA   #$00
    STA   __zpabi_take_twelve_bytes__code_1
    JSR   take_twelve_bytes
-   PLA
-   STA   to_validate
-   LDA   __local_pass_twelve_bytes__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_twelve_bytes__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_twelve_bytes__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_twelve_bytes__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_twelve_bytes__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_twelve_bytes__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_twelve_bytes__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_twelve_bytes__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_twelve_bytes__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_twelve_bytes__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_twelve_bytes__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_twelve_bytes__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_twelve_bytes__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_twelve_bytes__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_twelve_bytes__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$08
    JMP   pass_longword@tail0
 
@@ -796,38 +477,6 @@ take_struct_in_mem:
 pass_struct_in_mem:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_struct_in_mem__bytes_1
-   LDA   #$67
-   STA   __local_pass_struct_in_mem__bytes_2
-   LDA   #$68
-   STA   __local_pass_struct_in_mem__bytes_3
-   LDA   #$69
-   STA   __local_pass_struct_in_mem__bytes_4
-   LDA   #$6A
-   STA   __local_pass_struct_in_mem__bytes_5
-   LDA   #$6B
-   STA   __local_pass_struct_in_mem__bytes_6
-   LDA   #$6C
-   STA   __local_pass_struct_in_mem__bytes_7
-   LDA   #$6D
-   STA   __local_pass_struct_in_mem__bytes_8
-   LDA   #$6E
-   STA   __local_pass_struct_in_mem__bytes_9
-   LDA   #$6F
-   STA   __local_pass_struct_in_mem__bytes_10
-   LDA   #$70
-   STA   __local_pass_struct_in_mem__bytes_11
-   LDA   #$71
-   STA   __local_pass_struct_in_mem__bytes_12
-   LDA   #$72
-   STA   __local_pass_struct_in_mem__bytes_13
-   LDA   #$73
-   STA   __local_pass_struct_in_mem__bytes_14
-   LDA   #$00
-   STA   __local_pass_struct_in_mem__bytes_15
    LDA   @23.my_var
    STA   __zpabi_take_struct_in_mem__s_0
    LDA   @23.my_var+1
@@ -897,38 +546,7 @@ pass_struct_in_mem:
    LDA   #$00
    STA   __zpabi_take_struct_in_mem__code_1
    JSR   take_struct_in_mem
-   PLA
-   STA   to_validate
-   LDA   __local_pass_struct_in_mem__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_struct_in_mem__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_struct_in_mem__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_struct_in_mem__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_struct_in_mem__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_struct_in_mem__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_struct_in_mem__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_struct_in_mem__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_struct_in_mem__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_struct_in_mem__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_struct_in_mem__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_struct_in_mem__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_struct_in_mem__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_struct_in_mem__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_struct_in_mem__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$0A
    JMP   pass_longword@tail0
 
@@ -954,38 +572,6 @@ take_irregular_struct:
 pass_irregular_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_irregular_struct__bytes_1
-   LDA   #$67
-   STA   __local_pass_irregular_struct__bytes_2
-   LDA   #$68
-   STA   __local_pass_irregular_struct__bytes_3
-   LDA   #$69
-   STA   __local_pass_irregular_struct__bytes_4
-   LDA   #$6A
-   STA   __local_pass_irregular_struct__bytes_5
-   LDA   #$6B
-   STA   __local_pass_irregular_struct__bytes_6
-   LDA   #$6C
-   STA   __local_pass_irregular_struct__bytes_7
-   LDA   #$6D
-   STA   __local_pass_irregular_struct__bytes_8
-   LDA   #$6E
-   STA   __local_pass_irregular_struct__bytes_9
-   LDA   #$6F
-   STA   __local_pass_irregular_struct__bytes_10
-   LDA   #$70
-   STA   __local_pass_irregular_struct__bytes_11
-   LDA   #$71
-   STA   __local_pass_irregular_struct__bytes_12
-   LDA   #$72
-   STA   __local_pass_irregular_struct__bytes_13
-   LDA   #$73
-   STA   __local_pass_irregular_struct__bytes_14
-   LDA   #$00
-   STA   __local_pass_irregular_struct__bytes_15
    LDA   @27.my_var
    STA   __zpabi_take_irregular_struct__s_0
    LDA   @27.my_var+1
@@ -997,38 +583,7 @@ pass_irregular_struct:
    LDA   #$00
    STA   __zpabi_take_irregular_struct__code_1
    JSR   take_irregular_struct
-   PLA
-   STA   to_validate
-   LDA   __local_pass_irregular_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_irregular_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_irregular_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_irregular_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_irregular_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_irregular_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_irregular_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_irregular_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_irregular_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_irregular_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_irregular_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_irregular_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_irregular_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_irregular_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_irregular_struct__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$0C
    JMP   pass_longword@tail0
 
@@ -1054,38 +609,6 @@ take_irregular_memory_struct:
 pass_irregular_memory_struct:
    SUBROUTINE
 
-   LDA   #$65
-   PHA
-   LDA   #$66
-   STA   __local_pass_irregular_memory_struct__bytes_1
-   LDA   #$67
-   STA   __local_pass_irregular_memory_struct__bytes_2
-   LDA   #$68
-   STA   __local_pass_irregular_memory_struct__bytes_3
-   LDA   #$69
-   STA   __local_pass_irregular_memory_struct__bytes_4
-   LDA   #$6A
-   STA   __local_pass_irregular_memory_struct__bytes_5
-   LDA   #$6B
-   STA   __local_pass_irregular_memory_struct__bytes_6
-   LDA   #$6C
-   STA   __local_pass_irregular_memory_struct__bytes_7
-   LDA   #$6D
-   STA   __local_pass_irregular_memory_struct__bytes_8
-   LDA   #$6E
-   STA   __local_pass_irregular_memory_struct__bytes_9
-   LDA   #$6F
-   STA   __local_pass_irregular_memory_struct__bytes_10
-   LDA   #$70
-   STA   __local_pass_irregular_memory_struct__bytes_11
-   LDA   #$71
-   STA   __local_pass_irregular_memory_struct__bytes_12
-   LDA   #$72
-   STA   __local_pass_irregular_memory_struct__bytes_13
-   LDA   #$73
-   STA   __local_pass_irregular_memory_struct__bytes_14
-   LDA   #$00
-   STA   __local_pass_irregular_memory_struct__bytes_15
    LDA   @31.my_var
    STA   __zpabi_take_irregular_memory_struct__s_0
    LDA   @31.my_var+1
@@ -1145,38 +668,7 @@ pass_irregular_memory_struct:
    LDA   #$00
    STA   __zpabi_take_irregular_memory_struct__code_1
    JSR   take_irregular_memory_struct
-   PLA
-   STA   to_validate
-   LDA   __local_pass_irregular_memory_struct__bytes_1
-   STA   to_validate+1
-   LDA   __local_pass_irregular_memory_struct__bytes_2
-   STA   to_validate+2
-   LDA   __local_pass_irregular_memory_struct__bytes_3
-   STA   to_validate+3
-   LDA   __local_pass_irregular_memory_struct__bytes_4
-   STA   to_validate+4
-   LDA   __local_pass_irregular_memory_struct__bytes_5
-   STA   to_validate+5
-   LDA   __local_pass_irregular_memory_struct__bytes_6
-   STA   to_validate+6
-   LDA   __local_pass_irregular_memory_struct__bytes_7
-   STA   to_validate+7
-   LDA   __local_pass_irregular_memory_struct__bytes_8
-   STA   to_validate+8
-   LDA   __local_pass_irregular_memory_struct__bytes_9
-   STA   to_validate+9
-   LDA   __local_pass_irregular_memory_struct__bytes_10
-   STA   to_validate+10
-   LDA   __local_pass_irregular_memory_struct__bytes_11
-   STA   to_validate+11
-   LDA   __local_pass_irregular_memory_struct__bytes_12
-   STA   to_validate+12
-   LDA   __local_pass_irregular_memory_struct__bytes_13
-   STA   to_validate+13
-   LDA   __local_pass_irregular_memory_struct__bytes_14
-   STA   to_validate+14
-   LDA   __local_pass_irregular_memory_struct__bytes_15
-   JSR   pass_longword@run0
+   JSR   pass_longword@run1
    LDA   #$0E
    JMP   pass_longword@tail0
 

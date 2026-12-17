@@ -96,7 +96,6 @@ __local_compute_shifted_sprite__i	EQU	$BF
 __local_compute_shifted_sprite__data	EQU	$C0
 __local_compute_shifted_sprite__3	EQU	$C1
 __local_compute_shifted_sprite__4	EQU	$C2
-__local_compute_shifted_sprite__5	EQU	$C3
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -323,8 +322,6 @@ compute_shifted_sprite:
 
    STA   __local_compute_shifted_sprite__data
    STX   __local_compute_shifted_sprite__shift
-   LDA   #$00
-   STA   __local_compute_shifted_sprite__5
    LDA   #>PIXEL_SHIFT_TABLE
    CLC
    ADC   __local_compute_shifted_sprite__shift
@@ -332,14 +329,12 @@ compute_shifted_sprite:
    LDA   #>SPRITE_DATA
    STA   __local_compute_shifted_sprite__3
    LDA   #$00
-.loop@0_start:
    STA   __local_compute_shifted_sprite__i
-   CMP   #$21
-   BCS   .loop@0_break
+.compute_shifted_sprite@rot@0:
    LDY   #$00
    LDA   (__local_compute_shifted_sprite__data),Y
    TAY
-   LDA   __local_compute_shifted_sprite__5
+   LDA   #$00
    LDX   __local_compute_shifted_sprite__4
    JSR   shifted_pixels
    LDY   #$00
@@ -352,7 +347,7 @@ compute_shifted_sprite:
    LDY   #$68
    LDA   (__local_compute_shifted_sprite__data),Y
    TAY
-   LDA   __local_compute_shifted_sprite__5
+   LDA   #$00
    LDX   __local_compute_shifted_sprite__4
    JSR   shifted_pixels
    LDX   __local_compute_shifted_sprite__i
@@ -375,8 +370,9 @@ compute_shifted_sprite:
    TXA
    CLC
    ADC   #$03
-   JMP   .loop@0_start
-.loop@0_break:
+   STA   __local_compute_shifted_sprite__i
+   CMP   #$21
+   BCC   .compute_shifted_sprite@rot@0
    RTS
 
 draw_sprite_page1:
@@ -406,7 +402,7 @@ draw_sprite:
    JSR   compute_shifted_sprite
    LDA   #$00
    STA   __local_draw_sprite__i
-.draw_sprite@rot@0:
+.draw_sprite@rot@1:
    LDX   __local_draw_sprite__page
    LDA   __local_draw_sprite__row
    JSR   row_to_addr
@@ -447,7 +443,7 @@ draw_sprite:
    ADC   #$03
    STA   __local_draw_sprite__i
    CMP   #$21
-   BCC   .draw_sprite@rot@0
+   BCC   .draw_sprite@rot@1
    RTS
 
 draw_sprite_page2:
@@ -478,7 +474,7 @@ erase_sprite_at_pixel_coords:
    STA   __local_erase_sprite_at_pixel_coords__5
    LDA   #$00
    STA   __local_erase_sprite_at_pixel_coords__i
-.erase_sprite_at_pixel_coords@rot@2:
+.erase_sprite_at_pixel_coords@rot@3:
    LDX   #$20
    LDA   __local_erase_sprite_at_pixel_coords__row
    JSR   row_to_addr
@@ -494,7 +490,7 @@ erase_sprite_at_pixel_coords:
    LDY   __local_erase_sprite_at_pixel_coords__6
    LDX   __local_erase_sprite_at_pixel_coords__i
    JMP   .loop@3_start
-.erase_sprite_at_pixel_coords@rot@1:
+.erase_sprite_at_pixel_coords@rot@2:
    LDA   BLOCK_DATA,X
    EOR   #$7F
    AND   (__local_erase_sprite_at_pixel_coords__3),Y
@@ -505,14 +501,14 @@ erase_sprite_at_pixel_coords:
    INX
 .loop@3_start:
    LDA   __local_erase_sprite_at_pixel_coords__b
-   BNE   .erase_sprite_at_pixel_coords@rot@1
+   BNE   .erase_sprite_at_pixel_coords@rot@2
    INC   __local_erase_sprite_at_pixel_coords__row
    LDA   __local_erase_sprite_at_pixel_coords__i
    CLC
    ADC   #$03
    STA   __local_erase_sprite_at_pixel_coords__i
    CMP   #$21
-   BCC   .erase_sprite_at_pixel_coords@rot@2
+   BCC   .erase_sprite_at_pixel_coords@rot@3
    RTS
 
 draw_sprite_at_pixel_coords:
@@ -539,7 +535,7 @@ draw_sprite_at_pixel_coords:
    LDA   #$00
    STA   __local_draw_sprite_at_pixel_coords__screens_differ
    STA   __local_draw_sprite_at_pixel_coords__i
-.draw_sprite_at_pixel_coords@rot@4:
+.draw_sprite_at_pixel_coords@rot@5:
    LDX   #$20
    LDA   __local_draw_sprite_at_pixel_coords__row
    JSR   row_to_addr
@@ -555,7 +551,7 @@ draw_sprite_at_pixel_coords:
    LDY   __local_draw_sprite_at_pixel_coords__7
    LDX   __local_draw_sprite_at_pixel_coords__i
    JMP   .loop@5_start
-.draw_sprite_at_pixel_coords@rot@3:
+.draw_sprite_at_pixel_coords@rot@4:
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
    EOR   (__local_draw_sprite_at_pixel_coords__2),Y
    AND   BLOCK_DATA,X
@@ -569,14 +565,14 @@ draw_sprite_at_pixel_coords:
    INX
 .loop@5_start:
    LDA   __local_draw_sprite_at_pixel_coords__b
-   BNE   .draw_sprite_at_pixel_coords@rot@3
+   BNE   .draw_sprite_at_pixel_coords@rot@4
    INC   __local_draw_sprite_at_pixel_coords__row
    LDA   __local_draw_sprite_at_pixel_coords__i
    CLC
    ADC   #$03
    STA   __local_draw_sprite_at_pixel_coords__i
    CMP   #$21
-   BCC   .draw_sprite_at_pixel_coords@rot@4
+   BCC   .draw_sprite_at_pixel_coords@rot@5
    LDA   __local_draw_sprite_at_pixel_coords__screens_differ
    RTS
 

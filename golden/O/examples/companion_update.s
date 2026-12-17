@@ -29,7 +29,6 @@ __local_compute_screen_x__2	EQU	$87
 __local_drift_step__pos_1	EQU	$87
 __zpabi_draw_sprite__sprite_y	EQU	$87
 __local_compute_screen_x__slot	EQU	$88
-__local_drift_step__0	EQU	$88
 __zpabi_draw_sprite__tile_src_0	EQU	$88
 __zpabi_draw_sprite__tile_src_1	EQU	$89
 __zpabi_draw_sprite__page_flag	EQU	$8A
@@ -430,20 +429,18 @@ drift_step:
    STA   (__zpabi_drift_step__out_sprite_y_0),Y
    LDA   #$01
    STA   companion_state,X
-   LDA   companion_pos_lo,X
-   STA   __local_drift_step__0
    LDA   companion_pos_hi,X
    STA   __local_drift_step__pos_1
    LDA   companion_dir,X
    BPL   .if_else@40
-   LDA   __local_drift_step__0
+   LDA   companion_pos_lo,X
    SEC
    SBC   #$03
    BCS   .if_end@39
    DEC   __local_drift_step__pos_1
    BCC   .if_end@39
 .if_else@40:
-   LDA   __local_drift_step__0
+   LDA   companion_pos_lo,X
    CLC
    ADC   #$03
    BCC   .carry_inc@4

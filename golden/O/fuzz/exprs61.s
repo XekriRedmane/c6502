@@ -10,7 +10,6 @@ __local_main__3	EQU	$83
 __local_check__fail	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__r_6	EQU	$85
-__local_ckd__fail_0	EQU	$85
 __local_check__r_5	EQU	$86
 __local_ckd__0	EQU	$86
 __local_check__r_4	EQU	$87
@@ -203,12 +202,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -216,8 +211,6 @@ ckd:
    STX   __local_ckd__0
    ORA   __local_ckd__0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -239,7 +232,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -268,39 +261,38 @@ check:
 .or_true@12:
    LDA   #$01
 .or_end@13:
-   LDY   #$00
    CMP   HARGS+9
-   TYA
+   LDA   #$00
    SBC   HARGS+10
-   TYA
+   LDA   #$00
    SBC   HARGS+11
-   TYA
+   LDA   #$00
    SBC   HARGS+12
-   TYA
+   LDA   #$00
    SBC   HARGS+13
-   TYA
+   LDA   #$00
    SBC   HARGS+14
-   TYA
+   LDA   #$00
    SBC   __local_check__r_0
-   TYA
+   LDA   #$00
    ROL
    STA   __local_check__r_6
    LSR
-   TYA
+   LDA   #$00
    ROR
    SEC
    SBC   __local_check__r_6
-   TAX
-   TYA
+   TAY
+   LDA   #$00
    SBC   #$00
    STA   __local_check__r_5
-   TYA
+   LDA   #$00
    SBC   #$00
    STA   __local_check__r_6
-   TYA
+   LDA   #$00
    SBC   #$00
    STA   __local_check__fail
-   TXA
+   TYA
    ORA   __local_check__r_5
    ORA   __local_check__r_6
    ORA   __local_check__fail

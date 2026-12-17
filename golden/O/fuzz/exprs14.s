@@ -253,16 +253,12 @@ check:
    SBC   __local_check__fail_0
    LDA   __zpabi_check__v3_3
    SBC   __local_check__fail_1
-   BCS   .check@ssa_block@1
    LDA   #$00
-   STA   __local_check__fail_0
-   BEQ   .if_end@12
+   BCC   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v5_0
    STA   HARGS
    LDA   __zpabi_check__v5_1
@@ -429,8 +425,7 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@15:
-   LDA   __zpabi_check__v5_0
-   CMP   #$00
+   SEC
    LDA   __zpabi_check__v5_1
    SBC   #$80
    LDA   __zpabi_check__v5_2
@@ -468,8 +463,9 @@ check:
    LDA   #$FF
 .sx_done@19:
    STA   HARGS+5
-   LDX   __local_check__v4
-   STX   HARGS+4
+   LDA   __local_check__v4
+   STA   HARGS+4
+   LDA   HARGS+5
    AND   #$3F
    STA   HARGS+6
    LDA   __local_check__4
@@ -490,7 +486,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

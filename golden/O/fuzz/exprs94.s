@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_check__fail_1	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__fail_0	EQU	$85
 __local_ckd__0	EQU	$86
@@ -288,11 +287,11 @@ check:
    TAY
    LDA   #$00
    SBC   #$00
-   STA   __local_check__fail_1
+   TAX
    TYA
    ORA   #$01
    STA   __local_check__fail_0
-   LDA   __local_check__fail_1
+   TXA
    BNE   .jcmp_skip@6
    LDA   __local_check__fail_0
    CMP   #$01
@@ -304,7 +303,6 @@ check:
    LDA   #$01
    STA   __local_check__fail_0
    LDA   #$00
-   STA   __local_check__fail_1
 .if_end@12:
    SEC
    SBC   v5
@@ -415,7 +413,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@21:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

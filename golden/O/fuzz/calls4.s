@@ -25,7 +25,6 @@ __local_main__7	EQU	$8E
 __local_main__8	EQU	$8F
 __local_main__9	EQU	$90
 __local_main__m	EQU	$91
-__local_f0__r_1	EQU	$9D
 __local_f0__0	EQU	$9F
 __local_f0__1	EQU	$A0
 
@@ -223,7 +222,6 @@ f3:
    STA   FP+1
 
    LDA   g0
-   STA   __local_f3__2
    BMI   .sx_neg@1
    LDA   #$00
    BEQ   .sx_done@2
@@ -239,7 +237,7 @@ f3:
 .sx_done@4:
    TAX
    PHA
-   LDA   __local_f3__2
+   LDA   g0
    LDY   #$04
    EOR   (FP),Y
    STA   __local_f3__2
@@ -275,7 +273,6 @@ f3:
    LDA   (FP),Y
    BNE   .or_true@5
    LDA   g0
-   STA   __local_f3__0
    BMI   .sx_neg@5
    LDA   #$00
    BEQ   .sx_done@6
@@ -283,7 +280,7 @@ f3:
    LDA   #$FF
 .sx_done@6:
    TAY
-   LDA   __local_f3__0
+   LDA   g0
    CMP   g1
    TYA
    SBC   g1+1
@@ -547,7 +544,6 @@ f0:
    STA   HARGS+1
    JSR   sdivmod16
    LDA   HARGS+7
-   STA   __local_f0__r_1
    BMI   .sx_neg@13
    LDA   #$00
    BEQ   .sx_done@14
@@ -558,7 +554,7 @@ f0:
    LDA   HARGS+6
    LDY   #$00
    STA   (__local_f0__0),Y
-   LDA   __local_f0__r_1
+   LDA   HARGS+7
    INY
    STA   (__local_f0__0),Y
    TXA

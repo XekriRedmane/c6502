@@ -107,17 +107,13 @@ main:
    LDA   #>@0.u1
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @0.u1
    LDY   #$0F
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$10
+   LDA   @0.u1+1
+   INY
    STA   (FP),Y
    TAX
    DEY

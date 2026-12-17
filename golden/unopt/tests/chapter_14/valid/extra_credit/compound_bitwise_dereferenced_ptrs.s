@@ -33,43 +33,35 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$05
+   INY
+   LDA   (FP),Y
+   LDA   ul
+   INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   ul+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   ul+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   ul+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   ul+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   ul+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$0B
+   LDA   ul+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0C
+   LDA   ul+7
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -144,37 +136,28 @@ main:
    LDA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$18
+   STA   ul
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$19
+   STA   ul+1
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$1A
+   STA   ul+2
+   INY
    LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$1B
+   STA   ul+3
+   INY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
-   LDY   #$1C
+   STA   ul+4
+   INY
    LDA   (FP),Y
-   LDY   #$05
-   STA   (DPTR),Y
-   LDY   #$1D
+   STA   ul+5
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$1E
+   STA   ul+6
+   INY
    LDA   (FP),Y
-   LDY   #$07
-   STA   (DPTR),Y
-   LDA   ul+7
+   STA   ul+7
    BNE   .cmp_true@2
    LDA   ul+6
    BNE   .cmp_true@2
@@ -199,7 +182,7 @@ main:
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

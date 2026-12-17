@@ -158,13 +158,8 @@ test_add_constant_to_pointer:
    STA   (__local_test_add_constant_to_pointer__0),Y
    LDA   __local_test_add_constant_to_pointer__4
    BNE   .clear@0
-   LDY   #$00
-   LDA   #$0D
-   SEC
-.cmp_true@0:
+   TAX
    LDA   #$01
-.cmp_end@1:
-   LDX   #$00
    RTS
 
 test_add_negative_index:
@@ -192,11 +187,11 @@ test_add_negative_index:
    BNE   .clear@1
    LDY   #$00
    LDA   __local_test_add_negative_index__unsigned_arr+5
-   BNE   .thread@1
+   BNE   .thread@0
    LDA   __local_test_add_negative_index__unsigned_arr+4
    CMP   #$02
    BEQ   .cmp_true@3
-.thread@1:
+.thread@0:
    TYA
    BEQ   .cmp_end@4
 .cmp_true@3:
@@ -492,11 +487,11 @@ test_add_multi_dimensional:
    STA   __local_test_add_multi_dimensional__1
    INY
    LDA   (__local_test_add_multi_dimensional__2),Y
-   BNE   .thread@2
+   BNE   .thread@1
    LDA   __local_test_add_multi_dimensional__1
    CMP   #$07
    BEQ   .cmp_true@6
-.thread@2:
+.thread@1:
    LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
@@ -554,11 +549,11 @@ test_add_to_subarray_pointer:
    STA   __local_test_add_to_subarray_pointer__1
    INY
    LDA   (__local_test_add_to_subarray_pointer__2),Y
-   BNE   .thread@3
+   BNE   .thread@2
    LDA   __local_test_add_to_subarray_pointer__1
    CMP   #$06
    BEQ   .cmp_true@9
-.thread@3:
+.thread@2:
    LDA   #$00
    BEQ   .cmp_end@10
 .cmp_true@9:
@@ -634,15 +629,15 @@ test_subtract_from_pointer:
    STA   __local_test_subtract_from_pointer__1
    INY
    LDA   (__local_test_subtract_from_pointer__4),Y
-   BNE   .thread@4
+   BNE   .thread@3
    LDA   __local_test_subtract_from_pointer__1
-   BNE   .thread@4
+   BNE   .thread@3
    LDA   __local_test_subtract_from_pointer__2
-   BNE   .thread@4
+   BNE   .thread@3
    LDA   __local_test_subtract_from_pointer__3
    CMP   #$08
    BEQ   .cmp_true@12
-.thread@4:
+.thread@3:
    LDA   #$00
    BEQ   .cmp_end@13
 .cmp_true@12:
@@ -822,11 +817,11 @@ test_subtract_complex_expressions:
    STA   __local_test_subtract_complex_expressions__1
    INY
    LDA   (__local_test_subtract_complex_expressions__2),Y
-   BNE   .thread@6
+   BNE   .thread@5
    LDA   __local_test_subtract_complex_expressions__1
    CMP   #$04
    BEQ   .cmp_true@18
-.thread@6:
+.thread@5:
    LDA   #$00
    BEQ   .cmp_end@19
 .cmp_true@18:
@@ -906,11 +901,11 @@ test_subtract_multi_dimensional:
    STA   __local_test_subtract_multi_dimensional__1
    INY
    LDA   (__local_test_subtract_multi_dimensional__2),Y
-   BNE   .thread@7
+   BNE   .thread@6
    LDA   __local_test_subtract_multi_dimensional__1
    CMP   #$04
    BEQ   .cmp_true@21
-.thread@7:
+.thread@6:
    LDA   #$00
    BEQ   .cmp_end@22
 .cmp_true@21:

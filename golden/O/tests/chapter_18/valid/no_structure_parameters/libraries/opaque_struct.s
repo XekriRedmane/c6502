@@ -88,50 +88,42 @@ create_struct:
    JSR   malloc
    STA   __local_create_struct__0
    STX   __local_create_struct__1
-   STA   DPTR
-   STX   DPTR+1
    PLA
    LDY   #$00
    STA   (__local_create_struct__0),Y
    LDA   __local_create_struct__i_1
    INY
-   STA   (DPTR),Y
-   LDA   __local_create_struct__0
-   STA   DPTR
-   STX   DPTR+1
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_0
    INY
    STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_2
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_3
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_4
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_5
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_6
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__d_7
    INY
-   STA   (DPTR),Y
-   LDA   __local_create_struct__0
-   STA   DPTR
-   STX   DPTR+1
+   STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__s_0
    INY
    STA   (__local_create_struct__0),Y
    LDA   __zpabi_create_struct__s_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_create_struct__0),Y
    LDA   __local_create_struct__0
    RTS
 

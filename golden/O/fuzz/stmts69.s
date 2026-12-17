@@ -403,15 +403,12 @@ main:
    LDA   g1
    SEC
    SBC   #$81
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   SBC   #$00
-   STA   __zpabi_mix__v_1
-   STA   g1+1
-   LDA   __zpabi_mix__v_0
+   BCS   .carry_inc@0
+   DEC   g1+1
+.carry_inc@0:
    STA   g1
    STA   gs5+5
-   LDA   __zpabi_mix__v_1
+   LDA   g1+1
    STA   gs5+6
    BMI   .sx_neg@2
    LDA   #$00

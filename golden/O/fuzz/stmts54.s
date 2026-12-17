@@ -23,7 +23,6 @@ __local_f9__7	EQU	$87
 __zpabi_mix__v_1	EQU	$87
 __zpabi_mix__v_2	EQU	$88
 __zpabi_mix__v_3	EQU	$89
-__local_f14__0	EQU	$8A
 __local_main__l21	EQU	$8A
 __local_f14__1	EQU	$8B
 __local_main__0	EQU	$8B
@@ -327,27 +326,24 @@ f14:
    STX   g3+1
    LDA   ga7+16
    AND   #$5A
-   PHA
-   TXA
-   STA   __local_f14__0
-   LDY   #$00
-   STY   ga7+17
-   STA   ga7+18
-   PLA
    STA   ga7+16
+   TXA
+   STA   ga7+17
+   LDY   #$00
+   STY   ga7+18
    STY   ga7+19
    STY   ga7+20
    STY   ga7+21
    STY   ga7+22
-   STY   ga7+23
+   STA   ga7+23
+   LDA   ga7+16
    BEQ   .if_else@1
    LDA   __local_f14__p15_0
    ORA   __local_f14__p15_1
    BEQ   .cond_else@2
    LDA   __local_f14__8
-   STA   __local_f14__0
 .cond_else@2:
-   LDA   __local_f14__0
+.cond_end@3:
    STA   (__zpabi_f14__pp17_0),Y
 .if_else@1:
 .loop@0_continue:

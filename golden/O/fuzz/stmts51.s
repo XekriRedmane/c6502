@@ -24,11 +24,9 @@ __zpabi_mix__v_3	EQU	$89
 __local_main__0	EQU	$8A
 __local_main__1	EQU	$8B
 __local_main__2	EQU	$8C
-__local_main__3	EQU	$8D
 __local_main__l31	EQU	$8E
 __local_main__l32	EQU	$92
 __local_f14__l21	EQU	$94
-__local_f14__1	EQU	$96
 __local_f10__0	EQU	$97
 __local_f10__1	EQU	$98
 __local_f10__2	EQU	$99
@@ -62,14 +60,14 @@ __local_mix__2	EQU	$9E
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
 ; item fin0@run0 section=.text local=true zero=false
-; item fin0@run0@run2 section=.text local=true zero=false
+; item fin0@run0@run3 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false into=fin1@tail0
 ; item fin1@tail0 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f10 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
-; item f14@run3 section=.text local=true zero=false into=fin0@run1
-; item fin0@run1 section=.text local=true zero=false
+; item f14@run2 section=.text local=true zero=false
+; item f14@run1 section=.text local=true zero=false
 ; item f23 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
@@ -100,7 +98,8 @@ fin0:
    LDA   g2+2
    STA   __zpabi_mix__v_2
    LDA   g2+3
-   JSR   fin0@run1
+   STA   __zpabi_mix__v_3
+   JSR   mix
    LDA   z3
    STA   __zpabi_mix__v_0
    LDA   z3+1
@@ -140,10 +139,10 @@ mix:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run0@run2
+   JSR   fin0@run0@run3
    JMP   mix
 
-fin0@run0@run2:
+fin0@run0@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -183,7 +182,7 @@ fin1:
 fin1@tail0:
    SUBROUTINE
 
-   JSR   fin0@run0@run2
+   JSR   fin0@run0@run3
    JMP   mix
 
 fin2:
@@ -310,12 +309,13 @@ f10:
 .case@5:
    LDA   gs7+1
    AND   #$03
-   LDY   #$00
-   STY   gs7+2
    STA   gs7+1
-   AND   z5
+   LDA   #$00
+   STA   gs7+2
+   LDA   z5
+   AND   gs7+1
    STA   HARGS+8
-   TYA
+   LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -328,16 +328,10 @@ f14:
    STA   __local_f14__l21
    LDA   #$02
    STA   __local_f14__l21
-   LDA   gs7+3
-   AND   #$01
-   STA   gs7+3
+   JSR   f14@run1
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   gs7+4
-   JSR   f14@run3
+   JSR   f14@run2
    JSR   f10
-   LDA   HARGS+8
-   STA   __local_f14__1
    LDX   HARGS+9
    LDA   z3
    SEC
@@ -363,35 +357,43 @@ f14:
    PLA
    INY
    STA   (gp9),Y
-   LDA   __local_f14__1
+   LDA   HARGS+8
    RTS
 
-f14@run3:
+f14@run2:
    SUBROUTINE
 
+   TYA
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
-
-fin0@run1:
-   SUBROUTINE
-
    STA   __zpabi_mix__v_3
    JMP   mix
+
+f14@run1:
+   SUBROUTINE
+
+   LDA   gs7+3
+   AND   #$01
+   STA   gs7+3
+   LDY   #$00
+   STY   gs7+4
+   RTS
 
 f23:
    SUBROUTINE
 
    LDA   ga6+4
    AND   #$81
-   LDY   #$00
-   STY   ga6+5
    STA   ga6+4
+   LDA   #$00
+   STA   ga6+5
+   LDA   g1
    CLC
-   ADC   g1
+   ADC   ga6+4
    TAX
    LDA   g1+1
    ADC   #$00
-   INY
+   LDY   #$01
    STA   (__zpabi_f23__pp27_0),Y
    TXA
    DEY
@@ -452,7 +454,6 @@ main:
    ROL
    ASL   __local_main__2
    ROL
-   STA   __local_main__3
    STA   gs7+4
    LDA   __local_main__2
    STA   gs7+3
@@ -468,7 +469,7 @@ main:
    SEC
    SBC   z5
    STA   g1
-   LDA   __local_main__3
+   LDA   gs7+4
    SBC   __local_main__0
    STA   g1+1
    LDX   #$05
@@ -496,12 +497,8 @@ main:
    STA   gs7+2
    ORA   #$01
    STA   __local_main__l31+1
-   LDA   gs7+3
-   AND   #$01
-   LDY   #$00
-   STY   gs7+4
+   JSR   f14@run1
    ORA   #$00
-   STA   gs7+3
    BNE   .lb_skip@1
    JMP   .if_end@11
 .lb_skip@1:
@@ -511,9 +508,8 @@ main:
    AND   #$07
    CMP   #$07
    BNE   .switch@9_break
-   TYA
-   STA   __zpabi_mix__v_0
-   JSR   f14@run3
+   STY   __zpabi_mix__v_0
+   JSR   f14@run2
 .switch@9_break:
    LDY   #$01
    LDA   (gp8),Y
@@ -528,7 +524,8 @@ main:
    LDA   HARGS+10
    STA   __zpabi_mix__v_2
    LDA   HARGS+11
-   JSR   fin0@run1
+   STA   __zpabi_mix__v_3
+   JSR   mix
    LDA   __local_main__l31
    SEC
    SBC   g1

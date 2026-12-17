@@ -4975,15 +4975,11 @@ init_attack_display:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   MOB_PTR
-   STA   DPTR
-   LDA   MOB_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (MOB_PTR),Y
    INY
    STA   (FP),Y
-   LDA   (DPTR),Y
+   LDA   (MOB_PTR),Y
    INY
    STA   (FP),Y
    LDY   #$04
@@ -8205,13 +8201,11 @@ process_entity_script:
    LDA   MOB_PTR
    LDY   #$01
    STA   (FP),Y
-   STA   DPTR
    LDA   MOB_PTR+1
    INY
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (MOB_PTR),Y
    LDY   #$03
    STA   (FP),Y
    INY
@@ -8225,7 +8219,7 @@ process_entity_script:
    LDA   (FP),Y
    LDA   #$FE
    LDY   #$00
-   STA   (DPTR),Y
+   STA   (MOB_PTR),Y
    LDA   #$07
    LDY   #$06
    STA   (FP),Y

@@ -10,7 +10,6 @@ __zpabi_f0__pp_1	EQU	$81
 __local_f2__l0_2	EQU	$82
 __zpabi_f0__py	EQU	$82
 __local_f2__l0_0	EQU	$83
-__local_f3__r_4	EQU	$83
 __local_main__0	EQU	$83
 __local_f2__py	EQU	$84
 __local_f3__r_3	EQU	$84
@@ -87,8 +86,6 @@ f3:
    LDA   #$00
    STA   HARGS+3
    JSR   sdivmod16
-   LDA   HARGS+6
-   STA   __local_f3__r_4
    LDA   #$02
    SEC
    SBC   g0
@@ -118,7 +115,7 @@ f3:
    LDA   __local_f3__r_3
    INY
    STA   (__local_f3__0),Y
-   LDA   __local_f3__r_4
+   LDA   HARGS+6
    INY
    STA   (__local_f3__0),Y
    TXA

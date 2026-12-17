@@ -201,13 +201,13 @@ f2:
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
-   TAX
+   TAY
    LDA   g0+6
    AND   #$1F
    STA   __local_f2__13
    LDA   g0+6
    AND   #$1F
-   TAY
+   TAX
    LDA   g0
    CLC
    SBC   g0
@@ -221,20 +221,19 @@ f2:
    SBC   g0+4
    LDA   g0+5
    SBC   g0+5
-   TYA
+   TXA
    SBC   __local_f2__13
    LDA   #$00
    ROL
    STA   __local_f2__12
-   LDA   #$00
-   LDY   #$00
    SEC
+   LDA   #$00
    SBC   g0
    EOR   #$FF
    SEC
    ADC   __local_f2__12
    STA   __local_f2__2
-   TXA
+   TYA
    CMP   g0+6
    BNE   .thread@0
    CMP   g0+5
@@ -252,7 +251,7 @@ f2:
    CMP   g0
    BEQ   .cmp_true@5
 .thread@0:
-   TYA
+   LDA   #$00
    BEQ   .cmp_end@6
 .cmp_true@5:
    LDA   #$01

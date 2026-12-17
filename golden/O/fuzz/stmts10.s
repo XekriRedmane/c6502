@@ -18,6 +18,7 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__2	EQU	$88
+__local_main__3	EQU	$89
 __local_main__4	EQU	$8A
 __local_main__5	EQU	$8B
 __local_main__6	EQU	$8C
@@ -331,14 +332,7 @@ main:
 .cmp_end@1:
    STX   __zpabi_mix__v_0
    JSR   fin0@run1
-   LDA   ga8
-   STA   __local_main__6
-   LDA   ga8+1
-   STA   __local_main__5
-   LDA   ga8+2
-   STA   __local_main__4
    LDA   ga8+3
-   STA   __zpabi_mix__v_0
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -349,13 +343,13 @@ main:
    TAX
    AND   #$1F
    PHA
-   LDA   __local_main__6
+   LDA   ga8
    CMP   #$01
-   LDA   __local_main__5
+   LDA   ga8+1
    SBC   #$00
-   LDA   __local_main__4
+   LDA   ga8+2
    SBC   #$01
-   LDA   __zpabi_mix__v_0
+   LDA   ga8+3
    SBC   #$00
    TYA
    SBC   #$00
@@ -388,22 +382,22 @@ main:
 .if_else@2:
    LDA   ga8+8
    AND   #$03
-   STA   __zpabi_mix__v_0
+   STA   ga8+8
    LDA   #$00
    STA   ga8+9
    LDY   #$00
    STY   ga8+10
    STY   ga8+11
    STY   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   LDA   __zpabi_mix__v_0
-   STA   ga8+8
-   STY   __zpabi_mix__v_3
+   STY   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   LDA   ga8+8
+   STA   __zpabi_mix__v_0
    JSR   mix
 .if_end@1:
    LDY   #$00
    LDA   (gp11),Y
-   STA   __zpabi_mix__v_0
+   STA   __local_main__3
    INY
    LDA   (gp11),Y
    STA   __local_main__2
@@ -415,7 +409,7 @@ main:
    STA   __local_main__0
    LDA   #$81
    SEC
-   SBC   __zpabi_mix__v_0
+   SBC   __local_main__3
    STA   __local_main__7
    LDA   #$FF
    SBC   __local_main__2
@@ -432,7 +426,7 @@ main:
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __zpabi_mix__v_0
+   STA   __local_main__3
    STA   __local_main__2
    STA   __local_main__1
    STA   __local_main__0
@@ -440,7 +434,7 @@ main:
    ORA   __local_main__6
    ORA   __local_main__5
    ORA   __local_main__4
-   ORA   __zpabi_mix__v_0
+   ORA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0

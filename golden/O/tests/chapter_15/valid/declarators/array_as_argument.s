@@ -37,13 +37,11 @@ array_param:
 
    STA   __local_array_param__a
    STX   __local_array_param__0
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$00
    LDY   #$08
    STA   (__local_array_param__a),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_array_param__a),Y
    TAX
    RTS
 
@@ -52,14 +50,12 @@ nested_array_param:
 
    STA   __local_nested_array_param__a
    STX   __local_nested_array_param__0
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$01
    LDY   #$08
    STA   (__local_nested_array_param__a),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_nested_array_param__a),Y
    TAX
    RTS
 

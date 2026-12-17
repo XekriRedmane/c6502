@@ -24,8 +24,6 @@ __local_main__4	EQU	$8E
 __local_main__5	EQU	$8F
 __local_main__6	EQU	$90
 __local_main__7	EQU	$91
-__local_main__8	EQU	$92
-__local_main__9	EQU	$93
 __local_main__i	EQU	$94
 __local_main__i_ptr	EQU	$96
 __local_main__d1	EQU	$98
@@ -120,10 +118,6 @@ main:
    STA   __local_main__i+1
    LDA   #<__local_main__i
    STA   __local_main__i_ptr
-   LDA   #<__local_main__i_ptr
-   STA   __local_main__8
-   LDA   #>__local_main__i_ptr
-   STA   __local_main__9
    LDA   #$00
    STA   __local_main__d1
    STA   __local_main__d1+1
@@ -267,8 +261,8 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDX   __local_main__9
-   LDA   __local_main__8
+   LDX   #>__local_main__i_ptr
+   LDA   #<__local_main__i_ptr
    JSR   pointers_to_pointers
    STA   __local_main__0
    STX   __local_main__1

@@ -6,7 +6,6 @@ v2	EQU	$26
 v5	EQU	$27
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
-__local_check__fail_1	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__fail_0	EQU	$85
 __local_check__r_3	EQU	$86
@@ -353,17 +352,13 @@ check:
    CMP   #$FF
    BNE   .jcmp_skip@10
    LDA   __local_check__r_2
+   LDX   #$00
    CMP   #$FF
-   BNE   .jcmp_skip@10
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .jcmp_skip@10:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@12:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   v2
    EOR   #$FF
    BEQ   .if_end@13
@@ -476,7 +471,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

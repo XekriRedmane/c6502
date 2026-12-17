@@ -3787,7 +3787,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   STA   z7+1
    LDA   #$07
    INY
    STA   (FP),Y
@@ -3832,6 +3831,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   z7+1
    LDY   #$6D
    LDA   (FP),Y
    LDY   #$6F

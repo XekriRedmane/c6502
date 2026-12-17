@@ -337,19 +337,17 @@ main:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$21
+   INY
+   LDA   (FP),Y
+   LDA   shiftcount
+   INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$22
+   LDA   shiftcount+1
+   INY
    STA   (FP),Y
    LDA   #$E8
    STA   HARGS

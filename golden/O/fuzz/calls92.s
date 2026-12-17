@@ -36,7 +36,6 @@ __local_f0__2	EQU	$8D
 __local_f0__3	EQU	$8E
 __local_f0__4	EQU	$8F
 __local_f0__5	EQU	$90
-__local_f0__6	EQU	$91
 __local_f1__5	EQU	$91
 __local_f0__7	EQU	$92
 __local_f1__py	EQU	$92
@@ -257,10 +256,6 @@ f4:
    STA   __local_f4__0
    LDA   __local_f4__6
    BNE   .thread@0
-   LDA   __local_f4__7
-   BNE   .thread@0
-   LDA   __local_f4__8
-   BNE   .thread@0
    LDA   __local_f4__9
    BNE   .thread@0
    LDA   __local_f4__10
@@ -295,7 +290,6 @@ f4:
 .sx_done@12:
    STA   HARGS+2
    STA   HARGS+3
-   TAY
    LDA   __local_f4__10
    ORA   #$01
    STA   HARGS+8
@@ -309,9 +303,9 @@ f4:
    STA   HARGS
    LDA   __local_f4__2
    STA   HARGS+1
-   TYA
+   LDA   HARGS+2
    JSR   f4@run0
-   LDA   __local_f4__6
+   LDA   HARGS+10
    STA   HARGS+12
    ASL
    LDA   #$00
@@ -591,8 +585,6 @@ f1:
    STA   __local_f1__0
    LDA   g0
    CMP   __local_f1__0
-   LDA   g0+1
-   SBC   #$00
    JSR   f1@run3
    BVC   .cmp_novf@29
    EOR   #$80
@@ -678,7 +670,7 @@ f1:
    ASL
    LDA   #$00
    ROL
-   TAY
+   PHA
    LDA   __local_f1__l1
    EOR   g2
    STA   __zpabi_f2__p2
@@ -686,11 +678,12 @@ f1:
    STA   __zpabi_f2__p0_0
    LDA   #$FF
    STA   __zpabi_f2__p0_1
-   STA   __zpabi_f2__p0_2
-   STA   __zpabi_f2__p0_3
+   LDY   #$FF
+   STY   __zpabi_f2__p0_2
+   STY   __zpabi_f2__p0_3
    STA   __zpabi_f2__p0_4
    LDX   #$00
-   TYA
+   PLA
    JSR   f2
    EOR   __local_f1__11
    STA   __local_f1__0
@@ -717,6 +710,8 @@ f1@run4:
 f1@run3:
    SUBROUTINE
 
+   LDA   g0+1
+   SBC   #$00
    LDA   g0+2
    SBC   #$00
    LDA   g0+3
@@ -749,16 +744,12 @@ f0:
    BNE   .or_true@14
    LDA   g1
    CMP   #$08
-   BCS   .or_true@14
    LDA   #$00
-   STA   __local_f0__7
-   BEQ   .or_end@15
+   BCC   .or_end@15
 .or_true@14:
    LDA   #$01
-   STA   __local_f0__7
-   LDA   #$00
 .or_end@15:
-   STA   __local_f0__6
+   STA   __local_f0__7
    LDA   g0+3
    BMI   .sx_neg@38
    LDA   #$00
@@ -846,8 +837,6 @@ f0:
    TAY
    LDA   g0
    CMP   __local_f0__7
-   LDA   g0+1
-   SBC   __local_f0__6
    JSR   f1@run3
    TYA
    SBC   #$00

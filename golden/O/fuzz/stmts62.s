@@ -494,7 +494,7 @@ f12:
    STA   g1,X
    DEX
    BPL   .f12@reroll@1
-   LDA   HARGS+5
+   LDA   g1
    RTS
 .case@5:
    LDA   g3

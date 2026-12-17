@@ -859,41 +859,31 @@ test_for_loop:
    LDA   #>@17.loop_body_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @17.loop_body_struct
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$0E
+   LDA   @17.loop_body_struct+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$0F
+   LDA   @17.loop_body_struct+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$10
+   LDA   @17.loop_body_struct+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$11
+   LDA   @17.loop_body_struct+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$12
+   LDA   @17.loop_body_struct+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$13
+   LDA   @17.loop_body_struct+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$14
+   LDA   @17.loop_body_struct+7
+   INY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
@@ -962,42 +952,32 @@ test_for_loop:
    LDA   #>@17.loop_body_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$15
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$16
+   STA   @17.loop_body_struct
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$17
+   STA   @17.loop_body_struct+1
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$18
+   STA   @17.loop_body_struct+2
+   INY
    LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$19
+   STA   @17.loop_body_struct+3
+   INY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
-   LDY   #$1A
+   STA   @17.loop_body_struct+4
+   INY
    LDA   (FP),Y
-   LDY   #$05
-   STA   (DPTR),Y
-   LDY   #$1B
+   STA   @17.loop_body_struct+5
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$1C
+   STA   @17.loop_body_struct+6
+   INY
    LDA   (FP),Y
-   LDY   #$07
-   STA   (DPTR),Y
+   STA   @17.loop_body_struct+7
    CLC
    LDA   FP
    ADC   #$01
@@ -1049,41 +1029,31 @@ test_for_loop:
    LDA   #>@17.loop_body_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @17.loop_body_struct
    LDY   #$27
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$28
+   LDA   @17.loop_body_struct+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$29
+   LDA   @17.loop_body_struct+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$2A
+   LDA   @17.loop_body_struct+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$2B
+   LDA   @17.loop_body_struct+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$2C
+   LDA   @17.loop_body_struct+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$2D
+   LDA   @17.loop_body_struct+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$2E
+   LDA   @17.loop_body_struct+7
+   INY
    STA   (FP),Y
    CMP   #$40
    BNE   .cmp_true@18

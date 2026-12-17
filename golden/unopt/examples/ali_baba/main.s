@@ -417,17 +417,15 @@ main:
    LDY   #$24
    STA   (FP),Y
    STA   CHAR_PTR+1
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-   STA   DPTR
    LDY   #$00
    LDA   (CHAR_PTR),Y
    LDY   #$25
    STA   (FP),Y
    LDY   #$01
-   LDA   (DPTR),Y
+   LDA   (CHAR_PTR),Y
    LDY   #$26
    STA   (FP),Y
    INY

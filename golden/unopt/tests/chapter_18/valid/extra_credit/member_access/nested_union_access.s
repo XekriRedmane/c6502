@@ -154,38 +154,29 @@ test_static_dot:
    LDA   #>@8.x
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDA   #$40
-   DEY
-   STA   (DPTR),Y
+   STA   @8.x
    LDA   #$0D
-   INY
-   STA   (DPTR),Y
+   STA   @8.x+1
    LDA   #$03
-   INY
-   STA   (DPTR),Y
+   STA   @8.x+2
    LDA   #$00
-   INY
-   STA   (DPTR),Y
+   STA   @8.x+3
    LDA   #<@8.x
+   LDY   #$03
    STA   (FP),Y
    LDA   #>@8.x
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @8.x
    LDY   #$05
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   @8.x+1
+   INY
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -757,34 +748,20 @@ test_static_arrow:
    LDA   #>@14.inner
    INY
    STA   (FP),Y
-   LDA   @16.outer_ptr
-   STA   DPTR
-   LDA   @16.outer_ptr+1
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$04
+   STA   @15.outer
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDA   @16.outer_ptr
-   STA   DPTR
-   LDA   @16.outer_ptr+1
-   STA   DPTR+1
-   DEY
-   LDA   (DPTR),Y
-   LDY   #$05
+   STA   @15.outer+1
+   LDA   @15.outer
+   INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$06
+   STA   DPTR
+   LDA   @15.outer+1
+   INY
    STA   (FP),Y
    STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$07
@@ -861,22 +838,14 @@ test_static_arrow:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   @16.outer_ptr
-   STA   DPTR
-   LDA   @16.outer_ptr+1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$11
+   LDA   @15.outer
+   INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$12
+   STA   DPTR
+   LDA   @15.outer+1
+   INY
    STA   (FP),Y
    STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
    LDA   #$F6
    LDY   #$00
    STA   (DPTR),Y
@@ -892,22 +861,14 @@ test_static_arrow:
    LDA   (FP),Y
    LDY   #$03
    STA   (DPTR),Y
-   LDA   @16.outer_ptr
-   STA   DPTR
-   LDA   @16.outer_ptr+1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @15.outer
    LDY   #$13
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$14
+   STA   DPTR
+   LDA   @15.outer+1
+   INY
    STA   (FP),Y
    STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$15

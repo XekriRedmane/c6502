@@ -73,9 +73,10 @@ main:
    STA   @0.array_of_pointers
    BCC   .carry_inc@0
    INC   @0.array_of_pointers+1
-   CLC
 .carry_inc@0:
-   ADC   #$FE
+   LDA   #$FE
+   CLC
+   ADC   @0.array_of_pointers
    STA   __local_main__2
    LDA   #$FF
    ADC   @0.array_of_pointers+1

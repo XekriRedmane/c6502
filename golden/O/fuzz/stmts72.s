@@ -319,7 +319,6 @@ f8:
    STA   z4+1
    LDA   z4
    AND   #$07
-   STA   __local_f8__w13
    BEQ   .case@1
    CMP   #$01
    BEQ   .case@4
@@ -329,6 +328,7 @@ f8:
    LDA   #$00
    BEQ   .default@6
 .case@1:
+   STA   __local_f8__w13
 .loop@2_start:
    LDA   g3
    BMI   .sx_neg@12
@@ -400,10 +400,7 @@ f8:
    STA   __local_f8__6
    LDA   g1+7
    STA   __local_f8__5
-   LDA   gs6+9
-   STA   __local_f8__4
    LDA   gs6+10
-   STA   __local_f8__3
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
@@ -417,10 +414,10 @@ f8:
    STA   __local_f8__w13
    STA   __local_f8__0
    LDA   __local_f8__12
-   AND   __local_f8__4
+   AND   gs6+9
    STA   __local_f8__4
    LDA   __local_f8__11
-   AND   __local_f8__3
+   AND   gs6+10
    STA   __local_f8__3
    LDA   __local_f8__10
    AND   __local_f8__2
@@ -711,7 +708,6 @@ main:
    STA   __local_main__l33
    LDA   g3
    EOR   #$03
-   STA   __local_main__4
    STA   g3
    BMI   .sx_neg@21
    LDA   #$00
@@ -719,7 +715,7 @@ main:
 .sx_neg@21:
    LDA   #$FF
 .sx_done@22:
-   LDX   __local_main__4
+   LDX   g3
    STX   g1
    STA   g1+1
    STA   g1+2

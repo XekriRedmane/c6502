@@ -387,9 +387,6 @@ f4:
 .pull@6:
    LDA   g1
    AND   #$64
-   LDX   #$00
-   STX   __local_f4__l0_2
-   STX   __local_f4__l0_3
    EOR   g0
    STA   __local_f4__7
    LDA   #$00
@@ -439,6 +436,8 @@ f4:
    LDA   #$07
    STA   __local_f4__l0_0
    LDA   #$00
+   STA   __local_f4__l0_2
+   STA   __local_f4__l0_3
 .cond_end@2:
    STA   __local_f4__0
    LDA   __local_f4__py

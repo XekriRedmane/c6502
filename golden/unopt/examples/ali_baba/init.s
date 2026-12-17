@@ -2550,16 +2550,12 @@ init_mob_count:
    LDA   (FP),Y
    STA   CHAR_PTR
 .loop@10_continue:
-   LDA   CHAR_PTR
-   STA   DPTR
-   LDA   CHAR_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (CHAR_PTR),Y
    LDY   #$08
    STA   (FP),Y
    LDY   #$01
-   LDA   (DPTR),Y
+   LDA   (CHAR_PTR),Y
    LDY   #$09
    STA   (FP),Y
    INY

@@ -235,12 +235,9 @@ main:
    LDA   #>global_outer
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   global_outer
    LDY   #$1C
    STA   (FP),Y
    INY

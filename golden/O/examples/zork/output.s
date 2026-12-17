@@ -69,7 +69,6 @@ __zpabi_cout_string__s_0	EQU	$E4
 __zpabi_cout_string__s_1	EQU	$E5
 __local_print_ascii_string__count	EQU	$E7
 __local_print_ascii_string__i	EQU	$E8
-__local_buffer_char__0	EQU	$EA
 BUFF_END	EQU	$EB
 BUFF_LINE_LEN	EQU	$EC
 CURR_LINE	EQU	$ED
@@ -451,16 +450,12 @@ buffer_char:
    STX   BUFF_END
    JSR   dump_buffer_with_more
 .loop@1_start:
-   LDA   BUFF_LINE_LEN
-   CLC
-   ADC   #$01
-   STA   __local_buffer_char__0
-   STA   BUFF_LINE_LEN
+   INC   BUFF_LINE_LEN
    LDA   WNDWDTH
-   CMP   __local_buffer_char__0
+   CMP   BUFF_LINE_LEN
    BCC   .buffer_char@rts@0
 .if_end@8:
-   LDX   __local_buffer_char__0
+   LDX   BUFF_LINE_LEN
    LDA   BUFF_AREA,X
    LDX   BUFF_END
    INC   BUFF_END

@@ -52,7 +52,6 @@ decr_j:
    LDA   j
    CMP   #$FF
    BNE   .if_end@1
-   ORA   #$00
 .carry_inc@0:
    DEC   j
 .if_end@1:

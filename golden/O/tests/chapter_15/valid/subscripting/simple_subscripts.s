@@ -288,7 +288,6 @@ update_element:
 
    STA   __local_update_element__arr
    STX   __local_update_element__2
-   STA   DPTR
    LDY   #$14
    LDA   (__local_update_element__arr),Y
    STA   __local_update_element__0
@@ -296,15 +295,10 @@ update_element:
    LDA   (__local_update_element__arr),Y
    ASL   __local_update_element__0
    ROL
-   PHA
-   STX   DPTR+1
+   STA   (__local_update_element__arr),Y
    LDA   __local_update_element__0
    DEY
    STA   (__local_update_element__arr),Y
-   PLA
-   INY
-   STA   (DPTR),Y
-   DEY
    LDA   (__local_update_element__arr),Y
    STA   __local_update_element__1
    INY

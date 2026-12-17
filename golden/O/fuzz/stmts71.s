@@ -415,8 +415,6 @@ f14:
    TAX
    LDA   #$FF
    JSR   f8
-   LDA   @9.s20
-   STA   __local_f14__3
    LDA   g3
    LDX   g3+1
    STX   __local_f14__2
@@ -441,7 +439,7 @@ f14:
    STA   g3+2
    LDA   __local_f14__0
    STA   g3+3
-   LDA   __local_f14__3
+   LDA   @9.s20
    CLC
    ADC   __local_f14__l19
    STA   @9.s20

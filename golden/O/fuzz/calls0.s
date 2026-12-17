@@ -38,7 +38,6 @@ __zpabi_f1__p2_3	EQU	$8B
 __zpabi_f3__p2_3	EQU	$8B
 __local_main__0	EQU	$8C
 __zpabi_f3__py	EQU	$8C
-__local_f2__compound_literal_6	EQU	$8D
 __local_f3__0	EQU	$8D
 __local_main__1	EQU	$8D
 __local_f3__1	EQU	$8E
@@ -379,8 +378,7 @@ f4:
    DEX
    BNE   .shift_loop@25
 .shift_done@26:
-   LDA   g0
-   CMP   #$00
+   SEC
    LDA   __local_f4__1
    SBC   #$00
    BVC   .cmp_novf@27
@@ -634,8 +632,6 @@ f2:
    LDA   __zpabi_f2__p1_3
    STA   HARGS+3
    JSR   lsr32
-   LDA   HARGS+6
-   STA   __local_f2__compound_literal_6
    LDA   g0
    BMI   .sx_neg@38
    LDA   #$00
@@ -676,7 +672,7 @@ f2:
    STA   (__local_f2__0),Y
    INY
    STA   (__local_f2__0),Y
-   LDA   __local_f2__compound_literal_6
+   LDA   HARGS+6
    INY
    STA   (__local_f2__0),Y
    RTS

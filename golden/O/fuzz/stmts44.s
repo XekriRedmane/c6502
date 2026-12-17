@@ -15,10 +15,6 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
-__local_main__4	EQU	$8A
-__local_main__5	EQU	$8B
-__local_main__6	EQU	$8C
-__local_main__7	EQU	$8D
 __local_f9__l12	EQU	$8E
 __local_f9__p10	EQU	$92
 __local_mix__2	EQU	$95
@@ -312,14 +308,6 @@ main:
    BNE   .inc_done@0
    INC   g4+1
 .inc_done@0:
-   LDA   ga6+8
-   STA   __local_main__7
-   LDA   ga6+9
-   STA   __local_main__6
-   LDA   ga6+10
-   STA   __local_main__5
-   LDA   ga6+11
-   STA   __local_main__4
    LDA   g2
    BMI   .sx_neg@6
    LDA   #$00
@@ -336,16 +324,16 @@ main:
 .sx_done@9:
    STA   __zpabi_mix__v_0
    STA   __local_main__0
-   LDA   __local_main__4
+   LDA   ga6+11
    CMP   __local_main__0
    BNE   .if_else@5
-   LDA   __local_main__5
+   LDA   ga6+10
    CMP   __zpabi_mix__v_0
    BNE   .if_else@5
-   LDA   __local_main__6
+   LDA   ga6+9
    CMP   __local_main__2
    BNE   .if_else@5
-   LDA   __local_main__7
+   LDA   ga6+8
    CMP   g2
    BNE   .if_else@5
    LDY   #$00
@@ -397,7 +385,6 @@ main:
    BEQ   .if_end@8
    LDA   g2
    EOR   #$81
-   STA   __zpabi_mix__v_0
    STA   g2
    BMI   .sx_neg@10
    LDA   #$00
@@ -406,7 +393,7 @@ main:
    LDA   #$FF
 .sx_done@11:
    TAY
-   LDA   __zpabi_mix__v_0
+   LDA   g2
    CLC
    ADC   #$FF
    STA   __zpabi_mix__v_0

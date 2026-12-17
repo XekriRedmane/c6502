@@ -52,17 +52,13 @@ main:
    LDA   #>global_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   global_struct
    LDY   #$09
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   global_struct+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@0

@@ -26,6 +26,6 @@ main:
    ROR   __local_main__0
    DEX
    BNE   .shift_loop@0
-   LDX   __local_main__1
+   LDX   #$FF
    LDA   __local_main__0
    RTS

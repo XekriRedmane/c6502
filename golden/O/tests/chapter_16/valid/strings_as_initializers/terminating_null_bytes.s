@@ -8,15 +8,9 @@ __local_main__0	EQU	$82
 __local_test_nested_auto_without_null_byte__0	EQU	$84
 __local_test_nested_static_without_null_byte__0	EQU	$84
 __local_test_nested_auto_without_null_byte__2	EQU	$86
-__local_test_nested_static_without_null_byte__2	EQU	$86
-__local_test_nested_static_without_null_byte__3	EQU	$87
 __local_test_nested_auto_without_null_byte__4	EQU	$88
-__local_test_nested_static_without_null_byte__4	EQU	$88
 __local_test_nested_auto_without_null_byte__5	EQU	$89
-__local_test_nested_static_without_null_byte__5	EQU	$89
 __local_test_nested_auto_without_null_byte__7	EQU	$8B
-__local_test_nested_auto_without_null_byte__8	EQU	$8C
-__local_test_nested_auto_without_null_byte__9	EQU	$8D
 __local_test_nested_auto_without_null_byte__nested	EQU	$8E
 
 ; @zp-link-meta-begin
@@ -42,9 +36,10 @@ __local_test_nested_auto_without_null_byte__nested	EQU	$8E
 ; call test_nested_static_without_null_byte -> strcmp
 ; item test_flat_static_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail1
 ; item test_flat_static_with_null_byte@tail1 section=.text local=true zero=false
-; item test_nested_static_with_null_byte section=.text local=false zero=false
-; item test_flat_auto_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail0
 ; item test_flat_static_with_null_byte@tail0 section=.text local=true zero=false
+; item test_nested_static_with_null_byte section=.text local=false zero=false
+; item test_flat_auto_with_null_byte section=.text local=false zero=false into=test_flat_auto_with_null_byte@tail2
+; item test_flat_auto_with_null_byte@tail2 section=.text local=true zero=false
 ; item test_nested_auto_with_null_byte section=.text local=false zero=false
 ; item test_flat_static_without_null_byte section=.text local=false zero=false
 ; item test_nested_static_without_null_byte section=.text local=false zero=false
@@ -90,6 +85,13 @@ test_flat_static_with_null_byte@tail1:
    TAX
    RTS
 
+test_flat_static_with_null_byte@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
+
 test_nested_static_with_null_byte:
    SUBROUTINE
 
@@ -122,17 +124,17 @@ test_nested_static_with_null_byte:
 test_flat_auto_with_null_byte:
    SUBROUTINE
 
-test_flat_static_with_null_byte@tail0:
+test_flat_auto_with_null_byte@tail2:
    SUBROUTINE
 
-   LDA   #$01
    LDX   #$00
+   LDA   #$01
    RTS
 
 test_nested_auto_with_null_byte:
    SUBROUTINE
 
-   JMP   test_flat_static_with_null_byte@tail0
+   JMP   test_flat_auto_with_null_byte@tail2
 
 test_flat_static_without_null_byte:
    SUBROUTINE
@@ -156,14 +158,6 @@ test_flat_static_without_null_byte:
 test_nested_static_without_null_byte:
    SUBROUTINE
 
-   LDA   #<(nested+3)
-   STA   __local_test_nested_static_without_null_byte__5
-   LDA   #>(nested+3)
-   STA   __local_test_nested_static_without_null_byte__4
-   LDA   #<(nested+6)
-   STA   __local_test_nested_static_without_null_byte__3
-   LDA   #>(nested+6)
-   STA   __local_test_nested_static_without_null_byte__2
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
@@ -188,8 +182,8 @@ test_nested_static_without_null_byte:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_nested_static_without_null_byte__4
-   LDA   __local_test_nested_static_without_null_byte__5
+   LDX   #>(nested+3)
+   LDA   #<(nested+3)
    JSR   strcmp
    STX   __local_test_nested_static_without_null_byte__0
    ORA   __local_test_nested_static_without_null_byte__0
@@ -198,8 +192,8 @@ test_nested_static_without_null_byte:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@3
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_nested_static_without_null_byte__2
-   LDA   __local_test_nested_static_without_null_byte__3
+   LDX   #>(nested+6)
+   LDA   #<(nested+6)
    JSR   strcmp
    STX   __local_test_nested_static_without_null_byte__0
    ORA   __local_test_nested_static_without_null_byte__0
@@ -211,7 +205,7 @@ test_nested_static_without_null_byte:
 test_flat_auto_without_null_byte:
    SUBROUTINE
 
-   JMP   test_flat_static_with_null_byte@tail0
+   JMP   test_flat_auto_with_null_byte@tail2
 
 test_nested_auto_without_null_byte:
    SUBROUTINE
@@ -232,10 +226,7 @@ test_nested_auto_without_null_byte:
    LDA   #$6B
    STA   __local_test_nested_auto_without_null_byte__nested+7
    STY   __local_test_nested_auto_without_null_byte__nested+8
-   LDA   #<__local_test_nested_auto_without_null_byte__nested
-   STA   __local_test_nested_auto_without_null_byte__8
    LDA   #>__local_test_nested_auto_without_null_byte__nested
-   STA   __local_test_nested_auto_without_null_byte__9
    STA   __local_test_nested_auto_without_null_byte__7
    LDA   #<__local_test_nested_auto_without_null_byte__nested
    CLC
@@ -267,8 +258,8 @@ test_nested_auto_without_null_byte:
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@5
    STA   __zpabi_strcmp__s2_1
-   LDX   __local_test_nested_auto_without_null_byte__9
-   LDA   __local_test_nested_auto_without_null_byte__8
+   LDX   #>__local_test_nested_auto_without_null_byte__nested
+   LDA   #<__local_test_nested_auto_without_null_byte__nested
    JSR   strcmp
    STX   __local_test_nested_auto_without_null_byte__0
    ORA   __local_test_nested_auto_without_null_byte__0

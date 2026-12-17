@@ -60,10 +60,8 @@ __zpabi_ckd8__v1_3	EQU	$95
 __zpabi_ckd__v1_3	EQU	$95
 __local_main__2	EQU	$98
 __local_main__3	EQU	$99
-__local_check__fail_1	EQU	$9A
 __local_ckd__fail_1	EQU	$9A
 __local_check__fail_0	EQU	$9B
-__local_ckd__fail_0	EQU	$9B
 __local_check__0	EQU	$9C
 __local_ckd__v3	EQU	$9C
 __local_check__1	EQU	$9D
@@ -86,17 +84,10 @@ __local_check__7	EQU	$A3
 __local_ckd10__4	EQU	$A3
 __local_ckd8__4	EQU	$A3
 __local_check__8	EQU	$A4
-__local_check__9	EQU	$A5
 __local_ckd11__6	EQU	$A5
-__local_check__10	EQU	$A6
 __local_ckd11__7	EQU	$A6
-__local_check__11	EQU	$A7
-__local_check__12	EQU	$A8
-__local_check__13	EQU	$A9
-__local_check__14	EQU	$AA
 __local_check__15	EQU	$AB
 __local_check__16	EQU	$AC
-__local_check__v3	EQU	$AD
 __local_check__v0_1	EQU	$AE
 __local_check__v0_0	EQU	$AF
 
@@ -122,6 +113,7 @@ __local_check__v0_0	EQU	$AF
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
+; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
@@ -310,12 +302,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -345,7 +333,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -353,7 +341,6 @@ check:
 
    STA   __local_check__v0_0
    STX   __local_check__v0_1
-   STY   __local_check__v3
    LDA   #$00
    CMP   __zpabi_check__v4_7
    BNE   .cmp_true@4
@@ -397,10 +384,7 @@ check:
    CMP   #$01
    SBC   #$00
    LDA   __local_check__8
-   SBC   #$00
-   LDA   #$00
-   ROL
-   EOR   #$FF
+   JSR   check@run0
    SEC
    ADC   __local_check__fail_0
    STA   __local_check__7
@@ -416,16 +400,15 @@ check:
    ORA   __zpabi_check__v4_6
    ORA   __zpabi_check__v4_7
    BEQ   .and_false@13
-   JSR   check@run0
+   JSR   check@run1
    BEQ   .and_false@13
    LDA   #$01
 .and_false@13:
 .and_end@14:
-   LDY   #$00
-   STY   __local_check__fail_0
-   EOR   #$FF
+   STA   __local_check__fail_0
+   LDA   __zpabi_check__v4_0
    CLC
-   ADC   __zpabi_check__v4_0
+   SBC   __local_check__fail_0
    LDA   __zpabi_check__v4_1
    SBC   #$00
    LDA   __zpabi_check__v4_2
@@ -439,25 +422,18 @@ check:
    LDA   __zpabi_check__v4_6
    SBC   #$00
    LDA   __zpabi_check__v4_7
-   SBC   #$00
-   TYA
-   ROL
-   EOR   #$FF
+   JSR   check@run0
    SEC
    ADC   __local_check__7
    BCS   .carry_inc@0
    DEC   __local_check__6
 .carry_inc@0:
    ORA   __local_check__6
-   BNE   .check@ssa_block@4
-   STY   __local_check__fail_1
    BEQ   .if_end@15
 .check@ssa_block@4:
    LDA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
 .if_end@15:
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v1_3
    BNE   .if_end@16
    LDA   __zpabi_check__v1_2
@@ -481,9 +457,9 @@ check:
    STA   __local_check__3
    LDA   __local_check__8
    LSR
-   LDA   __local_check__v3
-   ROR
    TYA
+   ROR
+   LDA   #$00
    ROR
    TAX
    BEQ   .shift_done@15
@@ -512,20 +488,12 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@17:
-   JSR   check@run0
+   JSR   check@run1
    BEQ   .and_false@18
    LDA   #$01
 .and_false@18:
 .and_end@19:
    STA   __local_check__15
-   TYA
-   STA   __local_check__14
-   STY   __local_check__13
-   STY   __local_check__12
-   STY   __local_check__11
-   STY   __local_check__10
-   STY   __local_check__9
-   STA   __local_check__8
    LDA   __zpabi_check__v4_0
    EOR   __zpabi_check__v4_0
    TAX
@@ -566,10 +534,7 @@ check:
    LDA   __local_check__1
    SBC   #$00
    LDA   __local_check__0
-   SBC   #$00
-   TYA
-   ROL
-   EOR   #$FF
+   JSR   check@run0
    CLC
    ADC   __zpabi_check__v5_0
    LDA   __zpabi_check__v5_1
@@ -586,7 +551,7 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v5_7
    SBC   #$00
-   TYA
+   LDA   #$00
    ROL
    CMP   #$01
    BEQ   .if_end@20
@@ -606,25 +571,25 @@ check:
    SEC
    SBC   __zpabi_check__v4_0
    TAX
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_1
    STA   __local_check__6
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_2
    STA   __local_check__5
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_3
    STA   __local_check__4
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_4
    STA   __local_check__3
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_5
    STA   __local_check__2
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_6
    STA   __local_check__1
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_7
    AND   #$07
    STA   __local_check__0
@@ -641,14 +606,14 @@ check:
    LDA   #$01
 .or_end@23:
    STA   __local_check__15
-   LDA   __local_check__v3
+   TYA
    EOR   #$FF
    STA   __local_check__7
    LDA   __local_check__16
    EOR   #$FF
    STA   __local_check__6
    BMI   .sx_neg@19
-   TYA
+   LDA   #$00
    BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
@@ -705,25 +670,19 @@ check:
    AND   #$07
    STA   HARGS+15
    JSR   udivmod64
-   LDA   __local_check__8
+   LDA   #$00
    CMP   HARGS+23
    BNE   .jcmp_skip@21
-   LDA   __local_check__9
    CMP   HARGS+22
    BNE   .jcmp_skip@21
-   LDA   __local_check__10
    CMP   HARGS+21
    BNE   .jcmp_skip@21
-   LDA   __local_check__11
    CMP   HARGS+20
    BNE   .jcmp_skip@21
-   LDA   __local_check__12
    CMP   HARGS+19
    BNE   .jcmp_skip@21
-   LDA   __local_check__13
    CMP   HARGS+18
    BNE   .jcmp_skip@21
-   LDA   __local_check__14
    CMP   HARGS+17
    BNE   .jcmp_skip@21
    LDA   __local_check__15
@@ -734,17 +693,26 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@24:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 
-check@run0:
+check@run1:
    SUBROUTINE
 
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    ORA   __zpabi_check__v1_2
    ORA   __zpabi_check__v1_3
+   RTS
+
+check@run0:
+   SUBROUTINE
+
+   SBC   #$00
+   LDA   #$00
+   ROL
+   EOR   #$FF
    RTS
 
 main:

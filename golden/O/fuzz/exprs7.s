@@ -38,10 +38,8 @@ __zpabi_ckd9__v1_3	EQU	$8A
 __zpabi_ckd__v1_3	EQU	$8A
 __local_main__2	EQU	$8D
 __local_main__3	EQU	$8E
-__local_check__fail_1	EQU	$8F
 __local_ckd__fail_1	EQU	$8F
 __local_check__fail_0	EQU	$90
-__local_ckd__fail_0	EQU	$90
 __local_check__0	EQU	$91
 __local_ckd__v0_1	EQU	$91
 __local_check__1	EQU	$92
@@ -333,12 +331,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -371,7 +365,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -383,14 +377,11 @@ check:
    ORA   __local_check__v0_1
    BEQ   .check@ssa_block@1
    LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v1_1
    BNE   .jcmp_skip@9
    LDA   __zpabi_check__v1_0
@@ -618,14 +609,11 @@ check:
    LDA   __zpabi_check__v5
    BNE   .or_true@20
    STA   __local_check__3
-   STA   __local_check__2
    BEQ   .sx_done@28
 .or_true@20:
-   LDA   #$01
-   STA   __local_check__3
-   LDA   #$00
-   STA   __local_check__2
-   LDA   __zpabi_check__v5
+   LDY   #$01
+   STY   __local_check__3
+   ORA   #$00
    BMI   .sx_neg@27
    LDA   #$00
    BEQ   .sx_done@28
@@ -647,9 +635,6 @@ check:
    LDA   __local_check__3
    ORA   HARGS+8
    STA   __local_check__3
-   LDA   __local_check__2
-   ORA   HARGS+9
-   STA   __local_check__4
    LDA   __zpabi_check__v4_0
    BMI   .sx_neg@29
    LDA   #$00
@@ -664,7 +649,7 @@ check:
    CLC
    ADC   __zpabi_check__v4_0
    STA   __local_check__3
-   LDA   __local_check__4
+   LDA   HARGS+9
    ADC   __local_check__2
    STA   __local_check__2
    LDA   HARGS+10
@@ -705,7 +690,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

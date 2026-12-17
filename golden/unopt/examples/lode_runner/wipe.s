@@ -1597,28 +1597,22 @@ iris_wipe_step:
    LDA   #>col_plus_y
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   col_plus_y
    LDA   #<col_minus_y
    LDY   #$1F
    STA   (FP),Y
    LDA   #>col_minus_y
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$1C
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
+   STA   col_minus_y
    LDA   #$8C
    STA   HARGS
    LDA   #$00

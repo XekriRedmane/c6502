@@ -293,15 +293,7 @@ f0:
    INX
    SBC   #$07
    BCS   .div_loop@14
-   TXA
-   EOR   #$FF
-   STA   __zpabi_f2__p0_0
-   LDA   #$00
-   EOR   #$FF
-   ORA   __zpabi_f2__p0_0
-   BEQ   .cmp_end@15
    LDA   #$01
-.cmp_end@15:
    RTS
 
 main:

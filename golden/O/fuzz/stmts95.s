@@ -537,13 +537,12 @@ main:
    LSR
    ROR   __local_main__0
    LSR
-   TAY
    ROR   __local_main__0
    STA   gs6+4
    LDA   __local_main__0
    STA   gs6+3
    STA   g2
-   TYA
+   LDA   gs6+4
    STA   g2+1
    LDA   g2
    LDA   g2+1

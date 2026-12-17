@@ -15,9 +15,7 @@ __local_f2__p1	EQU	$84
 __zpabi_f0__p3_0	EQU	$84
 __local_f2__1	EQU	$85
 __zpabi_f0__p3_1	EQU	$85
-__local_f2__2	EQU	$86
 __zpabi_f1__p2_0	EQU	$86
-__local_f2__3	EQU	$87
 __zpabi_f1__p2_1	EQU	$87
 __local_f2__4	EQU	$88
 __zpabi_f1__p2_2	EQU	$88
@@ -296,10 +294,6 @@ f2:
    STA   HARGS+1
    STY   HARGS+2
    JSR   mul16
-   LDA   HARGS+4
-   STA   __local_f2__3
-   LDA   HARGS+5
-   STA   __local_f2__2
    LDY   #$00
    LDA   (__zpabi_f2__pp_0),Y
    STA   __local_f2__p1
@@ -329,11 +323,11 @@ f2:
    INY
    LDA   (__zpabi_f2__pp_0),Y
    STA   __local_f2__p1
-   LDA   __local_f2__3
+   LDA   HARGS+4
    SEC
    SBC   __local_f2__0
    TAY
-   LDA   __local_f2__2
+   LDA   HARGS+5
    SBC   __local_f2__p1
    TAX
    TYA

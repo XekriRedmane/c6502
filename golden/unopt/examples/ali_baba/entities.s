@@ -211,15 +211,11 @@ load_char_name_ptr:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   ENTITY_PTR
-   STA   DPTR
-   LDA   ENTITY_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (ENTITY_PTR),Y
    INY
    STA   (FP),Y
-   LDA   (DPTR),Y
+   LDA   (ENTITY_PTR),Y
    INY
    STA   (FP),Y
    SEC
@@ -1553,15 +1549,11 @@ print_mob_name:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   ENTITY_PTR
-   STA   DPTR
-   LDA   ENTITY_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (ENTITY_PTR),Y
    INY
    STA   (FP),Y
-   LDA   (DPTR),Y
+   LDA   (ENTITY_PTR),Y
    INY
    STA   (FP),Y
    SEC
@@ -3937,15 +3929,11 @@ print_member_name:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   MOB_PTR
-   STA   DPTR
-   LDA   MOB_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (MOB_PTR),Y
    INY
    STA   (FP),Y
-   LDA   (DPTR),Y
+   LDA   (MOB_PTR),Y
    INY
    STA   (FP),Y
    SEC

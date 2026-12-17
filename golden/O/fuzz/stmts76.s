@@ -29,7 +29,6 @@ __local_f18__p20	EQU	$8D
 __local_f27__2	EQU	$8D
 __local_f27__3	EQU	$8E
 __local_f27__4	EQU	$8F
-__local_f27__l32	EQU	$90
 __local_f18__l25	EQU	$92
 __local_f9__p12	EQU	$93
 __local_f9__0	EQU	$94
@@ -68,7 +67,6 @@ __local_mix__2	EQU	$9B
 ; item f9@run3 section=.text local=true zero=false
 ; item f18 section=.text local=false zero=false
 ; item f27 section=.text local=false zero=false
-; item f27@run4 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga5 section=.data local=false zero=false
@@ -387,7 +385,7 @@ f18:
    STA   __local_f18__p20
 .cond_end@9:
    STA   __local_f18__2
-   LDA   HARGS+16
+   LDA   __local_f18__l25
    BMI   .sx_neg@4
    LDA   #$00
    BEQ   .sx_done@5
@@ -415,8 +413,6 @@ f27:
 
    STA   __local_f27__pp28
    STX   __local_f27__2
-   LDA   #$81
-   STA   __local_f27__l32
    LDA   #$FF
    EOR   z4
    TAX
@@ -429,14 +425,15 @@ f27:
    STA   (__local_f27__pp28),Y
    LDA   gs6+8
    AND   #$81
-   TAX
-   LDA   #$00
-   JSR   f27@run4
-   STY   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   TXA
    STA   gs6+8
-   STY   __zpabi_mix__v_3
+   LDA   #$00
+   STA   gs6+9
+   STY   gs6+10
+   STY   gs6+11
+   STY   __zpabi_mix__v_1
+   STY   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   LDA   gs6+8
    STA   __zpabi_mix__v_0
    JSR   mix
    LDA   g3
@@ -478,30 +475,14 @@ f27:
    STA   g1+2
    LDA   __local_f27__pp28
    STA   g1+3
-   LDA   __local_f27__l32
-   BMI   .sx_neg@6
-   LDA   #$00
-   BEQ   .sx_done@7
-.sx_neg@6:
-   LDA   #$FF
-.sx_done@7:
-   STA   __local_f27__1
    LDA   __local_f27__4
    CLC
-   ADC   __local_f27__l32
+   ADC   #$81
    TAY
    LDA   __local_f27__3
-   ADC   __local_f27__1
+   ADC   #$FF
    TAX
    TYA
-   RTS
-
-f27@run4:
-   SUBROUTINE
-
-   STY   gs6+9
-   STY   gs6+10
-   STY   gs6+11
    RTS
 
 main:
@@ -531,7 +512,9 @@ main:
    LDA   #$00
    STA   __zpabi_mix__v_3
    STY   gs6+8
-   JSR   f27@run4
+   STY   gs6+9
+   STY   gs6+10
+   STY   gs6+11
    CLC
 .loop@2_start:
    ADC   g3

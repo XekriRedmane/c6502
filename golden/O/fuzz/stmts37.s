@@ -8,7 +8,6 @@ z6	EQU	$29
 g2	EQU	$2A
 g3	EQU	$2B
 g1	EQU	$2C
-__local_f9__0	EQU	$80
 __zpabi_mix__v_0	EQU	$80
 __local_f9__1	EQU	$81
 __zpabi_mix__v_1	EQU	$81
@@ -288,7 +287,6 @@ f9:
    DEC   g1+1
 .carry_inc@0:
    LDA   gs8+5
-   STA   __local_f9__0
    BMI   .sx_neg@12
    LDA   #$00
    BEQ   .sx_done@13
@@ -297,7 +295,7 @@ f9:
 .sx_done@13:
    STA   __local_f9__1
    LDA   g1
-   EOR   __local_f9__0
+   EOR   gs8+5
    TAY
    LDA   g1+1
    EOR   __local_f9__1
@@ -440,7 +438,6 @@ f18:
    BNE   .shift_loop@22
    LDA   __local_f18__l20
    STA   gs8+5
-   STA   __local_f18__0
    BMI   .sx_neg@24
    LDA   #$00
    BEQ   .sx_done@25
@@ -448,7 +445,7 @@ f18:
    LDA   #$FF
 .sx_done@25:
    TAY
-   LDA   __local_f18__0
+   LDA   gs8+5
    CLC
    ADC   #$FF
    STA   gs8+1
@@ -557,7 +554,6 @@ main:
    LDA   __local_main__i28
    BEQ   .loop@15_break
    LDA   gs8+5
-   STA   __local_main__i27
    BMI   .sx_neg@34
    LDA   #$00
    BEQ   .sx_done@35
@@ -587,7 +583,7 @@ main:
    LDA   #$FF
 .sx_done@35:
    TAY
-   LDA   __local_main__i27
+   LDA   gs8+5
    AND   z4
    STA   gs8+1
    TYA

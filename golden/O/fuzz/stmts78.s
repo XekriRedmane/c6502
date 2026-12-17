@@ -232,19 +232,7 @@ f9:
    BEQ   .switch@0_break
    CMP   #$05
    BEQ   .case@3
-.loop@4_break:
-.default@8:
-.switch@0_break:
-   JSR   fin0@run3
-   LDA   #$7F
-   SEC
-   SBC   __zpabi_mix__v_0
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   SBC   __zpabi_mix__v_1
-   TAX
-   LDA   __zpabi_mix__v_0
-   RTS
+   BNE   .default@8
 .case@1:
    LDA   ga5
    ORA   ga5+1
@@ -291,24 +279,28 @@ f9:
    LDA   #$FF
 .sx_done@9:
    JSR   fin0@run1
-   LDA   __local_f9__i12
+   LDA   #$00
    LDX   #$FF
    SEC
-.div_loop@10:
    INX
    SBC   #$05
-   BCS   .div_loop@10
    ADC   #$05
-   BEQ   .if_end@4
-   LDA   g3
-   AND   g1
-   STA   g2
-   LDA   #$00
-   STA   g2+1
-   JMP   .loop@4_break
 .if_end@4:
    INC   __local_f9__i12
-   JMP   .loop@4_start
+   BCS   .loop@4_start
+.loop@4_break:
+.default@8:
+.switch@0_break:
+   JSR   fin0@run3
+   LDA   #$7F
+   SEC
+   SBC   __zpabi_mix__v_0
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   SBC   __zpabi_mix__v_1
+   TAX
+   LDA   __zpabi_mix__v_0
+   RTS
 
 main:
    SUBROUTINE

@@ -6,7 +6,6 @@ g1	EQU	$26
 g0	EQU	$27
 __local_f5__compound_literal	EQU	$80
 __zpabi_f0__p0_0	EQU	$80
-__local_f5__0	EQU	$81
 __zpabi_f0__p0_1	EQU	$81
 __zpabi_f0__p0_2	EQU	$82
 __local_f5__2	EQU	$83
@@ -188,7 +187,6 @@ f5:
 .sx_done@2:
    STA   __local_f5__7
    LDA   g1
-   STA   __local_f5__0
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -197,7 +195,7 @@ f5:
 .sx_done@4:
    STA   __local_f5__compound_literal
    LDA   (FP),Y
-   EOR   __local_f5__0
+   EOR   g1
    STA   __local_f5__6
    LDA   __local_f5__7
    EOR   __local_f5__compound_literal
@@ -917,9 +915,9 @@ f2:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $89
+   LDA   #<f5
    STA   DPTR
-   LDA   $8A
+   LDA   #>f5
    STA   DPTR+1
    JSR   icall
    EOR   $C0

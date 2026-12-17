@@ -40,7 +40,6 @@ __local_check__4	EQU	$93
 __local_check__5	EQU	$94
 __local_check__6	EQU	$95
 __local_check__7	EQU	$96
-__local_check__8	EQU	$97
 __local_check__9	EQU	$98
 __local_check__10	EQU	$99
 __local_check__v3	EQU	$9A
@@ -317,8 +316,6 @@ check:
    LDA   #$01
    STA   __local_check__fail_0
 .if_end@12:
-   LDA   #$00
-   STA   __local_check__fail_1
    LDA   __local_check__v0_1
    BNE   .jcmp_skip@13
    LDA   __local_check__v0_0
@@ -333,13 +330,9 @@ check:
    ORA   __zpabi_check__v5_1
    BEQ   .and_false@14
    LDA   #$01
-   STA   __local_check__9
-   LDA   #$00
-   BEQ   .and_end@15
 .and_false@14:
-   STA   __local_check__9
 .and_end@15:
-   STA   __local_check__8
+   STA   __local_check__9
    TYA
    BMI   .sx_neg@14
    LDA   #$00
@@ -375,7 +368,7 @@ check:
    LDA   HARGS+6
    CMP   __local_check__9
    LDA   HARGS+7
-   SBC   __local_check__8
+   SBC   #$00
    TYA
    SBC   #$00
    TXA
@@ -648,7 +641,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

@@ -302,8 +302,8 @@ return_on_stack:
 
    STA   __local_return_on_stack__0
    STX   __local_return_on_stack__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_on_stack__0),Y
    INY
    STA   (__local_return_on_stack__0),Y

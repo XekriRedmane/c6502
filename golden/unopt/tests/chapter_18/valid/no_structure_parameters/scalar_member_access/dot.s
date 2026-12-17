@@ -2212,42 +2212,32 @@ test_static:
    LDA   #>@12.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$09
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$0A
+   STA   @12.stat
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$0B
+   STA   @12.stat+1
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$0C
+   STA   @12.stat+2
+   INY
    LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$0D
+   STA   @12.stat+3
+   INY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
-   LDY   #$0E
+   STA   @12.stat+4
+   INY
    LDA   (FP),Y
-   LDY   #$05
-   STA   (DPTR),Y
-   LDY   #$0F
+   STA   @12.stat+5
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$10
+   STA   @12.stat+6
+   INY
    LDA   (FP),Y
-   LDY   #$07
-   STA   (DPTR),Y
+   STA   @12.stat+7
    LDA   #$7F
    LDY   #$13
    STA   (FP),Y
@@ -2394,41 +2384,31 @@ test_static:
    LDA   #>@12.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @12.stat
    LDY   #$2C
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2D
+   LDA   @12.stat+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$2E
+   LDA   @12.stat+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$2F
+   LDA   @12.stat+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$30
+   LDA   @12.stat+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$31
+   LDA   @12.stat+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$32
+   LDA   @12.stat+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$33
+   LDA   @12.stat+7
+   INY
    STA   (FP),Y
    CMP   #$42
    BNE   .cmp_true@47
@@ -2756,41 +2736,31 @@ test_static:
    STA   (FP),Y
    LDY   #$5B
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @12.stat
    LDY   #$63
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$64
+   LDA   @12.stat+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$65
+   LDA   @12.stat+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$66
+   LDA   @12.stat+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$67
+   LDA   @12.stat+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$68
+   LDA   @12.stat+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$69
+   LDA   @12.stat+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$6A
+   LDA   @12.stat+7
+   INY
    STA   (FP),Y
    CMP   #$42
    BNE   .cmp_true@58
@@ -3000,41 +2970,31 @@ test_static:
    LDA   #>@12.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @12.stat
    LDY   #$81
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$82
+   LDA   @12.stat+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$83
+   LDA   @12.stat+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$84
+   LDA   @12.stat+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$85
+   LDA   @12.stat+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$86
+   LDA   @12.stat+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$87
+   LDA   @12.stat+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$88
+   LDA   @12.stat+7
+   INY
    STA   (FP),Y
    LDY   #$81
    LDA   (FP),Y
@@ -3293,41 +3253,31 @@ test_static:
    LDA   #>@12.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @12.stat
    LDY   #$B7
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$B8
+   LDA   @12.stat+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$B9
+   LDA   @12.stat+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$BA
+   LDA   @12.stat+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$BB
+   LDA   @12.stat+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$BC
+   LDA   @12.stat+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$BD
+   LDA   @12.stat+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$BE
+   LDA   @12.stat+7
+   INY
    STA   (FP),Y
    LDA   #<@12.stat
    INY

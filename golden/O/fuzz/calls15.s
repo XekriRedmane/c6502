@@ -7,7 +7,6 @@ __local_f3__0	EQU	$80
 __zpabi_f0__p0_0	EQU	$80
 __zpabi_f0__p0_1	EQU	$81
 __zpabi_f0__p0_2	EQU	$82
-__local_f3__3	EQU	$83
 __zpabi_f0__p0_3	EQU	$83
 __local_main__0	EQU	$84
 __local_main__1	EQU	$85
@@ -91,8 +90,6 @@ f3:
    PLA
    STA   HARGS
    JSR   udivmod8
-   LDA   HARGS+2
-   STA   __local_f3__3
    LDA   g0
    BMI   .cmp_true@2
    LDA   HARGS+2
@@ -103,7 +100,7 @@ f3:
    LDX   #$01
 .cmp_end@3:
    STX   __local_f3__0
-   LDA   __local_f3__3
+   LDA   HARGS+2
    CMP   __local_f3__0
    LDA   #$00
    SBC   #$00
@@ -883,16 +880,12 @@ f0:
 .cmp_end@43:
    STA   __local_f0__r_0
    LDA   __local_f0__2
-   DEY
    STA   HARGS
-   TYA
-   EOR   #$01
-   SEC
-   SBC   #$01
+   LDA   #$00
    STA   HARGS+1
-   LDA   #$03
-   STA   HARGS+2
-   STY   HARGS+3
+   LDY   #$03
+   STY   HARGS+2
+   STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
    LDY   HARGS+7

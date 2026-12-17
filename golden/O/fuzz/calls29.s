@@ -353,9 +353,9 @@ f0:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   #<f2
    STA   DPTR
-   LDA   $83
+   LDA   #>f2
    STA   DPTR+1
    JSR   icall
    EOR   $C0

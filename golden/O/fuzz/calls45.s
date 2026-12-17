@@ -1108,7 +1108,6 @@ f0:
    ADC   __local_f0__l0_1
    STA   g0+1
    LDA   g1
-   STA   __local_f0__r_5
    BMI   .sx_neg@33
    LDA   #$00
    BEQ   .sx_done@34
@@ -1129,7 +1128,7 @@ f0:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   __local_f0__r_5
+   LDA   g1
    INY
    STA   (SSP),Y
    LDA   __local_f0__pc

@@ -18,15 +18,10 @@ __local_main__0	EQU	$84
 __local_main__1	EQU	$85
 __local_main__2	EQU	$86
 __local_main__3	EQU	$87
-__local_main__7	EQU	$8B
 __local_f9__0	EQU	$8D
 __local_f9__1	EQU	$8E
 __local_f9__2	EQU	$8F
 __local_f9__3	EQU	$90
-__local_f9__4	EQU	$91
-__local_f9__5	EQU	$92
-__local_f9__6	EQU	$93
-__local_f9__7	EQU	$94
 __local_mix__2	EQU	$97
 
 ; @zp-link-meta-begin
@@ -253,18 +248,7 @@ fin2@run0:
 f9:
    SUBROUTINE
 
-   LDA   gs7+3
-   STA   __local_f9__7
-   LDA   gs7+4
-   STA   __local_f9__6
-   LDA   gs7+5
-   STA   __local_f9__5
-   LDA   gs7+6
-   STA   __local_f9__4
-   LDA   gs7+1
-   STA   __local_f9__3
    LDA   gs7+2
-   STA   __local_f9__2
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
@@ -273,17 +257,17 @@ f9:
 .sx_done@17:
    STA   __local_f9__1
    STA   __local_f9__0
-   LDA   __local_f9__7
+   LDA   gs7+3
    SEC
-   SBC   __local_f9__3
+   SBC   gs7+1
    STA   __local_f9__3
-   LDA   __local_f9__6
-   SBC   __local_f9__2
+   LDA   gs7+4
+   SBC   gs7+2
    STA   __local_f9__2
-   LDA   __local_f9__5
+   LDA   gs7+5
    SBC   __local_f9__1
    STA   __local_f9__1
-   LDA   __local_f9__4
+   LDA   gs7+6
    SBC   __local_f9__0
    STA   __local_f9__0
    LDA   #$00
@@ -358,21 +342,20 @@ main:
 .inc_done@0:
    LDA   __local_main__0
    STA   gs7+3
+   LDA   __local_main__3
+   STA   gs7+4
+   LDA   __local_main__2
+   STA   gs7+5
+   LDA   __local_main__0
    ORA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__1
    BEQ   .if_else@3
-   LDA   gs7+3
-   STA   __local_main__7
    LDA   #$00
+   STA   gs7+4
    LDY   #$00
-   STY   gs7+4
    STY   gs7+5
    STA   gs7+6
-   LDA   gs7+1
-   STA   __local_main__3
-   LDA   gs7+2
-   STA   __local_main__2
    LDA   z5
    BMI   .sx_neg@18
    TYA
@@ -381,11 +364,11 @@ main:
    LDA   #$FF
 .sx_done@19:
    STA   __local_main__0
-   LDA   __local_main__3
+   LDA   gs7+1
    SEC
    SBC   z5
    STA   __local_main__3
-   LDA   __local_main__2
+   LDA   gs7+2
    SBC   __local_main__0
    STA   __local_main__2
    BPL   .lb_skip@0
@@ -394,14 +377,14 @@ main:
    TYA
    JMP   .sx_done@21
 .if_else@3:
-   LDA   __local_main__0
+   LDA   gs7+3
    SEC
    SBC   #$81
    STA   __local_main__0
-   LDA   __local_main__3
+   LDA   gs7+4
    SBC   #$00
    STA   __local_main__3
-   LDA   __local_main__2
+   LDA   gs7+5
    SBC   #$00
    STA   __local_main__2
    BCS   .carry_inc@0
@@ -463,7 +446,7 @@ main:
 .sx_done@21:
    STA   __local_main__1
    STA   __local_main__0
-   LDA   __local_main__7
+   LDA   gs7+3
    CLC
    ADC   __local_main__3
    TAX

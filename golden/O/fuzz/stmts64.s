@@ -326,9 +326,9 @@ main:
    LDA   __local_main__l21_2
    SBC   #$00
    STA   __local_main__l21_2
-   BCS   .carry_inc@0
+   BCS   .sx_done@3
    DEC   __local_main__l21_3
-.carry_inc@0:
+.sx_done@3:
    LDA   __local_main__l21_0
    STA   gs7+3
    LDA   __local_main__l21_1
@@ -349,13 +349,12 @@ main:
    TAX
    TYA
    ADC   g2+1
-   TAY
    STA   g2+1
    TXA
    STA   g2
    EOR   g3
    STA   __zpabi_mix__v_0
-   TYA
+   LDA   g2+1
    EOR   g3+1
    STA   __zpabi_mix__v_1
    LDA   #$00
@@ -364,7 +363,7 @@ main:
 .if_end@5:
    LDA   __local_main__l21_0
    EOR   __local_main__4
-   ORA   __local_main__l21_1
+   ORA   gs7+4
    ORA   __local_main__l21_2
    ORA   __local_main__l21_3
    BEQ   .if_end@6

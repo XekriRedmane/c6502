@@ -7,7 +7,6 @@ gp6	EQU	$28
 g2	EQU	$2A
 @4.s14	EQU	$2E
 __zpabi_f8__p9_0	EQU	$80
-__local_main__1	EQU	$81
 __zpabi_f8__p9_1	EQU	$81
 __local_main__l18	EQU	$82
 __zpabi_f8__p9_2	EQU	$82
@@ -334,18 +333,18 @@ main:
    STA   gs5+3
    LDA   gs5+1
    ORA   #$81
-   STA   __local_main__1
    STA   gs5+1
    ORA   gs5+2
    BEQ   .if_end@0
-   LDA   #$00
-   STA   gs5+2
+   LDA   gs5+1
    LDY   #$00
-   STY   ga4+5
-   STA   ga4+6
-   STA   ga4+7
-   LDA   __local_main__1
+   STY   gs5+2
    STA   ga4+4
+   TYA
+   STA   ga4+5
+   STY   ga4+6
+   STA   ga4+7
+   LDA   ga4+4
    EOR   #$81
    STA   gs5+1
    AND   #$07

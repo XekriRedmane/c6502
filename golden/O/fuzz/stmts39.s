@@ -22,12 +22,10 @@ __local_main__l21	EQU	$88
 __local_main__4	EQU	$89
 __local_main__l23	EQU	$8A
 __local_f16__0	EQU	$8B
-__local_f16__1	EQU	$8C
 __local_f16__2	EQU	$8D
 __local_f16__4	EQU	$8F
 __local_f16__l18	EQU	$90
 __local_f16__l19	EQU	$91
-__local_f9__0	EQU	$93
 __local_mix__2	EQU	$95
 
 ; @zp-link-meta-begin
@@ -195,10 +193,9 @@ f9:
 
    LDA   gs6+3
    ORA   #$03
-   STA   __local_f9__0
    STA   gs6+3
    TYA
-   ORA   __local_f9__0
+   ORA   gs6+3
    AND   #$07
    CMP   #$02
    BEQ   .case@1
@@ -271,7 +268,6 @@ f16:
    RTS
 .f16@reach@0:
    LDA   gs6+3
-   STA   __local_f16__1
    ORA   gs6+4
    BNE   .lb_skip@0
    JMP   .if_else@6
@@ -319,7 +315,7 @@ f16:
    STA   __local_f16__l18
    JMP   .if_end@5
 .if_else@6:
-   LDA   __local_f16__1
+   LDA   gs6+3
    ADC   gs6+1
    PHA
    LDA   __local_f16__4
@@ -409,8 +405,6 @@ main:
    STA   __local_main__4
    LDA   #$FF
    STA   __local_main__l23
-   LDA   gs6+1
-   STA   __local_main__2
    LDX   #$01
    LDY   gs6+3
    TYA
@@ -419,7 +413,7 @@ main:
    LDY   z3
 .cond_end@10:
    JSR   main@run5
-   LDA   __local_main__2
+   LDA   gs6+1
    JSR   f9
    STA   __local_main__l23
    LDA   z4

@@ -10,6 +10,7 @@
 #include "passes/asm_context.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/call_writes.h"
 
 namespace c6502::passes {
 
@@ -33,6 +34,10 @@ struct MayAliasOptions {
   // `address_taken`.
   std::string_view local_prefix;
   const NameSet* address_taken = nullptr;
+  // The bytes the unit's functions may write when called, or null. With
+  // it, a direct call of a function that has a summary writes only the
+  // bytes its summary names, by the conventions in call_writes.h.
+  const CallWrites* call_writes = nullptr;
 };
 
 // Returns whether the two operands may name the same byte, which is

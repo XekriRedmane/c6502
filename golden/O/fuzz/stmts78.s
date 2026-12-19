@@ -300,8 +300,7 @@ main:
    LDX   #$00
    JSR   f9
    LDA   __local_main__l14
-   SEC
-   SBC   #$FF
+   LDA   #$01
    STA   __local_main__l14
    LDY   #$00
    LDA   (gp8),Y

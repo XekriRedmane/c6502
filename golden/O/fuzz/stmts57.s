@@ -367,11 +367,9 @@ f14:
    LDA   #$00
    STA   __local_f14__l18
    LDA   __local_f14__l18
-   STA   __local_f14__l18
    LDA   g1
    EOR   #$FF
    STA   g1
-   ORA   __local_f14__l18
    STA   gs8+3
    LDA   @8.s21
    AND   #$03

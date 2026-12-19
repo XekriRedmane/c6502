@@ -288,7 +288,7 @@ f15:
 .if_end@2:
    LDA   ga6
    CLC
-   ADC   __local_f15__l19
+   ADC   #$0F
    RTS
 
 main:

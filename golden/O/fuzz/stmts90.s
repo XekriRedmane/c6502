@@ -572,24 +572,15 @@ main:
    STA   __local_main__l32+2
    STA   __local_main__l32+3
    LDA   __local_main__l30
-   STA   __local_main__2
    LDA   __local_main__3
-   STA   __local_main__0
-   LDA   #$00
-   SEC
-   SBC   __local_main__2
-   STA   __local_main__1
-   LDA   __local_main__2
-   SBC   __local_main__0
-   LDX   __local_main__1
-   STX   __local_main__l30
+   CLC
+   EOR   #$FF
+   ADC   #$03
+   LDY   #$FD
+   STY   __local_main__l30
    STA   __local_main__3
-   LDA   __local_main__1
-   AND   #$07
-   CMP   #$03
-   BEQ   .switch@19_break
-   LDA   g1
    SEC
+   LDA   g1
    SBC   #$FF
    TAY
    LDA   g1+1
@@ -610,7 +601,6 @@ main:
    STA   __local_main__l30
    LDA   HARGS+9
    STA   __local_main__3
-.switch@19_break:
    LDY   #$01
    LDA   (gp8),Y
    DEY

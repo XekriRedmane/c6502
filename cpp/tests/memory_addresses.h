@@ -96,6 +96,12 @@ inline constexpr const char* kFrameApartFromArgs =
 inline constexpr const char* kNoPointerIntoScratch =
     "no pointer points into the register allocator's pool or at the runtime's bytes";
 inline constexpr const char* kNoPointerIntoPageOne = "no pointer points into page 1";
+// The convention by which a volatile `Mov` keeps the facts about an
+// operand that names a byte of a pseudo, the frame, the soft stack, or
+// a zero-page slot, which a non-volatile access of its function names
+// (known_state.h).
+inline constexpr const char* kNamedPlainIsOrdinary =
+    "a byte of the compiler's own that a non-volatile access of the function names belongs to no volatile object";
 
 // Returns the convention that keeps two byte operands apart when their
 // addresses can be equal, or null when none does.

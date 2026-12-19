@@ -12,6 +12,7 @@
 
 #include "errors.h"
 #include "passes/asm_operands.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -761,8 +762,44 @@ void add_mov(KnownState& out, const ir::Mov& m, const Effects& e, const KnownSta
   }
 }
 
-// Adds what the code of a `Mov` that isn't volatile writes to memory or
-// loads from it, after the facts it may change are gone from `out`.
+// Returns whether `op` names a byte of a pseudo, of the frame or the
+// soft stack, or of a zero-page slot, which hold the program's automatic
+// objects and the compiler's temporaries and are never a device's
+// register.
+bool compiler_owned(const ir::Type_operand& op) {
+  if (isa<ir::Pseudo, ir::Frame, ir::Stack>(op)) {
+    return true;
+  }
+  const auto* d = as<ir::Data>(op);
+  return d != nullptr && !slot_owner_prefix(d->name).empty();
+}
+
+// Returns whether `options.plain` lists the byte `op` names.
+bool plain(const ir::Type_operand& op, const KnownStateOptions& options) {
+  if (options.plain == nullptr) {
+    return false;
+  }
+  const std::optional<MemLoc> loc = fact_loc(op);
+  return loc && std::find(options.plain->begin(), options.plain->end(), *loc) != options.plain->end();
+}
+
+// Forgets the facts about every byte that the volatile `m` may reach
+// through an operand that names no byte of `options.plain`.
+void forget_volatile(KnownState& s, const ir::Mov& m, const StateNames& names,
+                     const KnownStateOptions& options) {
+  for (const ir::Type_operand* op : {&m.src, &m.dst}) {
+    if (!plain(*op, options)) {
+      std::erase_if(s.mem, [&](const MemFact& f) {
+        return may_alias(names.loc(f.loc), *op, *options.ctx, options.alias);
+      });
+    }
+  }
+}
+
+// Adds what the code of a `Mov` writes to memory or loads from it, after
+// the facts it may change are gone from `out`. For a volatile `Mov`,
+// `forget_volatile` then takes away the facts about the bytes the
+// access may reach.
 void add_mov_memory(KnownState& out, const ir::Mov& m, const Effects& e, const MemEffects& me,
                     StateNames& names, const KnownStateOptions& o) {
   if (m.src == m.dst) {
@@ -1106,19 +1143,24 @@ KnownState transfer(const ir::Type_instruction& instr, const Effects& e, const M
   switch (kind) {
     case K::Mov: {
       const auto& m = std::get<ir::Mov>(instr);
-      add_mov(out, m, e, s, names);
       if (options.ctx == nullptr) {
+        add_mov(out, m, e, s, names);
         break;
       }
-      if (m.is_volatile) {
-        for (const ir::Type_operand* op : {&m.src, &m.dst}) {
-          std::erase_if(out.mem, [&](const MemFact& f) {
-            return may_alias(names.loc(f.loc), *op, *options.ctx, options.alias);
-          });
-        }
-      } else {
+      if (!m.is_volatile) {
+        add_mov(out, m, e, s, names);
         add_mov_memory(out, m, e, me, names, options);
+        break;
       }
+      // The facts about the bytes the access may reach go before the
+      // move, so that the byte it reads has a value no fact gives, and
+      // after it, since the byte can change again.
+      KnownState fresh = s;
+      forget_volatile(fresh, m, names, options);
+      forget_volatile(out, m, names, options);
+      add_mov(out, m, e, fresh, names);
+      add_mov_memory(out, m, e, me, names, options);
+      forget_volatile(out, m, names, options);
       break;
     }
     case K::LoadAddress:
@@ -1363,6 +1405,31 @@ KnownStateAnalysis::KnownStateAnalysis(Instrs instrs, KnownStateOptions options)
     if (options_.ctx != nullptr) {
       memory_[i] = memory_effects(instrs[i]);
     }
+  }
+  const bool any_volatile = std::any_of(instrs.begin(), instrs.end(), [](const ir::Type_instruction& ins) {
+    const auto* m = as<ir::Mov>(ins);
+    return m != nullptr && m->is_volatile;
+  });
+  if (options_.ctx != nullptr && options_.plain == nullptr && any_volatile) {
+    auto plain = std::make_shared<std::vector<MemLoc>>();
+    for (std::size_t i = 0; i < n; ++i) {
+      if (const auto* m = as<ir::Mov>(instrs[i]); m != nullptr && m->is_volatile) {
+        continue;
+      }
+      for (const auto* locs : {&memory_[i].reads, &memory_[i].writes}) {
+        for (const MemLoc& l : *locs) {
+          if (l.kind != MemLoc::Kind::kOperand || !compiler_owned(l.op)) {
+            continue;
+          }
+          if (const std::optional<MemLoc> loc = fact_loc(l.op);
+              loc && std::find(plain->begin(), plain->end(), *loc) == plain->end()) {
+            plain->push_back(*loc);
+          }
+        }
+      }
+    }
+    plain_ = std::move(plain);
+    options_.plain = plain_.get();
   }
   const LabelMap labels(instrs);
   // The labels that a jump table or an operand names, which control can

@@ -272,15 +272,16 @@ f12:
    STA   __local_f12__7
    CPX   #$03
    BCS   .loop@1_break
-   LDA   #$FF
-   ORA   __local_f12__l15
-   AND   #$07
-   CMP   #$05
-   BNE   .default@4
-   INC   g1
-   BNE   .switch@2_break
-   INC   g1+1
-   JMP   .switch@2_break
+   SEC
+   LDA   #$00
+   SBC   g2
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   SBC   g2+1
+   STA   __zpabi_mix__v_1
+   BMI   .sx_neg@5
+   LDA   #$00
+   BEQ   .sx_done@6
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
@@ -307,22 +308,10 @@ f12:
    LDA   g1
    ORA   ga5
    RTS
-.default@4:
-   SEC
-   LDA   #$00
-   SBC   g2
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   SBC   g2+1
-   STA   __zpabi_mix__v_1
-   BMI   .sx_neg@5
-   LDA   #$00
-   BEQ   .sx_done@6
 .sx_neg@5:
    LDA   #$FF
 .sx_done@6:
    JSR   f7@run1
-.switch@2_break:
    INC   g2
    BNE   .inc_done@1
    INC   g2+1

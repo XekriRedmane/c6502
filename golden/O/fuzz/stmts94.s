@@ -333,17 +333,9 @@ f17:
    JSR   fin0@run0
    INC   gs7+1
    LDA   __local_f17__l18
-   STA   __local_f17__0
    LDA   __local_f17__2
-   STA   __local_f17__1
-   LDA   __local_f17__0
-   BNE   .carry_inc@1
-   DEC   __local_f17__1
-.carry_inc@1:
-   DEC   __local_f17__0
-   LDA   __local_f17__0
-   STA   __local_f17__l18
-   LDA   __local_f17__1
+   LDY   #$FE
+   STY   __local_f17__l18
    STA   __local_f17__2
    LDA   #$FF
    STA   gs7+1

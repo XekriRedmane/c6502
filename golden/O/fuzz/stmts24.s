@@ -433,7 +433,6 @@ main:
    BEQ   .cond_end@1
 .cond_else@0:
    LDA   __local_main__i15
-   STA   __local_main__i15
    BPL   .xjump@0
    LDA   #$FF
 .cond_end@1:

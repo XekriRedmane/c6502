@@ -14,12 +14,9 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__2	EQU	$88
 __local_main__l21	EQU	$8A
 __local_main__4	EQU	$8B
-__local_f11__0	EQU	$8C
-__local_f11__1	EQU	$8D
 __local_f11__l17	EQU	$8E
 __local_f11__l16	EQU	$8F
 __local_f11__2	EQU	$90
-__local_f11__p12_1	EQU	$91
 __local_f11__p12_0	EQU	$92
 __local_f11__l18	EQU	$94
 __local_f6__4	EQU	$9D
@@ -287,7 +284,6 @@ f11:
    SUBROUTINE
 
    STA   __local_f11__p12_0
-   STX   __local_f11__p12_1
    LDA   #$FF
    STA   __local_f11__l16
    STA   __local_f11__2
@@ -301,43 +297,18 @@ f11:
    STA   __local_f11__l18+3
    STA   __local_f11__l18+4
    LDA   __local_f11__l16
-   LDX   __local_f11__2
-   STX   __local_f11__1
-   CLC
-   ADC   #$05
-   STA   __local_f11__0
-   BCC   .carry_inc@1
-   INC   __local_f11__1
-.carry_inc@1:
+   LDA   __local_f11__2
+   LDA   #$04
    STA   __local_f11__l16
-   LDA   __local_f11__1
-   STA   __local_f11__2
-   LDA   __local_f11__0
-   AND   #$07
-   CMP   #$02
-   BEQ   .switch@4_break
-   LDA   __local_f11__l17
-   ASL
-   ASL
-   ASL
-   ASL
-   ASL
-   STA   __local_f11__1
-   STA   __local_f11__l17
-   BMI   .sx_neg@2
    LDA   #$00
-   BEQ   .sx_done@3
-.sx_neg@2:
-   LDA   #$FF
-.sx_done@3:
-   TAY
-   LDA   __local_f11__1
+   STA   __local_f11__2
+   LDA   __local_f11__l17
+   LDA   #$80
+   STA   __local_f11__l17
    ORA   __local_f11__p12_0
    STA   __zpabi_mix__v_0
-   TYA
-   ORA   __local_f11__p12_1
+   LDA   #$FF
    JSR   f6@run1
-.switch@4_break:
    LDX   #>__local_f11__l18
    LDA   #<__local_f11__l18
    JSR   f6

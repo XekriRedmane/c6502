@@ -16,14 +16,24 @@
 // every instruction form, for every starting state that satisfies the
 // facts before it and the conventions the alias query takes.
 //
-// A volatile access makes no fact, and the analysis forgets every fact
-// about a byte that a volatile access may reach, since such a byte can
-// change between two accesses.
+// A volatile access can find a byte changed since the last access, so
+// the analysis forgets every fact about a byte that a volatile `Mov`
+// may reach, before the move and after it. The move then makes the
+// facts a non-volatile one makes about its other operand and the
+// registers. The `is_volatile` bit doesn't say which operand is
+// volatile, which may be a `register volatile` variable in Y or one byte
+// of a move between two bytes of memory. The analysis takes an operand
+// to be ordinary memory when it's a byte of a pseudo, the frame, the soft
+// stack, or a zero-page slot, and a non-volatile access of the function
+// names it. Those bytes hold automatic objects and temporaries, never a
+// device's register, and the compiler marks every access of a volatile
+// one.
 #pragma once
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <vector>
 
@@ -206,6 +216,11 @@ struct KnownStateOptions {
   // followed.
   const AsmContext* ctx = nullptr;
   MayAliasOptions alias;
+  // The locations (`fact_loc`) of the bytes that a volatile `Mov` treats
+  // as ordinary memory, as the comment at the top describes. Null treats
+  // every byte a volatile `Mov` names as volatile. `KnownStateAnalysis`
+  // fills it in from the function's instructions.
+  const std::vector<MemLoc>* plain = nullptr;
 };
 
 // Returns the location a fact about the byte that `op` names has, or
@@ -300,6 +315,8 @@ class KnownStateAnalysis {
  private:
   Instrs instrs_;
   KnownStateOptions options_;
+  // The list `options_.plain` points at when the analysis made it.
+  std::shared_ptr<const std::vector<MemLoc>> plain_;
   mutable StateNames names_;
   std::vector<Effects> effects_;
   std::vector<MemEffects> memory_;

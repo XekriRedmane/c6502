@@ -27,8 +27,6 @@ __zpabi_mix__v_2	EQU	$90
 __zpabi_mix__v_3	EQU	$91
 __local_main__1	EQU	$93
 __local_main__i31	EQU	$96
-__local_f22__0	EQU	$97
-__local_f22__1	EQU	$98
 __local_f22__l25	EQU	$99
 __local_f22__2	EQU	$9A
 __local_f22__l26	EQU	$9C
@@ -399,16 +397,10 @@ f22:
    STA   __local_f22__l26+6
    STA   __local_f22__l26+7
    LDA   __local_f22__l25
-   STA   __local_f22__0
    LDA   __local_f22__2
-   STA   __local_f22__1
-   INC   __local_f22__0
-   BNE   .inc_done@0
-   INC   __local_f22__1
-.inc_done@0:
-   LDA   __local_f22__0
+   LDA   #$80
    STA   __local_f22__l25
-   LDA   __local_f22__1
+   LDA   #$00
    STA   __local_f22__2
    LDA   z4
    STA   HARGS

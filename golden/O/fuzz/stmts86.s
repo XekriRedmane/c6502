@@ -35,7 +35,6 @@ __zpabi_f10__pp13_1	EQU	$8B
 __zpabi_f27__p30_5	EQU	$8B
 __local_f10__l15	EQU	$8C
 __zpabi_f27__p30_6	EQU	$8C
-__local_f10__0	EQU	$8D
 __zpabi_f27__p30_7	EQU	$8D
 __local_f10__l16	EQU	$8E
 __zpabi_f27__pp31_0	EQU	$8E
@@ -227,15 +226,9 @@ f10:
    SBC   #$01
    STA   (gp8),Y
    LDA   __local_f10__l16
-   LDX   __local_f10__1
-   STX   __local_f10__0
-   CLC
-   ADC   #$03
-   BCC   .carry_inc@0
-   INC   __local_f10__0
-.carry_inc@0:
-   STA   __local_f10__l16
-   LDA   __local_f10__0
+   LDA   __local_f10__1
+   LDY   #$0C
+   STY   __local_f10__l16
    STA   __local_f10__1
    LDA   gs7+1
    BMI   .sx_neg@4

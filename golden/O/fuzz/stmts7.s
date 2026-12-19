@@ -270,8 +270,7 @@ f15:
    LDA   #$00
    STA   g2+1
    LDA   __local_f15__l18
-   SEC
-   SBC   #$01
+   LDA   #$02
    STA   __local_f15__l18
    SEC
    LDA   #$00

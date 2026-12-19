@@ -427,7 +427,7 @@ f20:
    STA   __local_f20__3
    DEC   gs7+3
    TYA
-   ORA   __local_f20__l22
+   ORA   gs7+1
    ORA   __local_f20__1
    ORA   __local_f20__0
    ORA   __local_f20__3

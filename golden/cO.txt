@@ -15525,10 +15525,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 5d4a341f0f7be9dbaa0b4b6fe68b3f38bf0eba456d23bfea6071302fe741a9b8 5012
-file prog_t sha256 41593352bef5b6b75408e84c5a94eaeba7ae3666d46fe89ce428175e629641cf 6728
+file prog sha256 16381a42b4cd778e2b990c269e73390264f838e7b85b67f5458e8e60388da921 5012
+file prog_t sha256 99077e8291bfe939459c492639892b9e6aefc8dc2c36e829d8e738e3eda5f860 6732
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3c270807cca51c87fcfd900c8354d6b2cc919e26a4d1663b872ad4513d79bae8 18640
+file unit.o sha256 a4c15bba5dd8d0c0604fd37bccd6420288841dd0d82cb14106df6e64dd518a41 18632
 end
 job golden/fuzz/stmts98.c
 run ["c6502", "golden/fuzz/stmts98.c", "-c", "-O", "-o", "unit.o"]

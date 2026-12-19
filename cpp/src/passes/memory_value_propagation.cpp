@@ -322,14 +322,11 @@ void gone(const ir::Type_operand& op, Ctx& ctx) {
 }
 
 // Returns what a read of `op` in the state `s` may read in its place.
-// `indexed` allows an `abs,X` / `abs,Y` element. With `held`, the
-// register the read loads already holds the byte, and only a constant
-// may take the byte's place, since `redundant_load` drops the load and
-// a load of another byte could stay. Only a read of zero page is
-// rewritten, and `mem_const_prop` replaces the reads of other bytes that
-// hold an immediate.
+// `indexed` allows an `abs,X` / `abs,Y` element. Only a read of zero
+// page is rewritten, and `mem_const_prop` replaces the reads of other
+// bytes that hold an immediate.
 std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const KnownState& s, Ctx& ctx,
-                                            bool indexed, bool held) {
+                                            bool indexed) {
   if (!zp_addr(op, ctx.zp_addrs)) {
     return std::nullopt;
   }
@@ -337,13 +334,6 @@ std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const Kn
   if (v.value) {
     gone(op, ctx);
     return v.value;
-  }
-  // The load stays a read of the slot, which keeps the slot's stores in
-  // `allowed_slot_reads`. `redundant_load` drops the load only while the
-  // code shows the register mirroring the slot, and a rewrite of an
-  // earlier read may remove that copy.
-  if (held) {
-    return std::nullopt;
   }
   // An element of a zero-page array costs what the zero-page byte does,
   // so any zero-page byte that copies one reads the element. The read
@@ -525,8 +515,7 @@ void rewrite_instr(ir::Type_instruction& instr, const KnownState& s, Ctx& ctx) {
       return;
     }
     const auto* r = as<ir::Reg>(mov->dst);
-    const bool held = r != nullptr && ctx.known.holds(s, loc_of(r->reg), mov->src);
-    auto src = rewrite_src(mov->src, s, ctx, true, held);
+    auto src = rewrite_src(mov->src, s, ctx, true);
     if (!src) {
       return;
     }
@@ -539,7 +528,7 @@ void rewrite_instr(ir::Type_instruction& instr, const KnownState& s, Ctx& ctx) {
     mov->src = std::move(*src);
     return;
   }
-  rewrite_reads(instr, [&](const ir::Type_operand& op) { return rewrite_src(op, s, ctx, false, false); }, true);
+  rewrite_reads(instr, [&](const ir::Type_operand& op) { return rewrite_src(op, s, ctx, false); }, true);
 }
 
 class Webs {

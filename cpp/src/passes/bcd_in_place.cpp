@@ -150,7 +150,11 @@ class Folder {
 
   // Folds the store of the slot in `dst` into the chain, moving it up past
   // the instructions between them. With none between, A holds the sum
-  // after either form, and otherwise A has to be dead after the store.
+  // after either form. Where N and Z are live after the store, or A is
+  // and instructions come between, a load of the memory takes the place
+  // of the copy, which leaves the sum in A and sets N and Z from it as
+  // the load of the slot did. The flags that the chain leaves in decimal
+  // mode aren't the sum's.
   bool fold_dst(std::size_t i, const ir::DecimalArith& d) {
     const Instructions& instrs = fn_.instructions;
     const ir::Type_operand& slot = d.dst[0];
@@ -177,13 +181,18 @@ class Folder {
       }
     }
     const std::size_t after = copy->last + 1;
-    if (!flags_dead_at(instrs, after) || (j > i + 1 && !a_dead_at(instrs, after)) ||
-        !dead_after(copy->last, slot)) {
+    if (!dead_after(copy->last, slot)) {
       return false;
     }
+    const bool reload = !flags_dead_at(instrs, after) || (j > i + 1 && !a_dead_at(instrs, after));
+    const ir::Type_operand mem = copy->mem;
     ir::DecimalArith out = d;
-    out.dst[0] = copy->mem;
+    out.dst[0] = mem;
     replace(i, std::move(out), *copy);
+    if (reload) {
+      fn_.instructions.insert(fn_.instructions.begin() + static_cast<std::ptrdiff_t>(copy->first),
+                              ir::Mov{.src = mem, .dst = ir::Reg{.reg = ir::A{}}});
+    }
     return true;
   }
 

@@ -1,5 +1,6 @@
 // Tests where `apply_jump_tables` starts a table, the largest case
-// value it takes, and how it halves case values that are all even.
+// value it takes, how it halves case values that are all even, and what
+// it does where a case or the default reads A.
 #include <string>
 
 #include "asm_text.h"
@@ -28,6 +29,24 @@ std::string switch_of(int first, int step = 1, int count = 9) {
 std::string run(int first, int step = 1, int count = 9) {
   return instructions(
       c6502::passes::apply_jump_tables(program(switch_of(first, step, count))));
+}
+
+// A switch on `n` of the cases 0 to 8, each storing its value, where
+// case 3 stores A, which holds 3 there, and a default that stores A too
+// when `default_reads_a`. Only one case reads A, since an `LDA #k` at
+// every case would make the table 12 bytes longer than the chain.
+std::string storing_a(bool default_reads_a) {
+  std::string chain = R"(Mov(Data("n" 0) Reg(A) false) )";
+  std::string cases;
+  for (int k = 0; k < 9; ++k) {
+    const std::string v = std::to_string(k);
+    chain += "Compare(Reg(A) Imm(" + v + ")) Branch(EQ \".c" + v + "\") ";
+    const std::string src = k == 3 ? "Reg(A)" : "Imm(" + v + ")";
+    cases += "Label(\".c" + v + "\") Mov(" + src + R"( Data("m" 0) false) Return(false false false false) )";
+  }
+  const std::string def = default_reads_a ? R"(Mov(Reg(A) Data("m" 0) false) )" : "";
+  return instructions(c6502::passes::apply_jump_tables(program(
+      chain + R"(Jump(".def" []) )" + cases + R"(Label(".def") )" + def + "Return(false false false false)")));
 }
 
 }  // namespace
@@ -72,4 +91,17 @@ TEST_CASE("jump_tables takes even case values above 127, and bounds the table by
                  "Compare(Reg(A) Imm(153))\nBranch(CS \".def\")\n"
                  "LogicalShiftRight(Reg(A))\nBranch(CS \".def\")\n") != std::string::npos);
   CHECK(out.find(R"(JumpTable(".jtab@0" "Y" 65 [".c130" ".c132")") != std::string::npos);
+}
+
+// The table enters a case with A holding the index, so a case that reads
+// A gets back the value the chain's `CMP #k; BEQ` showed A to hold.
+TEST_CASE("jump_tables loads A with the case's value at a case that reads A") {
+  const std::string out = storing_a(false);
+  CHECK(out.find("JumpTable") != std::string::npos);
+  CHECK(out.find("Label(\".c3\")\nMov(Imm(3) Reg(A) false)\nMov(Reg(A) Data(\"m\" 0) false)") !=
+        std::string::npos);
+}
+
+TEST_CASE("jump_tables leaves a switch whose default reads A") {
+  CHECK(storing_a(true).find("JumpTable") == std::string::npos);
 }

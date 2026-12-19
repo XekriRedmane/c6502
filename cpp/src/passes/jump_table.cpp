@@ -12,6 +12,7 @@
 #include "builtin_functions.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/known_state.h"
 #include "passes/label_numbers.h"
 #include "rtlib/helpers.h"
 
@@ -90,6 +91,24 @@ std::vector<Case> chain_at(const Instructions& instrs, std::size_t i,
   }
   length = i - start;
   return pairs;
+}
+
+// Where a table's target begins, given as the first of the labels in
+// front of it and the first instruction after those labels.
+struct Place {
+  std::size_t first_label = 0;
+  std::size_t code = 0;
+};
+
+Place place_of(const Instructions& instrs, std::size_t at) {
+  Place p{.first_label = at, .code = at};
+  while (p.first_label > 0 && isa<ir::Label>(instrs[p.first_label - 1])) {
+    p.first_label -= 1;
+  }
+  while (p.code < instrs.size() && isa<ir::Label>(instrs[p.code])) {
+    p.code += 1;
+  }
+  return p;
 }
 
 // The bytes a case's `JSR f; JMP end` takes, which is the most that
@@ -173,11 +192,36 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
     places.push_back(static_cast<std::size_t>(at));
   }
   places.push_back(default_at);
-  for (const std::size_t p : places) {
-    if (!(a_dead_at(instrs, labels, p) && flags_dead_at(instrs, labels, p) &&
-          c_dead_at(instrs, labels, p))) {
+  // A case that reads A, which holds the case's value on every way into
+  // it, gets an `LDA #value` after its labels, since the table enters it
+  // with A holding the index. Earlier passes drop that load where the
+  // `CMP #value; BEQ` of the chain shows A's value.
+  std::optional<KnownStateAnalysis> known;
+  std::map<std::size_t, asdl::Int> loads;
+  for (std::size_t k = 0; k < places.size(); ++k) {
+    const std::size_t p = places[k];
+    if (!(flags_dead_at(instrs, labels, p) && c_dead_at(instrs, labels, p))) {
       return std::nullopt;
     }
+    if (a_dead_at(instrs, labels, p)) {
+      continue;
+    }
+    if (k == pairs.size()) {
+      return std::nullopt;
+    }
+    if (!known) {
+      known.emplace(instrs);
+    }
+    const std::size_t code_at = place_of(instrs, p).code;
+    if (code_at >= instrs.size() ||
+        known->constant(known->before(code_at), kLocA) != std::optional<int>(static_cast<int>(pairs[k].key))) {
+      return std::nullopt;
+    }
+    loads[code_at] = pairs[k].key;
+  }
+  excess += asdl::Int(2 * static_cast<long>(loads.size()));
+  if (excess >= asdl::Int(kStubBytes * static_cast<long>(pairs.size()))) {
+    return std::nullopt;
   }
   std::string index;
   if (std::all_of(places.begin(), places.end(), [&](std::size_t p) {
@@ -234,9 +278,18 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
   if (i > 0 && has_zero && tests_a(instrs[i - 1])) {
     i -= 1;
   }
-  Instructions out(instrs.begin(), instrs.begin() + static_cast<long>(i));
-  out.insert(out.end(), code.begin(), code.end());
-  out.insert(out.end(), instrs.begin() + static_cast<long>(rest), instrs.end());
+  Instructions out;
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (k == i) {
+      out.insert(out.end(), code.begin(), code.end());
+      k = rest - 1;
+      continue;
+    }
+    if (const auto it = loads.find(k); it != loads.end()) {
+      out.push_back(ir::Mov{.src = ir::Imm{.value = it->second}, .dst = reg_a});
+    }
+    out.push_back(instrs[k]);
+  }
   return out;
 }
 
@@ -278,24 +331,6 @@ std::map<std::string, int> references(const Instructions& instrs, std::size_t sk
     }
   }
   return out;
-}
-
-// Where a table's target begins, given as the first of the labels in
-// front of it and the first instruction after those labels.
-struct Place {
-  std::size_t first_label = 0;
-  std::size_t code = 0;
-};
-
-Place place_of(const Instructions& instrs, std::size_t at) {
-  Place p{.first_label = at, .code = at};
-  while (p.first_label > 0 && isa<ir::Label>(instrs[p.first_label - 1])) {
-    p.first_label -= 1;
-  }
-  while (p.code < instrs.size() && isa<ir::Label>(instrs[p.code])) {
-    p.code += 1;
-  }
-  return p;
 }
 
 // Returns whether only the table names the labels at `p` and no

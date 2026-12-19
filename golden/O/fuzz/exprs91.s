@@ -252,17 +252,13 @@ check:
    LDA   HARGS+13
    BNE   .jcmp_skip@3
    LDA   HARGS+12
+   LDX   #$00
    CMP   #$09
-   BNE   .jcmp_skip@3
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@14
 .jcmp_skip@3:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@14:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   v2
    EOR   v5
    TAY
@@ -372,7 +368,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@25:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

@@ -356,14 +356,12 @@ subscript_function_result:
    JSR   get_array
    STA   __local_subscript_function_result__0
    STX   __local_subscript_function_result__1
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$01
    LDY   #$04
    STA   (__local_subscript_function_result__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_subscript_function_result__0),Y
    JSR   get_array
    STA   __local_subscript_function_result__2
    STX   __local_subscript_function_result__3

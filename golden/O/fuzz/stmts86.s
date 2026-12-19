@@ -57,12 +57,9 @@ __local_f18__i25	EQU	$97
 __local_f27__3	EQU	$97
 __local_main__2	EQU	$97
 __local_f18__l22	EQU	$98
-__local_f27__4	EQU	$98
 __local_main__l39	EQU	$98
 __local_f18__2	EQU	$99
-__local_f27__5	EQU	$99
 __local_f18__l23	EQU	$9A
-__local_f27__6	EQU	$9A
 __local_mix__2	EQU	$9E
 
 ; @zp-link-meta-begin
@@ -248,8 +245,9 @@ f10:
    LDA   #$FF
 .sx_done@5:
    STA   HARGS+17
-   LDX   gs7+1
-   STX   HARGS+16
+   LDA   gs7+1
+   STA   HARGS+16
+   LDA   HARGS+17
    AND   #$01
    STA   HARGS+18
    LDA   #$00
@@ -338,7 +336,7 @@ f18:
    LDX   gs7+2
    JMP   .cond_end@2
 .cond_else@1:
-   LDX   __local_f18__i25
+   TAX
 .cond_end@2:
    TXA
    AND   #$07
@@ -354,7 +352,6 @@ f18:
    LDA   @11.s24+1
    ADC   #$00
    BNE   .thread@0
-   LDA   __local_f18__i25
    CMP   __zpabi_mix__v_0
    BEQ   .cmp_true@6
 .thread@0:
@@ -443,12 +440,6 @@ f27:
    LDA   (gp9),Y
    EOR   #$FF
    JSR   fin0@run2
-   LDA   gs7+2
-   STA   __local_f27__6
-   LDA   gs7+3
-   STA   __local_f27__5
-   LDA   gs7+4
-   STA   __local_f27__4
    LDA   g1
    BMI   .sx_neg@10
    LDA   #$00
@@ -479,22 +470,19 @@ f27:
    DEC   __local_f27__1
 .carry_inc@1:
    LDA   __local_f27__0
-   CMP   __local_f27__6
+   CMP   gs7+2
    LDA   __local_f27__3
-   SBC   __local_f27__5
+   SBC   gs7+3
    LDA   __local_f27__2
-   SBC   __local_f27__4
+   SBC   gs7+4
    LDA   __local_f27__1
    SBC   #$00
    BVC   .jcmp_novf@14
    EOR   #$80
 .jcmp_novf@14:
-   BPL   .vthread@0
-   LDA   g1
-   ASL
-   ASL
-   STA   __local_f27__2
-   STA   g1
+   BPL   .lnot_end@18
+   ASL   g1
+   ASL   g1
    BMI   .sx_neg@15
    LDA   #$00
    BEQ   .sx_done@16
@@ -502,8 +490,9 @@ f27:
    LDA   #$FF
 .sx_done@16:
    STA   gs7+3
-   LDX   __local_f27__2
-   STX   gs7+2
+   LDA   g1
+   STA   gs7+2
+   LDA   gs7+3
    AND   #$01
    STA   gs7+4
    LDA   z5
@@ -528,9 +517,9 @@ f27:
    ORA   #$01
    LDX   #$00
    RTS
-.vthread@0:
-   LDA   #$00
-   TAX
+.lnot_end@18:
+   LDX   #$00
+   TXA
    RTS
 
 main:

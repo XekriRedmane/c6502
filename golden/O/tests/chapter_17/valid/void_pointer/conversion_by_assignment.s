@@ -232,13 +232,11 @@ main:
    JSR   main@run0
    STA   __local_main__2
    STX   __local_main__3
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$FF
    LDY   #$00
    STA   (__local_main__2),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_main__2),Y
    LDA   __local_main__2
    LDY   #$FF
    JSR   check_char_ptr_argument
@@ -394,7 +392,11 @@ main:
    LDA   #$00
    STA   __local_main__some_other_ptr
    STA   __local_main__some_other_ptr+1
-   ORA   #$00
+   ORA   #>__local_main__some_other_ptr
+   BEQ   .if_end@11
+   LDX   #$00
+   LDA   #$08
+   RTS
 .if_end@11:
    LDX   __local_main__long_ptr_array_5
    LDA   __local_main__long_ptr_array_4

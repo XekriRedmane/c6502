@@ -75,11 +75,9 @@ return_in_mem:
    TXA
    ADC   globl2+9
    STA   globl2+9
-   JSR   return_in_mem@run0
    LDA   globl2+13
-   ROL
    JSR   return_in_mem@run0
-   ROL
+   JSR   return_in_mem@run0
    STA   globl2+13
    LDX   #$0E
 .copy@0:
@@ -98,6 +96,7 @@ return_in_mem@run0:
    ASL   globl2+10
    ROL   globl2+11
    ROL   globl2+12
+   ROL
    RTS
 
 main:

@@ -332,17 +332,13 @@ check:
    CMP   #$46
    BNE   .jcmp_skip@7
    LDA   __local_check__fail_1
+   LDX   #$00
    CMP   #$8A
-   BNE   .jcmp_skip@7
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .jcmp_skip@7:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@12:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   __zpabi_check__v4_0
    ORA   __local_check__v5
    STA   HARGS+4
@@ -465,13 +461,12 @@ check:
    LDA   #$00
    ROL
    EOR   __local_check__v5
-   LDY   #$00
    CMP   __local_check__5
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v2_1
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v2_2
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v2_3
    BCC   .if_end@25
    LDA   __local_check__fail_0
@@ -485,23 +480,22 @@ check:
    STA   __local_check__fail_0
 .if_end@26:
    LDA   __local_check__v0
+   LDX   #$00
    CMP   __local_check__v5
-   BNE   .cmp_true@15
-   TYA
    BEQ   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@16:
-   STA   __local_check__1
+   STX   __local_check__1
    LDA   #$06
    CMP   __zpabi_check__v4_0
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_1
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_2
-   TYA
+   LDA   #$00
    SBC   __zpabi_check__v4_3
-   TYA
+   LDA   #$00
    ROL
    AND   __local_check__1
    TAY
@@ -514,7 +508,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@29:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

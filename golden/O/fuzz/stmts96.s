@@ -502,14 +502,13 @@ main:
    LDA   gs4+2
    SEC
    SBC   #$5A
-   STA   __zpabi_mix__v_1
    BCS   .carry_inc@3
    DEC   __zpabi_mix__v_0
 .carry_inc@3:
    STA   gs4+2
    LDA   __zpabi_mix__v_0
    STA   gs4+3
-   ORA   __zpabi_mix__v_1
+   ORA   gs4+2
    BEQ   .if_else@11
    LDX   #>__local_main__l27
    LDA   #<__local_main__l27
@@ -523,8 +522,9 @@ main:
    JSR   fin0@run0
 .if_end@10:
    LDA   #$00
-   STA   __local_main__l27
-   STA   ga3+6
+   LDY   #$00
+   STY   __local_main__l27
+   STY   ga3+6
    STA   ga3+7
    JSR   fin0
    JSR   fin1

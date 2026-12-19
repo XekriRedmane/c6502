@@ -28,7 +28,6 @@ __local_f0__pc	EQU	$9C
 __local_f0__pp	EQU	$9D
 __local_f0__3	EQU	$9E
 __local_f0__4	EQU	$9F
-__local_f0__5	EQU	$A0
 __local_f0__6	EQU	$A1
 __local_f0__7	EQU	$A2
 __local_f0__8	EQU	$A3
@@ -195,15 +194,11 @@ f0:
    LDA   #$01
    BNE   .cond_end@11
 .and_false@12:
-   STA   __local_f0__6
-   BEQ   .sink@0
+   BEQ   .cond_end@11
 .cond_else@10:
    LDA   #$07
 .cond_end@11:
    STA   __local_f0__6
-   LDA   #$00
-.sink@0:
-   STA   __local_f0__5
    PHP
    SEI
    LDA   __zpabi_f0__p1_0
@@ -296,11 +291,9 @@ f0:
    LDA   __zpabi_f3__p3_1
    CLC
    ADC   __local_f0__6
-   STA   __zpabi_f3__p3_1
-   LDA   __zpabi_f3__p3_0
-   ADC   __local_f0__5
-   STA   __zpabi_f3__p3_0
-   LDA   __zpabi_f3__p3_1
+   BCC   .carry_inc@1
+   INC   __zpabi_f3__p3_0
+.carry_inc@1:
    EOR   __local_f0__2
    CLC
    ADC   g1

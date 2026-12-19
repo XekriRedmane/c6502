@@ -278,9 +278,9 @@ f4:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $83
+   LDA   #<f5
    STA   DPTR
-   LDA   $84
+   LDA   #>f5
    STA   DPTR+1
    JSR   icall
    EOR   $C0
@@ -832,9 +832,9 @@ f1:
    LDA   #$03
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   #<f5
    STA   DPTR
-   LDA   $83
+   LDA   #>f5
    STA   DPTR+1
    JSR   icall
    STA   $83
@@ -907,7 +907,6 @@ f1:
    DEX
    BNE   .shift_loop@34
 .shift_done@35:
-   LDX   $81
 
    ; epilogue
    PHA

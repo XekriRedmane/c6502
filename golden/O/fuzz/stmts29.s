@@ -26,7 +26,6 @@ __local_main__1	EQU	$8D
 __local_f12__2	EQU	$8E
 __local_main__2	EQU	$8E
 __local_f12__3	EQU	$8F
-__local_main__3	EQU	$8F
 __local_f12__4	EQU	$90
 __local_main__4	EQU	$90
 __local_f12__5	EQU	$91
@@ -314,9 +313,9 @@ f10:
    RTS
 .switch@0_break:
    LDA   z5
+   STY   z5+1
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   z5+1
+   TYA
    JSR   fin0@run2
    JSR   mix
    LDA   z4
@@ -424,10 +423,7 @@ main:
 .lb_skip@0:
    CMP   #$03
    BNE   .lb_skip@1
-   LDA   ga7
-   STA   __local_main__3
    LDA   ga7+1
-   STA   __local_main__2
    BMI   .sx_neg@20
    LDA   #$00
    BEQ   .sx_done@21
@@ -439,9 +435,9 @@ main:
    LDA   z6
    ORA   #$01
    STA   z6
-   EOR   __local_main__3
+   EOR   ga7
    PHA
-   LDA   __local_main__2
+   LDA   ga7+1
    EOR   z6+1
    STA   __local_main__2
    TYA

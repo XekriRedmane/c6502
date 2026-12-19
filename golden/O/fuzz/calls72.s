@@ -8,7 +8,6 @@ g1	EQU	$2A
 __local_main__0	EQU	$80
 __local_f2__1	EQU	$81
 __local_main__1	EQU	$81
-__local_f2__2	EQU	$82
 __local_main__2	EQU	$82
 __local_f2__3	EQU	$83
 __local_main__3	EQU	$83
@@ -17,7 +16,6 @@ __local_f2__5	EQU	$85
 __local_main__5	EQU	$85
 __local_f2__6	EQU	$86
 __local_main__6	EQU	$86
-__local_f2__7	EQU	$87
 __local_main__7	EQU	$87
 __local_f2__8	EQU	$88
 __local_main__8	EQU	$88
@@ -151,7 +149,6 @@ f2:
    ORA   g2
    STA   __local_f2__8
    LDA   g2+1
-   STA   __local_f2__7
    BMI   .sx_neg@1
    LDA   #$00
    BEQ   .sx_done@2
@@ -160,10 +157,7 @@ f2:
 .sx_done@2:
    STA   __local_f2__6
    STA   __local_f2__5
-   LDA   g2
-   STA   __local_f2__3
    LDA   g2+1
-   STA   __local_f2__2
    BMI   .sx_neg@3
    LDA   #$00
    BEQ   .sx_done@4
@@ -172,10 +166,10 @@ f2:
 .sx_done@4:
    TAX
    PHA
-   LDA   __local_f2__3
+   LDA   g2
    INY
    CMP   (FP),Y
-   LDA   __local_f2__2
+   LDA   g2+1
    INY
    SBC   (FP),Y
    TXA
@@ -195,14 +189,12 @@ f2:
    LDA   (FP),Y
    AND   #$07
    TAX
-   LDA   g0
-   STA   __local_f2__2
    LDY   #$03
    LDA   (FP),Y
    CMP   __local_f2__8
    INY
    LDA   (FP),Y
-   SBC   __local_f2__7
+   SBC   g2+1
    INY
    LDA   (FP),Y
    SBC   __local_f2__6
@@ -227,7 +219,7 @@ f2:
    BNE   .shift_loop@7
 .shift_done@8:
    STA   __local_f2__1
-   LDA   __local_f2__2
+   LDA   g0
    EOR   g1
    ORA   __local_f2__1
    PHA

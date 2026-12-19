@@ -3,7 +3,6 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__arr_10	EQU	$80
-__local_main__arr_11	EQU	$81
 __local_main__arr_1	EQU	$82
 __local_main__arr_0	EQU	$83
 
@@ -19,16 +18,13 @@ main:
    LDA   #$0C
    STA   __local_main__arr_10
    LDA   #$00
-   STA   __local_main__arr_11
-   LDY   #$04
-   ORA   #$00
 .if_end@2:
+   STA   __local_main__arr_0
    LDA   #$78
    STA   __local_main__arr_1
-   LDA   #$00
-   STA   __local_main__arr_0
    LDX   #$03
 .shift_loop@3:
+   LDA   #$00
    ASL
    ROR   __local_main__arr_0
    ROR   __local_main__arr_1
@@ -38,15 +34,12 @@ main:
    CMP   #$0F
    BEQ   .if_end@3
    LDX   #$00
-   TYA
+   LDA   #$04
    RTS
 .if_end@3:
    ASL   __local_main__arr_10
-   ROL   __local_main__arr_11
    ASL   __local_main__arr_10
-   ROL   __local_main__arr_11
    ASL   __local_main__arr_10
-   ROL   __local_main__arr_11
    LDA   #$00
 .if_end@4:
    RTS

@@ -4,17 +4,13 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_calloc__nmemb_0	EQU	$80
 __zpabi_malloc__size_0	EQU	$80
-__local_test_member_declaration__1	EQU	$81
 __zpabi_calloc__nmemb_1	EQU	$81
 __zpabi_malloc__size_1	EQU	$81
-__local_test_member_declaration__2	EQU	$82
 __zpabi_calloc__nmemb_2	EQU	$82
 __zpabi_malloc__size_2	EQU	$82
-__local_test_member_declaration__3	EQU	$83
 __zpabi_calloc__nmemb_3	EQU	$83
 __zpabi_malloc__size_3	EQU	$83
 __local_test_cast__0	EQU	$84
-__local_test_member_declaration__my_struct	EQU	$84
 __zpabi_calloc__size_0	EQU	$84
 __local_test_cast__1	EQU	$85
 __zpabi_calloc__size_1	EQU	$85
@@ -75,14 +71,14 @@ __local_copy_struct__4	EQU	$95
 ; item copy_struct@run1 section=.text local=true zero=false
 ; item test_for_loop section=.text local=false zero=false
 ; item test_cast section=.text local=false zero=false
-; item test_sizeof section=.text local=false zero=false into=test_member_declaration@tail1
-; item test_member_declaration@tail1 section=.text local=true zero=false
+; item test_sizeof section=.text local=false zero=false into=test_function_declaration@tail1
+; item test_function_declaration@tail1 section=.text local=true zero=false
 ; item test_derived_types section=.text local=false zero=false
 ; item test_derived_types@run0 section=.text local=true zero=false
 ; item test_contentless_tag_noop section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item @17.loop_body_struct section=.bss local=true zero=true
-; runtime hargs_size=32 hargs_need=17
+; runtime hargs_size=32 hargs_need=23
 ; @zp-link-meta-end
 
 test_var_declaration:
@@ -97,27 +93,7 @@ test_var_declaration:
 test_member_declaration:
    SUBROUTINE
 
-   LDA   #$7B
-   STA   __local_test_member_declaration__my_struct
-   LDA   #$00
-   STA   __local_test_member_declaration__my_struct+1
-   LDA   #<__local_test_member_declaration__my_struct
-   STA   __local_test_member_declaration__my_struct+2
-   LDY   #>__local_test_member_declaration__my_struct
-   STY   __local_test_member_declaration__my_struct+3
-   STA   __local_test_member_declaration__2
-   STY   __local_test_member_declaration__3
    LDY   #$00
-   LDA   (__local_test_member_declaration__2),Y
-   STA   __local_test_member_declaration__1
-   INY
-   LDA   (__local_test_member_declaration__2),Y
-   BNE   .jcmp_skip@2
-   LDA   __local_test_member_declaration__1
-   CMP   #$7B
-   BEQ   .if_end@2
-.jcmp_skip@2:
-   JMP   test_member_declaration@tail1
 .if_end@2:
 
 test_member_declaration@tail0:
@@ -150,7 +126,7 @@ test_function_declaration:
    CMP   __local_test_function_declaration__outer_struct
    BEQ   .if_end@3
 .jcmp_skip@3:
-   JMP   test_member_declaration@tail1
+   JMP   test_function_declaration@tail1
 .if_end@3:
    JMP   test_member_declaration@tail0
 
@@ -162,17 +138,15 @@ copy_struct:
    JSR   copy_struct@run2
    STA   __local_copy_struct__2
    STX   __local_copy_struct__3
-   STA   DPTR
    LDY   #$01
    LDA   (__local_copy_struct__arg),Y
    PHA
-   STX   DPTR+1
    DEY
    LDA   (__local_copy_struct__arg),Y
    STA   (__local_copy_struct__2),Y
    PLA
    INY
-   STA   (DPTR),Y
+   STA   (__local_copy_struct__2),Y
    LDA   __local_copy_struct__2
    RTS
 
@@ -235,25 +209,23 @@ test_for_loop:
    LDA   @17.loop_body_struct+7
    CMP   #$40
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct+6
+   LDA   HARGS+22
    CMP   #$24
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct+5
+   LDA   HARGS+21
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct+4
+   LDA   HARGS+20
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct+3
+   LDA   HARGS+19
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct+2
+   LDA   HARGS+18
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct+1
+   LDA   HARGS+17
    BNE   .jcmp_skip@4
-   LDA   @17.loop_body_struct
+   LDA   HARGS+16
    BEQ   .if_end@5
 .jcmp_skip@4:
-   JMP   test_member_declaration@tail1
-.loop@0_break:
-   JMP   test_member_declaration@tail0
+   JMP   test_function_declaration@tail1
 .if_end@5:
 .if_end@4:
    LDA   __local_test_for_loop__loop_struct_0
@@ -265,6 +237,8 @@ test_for_loop:
 .carry_inc@0:
    LDA   __local_test_for_loop__loop_struct_1
    JMP   .loop@0_start
+.loop@0_break:
+   JMP   test_member_declaration@tail0
 
 test_cast:
    SUBROUTINE
@@ -283,26 +257,21 @@ test_cast:
    JSR   copy_struct@run2
    STA   __local_test_cast__0
    STX   __local_test_cast__1
-   STA   DPTR
-   STX   DPTR+1
    LDA   #$0A
    LDY   #$00
    STA   (__local_test_cast__0),Y
    LDA   #$00
    INY
-   STA   (DPTR),Y
-   DEY
-   LDA   (__local_test_cast__0),Y
-   CMP   #$0A
-   BEQ   .if_end@8
-   JMP   test_member_declaration@tail1
+   STA   (__local_test_cast__0),Y
+   LDA   #$0A
+   SEC
 .if_end@8:
    JMP   test_member_declaration@tail0
 
 test_sizeof:
    SUBROUTINE
 
-test_member_declaration@tail1:
+test_function_declaration@tail1:
    SUBROUTINE
 
    LDX   #$00
@@ -326,44 +295,30 @@ test_derived_types:
    JSR   test_derived_types@run0
    STA   __local_test_derived_types__4
    STX   __local_test_derived_types__5
-   LDA   __local_test_derived_types__6
-   STA   DPTR
-   LDA   __local_test_derived_types__7
-   STA   DPTR+1
    LDA   #<__local_test_derived_types__outer_struct
    LDY   #$00
    STA   (__local_test_derived_types__6),Y
    LDA   #>__local_test_derived_types__outer_struct
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_derived_types__6
-   STA   DPTR
-   LDA   __local_test_derived_types__7
-   STA   DPTR+1
+   STA   (__local_test_derived_types__6),Y
    LDA   #<__local_test_derived_types__outer_struct
    INY
    STA   (__local_test_derived_types__6),Y
    LDA   #>__local_test_derived_types__outer_struct
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_derived_types__4
-   STA   DPTR
-   STX   DPTR+1
+   STA   (__local_test_derived_types__6),Y
    LDA   #<__local_test_derived_types__inner_struct
    LDY   #$00
    STA   (__local_test_derived_types__4),Y
    LDA   #>__local_test_derived_types__inner_struct
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_derived_types__4
-   STA   DPTR
-   STX   DPTR+1
+   STA   (__local_test_derived_types__4),Y
    LDA   #<__local_test_derived_types__inner_struct
    LDY   #$04
    STA   (__local_test_derived_types__4),Y
    LDA   #>__local_test_derived_types__inner_struct
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_derived_types__4),Y
    LDY   #$00
    LDA   (__local_test_derived_types__6),Y
    STA   __local_test_derived_types__2
@@ -379,23 +334,13 @@ test_derived_types:
    LDA   __local_test_derived_types__1
    CMP   #$01
    BNE   .jcmp_skip@6
-   DEY
-   LDA   (__local_test_derived_types__4),Y
-   STA   __local_test_derived_types__2
-   INY
-   LDA   (__local_test_derived_types__4),Y
-   STA   __local_test_derived_types__3
-   DEY
-   LDA   (__local_test_derived_types__2),Y
-   STA   __local_test_derived_types__1
-   INY
-   LDA   (__local_test_derived_types__2),Y
+   LDA   __local_test_derived_types__inner_struct+1
    BNE   .jcmp_skip@6
-   LDA   __local_test_derived_types__1
+   LDA   __local_test_derived_types__inner_struct
    CMP   #$02
    BEQ   .if_end@13
 .jcmp_skip@6:
-   JMP   test_member_declaration@tail1
+   JMP   test_function_declaration@tail1
 .if_end@13:
    JMP   test_member_declaration@tail0
 
@@ -491,7 +436,7 @@ main:
    LDA   #$08
    RTS
 .if_end@24:
-   JMP   test_member_declaration@tail1
+   JMP   test_function_declaration@tail1
 
 @17.loop_body_struct:
    DS.B  8

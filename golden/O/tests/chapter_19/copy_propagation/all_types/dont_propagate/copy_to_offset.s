@@ -20,8 +20,8 @@ main:
    INY
    STY   @0.s1+2
    STA   @0.s1+3
+   TAX
    LDA   #$03
-   LDX   @0.s1+1
    RTS
 
 @0.s1:

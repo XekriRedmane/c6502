@@ -61,8 +61,6 @@ __local_f2__box5	EQU	$A6
 __local_f4__0	EQU	$A8
 __local_f4__q	EQU	$A9
 __local_f4__ps_1	EQU	$AA
-__local_f4__2	EQU	$AC
-__local_f4__3	EQU	$AD
 __local_f4__4	EQU	$AE
 __local_f4__5	EQU	$AF
 __local_f4__l0_3	EQU	$B0
@@ -230,18 +228,18 @@ f4:
    LDA   #$02
    SEC
    SBC   g0
-   TAY
+   STA   __zpabi_f5__p0_0
    LDA   #$00
    SBC   g0+1
-   STA   __local_f4__2
+   STA   __zpabi_f5__p0_1
    LDA   #$00
    SBC   g0+2
    STA   __zpabi_f5__p0_2
    LDA   #$00
    SBC   g0+3
    STA   __local_f4__0
-   TYA
-   ORA   __local_f4__2
+   LDA   __zpabi_f5__p0_0
+   ORA   __zpabi_f5__p0_1
    ORA   __zpabi_f5__p0_2
    ORA   __local_f4__0
    BNE   .or_true@2
@@ -288,9 +286,9 @@ f4:
    LDA   #$FF
 .sx_done@7:
    LDX   __local_f4__ps_1
-   STX   __local_f4__3
+   STX   __zpabi_f5__p0_0
    LDX   __zpabi_f5__p0_2
-   STX   __local_f4__2
+   STX   __zpabi_f5__p0_1
    STA   __zpabi_f5__p0_2
    AND   #$01
    STA   __local_f4__ps_1
@@ -328,10 +326,6 @@ f4:
    STA   __zpabi_f5__pp_0
    LDA   #>__local_f4__box5
    STA   __zpabi_f5__pp_1
-   LDA   __local_f4__3
-   STA   __zpabi_f5__p0_0
-   LDA   __local_f4__2
-   STA   __zpabi_f5__p0_1
    LDA   __local_f4__ps_1
    STA   __zpabi_f5__p0_3
    LDA   #$00
@@ -346,9 +340,9 @@ f4:
    LDA   __local_f4__l0_1
    STA   __local_f4__4
    LDA   __local_f4__l0_2
-   STA   __local_f4__3
+   STA   __zpabi_f5__p0_0
    LDA   __local_f4__l0_3
-   STA   __local_f4__2
+   STA   __zpabi_f5__p0_1
    LDA   __local_f4__box5
    STA   __zpabi_f5__p0_2
    LDA   __local_f4__box5+1
@@ -368,30 +362,26 @@ f4:
    LDA   __local_f4__4
    ADC   __local_f4__ps_1
    STA   HARGS+1
-   LDA   __local_f4__3
+   LDA   __zpabi_f5__p0_0
    ADC   __local_f4__q
    STA   HARGS+2
-   LDA   __local_f4__2
+   LDA   __zpabi_f5__p0_1
    ADC   __local_f4__0
    STA   HARGS+3
    LDA   g0
    AND   #$64
    PHA
-   LDA   #$00
-   STA   __local_f4__4
-   STA   __local_f4__3
-   STA   __local_f4__2
    LDA   g1
    AND   #$07
    STA   HARGS+4
    JSR   asr32
    PLA
    CMP   HARGS+5
-   LDA   __local_f4__4
+   LDA   #$00
    SBC   HARGS+6
-   LDA   __local_f4__3
+   LDA   #$00
    SBC   HARGS+7
-   LDA   __local_f4__2
+   LDA   #$00
    SBC   HARGS+8
    LDA   #$00
    ROL
@@ -500,10 +490,9 @@ f2:
    LDY   #$01
 .cmp_end@15:
    STY   __zpabi_f5__p2_0
-   LDY   #$00
    LDA   __local_f2__p0
    BMI   .sx_neg@17
-   TYA
+   LDA   #$00
    BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
@@ -521,6 +510,7 @@ f2:
    STA   __zpabi_f5__p0_1
    STA   __zpabi_f5__p0_2
    STA   __zpabi_f5__p0_3
+   LDY   #$00
    STY   __zpabi_f5__p2_1
    STA   __zpabi_f5__p2_2
    JSR   f4@run0

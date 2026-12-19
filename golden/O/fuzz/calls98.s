@@ -70,7 +70,6 @@ __local_f2__l0_1	EQU	$BD
 __local_f2__l0_0	EQU	$BE
 __local_f2__ps_0	EQU	$BF
 __local_f2__ps_1	EQU	$C0
-__local_f2__6	EQU	$C1
 __local_f2__7	EQU	$C2
 __local_f2__p2	EQU	$C3
 
@@ -220,14 +219,11 @@ f2:
    BEQ   .and_false@2
 .jcmp_skip@11:
    LDA   #$01
-   STA   __local_f2__7
-   LDA   #$00
-   BEQ   .and_end@3
+   BNE   .and_end@3
 .and_false@2:
    LDA   #$00
-   STA   __local_f2__7
 .and_end@3:
-   STA   __local_f2__6
+   STA   __local_f2__7
    LDA   __zpabi_f2__p0_3
    LSR
    LDA   __zpabi_f2__p0_2
@@ -355,9 +351,8 @@ f2:
    STA   HARGS+7
    LDA   __local_f2__7
    STA   HARGS
-   LDA   __local_f2__6
-   STA   HARGS+1
    LDA   #$00
+   STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod32

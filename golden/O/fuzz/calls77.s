@@ -219,13 +219,9 @@ f4:
    LDA   __local_f4__r_0
    INY
    STA   (__local_f4__pp),Y
-   LDA   #$E8
-   STA   __local_f4__r_0
-   LDA   #$03
-   STA   __local_f4__r_1
    JSR   inline_str_ret
-   LDX   __local_f4__r_1
-   LDA   __local_f4__r_0
+   LDX   #$03
+   LDA   #$E8
    RTS
 
 f3:

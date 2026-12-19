@@ -33,15 +33,7 @@ __zpabi_accept_params__ptr_1	EQU	$9B
 __local_main__0	EQU	$9C
 __local_test_auto__0	EQU	$9E
 __local_test_static__0	EQU	$9E
-__local_test_static__1	EQU	$9F
 __local_test_auto__2	EQU	$A0
-__local_test_auto__autom_13	EQU	$A2
-__local_test_auto__autom_14	EQU	$A3
-__local_test_auto__autom_12	EQU	$A4
-__local_test_auto__autom_11	EQU	$A5
-__local_test_auto__autom_10	EQU	$A6
-__local_test_auto__autom_9	EQU	$A7
-__local_test_auto__autom_8	EQU	$A8
 __local_test_auto__autom_7	EQU	$A9
 __local_test_auto__autom_6	EQU	$AA
 __local_test_auto__autom_5	EQU	$AB
@@ -245,29 +237,15 @@ test_auto:
    STA   __local_test_auto__autom_6
    LDA   HARGS+23
    STA   __local_test_auto__autom_7
-   LDA   #$7F
-   STA   __local_test_auto__autom_8
    LDX   #$03
 .test_auto@reroll@1:
    LDA   l,X
    STA   HARGS,X
    DEX
    BPL   .test_auto@reroll@1
-   JSR   test_auto@run4
-   LDA   HARGS+8
-   STA   __local_test_auto__autom_9
-   LDA   HARGS+9
-   STA   __local_test_auto__autom_10
-   LDA   HARGS+10
-   STA   __local_test_auto__autom_11
-   LDA   HARGS+11
-   STA   __local_test_auto__autom_12
+   JSR   test_auto@run3
    LDA   #$64
    STA   __local_test_auto__chr
-   LDA   #<__local_test_auto__chr
-   STA   __local_test_auto__autom_13
-   LDA   #>__local_test_auto__chr
-   STA   __local_test_auto__autom_14
    LDA   __local_test_auto__autom_7
    CMP   #$42
    BNE   .test_auto@jthread@2
@@ -289,9 +267,6 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   __local_test_auto__autom_0
    BNE   .test_auto@jthread@2
-   LDA   __local_test_auto__autom_8
-   CMP   #$7F
-   BNE   .test_auto@jthread@2
    LDA   HARGS+11
    BNE   .test_auto@jthread@2
    LDA   HARGS+10
@@ -308,13 +283,15 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .vthread@2
+   BEQ   .vthread@1
 .test_auto@jthread@2:
    LDX   #$00
    TXA
    RTS
-.vthread@2:
-   JSR   test_auto@run3
+.vthread@1:
+   LDA   #$00
+.vthread@3:
+   JSR   test_auto@run4
 .test_auto@reroll@2:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -325,61 +302,50 @@ test_auto:
    PHA
    LDA   HARGS+9
    STA   __local_test_auto__2
-   LDA   __local_test_auto__autom_8
-   ASL
-   PHA
-   LDA   #$00
-   ROL
-   STA   __local_test_auto__0
-   LDA   __local_test_auto__autom_9
+   LDA   #$40
    STA   HARGS
-   LDA   __local_test_auto__autom_10
+   LDA   #$E2
    STA   HARGS+1
-   LDA   __local_test_auto__autom_11
+   LDA   #$01
    STA   HARGS+2
-   LDA   __local_test_auto__autom_12
+   LDA   #$00
    STA   HARGS+3
    JSR   test_auto@run1
-   LDY   #$00
-   LDA   (__local_test_auto__autom_13),Y
+   LDA   __local_test_auto__chr
    STA   __zpabi_accept_params__dereferenced_ptr_0
-   PLA
+   LDA   #$FE
    STA   __zpabi_accept_params__c_doubled_0
-   LDA   __local_test_auto__0
-   STA   __zpabi_accept_params__c_doubled_1
    LDA   #$00
-   STA   __zpabi_accept_params__dereferenced_ptr_1
-   LDA   __local_test_auto__autom_0
-   STA   __zpabi_accept_params__d_0
-   LDA   __local_test_auto__autom_1
-   STA   __zpabi_accept_params__d_1
-   LDA   __local_test_auto__autom_2
+   STA   __zpabi_accept_params__c_doubled_1
+   LDY   #$00
+   STY   __zpabi_accept_params__dereferenced_ptr_1
+   STY   __zpabi_accept_params__d_0
+   STY   __zpabi_accept_params__d_1
    STA   __zpabi_accept_params__d_2
-   LDA   __local_test_auto__autom_3
+   LDA   #$A2
    STA   __zpabi_accept_params__d_3
-   LDA   __local_test_auto__autom_4
+   LDA   #$94
    STA   __zpabi_accept_params__d_4
-   LDA   __local_test_auto__autom_5
+   LDA   #$1A
    STA   __zpabi_accept_params__d_5
-   LDA   __local_test_auto__autom_6
+   LDA   #$8D
    STA   __zpabi_accept_params__d_6
-   LDA   __local_test_auto__autom_7
+   LDA   #$42
    STA   __zpabi_accept_params__d_7
-   LDA   __local_test_auto__autom_8
+   LDA   #$7F
    STA   __zpabi_accept_params__c_0
    LDA   #$00
    STA   __zpabi_accept_params__c_1
-   LDA   __local_test_auto__autom_9
+   LDA   #$40
    STA   __zpabi_accept_params__l_0
-   LDA   __local_test_auto__autom_10
+   LDA   #$E2
    STA   __zpabi_accept_params__l_1
-   LDA   __local_test_auto__autom_11
+   LDA   #$01
    STA   __zpabi_accept_params__l_2
-   LDA   __local_test_auto__autom_12
-   STA   __zpabi_accept_params__l_3
-   LDA   __local_test_auto__autom_13
+   STY   __zpabi_accept_params__l_3
+   LDA   #<__local_test_auto__chr
    STA   __zpabi_accept_params__ptr_0
-   LDA   __local_test_auto__autom_14
+   LDA   #>__local_test_auto__chr
    STA   __zpabi_accept_params__ptr_1
    LDX   __local_test_auto__2
    PLA
@@ -401,18 +367,6 @@ test_auto@tail0:
 test_auto@run4:
    SUBROUTINE
 
-   LDA   #$04
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JMP   sdivmod32
-
-test_auto@run3:
-   SUBROUTINE
-
-   LDA   #$00
    STA   HARGS
    LDY   #$00
    STY   HARGS+1
@@ -421,6 +375,17 @@ test_auto@run3:
    JSR   test_auto@run0
    LDX   #$07
    RTS
+
+test_auto@run3:
+   SUBROUTINE
+
+   LDA   #$04
+   STA   HARGS+4
+   LDA   #$00
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   JMP   sdivmod32
 
 test_auto@run2:
    SUBROUTINE
@@ -513,7 +478,7 @@ test_static:
    STA   HARGS,X
    DEX
    BPL   .test_static@reroll@2
-   JSR   test_auto@run4
+   JSR   test_auto@run3
    LDX   #$03
 .test_static@reroll@3:
    LDA   HARGS+8,X
@@ -550,22 +515,19 @@ test_static:
    BNE   .test_static@jthread@2
    LDA   @12.stat+12
    BNE   .test_static@jthread@2
-   LDA   @12.stat+11
+   LDA   HARGS+10
    CMP   #$01
    BNE   .test_static@jthread@2
-   LDA   @12.stat+10
+   LDA   HARGS+9
    CMP   #$E2
    BNE   .test_static@jthread@2
-   LDA   @12.stat+9
+   LDA   HARGS+8
    CMP   #$40
    BNE   .test_static@jthread@2
-   LDA   @12.stat+13
-   STA   __local_test_static__0
-   LDA   @12.stat+14
-   STA   __local_test_static__1
+   LDA   #>@13.chr
    CMP   #>@13.chr
    BNE   .test_static@jthread@2
-   LDA   __local_test_static__0
+   LDA   #<@13.chr
    CMP   #<@13.chr
    BEQ   .if_end@36
 .test_static@jthread@2:
@@ -573,11 +535,11 @@ test_static:
    TXA
    RTS
 .if_end@36:
-   LDY   #$00
-   LDA   (__local_test_static__0),Y
+   LDA   @13.chr
    CMP   #$64
    BNE   .test_static@jthread@2
-   JSR   test_auto@run3
+   LDA   #$00
+   JSR   test_auto@run4
 .test_static@reroll@4:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -614,6 +576,7 @@ test_static:
    STA   __zpabi_accept_params__c_doubled_1
    LDA   #$00
    STA   __zpabi_accept_params__dereferenced_ptr_1
+   STA   __zpabi_accept_params__c_1
    LDA   @12.stat
    STA   __zpabi_accept_params__d_0
    LDA   @12.stat+1
@@ -632,8 +595,6 @@ test_static:
    STA   __zpabi_accept_params__d_7
    LDA   @12.stat+8
    STA   __zpabi_accept_params__c_0
-   LDA   #$00
-   STA   __zpabi_accept_params__c_1
    LDA   @12.stat+9
    STA   __zpabi_accept_params__l_0
    LDA   @12.stat+10
@@ -642,9 +603,9 @@ test_static:
    STA   __zpabi_accept_params__l_2
    LDA   @12.stat+12
    STA   __zpabi_accept_params__l_3
-   LDA   __local_test_static__13
+   LDA   @12.stat+13
    STA   __zpabi_accept_params__ptr_0
-   LDA   __local_test_static__14
+   LDA   @12.stat+14
    STA   __zpabi_accept_params__ptr_1
    LDX   __local_test_static__17
    LDA   __local_test_static__18

@@ -407,11 +407,7 @@ f12:
    LDA   __local_f12__w18
    ADC   __local_f12__l13
    STA   __local_f12__w18
-   LDA   z5
-   CLC
-   ADC   #$01
-   STA   __local_f12__2
-   STA   z5
+   INC   z5
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
@@ -422,7 +418,7 @@ f12:
    STA   __local_f12__0
    STA   __local_f12__l13
    LDA   __local_f12__5
-   EOR   __local_f12__2
+   EOR   z5
    STA   __zpabi_mix__v_0
    LDA   __local_f12__4
    EOR   __zpabi_mix__v_1
@@ -474,7 +470,6 @@ f12:
    BNE   .shift_loop@16
    LDA   __local_f12__0
    STA   gs9+5
-   STA   __local_f12__l13
    BMI   .sx_neg@18
    LDA   #$00
    BEQ   .sx_done@19
@@ -482,10 +477,9 @@ f12:
    LDA   #$FF
 .sx_done@19:
    JSR   fin1@run2
-   LDA   __local_f12__l13
+   LDA   gs9+5
    JSR   fin1@run4
    LDA   gs9+5
-   STA   __local_f12__2
    BMI   .sx_neg@20
    LDA   #$00
    BEQ   .sx_done@21
@@ -495,7 +489,7 @@ f12:
    STA   __zpabi_mix__v_1
    TAY
    TAX
-   LDA   __local_f12__2
+   LDA   gs9+5
    SEC
    SBC   g1
    STA   __zpabi_mix__v_0

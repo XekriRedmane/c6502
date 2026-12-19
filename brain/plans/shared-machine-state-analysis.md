@@ -89,13 +89,9 @@ carry_branch_fold, and bcd_in_place take the memory an instruction
 reads or writes from them.
 
 Still to do in steps 2 and 3:
-- The passes that still follow values in memory with `may_alias`
-  themselves. memory_value_propagation follows a slot that copies an `abs,X`
-  element with X's identity, a stable pointer pair in DPTR, and the
-  bytes a callee may write from call summaries, which the analysis
-  doesn't. redundant_load runs its own dataflow of the operands each
-  register mirrors, with a dozen rewrites on it, and hasn't been
-  examined for a move yet.
+- redundant_load runs its own dataflow of the operands each register
+  mirrors, with a dozen rewrites on it, and hasn't been examined for a
+  move yet.
 - Passes that keep a rule of their own on purpose: short_jumps and
   `sets_up_y` model code size and setups, counter_to_index_reg treats
   `Ret`, `Return`, and the compound atoms as barriers, and
@@ -170,13 +166,50 @@ cpp/tests/test_known_state.cpp proves its transfer function, memory
 facts and exclusions included, on the emitted forms with the symbolic
 6502, and its branch refinement and join, and refutes wrong versions
 of them, among them versions that keep "m differs from k" across a
-store to m, a store through `(zp),Y`, or an `INC m`.
+store to m, a store through `(zp),Y`, or an `INC m`, and versions that
+keep a copy of the element `tab+1,X` across an `INX` or a store
+through `(zp),Y` with Y set to 2. The facts include both bytes of
+DPTR.
 `carry_const_fold`, `branch_known_a`, `carry_known`, `short_jumps`,
 `mem_const_prop`, `carry_recompute`, `pointer_self_store`,
-`transfer_pm1_store`, `rotate_loop_test`, and `branch_value_thread`
-take their facts from it. `branch_value_thread` walks from a branch's
-target with the analysis's transfer function and refinement, and it
-takes a target only after it has decided a branch on the way.
+`transfer_pm1_store`, `rotate_loop_test`, `branch_value_thread`, and
+`memory_value_propagation` take their facts from it.
+`branch_value_thread` walks from a branch's target with the analysis's
+transfer function and refinement, and it takes a target only after it
+has decided a branch on the way. `memory_value_propagation` reads the
+bytes that hold the same value as a zero-page byte from the analysis's
+equality classes, gathered by address, so that `ZP(n)` and a symbol at
+n give one byte. A copy of an `abs,X` element needs no fact of its own,
+since the analysis forgets a fact about an `IndexedData` byte when its
+index register is written. The pass's check that a slot's stores go
+with its reads (`allowed_slot_reads`) is a question of cost, so it
+stays in the pass, built on `memory_effects`.
+
+The analysis takes what a call writes from the unit's call summaries
+(cpp/src/passes/call_writes.h), which `MayAliasOptions::call_writes`
+passes to `may_alias`. A summary lists the bytes a function and the
+functions it calls write, and the return address the `JSR` pushes. A
+function with an indirect call, a call outside the unit, or a write
+through a pointer, a frame, or the soft stack has no summary, and a
+call of it may write any byte. The summaries rest on conventions that
+call_writes.h states, such as that a call comes back through the
+callee's return and that no later pass adds a write.
+cpp/tests/test_known_state.cpp proves the transfer of a call with a
+summary by running each form that writes memory as the callee's body
+in place of the `JSR`, with the summary's locations as the writes
+that the conventions of the alias query apply to. It proves 64 such
+bodies in about 8 seconds. It refutes a summary without one of the
+callee's bytes and one made from the caller's own writes alone, and it
+checks that the summary is the same when the body is in a function the
+caller calls or tail-calls. cpp/tests/test_call_writes.cpp covers the
+cases with no summary. Nothing checks the convention that no later
+pass adds a write to a callee. A caller rewritten under a summary
+keeps the rewrite if a pass after `memory_value_propagation`, in the
+same sweep or after the last sweep, gives the callee a write that the
+rewrite depends on. A check like `check_nz_returns`, which compares
+each callee's final summary with the summary its callers were
+rewritten under and throws an `InternalError` when the final one
+names more bytes, would turn such a case into an error.
 `copy_first` and `asm_remat` take their store checks from
 `writes_memory` with the unit's pointer proof.
 
@@ -195,6 +228,16 @@ Still to do in step 4:
   -O compile of Ultima I take 2% more CPU time on 16 Dec 2026. An
   unoptimized compile of the three games' units took 14% longer, and
   building the analysis was about three quarters of the pass's time.
+  `memory_value_propagation` builds it too, again for each round in
+  which a rewrite changed what an instruction writes. The analysis
+  forgets and settles memory facts faster than it did, which halved
+  each analysis pass's time on golden/fuzz/exprs57.c compiled without
+  -O. With both changes, check-golden took 88 s against 89 s before,
+  the unoptimized golden manifest 18 s against 19 s, and an -O compile
+  of Ultima I 3% more CPU time, on 16 Dec 2026. Most of an analysis's
+  time on a large function goes to `settle_memory`, which runs twice
+  for each instruction, and one run of it doesn't always reach what
+  two do.
 - A pass that leaves an instruction at an unreached point as it is
   keeps dead code unrewritten in the unoptimized build, which has no
   pass that drops unreachable code. Deciding more branches made

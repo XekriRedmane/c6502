@@ -38,10 +38,8 @@ __zpabi_check__v5_7	EQU	$90
 __zpabi_ckd__v5_7	EQU	$90
 __local_main__2	EQU	$93
 __local_main__3	EQU	$94
-__local_check__fail_1	EQU	$95
 __local_ckd__fail_1	EQU	$95
 __local_check__fail_0	EQU	$96
-__local_ckd__fail_0	EQU	$96
 __local_check__0	EQU	$97
 __local_ckd__0	EQU	$97
 __local_check__1	EQU	$98
@@ -268,6 +266,7 @@ ckd11:
    STA   HARGS
    STX   HARGS+4
    LDA   __local_ckd11__0
+   STA   HARGS+5
    JSR   ckd11@run1
    JSR   mul32
    LDA   HARGS+11
@@ -300,7 +299,6 @@ ckd11:
 ckd11@run1:
    SUBROUTINE
 
-   STA   HARGS+5
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
@@ -315,12 +313,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -330,8 +324,6 @@ ckd:
    STX   __local_ckd__0
    ORA   __local_ckd__0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -356,7 +348,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -365,15 +357,11 @@ check:
    STA   __local_check__v0
    STX   __local_check__v1
    TXA
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   #$FF
    EOR   __zpabi_check__v3_0
    TAY
@@ -540,7 +528,6 @@ check:
    ASL
    LDA   #$00
    ROL
-   LDY   #$00
    CMP   #$01
    BEQ   .if_end@22
    LDA   __local_check__fail_0
@@ -549,19 +536,18 @@ check:
 .if_end@22:
    LDA   __local_check__14
    BMI   .sx_neg@30
-   TYA
+   LDA   #$00
    BEQ   .sx_done@31
 .sx_neg@30:
    LDA   #$FF
 .sx_done@31:
-   PHA
    STX   HARGS
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
    LDA   __local_check__14
    STA   HARGS+1
-   PLA
+   LDA   HARGS+2
    AND   #$03
    STA   HARGS+5
    LDA   __zpabi_check__v2_0
@@ -576,9 +562,7 @@ check:
    STA   HARGS+12
    LDA   __zpabi_check__v2_5
    STA   HARGS+13
-   TYA
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   ckd11@run1
    STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
@@ -590,6 +574,7 @@ check:
    BPL   .check@reroll@0
    LDA   HARGS+21
    AND   #$03
+   STA   HARGS+5
    JSR   ckd11@run1
    LDA   __zpabi_check__v5_0
    STA   HARGS+8
@@ -630,7 +615,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@31:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

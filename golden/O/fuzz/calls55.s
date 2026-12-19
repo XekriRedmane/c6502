@@ -431,9 +431,9 @@ f1:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $89
+   LDA   #<f2
    STA   DPTR
-   LDA   $8A
+   LDA   #>f2
    STA   DPTR+1
    JSR   icall
    LDA   HARGS+16

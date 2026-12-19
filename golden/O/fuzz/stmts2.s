@@ -344,16 +344,15 @@ main:
    LDY   #$00
    ORA   #$01
    STA   z4
-   TYA
-   STA   z4+1
-   STA   ga6+5
-   LDA   #$01
+   STY   z4+1
    STA   ga6+4
-   LDA   #$20
-   STA   g2
    TYA
-   STA   g2+1
-   STA   g2+2
+   STA   ga6+5
+   LDY   #$20
+   STY   g2
+   LDY   #$00
+   STY   g2+1
+   STY   g2+2
    STA   g2+3
    JSR   fin0
    JSR   fin1

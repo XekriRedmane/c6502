@@ -765,20 +765,13 @@ check:
    LDA   #$01
    AND   HARGS+5
    ORA   __local_check__fail_0
+   LDX   #$00
    CMP   #$01
-   BNE   .check@ssa_block@6
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@17
 .check@ssa_block@6:
-   LDA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$02
 .if_end@17:
-   STA   __local_check__fail_1
-   LDY   #$FF
-   CPY   #$FF
-.if_end@18:
+   STX   __local_check__fail_0
    LDA   __zpabi_check__v4_0
    CLC
    SBC   __zpabi_check__v4_0
@@ -892,7 +885,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

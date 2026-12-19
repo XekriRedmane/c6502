@@ -31,7 +31,6 @@ __local_f22__0	EQU	$97
 __local_f22__1	EQU	$98
 __local_f22__l25	EQU	$99
 __local_f22__2	EQU	$9A
-__local_f22__3	EQU	$9B
 __local_f22__l26	EQU	$9C
 __local_f7__0	EQU	$A4
 __local_f7__1	EQU	$A5
@@ -253,7 +252,6 @@ f7:
 .sx_done@9:
    STA   __local_f7__1
    LDA   gs6+3
-   STA   __local_f7__0
    BMI   .sx_neg@10
    LDA   #$00
    BEQ   .sx_done@11
@@ -265,7 +263,7 @@ f7:
    STA   HARGS
    LDA   __local_f7__1
    STA   HARGS+1
-   LDA   __local_f7__0
+   LDA   gs6+3
    STA   HARGS+2
    JSR   mul16
    LDA   HARGS+4
@@ -304,9 +302,10 @@ f7:
    LDA   gs6+1
    AND   #$81
    STA   gs6+1
+   LDY   #$00
+   STY   gs6+2
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   gs6+2
+   TYA
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    JSR   fin0@run1
@@ -444,7 +443,6 @@ f22:
    LDA   #$00
    ROR
    STA   gs6+3
-   STA   __local_f22__3
    LDA   __local_f22__l26
    ORA   __local_f22__l26+1
    ORA   __local_f22__l26+2
@@ -484,7 +482,7 @@ f22:
    STA   __zpabi_f7__pp11_0
    LDA   #>__local_f22__l26
    STA   __zpabi_f7__pp11_1
-   LDA   __local_f22__3
+   LDA   gs6+3
    JSR   f7
    LDA   #$00
    STA   HARGS+8
@@ -506,9 +504,10 @@ main:
    LDA   z3
    AND   #$81
    STA   z3
-   LDX   g2
-   STX   __local_main__1
-   LDX   g2+1
+   LDA   g2
+   STA   __local_main__1
+   LDA   g2+1
+   LDA   z3
    ORA   __local_main__1
    AND   #$07
    BEQ   .case@12

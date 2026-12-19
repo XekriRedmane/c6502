@@ -240,7 +240,6 @@ main:
    LDA   gs8+9
    CLC
    ADC   #$03
-   STA   __zpabi_mix__v_0
    BCC   .carry_inc@0
    INC   __zpabi_mix__v_1
    BNE   .carry_inc@0
@@ -255,6 +254,8 @@ main:
    STA   gs8+11
    LDA   __zpabi_mix__v_3
    STA   gs8+12
+   LDA   gs8+9
+   STA   __zpabi_mix__v_0
    JSR   mix
    LDX   #$03
 .main@reroll@0:

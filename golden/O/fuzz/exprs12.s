@@ -56,10 +56,8 @@ __zpabi_ckd9__v5_3	EQU	$8D
 __zpabi_ckd__v5_3	EQU	$8D
 __local_main__2	EQU	$90
 __local_main__3	EQU	$91
-__local_check__fail_1	EQU	$92
 __local_ckd__fail_1	EQU	$92
 __local_check__fail_0	EQU	$93
-__local_ckd__fail_0	EQU	$93
 __local_check__0	EQU	$94
 __local_ckd__0	EQU	$94
 __local_check__1	EQU	$95
@@ -432,12 +430,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -466,7 +460,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -485,17 +479,13 @@ check:
    CMP   #$FF
    BNE   .jcmp_skip@5
    LDA   __zpabi_check__v1_0
+   LDX   #$00
    CMP   #$FF
-   BNE   .jcmp_skip@5
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .jcmp_skip@5:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@12:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   __local_check__v0_0
    ORA   __local_check__v0_1
    BEQ   .and_false@13
@@ -633,7 +623,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

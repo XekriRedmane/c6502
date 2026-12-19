@@ -909,8 +909,9 @@ keep_digging:
    CLC
    ADC   #$01
    STA   GAME_ROWNUM
-   LDX   __local_keep_digging__col
-   STX   GAME_COLNUM
+   LDA   __local_keep_digging__col
+   STA   GAME_COLNUM
+   LDA   GAME_ROWNUM
    JSR   map_row
    LDA   #$00
    LDY   __local_keep_digging__col

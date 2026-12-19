@@ -47,8 +47,6 @@ __local_test_get_struct_ptr__9	EQU	$8B
 __local_test_update_member_thru_retval__9	EQU	$8B
 __local_test_update_nested_struct_thru_retval__small_3	EQU	$8B
 __local_test_get_struct_ptr__o	EQU	$8C
-__local_test_update_nested_struct_thru_retval__small_2	EQU	$8C
-__local_test_update_nested_struct_thru_retval__small_1	EQU	$8D
 
 ; @zp-link-meta-begin
 ; def get_static_struct_ptr params= locals= indirect=false in_cycle=false
@@ -432,20 +430,6 @@ test_update_member_thru_retval:
 test_update_nested_struct_thru_retval:
    SUBROUTINE
 
-   LDA   #$00
-   LDY   #$00
-   STY   __local_test_update_nested_struct_thru_retval__small_1
-   STY   __local_test_update_nested_struct_thru_retval__small_2
-   STY   __local_test_update_nested_struct_thru_retval__small_3
-   STY   __local_test_update_nested_struct_thru_retval__small_4
-   STA   __local_test_update_nested_struct_thru_retval__small_5
-   LDA   #$28
-   STA   __local_test_update_nested_struct_thru_retval__small_6
-   LDA   #$40
-   STA   __local_test_update_nested_struct_thru_retval__small_7
-   LDA   #$0D
-   STA   __local_test_update_nested_struct_thru_retval__small_8
-   STY   __local_test_update_nested_struct_thru_retval__small_9
    JSR   get_static_struct_ptr
    STX   __local_test_update_nested_struct_thru_retval__1
    CLC
@@ -454,39 +438,31 @@ test_update_nested_struct_thru_retval:
    BCC   .carry_inc@0
    INC   __local_test_update_nested_struct_thru_retval__1
 .carry_inc@0:
-   STA   DPTR
-   LDA   __local_test_update_nested_struct_thru_retval__1
-   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (__local_test_update_nested_struct_thru_retval__0),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_1
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_2
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_3
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_4
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_5
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_6
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
+   LDA   #$28
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_7
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
+   LDA   #$40
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_8
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
+   LDA   #$0D
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_update_nested_struct_thru_retval__small_9
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
+   LDA   #$00
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_update_nested_struct_thru_retval__0),Y
    JSR   get_static_struct_ptr
    STA   __local_test_update_nested_struct_thru_retval__small_4
    STX   __local_test_update_nested_struct_thru_retval__small_3

@@ -805,14 +805,14 @@ f1:
    BNE   .shift_loop@27
 .shift_done@28:
    ORA   __local_f1__4
-   LDY   #$00
    STA   __zpabi_f2__p1_0
-   STY   __local_f1__box2+1
    LDA   __local_f1__4
    STA   __local_f1__box2
+   LDA   #$00
+   STA   __local_f1__box2+1
    LDA   g0
    BMI   .sx_neg@29
-   TYA
+   LDA   #$00
    BEQ   .sx_done@30
 .sx_neg@29:
    LDA   #$FF
@@ -821,7 +821,8 @@ f1:
    LDA   __zpabi_f2__p1_0
    ORA   g0
    STA   __zpabi_f2__p0_0
-   STY   __zpabi_f2__p1_1
+   LDA   #$00
+   STA   __zpabi_f2__p1_1
    LDX   #>__local_f1__box2
    LDA   #<__local_f1__box2
    JSR   f2

@@ -56,7 +56,6 @@ __local_f3__compound_literal	EQU	$AB
 __local_f3__0	EQU	$AC
 __local_f3__1	EQU	$AD
 __local_f3__p0	EQU	$AE
-__local_f3__2	EQU	$AF
 __local_f3__l0	EQU	$B0
 __local_f3__3	EQU	$B1
 __local_f3__ps	EQU	$B2
@@ -357,10 +356,6 @@ f4:
    LDA   #$03
    STA   HARGS+1
    JSR   sdivmod16
-   LDA   HARGS+4
-   STA   __local_f4__q
-   LDA   HARGS+5
-   STA   __local_f4__0
    SEC
    LDA   SSP
    SBC   #$04
@@ -374,63 +369,18 @@ f4:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   __local_f4__q
+   LDA   HARGS+4
    INY
    STA   (SSP),Y
-   LDA   __local_f4__0
+   LDA   HARGS+5
    INY
    STA   (SSP),Y
    JSR   rec
-   STA   __local_f4__1
-   STX   __local_f4__ps_1
-   TXA
-   BMI   .sx_neg@3
-   LDA   #$00
-   BEQ   .sx_done@4
-.sx_neg@3:
-   LDA   #$FF
-.sx_done@4:
-   STA   __local_f4__q
-   STA   __local_f4__0
-   LDA   __local_f4__l0_0
    CLC
-   ADC   __local_f4__1
-   TAY
-   LDA   __local_f4__l0_1
-   ADC   __local_f4__ps_1
-   TAX
-   LDA   __local_f4__l0_2
-   ADC   __local_f4__q
-   PHA
-   LDA   __local_f4__l0_3
-   ADC   __local_f4__0
-   STA   __local_f4__ps_1
-   TYA
+   ADC   __local_f4__l0_0
    CMP   g0
-   TXA
-   SBC   g0+1
-   PLA
-   SBC   #$00
-   LDA   __local_f4__ps_1
-   SBC   #$00
-   BVC   .cmp_novf@5
-   EOR   #$80
-.cmp_novf@5:
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$FF
-   STA   __local_f4__q
-   LDA   #$00
-   EOR   #$FF
-   ORA   __local_f4__q
-   BEQ   .cmp_end@6
-   LDA   #$01
-.cmp_end@6:
-   STA   __local_f4__0
    JSR   inline_str_ret
-   LDA   __local_f4__0
-   CMP   #$01
+   SEC
    RTS
 
 f3:
@@ -537,10 +487,6 @@ f3:
    STA   __local_f3__box4+1
    PHP
    SEI
-   LDA   #<__local_f3__box4
-   STA   __local_f3__p0
-   LDA   #>__local_f3__box4
-   STA   __local_f3__2
    LDA   __local_f3__3
    STA   HARGS
    ORA   #$01
@@ -573,9 +519,9 @@ f3:
    LDA   __zpabi_f3__p1_3
    EOR   #$FF
    STA   __zpabi_f4__p2_3
-   LDA   __local_f3__p0
+   LDA   #<__local_f3__box4
    STA   __zpabi_f4__pp_0
-   LDA   __local_f3__2
+   LDA   #>__local_f3__box4
    STA   __zpabi_f4__pp_1
    LDA   HARGS+2
    STA   __zpabi_f4__p0
@@ -661,10 +607,6 @@ f2:
    STA   __local_f2__box4+1
    PHP
    SEI
-   LDA   #<__local_f2__box4
-   STA   __local_f2__1
-   LDA   #>__local_f2__box4
-   STA   __local_f2__2
    DEY
    LDA   (__local_f2__pp),Y
    PHA
@@ -682,9 +624,9 @@ f2:
    STA   __zpabi_f4__p1_0
    LDA   HARGS+5
    STA   __zpabi_f4__p1_1
-   LDA   __local_f2__1
+   LDA   #<__local_f2__box4
    STA   __zpabi_f4__pp_0
-   LDA   __local_f2__2
+   LDA   #>__local_f2__box4
    STA   __zpabi_f4__pp_1
    PLA
    STA   __zpabi_f4__p0
@@ -811,10 +753,6 @@ f1:
    STA   __local_f1__box4
    LDA   __local_f1__6
    STA   __local_f1__box4+1
-   LDA   #<__local_f1__box4
-   STA   __local_f1__0
-   LDA   #>__local_f1__box4
-   STA   __local_f1__l2_0
    LDA   g0
    ORA   #$01
    STA   HARGS+4
@@ -838,9 +776,9 @@ f1:
    PLA
    EOR   #$03
    STA   __zpabi_f4__p1_1
-   LDA   __local_f1__0
+   LDA   #<__local_f1__box4
    STA   __zpabi_f4__pp_0
-   LDA   __local_f1__l2_0
+   LDA   #>__local_f1__box4
    STA   __zpabi_f4__pp_1
    LDA   #$02
    JSR   f2@run0

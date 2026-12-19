@@ -12,11 +12,8 @@ __local_f4__r_4	EQU	$82
 __zpabi_f3__p0_0	EQU	$82
 __local_f4__r_3	EQU	$83
 __zpabi_f3__p0_1	EQU	$83
-__local_f4__r_2	EQU	$84
 __zpabi_f3__p0_2	EQU	$84
-__local_f4__r_1	EQU	$85
 __zpabi_f3__p0_3	EQU	$85
-__local_f4__r_0	EQU	$86
 __zpabi_f3__p0_4	EQU	$86
 __zpabi_f3__p0_5	EQU	$87
 __zpabi_f3__p2_0	EQU	$88
@@ -268,10 +265,7 @@ f4:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   g0
-   STA   __local_f4__r_3
    LDA   g0+1
-   STA   __local_f4__r_4
    BMI   .sx_neg@1
    LDA   #$00
    BEQ   .sx_done@2
@@ -280,10 +274,10 @@ f4:
 .sx_done@2:
    TAX
    PHA
-   LDA   __local_f4__r_3
+   LDA   g0
    LDY   #$0B
    CMP   (FP),Y
-   LDA   __local_f4__r_4
+   LDA   g0+1
    INY
    SBC   (FP),Y
    TXA
@@ -335,13 +329,8 @@ f4:
    LDX   #$01
 .cmp_end@4:
    STX   HARGS
-   LDA   #$01
-   STA   __local_f4__r_0
    LDA   #$00
-   STA   __local_f4__r_1
    LDY   #$00
-   STY   __local_f4__r_2
-   STY   __local_f4__r_3
    STY   HARGS+1
    STY   HARGS+2
    STY   HARGS+3
@@ -388,16 +377,14 @@ f4:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   __local_f4__r_0
+   LDA   #$01
    LDY   #$00
    STA   (DPTR),Y
-   LDA   __local_f4__r_1
+   LDA   #$00
    INY
    STA   (DPTR),Y
-   LDA   __local_f4__r_2
    INY
    STA   (DPTR),Y
-   LDA   __local_f4__r_3
    INY
    STA   (DPTR),Y
    LDA   __local_f4__r_4
@@ -546,10 +533,6 @@ f3:
    STA   HARGS+14
    STA   HARGS+15
    JSR   udivmod64
-   LDA   HARGS+16
-   STA   __local_f3__r_5
-   LDA   HARGS+17
-   STA   __local_f3__r_6
    SEC
    LDA   SSP
    SBC   #$04
@@ -563,10 +546,10 @@ f3:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   __local_f3__r_5
+   LDA   HARGS+16
    INY
    STA   (SSP),Y
-   LDA   __local_f3__r_6
+   LDA   HARGS+17
    INY
    STA   (SSP),Y
    JSR   rec
@@ -580,13 +563,6 @@ f3:
 .cmp_end@16:
    EOR   #$FF
    STA   __local_f3__r_0
-   LDA   #$00
-   EOR   #$FF
-   STA   __local_f3__r_1
-.sx_neg@17:
-.sx_done@18:
-   STA   __local_f3__r_2
-   STA   __local_f3__r_3
    LDA   __local_f3__p1_0
    STA   HARGS
    LDA   __local_f3__p1_1
@@ -610,13 +586,11 @@ f3:
    LDA   __local_f3__r_0
    LDY   #$00
    STA   (__zpabi_f3__0_0),Y
-   LDA   __local_f3__r_1
+   LDA   #$FF
    INY
    STA   (__zpabi_f3__0_0),Y
-   LDA   __local_f3__r_2
    INY
    STA   (__zpabi_f3__0_0),Y
-   LDA   __local_f3__r_3
    INY
    STA   (__zpabi_f3__0_0),Y
    TXA
@@ -882,9 +856,9 @@ f1:
    STA   (SSP),Y
    INY
    STA   (SSP),Y
-   LDA   $86
+   LDA   #<f4
    STA   DPTR
-   LDA   $87
+   LDA   #>f4
    STA   DPTR+1
    JSR   icall
    LDY   #$05

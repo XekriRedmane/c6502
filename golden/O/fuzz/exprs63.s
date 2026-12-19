@@ -8,7 +8,6 @@ __local_main__3	EQU	$83
 __local_check__fail_1	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__fail_0	EQU	$85
-__local_ckd__fail_0	EQU	$85
 __local_check__r_3	EQU	$86
 __local_ckd__0	EQU	$86
 __local_check__r_2	EQU	$87
@@ -362,12 +361,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -375,8 +370,6 @@ ckd:
    STX   __local_ckd__0
    ORA   __local_ckd__0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -398,7 +391,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -414,8 +407,7 @@ check:
    ASL
    LDA   #$00
    ROL
-   TAX
-   LDY   #$00
+   TAY
    LDA   #$80
    CLC
    ADC   v0
@@ -423,17 +415,17 @@ check:
    LDA   #$FF
    ADC   v0+1
    STA   __local_check__r_0
-   TXA
+   TYA
    AND   __local_check__0
    STA   __local_check__3
-   TYA
+   LDA   #$00
    AND   __local_check__r_0
    STA   __local_check__2
    LDA   v2
    STA   HARGS
-   TYA
+   LDA   #$00
    STA   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDX   #$03
 .check@reroll@0:
@@ -470,8 +462,6 @@ check:
    ROL
    EOR   #$01
    STA   __local_check__fail_0
-   LDA   #$00
-   STA   __local_check__fail_1
    LDA   __local_check__2
    BEQ   .check@asm_ssa_block@2
 .xjump@0:
@@ -740,7 +730,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

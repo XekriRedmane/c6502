@@ -92,25 +92,19 @@ main:
    LDA   #>globvar
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   globvar
    LDY   #$11
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$12
+   LDA   globvar+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$13
+   LDA   globvar+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$14
+   LDA   globvar+3
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@0

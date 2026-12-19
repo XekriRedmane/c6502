@@ -3,22 +3,14 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 @16.outer_ptr	EQU	$26
-__local_test_static_arrow__0	EQU	$80
 __zpabi_calloc__nmemb_0	EQU	$80
 __zpabi_malloc__size_0	EQU	$80
-__local_test_auto_arrow__1	EQU	$81
-__local_test_static_arrow__1	EQU	$81
 __zpabi_calloc__nmemb_1	EQU	$81
 __zpabi_malloc__size_1	EQU	$81
-__local_test_auto_arrow__outer_0	EQU	$82
-__local_test_static_arrow__2	EQU	$82
 __zpabi_calloc__nmemb_2	EQU	$82
 __zpabi_malloc__size_2	EQU	$82
-__local_test_auto_arrow__outer_1	EQU	$83
-__local_test_static_arrow__3	EQU	$83
 __zpabi_calloc__nmemb_3	EQU	$83
 __zpabi_malloc__size_3	EQU	$83
-__local_test_auto_arrow__inner	EQU	$84
 __zpabi_calloc__size_0	EQU	$84
 __zpabi_calloc__size_1	EQU	$85
 __zpabi_calloc__size_2	EQU	$86
@@ -53,13 +45,11 @@ __local_test_array_of_union_pointers__ptr_arr	EQU	$92
 ; call test_array_of_union_pointers -> calloc
 ; item test_auto_dot section=.text local=false zero=false
 ; item test_static_dot section=.text local=false zero=false
-; item test_auto_arrow section=.text local=false zero=false into=test_auto_arrow@tail0
-; item test_auto_arrow@tail0 section=.text local=true zero=false
-; item test_auto_arrow@run0 section=.text local=true zero=false
+; item test_auto_arrow section=.text local=false zero=false
 ; item test_static_arrow section=.text local=false zero=false
 ; item test_array_of_unions section=.text local=false zero=false
 ; item test_array_of_union_pointers section=.text local=false zero=false
-; item test_array_of_union_pointers@run1 section=.text local=true zero=false
+; item test_array_of_union_pointers@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item @8.x section=.bss local=true zero=true
 ; item @14.inner section=.data local=true zero=false
@@ -93,48 +83,8 @@ test_static_dot:
 test_auto_arrow:
    SUBROUTINE
 
-   LDA   #$64
-   STA   __local_test_auto_arrow__inner
    LDA   #$00
-   STA   __local_test_auto_arrow__inner+1
-   LDA   #<__local_test_auto_arrow__inner
-   STA   __local_test_auto_arrow__outer_0
-   LDY   #>__local_test_auto_arrow__inner
-   STY   __local_test_auto_arrow__outer_1
-   STA   DPTR
-   STY   DPTR+1
-   LDY   #$00
-   LDA   (__local_test_auto_arrow__outer_0),Y
-   STA   __local_test_auto_arrow__1
-   INY
-   LDA   (__local_test_auto_arrow__outer_0),Y
-   BNE   .tail@0
-   LDA   __local_test_auto_arrow__1
-   CMP   #$64
-   BNE   .tail@0
-   LDA   #$F6
-   DEY
-   STA   (__local_test_auto_arrow__outer_0),Y
-   LDA   #$FF
-   JSR   test_auto_arrow@run0
-.tail@0:
-
-test_auto_arrow@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   TXA
-   RTS
-
-test_auto_arrow@run0:
-   SUBROUTINE
-
-   LDY   #$01
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
-   INY
-   STA   (DPTR),Y
+   TAX
    RTS
 
 test_static_arrow:
@@ -146,37 +96,30 @@ test_static_arrow:
    STA   @16.outer_ptr+1
    LDA   #<@14.inner
    STA   @15.outer
-   LDY   #>@14.inner
-   STY   @15.outer+1
-   STA   __local_test_static_arrow__2
-   STY   __local_test_static_arrow__3
-   LDY   #$00
-   LDA   (__local_test_static_arrow__2),Y
-   STA   __local_test_static_arrow__1
-   INY
-   LDA   (__local_test_static_arrow__2),Y
-   BNE   .tail@1
-   LDA   __local_test_static_arrow__1
+   LDA   #>@14.inner
+   STA   @15.outer+1
+   LDA   @14.inner+1
+   BNE   .tail@0
+   LDA   @14.inner
    CMP   #$64
-   BNE   .tail@1
-   LDA   @15.outer
-   STA   __local_test_static_arrow__0
-   STA   DPTR
-   LDA   @15.outer+1
-   STA   __local_test_static_arrow__1
-   STA   DPTR+1
+   BNE   .tail@0
    LDA   #$F6
-   DEY
-   STA   (__local_test_static_arrow__0),Y
+   STA   @14.inner
    LDA   #$FF
-   JSR   test_auto_arrow@run0
-.tail@1:
-   JMP   test_auto_arrow@tail0
+   STA   @14.inner+1
+   STA   @14.inner+2
+   STA   @14.inner+3
+.tail@0:
+   LDX   #$00
+   TXA
+   RTS
 
 test_array_of_unions:
    SUBROUTINE
 
-   JMP   test_auto_arrow@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 test_array_of_union_pointers:
    SUBROUTINE
@@ -187,7 +130,7 @@ test_array_of_union_pointers:
    LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$08
-   JSR   test_array_of_union_pointers@run1
+   JSR   test_array_of_union_pointers@run0
    TAY
    LDA   __local_test_array_of_union_pointers__i
    ASL
@@ -207,7 +150,7 @@ test_array_of_union_pointers:
    LDA   #$01
    STA   __zpabi_calloc__nmemb_0
    LDA   #$04
-   JSR   test_array_of_union_pointers@run1
+   JSR   test_array_of_union_pointers@run0
    PHA
    LDA   #<__local_test_array_of_union_pointers__ptr_arr
    CLC
@@ -219,17 +162,15 @@ test_array_of_union_pointers:
    LDY   #$00
    LDA   (__local_test_array_of_union_pointers__2),Y
    STA   __local_test_array_of_union_pointers__0
-   STA   DPTR
    INY
    LDA   (__local_test_array_of_union_pointers__2),Y
    STA   __local_test_array_of_union_pointers__1
-   STA   DPTR+1
    PLA
    DEY
    STA   (__local_test_array_of_union_pointers__0),Y
    TXA
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_array_of_union_pointers__0),Y
    LDA   #<__local_test_array_of_union_pointers__ptr_arr
    CLC
    ADC   __local_test_array_of_union_pointers__6
@@ -246,16 +187,19 @@ test_array_of_union_pointers:
    DEY
    LDA   (__local_test_array_of_union_pointers__2),Y
    STA   __local_test_array_of_union_pointers__0
-   STA   DPTR
    INY
    LDA   (__local_test_array_of_union_pointers__2),Y
    STA   __local_test_array_of_union_pointers__1
-   STA   DPTR+1
    LDA   __local_test_array_of_union_pointers__i
    DEY
    STA   (__local_test_array_of_union_pointers__0),Y
    LDA   #$00
-   JSR   test_auto_arrow@run0
+   INY
+   STA   (__local_test_array_of_union_pointers__0),Y
+   INY
+   STA   (__local_test_array_of_union_pointers__0),Y
+   INY
+   STA   (__local_test_array_of_union_pointers__0),Y
    INC   __local_test_array_of_union_pointers__i
    LDA   __local_test_array_of_union_pointers__i
    CMP   #$03
@@ -346,13 +290,15 @@ test_array_of_union_pointers:
    CMP   #$02
    BEQ   .if_end@42
 .test_array_of_union_pointers@jthread@1:
-   JMP   test_auto_arrow@tail0
+   LDX   #$00
+   TXA
+   RTS
 .if_end@42:
    LDX   #$00
    LDA   #$01
    RTS
 
-test_array_of_union_pointers@run1:
+test_array_of_union_pointers@run0:
    SUBROUTINE
 
    STA   __zpabi_calloc__size_0
@@ -416,7 +362,9 @@ main:
    LDA   #$06
    RTS
 .if_end@48:
-   JMP   test_auto_arrow@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 @8.x:
    DS.B  8

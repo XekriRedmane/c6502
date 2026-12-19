@@ -31,41 +31,31 @@ test_uninitialized:
    LDA   #>uninitialized
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   uninitialized
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   uninitialized+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   uninitialized+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   uninitialized+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   uninitialized+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   uninitialized+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   uninitialized+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   uninitialized+7
+   INY
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -432,41 +422,31 @@ test_partially_initialized:
    LDA   #>partial
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   partial
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   partial+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   partial+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   partial+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   partial+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   partial+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   partial+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   partial+7
+   INY
    STA   (FP),Y
    CMP   #$3F
    BNE   .cmp_true@0
@@ -900,41 +880,31 @@ test_partial_inner_init:
    LDA   #>partial_with_array
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   partial_with_array
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   partial_with_array+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   partial_with_array+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   partial_with_array+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   partial_with_array+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   partial_with_array+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   partial_with_array+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   partial_with_array+7
+   INY
    STA   (FP),Y
    CMP   #$40
    BNE   .cmp_true@3
@@ -1402,41 +1372,31 @@ test_implicit_conversion:
    LDA   #>converted
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   converted
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   converted+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   converted+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   converted+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   converted+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   converted+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   converted+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   converted+7
+   INY
    STA   (FP),Y
    CMP   #$43
    BNE   .cmp_true@11

@@ -60,10 +60,8 @@ __zpabi_ckd9__v2_3	EQU	$91
 __zpabi_ckd__v2_3	EQU	$91
 __local_main__2	EQU	$94
 __local_main__3	EQU	$95
-__local_check__fail_1	EQU	$96
 __local_ckd__fail_1	EQU	$96
 __local_check__fail_0	EQU	$97
-__local_ckd__fail_0	EQU	$97
 __local_check__0	EQU	$98
 __local_ckd__0	EQU	$98
 __local_check__1	EQU	$99
@@ -333,12 +331,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -346,8 +340,6 @@ ckd:
    STX   __local_ckd__0
    ORA   __local_ckd__0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -371,7 +363,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -379,15 +371,11 @@ check:
 
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   #$06
    CMP   __zpabi_check__v2_0
    LDA   #$00
@@ -510,12 +498,7 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v5_3
    SBC   #$00
-   LDA   #$00
-   ROL
-   EOR   #$01
-   LDY   #$00
-   ORA   #$00
-   BEQ   .if_end@18
+   BCS   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
@@ -534,17 +517,17 @@ check:
    STA   __local_check__0
    LDA   #$45
    CMP   __local_check__3
-   TYA
+   LDA   #$00
    SBC   __local_check__2
-   TYA
+   LDA   #$00
    SBC   __local_check__1
-   TYA
+   LDA   #$00
    SBC   __local_check__0
    BVC   .cmp_novf@18
    EOR   #$80
 .cmp_novf@18:
    ASL
-   TYA
+   LDA   #$00
    ROL
    STA   __local_check__1
    LDA   __zpabi_check__v2_3
@@ -556,7 +539,7 @@ check:
    LDA   __zpabi_check__v2_0
    CMP   #$01
    BNE   .cmp_true@19
-   TYA
+   LDA   #$00
    BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
@@ -568,7 +551,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

@@ -376,7 +376,6 @@ f1:
    EOR   #$FF
    STA   $C4
 .sx_neg@7:
-.sx_done@8:
    STA   $C3
    STA   $C2
    LDA   #$00

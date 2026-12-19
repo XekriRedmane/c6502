@@ -396,10 +396,10 @@ main:
    LDA   ga5,X
    AND   #$03
    TAY
+   STA   ga5,X
    LDA   #$00
    STA   ga5+1,X
    TYA
-   STA   ga5,X
    CLC
    ADC   #$80
    STA   __zpabi_mix__v_0

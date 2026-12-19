@@ -47,25 +47,20 @@ array_to_list:
    JSR   array_to_list@run0
    STA   __local_array_to_list__5
    STX   __local_array_to_list__6
-   STA   DPTR
    LDY   #$01
    LDA   (__local_array_to_list__array),Y
    PHA
-   STX   DPTR+1
    DEY
    LDA   (__local_array_to_list__array),Y
    STA   (__local_array_to_list__5),Y
    PLA
    INY
-   STA   (DPTR),Y
-   LDA   __local_array_to_list__5
-   STA   DPTR
-   STX   DPTR+1
+   STA   (__local_array_to_list__5),Y
    LDA   #$00
    INY
    STA   (__local_array_to_list__5),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_array_to_list__5),Y
    LDA   __local_array_to_list__array
    CLC
    ADC   #$02
@@ -95,28 +90,22 @@ array_to_list:
    RTS
 .array_to_list@reach@0:
    JSR   array_to_list@run0
-   LDY   __local_array_to_list__current
-   STY   DPTR
-   LDY   __local_array_to_list__4
-   STY   DPTR+1
    LDY   #$02
    STA   (__local_array_to_list__current),Y
    TXA
    INY
-   STA   (DPTR),Y
+   STA   (__local_array_to_list__current),Y
    DEY
    LDA   (__local_array_to_list__current),Y
    STA   __local_array_to_list__0
-   STA   DPTR
    INY
    LDA   (__local_array_to_list__current),Y
    STA   __local_array_to_list__1
-   STA   DPTR+1
    LDA   #$00
    DEY
    STA   (__local_array_to_list__0),Y
    INY
-   STA   (DPTR),Y
+   STA   (__local_array_to_list__0),Y
    LDY   #$01
    LDA   (__local_array_to_list__array),Y
    TAX

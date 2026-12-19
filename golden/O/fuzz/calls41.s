@@ -650,22 +650,21 @@ f2:
    LDA   (FP),Y
    CLC
    ADC   $81
-   LDY   #$00
    EOR   g1
    STA   $87
-   TYA
+   LDA   #$00
    EOR   g1+1
    STA   $86
-   TYA
+   LDA   #$00
    EOR   g1+2
    STA   $85
-   TYA
+   LDA   #$00
    EOR   g1+3
    STA   $84
-   TYA
+   LDA   #$00
    EOR   g1+4
    STA   $83
-   TYA
+   LDA   #$00
    EOR   g1+5
    STA   $82
    LDA   g0
@@ -677,20 +676,20 @@ f2:
    SBC   $87
    LDA   $80
    SBC   $86
-   TYA
+   LDA   #$00
    SBC   $85
-   TYA
+   LDA   #$00
    SBC   $84
-   TYA
+   LDA   #$00
    SBC   $83
-   TYA
+   LDA   #$00
    SBC   $82
-   TYA
+   LDA   #$00
    ROL
 
    ; epilogue
    PHA
-   INY
+   DEY
    LDA   (FP),Y
    STA   $C0
    CLC

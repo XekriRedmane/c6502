@@ -249,8 +249,6 @@ f0:
    ROL
    EOR   #$01
    STA   __local_f0__l1_1
-   LDA   #$00
-   STA   __local_f0__it_0
    LDA   __zpabi_f0__p0_0
    CLC
    SBC   __local_f0__p2_0
@@ -295,16 +293,13 @@ f0:
    BCC   .if_else@5
    CLC
    ADC   #$03
-   STA   __local_f0__l1_0
-   LDA   #$00
-   BEQ   .if_end@4
+   JMP   .if_end@4
 .if_else@5:
    EOR   #$05
-   STA   __local_f0__l1_0
-   LDA   __local_f0__it_0
 .if_end@4:
-   STA   __local_f0__l1_1
+   STA   __local_f0__l1_0
    LDA   #$00
+   STA   __local_f0__l1_1
    STA   __local_f0__it_0
    STA   __local_f0__it_1
    CLC
@@ -498,12 +493,12 @@ main:
    EOR   $C0
    STA   $87
    LDA   #$00
-   STA   $86
    STA   $89
    LDA   $88
    EOR   tcount
    STA   $88
    LDA   #$00
+   STA   $86
    STA   $85
    LDA   $C5
    EOR   $88

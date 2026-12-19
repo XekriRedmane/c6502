@@ -16,10 +16,8 @@ __zpabi_check__v5_1	EQU	$85
 __zpabi_ckd__v5_1	EQU	$85
 __local_main__2	EQU	$88
 __local_main__3	EQU	$89
-__local_check__fail_1	EQU	$8A
 __local_ckd__fail_1	EQU	$8A
 __local_check__fail_0	EQU	$8B
-__local_ckd__fail_0	EQU	$8B
 __local_check__0	EQU	$8C
 __local_ckd__v0	EQU	$8C
 __local_check__1	EQU	$8D
@@ -185,12 +183,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -200,8 +194,6 @@ ckd:
    STX   __local_ckd__v0
    ORA   __local_ckd__v0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -225,7 +217,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -244,7 +236,6 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
    SEC
    SBC   __local_check__v2
    STA   HARGS
@@ -355,8 +346,6 @@ check:
 .and_false@19:
 .and_end@20:
    AND   __local_check__3
-   LDY   #$00
-   ORA   #$00
    BEQ   .if_end@21
    LDA   __local_check__fail_0
    ORA   #$20
@@ -365,13 +354,13 @@ check:
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    BEQ   .lnot_true@16
-   TYA
+   LDA   #$00
    BEQ   .lnot_end@17
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:
    STA   __local_check__1
-   TYA
+   LDA   #$00
    LDX   __local_check__v2
    BEQ   .shift_done@19
 .shift_loop@18:
@@ -393,7 +382,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

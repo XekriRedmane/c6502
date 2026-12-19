@@ -44,7 +44,6 @@ __zpabi_ckd8__v5_3	EQU	$8F
 __zpabi_ckd__v5_3	EQU	$8F
 __local_main__2	EQU	$92
 __local_main__3	EQU	$93
-__local_check__fail_1	EQU	$94
 __local_ckd__fail_1	EQU	$94
 __local_check__fail_0	EQU	$95
 __local_check__0	EQU	$96
@@ -286,15 +285,11 @@ check:
    ORA   HARGS+9
    ORA   HARGS+10
    ORA   HARGS+11
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v1_0
    STA   __local_check__6
    LDA   __zpabi_check__v1_1
@@ -551,8 +546,7 @@ check:
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
-   TAX
-   LDY   #$00
+   TAY
    LDA   #$46
    ORA   __zpabi_check__v0_0
    STA   __local_check__4
@@ -565,19 +559,19 @@ check:
    LDA   #$AC
    ORA   __zpabi_check__v0_3
    STA   __local_check__1
-   TXA
-   EOR   __local_check__4
-   TAX
    TYA
+   EOR   __local_check__4
+   TAY
+   LDA   #$00
    EOR   __local_check__3
    STA   __local_check__3
-   TYA
+   LDA   #$00
    EOR   __local_check__2
    STA   __local_check__2
-   TYA
+   LDA   #$00
    EOR   __local_check__1
    STA   __local_check__1
-   TXA
+   TYA
    ORA   __local_check__3
    ORA   __local_check__2
    ORA   __local_check__1
@@ -593,21 +587,20 @@ check:
    LDA   __zpabi_check__v4
    STA   HARGS+1
    JSR   udivmod8
-   LDY   #$00
    LDA   HARGS+2
    CLC
    ADC   __zpabi_check__v1_0
    STA   __local_check__4
-   TYA
+   LDA   #$00
    ADC   __zpabi_check__v1_1
    STA   __local_check__3
-   TYA
+   LDA   #$00
    ADC   __zpabi_check__v1_2
    STA   __local_check__2
-   TYA
+   LDA   #$00
    ADC   __zpabi_check__v1_3
    STA   __local_check__1
-   TYA
+   LDA   #$00
    ADC   __zpabi_check__v1_4
    AND   #$03
    CMP   #$02
@@ -626,7 +619,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@25:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

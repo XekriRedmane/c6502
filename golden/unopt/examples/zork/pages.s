@@ -765,39 +765,31 @@ get_next_code_byte:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   Z_PC+1
+   LDY   #$04
+   STA   (FP),Y
    LDA   #<Z_PC
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #>Z_PC
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$09
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   Z_PC+1
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -816,38 +808,30 @@ get_next_code_byte:
    LDA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$0C
+   STA   Z_PC
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC+1
    LDA   #<Z_PC
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$0F
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$10
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   Z_PC+1
+   LDY   #$10
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$13
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -879,13 +863,11 @@ get_next_code_byte:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$19
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$1A
+   LDA   Z_PC+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@0
@@ -997,17 +979,13 @@ get_next_code_byte:
    LDA   #>Z_PC
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC
    LDY   #$2A
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2B
+   LDA   Z_PC+1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1551,18 +1529,14 @@ load_address:
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$0C
+   STA   Z_PC2
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC2+1
    LDA   #$00
    LDY   #$03
    STA   (FP),Y
@@ -1652,18 +1626,14 @@ load_packed_address:
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$01
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
-   LDY   #$02
+   STA   Z_PC2
+   INY
    LDA   (FP),Y
-   DEY
-   STA   (DPTR),Y
+   STA   Z_PC2+1
    LDY   #$10
    LDA   (FP),Y
    ASL
@@ -1852,39 +1822,31 @@ get_next_code_byte2:
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   Z_PC2
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   Z_PC2+1
+   LDY   #$04
+   STA   (FP),Y
    LDA   #<Z_PC2
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC2
    LDY   #$09
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   Z_PC2+1
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1903,38 +1865,30 @@ get_next_code_byte2:
    LDA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$0C
+   STA   Z_PC2
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   Z_PC2+1
    LDA   #<Z_PC2
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC2
    LDY   #$0F
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$10
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   Z_PC2+1
+   LDY   #$10
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$13
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -1966,13 +1920,11 @@ get_next_code_byte2:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC2
    LDY   #$19
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$1A
+   LDA   Z_PC2+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .thread@1
@@ -2084,17 +2036,13 @@ get_next_code_byte2:
    LDA   #>Z_PC2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   Z_PC2
    LDY   #$2A
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2B
+   LDA   Z_PC2+1
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

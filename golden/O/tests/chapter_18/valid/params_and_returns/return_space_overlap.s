@@ -49,12 +49,12 @@ main:
    LDA   __local_main__addr_%0+3
    STA   globvar+3
    BNE   .main@jthread@1
-   LDA   __local_main__addr_%0+2
+   LDA   globvar+2
    BNE   .main@jthread@1
-   LDA   __local_main__addr_%0+1
+   LDA   globvar+1
    CMP   #$01
    BNE   .main@jthread@1
-   LDA   __local_main__addr_%0
+   LDA   globvar
    CMP   #$90
    BNE   .main@jthread@1
    LDA   globvar+7

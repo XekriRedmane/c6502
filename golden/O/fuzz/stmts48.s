@@ -36,7 +36,6 @@ __local_main__3	EQU	$95
 __local_f14__4	EQU	$96
 __local_main__4	EQU	$96
 __local_f14__5	EQU	$97
-__local_f21__w27	EQU	$97
 __local_f14__l15	EQU	$98
 __local_f21__l24	EQU	$98
 __local_main__w31	EQU	$98
@@ -227,10 +226,10 @@ f6:
 .default@3:
    LDX   #$03
 .f6@rot@0:
+   LDA   gs4+12
    ASL   gs4+9
    ROL   gs4+10
    ROL   gs4+11
-   LDA   gs4+12
    ROL
    ASL   gs4+9
    ROL   gs4+10
@@ -401,9 +400,6 @@ f21:
 
    LDA   #$01
    STA   __local_f21__l24
-   LDA   #$00
-   STA   __local_f21__w27
-.loop@7_start:
    LDA   gs4+10
    STA   __local_f21__3
    LDA   gs4+11
@@ -413,7 +409,6 @@ f21:
    LDA   gs4+9
    CLC
    ADC   #$03
-   STA   __local_f21__0
    BCC   .carry_inc@0
    INC   __local_f21__3
    BNE   .carry_inc@0
@@ -429,14 +424,12 @@ f21:
    LDA   __local_f21__1
    STA   gs4+12
    LDA   g1
-   ORA   __local_f21__0
-   ORA   __local_f21__3
-   ORA   __local_f21__2
-   ORA   __local_f21__1
+   ORA   gs4+9
+   ORA   gs4+10
+   ORA   gs4+11
+   ORA   gs4+12
    BEQ   .if_end@2
    LDA   #$00
-.and_false@3:
-.and_end@4:
    STA   __zpabi_f6__p7_0
    STA   __zpabi_f6__p7_1
    STA   __zpabi_f6__p7_2
@@ -453,10 +446,6 @@ f21:
    JSR   f6
    STA   __local_f21__l24
 .if_end@2:
-   LDA   gs4+9
-   STA   __local_f21__1
-   LDA   gs4+10
-   STA   __local_f21__0
    LDA   @15.s26
    SEC
    SBC   #$01
@@ -464,28 +453,26 @@ f21:
    BCS   .carry_inc@1
    DEC   @15.s26+1
 .carry_inc@1:
-   LDA   __local_f21__1
+   LDA   gs4+9
    EOR   @15.s26
    STA   g2
-   LDA   __local_f21__0
+   LDA   gs4+10
    EOR   @15.s26+1
    STA   g2+1
    LDA   __zpabi_f21__p22_0
    AND   #$07
    BEQ   .case@9
    CMP   #$02
-   BEQ   .switch@8_break
+   BEQ   .sink@0
    CMP   #$06
    BEQ   .case@11
    CMP   #$07
-   BNE   .default@13
+   BNE   .sink@0
 .case@11:
 .case@12:
    LDA   gs4+9
    EOR   #$81
    STA   gs4+9
-   EOR   __local_f21__w27
-   TAY
    LDA   #$00
    EOR   gs4+10
    STA   __local_f21__2
@@ -495,11 +482,11 @@ f21:
    LDA   #$00
    EOR   gs4+12
    STA   __local_f21__0
-   TYA
+   LDA   gs4+9
    ORA   __local_f21__2
    ORA   __local_f21__1
    ORA   __local_f21__0
-   BNE   .switch@8_break
+   BNE   .sink@0
    LDY   #$00
    LDA   (gp5),Y
    STA   __local_f21__0
@@ -516,17 +503,11 @@ f21:
    LDY   #$00
    STA   (gp5),Y
    LDA   __local_f21__1
-   INY
-   STA   (gp5),Y
-   LDA   __local_f21__w27
-   AND   #$03
-   TAX
 .default@13:
 .switch@8_break:
-   INC   __local_f21__w27
-   BNE   .lb_skip@0
-   JMP   .loop@7_start
-.lb_skip@0:
+   LDY   #$01
+   STA   (gp5),Y
+.sink@0:
    LDX   __zpabi_f21__p22_1
    LDA   __zpabi_f21__p22_0
    RTS
@@ -550,8 +531,6 @@ f21:
    DEY
    STA   (gp5),Y
    PLA
-   INY
-   STA   (gp5),Y
    JMP   .switch@8_break
 
 main:
@@ -668,9 +647,9 @@ main:
    INC   __local_main__w31
    LDA   __local_main__w31
    CMP   #$03
-   BCS   .lb_skip@1
+   BCS   .lb_skip@0
    JMP   .loop@15_start
-.lb_skip@1:
+.lb_skip@0:
    LDA   #$00
    SBC   g2
    STA   __zpabi_mix__v_0

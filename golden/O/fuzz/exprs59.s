@@ -328,14 +328,11 @@ check:
    LDA   v2
    BNE   .check@ssa_block@5
 .and_false@12:
-   STA   __local_check__fail_0
    BEQ   .if_end@16
 .check@ssa_block@5:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@16:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   v3+4
    BNE   .jcmp_skip@10
    LDA   v3+3
@@ -409,7 +406,6 @@ check:
    EOR   #$80
 .cmp_novf@13:
    ASL
-   LDY   #$00
    BCC   .if_end@21
    LDA   __local_check__fail_0
    ORA   #$08
@@ -417,12 +413,12 @@ check:
 .if_end@21:
    LDA   v2
    BMI   .sx_neg@14
-   TYA
+   LDA   #$00
    BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
 .sx_done@15:
-   TAX
+   TAY
    LDA   v5
    CMP   #$02
    LDA   v5+1
@@ -431,7 +427,7 @@ check:
    SBC   #$00
    LDA   v5+3
    SBC   #$00
-   TYA
+   LDA   #$00
    ROL
    EOR   #$FF
    SEC
@@ -443,7 +439,7 @@ check:
    LDA   v2
    EOR   __local_check__r_2
    STA   __local_check__r_2
-   TXA
+   TYA
    EOR   __local_check__r_3
    CMP   #$80
    BNE   .jcmp_skip@16
@@ -457,7 +453,7 @@ check:
 .if_end@22:
    LDA   v2
    BMI   .sx_neg@17
-   TYA
+   LDA   #$00
    BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
@@ -496,7 +492,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@25:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

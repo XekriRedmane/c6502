@@ -1551,16 +1551,14 @@ copy_pc_name_to_buf:
    INY
    LDA   (FP),Y
    STA   MOB_PTR
-   STA   DPTR
    INY
    LDA   (FP),Y
    STA   MOB_PTR+1
-   STA   DPTR+1
    LDY   #$00
-   LDA   (DPTR),Y
+   LDA   (MOB_PTR),Y
    INY
    STA   (FP),Y
-   LDA   (DPTR),Y
+   LDA   (MOB_PTR),Y
    INY
    STA   (FP),Y
    LDY   #$04

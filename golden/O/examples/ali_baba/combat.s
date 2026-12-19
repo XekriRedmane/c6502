@@ -2079,8 +2079,7 @@ handle_event_slot:
    LDA   __local_handle_event_slot__0
    CMP   #$1F
    BNE   .if_else@146
-   SEC
-   SBC   #$01
+   LDA   #$1E
    STA   EVENT_SUB_VALUE
    LDA   __local_handle_event_slot__1
    AND   #$E0

@@ -300,15 +300,11 @@ check:
    LDA   #$00
    SBC   HARGS+5
    ORA   __local_check__fail_0
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __local_check__v3
    STA   HARGS
    LDA   __local_check__8
@@ -389,7 +385,6 @@ check:
    LSR
    DEX
    BNE   .shift_loop@15
-   ORA   #$00
 .if_end@14:
    LDA   __zpabi_check__v5_1
    BMI   .sx_neg@17
@@ -485,7 +480,7 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@18:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

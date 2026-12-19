@@ -267,17 +267,13 @@ check:
    CMP   #$FF
    BNE   .jcmp_skip@5
    LDA   __local_check__fail_1
+   LDX   #$00
    CMP   #$FB
-   BNE   .jcmp_skip@5
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@16
 .jcmp_skip@5:
-   LDA   #$04
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$04
 .if_end@16:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    TYA
    BMI   .sx_neg@6
    LDA   #$00
@@ -354,9 +350,7 @@ check:
    LSR
    DEX
    BNE   .shift_loop@13
-   ORA   #$00
 .if_end@21:
-   LDX   __local_check__fail_1
    LDA   __local_check__fail_0
    RTS
 

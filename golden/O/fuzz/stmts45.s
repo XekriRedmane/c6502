@@ -231,9 +231,9 @@ f7:
    LDY   #$00
    STA   (gp6),Y
    LDA   g3
-   DEY
-   STY   HARGS+1
    STA   HARGS
+   LDA   #$FF
+   STA   HARGS+1
    JSR   mul8
    LDA   HARGS+2
    RTS
@@ -362,11 +362,10 @@ main:
    STA   __local_main__2
    LDA   #$00
    ROR
-   STA   __zpabi_mix__v_0
    STA   ga4+2
    LDA   __local_main__2
    STA   ga4+3
-   LDA   __zpabi_mix__v_0
+   LDA   ga4+2
    ORA   #$88
    STA   __local_main__1
    LDA   __local_main__2

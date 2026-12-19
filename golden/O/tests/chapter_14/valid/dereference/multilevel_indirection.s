@@ -2,6 +2,7 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
+__local_main__0	EQU	$80
 __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
@@ -26,15 +27,9 @@ __local_main__d2_ptr2	EQU	$A4
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_main__d
-   STA   __local_main__d+1
-   STA   __local_main__d+2
-   STA   __local_main__d+3
-   STA   __local_main__d+4
-   STA   __local_main__d+5
+   LDA   #<__local_main__d
+   STA   __local_main__d_ptr
    LDA   #$40
-   STA   __local_main__d+7
    SEC
 .if_end@3:
    LDA   #>__local_main__d
@@ -70,59 +65,21 @@ main:
    LDA   #$07
    RTS
 .if_end@6:
+   LDA   #$00
+   STA   __local_main__d
+   LDY   #$00
+   STY   __local_main__d+1
+   STY   __local_main__d+2
+   STY   __local_main__d+3
+   STY   __local_main__d+4
+   STA   __local_main__d+5
    LDA   #$14
    STA   __local_main__d+6
    LDA   #$40
+   STA   __local_main__d+7
    SEC
-.if_end@9:
-   LDA   #<__local_main__d
-   STA   __local_main__8
-   LDA   __local_main__d_ptr+1
-   STA   __local_main__9
-   LDY   #$00
-   LDA   (__local_main__8),Y
-   STA   __local_main__7
-   INY
-   LDA   (__local_main__8),Y
-   STA   __local_main__6
-   INY
-   LDA   (__local_main__8),Y
-   STA   __local_main__5
-   INY
-   LDA   (__local_main__8),Y
-   STA   __local_main__4
-   INY
-   LDA   (__local_main__8),Y
-   STA   __local_main__3
-   INY
-   LDA   (__local_main__8),Y
-   STA   __local_main__2
-   INY
-   LDA   (__local_main__8),Y
-   STA   __local_main__1
-   INY
-   LDA   (__local_main__8),Y
-   CMP   #$40
-   BNE   .jcmp_skip@10
-   LDA   __local_main__1
-   CMP   #$14
-   BNE   .jcmp_skip@10
-   LDA   __local_main__2
-   BNE   .jcmp_skip@10
-   LDA   __local_main__3
-   BNE   .jcmp_skip@10
-   LDA   __local_main__4
-   BNE   .jcmp_skip@10
-   LDA   __local_main__5
-   BNE   .jcmp_skip@10
-   LDA   __local_main__6
-   BNE   .jcmp_skip@10
-   LDA   __local_main__7
-   BEQ   .if_end@10
-.jcmp_skip@10:
-   LDX   #$00
-   LDA   #$0B
-   RTS
+.vthread@17:
+   TYA
 .if_end@10:
    STA   __local_main__d2
    STA   __local_main__d2+1
@@ -136,12 +93,18 @@ main:
    STA   __local_main__d2+7
    LDA   #<__local_main__d2
    STA   __local_main__d2_ptr
+   LDA   #<__local_main__d2_ptr
+   STA   __local_main__0
+   LDA   #>__local_main__d_ptr
+   STA   __local_main__1
+   LDA   (__local_main__0),Y
    STA   __local_main__8
-   LDA   __local_main__d2_ptr+1
+   INY
+   LDA   (__local_main__0),Y
    STA   __local_main__9
-   CMP   __local_main__d2_ptr+1
+   CMP   #>__local_main__d2
    BNE   .jcmp_skip@11
-   LDA   #<__local_main__d2
+   LDA   __local_main__8
    CMP   #<__local_main__d2
    BEQ   .if_end@11
 .jcmp_skip@11:
@@ -149,7 +112,7 @@ main:
    LDA   #$0C
    RTS
 .if_end@11:
-   LDY   #$00
+   DEY
    LDA   (__local_main__8),Y
    STA   __local_main__7
    INY
@@ -206,13 +169,19 @@ main:
 .if_end@13:
    LDA   #<__local_main__d
    STA   __local_main__d2_ptr
-   STA   __local_main__8
-   LDA   __local_main__d_ptr+1
+   LDA   #>__local_main__d
    STA   __local_main__d2_ptr+1
+   LDA   #>__local_main__d_ptr
+   STA   __local_main__1
+   LDY   #$00
+   LDA   (__local_main__0),Y
+   STA   __local_main__8
+   INY
+   LDA   (__local_main__0),Y
    STA   __local_main__9
-   CMP   __local_main__d_ptr+1
+   CMP   #>__local_main__d
    BNE   .jcmp_skip@13
-   LDA   #<__local_main__d
+   LDA   __local_main__8
    CMP   #<__local_main__d
    BEQ   .if_end@14
 .jcmp_skip@13:
@@ -220,8 +189,8 @@ main:
    LDA   #$0F
    RTS
 .if_end@14:
-   LDA   __local_main__d2_ptr+1
-   CMP   __local_main__d_ptr+1
+   LDA   #>__local_main__d2
+   CMP   #>__local_main__d
    BNE   .jcmp_skip@14
    LDA   #<__local_main__d
    CMP   #<__local_main__d
@@ -234,14 +203,14 @@ main:
    LDA   __local_main__9
    CMP   #>__local_main__d2
    BNE   .if_end@16
-   LDA   #<__local_main__d
+   LDA   __local_main__8
    CMP   #<__local_main__d2
    BNE   .if_end@16
    LDX   #$00
    LDA   #$11
    RTS
 .if_end@16:
-   LDY   #$00
+   DEY
    LDA   (__local_main__8),Y
    STA   __local_main__7
    INY

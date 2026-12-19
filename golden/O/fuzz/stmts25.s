@@ -406,7 +406,6 @@ f23:
 .if_end@1:
    LDA   z5
    ORA   #$03
-   STA   __zpabi_mix__v_1
    STA   z5
    BMI   .sx_neg@4
    LDA   #$00
@@ -416,7 +415,7 @@ f23:
 .sx_done@5:
    STA   __zpabi_mix__v_0
    LDA   gs7+2
-   ORA   __zpabi_mix__v_1
+   ORA   z5
    STA   @16.s30
    LDA   gs7+3
    ORA   __zpabi_mix__v_0

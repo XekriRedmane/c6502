@@ -2061,41 +2061,31 @@ validate_one_double_struct:
    LDA   #>one_double_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   one_double_struct
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   one_double_struct+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   one_double_struct+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   one_double_struct+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   one_double_struct+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   one_double_struct+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   one_double_struct+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   one_double_struct+7
+   INY
    STA   (FP),Y
    CMP   #$40
    BNE   .cmp_true@5
@@ -2842,41 +2832,31 @@ validate_two_doubles_struct:
    LDA   #>two_doubles_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   two_doubles_struct
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   two_doubles_struct+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   two_doubles_struct+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   two_doubles_struct+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   two_doubles_struct+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   two_doubles_struct+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   two_doubles_struct+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   two_doubles_struct+7
+   INY
    STA   (FP),Y
    CMP   #$40
    BNE   .cmp_true@8
@@ -3715,12 +3695,9 @@ validate_mixed_struct:
    LDA   #>mixed_struct
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   mixed_struct
    LDY   #$03
    STA   (FP),Y
    INY

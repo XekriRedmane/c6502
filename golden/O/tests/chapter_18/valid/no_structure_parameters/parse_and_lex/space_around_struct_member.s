@@ -12,10 +12,6 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$0A
-   SEC
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    LDX   #$00
+   LDA   #$01
    RTS

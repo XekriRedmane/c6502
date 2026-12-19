@@ -26,8 +26,8 @@ target:
    STA   glob
    LDA   #$00
    STA   glob+1
-   LDA   #$1E
    LDX   i+1
+   LDA   #$1E
    RTS
 
 main:

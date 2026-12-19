@@ -5,7 +5,6 @@ DPTR	EQU	$24
 gv	EQU	$26
 g1	EQU	$28
 tcount	EQU	$29
-__local_f3__0	EQU	$80
 __zpabi_f1__p0_0	EQU	$80
 __zpabi_f1__p0_1	EQU	$81
 __zpabi_f1__p1_0	EQU	$82
@@ -261,8 +260,6 @@ f3:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   g1
-   STA   __local_f3__0
    SEC
    LDA   SSP
    SBC   #$04
@@ -276,7 +273,7 @@ f3:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   __local_f3__0
+   LDA   g1
    INY
    STA   (SSP),Y
    LDA   #$00

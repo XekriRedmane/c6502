@@ -31,7 +31,6 @@ __local_f0__0	EQU	$9A
 __local_f0__1	EQU	$9B
 __local_f0__2	EQU	$9C
 __local_f0__l2	EQU	$9D
-__local_f0__4	EQU	$9F
 __local_f0__5	EQU	$A0
 __local_f0__p2	EQU	$A1
 __local_f0__p0	EQU	$A2
@@ -472,8 +471,6 @@ f0:
 .or_end@10:
    AND   HARGS+8
    STA   __local_f0__5
-   LDA   #$00
-   STA   __local_f0__4
    LDA   __zpabi_f0__p1_0
    ASL
    ASL
@@ -536,7 +533,7 @@ f0:
    CLC
    ADC   __local_f0__1
    STA   __local_f0__2
-   LDA   __local_f0__4
+   LDA   #$00
    ADC   __local_f0__0
    STA   __local_f0__1
    LDX   g0+1

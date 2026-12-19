@@ -32,7 +32,8 @@ __local_test_automatic_nested__nested_auto	EQU	$8E
 ; call main -> test_static
 ; call main -> test_static_nested
 ; item test_static section=.text local=false zero=false
-; item test_static_nested section=.text local=false zero=false
+; item test_static_nested section=.text local=false zero=false into=test_static_nested@tail0
+; item test_static_nested@tail0 section=.text local=true zero=false
 ; item test_automatic section=.text local=false zero=false
 ; item test_automatic_nested section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -135,6 +136,10 @@ test_static_nested:
    INY
    BCS   .loop@0_start
 .loop@0_break:
+
+test_static_nested@tail0:
+   SUBROUTINE
+
    LDX   #$00
    LDA   #$01
    RTS
@@ -142,9 +147,7 @@ test_static_nested:
 test_automatic:
    SUBROUTINE
 
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   test_static_nested@tail0
 
 test_automatic_nested:
    SUBROUTINE
@@ -234,9 +237,7 @@ test_automatic_nested:
    INC   __local_test_automatic_nested__i_1
    BCS   .loop@2_start
 .loop@2_break:
-   LDX   #$00
-   LDA   #$01
-   RTS
+   JMP   test_static_nested@tail0
 .if_else@25:
    LDA   __local_test_automatic_nested__i_1
    BNE   .and_false@43

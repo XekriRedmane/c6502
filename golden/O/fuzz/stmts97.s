@@ -18,7 +18,6 @@ __local_f9__1	EQU	$87
 __local_f20__1	EQU	$88
 __local_f20__2	EQU	$89
 __local_f20__3	EQU	$8A
-__local_f9__i12	EQU	$8A
 __local_mix__2	EQU	$8F
 
 ; @zp-link-meta-begin
@@ -240,9 +239,6 @@ fin2:
 f9:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_f9__i12
-.f9@rot@1:
    LDA   g1+1
    BMI   .sx_neg@12
    LDA   #$00
@@ -266,32 +262,13 @@ f9:
    ADC   #$00
    STA   __zpabi_mix__v_3
    JSR   mix
-   LDA   __local_f9__i12
-   AND   __local_f9__i12
    LDX   #$FF
-   SEC
-.div_loop@14:
    INX
-   SBC   #$05
-   BCS   .div_loop@14
-   ADC   #$05
-   STA   __local_f9__0
    LDX   #$02
-.f9@rot@0:
-   LDA   __local_f9__0
-   BEQ   .if_end@0
-   LDA   @1.s11
-   SEC
-   SBC   #$5A
-   STA   @1.s11
-   BCS   .carry_inc@0
-   DEC   @1.s11+1
-.carry_inc@0:
+   LDA   #$00
 .if_end@0:
    DEX
-   BNE   .f9@rot@0
-   INC   __local_f9__i12
-   BEQ   .f9@rot@1
+   BNE   .if_end@0
    LDY   #$00
    LDA   (gp8),Y
    STA   __zpabi_mix__v_0
@@ -400,11 +377,7 @@ f20:
    LDA   __local_f20__l22
    STA   __zpabi_mix__v_0
    JSR   mix
-   LDA   g2
-   SEC
-   SBC   #$01
-   STA   __local_f20__0
-   STA   g2
+   DEC   g2
    BMI   .sx_neg@17
    LDA   #$00
    BEQ   .sx_done@18
@@ -412,7 +385,7 @@ f20:
    LDA   #$FF
 .sx_done@18:
    STA   __local_f20__l22
-   LDA   __local_f20__0
+   LDA   g2
    ORA   #$08
    STA   __local_f20__0
    LDA   __local_f20__l22

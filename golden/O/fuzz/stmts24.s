@@ -16,7 +16,6 @@ __local_f6__0	EQU	$8A
 __local_f6__1	EQU	$8B
 __local_f6__2	EQU	$8C
 __local_f6__3	EQU	$8D
-__local_f6__7	EQU	$91
 __local_mix__2	EQU	$94
 
 ; @zp-link-meta-begin
@@ -199,10 +198,9 @@ f6:
 
    LDA   gs5+1
    AND   #$5A
-   TAX
-   LDY   #$00
-   STY   gs5+2
    STA   gs5+1
+   LDA   #$00
+   STA   gs5+2
    LDA   g1
    STA   __local_f6__3
    LDA   g1+1
@@ -211,17 +209,17 @@ f6:
    STA   __local_f6__1
    LDA   g1+3
    STA   __local_f6__0
-   TXA
+   LDA   gs5+1
    CLC
    ADC   __local_f6__3
    STA   __zpabi_mix__v_0
-   TYA
+   LDA   #$00
    ADC   __local_f6__2
    STA   __zpabi_mix__v_1
-   TYA
+   LDA   #$00
    ADC   __local_f6__1
    STA   __zpabi_mix__v_2
-   TYA
+   LDA   #$00
    ADC   __local_f6__0
    JSR   fin0@run1
    LDA   ga4
@@ -272,7 +270,6 @@ f6:
    BNE   .shift_loop@12
    LDA   __local_f6__0
    STA   z3
-   STA   __local_f6__7
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15
@@ -290,7 +287,7 @@ f6:
    STA   __local_f6__1
    LDA   g1+3
    STA   __local_f6__0
-   LDA   __local_f6__7
+   LDA   z3
    EOR   __local_f6__3
    STA   __zpabi_mix__v_0
    TYA
@@ -302,11 +299,7 @@ f6:
    PLA
    EOR   __local_f6__0
    JSR   fin0@run1
-   LDA   @3.s12
-   SEC
-   SBC   #$01
-   STA   __local_f6__2
-   STA   @3.s12
+   DEC   @3.s12
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
@@ -314,7 +307,7 @@ f6:
    LDA   #$FF
 .sx_done@17:
    STA   __local_f6__1
-   LDA   __local_f6__2
+   LDA   @3.s12
    SEC
    SBC   gs5+3
    STA   __local_f6__0
@@ -395,7 +388,6 @@ main:
    TAX
    LDA   ga4,X
    ADC   #$05
-   STA   __zpabi_mix__v_0
    STA   ga4,X
    BMI   .sx_neg@24
    LDA   #$00
@@ -404,7 +396,8 @@ main:
    LDA   #$FF
 .sx_done@25:
    JSR   fin0@run0
-   JSR   mix
+   LDA   ga4,X
+   JSR   fin0@run3
    INC   __local_main__i15
    LDA   __local_main__i15
    CMP   #$04

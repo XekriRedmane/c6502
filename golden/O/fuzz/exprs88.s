@@ -46,10 +46,8 @@ __zpabi_check__v5_5	EQU	$94
 __zpabi_ckd__v5_5	EQU	$94
 __local_main__2	EQU	$97
 __local_main__3	EQU	$98
-__local_check__fail_1	EQU	$99
 __local_ckd__fail_1	EQU	$99
 __local_check__fail_0	EQU	$9A
-__local_ckd__fail_0	EQU	$9A
 __local_check__0	EQU	$9B
 __local_ckd__v1	EQU	$9B
 __local_check__1	EQU	$9C
@@ -175,12 +173,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -211,7 +205,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -225,11 +219,8 @@ check:
    BNE   .check@ssa_block@3
 .and_false@12:
    STA   __local_check__fail_0
-   STA   __local_check__fail_1
    BEQ   .sx_done@5
 .check@ssa_block@3:
-   LDA   #$00
-   STA   __local_check__fail_1
    TYA
    BMI   .sx_neg@4
    LDA   #$00
@@ -317,7 +308,7 @@ check:
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@18:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

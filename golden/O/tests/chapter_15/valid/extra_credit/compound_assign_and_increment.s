@@ -37,13 +37,11 @@ main:
    INC   __local_main__6
 .carry_inc@0:
    LDY   #$FF
-   SEC
-   TYA
-   ADC   #$FF
-   STA   __local_main__arr+5
    LDA   #$F7
    STA   __local_main__arr+4
-   CPY   #$FF
+   TYA
+   STA   __local_main__arr+5
+   SEC
 .if_end@1:
    LDA   __local_main__4
    SBC   #$02
@@ -51,9 +49,6 @@ main:
    BCS   .carry_inc@1
    DEC   __local_main__6
 .carry_inc@1:
-   STA   DPTR
-   LDA   __local_main__6
-   STA   DPTR+1
    LDY   #$07
    LDA   (__local_main__5),Y
    STA   __local_main__1
@@ -68,7 +63,7 @@ main:
    STA   (__local_main__5),Y
    LDA   __local_main__1
    INY
-   STA   (DPTR),Y
+   STA   (__local_main__5),Y
    LDA   __local_main__0
    ORA   __local_main__1
    BEQ   .if_end@3

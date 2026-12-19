@@ -243,7 +243,7 @@ f6:
    STA   g2,X
    DEX
    BPL   .f6@reroll@1
-   LDA   HARGS+9
+   LDA   g2
    RTS
 
 f6@run1:

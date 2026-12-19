@@ -2,8 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__i	EQU	$80
-__local_main__0	EQU	$81
 __local_main__x	EQU	$82
 
 ; @zp-link-meta-begin
@@ -17,21 +15,12 @@ main:
 
    LDA   #$0A
    STA   __local_main__x
-   LDA   #$00
-   STA   __local_main__x+1
    LDA   #<__local_main__x
-   STA   __local_main__i
-   LDY   #>__local_main__x
-   STY   __local_main__0
-   ORA   __local_main__0
+   ORA   #>__local_main__x
    BEQ   .loop@0_break
    LDA   #$05
-   LDY   #$00
-   STA   (__local_main__i),Y
-   LDA   #$00
-   INY
-   STA   (__local_main__i),Y
+   STA   __local_main__x
 .loop@0_break:
-   LDX   __local_main__x+1
+   LDX   #$00
    LDA   __local_main__x
    RTS

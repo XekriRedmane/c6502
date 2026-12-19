@@ -72,7 +72,10 @@
 //     function no byte that a function it calls uses, and a function
 //     called directly writes DPTR before it reads it. A call through
 //     `icall` reads DPTR, which holds the address it jumps to, and it
-//     isn't taken to leave the caller's slots alone.
+//     isn't taken to leave the caller's slots alone. When the options
+//     give the unit's call summaries (call_writes.h), the writes of a
+//     direct call of a function that has one alias only what the
+//     locations of its summary alias.
 //   * The hardware stack, page 1, aliases an `IndexedData` operand and
 //     a `Data` byte only when the object has a fixed address in page 1.
 //     No object the compiler or the linker places is there, and no
@@ -448,13 +451,20 @@ bool may_alias(const MemLoc& loc, const ir::Type_operand& op, const AsmContext& 
       return isa<ir::Pseudo>(op);
     case K::kCallRead:
     case K::kCallWrite: {
+      const std::string& callee = std::get<ir::Data>(loc.op).name;
+      const bool direct = callee != rtlib::kIcall;
       const auto* d = as<ir::Data>(op);
+      if (d != nullptr && direct && own_private_slot(*d, options)) {
+        return false;
+      }
+      if (loc.kind == K::kCallWrite && direct && options.call_writes != nullptr) {
+        if (const auto it = options.call_writes->find(callee); it != options.call_writes->end()) {
+          return std::any_of(it->second.begin(), it->second.end(),
+                             [&](const MemLoc& w) { return may_alias(w, op, ctx, options); });
+        }
+      }
       if (d == nullptr) {
         return true;
-      }
-      const bool direct = std::get<ir::Data>(loc.op).name != rtlib::kIcall;
-      if (direct && own_private_slot(*d, options)) {
-        return false;
       }
       return !(loc.kind == K::kCallRead && d->name == "DPTR" && direct);
     }

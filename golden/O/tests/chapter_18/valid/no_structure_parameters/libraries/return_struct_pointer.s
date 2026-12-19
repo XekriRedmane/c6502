@@ -6,10 +6,6 @@ __zpabi_malloc__size_0	EQU	$80
 __zpabi_malloc__size_1	EQU	$81
 __zpabi_malloc__size_2	EQU	$82
 __zpabi_malloc__size_3	EQU	$83
-__local_make_struct_inner__0	EQU	$84
-__local_make_struct_inner__1	EQU	$85
-__local_make_struct_inner__2	EQU	$86
-__local_make_struct_inner__3	EQU	$87
 __local_make_struct_inner__8	EQU	$8C
 __local_make_struct_outermost__8	EQU	$8C
 __local_make_struct_inner__9	EQU	$8D
@@ -58,56 +54,36 @@ make_struct_inner:
    STA   HARGS
    LDA   __local_make_struct_inner__seed_1
    JSR   make_struct_inner@run1
-   LDA   HARGS+4
-   TAX
-   LDA   HARGS+5
-   PHA
-   LDA   HARGS+6
-   STA   __local_make_struct_inner__3
-   LDA   HARGS+7
-   STA   __local_make_struct_inner__2
-   LDA   HARGS+8
-   STA   __local_make_struct_inner__1
-   LDA   HARGS+9
-   STA   __local_make_struct_inner__0
-   LDA   __local_make_struct_inner__8
-   STA   DPTR
-   LDA   __local_make_struct_inner__9
-   STA   DPTR+1
    LDA   HARGS+2
    LDY   #$00
    STA   (__local_make_struct_inner__8),Y
    LDA   HARGS+3
    INY
-   STA   (DPTR),Y
-   TXA
+   STA   (__local_make_struct_inner__8),Y
+   LDA   HARGS+4
    INY
-   STA   (DPTR),Y
-   PLA
+   STA   (__local_make_struct_inner__8),Y
+   LDA   HARGS+5
    INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct_inner__3
+   STA   (__local_make_struct_inner__8),Y
+   LDA   HARGS+6
    INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct_inner__2
+   STA   (__local_make_struct_inner__8),Y
+   LDA   HARGS+7
    INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct_inner__1
+   STA   (__local_make_struct_inner__8),Y
+   LDA   HARGS+8
    INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct_inner__0
+   STA   (__local_make_struct_inner__8),Y
+   LDA   HARGS+9
    INY
-   STA   (DPTR),Y
-   LDA   __local_make_struct_inner__8
-   STA   DPTR
-   LDA   __local_make_struct_inner__9
-   STA   DPTR+1
+   STA   (__local_make_struct_inner__8),Y
    LDA   __local_make_struct_inner__seed_0
    INY
    STA   (__local_make_struct_inner__8),Y
    LDA   __local_make_struct_inner__seed_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_make_struct_inner__8),Y
    LDX   __local_make_struct_inner__9
    LDA   __local_make_struct_inner__8
    RTS
@@ -207,14 +183,12 @@ make_struct_outermost:
    JSR   make_struct_inner@run0
    STA   __local_make_struct_outermost__10
    STX   __local_make_struct_outermost__11
-   STA   DPTR
-   STX   DPTR+1
    LDA   __local_make_struct_outermost__seed_0
    LDY   #$00
    STA   (__local_make_struct_outermost__10),Y
    LDA   __local_make_struct_outermost__seed_1
    INY
-   STA   (DPTR),Y
+   STA   (__local_make_struct_outermost__10),Y
    LDA   __local_make_struct_outermost__seed_0
    CLC
    ADC   #$01
@@ -224,15 +198,11 @@ make_struct_outermost:
    TAX
    TYA
    JSR   make_struct_outer
-   LDY   __local_make_struct_outermost__10
-   STY   DPTR
-   LDY   __local_make_struct_outermost__11
-   STY   DPTR+1
    LDY   #$02
    STA   (__local_make_struct_outermost__10),Y
    TXA
    INY
-   STA   (DPTR),Y
+   STA   (__local_make_struct_outermost__10),Y
    LDA   __local_make_struct_outermost__seed_0
    CLC
    ADC   #$05

@@ -54,7 +54,6 @@ __zpabi_check__v5_7	EQU	$98
 __zpabi_ckd__v5_7	EQU	$98
 __local_main__2	EQU	$9B
 __local_main__3	EQU	$9C
-__local_check__fail_1	EQU	$9D
 __local_ckd__fail_1	EQU	$9D
 __local_check__fail_0	EQU	$9E
 __local_check__0	EQU	$9F
@@ -334,17 +333,13 @@ check:
 .sx_done@10:
    STA   __local_check__16
    LDA   __local_check__v0
+   LDX   #$00
    CMP   #$01
-   BNE   .check@ssa_block@6
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@17
 .check@ssa_block@6:
-   LDA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$02
 .if_end@17:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   __zpabi_check__v5_0
    EOR   #$FF
    STA   HARGS
@@ -781,8 +776,8 @@ check:
    LDA   #$00
    ROL
    TAY
-   LDA   #$00
    SEC
+   LDA   #$00
    SBC   __zpabi_check__v4_0
    STA   __local_check__2
    LDA   #$00
@@ -829,7 +824,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@25:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

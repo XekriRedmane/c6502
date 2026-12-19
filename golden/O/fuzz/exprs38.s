@@ -401,17 +401,13 @@ check:
    STA   HARGS+3
    JSR   udivmod16
    LDA   HARGS+4
+   LDX   #$00
    CMP   #$01
-   BNE   .check@ssa_block@3
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@14
 .check@ssa_block@3:
-   LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$01
 .if_end@14:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   v3
    STA   HARGS
    STA   HARGS+4
@@ -658,7 +654,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@35:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

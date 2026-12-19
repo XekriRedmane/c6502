@@ -31,17 +31,13 @@ return_in_reg:
    LDA   #>globl
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   globl
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   globl+1
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -64,13 +60,11 @@ return_in_reg:
    LDA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$06
+   STA   globl
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDX   globl+1
+   STA   globl+1
+   TAX
    LDA   globl
 
    ; epilogue
@@ -125,41 +119,31 @@ return_in_mem:
    LDA   #>globl2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   DEY
-   LDA   (DPTR),Y
+   LDA   globl2
    LDY   #$03
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$04
+   LDA   globl2+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$05
+   LDA   globl2+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$06
+   LDA   globl2+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$07
+   LDA   globl2+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   globl2+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$09
+   LDA   globl2+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$0A
+   LDA   globl2+7
+   INY
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
@@ -227,42 +211,32 @@ return_in_mem:
    LDA   #>globl2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
    LDY   #$0B
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$0C
+   STA   globl2
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
-   LDY   #$0D
+   STA   globl2+1
+   INY
    LDA   (FP),Y
-   LDY   #$02
-   STA   (DPTR),Y
-   LDY   #$0E
+   STA   globl2+2
+   INY
    LDA   (FP),Y
-   LDY   #$03
-   STA   (DPTR),Y
-   LDY   #$0F
+   STA   globl2+3
+   INY
    LDA   (FP),Y
-   LDY   #$04
-   STA   (DPTR),Y
-   LDY   #$10
+   STA   globl2+4
+   INY
    LDA   (FP),Y
-   LDY   #$05
-   STA   (DPTR),Y
-   LDY   #$11
+   STA   globl2+5
+   INY
    LDA   (FP),Y
-   LDY   #$06
-   STA   (DPTR),Y
-   LDY   #$12
+   STA   globl2+6
+   INY
    LDA   (FP),Y
-   LDY   #$07
-   STA   (DPTR),Y
+   STA   globl2+7
    LDA   #<globl2
    LDY   #$15
    STA   (FP),Y
@@ -576,17 +550,13 @@ main:
    LDA   #>globl
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   globl
    LDY   #$07
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$08
+   LDA   globl+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@2
@@ -690,41 +660,31 @@ main:
    LDA   #>globl2
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   globl2
    LDY   #$2D
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2E
+   LDA   globl2+1
+   INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$2F
+   LDA   globl2+2
+   INY
    STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$30
+   LDA   globl2+3
+   INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (DPTR),Y
-   LDY   #$31
+   LDA   globl2+4
+   INY
    STA   (FP),Y
-   LDY   #$05
-   LDA   (DPTR),Y
-   LDY   #$32
+   LDA   globl2+5
+   INY
    STA   (FP),Y
-   LDY   #$06
-   LDA   (DPTR),Y
-   LDY   #$33
+   LDA   globl2+6
+   INY
    STA   (FP),Y
-   LDY   #$07
-   LDA   (DPTR),Y
-   LDY   #$34
+   LDA   globl2+7
+   INY
    STA   (FP),Y
    CMP   #$40
    BNE   .cmp_true@5

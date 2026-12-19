@@ -59,7 +59,6 @@ __local_f0__t1_1	EQU	$9C
 __local_f0__t1_2	EQU	$9D
 __local_f0__0	EQU	$9E
 __local_f0__1	EQU	$9F
-__local_f0__2	EQU	$A0
 __local_f0__p1	EQU	$A1
 __local_f0__box2	EQU	$A2
 __local_f2__0	EQU	$A6
@@ -564,10 +563,6 @@ f0:
    SUBROUTINE
 
    STA   __local_f0__p1
-   LDA   g1
-   STA   __local_f0__1
-   LDA   g1+1
-   STA   __local_f0__2
    LDA   __zpabi_f0__p2_0
    AND   #$07
    TAX
@@ -583,10 +578,10 @@ f0:
    BNE   .shift_loop@21
 .shift_done@22:
    CLC
-   LDA   __local_f0__1
+   LDA   g1
    ADC   __zpabi_f0__py
    STA   __local_f0__1
-   LDA   __local_f0__2
+   LDA   g1+1
    ADC   #$00
    STA   __local_f0__0
    STA   __local_f0__box2+1

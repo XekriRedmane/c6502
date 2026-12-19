@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__i	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__o_12,__local_main__o_11,__local_main__o_10,__local_main__o_8,__local_main__o_9,__local_main__o_7,__local_main__o_6,__local_main__o_5,__local_main__o_4,__local_main__o_3,__local_main__o_2,__local_main__o_1,__local_main__o_0,__local_main__i,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22 indirect=false in_cycle=false
@@ -14,8 +13,6 @@ __local_main__i	EQU	$9B
 main:
    SUBROUTINE
 
-   LDA   #$61
-   STA   __local_main__i
    LDA   #$00
    LDY   #$00
    SEC
@@ -50,7 +47,7 @@ main:
 .if_end@3:
    LDA   #$0C
    STA   HARGS+8
-   LDA   __local_main__i
+   LDA   #$61
    STA   HARGS
    LDA   #$00
    STA   HARGS+1

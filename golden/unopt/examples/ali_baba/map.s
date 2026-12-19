@@ -510,15 +510,11 @@ clear_map:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   CHAR_PTR
-   STA   DPTR
-   LDA   CHAR_PTR+1
-   STA   DPTR+1
    LDY   #$00
    LDA   (CHAR_PTR),Y
    INY
    STA   (FP),Y
-   LDA   (DPTR),Y
+   LDA   (CHAR_PTR),Y
    INY
    STA   (FP),Y
    SEC

@@ -7,8 +7,6 @@ __local_main__1	EQU	$81
 __local_main__2	EQU	$82
 __local_main__4	EQU	$84
 __local_main__5	EQU	$85
-__local_main__6	EQU	$86
-__local_main__7	EQU	$87
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
@@ -123,10 +121,6 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   LDA   #<(unsigned_arr+16)
-   STA   __local_main__7
-   LDA   #>(unsigned_arr+16)
-   STA   __local_main__6
    LDA   long_idx
    STA   __local_main__0
    LDA   long_idx+1
@@ -204,11 +198,11 @@ main:
    ROL   __local_main__1
    ASL   __local_main__0
    ROL   __local_main__1
-   LDA   __local_main__7
+   LDA   #<(unsigned_arr+16)
    CLC
    ADC   __local_main__0
    STA   __local_main__4
-   LDA   __local_main__6
+   LDA   #>(unsigned_arr+16)
    ADC   __local_main__1
    STA   __local_main__5
    LDY   #$00

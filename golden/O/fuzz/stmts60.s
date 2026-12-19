@@ -22,7 +22,6 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
 __local_main__1	EQU	$87
 __local_main__l24	EQU	$89
-__local_f15__0	EQU	$8B
 __local_f9__l13	EQU	$8B
 __local_f15__1	EQU	$8C
 __local_f9__0	EQU	$8C
@@ -275,14 +274,13 @@ f15:
    LDA   ga6+4
    SEC
    SBC   #$FF
-   STA   __local_f15__0
    BCS   .carry_inc@0
    DEC   __local_f15__1
 .carry_inc@0:
    STA   ga6+4
    LDA   __local_f15__1
    STA   ga6+5
-   ORA   __local_f15__0
+   ORA   ga6+4
    BEQ   .if_end@2
    LDA   __zpabi_f15__p17_0
    EOR   #$FF

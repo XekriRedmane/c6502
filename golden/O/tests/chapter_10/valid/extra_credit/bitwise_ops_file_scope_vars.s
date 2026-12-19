@@ -37,18 +37,18 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDY   #$FF
-   TYA
+   LDA   #$FF
    ASL
    ROR   y+1
    LDA   #$F7
    ROR
    STA   y
-   TYA
+   LDA   #$FF
    ASL
    ROR   y+1
    ROR   y
-   CPY   #$FF
+   LDA   #$FF
+   SEC
 .if_end@1:
    LDX   #$00
    TXA

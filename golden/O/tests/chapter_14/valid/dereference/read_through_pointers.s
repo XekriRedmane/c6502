@@ -14,8 +14,6 @@ main:
 
    LDA   #$FF
    SEC
-.if_end@0:
-   LDY   #$00
 .if_end@8:
    LDX   #$00
    TXA

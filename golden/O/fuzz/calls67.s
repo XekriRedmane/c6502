@@ -34,8 +34,6 @@ __local_f1__0	EQU	$9E
 __local_f1__1	EQU	$9F
 __local_f1__2	EQU	$A0
 __local_f1__3	EQU	$A1
-__local_f1__4	EQU	$A2
-__local_f1__5	EQU	$A3
 __local_f1__6	EQU	$A4
 __local_f1__7	EQU	$A5
 __local_f1__pp	EQU	$A6
@@ -153,10 +151,6 @@ f1:
    LDA   g0+1
    STA   HARGS+3
    JSR   mul16
-   LDA   HARGS+4
-   STA   __local_f1__5
-   LDA   HARGS+5
-   STA   __local_f1__4
    LDY   #$00
    LDA   (__local_f1__pp),Y
    STA   __local_f1__3
@@ -181,8 +175,8 @@ f1:
    STA   (__local_f1__pp),Y
    LDA   __zpabi_f1__p0_0
    BEQ   .and_false@2
-   LDA   __local_f1__5
-   ORA   __local_f1__4
+   LDA   HARGS+4
+   ORA   HARGS+5
    BEQ   .and_false@2
    INY
    LDA   (__local_f1__pp),Y

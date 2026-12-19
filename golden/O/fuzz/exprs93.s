@@ -373,14 +373,11 @@ check:
    BEQ   .check@ssa_block@7
 .vthread@0:
    LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@18
 .check@ssa_block@7:
    LDA   #$04
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@18:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v2_0
    AND   __zpabi_check__v5_0
    STA   __local_check__1
@@ -518,7 +515,7 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@22:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

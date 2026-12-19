@@ -352,14 +352,14 @@ f10:
    LDA   z4+2
    LDA   z4+3
    JSR   fin0@run1
-   LDA   gs7+2
-   STA   __local_f10__0
-   LDA   gs7+3
-   STA   __local_f10__l12
    LDA   gs7+1
    ASL
-   ROL   __local_f10__0
-   ROL   __local_f10__l12
+   LDA   gs7+2
+   ROL
+   STA   __local_f10__0
+   LDA   gs7+3
+   ROL
+   TAX
    LDA   gs7+4
    ROL
    STA   gs7+3
@@ -368,7 +368,7 @@ f10:
    STA   gs7+4
    LDA   __local_f10__0
    STA   gs7+1
-   LDA   __local_f10__l12
+   TXA
    STA   gs7+2
    TYA
    CLC

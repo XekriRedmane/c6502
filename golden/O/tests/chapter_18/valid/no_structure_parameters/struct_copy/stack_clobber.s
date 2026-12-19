@@ -59,9 +59,8 @@ __local_validate_array__3	EQU	$95
 ; item validate_array section=.text local=false zero=false
 ; item test_load section=.text local=false zero=false into=test_load@tail1
 ; item test_load@tail1 section=.text local=true zero=false
-; item test_load@run2 section=.text local=true zero=false
+; item test_load@run1 section=.text local=true zero=false
 ; item test_store section=.text local=false zero=false
-; item test_store@run1 section=.text local=true zero=false
 ; item test_copy_from_offset section=.text local=false zero=false
 ; item test_copy_to_offset section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -208,7 +207,7 @@ test_load:
    STA   to_validate+2
    LDA   #$04
    STA   __zpabi_validate_static__code_0
-   JSR   test_load@run2
+   JSR   test_load@run1
    LDA   #$67
    JSR   validate_static
    LDX   #$02
@@ -219,7 +218,7 @@ test_load:
    BPL   .test_load@reroll@1
    LDA   #$05
    STA   __zpabi_validate_static__code_0
-   JSR   test_load@run2
+   JSR   test_load@run1
    LDA   #$03
 
 test_load@tail1:
@@ -230,7 +229,7 @@ test_load@tail1:
    TXA
    RTS
 
-test_load@run2:
+test_load@run1:
    SUBROUTINE
 
    LDA   #$00
@@ -268,13 +267,15 @@ test_store:
    BCC   .carry_inc@0
    INC   __local_test_store__1
 .carry_inc@0:
-   STA   DPTR
-   LDA   __local_test_store__1
-   STA   DPTR+1
    LDA   y
    LDY   #$00
    STA   (__local_test_store__0),Y
-   JSR   test_store@run1
+   LDA   y+1
+   INY
+   STA   (__local_test_store__0),Y
+   LDA   y+2
+   INY
+   STA   (__local_test_store__0),Y
    LDA   #$6A
    STA   __zpabi_validate_array__start_0
    LDA   #$06
@@ -315,17 +316,6 @@ test_store:
    LDA   __local_test_store__0
    JMP   test_copy@tail0
 
-test_store@run1:
-   SUBROUTINE
-
-   LDA   y+1
-   LDY   #$01
-   STA   (DPTR),Y
-   LDA   y+2
-   INY
-   STA   (DPTR),Y
-   RTS
-
 test_copy_from_offset:
    SUBROUTINE
 
@@ -343,7 +333,7 @@ test_copy_from_offset:
    STA   to_validate+2
    LDA   #$09
    STA   __zpabi_validate_static__code_0
-   JSR   test_load@run2
+   JSR   test_load@run1
    LDA   #$70
    JSR   validate_static
    LDX   #$02
@@ -354,7 +344,7 @@ test_copy_from_offset:
    BPL   .test_copy_from_offset@reroll@1
    LDA   #$0A
    STA   __zpabi_validate_static__code_0
-   JSR   test_load@run2
+   JSR   test_load@run1
    LDA   #$09
    JMP   test_load@tail1
 
@@ -381,14 +371,15 @@ test_copy_to_offset:
    BNE   .inc_done@0
    INC   __local_test_copy_to_offset__1
 .inc_done@0:
-   LDA   __local_test_copy_to_offset__0
-   STA   DPTR
-   LDA   __local_test_copy_to_offset__1
-   STA   DPTR+1
    LDA   y
    LDY   #$00
    STA   (__local_test_copy_to_offset__0),Y
-   JSR   test_store@run1
+   LDA   y+1
+   INY
+   STA   (__local_test_copy_to_offset__0),Y
+   LDA   y+2
+   INY
+   STA   (__local_test_copy_to_offset__0),Y
    LDA   __local_test_copy_to_offset__container
    CMP   #$78
    BEQ   .if_end@1

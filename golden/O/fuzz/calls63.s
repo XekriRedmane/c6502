@@ -34,12 +34,6 @@ __local_f2__l2	EQU	$92
 __local_f0__8	EQU	$93
 __local_f0__pp	EQU	$94
 __local_f0__9	EQU	$95
-__local_f2__4	EQU	$96
-__local_f2__5	EQU	$97
-__local_f2__6	EQU	$98
-__local_f2__7	EQU	$99
-__local_f2__8	EQU	$9A
-__local_f2__9	EQU	$9B
 __local_f2__10	EQU	$9C
 __local_f2__11	EQU	$9D
 __local_f2__box4	EQU	$9E
@@ -501,23 +495,23 @@ f4:
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
-   LDY   #$00
    CMP   __local_f4__11
-   TYA
+   LDA   #$00
    SBC   __local_f4__10
-   TYA
+   LDA   #$00
    SBC   __local_f4__9
-   TYA
+   LDA   #$00
    SBC   __local_f4__8
-   TYA
+   LDA   #$00
    SBC   __local_f4__7
-   TYA
+   LDA   #$00
    SBC   __local_f4__6
-   TYA
+   LDA   #$00
    SBC   __local_f4__5
-   TYA
+   LDA   #$00
    ROL
    STA   __local_f4__6
+   LDY   #$00
    LDA   (__zpabi_f4__pp_0),Y
    CLC
    ADC   g0
@@ -657,21 +651,20 @@ f2:
    LDA   #$01
 .and_false@9:
 .and_end@10:
-   LDY   #$00
    CMP   g1
-   TYA
+   LDA   #$00
    SBC   g1+1
-   TYA
+   LDA   #$00
    SBC   g1+2
-   TYA
+   LDA   #$00
    SBC   g1+3
-   TYA
+   LDA   #$00
    SBC   g1+4
-   TYA
+   LDA   #$00
    SBC   g1+5
-   TYA
+   LDA   #$00
    SBC   g1+6
-   TYA
+   LDA   #$00
    ROL
    STA   __local_f2__11
    JSR   f4@run0
@@ -682,13 +675,6 @@ f2:
    LDA   #$01
 .or_end@12:
    STA   __local_f2__10
-   TYA
-   STA   __local_f2__9
-   STY   __local_f2__8
-   STY   __local_f2__7
-   STY   __local_f2__6
-   STY   __local_f2__5
-   STA   __local_f2__4
    LDA   g0
    STA   __local_f2__l2
    LDA   __local_f2__11
@@ -748,22 +734,15 @@ f2:
    STA   __local_f2__box4
    LDA   #$00
    STA   __local_f2__box4+1
+   STA   __zpabi_f4__p0_1
+   STA   __local_f2__it_0
    LDA   __local_f2__10
    STA   __zpabi_f4__p0_0
-   LDA   __local_f2__9
-   STA   __zpabi_f4__p0_1
-   LDA   #$00
-   STA   __local_f2__it_0
-   STA   __local_f2__it_1
+   LDY   #$00
+   STY   __local_f2__it_1
    CLC
 .f2@rot@2:
    LDA   __local_f2__10
-   ORA   __local_f2__9
-   ORA   __local_f2__8
-   ORA   __local_f2__7
-   ORA   __local_f2__6
-   ORA   __local_f2__5
-   ORA   __local_f2__4
    BEQ   .and_false@13
    JSR   f2@run1
    BEQ   .and_false@13
@@ -1277,13 +1256,9 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   STA   __local_f0__1
-   CLC
-   LDA   #$00
-   ROL
-   AND   #$07
-   TAX
+   LDX   #$00
 .shift_done@39:
+   STA   __local_f0__1
    JSR   inline_str_ret
    LDA   __local_f0__1
    RTS

@@ -231,17 +231,13 @@ main:
    LDA   #>@2.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @2.stat
    LDY   #$23
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$24
+   LDA   @2.stat+1
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -264,12 +260,10 @@ main:
    LDA   (FP),Y
    LDY   #$25
    LDA   (FP),Y
-   LDY   #$00
-   STA   (DPTR),Y
-   LDY   #$26
+   STA   @2.stat
+   INY
    LDA   (FP),Y
-   LDY   #$01
-   STA   (DPTR),Y
+   STA   @2.stat+1
    LDA   #<@2.stat
    LDY   #$29
    STA   (FP),Y
@@ -368,17 +362,13 @@ main:
    LDA   #>@2.stat
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
+   LDA   @2.stat
    LDY   #$39
    STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$3A
+   LDA   @2.stat+1
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@4

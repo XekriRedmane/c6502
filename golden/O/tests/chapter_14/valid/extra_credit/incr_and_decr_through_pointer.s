@@ -13,10 +13,7 @@ main:
    SUBROUTINE
 
    LDA   #$00
-.vthread@1:
-   LDY   #$0A
-   ORA   #$00
 .jcmp_skip@8:
    TAX
-   TYA
+   LDA   #$0A
    RTS

@@ -653,9 +653,9 @@ f1:
    LDA   (FP),Y
    LDY   #$07
    STA   (SSP),Y
-   LDA   $86
+   LDA   #<f3
    STA   DPTR
-   LDA   $87
+   LDA   #>f3
    STA   DPTR+1
    JSR   icall
    LDA   $C1

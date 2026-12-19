@@ -2,40 +2,21 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__1	EQU	$81
-__local_main__6	EQU	$86
-__local_main__7	EQU	$87
-__local_main__8	EQU	$88
-__local_main__9	EQU	$89
-__local_main__d	EQU	$8A
-__local_main__i	EQU	$92
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__d,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__17,__local_main__i,__local_main__19,__local_main__ul,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 
 main:
    SUBROUTINE
 
-   LDA   #$14
-   STA   __local_main__d+6
-   LDA   #$40
-   STA   __local_main__d+7
-   LDA   #<__local_main__d
-   STA   __local_main__8
-   LDA   #>__local_main__d
-   STA   __local_main__9
    LDA   #$00
-   STA   __local_main__d
-   STA   __local_main__d+1
-   STA   __local_main__d+2
-   STA   __local_main__d+3
-   STA   __local_main__d+4
-   STA   __local_main__d+5
-   JSR   main@run0
+   STA   HARGS
+   LDY   #$00
+   STY   HARGS+1
+   STY   HARGS+2
    STY   HARGS+3
    STY   HARGS+4
    STA   HARGS+5
@@ -55,62 +36,31 @@ main:
    LDA   #$40
    STA   HARGS+15
    JSR   dmul
-   LDA   HARGS+16
-   LDY   #$00
-   STA   (__local_main__8),Y
-   LDA   HARGS+17
-   INY
-   STA   (__local_main__8),Y
-   LDA   HARGS+18
-   INY
-   STA   (__local_main__8),Y
-   LDA   HARGS+19
-   INY
-   STA   (__local_main__8),Y
-   LDA   HARGS+20
-   INY
-   STA   (__local_main__8),Y
-   LDA   HARGS+21
-   INY
-   STA   (__local_main__8),Y
-   LDA   HARGS+22
-   INY
-   STA   (__local_main__8),Y
    LDA   HARGS+23
-   INY
-   STA   (__local_main__8),Y
-   LDA   __local_main__d+7
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   __local_main__d+6
+   LDA   HARGS+22
    CMP   #$B3
    BNE   .jcmp_skip@0
-   LDA   __local_main__d+5
+   LDA   HARGS+21
    CMP   #$88
    BNE   .jcmp_skip@0
-   LDA   __local_main__d+4
+   LDA   HARGS+20
    BNE   .jcmp_skip@0
-   LDA   __local_main__d+3
+   LDA   HARGS+19
    BNE   .jcmp_skip@0
-   LDA   __local_main__d+2
+   LDA   HARGS+18
    BNE   .jcmp_skip@0
-   LDA   __local_main__d+1
+   LDA   HARGS+17
    BNE   .jcmp_skip@0
-   LDA   __local_main__d
+   LDA   HARGS+16
    BEQ   .if_end@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$CE
-   STA   __local_main__i
-   LDA   #<__local_main__i
-   STA   __local_main__6
-   LDA   #>__local_main__i
-   STA   __local_main__7
    LDA   #$FF
-   STA   __local_main__i+1
 .sx_neg@1:
    STA   HARGS+2
    STA   HARGS+3
@@ -125,19 +75,9 @@ main:
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
-   LDA   HARGS+12
-   LDY   #$00
-   STA   (__local_main__6),Y
    LDA   HARGS+13
-   INY
-   STA   (__local_main__6),Y
-   DEY
-   LDA   (__local_main__6),Y
-   STA   __local_main__1
-   INY
-   LDA   (__local_main__6),Y
    BNE   .jcmp_skip@3
-   LDA   __local_main__1
+   LDA   HARGS+12
    CMP   #$32
    BEQ   .if_end@1
 .jcmp_skip@3:
@@ -145,32 +85,23 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   DEY
-   LDA   (__local_main__8),Y
-   STA   HARGS+8
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+9
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+10
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+11
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+12
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+13
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+14
-   INY
-   LDA   (__local_main__8),Y
-   STA   HARGS+15
    LDA   #$00
-   JSR   main@run0
+   STA   HARGS+8
+   LDY   #$00
+   STY   HARGS+9
+   STY   HARGS+10
+   STY   HARGS+11
+   STA   HARGS+12
+   LDA   #$88
+   STA   HARGS+13
+   LDA   #$B3
+   STA   HARGS+14
+   LDA   #$40
+   STA   HARGS+15
+   TYA
+   STA   HARGS
+   STY   HARGS+1
+   STY   HARGS+2
    STA   HARGS+3
    LDA   #$E0
    STA   HARGS+4
@@ -196,39 +127,12 @@ main:
    BNE   .jcmp_skip@4
    LDA   HARGS+8
    CMP   #$0D
-   BEQ   .if_end@2
+   BEQ   .if_end@4
 .jcmp_skip@4:
    LDX   #$00
    LDA   #$03
    RTS
-.if_end@2:
-   LDA   #$F6
-   STA   __local_main__i
-   LDA   #$FF
-   STA   __local_main__i+1
-   LDY   #$00
-   LDA   (__local_main__6),Y
-   SEC
-   SBC   #$FF
-   TAX
-   INY
-   LDA   (__local_main__6),Y
-   SBC   #$FF
-   STA   (__local_main__6),Y
-   TXA
-   DEY
-   STA   (__local_main__6),Y
-   LDA   __local_main__i+1
-   CMP   #$FF
+.if_end@4:
    LDX   #$00
-   LDA   #$04
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
+   TXA
    RTS

@@ -16,15 +16,11 @@ __local_main__0	EQU	$84
 __zpabi_calloc__size_0	EQU	$84
 __zpabi_calloc__size_1	EQU	$85
 __local_test_copy_array_members__0	EQU	$86
-__local_test_copy_to_pointer__y_3	EQU	$86
 __zpabi_calloc__size_2	EQU	$86
 __local_test_copy_array_members__1	EQU	$87
-__local_test_copy_to_pointer__y_2	EQU	$87
 __zpabi_calloc__size_3	EQU	$87
 __local_test_copy_array_members__2	EQU	$88
-__local_test_copy_to_pointer__y_1	EQU	$88
 __local_test_copy_array_members__union_array	EQU	$89
-__local_test_copy_to_pointer__y_0	EQU	$89
 __local_test_copy_to_pointer__0	EQU	$8A
 __local_test_copy_to_pointer__1	EQU	$8B
 __local_test_copy_array_members__another_union	EQU	$A7
@@ -59,12 +55,6 @@ __local_test_copy_array_members__yet_another_union	EQU	$B1
 test_copy_to_pointer:
    SUBROUTINE
 
-   LDA   #$EC
-   PHA
-   LDA   #$FF
-   STA   __local_test_copy_to_pointer__y_1
-   STA   __local_test_copy_to_pointer__y_2
-   STA   __local_test_copy_to_pointer__y_3
    LDA   #$04
    STA   __zpabi_malloc__size_0
    LDA   #$00
@@ -74,42 +64,16 @@ test_copy_to_pointer:
    JSR   malloc
    STA   __local_test_copy_to_pointer__0
    STX   __local_test_copy_to_pointer__1
-   STA   DPTR
-   STX   DPTR+1
-   PLA
+   LDA   #$EC
    LDY   #$00
    STA   (__local_test_copy_to_pointer__0),Y
-   LDA   __local_test_copy_to_pointer__y_1
+   LDA   #$FF
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_pointer__y_2
+   STA   (__local_test_copy_to_pointer__0),Y
    INY
-   STA   (DPTR),Y
-   LDA   __local_test_copy_to_pointer__y_3
+   STA   (__local_test_copy_to_pointer__0),Y
    INY
-   STA   (DPTR),Y
-   LDY   #$00
-   LDA   (__local_test_copy_to_pointer__0),Y
-   STA   __local_test_copy_to_pointer__y_0
-   INY
-   LDA   (__local_test_copy_to_pointer__0),Y
-   STA   __local_test_copy_to_pointer__y_1
-   INY
-   LDA   (__local_test_copy_to_pointer__0),Y
-   STA   __local_test_copy_to_pointer__y_2
-   INY
-   LDA   (__local_test_copy_to_pointer__0),Y
-   CMP   #$FF
-   BNE   .test_copy_to_pointer@jthread@3
-   LDA   __local_test_copy_to_pointer__y_2
-   CMP   #$FF
-   BNE   .test_copy_to_pointer@jthread@3
-   LDA   __local_test_copy_to_pointer__y_1
-   CMP   #$FF
-   BNE   .test_copy_to_pointer@jthread@3
-   LDA   __local_test_copy_to_pointer__y_0
-   CMP   #$EC
-   BNE   .test_copy_to_pointer@jthread@3
+   STA   (__local_test_copy_to_pointer__0),Y
    LDY   #$01
    LDA   (__local_test_copy_to_pointer__0),Y
    CMP   #$FF
@@ -248,38 +212,35 @@ test_copy_array_members:
    BCC   .carry_inc@0
    INC   __local_test_copy_array_members__1
 .carry_inc@0:
-   STA   DPTR
-   LDA   __local_test_copy_array_members__1
-   STA   DPTR+1
    LDA   #$62
    STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+1
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+2
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+3
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+4
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+5
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+6
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+7
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+8
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   __local_test_copy_array_members__yet_another_union+9
    INY
-   STA   (DPTR),Y
+   STA   (__local_test_copy_array_members__0),Y
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0

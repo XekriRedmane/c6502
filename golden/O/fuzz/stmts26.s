@@ -13,7 +13,6 @@ __zpabi_mix__v_2	EQU	$84
 __zpabi_mix__v_3	EQU	$85
 __local_main__0	EQU	$86
 __local_main__3	EQU	$89
-__local_main__w14	EQU	$8A
 __local_f6__1	EQU	$8C
 __local_f6__2	EQU	$8D
 __local_mix__2	EQU	$91
@@ -220,17 +219,18 @@ f6:
    STA   ga4+7
    LDA   gs5+3
    CMP   #$02
-   LDA   #$00
-   ROL
    JSR   f6@run2
-   LDA   #$00
    RTS
 
 f6@run2:
    SUBROUTINE
 
+   LDA   #$00
+   ROL
    JSR   fin2@run0
-   JMP   mix
+   JSR   mix
+   LDA   #$00
+   RTS
 
 main:
    SUBROUTINE
@@ -259,17 +259,11 @@ main:
    EOR   g2+1
    STA   gs5+2
    LDA   #$00
-   STA   __local_main__w14
-.loop@0_start:
    CLC
    SBC   g2
    LDA   #$00
    SBC   g2+1
-   LDA   #$00
-   ROL
    JSR   f6@run2
-   LDA   __local_main__w14
-   AND   #$03
    ASL
    ASL
    TAX
@@ -287,10 +281,8 @@ main:
    LDX   #$00
    STX   __zpabi_f6__p8_1
    JSR   f6
-   JSR   f6@run2
-   INC   __local_main__w14
-   LDA   __local_main__w14
-   BEQ   .loop@0_start
+   JSR   fin2@run0
+   JSR   mix
    LDA   gs5+3
    CLC
    ADC   #$05

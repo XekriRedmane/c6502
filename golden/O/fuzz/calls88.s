@@ -61,7 +61,6 @@ __local_f3__l3_3	EQU	$C0
 __local_f3__l3_2	EQU	$C1
 __local_f3__l3_1	EQU	$C2
 __local_f3__l3_0	EQU	$C3
-__local_f3__6	EQU	$C4
 __local_f3__7	EQU	$C5
 __local_f3__8	EQU	$C6
 __local_f3__9	EQU	$C7
@@ -201,12 +200,12 @@ f4:
    BNE   .shift_loop@0
 .shift_done@1:
    ORA   __zpabi_f5__p0_0
-   STY   __local_f4__it_0
-   LDY   #$00
-   CLC
-   ADC   __local_f4__it_0
-   STA   __local_f4__it_0
+   STA   __local_f4__3
    TYA
+   CLC
+   ADC   __local_f4__3
+   STA   __local_f4__it_0
+   LDA   #$00
    ADC   #$00
    STA   __local_f4__it_1
    LDA   __local_f4__pc
@@ -224,7 +223,7 @@ f4:
    STA   __local_f4__l0_1
    LDA   __zpabi_f4__p2_1
    BMI   .sx_neg@2
-   TYA
+   LDA   #$00
    BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
@@ -235,14 +234,14 @@ f4:
    STA   __local_f4__6
    LDA   __zpabi_f4__p1_0
    BMI   .sx_neg@4
-   TYA
+   LDA   #$00
    BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
    STA   __local_f4__5
    BMI   .sx_neg@6
-   TYA
+   LDA   #$00
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
@@ -253,7 +252,7 @@ f4:
    STA   __local_f4__2
    LDA   #$00
    STA   __local_f4__it_0
-   STY   __local_f4__it_1
+   STA   __local_f4__it_1
 .loop@1_start:
    LDA   __local_f4__it_0
    CMP   #$03
@@ -445,8 +444,6 @@ f3:
    JSR   f4@run0
    AND   __local_f3__8
    STA   __local_f3__7
-   LDA   #$00
-   STA   __local_f3__6
    LDY   #$01
    LDA   (__local_f3__pp),Y
    STA   __local_f3__1
@@ -506,10 +503,9 @@ f3:
    LDA   #$00
    STA   __zpabi_f5__p0_4
    STA   __zpabi_f5__p0_5
+   STA   __zpabi_f5__p3_1
    LDA   __local_f3__7
    STA   __zpabi_f5__p3_0
-   LDA   __local_f3__6
-   STA   __zpabi_f5__p3_1
    LDA   #$00
    STA   __zpabi_f5__p3_2
    STA   __zpabi_f5__p3_3
@@ -602,17 +598,13 @@ f3:
    STA   __zpabi_f4__p1_0
    STA   __zpabi_f4__p1_1
    LDA   __local_f3__7
-   LDX   __local_f3__6
+   LDX   #$00
    LDY   #$07
    CLC
    JSR   f4
    EOR   __local_f3__8
-   STA   __local_f3__3
-   LDA   #$00
-   STA   __local_f3__0
-   LDA   g0
    CLC
-   ADC   __local_f3__3
+   ADC   g0
    STA   g0
    TXA
    ADC   g0+1
@@ -646,8 +638,9 @@ f3:
    JSR   f3@run1
    BEQ   .and_false@8
    LDA   #$01
-   STA   __local_f3__0
 .and_false@8:
+.and_end@9:
+   STA   __local_f3__0
    LDA   __local_f3__1
    CMP   __local_f3__0
    LDA   #$00

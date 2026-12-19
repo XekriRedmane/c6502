@@ -312,19 +312,17 @@ f11:
    JSR   fin0@run0
    LDA   gs8+1
    AND   #$01
-   STA   __local_f11__4
+   STA   gs8+1
    LDA   #$00
+   STA   gs8+2
    LDY   #$00
-   STY   gs8+2
    STY   gs8+3
    STA   gs8+4
-   LDA   __local_f11__4
-   STA   gs8+1
    LDA   g4
    STA   __local_f11__0
    LDA   g4+1
    STA   __local_f11__l16
-   LDA   __local_f11__4
+   LDA   gs8+1
    AND   __local_f11__0
    STA   __zpabi_mix__v_0
    TYA

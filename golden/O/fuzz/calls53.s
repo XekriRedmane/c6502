@@ -288,13 +288,9 @@ f1:
    ORA   __zpabi_f1__p0_1
    BEQ   .and_false@2
    LDA   #$01
-   STA   __local_f1__4
-   LDA   #$00
-   BEQ   .and_end@3
 .and_false@2:
-   STA   __local_f1__4
 .and_end@3:
-   STA   __local_f1__3
+   STA   __local_f1__4
    LDA   __local_f1__6
    STA   __local_f1__box2
    LDA   __local_f1__5
@@ -325,15 +321,16 @@ f1:
    SEI
    LDA   __local_f1__4
    STA   HARGS
-   LDA   __local_f1__3
+   LDA   #$00
    STA   HARGS+1
+   LDY   #$00
+   STY   HARGS+2
+   STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
    LDA   #$7F
    STA   HARGS+5
-   LDA   #$00
-   STA   HARGS+2
-   STA   HARGS+3
+   TYA
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
@@ -358,7 +355,7 @@ f1:
    LDA   __local_f1__4
    EOR   __local_f1__2
    STA   __local_f1__6
-   LDA   __local_f1__3
+   LDA   #$00
    EOR   __local_f1__1
    STA   __local_f1__5
    LDA   #$00

@@ -30,7 +30,6 @@ __zpabi_check__v5_1	EQU	$8C
 __zpabi_ckd__v5_1	EQU	$8C
 __local_main__2	EQU	$8F
 __local_main__3	EQU	$90
-__local_check__fail_1	EQU	$91
 __local_ckd__fail_1	EQU	$91
 __local_check__fail_0	EQU	$92
 __local_ckd__0	EQU	$93
@@ -232,15 +231,11 @@ check:
    LDA   #$00
    SBC   __zpabi_check__v5_1
    ORA   __local_check__fail_0
-   BNE   .check@ssa_block@1
-   STA   __local_check__fail_0
    BEQ   .if_end@12
 .check@ssa_block@1:
    LDA   #$01
-   STA   __local_check__fail_0
-   LDA   #$00
 .if_end@12:
-   STA   __local_check__fail_1
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v3
    CMP   #$02
    LDA   #$00
@@ -415,7 +410,7 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@21:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

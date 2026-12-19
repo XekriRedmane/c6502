@@ -26,10 +26,6 @@ __local_f0__2	EQU	$90
 __local_f0__3	EQU	$91
 __local_f0__4	EQU	$92
 __local_f0__5	EQU	$93
-__local_f0__6	EQU	$94
-__local_f0__7	EQU	$95
-__local_f0__8	EQU	$96
-__local_f0__9	EQU	$97
 __local_f0__ps	EQU	$98
 __local_f0__10	EQU	$99
 __local_f0__pp	EQU	$9A
@@ -564,9 +560,9 @@ f1:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $88
+   LDA   #<f2
    STA   DPTR
-   LDA   $89
+   LDA   #>f2
    STA   DPTR+1
    JSR   icall
    EOR   $C0
@@ -696,14 +692,6 @@ f0:
    LDA   #$00
    JSR   f0@run0
    JSR   asr64
-   LDA   HARGS+9
-   STA   __local_f0__9
-   LDA   HARGS+10
-   STA   __local_f0__8
-   LDA   HARGS+11
-   STA   __local_f0__7
-   LDA   HARGS+12
-   STA   __local_f0__6
    LDY   #$00
    LDA   (__local_f0__pp),Y
    STA   __local_f0__0
@@ -753,10 +741,10 @@ f0:
    TYA
    SBC   g1+5
    STA   __local_f0__l0
-   LDA   __local_f0__9
-   ORA   __local_f0__8
-   ORA   __local_f0__7
-   ORA   __local_f0__6
+   LDA   HARGS+9
+   ORA   HARGS+10
+   ORA   HARGS+11
+   ORA   HARGS+12
    BEQ   .lnot_true@22
    TYA
    BEQ   .lnot_end@23

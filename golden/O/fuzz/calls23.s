@@ -615,9 +615,9 @@ f3:
    LDA   $80
    INY
    STA   (SSP),Y
-   LDA   $82
+   LDA   #<f4
    STA   DPTR
-   LDA   $83
+   LDA   #>f4
    STA   DPTR+1
    JSR   icall
    EOR   $C0
@@ -1022,9 +1022,9 @@ f2:
    LDA   $CB
    DEY
    STA   (SSP),Y
-   LDA   $80
+   LDA   #<f4
    STA   DPTR
-   LDA   $81
+   LDA   #>f4
    STA   DPTR+1
    JSR   icall
    EOR   $CB
@@ -1921,12 +1921,12 @@ main:
    EOR   $C0
    STA   $82
    LDA   #$00
-   STA   $81
    STA   $84
    LDA   $83
    EOR   tcount
    STA   $83
    LDA   #$00
+   STA   $81
    STA   $80
    LDA   $C5
    EOR   $83

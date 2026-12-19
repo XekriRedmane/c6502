@@ -40,7 +40,6 @@ __local_f8__2	EQU	$9A
 __local_f8__3	EQU	$9B
 __local_f8__7	EQU	$9F
 __local_f8__i13	EQU	$A0
-__local_f8__l12	EQU	$A1
 __local_mix__2	EQU	$AA
 
 ; @zp-link-meta-begin
@@ -301,15 +300,10 @@ f8:
    JMP   .switch@0_break
 .case@3:
    LDA   #$00
-   STA   __local_f8__l12
    STA   __local_f8__i13
-.loop@4_start:
-   LDA   __local_f8__i13
-   CMP   #$02
-   BCS   .loop@4_break
-   ASL   __local_f8__l12
-   LDA   #$00
    CLC
+.f8@rot@0:
+   LDA   #$00
    ADC   g1
    TAY
    LDA   #$00
@@ -349,8 +343,9 @@ f8:
    RTS
 .if_end@0:
    INC   __local_f8__i13
-   JMP   .loop@4_start
-.loop@4_break:
+   LDA   __local_f8__i13
+   CMP   #$02
+   BCC   .f8@rot@0
    LDA   gs6+1
    TAY
    SBC   #$01
@@ -415,7 +410,7 @@ f14:
    STA   (__zpabi_f14__pp18_0),Y
    LDA   #$03
    STA   __local_f14__i20
-.f14@rot@0:
+.f14@rot@1:
    LDA   #$FF
    STA   __zpabi_mix__v_0
    LDA   #$7F
@@ -425,7 +420,7 @@ f14:
    STA   __zpabi_mix__v_3
    JSR   mix
    DEC   __local_f14__i20
-   BNE   .f14@rot@0
+   BNE   .f14@rot@1
    LDA   gs6+3
    STA   __local_f14__6
    LDA   gs6+4
@@ -443,7 +438,6 @@ f14:
    LDA   gs6+2
    CLC
    ADC   #$03
-   STA   __local_f14__i20
    BCC   .carry_inc@0
    INC   __local_f14__6
    BNE   .carry_inc@0
@@ -478,7 +472,7 @@ f14:
    LDA   __local_f14__1
    STA   gs6+8
    STA   g1+6
-   LDA   __local_f14__i20
+   LDA   gs6+2
    STA   g1
    LDA   __local_f14__0
    STA   gs6+9
@@ -588,12 +582,8 @@ main:
    STA   __zpabi_mix__v_3
    LDA   __local_main__0
    JSR   fin1@run2
-   LDA   ga5
-   STA   __local_main__0
-   SEC
-   SBC   #$01
-   STA   ga5
-   LDA   __local_main__0
+   DEC   ga5
+   LDA   gs6+2
    BMI   .sx_neg@20
    LDA   #$00
    BEQ   .sx_done@21
@@ -601,7 +591,7 @@ main:
    LDA   #$FF
 .sx_done@21:
    JSR   fin1@run1
-   LDA   __local_main__0
+   LDA   gs6+2
    JSR   fin1@run2
    LDY   #$00
    LDA   (gp7),Y

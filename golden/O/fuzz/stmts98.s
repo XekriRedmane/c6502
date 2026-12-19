@@ -538,7 +538,6 @@ main:
    LDA   gs7+1
    SEC
    SBC   #$01
-   STA   __local_main__0
    BCS   .carry_inc@1
    DEC   __local_main__1
 .carry_inc@1:
@@ -546,7 +545,7 @@ main:
    LDA   __local_main__1
    STA   gs7+2
    LDA   __local_main__4
-   ORA   __local_main__0
+   ORA   gs7+1
    STA   __local_main__4
    LDA   __local_main__3
    ORA   __local_main__1

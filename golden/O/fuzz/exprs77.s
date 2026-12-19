@@ -8,7 +8,6 @@ __local_main__3	EQU	$83
 __local_check__fail_1	EQU	$84
 __local_ckd__fail_1	EQU	$84
 __local_check__fail_0	EQU	$85
-__local_ckd__fail_0	EQU	$85
 __local_check__r_3	EQU	$86
 __local_ckd__0	EQU	$86
 __local_check__r_2	EQU	$87
@@ -403,12 +402,8 @@ ckd:
    JSR   ckd8
    STX   __local_ckd__fail_1
    ORA   __local_ckd__fail_1
-   BNE   .ckd@ssa_block@1
-   STA   __local_ckd__fail_0
    BEQ   .if_end@8
 .ckd@ssa_block@1:
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   #$01
 .if_end@8:
    STA   __local_ckd__fail_1
@@ -416,8 +411,6 @@ ckd:
    STX   __local_ckd__0
    ORA   __local_ckd__0
    BEQ   .if_end@9
-   LDA   #$00
-   STA   __local_ckd__fail_0
    LDA   __local_ckd__fail_1
    ORA   #$02
    STA   __local_ckd__fail_1
@@ -439,7 +432,7 @@ ckd:
    STA   __local_ckd__fail_1
 .if_end@11:
    LDX   __local_ckd__fail_1
-   LDA   __local_ckd__fail_0
+   LDA   #$00
    RTS
 
 check:
@@ -485,17 +478,13 @@ check:
    LDA   HARGS+5
    BNE   .jcmp_skip@23
    LDA   HARGS+4
+   LDX   #$00
    CMP   #$01
-   BNE   .jcmp_skip@23
-   LDA   #$00
-   STA   __local_check__fail_0
    BEQ   .if_end@13
 .jcmp_skip@23:
-   LDA   #$02
-   STA   __local_check__fail_0
-   LDA   #$00
+   LDX   #$02
 .if_end@13:
-   STA   __local_check__fail_1
+   STX   __local_check__fail_0
    LDA   v0+1
    BNE   .jcmp_skip@24
    LDA   v0
@@ -603,19 +592,14 @@ check:
    SBC   __local_check__r_2
    LDA   #$7F
    SBC   __local_check__r_3
-   LDA   #$00
-   ROL
-   EOR   #$01
-   LDY   #$00
-   ORA   #$00
-   BEQ   .if_end@18
+   BCS   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@18:
    LDA   v2+1
    BMI   .sx_neg@32
-   TYA
+   LDA   #$00
    BEQ   .sx_done@33
 .sx_neg@32:
    LDA   #$FF
@@ -623,7 +607,7 @@ check:
    STA   __local_check__1
    LDA   v0+1
    BMI   .sx_neg@34
-   TYA
+   LDA   #$00
    BEQ   .sx_done@35
 .sx_neg@34:
    LDA   #$FF
@@ -670,7 +654,7 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@22:
-   LDX   __local_check__fail_1
+   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

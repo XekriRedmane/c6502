@@ -41,7 +41,6 @@ __local_input_loop__1	EQU	$88
 __local_input_loop__2	EQU	$89
 __local_input_loop__3	EQU	$8A
 __local_read_keyboard__0	EQU	$8B
-__local_setup_input__m	EQU	$8B
 __local_draw_option__o	EQU	$8C
 __local_setup_input__i	EQU	$8C
 __local_draw_option__1	EQU	$8D
@@ -796,12 +795,10 @@ draw_option:
 setup_input:
    SUBROUTINE
 
-   STA   __local_setup_input__m
-   STX   __local_setup_input__i
    STA   MENU_DESC_PTR
    STX   MENU_DESC_PTR+1
    LDY   #$02
-   LDA   (__local_setup_input__m),Y
+   LDA   (MENU_DESC_PTR),Y
    CMP   #$07
    BCS   .i11_switch@9_break
    ASL

@@ -76,8 +76,8 @@ __local_mix__2	EQU	$A4
 ; item fin0@run2 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin1@run8 section=.text local=true zero=false
-; item fin1@run4 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
+; item fin2@run4 section=.text local=true zero=false
 ; item f11 section=.text local=false zero=false
 ; item f19 section=.text local=false zero=false
 ; item f26 section=.text local=false zero=false
@@ -214,7 +214,8 @@ fin1:
    LDA   z6
    STA   __zpabi_mix__v_0
    LDA   z6+1
-   JSR   fin1@run4
+   STA   __zpabi_mix__v_1
+   JSR   mix
    LDA   ga7
    STA   __zpabi_mix__v_0
    LDA   ga7+1
@@ -233,12 +234,6 @@ fin1@run8:
    LDA   z5+1
    STA   __zpabi_mix__v_1
    RTS
-
-fin1@run4:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_1
-   JMP   mix
 
 fin2:
    SUBROUTINE
@@ -260,11 +255,17 @@ fin2:
 .sx_done@7:
    JSR   fin0@run2
    LDA   gs8+1
-   STA   __zpabi_mix__v_0
-   LDA   gs8+2
-   JSR   fin1@run4
+   JSR   fin2@run4
    LDA   gs8+3
    JMP   fin0@tail0
+
+fin2@run4:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_0
+   LDA   gs8+2
+   STA   __zpabi_mix__v_1
+   JMP   mix
 
 f11:
    SUBROUTINE
@@ -404,18 +405,16 @@ f19:
    LDA   gs8+1
    SEC
    SBC   #$01
-   STA   __local_f19__0
    BCS   .carry_inc@0
    DEC   __local_f19__1
 .carry_inc@0:
    STA   gs8+1
    LDA   __local_f19__1
    STA   gs8+2
-   LDA   __local_f19__0
+   LDA   gs8+1
    ORA   __zpabi_f19__p22
    STA   __local_f19__l24
    LDA   __local_f19__1
-   STA   __local_f19__0
    BMI   .sx_neg@11
    LDA   #$00
    BEQ   .sx_done@12
@@ -424,9 +423,7 @@ f19:
 .sx_done@12:
    JSR   fin0@run2
    LDA   __local_f19__l24
-   STA   __zpabi_mix__v_0
-   LDA   __local_f19__0
-   JSR   fin1@run4
+   JSR   fin2@run4
    LDA   g2
    AND   #$03
    BEQ   .if_end@3
@@ -623,7 +620,8 @@ f26:
 .sx_done@28:
    JSR   fin0@run2
    LDA   __local_f26__l32
-   JSR   fin1@run4
+   STA   __zpabi_mix__v_1
+   JSR   mix
    LDA   __local_f26__p29
    AND   #$03
    EOR   #$03

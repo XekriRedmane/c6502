@@ -1,0 +1,96 @@
+// The call summaries of call_writes.h, and the alias query's answers
+// for a call of a function that has one.
+#include <string>
+#include <vector>
+
+#include "asm_ast.h"
+#include "doctest.h"
+#include "passes/asm_aliasing.h"
+#include "passes/call_writes.h"
+
+namespace ir = c6502::asm_ast;
+using namespace c6502::passes;
+
+namespace {
+
+const ir::Type_operand kA = ir::Reg{.reg = ir::A{}};
+const ir::Type_operand kM = ir::Data{.name = "m", .offset = 0};
+const ir::Type_operand kO = ir::Data{.name = "o", .offset = 0};
+
+ir::Type_top_level function_of(std::string name, std::vector<ir::Type_instruction> body) {
+  return ir::Function{.name = std::move(name), .is_global = true, .instructions = std::move(body)};
+}
+
+ir::Type_instruction store(ir::Type_operand dst) { return ir::Mov{.src = kA, .dst = std::move(dst)}; }
+
+const MemLoc kStack{.kind = MemLoc::Kind::kHardwareStack};
+
+MemLoc byte(ir::Type_operand op) { return MemLoc{.kind = MemLoc::Kind::kOperand, .op = std::move(op)}; }
+
+}  // namespace
+
+TEST_CASE("call_writes: a function writes its own stores, its callees', and the return address") {
+  const ir::Program prog{.top_level = {
+                             function_of("g", {store(kM), ir::Call{.name = "h"}, ir::Return{}}),
+                             function_of("h", {store(kO), ir::Return{}}),
+                             function_of("k", {ir::Jump{.target = "h"}}),
+                         }};
+  const CallWrites w = call_writes(prog, {});
+  CHECK(w.at("g") == std::vector<MemLoc>{kStack, byte(kM), byte(kO)});
+  CHECK(w.at("h") == std::vector<MemLoc>{kStack, byte(kO)});
+  // A tail call writes what the function it jumps to writes.
+  CHECK(w.at("k") == std::vector<MemLoc>{kStack, byte(kO)});
+}
+
+TEST_CASE("call_writes: an indexed store may write any byte of its object") {
+  const ir::Program prog{.top_level = {function_of(
+                             "g", {store(ir::IndexedData{.name = "tab", .offset = 3, .index = ir::X{}}), ir::Return{}})}};
+  CHECK(call_writes(prog, {}).at("g") ==
+        std::vector<MemLoc>{kStack, MemLoc{.kind = MemLoc::Kind::kObject, .op = ir::Data{.name = "tab", .offset = 0}}});
+}
+
+TEST_CASE("call_writes: a function that reaches code or bytes the summary can't see has none") {
+  const ir::Program prog{.top_level = {
+                             function_of("frame", {store(ir::Frame{.offset = 3}), ir::Return{}}),
+                             function_of("pointer", {store(ir::IndirectZpY{.address = 0x80}), ir::Return{}}),
+                             function_of("outside", {ir::Call{.name = "elsewhere"}, ir::Return{}}),
+                             function_of("indirect", {ir::JumpIndirect{.src = kM}}),
+                             function_of("caller", {ir::Call{.name = "pointer"}, ir::Return{}}),
+                         }};
+  const CallWrites w = call_writes(prog, {});
+  CHECK(w.empty());
+}
+
+TEST_CASE("call_writes: a call of a function that never returns adds nothing") {
+  const ir::Program prog{.top_level = {
+                             function_of("g", {ir::Call{.name = "abort"}, ir::Return{}}),
+                         }};
+  CHECK(call_writes(prog, {}).empty());
+  CHECK(call_writes(prog, {"abort"}).at("g") == std::vector<MemLoc>{kStack});
+}
+
+TEST_CASE("call_writes: functions that call each other share their writes") {
+  const ir::Program prog{.top_level = {
+                             function_of("g", {store(kM), ir::Call{.name = "h"}, ir::Return{}}),
+                             function_of("h", {store(kO), ir::Call{.name = "g"}, ir::Return{}}),
+                         }};
+  const CallWrites w = call_writes(prog, {});
+  CHECK(w.at("g") == std::vector<MemLoc>{kStack, byte(kM), byte(kO)});
+  CHECK(w.at("h") == std::vector<MemLoc>{kStack, byte(kO), byte(kM)});
+}
+
+TEST_CASE("call_writes: the alias query takes a direct call to write only its summary's bytes") {
+  const ir::Program prog{.top_level = {function_of("g", {store(kM), ir::Return{}})}};
+  const CallWrites w = call_writes(prog, {});
+  const AsmContext ctx;
+  const MemLoc g{.kind = MemLoc::Kind::kCallWrite, .op = ir::Data{.name = "g", .offset = 0}};
+  const MemLoc other{.kind = MemLoc::Kind::kCallWrite, .op = ir::Data{.name = "f", .offset = 0}};
+  const MayAliasOptions with{.call_writes = &w};
+  CHECK(may_alias(g, kM, ctx, with));
+  CHECK(!may_alias(g, kO, ctx, with));
+  CHECK(!may_alias(g, ir::ZP{.address = 0x90, .offset = 0}, ctx, with));
+  // Without the summaries, or for a function with none, a call may
+  // write any byte.
+  CHECK(may_alias(g, kO, ctx, {}));
+  CHECK(may_alias(other, kO, ctx, with));
+}

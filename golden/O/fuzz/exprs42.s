@@ -46,8 +46,7 @@ __local_ckd9__0	EQU	$92
 ; call main -> check
 ; call main -> ckd
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false into=ckd8@tail0@tail1
-; item ckd8@tail0@tail1 section=.text local=true zero=false
+; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -92,10 +91,6 @@ ckd8@tail0:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0@tail1:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -125,11 +120,12 @@ ckd9:
    BVS   .or_true@2
    LDA   __local_ckd9__v4
    ORA   __local_ckd9__0
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0@tail1
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -147,10 +143,9 @@ ckd11:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    SEC
@@ -171,7 +166,9 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0@tail1
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -344,7 +341,6 @@ check:
    BEQ   .and_false@19
    LDA   #$01
 .and_false@19:
-.and_end@20:
    AND   __local_check__3
    BEQ   .if_end@21
    LDA   __local_check__fail_0
@@ -354,13 +350,13 @@ check:
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    BEQ   .lnot_true@16
-   LDA   #$00
+   TXA
    BEQ   .lnot_end@17
 .lnot_true@16:
    LDA   #$01
 .lnot_end@17:
    STA   __local_check__1
-   LDA   #$00
+   TXA
    LDX   __local_check__v2
    BEQ   .shift_done@19
 .shift_loop@18:
@@ -382,7 +378,6 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

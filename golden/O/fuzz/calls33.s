@@ -334,8 +334,7 @@ f2:
    STA   HARGS+1
    LDA   __zpabi_f2__p3_0
    STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   mul16
    LDA   HARGS+5
    ORA   HARGS+4
@@ -410,7 +409,7 @@ f1:
    BNE   .shift_loop@4
    LDA   __zpabi_f2__p2_1
    BMI   .sx_neg@6
-   LDA   #$00
+   TXA
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
@@ -427,7 +426,6 @@ f1:
    STA   __zpabi_f2__p3_2
    STA   __zpabi_f2__p3_3
    LDA   g0
-   LDX   #$00
    JSR   f2
    LDA   #$00
    ROL

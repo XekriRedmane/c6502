@@ -85,7 +85,6 @@ f2:
    INY
    ORA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -327,7 +326,6 @@ f2:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$43
    STA   (FP),Y
    INY
@@ -526,12 +524,11 @@ f1:
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
+   STA   HARGS+1
    LDA   #$04
    DEY
    STA   (FP),Y
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
    LDY   #$30
    LDA   (FP),Y
    STA   HARGS+2
@@ -743,7 +740,6 @@ f0:
    LDA   g0
    ORA   g0+1
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY

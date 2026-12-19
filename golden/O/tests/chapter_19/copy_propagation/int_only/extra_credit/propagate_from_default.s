@@ -33,8 +33,8 @@ target:
    BNE   .default@4
 .case@1:
    STA   globvar
-   LDY   #$00
-   STY   globvar+1
+   LDA   #$00
+   STA   globvar+1
 .case@2:
    LDA   globvar
    CLC
@@ -74,11 +74,9 @@ main:
    CMP   #$06
    BEQ   .if_end@1
 .jcmp_skip@1:
-   LDX   #$00
    LDA   #$02
    RTS
 .if_end@1:
-   LDX   #$00
    TXA
    RTS
 

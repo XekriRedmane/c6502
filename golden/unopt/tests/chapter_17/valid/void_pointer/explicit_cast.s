@@ -71,13 +71,14 @@ main:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$0C
-   STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
    LDY   #$0B
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$08
    STA   HARGS
@@ -287,9 +288,7 @@ main:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -373,12 +372,11 @@ main:
    LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$08
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   LDA   #$08
+   STA   HARGS+4
    JSR   udivmod32
    LDA   HARGS+12
    LDY   #$35

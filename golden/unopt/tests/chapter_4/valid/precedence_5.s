@@ -25,6 +25,7 @@ main:
    LDA   SSP+1
    STA   FP+1
 
+   SEC
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
@@ -41,7 +42,6 @@ main:
    INY
    STA   (FP),Y
    CLC
-   LDA   #$00
    SBC   #$00
    ASL
    LDA   #$00

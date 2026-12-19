@@ -248,9 +248,7 @@ fin0:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga4
@@ -963,10 +961,13 @@ f8:
    LDA   (FP),Y
    INY
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    CLC
    ADC   #$01
-   INY
+   LDY   #$81
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
    INY
@@ -1001,6 +1002,7 @@ f8:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
 .loop@2_start:
@@ -1039,10 +1041,13 @@ f8:
    LDA   (FP),Y
    LDY   #$8C
    STA   (FP),Y
+   LDY   #$87
+   LDA   (FP),Y
    CLC
    ADC   #$01
-   INY
+   LDY   #$8D
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$87
    STA   (FP),Y
    JMP   .loop@2_start
@@ -1244,13 +1249,9 @@ f15:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDY   #$06
@@ -1508,19 +1509,17 @@ f15:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$4B
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDX   #$05
 .shift_loop@20:
-   LDA   #$FF
    ASL
    LDA   #$FF
    ROR
    LDY   #$4B
    STA   (FP),Y
-   LDA   #$FF
    ROR
    DEY
    STA   (FP),Y
@@ -1528,7 +1527,6 @@ f15:
    BNE   .shift_loop@20
    LDY   #$4C
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    TAX
@@ -2498,7 +2496,6 @@ f23:
    STA   (FP),Y
    JMP   .and_end@10
 .and_false@9:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

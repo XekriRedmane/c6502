@@ -42,7 +42,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -60,10 +59,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    LDA   glob
    STA   HARGS
@@ -171,7 +169,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$19
    STA   (FP),Y
@@ -275,7 +272,6 @@ main:
    RTS
 .if_end@2:
    SEC
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY

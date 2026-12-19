@@ -69,10 +69,10 @@ __local_ckd8__v1	EQU	$9B
 ; call main -> check
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v3_0,__zpabi_ckd__v3_1 member=ckd11:__zpabi_ckd11__v3_0,__zpabi_ckd11__v3_1 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run0 section=.text local=true zero=false
-; item ckd9 section=.text local=false zero=false
+; item ckd9 section=.text local=false zero=false into=ckd9@tail0
+; item ckd9@tail0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
@@ -122,15 +122,10 @@ ckd8:
    BCS   .or_true@0
    LDA   __local_ckd8__6
    ORA   __local_ckd8__5
-   BNE   .or_true@0
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -171,7 +166,13 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail0
+
+ckd9@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -198,7 +199,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail0
+   JMP   ckd9@tail0
 
 ckd11:
    SUBROUTINE
@@ -228,7 +229,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   JMP   ckd9@tail0
 
 ckd:
    SUBROUTINE
@@ -308,15 +309,15 @@ check:
    SBC   __zpabi_check__v4_2
    LDA   __zpabi_check__v4_3
    SBC   __zpabi_check__v4_3
-   LDA   #$00
+   TXA
    ROL
-   TAX
+   PHA
    TYA
    EOR   #$FF
    STA   __local_check__fail_0
-   TXA
+   PLA
    CMP   __local_check__fail_0
-   LDA   #$00
+   TXA
    SBC   #$FF
    BVC   .cmp_novf@6
    EOR   #$80
@@ -332,13 +333,13 @@ check:
    CMP   #$46
    BNE   .jcmp_skip@7
    LDA   __local_check__fail_1
-   LDX   #$00
+   LDY   #$00
    CMP   #$8A
    BEQ   .if_end@12
 .jcmp_skip@7:
-   LDX   #$01
+   LDY   #$01
 .if_end@12:
-   STX   __local_check__fail_0
+   STY   __local_check__fail_0
    LDA   __zpabi_check__v4_0
    ORA   __local_check__v5
    STA   HARGS+4
@@ -350,7 +351,7 @@ check:
    STA   HARGS+7
    LDA   __zpabi_check__v4_0
    STA   HARGS
-   LDA   #$00
+   TXA
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
@@ -419,14 +420,17 @@ check:
    STA   __local_check__1
    LDA   __zpabi_check__v3_0
    ORA   __zpabi_check__v3_1
+   BNE   .or_true@22
+   TAX
    BEQ   .shift_done@11
+.or_true@22:
    LDX   #$01
    LSR   __local_check__1
    ROR   __local_check__0
    DEX
 .shift_done@11:
    SEC
-   LDA   #$00
+   TXA
    SBC   __local_check__v1
    TAX
    BEQ   .shift_done@13
@@ -458,15 +462,15 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v2_3
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    EOR   __local_check__v5
    CMP   __local_check__5
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v2_1
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v2_2
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v2_3
    BCC   .if_end@25
    LDA   __local_check__fail_0
@@ -480,22 +484,23 @@ check:
    STA   __local_check__fail_0
 .if_end@26:
    LDA   __local_check__v0
-   LDX   #$00
    CMP   __local_check__v5
+   BNE   .cmp_true@15
+   TXA
    BEQ   .cmp_end@16
 .cmp_true@15:
-   LDX   #$01
+   LDA   #$01
 .cmp_end@16:
-   STX   __local_check__1
+   STA   __local_check__1
    LDA   #$06
    CMP   __zpabi_check__v4_0
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_1
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_2
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_3
-   LDA   #$00
+   TXA
    ROL
    AND   __local_check__1
    TAY
@@ -508,7 +513,6 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@29:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

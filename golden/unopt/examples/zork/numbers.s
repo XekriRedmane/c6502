@@ -113,9 +113,7 @@ mulu16:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -278,10 +276,7 @@ divu16:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   BEQ   .cmp_end@4
    LDA   #$01
 .cmp_end@4:
    LDY   #$09
@@ -804,9 +799,8 @@ instr_mul:
    STA   (FP),Y
    ASL
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$0E
+   TXA
+   INY
    STA   (FP),Y
    ROL
    STA   (FP),Y
@@ -845,9 +839,8 @@ instr_mul:
    STA   (FP),Y
    ASL
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$14
+   TXA
+   INY
    STA   (FP),Y
    ROL
    STA   (FP),Y
@@ -878,9 +871,8 @@ instr_mul:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    INY
    LDA   (FP),Y
@@ -1028,8 +1020,7 @@ instr_div:
    DEY
    LDA   (FP),Y
    BEQ   .if_else@9
-   DEY
-   LDA   (FP),Y
+   TXA
    LDY   #$0E
    STA   (FP),Y
    LSR
@@ -1069,8 +1060,7 @@ instr_div:
    DEY
    LDA   (FP),Y
    BEQ   .if_else@11
-   LDY   #$0A
-   LDA   (FP),Y
+   TXA
    LDY   #$14
    STA   (FP),Y
    LSR
@@ -1108,9 +1098,8 @@ instr_div:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    INY
    LDA   (FP),Y
@@ -1243,9 +1232,8 @@ instr_mod:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    INY
    LDA   (FP),Y
@@ -1359,8 +1347,10 @@ instr_random:
    STA   (FP),Y
    LDY   #$03
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
@@ -1625,9 +1615,7 @@ print_number:
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@21
-   LDA   #$00
-   JMP   .cmp_end@22
+   BEQ   .cmp_end@22
 .cmp_true@21:
    LDA   #$01
 .cmp_end@22:
@@ -1736,10 +1724,7 @@ print_number:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@24
-   LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   BEQ   .cmp_end@25
    LDA   #$01
 .cmp_end@25:
    LDY   #$32

@@ -230,8 +230,6 @@ manhattan_distance:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
@@ -240,12 +238,14 @@ manhattan_distance:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -274,8 +274,6 @@ manhattan_distance:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$11
-   STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
    LDY   #$0D
@@ -284,12 +282,14 @@ manhattan_distance:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$12
+   TXA
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$13
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -397,9 +397,8 @@ manhattan_distance:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$2B
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -411,9 +410,8 @@ manhattan_distance:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$2D
+   TXA
+   DEY
    CMP   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -432,8 +430,7 @@ manhattan_distance:
    DEY
    LDA   (FP),Y
    BEQ   .cond_else@2
-   LDY   #$14
-   LDA   (FP),Y
+   TXA
    LDY   #$31
    STA   (FP),Y
    LDA   #$00
@@ -446,10 +443,9 @@ manhattan_distance:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$31
-   LDA   (FP),Y
+   TXA
    SEC
-   LDY   #$33
+   DEY
    SBC   (FP),Y
    LDY   #$35
    STA   (FP),Y
@@ -472,9 +468,8 @@ manhattan_distance:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$3B
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -712,7 +707,6 @@ find_nearest_event:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$1A
    STA   (FP),Y
    INY
@@ -1389,10 +1383,7 @@ evaluate_direction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@16
-   LDA   #$00
-   JMP   .cmp_end@17
-.cmp_true@16:
+   BEQ   .cmp_end@17
    LDA   #$01
 .cmp_end@17:
    LDY   #$18
@@ -1460,7 +1451,6 @@ evaluate_direction:
    STA   (FP),Y
    JMP   .and_end@17
 .and_false@16:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -1567,16 +1557,12 @@ evaluate_direction:
    LDA   #$00
    LDY   #$36
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$37
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
+   BEQ   .cmp_end@20
    LDA   #$01
 .cmp_end@20:
    INY
@@ -1587,11 +1573,9 @@ evaluate_direction:
    DEY
    LDA   (FP),Y
    BNE   .or_true@19
-   LDY   #$35
-   LDA   (FP),Y
-   CMP   ENTITY_NONE+1
+   CPX   ENTITY_NONE+1
    BNE   .thread@0
-   DEY
+   LDY   #$34
    LDA   (FP),Y
    CMP   ENTITY_NONE
    BEQ   .cmp_true@22
@@ -1609,7 +1593,6 @@ evaluate_direction:
    DEY
    LDA   (FP),Y
    BNE   .or_true@19
-   LDA   #$00
    LDY   #$3C
    STA   (FP),Y
    INY
@@ -1648,8 +1631,7 @@ evaluate_direction:
    LDY   #$34
    LDA   (FP),Y
    SEC
-   INY
-   LDA   (FP),Y
+   TXA
    SBC   #$01
    LDA   #$00
    ROL
@@ -1666,16 +1648,12 @@ evaluate_direction:
    LDA   #$00
    LDY   #$40
    STA   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$41
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@25
-   LDA   #$00
-   JMP   .cmp_end@26
-.cmp_true@25:
+   BEQ   .cmp_end@26
    LDA   #$01
 .cmp_end@26:
    INY
@@ -1707,7 +1685,6 @@ evaluate_direction:
    STA   (FP),Y
    JMP   .and_end@23
 .and_false@22:
-   LDA   #$00
    LDY   #$46
    STA   (FP),Y
    INY
@@ -1729,9 +1706,8 @@ evaluate_direction:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   event_penalty
    LDY   #$48
@@ -1980,7 +1956,6 @@ npc_move_ai:
    STA   (FP),Y
    JMP   .and_end@27
 .and_false@26:
-   LDA   #$00
    LDY   #$0A
    STA   (FP),Y
    INY
@@ -2013,7 +1988,6 @@ npc_move_ai:
    PLA
    RTS
 .if_end@28:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    STA   DIR_SCORES+1
@@ -2070,10 +2044,7 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@34
-   LDA   #$00
-   JMP   .cmp_end@35
-.cmp_true@34:
+   BEQ   .cmp_end@35
    LDA   #$01
 .cmp_end@35:
    LDY   #$17
@@ -2095,10 +2066,7 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
-   LDA   #$00
-   JMP   .cmp_end@37
-.cmp_true@36:
+   BEQ   .cmp_end@37
    LDA   #$01
 .cmp_end@37:
    LDY   #$1B
@@ -2108,9 +2076,9 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@8
+   BNE   .lb_skip@7
    JMP   .if_end@30
-.lb_skip@8:
+.lb_skip@7:
    LDA   #<DIR_SCORES
    LDY   #$1D
    STA   (FP),Y
@@ -2457,10 +2425,7 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@40
-   LDA   #$00
-   JMP   .cmp_end@41
-.cmp_true@40:
+   BEQ   .cmp_end@41
    LDA   #$01
 .cmp_end@41:
    LDY   #$60
@@ -2470,9 +2435,9 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@6
    JMP   .loop@1_break
-.lb_skip@7:
+.lb_skip@6:
    LDY   #$5B
    LDA   (FP),Y
    LDY   #$62
@@ -2599,10 +2564,7 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@42
-   LDA   #$00
-   JMP   .cmp_end@43
-.cmp_true@42:
+   BEQ   .cmp_end@43
    LDA   #$01
 .cmp_end@43:
    LDY   #$7F
@@ -2612,9 +2574,7 @@ npc_move_ai:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@6
-   JMP   .loop@2_break
-.lb_skip@6:
+   BEQ   .loop@2_break
    LDY   #$7A
    LDA   (FP),Y
    LDY   #$81
@@ -2662,25 +2622,21 @@ npc_move_ai:
    DEY
    LDA   (FP),Y
    BEQ   .lb_skip@5
-   LDY   #$7A
-   LDA   (FP),Y
+   TXA
    LDY   #$8B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$8D
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   DIR_SCORES,X
    INY
    STA   (FP),Y
    LDY   #$74
    STA   (FP),Y
-   LDY   #$7A
-   LDA   (FP),Y
+   TXA
    LDY   #$76
    STA   (FP),Y
 .lb_skip@5:
@@ -3126,9 +3082,9 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@15
+   BNE   .lb_skip@14
    JMP   .if_else@37
-.lb_skip@15:
+.lb_skip@14:
    LDA   ENTITY_PTR
    CLC
    ADC   #$06
@@ -3230,7 +3186,6 @@ ai_choose_target:
    STA   AI_TARGET_POS
    JMP   .if_end@36
 .if_else@39:
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    STA   AI_TARGET_POS
@@ -3259,9 +3214,9 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@14
+   BNE   .lb_skip@13
    JMP   .if_else@41
-.lb_skip@14:
+.lb_skip@13:
    LDA   #$3C
    LDY   #$2A
    STA   (FP),Y
@@ -3285,9 +3240,9 @@ ai_choose_target:
    LDY   #$2B
    STA   (FP),Y
    ORA   #$00
-   BNE   .lb_skip@13
+   BNE   .lb_skip@12
    JMP   .if_end@42
-.lb_skip@13:
+.lb_skip@12:
    LDA   MOB_PTR
    CLC
    ADC   #$03
@@ -3423,9 +3378,9 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@12
+   BEQ   .lb_skip@11
    JMP   .loop@3_start
-.lb_skip@12:
+.lb_skip@11:
    LDA   AI_TARGET_COL
    LDY   #$41
    STA   (FP),Y
@@ -3448,10 +3403,10 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@9
+   BEQ   .lb_skip@8
    LDA   EVENT_POS
    STA   AI_TARGET_POS
-.lb_skip@9:
+.lb_skip@8:
    JMP   .if_end@40
 .if_else@41:
    LDY   #$01
@@ -3484,7 +3439,6 @@ ai_choose_target:
    STA   AI_TARGET_POS
    JMP   .if_end@45
 .if_else@46:
-   LDA   #$00
    LDY   #$4A
    STA   (FP),Y
    INY
@@ -3508,9 +3462,9 @@ ai_choose_target:
    LDY   #$4C
    STA   (FP),Y
    ORA   #$00
-   BNE   .lb_skip@11
+   BNE   .lb_skip@10
    JMP   .if_end@47
-.lb_skip@11:
+.lb_skip@10:
    LDA   MOB_PTR
    CLC
    ADC   #$05
@@ -3636,9 +3590,9 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@10
+   BEQ   .lb_skip@9
    JMP   .loop@4_start
-.lb_skip@10:
+.lb_skip@9:
    LDY   #$4B
    LDA   (FP),Y
    LDY   #$66
@@ -3648,10 +3602,7 @@ ai_choose_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@63
-   LDA   #$00
-   JMP   .cmp_end@64
-.cmp_true@63:
+   BEQ   .cmp_end@64
    LDA   #$01
 .cmp_end@64:
    LDY   #$68
@@ -4025,7 +3976,7 @@ show_item:
    AND   #$03
    LDY   #$11
    STA   (FP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (FP),Y
    DEY
@@ -4072,15 +4023,14 @@ show_item:
    ADC   #$01
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$00
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
+   STX   HARGS+1
    LDY   #$1C
    LDA   (FP),Y
    STA   HARGS+2
@@ -4198,7 +4148,6 @@ show_item:
    STA   (FP),Y
    JMP   .loop@6_start
 .loop@6_break:
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -4524,9 +4473,9 @@ show_item:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@16
+   BEQ   .lb_skip@15
    JMP   .loop@8_start
-.lb_skip@16:
+.lb_skip@15:
    LDA   #$2D
 
    ; epilogue
@@ -4579,10 +4528,7 @@ display_shop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@73
-   LDA   #$00
-   JMP   .cmp_end@74
-.cmp_true@73:
+   BEQ   .cmp_end@74
    LDA   #$01
 .cmp_end@74:
    LDY   #$03
@@ -5710,9 +5656,9 @@ shop_buy_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@17
+   BNE   .lb_skip@16
    JMP   .loop@10_break
-.lb_skip@17:
+.lb_skip@16:
    LDY   #$10
    LDA   (FP),Y
    LDY   #$15

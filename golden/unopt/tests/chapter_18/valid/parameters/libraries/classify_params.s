@@ -52,9 +52,7 @@ test_twelve_bytes:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -128,7 +126,6 @@ test_twelve_bytes:
    INY
    ORA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -749,7 +746,6 @@ test_two_ints:
    DEY
    LDA   (FP),Y
    BNE   .or_true@18
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -934,9 +930,7 @@ test_nested_double:
    BNE   .cmp_true@37
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@37
-   LDA   #$00
-   JMP   .cmp_end@38
+   BEQ   .cmp_end@38
 .cmp_true@37:
    LDA   #$01
 .cmp_end@38:
@@ -1095,9 +1089,7 @@ test_two_eightbytes:
    BNE   .cmp_true@40
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@40
-   LDA   #$00
-   JMP   .cmp_end@41
+   BEQ   .cmp_end@41
 .cmp_true@40:
    LDA   #$01
 .cmp_end@41:
@@ -1159,7 +1151,6 @@ test_two_eightbytes:
    DEY
    LDA   (FP),Y
    BNE   .or_true@22
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY
@@ -1469,7 +1460,6 @@ test_pass_in_memory:
    DEY
    LDA   (FP),Y
    BNE   .or_true@29
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -1547,11 +1537,9 @@ test_pass_in_memory:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y

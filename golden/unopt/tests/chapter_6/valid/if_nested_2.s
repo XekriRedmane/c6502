@@ -48,7 +48,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDX   #$00
+   TAX
    LDA   #$02
 
    ; epilogue

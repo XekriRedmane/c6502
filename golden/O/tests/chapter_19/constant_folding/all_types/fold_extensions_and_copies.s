@@ -16,11 +16,11 @@ DPTR	EQU	$24
 ; def ulong_to_long params= locals= indirect=false in_cycle=false
 ; call main -> uint_to_long
 ; item uint_to_long section=.text local=false zero=false into=uint_to_long@tail0
-; item uint_to_long@tail0 section=.text local=true zero=false
+; item uint_to_long@tail0 section=.text local=true zero=false into=uint_to_long@tail0@tail1
+; item uint_to_long@tail0@tail1 section=.text local=true zero=false
 ; item uint_to_ulong section=.text local=false zero=false
 ; item target_int_to_ulong section=.text local=false zero=false
 ; item target_int_to_long section=.text local=false zero=false
-; item target_int_to_long@run0 section=.text local=true zero=false
 ; item uint_to_int section=.text local=false zero=false
 ; item int_to_uint section=.text local=false zero=false
 ; item ulong_to_long section=.text local=false zero=false
@@ -40,9 +40,12 @@ uint_to_long@tail0:
 
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
-   STY   HARGS+10
+
+uint_to_long@tail0@tail1:
+   SUBROUTINE
+
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -66,18 +69,9 @@ target_int_to_long:
    SUBROUTINE
 
    LDA   #$01
-   JSR   target_int_to_long@run0
-   STA   HARGS+11
-   RTS
-
-target_int_to_long@run0:
-   SUBROUTINE
-
    STA   HARGS+8
    LDA   #$00
-   STA   HARGS+9
-   STA   HARGS+10
-   RTS
+   JMP   uint_to_long@tail0@tail1
 
 uint_to_int:
    SUBROUTINE
@@ -102,7 +96,10 @@ long_to_ulong:
    SUBROUTINE
 
    LDA   #$02
-   JSR   target_int_to_long@run0
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
+   STA   HARGS+10
    LDA   #$80
    STA   HARGS+11
    RTS

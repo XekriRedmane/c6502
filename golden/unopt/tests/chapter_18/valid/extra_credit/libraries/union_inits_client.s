@@ -91,7 +91,6 @@ test_simple:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -208,7 +207,6 @@ test_simple_converted:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -307,7 +305,6 @@ test_nested:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$14
@@ -618,7 +615,6 @@ test_nested:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -890,7 +886,6 @@ test_nested_partial_init:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1145,7 +1140,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

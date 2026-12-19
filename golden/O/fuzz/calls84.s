@@ -135,7 +135,7 @@ f4:
 .shift_done@4:
    LDA   g0
    BMI   .sx_neg@5
-   LDA   #$00
+   TXA
    BEQ   .sx_done@6
 .sx_neg@5:
    LDA   #$FF
@@ -146,16 +146,20 @@ f4:
    TAY
    LDA   __zpabi_f4__p2_1
    EOR   __local_f4__0
-   TAX
+   PHA
    TYA
    CMP   __local_f4__1
-   TXA
+   PLA
    SBC   __local_f4__2
-   BCC   .cmp_end@7
+   TXA
+   ROL
+   BEQ   .cmp_end@7
+   SEC
    PLA
    TAY
    RTS
 .cmp_end@7:
+   CLC
    PLA
    TAY
    RTS
@@ -274,7 +278,7 @@ f0:
    BNE   .f0@rot@0
    LDA   __local_f0__p0
    BMI   .sx_neg@21
-   TYA
+   TXA
    BEQ   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
@@ -356,7 +360,7 @@ f0:
    LDA   __local_f0__r_5
    INY
    STA   (__zpabi_f0__0_0),Y
-   LDA   #$00
+   TXA
    INY
    STA   (__zpabi_f0__0_0),Y
    LDA   __local_f0__1
@@ -368,10 +372,10 @@ f0:
 main:
    SUBROUTINE
 
-   LDA   #<__local_main__m
-   STA   __zpabi_f0__0_0
    LDA   #>__local_main__m
    STA   __zpabi_f0__0_1
+   LDA   #<__local_main__m
+   STA   __zpabi_f0__0_0
    LDA   #$AB
    STA   __zpabi_f0__p1_0
    LDA   #$63

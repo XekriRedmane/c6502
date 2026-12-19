@@ -360,7 +360,7 @@ f2:
 .shift_done@10:
    LDA   $89
    BMI   .sx_neg@11
-   LDA   #$00
+   TXA
    BEQ   .sx_done@12
 .sx_neg@11:
    LDA   #$FF
@@ -373,7 +373,7 @@ f2:
    LDA   g0+1
    STA   $80
    BMI   .sx_neg@13
-   LDA   #$00
+   TXA
    BEQ   .sx_done@14
 .sx_neg@13:
    LDA   #$FF

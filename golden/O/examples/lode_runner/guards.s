@@ -1151,7 +1151,7 @@ guard_take_move:
    LDX   __local_guard_take_move__col
    LDA   GUARD_LOC_ROW
    JSR   guard_can_cross
-   BCC   .i18_if_end@183
+   BCC   .i18_if_end@184
    LDA   __local_guard_take_move__col
    CMP   PLAYER_COL
    BNE   .i18_i15_loop@10_start
@@ -1162,12 +1162,13 @@ guard_take_move:
    LDX   __local_guard_take_move__col
    LDA   GUARD_LOC_ROW
    JSR   guard_can_cross
-   BCC   .i18_if_end@183
+   BCC   .i18_if_end@184
    LDA   __local_guard_take_move__col
    CMP   PLAYER_COL
    BNE   .i18_i15_loop@11_start
    LDA   #$01
    JMP   try_guard_move_left
+.i18_if_end@184:
 .i18_if_end@183:
    LDA   #$00
    STA   guard_action

@@ -42,7 +42,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -60,12 +59,10 @@ main:
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    ROL
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    ROL
@@ -78,11 +75,9 @@ main:
    ROL
    INY
    STA   (FP),Y
-   LDA   #$FF
    ROL
    INY
    STA   (FP),Y
-   LDA   #$FF
    ROL
    INY
    STA   (FP),Y

@@ -45,9 +45,7 @@ foo:
    DEY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   mul16
    LDA   HARGS+4
    LDY   #$03

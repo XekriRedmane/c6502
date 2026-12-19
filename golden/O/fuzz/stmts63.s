@@ -346,10 +346,10 @@ f14@run3:
    SUBROUTINE
 
    TAX
-   LDA   #<__local_f14__l18
-   STA   __zpabi_f7__pp9_0
    LDA   #>__local_f14__l18
    STA   __zpabi_f7__pp9_1
+   LDA   #<__local_f14__l18
+   STA   __zpabi_f7__pp9_0
    RTS
 
 f14@run1:
@@ -415,10 +415,10 @@ f22:
    STA   __local_f22__l27
    LDA   #$00
    STA   __local_f22__l27+1
-   LDA   #<__local_f22__l27
-   STA   __zpabi_f7__pp9_0
    LDA   #>__local_f22__l27
    STA   __zpabi_f7__pp9_1
+   LDA   #<__local_f22__l27
+   STA   __zpabi_f7__pp9_0
    LDX   __zpabi_f22__p24_1
    LDA   __zpabi_f22__p24_0
    JSR   f7
@@ -493,11 +493,11 @@ f22:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   AND   #$07
    STA   HARGS+22
    RTS
 .sx_neg@18:
@@ -773,10 +773,10 @@ main:
    LDA   #$00
    ROL
    TAY
-   LDA   #<__local_main__l31
-   STA   __zpabi_f7__pp9_0
    LDA   #>__local_main__l31
    STA   __zpabi_f7__pp9_1
+   LDA   #<__local_main__l31
+   STA   __zpabi_f7__pp9_0
    LDX   #$00
    TYA
    JSR   f7

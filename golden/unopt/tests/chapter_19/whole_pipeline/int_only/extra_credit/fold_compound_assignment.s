@@ -36,13 +36,7 @@ target:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDA   #$9C
-   DEY
-   STA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -68,8 +62,13 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$9C
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
    LDA   #$64
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
@@ -207,15 +206,25 @@ target:
    LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   INY
+   LDY   #$46
+   LDA   (FP),Y
+   LDY   #$4E
    STA   (FP),Y
-   INY
+   LDY   #$47
+   LDA   (FP),Y
+   LDY   #$4F
    STA   (FP),Y
-   INY
+   LDY   #$48
+   LDA   (FP),Y
+   LDY   #$50
    STA   (FP),Y
-   INY
+   LDY   #$49
+   LDA   (FP),Y
+   LDY   #$51
    STA   (FP),Y
-   INY
+   LDY   #$4A
+   LDA   (FP),Y
+   LDY   #$52
    STA   (FP),Y
    LDA   #$0A
    INY
@@ -417,28 +426,38 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    LDA   #$C8
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
    LDY   #$73
    LDA   (FP),Y
    STA   HARGS+8
    INY
    LDA   (FP),Y
    STA   HARGS+9
+   INY
+   LDA   (FP),Y
    STA   HARGS+10
+   INY
+   LDA   (FP),Y
    STA   HARGS+11
+   INY
+   LDA   (FP),Y
    STA   HARGS+12
+   INY
+   LDA   (FP),Y
    STA   HARGS+13
+   INY
+   LDA   (FP),Y
    STA   HARGS+14
+   INY
+   LDA   (FP),Y
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+16
@@ -813,21 +832,20 @@ target:
    STA   (FP),Y
    LDY   #$AE
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$A6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$AF
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$AD
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -940,7 +958,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$C1
    STA   (FP),Y
    INY
@@ -1018,7 +1035,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$CD
    STA   (FP),Y
    INY
@@ -1092,7 +1108,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$D9
    STA   (FP),Y
    INY
@@ -1166,7 +1181,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$E5
    STA   (FP),Y
    INY

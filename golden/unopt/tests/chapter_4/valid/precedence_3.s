@@ -29,7 +29,6 @@ main:
    LDA   #$00
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    LDY   #$01

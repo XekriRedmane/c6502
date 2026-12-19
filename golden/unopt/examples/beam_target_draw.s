@@ -353,11 +353,9 @@ beam_target_draw:
 .sx_done@12:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$3A
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   enemy_col,X
    INY
    STA   (FP),Y
@@ -541,7 +539,6 @@ beam_target_draw:
    DEY
    LDA   (FP),Y
    BNE   .loop@0_continue
-   LDA   #$00
    LDY   #$5F
    STA   (FP),Y
    TXA
@@ -556,11 +553,9 @@ beam_target_draw:
 .sx_done@20:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$62
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$00
    STA   enemy_flag,X
    INY

@@ -393,7 +393,6 @@ main:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   #$00
    LDY   #$3B
    STA   (FP),Y
    INY
@@ -643,7 +642,6 @@ main:
    JMP   .loop@2_start
 .loop@2_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

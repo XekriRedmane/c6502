@@ -489,26 +489,29 @@ main:
    STA   __local_main__nested_arr
    LDA   #$00
    STA   __local_main__nested_arr+1
-   LDY   #$02
-   STY   __local_main__nested_arr+2
    STA   __local_main__nested_arr+3
-   INY
-   STY   __local_main__nested_arr+4
+   LDA   #$02
+   STA   __local_main__nested_arr+2
+   LDA   #$03
+   STA   __local_main__nested_arr+4
+   LDA   #$00
    STA   __local_main__nested_arr+5
-   INY
-   STY   __local_main__nested_arr+6
    STA   __local_main__nested_arr+7
-   INY
-   STY   __local_main__nested_arr+8
+   LDA   #$04
+   STA   __local_main__nested_arr+6
+   LDA   #$05
+   STA   __local_main__nested_arr+8
+   LDA   #$00
    STA   __local_main__nested_arr+9
-   INY
-   STY   __local_main__nested_arr+10
    STA   __local_main__nested_arr+11
+   LDA   #$06
+   STA   __local_main__nested_arr+10
    LDA   #$01
    STA   __zpabi_read_nested__i_0
    LDA   #$02
    STA   __zpabi_read_nested__j_0
-   STY   __zpabi_read_nested__expected_0
+   LDA   #$06
+   STA   __zpabi_read_nested__expected_0
    LDA   #$00
    STA   __zpabi_read_nested__i_1
    STA   __zpabi_read_nested__j_1

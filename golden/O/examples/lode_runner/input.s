@@ -745,8 +745,9 @@ wait_for_key:
    JSR   draw_sprite_page2
    LDA   #$00
    JSR   poll_for_key
-   BCS   .loop@27_break
    LDA   #$00
+   ROL
+   BNE   .loop@27_break
    JSR   draw_sprite_page2
    LDA   #$00
    JSR   poll_for_key
@@ -800,8 +801,8 @@ detect_lack_of_joystick:
    LDA   PTRIG
    LDA   #$00
    STA   __local_detect_lack_of_joystick__n_0
-   LDY   #$10
-   STY   __local_detect_lack_of_joystick__n_1
+   LDA   #$10
+   STA   __local_detect_lack_of_joystick__n_1
 .detect_lack_of_joystick@rot@7:
    LDA   PADDL
    ORA   PADDL+1

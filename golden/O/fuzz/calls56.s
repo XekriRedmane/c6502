@@ -435,9 +435,8 @@ f1:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+10
-   DEY
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    ASL
    ADC   #$FF
@@ -509,7 +508,7 @@ f1:
    LDA   g0+3
    STA   $83
    BMI   .sx_neg@16
-   LDA   #$00
+   TXA
    BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
@@ -520,6 +519,7 @@ f1:
    ORA   $8B
    BEQ   .and_false@3
    LDA   #$01
+   BNE   .and_end@4
 .and_false@3:
 .and_end@4:
    STA   $80
@@ -554,7 +554,6 @@ f1:
    LDA   $82
    INY
    STA   (SSP),Y
-   LDA   $81
    INY
    STA   (SSP),Y
    LDA   $80
@@ -771,8 +770,8 @@ f0:
    JSR   f0@run0
    TYA
    STA   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    ASL
    ADC   #$FF

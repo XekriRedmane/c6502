@@ -553,7 +553,6 @@ find_index_of_page_table:
    STA   (FP),Y
    JMP   .and_end@4
 .and_false@3:
-   LDA   #$00
    LDY   #$20
    STA   (FP),Y
    INY
@@ -652,10 +651,7 @@ find_index_of_page_table:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@9
    LDA   #$01
 .cmp_end@9:
    LDY   #$2D
@@ -1132,7 +1128,6 @@ get_next_code_byte:
    STA   (FP),Y
    JMP   .and_end@10
 .and_false@9:
-   LDA   #$00
    LDY   #$4C
    STA   (FP),Y
    INY
@@ -2189,7 +2184,6 @@ get_next_code_byte2:
    STA   (FP),Y
    JMP   .and_end@20
 .and_false@19:
-   LDA   #$00
    LDY   #$4C
    STA   (FP),Y
    INY

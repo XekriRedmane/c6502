@@ -471,6 +471,7 @@ f4:
    INC   __local_f4__8
 .loop@0_start:
    LDA   (__local_f4__ps),Y
+   STA   __local_f4__0
    BNE   .f4@rot@0
    LDA   g0
    AND   #$07
@@ -500,9 +501,8 @@ f4:
    JSR   f4@run0
    BEQ   .and_false@3
    LDA   #$01
-.and_false@3:
-.and_end@4:
    STA   __local_f4__0
+.and_false@3:
    LDA   __local_f4__8
    PHA
    LDA   __local_f4__ps
@@ -648,7 +648,7 @@ f3:
 .shift_done@14:
    LDA   $83
    BMI   .sx_neg@15
-   LDA   #$00
+   TXA
    BEQ   .sx_done@16
 .sx_neg@15:
    LDA   #$FF
@@ -662,13 +662,14 @@ f3:
    CMP   $C4
    BNE   .cmp_true@17
    LDA   $82
-   LDX   #$00
    CMP   $C5
+   BNE   .cmp_true@17
+   TXA
    BEQ   .cmp_end@18
 .cmp_true@17:
-   LDX   #$01
+   LDA   #$01
 .cmp_end@18:
-   STX   $C9
+   STA   $C9
    LDY   #$0E
    LDA   (FP),Y
    CLC

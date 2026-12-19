@@ -434,12 +434,10 @@ get_next_zchar:
    JMP   .xjump@1
 .if_else@22:
    LDA   ZCHARS+1
-   BPL   .cond_else@23
+   AND   #$80
+   BEQ   .cond_else@23
    LDA   #$FF
-   BNE   .cond_end@24
 .cond_else@23:
-   LDA   #$00
-.cond_end@24:
    STA   ZDECOMPRESS_STATE
    LDA   ZCHARS
 .if_end@19:

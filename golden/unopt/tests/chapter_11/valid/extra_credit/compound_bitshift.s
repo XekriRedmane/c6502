@@ -134,9 +134,7 @@ main:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -282,9 +280,7 @@ main:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -348,9 +344,7 @@ main:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -439,19 +433,15 @@ main:
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -475,6 +465,9 @@ main:
    SEC
    SEC
    SEC
+   SEC
+   SEC
+   SEC
    LDY   #$2F
    STA   (FP),Y
    INY
@@ -485,7 +478,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$72
    INY
    STA   (FP),Y
@@ -538,9 +530,8 @@ main:
    STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
-   LDY   #$FF
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   #$0A
    STA   HARGS+8
@@ -707,7 +698,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

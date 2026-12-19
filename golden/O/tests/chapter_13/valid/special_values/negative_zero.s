@@ -32,6 +32,7 @@ __local_main__15	EQU	$9F
 ; ext copysign params=__zpabi_copysign__x_0,__zpabi_copysign__x_1,__zpabi_copysign__x_2,__zpabi_copysign__x_3,__zpabi_copysign__x_4,__zpabi_copysign__x_5,__zpabi_copysign__x_6,__zpabi_copysign__x_7,__zpabi_copysign__y_0,__zpabi_copysign__y_1,__zpabi_copysign__y_2,__zpabi_copysign__y_3,__zpabi_copysign__y_4,__zpabi_copysign__y_5,__zpabi_copysign__y_6,__zpabi_copysign__y_7
 ; call main -> copysign
 ; item main section=.text local=false zero=false
+; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item zero section=.bss local=false zero=true
@@ -71,7 +72,7 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   JSR   main@run1
+   JSR   main@run0
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
@@ -116,7 +117,7 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
-   JSR   main@run1
+   JSR   main@run0
    LDA   #$24
    STA   HARGS+6
    LDA   #$C0
@@ -209,11 +210,14 @@ main:
    LDA   #$06
    RTS
 .if_end@7:
-   JSR   main@run0
+   JSR   main@run1
    LDA   #$10
    STA   __zpabi_copysign__x_6
    LDA   #$40
    STA   __zpabi_copysign__x_7
+   LDA   #$00
+   STA   __zpabi_copysign__y_0
+   JSR   main@run2
    LDA   #$80
    STA   __zpabi_copysign__y_7
    JSR   copysign
@@ -238,7 +242,9 @@ main:
    LDA   #$C0
    STA   __zpabi_copysign__x_7
    LDA   #$00
-   JSR   main@run0
+   JSR   main@run1
+   STA   __zpabi_copysign__y_0
+   JSR   main@run2
    STA   __zpabi_copysign__y_7
    JSR   copysign
    PLA
@@ -290,19 +296,18 @@ main:
    TAX
    RTS
 
-main@run1:
+main@run2:
    SUBROUTINE
 
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
+   STA   __zpabi_copysign__y_1
+   STA   __zpabi_copysign__y_2
+   STA   __zpabi_copysign__y_3
+   STA   __zpabi_copysign__y_4
+   STA   __zpabi_copysign__y_5
+   STA   __zpabi_copysign__y_6
    RTS
 
-main@run0:
+main@run1:
    SUBROUTINE
 
    STA   __zpabi_copysign__x_0
@@ -311,13 +316,17 @@ main@run0:
    STA   __zpabi_copysign__x_3
    STA   __zpabi_copysign__x_4
    STA   __zpabi_copysign__x_5
-   STA   __zpabi_copysign__y_0
-   STA   __zpabi_copysign__y_1
-   STA   __zpabi_copysign__y_2
-   STA   __zpabi_copysign__y_3
-   STA   __zpabi_copysign__y_4
-   STA   __zpabi_copysign__y_5
-   STA   __zpabi_copysign__y_6
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    RTS
 
 zero:

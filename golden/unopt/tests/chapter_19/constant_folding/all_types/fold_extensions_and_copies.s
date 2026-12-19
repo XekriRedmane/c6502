@@ -8,9 +8,8 @@ uint_to_long:
 
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
-   STY   HARGS+10
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -19,9 +18,8 @@ uint_to_ulong:
 
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
-   STY   HARGS+10
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -30,8 +28,7 @@ target_int_to_ulong:
 
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
    LDA   #$7F
    STA   HARGS+11
@@ -708,8 +705,7 @@ main:
    LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@16
    LDA   #$00
    JMP   .sx_done@17
@@ -745,9 +741,8 @@ main:
    DEY
    CMP   (FP),Y
    BNE   .cmp_true@18
-   LDY   #$24
-   LDA   (FP),Y
-   LDY   #$28
+   TXA
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@18
    LDY   #$23

@@ -48,9 +48,7 @@ callee:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -114,9 +112,7 @@ callee:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -179,9 +175,7 @@ callee:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -245,9 +239,7 @@ callee:
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
@@ -311,9 +303,7 @@ callee:
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
+   BEQ   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -377,9 +367,7 @@ callee:
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
+   BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
@@ -443,9 +431,7 @@ callee:
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
+   BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
@@ -509,9 +495,7 @@ callee:
    BNE   .cmp_true@21
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@21
-   LDA   #$00
-   JMP   .cmp_end@22
+   BEQ   .cmp_end@22
 .cmp_true@21:
    LDA   #$01
 .cmp_end@22:
@@ -575,9 +559,7 @@ callee:
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@24
-   LDA   #$00
-   JMP   .cmp_end@25
+   BEQ   .cmp_end@25
 .cmp_true@24:
    LDA   #$01
 .cmp_end@25:
@@ -641,9 +623,7 @@ callee:
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@27
-   LDA   #$00
-   JMP   .cmp_end@28
+   BEQ   .cmp_end@28
 .cmp_true@27:
    LDA   #$01
 .cmp_end@28:
@@ -707,9 +687,7 @@ callee:
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@30
-   LDA   #$00
-   JMP   .cmp_end@31
+   BEQ   .cmp_end@31
 .cmp_true@30:
    LDA   #$01
 .cmp_end@31:
@@ -749,7 +727,6 @@ callee:
    RTS
 .if_end@10:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -854,11 +831,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -946,11 +922,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$08
    STA   HARGS+14
@@ -1038,11 +1013,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$14
    STA   HARGS+14
@@ -1130,11 +1104,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$1C
    STA   HARGS+14
@@ -1222,11 +1195,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$22
    STA   HARGS+14
@@ -1540,7 +1512,6 @@ target:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1633,7 +1604,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

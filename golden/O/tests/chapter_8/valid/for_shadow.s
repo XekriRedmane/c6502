@@ -20,8 +20,7 @@ main:
    STA   __local_main__acc_0
    STA   __local_main__acc_1
    STA   __local_main__shadow_0
-   LDY   #$00
-   STY   __local_main__shadow_1
+   STA   __local_main__shadow_1
    CLC
 .main@rot@0:
    LDA   __local_main__acc_0
@@ -49,6 +48,6 @@ main:
    LDX   #$00
    RTS
 .and_false@0:
-   TYA
+   LDA   #$00
    TAX
    RTS

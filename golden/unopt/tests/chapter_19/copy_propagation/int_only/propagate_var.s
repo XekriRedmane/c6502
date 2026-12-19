@@ -113,13 +113,14 @@ target:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    LDY   #$05
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    JSR   set_globvar
    LDY   #$07
@@ -183,9 +184,7 @@ target:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   mul16
    LDA   HARGS+4
    LDY   #$0F
@@ -268,7 +267,7 @@ main:
    LDA   (FP),Y
    CMP   #$0F
    BNE   .cmp_true@0
-   LDA   #$00
+   TXA
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
@@ -354,7 +353,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

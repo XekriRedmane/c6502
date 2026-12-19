@@ -102,7 +102,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

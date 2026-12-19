@@ -1188,12 +1188,11 @@ main:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDY   #$E3
    LDA   (FP),Y
@@ -1268,9 +1267,7 @@ main:
    BNE   .cmp_true@17
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@17
-   LDA   #$00
-   JMP   .cmp_end@18
+   BEQ   .cmp_end@18
 .cmp_true@17:
    LDA   #$01
 .cmp_end@18:
@@ -1310,7 +1307,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

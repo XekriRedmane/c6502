@@ -407,7 +407,7 @@ f4:
    BNE   .shift_loop@1
 .shift_done@2:
    STA   $C0
-   LDA   #$00
+   TXA
    JSR   ssum
    DC.B  $00
    LDY   #$0F
@@ -617,7 +617,6 @@ f3:
    SBC   #$00
    LDA   #$FF
    SBC   #$00
-   LDA   #$FF
    SBC   #$00
    BVC   .cmp_novf@12
    EOR   #$80
@@ -640,6 +639,7 @@ f3:
    LDA   $86
    BEQ   .and_false@2
    LDA   #$01
+   BNE   .and_end@3
 .and_false@2:
 .and_end@3:
    STA   $80
@@ -1024,13 +1024,13 @@ f1:
    STA   $81
    LDA   $C8
    CMP   $C1
-   LDA   #$00
+   TXA
    SBC   $C0
    BVC   .cmp_novf@27
    EOR   #$80
 .cmp_novf@27:
    ASL
-   LDA   #$00
+   TXA
    ROL
    STA   $80
    SEC
@@ -1321,8 +1321,10 @@ main:
    LDA   g0
    CLC
    SBC   g0
-   LDA   #$E9
-   ADC   #$00
+   TXA
+   ROL
+   CLC
+   ADC   #$E9
    STA   $8C
    CLC
    ADC   $C3

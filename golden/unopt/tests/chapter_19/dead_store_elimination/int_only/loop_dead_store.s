@@ -118,10 +118,9 @@ target:
    ADC   #$03
    LDY   #$0D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
@@ -244,7 +243,6 @@ target:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -298,7 +296,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

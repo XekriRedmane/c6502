@@ -46,31 +46,31 @@ main:
 
    LDA   #$00
    STA   __local_main__s_inner
-   LDY   #$00
-   STY   __local_main__s_inner+1
-   STY   __local_main__s_inner+2
-   STY   __local_main__s_inner+3
-   STY   __local_main__s_inner+4
-   STY   __local_main__s_inner+5
+   STA   __local_main__s_inner+1
+   STA   __local_main__s_inner+2
+   STA   __local_main__s_inner+3
+   STA   __local_main__s_inner+4
+   STA   __local_main__s_inner+5
    STA   __local_main__s_inner+6
    LDA   #$40
    STA   __local_main__s_inner+7
    LDA   #$03
    STA   __local_main__s_inner+8
-   TYA
+   LDA   #$00
    STA   __local_main__s_inner+9
-   STY   __zpabi_modify_simple_struct__s_0
-   STY   __zpabi_modify_simple_struct__s_1
-   STY   __zpabi_modify_simple_struct__s_2
-   STY   __zpabi_modify_simple_struct__s_3
-   STY   __zpabi_modify_simple_struct__s_4
-   STY   __zpabi_modify_simple_struct__s_5
+   STA   __zpabi_modify_simple_struct__s_0
+   STA   __zpabi_modify_simple_struct__s_1
+   STA   __zpabi_modify_simple_struct__s_2
+   STA   __zpabi_modify_simple_struct__s_3
+   STA   __zpabi_modify_simple_struct__s_4
+   STA   __zpabi_modify_simple_struct__s_5
    STA   __zpabi_modify_simple_struct__s_6
    LDA   #$40
    STA   __zpabi_modify_simple_struct__s_7
    LDA   #$03
    STA   __zpabi_modify_simple_struct__s_8
-   STY   __zpabi_modify_simple_struct__s_9
+   LDA   #$00
+   STA   __zpabi_modify_simple_struct__s_9
    JSR   modify_simple_struct
    STX   __local_main__0
    ORA   __local_main__0
@@ -106,21 +106,12 @@ main:
    LDA   #$02
    RTS
 .if_end@3:
-   LDY   #$00
-   TYA
-   STY   __zpabi_modify_nested_struct__s_0
-   STY   __zpabi_modify_nested_struct__s_1
-   STY   __zpabi_modify_nested_struct__s_2
-   STY   __zpabi_modify_nested_struct__s_3
-   STY   __zpabi_modify_nested_struct__s_4
-   STA   __zpabi_modify_nested_struct__s_5
    LDA   #$10
    STA   __zpabi_modify_nested_struct__s_6
    LDA   #$40
    STA   __zpabi_modify_nested_struct__s_7
    LDA   #$05
    STA   __zpabi_modify_nested_struct__s_8
-   STY   __zpabi_modify_nested_struct__s_9
    LDA   #<__local_main__s_inner
    STA   __zpabi_modify_nested_struct__s_10
    LDA   #>__local_main__s_inner
@@ -129,7 +120,14 @@ main:
    STA   __zpabi_modify_nested_struct__s_12
    LDA   #$03
    STA   __zpabi_modify_nested_struct__s_13
-   TYA
+   LDA   #$00
+   STA   __zpabi_modify_nested_struct__s_0
+   STA   __zpabi_modify_nested_struct__s_1
+   STA   __zpabi_modify_nested_struct__s_2
+   STA   __zpabi_modify_nested_struct__s_3
+   STA   __zpabi_modify_nested_struct__s_4
+   STA   __zpabi_modify_nested_struct__s_5
+   STA   __zpabi_modify_nested_struct__s_9
    STA   __zpabi_modify_nested_struct__s_14
    STA   __zpabi_modify_nested_struct__s_15
    JSR   modify_nested_struct

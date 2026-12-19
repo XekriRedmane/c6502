@@ -346,7 +346,7 @@ f2:
    INY
    LDA   (FP),Y
    STA   HARGS+3
-   LDA   #$00
+   TXA
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
@@ -581,9 +581,8 @@ f1:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDA   HARGS+8
@@ -606,6 +605,7 @@ f1:
    LDA   $8A
    BEQ   .and_false@2
    LDA   #$01
+   BNE   .and_end@3
 .and_false@2:
 .and_end@3:
    STA   $80
@@ -777,6 +777,7 @@ f0:
    ORA   (FP),Y
    BEQ   .and_false@4
    LDA   #$01
+   BNE   .and_end@5
 .and_false@4:
 .and_end@5:
    STA   $C0
@@ -807,15 +808,20 @@ f0:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
+   BNE   .or_true@6
+   STA   $81
    BEQ   .or_end@7
 .or_true@6:
    LDA   #$01
-.or_end@7:
-   STA   $83
+   STA   $81
    LDA   #$00
+.or_end@7:
+   STA   $80
+   LDA   $81
+   STA   $83
+   TXA
    STA   $82
    STA   $81
-   STA   $80
    SEC
    LDA   SSP
    SBC   #$06

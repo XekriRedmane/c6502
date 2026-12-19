@@ -350,6 +350,7 @@ f0:
    LDA   $C0
    BEQ   .and_false@0
    LDA   #$01
+   BNE   .and_end@1
 .and_false@0:
 .and_end@1:
    STA   $8D
@@ -476,10 +477,8 @@ f0:
    JSR   f1
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    STA   $86
@@ -673,12 +672,12 @@ main:
    EOR   $C0
    STA   $82
    LDA   #$00
+   STA   $81
    STA   $84
    LDA   $83
    EOR   tcount
    STA   $83
    LDA   #$00
-   STA   $81
    STA   $80
    LDA   $C5
    EOR   $83

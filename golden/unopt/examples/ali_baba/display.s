@@ -252,10 +252,7 @@ display_status_bar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$08
@@ -667,10 +664,7 @@ key_or_button:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   BEQ   .cmp_end@4
    LDA   #$01
 .cmp_end@4:
    LDY   #$06
@@ -691,10 +685,7 @@ key_or_button:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@5
-   LDA   #$00
-   JMP   .cmp_end@6
-.cmp_true@5:
+   BEQ   .cmp_end@6
    LDA   #$01
 .cmp_end@6:
    LDY   #$0A
@@ -725,10 +716,7 @@ key_or_button:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
-.cmp_true@7:
+   BEQ   .cmp_end@8
    LDA   #$01
 .cmp_end@8:
    LDY   #$11
@@ -757,10 +745,7 @@ key_or_button:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
-.cmp_true@9:
+   BEQ   .cmp_end@10
    LDA   #$01
 .cmp_end@10:
    LDY   #$18
@@ -771,7 +756,6 @@ key_or_button:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$1A
    STA   (FP),Y
    INY
@@ -796,7 +780,6 @@ key_or_button:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$1C
    STA   (FP),Y
    INY
@@ -805,7 +788,6 @@ key_or_button:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$1E
    STA   (FP),Y
    INY
@@ -1967,7 +1949,6 @@ display_char_stats:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$C4
    STA   (FP),Y
    INY
@@ -2060,10 +2041,7 @@ display_char_stats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
-.cmp_true@15:
+   BEQ   .cmp_end@16
    LDA   #$01
 .cmp_end@16:
    LDY   #$D4

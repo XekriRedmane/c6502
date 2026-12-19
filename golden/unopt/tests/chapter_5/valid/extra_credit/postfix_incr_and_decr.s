@@ -86,6 +86,7 @@ main:
    INY
    STA   (FP),Y
    SEC
+   SEC
    LDA   #$01
    INY
    STA   (FP),Y

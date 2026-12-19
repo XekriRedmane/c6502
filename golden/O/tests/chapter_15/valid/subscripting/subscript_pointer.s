@@ -39,12 +39,12 @@ subscript_pointer_to_pointer:
 main:
    SUBROUTINE
 
-   LDA   #$03
-   STA   __local_main__a
    LDA   #$00
    STA   __local_main__a+1
-   LDY   #<__local_main__a
-   STY   __local_main__ptr
+   LDA   #<__local_main__a
+   STA   __local_main__ptr
+   LDA   #$03
+   STA   __local_main__a
    LDX   #>__local_main__ptr
    LDA   #<__local_main__ptr
    JSR   subscript_pointer_to_pointer
@@ -59,6 +59,5 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDX   #$00
    TXA
    RTS

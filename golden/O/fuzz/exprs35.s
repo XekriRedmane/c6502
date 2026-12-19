@@ -111,8 +111,7 @@ __local_ckd10__7	EQU	$AC
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v1_0,__zpabi_ckd__v1_1,__zpabi_ckd__v1_2,__zpabi_ckd__v1_3 member=ckd10:__zpabi_ckd10__v1_0,__zpabi_ckd10__v1_1,__zpabi_ckd10__v1_2,__zpabi_ckd10__v1_3 member=ckd11:__zpabi_ckd11__v1_0,__zpabi_ckd11__v1_1,__zpabi_ckd11__v1_2,__zpabi_ckd11__v1_3 member=ckd8:__zpabi_ckd8__v1_0,__zpabi_ckd8__v1_1,__zpabi_ckd8__v1_2,__zpabi_ckd8__v1_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd11 forward=ckd>ckd8
 ; share member=ckd:__zpabi_ckd__v4_0,__zpabi_ckd__v4_1,__zpabi_ckd__v4_2,__zpabi_ckd__v4_3 member=ckd11:__zpabi_ckd11__v4_0,__zpabi_ckd11__v4_1,__zpabi_ckd11__v4_2,__zpabi_ckd11__v4_3 member=ckd8:__zpabi_ckd8__v4_0,__zpabi_ckd8__v4_1,__zpabi_ckd8__v4_2,__zpabi_ckd8__v4_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11 forward=ckd>ckd8
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd10@run2 section=.text local=true zero=false
@@ -158,10 +157,6 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -222,11 +217,12 @@ ckd10:
    LDA   __local_ckd10__6
    BNE   .or_true@4
    LDA   __local_ckd10__7
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd10@run2:
    SUBROUTINE
@@ -307,11 +303,12 @@ ckd11:
    BNE   .or_true@6
    LDA   HARGS+16
    ORA   HARGS+17
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@1
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@1:
+   LDX   #$00
+   RTS
 
 ckd11@run1:
    SUBROUTINE
@@ -319,9 +316,8 @@ ckd11@run1:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    RTS
 
@@ -434,12 +430,12 @@ check:
    LDA   __zpabi_check__v3_1
    AND   #$7F
    PHA
-   LDA   __local_check__v5
-   STA   HARGS
    LDA   #$00
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
+   LDA   __local_check__v5
+   STA   HARGS
    LDA   __zpabi_check__v4_0
    STA   HARGS+4
    LDA   __zpabi_check__v4_1

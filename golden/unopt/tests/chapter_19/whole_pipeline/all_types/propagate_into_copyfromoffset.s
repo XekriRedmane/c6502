@@ -767,7 +767,6 @@ main:
    STA   FP
    RTS
 .if_end@2:
-   LDA   #$00
    LDY   #$55
    STA   (FP),Y
    INY

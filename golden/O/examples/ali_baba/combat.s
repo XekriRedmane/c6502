@@ -705,8 +705,7 @@ find_mob_at_same_pos:
    LDA   (MOB_PTR),Y
    TAX
    STX   COLOCATE_LINK
-   LDA   #$02
-   STA   COLOCATE_WRAPPED
+   STY   COLOCATE_WRAPPED
 .loop@1_start:
    TXA
    BNE   .if_end@6
@@ -1144,10 +1143,10 @@ resolve_attack:
    TAX
 .if_end@65:
    TXA
-   BPL   .if_else@67
+   BPL   .resolve_attack@asm_ssa_block@4
    LDX   #$00
    BEQ   .if_end@66
-.if_else@67:
+.resolve_attack@asm_ssa_block@4:
    CMP   #$1F
    BCC   .if_end@68
    LDX   #$1E
@@ -1767,7 +1766,10 @@ get_entity_threat:
    LDX   ENTITY_PTR+1
    LDA   ENTITY_PTR
    JSR   check_hostile
-   BCC   .cond_else@114
+   LDA   #$00
+   ROL
+   BEQ   .get_entity_threat@rts@0
+.if_end@112:
    LDY   #$03
    LDA   (ENTITY_PTR),Y
    TAX
@@ -1775,7 +1777,8 @@ get_entity_threat:
    JSR   manhattan_distance
    CMP   #$01
    BNE   .if_end@113
-   LDA   #$01
+   TAX
+.get_entity_threat@rts@0:
    RTS
 .if_end@113:
    ORA   #$00
@@ -1849,7 +1852,10 @@ select_combat_target:
    LDA   (ENTITY_PTR),Y
    JSR   check_encounter
    CMP   #$02
-   BEQ   .tail@1
+   BNE   .if_end@124
+   TAX
+   RTS
+.if_end@124:
    JSR   check_threats_here
    CMP   #$01
    BEQ   .if_end@125
@@ -2079,7 +2085,8 @@ handle_event_slot:
    LDA   __local_handle_event_slot__0
    CMP   #$1F
    BNE   .if_else@146
-   LDA   #$1E
+   SEC
+   SBC   #$01
    STA   EVENT_SUB_VALUE
    LDA   __local_handle_event_slot__1
    AND   #$E0

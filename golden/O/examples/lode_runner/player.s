@@ -800,6 +800,7 @@ keep_digging:
    STA   __local_keep_digging__6
    BEQ   .cond_else@50
    LDA   #$0C
+   BNE   .cond_end@51
 .cond_else@50:
 .cond_end@51:
    STA   __local_keep_digging__5
@@ -823,7 +824,11 @@ keep_digging:
    JMP   .if_end@53
 .if_else@54:
    LDA   PLAYER_COL
-   BEQ   .if_end@59
+   BNE   .if_end@56
+   STA   DIG_DIRECTION
+   SEC
+   RTS
+.if_end@56:
    SEC
    SBC   #$01
 .if_end@53:

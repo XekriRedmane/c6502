@@ -143,24 +143,23 @@ f2:
    EOR   #$01
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   DEY
-   STA   (FP),Y
-   LDY   #$22
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   AND   #$7F
    INY
    STA   (FP),Y
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
 
    ; epilogue
@@ -171,7 +170,7 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$26
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -656,20 +655,24 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$21
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   AND   #$7F
+   INY
+   STA   (FP),Y
+   LDY   #$21
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$1D
+   LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
    LDY   #$0E
@@ -715,15 +718,17 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$33
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$2D
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
    LDY   #$32
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   AND   #$7F
+   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y

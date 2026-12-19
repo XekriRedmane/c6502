@@ -65,20 +65,20 @@ __local_test_conditional__z	EQU	$8F
 test_auto:
    SUBROUTINE
 
-   LDY   #$00
-   STY   __local_test_auto__y+6
-   STY   __local_test_auto__y+7
+   LDA   #$00
+   STA   __local_test_auto__y+2
+   STA   __local_test_auto__y+6
+   STA   __local_test_auto__y+7
+   STA   __local_test_auto__y+8
    LDA   #$61
    STA   __local_test_auto__y
    LDA   #$62
    STA   __local_test_auto__y+1
-   STY   __local_test_auto__y+2
    LDA   #$FF
    STA   __local_test_auto__y+3
    STA   __local_test_auto__y+4
    LDA   #$02
    STA   __local_test_auto__y+5
-   STY   __local_test_auto__y+8
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
@@ -88,25 +88,23 @@ test_auto:
    JSR   strcmp
    STX   __local_test_auto__x_8
    ORA   __local_test_auto__x_8
-   BNE   .test_auto@jthread@2
+   BNE   .test_auto@jthread@1
    LDA   __local_test_auto__y+4
    CMP   #$FF
-   BNE   .test_auto@jthread@2
+   BNE   .test_auto@jthread@1
    LDA   __local_test_auto__y+3
    CMP   #$FF
-   BNE   .test_auto@jthread@2
+   BNE   .test_auto@jthread@1
    LDA   __local_test_auto__y+8
-   BNE   .test_auto@jthread@2
+   BNE   .test_auto@jthread@1
    LDA   __local_test_auto__y+7
-   BNE   .test_auto@jthread@2
+   BNE   .test_auto@jthread@1
    LDA   __local_test_auto__y+6
-   BNE   .test_auto@jthread@2
+   BNE   .test_auto@jthread@1
    LDA   __local_test_auto__y+5
    CMP   #$02
-   BNE   .test_auto@jthread@2
-   LDY   #$00
    BEQ   .if_end@7
-.test_auto@jthread@2:
+.test_auto@jthread@1:
    JMP   test_auto@tail1
 .if_end@7:
 
@@ -207,9 +205,8 @@ test_conditional:
    STA   __local_test_conditional__y_1
    STA   __local_test_conditional__y_2
    STA   __local_test_conditional__y_5
-   LDY   #$00
-   STY   __local_test_conditional__y_6
-   STY   __local_test_conditional__y_7
+   STA   __local_test_conditional__y_6
+   STA   __local_test_conditional__y_7
    STA   __local_test_conditional__y_8
    JSR   true_flag
    STX   __local_test_conditional__0

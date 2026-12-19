@@ -42,7 +42,6 @@ main:
    CPY   #$C8
    BNE   .and_false@0
    LDA   #$01
-   LDX   #$00
    RTS
 .and_false@0:
    TAX

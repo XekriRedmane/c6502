@@ -49,8 +49,8 @@ validate_simple:
    SBC   #$00
    INY
    STA   (FP),Y
-   CLC
    LDA   #$00
+   CLC
    INY
    STA   (FP),Y
    INY
@@ -181,7 +181,6 @@ validate_has_union:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -205,12 +204,12 @@ validate_has_union:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@2
+   BNE   .thread@1
    DEY
    LDA   (FP),Y
    CMP   #$4D
    BEQ   .cmp_true@10
-.thread@2:
+.thread@1:
    LDA   #$00
    JMP   .cmp_end@11
 .cmp_true@10:
@@ -232,7 +231,6 @@ validate_has_union:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -469,7 +467,6 @@ validate_has_union_array:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -555,7 +552,6 @@ validate_has_union_array:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$31
    STA   (FP),Y
    INY
@@ -704,9 +700,7 @@ validate_has_union_array:
    BNE   .cmp_true@23
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@23
-   LDA   #$00
-   JMP   .cmp_end@24
+   BEQ   .cmp_end@24
 .cmp_true@23:
    LDA   #$01
 .cmp_end@24:
@@ -914,7 +908,6 @@ validate_has_union_array:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$5F
    STA   (FP),Y
    INY
@@ -1061,9 +1054,7 @@ validate_uninitialized:
    BNE   .cmp_true@33
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@33
-   LDA   #$00
-   JMP   .cmp_end@34
+   BEQ   .cmp_end@34
 .cmp_true@33:
    LDA   #$01
 .cmp_end@34:
@@ -1218,9 +1209,7 @@ validate_padded_union_array:
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
-   LDA   #$00
-   JMP   .cmp_end@37
+   BEQ   .cmp_end@37
 .cmp_true@36:
    LDA   #$01
 .cmp_end@37:
@@ -1326,9 +1315,7 @@ validate_padded_union_array:
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@39
-   LDA   #$00
-   JMP   .cmp_end@40
+   BEQ   .cmp_end@40
 .cmp_true@39:
    LDA   #$01
 .cmp_end@40:
@@ -1434,9 +1421,7 @@ validate_padded_union_array:
    BNE   .cmp_true@42
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@42
-   LDA   #$00
-   JMP   .cmp_end@43
+   BEQ   .cmp_end@43
 .cmp_true@42:
    LDA   #$01
 .cmp_end@43:

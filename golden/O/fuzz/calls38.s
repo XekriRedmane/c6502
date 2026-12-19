@@ -382,7 +382,7 @@ f4:
 .shift_done@10:
    LDA   $83
    BMI   .sx_neg@11
-   LDA   #$00
+   TXA
    BEQ   .sx_done@12
 .sx_neg@11:
    LDA   #$FF
@@ -401,7 +401,7 @@ f4:
    INY
    LDA   (FP),Y
    SBC   $80
-   LDA   #$00
+   TXA
    ROL
    STA   $84
    LDY   #$18
@@ -423,7 +423,7 @@ f4:
    LDA   g1
    STA   $81
    BMI   .sx_neg@13
-   LDA   #$00
+   TXA
    BEQ   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
@@ -434,7 +434,7 @@ f4:
    STA   $81
    LDA   $80
    BMI   .sx_neg@15
-   LDA   #$00
+   TXA
    BEQ   .sx_done@16
 .sx_neg@15:
    LDA   #$FF
@@ -627,7 +627,6 @@ f4:
    LDA   $83
    INY
    STA   (SSP),Y
-   LDA   $82
    INY
    STA   (SSP),Y
    LDA   $80
@@ -1288,6 +1287,7 @@ f0:
    ORA   __local_f0__r_6
    BEQ   .and_false@10
    LDA   #$01
+   BNE   .and_end@11
 .and_false@10:
 .and_end@11:
    STA   __local_f0__r_5

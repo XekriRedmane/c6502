@@ -21,12 +21,13 @@ main:
    LDA   #$FF
    STA   __local_main__arr
    STA   __local_main__arr+1
-   LDY   #$FE
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   LDY   #$FC
-   STY   __local_main__arr+6
+   STA   __local_main__arr+5
    STA   __local_main__arr+7
+   LDA   #$FE
+   STA   __local_main__arr+2
+   LDA   #$FC
+   STA   __local_main__arr+6
    LDA   #>__local_main__arr
    STA   __local_main__6
    LDA   #<__local_main__arr
@@ -36,10 +37,8 @@ main:
    BCC   .carry_inc@0
    INC   __local_main__6
 .carry_inc@0:
-   LDY   #$FF
    LDA   #$F7
    STA   __local_main__arr+4
-   STY   __local_main__arr+5
    SEC
    LDA   __local_main__4
    SBC   #$02

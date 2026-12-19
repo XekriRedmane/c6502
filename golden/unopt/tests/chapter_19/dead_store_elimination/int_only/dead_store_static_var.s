@@ -164,14 +164,13 @@ main:
    PLA
    RTS
 .if_end@0:
-   DEY
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@3
-   DEY
+   LDY   #$03
    LDA   (FP),Y
    CMP   #$03
    BNE   .cmp_true@3
-   LDA   #$00
+   TXA
    JMP   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -212,7 +211,6 @@ main:
    RTS
 .if_end@1:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$09
    STA   (FP),Y
@@ -299,14 +297,11 @@ main:
    PLA
    RTS
 .if_end@2:
-   LDY   #$0E
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@9
-   DEY
+   LDY   #$0D
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
@@ -346,7 +341,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -91,9 +91,7 @@ f2:
    LDA   __local_f2__l0_0
    AND   #$07
    TAX
-   LDA   #$00
-   STA   __local_f2__1
-   CPX   #$00
+   STY   __local_f2__1
    BEQ   .shift_done@2
 .shift_loop@1:
    ASL   __local_f2__0
@@ -107,7 +105,7 @@ f2:
    LDA   __local_f2__3
    CMP   __local_f2__0
    BNE   .cmp_true@3
-   TYA
+   TXA
    BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -284,7 +282,6 @@ f0:
    BEQ   .and_false@0
    LDA   #$01
 .and_false@0:
-.and_end@1:
    CLC
    ADC   __local_f0__it_0
    STA   HARGS+8

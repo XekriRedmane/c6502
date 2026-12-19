@@ -433,7 +433,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@5
-   LDA   #$00
    LDY   #$3F
    STA   (FP),Y
    INY
@@ -531,9 +530,7 @@ main:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -545,7 +542,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    LDY   #$4F
    STA   (FP),Y
    INY
@@ -626,7 +622,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@1
-   LDA   #$00
    LDY   #$5B
    STA   (FP),Y
    INY
@@ -671,7 +666,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

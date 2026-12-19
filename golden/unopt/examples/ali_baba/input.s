@@ -1002,10 +1002,7 @@ draw_input_options:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$05
@@ -1035,12 +1032,12 @@ draw_input_options:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -1058,9 +1055,8 @@ draw_input_options:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   copy_record_data
 .if_end@2:
@@ -1428,7 +1424,6 @@ validate_input:
    DEY
    LDA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    LDY   #$18
    STA   (FP),Y
    INY
@@ -1487,12 +1482,12 @@ validate_input:
    STA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$1A
    LDA   (FP),Y
    LDY   #$20
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1C
@@ -1764,7 +1759,6 @@ input_loop:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -1927,6 +1921,7 @@ read_paddle:
    LDA   PADDL,X
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -2144,18 +2139,15 @@ joy_to_zone:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$13
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$15
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   ZONE_THRESH_MINUS,X
    INY
    STA   (FP),Y
@@ -2335,10 +2327,7 @@ check_joystick:
    CMP   #$01
    BEQ   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@19
 .cmp_true@18:
-   LDA   #$01
-.cmp_end@19:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -2455,10 +2444,7 @@ check_joystick:
    CMP   #$01
    BEQ   .cmp_true@24
    LDA   #$00
-   JMP   .cmp_end@25
 .cmp_true@24:
-   LDA   #$01
-.cmp_end@25:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -2635,10 +2621,7 @@ check_input:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@28
-   LDA   #$00
-   JMP   .cmp_end@29
-.cmp_true@28:
+   BEQ   .cmp_end@29
    LDA   #$01
 .cmp_end@29:
    LDY   #$05
@@ -2915,7 +2898,6 @@ check_input:
    DEY
    LDA   (FP),Y
    BNE   .or_true@27
-   LDA   #$00
    LDY   #$3A
    STA   (FP),Y
    INY
@@ -3028,7 +3010,6 @@ check_input:
    DEY
    LDA   (FP),Y
    BNE   .or_true@25
-   LDA   #$00
    LDY   #$50
    STA   (FP),Y
    INY
@@ -3382,10 +3363,7 @@ check_combat_eligibility:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@43
-   LDA   #$00
-   JMP   .cmp_end@44
-.cmp_true@43:
+   BEQ   .cmp_end@44
    LDA   #$01
 .cmp_end@44:
    LDY   #$19
@@ -3567,10 +3545,7 @@ check_combat_eligibility:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@46
-   LDA   #$00
-   JMP   .cmp_end@47
-.cmp_true@46:
+   BEQ   .cmp_end@47
    LDA   #$01
 .cmp_end@47:
    LDY   #$35
@@ -3953,10 +3928,7 @@ configure_input:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@54
-   LDA   #$00
-   JMP   .cmp_end@55
-.cmp_true@54:
+   BEQ   .cmp_end@55
    LDA   #$01
 .cmp_end@55:
    LDY   #$2A
@@ -3981,7 +3953,6 @@ configure_input:
    STA   (FP),Y
    JMP   .cond_end@40
 .cond_else@39:
-   LDA   #$00
    LDY   #$2E
    STA   (FP),Y
    INY
@@ -4176,8 +4147,8 @@ teardown_input:
    DEY
    LDA   (FP),Y
    STA   (SSP),Y
+   TXA
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   input_loop
    LDY   #$03
@@ -5641,10 +5612,7 @@ call_input_init:
    CMP   #$01
    BEQ   .cmp_true@61
    LDA   #$00
-   JMP   .cmp_end@62
 .cmp_true@61:
-   LDA   #$01
-.cmp_end@62:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -6611,7 +6579,6 @@ verify_game_disk:
    DEY
    LDA   (FP),Y
    BNE   .or_true@52
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -6653,7 +6620,6 @@ verify_game_disk:
    DEY
    LDA   (FP),Y
    BNE   .or_true@50
-   LDA   #$00
    LDY   #$1E
    STA   (FP),Y
    INY
@@ -7012,21 +6978,17 @@ write_disk_signature:
    LDY   #$0B
    STA   (FP),Y
    TAX
-   LDA   DISK_SIGNATURE,X
-   INY
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
+   LDA   DISK_SIGNATURE,X
+   DEY
+   STA   (FP),Y
    LDA   #$00
+   LDY   #$0E
+   STA   (FP),Y
+   TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   TAX
    LDY   #$0C
    LDA   (FP),Y
    STA   SCENE_TEXT_DATA,X
@@ -7056,10 +7018,7 @@ write_disk_signature:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@85
-   LDA   #$00
-   JMP   .cmp_end@86
-.cmp_true@85:
+   BEQ   .cmp_end@86
    LDA   #$01
 .cmp_end@86:
    LDY   #$16
@@ -7229,7 +7188,6 @@ verify_disk_signature:
    PLA
    RTS
 .loop@21_break:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -7282,18 +7240,15 @@ verify_disk_signature:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$17
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   DISK_SIGNATURE,X
    INY
    STA   (FP),Y
@@ -7342,8 +7297,7 @@ verify_disk_signature:
    PLA
    RTS
 .if_end@56:
-   LDY   #$0A
-   LDA   (FP),Y
+   TXA
    LDY   #$1F
    STA   (FP),Y
    CLC
@@ -7354,7 +7308,6 @@ verify_disk_signature:
    STA   (FP),Y
    JMP   .loop@22_start
 .loop@22_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -8652,7 +8605,6 @@ format_scenario_disk:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@71
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

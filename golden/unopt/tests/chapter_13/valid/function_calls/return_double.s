@@ -18,9 +18,9 @@ d:
    STA   HARGS+20
    LDA   #$50
    STA   HARGS+21
-   LDY   #$25
-   STY   HARGS+22
    STA   HARGS+23
+   LDA   #$25
+   STA   HARGS+22
    RTS
 
 main:

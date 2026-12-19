@@ -56,7 +56,6 @@ g:
    LDA   __zpabi_g__z_0
    CMP   #$08
    BNE   .if_end@6
-   LDX   #$00
    LDA   #$01
    RTS
 .if_end@6:
@@ -122,7 +121,6 @@ f:
    CMP   #$04
    BNE   .and_false@7
    LDA   #$01
-   LDX   #$00
    RTS
 .and_false@7:
    LDA   #$00
@@ -154,7 +152,6 @@ main:
 .thread@0:
    LDA   #$00
 .cmp_true@0:
-.cmp_end@1:
    EOR   #$01
    LDX   #$00
    RTS

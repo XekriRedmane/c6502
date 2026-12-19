@@ -14,13 +14,12 @@ __local_main__arr_0	EQU	$83
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __local_main__arr_0
    LDA   #$78
    STA   __local_main__arr_1
+   LDA   #$00
+   STA   __local_main__arr_0
    LDX   #$03
 .shift_loop@3:
-   LDA   #$00
    ASL
    ROR   __local_main__arr_0
    ROR   __local_main__arr_1
@@ -29,9 +28,8 @@ main:
    LDA   __local_main__arr_1
    CMP   #$0F
    BEQ   .if_end@3
-   LDX   #$00
    LDA   #$04
    RTS
 .if_end@3:
-   LDA   #$00
+   TXA
    RTS

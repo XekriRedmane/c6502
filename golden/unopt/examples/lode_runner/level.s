@@ -1024,9 +1024,7 @@ draw_level_page2:
    BNE   .cmp_true@20
    LDY   #$A9
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
+   BEQ   .cmp_end@21
 .cmp_true@20:
    LDA   #$01
 .cmp_end@21:
@@ -1112,7 +1110,6 @@ draw_level_page2:
    STA   (DPTR),Y
    JMP   .loop@8_continue
 .loop@8_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -1302,7 +1299,6 @@ draw_level_page2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$D9
    STA   (FP),Y
    INY
@@ -1400,7 +1396,6 @@ draw_level_page2:
    BEQ   .lb_skip@1
    JMP   .loop@9_start
 .lb_skip@1:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -1526,7 +1521,6 @@ load_level:
    STA   (FP),Y
    JMP   .loop@12_start
 .loop@12_break:
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
@@ -1731,8 +1725,7 @@ load_level:
    STA   (FP),Y
    LDY   #$33
    STA   (FP),Y
-   LDY   #$22
-   LDA   (FP),Y
+   TXA
    LDY   #$3D
    STA   (FP),Y
    CLC
@@ -1796,7 +1789,6 @@ load_level:
    LDY   #$33
    STA   (FP),Y
 .if_end@11:
-   LDA   #$00
    LDY   #$49
    STA   (FP),Y
    LDA   #>LEVEL_MAP
@@ -2549,10 +2541,7 @@ access_compressed_level_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@43
-   LDA   #$00
-   JMP   .cmp_end@44
-.cmp_true@43:
+   BEQ   .cmp_end@44
    LDA   #$01
 .cmp_end@44:
    LDY   #$20
@@ -3082,18 +3071,15 @@ access_hi_score_data_from_disk:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$2B
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2D
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   HI_SCORE_DATA_MARKER,X
    INY
    STA   (FP),Y
@@ -3131,8 +3117,7 @@ access_hi_score_data_from_disk:
    LDA   #$00
    LDY   #$36
    STA   (FP),Y
-   LDY   #$20
-   LDA   (FP),Y
+   TXA
    LDY   #$38
    STA   (FP),Y
    CLC
@@ -3249,10 +3234,7 @@ enable_next_level_ladders:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@46
-   LDA   #$00
-   JMP   .cmp_end@47
-.cmp_true@46:
+   BEQ   .cmp_end@47
    LDA   #$01
 .cmp_end@47:
    LDY   #$05
@@ -3300,18 +3282,15 @@ enable_next_level_ladders:
    BEQ   .lb_skip@22
    JMP   .loop@20_continue
 .lb_skip@22:
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    LDY   #$10
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   LADDER_LOCS_ROW,X
    INY
    STA   (FP),Y
@@ -3478,10 +3457,7 @@ enable_next_level_ladders:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@48
-   LDA   #$00
-   JMP   .cmp_end@49
-.cmp_true@48:
+   BEQ   .cmp_end@49
    LDA   #$01
 .cmp_end@49:
    LDY   #$3A

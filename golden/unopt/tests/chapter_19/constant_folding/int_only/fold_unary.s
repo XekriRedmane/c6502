@@ -88,12 +88,10 @@ target_negate_zero:
    SBC   #$00
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -319,9 +317,7 @@ main:
    SBC   three+1
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$04
+   TXA
    CMP   (FP),Y
    BNE   .cmp_true@4
    LDY   #$01
@@ -379,9 +375,7 @@ main:
    BNE   .cmp_true@7
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
+   BEQ   .cmp_end@8
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
@@ -430,9 +424,7 @@ main:
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@10
-   LDA   #$00
-   JMP   .cmp_end@11
+   BEQ   .cmp_end@11
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
@@ -483,7 +475,7 @@ main:
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@13
-   LDA   #$00
+   TXA
    JMP   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
@@ -538,9 +530,7 @@ main:
    SBC   two+1
    INY
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$16
+   TXA
    CMP   (FP),Y
    BNE   .cmp_true@16
    LDY   #$13
@@ -589,7 +579,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

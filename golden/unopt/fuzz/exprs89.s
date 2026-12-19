@@ -321,9 +321,7 @@ ckd9:
    BNE   .cmp_true@11
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@11
-   LDA   #$00
-   JMP   .cmp_end@12
+   BEQ   .cmp_end@12
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
@@ -335,7 +333,6 @@ ckd9:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$2C
    STA   (FP),Y
    INY
@@ -610,7 +607,6 @@ ckd10:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$2C
    STA   (FP),Y
    INY
@@ -718,11 +714,9 @@ ckd11:
    ADC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$7F
    INY
    STA   (FP),Y
@@ -759,6 +753,7 @@ ckd11:
    LDA   #$00
    INY
    STA   (FP),Y
+   SEC
    SEC
    INY
    STA   (FP),Y
@@ -1002,10 +997,7 @@ check:
    STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
-   BNE   .cmp_true@25
-   LDA   #$00
-   JMP   .cmp_end@26
-.cmp_true@25:
+   BEQ   .cmp_end@26
    LDA   #$01
 .cmp_end@26:
    LDY   #$09
@@ -1290,16 +1282,15 @@ check:
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$02
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
+   LDA   #$02
+   STA   HARGS+8
    JSR   udivmod64
    LDA   HARGS+24
    LDY   #$42
@@ -1328,8 +1319,7 @@ check:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12
@@ -1484,10 +1474,7 @@ check:
    LDY   #$66
    STA   (FP),Y
    ORA   #$00
-   BNE   .cmp_true@44
-   LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
+   BEQ   .cmp_end@45
    LDA   #$01
 .cmp_end@45:
    LDY   #$68

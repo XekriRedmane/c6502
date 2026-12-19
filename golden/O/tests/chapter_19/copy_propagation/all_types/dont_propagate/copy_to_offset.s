@@ -13,15 +13,15 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$00
-   LDY   #$03
-   STY   @0.s1
-   STA   @0.s1+1
-   INY
-   STY   @0.s1+2
-   STA   @0.s1+3
-   TAX
    LDA   #$03
+   STA   @0.s1
+   LDA   #$00
+   STA   @0.s1+1
+   STA   @0.s1+3
+   LDA   #$04
+   STA   @0.s1+2
+   LDA   #$03
+   LDX   @0.s1+1
    RTS
 
 @0.s1:

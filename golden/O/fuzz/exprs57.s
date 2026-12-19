@@ -105,8 +105,7 @@ __local_check__v0	EQU	$B1
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run1 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
@@ -188,10 +187,6 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -219,11 +214,11 @@ ckd9:
    ASL
    CLC
    ADC   __local_ckd9__0
-   BNE   .or_true@2
-   TAX
+   BEQ   .tail@0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
    RTS
-.or_true@2:
-   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -272,7 +267,9 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -619,9 +616,9 @@ check:
    LDX   #$01
 .cmp_end@17:
    STX   HARGS
+   LDA   #$00
    JSR   check@run0
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    LDA   __local_check__15
    STA   HARGS+8
@@ -660,7 +657,7 @@ check:
 .if_end@22:
    LDA   __local_check__v1
    BMI   .sx_neg@22
-   LDA   #$00
+   TXA
    BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF
@@ -670,7 +667,7 @@ check:
    STA   __local_check__4
    LDA   __local_check__v0
    BMI   .sx_neg@24
-   LDA   #$00
+   TXA
    BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF
@@ -715,8 +712,8 @@ check:
 .if_end@24:
    LDA   #$81
    STA   HARGS
+   TXA
    JSR   check@run0
-   STA   HARGS+5
    ASL
    ADC   #$FF
    EOR   #$FF
@@ -728,9 +725,9 @@ check:
    STA   HARGS+9
    LDA   __zpabi_check__v4_2
    STA   HARGS+10
-   TYA
+   TXA
    STA   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+12
    STA   HARGS+13
    ASL
    ADC   #$FF
@@ -776,8 +773,8 @@ check:
    LDA   #$00
    ROL
    TAY
-   SEC
    LDA   #$00
+   SEC
    SBC   __zpabi_check__v4_0
    STA   __local_check__2
    LDA   #$00
@@ -831,12 +828,11 @@ check:
 check@run0:
    SUBROUTINE
 
-   LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    RTS
 
 main:

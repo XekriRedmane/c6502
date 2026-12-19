@@ -90,11 +90,10 @@ beam_target_tick:
 .sx_done@5:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    SEC
    SBC   #$01
-   LDY   #$0E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -301,10 +300,7 @@ beam_target_tick:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@9
    LDA   #$01
 .cmp_end@9:
    LDY   #$31
@@ -384,17 +380,15 @@ beam_target_tick:
    DEY
    LDA   (FP),Y
    BEQ   .if_end@4
-   LDY   #$12
-   LDA   (FP),Y
+   TXA
    LDY   #$44
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ORA   #$F0
-   LDY   #$46
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

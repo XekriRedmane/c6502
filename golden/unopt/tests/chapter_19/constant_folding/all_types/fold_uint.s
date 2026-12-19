@@ -42,7 +42,6 @@ target_add:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$00
    INY
    STA   (FP),Y
@@ -50,27 +49,22 @@ target_add:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
    LDA   #$09
    STA   HARGS+16
-   LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STA   HARGS+19
-   INY
-   STY   HARGS+20
-   DEY
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
+   LDA   #$01
+   STA   HARGS+20
 
    ; epilogue
    CLC
@@ -80,7 +74,7 @@ target_add:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -145,17 +139,15 @@ target_sub:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
    LDA   #$FE
    STA   HARGS+16
-   LDA   #$FF
-   STA   HARGS+17
-   LDY   #$FF
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -165,7 +157,7 @@ target_sub:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -199,26 +191,23 @@ target_mult:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
+   STA   HARGS+1
    STA   HARGS+2
-   LDY   #$80
-   STY   HARGS+3
-   LDY   #$00
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$03
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$80
+   STA   HARGS+3
+   LDA   #$03
+   STA   HARGS+8
    JSR   mul64
    LDA   HARGS+16
    LDY   #$01
@@ -305,25 +294,22 @@ target_div:
    STA   HARGS
    LDA   #$FF
    STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+4
-   INY
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$0A
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$0A
+   STA   HARGS+8
    JSR   udivmod64
    LDA   HARGS+16
    LDY   #$01
@@ -410,25 +396,22 @@ target_rem:
    STA   HARGS
    LDA   #$FF
    STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+4
-   INY
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$0A
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$0A
+   STA   HARGS+8
    JSR   udivmod64
    LDA   HARGS+24
    LDY   #$01
@@ -522,6 +505,7 @@ target_complement:
    LDA   #$FE
    LDY   #$01
    STA   (FP),Y
+   STA   HARGS+16
    LDA   #$FF
    INY
    STA   (FP),Y
@@ -538,14 +522,11 @@ target_complement:
    INY
    STA   (FP),Y
    STA   HARGS+17
-   LDY   #$FE
-   STY   HARGS+16
    STA   HARGS+18
-   INY
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -556,7 +537,7 @@ target_complement:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -621,17 +602,15 @@ target_neg:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
    LDA   #$F6
    STA   HARGS+16
-   LDA   #$FF
-   STA   HARGS+17
-   LDY   #$FF
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
 
    ; epilogue
    CLC
@@ -641,7 +620,7 @@ target_neg:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$09
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -847,13 +826,9 @@ target_gt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    ROL
    LDY   #$01
    STA   (FP),Y
@@ -916,15 +891,10 @@ target_ge:
    SBC   #$6B
    LDA   #$EE
    SBC   #$EE
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    ROL
    LDY   #$01
    STA   (FP),Y
@@ -985,7 +955,6 @@ target_lt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$80
    LDA   #$00
    SBC   #$00
@@ -999,7 +968,6 @@ target_lt:
    ROL
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -1069,7 +1037,6 @@ target_le:
    ROL
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -1349,9 +1316,7 @@ main:
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
+   BEQ   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
@@ -1787,9 +1752,7 @@ main:
    BNE   .cmp_true@29
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@29
-   LDA   #$00
-   JMP   .cmp_end@30
+   BEQ   .cmp_end@30
 .cmp_true@29:
    LDA   #$01
 .cmp_end@30:
@@ -1838,9 +1801,7 @@ main:
    BNE   .cmp_true@32
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@32
-   LDA   #$00
-   JMP   .cmp_end@33
+   BEQ   .cmp_end@33
 .cmp_true@32:
    LDA   #$01
 .cmp_end@33:
@@ -2160,7 +2121,6 @@ main:
    RTS
 .if_end@13:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

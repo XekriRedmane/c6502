@@ -274,7 +274,7 @@ f2:
    LDA   $83
    LDY   #$01
    STA   (SSP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (SSP),Y
    LDA   $80

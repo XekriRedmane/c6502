@@ -196,7 +196,7 @@ div_by_7:
    INY
    LDA   (FP),Y
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    INY
    STA   (FP),Y
@@ -220,7 +220,7 @@ div_by_7:
    ASL
    LDY   #$13
    STA   (FP),Y
-   LDA   #$00
+   TXA
    ROL
    INY
    STA   (FP),Y
@@ -238,7 +238,7 @@ div_by_7:
    LDA   (FP),Y
    LDY   #$0E
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    ROL
    LDY   #$16
    STA   (FP),Y
@@ -311,7 +311,7 @@ div_by_7:
    SBC   #$05
    LDY   #$20
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
@@ -1151,9 +1151,8 @@ draw_wipe_row:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -1579,9 +1578,9 @@ iris_wipe_step:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$07
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$07
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+4
    LDY   #$1A
@@ -1617,9 +1616,9 @@ iris_wipe_step:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$07
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$07
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+6
    LDY   #$21
@@ -2193,10 +2192,7 @@ iris_wipe:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   BEQ   .cmp_end@13
    LDA   #$01
 .cmp_end@13:
    LDY   #$03
@@ -2244,10 +2240,7 @@ iris_wipe:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@14
-   LDA   #$00
-   JMP   .cmp_end@15
-.cmp_true@14:
+   BEQ   .cmp_end@15
    LDA   #$01
 .cmp_end@15:
    LDY   #$0B
@@ -2416,10 +2409,9 @@ show_anim_line:
    ADC   #$0D
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
@@ -2632,10 +2624,7 @@ show_anim_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@21
    LDA   #$01
 .cmp_end@21:
    LDY   #$36
@@ -2741,7 +2730,6 @@ show_anim_line:
    DEY
    LDA   (FP),Y
    BNE   .or_true@17
-   LDA   #$00
    LDY   #$4B
    STA   (FP),Y
    INY
@@ -2766,7 +2754,6 @@ show_anim_line:
    STA   (FP),Y
    JMP   .and_end@16
 .and_false@15:
-   LDA   #$00
    LDY   #$4D
    STA   (FP),Y
    INY
@@ -2794,7 +2781,6 @@ show_anim_line:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$54
    STA   (FP),Y
    INY
@@ -2838,7 +2824,6 @@ show_anim_line:
    PLA
    RTS
 .if_end@19:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -3025,7 +3010,6 @@ spinning_game_over:
    BEQ   .lb_skip@5
    JMP   .loop@8_start
 .lb_skip@5:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -3136,7 +3120,6 @@ spinning_game_over:
    STA   (FP),Y
    JMP   .loop@10_start
 .loop@10_break:
-   LDA   #$00
 
    ; epilogue
    PHA

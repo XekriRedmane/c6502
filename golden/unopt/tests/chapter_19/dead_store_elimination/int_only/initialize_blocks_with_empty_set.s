@@ -64,7 +64,6 @@ target:
    STA   j+1
    JMP   .loop@0_continue
 .loop@0_break:
-   LDA   #$00
    STA   @0.i
    LDX   #$00
 

@@ -517,7 +517,7 @@ move_border_icons:
    LDA   border_glyph,X
    STA   __local_move_border_icons__0
    BEQ   .if_end@2
-   LDA   #$00
+   TYA
    STA   border_glyph,X
    TXA
    LDX   #$00

@@ -55,10 +55,10 @@ __local_check_12_ints__a_0	EQU	$AD
 ; call main -> check_12_ints
 ; item main section=.text local=false zero=false
 ; item main@run3 section=.text local=true zero=false
-; item main@run1 section=.text local=true zero=false
+; item main@run2 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item check_12_ints section=.text local=false zero=false
-; item check_12_ints@run2 section=.text local=true zero=false
+; item check_12_ints@run1 section=.text local=true zero=false
 ; item glob section=.data local=false zero=false
 ; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
@@ -87,7 +87,7 @@ main:
    STA   HARGS,X
    DEX
    BPL   .main@reroll@1
-   JSR   main@run1
+   JSR   main@run2
    LDA   #$87
    JSR   main@run0
 .main@reroll@2:
@@ -227,7 +227,7 @@ main:
    STA   HARGS,X
    DEX
    BPL   .main@reroll@3
-   JSR   main@run1
+   JSR   main@run2
    LDA   #$7B
    JSR   main@run0
 .main@reroll@4:
@@ -369,15 +369,14 @@ main@run3:
    LDA   HARGS+4
    RTS
 
-main@run1:
+main@run2:
    SUBROUTINE
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    STA   HARGS+12
    RTS
 
@@ -409,7 +408,7 @@ check_12_ints:
    CLC
    ADC   #$01
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__b_1
    CMP   __local_check_12_ints__a_1
@@ -426,7 +425,7 @@ check_12_ints:
    CLC
    ADC   #$02
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__c_1
    CMP   __local_check_12_ints__a_1
@@ -443,7 +442,7 @@ check_12_ints:
    CLC
    ADC   #$03
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__d_1
    CMP   __local_check_12_ints__a_1
@@ -460,7 +459,7 @@ check_12_ints:
    CLC
    ADC   #$04
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__e_1
    CMP   __local_check_12_ints__a_1
@@ -477,7 +476,7 @@ check_12_ints:
    CLC
    ADC   #$05
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__f_1
    CMP   __local_check_12_ints__a_1
@@ -494,7 +493,7 @@ check_12_ints:
    CLC
    ADC   #$06
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__g_1
    CMP   __local_check_12_ints__a_1
@@ -511,7 +510,7 @@ check_12_ints:
    CLC
    ADC   #$07
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__h_1
    CMP   __local_check_12_ints__a_1
@@ -528,7 +527,7 @@ check_12_ints:
    CLC
    ADC   #$08
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__i_1
    CMP   __local_check_12_ints__a_1
@@ -540,7 +539,7 @@ check_12_ints:
    CLC
    ADC   #$09
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__j_1
    CMP   __local_check_12_ints__a_1
@@ -552,7 +551,7 @@ check_12_ints:
    CLC
    ADC   #$0A
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__k_1
    CMP   __local_check_12_ints__a_1
@@ -564,7 +563,7 @@ check_12_ints:
    CLC
    ADC   #$0B
    STA   __local_check_12_ints__a_0
-   JSR   check_12_ints@run2
+   JSR   check_12_ints@run1
    STA   __local_check_12_ints__a_1
    LDA   __zpabi_check_12_ints__l_1
    CMP   __local_check_12_ints__a_1
@@ -581,7 +580,7 @@ check_12_ints:
    TXA
    RTS
 
-check_12_ints@run2:
+check_12_ints@run1:
    SUBROUTINE
 
    LDA   __zpabi_check_12_ints__start_1

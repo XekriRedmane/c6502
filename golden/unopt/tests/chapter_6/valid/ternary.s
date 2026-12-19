@@ -39,8 +39,6 @@ main:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$FF
-   SBC   #$00
    ASL
    LDA   #$00
    ROL

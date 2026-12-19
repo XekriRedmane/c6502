@@ -36,7 +36,6 @@ main:
    STA   (FP),Y
    SEC
    CLC
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

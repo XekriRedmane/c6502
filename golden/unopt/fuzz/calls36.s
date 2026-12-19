@@ -244,7 +244,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -316,7 +315,6 @@ f4:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -474,7 +472,6 @@ f4:
    LDY   #$18
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY
@@ -1362,7 +1359,6 @@ f2:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -3004,7 +3000,6 @@ f0:
    INY
    ORA   (FP),Y
    BNE   .or_true@10
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

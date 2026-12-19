@@ -136,12 +136,10 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
+   STA   l
    LDA   #$40
    STA   l+3
    LDA   #$00
-   STA   l
-   STA   l+1
-   STA   l+2
    STA   l+4
    JSR   main@run0
    STX   __local_main__0
@@ -159,12 +157,16 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDX   #$07
-.main@reroll@0:
-   LDA   l,X
-   STA   l2,X
-   DEX
-   BPL   .main@reroll@0
+   LDA   l
+   STA   l2
+   STA   l2+1
+   STA   l2+2
+   STA   l2+4
+   STA   l2+5
+   STA   l2+6
+   STA   l2+7
+   LDA   l+3
+   STA   l2+3
    JSR   l_eq_l2
    STX   __local_main__0
    ORA   __local_main__0

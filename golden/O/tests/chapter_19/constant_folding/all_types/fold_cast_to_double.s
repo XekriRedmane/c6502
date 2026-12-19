@@ -15,9 +15,10 @@ DPTR	EQU	$24
 ; call main -> target_from_uint
 ; call main -> target_from_ulong
 ; call main -> target_implicit
-; item target_from_int section=.text local=false zero=false into=target_from_int@tail0
-; item target_from_int@tail0 section=.text local=true zero=false
-; item target_from_int@tail0@run0 section=.text local=true zero=false
+; item target_from_int section=.text local=false zero=false into=target_from_int@tail1
+; item target_from_int@tail1 section=.text local=true zero=false into=target_from_int@tail0
+; item target_from_int@tail0 section=.text local=true zero=false into=target_from_int@tail0@tail2
+; item target_from_int@tail0@tail2 section=.text local=true zero=false
 ; item target_from_uint section=.text local=false zero=false
 ; item target_from_long section=.text local=false zero=false
 ; item target_from_ulong section=.text local=false zero=false
@@ -29,34 +30,33 @@ DPTR	EQU	$24
 target_from_int:
    SUBROUTINE
 
+target_from_int@tail1:
+   SUBROUTINE
+
+   LDA   #$8F
+   STA   HARGS+22
+   LDA   #$40
+   STA   HARGS+21
+   STA   HARGS+23
+
 target_from_int@tail0:
    SUBROUTINE
 
-   JSR   target_from_int@tail0@run0
-   STY   HARGS+19
+   LDA   #$00
    STA   HARGS+20
-   LDA   #$40
-   STA   HARGS+21
-   LDY   #$8F
-   STY   HARGS+22
-   STA   HARGS+23
-   RTS
+   STA   HARGS+19
 
-target_from_int@tail0@run0:
+target_from_int@tail0@tail2:
    SUBROUTINE
 
-   LDA   #$00
+   STA   HARGS+18
+   STA   HARGS+17
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
    RTS
 
 target_from_uint:
    SUBROUTINE
 
-   JSR   target_from_int@tail0@run0
-   STA   HARGS+19
    LDA   #$FF
    STA   HARGS+21
    LDA   #$EF
@@ -64,39 +64,38 @@ target_from_uint:
    LDA   #$40
    STA   HARGS+20
    STA   HARGS+23
-   RTS
+   LDA   #$00
+   STA   HARGS+19
+   JMP   target_from_int@tail0@tail2
 
 target_from_long:
    SUBROUTINE
 
-   JSR   target_from_int@tail0@run0
-   STY   HARGS+19
-   STY   HARGS+20
-   STA   HARGS+21
    LDA   #$D0
    STA   HARGS+22
    LDA   #$43
    STA   HARGS+23
-   RTS
+   LDA   #$00
+   STA   HARGS+21
+   STA   HARGS+20
+   STA   HARGS+19
+   JMP   target_from_int@tail0@tail2
 
 target_from_ulong:
    SUBROUTINE
 
-   JSR   target_from_int@tail0@run0
-   STY   HARGS+19
-   STA   HARGS+20
    LDA   #$04
    STA   HARGS+21
    LDA   #$90
    STA   HARGS+22
    LDA   #$40
    STA   HARGS+23
-   RTS
+   JMP   target_from_int@tail0
 
 target_implicit:
    SUBROUTINE
 
-   JMP   target_from_int@tail0
+   JMP   target_from_int@tail1
 
 main:
    SUBROUTINE

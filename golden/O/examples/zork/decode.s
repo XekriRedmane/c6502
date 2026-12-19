@@ -616,16 +616,15 @@ branch:
    STA   __local_branch__offset_1
    ORA   __local_branch__condition
    BNE   .if_end@18
-   TAX
+.xjump@0:
+   LDX   #$00
    JMP   return_value
 .if_end@18:
    LDA   __local_branch__offset_1
    BNE   .if_end@19
    LDA   __local_branch__condition
    CMP   #$01
-   BNE   .if_end@19
-   LDX   #$00
-   JMP   return_value
+   BEQ   .xjump@0
 .if_end@19:
    LDA   __local_branch__condition
    SEC
@@ -641,8 +640,7 @@ branch_to_offset:
    STA   __local_branch_to_offset__offset_0
    STX   __local_branch_to_offset__pages_0
    TXA
-   BMI   .branch_to_offset@ssa_block@1
-   LDA   #$00
+   AND   #$80
    BEQ   .if_end@10
 .branch_to_offset@ssa_block@1:
    LDA   #$01
@@ -1134,7 +1132,7 @@ do_instruction:
    AND   #$C0
    BNE   .if_else@41
    JSR   get_const_word
-.xjump@1:
+.xjump@2:
    STA   __local_do_instruction__0
    TXA
    TAY
@@ -1143,7 +1141,7 @@ do_instruction:
    CMP   #$80
    BNE   .if_else@43
    JSR   get_var_content
-   JMP   .xjump@1
+   JMP   .xjump@2
 .if_else@43:
    CMP   #$40
    BNE   .loop@72_break
@@ -1227,18 +1225,13 @@ do_2op:
 .if_end@22:
    LDA   OPERANDS+1
    CMP   __local_do_2op__2
-   BNE   .thread@0
+   BNE   .vthread@0
    LDA   OPERANDS
    CMP   __local_do_2op__1
-   BEQ   .cmp_true@3
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@4
-.cmp_true@3:
+   BNE   .vthread@0
    LDA   #$01
-.cmp_end@4:
-   STA   __local_do_2op__equal
    BNE   .if_end@25
+.vthread@0:
    LDA   __local_do_2op__0
    SEC
    SBC   #$01
@@ -1246,18 +1239,13 @@ do_2op:
    BEQ   .if_end@25
    LDA   OPERANDS+1
    CMP   OPERANDS+5
-   BNE   .thread@1
+   BNE   .vthread@1
    LDA   OPERANDS
    CMP   OPERANDS+4
-   BEQ   .cmp_true@6
-.thread@1:
-   LDA   #$00
-   BEQ   .cmp_end@7
-.cmp_true@6:
+   BNE   .vthread@1
    LDA   #$01
-.cmp_end@7:
-   STA   __local_do_2op__equal
    BNE   .if_end@28
+.vthread@1:
    LDA   __local_do_2op__1
    SEC
    SBC   #$01
@@ -1274,10 +1262,8 @@ do_2op:
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   STA   __local_do_2op__equal
 .if_end@28:
 .if_end@25:
-   LDA   __local_do_2op__equal
    JMP   branch
 .case@36:
    LDA   OPERANDS
@@ -1340,7 +1326,7 @@ do_2op:
    STA   __local_do_2op__equal
    LDA   OPERANDS+1
    ORA   __local_do_2op__2
-.xjump@0:
+.xjump@1:
    TAX
    LDA   __local_do_2op__equal
    JMP   store_result
@@ -1350,7 +1336,7 @@ do_2op:
    STA   __local_do_2op__equal
    LDA   OPERANDS+1
    AND   __local_do_2op__2
-   JMP   .xjump@0
+   JMP   .xjump@1
 .case@47:
    LDA   __local_do_2op__1
    STA   __zpabi_var_put__value_0
@@ -1392,7 +1378,7 @@ do_2op:
    STA   __local_do_2op__equal
    LDA   OPERANDS+1
    ADC   __local_do_2op__2
-   JMP   .xjump@0
+   JMP   .xjump@1
 .case@55:
    LDA   OPERANDS
    SEC
@@ -1400,4 +1386,4 @@ do_2op:
    STA   __local_do_2op__equal
    LDA   OPERANDS+1
    SBC   __local_do_2op__2
-   JMP   .xjump@0
+   JMP   .xjump@1

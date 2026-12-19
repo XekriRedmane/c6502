@@ -65,7 +65,6 @@ check_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -163,7 +162,6 @@ check_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -447,7 +445,6 @@ target:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -556,7 +553,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

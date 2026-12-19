@@ -420,7 +420,7 @@ f3:
 .shift_done@11:
    LDA   __local_f3__p0
    BMI   .sx_neg@12
-   LDA   #$00
+   TXA
    BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
@@ -432,7 +432,7 @@ f3:
    LDA   g0
    CMP   __local_f3__p0
    BNE   .cmp_true@14
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@15
 .cmp_true@14:
    LDA   #$01
@@ -446,7 +446,7 @@ f3:
    ORA   __zpabi_f3__p1_2
    ORA   __zpabi_f3__p1_3
    BEQ   .lnot_true@17
-   LDA   #$00
+   TXA
    BEQ   .lnot_end@18
 .lnot_true@17:
    LDA   #$01
@@ -459,7 +459,7 @@ f3:
    EOR   #$80
 .cmp_novf@19:
    ASL
-   LDA   #$00
+   TXA
    ROL
    EOR   #$01
    EOR   __local_f3__0
@@ -479,7 +479,7 @@ f3:
    LDA   __local_f3__l0
    STA   __local_f3__box4
    BMI   .sx_neg@20
-   TYA
+   TXA
    BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
@@ -723,10 +723,9 @@ f1:
    STA   HARGS+5
    LDA   #$00
    STA   HARGS+6
-   LDY   #$00
-   STY   HARGS+7
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+7
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+8
@@ -764,8 +763,8 @@ f1:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+12
@@ -975,6 +974,7 @@ f0:
    ORA   __zpabi_f0__p0_3
    BEQ   .and_false@13
    LDA   #$01
+   BNE   .and_end@14
 .and_false@13:
 .and_end@14:
    STA   __zpabi_f4__p0
@@ -1006,7 +1006,7 @@ f0:
 .shift_done@37:
    LDA   __zpabi_f0__p0_0
    BMI   .sx_neg@38
-   LDA   #$00
+   TXA
    BEQ   .sx_done@39
 .sx_neg@38:
    LDA   #$FF

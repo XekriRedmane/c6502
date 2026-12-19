@@ -269,11 +269,12 @@ ckd11:
    BCS   .or_true@6
    LDA   __local_ckd11__7
    ORA   __local_ckd11__6
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -339,6 +340,7 @@ check:
    LDA   #$00
    BEQ   .or_end@14
 .check@asm_ssa_split@1:
+   BNE   .or_true@13
 .check@asm_ssa_split@2:
 .or_true@13:
    LDX   #$01
@@ -466,12 +468,11 @@ check:
    LDA   #$01
    STA   __local_check__2
    LDA   #$00
-   STA   __local_check__1
    BEQ   .and_end@23
 .and_false@22:
    STA   __local_check__2
-   STA   __local_check__1
 .and_end@23:
+   STA   __local_check__1
    CMP   __zpabi_check__v1_1
    BNE   .cmp_true@13
    LDA   __local_check__v4

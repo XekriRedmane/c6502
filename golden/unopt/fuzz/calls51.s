@@ -249,7 +249,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -441,7 +440,6 @@ f3:
    LDY   #$1C
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$1E
    STA   (FP),Y
    INY
@@ -1005,7 +1003,6 @@ f2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -1531,7 +1528,6 @@ f2:
    INY
    ORA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$6D
    STA   (FP),Y
    INY
@@ -1839,8 +1835,7 @@ f1:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDY   #$09
    LDA   (FP),Y
@@ -1979,15 +1974,14 @@ f1:
    STA   (FP),Y
    LDY   #$32
    STA   (FP),Y
+   STA   HARGS+1
    LDA   #$07
    DEY
    STA   (FP),Y
+   STA   HARGS+2
    LDA   #$01
    STA   HARGS
    LDA   #$00
-   STA   HARGS+1
-   LDY   #$07
-   STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -2551,10 +2545,7 @@ f0:
    SEC
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@72
-   LDA   #$00
-   JMP   .cmp_end@73
-.cmp_true@72:
+   BEQ   .cmp_end@73
    LDA   #$01
 .cmp_end@73:
    LDY   #$56

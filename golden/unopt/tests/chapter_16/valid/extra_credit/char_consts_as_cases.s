@@ -213,7 +213,6 @@ main:
    RTS
 .default@5:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$09
    STA   (FP),Y
@@ -222,7 +221,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA

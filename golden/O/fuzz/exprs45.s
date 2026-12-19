@@ -43,8 +43,7 @@ __local_ckd10__12	EQU	$94
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
@@ -89,10 +88,6 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -233,11 +228,12 @@ ckd10:
    ORA   __local_ckd10__2
    BEQ   .or_true@4
    LDA   __local_ckd10__5
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -270,7 +266,9 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd11@run1:
    SUBROUTINE
@@ -513,9 +511,8 @@ check:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+12

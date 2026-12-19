@@ -95,10 +95,7 @@ draw_sprite_opaque:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$12

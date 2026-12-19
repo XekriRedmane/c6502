@@ -75,7 +75,6 @@ g:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -113,7 +112,6 @@ g:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -151,7 +149,6 @@ g:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -188,7 +185,6 @@ g:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -347,19 +343,14 @@ f:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    BNE   .thread@4
-   DEY
    LDA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@12
 .thread@4:
    LDA   #$00
-   JMP   .cmp_end@13
 .cmp_true@12:
-   LDA   #$01
-.cmp_end@13:
    LDY   #$0D
    STA   (FP),Y
    LDA   #$00
@@ -377,10 +368,7 @@ f:
    BEQ   .cmp_true@15
 .thread@5:
    LDA   #$00
-   JMP   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
-.cmp_end@16:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -397,7 +385,6 @@ f:
    STA   (FP),Y
    JMP   .and_end@14
 .and_false@13:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -435,7 +422,6 @@ f:
    STA   (FP),Y
    JMP   .and_end@12
 .and_false@11:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -473,7 +459,6 @@ f:
    STA   (FP),Y
    JMP   .and_end@10
 .and_false@9:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -511,7 +496,6 @@ f:
    STA   (FP),Y
    JMP   .and_end@8
 .and_false@7:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -612,10 +596,7 @@ main:
    BEQ   .cmp_true@27
 .thread@9:
    LDA   #$00
-   JMP   .cmp_end@28
 .cmp_true@27:
-   LDA   #$01
-.cmp_end@28:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00

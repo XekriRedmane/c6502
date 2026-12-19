@@ -108,7 +108,6 @@ test_uninitialized:
    INY
    ORA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -162,7 +161,6 @@ test_uninitialized:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@6
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -217,7 +215,6 @@ test_uninitialized:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@4
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -272,7 +269,6 @@ test_uninitialized:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@2
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -323,7 +319,6 @@ test_uninitialized:
    INY
    ORA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -471,9 +466,7 @@ test_partially_initialized:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -556,7 +549,6 @@ test_partially_initialized:
    INY
    ORA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -675,7 +667,6 @@ test_partially_initialized:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@18
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -730,7 +721,6 @@ test_partially_initialized:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@16
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -781,7 +771,6 @@ test_partially_initialized:
    INY
    ORA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -929,9 +918,7 @@ test_partial_inner_init:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -1014,7 +1001,6 @@ test_partial_inner_init:
    INY
    ORA   (FP),Y
    BNE   .or_true@25
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1088,7 +1074,6 @@ test_partial_inner_init:
    DEY
    LDA   (FP),Y
    BNE   .or_true@23
-   LDA   #$00
    LDY   #$24
    STA   (FP),Y
    INY
@@ -1153,7 +1138,6 @@ test_partial_inner_init:
    DEY
    LDA   (FP),Y
    BNE   .or_true@21
-   LDA   #$00
    LDY   #$2E
    STA   (FP),Y
    INY
@@ -1273,7 +1257,6 @@ test_partial_inner_init:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@28
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1421,9 +1404,7 @@ test_implicit_conversion:
    BNE   .cmp_true@11
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@11
-   LDA   #$00
-   JMP   .cmp_end@12
+   BEQ   .cmp_end@12
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
@@ -1469,7 +1450,6 @@ test_implicit_conversion:
    INY
    ORA   (FP),Y
    BNE   .or_true@39
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1543,7 +1523,6 @@ test_implicit_conversion:
    DEY
    LDA   (FP),Y
    BNE   .or_true@37
-   LDA   #$00
    LDY   #$20
    STA   (FP),Y
    INY
@@ -1618,7 +1597,6 @@ test_implicit_conversion:
    DEY
    LDA   (FP),Y
    BNE   .or_true@35
-   LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
@@ -1693,7 +1671,6 @@ test_implicit_conversion:
    DEY
    LDA   (FP),Y
    BNE   .or_true@33
-   LDA   #$00
    LDY   #$3A
    STA   (FP),Y
    INY
@@ -1758,7 +1735,6 @@ test_implicit_conversion:
    DEY
    LDA   (FP),Y
    BNE   .or_true@31
-   LDA   #$00
    LDY   #$44
    STA   (FP),Y
    INY

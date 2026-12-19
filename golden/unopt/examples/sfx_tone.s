@@ -48,10 +48,7 @@ sfx_tone:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$06
@@ -85,10 +82,7 @@ sfx_tone:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$0C
@@ -98,9 +92,7 @@ sfx_tone:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .loop@0_start
-.lb_skip@0:
+   BNE   .loop@0_start
 
    ; epilogue
    CLC

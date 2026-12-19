@@ -65,6 +65,8 @@ target:
    EOR   #$80
    INY
    STA   (FP),Y
+   LDY   #$08
+   STA   (FP),Y
    LDA   #$00
    LDY   #$01
    STA   (FP),Y
@@ -80,18 +82,13 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$80
-   INY
-   STA   (FP),Y
 .if_end@0:
-   LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
    STA   HARGS+22
    LDY   #$08
    LDA   (FP),Y
@@ -176,17 +173,16 @@ main:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   HARGS+8
    INY
@@ -307,11 +303,10 @@ main:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6

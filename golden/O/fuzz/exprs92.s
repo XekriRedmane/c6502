@@ -97,9 +97,10 @@ __local_check__v2	EQU	$A8
 ; item ckd8@tail0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
-; item ckd10@run0 section=.text local=true zero=false
+; item ckd10@run1 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
-; item ckd11@run1 section=.text local=true zero=false
+; item ckd11@run3 section=.text local=true zero=false
+; item ckd11@run0 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item check@run2 section=.text local=true zero=false
@@ -184,13 +185,13 @@ ckd10:
    LDA   #$00
    SBC   __zpabi_ckd10__v4_3
    STA   __local_ckd10__5
-   JSR   ckd10@run0
+   JSR   ckd10@run1
    STA   __local_ckd10__4
-   JSR   ckd10@run0
+   JSR   ckd10@run1
    STA   __local_ckd10__3
-   JSR   ckd10@run0
+   JSR   ckd10@run1
    STA   __local_ckd10__2
-   JSR   ckd10@run0
+   JSR   ckd10@run1
    STA   __local_ckd10__1
    LDA   #$00
    ROL
@@ -227,7 +228,7 @@ ckd10:
 .or_true@4:
    JMP   ckd8@tail0
 
-ckd10@run0:
+ckd10@run1:
    SUBROUTINE
 
    LDA   #$00
@@ -259,13 +260,8 @@ ckd11:
    LDA   __zpabi_ckd11__v4_3
    STA   HARGS+3
    LDA   #$00
-   STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+9
-   JSR   ckd11@run1
+   JSR   ckd11@run3
+   JSR   ckd11@run0
    JSR   mul64
    SEC
    LDA   HARGS+17
@@ -298,14 +294,24 @@ ckd11:
 .or_true@6:
    JMP   ckd8@tail0
 
-ckd11@run1:
+ckd11@run3:
    SUBROUTINE
 
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   RTS
+
+ckd11@run0:
+   SUBROUTINE
+
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    RTS
 
@@ -379,9 +385,7 @@ check:
    STA   HARGS+8
    LDA   #$00
    STA   __local_check__fail_0
-   STA   HARGS+9
-   LDY   #$00
-   JSR   ckd11@run1
+   JSR   ckd11@run0
    JSR   sdivmod64
    LDA   __zpabi_check__v5_1
    BMI   .sx_neg@3
@@ -451,7 +455,7 @@ check:
    EOR   #$FF
    ADC   #$00
    STA   __local_check__1
-   JSR   ckd10@run0
+   JSR   ckd10@run1
    ORA   __local_check__1
    BEQ   .if_end@13
    LDA   #$02
@@ -466,13 +470,9 @@ check:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
+   STA   HARGS+2
+   STA   HARGS+3
+   JSR   ckd11@run3
    LDA   __zpabi_check__v0_0
    STA   HARGS+8
    LDA   __zpabi_check__v0_1
@@ -576,11 +576,11 @@ check:
 .lnot_end@14:
    EOR   #$FF
    CMP   #$FE
-   JSR   ckd10@run0
-   JSR   ckd10@run0
-   JSR   ckd10@run0
-   JSR   ckd10@run0
-   JSR   ckd10@run0
+   JSR   ckd10@run1
+   JSR   ckd10@run1
+   JSR   ckd10@run1
+   JSR   ckd10@run1
+   JSR   ckd10@run1
    BVC   .jcmp_novf@15
    EOR   #$80
 .jcmp_novf@15:

@@ -121,10 +121,9 @@ target:
    ADC   #$01
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
@@ -198,9 +197,7 @@ target:
    LDY   #$07
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   mul16
    LDA   HARGS+4
    LDY   #$11
@@ -283,7 +280,7 @@ main:
    LDA   (FP),Y
    CMP   #$14
    BNE   .cmp_true@0
-   LDA   #$00
+   TXA
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
@@ -369,7 +366,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

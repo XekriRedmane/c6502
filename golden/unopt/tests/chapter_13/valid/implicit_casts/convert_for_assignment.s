@@ -151,7 +151,6 @@ check_args:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -190,9 +189,8 @@ return_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
+   STA   HARGS+17
+   STA   HARGS+18
    STA   HARGS+19
    LDA   #$65
    STA   HARGS+20
@@ -528,9 +526,7 @@ main:
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
+   BEQ   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
@@ -647,7 +643,6 @@ main:
    PLA
    RTS
 .if_end@4:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -673,6 +668,9 @@ main:
    SEC
    SEC
    LDA   #$00
+   SEC
+   SEC
+   SEC
    INY
    STA   (FP),Y
    INY

@@ -236,9 +236,8 @@ ckd11:
    STA   HARGS+11
    LDA   #$00
    STA   HARGS+12
-   LDY   #$00
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    SEC
@@ -288,11 +287,12 @@ ckd11:
    ORA   HARGS+17
    ORA   HARGS+18
    ORA   HARGS+19
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -452,7 +452,7 @@ check:
    BNE   .shift_loop@24
    LDA   __local_check__1
    BMI   .sx_neg@26
-   LDA   #$00
+   TXA
    BEQ   .sx_done@27
 .sx_neg@26:
    LDA   #$FF

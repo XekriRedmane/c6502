@@ -59,7 +59,6 @@ x:
    CMP   #$06
    BNE   .and_false@0
    LDA   #$01
-   LDX   #$00
    RTS
 .and_false@0:
    LDA   #$00

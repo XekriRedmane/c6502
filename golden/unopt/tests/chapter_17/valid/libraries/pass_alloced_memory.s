@@ -77,7 +77,6 @@ get_100_zeroed_bytes:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

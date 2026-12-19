@@ -60,12 +60,12 @@ create_struct:
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$00
@@ -304,11 +304,10 @@ increment_struct:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14

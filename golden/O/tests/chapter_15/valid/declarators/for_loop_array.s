@@ -20,13 +20,13 @@ main:
 
    LDA   #$01
    STA   __local_main__i
+   LDA   #$02
+   STA   __local_main__i+2
+   LDA   #$03
+   STA   __local_main__i+4
    LDA   #$00
    STA   __local_main__i+1
-   LDY   #$02
-   STY   __local_main__i+2
    STA   __local_main__i+3
-   INY
-   STY   __local_main__i+4
    STA   __local_main__i+5
    STA   __local_main__counter_0
    STA   __local_main__counter_1

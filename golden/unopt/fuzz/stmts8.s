@@ -214,13 +214,9 @@ fin0:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   g3
@@ -256,13 +252,9 @@ fin0:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$0D
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   g4
@@ -296,13 +288,9 @@ fin0:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -380,7 +368,6 @@ fin1:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   ga6
@@ -807,9 +794,7 @@ fin2:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$20
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -1520,9 +1505,7 @@ f17:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$25
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   z5
@@ -1585,10 +1568,7 @@ f17:
    CMP   #$01
    BEQ   .cmp_true@33
    LDA   #$00
-   JMP   .cmp_end@34
 .cmp_true@33:
-   LDA   #$01
-.cmp_end@34:
    LDY   #$31
    STA   (FP),Y
    LDA   #$00
@@ -1667,14 +1647,15 @@ f17:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   EOR   #$00
    INY
    STA   (FP),Y
-   LDY   #$44
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDA   #<gs7
-   LDY   #$45
+   INY
    STA   (FP),Y
    LDA   #>gs7
    INY
@@ -2112,18 +2093,17 @@ f22:
    PLA
    RTS
 .if_end@3:
-   LDA   #$00
    LDY   #$36
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$3A
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$3B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2509,6 +2489,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   SEC
    CLC
    LDA   #$01
    INY
@@ -2556,7 +2537,7 @@ main:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@72
-   LDA   #$00
+   TXA
    JMP   .sx_done@73
 .sx_neg@72:
    LDA   #$FF

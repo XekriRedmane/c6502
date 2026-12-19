@@ -65,24 +65,21 @@ __local_mix__2	EQU	$A4
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
-; item fin0 section=.text local=false zero=false into=fin0@tail0
-; item fin0@tail0 section=.text local=true zero=false
-; item fin0@run3 section=.text local=true zero=false into=fin0@run0
-; item fin0@run0 section=.text local=true zero=false
-; item fin0@run1 section=.text local=true zero=false into=mix
+; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run1@run7 section=.text local=true zero=false
-; item fin0@run0@run6 section=.text local=true zero=false into=fin0@run2
+; item fin0@run3 section=.text local=true zero=false
 ; item fin0@run2 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false
+; item fin0@run1@run5 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run8 section=.text local=true zero=false
+; item fin1@run6 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item fin2@run4 section=.text local=true zero=false
 ; item f11 section=.text local=false zero=false
+; item f11@run0 section=.text local=true zero=false
 ; item f19 section=.text local=false zero=false
 ; item f26 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run5 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga7 section=.data local=false zero=false
 ; item gs8 section=.data local=false zero=false
@@ -119,30 +116,9 @@ fin0:
    JSR   fin0@run1
    LDA   g3
    JSR   fin0@run3
+   JSR   mix
    LDA   z4
-
-fin0@tail0:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
-   JSR   fin0@run0@run6
-   JMP   mix
-
-fin0@run3:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
-
-fin0@run0:
-   SUBROUTINE
-
-   JSR   fin0@run0@run6
-   JMP   mix
-
-fin0@run1:
-   SUBROUTINE
-
-   JSR   fin0@run1@run7
+   JSR   fin0@run3
 
 mix:
    SUBROUTINE
@@ -169,20 +145,13 @@ mix:
    STA   acc+1
    RTS
 
-fin0@run1@run7:
+fin0@run3:
    SUBROUTINE
 
-   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_0
    LDA   #$00
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
+   STA   __zpabi_mix__v_1
    RTS
-
-fin0@run0@run6:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_mix__v_1
 
 fin0@run2:
    SUBROUTINE
@@ -191,10 +160,25 @@ fin0@run2:
    STA   __zpabi_mix__v_3
    RTS
 
+fin0@run1:
+   SUBROUTINE
+
+   JSR   fin0@run1@run5
+   STA   __zpabi_mix__v_3
+   JMP   mix
+
+fin0@run1@run5:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   RTS
+
 fin1:
    SUBROUTINE
 
-   JSR   fin1@run8
+   JSR   fin1@run6
    BMI   .sx_neg@2
    LDA   #$00
    BEQ   .sx_done@3
@@ -223,10 +207,10 @@ fin1:
    LDA   ga7+2
    STA   __zpabi_mix__v_0
    LDA   ga7+3
-   JSR   fin0@run1@run7
+   JSR   fin0@run1@run5
    JMP   mix
 
-fin1@run8:
+fin1@run6:
    SUBROUTINE
 
    LDA   z5
@@ -245,7 +229,8 @@ fin2:
    LDA   ga7+6
    STA   __zpabi_mix__v_0
    LDA   ga7+7
-   JSR   fin0@run1
+   JSR   fin0@run1@run5
+   JSR   mix
    LDA   gs8+2
    BMI   .sx_neg@6
    LDA   #$00
@@ -257,7 +242,9 @@ fin2:
    LDA   gs8+1
    JSR   fin2@run4
    LDA   gs8+3
-   JMP   fin0@tail0
+   JSR   fin0@run3
+   JSR   fin0@run2
+   JMP   mix
 
 fin2@run4:
    SUBROUTINE
@@ -292,14 +279,12 @@ f11:
    SBC   gs8+2
    LDA   #$00
    ROL
-   JSR   fin0@run3
+   JSR   f11@run0
    LDA   __zpabi_f11__p13_0
    AND   #$05
    STA   __zpabi_f11__p13_0
-   LDY   #$00
-   ORA   #$00
    BNE   .loop@0_break
-   JSR   fin1@run8
+   JSR   fin1@run6
    LDA   __zpabi_mix__v_0
    SEC
    SBC   #$FF
@@ -308,7 +293,7 @@ f11:
    SBC   #$FF
    STA   __zpabi_mix__v_1
    BMI   .sx_neg@8
-   TYA
+   LDA   #$00
    BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
@@ -365,7 +350,7 @@ f11:
    ADC   #$7F
    STA   gs8+2
    LDA   z4
-   JSR   fin0@run3
+   JSR   f11@run0
    LDY   #$00
    LDA   (gp9),Y
    LDX   #$FF
@@ -376,6 +361,13 @@ f11:
    BCS   .div_loop@10
    ADC   #$06
    RTS
+
+f11@run0:
+   SUBROUTINE
+
+   JSR   fin0@run3
+   JSR   fin0@run2
+   JMP   mix
 
 f19:
    SUBROUTINE
@@ -398,7 +390,7 @@ f19:
    CLC
    ADC   #$FF
    STA   (gp9),Y
-   JSR   fin0@run3
+   JSR   f11@run0
    INC   gs8+3
    LDA   gs8+2
    STA   __local_f19__1
@@ -529,10 +521,10 @@ f26:
    CLC
    ADC   gs8+3
    STA   __zpabi_f19__p22
-   LDA   #<__local_f26__l31
-   STA   __zpabi_f19__pp23_0
    LDA   #>__local_f26__l31
    STA   __zpabi_f19__pp23_1
+   LDA   #<__local_f26__l31
+   STA   __zpabi_f19__pp23_0
    LDA   __local_f26__1
    JSR   f19
    INC   __local_f26__p29
@@ -652,7 +644,11 @@ main:
    ADC   #$7F
    TAY
    LDA   g3
-   JSR   main@run5
+   STA   __zpabi_f19__p22
+   LDA   #<__local_main__l36
+   STA   __zpabi_f19__pp23_0
+   LDA   #>__local_main__l36
+   STA   __zpabi_f19__pp23_1
    LDA   __local_main__3
    JSR   f19
    LDA   gs8+1
@@ -749,12 +745,11 @@ main:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$7F
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
+   LDA   #$7F
+   STA   HARGS+4
    JSR   mul32
    LDY   HARGS+8
    LDA   __local_main__i38
@@ -764,11 +759,15 @@ main:
 .lnot_true@29:
    LDA   #$01
 .lnot_end@30:
-   JSR   main@run5
+   STA   __zpabi_f19__p22
+   LDA   #>__local_main__l36
+   STA   __zpabi_f19__pp23_1
+   LDA   #<__local_main__l36
+   STA   __zpabi_f19__pp23_0
    LDA   __local_main__3
    LDX   #$00
    JSR   f19
-   JSR   fin0@run3
+   JSR   f11@run0
    LDA   __local_main__i38
    LDX   #$00
    CMP   #$7F
@@ -777,7 +776,9 @@ main:
    LDX   #$01
 .cmp_end@32:
    STX   __zpabi_mix__v_0
-   JSR   fin0@run0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   JSR   mix
    LDA   g3
    ASL
    ASL
@@ -793,16 +794,6 @@ main:
    STA   (gp10),Y
    INC   __local_main__i38
    JMP   .loop@13_start
-
-main@run5:
-   SUBROUTINE
-
-   STA   __zpabi_f19__p22
-   LDA   #<__local_main__l36
-   STA   __zpabi_f19__pp23_0
-   LDA   #>__local_main__l36
-   STA   __zpabi_f19__pp23_1
-   RTS
 
 acc:
    DS.B  2

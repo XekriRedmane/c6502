@@ -279,14 +279,11 @@ f7:
    LDY   #$00
    BEQ   .loop@2_continue
 .f7@rot@0:
-   TXA
-   AND   #$81
-   LDY   __local_f7__l12
+   TAY
 .loop@2_continue:
    TYA
    CLC
    ADC   #$01
-   STA   __local_f7__l12
    CPY   #$03
    BCC   .f7@rot@0
    LDY   __zpabi_mix__v_1
@@ -304,8 +301,7 @@ f7:
    STA   HARGS+1
    LDA   #$07
    STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
    LDX   HARGS+5

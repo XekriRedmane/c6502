@@ -19,7 +19,6 @@ __local_main__0	EQU	$8A
 ; def truncate params=__zpabi_truncate__l_0,__zpabi_truncate__l_1,__zpabi_truncate__l_2,__zpabi_truncate__l_3,__zpabi_truncate__l_4,__zpabi_truncate__l_5,__zpabi_truncate__l_6,__zpabi_truncate__l_7,__zpabi_truncate__expected_0,__zpabi_truncate__expected_1 locals=__local_truncate__0 indirect=false in_cycle=false
 ; call main -> truncate
 ; item main section=.text local=false zero=false
-; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false into=truncate
 ; item truncate section=.text local=false zero=false
@@ -43,7 +42,10 @@ main:
    RTS
 .if_end@0:
    LDA   #$F6
-   JSR   main@run2
+   STA   __zpabi_truncate__l_0
+   STA   __zpabi_truncate__expected_0
+   LDA   #$FF
+   STA   __zpabi_truncate__l_1
    JSR   main@run0
    STX   __local_main__0
    ORA   __local_main__0
@@ -66,11 +68,9 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   #$05
-   JSR   main@run2
+   LDA   #$FF
+   STA   __zpabi_truncate__l_1
    JSR   main@run1
-   LDA   #$00
-   STA   __zpabi_truncate__expected_1
    JSR   truncate
    STX   __local_main__0
    ORA   __local_main__0
@@ -81,15 +81,6 @@ main:
 .if_end@3:
    LDX   #$00
    LDA   #$05
-   RTS
-
-main@run2:
-   SUBROUTINE
-
-   STA   __zpabi_truncate__l_0
-   STA   __zpabi_truncate__expected_0
-   LDA   #$FF
-   STA   __zpabi_truncate__l_1
    RTS
 
 main@run1:

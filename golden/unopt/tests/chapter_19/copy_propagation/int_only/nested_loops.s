@@ -65,7 +65,6 @@ inner_loop1:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -102,7 +101,6 @@ inner_loop1:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -139,7 +137,6 @@ inner_loop1:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -176,7 +173,6 @@ inner_loop1:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -213,7 +209,6 @@ inner_loop1:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -366,7 +361,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@21
-   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    INY
@@ -403,7 +397,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@19
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -440,7 +433,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@17
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -477,7 +469,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@15
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
@@ -514,7 +505,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -600,7 +590,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@32
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -637,7 +626,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@30
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -674,7 +662,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@28
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY
@@ -711,7 +698,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@26
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -748,7 +734,6 @@ inner_loop2:
    DEY
    LDA   (FP),Y
    BNE   .or_true@24
-   LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
@@ -923,7 +908,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@47
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -960,7 +944,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@45
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -997,7 +980,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@43
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -1034,7 +1016,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@41
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -1071,7 +1052,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@39
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -1157,7 +1137,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@58
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -1194,7 +1173,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@56
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -1231,7 +1209,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@54
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -1268,7 +1245,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@52
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -1305,7 +1281,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@50
-   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    INY
@@ -1391,7 +1366,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@69
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -1428,7 +1402,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@67
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -1465,7 +1438,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@65
-   LDA   #$00
    LDY   #$3D
    STA   (FP),Y
    INY
@@ -1502,7 +1474,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@63
-   LDA   #$00
    LDY   #$41
    STA   (FP),Y
    INY
@@ -1539,7 +1510,6 @@ inner_loop3:
    DEY
    LDA   (FP),Y
    BNE   .or_true@61
-   LDA   #$00
    LDY   #$45
    STA   (FP),Y
    INY
@@ -1788,7 +1758,6 @@ validate:
    DEY
    LDA   (FP),Y
    BNE   .or_true@80
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -1825,7 +1794,6 @@ validate:
    DEY
    LDA   (FP),Y
    BNE   .or_true@78
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -1862,7 +1830,6 @@ validate:
    DEY
    LDA   (FP),Y
    BNE   .or_true@76
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -1899,7 +1866,6 @@ validate:
    DEY
    LDA   (FP),Y
    BNE   .or_true@74
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -1936,7 +1902,6 @@ validate:
    DEY
    LDA   (FP),Y
    BNE   .or_true@72
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -2678,7 +2643,6 @@ target:
    RTS
 .if_end@86:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -2732,7 +2696,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

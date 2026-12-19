@@ -34,7 +34,6 @@ main:
    EOR   #$01
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX

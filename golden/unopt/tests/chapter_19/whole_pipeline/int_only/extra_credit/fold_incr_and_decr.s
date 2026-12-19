@@ -86,18 +86,17 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$0E
+   LDY   #$0D
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDY   #$13
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$14
+   INY
    STA   (FP),Y
    SEC
    SBC   #$01
@@ -109,17 +108,16 @@ target:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDA   #$FE
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
    LDY   #$17
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$FE
+   LDY   #$0D
+   STA   (FP),Y
    SEC
    LDA   #$01
-   INY
+   LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
@@ -270,7 +268,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

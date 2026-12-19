@@ -57,7 +57,6 @@ __local_f3__ps_1	EQU	$A9
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=true zero=false
-; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -99,7 +98,11 @@ f3:
    LDA   __zpabi_f3__p0_3
    STA   HARGS+7
    LDA   g1
-   JSR   f3@run0
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    JSR   sdivmod32
    LDA   HARGS+11
    BNE   .cmp_true@0
@@ -166,16 +169,6 @@ f3:
    STA   __local_f3__0
    JSR   inline_str_ret
    LDA   __local_f3__0
-   RTS
-
-f3@run0:
-   SUBROUTINE
-
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
    RTS
 
 f2:
@@ -294,7 +287,11 @@ f0:
    LDA   __zpabi_f0__p0_3
    STA   HARGS+7
    LDA   g0
-   JSR   f3@run0
+   STA   HARGS
+   TXA
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    JSR   udivmod32
    LDA   g2
    AND   __local_f0__l0
@@ -351,6 +348,7 @@ f0:
    INC   __local_f0__4
 .loop@3_start:
    LDA   (__local_f0__ps),Y
+   STA   __local_f0__t0_0
    BNE   .f0@rot@1
    STA   __zpabi_f2__p0_0
    STA   __zpabi_f2__p0_1
@@ -390,8 +388,8 @@ f0:
    BEQ   .or_end@13
 .or_true@12:
    LDA   #$01
-.or_end@13:
    STA   __local_f0__t0_0
+.or_end@13:
    LDA   __local_f0__4
    PHA
    LDA   __local_f0__ps

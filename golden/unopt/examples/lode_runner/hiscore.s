@@ -385,10 +385,7 @@ hi_score_screen:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   BEQ   .cmp_end@4
    LDA   #$01
 .cmp_end@4:
    LDY   #$28
@@ -750,7 +747,6 @@ hi_score_screen:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   #$00
    LDY   #$53
    STA   (FP),Y
    STA   TXTPAGE2
@@ -921,7 +917,6 @@ beats:
    PLA
    RTS
 .if_end@3:
-   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    INY
@@ -1170,7 +1165,6 @@ beats:
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -1255,7 +1249,6 @@ record_hi_score_data_to_disk:
    STA   FP
    RTS
 .if_end@5:
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -1640,24 +1633,20 @@ record_hi_score_data_to_disk:
    LDA   HI_SCORES,X
    INY
    STA   (FP),Y
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$3F
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$41
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$3E
    LDA   (FP),Y
    STA   HI_SCORES+8,X
    JMP   .loop@4_start
 .loop@4_break:
-   LDA   #$00
    LDY   #$42
    STA   (FP),Y
    LDA   #>HI_SCORES
@@ -2238,7 +2227,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    JMP   .and_end@17
 .and_false@16:
-   LDA   #$00
    LDY   #$A5
    STA   (FP),Y
    INY
@@ -2302,7 +2290,6 @@ record_hi_score_data_to_disk:
    DEY
    LDA   (FP),Y
    BNE   .or_true@18
-   LDA   #$00
    LDY   #$AF
    STA   (FP),Y
    INY
@@ -2327,7 +2314,6 @@ record_hi_score_data_to_disk:
    STA   (FP),Y
    JMP   .and_end@15
 .and_false@14:
-   LDA   #$00
    LDY   #$B1
    STA   (FP),Y
    INY

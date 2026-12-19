@@ -135,7 +135,7 @@ main:
    LDA   (FP),Y
    CMP   #$0A
    BNE   .cmp_true@0
-   LDA   #$00
+   TXA
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
@@ -199,7 +199,7 @@ main:
    LDA   (FP),Y
    CMP   #$03
    BNE   .cmp_true@3
-   LDA   #$00
+   TXA
    JMP   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -240,7 +240,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

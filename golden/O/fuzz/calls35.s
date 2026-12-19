@@ -374,7 +374,7 @@ f1:
    STA   __local_f1__box4
    ORA   #$00
    BMI   .sx_neg@9
-   LDA   #$00
+   TXA
    BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
@@ -503,17 +503,16 @@ f0:
    STA   (__zpabi_f0__pp_0),Y
    LDA   __local_f0__p2
    ORA   __local_f0__2
-   DEY
    CLC
    ADC   __zpabi_f0__py
    STA   __local_f0__3
-   TYA
+   LDA   #$00
    ADC   #$00
    STA   __local_f0__2
-   TYA
+   LDA   #$00
    ADC   #$00
    STA   __local_f0__1
-   TYA
+   LDA   #$00
    ADC   #$00
    STA   __local_f0__0
    LDA   __local_f0__it_0
@@ -558,7 +557,7 @@ f0:
    STA   __local_f0__box4
    LDA   #$00
    STA   __local_f0__it_0
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@2_start:
    LDA   __local_f0__it_0
    CMP   #$03
@@ -666,8 +665,6 @@ main:
    STA   __local_main__mbox
    LDA   #$00
    STA   __local_main__mbox+1
-   LDY   #$AF
-   STY   __zpabi_f0__p0_0
    STA   __zpabi_f0__p0_1
    STA   __zpabi_f0__p0_2
    STA   __zpabi_f0__p0_3
@@ -677,6 +674,8 @@ main:
    STA   __zpabi_f0__p3_1
    STA   __zpabi_f0__p3_2
    STA   __zpabi_f0__p3_3
+   LDA   #$AF
+   STA   __zpabi_f0__p0_0
    LDA   #$67
    STA   __zpabi_f0__p1_0
    LDA   #$05

@@ -79,15 +79,15 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$14
-   STA   (FP),Y
    LDA   #$8F
-   DEY
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
    STA   (FP),Y
    SEC
-   LDA   #$00
    SBC   #$71
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00

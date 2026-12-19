@@ -461,7 +461,6 @@ and_char:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -523,7 +522,6 @@ or_char:
    INY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -780,7 +778,7 @@ main:
    LDA   (FP),Y
    CMP   #$0C
    BNE   .cmp_true@11
-   LDA   #$00
+   TXA
    JMP   .cmp_end@12
 .cmp_true@11:
    LDA   #$01
@@ -855,7 +853,7 @@ main:
    LDA   (FP),Y
    CMP   #$0A
    BNE   .cmp_true@14
-   LDA   #$00
+   TXA
    JMP   .cmp_end@15
 .cmp_true@14:
    LDA   #$01
@@ -1140,7 +1138,7 @@ main:
    LDA   (FP),Y
    CMP   #$0D
    BNE   .cmp_true@19
-   LDA   #$00
+   TXA
    JMP   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
@@ -1250,9 +1248,7 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$3A
+   TXA
    CMP   (FP),Y
    BNE   .cmp_true@22
    LDY   #$37
@@ -1300,7 +1296,6 @@ main:
    PLA
    RTS
 .if_end@9:
-   LDA   #$00
    LDY   #$3D
    STA   (FP),Y
    INY
@@ -1359,7 +1354,6 @@ main:
    PLA
    RTS
 .if_end@11:
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$0C
@@ -1468,7 +1462,6 @@ main:
    RTS
 .if_end@13:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

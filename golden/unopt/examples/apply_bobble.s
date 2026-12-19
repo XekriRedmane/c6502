@@ -119,18 +119,15 @@ apply_bobble:
    LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$1B
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$1A
    LDA   (FP),Y
    STA   entity_floor_pos,X
@@ -178,18 +175,15 @@ apply_bobble:
    LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$29
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$28
    LDA   (FP),Y
    STA   entity_floor_pos,X

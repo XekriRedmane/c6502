@@ -46,12 +46,12 @@ test_get_struct_ptr:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -107,9 +107,7 @@ test_get_struct_ptr:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -127,10 +125,9 @@ test_get_struct_ptr:
    ADC   #$08
    LDY   #$0F
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -163,7 +160,6 @@ test_get_struct_ptr:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -439,7 +435,6 @@ test_get_struct_ptr:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$4C
    STA   (FP),Y
    INY
@@ -560,9 +555,7 @@ test_get_struct_ptr:
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@10
-   LDA   #$00
-   JMP   .cmp_end@11
+   BEQ   .cmp_end@11
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
@@ -574,7 +567,6 @@ test_get_struct_ptr:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$60
    STA   (FP),Y
    INY
@@ -678,7 +670,6 @@ test_get_struct_ptr:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$70
    STA   (FP),Y
    INY
@@ -848,9 +839,7 @@ test_get_struct_pointer_member:
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@16
-   LDA   #$00
-   JMP   .cmp_end@17
+   BEQ   .cmp_end@17
 .cmp_true@16:
    LDA   #$01
 .cmp_end@17:
@@ -914,10 +903,9 @@ test_get_struct_pointer_member:
    ADC   #$02
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -978,9 +966,7 @@ test_get_struct_pointer_member:
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
+   BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:
@@ -1043,10 +1029,9 @@ test_get_struct_pointer_member:
    ADC   #$02
    LDY   #$1D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$1E
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1251,10 +1236,9 @@ test_update_member_thru_retval:
    ADC   #$02
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1287,12 +1271,12 @@ test_update_member_thru_retval:
    STA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$08
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0C
@@ -1327,10 +1311,9 @@ test_update_member_thru_retval:
    ADC   #$02
    LDY   #$11
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1391,9 +1374,7 @@ test_update_member_thru_retval:
    BNE   .cmp_true@26
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@26
-   LDA   #$00
-   JMP   .cmp_end@27
+   BEQ   .cmp_end@27
 .cmp_true@26:
    LDA   #$01
 .cmp_end@27:
@@ -1405,7 +1386,6 @@ test_update_member_thru_retval:
    DEY
    LDA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -1565,10 +1545,9 @@ test_update_nested_struct_thru_retval:
    ADC   #$02
    LDY   #$11
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1626,10 +1605,9 @@ test_update_nested_struct_thru_retval:
    ADC   #$02
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1690,9 +1668,7 @@ test_update_nested_struct_thru_retval:
    BNE   .cmp_true@29
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@29
-   LDA   #$00
-   JMP   .cmp_end@30
+   BEQ   .cmp_end@30
 .cmp_true@29:
    LDA   #$01
 .cmp_end@30:
@@ -1743,10 +1719,9 @@ test_update_nested_struct_thru_retval:
    ADC   #$02
    LDY   #$23
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$24
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -2071,7 +2046,6 @@ main:
    RTS
 .if_end@22:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

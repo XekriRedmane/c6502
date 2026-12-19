@@ -104,7 +104,6 @@ do_unsigned_ops:
    LDA   (__local_do_unsigned_ops__u_arr),Y
    EOR   #$38
    STA   (__local_do_unsigned_ops__u_arr),Y
-   LDX   #$00
    TXA
    RTS
 
@@ -129,10 +128,10 @@ main:
    STA   __local_main__u_arr+2
    LDA   #$FF
    STA   __local_main__u_arr+3
-   LDA   #<__local_main__u_arr
-   STA   __zpabi_do_signed_ops__u_arr_0
    LDA   #>__local_main__u_arr
    STA   __zpabi_do_signed_ops__u_arr_1
+   LDA   #<__local_main__u_arr
+   STA   __zpabi_do_signed_ops__u_arr_0
    LDX   #>__local_main__arr
    LDA   #<__local_main__arr
    JSR   do_signed_ops

@@ -184,7 +184,6 @@ test_arr:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -400,7 +399,6 @@ test_ptr_to_arr:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -659,7 +657,6 @@ test_array_of_pointers:
    PLA
    RTS
 .if_end@4:
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -803,7 +800,6 @@ test_array_of_pointers:
    JMP   .loop@2_start
 .loop@2_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -866,8 +862,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@6
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -910,8 +904,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@7
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -939,7 +931,6 @@ main:
    PLA
    RTS
 .if_end@7:
-   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    INY
@@ -983,8 +974,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@8
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1013,7 +1002,6 @@ main:
    RTS
 .if_end@8:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

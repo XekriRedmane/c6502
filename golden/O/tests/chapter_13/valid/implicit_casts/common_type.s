@@ -150,9 +150,8 @@ tern_double_result:
    STA   HARGS+23
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
+   STA   HARGS+17
+   STA   HARGS+18
    STA   HARGS+19
    RTS
 
@@ -176,10 +175,9 @@ multiply:
    BPL   .multiply@reroll@0
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
    LDA   #$80
    STA   HARGS+5

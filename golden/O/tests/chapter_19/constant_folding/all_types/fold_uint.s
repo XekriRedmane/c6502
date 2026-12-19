@@ -41,19 +41,19 @@ __local_main__7	EQU	$87
 ; call main -> target_not
 ; call main -> target_rem
 ; call main -> target_sub
-; item target_add section=.text local=false zero=false into=target_add@tail1
-; item target_add@tail1 section=.text local=true zero=false
-; item target_sub section=.text local=false zero=false into=target_sub@tail0
-; item target_sub@tail0 section=.text local=true zero=false into=target_sub@tail0@tail3
-; item target_sub@tail0@tail3 section=.text local=true zero=false
+; item target_add section=.text local=false zero=false
+; item target_sub section=.text local=false zero=false into=target_sub@tail1
+; item target_sub@tail1 section=.text local=true zero=false into=target_sub@tail0
+; item target_sub@tail0 section=.text local=true zero=false into=target_sub@tail0@tail2
+; item target_sub@tail0@tail2 section=.text local=true zero=false
 ; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
 ; item target_complement section=.text local=false zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
-; item target_eq section=.text local=false zero=false into=target_eq@tail2
-; item target_eq@tail2 section=.text local=true zero=false
+; item target_eq section=.text local=false zero=false into=target_eq@tail3
+; item target_eq@tail3 section=.text local=true zero=false
 ; item target_neq section=.text local=false zero=false
 ; item target_gt section=.text local=false zero=false
 ; item target_ge section=.text local=false zero=false
@@ -72,16 +72,11 @@ target_add:
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
-   LDY   #$01
-   STY   HARGS+20
-   DEY
-
-target_add@tail1:
-   SUBROUTINE
-
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
+   LDA   #$01
+   STA   HARGS+20
    RTS
 
 target_sub:
@@ -89,39 +84,40 @@ target_sub:
 
    LDA   #$FE
 
-target_sub@tail0:
+target_sub@tail1:
    SUBROUTINE
 
    STA   HARGS+16
    LDA   #$FF
-   STA   HARGS+17
-   LDY   #$FF
 
-target_sub@tail0@tail3:
+target_sub@tail0:
    SUBROUTINE
 
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   JMP   target_add@tail1
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+
+target_sub@tail0@tail2:
+   SUBROUTINE
+
+   STA   HARGS+21
+   STA   HARGS+22
+   STA   HARGS+23
+   RTS
 
 target_mult:
    SUBROUTINE
 
-   LDA   #$00
-   STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STA   HARGS+18
    LDA   #$80
    STA   HARGS+19
    LDA   #$01
    STA   HARGS+20
-   TYA
-   STA   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
-   RTS
+   LDA   #$00
+   STA   HARGS+16
+   STA   HARGS+17
+   STA   HARGS+18
+   JMP   target_sub@tail0@tail2
 
 target_div:
    SUBROUTINE
@@ -135,8 +131,7 @@ target_div:
    STA   HARGS+19
    LDA   #$00
    STA   HARGS+20
-   LDY   #$00
-   JMP   target_add@tail1
+   JMP   target_sub@tail0@tail2
 
 target_rem:
    SUBROUTINE
@@ -144,21 +139,19 @@ target_rem:
    LDA   #$06
    STA   HARGS+16
    LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
-   JMP   target_sub@tail0@tail3
+   JMP   target_sub@tail0
 
 target_complement:
    SUBROUTINE
 
    LDA   #$FE
-   JMP   target_sub@tail0
+   JMP   target_sub@tail1
 
 target_neg:
    SUBROUTINE
 
    LDA   #$F6
-   JMP   target_sub@tail0
+   JMP   target_sub@tail1
 
 target_not:
    SUBROUTINE
@@ -170,7 +163,7 @@ target_not:
 target_eq:
    SUBROUTINE
 
-target_eq@tail2:
+target_eq@tail3:
    SUBROUTINE
 
    LDX   #$00
@@ -180,17 +173,17 @@ target_eq@tail2:
 target_neq:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail3
 
 target_gt:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail3
 
 target_ge:
    SUBROUTINE
 
-   JMP   target_eq@tail2
+   JMP   target_eq@tail3
 
 target_lt:
    SUBROUTINE
@@ -228,7 +221,7 @@ main:
    CMP   #$09
    BEQ   .if_end@0
 .jcmp_skip@0:
-   JMP   target_eq@tail2
+   JMP   target_eq@tail3
 .if_end@0:
    JSR   target_sub
    LDA   HARGS+23

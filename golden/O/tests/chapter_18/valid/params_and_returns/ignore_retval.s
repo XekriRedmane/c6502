@@ -46,12 +46,11 @@ return_in_mem:
    BPL   .return_in_mem@reroll@0
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15

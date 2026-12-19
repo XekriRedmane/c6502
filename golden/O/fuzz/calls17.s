@@ -167,7 +167,7 @@ f5:
    BEQ   .and_false@0
    LDA   g1+1
    BMI   .sx_neg@2
-   LDA   #$00
+   TXA
    BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
@@ -194,6 +194,7 @@ f5:
    ORA   HARGS+15
    BEQ   .and_false@0
    LDA   #$01
+   BNE   .and_end@1
 .and_false@0:
 .and_end@1:
    STA   __local_f5__r_1
@@ -315,9 +316,8 @@ f4:
    EOR   #$01
    STA   __zpabi_f5__p2_0
    LDA   #$00
-   STA   __zpabi_f5__p2_1
-   STY   __zpabi_f5__p2_2
    JSR   f4@run0
+   AND   #$07
    STA   __zpabi_f5__p2_7
    LDA   __local_f4__6
    ORA   __local_f4__6
@@ -394,10 +394,12 @@ f4:
 f4@run0:
    SUBROUTINE
 
-   STY   __zpabi_f5__p2_3
-   STY   __zpabi_f5__p2_4
-   STY   __zpabi_f5__p2_5
-   STY   __zpabi_f5__p2_6
+   STA   __zpabi_f5__p2_1
+   STA   __zpabi_f5__p2_2
+   STA   __zpabi_f5__p2_3
+   STA   __zpabi_f5__p2_4
+   STA   __zpabi_f5__p2_5
+   STA   __zpabi_f5__p2_6
    RTS
 
 f2:
@@ -510,11 +512,8 @@ f2:
    STA   __zpabi_f5__p0_1
    STA   __zpabi_f5__p0_2
    STA   __zpabi_f5__p0_3
-   LDY   #$00
-   STY   __zpabi_f5__p2_1
-   STA   __zpabi_f5__p2_2
    JSR   f4@run0
-   STY   __zpabi_f5__p2_7
+   STA   __zpabi_f5__p2_7
    LDA   __local_f2__p0
    STA   __zpabi_f5__p3_0
    LDA   __local_f2__6
@@ -604,12 +603,11 @@ f2:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -717,9 +715,8 @@ f0:
    BPL   .f0@reroll@0
    LDA   #$00
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8

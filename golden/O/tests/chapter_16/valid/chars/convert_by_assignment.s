@@ -519,12 +519,11 @@ main:
    STA   __zpabi_return_truncated_long__l_3
    JSR   return_truncated_long
    CMP   #$F6
-   BEQ   .if_end@29
+   BEQ   .if_end@39
    LDX   #$00
    LDA   #$0F
    RTS
-.if_end@29:
-   LDY   #$00
+.if_end@39:
    LDA   @32.uc_static
    BEQ   .if_end@40
    LDX   #$00
@@ -533,7 +532,7 @@ main:
 .if_end@40:
    LDA   @34.s_static+1
    BMI   .sx_neg@25
-   TYA
+   LDA   #$00
    BEQ   .sx_done@26
 .sx_neg@25:
    LDA   #$FF

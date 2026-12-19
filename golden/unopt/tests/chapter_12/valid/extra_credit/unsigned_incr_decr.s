@@ -66,7 +66,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    LDY   #$05
    STA   (FP),Y
    INY
@@ -84,6 +83,8 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
+   SEC
    SEC
    SEC
    INY

@@ -162,7 +162,6 @@ f1:
    BEQ   .and_false@0
    LDA   #$01
 .and_false@0:
-.and_end@1:
    CLC
    ADC   __local_f1__3
    STA   __local_f1__1
@@ -198,7 +197,6 @@ f1:
    STA   HARGS+5
    LDA   __local_f1__7
    STA   HARGS+6
-   LDA   __local_f1__6
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8
@@ -269,7 +267,7 @@ f0:
    SEI
    LDA   #$00
    STA   __local_f0__it_0
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
    CMP   #$03

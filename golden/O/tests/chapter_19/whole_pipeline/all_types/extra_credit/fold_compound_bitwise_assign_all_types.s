@@ -37,7 +37,6 @@ target_chars:
    BNE   .shift_loop@0
    ORA   #$00
    BEQ   .if_end@7
-   LDX   #$00
    LDA   #$08
    RTS
 .if_end@7:

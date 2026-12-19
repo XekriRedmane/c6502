@@ -187,9 +187,7 @@ main:
    BNE   .cmp_true@2
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
+   BEQ   .cmp_end@3
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
@@ -406,7 +404,6 @@ main:
    INY
    ORA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

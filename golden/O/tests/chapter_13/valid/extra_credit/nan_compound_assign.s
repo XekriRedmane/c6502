@@ -25,6 +25,7 @@ __local_main__9	EQU	$91
 ; ext double_isnan params=__zpabi_double_isnan__d_0,__zpabi_double_isnan__d_1,__zpabi_double_isnan__d_2,__zpabi_double_isnan__d_3,__zpabi_double_isnan__d_4,__zpabi_double_isnan__d_5,__zpabi_double_isnan__d_6,__zpabi_double_isnan__d_7
 ; call main -> double_isnan
 ; item main section=.text local=false zero=false
+; item main@run2 section=.text local=true zero=false into=main@run1
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item @1.zero section=.bss local=true zero=true
@@ -36,13 +37,12 @@ main:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDX   #$07
 .main@reroll@0:
@@ -60,12 +60,7 @@ main:
    LDA   #$CD
    STA   HARGS+8
    LDA   #$CC
-   STA   HARGS+9
-   LDY   #$CC
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
+   JSR   main@run1
    LDA   #$58
    STA   HARGS+14
    LDA   #$40
@@ -159,8 +154,7 @@ main:
    LDA   __local_main__3
    STA   HARGS+6
    LDA   __local_main__2
-   JSR   main@run1
-   STA   HARGS+13
+   JSR   main@run2
    LDA   #$10
    STA   HARGS+14
    LDA   #$40
@@ -205,9 +199,8 @@ main:
    LDA   __local_main__3
    STA   HARGS+6
    LDA   __local_main__2
-   JSR   main@run1
-   STY   HARGS+13
-   STY   HARGS+14
+   JSR   main@run2
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    JSR   main@run0
@@ -222,17 +215,21 @@ main:
    TXA
    RTS
 
-main@run1:
+main@run2:
    SUBROUTINE
 
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+
+main@run1:
+   SUBROUTINE
+
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    RTS
 
 main@run0:

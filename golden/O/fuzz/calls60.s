@@ -152,16 +152,12 @@ ssum:
 f4:
    SUBROUTINE
 
-   TYA
-   PHA
    LDA   __zpabi_f4__p0_0
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
-   PLA
-   TAY
    RTS
 
 f3:
@@ -194,8 +190,7 @@ f2:
    STA   __local_f2__l1_2
    STA   __local_f2__l1_3
    STA   __local_f2__it_0
-   LDY   #$00
-   STY   __local_f2__it_1
+   STA   __local_f2__it_1
 .loop@1_start:
    LDA   __local_f2__it_0
    CMP   #$03
@@ -205,7 +200,7 @@ f2:
    BCS   .loop@1_break
    LDA   g1+1
    BMI   .sx_neg@1
-   TYA
+   LDA   #$00
    BEQ   .sx_done@2
 .sx_neg@3:
    LDA   #$FF
@@ -279,7 +274,7 @@ f2:
    BPL   .lb_skip@0
    JMP   .sx_neg@3
 .lb_skip@0:
-   TYA
+   LDA   #$00
    JMP   .sx_done@4
 
 f1:
@@ -353,8 +348,7 @@ f1:
    STA   __local_f1__l0_1
    LDA   #$00
    STA   __local_f1__it_0
-   LDY   #$00
-   STY   __local_f1__it_1
+   STA   __local_f1__it_1
 .f1@rot@1:
    LDA   g0
    CMP   __local_f1__p0
@@ -368,7 +362,7 @@ f1:
    EOR   #$80
 .cmp_novf@7:
    ASL
-   TYA
+   LDA   #$00
    ROL
    EOR   #$01
    LDX   __local_f1__l0_0
@@ -405,7 +399,7 @@ f1:
    BCC   .f1@rot@1
    LDA   __local_f1__l0_1
    BMI   .sx_neg@8
-   TYA
+   LDA   #$00
    BEQ   .sx_done@9
 .sx_neg@8:
    LDA   #$FF
@@ -454,7 +448,6 @@ f0:
    BEQ   .and_false@12
    LDA   #$01
 .and_false@12:
-.and_end@13:
    SEC
    SBC   g1
    STA   __local_f0__l0

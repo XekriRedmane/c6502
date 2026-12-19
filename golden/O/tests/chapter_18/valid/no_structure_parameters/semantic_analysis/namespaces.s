@@ -62,7 +62,8 @@ test_same_name_fun_member_and_tag:
    TXA
    RTS
 .if_end@5:
-   JMP   test_shared_member_names@tail0
+   LDA   #$01
+   RTS
 
 f:
    SUBROUTINE

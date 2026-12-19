@@ -134,11 +134,13 @@ main:
    LDA   #$02
    RTS
 .if_end@1:
+   STA   __zpabi_ulong_to_double__ul_0
    LDA   #$CA
    STA   __zpabi_ulong_to_double__ul_1
    LDA   #$9A
    STA   __zpabi_ulong_to_double__ul_2
    LDA   #$3B
+   STA   __zpabi_ulong_to_double__ul_3
    JSR   main@run0
    BNE   .jcmp_skip@2
    LDA   HARGS+22
@@ -163,11 +165,13 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
+   STA   __zpabi_ulong_to_double__ul_0
    LDA   #$5E
    STA   __zpabi_ulong_to_double__ul_1
    LDA   #$D0
    STA   __zpabi_ulong_to_double__ul_2
    LDA   #$B2
+   STA   __zpabi_ulong_to_double__ul_3
    JSR   main@run0
    BNE   .jcmp_skip@3
    LDA   HARGS+22
@@ -210,9 +214,7 @@ main@run1:
 main@run0:
    SUBROUTINE
 
-   STA   __zpabi_ulong_to_double__ul_3
    LDA   #$00
-   STA   __zpabi_ulong_to_double__ul_0
    STA   __zpabi_ulong_to_double__ul_4
    STA   __zpabi_ulong_to_double__ul_5
    STA   __zpabi_ulong_to_double__ul_6

@@ -171,12 +171,11 @@ return_in_mem:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15
@@ -705,9 +704,7 @@ main:
    BNE   .cmp_true@5
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@5
-   LDA   #$00
-   JMP   .cmp_end@6
+   BEQ   .cmp_end@6
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:
@@ -767,7 +764,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$3F
    STA   (FP),Y
    INY
@@ -861,7 +857,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$4F
    STA   (FP),Y
    INY
@@ -906,7 +901,6 @@ main:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

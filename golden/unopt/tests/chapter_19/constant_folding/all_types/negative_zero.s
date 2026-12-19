@@ -43,8 +43,10 @@ main:
    EOR   #$80
    INY
    STA   (FP),Y
+   LDY   #$10
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -56,13 +58,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$80
    INY
    STA   (FP),Y
    LDA   x
-   INY
+   LDY   #$11
    STA   (FP),Y
    LDA   x+1
    INY

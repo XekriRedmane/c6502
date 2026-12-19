@@ -36,6 +36,10 @@ target_and:
    STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
+   STA   HARGS+8
+   STA   HARGS+10
    LDA   #$00
    LDY   #$02
    STA   (FP),Y
@@ -49,14 +53,8 @@ target_and:
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDA   #$0F
-   DEY
-   STA   (FP),Y
-   STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STA   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -66,7 +64,7 @@ target_and:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -109,6 +107,10 @@ target_or:
    STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
+   STA   HARGS+8
+   STA   HARGS+10
    LDA   #$0F
    LDY   #$02
    STA   (FP),Y
@@ -122,14 +124,8 @@ target_or:
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   STA   HARGS+8
-   LDY   #$0F
-   STY   HARGS+9
-   STA   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -139,7 +135,7 @@ target_or:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -174,35 +170,39 @@ target_xor:
    LDA   #$F0
    LDY   #$01
    STA   (FP),Y
-   LDY   #$03
+   LDA   #$0F
+   INY
    STA   (FP),Y
-   LDY   #$05
+   EOR   #$FF
+   INY
    STA   (FP),Y
-   LDY   #$07
+   LDA   #$0F
+   INY
+   STA   (FP),Y
+   EOR   #$FF
+   INY
+   STA   (FP),Y
+   LDA   #$0F
+   INY
+   STA   (FP),Y
+   EOR   #$FF
+   INY
    STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
+   STA   HARGS+8
+   STA   HARGS+10
    LDA   #$0F
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDA   #$F0
-   DEY
-   STA   (FP),Y
-   STA   HARGS+8
-   LDY   #$0F
-   STY   HARGS+9
-   STA   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -212,7 +212,7 @@ target_xor:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -248,8 +248,7 @@ target_shift_left:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   #$3E
    STA   HARGS+4
@@ -321,17 +320,14 @@ target_shift_right:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
+   STA   HARGS+7
    LDA   #$FF
    STA   HARGS+4
-   DEY
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
-   LDA   #$00
-   STA   HARGS+7
    LDA   #$23
    STA   HARGS+8
    JSR   asr64

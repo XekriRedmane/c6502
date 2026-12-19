@@ -206,11 +206,12 @@ ckd9:
    BNE   .or_true@2
    LDA   HARGS+8
    ORA   HARGS+9
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -388,12 +389,13 @@ check:
    LDA   #$00
    STA   HARGS
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   AND   #$07
    STA   HARGS+6
+   STA   HARGS+7
    LDA   __zpabi_check__v5_0
    STA   HARGS+8
    LDA   __zpabi_check__v5_1
@@ -408,8 +410,7 @@ check:
    STA   HARGS+13
    LDA   __zpabi_check__v5_6
    STA   HARGS+14
-   TYA
-   STA   HARGS+7
+   LDA   #$00
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+22

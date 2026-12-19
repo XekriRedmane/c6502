@@ -228,12 +228,11 @@ check:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   v2
    STA   HARGS+4
@@ -255,16 +254,16 @@ check:
    SBC   v0
    LDA   __local_check__r
    SBC   v0+1
-   LDA   #$00
+   TXA
    ROL
    STA   HARGS+4
-   LDX   #$03
+   LDY   #$03
 .check@reroll@0:
-   LDA   HARGS+8,X
-   STA   HARGS,X
-   DEX
+   LDA   HARGS+8,Y
+   STA   HARGS,Y
+   DEY
    BPL   .check@reroll@0
-   LDA   #$00
+   TXA
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
@@ -342,13 +341,13 @@ check:
 .if_end@16:
    LDA   v5
    BEQ   .lnot_true@21
-   TYA
+   TXA
    BEQ   .lnot_end@22
 .lnot_true@21:
    LDA   #$01
 .lnot_end@22:
    STA   __local_check__0
-   TYA
+   TXA
    CMP   v3+1
    BNE   .cmp_end@24
    CMP   v3
@@ -364,7 +363,6 @@ check:
    ORA   #$40
    STA   __local_check__fail
 .if_end@20:
-   TYA
    LDA   __local_check__fail
    RTS
 

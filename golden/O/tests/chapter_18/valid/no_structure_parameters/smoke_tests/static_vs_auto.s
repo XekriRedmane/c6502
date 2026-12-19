@@ -39,7 +39,6 @@ main:
    CMP   #$0C
    BEQ   .if_end@0
 .main@jthread@0:
-   LDX   #$00
    LDA   #$01
    RTS
 .if_end@0:

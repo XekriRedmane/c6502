@@ -152,10 +152,7 @@ ckd8:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   BEQ   .cmp_end@5
    LDA   #$01
 .cmp_end@5:
    LDY   #$22
@@ -199,7 +196,6 @@ ckd8:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$26
    STA   (FP),Y
    INY
@@ -365,7 +361,6 @@ ckd9:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    INY
@@ -529,10 +524,7 @@ ckd10:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@23
-   LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
+   BEQ   .cmp_end@24
    LDA   #$01
 .cmp_end@24:
    LDY   #$18
@@ -570,7 +562,6 @@ ckd10:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$1E
    STA   (FP),Y
    INY
@@ -861,7 +852,6 @@ ckd11:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -1516,10 +1506,7 @@ check:
    LDY   #$50
    STA   (FP),Y
    ORA   #$00
-   BNE   .cmp_true@64
-   LDA   #$00
-   JMP   .cmp_end@65
-.cmp_true@64:
+   BEQ   .cmp_end@65
    LDA   #$01
 .cmp_end@65:
    LDY   #$52
@@ -1661,7 +1648,7 @@ check:
    LDA   (FP),Y
    LDY   #$69
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    ROL
    LDY   #$6C
    STA   (FP),Y
@@ -1670,22 +1657,22 @@ check:
    STA   (FP),Y
    LDY   #$6F
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$6C
    LDA   (FP),Y
    LDY   #$6E
    STA   (FP),Y
+   TXA
+   LDY   #$70
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$01
+   LDY   #$6E
    AND   (FP),Y
    LDY   #$72
    STA   (FP),Y
-   LDY   #$76
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$73
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1697,13 +1684,14 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
-   LDY   #$76
+   LDY   #$72
    LDA   (FP),Y
-   BNE   .cmp_true@80
-   LDA   #$00
-   JMP   .cmp_end@81
-.cmp_true@80:
+   LDY   #$76
+   STA   (FP),Y
+   SEC
+   SEC
+   ORA   #$00
+   BEQ   .cmp_end@81
    LDA   #$01
 .cmp_end@81:
    LDY   #$7A

@@ -35,7 +35,6 @@ main:
    INY
    STA   (FP),Y
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

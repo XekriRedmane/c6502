@@ -123,23 +123,18 @@ target_sub:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -221,18 +216,12 @@ target_mult:
    INY
    STA   (FP),Y
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
-   LDY   #$20
-   STY   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$04
-   STY   HARGS+8
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -240,6 +229,10 @@ target_mult:
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
+   LDA   #$20
+   STA   HARGS+5
+   LDA   #$04
+   STA   HARGS+8
    JSR   mul64
    LDA   HARGS+16
    LDY   #$09
@@ -336,16 +329,15 @@ target_div:
 
    LDA   #$FF
    STA   HARGS
-   LDY   #$FF
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
-   LDY   #$7F
-   STY   HARGS+7
    STA   HARGS+8
+   LDA   #$7F
+   STA   HARGS+7
    LDA   #$C9
    STA   HARGS+9
    LDA   #$9A
@@ -354,9 +346,8 @@ target_div:
    STA   HARGS+11
    LDA   #$00
    STA   HARGS+12
-   LDY   #$00
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+16
@@ -454,16 +445,15 @@ target_rem:
 
    LDA   #$FF
    STA   HARGS
-   LDY   #$FF
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
-   LDY   #$7F
-   STY   HARGS+7
    STA   HARGS+8
+   LDA   #$7F
+   STA   HARGS+7
    LDA   #$C9
    STA   HARGS+9
    LDA   #$9A
@@ -472,9 +462,8 @@ target_rem:
    STA   HARGS+11
    LDA   #$00
    STA   HARGS+12
-   LDY   #$00
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+24
@@ -575,6 +564,7 @@ target_complement:
    STA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   STA   HARGS+8
    LDA   #$AA
    LDY   #$02
    STA   (FP),Y
@@ -597,11 +587,8 @@ target_complement:
    INY
    STA   (FP),Y
    STA   HARGS+9
-   LDY   #$A9
-   STY   HARGS+8
-   INY
-   STY   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+10
+   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -611,7 +598,7 @@ target_complement:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -652,33 +639,28 @@ target_neg:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
    LDA   #$5C
    INY
    STA   (FP),Y
+   STA   HARGS+8
    LDA   #$00
    INY
    STA   (FP),Y
@@ -687,10 +669,7 @@ target_neg:
    INY
    STA   (FP),Y
    STA   HARGS+9
-   LDY   #$5C
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -701,7 +680,7 @@ target_neg:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -866,8 +845,8 @@ target_neq:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
    LDA   #$01
+   SEC
    INY
    STA   (FP),Y
    LDA   #$00
@@ -935,14 +914,11 @@ target_gt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -993,15 +969,13 @@ target_ge:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$90
    SEC
-   LDA   #$01
+   SBC   #$8F
    SBC   #$01
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    LDY   #$01
@@ -1063,14 +1037,11 @@ target_lt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -1152,7 +1123,6 @@ target_le:
    EOR   #$01
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX

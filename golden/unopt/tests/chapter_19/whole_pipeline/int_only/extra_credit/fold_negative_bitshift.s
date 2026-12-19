@@ -61,7 +61,7 @@ target:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@2
-   LDA   #$00
+   TXA
    JMP   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
@@ -276,7 +276,6 @@ main:
    STA   FP
    RTS
 .if_end@0:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY

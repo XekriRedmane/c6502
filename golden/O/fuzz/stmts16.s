@@ -41,8 +41,9 @@ __local_mix__2	EQU	$90
 ; item mix section=.text local=false zero=false
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
-; item fin0@run0@run2 section=.text local=true zero=false
+; item fin0@run0@run3 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
+; item fin1@run2 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -130,37 +131,43 @@ fin0@run1:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run0@run2
+   JSR   fin0@run0@run3
    JMP   mix
 
-fin0@run0@run2:
+fin0@run0@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
    RTS
 
 fin1:
    SUBROUTINE
 
    LDA   ga5
-   JSR   fin0@run0
+   JSR   fin1@run2
    LDA   ga5+1
    JSR   fin0@run0
    LDA   ga5+2
    JSR   fin0@run0
    LDA   ga5+3
-   JSR   fin0@run0@run2
+   JSR   fin0@run0@run3
+   JMP   mix
+
+fin1@run2:
+   SUBROUTINE
+
+   JSR   fin0@run0@run3
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
    JMP   mix
 
 fin2:
    SUBROUTINE
 
    LDA   gs6+1
-   JSR   fin0@run0
+   JSR   fin1@run2
    LDA   gs6+2
    BMI   .sx_neg@4
    LDA   #$00

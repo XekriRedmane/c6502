@@ -94,13 +94,14 @@ __local_ckd8__8	EQU	$9E
 ; share member=ckd:__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v3_2,__zpabi_ckd__v3_3 member=ckd10:__zpabi_ckd10__v3_0,__zpabi_ckd10__v3_1,__zpabi_ckd10__v3_2,__zpabi_ckd10__v3_3 live=ckd:ckd8,ckd9 forward=ckd>ckd10
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail0
 ; item ckd8@tail0 section=.text local=true zero=false
-; item ckd8@run1 section=.text local=true zero=false
+; item ckd8@run2 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
+; item ckd9@run0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run0 section=.text local=true zero=false
+; item check@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -162,7 +163,7 @@ ckd8:
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__1
    LDA   #$FF
    CMP   __local_ckd8__8
@@ -183,7 +184,7 @@ ckd8:
    BVC   .cmp_novf@3
    EOR   #$80
 .cmp_novf@3:
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    ORA   __local_ckd8__1
    CMP   #$01
    BNE   .or_true@0
@@ -205,7 +206,7 @@ ckd8@tail0:
    LDX   #$00
    RTS
 
-ckd8@run1:
+ckd8@run2:
    SUBROUTINE
 
    ASL
@@ -224,20 +225,15 @@ ckd9:
    LDA   #$8C
    STA   HARGS+2
    LDA   #$1B
-   STA   HARGS+3
-   LDA   #$00
-   STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+10
+   JSR   ckd9@run0
+   STA   HARGS+7
+   STA   HARGS+10
    STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
    STX   HARGS+9
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
-   STY   HARGS+15
    JSR   mul64
    SEC
    LDA   HARGS+18
@@ -268,6 +264,16 @@ ckd9:
 .or_true@2:
    JMP   ckd8@tail0
 
+ckd9@run0:
+   SUBROUTINE
+
+   STA   HARGS+3
+   LDA   #$00
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   RTS
+
 ckd10:
    SUBROUTINE
 
@@ -282,7 +288,7 @@ ckd10:
    BVC   .cmp_novf@4
    EOR   #$80
 .cmp_novf@4:
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    EOR   #$01
    CLC
    ADC   #$0F
@@ -319,7 +325,7 @@ ckd10:
    BVC   .cmp_novf@7
    EOR   #$80
 .cmp_novf@7:
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd10__1
    LDA   #$7F
    CMP   __local_ckd10__2
@@ -332,7 +338,7 @@ ckd10:
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    ORA   __local_ckd10__1
    BNE   .or_true@4
    LDA   __local_ckd10__2
@@ -371,11 +377,12 @@ ckd11:
    ORA   __local_ckd11__2
    ORA   __local_ckd11__1
    ORA   __local_ckd11__0
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -509,7 +516,7 @@ check:
    LDA   __zpabi_check__v3_2
    STA   HARGS+6
    LDA   __zpabi_check__v3_3
-   JSR   check@run0
+   JSR   check@run1
    LDA   HARGS+8
    CMP   __zpabi_check__v3_0
    LDA   HARGS+9
@@ -547,13 +554,9 @@ check:
    LDA   __zpabi_check__v1_2
    STA   HARGS+2
    LDA   __zpabi_check__v1_3
-   STA   HARGS+3
-   LDA   #$00
-   STA   HARGS+4
-   STA   HARGS+5
-   STA   HARGS+6
+   JSR   ckd9@run0
    LDA   #$80
-   JSR   check@run0
+   JSR   check@run1
    LDA   HARGS+12
    STA   __local_check__7
    LDA   HARGS+13
@@ -583,7 +586,7 @@ check:
    LDA   #$00
    ADC   #$FF
    EOR   #$FF
-   JSR   check@run0
+   JSR   check@run1
    LDA   HARGS+10
    AND   #$03
    EOR   #$02
@@ -608,7 +611,7 @@ check:
    BVC   .cmp_novf@20
    EOR   #$80
 .cmp_novf@20:
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    CMP   #$01
    BEQ   .if_end@18
    LDA   __local_check__fail_0
@@ -630,7 +633,7 @@ check:
    LDA   __local_check__fail_0
    RTS
 
-check@run0:
+check@run1:
    SUBROUTINE
 
    STA   HARGS+7

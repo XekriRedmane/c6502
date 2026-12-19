@@ -40,10 +40,14 @@ pass_string_args:
    STA   __local_pass_string_args__s1
    STX   __local_pass_string_args__4
    ORA   __local_pass_string_args__4
-   BEQ   .tail@0
+   BEQ   .pass_string_args@jthread@0
    LDA   __zpabi_pass_string_args__s2_0
    ORA   __zpabi_pass_string_args__s2_1
-   BEQ   .tail@0
+   BNE   .if_end@2
+.pass_string_args@jthread@0:
+   TAX
+   RTS
+.if_end@2:
    LDA   __local_pass_string_args__s1
    JSR   strlen
    LDA   HARGS+11

@@ -323,7 +323,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -389,7 +388,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@12
 .and_false@11:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -442,7 +440,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@15
 .and_false@14:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -495,7 +492,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@18
 .and_false@17:
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
@@ -548,7 +544,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@21
 .and_false@20:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -625,7 +620,6 @@ main:
    ORA   rounded_to_zero+6
    ORA   rounded_to_zero+7
    BNE   .or_true@26
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -688,7 +682,6 @@ main:
    ORA   non_zero+6
    ORA   non_zero+7
    BNE   .or_true@32
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

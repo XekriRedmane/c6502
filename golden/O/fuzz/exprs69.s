@@ -542,16 +542,16 @@ check:
    SBC   #$00
    STA   __local_check__r_3
    SEC
-   LDA   #$00
+   TXA
    SBC   __local_check__r_0
    TAY
-   LDA   #$00
+   TXA
    SBC   __local_check__r_1
    STA   __local_check__r_1
-   LDA   #$00
+   TXA
    SBC   __local_check__r_2
    STA   __local_check__r_2
-   LDA   #$00
+   TXA
    SBC   __local_check__r_3
    STA   __local_check__r_3
    TYA
@@ -579,7 +579,7 @@ check:
 .if_end@17:
    LDA   v4+1
    BMI   .sx_neg@34
-   LDA   #$00
+   TXA
    BEQ   .sx_done@35
 .sx_neg@34:
    LDA   #$FF

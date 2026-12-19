@@ -34,7 +34,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDX   #$00
+   TAX
 
    ; epilogue
    PHA

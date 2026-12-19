@@ -95,7 +95,6 @@ interlace_blit_p1:
    STA   (FP),Y
    JMP   .if_end@0
 .if_else@1:
-   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    INY

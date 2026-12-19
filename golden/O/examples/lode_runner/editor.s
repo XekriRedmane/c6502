@@ -601,6 +601,9 @@ get_level_from_keyboard:
    SBC   #$01
    STA   DISK_LEVEL_LOC
    CMP   #$96
+   TYA
+   ROL
+   CMP   #$01
    RTS
 
 level_editor:
@@ -1069,8 +1072,8 @@ format_patch:
    JSR   SEEKABS
    LDA   #$00
    STA   __local_format_patch__tries_0
-   LDY   #$20
-   STY   __local_format_patch__tries_1
+   LDA   #$20
+   STA   __local_format_patch__tries_1
 .format_patch@await_mark:
    LDA   __local_format_patch__tries_0
    SEC

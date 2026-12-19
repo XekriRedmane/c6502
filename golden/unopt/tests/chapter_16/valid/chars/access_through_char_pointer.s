@@ -178,7 +178,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@3
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -216,7 +215,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@1
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -260,7 +258,6 @@ main:
    PLA
    RTS
 .if_end@5:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -278,8 +275,10 @@ main:
    EOR   #$80
    INY
    STA   (FP),Y
+   LDY   #$30
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$29
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -291,15 +290,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$80
    INY
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$29
-   INY
+   LDY   #$31
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -400,7 +396,6 @@ main:
    PLA
    RTS
 .if_end@6:
-   LDA   #$00
    LDY   #$3C
    STA   (FP),Y
    INY
@@ -494,7 +489,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$45
    STA   (FP),Y
@@ -502,12 +496,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$48
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$49
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -550,12 +543,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$68
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$69
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -598,12 +590,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$70
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$71
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -646,12 +637,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$78
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$79
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -807,7 +797,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@8
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1026,7 +1015,6 @@ main:
    RTS
 .if_end@12:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -40,7 +40,6 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -52,7 +51,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA

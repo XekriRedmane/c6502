@@ -44,13 +44,13 @@ __local_mix__2	EQU	$95
 ; item mix section=.text local=false zero=false
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run4 section=.text local=true zero=false into=fin1@run0
-; item fin1@run0 section=.text local=true zero=false
+; item fin1@run4 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
 ; item f8@run3 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run5 section=.text local=true zero=false
+; item main@run5 section=.text local=true zero=false into=fin1@run0
+; item fin1@run0 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item g2 section=.data local=false zero=false
@@ -141,7 +141,8 @@ fin1:
    LDA   ga4+2
    STA   __zpabi_mix__v_0
    LDA   ga4+3
-   JSR   fin1@run4
+   STA   __zpabi_mix__v_1
+   JSR   fin1@run0
    LDA   ga4+4
    STA   __zpabi_mix__v_0
    LDA   ga4+5
@@ -169,13 +170,8 @@ fin1@run4:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
-
-fin1@run0:
-   SUBROUTINE
-
    LDA   #$00
    STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
    JMP   mix
 
 fin2:
@@ -411,15 +407,22 @@ main@run5:
 
    STA   __zpabi_mix__v_0
    STX   __zpabi_mix__v_1
-   JMP   fin1@run0
+
+fin1@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   JMP   mix
 
 main@run2:
    SUBROUTINE
 
-   LDA   #<__local_main__l17
-   STA   __zpabi_f8__pp11_0
    LDA   #>__local_main__l17
    STA   __zpabi_f8__pp11_1
+   LDA   #<__local_main__l17
+   STA   __zpabi_f8__pp11_0
    RTS
 
 acc:

@@ -669,12 +669,12 @@ f1:
    JSR   sfwd
    DC.B  $61, $62, $20, $63, $64, $20, $65, $66, $20, $67, $68, $00
    LDA   __local_f1__3
+   STA   HARGS+8
+   LDA   #$00
 
 f1@tail0:
    SUBROUTINE
 
-   STA   HARGS+8
-   LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -775,9 +775,13 @@ f0:
    JSR   sdivmod16
    LDA   HARGS+4
    ORA   HARGS+5
+   BNE   .or_true@10
+   STA   HARGS+8
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
+   STA   HARGS+8
+   LDA   #$00
 .or_end@11:
    JMP   f1@tail0
 .cond_else@8:

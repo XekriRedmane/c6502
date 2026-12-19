@@ -595,7 +595,6 @@ main:
    PLA
    RTS
 .if_end@1:
-   LDA   #$00
    LDY   #$55
    STA   (FP),Y
    INY
@@ -1102,7 +1101,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

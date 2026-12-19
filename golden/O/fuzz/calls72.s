@@ -907,7 +907,6 @@ main:
    BEQ   .i0_and_false@2
    LDA   #$01
 .i0_and_false@2:
-.i0_and_end@3:
    CMP   __local_main__2
    LDA   #$00
    SBC   __local_main__3

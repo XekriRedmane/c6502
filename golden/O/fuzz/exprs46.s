@@ -102,7 +102,6 @@ __local_ckd8__7	EQU	$A0
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -228,11 +227,10 @@ ckd11:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_ckd11__v1_0
    STA   HARGS+8
@@ -391,13 +389,13 @@ check:
    DEX
    BNE   .shift_loop@15
 .shift_done@16:
-   LDX   #$00
+   LDY   #$00
    CMP   #$01
    BEQ   .if_end@13
 .check@ssa_block@2:
-   LDX   #$02
+   LDY   #$02
 .if_end@13:
-   STX   __local_check__fail_0
+   STY   __local_check__fail_0
    LDA   __local_check__v0
    CMP   #$01
    BEQ   .if_end@14
@@ -413,7 +411,7 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v5_3
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    CMP   #$01
    BEQ   .if_end@17
@@ -467,22 +465,25 @@ check:
    LDA   __zpabi_check__v3_0
    CMP   __zpabi_check__v2_0
    BNE   .cmp_true@18
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
    CMP   __local_check__2
-   LDA   #$00
+   TXA
    SBC   __local_check__1
    BVC   .cmp_novf@21
    EOR   #$80
 .cmp_novf@21:
-   JSR   check@run0
+   ASL
+   TXA
+   ROL
+   EOR   #$01
    STA   __local_check__4
    LDA   __local_check__v0
    BMI   .sx_neg@22
-   LDA   #$00
+   TXA
    BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF
@@ -553,7 +554,10 @@ check:
    BVC   .cmp_novf@25
    EOR   #$80
 .cmp_novf@25:
-   JSR   check@run0
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    STA   __local_check__1
    LDA   __local_check__v0
    SEC
@@ -561,7 +565,10 @@ check:
    BVC   .cmp_novf@26
    EOR   #$80
 .cmp_novf@26:
-   JSR   check@run0
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    CLC
    ADC   __local_check__1
    CMP   #$02
@@ -572,15 +579,6 @@ check:
 .if_end@20:
    LDX   #$00
    LDA   __local_check__fail_0
-   RTS
-
-check@run0:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
    RTS
 
 main:

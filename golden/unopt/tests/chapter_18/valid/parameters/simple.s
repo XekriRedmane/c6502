@@ -147,9 +147,7 @@ test_struct_param:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -161,7 +159,6 @@ test_struct_param:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -180,13 +177,12 @@ test_struct_param:
    BEQ   .if_end@2
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -207,13 +203,11 @@ test_struct_param:
    STA   FP
    RTS
 .if_end@2:
-   LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
    STA   HARGS+21
    LDA   #$F0
    STA   HARGS+22
@@ -434,7 +428,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

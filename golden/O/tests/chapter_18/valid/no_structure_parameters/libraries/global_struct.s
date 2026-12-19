@@ -19,11 +19,10 @@ update_struct:
    STA   global+3
    LDA   #$00
    STA   global+4
-   LDY   #$00
-   STY   global+5
-   STY   global+6
-   STY   global+7
-   STY   global+8
+   STA   global+5
+   STA   global+6
+   STA   global+7
+   STA   global+8
    STA   global+9
    LDA   #$14
    STA   global+10
@@ -34,8 +33,7 @@ update_struct:
 update_outer_struct:
    SUBROUTINE
 
-   LDY   #$00
-   TYA
+   LDA   #$00
    STA   global_outer+1
    STA   global_outer+2
    STA   global_outer+5

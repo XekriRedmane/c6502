@@ -105,11 +105,10 @@ subtraction:
    BPL   .subtraction@reroll@0
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -206,7 +205,6 @@ division:
    SUBROUTINE
 
    JSR   division@run0
-   STY   HARGS+4
    STA   HARGS+5
    LDA   #$1C
    JSR   division@run1
@@ -257,10 +255,10 @@ division@run0:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    RTS
 
 negation:
@@ -342,7 +340,6 @@ complex_expression:
    LDA   HARGS+23
    STA   __local_complex_expression__0
    JSR   division@run0
-   STA   HARGS+4
    LDA   #$E0
    STA   HARGS+5
    LDA   #$5F

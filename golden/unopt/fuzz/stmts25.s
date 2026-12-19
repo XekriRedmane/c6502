@@ -362,10 +362,8 @@ fin1:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   ga6
@@ -2011,12 +2009,12 @@ f23:
    LDA   z3+1
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    DEY
    EOR   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$00
+   TXA
    DEY
    EOR   (FP),Y
    LDY   #$19
@@ -2032,24 +2030,25 @@ f23:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1F
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$20
-   STA   (FP),Y
-   LDY   #$22
+   EOR   #$FF
+   INY
    STA   (FP),Y
    LDA   #$80
-   DEY
+   INY
    STA   (FP),Y
    LDY   #$23
+   STA   (FP),Y
+   TXA
+   DEY
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$0D
-   INY
+   LDY   #$24
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -2072,7 +2071,7 @@ f23:
    LDA   @16.s30+1
    INY
    STA   (SSP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (SSP),Y
    LDA   #$80
@@ -2160,8 +2159,8 @@ f23:
    ADC   #$01
    INY
    STA   (FP),Y
-   STA   z4
    ORA   #$00
+   STA   z4
    BNE   .lb_skip@6
    JMP   .if_end@2
 .lb_skip@6:
@@ -2549,12 +2548,12 @@ f23:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$B4
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDA   g1
-   LDY   #$B5
+   INY
    STA   (FP),Y
    LDA   g1+1
    INY
@@ -2931,7 +2930,7 @@ main:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@46
-   LDA   #$00
+   TXA
    JMP   .sx_done@47
 .sx_neg@46:
    LDA   #$FF
@@ -2946,7 +2945,7 @@ main:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@48
-   LDA   #$00
+   TXA
    JMP   .sx_done@49
 .sx_neg@48:
    LDA   #$FF
@@ -2978,14 +2977,14 @@ main:
    STA   (FP),Y
    LDY   #$3D
    LDA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$41
    STA   (FP),Y
    DEY
    LDA   (FP),Y
    CMP   #$04
    BEQ   .cmp_true@50
-   LDA   #$00
+   TXA
    JMP   .cmp_end@51
 .cmp_true@50:
    LDA   #$01
@@ -3062,8 +3061,9 @@ main:
    ORA   (FP),Y
    LDY   #$50
    STA   (FP),Y
+   TXA
    DEY
-   LDA   (FP),Y
+   ORA   (FP),Y
    LDY   #$51
    STA   (FP),Y
    DEY

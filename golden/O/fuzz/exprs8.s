@@ -81,10 +81,9 @@ ckd8:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+6
    STA   HARGS+7
    LDA   __local_ckd8__v2
    STA   HARGS+4

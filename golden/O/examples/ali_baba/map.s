@@ -714,7 +714,6 @@ enter_location:
    LDY   #$05
    LDA   (CHAR_PTR),Y
    BMI   .if_end@20
-   LDA   (CHAR_PTR),Y
    ORA   #$80
    STA   (CHAR_PTR),Y
    LDA   MAP_REDRAW_FLAG

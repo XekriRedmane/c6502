@@ -28,7 +28,6 @@ compare_constants:
    SEC
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$02
    LDA   #$00
    SBC   #$00
@@ -100,7 +99,6 @@ compare_constants_2:
    SEC
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$02
    LDA   #$00
    SBC   #$00
@@ -512,7 +510,6 @@ main:
    RTS
 .if_end@1:
    SEC
-   LDA   #$00
    SBC   #$FF
    LDY   #$09
    STA   (FP),Y
@@ -520,11 +517,9 @@ main:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -643,12 +638,12 @@ main:
    PLA
    RTS
 .if_end@3:
-   LDA   #$40
-   STA   l+3
-   LDA   #$00
    STA   l
    STA   l+1
    STA   l+2
+   LDA   #$40
+   STA   l+3
+   LDA   #$00
    STA   l+4
    STA   l+5
    STA   l+6
@@ -823,7 +818,6 @@ main:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

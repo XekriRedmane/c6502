@@ -509,9 +509,8 @@ f29:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
+   STA   HARGS+18
+   STA   HARGS+19
    STA   HARGS+20
    RTS
 
@@ -622,7 +621,6 @@ main:
    JSR   main@run7
    STA   gs9+2
 .if_end@2:
-   SEC
    LDA   #$01
    STA   g3
    LDA   g1
@@ -645,6 +643,7 @@ main:
 .sx_done@32:
    STA   __local_main__0
    LDA   #$01
+   SEC
    SBC   g1
    STA   __local_main__1
    LDA   #$00

@@ -27,9 +27,9 @@ main:
    STA   __zpabi_increment_struct__param_0
    LDA   #$00
    STA   __zpabi_increment_struct__param_1
-   LDY   #$02
-   STY   __zpabi_increment_struct__param_2
    STA   __zpabi_increment_struct__param_3
+   LDA   #$02
+   STA   __zpabi_increment_struct__param_2
    LDX   #>__local_main__val
    LDA   #<__local_main__val
    JSR   increment_struct

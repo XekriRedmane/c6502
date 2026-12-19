@@ -315,7 +315,6 @@ f2:
    BEQ   .and_false@3
    LDA   #$01
 .and_false@3:
-.and_end@4:
    CMP   $C3
    BNE   .cmp_true@1
    LDA   #$00
@@ -522,7 +521,7 @@ f1:
 .shift_done@8:
    LDA   $86
    BMI   .sx_neg@9
-   LDA   #$00
+   TXA
    BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
@@ -551,16 +550,12 @@ f1:
    LDA   $84
    INY
    STA   (SSP),Y
-   LDA   $83
    INY
    STA   (SSP),Y
-   LDA   $82
    INY
    STA   (SSP),Y
-   LDA   $81
    INY
    STA   (SSP),Y
-   LDA   $80
    INY
    STA   (SSP),Y
    JSR   f3

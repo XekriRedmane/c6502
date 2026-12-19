@@ -284,13 +284,9 @@ fin0:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -996,9 +992,7 @@ f8:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    JMP   .switch@0_break
@@ -2215,10 +2209,7 @@ f13:
    CMP   #$01
    BEQ   .cmp_true@41
    LDA   #$00
-   JMP   .cmp_end@42
 .cmp_true@41:
-   LDA   #$01
-.cmp_end@42:
    LDY   #$61
    STA   (FP),Y
    LDA   #$00
@@ -2418,6 +2409,7 @@ f13:
    LDA   #$00
    INY
    STA   (FP),Y
+   AND   #$07
    INY
    STA   (FP),Y
    INY
@@ -2696,7 +2688,7 @@ main:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (SSP),Y
    INY

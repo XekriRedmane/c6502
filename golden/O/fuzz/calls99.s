@@ -1117,9 +1117,8 @@ f1:
    LDA   $81
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    ROL
-   LDX   #$00
 
    ; epilogue
    PHA

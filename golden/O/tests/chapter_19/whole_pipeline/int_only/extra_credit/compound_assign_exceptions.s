@@ -36,14 +36,13 @@ main:
 .xjump@0:
    STX   HARGS+16
    LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
 .xjump@1:
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 .if_end@1:
@@ -56,8 +55,6 @@ main:
    BNE   .xjump@0
 .if_end@4:
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
    BEQ   .xjump@1
 
 main@run0:
@@ -66,20 +63,19 @@ main@run0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   STA   HARGS+8
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JMP   sdivmod64
 

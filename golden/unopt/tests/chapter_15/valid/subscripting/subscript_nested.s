@@ -2094,7 +2094,6 @@ main:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

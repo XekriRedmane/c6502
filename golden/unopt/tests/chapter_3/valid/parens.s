@@ -34,12 +34,12 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    LDA   #$02
    STA   HARGS
+   LDA   #$07
+   STA   HARGS+2
    LDA   #$00
-   STA   HARGS+1
-   LDY   #$07
-   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

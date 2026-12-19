@@ -128,10 +128,8 @@ main:
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    BNE   .thread@0
-   DEY
    LDA   (FP),Y
    CMP   #$02
    BEQ   .cmp_true@0

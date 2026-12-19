@@ -36,12 +36,11 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   STA   HARGS+1
    LDA   #$DF
    DEY
    STA   (FP),Y
    STA   HARGS
-   LDA   #$F5
-   STA   HARGS+1
    LDA   #$03
    STA   HARGS+2
    LDA   #$00

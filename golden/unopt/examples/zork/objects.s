@@ -352,10 +352,9 @@ remove_obj:
    ADC   #$04
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -434,10 +433,9 @@ remove_obj:
    ADC   #$06
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -504,10 +502,9 @@ remove_obj:
    ADC   #$06
    LDY   #$22
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$23
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -547,10 +544,9 @@ remove_obj:
    ADC   #$05
    LDY   #$28
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$29
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -619,10 +615,9 @@ remove_obj:
    ADC   #$05
    LDY   #$34
    STA   (FP),Y
-   LDY   #$27
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$35
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -769,10 +764,9 @@ instr_insert_obj:
    ADC   #$04
    LDY   #$0D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0E
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -809,10 +803,9 @@ instr_insert_obj:
    ADC   #$06
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$14
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -830,10 +823,9 @@ instr_insert_obj:
    ADC   #$06
    LDY   #$17
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -852,10 +844,7 @@ instr_insert_obj:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   BEQ   .cmp_end@7
    LDA   #$01
 .cmp_end@7:
    LDY   #$1B
@@ -954,10 +943,9 @@ print_obj:
    ADC   #$07
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -994,10 +982,9 @@ print_obj:
    ADC   #$08
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1127,10 +1114,7 @@ store_and_branch_on:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@9
    LDA   #$01
 .cmp_end@9:
    LDY   #$05
@@ -1229,10 +1213,9 @@ instr_get_sibling:
    ADC   #$05
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1329,10 +1312,9 @@ instr_get_child:
    ADC   #$06
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1429,10 +1411,9 @@ instr_get_parent:
    ADC   #$04
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1553,10 +1534,9 @@ instr_jin:
    ADC   #$04
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0E
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1734,7 +1714,7 @@ attr_ptr_and_mask:
    ADC   #$02
    LDY   #$13
    STA   (FP),Y
-   LDA   attr_ptr+1
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -1778,10 +1758,7 @@ attr_ptr_and_mask:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
-.cmp_true@13:
+   BEQ   .cmp_end@14
    LDA   #$01
 .cmp_end@14:
    LDY   #$1D
@@ -2034,18 +2011,15 @@ instr_test_attr:
    AND   attr_mask
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    AND   attr_mask+1
-   LDY   #$06
+   INY
    STA   (FP),Y
    CMP   #$00
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
+   BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
@@ -2125,10 +2099,9 @@ instr_set_attr:
    ORA   attr_mask
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ORA   attr_mask+1
-   LDY   #$06
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -2213,9 +2186,8 @@ instr_clear_attr:
    AND   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$06
+   TXA
+   DEY
    AND   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -2311,10 +2283,9 @@ get_property_ptr:
    ADC   #$07
    LDY   #$08
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -2351,10 +2322,9 @@ get_property_ptr:
    ADC   #$08
    LDY   #$11
    STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$12
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3262,10 +3232,7 @@ instr_get_prop:
    CMP   #$01
    BEQ   .cmp_true@23
    LDA   #$00
-   JMP   .cmp_end@24
 .cmp_true@23:
-   LDA   #$01
-.cmp_end@24:
    LDY   #$63
    STA   (FP),Y
    LDA   #$00
@@ -3700,10 +3667,7 @@ instr_get_next_prop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@28
-   LDA   #$00
-   JMP   .cmp_end@29
-.cmp_true@28:
+   BEQ   .cmp_end@29
    LDA   #$01
 .cmp_end@29:
    LDY   #$09
@@ -4022,7 +3986,7 @@ instr_get_prop_len:
    ADC   #$01
    LDY   #$12
    STA   (FP),Y
-   LDA   #$00
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -4046,7 +4010,7 @@ instr_get_prop_len:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (SSP),Y
    JSR   store_result
@@ -4309,10 +4273,7 @@ instr_put_prop:
    CMP   #$01
    BEQ   .cmp_true@40
    LDA   #$00
-   JMP   .cmp_end@41
 .cmp_true@40:
-   LDA   #$01
-.cmp_end@41:
    LDY   #$29
    STA   (FP),Y
    LDA   #$00

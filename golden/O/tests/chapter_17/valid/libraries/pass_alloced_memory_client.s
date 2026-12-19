@@ -62,8 +62,6 @@ main:
    LDX   __local_main__3
    LDA   __local_main__4
    JSR   fill_100_bytes
-   LDA   __local_main__4
-   STA   __local_main__1
    LDA   __local_main__3
    STA   __local_main__2
    LDA   #$00

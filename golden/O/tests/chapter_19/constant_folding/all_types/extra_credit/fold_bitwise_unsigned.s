@@ -38,10 +38,10 @@ target_or:
 
    LDA   #$0F
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
    STA   HARGS+10
-   STY   HARGS+11
+   LDA   #$FF
+   STA   HARGS+9
+   STA   HARGS+11
    RTS
 
 target_xor:
@@ -104,10 +104,10 @@ target_shift_ulong_right:
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$08
-   STY   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   LDA   #$08
+   STA   HARGS+9
    RTS
 
 main:

@@ -22,7 +22,7 @@ __local_main__i2	EQU	$D3
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11,__local_main__i,__local_main__13,__local_main__si,__local_main__15,__local_main__16,__local_main__17,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__o,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__33,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39,__local_main__40,__local_main__41,__local_main__42,__local_main__43,__local_main__44,__local_main__45,__local_main__46,__local_main__47,__local_main__48,__local_main__49,__local_main__50,__local_main__51,__local_main__52,__local_main__53,__local_main__54,__local_main__55,__local_main__56,__local_main__57,__local_main__58,__local_main__59,__local_main__60,__local_main__61,__local_main__62,__local_main__63,__local_main__64,__local_main__65,__local_main__66,__local_main__67,__local_main__68,__local_main__69,__local_main__70,__local_main__71,__local_main__72,__local_main__73,__local_main__74,__local_main__75,__local_main__76,__local_main__77,__local_main__78,__local_main__79,__local_main__80,__local_main__81,__local_main__82,__local_main__i2,__local_main__84,__local_main__85,__local_main__86 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
+; item main@run1 section=.text local=true zero=false into=main@run0
 ; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=32
 ; @zp-link-meta-end
@@ -34,61 +34,49 @@ main:
    STA   __local_main__i
    STA   __local_main__i+1
    STA   __local_main__i2+1
+   STA   __local_main__o
+   STA   __local_main__o+1
+   STA   __local_main__o+2
+   STA   __local_main__o+3
    LDA   #$FE
    STA   __local_main__i2
    LDA   #$00
    STA   __local_main__si
-   LDY   #$00
-   STY   __local_main__si+1
-   STY   __local_main__si+2
-   STY   __local_main__si+3
+   STA   __local_main__si+1
+   STA   __local_main__si+2
+   STA   __local_main__si+3
    STA   __local_main__si+4
-   LDA   #$C0
-   STA   __local_main__si+5
-   LDA   #$62
-   STA   __local_main__si+6
-   LDA   #$40
-   STA   __local_main__si+7
-   LDA   #$F4
-   STA   __local_main__si+8
-   LDA   #<__local_main__i
-   STA   __local_main__si+9
-   LDA   #>__local_main__i
-   STA   __local_main__si+10
-   LDA   #$FF
-   STA   __local_main__o
-   DEY
-   STY   __local_main__o+1
-   STY   __local_main__o+2
-   STA   __local_main__o+3
-   LDA   #$00
    STA   __local_main__o+4
-   INY
-   STY   __local_main__o+5
-   STY   __local_main__o+6
+   STA   __local_main__o+5
+   STA   __local_main__o+6
    STA   __local_main__o+7
-   LDA   #<__local_main__si
-   STA   __local_main__o+8
-   LDA   #>__local_main__si
-   STA   __local_main__o+9
-   TYA
    STA   __local_main__o+10
-   STY   __local_main__o+11
-   STY   __local_main__o+12
-   STY   __local_main__o+13
+   STA   __local_main__o+11
+   STA   __local_main__o+12
+   STA   __local_main__o+13
    STA   __local_main__o+14
    LDA   #$C0
+   STA   __local_main__si+5
    STA   __local_main__o+15
    LDA   #$62
+   STA   __local_main__si+6
    STA   __local_main__o+16
    LDA   #$40
+   STA   __local_main__si+7
    STA   __local_main__o+17
    LDA   #$F4
+   STA   __local_main__si+8
    STA   __local_main__o+18
-   LDA   #<__local_main__i
-   STA   __local_main__o+19
    LDA   #>__local_main__i
+   STA   __local_main__si+10
    STA   __local_main__o+20
+   LDA   #<__local_main__i
+   STA   __local_main__si+9
+   STA   __local_main__o+19
+   LDA   #>__local_main__si
+   STA   __local_main__o+9
+   LDA   #<__local_main__si
+   STA   __local_main__o+8
    LDA   #$50
    STA   __local_main__o+21
    LDA   #$EF
@@ -124,11 +112,10 @@ main:
    LDA   __local_main__4
    BNE   .clear@0
    STA   __local_main__o+43
-   LDY   #$00
-   STY   __local_main__o+44
-   STY   __local_main__o+45
-   STY   __local_main__o+46
-   STY   __local_main__o+47
+   STA   __local_main__o+44
+   STA   __local_main__o+45
+   STA   __local_main__o+46
+   STA   __local_main__o+47
    STA   __local_main__o+48
    LDA   #$F0
    STA   __local_main__o+49
@@ -136,17 +123,18 @@ main:
    STA   __local_main__o+50
    LDA   #$01
    STA   __local_main__o+51
-   LDA   #<__local_main__i2
-   STA   __local_main__o+52
    LDA   #>__local_main__i2
    STA   __local_main__o+53
+   LDA   #<__local_main__i2
+   STA   __local_main__o+52
    LDA   #$D0
    STA   __local_main__o+54
    LDA   #$07
    STA   __local_main__o+55
-   TYA
+   LDA   #$00
    STA   __local_main__o+56
    STA   __local_main__o+57
+   JSR   main@run0
    LDA   __local_main__si
    STA   HARGS
    LDA   __local_main__si+1
@@ -163,9 +151,6 @@ main:
    STA   HARGS+6
    LDA   __local_main__si+7
    STA   HARGS+7
-   TYA
-   STA   HARGS+8
-   JSR   main@run1
    LDA   #$24
    STA   HARGS+14
    LDA   #$40
@@ -234,7 +219,7 @@ main:
    LDA   __local_main__o+27
    STA   HARGS+6
    LDA   __local_main__o+28
-   JSR   main@run0
+   JSR   main@run1
    LDA   #$10
    STA   HARGS+14
    LDA   #$C0
@@ -311,7 +296,7 @@ main:
    STA   HARGS+6
    INY
    LDA   (__local_main__8),Y
-   JSR   main@run0
+   JSR   main@run1
    LDA   #$14
    STA   HARGS+14
    LDA   #$40
@@ -608,19 +593,16 @@ main:
 main@run1:
    SUBROUTINE
 
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
-   RTS
+   STA   HARGS+7
+   LDA   #$00
 
 main@run0:
    SUBROUTINE
 
-   STA   HARGS+7
-   LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   JSR   main@run1
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    RTS

@@ -47,7 +47,6 @@ main:
    INY
    STA   (FP),Y
    CLC
-   LDA   #$00
    SBC   #$00
    ASL
    LDA   #$00

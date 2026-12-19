@@ -1147,9 +1147,7 @@ main:
    SBC   one+1
    INY
    STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$1F
+   TXA
    CMP   (FP),Y
    BNE   .cmp_true@16
    LDY   #$1C

@@ -263,7 +263,7 @@ f9:
    STA   __local_f9__2
    LDA   ga7+22
    STA   __local_f9__1
-   LDA   #$00
+   TXA
    SEC
    SBC   __local_f9__7
    STA   ga7+16
@@ -291,7 +291,7 @@ f9:
    LDA   z5
    STA   __local_f9__0
    BMI   .sx_neg@6
-   LDA   #$00
+   TXA
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
@@ -301,8 +301,7 @@ f9:
    STA   HARGS
    LDA   #$04
    STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
    RTS
@@ -326,24 +325,25 @@ f14:
    STX   g3+1
    LDA   ga7+16
    AND   #$5A
-   STA   ga7+16
+   TAY
    TXA
    STA   ga7+17
+   STA   ga7+18
+   STA   ga7+19
+   STA   ga7+20
+   STA   ga7+21
+   STA   ga7+22
+   TYA
+   STA   ga7+16
    LDY   #$00
-   STY   ga7+18
-   STY   ga7+19
-   STY   ga7+20
-   STY   ga7+21
-   STY   ga7+22
-   STA   ga7+23
-   LDA   ga7+16
+   STY   ga7+23
+   ORA   #$00
    BEQ   .if_else@1
    LDA   __local_f14__p15_0
    ORA   __local_f14__p15_1
    BEQ   .cond_else@2
    LDA   __local_f14__8
 .cond_else@2:
-.cond_end@3:
    STA   (__zpabi_f14__pp17_0),Y
 .if_else@1:
 .loop@0_continue:
@@ -389,12 +389,11 @@ f14:
    STA   g4
    LDA   #$00
    STA   g4+1
-   LDY   #$00
-   STY   g4+2
-   STY   g4+3
-   STY   g4+4
-   STY   g4+5
-   STY   g4+6
+   STA   g4+2
+   STA   g4+3
+   STA   g4+4
+   STA   g4+5
+   STA   g4+6
    STA   g4+7
    LDA   #$7F
    RTS

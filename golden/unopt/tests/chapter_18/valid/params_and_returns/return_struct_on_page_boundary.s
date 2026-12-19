@@ -34,7 +34,6 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #<on_page_boundary

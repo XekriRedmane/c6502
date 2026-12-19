@@ -46,7 +46,6 @@ main:
    DEY
    STA   (FP),Y
    LDX   #$00
-   LDA   #$18
 
    ; epilogue
    PHA

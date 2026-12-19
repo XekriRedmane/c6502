@@ -188,13 +188,9 @@ fin0:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   DEY
+   INY
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   DEY
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   g2
@@ -648,9 +644,7 @@ fin2:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -1181,10 +1175,13 @@ f8:
    LDA   (FP),Y
    INY
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    CLC
    ADC   #$01
-   INY
+   LDY   #$4A
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
    INY
@@ -1235,10 +1232,12 @@ f8:
    ADC   #$00
    LDY   #$52
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$53
@@ -1260,8 +1259,10 @@ f8:
    STA   (FP),Y
    LDY   #$51
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$55
    LDA   (FP),Y
    LDY   #$00
@@ -1293,6 +1294,7 @@ f8:
    LDA   (FP),Y
    LDY   #$5B
    STA   (FP),Y
+   LDA   (FP),Y
    STA   HARGS
    LDA   #$02
    STA   HARGS+1
@@ -1300,6 +1302,7 @@ f8:
    LDA   HARGS+2
    LDY   #$5C
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1318,10 +1321,12 @@ f8:
    ADC   (FP),Y
    LDY   #$60
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$61
@@ -1343,8 +1348,10 @@ f8:
    STA   (FP),Y
    LDY   #$5F
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$63
    LDA   (FP),Y
    LDY   #$00
@@ -1367,11 +1374,13 @@ f8:
    LDA   (DPTR),Y
    LDY   #$66
    STA   (FP),Y
-   LDY   #$68
-   STA   (FP),Y
-   LDY   #$65
+   DEY
    LDA   (FP),Y
    LDY   #$67
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$68
    STA   (FP),Y
    LDY   #$61
    LDA   (FP),Y
@@ -1386,6 +1395,7 @@ f8:
    SBC   (FP),Y
    LDY   #$6A
    STA   (FP),Y
+   LDA   (FP),Y
    TAX
    DEY
    LDA   (FP),Y

@@ -36,10 +36,9 @@ target:
    BNE   .default@2
    LDA   __local_target__x_0
    CMP   #$01
-   BNE   .default@2
-   LDX   #$00
-   RTS
+   BEQ   .target@rts@0
 .default@2:
    LDX   #$00
    LDA   #$02
+.target@rts@0:
    RTS

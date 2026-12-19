@@ -21,16 +21,16 @@ DPTR	EQU	$24
 ; def target_sub params= locals= indirect=false in_cycle=false
 ; call main -> target_add
 ; item target_add section=.text local=false zero=false
-; item target_sub section=.text local=false zero=false into=target_sub@tail1
-; item target_sub@tail1 section=.text local=true zero=false
-; item target_mult section=.text local=false zero=false
+; item target_sub section=.text local=false zero=false
+; item target_mult section=.text local=false zero=false into=target_mult@tail0
+; item target_mult@tail0 section=.text local=true zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
 ; item target_complement section=.text local=false zero=false
 ; item target_neg section=.text local=false zero=false
 ; item target_not section=.text local=false zero=false
-; item target_eq section=.text local=false zero=false into=target_eq@tail0
-; item target_eq@tail0 section=.text local=true zero=false
+; item target_eq section=.text local=false zero=false into=target_eq@tail1
+; item target_eq@tail1 section=.text local=true zero=false
 ; item target_neq section=.text local=false zero=false
 ; item target_gt section=.text local=false zero=false
 ; item target_ge section=.text local=false zero=false
@@ -64,10 +64,6 @@ target_sub:
    LDA   #$0B
    STA   HARGS+9
    LDA   #$00
-
-target_sub@tail1:
-   SUBROUTINE
-
    STA   HARGS+10
    STA   HARGS+11
    RTS
@@ -77,9 +73,12 @@ target_mult:
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
+
+target_mult@tail0:
+   SUBROUTINE
+
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -115,8 +114,7 @@ target_complement:
    LDA   #$A9
    STA   HARGS+8
    LDA   #$AA
-   STA   HARGS+9
-   JMP   target_sub@tail1
+   JMP   target_mult@tail0
 
 target_neg:
    SUBROUTINE
@@ -124,8 +122,7 @@ target_neg:
    LDA   #$5C
    STA   HARGS+8
    LDA   #$00
-   STA   HARGS+9
-   JMP   target_sub@tail1
+   JMP   target_mult@tail0
 
 target_not:
    SUBROUTINE
@@ -137,7 +134,7 @@ target_not:
 target_eq:
    SUBROUTINE
 
-target_eq@tail0:
+target_eq@tail1:
    SUBROUTINE
 
    LDX   #$00
@@ -147,7 +144,7 @@ target_eq@tail0:
 target_neq:
    SUBROUTINE
 
-   JMP   target_eq@tail0
+   JMP   target_eq@tail1
 
 target_gt:
    SUBROUTINE
@@ -159,7 +156,7 @@ target_gt:
 target_ge:
    SUBROUTINE
 
-   JMP   target_eq@tail0
+   JMP   target_eq@tail1
 
 target_lt:
    SUBROUTINE
@@ -179,7 +176,7 @@ main:
    SUBROUTINE
 
    JSR   target_add
-   JMP   target_eq@tail0
+   JMP   target_eq@tail1
 
 sub_result:
    DC.L  $FFFFF447

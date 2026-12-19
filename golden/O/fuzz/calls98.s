@@ -121,7 +121,7 @@ f4:
 .shift_done@3:
    LDA   __local_f4__3
    BMI   .sx_neg@4
-   LDA   #$00
+   TXA
    BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
@@ -142,8 +142,6 @@ f4:
 f3:
    SUBROUTINE
 
-   TYA
-   PHA
    LDA   #$00
    CMP   g2
    SBC   g2+1
@@ -162,14 +160,11 @@ f3:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
    STA   HARGS+22
-   PLA
-   TAY
    RTS
 
 f2:
@@ -181,7 +176,7 @@ f2:
    STX   __local_f2__ps_1
    LDA   g0
    BEQ   .and_false@2
-   LDA   __local_f2__p2
+   TYA
    BMI   .sx_neg@7
    LDA   #$00
    BEQ   .sx_done@8
@@ -465,11 +460,10 @@ f0:
    LDA   #$00
    STA   HARGS+7
    STA   HARGS+10
-   LDY   #$00
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+16
@@ -714,6 +708,7 @@ f0:
    ORA   g1+5
    BEQ   .and_false@6
    LDA   #$01
+   BNE   .and_end@7
 .and_false@6:
 .and_end@7:
    STA   __local_f0__0
@@ -723,12 +718,14 @@ f0:
    CMP   __local_f0__0
    BEQ   .cmp_true@36
 .thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@37
+   TXA
+   STA   DPTR
+   PLA
+   TAY
+   LDA   DPTR
+   RTS
 .cmp_true@36:
    LDA   #$01
-.cmp_end@37:
-   LDX   #$00
    STA   DPTR
    PLA
    TAY

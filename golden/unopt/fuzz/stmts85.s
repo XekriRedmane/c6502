@@ -714,17 +714,15 @@ f9:
    INY
    STA   (FP),Y
    STA   HARGS
-   LDY   #$80
-   STY   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
-   LDY   #$05
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   LDA   #$80
+   STA   HARGS+1
+   LDA   #$05
+   STA   HARGS+4
    JSR   mul32
    LDA   HARGS+8
    LDY   #$0D

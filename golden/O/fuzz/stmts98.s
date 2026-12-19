@@ -404,17 +404,16 @@ f16:
 
    LDA   #$00
    STA   __local_f16__l19
-   LDY   #$01
-   STY   __local_f16__l19+1
+   LDA   #$01
+   STA   __local_f16__l19+1
+   LDA   #$00
    STA   __local_f16__l21
    LDA   gs7+3
    AND   #$05
-   TAX
-   LDA   #$00
-   STA   gs7+4
-   STA   gs7+5
-   STA   gs7+6
-   TXA
+   LDX   #$00
+   STX   gs7+4
+   STX   gs7+5
+   STX   gs7+6
    STA   gs7+3
    AND   #$07
    CMP   #$02
@@ -440,14 +439,14 @@ f16:
 .carry_inc@0:
 .default@10:
 .switch@5_break:
-   DEY
+   LDY   #$00
    LDA   (gp8),Y
    CLC
    ADC   z4
-   LDX   #<__local_f16__l19
-   STX   __zpabi_f10__pp12_0
    LDX   #>__local_f16__l19
    STX   __zpabi_f10__pp12_1
+   LDX   #<__local_f16__l19
+   STX   __zpabi_f10__pp12_0
    JSR   f10
    STA   __local_f16__l19
    BMI   .sx_neg@6
@@ -674,10 +673,10 @@ main:
    LDA   __local_main__1
    INY
    STA   (gp8),Y
-   LDA   #<__local_main__l24
-   STA   __zpabi_f10__pp12_0
    LDA   #>__local_main__l24
    STA   __zpabi_f10__pp12_1
+   LDA   #<__local_main__l24
+   STA   __zpabi_f10__pp12_0
    LDA   gs7+1
    JSR   f10
    STA   __local_main__l25

@@ -1264,9 +1264,7 @@ take_double:
    BNE   .cmp_true@8
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
+   BEQ   .cmp_end@9
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:

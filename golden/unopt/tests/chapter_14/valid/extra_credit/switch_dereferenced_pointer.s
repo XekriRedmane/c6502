@@ -149,10 +149,7 @@ main:
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    LDY   #$0B
    STA   (FP),Y
    LDA   #$00

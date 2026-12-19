@@ -32,8 +32,7 @@ __local_test_automatic_nested__nested_auto	EQU	$8E
 ; call main -> test_static
 ; call main -> test_static_nested
 ; item test_static section=.text local=false zero=false
-; item test_static_nested section=.text local=false zero=false into=test_static_nested@tail0
-; item test_static_nested@tail0 section=.text local=true zero=false
+; item test_static_nested section=.text local=false zero=false
 ; item test_automatic section=.text local=false zero=false
 ; item test_automatic_nested section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -136,10 +135,6 @@ test_static_nested:
    INY
    BCS   .loop@0_start
 .loop@0_break:
-
-test_static_nested@tail0:
-   SUBROUTINE
-
    LDX   #$00
    LDA   #$01
    RTS
@@ -147,7 +142,9 @@ test_static_nested@tail0:
 test_automatic:
    SUBROUTINE
 
-   JMP   test_static_nested@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 test_automatic_nested:
    SUBROUTINE
@@ -157,28 +154,25 @@ test_automatic_nested:
    LDA   #$6F
    STA   __local_test_automatic_nested__nested_auto+1
    STA   __local_test_automatic_nested__nested_auto+2
-   LDA   #$00
-   STA   __local_test_automatic_nested__nested_auto+3
-   LDY   #$00
-   STY   __local_test_automatic_nested__nested_auto+4
-   STY   __local_test_automatic_nested__nested_auto+5
-   STY   __local_test_automatic_nested__nested_auto+6
-   STA   __local_test_automatic_nested__nested_auto+7
-   LDY   #$78
-   STY   __local_test_automatic_nested__nested_auto+8
-   LDY   #$00
-   STY   __local_test_automatic_nested__nested_auto+9
-   STY   __local_test_automatic_nested__nested_auto+10
-   STA   __local_test_automatic_nested__nested_auto+11
+   LDA   #$78
+   STA   __local_test_automatic_nested__nested_auto+8
    LDA   #$79
    STA   __local_test_automatic_nested__nested_auto+12
    LDA   #$7A
    STA   __local_test_automatic_nested__nested_auto+13
-   TYA
+   LDA   #$00
+   STA   __local_test_automatic_nested__nested_auto+3
+   STA   __local_test_automatic_nested__nested_auto+4
+   STA   __local_test_automatic_nested__nested_auto+5
+   STA   __local_test_automatic_nested__nested_auto+6
+   STA   __local_test_automatic_nested__nested_auto+7
+   STA   __local_test_automatic_nested__nested_auto+9
+   STA   __local_test_automatic_nested__nested_auto+10
+   STA   __local_test_automatic_nested__nested_auto+11
    STA   __local_test_automatic_nested__nested_auto+14
    STA   __local_test_automatic_nested__nested_auto+15
    STA   __local_test_automatic_nested__i_0
-   STY   __local_test_automatic_nested__i_1
+   STA   __local_test_automatic_nested__i_1
 .loop@2_start:
    LDA   __local_test_automatic_nested__i_0
    CMP   #$02
@@ -237,7 +231,9 @@ test_automatic_nested:
    INC   __local_test_automatic_nested__i_1
    BCS   .loop@2_start
 .loop@2_break:
-   JMP   test_static_nested@tail0
+   LDX   #$00
+   LDA   #$01
+   RTS
 .if_else@25:
    LDA   __local_test_automatic_nested__i_1
    BNE   .and_false@43

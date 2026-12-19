@@ -27,21 +27,20 @@ target:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   STA   HARGS+8
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -126,13 +125,12 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   dlt
    LDA   HARGS+16
@@ -182,7 +180,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -199,15 +196,13 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDY   #$09
    LDA   (FP),Y
@@ -243,7 +238,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -286,13 +280,12 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   dle
    LDA   HARGS+16
@@ -304,7 +297,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -321,15 +313,13 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDY   #$09
    LDA   (FP),Y
@@ -365,7 +355,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -435,11 +424,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -496,7 +484,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@15
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -539,11 +526,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -559,7 +545,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -576,13 +561,11 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
@@ -622,7 +605,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    INY
@@ -665,11 +647,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -685,7 +666,6 @@ target:
    DEY
    LDA   (FP),Y
    BNE   .or_true@9
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -913,11 +893,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$10
    STA   HARGS+14
@@ -1051,12 +1030,10 @@ target:
    PLA
    RTS
 .if_end@20:
-   LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
    LDA   #$30
    STA   HARGS+5
@@ -1421,7 +1398,6 @@ target:
    RTS
 .if_end@23:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1475,7 +1451,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

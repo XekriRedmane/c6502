@@ -122,7 +122,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY

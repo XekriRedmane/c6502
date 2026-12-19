@@ -57,7 +57,6 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   CMP   #<my_union
    LDA   #>my_union
    SBC   #>my_union
    BCS   .if_end@4

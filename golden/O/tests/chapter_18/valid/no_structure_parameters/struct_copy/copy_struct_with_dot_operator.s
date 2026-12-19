@@ -43,24 +43,21 @@ test_copy_from_member:
 
    LDA   @0.big_struct
    CMP   #$0A
-   BNE   .test_copy_from_member@jthread@8
+   BNE   .test_copy_from_member@jthread@3
    LDA   @0.big_struct+1
    CMP   #$09
-   BNE   .test_copy_from_member@jthread@8
+   BNE   .test_copy_from_member@jthread@3
    LDA   @0.big_struct+2
    CMP   #$08
-   BNE   .test_copy_from_member@jthread@8
+   BNE   .test_copy_from_member@jthread@3
    LDA   @0.big_struct+3
    CMP   #$07
-   BNE   .test_copy_from_member@jthread@8
+   BNE   .test_copy_from_member@jthread@3
    LDA   @0.big_struct+4
    CMP   #$06
    BEQ   .if_end@19
+.test_copy_from_member@jthread@3:
    JMP   test_copy_from_member@tail1
-.test_copy_from_member@jthread@8:
-   LDX   #$00
-   TXA
-   RTS
 .if_end@19:
 
 test_copy_from_member@tail0:
@@ -114,24 +111,21 @@ test_copy_to_nested_member:
 
    LDA   @9.small_struct
    CMP   #$32
-   BNE   .jcmp_skip@0
+   BNE   .test_copy_to_nested_member@jthread@3
    LDA   @9.small_struct+1
    CMP   #$33
-   BNE   .jcmp_skip@0
+   BNE   .test_copy_to_nested_member@jthread@3
    LDA   @9.small_struct+2
    CMP   #$34
-   BNE   .jcmp_skip@0
+   BNE   .test_copy_to_nested_member@jthread@3
    LDA   @9.small_struct+3
    CMP   #$35
-   BNE   .jcmp_skip@0
+   BNE   .test_copy_to_nested_member@jthread@3
    LDA   @9.small_struct+4
    CMP   #$36
    BEQ   .if_end@53
+.test_copy_to_nested_member@jthread@3:
    JMP   test_copy_from_member@tail1
-.jcmp_skip@0:
-   LDX   #$00
-   TXA
-   RTS
 .if_end@53:
    JMP   test_copy_from_member@tail0
 
@@ -175,26 +169,25 @@ test_copy_from_assignment:
    BNE   .copy@76
    LDA   @17.small_struct
    CMP   #$7F
-   BNE   .test_copy_from_assignment@jthread@9
+   BNE   .test_copy_from_assignment@jthread@3
    LDA   @17.small_struct+1
    CMP   #$80
-   BNE   .test_copy_from_assignment@jthread@9
+   BNE   .test_copy_from_assignment@jthread@3
    LDA   @17.small_struct+2
    CMP   #$3D
-   BNE   .test_copy_from_assignment@jthread@9
+   BNE   .test_copy_from_assignment@jthread@3
    LDA   @17.small_struct+3
    CMP   #$3E
-   BNE   .test_copy_from_assignment@jthread@9
+   BNE   .test_copy_from_assignment@jthread@3
    LDA   @17.small_struct+4
    CMP   #$3F
    BEQ   .if_end@98
-   JMP   test_copy_from_member@tail1
-.test_copy_from_assignment@jthread@9:
-   LDX   #$00
+.test_copy_from_assignment@jthread@3:
    TXA
    RTS
 .if_end@98:
-   JMP   test_copy_from_member@tail0
+   LDA   #$01
+   RTS
 
 main:
    SUBROUTINE

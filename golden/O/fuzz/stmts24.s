@@ -198,9 +198,9 @@ f6:
 
    LDA   gs5+1
    AND   #$5A
+   LDY   #$00
+   STY   gs5+2
    STA   gs5+1
-   LDA   #$00
-   STA   gs5+2
    LDA   g1
    STA   __local_f6__3
    LDA   g1+1
@@ -213,13 +213,13 @@ f6:
    CLC
    ADC   __local_f6__3
    STA   __zpabi_mix__v_0
-   LDA   #$00
+   TYA
    ADC   __local_f6__2
    STA   __zpabi_mix__v_1
-   LDA   #$00
+   TYA
    ADC   __local_f6__1
    STA   __zpabi_mix__v_2
-   LDA   #$00
+   TYA
    ADC   __local_f6__0
    JSR   fin0@run1
    LDA   ga4
@@ -271,7 +271,7 @@ f6:
    LDA   __local_f6__0
    STA   z3
    BMI   .sx_neg@14
-   LDA   #$00
+   TXA
    BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF

@@ -326,7 +326,7 @@ f4:
    LDA   (__local_f4__ps),Y
    BNE   .f4@rot@1
    STA   __local_f4__it_0
-   STY   __local_f4__it_1
+   STA   __local_f4__it_1
 .loop@2_start:
    LDA   __local_f4__it_0
    CMP   #$03
@@ -385,7 +385,7 @@ f4:
    EOR   #$80
 .cmp_novf@27:
    ASL
-   LDA   #$00
+   TXA
    ROL
    EOR   #$01
    TAX
@@ -519,7 +519,7 @@ f3:
    LDA   (__local_f3__ps),Y
    BNE   .f3@rot@2
    STA   __local_f3__it_0
-   STY   __local_f3__it_1
+   STA   __local_f3__it_1
 .loop@4_start:
    LDA   __local_f3__it_0
    CMP   #$03

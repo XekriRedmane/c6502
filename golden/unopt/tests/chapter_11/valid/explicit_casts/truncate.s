@@ -189,7 +189,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$05
    STA   (FP),Y
@@ -394,7 +393,6 @@ main:
    RTS
 .if_end@2:
    SEC
-   LDA   #$00
    SBC   #$FB
    LDY   #$17
    STA   (FP),Y
@@ -519,8 +517,8 @@ main:
    LDA   #$05
    DEY
    STA   (FP),Y
-   SEC
    LDA   #$01
+   SEC
    LDY   #$27
    STA   (FP),Y
    LDA   #$00

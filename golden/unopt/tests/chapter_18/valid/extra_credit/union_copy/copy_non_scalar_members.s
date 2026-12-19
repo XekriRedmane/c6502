@@ -80,12 +80,11 @@ test_dot:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$10
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -291,12 +290,11 @@ test_dot:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$30
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$31
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -329,7 +327,6 @@ test_dot:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -746,7 +743,6 @@ test_dot:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$6B
    STA   (FP),Y
    INY
@@ -1333,7 +1329,6 @@ test_arrow:
    DEY
    LDA   (FP),Y
    BNE   .or_true@9
-   LDA   #$00
    LDY   #$55
    STA   (FP),Y
    INY
@@ -1378,7 +1373,6 @@ test_arrow:
    RTS
 .if_end@11:
    SEC
-   LDA   #$00
    SBC   #$0F
    LDY   #$57
    STA   (FP),Y
@@ -1677,7 +1671,6 @@ main:
    RTS
 .if_end@14:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

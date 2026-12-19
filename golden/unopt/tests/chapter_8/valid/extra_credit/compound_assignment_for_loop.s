@@ -108,7 +108,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    SEC
-   LDA   #$00
    SBC   #$67
    LDY   #$0D
    STA   (FP),Y

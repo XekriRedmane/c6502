@@ -90,9 +90,9 @@ modify_nested_struct:
    STA   __zpabi_modify_nested_struct__s_0+13
    STA   __zpabi_modify_nested_struct__s_0+14
    STA   __zpabi_modify_nested_struct__s_0+15
-   LDY   #$C8
-   STY   __zpabi_modify_nested_struct__s_0+8
    STA   __zpabi_modify_nested_struct__s_0+9
+   LDA   #$C8
+   STA   __zpabi_modify_nested_struct__s_0+8
    LDA   __zpabi_modify_nested_struct__s_0+10
    STA   __local_modify_nested_struct__0
    LDA   __zpabi_modify_nested_struct__s_0+11

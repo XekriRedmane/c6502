@@ -115,12 +115,12 @@ main:
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$09
@@ -182,8 +182,6 @@ main:
    INY
    STA   (FP),Y
    LDY   #$07
-   LDA   (FP),Y
-   INY
    LDA   (FP),Y
    LDY   #$00
    LDA   (DPTR),Y
@@ -248,9 +246,7 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$12
+   TXA
    CMP   (FP),Y
    BNE   .cmp_true@6
    LDY   #$07
@@ -299,7 +295,6 @@ main:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

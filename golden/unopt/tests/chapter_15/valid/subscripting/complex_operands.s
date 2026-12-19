@@ -253,7 +253,6 @@ assign_in_index:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -652,7 +651,6 @@ funcall_in_index:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1109,7 +1107,7 @@ check_subscript_inception:
    LDA   (FP),Y
    CMP   #$02
    BNE   .cmp_true@20
-   LDA   #$00
+   TXA
    JMP   .cmp_end@21
 .cmp_true@20:
    LDA   #$01
@@ -1207,7 +1205,7 @@ check_subscript_inception:
    LDA   (FP),Y
    CMP   #$03
    BNE   .cmp_true@23
-   LDA   #$00
+   TXA
    JMP   .cmp_end@24
 .cmp_true@23:
    LDA   #$01
@@ -1248,7 +1246,6 @@ check_subscript_inception:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1475,7 +1472,6 @@ subscript_function_result:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1623,7 +1619,6 @@ negate_subscript:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1707,8 +1702,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@8
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1751,8 +1744,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@9
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1795,8 +1786,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@10
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1839,8 +1828,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@11
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2000,8 +1987,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@12
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2030,7 +2015,6 @@ main:
    RTS
 .if_end@12:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

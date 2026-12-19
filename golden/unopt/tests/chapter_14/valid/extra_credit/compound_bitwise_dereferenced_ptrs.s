@@ -445,28 +445,27 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
+   LDY   #$4B
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$F0
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$49
    STA   (FP),Y
    INY
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$3D
-   INY
+   LDY   #$51
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -781,7 +780,6 @@ main:
    RTS
 .if_end@4:
    SEC
-   LDA   #$00
    SBC   #$10
    LDY   #$7B
    STA   (FP),Y
@@ -886,7 +884,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

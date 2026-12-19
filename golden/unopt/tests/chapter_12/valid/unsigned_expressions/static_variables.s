@@ -229,7 +229,6 @@ main:
    LDA   zero_int
    ORA   zero_int+1
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY

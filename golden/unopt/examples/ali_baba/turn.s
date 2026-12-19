@@ -225,10 +225,7 @@ run_chain:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$05
@@ -253,10 +250,7 @@ run_chain:
    CMP   #$01
    BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@3
 .cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -2245,10 +2239,7 @@ game_turn_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@126
-   LDA   #$00
-   JMP   .cmp_end@127
-.cmp_true@126:
+   BEQ   .cmp_end@127
    LDA   #$01
 .cmp_end@127:
    LDY   #$23
@@ -2450,7 +2441,6 @@ game_turn_loop:
    STA   (FP),Y
    JMP   .and_end@12
 .and_false@11:
-   LDA   #$00
    LDY   #$47
    STA   (FP),Y
    INY
@@ -2483,10 +2473,7 @@ game_turn_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@134
-   LDA   #$00
-   JMP   .cmp_end@135
-.cmp_true@134:
+   BEQ   .cmp_end@135
    LDA   #$01
 .cmp_end@135:
    LDY   #$4D
@@ -2607,9 +2594,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@65
-   JMP   .and_false@16
-.lb_skip@65:
+   BEQ   .and_false@16
    LDA   STEPS_TAKEN
    LDY   #$05
    STA   (FP),Y
@@ -2618,10 +2603,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@138
-   LDA   #$00
-   JMP   .cmp_end@139
-.cmp_true@138:
+   BEQ   .cmp_end@139
    LDA   #$01
 .cmp_end@139:
    LDY   #$07
@@ -2640,10 +2622,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@140
-   LDA   #$00
-   JMP   .cmp_end@141
-.cmp_true@140:
+   BEQ   .cmp_end@141
    LDA   #$01
 .cmp_end@141:
    LDY   #$0B
@@ -2654,7 +2633,6 @@ move_loop:
    DEY
    LDA   (FP),Y
    BNE   .or_true@18
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -2679,7 +2657,6 @@ move_loop:
    STA   (FP),Y
    JMP   .and_end@17
 .and_false@16:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -2718,10 +2695,7 @@ move_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@142
-   LDA   #$00
-   JMP   .cmp_end@143
-.cmp_true@142:
+   BEQ   .cmp_end@143
    LDA   #$01
 .cmp_end@143:
    LDY   #$13
@@ -3011,9 +2985,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$33
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   setup_input
    JSR   read_keyboard
@@ -3119,7 +3092,6 @@ move_loop:
    STA   (FP),Y
    JMP   .and_end@33
 .and_false@32:
-   LDA   #$00
    LDY   #$40
    STA   (FP),Y
    INY
@@ -3150,7 +3122,6 @@ move_loop:
    PLA
    RTS
 .if_end@34:
-   LDA   #$00
    LDY   #$42
    STA   (FP),Y
    STA   ENCOUNTER_RESULT
@@ -3330,12 +3301,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$5E
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   CMP   ENTITY_NONE+1
+   CPX   ENTITY_NONE+1
    BNE   .thread@0
-   DEY
-   LDA   (FP),Y
    CMP   ENTITY_NONE
    BEQ   .cmp_true@165
 .thread@0:
@@ -3392,16 +3359,12 @@ move_loop:
    LDA   #$00
    LDY   #$69
    STA   (FP),Y
-   LDY   #$5F
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$6A
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@170
-   LDA   #$00
-   JMP   .cmp_end@171
-.cmp_true@170:
+   BEQ   .cmp_end@171
    LDA   #$01
 .cmp_end@171:
    INY
@@ -3437,8 +3400,7 @@ move_loop:
    LDY   #$5E
    LDA   (FP),Y
    SEC
-   INY
-   LDA   (FP),Y
+   TXA
    SBC   #$01
    LDA   #$00
    ROL
@@ -3455,16 +3417,12 @@ move_loop:
    LDA   #$00
    LDY   #$6F
    STA   (FP),Y
-   LDY   #$5F
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$70
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@173
-   LDA   #$00
-   JMP   .cmp_end@174
-.cmp_true@173:
+   BEQ   .cmp_end@174
    LDA   #$01
 .cmp_end@174:
    INY
@@ -3496,7 +3454,6 @@ move_loop:
    STA   (FP),Y
    JMP   .and_end@45
 .and_false@44:
-   LDA   #$00
    LDY   #$75
    STA   (FP),Y
    INY
@@ -3565,9 +3522,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$7B
    STA   (FP),Y
-   LDY   #$5F
-   LDA   (FP),Y
-   LDY   #$7C
+   TXA
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -3575,10 +3531,9 @@ move_loop:
    ADC   #$01
    LDY   #$7D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$7E
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3625,9 +3580,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   handle_encounter
    LDA   #$00
@@ -3689,9 +3643,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   pickup_treasure
    LDA   #$00
@@ -3753,9 +3706,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   trigger_scene_event
    LDA   #$00
@@ -3882,9 +3834,8 @@ move_loop:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$7C
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   handle_event_slot
    LDY   #$96

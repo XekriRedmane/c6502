@@ -49,15 +49,52 @@ __local_main__0	EQU	$8A
 ; call main -> if_cond
 ; call main -> not
 ; call main -> or
+; item not section=.text local=false zero=false
+; item if_cond section=.text local=false zero=false
 ; item and section=.text local=false zero=false
 ; item or section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false into=if_cond
-; item if_cond section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false into=not
-; item not section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
+
+not:
+   SUBROUTINE
+
+   LDA   __zpabi_not__l_0
+   ORA   __zpabi_not__l_1
+   ORA   __zpabi_not__l_2
+   ORA   __zpabi_not__l_3
+   ORA   __zpabi_not__l_4
+   ORA   __zpabi_not__l_5
+   ORA   __zpabi_not__l_6
+   ORA   __zpabi_not__l_7
+   BEQ   .lnot_true@0
+   LDA   #$00
+   BEQ   .lnot_end@1
+.lnot_true@0:
+   LDA   #$01
+.lnot_end@1:
+   LDX   #$00
+   RTS
+
+if_cond:
+   SUBROUTINE
+
+   LDA   __zpabi_if_cond__l_0
+   ORA   __zpabi_if_cond__l_1
+   ORA   __zpabi_if_cond__l_2
+   ORA   __zpabi_if_cond__l_3
+   ORA   __zpabi_if_cond__l_4
+   ORA   __zpabi_if_cond__l_5
+   ORA   __zpabi_if_cond__l_6
+   ORA   __zpabi_if_cond__l_7
+   BEQ   .if_end@0
+   LDX   #$00
+   LDA   #$01
+   RTS
+.if_end@0:
+   TAX
+   RTS
 
 and:
    SUBROUTINE
@@ -95,11 +132,10 @@ or:
    ORA   __zpabi_or__l2_5
    ORA   __zpabi_or__l2_6
    ORA   __zpabi_or__l2_7
-   BNE   .or_true@3
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@3:
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -112,7 +148,11 @@ main:
    STA   __zpabi_not__l_0
    STA   __zpabi_not__l_1
    STA   __zpabi_not__l_2
-   JSR   main@run0
+   STA   __zpabi_not__l_4
+   STA   __zpabi_not__l_5
+   STA   __zpabi_not__l_6
+   STA   __zpabi_not__l_7
+   JSR   not
    STX   __local_main__0
    ORA   __local_main__0
    BEQ   .if_end@5
@@ -120,11 +160,8 @@ main:
    LDA   #$01
    RTS
 .if_end@5:
-   STA   __zpabi_not__l_0
-   STA   __zpabi_not__l_1
-   STA   __zpabi_not__l_2
    STA   __zpabi_not__l_3
-   JSR   main@run0
+   JSR   not
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@6
@@ -138,7 +175,11 @@ main:
    STA   __zpabi_if_cond__l_0
    STA   __zpabi_if_cond__l_1
    STA   __zpabi_if_cond__l_2
-   JSR   main@run1
+   STA   __zpabi_if_cond__l_4
+   STA   __zpabi_if_cond__l_5
+   STA   __zpabi_if_cond__l_6
+   STA   __zpabi_if_cond__l_7
+   JSR   if_cond
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@7
@@ -148,10 +189,8 @@ main:
 .if_end@7:
    LDA   #$00
    STA   __zpabi_if_cond__l_0
-   STA   __zpabi_if_cond__l_1
-   STA   __zpabi_if_cond__l_2
    STA   __zpabi_if_cond__l_3
-   JSR   main@run1
+   JSR   if_cond
    STX   __local_main__0
    ORA   __local_main__0
    BEQ   .if_end@8
@@ -159,9 +198,6 @@ main:
    LDA   #$04
    RTS
 .if_end@8:
-   LDA   #$01
-   STA   __zpabi_and__l2_0
-   LDA   #$00
    STA   __zpabi_and__l1_0
    STA   __zpabi_and__l1_1
    STA   __zpabi_and__l1_2
@@ -170,6 +206,9 @@ main:
    STA   __zpabi_and__l1_5
    STA   __zpabi_and__l1_6
    STA   __zpabi_and__l1_7
+   LDA   #$01
+   STA   __zpabi_and__l2_0
+   LDA   #$00
    STA   __zpabi_and__l2_1
    JSR   and
    STX   __local_main__0
@@ -179,12 +218,12 @@ main:
    LDA   #$05
    RTS
 .if_end@9:
-   LDA   #$40
-   STA   __zpabi_or__l2_3
-   LDA   #$00
    STA   __zpabi_or__l2_0
    STA   __zpabi_or__l2_1
    STA   __zpabi_or__l2_2
+   LDA   #$40
+   STA   __zpabi_or__l2_3
+   LDA   #$00
    STA   __zpabi_or__l2_4
    STA   __zpabi_or__l2_5
    STA   __zpabi_or__l2_6
@@ -201,59 +240,4 @@ main:
 .if_end@10:
    LDX   #$00
    TXA
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   STA   __zpabi_if_cond__l_4
-   STA   __zpabi_if_cond__l_5
-   STA   __zpabi_if_cond__l_6
-   STA   __zpabi_if_cond__l_7
-
-if_cond:
-   SUBROUTINE
-
-   LDA   __zpabi_if_cond__l_0
-   ORA   __zpabi_if_cond__l_1
-   ORA   __zpabi_if_cond__l_2
-   ORA   __zpabi_if_cond__l_3
-   ORA   __zpabi_if_cond__l_4
-   ORA   __zpabi_if_cond__l_5
-   ORA   __zpabi_if_cond__l_6
-   ORA   __zpabi_if_cond__l_7
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
-   TAX
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   __zpabi_not__l_4
-   STA   __zpabi_not__l_5
-   STA   __zpabi_not__l_6
-   STA   __zpabi_not__l_7
-
-not:
-   SUBROUTINE
-
-   LDA   __zpabi_not__l_0
-   ORA   __zpabi_not__l_1
-   ORA   __zpabi_not__l_2
-   ORA   __zpabi_not__l_3
-   ORA   __zpabi_not__l_4
-   ORA   __zpabi_not__l_5
-   ORA   __zpabi_not__l_6
-   ORA   __zpabi_not__l_7
-   BEQ   .lnot_true@0
-   LDA   #$00
-   BEQ   .lnot_end@1
-.lnot_true@0:
-   LDA   #$01
-.lnot_end@1:
-   LDX   #$00
    RTS

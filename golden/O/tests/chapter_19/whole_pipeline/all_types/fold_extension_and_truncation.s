@@ -23,9 +23,10 @@ DPTR	EQU	$24
 ; def target_uchar_ulong_conversion params= locals= indirect=false in_cycle=false
 ; call main -> target_extend_int_to_long
 ; item target_extend_int_to_long section=.text local=false zero=false
-; item target_extend_int_to_ulong section=.text local=false zero=false
-; item target_extend_uint_to_long section=.text local=false zero=false into=target_extend_uint_to_long@tail0
-; item target_extend_uint_to_long@tail0 section=.text local=true zero=false
+; item target_extend_int_to_ulong section=.text local=false zero=false into=target_extend_int_to_ulong@tail0
+; item target_extend_int_to_ulong@tail0 section=.text local=true zero=false
+; item target_extend_uint_to_long section=.text local=false zero=false into=target_extend_uint_to_long@tail3
+; item target_extend_uint_to_long@tail3 section=.text local=true zero=false
 ; item target_extend_uint_to_ulong section=.text local=false zero=false
 ; item target_truncate_long_to_int section=.text local=false zero=false
 ; item target_truncate_long_to_uint section=.text local=false zero=false into=target_truncate_long_to_uint@tail2
@@ -63,6 +64,10 @@ target_extend_int_to_ulong:
    LDA   #$2E
    STA   HARGS+8
    LDA   #$00
+
+target_extend_int_to_ulong@tail0:
+   SUBROUTINE
+
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -71,21 +76,17 @@ target_extend_int_to_ulong:
 target_extend_uint_to_long:
    SUBROUTINE
 
-target_extend_uint_to_long@tail0:
+target_extend_uint_to_long@tail3:
    SUBROUTINE
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STA   HARGS+11
-   RTS
+   JMP   target_extend_int_to_ulong@tail0
 
 target_extend_uint_to_ulong:
    SUBROUTINE
 
-   JMP   target_extend_uint_to_long@tail0
+   JMP   target_extend_uint_to_long@tail3
 
 target_truncate_long_to_int:
    SUBROUTINE

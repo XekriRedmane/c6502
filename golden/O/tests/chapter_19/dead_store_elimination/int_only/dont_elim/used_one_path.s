@@ -58,7 +58,6 @@ main:
 .if_end@1:
    LDA   #$00
    STA   __zpabi_f__flag_0
-   STA   __zpabi_f__flag_1
    LDA   #$03
    JSR   f
    STX   __local_main__0

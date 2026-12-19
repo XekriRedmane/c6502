@@ -44,9 +44,8 @@ test_simple:
    STA   __local_test_simple__x
    LDA   #$CC
    STA   __local_test_simple__x+1
-   LDY   #$CC
-   STY   __local_test_simple__x+2
-   STY   __local_test_simple__x+3
+   STA   __local_test_simple__x+2
+   STA   __local_test_simple__x+3
    STA   __local_test_simple__x+4
    LDA   #$DC
    STA   __local_test_simple__x+5
@@ -86,9 +85,10 @@ test_nested:
    STA   __local_test_nested__x
    LDA   #$00
    STA   __local_test_nested__x+1
-   LDY   #$00
-   STY   __local_test_nested__x+2
+   STA   __local_test_nested__x+2
    STA   __local_test_nested__x+3
+   STA   __local_test_nested__x+13
+   STA   __local_test_nested__x+14
    LDA   #$FF
    STA   __local_test_nested__x+4
    LDA   #$FE
@@ -107,9 +107,6 @@ test_nested:
    STA   __local_test_nested__x+11
    LDA   #$F7
    STA   __local_test_nested__x+12
-   TYA
-   STA   __local_test_nested__x+13
-   STA   __local_test_nested__x+14
    LDX   #>__local_test_nested__x
    LDA   #<__local_test_nested__x
    JMP   validate_nested
@@ -139,10 +136,9 @@ test_nested_partial_init:
    STA   __local_test_nested_partial_init__x+9
    LDA   #$00
    STA   __local_test_nested_partial_init__x+10
-   LDY   #$00
-   STY   __local_test_nested_partial_init__x+11
-   STY   __local_test_nested_partial_init__x+12
-   STY   __local_test_nested_partial_init__x+13
+   STA   __local_test_nested_partial_init__x+11
+   STA   __local_test_nested_partial_init__x+12
+   STA   __local_test_nested_partial_init__x+13
    STA   __local_test_nested_partial_init__x+14
    LDX   #>__local_test_nested_partial_init__x
    LDA   #<__local_test_nested_partial_init__x

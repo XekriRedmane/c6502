@@ -14,26 +14,23 @@ main:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
+   STA   HARGS+8
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    LDA   #$34
    STA   HARGS+6
-   LDA   #$40
-   STA   HARGS+7
-   TYA
-   STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
    LDA   #$3E
    STA   HARGS+14
    LDA   #$40
+   STA   HARGS+7
    STA   HARGS+15
    JSR   dadd
    LDX   #$07

@@ -236,7 +236,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -672,16 +671,15 @@ f2:
    STA   (FP),Y
    LDY   #$27
    STA   (FP),Y
+   STA   HARGS+1
    LDA   #$03
    DEY
    STA   (FP),Y
+   STA   HARGS+2
    LDY   #$24
    LDA   (FP),Y
    STA   HARGS
    LDA   #$00
-   STA   HARGS+1
-   LDY   #$03
-   STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -1029,22 +1027,23 @@ f1:
    STA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   LDY   #$18
-   STA   (FP),Y
    LDA   #$64
-   LDY   #$15
+   DEY
    STA   (FP),Y
    LDY   #$17
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    LDA   g1
    ORA   g1+1
    BEQ   .lnot_true@15
-   LDA   #$00
+   TXA
    JMP   .lnot_end@16
 .lnot_true@15:
    LDA   #$01
 .lnot_end@16:
-   LDY   #$19
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1157,7 +1156,6 @@ f1:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -1428,10 +1426,7 @@ f1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
+   BEQ   .cmp_end@20
    LDA   #$01
 .cmp_end@20:
    LDY   #$54
@@ -1576,8 +1571,7 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDY   #$15
    LDA   (FP),Y
@@ -1657,7 +1651,6 @@ f0:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -1706,21 +1699,18 @@ f0:
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    LDA   #$01
    LDY   #$37
    STA   (FP),Y
    LDY   #$39
    STA   (FP),Y
+   STA   HARGS+4
    LDY   #$23
    LDA   (FP),Y
    STA   HARGS
-   LDY   #$01
-   STY   HARGS+4
-   DEY
-   STY   HARGS+5
-   TYA
-   STA   HARGS+6
-   STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+12
    LDY   #$3D
@@ -1754,9 +1744,7 @@ f0:
    BNE   .cmp_true@35
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@35
-   LDA   #$00
-   JMP   .cmp_end@36
+   BEQ   .cmp_end@36
 .cmp_true@35:
    LDA   #$01
 .cmp_end@36:

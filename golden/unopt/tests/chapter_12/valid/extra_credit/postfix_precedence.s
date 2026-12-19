@@ -52,7 +52,6 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$00
    INY
    STA   (FP),Y
@@ -60,7 +59,6 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -106,6 +104,8 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
+   SEC
    SEC
    SEC
    INY

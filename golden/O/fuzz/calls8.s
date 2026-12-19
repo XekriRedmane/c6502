@@ -639,7 +639,6 @@ f0:
    LDA   $86
    INY
    STA   (SSP),Y
-   LDA   $85
    INY
    STA   (SSP),Y
    LDA   $84

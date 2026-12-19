@@ -31,8 +31,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   CLC
    LDA   #$01
+   CLC
    INY
    STA   (FP),Y
    LDA   #$00

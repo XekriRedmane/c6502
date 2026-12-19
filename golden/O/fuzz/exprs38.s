@@ -613,6 +613,7 @@ check:
    ORA   v2+1
    BEQ   .and_false@33
    LDA   #$01
+   BNE   .and_end@34
 .and_false@33:
 .and_end@34:
    STA   __local_check__r_0

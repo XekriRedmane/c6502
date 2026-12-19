@@ -217,7 +217,6 @@ main:
    PLA
    RTS
 .if_end@2:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -310,14 +309,10 @@ main:
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@7
-   DEY
    LDA   (FP),Y
-   BNE   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
+   BEQ   .cmp_end@8
 .cmp_true@7:
    LDA   #$01
 .cmp_end@8:
@@ -378,9 +373,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1C
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDX   #$00
 
@@ -395,7 +390,7 @@ main:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1D
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -35,15 +35,12 @@ main:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$FF
-   SBC   #$00
    ASL
    LDA   #$00
    ROL
    EOR   #$01
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX

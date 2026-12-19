@@ -470,31 +470,31 @@ iris_wipe_step:
    LDA   #$00
    SBC   #$00
    STA   row_minus_x+1
-   LDA   #$00
-   STA   row_minus_y+1
    LDA   #$58
    STA   row_minus_y
    STA   row_plus_y
-   LDY   #$00
-   STY   row_plus_y+1
+   LDA   #$00
+   STA   row_minus_y+1
+   STA   row_plus_y+1
+   LDA   #$58
    CLC
    ADC   __local_iris_wipe_step__x
    STA   row_plus_x
-   TYA
+   LDA   #$00
    ADC   #$00
    STA   row_plus_x+1
    LDA   #$8C
    SEC
    SBC   __local_iris_wipe_step__x
-   PHA
-   TYA
+   TAY
+   LDA   #$00
    SBC   #$00
    TAX
    LDA   #<col_minus_x
    STA   __zpabi_div_by_7__c_0
    LDA   #>col_minus_x
    STA   __zpabi_div_by_7__c_1
-   PLA
+   TYA
    JSR   div_by_7
    LDA   #$14
    STA   col_plus_y

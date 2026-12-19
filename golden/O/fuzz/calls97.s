@@ -12,7 +12,6 @@ __zpabi_f0__py	EQU	$82
 __local_f2__l0_0	EQU	$83
 __local_main__0	EQU	$83
 __local_f2__py	EQU	$84
-__local_f3__r_3	EQU	$84
 __local_main__1	EQU	$84
 __local_f2__1	EQU	$85
 __local_f3__r_2	EQU	$85
@@ -76,7 +75,6 @@ f3:
    LDA   #$FF
 .sx_done@1:
    STA   __local_f3__r_2
-   STA   __local_f3__r_3
    LDA   g0
    STA   HARGS
    LDA   g0+1
@@ -102,7 +100,7 @@ f3:
    DEX
    BNE   .shift_loop@2
 .shift_done@3:
-   TAX
+   PHA
    LDA   __local_f3__r_0
    LDY   #$00
    STA   (__local_f3__0),Y
@@ -112,16 +110,15 @@ f3:
    LDA   __local_f3__r_2
    INY
    STA   (__local_f3__0),Y
-   LDA   __local_f3__r_3
    INY
    STA   (__local_f3__0),Y
    LDA   HARGS+6
    INY
    STA   (__local_f3__0),Y
-   TXA
+   PLA
    INY
    STA   (__local_f3__0),Y
-   LDA   #$00
+   TXA
    INY
    STA   (__local_f3__0),Y
    RTS
@@ -370,10 +367,10 @@ main:
    STA   __local_main__mbox
    LDA   #$00
    STA   __local_main__mbox+1
-   LDA   #<__local_main__mbox
-   STA   __zpabi_f0__pp_0
    LDA   #>__local_main__mbox
    STA   __zpabi_f0__pp_1
+   LDA   #<__local_main__mbox
+   STA   __zpabi_f0__pp_0
    LDA   #$5A
    STA   __zpabi_f0__py
    LDX   #$00

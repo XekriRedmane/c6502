@@ -117,10 +117,7 @@ target:
    CMP   #$01
    BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -186,7 +183,6 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    STA   globvar
    LDA   (FP),Y
    STA   globvar+1

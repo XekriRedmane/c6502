@@ -8,8 +8,7 @@ get_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
+   STA   HARGS+17
    STA   HARGS+18
    LDA   #$A2
    STA   HARGS+19
@@ -73,9 +72,7 @@ accept_params:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -107,7 +104,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@12
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -152,7 +148,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@10
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -201,7 +196,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    INY
@@ -274,9 +268,7 @@ accept_params:
    BNE   .cmp_true@11
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@11
-   LDA   #$00
-   JMP   .cmp_end@12
+   BEQ   .cmp_end@12
 .cmp_true@11:
    LDA   #$01
 .cmp_end@12:
@@ -288,7 +280,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$1C
    STA   (FP),Y
    INY
@@ -325,7 +316,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$20
    STA   (FP),Y
    INY
@@ -368,9 +358,7 @@ accept_params:
    BNE   .cmp_true@17
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@17
-   LDA   #$00
-   JMP   .cmp_end@18
+   BEQ   .cmp_end@18
 .cmp_true@17:
    LDA   #$01
 .cmp_end@18:
@@ -382,7 +370,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$24
    STA   (FP),Y
    INY
@@ -419,7 +406,6 @@ accept_params:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    INY
@@ -563,12 +549,11 @@ test_auto:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15
@@ -870,9 +855,7 @@ test_auto:
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@25
-   LDA   #$00
-   JMP   .cmp_end@26
+   BEQ   .cmp_end@26
 .cmp_true@25:
    LDA   #$01
 .cmp_end@26:
@@ -934,7 +917,6 @@ test_auto:
    DEY
    LDA   (FP),Y
    BNE   .or_true@19
-   LDA   #$00
    LDY   #$50
    STA   (FP),Y
    INY
@@ -1020,7 +1002,6 @@ test_auto:
    DEY
    LDA   (FP),Y
    BNE   .or_true@17
-   LDA   #$00
    LDY   #$5C
    STA   (FP),Y
    INY
@@ -1103,7 +1084,6 @@ test_auto:
    DEY
    LDA   (FP),Y
    BNE   .or_true@15
-   LDA   #$00
    LDY   #$68
    STA   (FP),Y
    INY
@@ -1254,9 +1234,7 @@ test_auto:
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
-   LDA   #$00
-   JMP   .cmp_end@37
+   BEQ   .cmp_end@37
 .cmp_true@36:
    LDA   #$01
 .cmp_end@37:
@@ -1300,7 +1278,6 @@ test_auto:
    DEY
    LDA   (FP),Y
    BNE   .or_true@22
-   LDA   #$00
    LDY   #$83
    STA   (FP),Y
    INY
@@ -1506,8 +1483,7 @@ test_auto:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
    LDA   #$20
    STA   HARGS+11
@@ -2168,12 +2144,11 @@ test_static:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15
@@ -2428,9 +2403,7 @@ test_static:
    BNE   .cmp_true@47
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@47
-   LDA   #$00
-   JMP   .cmp_end@48
+   BEQ   .cmp_end@48
 .cmp_true@47:
    LDA   #$01
 .cmp_end@48:
@@ -2489,7 +2462,6 @@ test_static:
    DEY
    LDA   (FP),Y
    BNE   .or_true@31
-   LDA   #$00
    LDY   #$3F
    STA   (FP),Y
    INY
@@ -2572,7 +2544,6 @@ test_static:
    DEY
    LDA   (FP),Y
    BNE   .or_true@29
-   LDA   #$00
    LDY   #$4B
    STA   (FP),Y
    INY
@@ -2647,7 +2618,6 @@ test_static:
    DEY
    LDA   (FP),Y
    BNE   .or_true@27
-   LDA   #$00
    LDY   #$57
    STA   (FP),Y
    INY
@@ -2703,7 +2673,6 @@ test_static:
    LDA   (FP),Y
    LDY   #$5B
    STA   (FP),Y
-   LDA   #<@12.stat
    LDY   #$5D
    STA   (FP),Y
    LDA   #>@12.stat
@@ -2780,9 +2749,7 @@ test_static:
    BNE   .cmp_true@58
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
-   LDA   #$00
-   JMP   .cmp_end@59
+   BEQ   .cmp_end@59
 .cmp_true@58:
    LDA   #$01
 .cmp_end@59:
@@ -2826,7 +2793,6 @@ test_static:
    DEY
    LDA   (FP),Y
    BNE   .or_true@34
-   LDA   #$00
    LDY   #$72
    STA   (FP),Y
    INY
@@ -3014,8 +2980,7 @@ test_static:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
    LDA   #$20
    STA   HARGS+11
@@ -3695,7 +3660,6 @@ main:
    RTS
 .if_end@40:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

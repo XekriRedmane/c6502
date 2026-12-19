@@ -245,11 +245,11 @@ ckd10:
    STA   HARGS+1
    JSR   mul8
    LDA   HARGS+2
-   BNE   .or_true@4
-   TAX
+   BEQ   .tail@0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
    RTS
-.or_true@4:
-   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE
@@ -374,7 +374,6 @@ check:
    BEQ   .and_false@17
    LDA   #$01
 .and_false@17:
-.and_end@18:
    CMP   __zpabi_check__v3_0
    LDA   #$00
    JSR   check@run0
@@ -392,8 +391,8 @@ check:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
-.if_end@19:
    LDA   #$00
+.if_end@19:
    CMP   __zpabi_check__v3_0
    JSR   check@run0
    BVC   .cmp_novf@13
@@ -471,6 +470,7 @@ check:
    ORA   __local_check__v0_1
    BEQ   .and_false@23
    LDA   #$01
+   BNE   .and_end@24
 .and_false@23:
 .and_end@24:
    STA   __local_check__5
@@ -494,7 +494,7 @@ check:
    CLC
    ADC   __local_check__1
    STA   __local_check__1
-   LDA   #$00
+   TXA
    ADC   __local_check__0
    ORA   __local_check__1
    BEQ   .if_end@25
@@ -506,27 +506,29 @@ check:
    CMP   __zpabi_check__v2
    LDA   __local_check__v0_1
    SBC   __local_check__6
-   LDA   #$00
+   TXA
    ROL
    STA   __zpabi_check__v4
    SEC
-   LDA   #$00
+   TXA
    SBC   __local_check__v1
    STA   __local_check__1
-   LDA   #$00
+   TXA
    SBC   #$00
+   STA   __local_check__0
+   CPX   __local_check__0
    BNE   .thread@0
    LDA   __zpabi_check__v4
    CMP   __local_check__1
    BEQ   .cmp_true@22
 .thread@0:
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@23
 .cmp_true@22:
    LDA   #$01
 .cmp_end@23:
    CMP   __local_check__v0_0
-   LDA   #$00
+   TXA
    SBC   __local_check__v0_1
    BCC   .if_end@26
    LDA   __local_check__fail_0
@@ -539,6 +541,7 @@ check:
    JSR   check@run2
    BEQ   .and_false@27
    LDA   #$01
+   BNE   .and_end@28
 .and_false@27:
 .and_end@28:
    STA   __local_check__0
@@ -548,8 +551,7 @@ check:
    STA   HARGS+1
    LDA   __local_check__0
    STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+5
    CMP   #$FF

@@ -63,13 +63,11 @@ __local_subscript_inception__4	EQU	$A9
 ; call main -> negate_subscript
 ; call main -> subscript_function_result
 ; call subscript_function_result -> get_array
-; item assign_in_index section=.text local=false zero=false into=assign_in_index@tail0
-; item assign_in_index@tail0 section=.text local=true zero=false
+; item assign_in_index section=.text local=false zero=false
 ; item static_index section=.text local=false zero=false
 ; item funcall_in_index section=.text local=false zero=false
 ; item subscript_inception section=.text local=false zero=false
 ; item check_subscript_inception section=.text local=false zero=false
-; item check_subscript_inception@run0 section=.text local=true zero=false
 ; item get_array section=.text local=false zero=false
 ; item subscript_function_result section=.text local=false zero=false
 ; item negate_subscript section=.text local=false zero=false
@@ -82,21 +80,21 @@ __local_subscript_inception__4	EQU	$A9
 assign_in_index:
    SUBROUTINE
 
-   PHA
+   TAY
    STX   __local_assign_in_index__idx_1
    LDA   #$01
    STA   __local_assign_in_index__arr
    LDA   #$00
    STA   __local_assign_in_index__arr+1
-   LDY   #$02
-   STY   __local_assign_in_index__arr+2
    STA   __local_assign_in_index__arr+3
-   INY
-   STY   __local_assign_in_index__arr+4
    STA   __local_assign_in_index__arr+5
+   LDA   #$02
+   STA   __local_assign_in_index__arr+2
+   LDA   #$03
+   STA   __local_assign_in_index__arr+4
    LDA   #>__local_assign_in_index__arr
    STA   __local_assign_in_index__3
-   PLA
+   TYA
    CLC
    ADC   #$02
    STA   __local_assign_in_index__1
@@ -136,10 +134,6 @@ assign_in_index:
    LDA   #$02
    RTS
 .if_end@1:
-
-assign_in_index@tail0:
-   SUBROUTINE
-
    LDX   #$00
    TXA
    RTS
@@ -162,12 +156,12 @@ funcall_in_index:
    STA   __local_funcall_in_index__arr
    LDA   #$00
    STA   __local_funcall_in_index__arr+1
-   LDY   #$02
-   STY   __local_funcall_in_index__arr+2
    STA   __local_funcall_in_index__arr+3
-   INY
-   STY   __local_funcall_in_index__arr+4
    STA   __local_funcall_in_index__arr+5
+   LDA   #$02
+   STA   __local_funcall_in_index__arr+2
+   LDA   #$03
+   STA   __local_funcall_in_index__arr+4
    LDA   #>__local_funcall_in_index__arr
    STA   __local_funcall_in_index__2
    JSR   static_index
@@ -220,7 +214,9 @@ funcall_in_index:
    LDA   #$04
    RTS
 .if_end@3:
-   JMP   assign_in_index@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 subscript_inception:
    SUBROUTINE
@@ -271,31 +267,31 @@ check_subscript_inception:
    STA   __local_check_subscript_inception__arr+1
    STA   __local_check_subscript_inception__arr+2
    STA   __local_check_subscript_inception__arr+3
-   LDY   #$03
-   STY   __local_check_subscript_inception__arr+4
-   LDY   #$00
-   STY   __local_check_subscript_inception__arr+5
-   STY   __local_check_subscript_inception__arr+6
+   STA   __local_check_subscript_inception__arr+5
+   STA   __local_check_subscript_inception__arr+6
    STA   __local_check_subscript_inception__arr+7
-   LDY   #$02
-   STY   __local_check_subscript_inception__arr+8
-   LDY   #$00
-   STY   __local_check_subscript_inception__arr+9
-   STY   __local_check_subscript_inception__arr+10
+   STA   __local_check_subscript_inception__arr+9
+   STA   __local_check_subscript_inception__arr+10
    STA   __local_check_subscript_inception__arr+11
-   INY
-   STY   __local_check_subscript_inception__arr+12
-   DEY
-   STY   __local_check_subscript_inception__arr+13
-   STY   __local_check_subscript_inception__arr+14
+   STA   __local_check_subscript_inception__arr+13
+   STA   __local_check_subscript_inception__arr+14
    STA   __local_check_subscript_inception__arr+15
-   INY
-   STY   __local_check_subscript_inception__indices
+   LDA   #$03
+   STA   __local_check_subscript_inception__arr+4
+   LDA   #$02
+   STA   __local_check_subscript_inception__arr+8
+   LDA   #$01
+   STA   __local_check_subscript_inception__arr+12
+   STA   __local_check_subscript_inception__indices
+   LDA   #$00
    STA   __local_check_subscript_inception__indices+1
-   INY
-   STY   __local_check_subscript_inception__indices+2
    STA   __local_check_subscript_inception__indices+3
-   JSR   check_subscript_inception@run0
+   LDA   #$02
+   STA   __local_check_subscript_inception__indices+2
+   LDA   #>__local_check_subscript_inception__indices
+   STA   __zpabi_subscript_inception__a_1
+   LDA   #<__local_check_subscript_inception__indices
+   STA   __zpabi_subscript_inception__a_0
    LDA   #$01
    STA   __zpabi_subscript_inception__b_0
    LDA   #$00
@@ -314,10 +310,8 @@ check_subscript_inception:
    LDA   #$05
    RTS
 .if_end@4:
-   JSR   check_subscript_inception@run0
    LDA   #$00
    STA   __zpabi_subscript_inception__b_0
-   STA   __zpabi_subscript_inception__b_1
    LDX   #>__local_check_subscript_inception__arr
    LDA   #<__local_check_subscript_inception__arr
    JSR   subscript_inception
@@ -332,15 +326,7 @@ check_subscript_inception:
    LDA   #$06
    RTS
 .if_end@5:
-   JMP   assign_in_index@tail0
-
-check_subscript_inception@run0:
-   SUBROUTINE
-
-   LDA   #<__local_check_subscript_inception__indices
-   STA   __zpabi_subscript_inception__a_0
-   LDA   #>__local_check_subscript_inception__indices
-   STA   __zpabi_subscript_inception__a_1
+   TXA
    RTS
 
 get_array:
@@ -379,7 +365,9 @@ subscript_function_result:
    LDA   #$07
    RTS
 .if_end@6:
-   JMP   assign_in_index@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 negate_subscript:
    SUBROUTINE
@@ -416,7 +404,9 @@ negate_subscript:
    LDA   #$08
    RTS
 .if_end@7:
-   JMP   assign_in_index@tail0
+   LDX   #$00
+   TXA
+   RTS
 
 main:
    SUBROUTINE
@@ -448,11 +438,12 @@ main:
    BNE   .tail@0
    STA   __local_main__arr
    STA   __local_main__arr+1
-   LDY   #$01
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   INY
-   STY   __local_main__arr+4
+   LDA   #$01
+   STA   __local_main__arr+2
+   LDA   #$02
+   STA   __local_main__arr+4
+   LDA   #$00
    STA   __local_main__arr+5
    LDA   #>__local_main__arr
    STA   __local_main__2

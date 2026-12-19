@@ -71,9 +71,8 @@ target_to_ulong:
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 
@@ -83,9 +82,9 @@ target_implicit:
    LDA   #$00
    STA   HARGS+8
    STA   HARGS+9
-   LDY   #$10
-   STY   HARGS+10
    STA   HARGS+11
+   LDA   #$10
+   STA   HARGS+10
    RTS
 
 main:

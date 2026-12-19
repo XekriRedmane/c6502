@@ -59,7 +59,6 @@ test_same_name_fun_and_tag:
    TXA
    RTS
 .if_end@6:
-   LDX   #$00
    LDA   #$01
    RTS
 

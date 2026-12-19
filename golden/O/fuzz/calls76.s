@@ -189,10 +189,9 @@ f3:
    STA   $80
    LDA   #>f4
    STA   $81
+   STA   DPTR+1
    LDA   #<f4
    STA   DPTR
-   LDA   #>f4
-   STA   DPTR+1
    JSR   icall
    STX   $81
    CLC
@@ -230,9 +229,8 @@ f3:
    STA   g1+3
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
    LDY   #$05
    LDA   (FP),Y
@@ -346,10 +344,9 @@ f2:
    STA   $80
    LDA   #>f4
    STA   $81
+   STA   DPTR+1
    LDA   #<f4
    STA   DPTR
-   LDA   #>f4
-   STA   DPTR+1
    JSR   icall
    LDA   #$00
    RTS
@@ -475,17 +472,18 @@ f1:
    LDA   #$01
    STA   $81
    LDA   #$00
-   STA   $80
    BEQ   .and_end@5
 .and_false@4:
    LDA   #$00
    STA   $81
-   STA   $80
 .and_end@5:
-   STA   $C8
-   STA   $C7
+   STA   $80
    LDA   $81
    STA   $C9
+   LDA   #$00
+   STA   $C8
+   AND   #$03
+   STA   $C7
    LDA   g0
    STA   $C6
    LDA   g0+1
@@ -821,15 +819,18 @@ f1:
 .jcmp_novf@19:
    BMI   .or_true@10
    LDA   #$00
+   STA   $81
    BEQ   .or_end@11
 .or_true@10:
    LDA   #$01
-.or_end@11:
-   STA   HARGS+8
+   STA   $81
    LDA   #$00
+.or_end@11:
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   LDA   $81
+   STA   HARGS+8
 
    ; epilogue
    LDY   #$01

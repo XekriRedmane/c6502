@@ -302,7 +302,6 @@ poll_inputs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -327,7 +326,6 @@ poll_inputs:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -438,7 +436,6 @@ poll_inputs:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -482,7 +479,6 @@ poll_inputs:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$2A
    STA   (FP),Y
    INY
@@ -550,10 +546,7 @@ poll_inputs:
    CMP   #$01
    BEQ   .cmp_true@10
    LDA   #$00
-   JMP   .cmp_end@11
 .cmp_true@10:
-   LDA   #$01
-.cmp_end@11:
    LDY   #$37
    STA   (FP),Y
    LDA   #$00
@@ -1005,10 +998,7 @@ reset_game:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@17
-   LDA   #$00
-   JMP   .cmp_end@18
-.cmp_true@17:
+   BEQ   .cmp_end@18
    LDA   #$01
 .cmp_end@18:
    LDY   #$1D
@@ -1110,7 +1100,6 @@ reset_game:
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
-   LDA   #$00
    LDY   #$2E
    STA   (FP),Y
    STA   TXTPAGE1
@@ -1448,34 +1437,28 @@ start_level:
    INY
    STA   (FP),Y
    STA   GUARD_PATTERNS
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$1B
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1D
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_PATTERNS_LIST+1,X
    INY
    STA   (FP),Y
    STA   GUARD_PATTERNS+1
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$1F
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$21
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_PATTERNS_LIST+2,X
    INY
    STA   (FP),Y
@@ -1655,7 +1638,6 @@ play_level:
    STA   (FP),Y
    JMP   .and_end@24
 .and_false@23:
-   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    INY
@@ -1711,7 +1693,6 @@ play_level:
    DEY
    LDA   (FP),Y
    BNE   .or_true@25
-   LDA   #$00
    LDY   #$1A
    STA   (FP),Y
    INY
@@ -1736,7 +1717,6 @@ play_level:
    STA   (FP),Y
    JMP   .and_end@22
 .and_false@21:
-   LDA   #$00
    LDY   #$1C
    STA   (FP),Y
    INY
@@ -1931,10 +1911,7 @@ level_cleared:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@38
-   LDA   #$00
-   JMP   .cmp_end@39
-.cmp_true@38:
+   BEQ   .cmp_end@39
    LDA   #$01
 .cmp_end@39:
    LDY   #$0F
@@ -2156,7 +2133,6 @@ init_game_data:
    STA   (FP),Y
    JMP   .and_end@32
 .and_false@31:
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY

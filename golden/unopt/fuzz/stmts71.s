@@ -190,7 +190,6 @@ fin0:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   g2
@@ -333,9 +332,7 @@ fin0:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -413,7 +410,6 @@ fin1:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   ga6
@@ -829,13 +825,9 @@ fin2:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -1822,7 +1814,6 @@ f14:
    SBC   #$03
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
@@ -2150,7 +2141,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -2500,7 +2490,6 @@ main:
    INY
    ORA   (FP),Y
    BNE   .or_true@5
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

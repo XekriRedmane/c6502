@@ -83,7 +83,6 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -125,7 +124,6 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    INY
@@ -166,7 +164,6 @@ test_flat_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -280,7 +277,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@19
 .and_false@18:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -322,7 +318,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@17
 .and_false@16:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    INY
@@ -363,7 +358,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@15
 .and_false@14:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -405,7 +399,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@13
 .and_false@12:
-   LDA   #$00
    LDY   #$20
    STA   (FP),Y
    INY
@@ -447,7 +440,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -489,7 +481,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$2E
    STA   (FP),Y
    INY
@@ -530,7 +521,6 @@ test_nested_static_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -728,7 +718,6 @@ test_flat_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@21
 .and_false@20:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -1124,7 +1113,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@35
 .and_false@34:
-   LDA   #$00
    LDY   #$3B
    STA   (FP),Y
    INY
@@ -1236,7 +1224,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@33
 .and_false@32:
-   LDA   #$00
    LDY   #$4E
    STA   (FP),Y
    INY
@@ -1348,7 +1335,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@31
 .and_false@30:
-   LDA   #$00
    LDY   #$61
    STA   (FP),Y
    INY
@@ -1460,7 +1446,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@29
 .and_false@28:
-   LDA   #$00
    LDY   #$74
    STA   (FP),Y
    INY
@@ -1572,7 +1557,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@27
 .and_false@26:
-   LDA   #$00
    LDY   #$87
    STA   (FP),Y
    INY
@@ -1684,7 +1668,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@25
 .and_false@24:
-   LDA   #$00
    LDY   #$9A
    STA   (FP),Y
    INY
@@ -1796,7 +1779,6 @@ test_nested_auto_with_null_byte:
    STA   (FP),Y
    JMP   .and_end@23
 .and_false@22:
-   LDA   #$00
    LDY   #$AD
    STA   (FP),Y
    INY
@@ -1910,7 +1892,6 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@41
 .and_false@40:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -1952,7 +1933,6 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@39
 .and_false@38:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    INY
@@ -1994,7 +1974,6 @@ test_flat_static_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@37
 .and_false@36:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -2062,7 +2041,6 @@ test_nested_static_without_null_byte:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDA   #<nested
    LDY   #$05
    STA   (FP),Y
    LDA   #>nested
@@ -2244,7 +2222,6 @@ test_nested_static_without_null_byte:
    INY
    ORA   (FP),Y
    BNE   .or_true@46
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -2301,7 +2278,6 @@ test_nested_static_without_null_byte:
    INY
    ORA   (FP),Y
    BNE   .or_true@44
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -2358,7 +2334,6 @@ test_nested_static_without_null_byte:
    INY
    ORA   (FP),Y
    BNE   .or_true@42
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -2444,10 +2419,9 @@ test_flat_auto_without_null_byte:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$04
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
@@ -2530,15 +2504,14 @@ test_flat_auto_without_null_byte:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$14
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$01
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -2591,7 +2564,6 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@57
 .and_false@56:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -2657,7 +2629,6 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@55
 .and_false@54:
-   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    INY
@@ -2724,7 +2695,6 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@53
 .and_false@52:
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -2791,7 +2761,6 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@51
 .and_false@50:
-   LDA   #$00
    LDY   #$3E
    STA   (FP),Y
    INY
@@ -2858,7 +2827,6 @@ test_flat_auto_without_null_byte:
    STA   (FP),Y
    JMP   .and_end@49
 .and_false@48:
-   LDA   #$00
    LDY   #$49
    STA   (FP),Y
    INY
@@ -3284,7 +3252,6 @@ test_nested_auto_without_null_byte:
    INY
    ORA   (FP),Y
    BNE   .or_true@62
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -3341,7 +3308,6 @@ test_nested_auto_without_null_byte:
    INY
    ORA   (FP),Y
    BNE   .or_true@60
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -3398,7 +3364,6 @@ test_nested_auto_without_null_byte:
    INY
    ORA   (FP),Y
    BNE   .or_true@58
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -3884,7 +3849,6 @@ main:
    RTS
 .if_end@71:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

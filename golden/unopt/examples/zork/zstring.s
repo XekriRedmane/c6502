@@ -237,10 +237,7 @@ print_zstring:
    CMP   #$01
    BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@3
 .cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -676,10 +673,7 @@ print_zstring:
    CMP   #$01
    BEQ   .cmp_true@8
    LDA   #$00
-   JMP   .cmp_end@9
 .cmp_true@8:
-   LDA   #$01
-.cmp_end@9:
    LDY   #$70
    STA   (FP),Y
    LDA   #$00
@@ -1269,9 +1263,9 @@ get_next_zchar:
    LDA   #$00
    LDY   #$14
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    LSR
+   DEY
    STA   (FP),Y
    LSR
    STA   (FP),Y
@@ -1308,10 +1302,7 @@ get_next_zchar:
    CMP   #$01
    BEQ   .cmp_true@17
    LDA   #$00
-   JMP   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
-.cmp_end@18:
    LDY   #$1E
    STA   (FP),Y
    LDA   #$00
@@ -1359,7 +1350,6 @@ get_next_zchar:
    STA   (FP),Y
    JMP   .if_end@21
 .if_else@22:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    LDA   ZCHARS+1
@@ -1376,7 +1366,6 @@ get_next_zchar:
    STA   (FP),Y
    JMP   .cond_end@24
 .cond_else@23:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

@@ -177,11 +177,10 @@ test_for_loop:
    BPL   .test_for_loop@reroll@0
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -290,26 +289,22 @@ test_derived_types:
    LDA   #<__local_test_derived_types__outer_struct
    LDY   #$00
    STA   (__local_test_derived_types__6),Y
-   LDA   #>__local_test_derived_types__outer_struct
-   INY
-   STA   (__local_test_derived_types__6),Y
-   LDA   #<__local_test_derived_types__outer_struct
-   INY
+   LDY   #$02
    STA   (__local_test_derived_types__6),Y
    LDA   #>__local_test_derived_types__outer_struct
-   INY
+   DEY
+   STA   (__local_test_derived_types__6),Y
+   LDY   #$03
    STA   (__local_test_derived_types__6),Y
    LDA   #<__local_test_derived_types__inner_struct
    LDY   #$00
    STA   (__local_test_derived_types__4),Y
-   LDA   #>__local_test_derived_types__inner_struct
-   INY
-   STA   (__local_test_derived_types__4),Y
-   LDA   #<__local_test_derived_types__inner_struct
    LDY   #$04
    STA   (__local_test_derived_types__4),Y
    LDA   #>__local_test_derived_types__inner_struct
-   INY
+   LDY   #$01
+   STA   (__local_test_derived_types__4),Y
+   LDY   #$05
    STA   (__local_test_derived_types__4),Y
    LDY   #$00
    LDA   (__local_test_derived_types__6),Y

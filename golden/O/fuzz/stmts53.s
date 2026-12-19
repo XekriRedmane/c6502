@@ -43,8 +43,8 @@ __local_mix__2	EQU	$8E
 ; item fin0@run1 section=.text local=true zero=false into=fin0@run0
 ; item fin0@run0 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@tail0@run3 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
+; item fin1@run3 section=.text local=true zero=false
 ; item fin1@run2 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f10 section=.text local=false zero=false
@@ -94,7 +94,6 @@ fin0@tail0:
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   JSR   fin0@tail0@run3
    JMP   mix
 
 fin0@run1:
@@ -133,13 +132,6 @@ mix:
    STA   acc+1
    RTS
 
-fin0@tail0@run3:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   RTS
-
 fin1:
    SUBROUTINE
 
@@ -153,7 +145,7 @@ fin1:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   JSR   fin0@tail0@run3
+   JSR   fin1@run3
    LDA   __local_fin1__0
    JSR   fin1@run2
    LDA   z6
@@ -165,7 +157,7 @@ fin1:
    LDA   #$FF
 .sx_done@3:
    STA   __zpabi_mix__v_1
-   JSR   fin0@tail0@run3
+   JSR   fin1@run3
    LDA   __local_fin1__0
    STA   __zpabi_mix__v_0
    JSR   mix
@@ -176,7 +168,7 @@ fin1:
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
-   JSR   fin0@tail0@run3
+   JSR   fin1@run3
    LDA   ga7
    STA   __zpabi_mix__v_0
    LDA   ga7+1
@@ -188,12 +180,19 @@ fin1:
 .sx_neg@6:
    LDA   #$FF
 .sx_done@7:
-   JSR   fin0@tail0@run3
+   JSR   fin1@run3
    LDA   ga7+2
    STA   __zpabi_mix__v_0
    LDA   ga7+3
    STA   __zpabi_mix__v_1
    JMP   mix
+
+fin1@run3:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
+   RTS
 
 fin1@run2:
    SUBROUTINE
@@ -211,7 +210,7 @@ fin2:
 .sx_neg@8:
    LDA   #$FF
 .sx_done@9:
-   JSR   fin0@tail0@run3
+   JSR   fin1@run3
    LDA   ga7+4
    STA   __zpabi_mix__v_0
    LDA   ga7+5
@@ -223,7 +222,7 @@ fin2:
 .sx_neg@10:
    LDA   #$FF
 .sx_done@11:
-   JSR   fin0@tail0@run3
+   JSR   fin1@run3
    LDA   ga7+6
    STA   __zpabi_mix__v_0
    LDA   ga7+7
@@ -438,8 +437,7 @@ main:
    BNE   .switch@7_break
    LDA   gs8+3
    STA   ga7+4
-   LDA   #$00
-   STA   ga7+5
+   STX   ga7+5
 .case@9:
 .switch@7_break:
    LDA   g1

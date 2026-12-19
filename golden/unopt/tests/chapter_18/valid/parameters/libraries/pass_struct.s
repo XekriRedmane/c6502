@@ -118,7 +118,6 @@ validate_struct_param:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY

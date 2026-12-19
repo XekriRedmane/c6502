@@ -235,9 +235,7 @@ main:
    BNE   .cmp_true@2
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
+   BEQ   .cmp_end@3
 .cmp_true@2:
    LDA   #$01
 .cmp_end@3:
@@ -300,7 +298,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@1
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -649,9 +646,7 @@ main:
    BNE   .cmp_true@10
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@10
-   LDA   #$00
-   JMP   .cmp_end@11
+   BEQ   .cmp_end@11
 .cmp_true@10:
    LDA   #$01
 .cmp_end@11:
@@ -714,7 +709,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@7
-   LDA   #$00
    LDY   #$5B
    STA   (FP),Y
    INY
@@ -799,7 +793,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@5
-   LDA   #$00
    LDY   #$67
    STA   (FP),Y
    INY
@@ -1025,9 +1018,7 @@ main:
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@22
-   LDA   #$00
-   JMP   .cmp_end@23
+   BEQ   .cmp_end@23
 .cmp_true@22:
    LDA   #$01
 .cmp_end@23:
@@ -1115,7 +1106,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    LDY   #$8F
    STA   (FP),Y
    INY
@@ -1160,7 +1150,6 @@ main:
    RTS
 .if_end@13:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

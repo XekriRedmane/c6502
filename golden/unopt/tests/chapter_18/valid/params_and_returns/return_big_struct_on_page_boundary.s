@@ -61,7 +61,6 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #<on_page_boundary
@@ -798,7 +797,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

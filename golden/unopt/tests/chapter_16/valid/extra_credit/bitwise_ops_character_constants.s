@@ -110,6 +110,7 @@ main:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@15
+   LDA   (FP),Y
    CMP   #$0F
    BNE   .cmp_true@17
    LDA   #$00
@@ -155,7 +156,7 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
+   LDA   #$00
 
    ; epilogue
    PHA

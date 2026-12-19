@@ -37,7 +37,6 @@ target:
    BEQ   .switch@0_break
    CMP   #$02
    BNE   .default@3
-   LDX   #$00
    LDA   #$0A
    JSR   callee
    JMP   .switch@0_break

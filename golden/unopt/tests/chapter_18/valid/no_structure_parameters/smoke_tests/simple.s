@@ -160,7 +160,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -292,7 +291,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -337,7 +335,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -372,7 +372,8 @@ f1:
    STA   $80
    EOR   #$FF
    STA   $C5
-   LDA   #$FF
+   TXA
+   EOR   #$FF
    STA   $C4
    STA   $C3
    STA   $C2

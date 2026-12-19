@@ -44,18 +44,20 @@ target:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
+   BEQ   .and_false@2
    LDA   #$00
+.and_false@2:
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$08
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDA   #$01
    CLC
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    ADC   #$00
@@ -129,7 +131,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

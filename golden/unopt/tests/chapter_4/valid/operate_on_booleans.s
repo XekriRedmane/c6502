@@ -30,7 +30,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
+   EOR   #$FF
    INY
    STA   (FP),Y
    INY
@@ -49,7 +49,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
    SBC   #$FF
    INY
@@ -59,7 +58,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA

@@ -239,7 +239,6 @@ f3:
    BEQ   .and_false@1
    LDA   #$01
 .and_false@1:
-.and_end@2:
    STA   __local_f3__10
    LDY   #$00
    LDA   (__local_f3__pp),Y
@@ -254,7 +253,6 @@ f3:
    BEQ   .and_false@3
    LDA   #$01
 .and_false@3:
-.and_end@4:
    CLC
    ADC   __local_f3__3
    TAX
@@ -264,9 +262,7 @@ f3:
    TXA
    DEY
    STA   (__local_f3__pp),Y
-   LDA   (__local_f3__pp),Y
    STA   __local_f3__r
-   LDA   (__local_f3__pp),Y
    STA   __local_f3__6
    INY
    LDA   (__local_f3__pp),Y
@@ -964,11 +960,10 @@ f0:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod64
    LDA   HARGS+24

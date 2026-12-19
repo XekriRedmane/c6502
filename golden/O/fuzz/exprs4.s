@@ -177,11 +177,12 @@ ckd10:
    CMP   #$01
    BNE   .or_true@4
    LDA   __local_ckd10__1
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -307,8 +308,7 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@14:
-   LDA   __local_check__v2
-   CMP   #$01
+   CPY   #$01
    BEQ   .if_end@15
    LDA   __local_check__fail_0
    ORA   #$08

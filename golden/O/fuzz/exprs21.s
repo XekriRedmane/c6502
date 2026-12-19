@@ -45,7 +45,6 @@ __local_ckd__v0	EQU	$91
 __local_check__v3	EQU	$92
 __local_ckd10__0	EQU	$93
 __local_ckd8__0	EQU	$93
-__local_ckd9__v3	EQU	$93
 __local_ckd10__1	EQU	$94
 __local_ckd11__0	EQU	$94
 __local_ckd8__1	EQU	$94
@@ -126,7 +125,6 @@ ckd8@tail0:
 ckd9:
    SUBROUTINE
 
-   STY   __local_ckd9__v3
    LDA   __zpabi_ckd9__v1_0
    STA   HARGS
    LDA   __zpabi_ckd9__v1_1
@@ -137,19 +135,17 @@ ckd9:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+9
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   STA   HARGS+9
    STA   HARGS+10
-   LDA   __local_ckd9__v3
-   STA   HARGS+8
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
-   STY   HARGS+15
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   STY   HARGS+8
    JSR   mul64
    SEC
    LDA   HARGS+17
@@ -328,8 +324,10 @@ check:
    BNE   .thread@0
    LDA   HARGS+4
    CMP   __local_check__fail_0
-   BEQ   .vthread@0
+   BEQ   .cmp_true@6
 .thread@0:
+   BNE   .vthread@0
+.cmp_true@6:
 .vthread@0:
    LDA   #$00
    STA   __local_check__fail_0

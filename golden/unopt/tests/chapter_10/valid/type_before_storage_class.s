@@ -44,10 +44,9 @@ main:
    ADC   bar
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   bar+1
-   LDY   #$04
+   INY
    STA   (FP),Y
    TAX
    DEY

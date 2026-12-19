@@ -37,9 +37,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0C
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDA   #$01
    LDY   #$05
@@ -60,10 +60,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1E
-   STA   (FP),Y
-   LDY   #$20
-   STA   (FP),Y
    LDA   #$64
    LDY   #$15
    STA   (FP),Y
@@ -71,16 +67,22 @@ main:
    STA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
-   SEC
    LDA   #$00
-   LDY   #$21
+   DEY
    STA   (FP),Y
+   LDY   #$20
+   STA   (FP),Y
+   SEC
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
    INY
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   SEC
    SEC
    INY
    STA   (FP),Y

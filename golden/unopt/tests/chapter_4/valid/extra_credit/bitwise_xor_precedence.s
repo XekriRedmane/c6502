@@ -29,11 +29,9 @@ main:
    LDA   #$00
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$05

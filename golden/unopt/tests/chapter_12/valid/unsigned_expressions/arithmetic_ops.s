@@ -583,12 +583,11 @@ division_by_literal:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   udivmod64
    LDA   HARGS+16
@@ -999,6 +998,7 @@ main:
    PLA
    RTS
 .if_end@0:
+   STA   ul_a
    LDA   #$80
    STA   ul_a+1
    LDA   #$FF
@@ -1009,7 +1009,6 @@ main:
    LDA   #$03
    STA   ul_b+1
    LDA   #$00
-   STA   ul_a
    STA   ul_a+4
    STA   ul_a+5
    STA   ul_a+6
@@ -1071,12 +1070,12 @@ main:
    PLA
    RTS
 .if_end@1:
+   STA   ui_a
    LDA   #$40
    STA   ui_a+1
    LDA   #$03
    STA   ui_b
    LDA   #$00
-   STA   ui_a
    STA   ui_a+2
    STA   ui_a+3
    STA   ui_b+1
@@ -1449,7 +1448,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -72,7 +72,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -108,7 +107,6 @@ main:
    PLA
    RTS
 .if_end@2:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -137,10 +135,7 @@ main:
    STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$15
@@ -363,7 +358,6 @@ main:
    PLA
    RTS
 .if_end@13:
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY
@@ -469,7 +463,6 @@ main:
    RTS
 .if_end@15:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -483,18 +483,15 @@ get_nonstack_var:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$17
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   LOCAL_ZVARS+1,X
    INY
    STA   (FP),Y
@@ -1036,9 +1033,8 @@ var_get:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   push
    LDY   #$08
@@ -1088,7 +1084,6 @@ var_get:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1494,7 +1489,6 @@ get_var_content:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1539,7 +1533,6 @@ get_var_content:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1614,10 +1607,7 @@ return_value:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
-.cmp_true@13:
+   BEQ   .cmp_end@14
    LDA   #$01
 .cmp_end@14:
    LDY   #$07
@@ -1688,16 +1678,14 @@ return_value:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
+   TXA
    LDY   #$18
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
+   TXA
+   INY
    STA   (FP),Y
    LDY   #$0E
    LDA   (FP),Y
@@ -1748,10 +1736,7 @@ return_value:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
-.cmp_true@15:
+   BEQ   .cmp_end@16
    LDA   #$01
 .cmp_end@16:
    LDY   #$25
@@ -1806,15 +1791,14 @@ return_value:
    LDA   #$00
    DEY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    LDY   #$33
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    DEY
-   LDA   (FP),Y
+   ORA   (FP),Y
    LDY   #$35
    STA   (FP),Y
    LDY   #$32
@@ -2427,10 +2411,7 @@ branch:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@21
-   LDA   #$00
-   JMP   .cmp_end@22
-.cmp_true@21:
+   BEQ   .cmp_end@22
    LDA   #$01
 .cmp_end@22:
    LDY   #$07
@@ -2731,10 +2712,7 @@ branch:
    BEQ   .cmp_true@30
 .thread@2:
    LDA   #$00
-   JMP   .cmp_end@31
 .cmp_true@30:
-   LDA   #$01
-.cmp_end@31:
    LDY   #$41
    STA   (FP),Y
    LDA   #$00
@@ -3148,10 +3126,7 @@ instr_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
-   LDA   #$00
-   JMP   .cmp_end@37
-.cmp_true@36:
+   BEQ   .cmp_end@37
    LDA   #$01
 .cmp_end@37:
    LDY   #$39
@@ -3201,18 +3176,15 @@ instr_call:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
+   TXA
    LDY   #$46
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$48
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   LOCAL_ZVARS+1,X
    INY
    STA   (FP),Y
@@ -3327,10 +3299,7 @@ instr_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@38
-   LDA   #$00
-   JMP   .cmp_end@39
-.cmp_true@38:
+   BEQ   .cmp_end@39
    LDA   #$01
 .cmp_end@39:
    LDY   #$62
@@ -3381,10 +3350,7 @@ instr_call:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@40
-   LDA   #$00
-   JMP   .cmp_end@41
-.cmp_true@40:
+   BEQ   .cmp_end@41
    LDA   #$01
 .cmp_end@41:
    LDY   #$6E
@@ -3619,10 +3585,9 @@ inc_var:
    ADC   #$01
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
@@ -3735,10 +3700,9 @@ dec_var:
    SBC   #$01
    LDY   #$07
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    SBC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
@@ -3848,10 +3812,7 @@ do_0op:
    CMP   #$01
    BEQ   .cmp_true@44
    LDA   #$00
-   JMP   .cmp_end@45
 .cmp_true@44:
-   LDA   #$01
-.cmp_end@45:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -4119,8 +4080,7 @@ do_0op:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$1C
-   LDA   (FP),Y
+   TXA
    JMP   .xjump@0
 .case@13:
    JSR   pop
@@ -4220,10 +4180,7 @@ do_1op:
    CMP   #$01
    BEQ   .cmp_true@68
    LDA   #$00
-   JMP   .cmp_end@69
 .cmp_true@68:
-   LDA   #$01
-.cmp_end@69:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -4681,8 +4638,7 @@ do_1op:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$31
-   LDA   (FP),Y
+   TXA
 .xjump@1:
    LDY   #$02
    STA   (SSP),Y
@@ -4789,10 +4745,7 @@ do_2op:
    CMP   #$01
    BEQ   .cmp_true@99
    LDA   #$00
-   JMP   .cmp_end@100
 .cmp_true@99:
-   LDA   #$01
-.cmp_end@100:
    LDY   #$0B
    STA   (FP),Y
    LDA   #$00
@@ -5344,10 +5297,7 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@154
-   LDA   #$00
-   JMP   .cmp_end@155
-.cmp_true@154:
+   BEQ   .cmp_end@155
    LDA   #$01
 .cmp_end@155:
    LDY   #$4E
@@ -5366,7 +5316,6 @@ do_2op:
    STA   (FP),Y
    JMP   .and_end@24
 .and_false@23:
-   LDA   #$00
    LDY   #$50
    STA   (FP),Y
    INY
@@ -5440,10 +5389,7 @@ do_2op:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@161
-   LDA   #$00
-   JMP   .cmp_end@162
-.cmp_true@161:
+   BEQ   .cmp_end@162
    LDA   #$01
 .cmp_end@162:
    LDY   #$5C
@@ -5462,7 +5408,6 @@ do_2op:
    STA   (FP),Y
    JMP   .and_end@27
 .and_false@26:
-   LDA   #$00
    LDY   #$5E
    STA   (FP),Y
    INY
@@ -5643,9 +5588,8 @@ do_2op:
    LDA   (FP),Y
    LDY   #$77
    CMP   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$78
+   TXA
+   INY
    SBC   (FP),Y
    BVC   .cmp_novf@168
    EOR   #$80
@@ -5926,8 +5870,7 @@ do_2op:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$94
-   LDA   (FP),Y
+   TXA
    JMP   .xjump@3
 .case@50:
    LDY   #$03
@@ -6138,10 +6081,7 @@ do_var:
    CMP   #$01
    BEQ   .cmp_true@175
    LDA   #$00
-   JMP   .cmp_end@176
 .cmp_true@175:
-   LDA   #$01
-.cmp_end@176:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -6573,9 +6513,8 @@ do_var:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$03
+   TXA
+   INY
    STA   (SSP),Y
    JSR   var_put
    JMP   .switch@60_break

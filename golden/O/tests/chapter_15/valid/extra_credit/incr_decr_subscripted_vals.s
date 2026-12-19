@@ -32,39 +32,39 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$02
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   INY
-   STY   __local_main__arr+4
    STA   __local_main__arr+5
-   INY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
-   INY
-   STY   __local_main__arr+8
    STA   __local_main__arr+9
-   INY
-   STY   __local_main__arr+10
    STA   __local_main__arr+11
-   INY
-   STY   __local_main__arr+12
    STA   __local_main__arr+13
-   INY
-   STY   __local_main__arr+14
    STA   __local_main__arr+15
-   INY
-   STY   __local_main__arr+16
    STA   __local_main__arr+17
-   INY
-   STY   __local_main__arr+18
    STA   __local_main__arr+19
-   INY
-   STY   __local_main__arr+20
    STA   __local_main__arr+21
-   INY
-   STY   __local_main__arr+22
    STA   __local_main__arr+23
+   LDA   #$02
+   STA   __local_main__arr+2
+   LDA   #$03
+   STA   __local_main__arr+4
+   LDA   #$04
+   STA   __local_main__arr+6
+   LDA   #$05
+   STA   __local_main__arr+8
+   LDA   #$06
+   STA   __local_main__arr+10
+   LDA   #$07
+   STA   __local_main__arr+12
+   LDA   #$08
+   STA   __local_main__arr+14
+   LDA   #$09
+   STA   __local_main__arr+16
+   LDA   #$0A
+   STA   __local_main__arr+18
+   LDA   #$0B
+   STA   __local_main__arr+20
+   LDA   #$0C
+   STA   __local_main__arr+22
    LDA   #>__local_main__arr
    STA   __local_main__5
    LDA   i

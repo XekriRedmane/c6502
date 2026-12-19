@@ -245,7 +245,6 @@ f1:
    TXA
    DEY
    STA   (__zpabi_f1__pp_0),Y
-   LDA   (__zpabi_f1__pp_0),Y
    STA   __local_f1__2
    CMP   __local_f1__p2_0
    PLA
@@ -307,9 +306,9 @@ f0:
 .shift_done@3:
    LDA   #$02
    CMP   $80
-   LDA   #$00
+   TXA
    SBC   $81
-   LDA   #$00
+   TXA
    ROL
    STA   $C0
    LDA   #$01

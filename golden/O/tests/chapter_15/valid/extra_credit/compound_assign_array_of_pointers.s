@@ -22,47 +22,47 @@ main:
    STA   __local_main__array1
    LDA   #$00
    STA   __local_main__array1+1
-   LDY   #$0B
-   STY   __local_main__array1+2
    STA   __local_main__array1+3
-   INY
-   STY   __local_main__array1+4
    STA   __local_main__array1+5
-   INY
-   STY   __local_main__array1+6
    STA   __local_main__array1+7
-   LDY   #$14
-   STY   __local_main__nested_array
    STA   __local_main__nested_array+1
-   INY
-   STY   __local_main__nested_array+2
    STA   __local_main__nested_array+3
-   INY
-   STY   __local_main__nested_array+4
    STA   __local_main__nested_array+5
-   INY
-   STY   __local_main__nested_array+6
    STA   __local_main__nested_array+7
-   LDY   #$1E
-   STY   __local_main__nested_array+8
    STA   __local_main__nested_array+9
-   INY
-   STY   __local_main__nested_array+10
    STA   __local_main__nested_array+11
-   INY
-   STY   __local_main__nested_array+12
    STA   __local_main__nested_array+13
-   INY
-   STY   __local_main__nested_array+14
    STA   __local_main__nested_array+15
-   LDA   #<__local_main__array1
-   STA   @0.array_of_pointers
+   LDA   #$0B
+   STA   __local_main__array1+2
+   LDA   #$0C
+   STA   __local_main__array1+4
+   LDA   #$0D
+   STA   __local_main__array1+6
+   LDA   #$14
+   STA   __local_main__nested_array
+   LDA   #$15
+   STA   __local_main__nested_array+2
+   LDA   #$16
+   STA   __local_main__nested_array+4
+   LDA   #$17
+   STA   __local_main__nested_array+6
+   LDA   #$1E
+   STA   __local_main__nested_array+8
+   LDA   #$1F
+   STA   __local_main__nested_array+10
+   LDA   #$20
+   STA   __local_main__nested_array+12
+   LDA   #$21
+   STA   __local_main__nested_array+14
    LDA   #>__local_main__array1
    STA   @0.array_of_pointers+1
-   LDA   #<__local_main__nested_array
-   STA   @0.array_of_pointers+2
+   LDA   #<__local_main__array1
+   STA   @0.array_of_pointers
    LDA   #>__local_main__nested_array
    STA   @0.array_of_pointers+3
+   LDA   #<__local_main__nested_array
+   STA   @0.array_of_pointers+2
    LDA   #<(__local_main__nested_array+8)
    STA   @0.array_of_pointers+4
    LDA   #>(__local_main__nested_array+8)

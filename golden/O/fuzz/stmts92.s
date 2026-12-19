@@ -14,6 +14,7 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__2	EQU	$88
 __local_main__l21	EQU	$8A
 __local_main__4	EQU	$8B
+__local_f11__1	EQU	$8D
 __local_f11__l17	EQU	$8E
 __local_f11__l16	EQU	$8F
 __local_f11__2	EQU	$90
@@ -298,12 +299,17 @@ f11:
    STA   __local_f11__l18+4
    LDA   __local_f11__l16
    LDA   __local_f11__2
-   LDA   #$04
+   CLC
+   ADC   #$05
    STA   __local_f11__l16
    LDA   #$00
    STA   __local_f11__2
    LDA   __local_f11__l17
-   LDA   #$80
+   ASL
+   ASL
+   ASL
+   ASL
+   ASL
    STA   __local_f11__l17
    ORA   __local_f11__p12_0
    STA   __zpabi_mix__v_0
@@ -325,23 +331,38 @@ f11:
    LDA   #$00
    STA   ga4+9
    STA   ga4+10
-   STA   ga4+11
-   STA   ga4+12
-   STA   ga4+13
-   STA   ga4+14
+   STA   __local_f11__l16
+   STA   __local_f11__l17
+   STA   __local_f11__1
    BEQ   .cond_end@6
 .cond_else@5:
    LDX   z3
-   LDY   #$05
-.f11@reroll@0:
-   LDA   z3+1,Y
-   STA   ga4+9,Y
-   DEY
-   BPL   .f11@reroll@0
+   LDA   z3+1
+   STA   ga4+9
+   LDA   z3+2
+   STA   ga4+10
+   LDA   z3+3
+   STA   __local_f11__2
+   LDA   z3+4
+   STA   __local_f11__l16
+   LDA   z3+5
+   STA   __local_f11__l17
+   LDA   z3+6
+   STA   __local_f11__1
    LDA   z3+7
 .cond_end@6:
    AND   #$03
+   TAY
    STX   ga4+8
+   LDA   __local_f11__2
+   STA   ga4+11
+   LDA   __local_f11__l16
+   STA   ga4+12
+   LDA   __local_f11__l17
+   STA   ga4+13
+   LDA   __local_f11__1
+   STA   ga4+14
+   TYA
    EOR   #$02
    SEC
    SBC   #$02
@@ -414,6 +435,7 @@ main:
    STA   __local_main__4
    LDA   #$01
    STA   z3
+   STA   HARGS
    LDA   #$00
    STA   z3+1
    STA   z3+2
@@ -422,26 +444,22 @@ main:
    STA   z3+5
    STA   z3+6
    STA   z3+7
-   LDY   #$01
-   STY   HARGS
-   DEY
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$05
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$05
+   STA   HARGS+8
    JSR   mul64
    LDX   #$07
 .main@reroll@0:

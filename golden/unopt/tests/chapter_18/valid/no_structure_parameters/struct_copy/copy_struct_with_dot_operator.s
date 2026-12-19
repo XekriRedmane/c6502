@@ -97,7 +97,6 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    CLC
@@ -127,7 +126,6 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$15
@@ -157,7 +155,6 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$15
@@ -187,7 +184,6 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$15
@@ -217,7 +213,6 @@ test_copy_from_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$15
@@ -451,7 +446,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$4E
    STA   (FP),Y
    INY
@@ -538,7 +532,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$5B
    STA   (FP),Y
    INY
@@ -626,7 +619,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$68
    STA   (FP),Y
    INY
@@ -714,7 +706,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$75
    STA   (FP),Y
    INY
@@ -857,7 +848,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@17
-   LDA   #$00
    LDY   #$89
    STA   (FP),Y
    INY
@@ -924,7 +914,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@15
-   LDA   #$00
    LDY   #$94
    STA   (FP),Y
    INY
@@ -990,7 +979,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$9F
    STA   (FP),Y
    INY
@@ -1057,7 +1045,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    LDY   #$AA
    STA   (FP),Y
    INY
@@ -1124,7 +1111,6 @@ test_copy_from_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@9
-   LDA   #$00
    LDY   #$B5
    STA   (FP),Y
    INY
@@ -1226,7 +1212,6 @@ test_copy_to_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    CLC
@@ -1510,7 +1495,6 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@26
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -1605,7 +1589,6 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@24
-   LDA   #$00
    LDY   #$44
    STA   (FP),Y
    INY
@@ -1701,7 +1684,6 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@22
-   LDA   #$00
    LDY   #$53
    STA   (FP),Y
    INY
@@ -1797,7 +1779,6 @@ test_copy_to_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@20
-   LDA   #$00
    LDY   #$62
    STA   (FP),Y
    INY
@@ -1895,7 +1876,6 @@ test_copy_to_member:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@29
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1997,7 +1977,6 @@ test_copy_from_nested_member:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    CLC
@@ -2388,7 +2367,6 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@38
-   LDA   #$00
    LDY   #$4A
    STA   (FP),Y
    INY
@@ -2483,7 +2461,6 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@36
-   LDA   #$00
    LDY   #$59
    STA   (FP),Y
    INY
@@ -2579,7 +2556,6 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@34
-   LDA   #$00
    LDY   #$68
    STA   (FP),Y
    INY
@@ -2675,7 +2651,6 @@ test_copy_from_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@32
-   LDA   #$00
    LDY   #$77
    STA   (FP),Y
    INY
@@ -2997,7 +2972,6 @@ test_copy_to_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@47
-   LDA   #$00
    LDY   #$26
    STA   (FP),Y
    INY
@@ -3084,7 +3058,6 @@ test_copy_to_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@45
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -3172,7 +3145,6 @@ test_copy_to_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@43
-   LDA   #$00
    LDY   #$40
    STA   (FP),Y
    INY
@@ -3260,7 +3232,6 @@ test_copy_to_nested_member:
    DEY
    LDA   (FP),Y
    BNE   .or_true@41
-   LDA   #$00
    LDY   #$4D
    STA   (FP),Y
    INY
@@ -3364,7 +3335,6 @@ test_copy_to_nested_member:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@50
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -4015,9 +3985,7 @@ test_copy_from_conditional:
    BNE   .cmp_true@117
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@117
-   LDA   #$00
-   JMP   .cmp_end@118
+   BEQ   .cmp_end@118
 .cmp_true@117:
    LDA   #$01
 .cmp_end@118:
@@ -4087,7 +4055,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@62
-   LDA   #$00
    LDY   #$61
    STA   (FP),Y
    INY
@@ -4174,7 +4141,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@60
-   LDA   #$00
    LDY   #$6E
    STA   (FP),Y
    INY
@@ -4262,7 +4228,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@58
-   LDA   #$00
    LDY   #$7B
    STA   (FP),Y
    INY
@@ -4350,7 +4315,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@56
-   LDA   #$00
    LDY   #$88
    STA   (FP),Y
    INY
@@ -4631,7 +4595,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@73
-   LDA   #$00
    LDY   #$AA
    STA   (FP),Y
    INY
@@ -4718,7 +4681,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@71
-   LDA   #$00
    LDY   #$B7
    STA   (FP),Y
    INY
@@ -4806,7 +4768,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@69
-   LDA   #$00
    LDY   #$C4
    STA   (FP),Y
    INY
@@ -4894,7 +4855,6 @@ test_copy_from_conditional:
    DEY
    LDA   (FP),Y
    BNE   .or_true@67
-   LDA   #$00
    LDY   #$D1
    STA   (FP),Y
    INY
@@ -5359,7 +5319,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@83
-   LDA   #$00
    LDY   #$41
    STA   (FP),Y
    INY
@@ -5443,7 +5402,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@81
-   LDA   #$00
    LDY   #$4E
    STA   (FP),Y
    INY
@@ -5528,7 +5486,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@79
-   LDA   #$00
    LDY   #$5B
    STA   (FP),Y
    INY
@@ -5613,7 +5570,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@77
-   LDA   #$00
    LDY   #$68
    STA   (FP),Y
    INY
@@ -5766,7 +5722,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@96
-   LDA   #$00
    LDY   #$7C
    STA   (FP),Y
    INY
@@ -5850,7 +5805,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@94
-   LDA   #$00
    LDY   #$89
    STA   (FP),Y
    INY
@@ -5935,7 +5889,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@92
-   LDA   #$00
    LDY   #$96
    STA   (FP),Y
    INY
@@ -6020,7 +5973,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@90
-   LDA   #$00
    LDY   #$A3
    STA   (FP),Y
    INY
@@ -6105,7 +6057,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@88
-   LDA   #$00
    LDY   #$B0
    STA   (FP),Y
    INY
@@ -6190,7 +6141,6 @@ test_copy_from_assignment:
    DEY
    LDA   (FP),Y
    BNE   .or_true@86
-   LDA   #$00
    LDY   #$BD
    STA   (FP),Y
    INY
@@ -6590,7 +6540,6 @@ main:
    RTS
 .if_end@104:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

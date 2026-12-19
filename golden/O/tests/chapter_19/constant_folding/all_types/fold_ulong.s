@@ -27,8 +27,7 @@ DPTR	EQU	$24
 ; item target_add@tail0 section=.text local=true zero=false
 ; item target_sub section=.text local=false zero=false into=target_sub@tail2
 ; item target_sub@tail2 section=.text local=true zero=false
-; item target_mult section=.text local=false zero=false into=target_mult@tail4
-; item target_mult@tail4 section=.text local=true zero=false
+; item target_mult section=.text local=false zero=false
 ; item target_div section=.text local=false zero=false
 ; item target_rem section=.text local=false zero=false
 ; item target_complement section=.text local=false zero=false
@@ -82,23 +81,14 @@ target_mult:
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-
-target_mult@tail4:
-   SUBROUTINE
-
-   STY   HARGS+9
-   STY   HARGS+10
-   STA   HARGS+11
-   RTS
+   JMP   target_add@tail0
 
 target_div:
    SUBROUTINE
 
    LDA   #$99
    STA   HARGS+8
-   LDY   #$99
-   JMP   target_mult@tail4
+   JMP   target_add@tail0
 
 target_rem:
    SUBROUTINE

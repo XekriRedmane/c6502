@@ -19,12 +19,12 @@ main:
    BNE   .jcmp_skip@2
    LDA   ui
    CMP   #$A0
-   BEQ   .if_end@0
+   BEQ   .jcmp_skip@5
 .jcmp_skip@2:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@0:
+.jcmp_skip@5:
    LDX   #$00
    LDA   #$02
    RTS

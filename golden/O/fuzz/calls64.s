@@ -180,6 +180,7 @@ f5:
    ORA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
+   BNE   .and_end@1
 .and_false@0:
 .and_end@1:
    STA   __local_f5__1
@@ -510,13 +511,12 @@ f0:
    LDA   #$01
 .or_end@11:
    STA   __local_f0__5
-   LDA   #$00
-   CMP   __local_f0__p0_1
+   CPX   __local_f0__p0_1
    BNE   .cmp_true@6
    LDA   g0
    CMP   __local_f0__p0_0
    BNE   .cmp_true@6
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -543,15 +543,15 @@ f0:
    STA   (__zpabi_f0__pp_0),Y
    TXA
    CMP   __local_f0__5
-   BEQ   .vthread@0
-   CLC
+   BNE   .cmp_end@11
+   SEC
    PLA
    TAY
    PLA
    TAX
    RTS
-.vthread@0:
-   SEC
+.cmp_end@11:
+   CLC
    PLA
    TAY
    PLA

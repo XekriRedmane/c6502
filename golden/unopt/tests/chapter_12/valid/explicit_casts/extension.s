@@ -507,7 +507,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$05
    STA   (FP),Y

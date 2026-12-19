@@ -123,12 +123,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$18
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -146,8 +145,7 @@ main:
    STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
-   LDY   #$FF
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
@@ -196,13 +194,12 @@ main:
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDA   #$FA
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$23
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FA
+   LDY   #$21
    STA   (FP),Y
    LDY   #$1E
    LDA   (FP),Y
@@ -283,13 +280,12 @@ main:
    STA   (FP),Y
    LDY   #$2E
    STA   (FP),Y
-   LDA   #$FA
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$2F
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FA
+   LDY   #$2D
    STA   (FP),Y
    LDY   #$2A
    LDA   (FP),Y
@@ -347,7 +343,6 @@ main:
    PLA
    RTS
 .if_end@1:
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -408,10 +403,7 @@ main:
    BEQ   .cmp_true@14
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@15
 .cmp_true@14:
-   LDA   #$01
-.cmp_end@15:
    LDY   #$3B
    STA   (FP),Y
    LDA   #$00
@@ -449,7 +441,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$3F
    STA   (FP),Y
    INY
@@ -823,11 +814,10 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$59
    STA   HARGS+14
@@ -922,9 +912,7 @@ main:
    BNE   .cmp_true@25
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@25
-   LDA   #$00
-   JMP   .cmp_end@26
+   BEQ   .cmp_end@26
 .cmp_true@25:
    LDA   #$01
 .cmp_end@26:
@@ -963,7 +951,6 @@ main:
    PLA
    RTS
 .if_end@6:
-   LDA   #$00
    LDY   #$83
    STA   (FP),Y
    INY
@@ -1024,10 +1011,7 @@ main:
    BEQ   .cmp_true@30
 .thread@2:
    LDA   #$00
-   JMP   .cmp_end@31
 .cmp_true@30:
-   LDA   #$01
-.cmp_end@31:
    LDY   #$8B
    STA   (FP),Y
    LDA   #$00
@@ -1045,10 +1029,7 @@ main:
    BEQ   .cmp_true@33
 .thread@3:
    LDA   #$00
-   JMP   .cmp_end@34
 .cmp_true@33:
-   LDA   #$01
-.cmp_end@34:
    LDY   #$8D
    STA   (FP),Y
    LDA   #$00
@@ -1065,7 +1046,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@8
 .and_false@7:
-   LDA   #$00
    LDY   #$8F
    STA   (FP),Y
    INY
@@ -1372,7 +1352,6 @@ main:
    JMP   .loop@2_start
 .loop@2_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

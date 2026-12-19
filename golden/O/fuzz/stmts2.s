@@ -134,17 +134,16 @@ fin1:
    STA   __zpabi_mix__v_0
    LDA   ga6+1
    JSR   fin1@run1
+   JSR   mix
    LDA   ga6+2
    STA   __zpabi_mix__v_0
    LDA   ga6+3
    JSR   fin1@run1
+   JSR   mix
    LDA   ga6+4
    STA   __zpabi_mix__v_0
    LDA   ga6+5
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
+   JSR   fin1@run1
    JMP   mix
 
 fin1@run2:
@@ -167,7 +166,7 @@ fin1@run1:
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2
-   JMP   fin0@run0
+   RTS
 
 fin2:
    SUBROUTINE
@@ -176,6 +175,7 @@ fin2:
    STA   __zpabi_mix__v_0
    LDA   ga6+7
    JSR   fin1@run1
+   JSR   fin0@run0
    LDA   gs7+1
    STA   __zpabi_mix__v_0
    LDA   gs7+2
@@ -315,18 +315,16 @@ f9:
    STA   __local_f9__p11
    JSR   fin1@run2
 .case@4:
-   LDY   #$00
-   LDA   (__zpabi_f9__pp12_0),Y
-   EOR   #$FF
-   STA   __zpabi_mix__v_0
-   INY
+   LDY   #$01
    LDA   (__zpabi_f9__pp12_0),Y
    STA   __zpabi_mix__v_1
    INY
    LDA   (__zpabi_f9__pp12_0),Y
    STA   __zpabi_mix__v_2
-   LDA   __zpabi_mix__v_0
    LDY   #$00
+   LDA   (__zpabi_f9__pp12_0),Y
+   EOR   #$FF
+   STA   __zpabi_mix__v_0
    STA   (__zpabi_f9__pp12_0),Y
    LDA   __zpabi_mix__v_2
    BPL   .lb_skip@0
@@ -340,19 +338,17 @@ main:
 
    LDA   #$FF
    STA   g3
-   LDA   #$01
-   LDY   #$00
-   ORA   #$01
-   STA   z4
-   STY   z4+1
-   STA   ga6+4
-   TYA
+   LDA   #$00
+   STA   z4+1
    STA   ga6+5
-   LDY   #$20
-   STY   g2
-   LDY   #$00
-   STY   g2+1
-   STY   g2+2
+   LDA   #$01
+   STA   z4
+   STA   ga6+4
+   LDA   #$20
+   STA   g2
+   LDA   #$00
+   STA   g2+1
+   STA   g2+2
    STA   g2+3
    JSR   fin0
    JSR   fin1

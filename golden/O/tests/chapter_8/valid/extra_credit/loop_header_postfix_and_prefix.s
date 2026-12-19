@@ -39,14 +39,18 @@ main:
    JMP   .loop@0_continue
 .loop@0_break:
    CPY   #$00
-   BNE   .jcmp_skip@2
+   BNE   .jcmp_skip@1
    LDA   __local_main__i_1
    CMP   #$64
-   BNE   .jcmp_skip@2
+   BEQ   .if_end@0
+.jcmp_skip@1:
+   LDX   #$00
+   TXA
+   RTS
+.if_end@0:
    STA   __local_main__i_0
    LDA   #$00
    STA   __local_main__i_1
-   LDY   #$00
    TAX
 .loop@1_continue:
    LDA   __local_main__i_0
@@ -68,8 +72,7 @@ main:
    CPY   #$63
    BEQ   .if_end@1
 .jcmp_skip@2:
-   LDX   #$00
-   TXA
+   TAX
    RTS
 .if_end@1:
    LDA   #$01

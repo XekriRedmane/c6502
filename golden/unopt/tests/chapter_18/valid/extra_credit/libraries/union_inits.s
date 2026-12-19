@@ -357,8 +357,10 @@ validate_nested:
    PLA
    RTS
 .loop@0_start:
+   LDY   #$0F
+   LDA   (FP),Y
    CMP   #$09
-   LDY   #$10
+   INY
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@11
@@ -394,6 +396,7 @@ validate_nested:
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -412,20 +415,24 @@ validate_nested:
    ADC   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1A
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    SEC
+   LDA   #$00
    SBC   #$01
    INY
    STA   (FP),Y
@@ -472,7 +479,7 @@ validate_nested:
    ORA   (FP),Y
    BEQ   .if_end@1
    LDX   #$00
-   TXA
+   LDA   #$00
 
    ; epilogue
    PHA
@@ -509,11 +516,13 @@ validate_nested:
    ADC   #$00
    LDY   #$24
    STA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   LDY   #$23
+   DEY
    LDA   (FP),Y
    LDY   #$0F
+   STA   (FP),Y
+   LDY   #$24
+   LDA   (FP),Y
+   LDY   #$10
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:

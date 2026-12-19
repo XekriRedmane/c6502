@@ -120,7 +120,6 @@ fin0:
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
 
 mix:
    SUBROUTINE
@@ -473,7 +472,7 @@ f12:
    LDA   __local_f12__0
    STA   gs9+5
    BMI   .sx_neg@18
-   LDA   #$00
+   TXA
    BEQ   .sx_done@19
 .sx_neg@18:
    LDA   #$FF
@@ -613,7 +612,9 @@ f19:
    LDA   HARGS+11
    JSR   fin0@run3
    LDA   __local_f19__l25
-   LDA   #$FF
+   BMI   .sx_neg@22
+   LDA   #$00
+.sx_neg@22:
    JSR   fin1@run2
    JSR   fin1@run4
    LDX   __local_f19__1

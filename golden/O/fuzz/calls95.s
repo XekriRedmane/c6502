@@ -11,6 +11,7 @@ __zpabi_f2__p0_1	EQU	$81
 __zpabi_f2__p1_0	EQU	$82
 __zpabi_f2__p1_1	EQU	$83
 __local_f1__0	EQU	$84
+__local_f1__1	EQU	$85
 __local_f1__4	EQU	$88
 __local_f1__box2	EQU	$8C
 __local_f2__0	EQU	$8E
@@ -629,7 +630,6 @@ f2:
    LDA   #$FF
 .sx_done@15:
    STA   __local_f2__1
-   STA   __local_f2__0
    LDA   __zpabi_f2__p1_1
    BMI   .sx_neg@16
    LDA   #$00
@@ -664,7 +664,6 @@ f2:
    STA   HARGS+5
    LDA   __local_f2__1
    STA   HARGS+6
-   LDA   __local_f2__0
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+14
@@ -806,23 +805,26 @@ f1:
 .shift_done@28:
    ORA   __local_f1__4
    STA   __zpabi_f2__p1_0
+   TXA
+   AND   #$01
+   STA   __local_f1__box2+1
    LDA   __local_f1__4
    STA   __local_f1__box2
-   LDA   #$00
-   STA   __local_f1__box2+1
    LDA   g0
    BMI   .sx_neg@29
-   LDA   #$00
+   TXA
    BEQ   .sx_done@30
 .sx_neg@29:
    LDA   #$FF
 .sx_done@30:
-   STA   __zpabi_f2__p0_1
+   STA   __local_f1__1
    LDA   __zpabi_f2__p1_0
    ORA   g0
    STA   __zpabi_f2__p0_0
-   LDA   #$00
-   STA   __zpabi_f2__p1_1
+   TXA
+   ORA   __local_f1__1
+   STA   __zpabi_f2__p0_1
+   STX   __zpabi_f2__p1_1
    LDX   #>__local_f1__box2
    LDA   #<__local_f1__box2
    JSR   f2
@@ -837,10 +839,10 @@ f1:
    STA   __local_f1__0
    LDA   #$03
    EOR   g1
-   STA   __zpabi_f2__p0_1
+   STA   __local_f1__1
    LDA   #$00
    EOR   __local_f1__0
-   ORA   __zpabi_f2__p0_1
+   ORA   __local_f1__1
    BEQ   .and_false@7
    LDA   g1
    BEQ   .and_false@7
@@ -1031,6 +1033,7 @@ f0:
    STA   $88
    LDA   #$00
    STA   $87
+   AND   #$01
    STA   $86
    CLC
    LDA   FP

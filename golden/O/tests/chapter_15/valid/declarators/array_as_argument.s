@@ -66,27 +66,27 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$07
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   DEY
-   STY   __local_main__arr+4
    STA   __local_main__arr+5
-   DEY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
-   DEY
-   STY   __local_main__arr+8
    STA   __local_main__arr+9
-   DEY
-   STY   __local_main__arr+10
    STA   __local_main__arr+11
-   DEY
-   STY   __local_main__arr+12
    STA   __local_main__arr+13
-   DEY
-   STY   __local_main__arr+14
    STA   __local_main__arr+15
+   LDA   #$07
+   STA   __local_main__arr+2
+   LDA   #$06
+   STA   __local_main__arr+4
+   LDA   #$05
+   STA   __local_main__arr+6
+   LDA   #$04
+   STA   __local_main__arr+8
+   LDA   #$03
+   STA   __local_main__arr+10
+   LDA   #$02
+   STA   __local_main__arr+12
+   LDA   #$01
+   STA   __local_main__arr+14
    LDX   #>__local_main__arr
    LDA   #<__local_main__arr
    JSR   array_param
@@ -150,33 +150,32 @@ main:
    BCC   .main@rot@0
    LDA   #$FF
    STA   __local_main__nested_arr
-   LDY   #$FF
-   STY   __local_main__nested_arr+1
-   STY   __local_main__nested_arr+2
-   STY   __local_main__nested_arr+3
-   STY   __local_main__nested_arr+4
+   STA   __local_main__nested_arr+1
+   STA   __local_main__nested_arr+2
+   STA   __local_main__nested_arr+3
+   STA   __local_main__nested_arr+4
    STA   __local_main__nested_arr+5
-   DEY
-   STY   __local_main__nested_arr+6
    STA   __local_main__nested_arr+7
-   STY   __local_main__nested_arr+8
    STA   __local_main__nested_arr+9
-   STY   __local_main__nested_arr+10
    STA   __local_main__nested_arr+11
-   DEY
-   STY   __local_main__nested_arr+12
    STA   __local_main__nested_arr+13
-   STY   __local_main__nested_arr+14
    STA   __local_main__nested_arr+15
-   STY   __local_main__nested_arr+16
    STA   __local_main__nested_arr+17
-   DEY
-   STY   __local_main__nested_arr+18
    STA   __local_main__nested_arr+19
-   STY   __local_main__nested_arr+20
    STA   __local_main__nested_arr+21
-   STY   __local_main__nested_arr+22
    STA   __local_main__nested_arr+23
+   LDA   #$FE
+   STA   __local_main__nested_arr+6
+   STA   __local_main__nested_arr+8
+   STA   __local_main__nested_arr+10
+   LDA   #$FD
+   STA   __local_main__nested_arr+12
+   STA   __local_main__nested_arr+14
+   STA   __local_main__nested_arr+16
+   LDA   #$FC
+   STA   __local_main__nested_arr+18
+   STA   __local_main__nested_arr+20
+   STA   __local_main__nested_arr+22
    LDX   #>__local_main__nested_arr
    LDA   #<__local_main__nested_arr
    JSR   nested_array_param

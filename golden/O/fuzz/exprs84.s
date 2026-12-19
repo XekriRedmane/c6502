@@ -244,12 +244,11 @@ ckd10:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+23
@@ -529,13 +528,13 @@ check:
 .if_end@17:
    LDA   #$01
    CMP   v4
-   LDA   #$00
+   TXA
    SBC   v4+1
-   LDA   #$00
+   TXA
    SBC   v4+2
-   LDA   #$00
+   TXA
    SBC   v4+3
-   LDA   #$00
+   TXA
    ROL
    CMP   #$01
    BEQ   .if_end@18
@@ -545,7 +544,7 @@ check:
 .if_end@18:
    LDA   v1
    BMI   .sx_neg@19
-   LDA   #$00
+   TXA
    BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
@@ -560,13 +559,13 @@ check:
    CMP   v0
    BEQ   .cmp_true@21
 .thread@0:
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@22
 .cmp_true@21:
    LDA   #$01
 .cmp_end@22:
    CMP   #$01
-   LDA   #$00
+   TXA
    ROL
    STA   __local_check__5
    LDA   v2
@@ -576,19 +575,18 @@ check:
    BEQ   .and_false@19
    LDA   #$01
 .and_false@19:
-.and_end@20:
    EOR   v2
    STA   __local_check__2
-   LDA   #$00
+   TXA
    EOR   v2+1
    STA   __local_check__1
-   LDA   #$00
+   TXA
    EOR   v2+2
    STA   __local_check__0
-   LDA   #$00
+   TXA
    EOR   v2+3
    STA   __local_check__r
-   LDA   #$00
+   TXA
    CMP   __local_check__r
    BNE   .if_end@21
    CMP   __local_check__0
@@ -612,30 +610,30 @@ check:
    SEC
    SBC   v2
    STA   __local_check__3
-   LDA   #$00
+   TXA
    SBC   v2+1
    STA   __local_check__2
-   LDA   #$00
+   TXA
    SBC   v2+2
    STA   __local_check__1
-   LDA   #$00
+   TXA
    SBC   v2+3
    STA   __local_check__0
    LDA   v0
    CMP   __local_check__3
-   LDA   #$00
+   TXA
    SBC   __local_check__2
-   LDA   #$00
+   TXA
    SBC   __local_check__1
-   LDA   #$00
+   TXA
    SBC   __local_check__0
-   LDA   #$00
+   TXA
    ROL
    STA   __local_check__3
    LDA   v4
    CMP   #$08
    JSR   ckd8@run0
-   LDA   #$00
+   TXA
    ROL
    STA   HARGS+4
    LDX   #$03

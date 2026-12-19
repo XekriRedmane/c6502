@@ -203,9 +203,8 @@ f4:
    PLP
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    PLA
    TAY
@@ -249,9 +248,8 @@ f3:
    BPL   .f3@reroll@0
    LDA   #$00
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDX   #$03
@@ -627,11 +625,12 @@ f1:
    LDA   __local_f1__2
    BNE   .or_true@8
    LDA   g2
-   BNE   .or_true@8
-   CLC
-   RTS
+   BEQ   .or_end@9
 .or_true@8:
    SEC
+   RTS
+.or_end@9:
+   CLC
    RTS
 
 f0:
@@ -714,8 +713,7 @@ f0:
    STA   __local_f0__l0_1
    LDA   #$00
    STA   __local_f0__r_3
-   LDY   #$00
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .f0@rot@2:
    JSR   f4
    LDA   HARGS+8
@@ -751,35 +749,33 @@ f0:
    BEQ   .and_false@14
    LDA   #$01
 .and_false@14:
-.and_end@15:
    AND   g0
    STA   __local_f0__r_0
    LDA   __local_f0__0
+   LDX   #$00
    CMP   g2
-   BNE   .cmp_true@15
-   TYA
    BEQ   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@16:
-   STA   __local_f0__p0
+   STX   __local_f0__p0
    LDA   __local_f0__l0_0
    BMI   .sx_neg@17
-   TYA
+   LDA   #$00
    BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   TAX
+   TAY
    LDA   __local_f0__l0_0
    CMP   __local_f0__p0
-   TXA
+   TYA
    SBC   #$00
    BVC   .cmp_novf@19
    EOR   #$80
 .cmp_novf@19:
    ASL
-   TYA
+   LDA   #$00
    ROL
    TAX
    LDA   __local_f0__l0_0

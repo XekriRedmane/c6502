@@ -370,10 +370,7 @@ num_to_decimal:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$24
@@ -545,10 +542,7 @@ num_to_decimal:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$45
@@ -562,7 +556,6 @@ num_to_decimal:
    LDY   #$1D
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$47
    STA   (FP),Y
    INY
@@ -602,7 +595,6 @@ num_to_decimal:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$4D
    STA   (FP),Y
    INY
@@ -1169,12 +1161,8 @@ text_renderer:
    LDY   #$04
    STA   (FP),Y
 .loop@2_continue:
-   LDY   #$05
-   LDA   (FP),Y
-   CMP   STREAM_END+1
+   CPX   STREAM_END+1
    BNE   .cmp_true@15
-   DEY
-   LDA   (FP),Y
    CMP   STREAM_END
    BNE   .cmp_true@15
    LDA   #$00
@@ -1515,10 +1503,7 @@ display_message:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   BEQ   .cmp_end@19
    LDA   #$01
 .cmp_end@19:
    LDY   #$0C
@@ -1549,10 +1534,7 @@ display_message:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@21
    LDA   #$01
 .cmp_end@21:
    LDY   #$11
@@ -1704,10 +1686,7 @@ display_message_loop:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@22
-   LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   BEQ   .cmp_end@23
    LDA   #$01
 .cmp_end@23:
    LDY   #$04
@@ -1770,7 +1749,6 @@ display_message_loop:
    DEY
    LDA   (FP),Y
    BNE   .or_true@17
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -1913,9 +1891,7 @@ display_message_loop:
    LDY   #$2A
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$1D
@@ -1941,7 +1917,6 @@ display_message_loop:
    DEY
    LDA   (FP),Y
    BNE   .or_true@22
-   LDA   #$00
    LDY   #$22
    STA   (FP),Y
    INY

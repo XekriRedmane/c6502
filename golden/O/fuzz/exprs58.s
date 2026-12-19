@@ -522,12 +522,28 @@ check:
    ORA   #$10
    STA   __local_check__fail
    LDA   __zpabi_check__v3_1
-   BPL   .sx_done@26
+   BMI   .sx_neg@25
+   TYA
+   BEQ   .sx_done@26
 .sx_neg@25:
+   LDA   #$FF
 .sx_done@26:
+   STA   __local_check__1
+   STA   __local_check__0
    LDA   #$07
    CMP   __zpabi_check__v3_0
-   LDX   #$00
+   TYA
+   SBC   __zpabi_check__v3_1
+   TYA
+   SBC   __local_check__1
+   TYA
+   SBC   __local_check__0
+   TYA
+   ROL
+   STA   __local_check__0
+   TYA
+   AND   __local_check__0
+   TAX
    LDA   __zpabi_check__v4_0
    CMP   __local_check__v2
    LDA   __zpabi_check__v4_1
@@ -535,6 +551,11 @@ check:
    TYA
    ROL
    CPX   #$00
+   BEQ   .shift_done@28
+.shift_loop@27:
+   LSR
+   DEX
+   BNE   .shift_loop@27
 .shift_done@28:
    CMP   #$01
    BEQ   .if_end@17
@@ -549,20 +570,20 @@ check:
    LDA   __zpabi_check__v4_1
    ADC   __zpabi_check__v1_1
    STA   __local_check__4
-   TYA
+   TXA
    ADC   __zpabi_check__v1_2
    STA   __local_check__3
-   TYA
+   TXA
    ADC   __zpabi_check__v1_3
    STA   __local_check__2
    LDA   __zpabi_check__v5_0
    CLC
    ADC   #$02
-   TAX
+   TAY
    LDA   __zpabi_check__v5_1
    ADC   #$00
    PHA
-   TXA
+   TYA
    CMP   #$FF
    PLA
    SBC   #$00
@@ -570,7 +591,7 @@ check:
    EOR   #$80
 .cmp_novf@29:
    ASL
-   TYA
+   TXA
    ROL
    EOR   #$01
    STA   __local_check__0
@@ -587,8 +608,6 @@ check:
    ORA   #$40
    STA   __local_check__fail
 .if_end@18:
-   TYA
-   TAX
    LDA   __local_check__fail
    RTS
 

@@ -290,6 +290,7 @@ f4:
    LDA   #$00
    STA   $8F
    STA   $8E
+   AND   #$01
    STA   $8D
    LDY   #$0E
    LDA   (FP),Y

@@ -407,7 +407,6 @@ f10:
    JSR   fin0@run0
    LDA   #$00
 .if_end@2:
-   STA   __local_f10__l11_0
    STA   __local_f10__l11_1
    LDY   #$00
    LDA   (gp8),Y
@@ -444,11 +443,7 @@ f10:
    STA   __zpabi_mix__v_2
    LDA   HARGS+8
    JSR   fin0@run0
-   LDY   #$00
-   LDA   (gp8),Y
-   EOR   #$5A
-   STA   __local_f10__3
-   INY
+   LDY   #$01
    LDA   (gp8),Y
    STA   __local_f10__2
    INY
@@ -457,8 +452,10 @@ f10:
    INY
    LDA   (gp8),Y
    PHA
-   LDA   __local_f10__3
    LDY   #$00
+   LDA   (gp8),Y
+   EOR   #$5A
+   STA   __local_f10__3
    STA   (gp8),Y
    LDA   __local_f10__2
    INY
@@ -474,7 +471,7 @@ f10:
    LDA   __local_f10__2
    STA   g1+1
    LDX   __local_f10__l11_1
-   LDA   __local_f10__l11_0
+   TXA
    RTS
 
 f10@run1:

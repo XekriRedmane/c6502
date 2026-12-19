@@ -351,7 +351,6 @@ test_simple:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$3F
    STA   (FP),Y
    INY
@@ -475,7 +474,6 @@ test_simple:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$51
    STA   (FP),Y
    INY
@@ -878,7 +876,6 @@ test_partial:
    STA   (FP),Y
    JMP   .and_end@12
 .and_false@11:
-   LDA   #$00
    LDY   #$56
    STA   (FP),Y
    INY
@@ -994,7 +991,6 @@ test_partial:
    STA   (FP),Y
    JMP   .and_end@10
 .and_false@9:
-   LDA   #$00
    LDY   #$68
    STA   (FP),Y
    INY
@@ -1110,7 +1106,6 @@ test_partial:
    STA   (FP),Y
    JMP   .and_end@8
 .and_false@7:
-   LDA   #$00
    LDY   #$7A
    STA   (FP),Y
    INY
@@ -1226,7 +1221,6 @@ test_partial:
    STA   (FP),Y
    JMP   .and_end@6
 .and_false@5:
-   LDA   #$00
    LDY   #$8C
    STA   (FP),Y
    INY
@@ -1306,8 +1300,7 @@ test_non_constant:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@21
    LDA   #$00
    JMP   .sx_done@22
@@ -1353,10 +1346,8 @@ test_non_constant:
    LDY   #$03
    LDA   (FP),Y
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
-   STA   HARGS+9
-   INY
+   STX   HARGS+9
+   LDY   #$05
    LDA   (FP),Y
    STA   HARGS+10
    STA   HARGS+11
@@ -1480,8 +1471,7 @@ test_non_constant:
    LDA   (FP),Y
    LDY   #$47
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@23
    LDA   #$00
    JMP   .sx_done@24
@@ -1495,10 +1485,8 @@ test_non_constant:
    LDY   #$47
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
-   INY
+   STX   HARGS+1
+   LDY   #$49
    LDA   (FP),Y
    STA   HARGS+2
    STA   HARGS+3
@@ -1506,8 +1494,7 @@ test_non_constant:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8
@@ -1971,7 +1958,6 @@ test_non_constant:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$27
    INY
    STA   (FP),Y
@@ -2159,7 +2145,6 @@ test_non_constant:
    STA   (FP),Y
    JMP   .and_end@22
 .and_false@21:
-   LDA   #$00
    LDY   #$AB
    STA   (FP),Y
    INY
@@ -2324,7 +2309,6 @@ test_non_constant:
    STA   (FP),Y
    JMP   .and_end@20
 .and_false@19:
-   LDA   #$00
    LDY   #$C5
    STA   (FP),Y
    INY
@@ -2489,7 +2473,6 @@ test_non_constant:
    STA   (FP),Y
    JMP   .and_end@18
 .and_false@17:
-   LDA   #$00
    LDY   #$DF
    STA   (FP),Y
    INY
@@ -2612,7 +2595,6 @@ test_non_constant:
    STA   (FP),Y
    JMP   .and_end@16
 .and_false@15:
-   LDA   #$00
    LDY   #$F1
    STA   (FP),Y
    INY
@@ -3229,7 +3211,6 @@ test_type_conversion:
    STA   (FP),Y
    JMP   .and_end@28
 .and_false@27:
-   LDA   #$00
    LDY   #$71
    STA   (FP),Y
    INY
@@ -3373,7 +3354,6 @@ test_type_conversion:
    STA   (FP),Y
    JMP   .and_end@26
 .and_false@25:
-   LDA   #$00
    LDY   #$8B
    STA   (FP),Y
    INY
@@ -3500,7 +3480,6 @@ test_type_conversion:
    STA   (FP),Y
    JMP   .and_end@24
 .and_false@23:
-   LDA   #$00
    LDY   #$9D
    STA   (FP),Y
    INY
@@ -3565,10 +3544,9 @@ test_preserve_stack:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$04
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    LDA   global_one
    STA   HARGS
@@ -3590,12 +3568,11 @@ test_preserve_stack:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+16
@@ -3665,8 +3642,7 @@ test_preserve_stack:
    LDA   (FP),Y
    LDY   #$19
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@60
    LDA   #$00
    JMP   .sx_done@61
@@ -3846,7 +3822,6 @@ test_preserve_stack:
 .if_end@29:
    SEC
    SEC
-   LDA   #$00
    LDY   #$37
    STA   (FP),Y
    INY
@@ -3987,7 +3962,6 @@ test_preserve_stack:
    STA   (FP),Y
    JMP   .and_end@34
 .and_false@33:
-   LDA   #$00
    LDY   #$4D
    STA   (FP),Y
    INY
@@ -4066,7 +4040,6 @@ test_preserve_stack:
    STA   (FP),Y
    JMP   .and_end@32
 .and_false@31:
-   LDA   #$00
    LDY   #$59
    STA   (FP),Y
    INY
@@ -4225,11 +4198,8 @@ main:
    RTS
 .if_end@36:
    SEC
-   LDA   #$00
-   SBC   #$00
    LDY   #$09
    STA   (FP),Y
-   LDA   #$00
    SBC   #$27
    INY
    STA   (FP),Y
@@ -4506,7 +4476,6 @@ main:
    RTS
 .if_end@39:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

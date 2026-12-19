@@ -52,9 +52,8 @@ main:
    STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
-   LDY   #$FF
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDX   __local_main__4
@@ -101,8 +100,7 @@ main:
 .if_end@1:
    LDA   #$00
    STA   __local_main__i_0
-   LDY   #$00
-   STY   __local_main__i_1
+   STA   __local_main__i_1
 .loop@0_start:
    LDA   __local_main__i_0
    CMP   #$02
@@ -114,15 +112,15 @@ main:
 .lb_skip@2:
    LDA   __local_main__i_0
    ASL
-   TAX
+   TAY
    LDA   __local_main__i_1
    ROL
-   PHA
-   TXA
+   TAX
+   TYA
    CLC
    ADC   __local_main__i_0
    STA   __local_main__10
-   PLA
+   TXA
    ADC   __local_main__i_1
    STA   __local_main__9
    LDA   __local_main__i_0
@@ -135,7 +133,7 @@ main:
    STA   __local_main__8
    LDA   #$00
    STA   __local_main__j_0
-   STY   __local_main__j_1
+   STA   __local_main__j_1
 .loop@1_start:
    LDA   __local_main__j_0
    CMP   #$03
@@ -163,11 +161,11 @@ main:
    LDA   __local_main__10
    CLC
    ADC   __local_main__j_0
-   TAX
+   TAY
    LDA   __local_main__9
    ADC   __local_main__j_1
    STA   __local_main__7
-   TXA
+   TYA
    CLC
    ADC   #$01
    STA   __local_main__6
@@ -176,7 +174,7 @@ main:
 .carry_inc@0:
    LDA   __local_main__7
    BMI   .sx_neg@2
-   TYA
+   LDA   #$00
    BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
@@ -218,12 +216,12 @@ main:
    STA   HARGS,X
    DEX
    BPL   .main@reroll@0
-   TYA
+   LDA   #$00
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$59
    STA   HARGS+14

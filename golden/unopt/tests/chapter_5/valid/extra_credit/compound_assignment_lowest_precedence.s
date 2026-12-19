@@ -54,20 +54,18 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDA   #$0B
-   DEY
-   STA   (FP),Y
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
    STA   (FP),Y
    STA   HARGS+1
-   LDY   #$0C
-   STY   HARGS
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
+   LDA   #$0B
+   LDY   #$01
+   STA   (FP),Y
+   LDA   #$0C
+   STA   HARGS
    JSR   mul16
    LDA   HARGS+4
    LDY   #$0B
@@ -95,7 +93,6 @@ main:
    INY
    ORA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -208,7 +205,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@13
 .and_false@12:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -246,7 +242,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -284,7 +279,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY

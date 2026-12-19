@@ -36,13 +36,7 @@ target:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDA   #$9C
-   DEY
-   STA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -68,8 +62,13 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$9C
+   LDY   #$03
+   STA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
    LDA   #$64
-   INY
+   LDY   #$13
    STA   (FP),Y
    LDA   #$00
    INY
@@ -207,15 +206,25 @@ target:
    LDA   (FP),Y
    LDY   #$4D
    STA   (FP),Y
-   INY
+   LDY   #$46
+   LDA   (FP),Y
+   LDY   #$4E
    STA   (FP),Y
-   INY
+   LDY   #$47
+   LDA   (FP),Y
+   LDY   #$4F
    STA   (FP),Y
-   INY
+   LDY   #$48
+   LDA   (FP),Y
+   LDY   #$50
    STA   (FP),Y
-   INY
+   LDY   #$49
+   LDA   (FP),Y
+   LDY   #$51
    STA   (FP),Y
-   INY
+   LDY   #$4A
+   LDA   (FP),Y
+   LDY   #$52
    STA   (FP),Y
    LDA   #$0A
    INY
@@ -468,9 +477,8 @@ target:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDY   #$41
    LDA   (FP),Y
@@ -716,21 +724,20 @@ target:
    STA   (FP),Y
    LDY   #$9E
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$96
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$9F
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$9D
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -791,21 +798,20 @@ target:
    STA   (FP),Y
    LDY   #$AA
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$F6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$AB
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$A9
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y
@@ -861,7 +867,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$B3
    STA   (FP),Y
    INY
@@ -935,7 +940,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$BF
    STA   (FP),Y
    INY
@@ -1014,7 +1018,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$CB
    STA   (FP),Y
    INY
@@ -1088,7 +1091,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$D7
    STA   (FP),Y
    INY

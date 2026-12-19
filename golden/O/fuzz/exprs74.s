@@ -34,8 +34,7 @@ __local_check__6	EQU	$8F
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail1
-; item ckd8@tail1 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false into=ckd9@tail0
 ; item ckd9@tail0 section=.text local=true zero=false
@@ -105,15 +104,10 @@ ckd8:
    BNE   .or_true@0
    LDA   HARGS+8
    ORA   HARGS+9
-   BNE   .or_true@0
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@0:
-
-ckd8@tail1:
-   SUBROUTINE
-
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -140,7 +134,9 @@ ckd9@tail0:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail1
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -180,7 +176,9 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail1
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE

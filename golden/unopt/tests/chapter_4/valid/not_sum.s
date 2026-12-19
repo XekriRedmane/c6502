@@ -30,7 +30,6 @@ main:
    SBC   #$04
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y

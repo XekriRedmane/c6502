@@ -25,11 +25,11 @@ main:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$01
    SEC
-   LDA   #$00
+   SBC   #$01
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    LDY   #$01
@@ -49,7 +49,6 @@ main:
    LDA   #$00
    SBC   #$FF
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    INY

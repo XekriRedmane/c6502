@@ -206,11 +206,10 @@ f2:
    STA   HARGS+17
    LDA   #$00
    STA   HARGS+18
-   LDY   #$00
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -221,7 +220,7 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$01
    LDA   (FP),Y
    TAX
    INY
@@ -725,9 +724,8 @@ f0:
    STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
-   LDY   #$FF
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+8
@@ -887,13 +885,10 @@ f0:
    LDA   $88
    INY
    STA   (SSP),Y
-   LDA   $87
    INY
    STA   (SSP),Y
-   LDA   $86
    INY
    STA   (SSP),Y
-   LDA   $85
    INY
    STA   (SSP),Y
    LDA   $84

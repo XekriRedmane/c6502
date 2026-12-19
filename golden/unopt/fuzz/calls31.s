@@ -244,7 +244,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -780,7 +779,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@14
-   LDA   #$00
+   TXA
    JMP   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
@@ -1304,17 +1303,17 @@ f0:
    STA   (FP),Y
    LDY   #$2E
    LDA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$36
    STA   (FP),Y
    LDY   #$2F
    LDA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$37
    STA   (FP),Y
    LDY   #$30
    LDA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$38
    STA   (FP),Y
    LDY   #$3A
@@ -1330,7 +1329,6 @@ f0:
 .shift_loop@29:
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    LDY   #$3A
    STA   (FP),Y
@@ -1347,7 +1345,7 @@ f0:
    STA   (FP),Y
    LDY   #$3D
    STA   (FP),Y
-   LDA   #$00
+   TXA
    DEY
    STA   (FP),Y
    LDY   #$3E
@@ -1446,7 +1444,7 @@ f0:
    SBC   (FP),Y
    LDY   #$51
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y

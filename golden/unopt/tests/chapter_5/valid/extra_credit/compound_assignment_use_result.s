@@ -42,18 +42,17 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
    LDA   #$04
-   DEY
+   LDY   #$01
    STA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDA   #$00
-   INY
    STA   (FP),Y
    SEC
    SEC
    LDA   #$01
-   INY
+   LDY   #$07
    STA   (FP),Y
    LDA   #$00
    INY

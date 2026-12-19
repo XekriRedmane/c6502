@@ -184,10 +184,8 @@ fin0:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   g2
@@ -439,13 +437,9 @@ fin1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #<gs4
@@ -636,10 +630,7 @@ f6:
    CMP   #$01
    BEQ   .cmp_true@6
    LDA   #$00
-   JMP   .cmp_end@7
 .cmp_true@6:
-   LDA   #$01
-.cmp_end@7:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -1228,11 +1219,11 @@ f6:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$7A
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
-   LDY   #$7B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1594,9 +1585,7 @@ f15:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #<gs4
@@ -1671,29 +1660,17 @@ f15:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$27
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    LDY   #$2C
    LDA   (FP),Y
@@ -1726,53 +1703,55 @@ f15:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$80
    LDY   #$35
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$38
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   AND   #$80
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$0D
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00
@@ -1926,25 +1905,15 @@ f15:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$5F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
-   LDY   #$60
-   LDA   (FP),Y
-   LDY   #$05
+   INY
    STA   (SSP),Y
-   LDY   #$61
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (SSP),Y
-   LDY   #$62
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (SSP),Y
-   LDY   #$63
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    LDY   #$64
    LDA   (FP),Y
@@ -1982,9 +1951,8 @@ f15:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$69
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -2037,8 +2005,7 @@ f15:
    INY
    LDA   (FP),Y
    STA   HARGS+9
-   LDA   #$00
-   STA   HARGS+10
+   STX   HARGS+10
 
    ; epilogue
    CLC
@@ -2288,9 +2255,8 @@ f24:
    STA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$04
+   TXA
+   INY
    STA   (FP),Y
    LDA   g2
    BEQ   .lnot_true@48
@@ -2752,7 +2718,6 @@ f24:
    BEQ   .lb_skip@4
    JMP   .loop@10_start
 .lb_skip@4:
-   LDA   #$00
    LDY   #$86
    STA   (FP),Y
    LDA   #$80
@@ -3031,9 +2996,7 @@ main:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    JSR   fin0

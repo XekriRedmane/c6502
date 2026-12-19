@@ -248,7 +248,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1153,7 +1152,7 @@ f0:
    EOR   #$80
 .cmp_novf@18:
    ASL
-   LDA   #$00
+   TXA
    ROL
    INY
    STA   (FP),Y
@@ -1169,15 +1168,13 @@ f0:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1198,13 +1195,13 @@ f0:
    DEY
    LDA   (FP),Y
    CMP   #$07
-   LDA   #$00
+   TXA
    SBC   #$00
    BVC   .cmp_novf@19
    EOR   #$80
 .cmp_novf@19:
    ASL
-   LDA   #$00
+   TXA
    ROL
    LDY   #$12
    STA   (FP),Y
@@ -1379,9 +1376,7 @@ f0:
    LDA   (FP),Y
    LDY   #$07
    STA   (SSP),Y
-   LDY   #$2D
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (SSP),Y
    LDY   #$22
    LDA   (FP),Y
@@ -1575,9 +1570,8 @@ main:
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1627,8 +1621,7 @@ main:
    EOR   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
+   TXA
    LDY   #$10
    EOR   (FP),Y
    LDY   #$14

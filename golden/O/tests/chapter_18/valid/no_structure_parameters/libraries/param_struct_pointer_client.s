@@ -50,11 +50,10 @@ main:
    STA   __local_main__s+1
    LDA   #$00
    STA   __local_main__s+2
-   LDY   #$00
-   STY   __local_main__s+3
-   STY   __local_main__s+4
-   STY   __local_main__s+5
-   STY   __local_main__s+6
+   STA   __local_main__s+3
+   STA   __local_main__s+4
+   STA   __local_main__s+5
+   STA   __local_main__s+6
    STA   __local_main__s+7
    LDA   #$08
    STA   __local_main__s+8
@@ -62,7 +61,8 @@ main:
    STA   __local_main__s+9
    LDA   #$04
    STA   __local_main__s+10
-   STY   __local_main__s+11
+   LDA   #$00
+   STA   __local_main__s+11
    LDA   #$01
    STA   __zpabi_access_members_through_pointer__expected_a_0
    LDA   #$02
@@ -73,7 +73,7 @@ main:
    STA   __zpabi_access_members_through_pointer__expected_d_7
    LDA   #$04
    STA   __zpabi_access_members_through_pointer__expected_i_0
-   TYA
+   LDA   #$00
    STA   __zpabi_access_members_through_pointer__expected_a_1
    STA   __zpabi_access_members_through_pointer__expected_b_1
    STA   __zpabi_access_members_through_pointer__expected_d_0
@@ -95,11 +95,10 @@ main:
 .if_end@0:
    LDA   #$00
    STA   __local_main__inner_struct
-   LDY   #$00
-   STY   __local_main__inner_struct+1
-   STY   __local_main__inner_struct+2
-   STY   __local_main__inner_struct+3
-   STY   __local_main__inner_struct+4
+   STA   __local_main__inner_struct+1
+   STA   __local_main__inner_struct+2
+   STA   __local_main__inner_struct+3
+   STA   __local_main__inner_struct+4
    STA   __local_main__inner_struct+5
    LDA   #$1C
    STA   __local_main__inner_struct+6
@@ -107,12 +106,12 @@ main:
    STA   __local_main__inner_struct+7
    LDA   #$08
    STA   __local_main__inner_struct+8
-   STY   __local_main__inner_struct+9
-   LDA   #$05
-   STA   __zpabi_update_members_through_pointer__a_0
-   TYA
+   LDA   #$00
+   STA   __local_main__inner_struct+9
    STA   __zpabi_update_members_through_pointer__a_1
    STA   __zpabi_update_members_through_pointer__b_1
+   LDA   #$05
+   STA   __zpabi_update_members_through_pointer__a_0
    LDA   #$06
    STA   __zpabi_update_members_through_pointer__b_0
    LDA   #<__local_main__inner_struct

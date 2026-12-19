@@ -567,7 +567,6 @@ f1:
    BEQ   .and_false@1
    LDA   #$01
 .and_false@1:
-.and_end@2:
    ORA   $C2
    LDX   #$00
    PHA
@@ -687,7 +686,6 @@ f0:
    ORA   g1+2
    ORA   g1+3
    BEQ   .or_end@4
-.or_true@3:
    LDA   #$01
 .or_end@4:
    ORA   $85

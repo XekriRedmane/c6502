@@ -274,13 +274,9 @@ fin0:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$10
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga4
@@ -316,13 +312,9 @@ fin0:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$15
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -399,13 +391,9 @@ fin1:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   DEY
+   INY
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   DEY
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga4+2
@@ -441,13 +429,9 @@ fin1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga4+3
@@ -483,13 +467,9 @@ fin1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #<gs5
@@ -1236,9 +1216,7 @@ f6:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$66
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   @3.s12
@@ -1400,13 +1378,11 @@ f6:
    LDA   #$80
    INY
    STA   (FP),Y
+   STA   HARGS+3
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
+   STA   HARGS+1
    STA   HARGS+2
-   LDY   #$80
-   STY   HARGS+3
    STA   HARGS+4
    JSR   asl32
    LDA   HARGS+5
@@ -1585,26 +1561,22 @@ main:
    STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$05
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS
-   INY
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
-   LDY   #$05
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   LDA   #$05
+   LDY   #$1D
+   STA   (FP),Y
+   STA   HARGS+4
+   LDA   #$FF
+   STA   HARGS
    JSR   sdivmod32
    LDA   HARGS+8
    LDY   #$21
@@ -1682,9 +1654,8 @@ main:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -1954,13 +1925,9 @@ main:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$5E
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$5F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDY   #$2F

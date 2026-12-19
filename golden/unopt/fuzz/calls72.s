@@ -230,7 +230,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -931,9 +930,7 @@ f1:
    BNE   .cmp_true@26
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@26
-   LDA   #$00
-   JMP   .cmp_end@27
+   BEQ   .cmp_end@27
 .cmp_true@26:
    LDA   #$01
 .cmp_end@27:
@@ -1878,7 +1875,6 @@ f1:
    INY
    ORA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$CD
    STA   (FP),Y
    INY
@@ -2396,7 +2392,6 @@ f0:
 .shift_loop@61:
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    LDY   #$5E
    STA   (FP),Y
@@ -2586,7 +2581,6 @@ f0:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

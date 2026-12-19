@@ -53,6 +53,8 @@ __local_ckd11__24	EQU	$A0
 ; call main -> ckd
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail1
 ; item ckd8@tail1 section=.text local=true zero=false
+; item ckd8@run2 section=.text local=true zero=false
+; item ckd8@run1 section=.text local=true zero=false
 ; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false into=ckd9@tail0
 ; item ckd9@tail0 section=.text local=true zero=false
@@ -81,19 +83,11 @@ ckd8:
 .sx_neg@0:
    LDA   #$FF
 .sx_done@1:
-   STA   HARGS+12
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
+   JSR   ckd8@run2
    LDA   v2
    JSR   ckd8@run0
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
+   STA   HARGS+4
+   JSR   ckd8@run1
    LDX   #$03
 .ckd8@reroll@0:
    LDA   v4,X
@@ -153,12 +147,31 @@ ckd8@tail1:
    LDX   #$00
    RTS
 
+ckd8@run2:
+   SUBROUTINE
+
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
+   RTS
+
+ckd8@run1:
+   SUBROUTINE
+
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   RTS
+
 ckd8@run0:
    SUBROUTINE
 
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    RTS
 
 ckd9:
@@ -260,20 +273,14 @@ ckd11:
    STA   HARGS+3
    LDA   __local_ckd11__20
    STA   HARGS+4
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   ckd8@run1
    LDA   __local_ckd11__17
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
-   STA   HARGS+15
+   STA   HARGS+10
+   STA   HARGS+11
+   JSR   ckd8@run2
    JSR   mul64
    LDA   HARGS+16
    STA   __local_ckd11__16
@@ -456,7 +463,9 @@ check:
 
    LDA   v2
    PHA
-   JSR   ckd8@run0
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
    JSR   mul8
    PLA
    STA   HARGS
@@ -517,16 +526,16 @@ check:
    TYA
    EOR   #$FF
    STA   __local_check__1
-   LDA   v0
-   JSR   ckd8@run0
-   STA   HARGS+2
-   STA   HARGS+3
-   LDX   #$03
+   LDX   #$02
 .check@reroll@0:
    LDA   v4,X
    STA   HARGS+4,X
    DEX
    BPL   .check@reroll@0
+   LDA   v0
+   JSR   ckd8@run0
+   LDA   v4+3
+   STA   HARGS+7
    JSR   sdivmod32
    LDA   HARGS+11
    BMI   .sx_neg@18
@@ -575,9 +584,7 @@ check:
    DEX
    BPL   .check@reroll@1
    LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   ckd8@run1
    JSR   sdivmod32
    LDA   #$07
    CMP   HARGS+12
@@ -643,6 +650,7 @@ check:
    ORA   v4+3
    BEQ   .and_false@20
    LDA   #$01
+   BNE   .and_end@21
 .and_false@20:
 .and_end@21:
    STA   __local_check__r_3

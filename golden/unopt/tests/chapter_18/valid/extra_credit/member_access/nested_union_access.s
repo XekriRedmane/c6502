@@ -391,7 +391,6 @@ test_auto_arrow:
    RTS
 .if_end@11:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$1B
    STA   (FP),Y
@@ -401,13 +400,12 @@ test_auto_arrow:
    STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$F6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$F6
+   LDY   #$1D
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
@@ -629,7 +627,6 @@ test_static_arrow:
    RTS
 .if_end@22:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$0B
    STA   (FP),Y
@@ -639,16 +636,15 @@ test_static_arrow:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDA   #$F6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$F6
+   LDY   #$0D
    STA   (FP),Y
    LDA   @15.outer
-   INY
+   LDY   #$11
    STA   (FP),Y
    STA   DPTR
    LDA   @15.outer+1
@@ -1595,9 +1591,7 @@ test_array_of_union_pointers:
    BNE   .cmp_true@95
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@95
-   LDA   #$00
-   JMP   .cmp_end@96
+   BEQ   .cmp_end@96
 .cmp_true@95:
    LDA   #$01
 .cmp_end@96:
@@ -1722,7 +1716,6 @@ test_array_of_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@40
-   LDA   #$00
    LDY   #$6B
    STA   (FP),Y
    INY
@@ -1851,7 +1844,6 @@ test_array_of_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@38
-   LDA   #$00
    LDY   #$81
    STA   (FP),Y
    INY
@@ -2251,7 +2243,6 @@ main:
    RTS
 .if_end@48:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

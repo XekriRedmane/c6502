@@ -28,6 +28,7 @@ main:
    LDA   #$00
    LDY   #$01
    STA   (FP),Y
+   EOR   #$00
    INY
    STA   (FP),Y
    LDA   #$05

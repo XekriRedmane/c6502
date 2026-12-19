@@ -48,9 +48,7 @@ is_positive_zero:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -279,9 +277,7 @@ is_negative_zero:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -508,26 +504,24 @@ target_infinity_equal:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -639,26 +633,24 @@ target_infinity_gt:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -811,13 +803,12 @@ target_neg_infinity_lt:
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -965,26 +956,24 @@ target_add_infinity:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -1132,26 +1121,24 @@ target_sub_infinity:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -1299,26 +1286,24 @@ target_mult_infinity:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -1371,11 +1356,10 @@ target_mult_infinity:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$39
    STA   HARGS+14
@@ -1492,13 +1476,12 @@ target_mult_neg_infinity:
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -1551,11 +1534,10 @@ target_mult_neg_infinity:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$39
    STA   HARGS+14
@@ -1672,13 +1654,12 @@ target_mult_neg_infinity_by_neg_number:
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -1841,26 +1822,24 @@ target_div_infinity_by_num:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -1913,11 +1892,10 @@ target_div_infinity_by_num:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$14
    STA   HARGS+14
@@ -2005,26 +1983,24 @@ target_negate_inf:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -2669,26 +2645,24 @@ target_zero_div_by_inf:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STA   HARGS+5
    LDA   #$08
    STA   HARGS+6
    LDA   #$40
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -2717,15 +2691,14 @@ target_zero_div_by_inf:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   HARGS+8
    INY
@@ -2851,17 +2824,11 @@ target_zero_div_by_neg_inf:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
-   LDA   #$08
-   STA   HARGS+6
-   LDA   #$40
-   STA   HARGS+7
-   TYA
    STA   HARGS+8
    STA   HARGS+9
    STA   HARGS+10
@@ -2869,6 +2836,10 @@ target_zero_div_by_neg_inf:
    STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
+   LDA   #$08
+   STA   HARGS+6
+   LDA   #$40
+   STA   HARGS+7
    LDA   #$80
    STA   HARGS+15
    JSR   ddiv
@@ -2898,13 +2869,12 @@ target_zero_div_by_neg_inf:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDY   #$09
    LDA   (FP),Y
@@ -3048,13 +3018,12 @@ target_negative_zero_div_by_inf:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -3211,27 +3180,25 @@ target_infinity_is_true:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STA   HARGS+4
    LDA   #$52
    STA   HARGS+5
    LDA   #$A2
    STA   HARGS+6
    LDA   #$40
    STA   HARGS+7
-   TYA
+   LDA   #$00
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   ddiv
    LDA   HARGS+16
@@ -3335,7 +3302,6 @@ target_infinity_is_true:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -3385,11 +3351,10 @@ main:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
@@ -5347,7 +5312,7 @@ main:
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@60
-   LDA   #$00
+   TXA
    JMP   .cmp_end@61
 .cmp_true@60:
    LDA   #$01
@@ -5388,7 +5353,6 @@ main:
    RTS
 .if_end@20:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -568,7 +568,6 @@ main:
    PLA
    RTS
 .if_end@7:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -841,7 +840,6 @@ main:
    PLA
    RTS
 .if_end@9:
-   LDA   #$00
    LDY   #$4D
    STA   (FP),Y
    INY
@@ -935,11 +933,10 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -1033,9 +1030,7 @@ main:
    BNE   .cmp_true@29
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@29
-   LDA   #$00
-   JMP   .cmp_end@30
+   BEQ   .cmp_end@30
 .cmp_true@29:
    LDA   #$01
 .cmp_end@30:
@@ -1099,9 +1094,7 @@ main:
    BNE   .cmp_true@32
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@32
-   LDA   #$00
-   JMP   .cmp_end@33
+   BEQ   .cmp_end@33
 .cmp_true@32:
    LDA   #$01
 .cmp_end@33:
@@ -1141,7 +1134,6 @@ main:
    RTS
 .if_end@11:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

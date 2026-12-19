@@ -162,14 +162,14 @@ pointer_to_int:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
+   SEC
    LDY   #$0A
    LDA   (FP),Y
    BNE   .cmp_true@5
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@5
-   LDA   #$00
-   JMP   .cmp_end@6
+   BEQ   .cmp_end@6
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:
@@ -794,7 +794,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

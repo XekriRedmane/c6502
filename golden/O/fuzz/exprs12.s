@@ -66,10 +66,8 @@ __local_ckd11__1	EQU	$97
 __local_check__4	EQU	$98
 __local_ckd11__2	EQU	$98
 __local_ckd8__1	EQU	$98
-__local_check__5	EQU	$99
 __local_ckd11__3	EQU	$99
 __local_ckd8__2	EQU	$99
-__local_check__6	EQU	$9A
 __local_ckd11__4	EQU	$9A
 __local_ckd8__3	EQU	$9A
 __local_check__v2	EQU	$9B
@@ -198,15 +196,6 @@ ckd9:
    CLC
    ADC   #$02
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
    LDA   __zpabi_ckd9__v1_0
    STA   HARGS+8
    LDA   __zpabi_ckd9__v1_1
@@ -215,10 +204,17 @@ ckd9:
    STA   HARGS+10
    LDA   __zpabi_ckd9__v1_3
    STA   HARGS+11
-   TYA
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    STA   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    SEC
@@ -295,12 +291,11 @@ ckd10:
    STA   HARGS+7
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$7F
    STA   HARGS+15
@@ -490,13 +485,8 @@ check:
    ORA   __local_check__v0_1
    BEQ   .and_false@13
    LDA   #$FF
-   STA   __local_check__0
-   BNE   .and_end@14
 .and_false@13:
-   STA   __local_check__0
-.and_end@14:
    CMP   #$FF
-   LDA   __local_check__0
    SBC   #$FF
    LDA   #$00
    ROL
@@ -506,7 +496,7 @@ check:
    ORA   #$02
    STA   __local_check__fail_0
 .if_end@15:
-   LDA   __local_check__v2
+   TYA
    EOR   #$FE
    AND   __zpabi_check__v4_0
    CMP   #$01
@@ -537,15 +527,13 @@ check:
    ORA   #$10
    STA   __local_check__fail_0
 .if_end@18:
-   LDA   __local_check__v2
+   TYA
    BMI   .sx_neg@7
    LDA   #$00
    BEQ   .sx_done@8
 .sx_neg@7:
    LDA   #$FF
 .sx_done@8:
-   STA   __local_check__6
-   STA   __local_check__5
    STA   __local_check__4
    LDA   __zpabi_check__v3_1
    BMI   .sx_neg@9
@@ -580,10 +568,8 @@ check:
    LDA   __local_check__4
    CMP   HARGS+8
    BNE   .if_end@19
-   LDA   __local_check__5
    CMP   HARGS+7
    BNE   .if_end@19
-   LDA   __local_check__6
    CMP   HARGS+6
    BNE   .if_end@19
    LDA   __local_check__v2

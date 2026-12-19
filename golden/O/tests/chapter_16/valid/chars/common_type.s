@@ -50,24 +50,23 @@ ternary:
    ORA   __local_ternary__flag_1
    BEQ   .cond_else@0
    TYA
-   BPL   .cond_end@1
+   BMI   .sx_neg@0
+   LDA   #$00
+   BEQ   .cond_end@1
 .sx_neg@0:
    LDA   #$FF
-   BNE   .sink@0
+   BNE   .cond_end@1
 .cond_else@0:
    LDY   #$01
 .cond_end@1:
-   LDA   #$00
-.sink@0:
    STY   HARGS+16
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
    LDA   #$00
    STA   HARGS+20
-   LDY   #$00
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -167,10 +166,9 @@ multiply:
    BPL   .multiply@reroll@0
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
    LDA   #$80
    STA   HARGS+5

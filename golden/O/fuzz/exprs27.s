@@ -34,16 +34,17 @@ __local_check__7	EQU	$8F
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
-; item ckd8@run2 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
+; item ckd8@run1 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
+; item ckd9@run4 section=.text local=true zero=false into=ckd9@run0
 ; item ckd9@run0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run1 section=.text local=true zero=false
+; item check@run3 section=.text local=true zero=false
+; item check@run2 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.data local=false zero=false
 ; item v2 section=.data local=false zero=false
@@ -67,7 +68,7 @@ ckd8:
    LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
-   JSR   ckd8@run2
+   JSR   ckd8@run1
    LDA   HARGS+11
    CMP   #$40
    BNE   .or_true@0
@@ -76,19 +77,14 @@ ckd8:
    LDA   HARGS+9
    BNE   .or_true@0
    LDA   HARGS+8
-   BNE   .or_true@0
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
-ckd8@run2:
+ckd8@run1:
    SUBROUTINE
 
    STA   HARGS+6
@@ -98,15 +94,13 @@ ckd8@run2:
 ckd9:
    SUBROUTINE
 
-   JSR   ckd9@run0
-   STA   HARGS+2
-   STA   HARGS+3
+   JSR   ckd9@run4
    LDA   #$01
    STA   HARGS+4
    LDA   #$80
    STA   HARGS+5
    LDA   #$FF
-   JSR   ckd8@run2
+   JSR   ckd8@run1
    LDA   HARGS+11
    BPL   .or_true@2
    CMP   #$FF
@@ -124,30 +118,36 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
-ckd9@run0:
+ckd9@run4:
    SUBROUTINE
 
    LDA   v5
    STA   HARGS
+
+ckd9@run0:
+   SUBROUTINE
+
    LDA   #$00
    STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    RTS
 
 ckd10:
    SUBROUTINE
 
-   JSR   ckd9@run0
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
+   LDA   v5
+   STA   HARGS
    LDA   v1
    STA   HARGS+4
    LDA   v1+1
    STA   HARGS+5
-   TYA
-   JSR   ckd8@run2
+   JSR   ckd9@run0
+   JSR   ckd8@run1
    SEC
    LDA   HARGS+9
    SBC   #$80
@@ -163,11 +163,12 @@ ckd10:
    CMP   #$80
    BNE   .or_true@4
    LDA   HARGS+8
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@1
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@1:
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -274,18 +275,20 @@ check:
    ORA   #$04
    STA   __local_check__fail_0
 .if_end@14:
-   JSR   ckd9@run0
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
+   JSR   ckd9@run4
+   AND   #$01
    STA   HARGS+4
+   JSR   check@run3
    LDX   #$04
 .check@reroll@0:
    LDA   v3,X
    STA   HARGS+8,X
    DEX
    BPL   .check@reroll@0
-   JSR   check@run1
+   LDA   #$00
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
    JSR   mul64
    SEC
    LDA   v3+2
@@ -362,14 +365,9 @@ check:
    DEX
    BPL   .check@reroll@2
    LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   check@run3
    STA   HARGS+12
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
-   JSR   udivmod64
+   JSR   check@run2
    SEC
    LDA   #$00
    SBC   HARGS+24
@@ -463,9 +461,9 @@ check:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+10
+   STA   HARGS+11
+   AND   #$01
    STA   HARGS+12
    LDX   #$04
 .check@reroll@3:
@@ -473,8 +471,9 @@ check:
    STA   HARGS,X
    DEX
    BPL   .check@reroll@3
-   JSR   check@run1
-   JSR   udivmod64
+   LDA   #$00
+   JSR   check@run3
+   JSR   check@run2
    LDA   HARGS+24
    EOR   #$FF
    STA   __local_check__2
@@ -511,17 +510,21 @@ check:
    LDA   __local_check__fail_0
    RTS
 
-check@run1:
+check@run3:
    SUBROUTINE
 
-   TYA
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   RTS
+
+check@run2:
+   SUBROUTINE
+
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
-   RTS
+   JMP   udivmod64
 
 main:
    SUBROUTINE

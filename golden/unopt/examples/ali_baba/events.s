@@ -675,7 +675,6 @@ update_event_list:
    STA   (FP),Y
    JMP   .and_end@8
 .and_false@7:
-   LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
@@ -736,7 +735,6 @@ update_event_list:
    STA   (FP),Y
    JMP   .and_end@6
 .and_false@5:
-   LDA   #$00
    LDY   #$36
    STA   (FP),Y
    INY
@@ -1769,10 +1767,7 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@21
    LDA   #$01
 .cmp_end@21:
    LDY   #$12
@@ -2075,10 +2070,7 @@ pickup_treasure:
    CMP   #$01
    BEQ   .cmp_true@26
    LDA   #$00
-   JMP   .cmp_end@27
 .cmp_true@26:
-   LDA   #$01
-.cmp_end@27:
    LDY   #$40
    STA   (FP),Y
    LDA   #$00
@@ -2243,10 +2235,7 @@ pickup_treasure:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@30
-   LDA   #$00
-   JMP   .cmp_end@31
-.cmp_true@30:
+   BEQ   .cmp_end@31
    LDA   #$01
 .cmp_end@31:
    LDY   #$5B
@@ -3110,10 +3099,9 @@ pick_random_mob:
    ADC   #$08
    LDY   #$14
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3204,10 +3192,7 @@ pick_random_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@46
-   LDA   #$00
-   JMP   .cmp_end@47
-.cmp_true@46:
+   BEQ   .cmp_end@47
    LDA   #$01
 .cmp_end@47:
    LDY   #$25
@@ -3226,7 +3211,6 @@ pick_random_mob:
    STA   (FP),Y
    JMP   .and_end@24
 .and_false@23:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -3243,9 +3227,7 @@ pick_random_mob:
    LDY   #$12
    LDA   (FP),Y
    STA   CHAR_PTR
-   INY
-   LDA   (FP),Y
-   STA   CHAR_PTR+1
+   STX   CHAR_PTR+1
    LDY   #$0F
    LDA   (FP),Y
 
@@ -3453,7 +3435,6 @@ process_char_events:
    STA   (FP),Y
    JMP   .and_end@26
 .and_false@25:
-   LDA   #$00
    LDY   #$1C
    STA   (FP),Y
    INY
@@ -3639,10 +3620,7 @@ find_mob_by_faction:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@52
-   LDA   #$00
-   JMP   .cmp_end@53
-.cmp_true@52:
+   BEQ   .cmp_end@53
    LDA   #$01
 .cmp_end@53:
    LDY   #$07
@@ -3680,7 +3658,7 @@ find_mob_by_faction:
    ADC   #$0F
    LDY   #$0B
    STA   (FP),Y
-   LDA   MOB_PTR+1
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -3722,7 +3700,7 @@ find_mob_by_faction:
    ADC   #$0F
    LDY   #$14
    STA   (FP),Y
-   LDA   MOB_PTR+1
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -3787,7 +3765,6 @@ find_mob_by_faction:
    STA   (FP),Y
    JMP   .and_end@29
 .and_false@28:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -3823,7 +3800,7 @@ find_mob_by_faction:
    ADC   #$02
    LDY   #$23
    STA   (FP),Y
-   LDA   MOB_PTR+1
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -3839,7 +3816,6 @@ find_mob_by_faction:
    STA   (FP),Y
    JMP   .loop@10_start
 .loop@10_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -3912,10 +3888,7 @@ event_spawn_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@56
-   LDA   #$00
-   JMP   .cmp_end@57
-.cmp_true@56:
+   BEQ   .cmp_end@57
    LDA   #$01
 .cmp_end@57:
    LDY   #$08
@@ -3955,10 +3928,7 @@ event_spawn_mob:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@58
-   LDA   #$00
-   JMP   .cmp_end@59
-.cmp_true@58:
+   BEQ   .cmp_end@59
    LDA   #$01
 .cmp_end@59:
    LDY   #$10
@@ -4328,7 +4298,6 @@ event_faction_scene_cont:
    STA   FP
    RTS
 .if_end@35:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    STA   SOURCE_CHAR
@@ -4784,10 +4753,7 @@ scan_for_hostile:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@74
-   LDA   #$00
-   JMP   .cmp_end@75
-.cmp_true@74:
+   BEQ   .cmp_end@75
    LDA   #$01
 .cmp_end@75:
    LDY   #$0B
@@ -4869,9 +4835,8 @@ scan_for_hostile:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$17
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   check_hostile
    LDY   #$18
@@ -5066,10 +5031,7 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@78
-   LDA   #$00
-   JMP   .cmp_end@79
-.cmp_true@78:
+   BEQ   .cmp_end@79
    LDA   #$01
 .cmp_end@79:
    LDY   #$03
@@ -5172,10 +5134,7 @@ check_scene_events:
    CMP   #$01
    BEQ   .cmp_true@84
    LDA   #$00
-   JMP   .cmp_end@85
 .cmp_true@84:
-   LDA   #$01
-.cmp_end@85:
    LDY   #$0D
    STA   (FP),Y
    LDA   #$00
@@ -5256,10 +5215,7 @@ check_scene_events:
    CMP   #$01
    BEQ   .cmp_true@86
    LDA   #$00
-   JMP   .cmp_end@87
 .cmp_true@86:
-   LDA   #$01
-.cmp_end@87:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -5351,10 +5307,7 @@ check_scene_events:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@88
-   LDA   #$00
-   JMP   .cmp_end@89
-.cmp_true@88:
+   BEQ   .cmp_end@89
    LDA   #$01
 .cmp_end@89:
    LDY   #$1B
@@ -5778,9 +5731,7 @@ find_msb:
    BNE   .cmp_true@94
    LDY   #$01
    LDA   (FP),Y
-   BNE   .cmp_true@94
-   LDA   #$00
-   JMP   .cmp_end@95
+   BEQ   .cmp_end@95
 .cmp_true@94:
    LDA   #$01
 .cmp_end@95:
@@ -5831,7 +5782,6 @@ find_msb:
    STA   (FP),Y
    JMP   .and_end@55
 .and_false@54:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -6457,10 +6407,9 @@ adj_drop:
    PLA
    RTS
 .if_end@59:
+   STA   HARGS+1
    LDA   #$02
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
    LDA   DROP_STEP
    STA   HARGS+2
    LDA   DROP_STEP+1

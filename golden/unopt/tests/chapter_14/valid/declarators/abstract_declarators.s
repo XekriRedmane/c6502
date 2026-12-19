@@ -35,6 +35,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
    INY
    STA   (FP),Y
    INY
@@ -48,16 +49,14 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   BEQ   .cmp_end@9
-   LDA   #$01
-.cmp_end@9:
+   SEC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDX   #$00

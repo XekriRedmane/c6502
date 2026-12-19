@@ -23,10 +23,9 @@ target:
    STA   HARGS+18
    LDA   #$00
    STA   HARGS+19
-   LDY   #$00
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 

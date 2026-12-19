@@ -177,24 +177,22 @@ target:
 main:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __zpabi_target__y_0
-   LDY   #$00
-   STY   __zpabi_target__y_1
-   STY   __zpabi_target__y_2
-   STY   __zpabi_target__y_3
-   STY   __zpabi_target__y_4
-   STA   __zpabi_target__y_5
    LDA   #$39
    STA   __zpabi_target__y_6
    LDA   #$40
    STA   __zpabi_target__y_7
    LDA   #$05
    STA   __zpabi_target__y_8
-   STY   __zpabi_target__y_9
    LDA   #$01
    STA   __zpabi_target__flag2_0
    LDA   #$00
+   STA   __zpabi_target__y_0
+   STA   __zpabi_target__y_1
+   STA   __zpabi_target__y_2
+   STA   __zpabi_target__y_3
+   STA   __zpabi_target__y_4
+   STA   __zpabi_target__y_5
+   STA   __zpabi_target__y_9
    STA   __zpabi_target__flag2_1
    TAX
    JSR   target

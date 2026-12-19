@@ -110,6 +110,7 @@ __local_ckd10__10	EQU	$A4
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
+; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
@@ -354,12 +355,6 @@ ckd11:
    STA   HARGS+2
    LDA   __zpabi_ckd11__v5_3
    STA   HARGS+3
-   LDA   #$00
-   STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
    LDA   __zpabi_ckd11__v3_0
    STA   HARGS+8
    LDA   __zpabi_ckd11__v3_1
@@ -368,10 +363,14 @@ ckd11:
    STA   HARGS+10
    LDA   __zpabi_ckd11__v3_3
    STA   HARGS+11
-   TYA
+   LDA   #$00
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    STA   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    SEC
@@ -453,17 +452,19 @@ check:
    TXA
    BNE   .cmp_true@10
    LDA   __local_check__v0_0
-   LDX   #$00
    CMP   #$07
+   BNE   .cmp_true@10
+   TXA
    BEQ   .cmp_end@11
 .cmp_true@10:
-   LDX   #$01
+   LDA   #$01
 .cmp_end@11:
-   STX   __local_check__fail_0
+   STA   __local_check__fail_0
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1
    BEQ   .and_false@12
    LDA   #$01
+   BNE   .and_end@13
 .and_false@12:
 .and_end@13:
    STA   __local_check__fail_1
@@ -510,7 +511,9 @@ check:
    SBC   __zpabi_check__v5_2
    LDA   #$00
    SBC   __zpabi_check__v5_3
+   LDA   #$00
    JSR   check@run0
+   SBC   #$00
    BVC   .jcmp_novf@14
    EOR   #$80
 .jcmp_novf@14:
@@ -578,9 +581,8 @@ check:
    LDA   __zpabi_check__v3_2
    SBC   #$00
    LDA   __zpabi_check__v3_3
-   SBC   #$00
    JSR   check@run0
-   LDA   #$00
+   JSR   check@run0
    ROL
    CMP   #$01
    BEQ   .if_end@22
@@ -613,8 +615,9 @@ check:
 .shift_done@21:
    EOR   #$FF
    CMP   #$FD
-   JSR   check@run0
-   JSR   check@run0
+   JSR   check@run1
+   JSR   check@run1
+   JSR   check@run1
    BVC   .jcmp_novf@22
    EOR   #$80
 .jcmp_novf@22:
@@ -623,19 +626,25 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@23:
-   LDX   #$00
    LDA   __local_check__fail_0
+   RTS
+
+check@run1:
+   SUBROUTINE
+
+   TXA
+   SBC   #$00
+   TXA
+   SBC   #$00
    RTS
 
 check@run0:
    SUBROUTINE
 
-   LDA   #$00
    SBC   #$00
    LDA   #$00
    SBC   #$00
    LDA   #$00
-   SBC   #$00
    RTS
 
 main:

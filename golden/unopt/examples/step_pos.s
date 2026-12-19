@@ -90,18 +90,15 @@ step_pos:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
+   TXA
    LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   entity_floor_col,X
    INY
    STA   (FP),Y
@@ -145,18 +142,15 @@ step_pos:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$21
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$20
    LDA   (FP),Y
    STA   entity_floor_col,X

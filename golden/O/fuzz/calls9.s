@@ -216,7 +216,6 @@ f5:
    BEQ   .and_false@1
    LDA   #$01
 .and_false@1:
-.and_end@2:
    CMP   g0
    LDA   #$00
    SBC   g0+1

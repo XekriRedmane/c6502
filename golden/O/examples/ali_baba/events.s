@@ -813,7 +813,6 @@ pickup_treasure:
    STA   __local_pickup_treasure__0
    LDA   (__local_pickup_treasure__ev),Y
    STA   __local_pickup_treasure__1
-   LDA   (__local_pickup_treasure__ev),Y
    LDX   __local_pickup_treasure__0
    DEY
    JSR   modify_current_stats
@@ -964,7 +963,6 @@ find_mob_by_faction:
    LDY   #$0F
    LDA   (MOB_PTR),Y
    BPL   .if_end@30
-   LDA   (MOB_PTR),Y
    AND   #$70
    CMP   __local_find_mob_by_faction__faction
    BNE   .if_end@30
@@ -1259,8 +1257,8 @@ init_drop_gold:
    STA   __local_init_drop_gold__3
    LDA   #$00
    STA   __local_init_drop_gold__mask
-   LDY   #$80
-   STY   __local_init_drop_gold__2
+   LDA   #$80
+   STA   __local_init_drop_gold__2
 .init_drop_gold@rot@6:
    LDA   __local_init_drop_gold__4
    AND   __local_init_drop_gold__mask

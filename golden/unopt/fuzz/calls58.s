@@ -104,18 +104,16 @@ f3:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$9D
-   INY
-   STA   (FP),Y
-   LDY   #$17
-   STA   (FP),Y
-   LDA   #$FF
-   DEY
+   LDY   #$16
    STA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDX   #$FF
    LDA   #$9D
+   LDY   #$15
+   STA   (FP),Y
+   LDY   #$17
+   STA   (FP),Y
+   LDX   #$FF
 
    ; epilogue
    PHA
@@ -128,7 +126,7 @@ f3:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$19
    LDA   (FP),Y
    TAX
    INY
@@ -173,7 +171,6 @@ tail_g:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -235,7 +232,6 @@ tail_p:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -671,8 +667,7 @@ f2:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
@@ -1186,7 +1181,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@33
-   LDA   #$00
+   TXA
    JMP   .sx_done@34
 .sx_neg@33:
    LDA   #$FF
@@ -1236,7 +1231,7 @@ f1:
    ADC   (FP),Y
    LDY   #$33
    STA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$51
    ADC   (FP),Y
    LDY   #$34
@@ -1247,7 +1242,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@35
-   LDA   #$00
+   TXA
    JMP   .sx_done@36
 .sx_neg@35:
    LDA   #$FF
@@ -1305,7 +1300,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@37
-   LDA   #$00
+   TXA
    JMP   .sx_done@38
 .sx_neg@37:
    LDA   #$FF

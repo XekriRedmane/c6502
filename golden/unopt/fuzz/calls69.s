@@ -1079,7 +1079,6 @@ f0:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    INY
@@ -1451,9 +1450,8 @@ main:
    STA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$0E
+   TXA
+   INY
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y

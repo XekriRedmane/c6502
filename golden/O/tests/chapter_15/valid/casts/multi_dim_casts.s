@@ -15,7 +15,6 @@ __local_main__multi_dim	EQU	$86
 main:
    SUBROUTINE
 
-   LDY   #$05
    LDA   #>__local_main__multi_dim
    CMP   #>__local_main__multi_dim
    BNE   .jcmp_skip@0
@@ -27,9 +26,13 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #>(__local_main__multi_dim+6)
+   CLC
+   ADC   #$06
+   TAY
+   LDA   #>__local_main__multi_dim
+   ADC   #$00
    STA   __local_main__2
-   LDA   #<(__local_main__multi_dim+6)
+   TYA
    SEC
    SBC   #$06
    STA   __local_main__0
@@ -44,7 +47,7 @@ main:
    BEQ   .if_end@4
 .jcmp_skip@4:
    LDX   #$00
-   TYA
+   LDA   #$05
    RTS
 .if_end@4:
    LDX   #$00

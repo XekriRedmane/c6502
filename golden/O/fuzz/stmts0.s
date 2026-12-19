@@ -32,17 +32,16 @@ __local_mix__2	EQU	$92
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
-; item fin0 section=.text local=false zero=false into=fin0@tail0
-; item fin0@tail0 section=.text local=true zero=false
-; item fin0@run0 section=.text local=true zero=false into=mix
+; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@tail0@run3 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false
+; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f8 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
-; item main@run1 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item g1 section=.data local=false zero=false
 ; item g3 section=.data local=false zero=false
@@ -84,17 +83,8 @@ fin0:
    LDA   g3+3
    JSR   fin0@run0
    LDA   z4
-
-fin0@tail0:
-   SUBROUTINE
-
-   JSR   fin0@tail0@run3
-   STA   __zpabi_mix__v_3
-   JMP   mix
-
-fin0@run0:
-   SUBROUTINE
-
+   JSR   fin0@run1
+   STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
 
 mix:
@@ -122,14 +112,19 @@ mix:
    STA   acc+1
    RTS
 
-fin0@tail0@run3:
+fin0@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
    RTS
+
+fin0@run0:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_3
+   JMP   mix
 
 fin1:
    SUBROUTINE
@@ -172,10 +167,12 @@ fin2:
    SUBROUTINE
 
    LDA   gs6+1
-   JSR   fin0@tail0@run3
+   JSR   fin0@run1
+   STA   __zpabi_mix__v_2
    JSR   fin0@run0
    LDA   gs6+2
-   JMP   fin0@tail0
+   JSR   fin0@run1
+   JMP   mix
 
 f8:
    SUBROUTINE
@@ -268,7 +265,7 @@ main:
    LDA   __local_main__1
    ADC   #$00
    JSR   fin0@run0
-   JSR   main@run1
+   JSR   main@run2
    PHA
    LDY   #$03
    LDA   (gp7),Y
@@ -276,7 +273,7 @@ main:
    LDY   #$00
    LDA   (gp7),Y
    ORA   #$81
-   JSR   main@run2
+   JSR   main@run3
    PLA
    LDY   #$02
    STA   (gp7),Y
@@ -311,13 +308,13 @@ main:
    ORA   __local_main__1
    ORA   __local_main__0
    BEQ   .if_else@5
-   JSR   main@run1
+   JSR   main@run2
    PHA
    LDY   #$03
    LDA   (gp7),Y
    STA   __local_main__0
    LDA   #$FF
-   JSR   main@run2
+   JSR   main@run3
    PLA
    LDY   #$02
    STA   (gp7),Y
@@ -392,7 +389,7 @@ main:
    LDA   acc
    RTS
 
-main@run2:
+main@run3:
    SUBROUTINE
 
    LDY   #$00
@@ -402,7 +399,7 @@ main@run2:
    STA   (gp7),Y
    RTS
 
-main@run1:
+main@run2:
    SUBROUTINE
 
    LDY   #$01

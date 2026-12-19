@@ -331,16 +331,12 @@ check_encounter:
    LDA   #$00
    LDY   #$07
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$08
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    INY
@@ -357,10 +353,9 @@ check_encounter:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    AND   #$7F
-   LDY   #$0C
+   INY
    STA   (FP),Y
    STA   MOB_PTR+1
    DEY
@@ -411,10 +406,7 @@ check_encounter:
    CMP   #$01
    BEQ   .cmp_true@5
    LDA   #$00
-   JMP   .cmp_end@6
 .cmp_true@5:
-   LDA   #$01
-.cmp_end@6:
    LDY   #$17
    STA   (FP),Y
    LDA   #$00
@@ -516,7 +508,6 @@ check_encounter:
    STA   (FP),Y
    JMP   .and_end@4
 .and_false@3:
-   LDA   #$00
    LDY   #$26
    STA   (FP),Y
    INY
@@ -698,10 +689,9 @@ find_mob_at_same_pos:
    ADC   #$02
    LDY   #$15
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -770,10 +760,9 @@ find_mob_at_same_pos:
    ADC   #$03
    LDY   #$1F
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$20
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -815,9 +804,7 @@ find_mob_at_same_pos:
    LDY   #$13
    LDA   (FP),Y
    STA   MOB_PTR
-   INY
-   LDA   (FP),Y
-   STA   MOB_PTR+1
+   STX   MOB_PTR+1
    LDA   COLOCATE_WRAPPED
 
    ; epilogue
@@ -846,10 +833,9 @@ find_mob_at_same_pos:
    ADC   #$02
    LDY   #$28
    STA   (FP),Y
-   LDY   #$14
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$29
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -944,7 +930,6 @@ get_hostility:
    STA   (FP),Y
    JMP   .and_end@10
 .and_false@9:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -1111,9 +1096,8 @@ check_hostile:
    LDA   #$00
    LDY   #$13
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
+   TXA
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -1122,7 +1106,7 @@ check_hostile:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    JSR   get_hostility
@@ -1190,10 +1174,7 @@ check_hostile:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
+   BEQ   .cmp_end@20
    LDA   #$01
 .cmp_end@20:
    LDY   #$1F
@@ -1245,7 +1226,6 @@ check_hostile:
    STA   (FP),Y
    JMP   .and_end@13
 .and_false@12:
-   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    INY
@@ -1314,10 +1294,7 @@ check_adjacent_threats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@23
-   LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
+   BEQ   .cmp_end@24
    LDA   #$01
 .cmp_end@24:
    LDY   #$04
@@ -1757,16 +1734,12 @@ sum_hostile_at_pos:
    LDA   #$00
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$06
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@31
-   LDA   #$00
-   JMP   .cmp_end@32
-.cmp_true@31:
+   BEQ   .cmp_end@32
    LDA   #$01
 .cmp_end@32:
    INY
@@ -1813,10 +1786,9 @@ sum_hostile_at_pos:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    AND   #$7F
-   LDY   #$0C
+   INY
    STA   (FP),Y
    STA   MOB_PTR+1
    DEY
@@ -1902,7 +1874,6 @@ sum_hostile_at_pos:
    STA   (FP),Y
    JMP   .and_end@20
 .and_false@19:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -2524,7 +2495,6 @@ pick_random_member:
    STA   (FP),Y
    JMP   .and_end@26
 .and_false@25:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -3352,10 +3322,7 @@ apply_damage:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@59
-   LDA   #$00
-   JMP   .cmp_end@60
-.cmp_true@59:
+   BEQ   .cmp_end@60
    LDA   #$01
 .cmp_end@60:
    LDY   #$75
@@ -4012,7 +3979,6 @@ auto_heal:
    STA   FP
    RTS
 .if_end@44:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    STA   HEAL_NOTIFIED
@@ -4124,7 +4090,6 @@ auto_heal:
    STA   (FP),Y
    JMP   .and_end@46
 .and_false@45:
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY
@@ -4793,16 +4758,12 @@ find_attack_target:
    LDA   #$00
    LDY   #$06
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    AND   #$80
-   LDY   #$07
+   INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@78
-   LDA   #$00
-   JMP   .cmp_end@79
-.cmp_true@78:
+   BEQ   .cmp_end@79
    LDA   #$01
 .cmp_end@79:
    INY
@@ -4838,7 +4799,6 @@ find_attack_target:
    STA   MOB_PTR+1
    JMP   .if_end@52
 .if_else@53:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    STA   IS_PLAYER_TURN
@@ -4865,10 +4825,7 @@ find_attack_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@83
-   LDA   #$00
-   JMP   .cmp_end@84
-.cmp_true@83:
+   BEQ   .cmp_end@84
    LDA   #$01
 .cmp_end@84:
    LDY   #$13
@@ -4892,10 +4849,7 @@ find_attack_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@85
-   LDA   #$00
-   JMP   .cmp_end@86
-.cmp_true@85:
+   BEQ   .cmp_end@86
    LDA   #$01
 .cmp_end@86:
    LDY   #$19
@@ -5307,10 +5261,7 @@ resolve_attack:
    CMP   #$01
    BEQ   .cmp_true@90
    LDA   #$00
-   JMP   .cmp_end@91
 .cmp_true@90:
-   LDA   #$01
-.cmp_end@91:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -5708,10 +5659,7 @@ resolve_attack:
    CMP   #$01
    BEQ   .cmp_true@102
    LDA   #$00
-   JMP   .cmp_end@103
 .cmp_true@102:
-   LDA   #$01
-.cmp_end@103:
    LDY   #$53
    STA   (FP),Y
    LDA   #$00
@@ -6206,10 +6154,7 @@ resolve_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@125
-   LDA   #$00
-   JMP   .cmp_end@126
-.cmp_true@125:
+   BEQ   .cmp_end@126
    LDA   #$01
 .cmp_end@126:
    LDY   #$A4
@@ -6447,7 +6392,6 @@ calc_combat_strength:
    STA   (FP),Y
    JMP   .and_end@74
 .and_false@73:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -6573,10 +6517,7 @@ calc_combat_strength:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@133
-   LDA   #$00
-   JMP   .cmp_end@134
-.cmp_true@133:
+   BEQ   .cmp_end@134
    LDA   #$01
 .cmp_end@134:
    LDY   #$2D
@@ -6595,10 +6536,7 @@ calc_combat_strength:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@135
-   LDA   #$00
-   JMP   .cmp_end@136
-.cmp_true@135:
+   BEQ   .cmp_end@136
    LDA   #$01
 .cmp_end@136:
    LDY   #$31
@@ -6609,7 +6547,6 @@ calc_combat_strength:
    DEY
    LDA   (FP),Y
    BNE   .or_true@76
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -6710,10 +6647,7 @@ calc_combat_strength:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@137
-   LDA   #$00
-   JMP   .cmp_end@138
-.cmp_true@137:
+   BEQ   .cmp_end@138
    LDA   #$01
 .cmp_end@138:
    LDY   #$40
@@ -7083,10 +7017,7 @@ map_value_to_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@142
-   LDA   #$00
-   JMP   .cmp_end@143
-.cmp_true@142:
+   BEQ   .cmp_end@143
    LDA   #$01
 .cmp_end@143:
    LDY   #$23
@@ -7260,9 +7191,8 @@ player_attack:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   print_bottom_centered
    LDA   #$01
@@ -7480,10 +7410,7 @@ player_attack:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@149
-   LDA   #$00
-   JMP   .cmp_end@150
-.cmp_true@149:
+   BEQ   .cmp_end@150
    LDA   #$01
 .cmp_end@150:
    LDY   #$29
@@ -7589,7 +7516,6 @@ player_attack:
    STA   (FP),Y
    JMP   .and_end@96
 .and_false@95:
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -7598,7 +7524,6 @@ player_attack:
    DEY
    LDA   (FP),Y
    BNE   .or_true@93
-   LDA   #$00
    LDY   #$3B
    STA   (FP),Y
    INY
@@ -7968,7 +7893,6 @@ player_attack:
    STA   (FP),Y
    JMP   .and_end@102
 .and_false@101:
-   LDA   #$00
    LDY   #$63
    STA   (FP),Y
    INY
@@ -8059,9 +7983,8 @@ player_attack:
    LDA   #$00
    LDY   #$73
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$74
+   TXA
+   INY
    STA   (FP),Y
    STA   FONT_ROW
    LDY   #$70
@@ -8867,10 +8790,7 @@ get_entity_threat:
    CMP   #$01
    BEQ   .cmp_true@166
    LDA   #$00
-   JMP   .cmp_end@167
 .cmp_true@166:
-   LDA   #$01
-.cmp_end@167:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -8934,7 +8854,6 @@ get_entity_threat:
    STA   (FP),Y
    JMP   .cond_end@115
 .cond_else@114:
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY
@@ -9059,10 +8978,7 @@ select_combat_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@172
-   LDA   #$00
-   JMP   .cmp_end@173
-.cmp_true@172:
+   BEQ   .cmp_end@173
    LDA   #$01
 .cmp_end@173:
    LDY   #$0D
@@ -9188,7 +9104,6 @@ select_combat_target:
 .lb_skip@21:
    JMP   .if_end@117
 .if_else@118:
-   LDA   #$00
    LDY   #$24
    STA   (FP),Y
    STA   BEST_THREAT
@@ -9277,10 +9192,7 @@ select_combat_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@180
-   LDA   #$00
-   JMP   .cmp_end@181
-.cmp_true@180:
+   BEQ   .cmp_end@181
    LDA   #$01
 .cmp_end@181:
    LDY   #$33
@@ -9324,10 +9236,7 @@ select_combat_target:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@182
-   LDA   #$00
-   JMP   .cmp_end@183
-.cmp_true@182:
+   BEQ   .cmp_end@183
    LDA   #$01
 .cmp_end@183:
    LDY   #$38
@@ -10136,7 +10045,6 @@ handle_encounter:
    STA   (FP),Y
    JMP   .and_end@132
 .and_false@131:
-   LDA   #$00
    LDY   #$56
    STA   (FP),Y
    INY
@@ -10531,10 +10439,7 @@ handle_event_slot:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@200
-   LDA   #$00
-   JMP   .cmp_end@201
-.cmp_true@200:
+   BEQ   .cmp_end@201
    LDA   #$01
 .cmp_end@201:
    LDY   #$1D
@@ -11490,10 +11395,7 @@ handle_mob_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@214
-   LDA   #$00
-   JMP   .cmp_end@215
-.cmp_true@214:
+   BEQ   .cmp_end@215
    LDA   #$01
 .cmp_end@215:
    LDY   #$05
@@ -11503,9 +11405,9 @@ handle_mob_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@35
+   BNE   .lb_skip@34
    JMP   .if_end@150
-.lb_skip@35:
+.lb_skip@34:
    LDA   ENTITY_PTR
    CLC
    ADC   #$05
@@ -11826,9 +11728,7 @@ handle_mob_encounter:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@34
-   JMP   .if_end@155
-.lb_skip@34:
+   BEQ   .if_end@155
    JSR   check_threats_here
    LDY   #$3A
    STA   (FP),Y
@@ -11842,10 +11742,7 @@ handle_mob_encounter:
    CMP   #$01
    BEQ   .cmp_true@225
    LDA   #$00
-   JMP   .cmp_end@226
 .cmp_true@225:
-   LDA   #$01
-.cmp_end@226:
    LDY   #$3D
    STA   (FP),Y
    LDA   #$00
@@ -12310,10 +12207,7 @@ modify_char_stats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@231
-   LDA   #$00
-   JMP   .cmp_end@232
-.cmp_true@231:
+   BEQ   .cmp_end@232
    LDA   #$01
 .cmp_end@232:
    LDY   #$2A
@@ -12323,9 +12217,9 @@ modify_char_stats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@37
+   BNE   .lb_skip@36
    JMP   .loop@17_break
-.lb_skip@37:
+.lb_skip@36:
    LDA   STAT_SCALE
    LDY   #$2C
    STA   (FP),Y
@@ -12418,9 +12312,9 @@ modify_char_stats:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@36
+   BNE   .lb_skip@35
    JMP   .loop@17_continue
-.lb_skip@36:
+.lb_skip@35:
 .loop@17_break:
    LDY   #$24
    LDA   (FP),Y

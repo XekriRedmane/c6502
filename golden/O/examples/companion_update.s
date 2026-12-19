@@ -158,10 +158,10 @@ entity_proximity:
 
    STA   __local_entity_proximity__slot
    STX   __local_entity_proximity__screen_x
-   LDA   #<__local_entity_proximity__entity_row
-   STA   __zpabi_find_active_entity__out_row_0
    LDA   #>__local_entity_proximity__entity_row
    STA   __zpabi_find_active_entity__out_row_1
+   LDA   #<__local_entity_proximity__entity_row
+   STA   __zpabi_find_active_entity__out_row_0
    LDA   __zpabi_entity_proximity__hit_max
    JSR   find_active_entity
    BCC   .if_end@6
@@ -227,14 +227,13 @@ smc_body_draw:
    LDA   #<neg_walk_next
    STA   __local_smc_body_draw__0
    LDA   #>neg_walk_next
-   STA   __local_smc_body_draw__1
    JMP   .cond_end@17
 .cond_else@16:
    LDA   #<pos_walk_next
    STA   __local_smc_body_draw__0
-   LDY   #>pos_walk_next
-   STY   __local_smc_body_draw__1
+   LDA   #>pos_walk_next
 .cond_end@17:
+   STA   __local_smc_body_draw__1
    LDY   #$00
    LDA   (__local_smc_body_draw__0),Y
    STA   __local_smc_body_draw__pose
@@ -474,10 +473,10 @@ companion_update:
    LDX   __local_companion_update__slot
    LDA   companion_state,X
    BPL   .if_end@42
-   LDA   #<__local_companion_update__sprite_y
-   STA   __zpabi_drift_step__out_sprite_y_0
    LDA   #>__local_companion_update__sprite_y
    STA   __zpabi_drift_step__out_sprite_y_1
+   LDA   #<__local_companion_update__sprite_y
+   STA   __zpabi_drift_step__out_sprite_y_0
    TXA
    JSR   drift_step
    LDA   __local_companion_update__slot

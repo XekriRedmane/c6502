@@ -167,10 +167,9 @@ rec:
    ADC   #$01
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    TAX
    DEY
@@ -285,6 +284,7 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
+   SEC
    LDY   #$05
    LDA   (FP),Y
    LDY   #$0B
@@ -341,15 +341,14 @@ f2:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
+   LDY   #$22
+   STA   (FP),Y
    LDA   #$07
-   DEY
+   LDY   #$1F
    STA   (FP),Y
    LDY   #$1D
    LDA   (FP),Y
    LDY   #$21
-   STA   (FP),Y
-   LDA   #$00
-   INY
    STA   (FP),Y
    LDX   #$07
 .shift_loop@8:
@@ -394,8 +393,7 @@ f2:
    LDA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@10
    LDA   #$00
    JMP   .sx_done@11
@@ -594,12 +592,9 @@ f1:
    EOR   #$FF
    LDY   #$09
    STA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
-   LDY   #$0F
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$0A
+   TXA
+   EOR   #$FF
+   INY
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
@@ -613,8 +608,14 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$09
+   LDA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$0F
+   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$13
    STA   (FP),Y
    INY
    STA   (FP),Y

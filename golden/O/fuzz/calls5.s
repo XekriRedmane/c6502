@@ -140,10 +140,10 @@ f3:
    DEX
    BNE   .shift_loop@4
 .shift_done@5:
-   LDA   #<__local_f3__box4
-   STA   __zpabi_f4__pp_0
    LDA   #>__local_f3__box4
    STA   __zpabi_f4__pp_1
+   LDA   #<__local_f3__box4
+   STA   __zpabi_f4__pp_0
    LDA   __local_f3__1
    JSR   f4
    LDA   #$00
@@ -215,10 +215,9 @@ f2:
    STA   __local_f2__l1_3
    STA   __local_f2__box4+1
    STA   __local_f2__it_0
+   STA   __local_f2__it_1
    TYA
    STA   __local_f2__box4
-   LDY   #$00
-   STY   __local_f2__it_1
 .loop@0_start:
    LDA   __local_f2__it_0
    CMP   #$03
@@ -235,13 +234,14 @@ f2:
    ORA   __local_f2__l1_3
    BEQ   .and_false@2
    LDA   #$01
+   BNE   .and_end@3
 .and_false@2:
 .and_end@3:
    STA   __local_f2__1
-   LDA   #<__local_f2__box4
-   STA   __zpabi_f4__pp_0
    LDA   #>__local_f2__box4
    STA   __zpabi_f4__pp_1
+   LDA   #<__local_f2__box4
+   STA   __zpabi_f4__pp_0
    LDA   #$00
    STA   __zpabi_f4__py
    LDA   __local_f2__1
@@ -274,7 +274,7 @@ f2:
    LDA   __local_f2__box4+1
    STA   __local_f2__1
    BMI   .sx_neg@11
-   TYA
+   LDA   #$00
    BEQ   .sx_done@12
 .sx_neg@11:
    LDA   #$FF
@@ -298,23 +298,22 @@ f2:
    CMP   g0+1
    BNE   .cmp_true@13
    LDA   g0
+   LDX   #$00
    CMP   g0
-   BNE   .cmp_true@13
-   TYA
    BEQ   .cmp_end@14
 .cmp_true@13:
-   LDA   #$01
+   LDX   #$01
 .cmp_end@14:
-   STA   __local_f2__t0
+   STX   __local_f2__t0
    LDA   __zpabi_f2__p0
    CMP   g0
-   TYA
+   LDA   #$00
    SBC   g0+1
    BVC   .cmp_novf@16
    EOR   #$80
 .cmp_novf@16:
    ASL
-   TYA
+   LDA   #$00
    ROL
    TAX
    LDA   #$07
@@ -399,7 +398,7 @@ f0:
 .shift_done@24:
    LDA   __local_f0__2
    BMI   .sx_neg@25
-   LDA   #$00
+   TXA
    BEQ   .sx_done@26
 .sx_neg@25:
    LDA   #$FF
@@ -408,13 +407,13 @@ f0:
    STA   __local_f0__l0_3
    LDA   g0+1
    BMI   .sx_neg@27
-   LDA   #$00
+   TXA
    BEQ   .sx_done@28
 .sx_neg@27:
    LDA   #$FF
 .sx_done@28:
    TAY
-   TAX
+   PHA
    LDA   g0
    CLC
    SBC   __local_f0__1
@@ -422,12 +421,12 @@ f0:
    SBC   __local_f0__2
    TYA
    SBC   __local_f0__l0_2
-   TXA
+   PLA
    SBC   __local_f0__l0_3
    LDA   __local_f0__py
    ADC   #$00
    STA   __local_f0__l0_1
-   LDA   #$00
+   TXA
    ADC   #$00
    STA   __local_f0__r
    LDA   __local_f0__1
@@ -470,25 +469,26 @@ f0:
    CMP   __local_f0__l0_1
    BNE   .cmp_true@29
    LDA   g1
-   LDX   #$00
    CMP   __local_f0__l0_0
+   BNE   .cmp_true@29
+   TXA
    BEQ   .cmp_end@30
 .cmp_true@29:
-   LDX   #$01
+   LDA   #$01
 .cmp_end@30:
-   STX   __local_f0__l0_1
-   LDA   #$00
-   CMP   g2
+   STA   __local_f0__l0_1
+   CPX   g2
+   TXA
    SBC   g2+1
-   LDA   #$00
+   TXA
    SBC   g2+2
-   LDA   #$00
+   TXA
    SBC   g2+3
    BVC   .cmp_novf@32
    EOR   #$80
 .cmp_novf@32:
    ASL
-   LDA   #$00
+   TXA
    ROL
    EOR   #$01
    ORA   #$01

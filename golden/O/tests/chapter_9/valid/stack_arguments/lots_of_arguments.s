@@ -73,7 +73,6 @@ foo:
    CMP   #$08
    BNE   .and_false@0
    LDA   #$01
-   LDX   #$00
    RTS
 .and_false@0:
    LDA   #$00
@@ -117,7 +116,6 @@ main:
 .thread@0:
    LDA   #$00
 .cmp_true@0:
-.cmp_end@1:
    EOR   #$01
    LDX   #$00
    RTS

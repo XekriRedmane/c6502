@@ -304,14 +304,12 @@ main:
    LDA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@0
-   DEY
    LDA   (FP),Y
    CMP   #$0A
    BNE   .cmp_true@0
-   LDA   #$00
+   TXA
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
@@ -352,7 +350,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

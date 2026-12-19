@@ -95,6 +95,5 @@ main:
    LDA   #$02
    RTS
 .if_end@2:
-   LDX   #$00
    TXA
    RTS

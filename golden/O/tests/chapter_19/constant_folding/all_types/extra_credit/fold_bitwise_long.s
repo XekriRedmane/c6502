@@ -11,10 +11,9 @@ DPTR	EQU	$24
 ; def target_shift_right params= locals= indirect=false in_cycle=false
 ; def target_xor params= locals= indirect=false in_cycle=false
 ; call main -> target_and
-; item target_and section=.text local=false zero=false into=target_and@tail0
-; item target_and@tail0 section=.text local=true zero=false
-; item target_or section=.text local=false zero=false into=target_or@tail1
-; item target_or@tail1 section=.text local=true zero=false
+; item target_and section=.text local=false zero=false
+; item target_or section=.text local=false zero=false into=target_or@tail0
+; item target_or@tail0 section=.text local=true zero=false
 ; item target_xor section=.text local=false zero=false
 ; item target_shift_left section=.text local=false zero=false
 ; item target_shift_right section=.text local=false zero=false
@@ -27,14 +26,10 @@ target_and:
 
    LDA   #$0F
    STA   HARGS+8
-   LDY   #$00
-
-target_and@tail0:
-   SUBROUTINE
-
-   STY   HARGS+9
    STA   HARGS+10
-   STY   HARGS+11
+   LDA   #$00
+   STA   HARGS+9
+   STA   HARGS+11
    RTS
 
 target_or:
@@ -42,18 +37,21 @@ target_or:
 
    LDA   #$FF
 
-target_or@tail1:
+target_or@tail0:
    SUBROUTINE
 
    STA   HARGS+8
-   LDY   #$0F
-   JMP   target_and@tail0
+   STA   HARGS+10
+   LDA   #$0F
+   STA   HARGS+9
+   STA   HARGS+11
+   RTS
 
 target_xor:
    SUBROUTINE
 
    LDA   #$F0
-   JMP   target_or@tail1
+   JMP   target_or@tail0
 
 target_shift_left:
    SUBROUTINE

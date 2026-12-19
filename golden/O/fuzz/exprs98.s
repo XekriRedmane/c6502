@@ -120,11 +120,11 @@ ckd9:
    STY   HARGS
    JSR   umul8x8
    ORA   HARGS+1
-   BNE   .or_true@2
-   TAX
+   BEQ   .tail@0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
    RTS
-.or_true@2:
-   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -342,19 +342,18 @@ check:
 .cmp_end@4:
    STX   HARGS
    JSR   check@run1
-   STA   HARGS+5
    ASL
    ADC   #$FF
    EOR   #$FF
    STA   HARGS+6
    STA   HARGS+7
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    LDA   #$D4
    STA   HARGS+8
-   TYA
-   STA   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   LDA   #$00
    STA   HARGS+13
    ASL
    ADC   #$FF
@@ -561,20 +560,18 @@ check:
    LDA   #$00
    ROL
    STA   HARGS
-   JSR   check@run1
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
    LDX   #$03
 .check@reroll@4:
    LDA   v5,X
    STA   HARGS+8,X
    DEX
    BPL   .check@reroll@4
-   TYA
+   JSR   check@run1
+   STA   HARGS+6
+   STA   HARGS+7
    STA   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   v3
@@ -619,10 +616,10 @@ check@run1:
 
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    RTS
 
 main:

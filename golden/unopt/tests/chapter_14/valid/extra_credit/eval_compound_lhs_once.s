@@ -206,8 +206,6 @@ main:
    STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
-   INY
-   LDA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
    LDY   #$00
@@ -328,8 +326,6 @@ main:
    STA   (FP),Y
    LDY   #$09
    LDA   (FP),Y
-   INY
-   LDA   (FP),Y
    LDY   #$15
    LDA   (FP),Y
    LDY   #$00
@@ -384,7 +380,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

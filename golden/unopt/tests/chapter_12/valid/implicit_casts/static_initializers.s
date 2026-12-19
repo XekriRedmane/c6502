@@ -76,7 +76,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$FE
    LDY   #$03
    STA   (FP),Y
@@ -147,7 +146,6 @@ main:
    RTS
 .if_end@1:
    SEC
-   LDA   #$00
    SBC   #$64
    LDY   #$0B
    STA   (FP),Y
@@ -420,7 +418,6 @@ main:
    RTS
 .if_end@5:
    SEC
-   LDA   #$00
    SBC   #$6A
    LDY   #$1B
    STA   (FP),Y
@@ -541,7 +538,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

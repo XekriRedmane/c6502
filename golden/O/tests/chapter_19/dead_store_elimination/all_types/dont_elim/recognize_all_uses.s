@@ -155,13 +155,12 @@ test_zero_extend:
    LDA   __zpabi_test_zero_extend__arg_0
    STA   HARGS+8
    LDA   __zpabi_test_zero_extend__arg_1
-   STA   HARGS+9
    JMP   .if_end@1
 .test_zero_extend@ssa_block@1:
    LDA   #$FF
    STA   HARGS+8
-   STA   HARGS+9
 .if_end@1:
+   STA   HARGS+9
    LDA   #$00
    STA   HARGS+10
    STA   HARGS+11
@@ -288,14 +287,13 @@ test_uint_to_double:
    LDA   __zpabi_test_uint_to_double__arg_0
    STA   HARGS
    LDA   __zpabi_test_uint_to_double__arg_1
-   STA   HARGS+1
    JMP   .if_end@5
 .test_uint_to_double@ssa_block@1:
    LDA   #$02
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
+   LDA   #$00
 .if_end@5:
+   STA   HARGS+1
    JSR   u2d
    LDX   #$07
 .test_uint_to_double@reroll@0:
@@ -373,9 +371,9 @@ test_copyfromoffset:
    TXA
    ORA   __local_test_copyfromoffset__flag_0
    BEQ   .if_end@10
+   LDA   #$09
+   STA   __zpabi_test_copyfromoffset__arg_2
    LDA   #$00
-   LDY   #$09
-   STY   __zpabi_test_copyfromoffset__arg_2
    STA   __zpabi_test_copyfromoffset__arg_3
 .if_end@10:
    LDX   __zpabi_test_copyfromoffset__arg_0+3
@@ -510,7 +508,6 @@ main:
    LDA   #$01
    RTS
 .if_end@15:
-   STA   __zpabi_test_sign_extend__arg_0
    LDA   #$FF
    STA   __zpabi_test_sign_extend__arg_1
    LDX   #$00
@@ -556,7 +553,6 @@ main:
    LDA   #$03
    RTS
 .if_end@17:
-   STA   __zpabi_test_zero_extend__arg_0
    LDA   #$86
    STA   __zpabi_test_zero_extend__arg_1
    LDX   #$00

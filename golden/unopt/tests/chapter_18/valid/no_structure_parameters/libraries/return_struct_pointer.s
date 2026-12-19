@@ -251,11 +251,7 @@ make_struct_outer:
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   STA   DPTR+1
-   INY
-   LDA   (FP),Y
+   STX   DPTR+1
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$23
@@ -511,12 +507,12 @@ make_struct_outermost:
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$05
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$33
    LDA   (FP),Y
    LDY   #$00

@@ -122,7 +122,6 @@ __local_test_auto_arrow__in	EQU	$D3
 test_auto_dot:
    SUBROUTINE
 
-   LDY   #$00
    LDA   #>ptr_target
    CMP   #>ptr_target
    BNE   .jcmp_skip@1
@@ -163,10 +162,11 @@ test_auto_dot@run2:
    SUBROUTINE
 
    STA   ptr_target
-   STY   ptr_target+1
+   LDA   #$00
+   STA   ptr_target+1
+   STA   HARGS+1
    LDA   #$02
    STA   HARGS
-   STY   HARGS+1
    JMP   u2d
 
 test_static_dot:
@@ -174,22 +174,22 @@ test_static_dot:
 
    LDA   #$00
    STA   @5.s+52
-   LDY   #$00
-   STY   @5.s+53
-   STY   @5.s+54
-   STY   @5.s+55
-   STY   @5.s+56
+   STA   @5.s+53
+   STA   @5.s+54
+   STA   @5.s+55
+   STA   @5.s+56
    STA   @5.s+57
    LDA   #$F0
    STA   @5.s+58
-   LDA   #$3F
-   STA   @5.s+59
    LDA   #$02
    STA   @5.s+60
    LDA   #<ptr_target
    STA   @5.s+61
    LDA   #>ptr_target
    STA   @5.s+62
+   LDA   #$3F
+   STA   @5.s+59
+   LDA   @5.s+62
    CMP   #>ptr_target
    BNE   .jcmp_skip@3
    LDA   #<ptr_target
@@ -245,9 +245,8 @@ test_auto_arrow:
    STA   __local_test_auto_arrow__s+5
    LDA   #$FF
    STA   __local_test_auto_arrow__s
-   LDY   #$FF
-   STY   __local_test_auto_arrow__s+1
-   STY   __local_test_auto_arrow__s+2
+   STA   __local_test_auto_arrow__s+1
+   STA   __local_test_auto_arrow__s+2
    STA   __local_test_auto_arrow__s+3
    LDA   #<__local_test_auto_arrow__s
    CLC
@@ -258,14 +257,14 @@ test_auto_arrow:
 .carry_inc@0:
    LDA   #$FB
    STA   __local_test_auto_arrow__s+50
-   STY   __local_test_auto_arrow__s+51
+   LDA   #$FF
+   STA   __local_test_auto_arrow__s+51
    LDA   #$00
    STA   __local_test_auto_arrow__in
-   INY
-   STY   __local_test_auto_arrow__in+1
-   STY   __local_test_auto_arrow__in+2
-   STY   __local_test_auto_arrow__in+3
-   STY   __local_test_auto_arrow__in+4
+   STA   __local_test_auto_arrow__in+1
+   STA   __local_test_auto_arrow__in+2
+   STA   __local_test_auto_arrow__in+3
+   STA   __local_test_auto_arrow__in+4
    STA   __local_test_auto_arrow__in+5
    LDA   #$24
    STA   __local_test_auto_arrow__in+6
@@ -276,27 +275,24 @@ test_auto_arrow:
    STA   __local_test_auto_arrow__in,Y
    LDA   #$00
    STA   __local_test_auto_arrow__s+6
-   LDY   #$00
-   STY   __local_test_auto_arrow__s+7
-   STY   __local_test_auto_arrow__s+8
-   STY   __local_test_auto_arrow__s+9
-   STY   __local_test_auto_arrow__s+10
+   STA   __local_test_auto_arrow__s+7
+   STA   __local_test_auto_arrow__s+8
+   STA   __local_test_auto_arrow__s+9
+   STA   __local_test_auto_arrow__s+10
    STA   __local_test_auto_arrow__s+11
+   STA   __local_test_auto_arrow__s+39
+   STA   __local_test_auto_arrow__s+40
+   STA   __local_test_auto_arrow__s+41
+   STA   __local_test_auto_arrow__s+42
+   STA   __local_test_auto_arrow__s+43
+   STA   __local_test_auto_arrow__s+44
    LDA   #$26
    STA   __local_test_auto_arrow__s+12
    LDA   #$40
    STA   __local_test_auto_arrow__s+13
-   TYA
-   STA   __local_test_auto_arrow__s+39
-   STY   __local_test_auto_arrow__s+40
-   STY   __local_test_auto_arrow__s+41
-   STY   __local_test_auto_arrow__s+42
-   STY   __local_test_auto_arrow__s+43
-   STA   __local_test_auto_arrow__s+44
+   STA   __local_test_auto_arrow__s+46
    LDA   #$28
    STA   __local_test_auto_arrow__s+45
-   LDA   #$40
-   STA   __local_test_auto_arrow__s+46
    LDA   __local_test_auto_arrow__0
    STA   __local_test_auto_arrow__s+15
    LDA   __local_test_auto_arrow__3
@@ -316,10 +312,6 @@ test_auto_arrow:
    LDA   __local_test_auto_arrow__in+2
    BNE   .tail@0
    LDA   __local_test_auto_arrow__in+1
-   BNE   .tail@0
-   LDY   #$08
-   LDA   __local_test_auto_arrow__in,Y
-   CMP   #$78
    BNE   .tail@0
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
@@ -366,20 +358,18 @@ test_static_arrow:
    STA   @12.s+5
    LDA   #$FF
    STA   @12.s
-   LDY   #$FF
-   STY   @12.s+1
-   STY   @12.s+2
+   STA   @12.s+1
+   STA   @12.s+2
    STA   @12.s+3
-   LDY   #$FB
-   STY   @12.s+50
    STA   @12.s+51
+   LDA   #$FB
+   STA   @12.s+50
    LDA   #$00
    STA   @11.in
-   LDY   #$00
-   STY   @11.in+1
-   STY   @11.in+2
-   STY   @11.in+3
-   STY   @11.in+4
+   STA   @11.in+1
+   STA   @11.in+2
+   STA   @11.in+3
+   STA   @11.in+4
    STA   @11.in+5
    LDA   #$24
    STA   @11.in+6
@@ -390,27 +380,24 @@ test_static_arrow:
    STA   @11.in,Y
    LDA   #$00
    STA   @12.s+6
-   LDY   #$00
-   STY   @12.s+7
-   STY   @12.s+8
-   STY   @12.s+9
-   STY   @12.s+10
+   STA   @12.s+7
+   STA   @12.s+8
+   STA   @12.s+9
+   STA   @12.s+10
    STA   @12.s+11
+   STA   @12.s+39
+   STA   @12.s+40
+   STA   @12.s+41
+   STA   @12.s+42
+   STA   @12.s+43
+   STA   @12.s+44
    LDA   #$26
    STA   @12.s+12
    LDA   #$40
    STA   @12.s+13
-   TYA
-   STA   @12.s+39
-   STY   @12.s+40
-   STY   @12.s+41
-   STY   @12.s+42
-   STY   @12.s+43
-   STA   @12.s+44
+   STA   @12.s+46
    LDA   #$28
    STA   @12.s+45
-   LDA   #$40
-   STA   @12.s+46
    LDA   #<(@12.s+50)
    STA   @12.s+15
    LDA   #>(@12.s+50)
@@ -440,6 +427,7 @@ test_static_arrow:
    STA   __local_test_static_arrow__8
    LDA   @12.s+5
    STA   __local_test_static_arrow__9
+   LDY   #$00
    LDA   (__local_test_static_arrow__8),Y
    STA   __local_test_static_arrow__7
    INY
@@ -486,12 +474,12 @@ test_static_arrow:
    INY
    LDA   (__local_test_static_arrow__0),Y
    CMP   #$78
-   BEQ   .vthread@64
+   BEQ   .vthread@61
 .test_static_arrow@jthread@3:
    LDX   #$00
    TXA
    RTS
-.vthread@64:
+.vthread@61:
    LDA   #$7B
    STA   @12.s+50
    LDA   #$00
@@ -584,10 +572,10 @@ test_mixed:
    JSR   test_mixed@run1
    STA   __local_test_mixed__out_48
    STX   __local_test_mixed__out_49
-   LDA   #$09
-   STA   __local_test_mixed__i
    LDA   #$00
    STA   __local_test_mixed__i+1
+   LDA   #$09
+   STA   __local_test_mixed__i
    LDY   #$00
    LDA   (__local_test_mixed__out_4),Y
    STA   __local_test_mixed__1
@@ -712,35 +700,33 @@ test_array_of_structs:
    INY
    STA   (__local_test_array_of_structs__0),Y
    STA   @19.struct_array+80
-   LDY   #$00
-   STY   @19.struct_array+81
-   STY   @19.struct_array+82
-   STY   @19.struct_array+83
-   STY   @19.struct_array+84
+   STA   @19.struct_array+81
+   STA   @19.struct_array+82
+   STA   @19.struct_array+83
+   STA   @19.struct_array+84
    STA   @19.struct_array+85
    LDA   #$3E
    STA   @19.struct_array+86
    LDA   #$40
    STA   @19.struct_array+87
+   STA   @19.struct_array+185
    LDA   #$23
    STA   @19.struct_array+77
-   TYA
+   LDA   #$00
    STA   @19.struct_array+178
-   STY   @19.struct_array+179
-   STY   @19.struct_array+180
-   STY   @19.struct_array+181
-   STY   @19.struct_array+182
+   STA   @19.struct_array+179
+   STA   @19.struct_array+180
+   STA   @19.struct_array+181
+   STA   @19.struct_array+182
    STA   @19.struct_array+183
    LDA   #$44
    STA   @19.struct_array+184
-   LDA   #$40
-   STA   @19.struct_array+185
    LDA   #$24
    STA   @19.struct_array+186
    LDA   @19.struct_array+67
    STA   __local_test_array_of_structs__8
-   LDA   @19.struct_array+68
-   STA   __local_test_array_of_structs__9
+   STX   __local_test_array_of_structs__9
+   LDY   #$00
    LDA   (__local_test_array_of_structs__0),Y
    STA   __local_test_array_of_structs__7
    INY
@@ -764,38 +750,34 @@ test_array_of_structs:
    INY
    LDA   (__local_test_array_of_structs__8),Y
    CMP   #$40
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__1
    CMP   #$34
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__2
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__3
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__4
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__5
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__6
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDA   __local_test_array_of_structs__7
-   BNE   .test_array_of_structs@jthread@4
-   LDA   @19.struct_array+5
-   STA   __local_test_array_of_structs__1
+   BNE   .test_array_of_structs@jthread@1
+   STX   __local_test_array_of_structs__1
    INY
    LDA   (__local_test_array_of_structs__0),Y
    CMP   #$40
-   BNE   .test_array_of_structs@jthread@4
+   BNE   .test_array_of_structs@jthread@1
    LDY   #$0A
    LDA   (__local_test_array_of_structs__8),Y
    DEY
    ORA   (__local_test_array_of_structs__8),Y
    BEQ   .if_end@78
+.test_array_of_structs@jthread@1:
    JMP   test_auto_dot@tail0
-.test_array_of_structs@jthread@4:
-   LDX   #$00
-   TXA
-   RTS
 .if_end@78:
    JMP   test_auto_dot@tail1
 
@@ -817,9 +799,7 @@ test_array_of_struct_pointers:
    DEY
    LDA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
    STA   __local_test_array_of_struct_pointers__0
-   INY
-   LDA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
-   STA   __local_test_array_of_struct_pointers__1
+   STX   __local_test_array_of_struct_pointers__1
    LDA   #$00
    LDY   #$09
    STA   (__local_test_array_of_struct_pointers__0),Y
@@ -910,9 +890,7 @@ test_array_of_struct_pointers:
    DEY
    LDA   (__local_test_array_of_struct_pointers__ptr_array_0),Y
    STA   __local_test_array_of_struct_pointers__0
-   INY
-   LDA   (__local_test_array_of_struct_pointers__ptr_array_0),Y
-   STA   __local_test_array_of_struct_pointers__1
+   STX   __local_test_array_of_struct_pointers__1
    LDA   #$00
    LDY   #$09
    STA   (__local_test_array_of_struct_pointers__0),Y
@@ -1400,7 +1378,7 @@ test_array_of_struct_pointers:
    BNE   .test_array_of_struct_pointers@jthread@10
    LDA   __local_test_array_of_struct_pointers__i
    CMP   #$02
-   BNE   .test_array_of_struct_pointers@jthread@10
+   BNE   .tail@3
 .if_end@111:
    INC   __local_test_array_of_struct_pointers__i
    BNE   .loop@1_start
@@ -1417,6 +1395,7 @@ test_array_of_struct_pointers:
    BEQ   .if_end@114
 .test_array_of_struct_pointers@jthread@10:
    LDX   #$00
+.tail@3:
    TXA
    RTS
 .if_end@114:
@@ -1436,17 +1415,12 @@ test_array_of_struct_pointers:
    ORA   __local_test_array_of_struct_pointers__2
    ORA   __local_test_array_of_struct_pointers__1
    ORA   __local_test_array_of_struct_pointers__0
-   BNE   .test_array_of_struct_pointers@jthread@7
+   BNE   .test_array_of_struct_pointers@jthread@8
    LDY   #$33
    LDA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
    DEY
    ORA   (__local_test_array_of_struct_pointers__ptr_array_2),Y
-   BEQ   .if_end@105
-.test_array_of_struct_pointers@jthread@7:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@105:
+   BNE   .test_array_of_struct_pointers@jthread@8
    STA   __local_test_array_of_struct_pointers__i
    TAX
 .loop@1_start:

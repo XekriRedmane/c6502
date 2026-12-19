@@ -38,10 +38,9 @@ target:
    STA   (DPTR),Y
    LDA   __local_target__4
    BNE   .clear@0
+   STA   __local_target__nested+47
    LDA   #$02
    STA   __local_target__nested+46
-   LDA   #$00
-   STA   __local_target__nested+47
    LDA   #$5A
    STA   __local_target__4
 .clear@1:

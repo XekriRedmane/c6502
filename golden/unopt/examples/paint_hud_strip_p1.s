@@ -189,16 +189,14 @@ paint_hud_strip_p1:
    LDA   #>HUD_ROW_GROUPS
    INY
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$25
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$27
+   TXA
+   INY
    STA   (FP),Y
    STA   HARGS
    LDA   #$07
@@ -340,8 +338,7 @@ paint_hud_strip_p1:
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
-   LDY   #$0A
-   LDA   (FP),Y
+   TXA
    LDY   #$43
    STA   (FP),Y
    CLC

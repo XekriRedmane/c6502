@@ -255,7 +255,6 @@ test_one_double:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -503,7 +502,6 @@ test_has_union_with_double:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -771,7 +769,6 @@ test_has_struct_with_double:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -881,7 +878,6 @@ test_has_struct_with_double:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -1091,7 +1087,6 @@ test_one_int:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$1C
    STA   (FP),Y
    INY
@@ -1287,7 +1282,6 @@ test_one_int_nested:
    STA   (FP),Y
    JMP   .and_end@15
 .and_false@14:
-   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    INY
@@ -1397,7 +1391,6 @@ test_one_int_nested:
    STA   (FP),Y
    JMP   .and_end@13
 .and_false@12:
-   LDA   #$00
    LDY   #$22
    STA   (FP),Y
    INY
@@ -1507,7 +1500,6 @@ test_one_int_nested:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$30
    STA   (FP),Y
    INY
@@ -1666,7 +1658,6 @@ test_char_int_mixed:
    INY
    STA   (FP),Y
 .and_false@16:
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
@@ -1969,30 +1960,30 @@ test_two_doubles:
    LDY   #$0E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
-   BNE   .thread@17
+   BNE   .thread@14
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@55
-.thread@17:
+.thread@14:
    LDA   #$00
    JMP   .cmp_end@56
 .cmp_true@55:
@@ -2076,30 +2067,30 @@ test_two_doubles:
    LDY   #$1E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
    CMP   #$26
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
-   BNE   .thread@18
+   BNE   .thread@15
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@58
-.thread@18:
+.thread@15:
    LDA   #$00
    JMP   .cmp_end@59
 .cmp_true@58:
@@ -2121,7 +2112,6 @@ test_two_doubles:
    STA   (FP),Y
    JMP   .and_end@25
 .and_false@24:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -2180,30 +2170,30 @@ test_two_doubles:
    LDY   #$2C
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
-   BNE   .thread@19
+   BNE   .thread@16
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@61
-.thread@19:
+.thread@16:
    LDA   #$00
    JMP   .cmp_end@62
 .cmp_true@61:
@@ -2225,7 +2215,6 @@ test_two_doubles:
    STA   (FP),Y
    JMP   .and_end@23
 .and_false@22:
-   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    INY
@@ -2329,30 +2318,30 @@ test_has_xmm_union:
    LDY   #$0A
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
-   BNE   .thread@20
+   BNE   .thread@17
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@64
-.thread@20:
+.thread@17:
    LDA   #$00
    JMP   .cmp_end@65
 .cmp_true@64:
@@ -2416,30 +2405,30 @@ test_has_xmm_union:
    LDY   #$16
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
-   BNE   .thread@21
+   BNE   .thread@18
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@67
-.thread@21:
+.thread@18:
    LDA   #$00
    JMP   .cmp_end@68
 .cmp_true@67:
@@ -2461,7 +2450,6 @@ test_has_xmm_union:
    STA   (FP),Y
    JMP   .and_end@33
 .and_false@32:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -2520,30 +2508,30 @@ test_has_xmm_union:
    LDY   #$24
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
-   BNE   .thread@22
+   BNE   .thread@19
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@70
-.thread@22:
+.thread@19:
    LDA   #$00
    JMP   .cmp_end@71
 .cmp_true@70:
@@ -2565,7 +2553,6 @@ test_has_xmm_union:
    STA   (FP),Y
    JMP   .and_end@31
 .and_false@30:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -2644,30 +2631,30 @@ test_has_xmm_union:
    LDY   #$36
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
    CMP   #$24
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
-   BNE   .thread@23
+   BNE   .thread@20
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@73
-.thread@23:
+.thread@20:
    LDA   #$00
    JMP   .cmp_end@74
 .cmp_true@73:
@@ -2689,7 +2676,6 @@ test_has_xmm_union:
    STA   (FP),Y
    JMP   .and_end@29
 .and_false@28:
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -2768,30 +2754,30 @@ test_has_xmm_union:
    LDY   #$48
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
    CMP   #$26
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
-   BNE   .thread@24
+   BNE   .thread@21
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@76
-.thread@24:
+.thread@21:
    LDA   #$00
    JMP   .cmp_end@77
 .cmp_true@76:
@@ -2813,7 +2799,6 @@ test_has_xmm_union:
    STA   (FP),Y
    JMP   .and_end@27
 .and_false@26:
-   LDA   #$00
    LDY   #$4B
    STA   (FP),Y
    INY
@@ -2940,32 +2925,32 @@ test_dbl_struct:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$C1
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
    CMP   #$41
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
    CMP   #$E4
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
    CMP   #$14
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
-   BNE   .thread@25
+   BNE   .thread@22
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@79
-.thread@25:
+.thread@22:
    LDA   #$00
    JMP   .cmp_end@80
 .cmp_true@79:
@@ -3052,32 +3037,32 @@ test_dbl_struct:
    LDY   #$1E
    LDA   (FP),Y
    CMP   #$C1
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
    CMP   #$41
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
    CMP   #$E4
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
    CMP   #$14
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
-   BNE   .thread@26
+   BNE   .thread@23
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@82
-.thread@26:
+.thread@23:
    LDA   #$00
    JMP   .cmp_end@83
 .cmp_true@82:
@@ -3099,7 +3084,6 @@ test_dbl_struct:
    STA   (FP),Y
    JMP   .and_end@37
 .and_false@36:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -3167,36 +3151,36 @@ test_dbl_struct:
    LDY   #$36
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$5E
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$DC
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@27
+   BNE   .thread@24
    DEY
    LDA   (FP),Y
    CMP   #$CD
    BEQ   .cmp_true@85
-.thread@27:
+.thread@24:
    LDA   #$00
    JMP   .cmp_end@86
 .cmp_true@85:
@@ -3218,7 +3202,6 @@ test_dbl_struct:
    STA   (FP),Y
    JMP   .and_end@35
 .and_false@34:
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -3345,32 +3328,32 @@ test_has_dbl_struct:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$C1
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
    CMP   #$41
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
    CMP   #$E4
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
    CMP   #$14
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
-   BNE   .thread@28
+   BNE   .thread@25
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@88
-.thread@28:
+.thread@25:
    LDA   #$00
    JMP   .cmp_end@89
 .cmp_true@88:
@@ -3457,32 +3440,32 @@ test_has_dbl_struct:
    LDY   #$1E
    LDA   (FP),Y
    CMP   #$C1
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
    CMP   #$41
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
    CMP   #$E4
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
    CMP   #$14
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
-   BNE   .thread@29
+   BNE   .thread@26
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@91
-.thread@29:
+.thread@26:
    LDA   #$00
    JMP   .cmp_end@92
 .cmp_true@91:
@@ -3504,7 +3487,6 @@ test_has_dbl_struct:
    STA   (FP),Y
    JMP   .and_end@41
 .and_false@40:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -3572,36 +3554,36 @@ test_has_dbl_struct:
    LDY   #$36
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$5E
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$DC
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$CC
-   BNE   .thread@30
+   BNE   .thread@27
    DEY
    LDA   (FP),Y
    CMP   #$CD
    BEQ   .cmp_true@94
-.thread@30:
+.thread@27:
    LDA   #$00
    JMP   .cmp_end@95
 .cmp_true@94:
@@ -3623,7 +3605,6 @@ test_has_dbl_struct:
    STA   (FP),Y
    JMP   .and_end@39
 .and_false@38:
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -3724,11 +3705,11 @@ test_char_arr:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@31
+   BNE   .thread@28
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@97
-.thread@31:
+.thread@28:
    LDA   #$00
    JMP   .cmp_end@98
 .cmp_true@97:
@@ -3784,16 +3765,15 @@ test_char_arr:
    INY
    STA   (FP),Y
    CMP   #$72
-   BNE   .thread@32
+   BNE   .thread@29
    SEC
-.thread@32:
+.thread@29:
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_false@42:
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
@@ -3914,31 +3894,31 @@ test_two_arrs:
    LDY   #$0E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
    CMP   #$FF
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
    CMP   #$BD
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
-   BNE   .thread@33
+   BNE   .thread@30
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@105
-.thread@33:
+.thread@30:
    LDA   #$00
    JMP   .cmp_end@106
 .cmp_true@105:
@@ -4022,30 +4002,30 @@ test_two_arrs:
    LDY   #$1E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
    CMP   #$2D
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
-   BNE   .thread@34
+   BNE   .thread@31
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@108
-.thread@34:
+.thread@31:
    LDA   #$00
    JMP   .cmp_end@109
 .cmp_true@108:
@@ -4067,7 +4047,6 @@ test_two_arrs:
    STA   (FP),Y
    JMP   .and_end@49
 .and_false@48:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -4161,16 +4140,15 @@ test_two_arrs:
    INY
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@35
+   BNE   .thread@32
    CLC
-.thread@35:
+.thread@32:
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
 .and_false@46:
-   LDA   #$00
    LDY   #$37
    STA   (FP),Y
    INY
@@ -4271,12 +4249,12 @@ test_two_eightbyte_has_struct:
    LDY   #$08
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@37
+   BNE   .thread@34
    DEY
    LDA   (FP),Y
    CMP   #$64
    BEQ   .cmp_true@121
-.thread@37:
+.thread@34:
    LDA   #$00
    JMP   .cmp_end@122
 .cmp_true@121:
@@ -4336,12 +4314,12 @@ test_two_eightbyte_has_struct:
    LDY   #$12
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@38
+   BNE   .thread@35
    DEY
    LDA   (FP),Y
    CMP   #$C8
    BEQ   .cmp_true@124
-.thread@38:
+.thread@35:
    LDA   #$00
    JMP   .cmp_end@125
 .cmp_true@124:
@@ -4363,7 +4341,6 @@ test_two_eightbyte_has_struct:
    STA   (FP),Y
    JMP   .and_end@55
 .and_false@54:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -4417,12 +4394,12 @@ test_two_eightbyte_has_struct:
    LDY   #$1E
    STA   (FP),Y
    CMP   #$01
-   BNE   .thread@39
+   BNE   .thread@36
    DEY
    LDA   (FP),Y
    CMP   #$2C
    BEQ   .cmp_true@127
-.thread@39:
+.thread@36:
    LDA   #$00
    JMP   .cmp_end@128
 .cmp_true@127:
@@ -4444,7 +4421,6 @@ test_two_eightbyte_has_struct:
    STA   (FP),Y
    JMP   .and_end@53
 .and_false@52:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -4503,31 +4479,31 @@ test_two_eightbyte_has_struct:
    LDY   #$2C
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
    CMP   #$C8
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
-   BNE   .thread@40
+   BNE   .thread@37
    DEY
    LDA   (FP),Y
    CMP   #$64
    BEQ   .cmp_true@130
-.thread@40:
+.thread@37:
    LDA   #$00
    JMP   .cmp_end@131
 .cmp_true@130:
@@ -4549,7 +4525,6 @@ test_two_eightbyte_has_struct:
    STA   (FP),Y
    JMP   .and_end@51
 .and_false@50:
-   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    INY
@@ -4705,32 +4680,32 @@ test_two_structs:
    LDY   #$13
    STA   (FP),Y
    CMP   #$41
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
    CMP   #$55
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
    CMP   #$2B
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
    CMP   #$EC
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
-   BNE   .thread@41
+   BNE   .thread@38
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@135
-.thread@41:
+.thread@38:
    LDA   #$00
    JMP   .cmp_end@136
 .cmp_true@135:
@@ -4752,7 +4727,6 @@ test_two_structs:
    STA   (FP),Y
    JMP   .and_end@59
 .and_false@58:
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY
@@ -4794,11 +4768,11 @@ test_two_structs:
    LDY   #$1D
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@42
+   BNE   .thread@39
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@138
-.thread@42:
+.thread@39:
    LDA   #$00
    JMP   .cmp_end@139
 .cmp_true@138:
@@ -4820,7 +4794,6 @@ test_two_structs:
    STA   (FP),Y
    JMP   .and_end@57
 .and_false@56:
-   LDA   #$00
    LDY   #$20
    STA   (FP),Y
    INY
@@ -4943,7 +4916,6 @@ test_has_nine_byte_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$01
    INY
    STA   (FP),Y
@@ -4951,7 +4923,6 @@ test_has_nine_byte_struct:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -4959,7 +4930,6 @@ test_has_nine_byte_struct:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -4967,7 +4937,6 @@ test_has_nine_byte_struct:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -5015,8 +4984,10 @@ test_has_nine_byte_struct:
    PLA
    RTS
 .loop@0_start:
+   LDY   #$30
+   LDA   (FP),Y
    CMP   #$05
-   LDY   #$31
+   INY
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@153
@@ -5068,20 +5039,25 @@ test_has_nine_byte_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$39
-   STA   (FP),Y
-   LDY   #$36
+   DEY
    LDA   (FP),Y
    LDY   #$38
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$39
    STA   (FP),Y
    JMP   .cond_end@65
 .cond_else@64:
    LDA   #$00
    LDY   #$38
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@65:
+   DEY
+   LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    DEY
@@ -5112,6 +5088,7 @@ test_has_nine_byte_struct:
    LDA   (FP),Y
    LDY   #$40
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -5130,19 +5107,23 @@ test_has_nine_byte_struct:
    ADC   (FP),Y
    LDY   #$44
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$45
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$3B
    CMP   (FP),Y
    BNE   .cmp_true@154
@@ -5167,7 +5148,7 @@ test_has_nine_byte_struct:
    ORA   (FP),Y
    BEQ   .if_end@66
    LDX   #$00
-   TXA
+   LDA   #$00
 
    ; epilogue
    PHA
@@ -5204,11 +5185,13 @@ test_has_nine_byte_struct:
    ADC   #$00
    LDY   #$4B
    STA   (FP),Y
-   LDY   #$31
-   STA   (FP),Y
-   LDY   #$4A
+   DEY
    LDA   (FP),Y
    LDY   #$30
+   STA   (FP),Y
+   LDY   #$4B
+   LDA   (FP),Y
+   LDY   #$31
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -5311,20 +5294,18 @@ test_has_uneven_union:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y
    CMP   #$80
-   BNE   .thread@43
+   BNE   .thread@40
    SEC
-.thread@43:
+.thread@40:
    LDA   #$00
    LDY   #$0D
    STA   (FP),Y
@@ -5453,7 +5434,6 @@ test_has_other_unions:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$01
    INY
    STA   (FP),Y
@@ -5461,7 +5441,6 @@ test_has_other_unions:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -5469,7 +5448,6 @@ test_has_other_unions:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -5477,7 +5455,6 @@ test_has_other_unions:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -5519,8 +5496,10 @@ test_has_other_unions:
    PLA
    RTS
 .loop@1_start:
+   LDY   #$19
+   LDA   (FP),Y
    CMP   #$05
-   LDY   #$1A
+   INY
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@172
@@ -5572,20 +5551,25 @@ test_has_other_unions:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
-   LDY   #$1F
+   DEY
    LDA   (FP),Y
    LDY   #$21
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$22
    STA   (FP),Y
    JMP   .cond_end@73
 .cond_else@72:
    LDA   #$00
    LDY   #$21
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
 .cond_end@73:
+   DEY
+   LDA   (FP),Y
    LDY   #$23
    STA   (FP),Y
    DEY
@@ -5616,6 +5600,7 @@ test_has_other_unions:
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -5634,19 +5619,23 @@ test_has_other_unions:
    ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2E
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$24
    CMP   (FP),Y
    BNE   .cmp_true@173
@@ -5671,7 +5660,7 @@ test_has_other_unions:
    ORA   (FP),Y
    BEQ   .if_end@74
    LDX   #$00
-   TXA
+   LDA   #$00
 
    ; epilogue
    PHA
@@ -5708,11 +5697,13 @@ test_has_other_unions:
    ADC   #$00
    LDY   #$34
    STA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-   LDY   #$33
+   DEY
    LDA   (FP),Y
    LDY   #$19
+   STA   (FP),Y
+   LDY   #$34
+   LDA   (FP),Y
+   LDY   #$1A
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -5834,30 +5825,30 @@ test_union_array:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
    CMP   #$34
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
-   BNE   .thread@45
+   BNE   .thread@42
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@176
-.thread@45:
+.thread@42:
    LDA   #$00
    JMP   .cmp_end@177
 .cmp_true@176:
@@ -5962,30 +5953,30 @@ test_union_array:
    LDY   #$22
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
    CMP   #$3E
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
-   BNE   .thread@46
+   BNE   .thread@43
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@179
-.thread@46:
+.thread@43:
    LDA   #$00
    JMP   .cmp_end@180
 .cmp_true@179:
@@ -6007,7 +5998,6 @@ test_union_array:
    STA   (FP),Y
    JMP   .and_end@76
 .and_false@75:
-   LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
@@ -6130,11 +6120,11 @@ test_uneven_union_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@47
+   BNE   .thread@44
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@182
-.thread@47:
+.thread@44:
    LDA   #$00
    JMP   .cmp_end@183
 .cmp_true@182:
@@ -6217,11 +6207,11 @@ test_uneven_union_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@48
+   BNE   .thread@45
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@185
-.thread@48:
+.thread@45:
    LDA   #$00
    JMP   .cmp_end@186
 .cmp_true@185:
@@ -6243,7 +6233,6 @@ test_uneven_union_array:
    STA   (FP),Y
    JMP   .and_end@78
 .and_false@77:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -6366,11 +6355,11 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@49
+   BNE   .thread@46
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@188
-.thread@49:
+.thread@46:
    LDA   #$00
    JMP   .cmp_end@189
 .cmp_true@188:
@@ -6448,12 +6437,12 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@50
+   BNE   .thread@47
    DEY
    LDA   (FP),Y
    CMP   #$0A
    BEQ   .cmp_true@193
-.thread@50:
+.thread@47:
    LDA   #$00
    JMP   .cmp_end@194
 .cmp_true@193:
@@ -6475,7 +6464,6 @@ test_has_small_struct_array:
    STA   (FP),Y
    JMP   .and_end@88
 .and_false@87:
-   LDA   #$00
    LDY   #$1A
    STA   (FP),Y
    INY
@@ -6553,11 +6541,11 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@51
+   BNE   .thread@48
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@196
-.thread@51:
+.thread@48:
    LDA   #$00
    JMP   .cmp_end@197
 .cmp_true@196:
@@ -6579,7 +6567,6 @@ test_has_small_struct_array:
    STA   (FP),Y
    JMP   .and_end@86
 .and_false@85:
-   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    INY
@@ -6652,12 +6639,12 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@52
+   BNE   .thread@49
    DEY
    LDA   (FP),Y
    CMP   #$0B
    BEQ   .cmp_true@201
-.thread@52:
+.thread@49:
    LDA   #$00
    JMP   .cmp_end@202
 .cmp_true@201:
@@ -6679,7 +6666,6 @@ test_has_small_struct_array:
    STA   (FP),Y
    JMP   .and_end@84
 .and_false@83:
-   LDA   #$00
    LDY   #$37
    STA   (FP),Y
    INY
@@ -6757,11 +6743,11 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@53
+   BNE   .thread@50
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@204
-.thread@53:
+.thread@50:
    LDA   #$00
    JMP   .cmp_end@205
 .cmp_true@204:
@@ -6783,7 +6769,6 @@ test_has_small_struct_array:
    STA   (FP),Y
    JMP   .and_end@82
 .and_false@81:
-   LDA   #$00
    LDY   #$45
    STA   (FP),Y
    INY
@@ -6856,12 +6841,12 @@ test_has_small_struct_array:
    INY
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@54
+   BNE   .thread@51
    DEY
    LDA   (FP),Y
    CMP   #$0C
    BEQ   .cmp_true@209
-.thread@54:
+.thread@51:
    LDA   #$00
    JMP   .cmp_end@210
 .cmp_true@209:
@@ -6883,7 +6868,6 @@ test_has_small_struct_array:
    STA   (FP),Y
    JMP   .and_end@80
 .and_false@79:
-   LDA   #$00
    LDY   #$54
    STA   (FP),Y
    INY
@@ -7007,30 +6991,30 @@ test_gp_and_xmm:
    LDY   #$0E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
    CMP   #$26
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
-   BNE   .thread@55
+   BNE   .thread@52
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@212
-.thread@55:
+.thread@52:
    LDA   #$00
    JMP   .cmp_end@213
 .cmp_true@212:
@@ -7114,30 +7098,30 @@ test_gp_and_xmm:
    LDY   #$1E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
    CMP   #$28
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
-   BNE   .thread@56
+   BNE   .thread@53
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@215
-.thread@56:
+.thread@53:
    LDA   #$00
    JMP   .cmp_end@216
 .cmp_true@215:
@@ -7159,7 +7143,6 @@ test_gp_and_xmm:
    STA   (FP),Y
    JMP   .and_end@90
 .and_false@89:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -7247,8 +7230,8 @@ test_scalar_and_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   CLC
    LDA   #$00
+   CLC
    INY
    STA   (FP),Y
    INY
@@ -7485,9 +7468,7 @@ test_has_two_unions:
    BNE   .cmp_true@224
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@224
-   LDA   #$00
-   JMP   .cmp_end@225
+   BEQ   .cmp_end@225
 .cmp_true@224:
    LDA   #$01
 .cmp_end@225:
@@ -7664,30 +7645,30 @@ test_small_struct_arr_and_dbl:
    LDY   #$0E
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
    CMP   #$36
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
-   BNE   .thread@59
+   BNE   .thread@55
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@227
-.thread@59:
+.thread@55:
    LDA   #$00
    JMP   .cmp_end@228
 .cmp_true@227:
@@ -7792,30 +7773,30 @@ test_small_struct_arr_and_dbl:
    LDY   #$26
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
    CMP   #$40
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
-   BNE   .thread@60
+   BNE   .thread@56
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@230
-.thread@60:
+.thread@56:
    LDA   #$00
    JMP   .cmp_end@231
 .cmp_true@230:
@@ -7837,7 +7818,6 @@ test_small_struct_arr_and_dbl:
    STA   (FP),Y
    JMP   .and_end@96
 .and_false@95:
-   LDA   #$00
    LDY   #$31
    STA   (FP),Y
    INY
@@ -7962,30 +7942,30 @@ test_xmm_and_gp:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
    CMP   #$20
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
-   BNE   .thread@61
+   BNE   .thread@57
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@233
-.thread@61:
+.thread@57:
    LDA   #$00
    JMP   .cmp_end@234
 .cmp_true@233:
@@ -8045,12 +8025,12 @@ test_xmm_and_gp:
    LDY   #$1A
    LDA   (FP),Y
    CMP   #$FF
-   BNE   .thread@62
+   BNE   .thread@58
    DEY
    LDA   (FP),Y
    CMP   #$F8
    BEQ   .cmp_true@236
-.thread@62:
+.thread@58:
    LDA   #$00
    JMP   .cmp_end@237
 .cmp_true@236:
@@ -8072,7 +8052,6 @@ test_xmm_and_gp:
    STA   (FP),Y
    JMP   .and_end@98
 .and_false@97:
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -8197,30 +8176,30 @@ test_xmm_and_gp_nested:
    LDY   #$0A
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
    CMP   #$20
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
-   BNE   .thread@63
+   BNE   .thread@59
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@239
-.thread@63:
+.thread@59:
    LDA   #$00
    JMP   .cmp_end@240
 .cmp_true@239:
@@ -8280,12 +8259,12 @@ test_xmm_and_gp_nested:
    LDY   #$1A
    LDA   (FP),Y
    CMP   #$FF
-   BNE   .thread@64
+   BNE   .thread@60
    DEY
    LDA   (FP),Y
    CMP   #$F8
    BEQ   .cmp_true@242
-.thread@64:
+.thread@60:
    LDA   #$00
    JMP   .cmp_end@243
 .cmp_true@242:
@@ -8307,7 +8286,6 @@ test_xmm_and_gp_nested:
    STA   (FP),Y
    JMP   .and_end@100
 .and_false@99:
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -8431,31 +8409,31 @@ test_lotsa_doubles:
    LDY   #$0E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
    CMP   #$58
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
    CMP   #$C0
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
-   BNE   .thread@65
+   BNE   .thread@61
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@245
-.thread@65:
+.thread@61:
    LDA   #$00
    JMP   .cmp_end@246
 .cmp_true@245:
@@ -8539,31 +8517,31 @@ test_lotsa_doubles:
    LDY   #$1E
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
    CMP   #$58
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
    CMP   #$80
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
-   BNE   .thread@66
+   BNE   .thread@62
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@248
-.thread@66:
+.thread@62:
    LDA   #$00
    JMP   .cmp_end@249
 .cmp_true@248:
@@ -8585,7 +8563,6 @@ test_lotsa_doubles:
    STA   (FP),Y
    JMP   .and_end@104
 .and_false@103:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -8664,31 +8641,31 @@ test_lotsa_doubles:
    LDY   #$30
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
    CMP   #$58
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
    CMP   #$40
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
-   BNE   .thread@67
+   BNE   .thread@63
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@251
-.thread@67:
+.thread@63:
    LDA   #$00
    JMP   .cmp_end@252
 .cmp_true@251:
@@ -8710,7 +8687,6 @@ test_lotsa_doubles:
    STA   (FP),Y
    JMP   .and_end@102
 .and_false@101:
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -8899,12 +8875,12 @@ test_contains_large_struct:
    LDY   #$04
    STA   (FP),Y
    CMP   #$00
-   BNE   .thread@68
+   BNE   .thread@64
    DEY
    LDA   (FP),Y
    CMP   #$64
    BEQ   .cmp_true@256
-.thread@68:
+.thread@64:
    LDA   #$00
    JMP   .cmp_end@257
 .cmp_true@256:
@@ -8977,30 +8953,30 @@ test_contains_large_struct:
    LDY   #$12
    STA   (FP),Y
    CMP   #$40
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
    CMP   #$59
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
-   BNE   .thread@69
+   BNE   .thread@65
    DEY
    LDA   (FP),Y
    BEQ   .cmp_true@259
-.thread@69:
+.thread@65:
    LDA   #$00
    JMP   .cmp_end@260
 .cmp_true@259:
@@ -9022,7 +8998,6 @@ test_contains_large_struct:
    STA   (FP),Y
    JMP   .and_end@108
 .and_false@107:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -9114,7 +9089,6 @@ test_contains_large_struct:
    STA   (FP),Y
    JMP   .and_end@106
 .and_false@105:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -9586,9 +9560,7 @@ test_contains_union_array:
    BNE   .cmp_true@264
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@264
-   LDA   #$00
-   JMP   .cmp_end@265
+   BEQ   .cmp_end@265
 .cmp_true@264:
    LDA   #$01
 .cmp_end@265:
@@ -9692,9 +9664,7 @@ test_contains_union_array:
    BNE   .cmp_true@267
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@267
-   LDA   #$00
-   JMP   .cmp_end@268
+   BEQ   .cmp_end@268
 .cmp_true@267:
    LDA   #$01
 .cmp_end@268:
@@ -9706,7 +9676,6 @@ test_contains_union_array:
    DEY
    LDA   (FP),Y
    BNE   .or_true@109
-   LDA   #$00
    LDY   #$6D
    STA   (FP),Y
    INY
@@ -9826,9 +9795,8 @@ test_contains_union_array:
    SBC   #$00
    INY
    STA   (FP),Y
-   STA   HARGS+1
-   LDA   #$FF
    STA   HARGS
+   STA   HARGS+1
    JSR   i2d
    LDA   HARGS+2
    LDY   #$7F
@@ -9933,10 +9901,7 @@ test_contains_union_array:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@273
-   LDA   #$00
-   JMP   .cmp_end@274
-.cmp_true@273:
+   BEQ   .cmp_end@274
    LDA   #$01
 .cmp_end@274:
    LDY   #$8E
@@ -9947,7 +9912,6 @@ test_contains_union_array:
    DEY
    LDA   (FP),Y
    BNE   .or_true@112
-   LDA   #$00
    LDY   #$90
    STA   (FP),Y
    INY

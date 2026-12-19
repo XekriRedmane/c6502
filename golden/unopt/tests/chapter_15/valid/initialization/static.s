@@ -106,9 +106,7 @@ check_double_arr:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -227,9 +225,7 @@ check_double_arr:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -349,9 +345,7 @@ check_double_arr:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -391,7 +385,6 @@ check_double_arr:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -807,7 +800,6 @@ check_uint_arr:
    INY
    ORA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -852,7 +844,6 @@ check_uint_arr:
    RTS
 .if_end@8:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1032,7 +1023,6 @@ check_long_arr:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1571,7 +1561,6 @@ check_ulong_arr:
    RTS
 .if_end@13:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1653,8 +1642,6 @@ test_global:
    INY
    ORA   (FP),Y
    BEQ   .if_end@14
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1718,8 +1705,6 @@ test_global:
    INY
    ORA   (FP),Y
    BEQ   .if_end@15
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1783,8 +1768,6 @@ test_global:
    INY
    ORA   (FP),Y
    BEQ   .if_end@16
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1848,8 +1831,6 @@ test_global:
    INY
    ORA   (FP),Y
    BEQ   .if_end@17
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1878,7 +1859,6 @@ test_global:
    RTS
 .if_end@17:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -2331,7 +2311,6 @@ test_local:
    RTS
 .if_end@21:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -2394,8 +2373,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@22
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2429,7 +2406,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

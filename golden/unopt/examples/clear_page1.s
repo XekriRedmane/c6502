@@ -135,7 +135,6 @@ clear_page1:
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    SEC

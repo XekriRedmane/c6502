@@ -290,7 +290,6 @@ f1:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -336,7 +335,6 @@ f1:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -431,7 +429,6 @@ f1:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY

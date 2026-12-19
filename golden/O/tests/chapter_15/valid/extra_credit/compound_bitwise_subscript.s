@@ -15,9 +15,8 @@ main:
 
    LDA   #$0F
    STA   HARGS
-   LDY   #$0F
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
    LDA   #$00
    JSR   main@run0
@@ -47,13 +46,13 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDA   #$0F
-   STA   HARGS+2
-   STA   HARGS+3
    LDA   #$00
    STA   HARGS
    STA   HARGS+1
    JSR   main@run0
+   LDA   #$0F
+   STA   HARGS+2
+   STA   HARGS+3
    LDA   #$04
    STA   HARGS+8
    JSR   asl64
@@ -87,8 +86,7 @@ main@run0:
    SUBROUTINE
 
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    RTS

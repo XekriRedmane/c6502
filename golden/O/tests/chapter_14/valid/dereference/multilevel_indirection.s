@@ -27,6 +27,15 @@ __local_main__d2_ptr2	EQU	$A4
 main:
    SUBROUTINE
 
+   LDA   #$00
+   STA   __local_main__d
+   STA   __local_main__d+1
+   STA   __local_main__d+2
+   STA   __local_main__d+3
+   STA   __local_main__d+4
+   STA   __local_main__d+5
+   LDA   #$40
+   STA   __local_main__d+7
    LDA   #<__local_main__d
    STA   __local_main__d_ptr
    LDA   #>__local_main__d
@@ -62,19 +71,9 @@ main:
    LDA   #$07
    RTS
 .if_end@6:
-   LDA   #$00
-   STA   __local_main__d
-   LDY   #$00
-   STY   __local_main__d+1
-   STY   __local_main__d+2
-   STY   __local_main__d+3
-   STY   __local_main__d+4
-   STA   __local_main__d+5
    LDA   #$14
    STA   __local_main__d+6
-   LDA   #$40
-   STA   __local_main__d+7
-   TYA
+   LDA   #$00
    STA   __local_main__d2
    STA   __local_main__d2+1
    STA   __local_main__d2+2
@@ -91,6 +90,7 @@ main:
    STA   __local_main__0
    LDA   #>__local_main__d_ptr
    STA   __local_main__1
+   LDY   #$00
    LDA   (__local_main__0),Y
    STA   __local_main__8
    INY

@@ -197,8 +197,7 @@ f3:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12
@@ -778,7 +777,6 @@ f2:
 .shift_loop@17:
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    LDY   #$38
    STA   (FP),Y
@@ -793,8 +791,7 @@ f2:
    LDA   (FP),Y
    LDY   #$39
    STA   (FP),Y
-   STA   HARGS+8
-   LDA   #$00
+   TXA
    INY
    STA   (FP),Y
    INY
@@ -804,6 +801,9 @@ f2:
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   LDY   #$39
+   LDA   (FP),Y
+   STA   HARGS+8
 
    ; epilogue
    CLC
@@ -813,7 +813,7 @@ f2:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$3D
    LDA   (FP),Y
    TAX
    INY
@@ -1157,7 +1157,6 @@ f1:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$3E
    STA   (FP),Y
    INY
@@ -1261,16 +1260,16 @@ f1:
    LDA   #$64
    LDY   #$64
    CMP   (FP),Y
-   LDA   #$00
+   TXA
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    ROL
    LDY   #$53
    STA   (FP),Y
@@ -1382,7 +1381,6 @@ f0:
    LDA   g0
    ORA   g0+1
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -1399,7 +1397,6 @@ f0:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$03
    STA   (FP),Y
    INY
@@ -2070,9 +2067,8 @@ main:
    LDA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$0D
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2102,8 +2098,7 @@ main:
    EOR   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$0D
-   LDA   (FP),Y
+   TXA
    LDY   #$11
    EOR   (FP),Y
    LDY   #$15

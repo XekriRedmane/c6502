@@ -60,7 +60,7 @@ main:
    ADC   #$02
    LDY   #$05
    STA   (FP),Y
-   LDA   #$00
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -74,7 +74,6 @@ main:
 .shift_loop@2:
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    LDY   #$08
    STA   (FP),Y

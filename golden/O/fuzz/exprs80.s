@@ -237,11 +237,12 @@ ckd11:
    ORA   __local_ckd11__0
    BNE   .or_true@6
    LDA   __local_ckd11__v0_0
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -396,8 +397,8 @@ check:
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
+   TXA
 .if_end@17:
-   LDA   #$00
    CMP   __zpabi_check__v5_3
    BNE   .cmp_true@15
    CMP   __zpabi_check__v5_2
@@ -411,7 +412,7 @@ check:
 .cmp_end@16:
    AND   __zpabi_check__v1_0
    STA   __local_check__0
-   LDA   #$00
+   TXA
    STA   __local_check__v4
    SEC
    SBC   __zpabi_check__v5_0
@@ -463,7 +464,7 @@ check:
    STA   HARGS+3
    LDA   #$02
    STA   HARGS+4
-   LDA   #$00
+   TXA
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7

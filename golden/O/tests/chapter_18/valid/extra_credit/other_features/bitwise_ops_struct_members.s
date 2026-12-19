@@ -13,16 +13,14 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDY   #$00
-   LDA   #$02
-   STA   HARGS
-   TYA
+   LDA   #$00
    STA   HARGS+1
    STA   HARGS+2
-   LDY   #$80
-   STY   HARGS+3
-   LDY   #$00
    JSR   main@run0
+   LDA   #$02
+   STA   HARGS
+   LDA   #$80
+   STA   HARGS+3
    LDA   #$1A
    STA   HARGS+8
    JSR   lsr64
@@ -48,9 +46,8 @@ main:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+2
+   STA   HARGS+3
    JSR   main@run0
    JSR   asl64
    LDA   HARGS+16
@@ -82,8 +79,8 @@ main:
 main@run0:
    SUBROUTINE
 
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    RTS

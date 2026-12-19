@@ -337,10 +337,10 @@ f0:
    STA   $8B
    LDA   #$00
    STA   $8A
-   LDY   #$00
-   STY   $89
-   STY   $88
-   STY   $87
+   STA   $89
+   STA   $88
+   STA   $87
+   AND   #$07
    STA   $86
    LDY   #$0A
    LDA   (FP),Y

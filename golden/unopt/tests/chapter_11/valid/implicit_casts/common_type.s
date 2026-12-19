@@ -808,7 +808,6 @@ main:
    RTS
 .if_end@3:
    SEC
-   LDA   #$00
    SBC   #$64
    LDY   #$11
    STA   (FP),Y
@@ -913,14 +912,14 @@ main:
    PLA
    RTS
 .if_end@4:
+   STA   l
+   STA   l+1
+   STA   l+2
    LDA   #$40
    STA   l+3
    LDA   #$0A
    STA   i
    LDA   #$00
-   STA   l
-   STA   l+1
-   STA   l+2
    STA   l+4
    STA   l+5
    STA   l+6
@@ -978,7 +977,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

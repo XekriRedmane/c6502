@@ -547,10 +547,7 @@ check_for_valid_data_disk:
    CMP   #$01
    BEQ   .cmp_true@4
    LDA   #$00
-   JMP   .cmp_end@5
 .cmp_true@4:
-   LDA   #$01
-.cmp_end@5:
    LDY   #$0A
    STA   (FP),Y
    LDA   #$00
@@ -1105,10 +1102,7 @@ get_level_from_keyboard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@21
-   LDA   #$00
-   JMP   .cmp_end@22
-.cmp_true@21:
+   BEQ   .cmp_end@22
    LDA   #$01
 .cmp_end@22:
    LDY   #$5D
@@ -1161,10 +1155,7 @@ get_level_from_keyboard:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@23
-   LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
+   BEQ   .cmp_end@24
    LDA   #$01
 .cmp_end@24:
    LDY   #$67
@@ -1734,10 +1725,7 @@ editor_clear_level:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@31
-   LDA   #$00
-   JMP   .cmp_end@32
-.cmp_true@31:
+   BEQ   .cmp_end@32
    LDA   #$01
 .cmp_end@32:
    LDY   #$0D
@@ -2375,21 +2363,17 @@ editor_initialize_disk:
    LDY   #$2B
    STA   (FP),Y
    TAX
-   LDA   saved_vtoc_data+1,X
-   INY
-   STA   (FP),Y
-   LDY   #$24
-   LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
+   LDA   saved_vtoc_data+1,X
+   DEY
+   STA   (FP),Y
    LDA   #$00
+   LDY   #$2E
+   STA   (FP),Y
+   TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2F
-   STA   (FP),Y
-   TAX
    LDY   #$2C
    LDA   (FP),Y
    STA   DISK_BUFFER,X
@@ -2480,21 +2464,17 @@ editor_initialize_disk:
    LDY   #$3F
    STA   (FP),Y
    TAX
-   LDA   SAVED_FILE_DESCRIPTIVE_ENTRY_DATA,X
-   INY
-   STA   (FP),Y
-   LDY   #$36
-   LDA   (FP),Y
    LDY   #$41
    STA   (FP),Y
+   LDA   SAVED_FILE_DESCRIPTIVE_ENTRY_DATA,X
+   DEY
+   STA   (FP),Y
    LDA   #$00
+   LDY   #$42
+   STA   (FP),Y
+   TXA
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$43
-   STA   (FP),Y
-   TAX
    LDY   #$40
    LDA   (FP),Y
    STA   DISK_BUFFER+11,X
@@ -2586,18 +2566,15 @@ editor_initialize_disk:
    LDA   HI_SCORE_DATA_MARKER,X
    INY
    STA   (FP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$55
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$57
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$54
    LDA   (FP),Y
    STA   HI_SCORE_MARKER,X
@@ -3266,10 +3243,7 @@ level_edit_save1:
    CMP   #$01
    BEQ   .cmp_true@55
    LDA   #$00
-   JMP   .cmp_end@56
 .cmp_true@55:
-   LDA   #$01
-.cmp_end@56:
    LDY   #$0C
    STA   (FP),Y
    LDA   #$00
@@ -3414,7 +3388,6 @@ level_edit_change_level:
    STA   (FP),Y
    STA   TXTPAGE2
 .loop@23_start:
-   LDA   #$00
    LDY   #$08
    STA   (FP),Y
    SEC
@@ -3748,12 +3721,12 @@ put_sprite_at_cursor:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$05
@@ -3794,8 +3767,6 @@ put_sprite_at_cursor:
    STA   LEVEL_SAVED
 .if_end@26:
    LDY   #$03
-   LDA   (FP),Y
-   INY
    LDA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
@@ -4413,6 +4384,7 @@ format_patch:
    LDA   DISK_IO+4,X
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -4487,6 +4459,7 @@ format_patch:
    LDA   DISK_IO+4,X
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    LDY   #$1C
@@ -4561,6 +4534,7 @@ format_patch:
    LDA   DISK_IO+4,X
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$0D
    STA   (FP),Y
    LDY   #$2A

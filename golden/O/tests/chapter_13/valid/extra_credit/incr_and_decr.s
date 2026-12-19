@@ -15,9 +15,11 @@ __local_main__7	EQU	$87
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run3 section=.text local=true zero=false into=main@run0
+; item main@run5 section=.text local=true zero=false into=main@run0
 ; item main@run0 section=.text local=true zero=false
-; item main@run2 section=.text local=true zero=false into=main@run1
+; item main@run4 section=.text local=true zero=false
+; item main@run3 section=.text local=true zero=false
+; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item __zp_init section=.text local=false zero=false
 ; zp @0.d size=8 at=auto def=true init=$00,$00,$00,$00,$00,$00,$E8,$3F weight=25 local=true
@@ -50,8 +52,7 @@ main:
    STA   HARGS+6
    LDA   @0.d+7
    STA   __local_main__0
-   JSR   main@run1
-   JSR   dadd
+   JSR   main@run3
    LDX   #$07
 .main@reroll@0:
    LDA   HARGS+16,X
@@ -107,20 +108,20 @@ main:
    LDA   #$CD
    STA   @0.d
    STA   HARGS
-   LDA   #$0C
-   STA   @0.d+5
-   LDA   #$59
-   STA   @0.d+6
-   LDA   #$C0
-   STA   @0.d+7
    LDA   #$CC
    STA   @0.d+1
    STA   @0.d+2
    STA   @0.d+3
    STA   @0.d+4
-   JSR   main@run2
-   JSR   dadd
-   JSR   main@run0
+   JSR   main@run4
+   LDA   #$0C
+   STA   @0.d+5
+   STA   HARGS+5
+   LDA   #$59
+   STA   @0.d+6
+   STA   HARGS+6
+   LDA   #$C0
+   JSR   main@run5
    CMP   #$C0
    BNE   .jcmp_skip@2
    LDA   @0.d+6
@@ -149,19 +150,16 @@ main:
    LDA   #$03
    RTS
 .if_end@3:
-   LDY   #$CC
-   STA   HARGS
-   TYA
-   STA   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   LDA   #$CC
+   JSR   main@run4
    STA   HARGS+5
    LDA   #$58
    STA   HARGS+6
    LDA   #$C0
-   JSR   main@run1
-   JSR   main@run3
+   STA   HARGS+7
+   LDA   #$CD
+   STA   HARGS
+   JSR   main@run2
    CMP   #$C0
    BNE   .jcmp_skip@5
    LDA   @0.d+6
@@ -192,8 +190,14 @@ main:
 .if_end@5:
    STA   HARGS
    LDA   #$CC
+   JSR   main@run4
+   LDA   #$0C
+   STA   HARGS+5
+   LDA   #$59
+   STA   HARGS+6
+   LDA   #$C0
+   STA   HARGS+7
    JSR   main@run2
-   JSR   main@run3
    CMP   #$C0
    BNE   .jcmp_skip@6
    LDA   @0.d+6
@@ -244,10 +248,7 @@ main:
    STA   @0.d+6
    STA   HARGS+6
    LDA   #$3B
-   STA   @0.d+7
-   JSR   main@run1
-   JSR   dadd
-   JSR   main@run0
+   JSR   main@run5
    CMP   #$3F
    BNE   .jcmp_skip@8
    LDA   @0.d+6
@@ -293,8 +294,8 @@ main:
    STA   HARGS+6
    LDA   #$44
    STA   @0.d+7
-   JSR   main@run1
-   JSR   main@run3
+   STA   HARGS+7
+   JSR   main@run2
    CMP   #$44
    BNE   .jcmp_skip@9
    LDA   @0.d+6
@@ -327,10 +328,11 @@ main:
    TXA
    RTS
 
-main@run3:
+main@run5:
    SUBROUTINE
 
-   JSR   dsub
+   STA   @0.d+7
+   JSR   main@run3
 
 main@run0:
    SUBROUTINE
@@ -353,31 +355,38 @@ main@run0:
    STA   @0.d+7
    RTS
 
-main@run2:
+main@run4:
    SUBROUTINE
 
    STA   HARGS+1
-   LDY   #$CC
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
-   LDA   #$0C
-   STA   HARGS+5
-   LDA   #$59
-   STA   HARGS+6
-   LDA   #$C0
+   RTS
+
+main@run3:
+   SUBROUTINE
+
+   STA   HARGS+7
+   JSR   main@run1
+   JMP   dadd
+
+main@run2:
+   SUBROUTINE
+
+   JSR   main@run1
+   JSR   dsub
+   JMP   main@run0
 
 main@run1:
    SUBROUTINE
 
-   STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14

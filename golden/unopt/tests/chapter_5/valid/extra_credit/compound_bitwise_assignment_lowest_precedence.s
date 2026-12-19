@@ -107,7 +107,6 @@ main:
    LDX   #$01
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    INY
    STA   (FP),Y
@@ -116,10 +115,9 @@ main:
    DEY
    STA   (FP),Y
    DEX
-   LDA   #$08
    LDY   #$13
    STA   (FP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (FP),Y
    LDA   #$12
@@ -147,14 +145,13 @@ main:
    INY
    STA   (FP),Y
    DEX
+   LDY   #$1A
+   STA   (FP),Y
    LDA   #$24
-   LDY   #$19
+   DEY
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   SEC
    LDA   #$01
+   SEC
    LDY   #$1F
    STA   (FP),Y
    LDA   #$00
@@ -212,7 +209,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   TAX
    LDA   #$01
 
    ; epilogue

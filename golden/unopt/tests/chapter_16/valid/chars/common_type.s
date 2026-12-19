@@ -120,8 +120,6 @@ ternary:
    INY
    LDA   (FP),Y
    STA   HARGS+18
-   INY
-   LDA   (FP),Y
    STA   HARGS+19
    LDA   #$00
    STA   HARGS+20
@@ -549,10 +547,9 @@ multiply:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
    LDA   #$80
    STA   HARGS+5
@@ -917,13 +914,12 @@ main:
    STA   (FP),Y
    LDY   #$17
    STA   (FP),Y
-   LDA   #$FE
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$18
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FE
+   LDY   #$16
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -997,7 +993,6 @@ main:
    RTS
 .if_end@4:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$1E
    STA   (FP),Y
@@ -1005,7 +1000,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -1080,7 +1074,6 @@ main:
    RTS
 .if_end@5:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$28
    STA   (FP),Y
@@ -1088,7 +1081,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -1214,7 +1206,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -361,7 +361,7 @@ f0:
 .shift_done@6:
    ORA   #$00
    BMI   .sx_neg@7
-   LDA   #$00
+   TXA
    BEQ   .sx_done@8
 .sx_neg@7:
    LDA   #$FF
@@ -389,7 +389,7 @@ f0:
    LDA   $89
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    ROL
    STA   $89
    LDA   $8D
@@ -400,7 +400,7 @@ f0:
    EOR   #$80
 .cmp_novf@9:
    ASL
-   LDA   #$00
+   TXA
    ROL
    STA   $C0
    LDA   g0
@@ -411,22 +411,23 @@ f0:
    ORA   g0+5
    BEQ   .and_false@7
    LDA   #$01
+   BNE   .and_end@8
 .and_false@7:
 .and_end@8:
    STA   $8A
    LDA   #$01
    LDY   #$13
    CMP   (FP),Y
-   LDA   #$00
+   TXA
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    INY
    SBC   (FP),Y
-   LDA   #$00
+   TXA
    ROL
    STA   __zpabi_f2__p1
    LDA   g1
@@ -437,15 +438,15 @@ f0:
    SBC   g1+2
    LDA   g1+3
    SBC   g1+3
-   LDA   #$00
+   TXA
    ROL
    STA   __zpabi_f2__p2_0
-   LDA   #$00
+   TXA
    STA   __zpabi_f2__p2_1
-   LDY   #$00
-   STY   __zpabi_f2__p2_2
-   STY   __zpabi_f2__p2_3
-   STY   __zpabi_f2__p2_4
+   STA   __zpabi_f2__p2_2
+   STA   __zpabi_f2__p2_3
+   STA   __zpabi_f2__p2_4
+   AND   #$0F
    STA   __zpabi_f2__p2_5
    LDA   g0
    STA   $89
@@ -565,11 +566,8 @@ f0:
    STA   __zpabi_f1__p1_1
    LDA   $8C
    STA   __zpabi_f1__p1_2
-   LDA   $8B
    STA   __zpabi_f1__p1_3
-   LDA   $8A
    STA   __zpabi_f1__p1_4
-   LDA   $89
    AND   #$0F
    STA   __zpabi_f1__p1_5
    LDX   $8F
@@ -623,20 +621,20 @@ f0:
    LDA   #$01
    STA   $8A
    LDA   #$00
-   STA   $89
    BEQ   .and_end@16
 .and_false@15:
    STA   $8A
-   STA   $89
 .and_end@16:
-   STA   $C4
-   STA   $C3
+   STA   $89
    LDA   $8A
    STA   $C5
-   LDY   #$00
-   STY   $C2
-   STY   $C1
-   STY   $C0
+   LDA   #$00
+   STA   $C4
+   STA   $C3
+   STA   $C2
+   STA   $C1
+   AND   #$0F
+   STA   $C0
    LDA   $CD
    ORA   #$01
    STA   HARGS+8
@@ -650,13 +648,13 @@ f0:
    STA   HARGS+12
    LDA   $C8
    STA   HARGS+13
-   TYA
+   LDA   #$00
    STA   HARGS
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    STA   HARGS+14

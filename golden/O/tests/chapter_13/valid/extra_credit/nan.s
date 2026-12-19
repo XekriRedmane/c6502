@@ -75,8 +75,7 @@ main:
    LDA   HARGS+23
    STA   __local_main__0
    JSR   main@run1
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+14
    JSR   main@run3
    BEQ   .lb_skip@3
 .lb_skip@4:
@@ -128,8 +127,7 @@ main:
    STA   HARGS+6
    LDA   __local_main__0
    JSR   main@run1
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+14
    JSR   main@run4
    BNE   .main@jthread@3
    JSR   main@run5
@@ -211,7 +209,7 @@ main:
    LDA   __local_main__1
    STA   HARGS+6
    LDA   __local_main__0
-   JSR   main@run7
+   JSR   main@run8
    JSR   main@run3
    BEQ   .lb_skip@0
    JMP   .main@jthread@7
@@ -249,7 +247,7 @@ main:
    LDA   __local_main__1
    STA   HARGS+6
    LDA   __local_main__0
-   JSR   main@run7
+   JSR   main@run8
    JSR   main@run4
    BEQ   .if_end@17
 .main@jthread@7:
@@ -339,7 +337,6 @@ main:
 .if_end@20:
    LDA   #$00
    JSR   main@run0
-   STA   HARGS+5
    LDA   #$10
    STA   HARGS+6
    LDA   #$40
@@ -370,8 +367,7 @@ main:
    RTS
 .if_end@21:
    LDA   #$00
-   JSR   main@run8
-   STA   HARGS+4
+   JSR   main@run7
    LDA   #$30
    STA   HARGS+5
    LDA   #$A1
@@ -521,28 +517,26 @@ main:
 main@run8:
    SUBROUTINE
 
-   STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   JSR   main@run1
+   LDA   #$F0
+   STA   HARGS+14
+   LDA   #$3F
    RTS
 
 main@run7:
    SUBROUTINE
 
-   JSR   main@run1
-   STA   HARGS+13
-   LDA   #$F0
-   STA   HARGS+14
-   LDA   #$3F
+   STA   HARGS
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    RTS
 
 main@run6:
    SUBROUTINE
 
    JSR   main@run0
-   STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
    LDA   #$3F
@@ -553,8 +547,7 @@ main@run5:
    SUBROUTINE
 
    JSR   main@run0
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    RTS
 
@@ -601,18 +594,18 @@ main@run1:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    RTS
 
 main@run0:
    SUBROUTINE
 
-   JSR   main@run8
-   STY   HARGS+4
+   JSR   main@run7
+   STA   HARGS+5
    RTS
 
 @1.zero:

@@ -72,7 +72,6 @@ callee:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -140,10 +139,7 @@ callee:
    BEQ   .cmp_true@9
 .thread@3:
    LDA   #$00
-   JMP   .cmp_end@10
 .cmp_true@9:
-   LDA   #$01
-.cmp_end@10:
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
@@ -160,7 +156,6 @@ callee:
    STA   (FP),Y
    JMP   .and_end@4
 .and_false@3:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -200,7 +195,6 @@ callee:
    RTS
 .if_end@5:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$0D
    STA   (FP),Y
@@ -208,9 +202,8 @@ callee:
    SBC   #$00
    INY
    STA   (FP),Y
-   STA   called_counter+1
-   LDA   #$FF
    STA   called_counter
+   STA   called_counter+1
    LDX   #$00
    TXA
 
@@ -303,7 +296,7 @@ target:
    INY
    ORA   (FP),Y
    BNE   .loop@0_start
-   LDX   #$00
+   TAX
    LDA   #$04
 
    ; epilogue
@@ -364,14 +357,12 @@ main:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@12
-   DEY
    LDA   (FP),Y
    CMP   #$04
    BNE   .cmp_true@12
-   LDA   #$00
+   TXA
    JMP   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
@@ -457,7 +448,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

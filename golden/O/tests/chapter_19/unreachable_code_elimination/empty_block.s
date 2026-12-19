@@ -45,7 +45,6 @@ main:
 .if_end@2:
    LDA   #$00
    STA   __zpabi_target__y_0
-   STA   __zpabi_target__y_1
    JSR   target
    STA   __local_main__1
    TXA
@@ -58,6 +57,5 @@ main:
    LDA   #$02
    RTS
 .if_end@3:
-   LDX   #$00
    TXA
    RTS

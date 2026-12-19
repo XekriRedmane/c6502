@@ -65,7 +65,6 @@ f3:
    ORA   g1+2
    ORA   g1+3
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    INY
@@ -1076,7 +1075,6 @@ f2:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$73
    STA   (FP),Y
    INY
@@ -2368,7 +2366,6 @@ f0:
    ASL
    LDY   #$0F
    STA   (FP),Y
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
@@ -2380,7 +2377,7 @@ f0:
    CLC
    LDY   #$11
    STA   (FP),Y
-   LDA   #$00
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -2429,7 +2426,7 @@ f0:
    STA   (FP),Y
    LDY   #$86
    LDA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$1C
    STA   (FP),Y
    DEY
@@ -2486,9 +2483,8 @@ f0:
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$24
+   TXA
+   INY
    STA   (FP),Y
    LDY   #$22
    LDA   (FP),Y

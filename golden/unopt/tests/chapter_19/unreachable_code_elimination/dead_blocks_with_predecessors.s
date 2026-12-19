@@ -29,8 +29,7 @@ callee:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -163,12 +162,16 @@ target:
    ADC   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$07
+   DEY
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
+   LDY   #$08
+   LDA   (FP),Y
+   LDY   #$02
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    CLC
    ADC   #$01
    LDY   #$09
@@ -178,11 +181,13 @@ target:
    ADC   #$00
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$09
+   DEY
    LDA   (FP),Y
    LDY   #$01
+   STA   (FP),Y
+   LDY   #$0A
+   LDA   (FP),Y
+   LDY   #$02
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
@@ -244,7 +249,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

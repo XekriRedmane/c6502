@@ -55,7 +55,6 @@ __local_mix__2	EQU	$A1
 ; call main -> fin2
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run3 section=.text local=true zero=false into=fin0@run1
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false into=fin1@tail0
 ; item fin1@tail0 section=.text local=true zero=false
@@ -83,9 +82,13 @@ fin0:
    SUBROUTINE
 
    LDA   g1
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_0
+   JSR   fin0@run1
    LDA   g2
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   JSR   mix
    LDA   z3+1
    BMI   .sx_neg@0
    LDA   #$00
@@ -133,11 +136,6 @@ mix:
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
-
-fin0@run3:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
 
 fin0@run1:
    SUBROUTINE
@@ -209,7 +207,8 @@ f8:
    STX   __local_f8__1
    LDY   #$00
    LDA   (__local_f8__pp9),Y
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_0
+   JSR   fin0@run1
    LDA   gs5+1
    STA   __local_f8__pp9
    LDA   gs5+2
@@ -369,18 +368,18 @@ f23:
    STA   ga4+16
    LDA   #$00
    STA   ga4+17
-   STY   ga4+18
-   STY   ga4+19
-   STY   ga4+20
-   STY   ga4+21
-   STY   ga4+22
+   STA   ga4+18
+   STA   ga4+19
+   STA   ga4+20
+   STA   ga4+21
+   STA   ga4+22
    STA   ga4+23
    LDA   __local_f23__p24_0
    CLC
    SBC   gs5+1
    LDA   __local_f23__p24_1
    SBC   gs5+2
-   TYA
+   LDA   #$00
    ROL
    STA   __local_f23__2
    LDA   z3
@@ -389,7 +388,10 @@ f23:
    LDA   g1
    BEQ   .and_false@9
    INY
+   BNE   .and_end@10
 .and_false@9:
+   LDY   #$00
+.and_end@10:
    LDA   z3
    STA   __zpabi_f15__p17_0
    LDA   z3+1
@@ -402,8 +404,9 @@ f23:
 .default@9:
    LDA   #$FF
    STA   z3
-   STA   HARGS
    LDA   z3+1
+   LDY   #$FF
+   STY   HARGS
    STA   HARGS+1
    LDA   #$03
    STA   HARGS+2

@@ -1269,25 +1269,23 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$4F
-   STA   HARGS+1
-   LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$02
-   STY   HARGS+8
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$4F
+   STA   HARGS+1
+   LDA   #$02
+   STA   HARGS+8
    JSR   mul64
    LDA   HARGS+16
    LDY   #$39

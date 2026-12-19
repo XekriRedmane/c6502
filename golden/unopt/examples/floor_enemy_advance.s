@@ -414,18 +414,15 @@ floor_enemy_advance:
    STA   (FP),Y
 .if_end@10:
 .if_end@8:
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    LDY   #$51
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$53
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   enemy_col,X
    INY
    STA   (FP),Y
@@ -458,18 +455,15 @@ floor_enemy_advance:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$5D
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$5F
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$5C
    LDA   (FP),Y
    STA   enemy_col,X
@@ -600,18 +594,15 @@ floor_enemy_advance:
    STA   (FP),Y
 .if_end@15:
 .if_end@13:
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    LDY   #$79
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$7B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   enemy_col,X
    INY
    STA   (FP),Y
@@ -644,18 +635,15 @@ floor_enemy_advance:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   LDY   #$85
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$87
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$84
    LDA   (FP),Y
    STA   enemy_col,X
@@ -717,7 +705,6 @@ floor_enemy_advance:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   #$00
    LDY   #$92
    STA   (FP),Y
    STA   jump_flag

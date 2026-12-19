@@ -29,7 +29,6 @@ main:
    LDA   #$00
    SBC   #$00
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    LDY   #$01
@@ -37,18 +36,18 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$01
    SEC
+   SBC   #$01
+   SBC   #$00
    ASL
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    SEC
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    INY

@@ -163,7 +163,7 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$01
+   TXA
    JSR   negate
    CPX   #$FF
    BNE   .jcmp_skip@9

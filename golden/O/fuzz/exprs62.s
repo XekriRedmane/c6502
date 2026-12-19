@@ -36,8 +36,9 @@ __local_check__7	EQU	$8E
 ; call main -> check
 ; call main -> ckd
 ; item ckd8 section=.text local=false zero=false
-; item ckd8@run0 section=.text local=true zero=false
+; item ckd8@run1 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
+; item ckd9@run0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
@@ -62,7 +63,7 @@ ckd8:
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
-   JSR   ckd8@run0
+   JSR   ckd8@run1
    CLC
    ADC   #$12
    CLC
@@ -83,7 +84,7 @@ ckd8:
    LDX   #$00
    RTS
 
-ckd8@run0:
+ckd8@run1:
    SUBROUTINE
 
    ASL
@@ -111,22 +112,17 @@ ckd9:
    STA   HARGS+10
    STA   HARGS+11
    LDA   __local_ckd9__1
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STY   HARGS+7
-   STY   HARGS+12
+   JSR   ckd9@run0
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   STA   HARGS+12
    STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
    LDA   v5
    STA   HARGS+8
-   STY   HARGS+14
-   STY   HARGS+15
    JSR   mul64
    SEC
    LDA   HARGS+18
@@ -156,6 +152,16 @@ ckd9:
 .or_true@2:
    LDA   #$01
    LDX   #$00
+   RTS
+
+ckd9@run0:
+   SUBROUTINE
+
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    RTS
 
 ckd10:
@@ -267,11 +273,7 @@ check:
    DEX
    BPL   .check@reroll@2
    LDA   __local_check__3
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   STA   HARGS+2
-   STA   HARGS+3
+   JSR   ckd9@run0
    JSR   udivmod32
    LDA   __local_check__7
    CLC
@@ -323,7 +325,7 @@ check:
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
-   JSR   ckd8@run0
+   JSR   ckd8@run1
    TAY
    LDA   v3
    CMP   #$46
@@ -340,7 +342,7 @@ check:
    BVC   .cmp_novf@9
    EOR   #$80
 .cmp_novf@9:
-   JSR   ckd8@run0
+   JSR   ckd8@run1
    TAX
    LDA   #$00
    STA   __local_check__0
@@ -383,7 +385,6 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

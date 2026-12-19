@@ -76,10 +76,7 @@ main:
    CMP   #$01
    BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@3
 .cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
    LDY   #$0A
    STA   (FP),Y
    LDA   #$00

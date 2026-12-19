@@ -328,7 +328,7 @@ f3:
    STA   __local_f3__l2_2
    STA   __local_f3__l2_3
    STA   __local_f3__it_0
-   STY   __local_f3__it_1
+   STA   __local_f3__it_1
 .loop@2_start:
    LDA   __local_f3__it_0
    CMP   #$03
@@ -501,7 +501,6 @@ f2:
    BNE   .shift_loop@18
 .shift_done@19:
    STA   __zpabi_f4__py
-   LDX   #$00
    LDA   __local_f2__9
    JSR   f4
    STA   __local_f2__1

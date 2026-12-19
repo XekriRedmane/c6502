@@ -105,12 +105,11 @@ ckd9:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDX   #$03
 .ckd9@reroll@0:
@@ -302,6 +301,7 @@ check:
    ORA   v5+3
    BEQ   .and_false@16
    LDA   #$01
+   BNE   .and_end@17
 .and_false@16:
 .and_end@17:
    STA   __local_check__r_2
@@ -396,13 +396,13 @@ check:
    STA   __local_check__r_1
    STA   __local_check__r_0
    CPX   #$00
-   BEQ   .vthread@1
+   BEQ   .if_end@21
 .shift_loop@11:
    ASL   __local_check__r_1
    ROL   __local_check__r_0
    DEX
    BNE   .shift_loop@11
-.vthread@1:
+.if_end@21:
    LDA   __local_check__fail
    RTS
 

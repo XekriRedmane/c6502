@@ -59,7 +59,7 @@ __local_mix__2	EQU	$A6
 ; call main -> mix
 ; item fin0 section=.text local=false zero=false into=fin0@tail0
 ; item fin0@tail0 section=.text local=true zero=false
-; item fin0@run2 section=.text local=true zero=false
+; item fin0@run2 section=.text local=true zero=false into=fin0@run1
 ; item fin0@run1 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
 ; item fin0@run0 section=.text local=true zero=false
@@ -85,7 +85,7 @@ fin0:
    SUBROUTINE
 
    LDA   g1
-   JSR   fin0@run0
+   JSR   fin0@run2
    LDA   g2
    STA   __zpabi_mix__v_0
    LDA   g2+1
@@ -109,7 +109,8 @@ fin0:
    STA   __zpabi_mix__v_1
    JSR   mix
    LDA   ga4
-   JSR   fin0@run2
+   JSR   fin0@run0
+   STA   __zpabi_mix__v_2
 
 fin0@tail0:
    SUBROUTINE
@@ -120,11 +121,8 @@ fin0@tail0:
 fin0@run2:
    SUBROUTINE
 
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
+   JSR   fin0@run0
    STA   __zpabi_mix__v_2
-   RTS
 
 fin0@run1:
    SUBROUTINE
@@ -159,19 +157,22 @@ mix:
 fin0@run0:
    SUBROUTINE
 
-   JSR   fin0@run2
-   STA   __zpabi_mix__v_3
-   JMP   mix
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   RTS
 
 fin1:
    SUBROUTINE
 
    LDA   ga4+1
-   JSR   fin0@run0
+   JSR   fin0@run2
    LDA   ga4+2
    JSR   fin0@run0
+   JSR   mix
    LDA   ga4+3
    JSR   fin0@run0
+   JSR   mix
    LDA   gs5+1
    STA   __zpabi_mix__v_0
    LDA   gs5+2
@@ -227,7 +228,7 @@ f8:
    LDA   #$FF
    LDY   #$00
    STA   (gp6),Y
-   LDA   #$00
+   TXA
    INY
    STA   (gp6),Y
 .case@3:
@@ -253,7 +254,6 @@ f8:
    LDY   #$00
    LDA   (__local_f8__pp9),Y
    AND   ga4+3
-   LDX   #$00
    RTS
 .switch@0_break:
    LDA   g2
@@ -261,7 +261,6 @@ f8:
    RTS
 .if_else@1:
    LDA   __local_f8__l11
-   LDA   #$00
    STA   __local_f8__l11
    INC   g2
    BNE   .inc_done@0
@@ -412,25 +411,24 @@ main:
 .cond_else@7:
    LDX   g1
 .cond_end@8:
-   STA   HARGS+2
    STX   HARGS
+   STA   HARGS+2
    LDA   #$00
    STA   HARGS+1
-   STY   HARGS+3
+   STA   HARGS+3
    STA   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$06
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$06
+   STA   HARGS+8
    JSR   sdivmod64
    LDA   HARGS+16
    STA   __local_main__l29

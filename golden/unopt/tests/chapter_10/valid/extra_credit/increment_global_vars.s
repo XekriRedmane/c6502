@@ -32,10 +32,7 @@ incr_i:
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -355,7 +352,6 @@ main:
    STA   (FP),Y
    JMP   .cond_end@6
 .cond_else@5:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -417,7 +413,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

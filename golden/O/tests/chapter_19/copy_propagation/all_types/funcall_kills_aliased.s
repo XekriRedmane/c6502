@@ -124,11 +124,11 @@ kill_aliased:
    LDA   __local_kill_aliased__3
    BNE   .jcmp_skip@0
    LDA   __local_kill_aliased__4
-   BNE   .jcmp_skip@0
+   BNE   .jcmp_skip@1
    LDA   __local_kill_aliased__5
-   BNE   .jcmp_skip@0
+   BNE   .jcmp_skip@1
    LDA   __local_kill_aliased__6
-   BNE   .jcmp_skip@0
+   BNE   .jcmp_skip@1
    LDA   __local_kill_aliased__7
    BEQ   .if_end@0
 .jcmp_skip@0:
@@ -136,12 +136,6 @@ kill_aliased:
    TXA
    RTS
 .if_end@0:
-   STA   __local_kill_aliased__d
-   STA   __local_kill_aliased__d+1
-   STA   __local_kill_aliased__d+2
-   STA   __local_kill_aliased__d+3
-   STA   __local_kill_aliased__d+4
-   STA   __local_kill_aliased__d+5
    STA   __local_kill_aliased__d+6
    LDA   #$40
    STA   __local_kill_aliased__d+7
@@ -258,7 +252,6 @@ main:
    LDA   __local_main__d
    BEQ   .if_end@3
 .jcmp_skip@3:
-   LDX   #$00
    LDA   #$02
    RTS
 .if_end@3:

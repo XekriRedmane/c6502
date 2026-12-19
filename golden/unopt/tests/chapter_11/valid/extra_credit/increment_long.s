@@ -34,11 +34,9 @@ main:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -107,7 +105,6 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$00
    INY
    STA   (FP),Y
@@ -119,15 +116,12 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    ADC   #$00
    INY
    STA   (FP),Y
@@ -160,11 +154,9 @@ main:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -189,8 +181,9 @@ main:
    SEC
    SEC
    SEC
-   LDA   #$00
    SEC
+   SEC
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -203,11 +196,9 @@ main:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -232,8 +223,9 @@ main:
    SEC
    SEC
    SEC
-   LDA   #$00
    SEC
+   SEC
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -247,7 +239,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -259,15 +250,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
@@ -300,11 +288,9 @@ main:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -324,7 +310,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    CMP   (FP),Y
    BNE   .cmp_true@6
    DEY
@@ -336,9 +321,10 @@ main:
    DEY
    CMP   (FP),Y
    BNE   .cmp_true@6
+   SEC
+   SEC
    SEC
    LDA   #$00
-   SEC
    JMP   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -381,7 +367,6 @@ main:
    RTS
 .if_end@2:
    SEC
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
@@ -389,11 +374,9 @@ main:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -413,7 +396,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    CMP   (FP),Y
    BNE   .cmp_true@9
    DEY
@@ -483,7 +465,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

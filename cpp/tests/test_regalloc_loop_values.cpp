@@ -63,6 +63,8 @@ void run(uint8_t state) {
         case 8: halt(); return;
         case 9: state = step(9); break;
         case 10: state = back(10); break;
+        case 11: state = step(11); break;
+        case 12: state = step(12); break;
         default: return;
         }
     }

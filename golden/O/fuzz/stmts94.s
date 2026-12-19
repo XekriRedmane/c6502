@@ -470,10 +470,10 @@ main:
    JSR   mix
 .if_end@3:
    LDX   g2+1
-   LDA   #<__local_main__l24
-   STA   __zpabi_f10__pp12_0
    LDA   #>__local_main__l24
    STA   __zpabi_f10__pp12_1
+   LDA   #<__local_main__l24
+   STA   __zpabi_f10__pp12_0
    LDA   g2
    JSR   f10
    LDA   __local_main__l24

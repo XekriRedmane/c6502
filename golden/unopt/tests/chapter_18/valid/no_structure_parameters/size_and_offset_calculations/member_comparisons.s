@@ -83,8 +83,8 @@ main:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
+   TXA
    INY
-   LDA   (FP),Y
    CMP   (FP),Y
    BNE   .cmp_true@2
    DEY
@@ -134,8 +134,8 @@ main:
    LDY   #$0B
    LDA   (FP),Y
    CMP   (FP),Y
+   TXA
    INY
-   LDA   (FP),Y
    SBC   (FP),Y
    LDA   #$00
    ROL
@@ -193,18 +193,16 @@ main:
    ADC   #$04
    LDY   #$13
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$14
+   INY
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
    LDY   #$13
    CMP   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$14
+   TXA
+   INY
    SBC   (FP),Y
    LDA   #$00
    ROL
@@ -249,10 +247,9 @@ main:
    ADC   #$02
    LDY   #$17
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
@@ -260,10 +257,9 @@ main:
    ADC   #$04
    LDY   #$19
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$1A
+   INY
    STA   (FP),Y
    LDY   #$17
    LDA   (FP),Y
@@ -317,10 +313,9 @@ main:
    ADC   #$02
    LDY   #$1D
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$1E
+   INY
    STA   (FP),Y
    DEY
    LDA   (FP),Y
@@ -382,7 +377,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

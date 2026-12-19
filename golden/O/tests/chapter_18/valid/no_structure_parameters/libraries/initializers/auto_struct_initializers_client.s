@@ -107,10 +107,10 @@ test_full_initialization:
    STA   __local_test_full_initialization__full+3
    LDA   #$70
    STA   __local_test_full_initialization__full+4
-   LDA   #<__local_test_full_initialization__full
-   STA   __local_test_full_initialization__full+5
    LDA   #>__local_test_full_initialization__full
    STA   __local_test_full_initialization__full+6
+   LDA   #<__local_test_full_initialization__full
+   STA   __local_test_full_initialization__full+5
    JSR   get_double
    LDA   HARGS+23
    STA   __local_test_full_initialization__full+14
@@ -303,17 +303,17 @@ test_single_exp_initializer:
    STA   __local_test_single_exp_initializer__s1+2
    LDA   #$79
    STA   __local_test_single_exp_initializer__s1+3
-   LDA   #<__local_test_single_exp_initializer__s1
-   STA   __local_test_single_exp_initializer__s1+5
-   LDA   #>__local_test_single_exp_initializer__s1
-   STA   __local_test_single_exp_initializer__s1+6
    LDA   #$00
    STA   __local_test_single_exp_initializer__s1+4
+   LDA   #>__local_test_single_exp_initializer__s1
+   STA   __local_test_single_exp_initializer__s1+6
+   LDA   #<__local_test_single_exp_initializer__s1
+   STA   __local_test_single_exp_initializer__s1+5
+   LDA   #$00
    STA   __local_test_single_exp_initializer__s1+7
-   LDY   #$00
-   STY   __local_test_single_exp_initializer__s1+8
-   STY   __local_test_single_exp_initializer__s1+9
-   STY   __local_test_single_exp_initializer__s1+10
+   STA   __local_test_single_exp_initializer__s1+8
+   STA   __local_test_single_exp_initializer__s1+9
+   STA   __local_test_single_exp_initializer__s1+10
    STA   __local_test_single_exp_initializer__s1+11
    LDA   #$C0
    STA   __local_test_single_exp_initializer__s1+12
@@ -321,10 +321,10 @@ test_single_exp_initializer:
    STA   __local_test_single_exp_initializer__s1+13
    LDA   #$40
    STA   __local_test_single_exp_initializer__s1+14
-   LDA   #<__local_test_single_exp_initializer__d
-   STA   __local_test_single_exp_initializer__s1+15
    LDA   #>__local_test_single_exp_initializer__d
    STA   __local_test_single_exp_initializer__s1+16
+   LDA   #<__local_test_single_exp_initializer__d
+   STA   __local_test_single_exp_initializer__s1+15
    LDA   #<str@2
    STA   __local_test_single_exp_initializer__s2
    LDA   #>str@2
@@ -333,16 +333,17 @@ test_single_exp_initializer:
    STA   __local_test_single_exp_initializer__s2+2
    LDA   #$79
    STA   __local_test_single_exp_initializer__s2+3
-   STY   __local_test_single_exp_initializer__s2+4
+   LDA   #$00
+   STA   __local_test_single_exp_initializer__s2+4
    LDA   #<__local_test_single_exp_initializer__s1
    STA   __local_test_single_exp_initializer__s2+5
    LDA   #>__local_test_single_exp_initializer__s1
    STA   __local_test_single_exp_initializer__s2+6
-   TYA
+   LDA   #$00
    STA   __local_test_single_exp_initializer__s2+7
-   STY   __local_test_single_exp_initializer__s2+8
-   STY   __local_test_single_exp_initializer__s2+9
-   STY   __local_test_single_exp_initializer__s2+10
+   STA   __local_test_single_exp_initializer__s2+8
+   STA   __local_test_single_exp_initializer__s2+9
+   STA   __local_test_single_exp_initializer__s2+10
    STA   __local_test_single_exp_initializer__s2+11
    LDA   #$C0
    STA   __local_test_single_exp_initializer__s2+12
@@ -354,10 +355,10 @@ test_single_exp_initializer:
    STA   __local_test_single_exp_initializer__s2+15
    LDA   #>__local_test_single_exp_initializer__d
    STA   __local_test_single_exp_initializer__s2+16
-   LDA   #<__local_test_single_exp_initializer__s2
-   STA   __zpabi_validate_two_structs__ptr2_0
    LDA   #>__local_test_single_exp_initializer__s2
    STA   __zpabi_validate_two_structs__ptr2_1
+   LDA   #<__local_test_single_exp_initializer__s2
+   STA   __zpabi_validate_two_structs__ptr2_0
    LDX   #>__local_test_single_exp_initializer__s1
    LDA   #<__local_test_single_exp_initializer__s1
    JMP   validate_two_structs

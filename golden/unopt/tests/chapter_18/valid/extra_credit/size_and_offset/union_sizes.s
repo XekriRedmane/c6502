@@ -65,10 +65,12 @@ main:
    PLA
    RTS
 .clear@5:
+   LDY   #$42
+   LDA   (FP),Y
    SEC
    SBC   #$01
-   LDY   #$42
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -107,10 +109,12 @@ main:
    ADC   (FP),Y
    LDY   #$4A
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDA   #$00
    LDY   #$00
    STA   (DPTR),Y
@@ -253,7 +257,7 @@ main:
    RTS
 .if_end@8:
    LDX   #$00
-   TXA
+   LDA   #$00
 
    ; epilogue
    PHA

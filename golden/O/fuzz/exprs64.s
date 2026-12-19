@@ -71,16 +71,15 @@ __local_ckd8__v3_0	EQU	$A4
 ; call main -> check
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v4_0,__zpabi_ckd__v4_1 member=ckd11:__zpabi_ckd11__v4_0,__zpabi_ckd11__v4_1 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run1 section=.text local=true zero=false
+; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd10@run3 section=.text local=true zero=false
 ; item ckd10@run2 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd11@run4 section=.text local=true zero=false
-; item ckd11@run0 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -95,21 +94,16 @@ ckd8:
    LDA   #$EE
    STA   HARGS
    LDA   #$FF
-   STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   JSR   ckd8@run1
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   __local_ckd8__v3_0
    STA   HARGS+8
    STX   HARGS+9
    LDA   #$00
-   STA   HARGS+10
-   INY
-   JSR   ckd8@run1
+   JSR   ckd8@run0
    JSR   mul64
    LDA   HARGS+16
    STA   __local_ckd8__15
@@ -139,9 +133,7 @@ ckd8:
    STA   HARGS+8
    LDA   #$FF
    STA   HARGS+9
-   LDY   #$FF
-   STY   HARGS+10
-   JSR   ckd8@run1
+   JSR   ckd8@run0
    JSR   udivmod64
    LDA   HARGS+23
    BNE   .cmp_true@0
@@ -188,25 +180,29 @@ ckd8:
    ORA   __local_ckd8__14
    ORA   __local_ckd8__13
    ORA   __local_ckd8__12
-   BNE   .or_true@0
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
 ckd8@run1:
    SUBROUTINE
 
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   RTS
+
+ckd8@run0:
+   SUBROUTINE
+
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    RTS
 
@@ -231,7 +227,9 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -268,7 +266,9 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd10@run3:
    SUBROUTINE
@@ -300,20 +300,22 @@ ckd11:
    JSR   ckd10@run2
    CLC
    ADC   #$14
-   JSR   ckd11@run0
+   STA   HARGS
+   LDA   #$00
+   JSR   ckd8@run1
    LDA   __local_ckd11__v3_0
    STA   HARGS+4
    STX   HARGS+5
-   TYA
+   LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    JSR   ckd11@run4
-   BNE   .or_true@6
-   TAX
+   BEQ   .tail@1
+   LDA   #$01
+.tail@1:
+   LDX   #$00
    RTS
-.or_true@6:
-   JMP   ckd8@tail0
 
 ckd11@run4:
    SUBROUTINE
@@ -322,17 +324,6 @@ ckd11@run4:
    ORA   HARGS+9
    ORA   HARGS+10
    ORA   HARGS+11
-   RTS
-
-ckd11@run0:
-   SUBROUTINE
-
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    RTS
 
 ckd:
@@ -479,9 +470,8 @@ check:
    STA   HARGS+2
    LDA   #$00
    STA   HARGS+3
-   LDY   #$00
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
    LDA   #$80
    STA   HARGS+7
@@ -491,16 +481,19 @@ check:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
+   LDA   #$00
 .if_end@14:
+   JSR   ckd8@run1
    LDA   #$45
-   JSR   ckd11@run0
+   STA   HARGS
    LDA   __zpabi_check__v5_0
    STA   HARGS+4
    LDA   __zpabi_check__v5_1
    STA   HARGS+5
    LDA   __zpabi_check__v5_2
    STA   HARGS+6
-   STY   HARGS+7
+   LDA   #$00
+   STA   HARGS+7
    JSR   udivmod32
    LDA   #$80
    CLC
@@ -519,7 +512,6 @@ check:
    BEQ   .and_false@18
    LDA   #$01
 .and_false@18:
-.and_end@19:
    EOR   __local_check__3
    STA   __local_check__3
    LDA   #$00

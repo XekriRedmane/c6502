@@ -609,7 +609,6 @@ f3:
    LDA   g0
    LDY   #$01
    STA   (SSP),Y
-   LDA   $81
    INY
    STA   (SSP),Y
    LDA   $80
@@ -806,7 +805,7 @@ f2:
 .shift_done@25:
    LDA   $CA
    BMI   .sx_neg@26
-   LDA   #$00
+   TXA
    BEQ   .sx_done@27
 .sx_neg@26:
    LDA   #$FF
@@ -816,14 +815,14 @@ f2:
    LDA   g0
    STA   $C8
    BMI   .sx_neg@28
-   LDA   #$00
+   TXA
    BEQ   .sx_done@29
 .sx_neg@28:
    LDA   #$FF
 .sx_done@29:
    STA   $C7
    BMI   .sx_neg@30
-   LDA   #$00
+   TXA
    BEQ   .sx_done@31
 .sx_neg@30:
    LDA   #$FF
@@ -871,7 +870,7 @@ f2:
    STA   (DPTR),Y
    LDA   $CB
    BMI   .sx_neg@32
-   LDA   #$00
+   TXA
    BEQ   .sx_done@33
 .sx_neg@32:
    LDA   #$FF
@@ -913,13 +912,13 @@ f2:
    STA   $80
    LDA   #$02
    CMP   $81
-   LDA   #$00
+   TXA
    SBC   $80
    BVC   .cmp_novf@34
    EOR   #$80
 .cmp_novf@34:
    ASL
-   LDA   #$00
+   TXA
    ROL
    STA   $80
    SEC
@@ -960,7 +959,7 @@ f2:
    STA   $84
    LDA   $C0
    BMI   .sx_neg@35
-   LDA   #$00
+   TXA
    BEQ   .sx_done@36
 .sx_neg@35:
    LDA   #$FF
@@ -1052,7 +1051,7 @@ f2:
 .shift_done@40:
    LDA   $80
    BMI   .sx_neg@41
-   LDA   #$00
+   TXA
    BEQ   .sx_done@42
 .sx_neg@41:
    LDA   #$FF
@@ -1185,7 +1184,6 @@ f1:
    STA   $82
    LDA   g0
    BEQ   .or_end@8
-.or_true@7:
    LDA   #$01
 .or_end@8:
    CLC
@@ -1921,12 +1919,12 @@ main:
    EOR   $C0
    STA   $82
    LDA   #$00
+   STA   $81
    STA   $84
    LDA   $83
    EOR   tcount
    STA   $83
    LDA   #$00
-   STA   $81
    STA   $80
    LDA   $C5
    EOR   $83

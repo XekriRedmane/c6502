@@ -414,7 +414,6 @@ f4:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -762,7 +761,7 @@ f4:
    INY
    LDA   (FP),Y
    SBC   #$03
-   LDA   #$00
+   TXA
    ROL
    INY
    STA   (FP),Y
@@ -930,7 +929,6 @@ f3:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@2
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1542,22 +1540,21 @@ f2:
    DEX
    BNE   .shift_loop@43
 .shift_done@44:
+   LDY   #$3B
+   STA   (FP),Y
    LDY   #$38
    LDA   (FP),Y
    LDY   #$3A
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   LDY   #$3B
-   STA   (FP),Y
-   ORA   #$00
    BMI   .sx_neg@45
-   LDA   #$00
+   TXA
    JMP   .sx_done@46
 .sx_neg@45:
    LDA   #$FF
 .sx_done@46:
-   INY
+   LDY   #$3C
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1570,7 +1567,7 @@ f2:
    INY
    ORA   (FP),Y
    BEQ   .lnot_true@47
-   LDA   #$00
+   TXA
    JMP   .lnot_end@48
 .lnot_true@47:
    LDA   #$01
@@ -1623,15 +1620,13 @@ f2:
    LDA   (FP),Y
    LDY   #$08
    STA   (SSP),Y
-   LDY   #$3D
-   LDA   (FP),Y
-   LDY   #$09
+   INY
    STA   (SSP),Y
    LDY   #$40
    LDA   (FP),Y
    LDY   #$0A
    STA   (SSP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (SSP),Y
    JSR   f4
@@ -1895,7 +1890,6 @@ f1:
    LDY   #$13
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1945,7 +1939,7 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
+   EOR   #$FF
    INY
    STA   (FP),Y
    LDY   #$1F
@@ -1994,8 +1988,6 @@ f1:
    DEX
    BNE   .shift_loop@62
 .shift_done@63:
-   LDY   #$26
-   LDA   (FP),Y
    LDY   #$28
    STA   (FP),Y
    LDA   #$FF
@@ -2096,7 +2088,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@64
-   LDA   #$00
+   TXA
    JMP   .sx_done@65
 .sx_neg@64:
    LDA   #$FF
@@ -2112,7 +2104,7 @@ f1:
    DEY
    LDA   (FP),Y
    BMI   .sx_neg@66
-   LDA   #$00
+   TXA
    JMP   .sx_done@67
 .sx_neg@66:
    LDA   #$FF
@@ -2695,8 +2687,6 @@ f0:
    INY
    LDA   (FP),Y
    STA   HARGS+2
-   INY
-   LDA   (FP),Y
    STA   HARGS+3
    LDY   #$0D
    LDA   (FP),Y

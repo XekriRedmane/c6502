@@ -36,21 +36,13 @@ target:
    BNE   .default@4
    LDA   __local_target__x_0
    CMP   #$01
-   BEQ   .case@1
+   BEQ   .tail@0
    CMP   #$02
-   BEQ   .case@2
+   BEQ   .tail@0
    CMP   #$03
-   BEQ   .case@3
    BNE   .default@4
-.case@1:
-   LDX   #$00
-   RTS
-.case@2:
-   LDX   #$00
-   RTS
-.case@3:
    LDA   #$0A
-   LDX   #$00
+.tail@0:
    RTS
 .default@4:
    LDX   #$FF

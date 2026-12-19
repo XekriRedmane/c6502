@@ -23,9 +23,9 @@ main:
    STA   __zpabi_validate_struct_param__p_0
    LDA   #$00
    STA   __zpabi_validate_struct_param__p_1
-   LDY   #$02
-   STY   __zpabi_validate_struct_param__p_2
    STA   __zpabi_validate_struct_param__p_3
+   LDA   #$02
+   STA   __zpabi_validate_struct_param__p_2
    JSR   validate_struct_param
    STX   __local_main__0
    ORA   __local_main__0

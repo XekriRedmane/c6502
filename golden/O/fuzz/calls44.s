@@ -485,10 +485,9 @@ f4:
    STA   $80
    LDA   #>f5
    STA   $81
+   STA   DPTR+1
    LDA   #<f5
    STA   DPTR
-   LDA   #>f5
-   STA   DPTR+1
    JSR   icall
    LDA   g0
    PHA
@@ -627,10 +626,9 @@ f2:
    STA   $80
    LDA   #>f5
    STA   $81
+   STA   DPTR+1
    LDA   #<f5
    STA   DPTR
-   LDA   #>f5
-   STA   DPTR+1
    JSR   icall
    EOR   $C5
    STA   $C3
@@ -924,7 +922,7 @@ f0:
    LDA   __local_f0__1
    CMP   __local_f0__5
    BNE   .cmp_true@20
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@21
 .cmp_true@20:
    LDA   #$01

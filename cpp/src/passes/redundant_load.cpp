@@ -1140,7 +1140,10 @@ bool Pass::is_redundant_load(const ir::Type_instruction& instr, const RegState& 
     return false;
   }
   if (const auto* src = as<ir::Reg>(m->src)) {
-    return intersects(reg_list(state, reg_class(src->reg)), reg_list(state, reg_class(dst->reg)));
+    // `Mov(X, Y)` is `TXA; TAY`, which writes A too.
+    const List& from = reg_list(state, reg_class(src->reg));
+    return intersects(from, reg_list(state, reg_class(dst->reg))) &&
+           (!writes_a(instr) || is_reg_a(m->dst) || intersects(from, state.a));
   }
   return has(reg_list(state, reg_class(dst->reg)), m->src);
 }
@@ -1288,6 +1291,15 @@ std::optional<std::pair<std::size_t, std::size_t>> Pass::swap_pairs_ok(
     for (const auto* d2 : d2s) {
       for (const auto& b : pointer_bytes(*d2)) {
         if (may_alias_zp(*d1, b)) {
+          return std::nullopt;
+        }
+      }
+    }
+  }
+  for (const auto* d1 : d1s) {
+    for (const auto* d2 : d2s) {
+      for (const auto& b : pointer_bytes(*d1)) {
+        if (may_alias_zp(*d2, b)) {
           return std::nullopt;
         }
       }
@@ -1522,7 +1534,8 @@ std::optional<std::vector<ir::Type_instruction>> Pass::reorder_with_in_states(
       continue;
     }
     if (auto stored = store_from_a(instr, state);
-        stored && flags_redundant_at(instrs, labels, i, state)) {
+        stored && flags_redundant_at(instrs, labels, i, state) &&
+        (!sets_up_y(instr) || sets_up_y(*stored) || y_dead_at(instrs, labels, i + 1))) {
       update_state(*stored, state);
       out.push_back(std::move(*stored));
       changed = true;
@@ -1571,7 +1584,9 @@ std::vector<ir::Type_instruction> Pass::rewrite_with_in_states(const ir::Functio
     if (reverses_transfer(instrs, i) || repeats_transfer(instrs, i)) {
       continue;
     }
-    const bool redundant = is_redundant_load(instr, state);
+    // A rewrite that drops an `LDY #off` setup leaves Y as it was.
+    const bool y_kept = !sets_up_y(instr) || y_dead_at(instrs, labels, i + 1);
+    const bool redundant = y_kept && is_redundant_load(instr, state);
     if (redundant && flags_redundant_at(instrs, labels, i, state)) {
       continue;
     }
@@ -1583,7 +1598,7 @@ std::vector<ir::Type_instruction> Pass::rewrite_with_in_states(const ir::Functio
     if (stores_held_value(instr, state)) {
       continue;
     }
-    if (auto redirected = redirect_lda_to_transfer(instr, state)) {
+    if (auto redirected = y_kept ? redirect_lda_to_transfer(instr, state) : std::nullopt) {
       update_state(*redirected, state);
       out.push_back(std::move(*redirected));
       continue;

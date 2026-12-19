@@ -3169,7 +3169,7 @@ status 0
 file prog sha256 7f89eb93071a2c8c6f452d22bf4e56fc0641fb92871688735a46722a6c5ee712 4256
 file prog_t sha256 0b93d27c5e748672954574b886c6a7817427beb9150c66ae9cc2614bd1c598f0 6028
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2951994cb0ba959d9c187d546f72025faa696233af2ba7953f370ec525c089ca 10140
+file unit.o sha256 120003dc8432862efa2aa9b59f90ed84a120dc6b30eff8aa2a100809b0700922 10140
 end
 job tests/chapter_14/valid/dereference/read_through_pointers.c
 run ["c6502", "tests/chapter_14/valid/dereference/read_through_pointers.c", "-c", "-O", "-o", "unit.o"]
@@ -5385,9 +5385,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=free=0x9000", "--defsym=malloc=0x9002", "--defsym=memcmp=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 32b01351a8783fb3b6c15c5b5ae833c20f67525c1035f7764dbb5a7e70611063 11844
+file prog_t sha256 5721d33a1beb9abdfd1978e63785bd2c0039123d3618dab9a5ac0365856f385a 11836
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 c8600ab53a48963ca80a3b3414b33d5da0479855d178b2bc044e15d0403614e9 30536
+file unit.o sha256 043e86fd33082f28456ec4bf85c80d2896973c7a189ca53b17be63584c99e8eb 30436
 end
 job tests/chapter_17/valid/void_pointer/explicit_cast.c
 run ["c6502", "tests/chapter_17/valid/void_pointer/explicit_cast.c", "-c", "-O", "-o", "unit.o"]

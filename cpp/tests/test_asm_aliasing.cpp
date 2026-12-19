@@ -93,6 +93,19 @@ TEST_CASE("asm_aliasing: TestDataVsData::test_different_names_do_not_alias") {
   CHECK_FALSE(alias(data("g"), data("h")));
 }
 
+// `g` and `h` never run at once, so the zero-page plan gives their slots
+// one byte, and `__local_m__t` sits on the second byte of `__local_m__p`.
+TEST_CASE("asm_aliasing: two slots that the slot addresses put at one byte alias") {
+  const c6502::passes::SymbolAddrs addrs{
+      {"__zpabi_g__a", 0x96}, {"__zpabi_h__b", 0x96}, {"__local_m__p", 0x98}, {"__local_m__t", 0x99}};
+  const MayAliasOptions o{.zp_slot_symbols = &addrs};
+  CHECK(alias(data("__zpabi_g__a"), data("__zpabi_h__b"), kCtx, o));
+  CHECK(alias(data("__local_m__p", 1), data("__local_m__t"), kCtx, o));
+  CHECK_FALSE(alias(data("__local_m__p"), data("__local_m__t"), kCtx, o));
+  CHECK_FALSE(alias(data("__zpabi_g__a"), data("__local_m__p"), kCtx, o));
+  CHECK_FALSE(alias(data("__zpabi_g__a"), data("__zpabi_h__b")));
+}
+
 // Frame and Stack reads go through FP and SSP, which point into the soft
 // stack in main RAM, so they never reach zero page.
 TEST_CASE("asm_aliasing: TestFrameStackVsZp::test_frame_does_not_alias_zp") {

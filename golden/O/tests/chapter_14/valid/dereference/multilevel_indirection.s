@@ -189,7 +189,7 @@ main:
    LDA   #$0F
    RTS
 .if_end@14:
-   LDA   #>__local_main__d2
+   LDA   #>__local_main__d
    CMP   #>__local_main__d
    BNE   .jcmp_skip@14
    LDA   #<__local_main__d

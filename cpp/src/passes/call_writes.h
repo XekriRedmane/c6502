@@ -34,6 +34,7 @@
 #include "asm_ast.h"
 #include "passes/asm_context.h"
 #include "passes/asm_effects.h"
+#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
 
@@ -46,5 +47,19 @@ using CallWrites = std::map<std::string, std::vector<MemLoc>, std::less<>>;
 // conventions at the top of this file. `noreturn` names the functions
 // that never return.
 CallWrites call_writes(const asm_ast::Program& prog, const NameSet& noreturn);
+
+// What one run of a pass of the peephole sweep that reads the summaries
+// keeps for the next: the functions it left as they were and the
+// summaries it ran under.
+struct SummaryMemo {
+  UnchangedFunctions unchanged;
+  CallWrites summaries;
+};
+
+// Returns `call_writes(prog, noreturn)`. `memo` takes the result and
+// forgets each function that calls a function whose summary differs from
+// the one the last run took, since a function's rewrites follow from
+// its callees' summaries.
+CallWrites call_writes(const asm_ast::Program& prog, const NameSet& noreturn, SummaryMemo& memo);
 
 }  // namespace c6502::passes

@@ -140,4 +140,38 @@ CallWrites call_writes(const ir::Program& prog, const NameSet& noreturn) {
   return out;
 }
 
+CallWrites call_writes(const ir::Program& prog, const NameSet& noreturn, SummaryMemo& memo) {
+  CallWrites after = call_writes(prog, noreturn);
+  if (after == memo.summaries) {
+    return after;
+  }
+  const auto summary = [](const CallWrites& w, const std::string& name) -> const std::vector<MemLoc>* {
+    const auto it = w.find(name);
+    return it == w.end() ? nullptr : &it->second;
+  };
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = as<ir::Function>(tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    const bool affected = std::any_of(fn->instructions.begin(), fn->instructions.end(), [&](const auto& instr) {
+      const MemEffects me = memory_effects(instr);
+      return std::any_of(me.writes.begin(), me.writes.end(), [&](const MemLoc& w) {
+        if (w.kind != MemLoc::Kind::kCallWrite) {
+          return false;
+        }
+        const std::string& callee = std::get<ir::Data>(w.op).name;
+        const auto* b = summary(memo.summaries, callee);
+        const auto* a = summary(after, callee);
+        return (b == nullptr) != (a == nullptr) || (b != nullptr && *b != *a);
+      });
+    });
+    if (affected) {
+      memo.unchanged.forget(fn->name);
+    }
+  }
+  memo.summaries = after;
+  return after;
+}
+
 }  // namespace c6502::passes

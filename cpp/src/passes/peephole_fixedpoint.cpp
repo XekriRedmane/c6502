@@ -156,7 +156,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
       {"dead_pha_pla", [](P p) { return apply_dead_pha_pla(std::move(p)); }},
       {"cpx_cpy", [ctx](P p) { return apply_cpx_cpy_peephole(std::move(p), ctx); }},
       {"memory_value_propagation",
-       [ctx, zp_cells, zp_addrs, nr, memo = std::make_shared<MemoryValueMemo>()](P p) {
+       [ctx, zp_cells, zp_addrs, nr, memo = std::make_shared<SummaryMemo>()](P p) {
          return apply_memory_value_propagation(std::move(p), ctx, zp_addrs, *nr, memo.get());
        }},
       {"copied_y_index",

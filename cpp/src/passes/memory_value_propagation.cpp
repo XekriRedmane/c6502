@@ -728,43 +728,11 @@ bool rewrite_function(ir::Function& fn, const AsmContext& actx, const SymbolAddr
   return changed;
 }
 
-// Forgets each function of `prog` that calls a function whose summary
-// differs between `before` and `after`, since a function's rewrites
-// follow from its callees' summaries.
-void forget_callers(const ir::Program& prog, const CallWrites& before, const CallWrites& after,
-                    UnchangedFunctions& unchanged) {
-  const auto summary = [](const CallWrites& w, const std::string& name) -> const std::vector<MemLoc>* {
-    const auto it = w.find(name);
-    return it == w.end() ? nullptr : &it->second;
-  };
-  for (const auto& tl : prog.top_level) {
-    const auto* fn = as<ir::Function>(tl);
-    if (fn == nullptr) {
-      continue;
-    }
-    const bool affected = std::any_of(fn->instructions.begin(), fn->instructions.end(), [&](const auto& instr) {
-      const MemEffects me = memory_effects(instr);
-      return std::any_of(me.writes.begin(), me.writes.end(), [&](const MemLoc& w) {
-        if (w.kind != MemLoc::Kind::kCallWrite) {
-          return false;
-        }
-        const std::string& callee = std::get<ir::Data>(w.op).name;
-        const auto* b = summary(before, callee);
-        const auto* a = summary(after, callee);
-        return (b == nullptr) != (a == nullptr) || (b != nullptr && *b != *a);
-      });
-    });
-    if (affected) {
-      unchanged.forget(fn->name);
-    }
-  }
-}
-
 }  // namespace
 
 asm_ast::Program apply_memory_value_propagation(asm_ast::Program prog, const AsmContext& ctx,
                                                 const SymbolAddrs* zp_symbol_addrs,
-                                                const NameSet& noreturn, MemoryValueMemo* memo) {
+                                                const NameSet& noreturn, SummaryMemo* memo) {
   if (memo != nullptr && memo->unchanged.unchanged(prog)) {
     return prog;
   }
@@ -774,11 +742,7 @@ asm_ast::Program apply_memory_value_propagation(asm_ast::Program prog, const Asm
       addrs[name] = addr;
     }
   }
-  CallWrites summaries = call_writes(prog, noreturn);
-  if (memo != nullptr && summaries != memo->summaries) {
-    forget_callers(prog, memo->summaries, summaries, memo->unchanged);
-    memo->summaries = summaries;
-  }
+  const CallWrites summaries = memo != nullptr ? call_writes(prog, noreturn, *memo) : call_writes(prog, noreturn);
   return rewrite_functions(std::move(prog), ctx, memo != nullptr ? &memo->unchanged : nullptr,
                            [&](ir::Function& fn, const AsmContext& inner) {
                              return rewrite_function(fn, inner, addrs, summaries);

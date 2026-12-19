@@ -1668,11 +1668,8 @@ f17:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$44

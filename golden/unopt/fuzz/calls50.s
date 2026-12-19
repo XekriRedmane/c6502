@@ -2386,12 +2386,10 @@ f1:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$02
-   EOR   #$FF
+   LDA   #$FD
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    SEC
@@ -3490,20 +3488,16 @@ f0:
    EOR   #$FF
    LDY   #$2D
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$30
-   STA   (FP),Y
-   LDY   #$2D
-   LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
    LDY   #$31
    STA   (FP),Y
    LDA   #$FF
-   INY
+   LDY   #$2E
+   STA   (FP),Y
+   LDY   #$30
+   STA   (FP),Y
+   LDY   #$32
    STA   (FP),Y
    LDY   #$1C
    LDA   (FP),Y

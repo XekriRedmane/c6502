@@ -46,12 +46,10 @@ main:
    STA   (FP),Y
    JMP   .if_end@0
 .if_else@1:
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #$02

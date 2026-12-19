@@ -2053,11 +2053,7 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   EOR   #$7F
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$B0
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2094,6 +2090,8 @@ check:
    INY
    STA   (FP),Y
    LDA   #$7F
+   LDY   #$AF
+   STA   (FP),Y
    LDY   #$B4
    STA   (FP),Y
    LDY   #$BC

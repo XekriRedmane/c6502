@@ -2009,13 +2009,10 @@ f0:
    EOR   #$FF
    LDY   #$5E
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$60
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$E9
    LDA   (FP),Y

@@ -672,16 +672,12 @@ do_unsigned_ops:
    EOR   #$38
    LDY   #$36
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FB
+   LDA   #$FB
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
    LDY   #$36

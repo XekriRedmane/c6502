@@ -538,36 +538,23 @@ ckd10:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$80
-   EOR   #$FF
+   LDA   #$7F
    INY
    STA   (FP),Y
    LDA   #$FE

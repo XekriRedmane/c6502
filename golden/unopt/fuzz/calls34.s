@@ -1711,27 +1711,24 @@ f1:
    LDA   g1
    LDY   #$0D
    STA   (FP),Y
-   LDA   #$E8
-   EOR   #$FF
+   LDA   #$17
    INY
    STA   (FP),Y
-   LDA   #$03
-   EOR   #$FF
-   INY
+   LDY   #$10
+   STA   (FP),Y
+   LDA   #$FC
+   DEY
    STA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDA   #$17
-   DEY
-   STA   (FP),Y
-   LDA   #$FC
+   ORA   #$00
    BMI   .sx_neg@62
    LDA   #$00
    JMP   .sx_done@63
 .sx_neg@62:
    LDA   #$FF
 .sx_done@63:
-   LDY   #$12
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

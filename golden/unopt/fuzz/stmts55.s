@@ -2107,11 +2107,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   EOR   #$10
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$55
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2123,12 +2119,11 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$5B
+   INY
    STA   (FP),Y
+   LDA   #$10
    LDY   #$54
-   LDA   (FP),Y
+   STA   (FP),Y
    SEC
    SBC   #$10
    LDY   #$5C

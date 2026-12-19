@@ -104,8 +104,7 @@ check_args:
    LDA   #$18
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$28

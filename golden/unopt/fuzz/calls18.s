@@ -881,16 +881,10 @@ f2:
    STA   (FP),Y
    LDY   #$11
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$20
-   INY
+   LDY   #$13
    STA   (FP),Y
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDY   #$15
-   STA   (FP),Y
-   LDY   #$17
+   LDA   #$20
+   DEY
    STA   (FP),Y
    LDA   #$00
    LDY   #$14
@@ -898,6 +892,11 @@ f2:
    LDY   #$16
    STA   (FP),Y
    LDY   #$18
+   STA   (FP),Y
+   LDA   #$01
+   LDY   #$15
+   STA   (FP),Y
+   LDY   #$17
    STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y

@@ -579,43 +579,27 @@ target_complement:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$56
-   EOR   #$FF
+   LDA   #$A9
    LDY   #$01
    STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$55
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$A9
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$AA
+   LDY   #$02
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$0A
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -626,7 +610,7 @@ target_complement:
    STY   HARGS+8
    INY
    STY   HARGS+10
-   STA   HARGS+11
+   STY   HARGS+11
 
    ; epilogue
    CLC

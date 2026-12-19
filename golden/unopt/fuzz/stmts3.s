@@ -3945,6 +3945,8 @@ main:
    STA   (FP),Y
    LDY   #$79
    STA   (FP),Y
+   LDY   #$7E
+   STA   (FP),Y
    LDA   #$00
    LDY   #$75
    STA   (FP),Y
@@ -3960,17 +3962,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   EOR   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$02
-   INY
-   STA   (FP),Y
-   LDY   #$83
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$00
    LDY   #$7F
    STA   (FP),Y
    INY
@@ -3979,7 +3970,16 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$85
+   LDA   #$01
+   LDY   #$7D
+   STA   (FP),Y
+   LDA   #$02
+   LDY   #$83
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
    STA   (FP),Y
    LDA   #$02
    SEC

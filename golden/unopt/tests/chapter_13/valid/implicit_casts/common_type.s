@@ -646,8 +646,7 @@ main:
    LDA   #$8F
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    SEC

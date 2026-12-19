@@ -1752,12 +1752,10 @@ check:
    LDA   (FP),Y
    LDY   #$6B
    STA   (FP),Y
-   LDA   #$07
-   EOR   #$FF
+   LDA   #$F8
    LDY   #$6D
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$B3

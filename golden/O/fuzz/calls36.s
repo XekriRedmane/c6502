@@ -716,8 +716,7 @@ f0:
    STA   __local_f0__it_0
    EOR   #$FF
    STA   __local_f0__l1_0
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    STA   __local_f0__l1_1
    LDA   g0
    BMI   .sx_neg@35

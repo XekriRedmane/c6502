@@ -467,8 +467,7 @@ main:
    LDA   #$50
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDA   #$FC
@@ -737,8 +736,7 @@ main:
    LDA   #$50
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDY   #$68

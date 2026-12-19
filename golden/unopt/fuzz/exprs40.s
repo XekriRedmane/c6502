@@ -1480,8 +1480,7 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$0F
-   EOR   #$08
+   LDA   #$07
    INY
    STA   (FP),Y
    LDA   #$01

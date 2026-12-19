@@ -301,8 +301,7 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$01
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
@@ -311,25 +310,16 @@ main:
    LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$80
+   LDY   #$41
+   STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDA   #$80
+   LDY   #$40
    STA   (FP),Y
    LDA   #$01
    LDY   #$01
@@ -347,17 +337,11 @@ main:
    LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$06
+   INY
    STA   (FP),Y
-   LDY   #$43
-   LDA   (FP),Y
-   LDY   #$07
+   INY
    STA   (FP),Y
-   LDY   #$44
-   LDA   (FP),Y
-   LDY   #$08
+   INY
    STA   (FP),Y
    SEC
    LDA   #$00
@@ -397,19 +381,13 @@ main:
    LDY   #$4C
    CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$4B
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$4A
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@6
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$49
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@6
    LDA   #$80

@@ -165,18 +165,15 @@ target_xor:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$0F
-   EOR   #$FF
+   LDA   #$F0
    LDY   #$01
    STA   (FP),Y
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   EOR   #$FF
-   INY
+   LDY   #$03
    STA   (FP),Y
    LDA   #$0F
-   INY
+   DEY
+   STA   (FP),Y
+   LDY   #$04
    STA   (FP),Y
    LDA   #$00
    INY

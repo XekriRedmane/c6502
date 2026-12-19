@@ -1414,17 +1414,13 @@ f1:
    LDY   #$6B
    LDA   (FP),Y
    BEQ   .cond_else@4
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    LDY   #$1F
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDA   #$FF
    DEY
    STA   (FP),Y
    JMP   .cond_end@5

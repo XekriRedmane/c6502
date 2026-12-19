@@ -1299,43 +1299,27 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@14:
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    LDY   #$27
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$FE
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDA   #$FF
+   LDY   #$28
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$30
    STA   (FP),Y
    INY
    STA   (FP),Y

@@ -3070,15 +3070,13 @@ f0:
    DEY
    LDA   (FP),Y
    BNE   .or_true@12
-   LDA   #$FF
-   EOR   #$FF
+   LDA   #$00
    LDY   #$37
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$FF
+   ORA   #$00
    BNE   .or_true@12
    LDA   #$00
    INY

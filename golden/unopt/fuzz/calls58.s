@@ -108,20 +108,18 @@ f3:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$64
-   EOR   #$F9
+   LDA   #$9D
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$17
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$9D
-   DEY
-   STA   (FP),Y
    LDX   #$FF
+   LDA   #$9D
 
    ; epilogue
    PHA
@@ -134,7 +132,7 @@ f3:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$19
+   INY
    LDA   (FP),Y
    TAX
    INY

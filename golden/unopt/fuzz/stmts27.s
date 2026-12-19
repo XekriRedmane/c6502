@@ -665,11 +665,10 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   EOR   #$01
-   INY
+   LDY   #$24
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$01
+   DEY
    STA   (FP),Y
    LDY   #$08
    LDA   (FP),Y

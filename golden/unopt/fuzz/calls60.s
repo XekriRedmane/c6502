@@ -339,15 +339,12 @@ f4:
    EOR   #$FF
    LDY   #$03
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FF
+   LDY   #$04
    STA   (FP),Y
    LDY   #$31
    LDA   (FP),Y
@@ -1248,15 +1245,12 @@ f1:
    EOR   #$FF
    LDY   #$03
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$05
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
    STA   (FP),Y
    LDY   #$BA
    LDA   (FP),Y

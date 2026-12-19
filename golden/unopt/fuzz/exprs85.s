@@ -1363,26 +1363,19 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@13:
-   LDA   #$80
-   EOR   #$FF
+   LDA   #$7F
    LDY   #$39
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$7F
-   STA   HARGS
    LDA   #$FF
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+1
+   LDY   #$7F
+   STY   HARGS
    LDY   #$FF
    STY   HARGS+2
    STA   HARGS+3
@@ -1477,11 +1470,10 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    INY
    STA   (FP),Y
    LDA   #$00

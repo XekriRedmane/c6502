@@ -874,8 +874,7 @@ pass_gp_union_in_memory:
    LDA   #$24
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$32
@@ -1003,8 +1002,7 @@ pass_gp_union_in_memory:
    LDA   #$26
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$4A
@@ -1622,8 +1620,7 @@ pass_xmm_union_in_memory:
    LDA   #$24
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$1E
@@ -1751,8 +1748,7 @@ pass_xmm_union_in_memory:
    LDA   #$26
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$36
@@ -1935,8 +1931,7 @@ pass_xmm_union_in_memory:
    LDA   #$24
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$52
@@ -2064,8 +2059,7 @@ pass_xmm_union_in_memory:
    LDA   #$26
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$6A
@@ -3229,8 +3223,7 @@ pass_borderline_xmm_union:
    LDA   #$24
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$22
@@ -3358,8 +3351,7 @@ pass_borderline_xmm_union:
    LDA   #$26
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$3A

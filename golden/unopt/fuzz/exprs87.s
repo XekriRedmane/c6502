@@ -1622,23 +1622,21 @@ check:
    STA   (FP),Y
    LDY   #$7D
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$04
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
-   LDY   #$81
+   LDA   #$04
+   DEY
    STA   (FP),Y
    LDA   #$00
-   DEY
+   LDY   #$80
    STA   (FP),Y
    LDY   #$82
    STA   (FP),Y
-   DEY
+   LDY   #$7F
    LDA   (FP),Y
+   LDY   #$81
+   STA   (FP),Y
+   ORA   #$00
    BNE   .cmp_true@70
    LDA   #$00
    JMP   .cmp_end@71

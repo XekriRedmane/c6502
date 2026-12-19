@@ -1786,15 +1786,13 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FD
    INY
    STA   (FP),Y
    LDA   #$FF
+   INY
+   STA   (FP),Y
+   ORA   #$00
    BNE   .or_true@15
    LDA   #$00
    INY

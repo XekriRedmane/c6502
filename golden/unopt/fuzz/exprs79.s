@@ -1237,8 +1237,7 @@ check:
    EOR   #$FF
    LDY   #$0F
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$0B

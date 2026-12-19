@@ -33,6 +33,8 @@ void check_kept(const std::string& text) { CHECK(run(text) == expect(text)); }
 TEST_CASE("const_arith_fold folds a bitwise operation of two constants") {
   CHECK(run(lda(0x80) + "And(" + imm(0x0F) + " Reg(A))") == expect(lda(0)));
   CHECK(run(lda(0x80) + "Or(" + imm(0x0F) + " Reg(A))") == expect(lda(0x8F)));
+  CHECK(run(lda(0) + "Xor(Reg(A) " + imm(0xFF) + " Reg(A))") == expect(lda(0xFF)));
+  CHECK(run(lda(0x0F) + "Xor(" + imm(0xFF) + " Reg(A) Reg(A))") == expect(lda(0xF0)));
 }
 
 TEST_CASE("const_arith_fold drops an identity operation after a write of A") {

@@ -365,8 +365,7 @@ main:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDA   union_ptr

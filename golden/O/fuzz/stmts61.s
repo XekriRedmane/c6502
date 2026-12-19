@@ -264,8 +264,7 @@ f9:
    TXA
    EOR   #$FF
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   EOR   #$7F
+   LDA   #$7F
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2

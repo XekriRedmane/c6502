@@ -290,6 +290,12 @@ std::optional<ir::Type_instruction> try_fold(const ir::Type_instruction& a,
   if (const auto* x = as<ir::Or>(b); x && isa<ir::Imm>(x->src) && is_reg_a(x->dst)) {
     return load_a(ir::Imm{.value = c1 | *imm_byte(x->src)}, load->dst);
   }
+  if (const auto* x = as<ir::Xor>(b); x && is_reg_a(x->dst) && (is_reg_a(x->src1) || is_reg_a(x->src2))) {
+    const ir::Type_operand& other = is_reg_a(x->src1) ? x->src2 : x->src1;
+    if (isa<ir::Imm>(other)) {
+      return load_a(ir::Imm{.value = c1 ^ *imm_byte(other)}, load->dst);
+    }
+  }
   return std::nullopt;
 }
 

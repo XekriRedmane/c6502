@@ -1847,8 +1847,7 @@ test_non_constant_and_type_conversion:
    LDA   #$39
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$8D

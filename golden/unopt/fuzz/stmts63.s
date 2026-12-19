@@ -3628,13 +3628,10 @@ main:
    EOR   #$FF
    LDY   #$B6
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$B8
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDA   gp6
    STA   DPTR

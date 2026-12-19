@@ -41,8 +41,7 @@ main:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDA   #$00
@@ -60,12 +59,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -76,16 +70,17 @@ main:
    INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$C0
+   LDY   #$10
+   STA   (FP),Y
+   LDY   #$18
    STA   (FP),Y
    LDA   #$08
-   INY
-   STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
-   INY
+   DEY
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -100,8 +95,7 @@ main:
    LDA   #$10
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    SEC
@@ -622,8 +616,7 @@ check_arguments:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDY   #$5A
@@ -707,8 +700,7 @@ check_arguments:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$62
@@ -792,8 +784,7 @@ check_arguments:
    LDA   #$08
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$6A
@@ -878,8 +869,7 @@ check_arguments:
    LDA   #$10
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$72

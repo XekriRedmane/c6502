@@ -528,36 +528,23 @@ target_long_complement:
    SBC   #$7F
    INY
    STA   (FP),Y
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$80
-   EOR   #$FF
+   LDA   #$7F
    INY
    STA   (FP),Y
    LDA   #$FE
@@ -638,8 +625,7 @@ target_double_add:
    LDA   #$68
    INY
    STA   (FP),Y
-   LDA   #$4C
-   EOR   #$80
+   LDA   #$CC
    INY
    STA   (FP),Y
    LDA   #$6B
@@ -924,8 +910,7 @@ target_double_div:
    LDA   #$91
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDA   #$32

@@ -1979,20 +1979,16 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@20:
-   LDA   #$45
-   EOR   #$FF
+   LDA   #$BA
    LDY   #$94
    STA   (FP),Y
-   LDA   #$23
-   EOR   #$FF
+   LDA   #$DC
    INY
    STA   (FP),Y
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #$BA

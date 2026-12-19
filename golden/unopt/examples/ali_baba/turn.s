@@ -4563,8 +4563,7 @@ set_char_state:
    EOR   #$FF
    LDY   #$08
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$04
@@ -4680,8 +4679,7 @@ clear_restricted:
    EOR   #$FF
    LDY   #$06
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$03

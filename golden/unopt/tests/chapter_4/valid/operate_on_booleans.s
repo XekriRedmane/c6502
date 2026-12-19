@@ -42,11 +42,9 @@ main:
    INY
    STA   (FP),Y
 .and_end@1:
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
    LDA   #$04

@@ -833,8 +833,7 @@ f3:
    EOR   #$FF
    LDY   #$0B
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$07

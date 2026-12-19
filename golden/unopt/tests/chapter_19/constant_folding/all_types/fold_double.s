@@ -589,8 +589,7 @@ target_neg:
    LDA   #$92
    INY
    STA   (FP),Y
-   LDA   #$3E
-   EOR   #$80
+   LDA   #$BE
    INY
    STA   (FP),Y
    LDA   #$82

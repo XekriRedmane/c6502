@@ -374,9 +374,7 @@ f18:
    BCS   .loop@3_break
    EOR   #$FF
    STA   __local_f18__l22
-   LDA   #$00
-   EOR   #$FF
-   TAX
+   LDX   #$FF
    LDA   @15.s24
    AND   __zpabi_f18__p21_0
    TAY

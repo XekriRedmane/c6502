@@ -2406,29 +2406,22 @@ f13:
    LDA   #$7F
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$7F
-   EOR   #$FF
-   INY
-   STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$07
    INY
+   STA   (FP),Y
+   LDY   #$85
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$80
+   LDY   #$84
+   STA   (FP),Y
+   LDA   #$07
+   LDY   #$87
    STA   (FP),Y
    LDA   #$00
    INY

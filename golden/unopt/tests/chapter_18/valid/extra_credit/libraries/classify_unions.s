@@ -1000,8 +1000,7 @@ test_one_int:
    LDA   #$54
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$0A
@@ -6392,8 +6391,7 @@ test_union_array:
    LDA   #$34
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$0A
@@ -6521,8 +6519,7 @@ test_union_array:
    LDA   #$3E
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$22
@@ -7908,8 +7905,7 @@ test_scalar_and_struct:
    LDA   #$56
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$15
@@ -8383,8 +8379,7 @@ test_small_struct_arr_and_dbl:
    LDA   #$36
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$0E
@@ -8682,8 +8677,7 @@ test_xmm_and_gp:
    LDA   #$20
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$0A
@@ -8918,8 +8912,7 @@ test_xmm_and_gp_nested:
    LDA   #$20
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$0A

@@ -418,8 +418,7 @@ is_negative_zero:
    LDA   #$14
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$0A
@@ -799,13 +798,10 @@ target_neg_infinity_lt:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
-   INY
-   STA   (FP),Y
-   LDA   #$F0
    STA   HARGS+6
    LDA   #$BF
+   INY
+   STA   (FP),Y
    STA   HARGS+7
    LDA   #$00
    STA   HARGS
@@ -869,8 +865,7 @@ target_neg_infinity_lt:
    LDA   #$EF
    INY
    STA   (FP),Y
-   LDA   #$7F
-   EOR   #$80
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$09
@@ -1484,13 +1479,10 @@ target_mult_neg_infinity:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
-   INY
-   STA   (FP),Y
-   LDA   #$F0
    STA   HARGS+6
    LDA   #$BF
+   INY
+   STA   (FP),Y
    STA   HARGS+7
    LDA   #$00
    STA   HARGS
@@ -1667,13 +1659,10 @@ target_mult_neg_infinity_by_neg_number:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
-   INY
-   STA   (FP),Y
-   LDA   #$F0
    STA   HARGS+6
    LDA   #$BF
+   INY
+   STA   (FP),Y
    STA   HARGS+7
    LDA   #$00
    STA   HARGS
@@ -1732,8 +1721,7 @@ target_mult_neg_infinity_by_neg_number:
    LDA   #$39
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$09
@@ -2320,8 +2308,7 @@ target_div_overflow:
    LDA   #$FD
    INY
    STA   (FP),Y
-   LDA   #$3B
-   EOR   #$80
+   LDA   #$BB
    INY
    STA   (FP),Y
    LDA   #$A0
@@ -2572,8 +2559,7 @@ target_sub_overflow:
    LDA   #$E1
    INY
    STA   (FP),Y
-   LDA   #$7F
-   EOR   #$80
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #$A0

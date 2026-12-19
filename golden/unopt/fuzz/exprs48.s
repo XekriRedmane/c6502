@@ -1320,18 +1320,15 @@ check:
    EOR   #$FF
    LDY   #$11
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$13
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
    LDA   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$FF
    INY

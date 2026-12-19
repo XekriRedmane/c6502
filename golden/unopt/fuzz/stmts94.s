@@ -2015,24 +2015,21 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
-   EOR   #$FF
+   LDA   #$FD
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$57
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$58
    STA   (FP),Y
-   LDA   #$FD
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
+   ORA   #$00
    BMI   .sx_neg@27
    LDA   #$00
 .sx_neg@27:
-   LDY   #$59
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

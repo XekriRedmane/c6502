@@ -1384,12 +1384,7 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$02
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$38
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1400,6 +1395,9 @@ check:
    INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FD
+   LDY   #$37
    STA   (FP),Y
    LDY   #$86
    LDA   (FP),Y

@@ -2415,18 +2415,15 @@ f0:
    EOR   #$FF
    LDY   #$0B
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$0D
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$0D
-   STA   (FP),Y
    LDA   g0
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   g0
    BMI   .sx_neg@78

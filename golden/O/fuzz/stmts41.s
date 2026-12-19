@@ -336,8 +336,7 @@ f20:
    STA   gs5+3
    LDY   #$00
    STA   gs5+6
-   LDA   #$FF
-   EOR   #$5A
+   LDA   #$A5
    STA   gs5+1
    LDA   #$FF
    STA   gs5+2

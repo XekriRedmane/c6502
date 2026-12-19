@@ -1969,12 +1969,10 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
+   LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$1F

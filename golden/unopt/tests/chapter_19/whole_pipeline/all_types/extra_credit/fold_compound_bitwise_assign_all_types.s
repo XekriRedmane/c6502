@@ -109,18 +109,15 @@ target_chars:
 .sx_done@1:
    INY
    STA   (FP),Y
-   LDA   #$80
-   EOR   #$39
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   EOR   #$30
-   INY
-   STA   (FP),Y
    LDA   #$B9
    INY
    STA   (FP),Y
+   LDY   #$1D
+   STA   (FP),Y
    LDY   #$04
+   STA   (FP),Y
+   LDA   #$CF
+   LDY   #$1C
    STA   (FP),Y
    LDA   #$FF
    LDY   #$1E

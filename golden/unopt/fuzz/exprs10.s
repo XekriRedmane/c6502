@@ -2005,18 +2005,14 @@ check:
    EOR   #$FF
    LDY   #$A8
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$AB
-   STA   (FP),Y
-   LDY   #$A8
-   LDA   (FP),Y
    LDY   #$AA
    STA   (FP),Y
    LDA   #$FF
-   LDY   #$AC
+   DEY
+   STA   (FP),Y
+   LDY   #$AB
+   STA   (FP),Y
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

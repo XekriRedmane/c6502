@@ -2657,8 +2657,7 @@ test_mixed_nested_access:
    LDA   #$49
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC

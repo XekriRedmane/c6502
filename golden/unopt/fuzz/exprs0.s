@@ -2339,20 +2339,13 @@ check:
    AND   #$0F
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$80
-   EOR   #$7F
    INY
    STA   (FP),Y
    LDA   #$00

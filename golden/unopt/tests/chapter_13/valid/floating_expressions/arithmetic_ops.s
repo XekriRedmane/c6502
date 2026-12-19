@@ -1029,8 +1029,7 @@ complex_expression:
    LDA   #$7F
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$20

@@ -1063,23 +1063,20 @@ f2:
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   LDA   #$03
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
    LDA   #$FC
    INY
    STA   (FP),Y
+   LDY   #$17
+   STA   (FP),Y
    INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FF
+   LDY   #$16
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$1A
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
@@ -2105,11 +2102,9 @@ f1:
    EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   g2

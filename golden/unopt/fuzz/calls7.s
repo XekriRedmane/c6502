@@ -762,8 +762,7 @@ f4:
    EOR   #$FF
    LDY   #$39
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    DEY
@@ -1563,23 +1562,19 @@ f2:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$FF
-   EOR   #$FF
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
-   LDA   #$7F
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDA   #$00
-   DEY
+   LDY   #$03
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
    LDA   #$80
-   INY
+   LDY   #$02
+   STA   (FP),Y
+   LDY   #$04
+   STA   (FP),Y
+   LDY   #$06
    STA   (FP),Y
    LDA   g0
    ORA   g0+1

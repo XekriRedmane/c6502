@@ -69,11 +69,7 @@ complement:
    SUBROUTINE
 
    EOR   #$FF
-   TAY
-   LDA   #$00
-   EOR   #$FF
-   TAX
-   TYA
+   LDX   #$FF
    RTS
 
 add_then_div:

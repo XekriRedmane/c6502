@@ -1337,20 +1337,14 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@12:
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$80
-   EOR   #$FF
+   LDA   #$7F
    INY
    STA   (FP),Y
    SEC

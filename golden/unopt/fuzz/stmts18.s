@@ -3732,26 +3732,23 @@ main:
    STA   (FP),Y
    LDY   #$C0
    STA   (FP),Y
+   LDY   #$C2
+   STA   (FP),Y
    LDA   #$00
    LDY   #$BD
    STA   (FP),Y
    LDY   #$BF
    STA   (FP),Y
-   EOR   #$20
+   LDY   #$C3
+   STA   (FP),Y
+   LDA   #$20
    LDY   #$C1
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$C2
-   STA   (FP),Y
-   LDA   #$00
-   INY
    STA   (FP),Y
    LDA   gp10
    STA   DPTR
    LDA   gp10+1
    STA   DPTR+1
-   DEY
+   INY
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y

@@ -151,21 +151,18 @@ f2:
    EOR   #$FF
    LDY   #$19
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
    LDA   #$FF
+   DEY
+   STA   (FP),Y
+   LDY   #$1C
+   STA   (FP),Y
+   ORA   #$00
    BMI   .sx_neg@9
    LDA   #$00
 .sx_neg@9:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

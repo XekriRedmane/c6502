@@ -1256,12 +1256,10 @@ check:
    LDY   #$02
    STA   (FP),Y
 .if_end@12:
-   LDA   #$00
-   EOR   #$45
+   LDA   #$45
    LDY   #$0D
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$23
+   LDA   #$23
    INY
    STA   (FP),Y
    LDY   #$A2

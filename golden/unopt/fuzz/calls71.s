@@ -1561,17 +1561,13 @@ f3:
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    LDY   #$72
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
    LDY   #$75
    STA   (FP),Y
-   LDA   #$FF
    DEY
    STA   (FP),Y
    LDY   #$A6

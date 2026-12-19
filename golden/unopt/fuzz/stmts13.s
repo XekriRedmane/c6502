@@ -1382,8 +1382,7 @@ f6:
    LDA   #$02
    LDY   #$71
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$02
+   LDA   #$FD
    LDY   #$75
    STA   (FP),Y
    LDY   #$6C

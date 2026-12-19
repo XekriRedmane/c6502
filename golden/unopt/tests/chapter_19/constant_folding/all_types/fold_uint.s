@@ -519,44 +519,29 @@ target_complement:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$FE
-   STA   HARGS+16
    LDA   #$FF
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+17
-   LDY   #$FF
-   STY   HARGS+18
+   LDY   #$FE
+   STY   HARGS+16
+   STA   HARGS+18
+   INY
    STY   HARGS+19
    STY   HARGS+20
    STY   HARGS+21

@@ -1667,15 +1667,12 @@ f2:
    EOR   #$FF
    LDY   #$35
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$37
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$FF
+   LDY   #$36
    STA   (FP),Y
    LDY   #$76
    LDA   (FP),Y

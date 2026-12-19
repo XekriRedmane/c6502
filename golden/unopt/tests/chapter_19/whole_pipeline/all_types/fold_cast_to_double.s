@@ -953,8 +953,7 @@ main:
    LDA   #$DF
    INY
    STA   (FP),Y
-   LDA   #$41
-   EOR   #$80
+   LDA   #$C1
    INY
    STA   (FP),Y
    LDY   #$08
@@ -1068,8 +1067,7 @@ main:
    LDA   #$D0
    INY
    STA   (FP),Y
-   LDA   #$43
-   EOR   #$80
+   LDA   #$C3
    INY
    STA   (FP),Y
    LDY   #$1A

@@ -1661,17 +1661,13 @@ check:
    LDA   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    LDY   #$19
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$FF
    DEY
    STA   (FP),Y
    LDA   #$00

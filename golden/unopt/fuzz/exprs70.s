@@ -1704,18 +1704,15 @@ check:
    EOR   #$FF
    LDY   #$50
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$52
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$53
    STA   (FP),Y
-   LDY   #$50
-   LDA   (FP),Y
-   LDY   #$52
-   STA   (FP),Y
    LDA   #$FE
-   LDY   #$54
+   INY
    STA   (FP),Y
    LDA   #$FF
    INY

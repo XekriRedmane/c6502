@@ -80,17 +80,14 @@ main:
    INY
    STA   (FP),Y
 .or_end@3:
-   LDA   #$0C
-   EOR   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$0C
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
    LDA   #$0D
-   DEY
+   LDY   #$0B
+   STA   (FP),Y
+   LDY   #$03
    STA   (FP),Y
    LDA   #$0E
    LDY   #$0D

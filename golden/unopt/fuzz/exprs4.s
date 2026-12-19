@@ -1426,15 +1426,13 @@ check:
    LDA   #$80
    INY
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   EOR   #$80
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   #$00
+   DEY
+   STA   (FP),Y
    SEC
-   INY
+   LDY   #$40
    STA   (FP),Y
    LDA   #$80
    SBC   #$00

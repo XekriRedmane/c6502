@@ -1088,18 +1088,15 @@ f9:
    EOR   #$FF
    LDY   #$3C
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$7F
-   INY
+   LDY   #$3E
+   STA   (FP),Y
+   LDA   #$7F
+   DEY
    STA   (FP),Y
    LDY   #$3F
    STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$3E
-   STA   (FP),Y
    LDA   #$00
-   LDY   #$40
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y

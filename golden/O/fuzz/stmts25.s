@@ -354,23 +354,19 @@ f23:
    AND   #$C0
    STA   z5
    LDA   z3
-   TAY
-   LDA   z3+1
-   LDA   #$FF
-   EOR   #$FF
-   STA   __zpabi_f14__p17_0
-   LDA   #$7F
-   EOR   #$FF
-   STA   __zpabi_f14__p17_1
-   LDA   @16.s30
-   STA   __zpabi_f14__p16_0
-   LDA   @16.s30+1
-   STA   __zpabi_f14__p16_1
-   LDA   #<__local_f23__l29
-   STA   __zpabi_f14__pp18_0
-   LDA   #>__local_f23__l29
-   STA   __zpabi_f14__pp18_1
-   TYA
+   LDX   z3+1
+   LDX   #$00
+   STX   __zpabi_f14__p17_0
+   LDX   #$80
+   STX   __zpabi_f14__p17_1
+   LDX   @16.s30
+   STX   __zpabi_f14__p16_0
+   LDX   @16.s30+1
+   STX   __zpabi_f14__p16_1
+   LDX   #<__local_f23__l29
+   STX   __zpabi_f14__pp18_0
+   LDX   #>__local_f23__l29
+   STX   __zpabi_f14__pp18_1
    JSR   f14
    LDA   #$7F
    STA   __zpabi_mix__v_1

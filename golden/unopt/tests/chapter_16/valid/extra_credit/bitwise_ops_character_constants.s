@@ -31,15 +31,14 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$0A
-   EOR   #$41
-   INY
+   LDY   #$04
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$4B
+   DEY
    STA   (FP),Y
    SEC
-   INY
+   LDA   #$00
+   LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y

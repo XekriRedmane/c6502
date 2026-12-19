@@ -520,8 +520,7 @@ f2:
    LDA   (FP),Y
    EOR   #$FF
    STA   $8D
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    STA   $8C
 .sx_neg@8:
    STA   $8B
@@ -529,11 +528,10 @@ f2:
    LDA   $8D
    EOR   #$FF
    STA   $80
-   LDA   #$FF
-   EOR   #$FF
-   STA   $C5
-   LDA   $80
+   LDY   #$00
+   STY   $C5
    SEC
+   LDY   #$0B
    SBC   (FP),Y
    STA   $C4
    BCS   .carry_inc@2

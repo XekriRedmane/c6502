@@ -171,46 +171,38 @@ target_xor:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$0F
-   EOR   #$FF
+   LDA   #$F0
    LDY   #$01
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$03
    STA   (FP),Y
-   EOR   #$FF
-   INY
+   LDY   #$05
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$07
    STA   (FP),Y
-   EOR   #$FF
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$0F
-   INY
+   LDY   #$02
    STA   (FP),Y
-   EOR   #$FF
-   INY
+   LDY   #$04
    STA   (FP),Y
-   LDA   #$0F
-   INY
+   LDY   #$06
+   STA   (FP),Y
+   LDY   #$08
    STA   (FP),Y
    LDY   #$0A
+   STA   (FP),Y
+   LDY   #$0C
    STA   (FP),Y
    LDA   #$F0
    DEY
    STA   (FP),Y
-   LDY   #$0B
-   STA   (FP),Y
    STA   HARGS+8
-   LDA   #$0F
-   INY
-   STA   (FP),Y
-   STA   HARGS+9
-   LDY   #$F0
-   STY   HARGS+10
-   STA   HARGS+11
+   LDY   #$0F
+   STY   HARGS+9
+   STA   HARGS+10
+   STY   HARGS+11
 
    ; epilogue
    CLC

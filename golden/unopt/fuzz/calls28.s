@@ -870,25 +870,25 @@ f0:
    EOR   #$FF
    LDY   #$4F
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$7F
-   INY
-   STA   (FP),Y
-   LDY   #$52
-   STA   (FP),Y
-   LDY   #$4F
-   LDA   (FP),Y
    LDY   #$51
-   STA   (FP),Y
-   LDY   #$54
-   STA   (FP),Y
-   LDA   #$00
-   DEY
-   STA   (FP),Y
-   LDY   #$56
    STA   (FP),Y
    LDA   #$7F
    DEY
+   STA   (FP),Y
+   LDY   #$52
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDY   #$51
+   LDA   (FP),Y
+   LDY   #$54
+   STA   (FP),Y
+   LDA   #$7F
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -897,7 +897,7 @@ f0:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$57
+   INY
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y

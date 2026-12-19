@@ -1680,16 +1680,13 @@ check:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
+   LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$7F
+   LDA   #$80
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$3F
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDA   #$FF

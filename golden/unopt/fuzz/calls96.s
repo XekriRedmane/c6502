@@ -1846,19 +1846,15 @@ f1:
    STA   (FP),Y
    LDY   #$55
    STA   (FP),Y
+   LDY   #$59
+   STA   (FP),Y
    LDA   #$01
-   DEY
+   LDY   #$54
    STA   (FP),Y
    LDY   #$56
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$01
    INY
    STA   (FP),Y
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$12
@@ -2958,23 +2954,19 @@ f0:
 .or_end@15:
    LDY   #$87
    STA   (FP),Y
+   LDY   #$8B
+   STA   (FP),Y
    LDA   #$01
-   DEY
+   LDY   #$86
    STA   (FP),Y
    LDY   #$88
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$01
    INY
    STA   (FP),Y
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDA   g1
-   INY
+   LDY   #$8C
    STA   (FP),Y
    LDA   #$00
    INY

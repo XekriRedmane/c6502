@@ -2190,18 +2190,15 @@ f18:
    EOR   #$FF
    LDY   #$51
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$53
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$54
    STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$53
-   STA   (FP),Y
    LDA   @15.s24
-   LDY   #$55
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

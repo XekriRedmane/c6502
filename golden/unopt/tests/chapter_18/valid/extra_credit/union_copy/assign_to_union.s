@@ -350,8 +350,7 @@ main:
    LDA   #$34
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC
@@ -437,8 +436,7 @@ main:
    LDA   #$3E
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC
@@ -524,8 +522,7 @@ main:
    LDA   #$44
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC
@@ -774,8 +771,7 @@ main:
    LDA   #$34
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$7C
@@ -927,8 +923,7 @@ main:
    LDA   #$3E
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$94
@@ -1080,8 +1075,7 @@ main:
    LDA   #$44
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$AC

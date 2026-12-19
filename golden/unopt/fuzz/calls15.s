@@ -915,19 +915,15 @@ f1:
    INY
    STA   (FP),Y
 .and_end@1:
-   LDA   #$FF
-   EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
+   STA   (FP),Y
+   LDY   #$12
    STA   (FP),Y
    LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y

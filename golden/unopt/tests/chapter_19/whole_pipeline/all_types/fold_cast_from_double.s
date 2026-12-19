@@ -42,8 +42,7 @@ target_to_char:
    LDA   #$5F
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDA   #$00
@@ -129,8 +128,7 @@ target_to_int:
    LDA   #$17
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDA   #$9A
@@ -218,8 +216,7 @@ target_to_long:
    LDA   #$DF
    INY
    STA   (FP),Y
-   LDA   #$43
-   EOR   #$80
+   LDA   #$C3
    INY
    STA   (FP),Y
    LDA   #$FF

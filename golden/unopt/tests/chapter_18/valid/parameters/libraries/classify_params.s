@@ -1777,8 +1777,7 @@ test_pass_in_memory:
    LDA   #$EE
    INY
    STA   (FP),Y
-   LDA   #$7F
-   EOR   #$80
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDY   #$18

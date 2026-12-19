@@ -2048,22 +2048,20 @@ f23:
    LDA   #$FF
    DEY
    STA   (FP),Y
-   EOR   #$FF
+   LDA   #$00
    LDY   #$20
    STA   (FP),Y
-   LDA   #$7F
-   EOR   #$FF
-   INY
+   LDY   #$22
+   STA   (FP),Y
+   LDA   #$80
+   DEY
    STA   (FP),Y
    LDY   #$23
-   STA   (FP),Y
-   LDA   #$00
-   DEY
    STA   (FP),Y
    CLC
    LDA   FP
    ADC   #$0D
-   LDY   #$24
+   INY
    STA   (FP),Y
    LDA   FP+1
    ADC   #$00

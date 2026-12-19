@@ -2775,12 +2775,10 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$E8
-   EOR   #$FF
+   LDA   #$17
    INY
    STA   (FP),Y
-   LDA   #$03
-   EOR   #$FF
+   LDA   #$FC
    INY
    STA   (FP),Y
    LDY   #$32

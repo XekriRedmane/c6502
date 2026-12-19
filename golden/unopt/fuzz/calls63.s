@@ -528,18 +528,15 @@ f5:
    EOR   #$FF
    LDY   #$05
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$07
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
    LDA   #$00
-   LDY   #$09
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3489,16 +3486,13 @@ f2:
    LDA   (FP),Y
    LDY   #$76
    STA   (FP),Y
-   LDA   #$02
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
    LDA   #$FD
    INY
+   STA   (FP),Y
+   LDY   #$79
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y

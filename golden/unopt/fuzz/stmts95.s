@@ -1380,19 +1380,18 @@ f8:
    STA   (FP),Y
    LDY   #$75
    STA   (FP),Y
+   LDY   #$77
+   STA   (FP),Y
    LDA   #$00
    LDY   #$72
    STA   (FP),Y
    LDY   #$74
    STA   (FP),Y
-   EOR   #$01
+   LDA   #$01
    LDY   #$76
    STA   (FP),Y
-   LDA   #$0A
-   INY
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$78
    STA   (FP),Y
    TAX
    LDA   #$0A

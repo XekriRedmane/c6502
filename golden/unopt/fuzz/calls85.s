@@ -1761,20 +1761,18 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$01
+   LDA   #$FE
    INY
    STA   (FP),Y
+   LDY   #$85
+   STA   (FP),Y
    LDA   #$7F
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$86
    STA   (FP),Y
-   LDA   #$FE
-   DEY
-   STA   (FP),Y
    LDA   g2
-   LDY   #$87
+   INY
    STA   (FP),Y
    SEC
    LDA   SSP

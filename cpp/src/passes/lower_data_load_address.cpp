@@ -6,29 +6,20 @@
 // (`Emitter::load_address` in asm_emit.cpp) expands it to four
 // instructions,
 // `LDA #<(label+off); STA dst.lo; LDA #>(label+off); STA dst.hi`, but
-// hidden inside one IR instruction, which keeps two peepholes that
-// reason byte by byte from seeing it.
-//
-//   * `apply_memory_value_propagation` treats `LoadAddress` as a barrier
-//     that clears its state, with `Call`, `FunctionPrologue`,
-//     `AllocateStack`, and `Phi`, so it loses the facts that `dst.lo`
-//     holds `ImmLabelLow(label)` and `dst.hi` holds `ImmLabelHigh(label)`
-//     that the spelled-out moves give. Reads of those bytes later in the
-//     function survive where they would fold to the immediates.
-//   * `Emitter::load_address` writes the high byte to
-//     `Data(dst.name, dst.offset + 1)` (`shift_offset`). When that byte
-//     has a slot symbol of its own, as each byte of a 2-byte numbered
-//     temporary of the pool does (`__local_fn__0` and `__local_fn__1`),
-//     `dst.name+1` is the second symbol's address under another name,
-//     and the peepholes keyed by name can't see that the two are one
-//     byte.
+// hidden inside one IR instruction. `Emitter::load_address` writes the
+// high byte to `Data(dst.name, dst.offset + 1)` (`shift_offset`). When
+// that byte has a slot symbol of its own, as each byte of a 2-byte
+// numbered temporary of the pool does (`__local_fn__0` and
+// `__local_fn__1`), `dst.name+1` is the second symbol's address under
+// another name, and the peepholes keyed by name treat the two as
+// different bytes.
 //
 // A `LoadAddress` of a `Frame` source (the address of a local on the
 // soft stack) stays, since its `FP + off` needs the compound
 // `CLC; LDA; ADC` chain. The pass runs after
 // `replace_program_bare_exit`, which resolves the source to a
-// `Data` or a `Frame`, and before the peephole fixed point, so that
-// `apply_memory_value_propagation` sees the split form.
+// `Data` or a `Frame`, and before the peephole fixed point, whose
+// passes then read the split form.
 
 #include "passes/lower_data_load_address.h"
 

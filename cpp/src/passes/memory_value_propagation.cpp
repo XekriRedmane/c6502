@@ -192,7 +192,7 @@ bool user_zp_byte(const ir::Type_operand& op, const Ctx& ctx) {
 // result. The runtime's other bytes, DPTR, FP, and SSP, hold a copy of
 // a slot most often as the setup of an access, which a read of them
 // would keep.
-bool hargs_byte(const ir::Type_operand& op, const Ctx& /*ctx*/) {
+bool hargs_byte(const ir::Type_operand& op) {
   const auto* d = as<ir::Data>(op);
   return d != nullptr && d->name == "HARGS";
 }
@@ -363,11 +363,14 @@ std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const Kn
   if (!is_local_slot_data(op)) {
     return std::nullopt;
   }
-  for (const auto& zp_byte : {user_zp_byte, hargs_byte}) {
-    for (const ir::Type_operand& m : v.same) {
-      if (zp_byte(m, ctx)) {
-        return slot_read(op, m, false, ctx);
-      }
+  for (const ir::Type_operand& m : v.same) {
+    if (user_zp_byte(m, ctx)) {
+      return slot_read(op, m, false, ctx);
+    }
+  }
+  for (const ir::Type_operand& m : v.same) {
+    if (hargs_byte(m)) {
+      return slot_read(op, m, false, ctx);
     }
   }
   for (const ir::Type_operand& m : v.same) {

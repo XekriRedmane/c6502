@@ -202,7 +202,14 @@ bodies in about 8 seconds. It refutes a summary without one of the
 callee's bytes and one made from the caller's own writes alone, and it
 checks that the summary is the same when the body is in a function the
 caller calls or tail-calls. cpp/tests/test_call_writes.cpp covers the
-cases with no summary.
+cases with no summary. Nothing checks the convention that no later
+pass adds a write to a callee. A caller rewritten under a summary
+keeps the rewrite if a pass after `memory_value_propagation`, in the
+same sweep or after the last sweep, gives the callee a write that the
+rewrite depends on. A check like `check_nz_returns`, which compares
+each callee's final summary with the summary its callers were
+rewritten under and throws an `InternalError` when the final one
+names more bytes, would turn such a case into an error.
 `copy_first` and `asm_remat` take their store checks from
 `writes_memory` with the unit's pointer proof.
 

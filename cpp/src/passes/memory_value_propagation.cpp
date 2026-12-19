@@ -188,10 +188,6 @@ bool user_zp_byte(const ir::Type_operand& op, const Ctx& ctx) {
   return d != nullptr && !is_zp_symbol(d->name) && zp_addr(op, ctx.zp_addrs).has_value();
 }
 
-// Returns whether `op` is a byte of HARGS, where a helper leaves its
-// result. The runtime's other bytes, DPTR, FP, and SSP, hold a copy of
-// a slot most often as the setup of an access, which a read of them
-// would keep.
 bool hargs_byte(const ir::Type_operand& op) {
   const auto* d = as<ir::Data>(op);
   return d != nullptr && d->name == "HARGS";

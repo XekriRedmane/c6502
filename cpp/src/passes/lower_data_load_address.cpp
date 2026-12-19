@@ -1,26 +1,3 @@
-// Splits each `LoadAddress` of a `Data` source into two single-byte
-// moves of `ImmLabel` immediates.
-//
-// `LoadAddress(src=Data(label, off), dst=<memory>)` writes the 2-byte
-// address `&(label+off)` into `dst`. Emission
-// (`Emitter::load_address` in asm_emit.cpp) expands it to four
-// instructions,
-// `LDA #<(label+off); STA dst.lo; LDA #>(label+off); STA dst.hi`, but
-// hidden inside one IR instruction. `Emitter::load_address` writes the
-// high byte to `Data(dst.name, dst.offset + 1)` (`shift_offset`). When
-// that byte has a slot symbol of its own, as each byte of a 2-byte
-// numbered temporary of the pool does (`__local_fn__0` and
-// `__local_fn__1`), `dst.name+1` is the second symbol's address under
-// another name, and the peepholes keyed by name treat the two as
-// different bytes.
-//
-// A `LoadAddress` of a `Frame` source (the address of a local on the
-// soft stack) stays, since its `FP + off` needs the compound
-// `CLC; LDA; ADC` chain. The pass runs after
-// `replace_program_bare_exit`, which resolves the source to a
-// `Data` or a `Frame`, and before the peephole fixed point, whose
-// passes then read the split form.
-
 #include "passes/lower_data_load_address.h"
 
 #include <utility>

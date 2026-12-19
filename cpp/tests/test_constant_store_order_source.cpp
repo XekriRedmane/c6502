@@ -74,8 +74,8 @@ int main(void) {
     const auto at = std::find_if(lines.begin(), lines.end(), is_load);
     REQUIRE(at != lines.end());
     REQUIRE(lines.end() - at > 2);
-    // The local is left out when memory_value_propagation reads the
-    // global in its place.
+    // The store into the local is left out when memory_value_propagation
+    // makes the local's reads read the global.
     const bool local = at[1].rfind("   STA   __local_main__", 0) == 0;
     CHECK(at[local ? 2 : 1] == "   STA   " + global);
   }

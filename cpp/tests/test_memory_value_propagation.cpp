@@ -757,8 +757,9 @@ TEST_CASE("memory_value_propagation: TestSameBlockRewrite.test_indirecty_in_same
 }
 
 // A store through DPTR may write DPTR itself, so the analysis keeps
-// DPTR's value past it only once the store names the label. Each store
-// rewritten lets the next one be, and one run rewrites them all.
+// DPTR's value past it only once the store names the label. Each
+// rewritten store lets the next store be rewritten, and one run rewrites
+// them all.
 TEST_CASE("memory_value_propagation: one run rewrites every store through a pointer to a label") {
   check_pass_case(
       "memory_value_propagation",

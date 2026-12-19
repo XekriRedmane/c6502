@@ -10,9 +10,9 @@
 //     hold the values of the zero-page bytes at N and N+1.
 //   - An access through a pointer whose two bytes hold `#<name` and
 //     `#>name` goes to the label: `(N),Y` becomes `name,Y`, and the
-//     constant-Y `IndirectZp(N, k)` becomes `Data(name, k)`. That's a
-//     local array of a function with a private pool, which has a fixed
-//     address, as Zork's `print_number` keeps its digits in
+//     constant-Y `IndirectZp(N, k)` becomes `Data(name, k)`. Such a
+//     label is a local array of a function with a private pool, which
+//     has a fixed address, as Zork's `print_number` keeps its digits in
 //     (examples/zork/numbers.c). The pointer's stores then go when
 //     nothing else reads them.
 //   - An access through a zero-page pointer whose two bytes hold the
@@ -31,19 +31,19 @@
 // The last kind of rewrite pays only when the store into the slot goes
 // with it, so a read of a slot takes its source only when every read
 // that the slot's stores reach takes a source or a constant in its place
-// (`allowed_slot_reads`).
-// An absolute `Data` byte or an `abs,X` / `abs,Y` element takes 3 bytes
-// and a cycle more to load than the zero-page slot's 2, so at most two
-// such reads of one store's value may take the longer form
-// (`kMaxDearerReads`). A first walk of the rewriter only records the
-// candidates.
+// (`allowed_slot_reads`). A load of an absolute `Data` byte or an
+// `abs,X` / `abs,Y` element takes 3 bytes, where a load of the
+// zero-page slot takes 2, and one cycle more, so at most two such reads
+// of one store's value may take the longer form (`kMaxDearerReads`). A
+// first walk of the rewriter only records the candidates.
 //
 // Each rewrite reads the same byte or the same value as the operand it
 // replaces, and its code writes no register or flag that the old code
-// leaves different: a constant-offset pointer access that becomes an
-// absolute one drops its `LDY #off`, which leaves Y as it was where the
-// analysis takes Y to be unknown. So the analysis of the input holds for
-// the output, and the rewrites of one round don't depend on each other.
+// leaves different. A constant-offset pointer access that becomes an
+// absolute one drops its `LDY #off`, which leaves Y as it was, and the
+// analysis takes Y to be unknown after the old access. So every fact the
+// analysis gives for the input is true of the output, and the rewrites
+// of one round are independent of each other.
 //
 // Where it runs
 //
@@ -106,7 +106,8 @@ std::optional<long long> zp_addr(const ir::Type_operand& op, const SymbolAddrs& 
   return std::nullopt;
 }
 
-// A read of slot byte `second` by the instruction at index `first`.
+// A read of the slot byte at zero-page address `second` by the
+// instruction at index `first`.
 using ReadKey = std::pair<std::size_t, long long>;
 
 struct Ctx {
@@ -114,8 +115,9 @@ struct Ctx {
   const SymbolAddrs& zp_addrs;
   const KnownStateAnalysis& known;
   bool probing = false;
-  // The candidate reads of slots, the slot each key's address names, and
-  // the candidates that take a longer form.
+  // The candidate reads of slots, the slot at each candidate's address,
+  // the candidates that take a longer form, and the candidates that
+  // `allowed_slot_reads` lets take their source.
   std::set<ReadKey> probe;
   std::map<long long, ir::Type_operand> slots;
   std::set<ReadKey> dearer;
@@ -294,8 +296,8 @@ std::optional<ir::Type_operand> copied_pointer_operand(const ir::Type_operand& o
   return std::nullopt;
 }
 
-// Returns `source` for the read of slot `op` when the read may take it:
-// in the first walk, records the read as a candidate and returns none.
+// Returns `source` for the read of slot `op` when the read may take it.
+// In the first walk, records the read as a candidate and returns none.
 std::optional<ir::Type_operand> slot_read(const ir::Type_operand& op, ir::Type_operand source, bool dearer,
                                           Ctx& ctx) {
   const ReadKey key{ctx.index, *zp_addr(op, ctx.zp_addrs)};
@@ -328,9 +330,8 @@ void gone(const ir::Type_operand& op, Ctx& ctx) {
 // register the read loads already holds the byte, and only a constant
 // may take the byte's place, since `redundant_load` drops the load and
 // a load of another byte could stay. Only a read of zero page is
-// rewritten. `mem_const_prop` gives the constants of the other
-// bytes, and it runs where the unoptimized build decides the branches
-// on them first.
+// rewritten, and `mem_const_prop` replaces the reads of other bytes that
+// hold an immediate.
 std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const KnownState& s, Ctx& ctx,
                                             bool indexed, bool held) {
   if (!zp_addr(op, ctx.zp_addrs)) {
@@ -341,9 +342,10 @@ std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const Kn
     gone(op, ctx);
     return v.value;
   }
-  // The load stays a read of the slot for `allowed_slot_reads`, since
-  // `redundant_load` drops it only while it sees the register mirror
-  // the slot, which a rewrite of an earlier read may hide.
+  // The load stays a read of the slot, which keeps the slot's stores in
+  // `allowed_slot_reads`. `redundant_load` drops the load only while the
+  // code shows the register mirroring the slot, and a rewrite of an
+  // earlier read may remove that copy.
   if (held) {
     return std::nullopt;
   }
@@ -562,11 +564,12 @@ class Webs {
   std::map<std::size_t, std::size_t> parent_;
 };
 
-// Returns the candidate reads that may take their source: those whose
-// slot's stores reach only candidate reads, at most `kMaxDearerReads`
-// of them dearer. The stores that reach one read form a web, and the
-// webs of a slot are joined through the reads they share. The reads
-// and writes of each instruction come from its memory effects.
+// Returns the candidate reads that may take their source, which are
+// those whose web reaches only candidate reads, at most
+// `kMaxDearerReads` of them dearer. The stores of a slot that reach one
+// read are in one web, so two reads that share a store are in one web.
+// The reads and writes of each instruction come from its memory
+// effects.
 std::set<ReadKey> allowed_slot_reads(Instrs instrs, const Ctx& ctx, const MayAliasOptions& alias) {
   std::set<ReadKey> out;
   const LabelMap labels(instrs);
@@ -703,7 +706,8 @@ Round rewrite_once(ir::Function& fn, const AsmContext& actx, const SymbolAddrs& 
   return round;
 }
 
-// Returns whether it changed `fn`. A rewrite that changes what an
+// Rewrites `fn` until a round leaves what each instruction writes as it
+// was, and returns whether `fn` changed. A rewrite that changes what an
 // instruction writes can keep a fact alive past it, as a store through
 // DPTR that comes to name the label DPTR points to no longer forgets
 // DPTR's value, and the fact then allows the next rewrite. The rewrites

@@ -3,27 +3,28 @@
 //
 // A function's summary is the union of what `memory_effects` gives for
 // each instruction of it and of the functions it calls or tail-calls,
-// and the bytes of the return address that the `JSR` pushes. It rests
-// on these conventions, which no single instruction's code shows:
+// and the hardware stack, where the `JSR` pushes the return address. It
+// rests on these conventions, which no single instruction's code shows.
 //
 //   * A call runs the instructions of the function it names, and of the
 //     functions those call, and nothing else. A function the unit
 //     doesn't define, a call through `icall`, and a `JumpIndirect` run
-//     code the summary can't see, so a function that reaches one has no
-//     summary.
+//     code that isn't among the unit's functions, so a function that
+//     reaches one has no summary.
 //   * Control comes back only through the callee's `Return` or `Ret`.
 //     A call of a function in `noreturn` never comes back, so the bytes
 //     that function writes don't reach the caller.
-//   * A `Frame`, `Stack`, or pointer operand names a byte by the
-//     callee's FP, SSP, DPTR, or Y, which the caller doesn't share, so
-//     a function that writes through one has no summary. An indexed
-//     write may reach any byte of its object, whatever the index holds.
+//   * A `Frame`, `Stack`, or pointer operand names a byte by the value
+//     FP, SSP, DPTR, a zero-page pointer, or Y holds inside the callee,
+//     which no location of the caller's names, so a function that
+//     writes through one has no summary. An indexed write may reach any
+//     byte of its object, whatever the index holds.
 //   * The passes that run after the summaries were taken add no write
 //     to a function that its callers' rewrites depend on.
 //
 // cpp/tests/test_known_state.cpp proves the analysis's facts across a
-// call of a function whose summary this gives, by running the callee's
-// code in place of the `JSR`.
+// call of a function that has a summary, by running the callee's code
+// in place of the `JSR`.
 #pragma once
 
 #include <map>

@@ -478,8 +478,9 @@ bool settle_memory(KnownState& s, const StateNames& names) {
     parent[std::max(ri, rj)] = std::min(ri, rj);
   };
   // Two facts are in one class when they share a class number, a
-  // register, or a known value, so each fact joins the first fact with
-  // each of its own.
+  // register, or a known value. Each fact is united with the first fact
+  // of its class number and the first fact of each of its registers, and
+  // the facts of one value are united after a sort by value.
   std::array<std::size_t, 256> first_of_cls;
   first_of_cls.fill(n);
   std::array<std::size_t, 3> first_of_reg{n, n, n};
@@ -1017,14 +1018,17 @@ void add_compare(KnownState& out, const ir::Compare& c, const KnownState& s,
 void forget_memory(KnownState& out, const Effects& e, const MemEffects& me,
                    const StateNames& names, const KnownStateOptions& o) {
   if (me.writes.empty()) {
-    // Only a write of its index register then changes a fact's byte.
+    // With no memory written, a fact goes only when the code writes the
+    // register that the fact's operand indexes by, which moves the
+    // operand to another byte.
     std::erase_if(out.mem, [&](const MemFact& f) { return (e.writes & index_reg(names.loc(f.loc).op)) != 0; });
     return;
   }
-  // Every `Frame` byte reads its address from FP, every `Stack` byte
-  // from SSP, and every `Indirect` or `IndirectY` byte from DPTR, so
-  // whether the writes reach that pointer is worked out once for each,
-  // at the first fact that needs it. -1 marks one not yet worked out.
+  // The address of every `Frame` byte comes from FP, of every `Stack`
+  // byte from SSP, and of every `Indirect` or `IndirectY` byte from DPTR.
+  // Whether the writes reach each of those three pointers is worked out
+  // once, at the first fact whose operand uses it, and -1 marks a pointer
+  // not yet worked out.
   std::array<std::int8_t, 3> pointer_written{-1, -1, -1};
   const auto moved = [&](const ir::Type_operand& op) {
     const int k = isa<ir::Frame>(op) ? 0 : isa<ir::Stack>(op) ? 1 : isa<ir::Indirect, ir::IndirectY>(op) ? 2 : -1;

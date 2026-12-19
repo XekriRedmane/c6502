@@ -1241,7 +1241,7 @@ sym::Node precondition(const KnownState& s, const Bits& start, Memory& memory, c
 // Proves `fn` on the code of `instr` for each input, with the facts
 // about memory. `extra` adds a condition on the starting state. The
 // code's writes are matched against `listed`, or against the memory
-// effects of `instr` when it is null.
+// effects of `instr` when `listed` is null.
 FormResult prove_memory_code(const ir::Type_instruction& instr, const std::optional<std::string>& code,
                              const Transfer& fn, const std::vector<KnownState>& inputs,
                              const std::function<sym::Node(sym::Machine&, Memory&)>& extra,
@@ -1573,9 +1573,9 @@ TEST_CASE("known_state: the proof refutes wrong facts about memory") {
   const ir::Type_operand m1 = ir::Data{.name = "m", .offset = 1};
   const ir::Type_operand frame3 = ir::Frame{.offset = 3};
   const ir::Type_operand pointed = ir::IndirectZpY{.address = 0x80};
-  // A store through the pointer at $80 with Y set to 2. The proof checks
-  // its address against tab+1,X in about a second, and against a store
-  // whose Y is unknown in minutes.
+  // The byte that a store through the pointer at $80 with Y set to 2
+  // writes. The proof checks its address against tab+1,X in about a
+  // second, and the address of a store whose Y is unknown in minutes.
   const ir::Type_operand pointed_2 = ir::IndirectZp{.address = 0x80, .offset = 2};
   // Returns a transfer that, after the real one, puts back the facts of
   // the input about `byte` that `keep` selects.
@@ -1853,14 +1853,10 @@ std::vector<FormResult> prove_calls(const std::vector<SummaryCase>& cases, const
 }  // namespace
 
 // A call of a function with a summary (call_writes.h) keeps the facts
-// about the bytes the summary leaves out. The proof runs the callee's
-// code in place of the `JSR`, which takes the conventions at the top of
-// call_writes.h: the call runs the callee's instructions and those of
-// the functions it calls, and comes back through its return. The `JSR`
-// and the `RTS` move only S and page 1, which no fact here is about.
-// Each form whose code writes memory is a callee's body, and a callee
-// with no summary, such as one that stores through a pointer, keeps the
-// default answer that a call may write any byte.
+// about the bytes the summary leaves out. The `JSR` and the `RTS` that
+// the proof leaves out move only S and page 1, which no fact here is
+// about. A form whose callee has no summary, such as a store through a
+// pointer, is skipped, since a call of that callee may write any byte.
 TEST_CASE("known_state: the facts about memory are proven across a call of a function with a summary") {
   StateNames symbols = symbol_table();
   const std::vector<KnownState> inputs = memory_family(symbols, 0);

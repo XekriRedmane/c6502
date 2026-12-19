@@ -17,8 +17,9 @@ using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
 // What one function writes by itself, and the functions it calls or
-// tail-calls. `known` is clear when the function reaches code the
-// summary can't see, or writes a byte it can't name for the caller.
+// tail-calls. `known` is clear when the function reaches code outside
+// the unit's functions, or writes a byte that no location of the
+// caller's names.
 struct Own {
   bool known = true;
   std::vector<MemLoc> writes;

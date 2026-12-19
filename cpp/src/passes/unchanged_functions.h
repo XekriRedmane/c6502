@@ -32,7 +32,8 @@ class UnchangedFunctions {
   bool unchanged(const asm_ast::Function& fn) const;
   // Records that this run leaves `fn` as it was.
   void keep(const asm_ast::Function& fn);
-  // Forgets the function named `name`, so that the next run rewrites it.
+  // Forgets the function named `name`, so that the next run of the pass
+  // doesn't skip it.
   void forget(std::string_view name);
   // Ends the run, whose result is `prog`, and which changed something
   // when `changed` is set.

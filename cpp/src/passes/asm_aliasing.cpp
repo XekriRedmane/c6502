@@ -73,9 +73,9 @@
 //     called directly writes DPTR before it reads it. A call through
 //     `icall` reads DPTR, which holds the address it jumps to, and it
 //     isn't taken to leave the caller's slots alone. When the options
-//     give the unit's call summaries (call_writes.h), a direct call of
-//     a function that has one writes only what the locations of its
-//     summary alias.
+//     give the unit's call summaries (call_writes.h), the writes of a
+//     direct call of a function that has one alias only what the
+//     locations of its summary alias.
 //   * The hardware stack, page 1, aliases an `IndexedData` operand and
 //     a `Data` byte only when the object has a fixed address in page 1.
 //     No object the compiler or the linker places is there, and no

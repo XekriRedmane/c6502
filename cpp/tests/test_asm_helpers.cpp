@@ -614,14 +614,6 @@ TEST_CASE("build_cfg partitions and links blocks") {
   }
   SUBCASE("a jump to a missing label") {
     CHECK_THROWS_AS(build_cfg(List{ir::Jump{.target = "f"}}), c6502::InternalError);
-    // The tolerant builder gives the target a synthetic block that
-    // returns.
-    const ir::Function fn{.name = "g", .instructions = {ir::Jump{.target = "f"}}};
-    const Cfg cfg = build_cfg_tolerant(fn);
-    REQUIRE(cfg.block_order == std::vector<int>{2, 3});
-    CHECK(cfg.blocks[2].successors == std::vector<int>{3});
-    CHECK(cfg.blocks[3].successors == std::vector<int>{kExitId});
-    CHECK(cfg.instructions(3).size() == 2);
   }
 }
 

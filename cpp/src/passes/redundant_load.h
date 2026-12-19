@@ -5,17 +5,8 @@
 #include "asm_ast.h"
 #include "passes/asm_context.h"
 #include "passes/call_writes.h"
-#include "passes/optimization_asm/cfg.h"
 
 namespace c6502::passes {
-
-// Returns the CFG of `fn` (`build_cfg`), with a synthetic block of
-// `Label(target); Return` after the function's instructions for each
-// `Branch` / `Jump` target the function doesn't define, in the order
-// the targets first appear. A tail call is such a jump, so it reaches
-// EXIT through its synthetic block. The synthetic instructions are in
-// the CFG's `extra` list and never in a rewritten function.
-Cfg build_cfg_tolerant(const asm_ast::Function& fn);
 
 // Drops each load into A, X, or Y of a value the register already
 // holds, by the facts of `KnownStateAnalysis`, and makes the other

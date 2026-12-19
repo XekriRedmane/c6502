@@ -30,13 +30,11 @@ struct BasicBlock {
 // two sentinels, then one block per partition numbered from 2 in source
 // order, which is also `block_order`. The blocks are index ranges into
 // the function's instructions, which the caller has to keep alive and
-// unchanged while it uses the CFG, followed by `extra`, the
-// instructions `build_cfg_tolerant` adds.
+// unchanged while it uses the CFG.
 struct Cfg {
   std::vector<BasicBlock> blocks;
   std::vector<int> block_order;
   std::span<const asm_ast::Type_instruction> function_instructions;
-  std::vector<asm_ast::Type_instruction> extra;
 
   // Returns the instruction at index `i` of the CFG's instruction list.
   const asm_ast::Type_instruction& instruction(std::size_t i) const;
@@ -50,9 +48,6 @@ struct Cfg {
 // `Branch` to a label the function doesn't have.
 Cfg build_cfg(const asm_ast::Function& fn);
 Cfg build_cfg(std::span<const asm_ast::Type_instruction> instrs);
-// Builds the CFG of `instrs` followed by `extra`, which the CFG keeps.
-Cfg build_cfg(std::span<const asm_ast::Type_instruction> instrs,
-              std::vector<asm_ast::Type_instruction> extra);
 
 // Returns the instructions of `fn` laid out in `cfg.block_order`, with
 // the name, linkage, and parameters of `fn`.

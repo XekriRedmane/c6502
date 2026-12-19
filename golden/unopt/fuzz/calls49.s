@@ -27,19 +27,13 @@ f2:
 
    LDA   g0
    ORA   g0+1
-   BEQ   .lb_skip@0
-   JMP   .or_true@0
-.lb_skip@0:
+   BNE   .or_true@0
    LDA   #$07
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -153,25 +147,18 @@ f2:
    STA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   LDY   #$1C
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@9
-   LDA   #$00
-.sx_neg@9:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
    LDA   #$FF
+   LDY   #$1A
+   STA   (FP),Y
+   LDY   #$1C
+   STA   (FP),Y
    INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$20
    STA   (FP),Y
    INY
    STA   (FP),Y

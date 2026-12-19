@@ -426,9 +426,6 @@ f2:
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
-   LDA   #$FF
-.or_true@11:
-.or_end@12:
    LDA   $83
    CLC
    ADC   #$01

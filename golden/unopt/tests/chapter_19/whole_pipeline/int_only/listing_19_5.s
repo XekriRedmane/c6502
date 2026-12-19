@@ -40,15 +40,6 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   BEQ   .if_end@0
-   LDA   #$03
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.if_end@0:
    LDA   flag
    ORA   flag+1
    BEQ   .lnot_true@0
@@ -57,7 +48,7 @@ target:
 .lnot_true@0:
    LDA   #$01
 .lnot_end@1:
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

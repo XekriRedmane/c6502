@@ -1175,13 +1175,7 @@ f10:
    LDA   #$A8
    DEY
    STA   (FP),Y
-   LDA   #$AB
-   BMI   .sx_neg@14
-   LDA   #$00
-   JMP   .sx_done@15
-.sx_neg@14:
    LDA   #$FF
-.sx_done@15:
    LDY   #$59
    STA   (FP),Y
    INY
@@ -1500,10 +1494,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
    INY
    STA   (FP),Y
    INY
@@ -1997,9 +1987,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@37
-   EOR   #$80
-.cmp_novf@37:
    ASL
    LDA   #$00
    ROL

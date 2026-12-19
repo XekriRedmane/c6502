@@ -23,8 +23,6 @@ main:
    STA   __local_main__x+3
    LDA   #$64
    STA   __local_main__x
-   SEC
-.if_end@0:
    LDY   #$01
    LDA   __local_main__x,Y
    BNE   .main@jthread@1

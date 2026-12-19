@@ -1720,21 +1720,11 @@ f0:
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$7F
-   BNE   .thread@0
-   LDA   #$FF
-   CMP   #$FF
-   BEQ   .cmp_true@23
+   CLC
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
-   LDA   #$01
-.cmp_end@24:
    LDY   #$64
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    SEC

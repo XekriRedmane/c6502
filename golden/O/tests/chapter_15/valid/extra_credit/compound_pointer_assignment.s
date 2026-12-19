@@ -71,7 +71,6 @@ int_array:
    STA   __local_int_array__3
    BCC   .if_end@0
    INC   __local_int_array__8
-   LDA   #$00
 .if_end@0:
    LDA   #>__local_int_array__arr
    STA   __local_int_array__2

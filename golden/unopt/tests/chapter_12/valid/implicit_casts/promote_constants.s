@@ -185,13 +185,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@1
-   LDA   #$00
-   JMP   .sx_done@2
-.sx_neg@1:
-   LDA   #$FF
-.sx_done@2:
    INY
    STA   (FP),Y
    INY
@@ -296,35 +289,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@2
-   LDX   #$00
-   LDA   #$03
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$2C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@2:
    LDX   #$00
 
    ; epilogue

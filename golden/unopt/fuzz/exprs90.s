@@ -62,13 +62,7 @@ ckd8:
    LDA   #$81
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@2
-   LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
    LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -615,10 +609,6 @@ ckd10:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
    INY
    STA   (FP),Y
    INY
@@ -1464,16 +1454,8 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@46
-   LDA   #$00
-   JMP   .sx_done@47
-.sx_neg@46:
-   LDA   #$FF
-.sx_done@47:
    INY
    STA   (FP),Y
-   LDA   #$FF
    LDY   #$8E
    ORA   (FP),Y
    LDY   #$08
@@ -1708,24 +1690,12 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@59
-   LDA   #$00
-   JMP   .sx_done@60
-.sx_neg@59:
-   LDA   #$FF
-.sx_done@60:
    INY
    STA   (FP),Y
    LDY   #$35
    STA   (FP),Y
-   LDA   #$FF
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@61
-   LDA   #$00
-.sx_neg@61:
    LDY   #$36
    STA   (FP),Y
    INY

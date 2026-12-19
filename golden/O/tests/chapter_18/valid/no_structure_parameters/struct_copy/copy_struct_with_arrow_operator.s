@@ -697,10 +697,7 @@ test_member_from_cast:
    LDA   #$00
    INY
    STA   (__local_test_member_from_cast__1),Y
-   LDA   #$40
-   SEC
-.if_end@32:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 

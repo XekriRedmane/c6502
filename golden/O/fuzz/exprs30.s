@@ -361,14 +361,16 @@ check:
    STA   __local_check__fail_0
 .if_end@23:
    LDA   v3+3
-   BNE   .if_end@24
+   BNE   .cmp_true@21
    LDA   v3+2
-   BNE   .if_end@24
+   BNE   .cmp_true@21
    LDA   v3+1
-   BNE   .if_end@24
+   BNE   .cmp_true@21
    LDA   v3
    CMP   #$80
-.if_end@24:
+   BEQ   .cmp_end@22
+.cmp_true@21:
+.cmp_end@22:
    LDA   v1
    BMI   .sx_neg@24
    LDA   #$00

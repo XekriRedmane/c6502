@@ -1116,20 +1116,9 @@ check:
    STA   (FP),Y
    SEC
    SEC
-   CMP   #$01
-   BNE   .thread@0
-   LDY   #$2D
-   LDA   (FP),Y
-   BEQ   .cmp_true@39
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@40
-.cmp_true@39:
-   LDA   #$01
-.cmp_end@40:
-   LDY   #$31
+   CLC
+   INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$34
@@ -1140,22 +1129,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@14
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$04
-   LDY   #$37
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$38
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@14:
    LDA   v3
    LDY   #$39
    STA   (FP),Y

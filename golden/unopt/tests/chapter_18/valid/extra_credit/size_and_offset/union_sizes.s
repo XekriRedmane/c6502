@@ -31,35 +31,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cmp_true@2
-   LDX   #$00
-   LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
    CLC
-   LDA   FP
-   ADC   #$52
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$51
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.cmp_true@2:
    LDA   #$01
    INY
    STA   (FP),Y

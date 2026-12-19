@@ -394,10 +394,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    INY
@@ -739,10 +735,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@24
-   LDA   #$FF
-.sx_done@24:
    INY
    STA   (FP),Y
    INY
@@ -2104,10 +2096,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@86
-   LDA   #$FF
-.sx_done@86:
    INY
    STA   (FP),Y
    INY

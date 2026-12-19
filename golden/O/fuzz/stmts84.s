@@ -8,7 +8,6 @@ __zpabi_f20__p21_0	EQU	$80
 __zpabi_f6__pp8_0	EQU	$80
 __zpabi_f20__p21_1	EQU	$81
 __zpabi_f6__pp8_1	EQU	$81
-__local_main__l26_1	EQU	$82
 __zpabi_f20__p21_2	EQU	$82
 __zpabi_f20__p21_3	EQU	$83
 __zpabi_f20__p21_4	EQU	$84
@@ -405,36 +404,32 @@ main:
 .case@22:
    LDA   g2
    ASL
-   STA   __local_main__l26_1
+   STA   __zpabi_mix__v_0
    LDA   g2+1
    ROL
-   ASL   __local_main__l26_1
+   ASL   __zpabi_mix__v_0
    ROL
-   ASL   __local_main__l26_1
+   ASL   __zpabi_mix__v_0
    ROL
-   ASL   __local_main__l26_1
+   ASL   __zpabi_mix__v_0
    ROL
    STA   g2+1
    STA   __zpabi_mix__v_1
-   LDA   __local_main__l26_1
+   LDA   __zpabi_mix__v_0
    STA   g2
-   STA   __zpabi_mix__v_0
    JSR   fin0@run1
    LDA   g1
    ORA   g1+1
    BEQ   .cond_else@6
    LDA   #$00
-   STA   __local_main__l26_1
+   STA   __zpabi_f13__p15_0
    BEQ   .sx_done@11
 .cond_else@6:
    LDA   #$02
-   STA   __local_main__l26_1
+   STA   __zpabi_f13__p15_0
    LDA   #$00
 .sx_done@11:
    STA   __zpabi_f13__p15_3
-   LDA   __local_main__l26_1
-   STA   __zpabi_f13__p15_0
-   LDA   #$00
    STA   __zpabi_f13__p15_1
    STA   __zpabi_f13__p15_2
    LDA   #$FF

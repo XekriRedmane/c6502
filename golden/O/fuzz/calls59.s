@@ -522,7 +522,6 @@ f2:
    STA   $8D
    LDA   #$FF
    STA   $8C
-.sx_neg@8:
    STA   $8B
    STA   $8A
    LDA   $8D

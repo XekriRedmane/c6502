@@ -1121,32 +1121,13 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
    LDA   #$01
-   BNE   .cmp_true@27
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$3A
-   CMP   (FP),Y
-   BNE   .cmp_true@27
-   LDY   #$35
-   LDA   (FP),Y
-   LDY   #$39
-   CMP   (FP),Y
-   BNE   .cmp_true@27
-   LDA   #$00
-   JMP   .cmp_end@28
-.cmp_true@27:
-   LDA   #$01
-.cmp_end@28:
-   LDY   #$3D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

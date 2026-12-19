@@ -402,7 +402,6 @@ check:
    ROL   __local_check__r_0
    DEX
    BNE   .shift_loop@11
-   ORA   #$00
 .vthread@1:
    LDA   __local_check__fail
    RTS

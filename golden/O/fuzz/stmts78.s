@@ -251,12 +251,6 @@ f9:
    JSR   mix
    JMP   .switch@0_break
 .case@3:
-   LDA   #$00
-   STA   __local_f9__i12
-.loop@4_start:
-   LDA   __local_f9__i12
-   BNE   .loop@4_break
-.cond_else@2:
    LDY   #$00
    LDA   (gp7),Y
    STA   __zpabi_mix__v_0
@@ -270,7 +264,6 @@ f9:
    ASL
    ROR   __zpabi_mix__v_1
    ROR   __zpabi_mix__v_0
-.cond_end@3:
    LDA   __zpabi_mix__v_1
    BMI   .sx_neg@8
    LDA   #$00
@@ -279,16 +272,8 @@ f9:
    LDA   #$FF
 .sx_done@9:
    JSR   fin0@run1
-   LDA   #$00
    LDX   #$FF
-   SEC
    INX
-   SBC   #$05
-   ADC   #$05
-.if_end@4:
-   INC   __local_f9__i12
-   BCS   .loop@4_start
-.loop@4_break:
 .default@8:
 .switch@0_break:
    JSR   fin0@run3

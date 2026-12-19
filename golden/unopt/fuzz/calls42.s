@@ -1059,10 +1059,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
    INY
    STA   (FP),Y
    INY

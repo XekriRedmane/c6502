@@ -30,13 +30,7 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .lnot_true@0
-   LDA   #$00
-   JMP   .lnot_end@1
-.lnot_true@0:
    LDA   #$01
-.lnot_end@1:
    INY
    STA   (FP),Y
    LDA   #$00

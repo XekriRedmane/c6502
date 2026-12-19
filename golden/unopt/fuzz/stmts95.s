@@ -1317,45 +1317,6 @@ f8:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@0
-   LDA   #<gs6
-   INY
-   STA   (FP),Y
-   LDA   #>gs6
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   CLC
-   ADC   #$03
-   LDY   #$66
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$67
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$68
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$69
-   STA   (FP),Y
-   LDY   #$6B
-   STA   (FP),Y
-   LDY   #$68
-   LDA   (FP),Y
-   LDY   #$6A
-   STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
    LDA   #$0A
    LDY   #$6C
    STA   (FP),Y
@@ -1365,15 +1326,6 @@ f8:
    STA   (FP),Y
    LDY   #$6A
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$6E
-   STA   (FP),Y
-   LDY   #$70
-   STA   (FP),Y
-   LDY   #$6B
-   STA   (FP),Y
-.cond_end@1:
-   LDA   #$0A
    LDY   #$71
    STA   (FP),Y
    LDY   #$73
@@ -1383,6 +1335,12 @@ f8:
    LDY   #$77
    STA   (FP),Y
    LDA   #$00
+   LDY   #$6E
+   STA   (FP),Y
+   LDY   #$70
+   STA   (FP),Y
+   LDY   #$6B
+   STA   (FP),Y
    LDY   #$72
    STA   (FP),Y
    LDY   #$74

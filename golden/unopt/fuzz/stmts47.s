@@ -1669,9 +1669,6 @@ f14:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@28
-   EOR   #$80
-.cmp_novf@28:
    ASL
    LDA   #$00
    ROL
@@ -3186,19 +3183,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@61
-   LDA   #$00
-   JMP   .sx_done@62
-.sx_neg@61:
+   LDY   #$05
+   STA   (FP),Y
    LDA   #$FF
-.sx_done@62:
-   INY
+   LDY   #$54
    STA   (FP),Y
    LDY   #$06
-   STA   (FP),Y
-   LDA   #$80
-   DEY
    STA   (FP),Y
 .switch@11_break:
    LDY   #$23
@@ -3492,10 +3482,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@70
-   LDA   #$FF
-.sx_done@70:
    INY
    STA   (FP),Y
    INY

@@ -854,10 +854,6 @@ check_subscript_inception:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -898,10 +894,6 @@ check_subscript_inception:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY
@@ -942,10 +934,6 @@ check_subscript_inception:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
    INY
    STA   (FP),Y
    INY
@@ -986,10 +974,6 @@ check_subscript_inception:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    INY

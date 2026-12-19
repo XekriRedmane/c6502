@@ -1816,9 +1816,6 @@ f21:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@20
-   EOR   #$80
-.cmp_novf@20:
    ASL
    LDA   #$00
    ROL
@@ -2182,10 +2179,6 @@ f21:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@36
-   LDA   #$FF
-.sx_done@36:
    INY
    STA   (FP),Y
    INY
@@ -2953,9 +2946,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@56
-   EOR   #$80
-.cmp_novf@56:
    ASL
    LDA   #$00
    ROL

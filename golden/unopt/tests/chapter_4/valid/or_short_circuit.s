@@ -26,39 +26,11 @@ main:
    STA   FP+1
 
    LDA   #$01
-   BNE   .or_true@0
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
-   JSR   sdivmod16
-   LDA   HARGS+4
-   LDY   #$01
-   STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@0
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
-   LDA   #$01
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    TAX
    LDA   #$01
 

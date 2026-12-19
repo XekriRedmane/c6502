@@ -13,10 +13,7 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$00
    LDY   #$00
-   SEC
-.if_end@2:
    LDA   #$02
    STA   HARGS
    TYA

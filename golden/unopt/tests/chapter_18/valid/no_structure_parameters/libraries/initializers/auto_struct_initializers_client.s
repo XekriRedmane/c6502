@@ -442,10 +442,6 @@ test_partial_initialization:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -662,10 +658,6 @@ test_implicit_type_conversions:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -935,10 +927,6 @@ test_implicit_type_conversions:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY

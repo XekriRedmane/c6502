@@ -135,26 +135,6 @@ target:
    LDA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDA   #$00
-   BEQ   .if_end@0
-   CLC
-   LDA   FP
-   ADC   #$01
-   INY
-   STA   (FP),Y
-   LDA   FP+1
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$08
-   STA   (FP),Y
-.if_end@0:
    LDA   #$05
    LDY   #$01
    STA   (FP),Y

@@ -12,9 +12,6 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$01
-   SEC
-.case@1:
    LDA   #$00
    STA   HARGS
    LDY   #$00
@@ -35,10 +32,8 @@ main:
    STY   HARGS+12
    STA   HARGS+13
    LDA   #$3E
-.xjump@0:
    STA   HARGS+14
    LDA   #$40
-.xjump@1:
    STA   HARGS+15
    JSR   dadd
    LDX   #$07

@@ -13,11 +13,7 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDY   #$00
-.vthread@9:
    LDA   #$0F
-   SEC
-.if_end@2:
    STA   HARGS
    LDY   #$0F
    STY   HARGS+1

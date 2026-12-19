@@ -1222,22 +1222,10 @@ f6:
    LDA   (FP),Y
    LDY   #$75
    STA   (FP),Y
-   LDA   #$65
-   BNE   .thread@0
-   LDY   #$68
-   LDA   (FP),Y
-   LDY   #$75
-   CMP   (FP),Y
-   BEQ   .cmp_true@24
-.thread@0:
+   SEC
    LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
-   LDA   #$01
-.cmp_end@25:
    LDY   #$77
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$7A

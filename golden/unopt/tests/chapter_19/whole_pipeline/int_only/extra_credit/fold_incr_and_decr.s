@@ -117,27 +117,15 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$07
-   CMP   #$07
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$05
-   CMP   #$05
-   BEQ   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   SEC
    LDA   #$01
-.cmp_end@4:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -149,14 +137,8 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$07
-   CMP   #$07
-   BEQ   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   SEC
    LDA   #$01
-.cmp_end@7:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -177,14 +159,8 @@ target:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$FE
-   CMP   #$FE
-   BEQ   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
-.cmp_true@9:
+   SEC
    LDA   #$01
-.cmp_end@10:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -204,15 +180,9 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
-   CMP   #$FF
-   BEQ   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   SEC
    LDA   #$01
-.cmp_end@13:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -232,15 +202,9 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
-   CMP   #$FF
-   BEQ   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
-.cmp_true@15:
+   SEC
    LDA   #$01
-.cmp_end@16:
    INY
    STA   (FP),Y
    LDA   #$00

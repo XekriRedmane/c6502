@@ -630,9 +630,6 @@ ckd11:
    SBC   #$86
    LDA   #$00
    SBC   #$1A
-   BVC   .cmp_novf@21
-   EOR   #$80
-.cmp_novf@21:
    ASL
    LDA   #$00
    ROL
@@ -947,22 +944,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@12
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$01
-   LDY   #$09
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@12:
    LDA   #$45
    LDY   #$0B
    STA   (FP),Y
@@ -976,42 +957,12 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .or_true@14
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$02
-   LDY   #$0F
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$10
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDA   #$FF
-   BNE   .or_true@14
-   LDY   #$80
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@14
-   LDA   #$00
-   LDY   #$11
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@15
-.or_true@14:
    LDA   #$01
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@15:
    LDY   #$14
    STA   (FP),Y
    LDA   #$01
@@ -1153,22 +1104,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@17
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$08
-   LDY   #$2F
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$30
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@17:
    LDY   #$7A
    LDA   (FP),Y
    LDY   #$31

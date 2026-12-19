@@ -970,10 +970,6 @@ f8:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
    INY
    STA   (FP),Y
    INY
@@ -1386,15 +1382,10 @@ f12:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1508,10 +1499,6 @@ f12:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -1765,18 +1752,13 @@ f20:
    STA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@21
-   LDA   #$00
-.sx_neg@21:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$80
-   STA   HARGS+8
-   LDA   #$FF
    STA   HARGS+9
+   LDY   #$80
+   STY   HARGS+8
    STA   HARGS+10
    STA   HARGS+11
 
@@ -1788,7 +1770,7 @@ f20:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$28
    LDA   (FP),Y
    TAX
    INY

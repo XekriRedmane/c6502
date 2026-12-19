@@ -31,13 +31,7 @@ incr_i:
    CMP   #$01
    BNE   .if_end@0
    INC   i
-   BNE   .inc_done@0
-   INC   i+1
-.inc_done@0:
    INC   i
-   BNE   .inc_done@1
-   INC   i+1
-.inc_done@1:
 .if_end@0:
    LDX   #$00
    TXA
@@ -52,7 +46,6 @@ decr_j:
    LDA   j
    CMP   #$FF
    BNE   .if_end@1
-.carry_inc@0:
    DEC   j
 .if_end@1:
    LDX   #$00

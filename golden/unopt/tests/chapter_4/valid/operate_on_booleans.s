@@ -26,45 +26,21 @@ main:
    STA   FP+1
 
    LDA   #$00
-   BEQ   .and_false@0
-   LDA   #$01
-   BEQ   .and_false@0
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    LDA   #$FF
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$04
-   BNE   .or_true@2
-   LDA   #$03
-   BNE   .or_true@2
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@3
-.or_true@2:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@3:
    SEC
    SBC   #$01
    INY

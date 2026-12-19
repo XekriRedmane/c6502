@@ -102,10 +102,6 @@ target_sub:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -216,10 +212,6 @@ target_mult:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -228,7 +220,6 @@ target_mult:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    STA   HARGS
    LDY   #$00
    STY   HARGS+1
@@ -802,14 +793,8 @@ target_eq:
    SEC
    SEC
    SEC
-   LDA   #$A4
-   CMP   #$A4
-   BEQ   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   SEC
    LDA   #$01
-.cmp_end@7:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -873,10 +858,6 @@ target_neq:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
    INY
    STA   (FP),Y
    INY
@@ -885,36 +866,9 @@ target_neq:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   SEC
    LDA   #$01
-   BNE   .cmp_true@11
-   LDA   #$00
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   LDA   #$30
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   LDA   #$00
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@11
-   DEY
-   CMP   (FP),Y
-   BEQ   .cmp_end@12
-.cmp_true@11:
-   LDA   #$01
-.cmp_end@12:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -983,9 +937,6 @@ target_gt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@14
-   EOR   #$80
-.cmp_novf@14:
    ASL
    LDA   #$00
    ROL
@@ -1049,9 +1000,6 @@ target_ge:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@15
-   EOR   #$80
-.cmp_novf@15:
    ASL
    LDA   #$00
    ROL
@@ -1117,9 +1065,6 @@ target_lt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@16
-   EOR   #$80
-.cmp_novf@16:
    ASL
    LDA   #$00
    ROL
@@ -1185,10 +1130,6 @@ target_le:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -1198,7 +1139,6 @@ target_le:
    INY
    STA   (FP),Y
    CLC
-   LDA   #$00
    SBC   #$00
    LDA   #$00
    SBC   #$00
@@ -1206,9 +1146,6 @@ target_le:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@19
-   EOR   #$80
-.cmp_novf@19:
    ASL
    LDA   #$00
    ROL
@@ -1505,6 +1442,10 @@ main:
    INY
    STA   (FP),Y
    CMP   #$00
+   BNE   .cmp_true@30
+   SEC
+   CLC
+.cmp_true@30:
    LDA   #$01
    INY
    STA   (FP),Y

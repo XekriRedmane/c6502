@@ -1542,22 +1542,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@15
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$02
-   LDY   #$24
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$25
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@15:
    LDY   #$A5
    LDA   (FP),Y
    LDY   #$26
@@ -1907,27 +1891,10 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@20
-   LDY   #$98
-   LDA   (FP),Y
    INY
-   ORA   (FP),Y
-   BEQ   .and_false@20
-   LDA   #$01
-   LDY   #$67
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@21
-.and_false@20:
-   LDA   #$00
-   LDY   #$67
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@21:
    LDY   #$6A
    STA   (FP),Y
    DEY

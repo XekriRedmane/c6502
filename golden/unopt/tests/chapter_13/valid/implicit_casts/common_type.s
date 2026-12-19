@@ -202,19 +202,14 @@ tern_double_flag:
    LDA   #$E2
    DEY
    STA   (FP),Y
+   LDY   #$07
+   STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$E2
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$08
    STA   (FP),Y
    INY
    STA   (FP),Y

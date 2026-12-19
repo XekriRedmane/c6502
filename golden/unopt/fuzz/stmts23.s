@@ -979,10 +979,6 @@ f9:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY
@@ -1356,13 +1352,6 @@ f16:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@14
-   LDA   #$00
-   JMP   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY

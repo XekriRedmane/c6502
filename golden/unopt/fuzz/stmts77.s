@@ -1904,9 +1904,6 @@ f23:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@44
-   EOR   #$80
-.cmp_novf@44:
    ASL
    LDA   #$00
    ROL
@@ -2293,10 +2290,6 @@ f23:
    INY
    STA   (FP),Y
    SEC
-   SBC   #$00
-   BVC   .cmp_novf@50
-   EOR   #$80
-.cmp_novf@50:
    ASL
    LDA   #$00
    ROL

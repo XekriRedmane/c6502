@@ -1625,9 +1625,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@23
-   EOR   #$80
-.cmp_novf@23:
    ASL
    LDA   #$00
    ROL

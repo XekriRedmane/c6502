@@ -42,10 +42,6 @@ main:
    INY
    STA   (FP),Y
    SEC
-   SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
    ASL
    LDA   #$00
    ROL
@@ -54,16 +50,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@2
-   LDA   #$05
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@2:
    LDA   #$07
    LDY   #$0B
    STA   (FP),Y
@@ -75,9 +61,7 @@ main:
    LDA   #$07
    DEY
    STA   (FP),Y
-.cond_end@1:
    LDX   #$00
-   LDA   #$07
 
    ; epilogue
    PHA

@@ -254,9 +254,6 @@ f3:
    SEC
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@1
-   EOR   #$80
-.cmp_novf@1:
    ASL
    LDA   #$00
    ROL
@@ -509,10 +506,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
    INY
    STA   (FP),Y
    INY
@@ -1628,10 +1621,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@40
-   LDA   #$FF
-.sx_done@40:
    INY
    STA   (FP),Y
    INY
@@ -1681,10 +1670,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@42
-   LDA   #$FF
-.sx_done@42:
    INY
    STA   (FP),Y
    INY
@@ -2436,10 +2421,6 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@59
-   LDA   #$FF
-.sx_done@59:
    INY
    STA   (FP),Y
    INY

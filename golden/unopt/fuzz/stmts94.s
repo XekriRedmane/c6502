@@ -1003,10 +1003,6 @@ f10:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
@@ -1675,10 +1671,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -2025,10 +2017,6 @@ main:
    STA   (FP),Y
    LDY   #$58
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@27
-   LDA   #$00
-.sx_neg@27:
    INY
    STA   (FP),Y
    INY
@@ -2090,10 +2078,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
    INY
    STA   (FP),Y
    INY

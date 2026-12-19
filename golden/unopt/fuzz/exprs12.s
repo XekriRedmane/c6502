@@ -279,10 +279,6 @@ ckd9:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    INY
@@ -595,9 +591,6 @@ ckd10:
    SEC
    LDA   #$7F
    SBC   #$00
-   BVC   .cmp_novf@16
-   EOR   #$80
-.cmp_novf@16:
    ASL
    LDA   #$00
    ROL
@@ -2557,15 +2550,10 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@65
-   LDA   #$FF
-.sx_done@65:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    STA   HARGS
    STA   HARGS+1
    STA   HARGS+2

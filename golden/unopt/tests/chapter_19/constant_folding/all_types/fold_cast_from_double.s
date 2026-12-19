@@ -258,23 +258,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$80
-   BNE   .cmp_true@7
-   CMP   #$00
-   BNE   .cmp_true@7
-   LDY   #$12
-   LDA   (FP),Y
-   BNE   .cmp_true@7
-   DEY
-   LDA   (FP),Y
-   CMP   #$66
-   BNE   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
-.cmp_true@7:
+   CLC
    LDA   #$01
-.cmp_end@8:
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -34,10 +34,8 @@ target:
    INY
    STA   (FP),Y
 .loop@0_start:
-   LDY   #$01
-   LDA   (FP),Y
    CMP   #$0A
-   INY
+   LDY   #$02
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@0
@@ -148,36 +146,7 @@ target:
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   LDA   #$01
-   BEQ   .lb_skip@0
    JMP   .loop@0_start
-.lb_skip@0:
-   LDX   #$00
-   TXA
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$10
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$0F
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
 
 main:
    SUBROUTINE

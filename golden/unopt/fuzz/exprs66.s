@@ -1114,22 +1114,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@15
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$08
-   LDY   #$21
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$22
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@15:
    LDA   v3
    ORA   v3+1
    BEQ   .and_false@16
@@ -1387,22 +1371,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@19
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$20
-   LDY   #$64
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$65
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@19:
    LDA   v2
    LDY   #$66
    STA   (FP),Y
@@ -1531,10 +1499,6 @@ check:
    INY
    STA   (FP),Y
    SEC
-   SBC   #$00
-   BVC   .cmp_novf@69
-   EOR   #$80
-.cmp_novf@69:
    ASL
    LDA   #$00
    ROL
@@ -1577,22 +1541,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@21
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$80
-   LDY   #$90
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$91
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@21:
    LDY   #$02
    LDA   (FP),Y
    TAX

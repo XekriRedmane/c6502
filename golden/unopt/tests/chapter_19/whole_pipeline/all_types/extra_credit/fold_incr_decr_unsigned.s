@@ -30,10 +30,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -46,7 +42,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -695,10 +690,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
    INY
    STA   (FP),Y
    INY
@@ -711,20 +702,16 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$95
-   LDA   (FP),Y
-   STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
+   LDY   #$95
+   LDA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC
@@ -750,10 +737,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
    INY
    STA   (FP),Y
    INY
@@ -913,10 +896,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@24
-   LDA   #$FF
-.sx_done@24:
    INY
    STA   (FP),Y
    INY
@@ -1025,10 +1004,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
    INY
    STA   (FP),Y
    INY
@@ -1041,20 +1016,16 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$C1
-   LDA   (FP),Y
-   STA   HARGS+16
-   INY
-   LDA   (FP),Y
    STA   HARGS+17
-   INY
-   LDA   (FP),Y
    STA   HARGS+18
    STA   HARGS+19
    STA   HARGS+20
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
+   LDY   #$C1
+   LDA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC
@@ -1079,10 +1050,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@33
-   LDA   #$FF
-.sx_done@33:
    INY
    STA   (FP),Y
    INY
@@ -1101,8 +1068,6 @@ target:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDY   #$C9
-   LDA   (FP),Y
    STA   HARGS+16
    STA   HARGS+17
 
@@ -1114,7 +1079,7 @@ target:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$D1
+   INY
    LDA   (FP),Y
    TAX
    INY

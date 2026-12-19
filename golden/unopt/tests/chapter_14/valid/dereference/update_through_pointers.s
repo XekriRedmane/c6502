@@ -135,10 +135,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -179,9 +175,6 @@ main:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@2
-   LDA   #$00
-.sx_neg@2:
    LDY   #$29
    STA   (FP),Y
    INY
@@ -264,10 +257,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY
@@ -340,9 +329,6 @@ main:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@9
-   LDA   #$00
-.sx_neg@9:
    LDY   #$39
    STA   (FP),Y
    INY

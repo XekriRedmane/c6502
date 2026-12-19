@@ -39,10 +39,8 @@ main:
    LDY   #$FF
    LDA   #$F7
    STA   __local_main__arr+4
-   TYA
-   STA   __local_main__arr+5
+   STY   __local_main__arr+5
    SEC
-.if_end@1:
    LDA   __local_main__4
    SBC   #$02
    STA   __local_main__5

@@ -86,25 +86,9 @@ main:
    ROL
    INY
    STA   (FP),Y
-   CMP   #$00
-   BNE   .cmp_true@0
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@0
-   DEY
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@0
-   DEY
-   LDA   (FP),Y
-   CMP   #$FC
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
-   LDY   #$0D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

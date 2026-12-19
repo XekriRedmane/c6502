@@ -71,9 +71,6 @@ callee:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -180,9 +177,6 @@ callee:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@5
-   LDA   #$00
-.sx_neg@5:
    LDY   #$19
    STA   (FP),Y
    INY
@@ -330,9 +324,6 @@ target:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@10
-   LDA   #$00
-.sx_neg@10:
    LDY   #$0B
    STA   (FP),Y
    INY

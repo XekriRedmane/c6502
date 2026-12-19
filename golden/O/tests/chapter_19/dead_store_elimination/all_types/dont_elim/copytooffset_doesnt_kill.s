@@ -13,8 +13,6 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$00
-.if_end@0:
    LDA   glob+1
    BNE   .jcmp_skip@1
    LDA   glob

@@ -243,7 +243,7 @@ test_auto:
    STA   HARGS,X
    DEX
    BPL   .test_auto@reroll@1
-   JSR   test_auto@run3
+   JSR   test_auto@run4
    LDA   #$64
    STA   __local_test_auto__chr
    LDA   __local_test_auto__autom_7
@@ -289,9 +289,7 @@ test_auto:
    TXA
    RTS
 .vthread@1:
-   LDA   #$00
-.vthread@3:
-   JSR   test_auto@run4
+   JSR   test_auto@run3
 .test_auto@reroll@2:
    LDA   HARGS+16,X
    STA   HARGS,X
@@ -367,6 +365,18 @@ test_auto@tail0:
 test_auto@run4:
    SUBROUTINE
 
+   LDA   #$04
+   STA   HARGS+4
+   LDA   #$00
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   JMP   sdivmod32
+
+test_auto@run3:
+   SUBROUTINE
+
+   LDA   #$00
    STA   HARGS
    LDY   #$00
    STY   HARGS+1
@@ -375,17 +385,6 @@ test_auto@run4:
    JSR   test_auto@run0
    LDX   #$07
    RTS
-
-test_auto@run3:
-   SUBROUTINE
-
-   LDA   #$04
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JMP   sdivmod32
 
 test_auto@run2:
    SUBROUTINE
@@ -478,7 +477,7 @@ test_static:
    STA   HARGS,X
    DEX
    BPL   .test_static@reroll@2
-   JSR   test_auto@run3
+   JSR   test_auto@run4
    LDX   #$03
 .test_static@reroll@3:
    LDA   HARGS+8,X
@@ -538,8 +537,7 @@ test_static:
    LDA   @13.chr
    CMP   #$64
    BNE   .test_static@jthread@2
-   LDA   #$00
-   JSR   test_auto@run4
+   JSR   test_auto@run3
 .test_static@reroll@4:
    LDA   HARGS+16,X
    STA   HARGS,X

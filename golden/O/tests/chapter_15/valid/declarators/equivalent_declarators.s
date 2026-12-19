@@ -105,7 +105,6 @@ test_ptr_to_arr:
    STA   @1.nested_arr+32
    LDA   #$00
    STA   @1.nested_arr+33
-.if_end@2:
    TAX
    RTS
 

@@ -157,7 +157,6 @@ main:
    LDA   #$00
    STA   x+1518
    STA   x+1519
-.if_end@3:
    TAX
    RTS
 .if_end@0:

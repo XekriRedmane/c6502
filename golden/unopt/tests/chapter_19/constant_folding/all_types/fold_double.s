@@ -709,14 +709,8 @@ target_eq:
    SEC
    SEC
    SEC
-   LDA   #$9A
-   CMP   #$9A
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   SEC
    LDA   #$01
-.cmp_end@3:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -777,10 +771,8 @@ target_neq:
    SEC
    SEC
    SEC
+   SEC
    LDA   #$01
-   BNE   .cmp_true@5
-   LDA   #$00
-.cmp_true@5:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00

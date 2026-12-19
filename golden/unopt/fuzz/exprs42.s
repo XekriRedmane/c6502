@@ -166,13 +166,7 @@ ckd8:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@8
-   LDA   #$00
-   JMP   .sx_done@9
-.sx_neg@8:
    LDA   #$FF
-.sx_done@9:
    INY
    STA   (FP),Y
    LDY   #$17
@@ -471,28 +465,24 @@ ckd10:
    INY
    STA   (FP),Y
    LDA   #$00
-   BVC   .ckd_novf@22
-   LDA   #$01
-.ckd_novf@22:
+   INY
+   STA   (FP),Y
+   LDY   #$0B
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    INY
    STA   (FP),Y
    LDY   #$07
    LDA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDA   #$97
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   #$00
    INY

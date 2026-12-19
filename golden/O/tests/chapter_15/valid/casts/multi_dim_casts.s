@@ -29,8 +29,6 @@ main:
 .if_end@0:
    LDA   #>(__local_main__multi_dim+6)
    STA   __local_main__2
-   LDA   #$00
-.if_end@3:
    LDA   #<(__local_main__multi_dim+6)
    SEC
    SBC   #$06

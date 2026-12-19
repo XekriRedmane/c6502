@@ -289,8 +289,6 @@ check:
    ROL   __local_check__1
    DEX
    BNE   .shift_loop@3
-   ORA   #$00
-.if_end@16:
    LDA   __zpabi_check__v1_0
 .vthread@0:
    CMP   __zpabi_check__v5_0

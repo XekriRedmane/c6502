@@ -265,10 +265,9 @@ f9:
    LDX   #$FF
    INX
    LDX   #$02
-   LDA   #$00
-.if_end@0:
+.f9@rot@0:
    DEX
-   BNE   .if_end@0
+   BNE   .f9@rot@0
    LDY   #$00
    LDA   (gp8),Y
    STA   __zpabi_mix__v_0

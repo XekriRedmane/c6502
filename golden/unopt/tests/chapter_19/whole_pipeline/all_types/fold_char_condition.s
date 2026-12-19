@@ -30,13 +30,7 @@ target_not_char:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .lnot_true@0
-   LDA   #$00
-   JMP   .lnot_end@1
-.lnot_true@0:
    LDA   #$01
-.lnot_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -96,13 +90,7 @@ target_not_uchar:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .lnot_true@2
-   LDA   #$00
-   JMP   .lnot_end@3
-.lnot_true@2:
    LDA   #$01
-.lnot_end@3:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -229,46 +217,10 @@ target_and_schar:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@0
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$61
-   DEY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JSR   putchar
-   LDY   #$03
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@0
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    TAX
 
    ; epilogue
@@ -401,46 +353,12 @@ target_or_uchar:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@4
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$61
-   DEY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JSR   putchar
-   LDY   #$03
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@4
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@5
-.or_true@4:
    LDA   #$01
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@5:
    TAX
    LDA   #$01
 
@@ -495,46 +413,12 @@ target_or_char:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@6
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$61
-   DEY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JSR   putchar
-   LDY   #$03
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@6
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@7
-.or_true@6:
    LDA   #$01
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@7:
    TAX
    LDA   #$01
 
@@ -608,29 +492,6 @@ target_branch_char:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@8
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$61
-   DEY
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JSR   putchar
-   LDY   #$08
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-.if_end@8:
-   LDA   #$00
    LDY   #$0A
    STA   (FP),Y
    INY

@@ -26,10 +26,7 @@ main:
    STA   FP+1
 
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@0
-   LDA   #$00
-.cmp_true@0:
+   SEC
    LDY   #$01
    STA   (FP),Y
    LDA   #$00

@@ -58,21 +58,9 @@ f4:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$03
-   BNE   .thread@1
-   LDA   #$E8
-   DEY
-   CMP   (FP),Y
-   BEQ   .cmp_true@3
-.thread@1:
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
-   LDY   #$07
+   SEC
+   INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    STA   HARGS+1
@@ -347,10 +335,6 @@ f3:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
    INY
    STA   (FP),Y
    INY
@@ -472,10 +456,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
    INY
    STA   (FP),Y
    INY
@@ -486,10 +466,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -641,10 +617,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
    INY
    STA   (FP),Y
    INY
@@ -1162,10 +1134,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@34
-   LDA   #$FF
-.sx_done@34:
    INY
    STA   (FP),Y
    INY
@@ -1290,10 +1258,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@36
-   LDA   #$FF
-.sx_done@36:
    INY
    STA   (FP),Y
    INY
@@ -1304,10 +1268,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@38
-   LDA   #$FF
-.sx_done@38:
    INY
    STA   (FP),Y
    INY
@@ -1933,10 +1893,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@53
-   LDA   #$FF
-.sx_done@53:
    INY
    STA   (FP),Y
    INY
@@ -2317,10 +2273,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@69
-   LDA   #$FF
-.sx_done@69:
    INY
    STA   (FP),Y
    INY
@@ -2549,10 +2501,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@75
-   LDA   #$FF
-.sx_done@75:
    INY
    STA   (FP),Y
    INY
@@ -2580,10 +2528,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@77
-   LDA   #$FF
-.sx_done@77:
    INY
    STA   (FP),Y
    INY
@@ -2711,10 +2655,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@79
-   LDA   #$FF
-.sx_done@79:
    INY
    STA   (FP),Y
    INY

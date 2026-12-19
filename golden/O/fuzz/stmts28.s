@@ -30,7 +30,6 @@ __local_f22__1	EQU	$93
 __local_main__1	EQU	$93
 __local_f22__2	EQU	$94
 __local_f22__3	EQU	$95
-__local_main__l32	EQU	$96
 __local_f22__8	EQU	$9A
 __local_f22__9	EQU	$9B
 __local_f22__10	EQU	$9C
@@ -635,13 +634,6 @@ f22:
 main:
    SUBROUTINE
 
-   LDA   #$FF
-   STA   __local_main__l32
-   LDA   #$7F
-   STA   __local_main__l32+1
-   LDA   #$00
-   STA   __local_main__l32+2
-   STA   __local_main__l32+3
    LDA   gs6+3
    STA   __local_main__1
    LDA   gs6+1
@@ -660,13 +652,10 @@ main:
    AND   #$07
    STA   gs6+3
    LDA   g4
-   SEC
-   SBC   #$01
-   STA   g4
-   BCS   .if_end@5
+   BNE   .if_end@5
    DEC   g4+1
-   LDA   #$00
 .if_end@5:
+   DEC   g4
    LDA   g3
    SEC
    SBC   #$5A

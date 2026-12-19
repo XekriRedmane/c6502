@@ -158,10 +158,6 @@ pointer_to_int:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@4
-   LDA   #$FF
-.sx_done@4:
    INY
    STA   (FP),Y
    INY

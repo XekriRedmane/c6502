@@ -2587,9 +2587,6 @@ f27:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@45
-   EOR   #$80
-.cmp_novf@45:
    ASL
    LDA   #$00
    ROL

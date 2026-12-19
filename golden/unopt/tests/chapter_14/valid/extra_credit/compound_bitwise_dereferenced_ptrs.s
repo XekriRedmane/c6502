@@ -77,13 +77,7 @@ main:
    LDA   #$18
    DEY
    STA   (FP),Y
-   LDA   #$FC
-   BMI   .sx_neg@0
-   LDA   #$00
-   JMP   .sx_done@1
-.sx_neg@0:
    LDA   #$FF
-.sx_done@1:
    LDY   #$11
    STA   (FP),Y
    INY

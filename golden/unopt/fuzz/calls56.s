@@ -1112,10 +1112,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    INY
@@ -1179,10 +1175,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
    INY
    STA   (FP),Y
    INY
@@ -1696,27 +1688,12 @@ f0:
    LDA   (DPTR),Y
    LDY   #$1D
    STA   (FP),Y
-   LDA   #$64
-   BNE   .or_true@5
-   LDY   #$56
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@5
-   LDA   #$00
-   LDY   #$1E
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@6
-.or_true@5:
    LDA   #$01
-   LDY   #$1E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@6:
    LDY   #$1C
    LDA   (FP),Y
    CLC
@@ -2019,10 +1996,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@51
-   LDA   #$FF
-.sx_done@51:
    INY
    STA   (FP),Y
    INY

@@ -94,9 +94,7 @@ __local_validate_struct__4	EQU	$8F
 test_block_scope_forward_decl:
    SUBROUTINE
 
-   LDA   #$00
-.if_end@2:
-   TAX
+   LDX   #$00
    LDA   #$01
    RTS
 

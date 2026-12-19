@@ -16,7 +16,7 @@ main:
    SUBROUTINE
 
    LDA   x+7
-   BNE   .jcmp_skip@0
+   BNE   .main@jthread@0
    LDA   x+6
    BNE   .main@jthread@0
    LDA   x+5
@@ -34,30 +34,13 @@ main:
    BNE   .main@jthread@0
    LDA   x
    CMP   #$FB
-   BEQ   .if_end@0
-.jcmp_skip@0:
-   LDX   #$00
-   TXA
-   RTS
-.if_end@0:
+   BNE   .main@jthread@0
    CLC
    ADC   #$0A
    STA   x
    INC   x+1
    INC   x+2
    INC   x+3
-   BNE   .if_end@1
-   INC   x+4
-   BNE   .carry_inc@0
-   INC   x+5
-   BNE   .carry_inc@0
-   INC   x+6
-   BNE   .carry_inc@0
-   INC   x+7
-.carry_inc@0:
-   LDA   x+7
-   BNE   .main@jthread@0
-.if_end@1:
    LDA   zero_long
    ORA   zero_long+1
    ORA   zero_long+2

@@ -4,7 +4,6 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __local_main__0	EQU	$82
 __local_main__1	EQU	$86
-__local_main__2	EQU	$8A
 
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__char_array4_1,__local_main__char_array4_0,__local_main__0,__local_main__char_array3_2,__local_main__char_array3_1,__local_main__char_array3_0,__local_main__1,__local_main__char_array2_2,__local_main__char_array2_1,__local_main__char_array2_0,__local_main__2,__local_main__char_array_2,__local_main__char_array_1,__local_main__char_array_0 indirect=false in_cycle=false
@@ -43,15 +42,12 @@ main:
    SUBROUTINE
 
    JSR   return_char
-   STA   __local_main__2
+   PHA
    JSR   return_schar
    STA   __local_main__1
    JSR   return_uchar
    STA   __local_main__0
-   LDA   #$79
-   SEC
-.if_end@4:
-   LDA   __local_main__2
+   PLA
    CMP   #$F6
    BEQ   .if_end@10
    LDX   #$00

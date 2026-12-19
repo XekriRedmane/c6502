@@ -565,23 +565,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$F0
-   BNE   .cmp_true@2
-   CMP   #$00
-   BNE   .cmp_true@2
-   LDY   #$04
-   LDA   (FP),Y
-   CMP   #$F0
-   BNE   .cmp_true@2
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   CLC
    LDA   #$01
-.cmp_end@3:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

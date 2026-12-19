@@ -30,8 +30,8 @@ TEST_CASE("prune_unused_slots: every local the text names has an EQU") {
   options.preprocess = false;
   const std::string out = suite::run_source(suite::Stage::kCodegen,
                                             R"(
-            int main(void) {
-                int a[4] = {1, 2, 3, 4}; int i = 0;
+            int f(int i) {
+                int a[4] = {1, 2, 3, 4};
                 a[i++] += 10; a[i++] *= 3; a[--i] <<= 1;
                 return a[0] + a[1] + i + a[2] - 1;
             }

@@ -26,40 +26,10 @@ main:
    STA   FP+1
 
    LDA   #$00
-   BEQ   .and_false@2
-   LDA   #$01
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
-   JSR   sdivmod16
-   LDA   HARGS+4
-   LDY   #$01
-   STA   (FP),Y
-   LDA   HARGS+5
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@2
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@3
-.and_false@2:
-   LDA   #$00
    LDY   #$03
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@3:
    INY
    STA   (FP),Y
    INY

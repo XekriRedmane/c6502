@@ -386,22 +386,12 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   BNE   .or_true@6
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@7
-.or_true@6:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@7:
    LDY   #$05
    LDA   (FP),Y
    ORA   #$01
@@ -1030,9 +1020,6 @@ f1:
    CLC
    LDA   #$00
    SBC   #$03
-   BVC   .cmp_novf@21
-   EOR   #$80
-.cmp_novf@21:
    ASL
    LDA   #$00
    ROL

@@ -88,14 +88,8 @@ target:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$7F
-   CMP   #$7F
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   SEC
    LDA   #$01
-.cmp_end@3:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -104,13 +98,7 @@ target:
    LDA   #$80
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@5
-   LDA   #$00
-   JMP   .sx_done@6
-.sx_neg@5:
    LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    SEC
@@ -123,14 +111,8 @@ target:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$80
-   CMP   #$80
-   BEQ   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
-.cmp_true@7:
+   SEC
    LDA   #$01
-.cmp_end@8:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -145,13 +127,7 @@ target:
    LDA   #$80
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@10
-   LDA   #$00
-   JMP   .sx_done@11
-.sx_neg@10:
    LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    SEC
@@ -164,14 +140,8 @@ target:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$80
-   CMP   #$80
-   BEQ   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   SEC
    LDA   #$01
-.cmp_end@13:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -187,46 +157,14 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@4
-   LDX   #$00
-   LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$3A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$39
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@4:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
+   SEC
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@17
-   LDA   #$00
-.cmp_true@17:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -238,19 +176,7 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   CMP   #$FF
-   BEQ   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
-   LDA   #$01
-.cmp_end@20:
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
+   SEC
    LDA   #$01
    INY
    STA   (FP),Y
@@ -264,10 +190,13 @@ target:
    INY
    STA   (FP),Y
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@21
+   INY
+   STA   (FP),Y
    LDA   #$00
-.cmp_true@21:
+   INY
+   STA   (FP),Y
+   SEC
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
@@ -283,35 +212,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@9
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$3A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@9:
    LDX   #$00
 
    ; epilogue

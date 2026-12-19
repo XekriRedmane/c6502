@@ -1341,18 +1341,10 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@49
-   LDA   #$00
-   JMP   .sx_done@50
-.sx_neg@49:
-   LDA   #$FF
-.sx_done@50:
    INY
    STA   (FP),Y
    LDY   #$33
    STA   (FP),Y
-   LDA   #$FF
    DEY
    STA   (FP),Y
    LDY   #$2D
@@ -1590,10 +1582,6 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@67
-   LDA   #$FF
-.sx_done@67:
    INY
    STA   (FP),Y
    INY

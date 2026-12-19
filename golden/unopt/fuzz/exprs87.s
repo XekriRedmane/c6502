@@ -995,9 +995,6 @@ check:
    SEC
    LDA   #$FF
    SBC   #$FF
-   BVC   .cmp_novf@36
-   EOR   #$80
-.cmp_novf@36:
    ASL
    LDA   #$00
    ROL
@@ -1360,13 +1357,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@54
-   LDA   #$00
-   JMP   .sx_done@55
-.sx_neg@54:
-   LDA   #$FF
-.sx_done@55:
    INY
    STA   (FP),Y
    SEC

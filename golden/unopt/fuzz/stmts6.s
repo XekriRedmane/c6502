@@ -908,9 +908,6 @@ f7:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@12
-   EOR   #$80
-.cmp_novf@12:
    ASL
    LDA   #$00
    ROL
@@ -2366,10 +2363,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@41
-   LDA   #$FF
-.sx_done@41:
    INY
    STA   (FP),Y
    INY
@@ -2491,9 +2484,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .case@27
-.lb_skip@4:
+.lb_skip@3:
 .lb_skip@2:
    JMP   .switch@11_break
 .case@12:
@@ -2598,8 +2591,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@3
-.lb_skip@3:
+   BNE   .switch@11_break
    JMP   .switch@11_break
 .case@14:
    LDA   #$7F
@@ -2660,9 +2652,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@66
-   EOR   #$80
-.cmp_novf@66:
    ASL
    LDA   #$00
    ROL

@@ -387,12 +387,11 @@ check:
    LDA   #$00
    ROL
    CMP   #$01
-   BEQ   .if_end@20
+   BEQ   .if_end@17
    LDA   __local_check__fail_0
    ORA   #$08
    STA   __local_check__fail_0
-   LDA   #$00
-.if_end@20:
+.if_end@17:
    LDA   __zpabi_check__v1_0
    CMP   #$FF
    LDA   __zpabi_check__v1_1

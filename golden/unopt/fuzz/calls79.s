@@ -312,11 +312,8 @@ f3:
    LDA   #$00
    INY
    STA   (FP),Y
+   CLC
    LDA   #$01
-   CMP   #$02
-   BNE   .cmp_true@3
-   LDA   #$00
-.cmp_true@3:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1338,10 +1335,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@51
-   LDA   #$FF
-.sx_done@51:
    INY
    STA   (FP),Y
    INY
@@ -1558,10 +1551,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@58
-   LDA   #$FF
-.sx_done@58:
    INY
    STA   (FP),Y
    INY

@@ -392,8 +392,6 @@ main:
    LDA   #$00
    STA   __local_main__some_other_ptr
    STA   __local_main__some_other_ptr+1
-   ORA   #$00
-.if_end@11:
    LDX   __local_main__long_ptr_array_5
    LDA   __local_main__long_ptr_array_4
    JSR   free

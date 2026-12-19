@@ -1451,17 +1451,9 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@14
-   LDA   #$00
-   JMP   .sx_done@15
-.sx_neg@14:
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA
@@ -1874,19 +1866,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@25
-   LDA   #$00
-   JMP   .sx_done@26
-.sx_neg@25:
+   LDY   #$52
+   STA   (FP),Y
    LDA   #$FF
-.sx_done@26:
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$53
-   STA   (FP),Y
-   LDA   #$80
-   DEY
    STA   (FP),Y
    LDY   #$4D
    LDA   (FP),Y

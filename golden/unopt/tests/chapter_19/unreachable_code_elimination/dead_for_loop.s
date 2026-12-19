@@ -100,29 +100,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-.loop@0_start:
-   LDA   #$00
-   BEQ   .loop@0_break
-   JSR   callee
-   LDY   #$03
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   JSR   callee
-   LDY   #$05
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   JMP   .loop@0_start
-.loop@0_break:
    LDX   #$00
    LDA   #$0A
 

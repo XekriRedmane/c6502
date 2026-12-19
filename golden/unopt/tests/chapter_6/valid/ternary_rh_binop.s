@@ -25,16 +25,6 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BEQ   .or_true@2
-   LDA   #$01
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@1
-.or_true@2:
    LDA   #$01
    LDY   #$03
    STA   (FP),Y
@@ -46,9 +36,7 @@ main:
    LDA   #$01
    DEY
    STA   (FP),Y
-.cond_end@1:
    LDX   #$00
-   LDA   #$01
 
    ; epilogue
    PHA

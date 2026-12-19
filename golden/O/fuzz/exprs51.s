@@ -455,7 +455,6 @@ check:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
-   LDA   #$00
 .if_end@20:
    LDA   #$00
    SEC

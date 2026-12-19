@@ -310,12 +310,8 @@ ckd9:
    INY
    STA   (FP),Y
    LDA   #$00
-   BVC   .ckd_novf@13
-   LDA   #$01
-.ckd_novf@13:
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

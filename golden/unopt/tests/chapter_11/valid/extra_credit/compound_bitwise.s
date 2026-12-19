@@ -132,35 +132,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$8A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$89
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@0:
    LDY   #$24
    STA   (FP),Y
    LDA   #$64
@@ -240,35 +211,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@1
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$8A
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$89
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@1:
    SEC
    SBC   #$FF
    INY
@@ -687,10 +629,6 @@ main:
    STA   (FP),Y
    LDY   #$70
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@14
-   LDA   #$00
-.sx_neg@14:
    INY
    STA   (FP),Y
    INY
@@ -708,12 +646,16 @@ main:
    LDA   #$FF
    LDY   #$77
    STA   (FP),Y
+   LDY   #$79
+   STA   (FP),Y
+   LDY   #$7F
+   STA   (FP),Y
+   LDY   #$51
+   STA   (FP),Y
    LDY   #$70
    LDA   (FP),Y
    LDY   #$78
    STA   (FP),Y
-   LDY   #$71
-   LDA   (FP),Y
    LDY   #$7A
    STA   (FP),Y
    INY
@@ -724,17 +666,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
-   LDY   #$79
-   STA   (FP),Y
-   LDY   #$77
-   LDA   (FP),Y
-   LDY   #$7F
-   STA   (FP),Y
-   LDY   #$51
-   STA   (FP),Y
-   LDY   #$78
-   LDA   (FP),Y
    LDY   #$80
    STA   (FP),Y
    LDY   #$52
@@ -814,9 +745,8 @@ main:
    LDY   #$86
    CMP   (FP),Y
    BNE   .cmp_true@19
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$85
+   LDA   #$FF
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@19
    LDA   #$00

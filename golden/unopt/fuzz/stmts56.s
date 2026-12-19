@@ -1783,9 +1783,6 @@ f16:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@40
-   EOR   #$80
-.cmp_novf@40:
    ASL
    LDA   #$00
    ROL
@@ -1804,9 +1801,6 @@ f16:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@41
-   EOR   #$80
-.cmp_novf@41:
    ASL
    LDA   #$00
    ROL

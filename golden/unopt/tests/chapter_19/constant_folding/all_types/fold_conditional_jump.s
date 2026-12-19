@@ -26,20 +26,10 @@ target_jz_to_jmp:
    STA   FP+1
 
    LDA   #$00
-   BEQ   .and_false@0
-   LDA   #$01
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
    LDY   #$01
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    TAX
 
    ; epilogue
@@ -143,24 +133,12 @@ target_jnz_to_jmp:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$4C
-   BNE   .or_true@4
-   LDA   #$63
-   BNE   .or_true@4
-   LDA   #$00
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@5
-.or_true@4:
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@5:
    TAX
    LDA   #$01
 

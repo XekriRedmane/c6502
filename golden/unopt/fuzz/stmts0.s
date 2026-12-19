@@ -795,9 +795,6 @@ f8:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@4
-   EOR   #$80
-.cmp_novf@4:
    ASL
    LDA   #$00
    ROL
@@ -827,10 +824,6 @@ f8:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
    INY
    STA   (FP),Y
    INY

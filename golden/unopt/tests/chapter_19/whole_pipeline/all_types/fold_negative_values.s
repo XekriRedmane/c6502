@@ -221,10 +221,6 @@ target_long_subtraction:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -366,10 +362,6 @@ target_long_division:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -1185,6 +1177,10 @@ main:
    LDY   #$16
    LDA   (FP),Y
    CMP   #$FF
+   BNE   .cmp_true@9
+   SEC
+   SEC
+.cmp_true@9:
    LDA   #$01
    LDY   #$1F
    STA   (FP),Y

@@ -39,10 +39,6 @@ choose_union:
    LDA   #$FF
    DEY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
    LDY   #$05
    STA   (FP),Y
    INY

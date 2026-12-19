@@ -698,9 +698,7 @@ f3:
    LDY   #$50
    STA   (FP),Y
    LDA   #$01
-   BNE   .cmp_true@15
-   LDA   #$00
-.cmp_true@15:
+   SEC
    LDY   #$67
    STA   (FP),Y
    LDA   #$00
@@ -1725,10 +1723,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@43
-   LDA   #$FF
-.sx_done@43:
    INY
    STA   (FP),Y
    INY

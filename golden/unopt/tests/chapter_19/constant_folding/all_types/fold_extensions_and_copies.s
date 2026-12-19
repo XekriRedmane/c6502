@@ -65,20 +65,15 @@ target_int_to_long:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   STA   HARGS+8
-   LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   LDA   #$01
+   STA   HARGS+8
 
    ; epilogue
    CLC
@@ -817,24 +812,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$7F
-   BNE   .cmp_true@21
-   CMP   #$FF
-   BNE   .cmp_true@21
-   LDY   #$30
-   LDA   (FP),Y
-   CMP   #$F1
-   BNE   .cmp_true@21
-   DEY
-   LDA   (FP),Y
-   CMP   #$C0
-   BNE   .cmp_true@21
-   LDA   #$00
-   JMP   .cmp_end@22
-.cmp_true@21:
+   CLC
    LDA   #$01
-.cmp_end@22:
-   LDY   #$33
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

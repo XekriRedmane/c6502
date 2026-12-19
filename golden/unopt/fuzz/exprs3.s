@@ -1096,22 +1096,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@13
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$02
-   LDY   #$19
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@13:
    LDA   v5
    LDY   #$1B
    STA   (FP),Y
@@ -1666,7 +1650,7 @@ check:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .cmp_end@69
+   BEQ   .vthread@22
    LDY   #$01
    LDA   (FP),Y
    ORA   #$40
@@ -1679,16 +1663,8 @@ check:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   CMP   #$80
-   BNE   .thread@0
-   LDA   #$80
-   BEQ   .cmp_true@68
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@69
-.cmp_true@68:
-   LDA   #$01
-.cmp_end@69:
+   CLC
+.vthread@22:
    LDY   #$87
    STA   (FP),Y
    LDA   #$00

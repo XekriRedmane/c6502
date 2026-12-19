@@ -1629,24 +1629,12 @@ f10:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@3
-   LDA   #$7F
-   BNE   .or_true@3
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@4
-.or_true@3:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@4:
    LDA   #$07
    INY
    STA   (FP),Y
@@ -1658,38 +1646,12 @@ f10:
    LDA   #$01
    DEY
    STA   (FP),Y
-   CMP   #$01
-   BEQ   .cmp_true@14
-   LDA   #$00
-.cmp_true@14:
+   SEC
    LDY   #$72
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .case@1
-   LDY   #$70
-   LDA   (FP),Y
-   CMP   #$06
-   BEQ   .cmp_true@16
-   LDA   #$00
-   JMP   .cmp_end@17
-.cmp_true@16:
-   LDA   #$01
-.cmp_end@17:
-   LDY   #$74
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .case@2
-   JMP   .switch@0_break
-.case@1:
    LDY   #$84
    LDA   (FP),Y
    SEC
@@ -1720,61 +1682,6 @@ f10:
    ADC   #$00
    STA   SSP+1
    LDY   #$82
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   RTS
-.case@2:
-.switch@0_break:
-   LDA   #$01
-   LDY   #$79
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   g2
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$7A
-   LDA   (FP),Y
-   CLC
-   LDY   #$7D
-   ADC   (FP),Y
-   LDY   #$7F
-   STA   (FP),Y
-   LDY   #$7B
-   LDA   (FP),Y
-   LDY   #$7E
-   ADC   (FP),Y
-   LDY   #$80
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$81
-   STA   (FP),Y
-
-   ; epilogue
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$87
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
    LDA   (FP),Y
    TAX
    INY
@@ -2024,13 +1931,6 @@ f18:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@20
-   LDA   #$00
-   JMP   .sx_done@21
-.sx_neg@20:
-   LDA   #$FF
-.sx_done@21:
    INY
    STA   (FP),Y
    LDA   @15.s24
@@ -2658,24 +2558,12 @@ f18:
    LDA   #$03
    LDY   #$A3
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@6
-   LDA   #$01
-   BNE   .or_true@6
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@7
-.or_true@6:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@7:
    LDA   #$01
    INY
    STA   (FP),Y

@@ -716,13 +716,6 @@ ckd11:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@25
-   LDA   #$00
-   JMP   .sx_done@26
-.sx_neg@25:
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    LDY   #$1E
@@ -1441,9 +1434,6 @@ check:
    SEC
    LDA   #$80
    SBC   #$FF
-   BVC   .cmp_novf@61
-   EOR   #$80
-.cmp_novf@61:
    ASL
    LDA   #$00
    ROL
@@ -1463,22 +1453,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@16
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$10
-   LDY   #$48
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$49
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@16:
    LDY   #$93
    LDA   (FP),Y
    LDY   #$4A

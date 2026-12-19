@@ -81,14 +81,8 @@ main:
    SEC
    SEC
    SEC
-   LDA   #$FD
-   CMP   #$FD
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00

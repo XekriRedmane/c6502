@@ -7,11 +7,6 @@ target_if:
    SUBROUTINE
 
    LDA   #$00
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
    LDX   #$00
    RTS
 
@@ -25,12 +20,6 @@ target_if_else_true:
 target_if_else_false:
    SUBROUTINE
 
-   LDA   #$00
-   BEQ   .if_else@4
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_else@4:
    LDX   #$00
    LDA   #$03
    RTS
@@ -112,23 +101,12 @@ target_conditional_false:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BEQ   .cond_else@7
-   LDA   #$04
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@8
-.cond_else@7:
    LDA   #$05
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.cond_end@8:
    TAX
    LDA   #$05
 
@@ -243,19 +221,7 @@ target_while_loop_false:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@1_continue:
-   ORA   #$00
-   BEQ   .loop@1_break
-   LDA   #$0A
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .loop@1_continue
-.loop@1_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -268,7 +234,7 @@ target_while_loop_false:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -438,19 +404,7 @@ target_for_loop_false:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .loop@4_break
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.loop@4_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -463,7 +417,7 @@ target_for_loop_false:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY

@@ -320,6 +320,11 @@ validate_nested:
    INY
    STA   (FP),Y
    CMP   #$00
+   BNE   .cmp_true@8
+   SEC
+   SEC
+   CLC
+.cmp_true@8:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -612,6 +617,9 @@ validate_nested_partial:
    INY
    STA   (FP),Y
    CMP   #$7C
+   BNE   .cmp_true@17
+   CLC
+.cmp_true@17:
    LDA   #$01
    INY
    STA   (FP),Y

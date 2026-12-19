@@ -33,53 +33,23 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
    LDA   #$03
-   DEY
+   LDY   #$03
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@4
-   LDA   #$02
-   BEQ   .cond_else@6
-   LDA   #$03
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@7
-.cond_else@6:
-   LDA   #$04
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-.cond_end@7:
-   LDY   #$0A
-   STA   (FP),Y
-   LDY   #$07
-   LDA   (FP),Y
-   LDY   #$09
-   STA   (FP),Y
-   JMP   .cond_end@5
-.cond_else@4:
    LDA   #$05
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.cond_end@5:
-   LDA   #$05
-   LDY   #$0B
+   LDY   #$0C
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$05
+   DEY
    STA   (FP),Y
    LDA   #$03
    STA   HARGS

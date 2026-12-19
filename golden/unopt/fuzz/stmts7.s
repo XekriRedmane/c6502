@@ -1567,10 +1567,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@33
-   LDA   #$FF
-.sx_done@33:
    INY
    STA   (FP),Y
    INY
@@ -1677,14 +1673,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$05
-   BNE   .or_true@4
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@5
 .or_true@4:
    LDA   #$01
    LDY   #$38
@@ -1692,7 +1680,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@5:
    LDA   #<gs5
    INY
    STA   (FP),Y

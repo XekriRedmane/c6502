@@ -1358,9 +1358,6 @@ f10:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@30
-   EOR   #$80
-.cmp_novf@30:
    ASL
    LDA   #$00
    ROL
@@ -3062,22 +3059,12 @@ main:
    LDA   #$7F
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@7
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@8
-.or_true@7:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@8:
    LDY   #$02
    LDA   (FP),Y
    LDY   #$5B
@@ -3196,13 +3183,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@51
-   LDA   #$00
-   JMP   .sx_done@52
-.sx_neg@51:
-   LDA   #$FF
-.sx_done@52:
    INY
    STA   (FP),Y
    LDA   z5

@@ -1359,15 +1359,10 @@ level_editor:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    STA   SCORE
    STA   SCORE+1
    STA   SCORE+2

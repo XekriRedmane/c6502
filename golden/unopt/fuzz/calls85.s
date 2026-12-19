@@ -1701,10 +1701,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@69
-   LDA   #$FF
-.sx_done@69:
    INY
    STA   (FP),Y
    INY
@@ -1958,10 +1954,6 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@81
-   LDA   #$FF
-.sx_done@81:
    INY
    STA   (FP),Y
    INY
@@ -2258,13 +2250,8 @@ f0:
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDA   #$64
-   BNE   .cmp_true@93
-   LDA   #$00
-   JMP   .cmp_end@94
-.cmp_true@93:
+   SEC
    LDA   #$01
-.cmp_end@94:
    LDY   #$2E
    STA   (FP),Y
    LDA   #$00

@@ -73,10 +73,6 @@ f5:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY
@@ -157,10 +153,6 @@ f5:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    INY
@@ -360,10 +352,6 @@ tail_g:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -374,10 +362,6 @@ tail_g:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY
@@ -498,10 +482,6 @@ tail_p:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
    INY
    STA   (FP),Y
    INY
@@ -512,10 +492,6 @@ tail_p:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    INY
@@ -707,10 +683,6 @@ f4:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
    INY
    STA   (FP),Y
    INY
@@ -755,27 +727,18 @@ f4:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@23
-   LDA   #$FF
-.sx_done@23:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    CMP   g0+3
-   BNE   .thread@0
+   BNE   .cmp_end@25
    CMP   g0+2
-   BNE   .thread@0
-   LDA   #$00
+   BNE   .cmp_end@25
    CMP   g0+1
-   BNE   .thread@0
+   BNE   .cmp_end@25
    CMP   g0
-   BEQ   .cmp_true@24
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@25
-.cmp_true@24:
+   BNE   .cmp_end@25
    LDA   #$01
 .cmp_end@25:
    INY
@@ -896,10 +859,6 @@ f4:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@37
-   LDA   #$FF
-.sx_done@37:
    INY
    STA   (FP),Y
    INY
@@ -908,7 +867,6 @@ f4:
    BNE   .cmp_true@38
    CMP   g2+2
    BNE   .cmp_true@38
-   LDA   #$00
    CMP   g2+1
    BNE   .cmp_true@38
    LDA   #$03
@@ -1035,10 +993,6 @@ f4:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@49
-   LDA   #$FF
-.sx_done@49:
    INY
    STA   (FP),Y
    INY
@@ -1259,22 +1213,12 @@ f3:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
-   BNE   .or_true@0
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    LDY   #$12
    LDA   (FP),Y
    CLC
@@ -1343,10 +1287,6 @@ f3:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@69
-   LDA   #$FF
-.sx_done@69:
    INY
    STA   (FP),Y
    INY
@@ -1671,10 +1611,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@83
-   LDA   #$FF
-.sx_done@83:
    INY
    STA   (FP),Y
    INY
@@ -2435,15 +2371,9 @@ f1:
    STA   FP+1
 
    LDA   #$00
-   CMP   #$7F
-   BNE   .cmp_end@111
-   CMP   #$FF
-   BNE   .cmp_end@111
-   LDA   #$01
-.cmp_end@111:
+   CLC
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    STA   HARGS+1
@@ -2498,10 +2428,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@118
-   LDA   #$FF
-.sx_done@118:
    INY
    STA   (FP),Y
    INY
@@ -2568,23 +2494,18 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@124
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$21
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$FF
-.sx_done@124:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$20
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
@@ -2878,10 +2799,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@128
-   LDA   #$FF
-.sx_done@128:
    INY
    STA   (FP),Y
    INY
@@ -3197,10 +3114,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@134
-   LDA   #$FF
-.sx_done@134:
    INY
    STA   (FP),Y
    INY

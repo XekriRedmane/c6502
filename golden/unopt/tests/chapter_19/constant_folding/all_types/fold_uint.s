@@ -726,14 +726,8 @@ target_eq:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$64
-   CMP   #$64
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   SEC
    LDA   #$01
-.cmp_end@3:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -788,18 +782,8 @@ target_neq:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$80
-   BNE   .cmp_true@4
-   LDA   #$00
-   BNE   .cmp_true@4
+   SEC
    LDA   #$01
-   CMP   #$01
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
-   LDA   #$01
-.cmp_end@5:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -1710,10 +1694,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    INY
@@ -1772,10 +1752,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@28
-   LDA   #$FF
-.sx_done@28:
    INY
    STA   (FP),Y
    INY

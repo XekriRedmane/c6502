@@ -281,10 +281,6 @@ tail_g:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -390,10 +386,6 @@ tail_p:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY
@@ -635,10 +627,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
    INY
    STA   (FP),Y
    INY
@@ -1617,10 +1605,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@44
-   LDA   #$FF
-.sx_done@44:
    INY
    STA   (FP),Y
    INY
@@ -2039,10 +2023,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@56
-   LDA   #$FF
-.sx_done@56:
    INY
    STA   (FP),Y
    INY
@@ -2147,10 +2127,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@58
-   LDA   #$FF
-.sx_done@58:
    INY
    STA   (FP),Y
    INY
@@ -2200,10 +2176,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@60
-   LDA   #$FF
-.sx_done@60:
    INY
    STA   (FP),Y
    INY
@@ -2309,21 +2281,9 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$03
-   BNE   .thread@0
-   LDA   #$E8
-   DEY
-   CMP   (FP),Y
-   BEQ   .cmp_true@63
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@64
-.cmp_true@63:
-   LDA   #$01
-.cmp_end@64:
-   LDY   #$77
+   SEC
+   INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$84
@@ -2455,10 +2415,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@71
-   LDA   #$FF
-.sx_done@71:
    INY
    STA   (FP),Y
    INY
@@ -2469,10 +2425,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@73
-   LDA   #$FF
-.sx_done@73:
    INY
    STA   (FP),Y
    INY

@@ -2,7 +2,6 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__local_main__arr_10	EQU	$80
 __local_main__arr_1	EQU	$82
 __local_main__arr_0	EQU	$83
 
@@ -15,10 +14,7 @@ __local_main__arr_0	EQU	$83
 main:
    SUBROUTINE
 
-   LDA   #$0C
-   STA   __local_main__arr_10
    LDA   #$00
-.if_end@2:
    STA   __local_main__arr_0
    LDA   #$78
    STA   __local_main__arr_1
@@ -37,9 +33,5 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   ASL   __local_main__arr_10
-   ASL   __local_main__arr_10
-   ASL   __local_main__arr_10
    LDA   #$00
-.if_end@4:
    RTS

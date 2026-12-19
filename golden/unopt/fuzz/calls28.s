@@ -662,33 +662,15 @@ f0:
    LDA   #$E8
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@23
-   LDA   #$00
-   JMP   .sx_done@24
-.sx_neg@23:
-   LDA   #$FF
-.sx_done@24:
-   INY
+   LDY   #$29
    STA   (FP),Y
-   LDA   #$E8
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@25
-   LDA   #$00
-   JMP   .sx_done@26
-.sx_neg@25:
    LDA   #$FF
-.sx_done@26:
-   INY
+   DEY
+   STA   (FP),Y
+   LDY   #$2A
    STA   (FP),Y
    SEC
-   LDA   #$FF
    SBC   #$FF
-   BVC   .cmp_novf@27
-   EOR   #$80
-.cmp_novf@27:
    ASL
    LDA   #$00
    ROL
@@ -844,9 +826,6 @@ f0:
    CLC
    LDA   #$00
    SBC   #$7F
-   BVC   .cmp_novf@30
-   EOR   #$80
-.cmp_novf@30:
    ASL
    LDA   #$00
    ROL

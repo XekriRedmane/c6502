@@ -49,81 +49,16 @@ validate_simple:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .thread@0
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$06
-   CMP   (FP),Y
-   BEQ   .cmp_true@0
-.thread@0:
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
-   LDY   #$08
-   STA   (FP),Y
+   CLC
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@0
-   LDA   #<s
    INY
    STA   (FP),Y
-   LDA   #>s
-   INY
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$0C
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$0D
-   STA   (FP),Y
-   CMP   #$00
-   BNE   .thread@1
-   DEY
-   LDA   (FP),Y
-   CMP   #$D9
-   BEQ   .cmp_true@3
-.thread@1:
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
-   LDY   #$0E
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@0
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    TAX
 
    ; epilogue

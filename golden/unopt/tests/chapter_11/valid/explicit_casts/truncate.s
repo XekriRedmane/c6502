@@ -519,16 +519,8 @@ main:
    LDA   #$05
    DEY
    STA   (FP),Y
+   SEC
    LDA   #$01
-   BNE   .cmp_true@11
-   LDA   (FP),Y
-   CMP   #$05
-   BNE   .cmp_true@11
-   LDA   #$00
-   JMP   .cmp_end@12
-.cmp_true@11:
-   LDA   #$01
-.cmp_end@12:
    LDY   #$27
    STA   (FP),Y
    LDA   #$00

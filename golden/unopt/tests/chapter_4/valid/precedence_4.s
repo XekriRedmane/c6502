@@ -25,36 +25,19 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$02
-   CMP   #$02
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   BNE   .or_true@0
-   LDA   #$00
-   BNE   .or_true@0
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
-   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    TAX
    LDA   #$01
 

@@ -141,9 +141,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@3
-   EOR   #$80
-.cmp_novf@3:
    ASL
    LDA   #$00
    ROL
@@ -196,20 +193,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@4
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$1D
-   CMP   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   CLC
    LDA   #$01
-.cmp_end@5:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

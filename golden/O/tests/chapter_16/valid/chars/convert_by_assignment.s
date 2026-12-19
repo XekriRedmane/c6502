@@ -525,7 +525,6 @@ main:
    RTS
 .if_end@29:
    LDY   #$00
-.if_end@39:
    LDA   @32.uc_static
    BEQ   .if_end@40
    LDX   #$00

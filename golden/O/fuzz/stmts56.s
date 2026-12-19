@@ -316,13 +316,6 @@ f9:
    DEC   __local_f9__i14
    BNE   .f9@rot@0
    INC   z5
-   BNE   .inc_done@0
-   INC   z5+1
-   BNE   .inc_done@0
-   INC   z5+2
-   BNE   .inc_done@0
-   INC   z5+3
-.inc_done@0:
    LDA   g1
    STA   __zpabi_f9__p11_5
    LDA   g1+1
@@ -471,7 +464,6 @@ f26:
    LDA   #$00
    STA   __local_f26__l30
    STA   __local_f26__0
-   STA   __local_f26__l30
    TAX
 .loop@20_continue:
    TXA
@@ -523,7 +515,6 @@ f26:
    ORA   __local_f26__0
    BEQ   .if_end@4
    LDA   #$00
-.sx_done@26:
    JSR   fin0@run0
    JSR   fin0@run2
    LDA   z5
@@ -538,8 +529,6 @@ f26:
    STA   z5+2
    BCS   .default@24
    DEC   z5+3
-   LDA   #$00
-   CMP   #$03
 .default@24:
    LDA   __local_f26__2
    STA   __zpabi_mix__v_0

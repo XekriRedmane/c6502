@@ -71,10 +71,6 @@ rec:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -293,10 +289,6 @@ rec:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
@@ -1305,10 +1297,6 @@ f3:
    STA   (FP),Y
    LDY   #$50
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@36
-   LDA   #$00
-.sx_neg@36:
    INY
    STA   (FP),Y
    INY
@@ -1367,31 +1355,12 @@ f3:
    LDA   HARGS+5
    INY
    STA   (FP),Y
-   LDA   #$07
-   BNE   .or_true@1
-   LDY   #$7B
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@1
-   LDA   #$00
-   LDY   #$60
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@2
-.or_true@1:
    LDA   #$01
-   LDY   #$60
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@2:
    LDY   #$5E
    LDA   (FP),Y
    CMP   #$01

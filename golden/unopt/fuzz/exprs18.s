@@ -247,13 +247,7 @@ ckd9:
    LDA   #$C3
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@11
-   LDA   #$00
-   JMP   .sx_done@12
-.sx_neg@11:
    LDA   #$FF
-.sx_done@12:
    INY
    STA   (FP),Y
    INY
@@ -1428,22 +1422,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@15
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$08
-   LDY   #$27
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$28
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@15:
    LDY   #$6D
    LDA   (FP),Y
    INY

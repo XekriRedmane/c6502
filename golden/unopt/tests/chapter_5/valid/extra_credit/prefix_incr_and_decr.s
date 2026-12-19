@@ -75,24 +75,15 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
-   CMP   #$02
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@3
-   LDA   #$00
-.cmp_true@3:
+   SEC
    INY
    STA   (FP),Y
    LDA   #$00
@@ -104,14 +95,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
-   CMP   #$02
-   BEQ   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   SEC
    LDA   #$01
-.cmp_end@7:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -124,10 +109,7 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@9
-   LDA   #$00
-.cmp_true@9:
+   SEC
    INY
    STA   (FP),Y
    LDA   #$00

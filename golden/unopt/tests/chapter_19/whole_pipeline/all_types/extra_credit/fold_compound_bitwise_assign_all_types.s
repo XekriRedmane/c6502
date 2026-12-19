@@ -97,20 +97,13 @@ target_chars:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$80
-   INY
+   LDY   #$1A
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-   JMP   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   INY
+   LDA   #$80
+   DEY
    STA   (FP),Y
    LDA   #$B9
-   INY
+   LDY   #$1B
    STA   (FP),Y
    LDY   #$1D
    STA   (FP),Y
@@ -128,16 +121,9 @@ target_chars:
    LDA   #$88
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@2
-   LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
    LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -172,24 +158,17 @@ target_chars:
    LDA   #$FE
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@4
-   LDA   #$00
-   JMP   .sx_done@5
-.sx_neg@4:
    LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
+   LDY   #$2F
+   STA   (FP),Y
    LDA   #$F0
-   INY
+   DEY
    STA   (FP),Y
    LDY   #$30
    STA   (FP),Y
    LDY   #$0C
-   STA   (FP),Y
-   LDA   #$FF
-   LDY   #$2F
    STA   (FP),Y
    LDA   #$01
    LDY   #$31
@@ -244,26 +223,21 @@ target_chars:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$40
+   STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$20
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$3F
    STA   (FP),Y
    LDA   #$FF
-   INY
+   LDY   #$43
    STA   (FP),Y
    LDA   #$00
    INY
@@ -289,10 +263,6 @@ target_chars:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY
@@ -490,13 +460,7 @@ target_chars:
    LDA   #$B9
    LDY   #$71
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@18
-   LDA   #$00
-   JMP   .sx_done@19
-.sx_neg@18:
    LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    SEC
@@ -562,13 +526,6 @@ target_chars:
    LDA   #$FF
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@23
-   LDA   #$00
-   JMP   .sx_done@24
-.sx_neg@23:
-   LDA   #$FF
-.sx_done@24:
    INY
    STA   (FP),Y
    SEC
@@ -585,9 +542,7 @@ target_chars:
    LDY   #$7A
    CMP   (FP),Y
    BNE   .cmp_true@25
-   LDY   #$77
-   LDA   (FP),Y
-   LDY   #$79
+   DEY
    CMP   (FP),Y
    BNE   .cmp_true@25
    LDA   #$00
@@ -635,13 +590,7 @@ target_chars:
    LDA   #$F0
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@28
-   LDA   #$00
-   JMP   .sx_done@29
-.sx_neg@28:
    LDA   #$FF
-.sx_done@29:
    INY
    STA   (FP),Y
    SEC
@@ -708,13 +657,7 @@ target_chars:
    LDA   #$80
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@33
-   LDA   #$00
-   JMP   .sx_done@34
-.sx_neg@33:
    LDA   #$FF
-.sx_done@34:
    INY
    STA   (FP),Y
    SEC
@@ -916,7 +859,7 @@ target_chars:
 .if_end@6:
    LDY   #$16
    LDA   (FP),Y
-   BEQ   .if_end@8
+   BEQ   .if_end@7
    LDX   #$00
    LDA   #$08
 
@@ -943,7 +886,8 @@ target_chars:
    TAX
    PLA
    RTS
-.if_end@8:
+.if_end@7:
+   LDA   #$00
    LDX   #$00
 
    ; epilogue
@@ -1094,19 +1038,8 @@ target_long_bitwise:
    INY
    STA   (FP),Y
    SEC
-   CMP   #$FF
-   BNE   .cmp_true@44
-   CMP   #$00
-   BNE   .cmp_true@44
-   CMP   #$FF
-   BNE   .cmp_true@44
-   ORA   #$00
-   BNE   .cmp_true@44
-   LDA   #$00
-   JMP   .cmp_end@45
-.cmp_true@44:
+   CLC
    LDA   #$01
-.cmp_end@45:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -1208,6 +1141,9 @@ target_long_bitshift:
    INY
    STA   (FP),Y
    CMP   #$19
+   BNE   .cmp_true@82
+   SEC
+.cmp_true@82:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -1847,22 +1783,15 @@ target_unsigned_bitwise:
    LDA   #$18
    DEY
    STA   (FP),Y
-   LDA   #$FC
-   BMI   .sx_neg@107
-   LDA   #$00
-   JMP   .sx_done@108
-.sx_neg@107:
+   LDY   #$0F
+   STA   (FP),Y
    LDA   #$FF
-.sx_done@108:
    LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$18
-   INY
-   STA   (FP),Y
    LDA   #$F8
-   INY
+   LDY   #$10
    STA   (FP),Y
    LDA   #$FA
    INY
@@ -1903,36 +1832,9 @@ target_unsigned_bitwise:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@109
-   CMP   #$FE
-   BNE   .cmp_true@109
-   CMP   #$FD
-   BNE   .cmp_true@109
-   CMP   #$FC
-   BNE   .cmp_true@109
-   LDY   #$16
-   LDA   (FP),Y
-   CMP   #$FB
-   BNE   .cmp_true@109
-   DEY
-   LDA   (FP),Y
-   CMP   #$FA
-   BNE   .cmp_true@109
-   DEY
-   LDA   (FP),Y
-   CMP   #$F8
-   BNE   .cmp_true@109
-   DEY
-   LDA   (FP),Y
-   CMP   #$18
-   BNE   .cmp_true@109
-   LDA   #$00
-   JMP   .cmp_end@110
-.cmp_true@109:
+   CLC
    LDA   #$01
-.cmp_end@110:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2155,30 +2057,9 @@ target_unsigned_bitshift:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@128
-   CMP   #$F0
-   BNE   .cmp_true@128
-   CMP   #$00
-   BNE   .cmp_true@128
-   LDY   #$1A
-   LDA   (FP),Y
-   BNE   .cmp_true@128
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@128
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@128
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@128
-   LDA   #$00
-   JMP   .cmp_end@129
-.cmp_true@128:
+   CLC
    LDA   #$01
-.cmp_end@129:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

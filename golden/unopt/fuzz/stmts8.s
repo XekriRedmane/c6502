@@ -1176,9 +1176,6 @@ f10:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@19
-   EOR   #$80
-.cmp_novf@19:
    ASL
    LDA   #$00
    ROL
@@ -2512,24 +2509,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   CMP   #$01
-   BNE   .cmp_true@65
-   LDY   #$31
-   LDA   (FP),Y
-   LDY   #$35
-   CMP   (FP),Y
-   BNE   .cmp_true@65
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$34
-   CMP   (FP),Y
-   BNE   .cmp_true@65
-   LDA   #$00
-   JMP   .cmp_end@66
-.cmp_true@65:
+   CLC
    LDA   #$01
-.cmp_end@66:
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2700,9 +2682,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@74
-   EOR   #$80
-.cmp_novf@74:
    ASL
    LDA   #$00
    ROL

@@ -1200,10 +1200,6 @@ f12:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -1292,10 +1288,6 @@ f12:
    INY
    STA   (FP),Y
    SEC
-   SBC   #$00
-   BVC   .cmp_novf@14
-   EOR   #$80
-.cmp_novf@14:
    ASL
    LDA   #$00
    ROL
@@ -2899,9 +2891,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@57
-   EOR   #$80
-.cmp_novf@57:
    ASL
    LDA   #$00
    ROL
@@ -3026,10 +3015,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@62
-   LDA   #$FF
-.sx_done@62:
    INY
    STA   (FP),Y
    INY

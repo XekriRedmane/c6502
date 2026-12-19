@@ -321,11 +321,10 @@ test_auto_arrow:
    LDA   __local_test_auto_arrow__in,Y
    CMP   #$78
    BNE   .tail@0
-   LDY   #$00
-.if_end@25:
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
    LDA   #$7B
+   LDY   #$00
    STA   (__local_test_auto_arrow__0),Y
    LDA   #$00
    INY
@@ -495,8 +494,9 @@ test_static_arrow:
 .vthread@64:
    LDA   #$7B
    STA   @12.s+50
+   LDA   #$00
+   STA   @12.s+51
    LDY   #$00
-   STY   @12.s+51
    LDA   (__local_test_static_arrow__0),Y
    STA   HARGS
    INY
@@ -588,7 +588,6 @@ test_mixed:
    STA   __local_test_mixed__i
    LDA   #$00
    STA   __local_test_mixed__i+1
-.if_end@44:
    LDY   #$00
    LDA   (__local_test_mixed__out_4),Y
    STA   __local_test_mixed__1

@@ -1518,13 +1518,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@29
-   LDA   #$00
-   JMP   .sx_done@30
-.sx_neg@29:
-   LDA   #$FF
-.sx_done@30:
    INY
    STA   (FP),Y
    LDA   gp8

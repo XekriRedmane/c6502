@@ -117,11 +117,8 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@0
+   SEC
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@4
-   LDA   #$00
-.cmp_true@4:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00

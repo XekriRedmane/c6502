@@ -69,20 +69,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@0
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$0C
-   CMP   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   CLC
    LDA   #$01
-.cmp_end@1:
-   LDY   #$0E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

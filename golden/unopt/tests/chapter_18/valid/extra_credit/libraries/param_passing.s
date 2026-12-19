@@ -405,27 +405,20 @@ pass_unions_and_structs:
    INY
    STA   (FP),Y
    CMP   #$07
+   BNE   .thread@7
+   CLC
+.thread@7:
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@11
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@12
 .and_false@11:
    LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@12:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -1212,27 +1205,20 @@ pass_gp_union_in_memory:
    INY
    STA   (FP),Y
    CMP   #$07
+   BNE   .thread@20
+   CLC
+.thread@20:
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@32
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@33
 .and_false@32:
    LDA   #$00
    LDY   #$6F
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@33:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -6202,27 +6188,20 @@ pass_in_mem_first:
    INY
    STA   (FP),Y
    CMP   #$07
+   BNE   .thread@72
+   CLC
+.thread@72:
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@122
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@123
 .and_false@122:
    LDA   #$00
    LDY   #$79
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@123:
    LDA   #$01
    INY
    STA   (FP),Y

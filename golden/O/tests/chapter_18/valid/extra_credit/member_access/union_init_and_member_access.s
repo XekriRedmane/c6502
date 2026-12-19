@@ -12,9 +12,6 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$40
-   SEC
-.jcmp_skip@2:
    LDX   #$00
    LDA   #$03
    RTS

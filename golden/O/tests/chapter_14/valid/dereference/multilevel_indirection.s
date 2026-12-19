@@ -29,9 +29,6 @@ main:
 
    LDA   #<__local_main__d
    STA   __local_main__d_ptr
-   LDA   #$40
-   SEC
-.if_end@3:
    LDA   #>__local_main__d
    CMP   #>__local_main__d
    BNE   .jcmp_skip@4
@@ -77,10 +74,7 @@ main:
    STA   __local_main__d+6
    LDA   #$40
    STA   __local_main__d+7
-   SEC
-.vthread@17:
    TYA
-.if_end@10:
    STA   __local_main__d2
    STA   __local_main__d2+1
    STA   __local_main__d2+2

@@ -187,10 +187,6 @@ ckd9:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
@@ -640,10 +636,6 @@ ckd11:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    INY
@@ -1769,22 +1761,6 @@ check:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@22
-   LDY   #$01
-   LDA   (FP),Y
-   ORA   #$40
-   LDY   #$64
-   STA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   LDY   #$65
-   STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.if_end@22:
    LDY   #$74
    LDA   (FP),Y
    LDY   #$66

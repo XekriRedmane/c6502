@@ -135,14 +135,6 @@ target_uint_to_int:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   BEQ   .cond_else@0
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
    LDA   #$FF
    STA   HARGS
    STA   HARGS+1
@@ -161,7 +153,6 @@ target_uint_to_int:
    STA   (FP),Y
    LDY   #$0C
    STA   (FP),Y
-.cond_end@1:
    TAX
    DEY
    LDA   (FP),Y
@@ -253,10 +244,6 @@ target_ulong_to_long:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -384,10 +371,6 @@ target_long_to_ulong:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -484,24 +467,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$19
-   BNE   .cmp_true@4
-   CMP   #$99
-   BNE   .cmp_true@4
-   LDY   #$04
-   LDA   (FP),Y
-   CMP   #$99
-   BNE   .cmp_true@4
-   DEY
-   LDA   (FP),Y
-   CMP   #$99
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   CLC
    LDA   #$01
-.cmp_end@5:
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

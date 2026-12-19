@@ -996,35 +996,35 @@ test_exp_result_member:
 .if_end@41:
    LDA   __local_test_exp_result_member__s2+8
    CMP   #$62
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+7
    CMP   #$40
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+6
    CMP   #$28
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+5
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+4
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+3
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+2
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+1
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+12
    CMP   #$80
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+11
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+10
-   BNE   .tail@2
+   BNE   .tail@1
    LDA   __local_test_exp_result_member__s2+9
    CMP   #$01
-   BNE   .tail@2
+   BNE   .tail@1
    STA   __zpabi_calloc__nmemb_0
    LDA   #$0F
    STA   __zpabi_calloc__size_0
@@ -1041,9 +1041,8 @@ test_exp_result_member:
    LDA   #$50
    LDY   #$08
    STA   (__local_test_exp_result_member__0),Y
-   SEC
    BNE   .if_end@46
-.tail@2:
+.tail@1:
    LDX   #$00
    TXA
    RTS

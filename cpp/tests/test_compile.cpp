@@ -184,8 +184,7 @@ TEST_CASE("compile: if-else branches to translator-made local labels") {
   // label the translator made, which a name in the program can't be.
   // Arms that each `return` would leave the JMP after a return, where
   // `unreachable_drop` removes it.
-  const std::string out = codegen(
-      "int main(void) { int a = 0; int b; if (a) b = 1; else b = 2; return b; }");
+  const std::string out = codegen("int f(int a) { int b; if (a) b = 1; else b = 2; return b; }");
   for (const char* needle : {"BEQ   .if_else@", "JMP   .if_end@", ".if_else@", ".if_end@"}) {
     INFO(needle);
     CHECK(suite::contains(out, needle));
@@ -460,7 +459,7 @@ TEST_CASE("compile: a null pointer constant can be assigned to void *") {
 
 TEST_CASE("compile: void calls work in a for's init and post") {
   const std::string out = codegen(
-      "void f(void); void g(void); int main(void) { for (f(); 0; g()) {} return 0; }");
+      "void f(void); void g(void); int h(int x) { for (f(); x; g()) {} return 0; }");
   CHECK(suite::contains(out, "JSR   f"));
   CHECK(suite::contains(out, "JSR   g"));
 }

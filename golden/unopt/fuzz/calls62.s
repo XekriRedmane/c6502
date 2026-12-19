@@ -716,10 +716,6 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
    INY
    STA   (FP),Y
    INY
@@ -1232,31 +1228,10 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@9
-   LDY   #$0F
-   LDA   (FP),Y
    INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@9
-   LDA   #$01
-   LDY   #$19
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@10
-.and_false@9:
-   LDA   #$00
-   LDY   #$19
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@10:
    LDY   #$17
    LDA   (FP),Y
    SEC
@@ -1417,10 +1392,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    INY

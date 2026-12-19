@@ -31,13 +31,9 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   CMP   #$01
-   BNE   .cmp_end@1
-   LDA   #$01
-.cmp_end@1:
+   CLC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDY   #$01

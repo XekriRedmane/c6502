@@ -1113,10 +1113,6 @@ f3:
    INY
    STA   (FP),Y
    SEC
-   SBC   #$00
-   BVC   .cmp_novf@16
-   EOR   #$80
-.cmp_novf@16:
    ASL
    LDA   #$00
    ROL

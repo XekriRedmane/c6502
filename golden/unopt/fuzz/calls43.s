@@ -31,21 +31,11 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$02
-   INY
-   STA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
-   LDA   #$00
-   DEY
+   LDY   #$06
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
@@ -53,13 +43,14 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$02
+   LDY   #$05
+   STA   (FP),Y
+   LDY   #$07
    STA   (FP),Y
    LDA   g1
    CLC
@@ -72,7 +63,7 @@ f2:
    SBC   #$00
    LDA   #$00
    ROL
-   INY
+   LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
@@ -146,9 +137,6 @@ f2:
    CLC
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@6
-   EOR   #$80
-.cmp_novf@6:
    ASL
    LDA   #$00
    ROL
@@ -908,10 +896,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@32
-   LDA   #$FF
-.sx_done@32:
    INY
    STA   (FP),Y
    INY

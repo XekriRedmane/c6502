@@ -14,10 +14,7 @@ main:
    SUBROUTINE
 
    LDA   #$00
-.vthread@2:
    LDY   #$12
-   ORA   #$00
-.if_end@3:
    STY   HARGS
    STA   HARGS+1
    LDY   #$09

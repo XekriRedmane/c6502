@@ -374,7 +374,6 @@ f1:
    STA   $C5
    LDA   #$FF
    STA   $C4
-.sx_neg@7:
    STA   $C3
    STA   $C2
    LDA   #$00

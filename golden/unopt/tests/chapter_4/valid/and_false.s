@@ -30,24 +30,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@2
-   LDA   #$04
-   BEQ   .and_false@2
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@3
-.and_false@2:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@3:
    CLC
    INY
    STA   (FP),Y
@@ -55,20 +41,10 @@ main:
    INY
    STA   (FP),Y
    LDA   #$00
-   BEQ   .and_false@4
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@5
-.and_false@4:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@5:
    CLC
    INY
    STA   (FP),Y

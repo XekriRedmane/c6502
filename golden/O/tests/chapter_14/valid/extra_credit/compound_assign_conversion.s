@@ -61,12 +61,10 @@ main:
    RTS
 .if_end@0:
    LDA   #$FF
-.sx_neg@1:
    STA   HARGS+2
    STA   HARGS+3
-   LDA   #$CE
-   STA   HARGS
-   LDA   #$FF
+   LDY   #$CE
+   STY   HARGS
    STA   HARGS+1
    LDY   #$9C
    STY   HARGS+4

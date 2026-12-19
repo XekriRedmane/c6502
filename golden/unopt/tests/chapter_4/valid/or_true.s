@@ -25,23 +25,12 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$04
-   BNE   .or_true@0
-   LDA   #$00
-   BNE   .or_true@0
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -57,22 +46,12 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$05
-   BNE   .or_true@4
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@5
-.or_true@4:
    LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@5:
    LDA   #$02
    CLC
    ADC   #$01

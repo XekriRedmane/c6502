@@ -1360,29 +1360,18 @@ f14:
    STA   (FP),Y
    LDY   #$19
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$16
    LDA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$1A
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    SEC
    SEC
-   CMP   #$01
-   BNE   .cmp_true@20
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$09
-   CMP   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   CLC
    LDA   #$01
-.cmp_end@21:
    LDY   #$1C
    STA   (FP),Y
    LDA   #$00

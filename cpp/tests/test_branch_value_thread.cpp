@@ -1,0 +1,36 @@
+// Tests of `apply_branch_value_thread` on a branch that the facts show is
+// always taken.
+#include <string>
+
+#include "asm_text.h"
+#include "doctest.h"
+#include "passes/asm_context.h"
+#include "passes/branch_value_thread.h"
+
+namespace {
+
+using c6502::asm_text::instructions;
+using c6502::asm_text::program;
+
+std::string run(const std::string& instrs) {
+  return instructions(
+      c6502::passes::apply_branch_value_thread(program(instrs), c6502::passes::AsmContext{}));
+}
+
+}  // namespace
+
+TEST_CASE("branch_value_thread turns a branch that is always taken into a JMP") {
+  // `LDA #0` sets Z, so the `BEQ` is always taken.
+  const std::string out = run(R"(Mov(Imm(0) Reg(A) false) Branch(EQ ".t")
+      Mov(Reg(A) Data("x" 0) false) Label(".t") Return(false false false false))");
+  CHECK(out.find(R"(Jump(".t" []))") != std::string::npos);
+  CHECK(out.find("Branch") == std::string::npos);
+}
+
+TEST_CASE("branch_value_thread leaves an always-taken branch that a label follows") {
+  // The `JMP` would make no code unreachable and would only add a byte.
+  const std::string out = run(R"(Mov(Imm(0) Reg(A) false) Branch(EQ ".t") Label(".u")
+      Mov(Reg(A) Data("x" 0) false) Label(".t") Return(false false false false))");
+  CHECK(out.find(R"(Branch(EQ ".t"))") != std::string::npos);
+  CHECK(out.find("Jump") == std::string::npos);
+}

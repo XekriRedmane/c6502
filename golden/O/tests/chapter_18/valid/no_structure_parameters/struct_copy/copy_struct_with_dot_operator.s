@@ -107,9 +107,6 @@ test_copy_from_nested_member:
    STA   @7.small_struct+3
    LDA   #$FB
    STA   @7.small_struct+4
-   LDA   #$FF
-   SEC
-.if_end@40:
    JMP   test_copy_from_member@tail0
 
 test_copy_to_nested_member:
@@ -147,7 +144,6 @@ test_copy_from_conditional:
    LDA   @12.t
    ORA   @12.t+1
    BNE   .if_end@75
-   CLC
 .test_copy_from_conditional@jthread@7:
    JMP   test_copy_from_member@tail1
 .if_end@75:

@@ -37,7 +37,6 @@ main:
    RTS
 .if_end@0:
    LDY   #$00
-.if_end@5:
    TAX
    RTS
 

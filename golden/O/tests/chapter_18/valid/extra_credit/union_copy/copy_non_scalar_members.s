@@ -50,8 +50,6 @@ test_dot:
 
    LDY   #$FF
    TYA
-   STA   @7.my_union
-   STY   @7.my_union+1
    STY   @7.my_union+2
    STA   @7.my_union+3
    LDA   #$A0
@@ -62,7 +60,6 @@ test_dot:
    STA   @7.my_union+6
    LDA   #$00
    STA   @7.my_union+7
-.if_end@3:
    LDY   #$2D
    STY   @7.my_union
    STA   @7.my_union+1

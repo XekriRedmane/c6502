@@ -124,9 +124,6 @@ test_copy_to_pointer:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
    LDY   #$18
    STA   (FP),Y
    INY
@@ -407,9 +404,6 @@ test_copy_to_pointer:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@5
-   LDA   #$00
-.sx_neg@5:
    LDY   #$3E
    STA   (FP),Y
    INY
@@ -846,10 +840,6 @@ test_copy_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@14
-   LDA   #$FF
-.sx_done@14:
    INY
    STA   (FP),Y
    INY
@@ -2388,13 +2378,7 @@ test_copy_from_array_elem:
    LDA   #$60
    DEY
    STA   (FP),Y
-   LDA   #$F0
-   BMI   .sx_neg@38
-   LDA   #$00
-   JMP   .sx_done@39
-.sx_neg@38:
    LDA   #$FF
-.sx_done@39:
    LDY   #$2A
    STA   (FP),Y
    INY
@@ -2527,13 +2511,7 @@ test_copy_from_array_elem:
    LDA   #$90
    DEY
    STA   (FP),Y
-   LDA   #$E8
-   BMI   .sx_neg@40
-   LDA   #$00
-   JMP   .sx_done@41
-.sx_neg@40:
    LDA   #$FF
-.sx_done@41:
    LDY   #$3C
    STA   (FP),Y
    INY
@@ -2666,13 +2644,7 @@ test_copy_from_array_elem:
    LDA   #$C0
    DEY
    STA   (FP),Y
-   LDA   #$E0
-   BMI   .sx_neg@42
-   LDA   #$00
-   JMP   .sx_done@43
-.sx_neg@42:
    LDA   #$FF
-.sx_done@43:
    LDY   #$4E
    STA   (FP),Y
    INY
@@ -3055,13 +3027,7 @@ test_copy_from_array_elem:
    LDA   #$90
    DEY
    STA   (FP),Y
-   LDA   #$E8
-   BMI   .sx_neg@47
-   LDA   #$00
-   JMP   .sx_done@48
-.sx_neg@47:
    LDA   #$FF
-.sx_done@48:
    LDY   #$91
    STA   (FP),Y
    INY
@@ -3286,13 +3252,7 @@ test_copy_to_and_from_array_elem:
    LDA   #$60
    DEY
    STA   (FP),Y
-   LDA   #$F0
-   BMI   .sx_neg@52
-   LDA   #$00
-   JMP   .sx_done@53
-.sx_neg@52:
    LDA   #$FF
-.sx_done@53:
    LDY   #$2A
    STA   (FP),Y
    INY
@@ -3425,13 +3385,7 @@ test_copy_to_and_from_array_elem:
    LDA   #$90
    DEY
    STA   (FP),Y
-   LDA   #$E8
-   BMI   .sx_neg@54
-   LDA   #$00
-   JMP   .sx_done@55
-.sx_neg@54:
    LDA   #$FF
-.sx_done@55:
    LDY   #$3C
    STA   (FP),Y
    INY
@@ -3564,13 +3518,7 @@ test_copy_to_and_from_array_elem:
    LDA   #$C0
    DEY
    STA   (FP),Y
-   LDA   #$E0
-   BMI   .sx_neg@56
-   LDA   #$00
-   JMP   .sx_done@57
-.sx_neg@56:
    LDA   #$FF
-.sx_done@57:
    LDY   #$4E
    STA   (FP),Y
    INY
@@ -3986,13 +3934,7 @@ test_copy_to_and_from_array_elem:
    LDA   #$C0
    DEY
    STA   (FP),Y
-   LDA   #$E0
-   BMI   .sx_neg@61
-   LDA   #$00
-   JMP   .sx_done@62
-.sx_neg@61:
    LDA   #$FF
-.sx_done@62:
    LDY   #$92
    STA   (FP),Y
    INY
@@ -4333,13 +4275,7 @@ test_copy_to_and_from_array_elem:
    LDA   #$90
    DEY
    STA   (FP),Y
-   LDA   #$E8
-   BMI   .sx_neg@69
-   LDA   #$00
-   JMP   .sx_done@70
-.sx_neg@69:
    LDA   #$FF
-.sx_done@70:
    LDY   #$C4
    STA   (FP),Y
    INY
@@ -4680,13 +4616,7 @@ test_copy_to_and_from_array_elem:
    LDA   #$C0
    DEY
    STA   (FP),Y
-   LDA   #$E0
-   BMI   .sx_neg@77
-   LDA   #$00
-   JMP   .sx_done@78
-.sx_neg@77:
    LDA   #$FF
-.sx_done@78:
    LDY   #$F6
    STA   (FP),Y
    INY

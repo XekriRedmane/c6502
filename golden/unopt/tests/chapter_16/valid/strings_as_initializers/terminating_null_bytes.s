@@ -2575,15 +2575,9 @@ test_flat_auto_without_null_byte:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
-   CMP   #$FF
-   BEQ   .cmp_true@57
-   LDA   #$00
-   JMP   .cmp_end@58
-.cmp_true@57:
+   SEC
    LDA   #$01
-.cmp_end@58:
    INY
    STA   (FP),Y
    LDA   #$00

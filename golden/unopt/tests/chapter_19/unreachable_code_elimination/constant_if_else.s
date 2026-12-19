@@ -32,33 +32,16 @@ target:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BEQ   .if_else@1
-   JSR   callee
-   LDY   #$01
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$03
-   STA   (FP),Y
-   JMP   .if_end@0
-.if_else@1:
    LDA   #$28
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.if_end@0:
    LDA   #$28
    CLC
    ADC   #$05
-   LDY   #$05
+   INY
    STA   (FP),Y
    LDA   #$00
    ADC   #$00

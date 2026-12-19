@@ -37,20 +37,11 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   BNE   .or_true@0
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
-.or_true@0:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    LDX   #$00
    LDA   #$01
 

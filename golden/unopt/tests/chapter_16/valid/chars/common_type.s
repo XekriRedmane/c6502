@@ -921,9 +921,6 @@ main:
    DEY
    STA   (FP),Y
    LDA   #$FF
-   BMI   .sx_neg@21
-   LDA   #$00
-.sx_neg@21:
    LDY   #$18
    STA   (FP),Y
    INY

@@ -1570,16 +1570,6 @@ check:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDA   #$7F
-   BNE   .or_true@15
-   LDA   v4
-   BNE   .or_true@15
-   LDA   #$00
-   LDY   #$4C
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@16
 .or_true@15:
    LDA   #$01
    LDY   #$4C
@@ -1587,7 +1577,6 @@ check:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@16:
    LDY   #$4F
    STA   (FP),Y
    INY

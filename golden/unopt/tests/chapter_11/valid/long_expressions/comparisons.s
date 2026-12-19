@@ -40,9 +40,6 @@ compare_constants:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
    ASL
    LDA   #$00
    ROL
@@ -115,9 +112,6 @@ compare_constants_2:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@1
-   EOR   #$80
-.cmp_novf@1:
    ASL
    LDA   #$00
    ROL

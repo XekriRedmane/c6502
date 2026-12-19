@@ -2583,9 +2583,6 @@ f1:
    CLC
    LDA   #$00
    SBC   #$03
-   BVC   .cmp_novf@74
-   EOR   #$80
-.cmp_novf@74:
    ASL
    LDA   #$00
    ROL
@@ -2835,15 +2832,9 @@ f0:
    INY
    STA   (FP),Y
    LDA   #$00
-   CMP   #$03
-   BNE   .cmp_end@85
-   CMP   #$E8
-   BNE   .cmp_end@85
-   LDA   #$01
-.cmp_end@85:
+   CLC
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

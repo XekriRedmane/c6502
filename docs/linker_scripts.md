@@ -381,9 +381,19 @@ Without a script, the helpers follow the program's code in `.text`. A
 function that ends with a jump to a helper falls into it when the two
 end up next to each other, as with any two functions.
 
-A helper that a file defines, or whose address `--defsym` gives, isn't
-taken from the library. That's how the tests run a program on the
-simulator's copies of the helpers (`sim::defsym_args`). The
+A helper that an assembled file defines, or whose address `--defsym`
+gives, isn't taken from the library. That's how the tests run a
+program on the simulator's copies of the helpers
+(`sim::defsym_args`). A C function with a helper's name, `static` or
+not, fails the link, since the compiled calls of the helper would
+reach the function, which doesn't take its arguments where the
+helper's callers put them:
+
+```
+c6502: link error: tm_math.o defines a function `mul16`, which has the name of the runtime helper `mul16` that the compiler calls, so the compiled calls of the helper would reach the function. Rename the function
+```
+
+The
 helpers for floating point, for 64-bit integers, and for calls
 through a pointer have no 6502 code yet, so a program that calls one
 links only when `--defsym` gives its address:

@@ -46,6 +46,7 @@
 #include "passes/linker_metadata.h"
 #include "passes/linker_objects.h"
 #include "passes/optimization/pool.h"
+#include "passes/runtime_library.h"
 #include "passes/zp_globals.h"
 #include "passes/zp_local_allocation.h"
 #include "passes/zp_slot_allocation.h"
@@ -87,6 +88,28 @@ void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadat
                      inputs[*soft_unit].first +
                      " qualify for zp_abi, or compile every unit without -O, where the reset "
                      "sets SSP as well");
+  }
+}
+
+// Throws when a compiled unit defines a function, static or not, with
+// the name of a runtime helper. The helper's calls in that unit, and in
+// every unit when the function isn't static, would reach the function,
+// which takes its arguments where C puts them and not where the
+// helper's callers do. An assembled file may define a helper, which then
+// replaces the library's. `compiled[i]` is whether `inputs[i]` was
+// compiled.
+void check_helper_names(const ld::Objects& inputs, const std::vector<bool>& compiled) {
+  const NameSet helpers = helper_names();
+  for (std::size_t i = 0; i < inputs.size(); ++i) {
+    if (!compiled[i]) continue;
+    for (const elf::SymbolPtr& s : inputs[i].second.symbols) {
+      if (s->section != nullptr && s->type == elf::STT_FUNC && helpers.contains(s->name)) {
+        throw link_error(inputs[i].first + " defines a function `" + s->name +
+                         "`, which has the name of the runtime helper `" + s->name +
+                         "` that the compiler calls, so the compiled calls of the helper would "
+                         "reach the function. Rename the function");
+      }
+    }
   }
 }
 
@@ -320,6 +343,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   }
   check_one_convention(inputs, metas, compiled);
   check_stack_resets(inputs, metas);
+  check_helper_names(inputs, compiled);
   if (std::optional<Library> library = runtime_library(objects, defsyms)) {
     objects.push_back(std::move(library->object));
     metas.push_back(std::move(library->meta));

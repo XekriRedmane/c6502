@@ -91,6 +91,118 @@ the first address. `(NOLOAD)` puts no bytes in the program; such a
 section can only hold `.bss`-style items, whose initial value is all
 zero.
 
+## Overlays
+
+A program larger than memory loads parts of itself over one another
+as it runs. Each part that takes another's addresses is an *overlay*,
+and every overlay is linked in the one link with the rest of the
+program, so that all of them call the same copy of the shared code and
+agree on its zero page. `OVERLAY` lists the parts that are never in
+memory together, each a *member* with a name and braces around output
+sections:
+
+```
+SECTIONS
+{
+    .text : { main.o(.text) io.o(.text) runtime.o(.text) } > ram
+    OVERLAY
+    {
+        town
+        {
+            .town 0x4000 : { town.o(.text .rodata .data .bss) }
+            .town_more : { town_map.o(.rodata) } > high
+        }
+        dungeon
+        {
+            .dungeon 0x4000 : { dungeon*.o(.text .rodata .data .bss) }
+        }
+    }
+    .bss (NOLOAD) : { *(.bss) } > ram
+}
+```
+
+A member holds whatever `SECTIONS` holds, other `OVERLAY`s included.
+An `OVERLAY` inside a member describes parts that are loaded while
+that member is in memory. Every member starts from the regions' next
+free addresses as they were where its `OVERLAY` begins, so `.town_more`
+and a section of `dungeon` with `> high` would both start where the
+section of `high` before the `OVERLAY` ended. After the `OVERLAY`, a
+region's next free address is the highest that any member left.
+
+The program loads a member's sections by its own means, such as
+reading a file. A section in a member may still have a load address
+(`AT` or `AT>`), which places its bytes in the file that holds the
+member, but `__zp_init` neither copies a member's sections to where
+they run nor clears a member's `NOLOAD` section, since the member may
+not be in memory when the program starts.
+
+GNU ld's `OVERLAY` has a different form, whose members are single
+output sections that start at one address. A program that keeps
+several sections at fixed addresses in each part, and loads one part
+inside another, can't be described in it, so c6502 reads its own form
+and refuses GNU's.
+
+The linker checks three things about members.
+
+- Two output sections that share an address, at their run addresses
+  or at the load addresses of two sections with `AT`, fail the link
+  unless they're in two members of one `OVERLAY`. A section's load
+  bytes may lie where another section runs, as when a program copies
+  part of its file elsewhere before it loads the next file over it.
+
+  ```
+  c6502: link error: output sections .town ($4000-$40FF) and .data ($4080-$408F) overlap. Only the sections of two members of one OVERLAY, which are never in memory together, may share addresses
+  ```
+
+- A reference from one section to a name defined in another fails the
+  link unless the second section is in memory whenever the first is:
+  outside every `OVERLAY`, or in the same members as the first, or in
+  members the first is inside. So the members may call the code
+  outside them, and that code can't call into a member.
+
+  ```
+  c6502: link error: town.o refers to `fight` from output section .town in OVERLAY member `town`, and output section .dungeon, which holds `fight`, is in OVERLAY member `dungeon`. The two members are never in memory together
+  ```
+
+- `__spill`, the block that holds the parameter and local bytes that
+  don't fit in zero page, has to be outside every `OVERLAY`, since a
+  function anywhere may use it.
+
+A program enters a member through an address it doesn't name, such as
+a jump to the address an overlay loads at, and the linker can't see
+those calls. So the zero-page bytes of a function in a member are its
+own while any function outside the member is running: they're never
+the bytes of a function outside the member, and the usual sharing
+between functions that never call each other applies only among the
+functions of one member, and among those outside every `OVERLAY`. A
+function in one member and a function in another member of the same
+`OVERLAY` may have the same bytes, since they're never in memory
+together. The tables of row addresses that the linker keeps one copy
+of (below) are merged only into a copy that is in memory whenever the
+merged one is.
+
+A zero-page global belongs to the members that every unit naming it
+lies in, and two globals of two members of one `OVERLAY` may have the
+same bytes. `__zp_init` writes no global of a member, and loading the
+member doesn't write zero page, so a global that `-O` promoted to zero
+page and that has an initial value goes back in the data of its own
+unit, which the member's file holds. A global that the source puts in
+zero page with `[[c6502::zeropage]]` stays there, and an initial value
+for one fails the link.
+
+```
+c6502: link error: zero-page object `count` has an initial value, and every unit that names it is in OVERLAY member `town`. Loading the member doesn't write zero page, and __zp_init doesn't write a member's objects, so nothing would give it that value. Assign it when the member starts, or move it out of zero page
+```
+
+`c6502cpp objcopy` writes the bytes of chosen output sections as a
+file of their own, from the lowest load address of the sections to the end
+of the highest, with zero bytes in the gaps, so that each part of the
+program becomes the file the program loads:
+
+```sh
+cpp/build/bin/c6502cpp objcopy -O binary -j .town game.elf TOWN
+```
+
 ## Functions that fall into each other
 
 Hand-written 6502 code often ends one routine where the next begins,
@@ -190,6 +302,8 @@ padding's size.
   on every Z-machine instruction in the low region this way.
 - Symbol assignments `sym = expr;` and `PROVIDE(sym = expr);`, inside
   output sections or between them.
+- `OVERLAY { name { ... } ... }` around output sections, assignments,
+  and other `OVERLAY`s, as "Overlays" describes.
 - Expressions: numbers (`0x` hex, decimal, `K` and `M` suffixes),
   symbols, `.`, `+ - * / & | ^ << >>`, unary `-` and `~`, parentheses,
   `ALIGN(n)`, `ALIGN(expr, n)`, `ORIGIN(region)`, `LENGTH(region)`,

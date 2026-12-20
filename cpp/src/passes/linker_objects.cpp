@@ -388,8 +388,10 @@ std::vector<ld::OutputSymbol> output_symbols(
   return out;
 }
 
-void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas) {
-  std::map<Contents, elf::SymbolPtr, ContentsLess> kept;
+void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas,
+                     const ItemResidence& residence) {
+  std::map<Contents, std::vector<std::pair<link_script::Residence, elf::SymbolPtr>>, ContentsLess>
+      kept;
   const std::size_t n = std::min(objects.size(), metas.size());
   for (std::size_t k = 0; k < n; ++k) {
     elf::ElfFile& obj = objects[k].second;
@@ -400,8 +402,16 @@ void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas) {
       const elf::SymbolPtr sym = item_symbol(obj, it.name);
       std::optional<Contents> key = contents(static_cast<int>(k), obj, sym);
       if (!key) continue;
-      const elf::SymbolPtr first = kept.try_emplace(std::move(*key), sym).first->second;
-      if (first == sym) continue;
+      link_script::Residence where = residence ? residence(k, it) : link_script::Residence{};
+      auto& copies = kept[std::move(*key)];
+      const auto found = std::find_if(copies.begin(), copies.end(), [&](const auto& c) {
+        return link_script::resident_with(where, c.first);
+      });
+      if (found == copies.end()) {
+        copies.emplace_back(std::move(where), sym);
+        continue;
+      }
+      const elf::SymbolPtr first = found->second;
       first->bind = elf::STB_GLOBAL;
       const elf::SectionPtr sec = sym->section;
       const auto at = std::find(obj.sections.begin(), obj.sections.end(), sec);

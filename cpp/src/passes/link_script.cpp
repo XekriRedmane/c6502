@@ -42,6 +42,14 @@ program out from it (link_layout.cpp). The subset is this.
   directory, as in `zstring.asm(.text)`.
 * Symbol assignments `sym = expr;` and `PROVIDE(sym = expr);`, inside
   or after the output sections.
+* `OVERLAY { name { ... } ... }`, c6502's own, whose members are
+  named groups of the statements `SECTIONS` holds, `OVERLAY`s
+  included, that are never in memory together. GNU ld's `OVERLAY`,
+  whose members are single output sections at one start address,
+  can't describe a program that keeps several sections at fixed
+  addresses in each member, and is refused. The parser flattens the
+  statements, marks where each `OVERLAY` and member begins
+  (`OverlayMark`), and gives each output section the members it's in.
 * Expressions of numbers (decimal, `0x` hex, and a `K` or `M`
   suffix), symbols, `.`, `+ - * / & | ^ << >>`, unary `-` and `~`,
   parentheses, `ALIGN(n)`, `ALIGN(expr, n)`, `ORIGIN(region)`,
@@ -59,6 +67,7 @@ overflow.
 */
 #include "passes/link_script.h"
 
+#include <algorithm>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -81,6 +90,23 @@ overflow.
 #endif
 
 namespace c6502::passes::link_script {
+
+bool exclusive(const Residence& a, const Residence& b) {
+  for (std::size_t i = 0; i < a.size() && i < b.size(); ++i) {
+    if (a[i].overlay != b[i].overlay) return false;
+    if (a[i].member != b[i].member) return true;
+  }
+  return false;
+}
+
+bool resident_with(const Residence& a, const Residence& b) {
+  return b.size() <= a.size() && std::equal(b.begin(), b.end(), a.begin());
+}
+
+Residence common(const Residence& a, const Residence& b) {
+  const auto [end, _] = std::mismatch(a.begin(), a.end(), b.begin(), b.end());
+  return Residence(a.begin(), end);
+}
 
 std::vector<const OutputSection*> Script::output_sections() const {
   std::vector<const OutputSection*> out;
@@ -357,6 +383,13 @@ class Parser {
 
   void sections(Script& out) {
     take("{");
+    statements(out);
+    take("}");
+  }
+
+  // Reads the statements of `SECTIONS`, or of an `OVERLAY` member, up to
+  // the closing brace, which it leaves.
+  void statements(Script& out) {
     while (!is(peek(), "}")) {
       if (is(peek(), ";")) {
         take();
@@ -371,9 +404,53 @@ class Parser {
         out.statements.emplace_back(std::move(*a));
         continue;
       }
-      out.statements.emplace_back(output_section());
+      if (is(peek(), "OVERLAY")) {
+        overlay(out);
+        continue;
+      }
+      OutputSection sec = output_section();
+      sec.residence = residence_;
+      out.statements.emplace_back(std::move(sec));
+    }
+  }
+
+  // `OVERLAY { name { statements } ... }`. GNU ld's form, with a start
+  // address or a colon after the keyword and a single output section
+  // for each member, isn't this one, and is refused.
+  void overlay(Script& out) {
+    take("OVERLAY");
+    if (!is(peek(), "{")) {
+      script_error(
+          "an OVERLAY is `OVERLAY { member { ... } ... }`, with no address or colon after the "
+          "keyword, and each member's braces hold output sections; found " +
+          repr(peek() == nullptr ? std::string("the end of the script") : *peek()));
+    }
+    take("{");
+    const int number = overlays_++;
+    out.statements.emplace_back(OverlayMark{OverlayMark::Kind::Begin, MemberRef{number, 0, ""}});
+    std::set<std::string, std::less<>> names;
+    int count = 0;
+    while (!is(peek(), "}")) {
+      const std::string name = take();
+      if (!is_symbol(name) || !is(peek(), "{")) {
+        script_error("an OVERLAY's braces hold its members, each a name and braces around its "
+                     "output sections, and " +
+                     repr(name) + " isn't followed by `{`");
+      }
+      if (!names.insert(name).second) {
+        script_error("an OVERLAY has two members named " + repr(name));
+      }
+      take("{");
+      const MemberRef member{number, count++, name};
+      out.statements.emplace_back(OverlayMark{OverlayMark::Kind::Member, member});
+      residence_.push_back(member);
+      statements(out);
+      residence_.pop_back();
+      take("}");
     }
     take("}");
+    if (count == 0) script_error("an OVERLAY has no members");
+    out.statements.emplace_back(OverlayMark{OverlayMark::Kind::End, MemberRef{number, 0, ""}});
   }
 
   std::optional<Assign> assignment() {
@@ -552,6 +629,10 @@ class Parser {
  private:
   std::vector<std::string> toks_;
   std::size_t i_ = 0;
+  // The members of the `OVERLAY`s the parser is inside, and the number
+  // of `OVERLAY`s it has begun.
+  Residence residence_;
+  int overlays_ = 0;
 };
 
 }  // namespace

@@ -8,6 +8,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <string>
 #include <utility>
@@ -116,8 +117,13 @@ std::vector<ld::OutputSymbol> output_symbols(
 // Keeps one copy of the items marked `merge` whose sections have the
 // same contents, the first in the order of the units and their items,
 // and points every other copy's references at it, in `objects` and in
-// the items of `metas`.
-void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas);
+// the items of `metas`. `residence`, when given, gives the `OVERLAY`
+// members that hold item `name` of unit `k`, and a copy then goes to the
+// first kept copy that is in memory whenever it is, or is kept itself.
+using ItemResidence =
+    std::function<link_script::Residence(std::size_t k, const ItemMeta& item)>;
+void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas,
+                     const ItemResidence& residence = {});
 
 // Makes the tables in byte planes that the units' `split` records name
 // (`SplitMeta`). For each one, when some unit names the split copy and

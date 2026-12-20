@@ -9,6 +9,7 @@
 #pragma once
 
 #include <cstddef>
+#include <functional>
 #include <optional>
 #include <set>
 #include <string>
@@ -121,12 +122,19 @@ void rename_meta(LinkMetadata& meta, const Renames& renames);
 // define it, or none defines one that has no address.
 ZpObjects merge_zp_objects(const std::vector<LinkMetadata>& metas);
 
+// Returns whether zero-page objects `a` and `b` may share bytes, because
+// no code that uses one runs while the other holds a value.
+using ZpMayShare = std::function<bool(const std::string& a, const std::string& b)>;
+
 // Returns the address of each zero-page object, in the order they were
 // placed, and the promoted objects that didn't fit, which go back in the
-// data segment. Throws LinkError on an overlap or a full range.
+// data segment. Two objects share a byte only when `may_share` allows
+// it, and never when it's empty. Throws LinkError on an overlap or a
+// full range.
 std::pair<SymbolAddrs, std::vector<std::string>> place_zp_objects(
     const ZpObjects& objects, const LayoutDict& layout,
-    const std::set<asdl::Int>& param_bytes = {}, const NameSet& pointers = {});
+    const std::set<asdl::Int>& param_bytes = {}, const NameSet& pointers = {},
+    const ZpMayShare& may_share = {});
 
 // Returns the program's runtime layout, from every unit's HARGS need
 // and the bytes of the zero-page objects with addresses and of

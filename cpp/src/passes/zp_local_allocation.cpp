@@ -359,6 +359,26 @@ LocalPools allocate_function_locals(const tac::Program& prog, const Abi& abi,
         }
       }
     }
+    if (options.apart) {
+      for (const auto& [other, pool] : local_pools) {
+        if (options.apart(fn, other)) forbidden.insert(pool.begin(), pool.end());
+      }
+      for (const auto& [other, addrs] : zp_param_addrs) {
+        if (options.apart(fn, other)) forbidden.insert(addrs.begin(), addrs.end());
+      }
+      for (std::size_t s = 0; s < options.shares.size(); ++s) {
+        const NameSet fns = options.shares[s].functions();
+        if (std::none_of(fns.begin(), fns.end(),
+                         [&](const std::string& f) { return options.apart(fn, f); })) {
+          continue;
+        }
+        for (const auto& sym : options.shares[s].slots()) {
+          if (const auto it = slot_addr.find(sym); it != slot_addr.end()) {
+            forbidden.insert(it->second);
+          }
+        }
+      }
+    }
 
     std::optional<std::vector<Int>> addrs = find_free_range(forbidden, size, zp_start, zp_end);
     if (!addrs && options.fallback) {

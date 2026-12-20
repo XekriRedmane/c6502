@@ -205,6 +205,9 @@ std::pair<Abi, OrderedMap<std::string, Int>> allocate_zp_slots(const tac::Progra
     turn[*last].push_back(s);
   }
   std::map<std::size_t, std::vector<Int>> share_addrs;
+  const auto together = [&](const std::string& a, const std::string& b) {
+    return coexist(a, b, reach) || (options.apart && options.apart(a, b));
+  };
 
   const auto range_for = [&](const std::string& what, const std::set<Int>& forbidden, Int n) {
     std::optional<std::vector<Int>> addrs = find_free_range(forbidden, n, zp_start, zp_end);
@@ -234,7 +237,7 @@ std::pair<Abi, OrderedMap<std::string, Int>> allocate_zp_slots(const tac::Progra
       }
       const NameSet fns = shares[s].functions();
       if (std::any_of(fns.begin(), fns.end(),
-                      [&](const std::string& f) { return coexist(fn_name, f, reach); })) {
+                      [&](const std::string& f) { return together(fn_name, f); })) {
         out.insert(it->second.begin(), it->second.end());
       }
     }
@@ -281,6 +284,11 @@ std::pair<Abi, OrderedMap<std::string, Int>> allocate_zp_slots(const tac::Progra
     for (const Int b : share_bytes(fn_name)) {
       forbidden.insert(b);
     }
+    if (options.apart) {
+      for (const auto& [other, bytes] : addrs_by_fn) {
+        if (options.apart(fn_name, other)) forbidden.insert(bytes.begin(), bytes.end());
+      }
+    }
     std::vector<Int> addrs;
     if (!mine.empty()) {
       addrs = range_for("function `" + fn_name + "`", forbidden, static_cast<Int>(mine.size()));
@@ -307,7 +315,7 @@ std::pair<Abi, OrderedMap<std::string, Int>> allocate_zp_slots(const tac::Progra
         for (const auto& entry : own_addrs) {
           const std::string& other = entry.first;
           if (std::any_of(fns.begin(), fns.end(),
-                          [&](const std::string& f) { return coexist(other, f, reach); })) {
+                          [&](const std::string& f) { return together(other, f); })) {
             share_forbidden.insert(entry.second.begin(), entry.second.end());
           }
         }

@@ -148,6 +148,13 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units,
                const Lookup& lookup = {}, const JumpOperands& jumps = {});
 
+// Returns the number, among `script.output_sections()`, of the output
+// section that takes an item of input section `section` from the input
+// file `path`, or none when no section takes it. `lay_out` places the
+// item there.
+std::optional<std::size_t> output_for(const link_script::Script& script, const std::string& path,
+                                      const std::string& section);
+
 // Returns the lines of `__zp_init` code that copy each relocated output
 // section of `script` to its run address and clear each NOLOAD one, or
 // none when there are none.

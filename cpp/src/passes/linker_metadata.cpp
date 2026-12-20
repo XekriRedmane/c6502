@@ -573,27 +573,38 @@ ZpObjects merge_zp_objects(const std::vector<LinkMetadata>& metas) {
 // list, to go back in the data segment, unless some unit uses it as an
 // `(name),Y` pointer (it's in `pointers`), which only works in zero
 // page. The objects without an address also keep off `param_bytes`,
-// where functions take `zeropage(addr)` parameters.
+// where functions take `zeropage(addr)` parameters. A byte holds
+// several objects when `may_share` allows each pair of them.
 std::pair<SymbolAddrs, std::vector<std::string>> place_zp_objects(
     const ZpObjects& objects, const LayoutDict& layout, const std::set<Int>& param_bytes,
-    const NameSet& pointers) {
+    const NameSet& pointers, const ZpMayShare& may_share) {
   const RuntimeLayout block{.ssp = layout_value(layout, "SSP"),
                             .fp = layout_value(layout, "FP"),
                             .hargs = layout_value(layout, "HARGS"),
                             .hargs_size = layout_value(layout, "HARGS size"),
                             .dptr = layout_value(layout, "DPTR")};
   const std::set<Int> runtime = block.bytes();
-  std::map<Int, std::string> used;
+  std::map<Int, std::vector<std::string>> used;
   SymbolAddrs addrs;
+  // Returns an object already in byte `b` that `name` may not share it
+  // with, if there is one.
+  const auto conflict = [&](const std::string& name, Int b) -> const std::string* {
+    const auto it = used.find(b);
+    if (it == used.end()) return nullptr;
+    for (const std::string& other : it->second) {
+      if (!may_share || !may_share(name, other)) return &other;
+    }
+    return nullptr;
+  };
   const auto claim = [&](const std::string& name, Int addr, Int size) {
     for (Int b : span(addr, size)) {
-      if (const auto it = used.find(b); it != used.end()) {
+      if (const std::string* other = conflict(name, b)) {
         link_error("zero-page object `" + name + "` at $" + pyrepr::hex(addr, 2) +
-                   " overlaps `" + it->second + "` at byte $" + pyrepr::hex(b, 2));
+                   " overlaps `" + *other + "` at byte $" + pyrepr::hex(b, 2));
       }
     }
     for (Int b : span(addr, size)) {
-      used[b] = name;
+      used[b].push_back(name);
     }
     addrs.insert_or_assign(name, addr);
   };
@@ -634,11 +645,11 @@ std::pair<SymbolAddrs, std::vector<std::string>> place_zp_objects(
     }
     claim(name, *at, size);
   }
-  const auto free = [&](Int size) -> std::optional<Int> {
+  const auto free = [&](const std::string& name, Int size) -> std::optional<Int> {
     for (Int a = 0; a < kAutoHi - size + 1; ++a) {
       bool ok = true;
       for (Int b = a; ok && b < a + size; ++b) {
-        ok = !used.contains(b) && !runtime.contains(b) && !param_bytes.contains(b);
+        ok = !conflict(name, b) && !runtime.contains(b) && !param_bytes.contains(b);
       }
       if (ok) {
         return a;
@@ -647,7 +658,7 @@ std::pair<SymbolAddrs, std::vector<std::string>> place_zp_objects(
     return std::nullopt;
   };
   for (const auto& [name, size] : automatic) {
-    const std::optional<Int> addr = free(size);
+    const std::optional<Int> addr = free(name, size);
     if (!addr) {
       link_error("no room for zero-page object `" + name + "` (" + pyrepr::integer(size) +
                  " bytes) below $" + pyrepr::hex(kAutoHi, 2) + " in the linked program");
@@ -661,7 +672,7 @@ std::pair<SymbolAddrs, std::vector<std::string>> place_zp_objects(
   });
   std::vector<std::string> demoted;
   for (const Promoted& p : promoted) {
-    if (const std::optional<Int> addr = free(p.size)) {
+    if (const std::optional<Int> addr = free(p.name, p.size)) {
       claim(p.name, *addr, p.size);
       continue;
     }

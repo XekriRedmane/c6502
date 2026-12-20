@@ -91,6 +91,150 @@ the first address. `(NOLOAD)` puts no bytes in the program; such a
 section can only hold `.bss`-style items, whose initial value is all
 zero.
 
+## Overlays
+
+A program larger than memory loads parts of itself over one another
+as it runs. Each part that takes another's addresses is an *overlay*,
+and every overlay is linked in the one link with the rest of the
+program, so that all of them call the same copy of the shared code and
+agree on its zero page. `OVERLAY` lists the parts that are never in
+memory together, each a *member* with a name and braces around output
+sections:
+
+```
+SECTIONS
+{
+    .text : { main.o(.text) io.o(.text) runtime.o(.text) } > ram
+    OVERLAY
+    {
+        town
+        {
+            .town 0x4000 : { town.o(.text .rodata .data .bss) }
+            .town_more : { town_map.o(.rodata) } > high
+        }
+        dungeon
+        {
+            .dungeon 0x4000 : { dungeon*.o(.text .rodata .data .bss) }
+        }
+    }
+    .bss (NOLOAD) : { *(.bss) } > ram
+}
+```
+
+A member holds whatever `SECTIONS` holds, other `OVERLAY`s included.
+An `OVERLAY` inside a member describes parts that are loaded while
+that member is in memory. Every member starts from the regions' next
+free addresses as they were where its `OVERLAY` begins, so `.town_more`
+and a section of `dungeon` with `> high` would both start where the
+section of `high` before the `OVERLAY` ended. After the `OVERLAY`, a
+region's next free address is the highest that any member left.
+
+The program loads a member's sections by its own means, such as
+reading a file. A section in a member may still have a load address
+(`AT` or `AT>`), which places its bytes in the file that holds the
+member, but `__zp_init` doesn't copy a member's sections to where
+they run, since the member may not be in memory when the program
+starts.
+
+GNU ld's `OVERLAY` has a different form, whose members are single
+output sections that start at one address. A program that keeps
+several sections at fixed addresses in each part, and loads one part
+inside another, can't be described in it, so c6502 reads its own form
+and refuses GNU's.
+
+The linker checks three things about members.
+
+- Two output sections that share an address, at their run addresses
+  or at the load addresses of two sections with `AT`, fail the link
+  unless they're in two members of one `OVERLAY`. A section's load
+  bytes may lie where another section runs, as when a program copies
+  part of its file elsewhere before it loads the next file over it.
+
+  ```
+  c6502: link error: output sections .town ($4000-$40FF) and .data ($4080-$408F) overlap. Only the sections of two members of one OVERLAY, which are never in memory together, may share addresses
+  ```
+
+- A reference from one section to a name defined in another fails the
+  link unless the second section is in memory whenever the first is:
+  outside every `OVERLAY`, or in the same members as the first, or in
+  members the first is inside. So the members may call the code
+  outside them, and that code can't call into a member.
+
+  ```
+  c6502: link error: town.o refers to `fight` from output section .town in OVERLAY member `town`, and output section .dungeon, which holds `fight`, is in OVERLAY member `dungeon`. The two members are never in memory together
+  ```
+
+- `__spill`, the block that holds the parameter and local bytes that
+  don't fit in zero page, has to be outside every `OVERLAY`, since a
+  function anywhere may use it.
+
+A program enters a member through an address it doesn't name, such as
+a jump to the address an overlay loads at, and the linker can't see
+those calls. So the zero-page bytes of a function in a member are its
+own while any function outside the member is running: they're never
+the bytes of a function outside the member, and the usual sharing
+between functions that never call each other applies only among the
+functions of one member, and among those outside every `OVERLAY`. A
+function in one member and a function in another member of the same
+`OVERLAY` may have the same bytes, since they're never in memory
+together. The tables of row addresses that the linker keeps one copy
+of (below) are merged only into a copy that is in memory whenever the
+merged one is.
+
+A zero-page global belongs to the members that every unit naming it
+lies in, and two globals of two members of one `OVERLAY` may have the
+same bytes.
+
+Loading a member's file sets neither its zero-page globals nor its
+`NOLOAD` sections, and `__zp_init` writes neither, since the member
+may not be in memory when the program starts. So for each member, the
+linker writes a routine named `__init_` and the member's name, such as
+`__init_town`, which stores the initial value of each zero-page global
+whose innermost member is that member, a global with no initializer
+taking zero, and clears the member's `NOLOAD` sections. The member's
+code declares the routine and calls it where the member starts, each
+time the program loads the member, so that the member starts with the
+values it would have if zero page were part of its file. A global of
+an outer member keeps its value while an inner member comes and goes.
+The routine clears memory through the first four bytes of `HARGS`, as
+`__zp_init` does, and changes A and Y.
+
+```c
+void __init_town(void);
+
+void town_entry(void)
+{
+    __init_town();
+    /* ... */
+}
+```
+
+The routine is in a section `.text.__init_town` of an object with the
+path of the first unit that names it, so a pattern for that unit's
+`.text.*` places it with the caller. A pattern that names the section,
+such as `town_main.o(.text.__init_town)` in an output section outside
+the `OVERLAY`, places it anywhere that's in memory whenever the member
+is. A member with nothing to set gets a routine only when some unit
+names it, and that routine is a lone `RTS`.
+
+A member with something to set fails the link when no unit names its
+routine, and two members of one name fail it, since their routines
+would have the same name.
+
+```
+c6502: link error: OVERLAY member `town` has zero-page objects with initial values (`count`), which loading the member doesn't set, and no unit calls `__init_town`, the routine the linker writes to set them. Call it where the member starts
+c6502: link error: two OVERLAY members are named `town`, so their routines that set their initial values would both be `__init_town`
+```
+
+`c6502cpp objcopy` writes the bytes of chosen output sections as a
+file of their own, from the lowest load address of the sections to the end
+of the highest, with zero bytes in the gaps, so that each part of the
+program becomes the file the program loads:
+
+```sh
+cpp/build/bin/c6502cpp objcopy -O binary -j .town game.elf TOWN
+```
+
 ## Functions that fall into each other
 
 Hand-written 6502 code often ends one routine where the next begins,
@@ -190,6 +334,8 @@ padding's size.
   on every Z-machine instruction in the low region this way.
 - Symbol assignments `sym = expr;` and `PROVIDE(sym = expr);`, inside
   output sections or between them.
+- `OVERLAY { name { ... } ... }` around output sections, assignments,
+  and other `OVERLAY`s, as "Overlays" describes.
 - Expressions: numbers (`0x` hex, decimal, `K` and `M` suffixes),
   symbols, `.`, `+ - * / & | ^ << >>`, unary `-` and `~`, parentheses,
   `ALIGN(n)`, `ALIGN(expr, n)`, `ORIGIN(region)`, `LENGTH(region)`,
@@ -235,9 +381,19 @@ Without a script, the helpers follow the program's code in `.text`. A
 function that ends with a jump to a helper falls into it when the two
 end up next to each other, as with any two functions.
 
-A helper that a file defines, or whose address `--defsym` gives, isn't
-taken from the library. That's how the tests run a program on the
-simulator's copies of the helpers (`sim::defsym_args`). The
+A helper that an assembled file defines, or whose address `--defsym`
+gives, isn't taken from the library. That's how the tests run a
+program on the simulator's copies of the helpers
+(`sim::defsym_args`). A C function with a helper's name, `static` or
+not, fails the link, since the compiled calls of the helper would
+reach the function, which doesn't take its arguments where the
+helper's callers put them:
+
+```
+c6502: link error: tm_math.o defines a function `mul16`, which has the name of the runtime helper `mul16` that the compiler calls, so the compiled calls of the helper would reach the function. Rename the function
+```
+
+The
 helpers for floating point, for 64-bit integers, and for calls
 through a pointer have no 6502 code yet, so a program that calls one
 links only when `--defsym` gives its address:
@@ -264,7 +420,9 @@ assembly or C code that declares them `extern`.
 The boot code calls `__zp_init` before `main` (it initializes the
 zero-page globals). With a script, `__zp_init` also copies each
 section with `AT>` or `AT(...)` from its load address to its run
-address, and fills each `NOLOAD` section with zeros, so `.data` in
+address, and fills each `NOLOAD` section with zeros, leaving out the
+sections of `OVERLAY` members, which each member's `__init_` routine
+clears ("Overlays"), so `.data` in
 ROM and `.bss` in RAM hold the values C expects when `main` starts.
 The copy uses `DPTR` and the first four bytes of `HARGS`.
 

@@ -45,10 +45,10 @@ struct pos {
  * glyph glyph there and clearing the old cell. */
 static void move_npc(uint8_t slot, uint8_t col, uint8_t row, uint8_t glyph)
 {
-    plot_glyph(TOWN_MAP.npc_x[slot], TOWN_MAP.npc_y[slot], GLYPH_BLANK);
+    twn_plot_glyph(TOWN_MAP.npc_x[slot], TOWN_MAP.npc_y[slot], GLYPH_BLANK);
     TOWN_MAP.npc_y[slot] = row;
     TOWN_MAP.npc_x[slot] = col;
-    plot_glyph(col, row, glyph);
+    twn_plot_glyph(col, row, glyph);
 }
 
 /* ---- The Attack command --------------------------------------------------- */
@@ -65,7 +65,7 @@ static void attack_missed(void)
  * miss. Hitting anyone sets aggro. A person killed is gone from the
  * map, and gives 15 experience, or less for the merchant, the
  * jester, and the wench. */
-void cmd_attack(void)
+void twn_cmd_attack(void)
 {
     msg_print("with ");
     uint8_t weapon = player.ready_weapon;
@@ -76,7 +76,7 @@ void cmd_attack(void)
         return;
     }
     msg_print(": ");
-    uint8_t key = key_alias(key_idle());
+    uint8_t key = key_alias(twn_key_idle());
     uint8_t dx = 0;
     uint8_t dy = 0;
     switch (key) {
@@ -106,7 +106,7 @@ void cmd_attack(void)
     for (;;) {
         col += dx;
         row += dy;
-        c = cell_probe(col, row);
+        c = twn_cell_probe(col, row);
         if (c.code >= 0x16 && !c.open)
             break;
         if (--range == 0) {
@@ -162,7 +162,7 @@ void cmd_attack(void)
     player.exp += exp;
     if (player.exp > 9999)
         player.exp = 9999;
-    plot_glyph(col, row, GLYPH_BLANK);
+    twn_plot_glyph(col, row, GLYPH_BLANK);
 }
 
 /* ---- The townspeople's turn ---------------------------------------------- */
@@ -197,7 +197,7 @@ static void guard_combat(void)
     msg_print("~Attacked by guard!~");
     sfx_play(SFX_NOISE);
     uint8_t defense = ((uint8_t)player.stats[STAT_STA] >> 1) + player.ready_armour * 8 + 0x38;
-    idle_msg = true;
+    twn_idle_msg = true;
     if (rnd() < defense) {
         msg_print("Missed!");
         return;
@@ -241,12 +241,12 @@ static void guard_step(uint8_t slot)
     bool across = rnd() & 0x80;
     for (uint8_t tries = 0; tries < 2; tries++) {
         if (across) {
-            if (cell_probe(col, TOWN_MAP.npc_y[slot]).open) {
+            if (twn_cell_probe(col, TOWN_MAP.npc_y[slot]).open) {
                 row = TOWN_MAP.npc_y[slot];
                 move_npc(slot, col, row, GLYPH_GUARD);
             }
         } else {
-            if (cell_probe(TOWN_MAP.npc_x[slot], row).open) {
+            if (twn_cell_probe(TOWN_MAP.npc_x[slot], row).open) {
                 col = TOWN_MAP.npc_x[slot];
                 move_npc(slot, col, row, GLYPH_GUARD);
             }
@@ -262,7 +262,7 @@ static void guard_step(uint8_t slot)
 static void wander_bard(uint8_t slot)
 {
     struct pos to = rand_adj(slot);
-    struct cell c = cell_probe(to.col, to.row);
+    struct cell c = twn_cell_probe(to.col, to.row);
     if (c.open) {
         move_npc(slot, to.col, to.row, GLYPH_JESTER);
         return;
@@ -270,7 +270,7 @@ static void wander_bard(uint8_t slot)
     if (c.code != PLAYER_CODE) {
         if (rnd() < 40) {
             MON_CV = 23;
-            idle_msg = true;
+            twn_idle_msg = true;
             msg_print("~Iolo the Bard sings:~Ho eyoh he hum!");
         }
         return;
@@ -285,7 +285,7 @@ static void wander_bard(uint8_t slot)
     /* The weapons are gone whether or not the roll below says so. */
     if (rnd() < stolen) {
         MON_CV = 23;
-        idle_msg = true;
+        twn_idle_msg = true;
         msg_print("~Iolo stole something!");
     }
 }
@@ -295,7 +295,7 @@ static void wander_bard(uint8_t slot)
 static void wander_push(uint8_t slot)
 {
     struct pos to = rand_adj(slot);
-    struct cell c = cell_probe(to.col, to.row);
+    struct cell c = twn_cell_probe(to.col, to.row);
     if (!c.open || c.code == 0x6D)
         return;
     move_npc(slot, to.col, to.row, GLYPH_WENCH);

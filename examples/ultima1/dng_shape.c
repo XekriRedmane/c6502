@@ -312,7 +312,7 @@ static uint8_t shape_scale(int8_t v, uint8_t halvings)
     return (uint8_t)v;
 }
 
-void shape_draw(uint8_t shape, uint8_t halvings)
+void dng_shape_draw(uint8_t shape, uint8_t halvings)
 {
     const uint8_t *p = MON_SHAPES[shape];
     uint8_t base = DNG_GEOM[GEOM_SHAPE_Y + halvings];

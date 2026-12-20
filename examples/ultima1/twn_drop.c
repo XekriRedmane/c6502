@@ -65,7 +65,7 @@ void cap_coin(void)
 
 /* ---- The number reader ----------------------------------------------------- */
 
-uint16_t num_input(void)
+uint16_t twn_num_input(void)
 {
     uint16_t amount = 0;
     uint8_t digits = 0;
@@ -105,7 +105,7 @@ uint16_t num_input(void)
 static void drop_pence(void)
 {
     msg_print("~How much? ");
-    uint16_t amount = num_input();
+    uint16_t amount = twn_num_input();
     if (amount == 0)
         return;
     if (player.coin < amount) {
@@ -177,7 +177,7 @@ static uint8_t drop_pick(uint8_t count, const uint8_t *owned, const uint8_t *nam
         item = PICK_NONE;
         msg_print("none");
     }
-    map_draw();
+    twn_map_draw();
     return item;
 }
 
@@ -204,10 +204,10 @@ static void drop_armour(void)
 }
 
 /* The Drop command. Reads P, W, or A, echoes what it chose, and drops it. */
-void cmd_drop(void)
+void twn_cmd_drop(void)
 {
     msg_print(" Pence,Weapon,Armour: ");
-    uint8_t key = key_idle();
+    uint8_t key = twn_key_idle();
     MON_CH = 6;
     uint8_t sel = 3;
     while (sel != 0 && key != DROP_SEL[sel - 1])
@@ -256,7 +256,7 @@ static uint8_t rnd_bits2(void)
  * pistol. A thief is caught 38 times in
  * 256, anyone else 77 times in 256, and anyone already caught always.
  * Being caught sets aggro. */
-void cmd_steal(void)
+void twn_cmd_steal(void)
 {
     uint8_t counter = npc_at(ZP_PLR_X, ZP_PLR_Y).code;
     if (counter != 0x65 && counter != 0x67 && counter != 0x69) {

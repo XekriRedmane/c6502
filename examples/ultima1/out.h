@@ -86,11 +86,11 @@ void census(void);
 
 /* ---- out_combat.c ----------------------------------------------------- */
 
-void cmd_attack(void);
+void out_cmd_attack(void);
 /* Restarts the turn loop with out_main(), which skips the world's turn,
  * after an aim at nothing, a failed cast, or a miss. */
-void cmd_cast(void);
-void cmd_fire(void);
+void out_cmd_cast(void);
+void out_cmd_fire(void);
 /* Removes the record player.tgt_rec when it's a live monster, and
  * returns whether it did. */
 bool tgt_remove(void);
@@ -104,7 +104,7 @@ void cmd_xit(void);
  * the place there, and returns the cell code it named. For a place,
  * player.place is set to the place's index, or to $FF when no place is
  * listed at the player's cell. */
-uint8_t cmd_inform(void);
+uint8_t out_cmd_inform(void);
 /* Prints the name of the ridden transport. */
 void transport_name(void);
 /* Sets player_tile to the ridden transport's cell byte. A transport of

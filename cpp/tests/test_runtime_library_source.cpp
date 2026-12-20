@@ -1,8 +1,8 @@
 // Tests that link a program with no `--defsym` and read the executable.
-// They check which helpers a link takes from the runtime library, a
-// definition that takes a helper's place, the error for a helper with
-// no 6502 code, and a script that places no output section for the
-// helpers.
+// They check which helpers a link takes from the runtime library, an
+// assembled definition that takes a helper's place, the errors for a C
+// function with a helper's name and for a helper with no 6502 code, and
+// a script that places no output section for the helpers.
 #include <cstdint>
 #include <map>
 #include <optional>
@@ -114,28 +114,51 @@ TEST_CASE("runtime_library: a program that calls no helper links none") {
   CHECK_FALSE(has(file_symbols(*b.exe), kLibraryName));
 }
 
-TEST_CASE("runtime_library: a unit's definition of a helper's name takes precedence") {
-  // A unit that defines a helper's name gives the program that
-  // function, as a C toolchain prefers an object's definition to
+TEST_CASE("runtime_library: an assembled file's definition of a helper takes precedence") {
+  // An assembled file that defines a helper gives the program that
+  // routine, as a C toolchain prefers an object's definition to
   // libgcc's, and the library adds nothing.
   const suite::TempDir tmp;
   const std::string a = tmp.file("a.o");
   const std::string b = tmp.file("b.o");
-  std::string quotient = kDivide;
-  quotient.replace(quotient.find("int main"), 8, "int quotient");
-  REQUIRE(suite::compile_object(quotient, a) == 0);
-  REQUIRE(suite::compile_object("void sdivmod16(void) {}\n"
-                                "void udivmod16(void) {}\n"
-                                "int quotient(void);\n"
-                                "int main(void) { sdivmod16(); udivmod16();"
-                                " return quotient(); }\n",
-                                b) == 0);
+  REQUIRE(suite::compile_object(kDivide, a) == 0);
+  const std::string asm_file = tmp.file("divide.asm");
+  suite::write_file(asm_file, "sdivmod16:\n   RTS\nudivmod16:\n   RTS\n");
+  const auto assembled = suite::compile_main({"c6502", asm_file, "-c", "-o", b});
+  REQUIRE_MESSAGE(assembled.status == 0, assembled.err());
   const std::string out = tmp.file("prog");
   const auto o = link({a, b}, out);
   REQUIRE_MESSAGE(o.status == 0, o.err());
   const elf::ElfFile exe = elf::read(suite::read_file(out), out);
   CHECK_FALSE(has(file_symbols(exe), kLibraryName));
   CHECK(keys(own_helpers(exe)) == std::set<std::string>{"sdivmod16", "udivmod16"});
+}
+
+TEST_CASE("runtime_library: a C function with a helper's name is a link error") {
+  // The division's call of `sdivmod16` would reach the C function, which
+  // doesn't take its arguments in HARGS. A static function would catch
+  // its own unit's calls the same way. Its loop and its two calls keep
+  // -O from inlining it.
+  const suite::TempDir tmp;
+  const std::string a = tmp.file("a.o");
+  const std::string b = tmp.file("helpers.o");
+  REQUIRE(suite::compile_object(kDivide, a) == 0);
+  for (const std::string& storage : {"", "static "}) {
+    INFO("storage: " << storage);
+    REQUIRE(suite::compile_object(
+                storage +
+                    "int sdivmod16(int n) { int s = 0; for (int i = 0; i < n; ++i) s ^= i << 3;"
+                    " return s; }\n"
+                    "int g(int n) { return sdivmod16(n) + sdivmod16(n + 1); }\n",
+                b) == 0);
+    const auto o = link({a, b}, tmp.file("prog"));
+    CHECK(o.status == 1);
+    CHECK(suite::contains(o.err(),
+                          "link error: " + b +
+                              " defines a function `sdivmod16`, which has the name of the runtime "
+                              "helper `sdivmod16` that the compiler calls, so the compiled calls "
+                              "of the helper would reach the function. Rename the function"));
+  }
 }
 
 TEST_CASE("runtime_library: a helper with no 6502 code is a link error that names it") {

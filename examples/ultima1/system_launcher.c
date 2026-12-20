@@ -20,15 +20,16 @@
     Departures from the original:
 
     - The page-one helpers are in the section .text.page1, and the
-      file library is system_mlib.c. u1system.ld runs both where the original's copies run and loads
-      them in the file after the launcher, as the original's file
-      holds them, and sys_init and sys_install copy them with MON_MOVE
+      file library is system_mlib.c. ultima1.ld runs both where the
+      original's copies run and loads them in the file after the
+      launcher, as the original's file holds them, and sys_init and
+      sys_install copy them with MON_MOVE
       from the addresses the linker gives (__page1_load and
       __mlib_load) as the original copies them from PAGE1_SRC and
       MLIB_SRC.
     - LAUNCH_INTRO runs in page one. launch_intro doesn't fit there
       with the other helpers, so it's in the section .text.page1.over,
-      which u1system.ld places in the region over, where the program
+      which ultima1.ld places in the region over, where the program
       can't run.
     - SYS_INIT masks interrupts (SEI) and stores the interpreter's
       version bytes before it resets the 6502 stack. sys_init masks
@@ -48,7 +49,7 @@
 */
 #include "system.h"
 
-/* The ProDOS system file header, after the JMP at $2000. u1system.ld
+/* The ProDOS system file header, after the JMP at $2000. ultima1.ld
  * places the section .sys_header at $2003. */
 struct sys_header {
     uint8_t signature[2];      /* $EE $EE: the program takes a startup file */
@@ -70,7 +71,7 @@ struct sys_header sys_header [[c6502::section(".sys_header")]] = {
 static char prefix[65];
 
 /* The bounds of the page-one helpers and of the file library in the
- * file, and where each runs, from u1system.ld. */
+ * file, and where each runs, from ultima1.ld. */
 extern uint8_t __page1_load[], __page1_load_end[], __page1_start[];
 extern uint8_t __mlib_load[], __mlib_load_end[], __mlib_start[];
 
@@ -223,7 +224,7 @@ static void sys_install(void)
     sys_startup();
 }
 
-/* The entry point at $2000, which u1system.ld places with the section
+/* The entry point at $2000, which ultima1.ld places with the section
  * .sys_entry. The system file header follows it. */
 [[c6502::section(".sys_entry")]] void sys_entry(void)
 {

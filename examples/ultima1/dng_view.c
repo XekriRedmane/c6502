@@ -326,7 +326,7 @@ static void draw_open_cell(void)
         if (view_mon == 0 || kind == MON_CUBE || kind == MON_SEEKER) {
             win_text();
             msg_at(0, 23, "~Chest");
-            shape_draw(11, view_depth);
+            dng_shape_draw(11, view_depth);
         }
     }
 }
@@ -402,7 +402,7 @@ void dng_draw(void)
             else if (kind != MON_SEEKER)
                 str_nth_cap(STR_MONSTERS, kind);
             if (kind != MON_SEEKER) {
-                shape_draw(kind - 21, view_depth - 1);
+                dng_shape_draw(kind - 21, view_depth - 1);
                 if (kind != MON_CUBE && kind != MON_MIMIC)
                     view_blocked = true;
             }

@@ -30,8 +30,9 @@ This file holds what a change here has to keep.
   accesses such as `JMP ($C0xx)`, which the decoding leaves out, so
   switching to them would change the events that the game tests
   compare between the original and the C program.
-- The game tests run only where ZORK_DSK, LODE_RUNNER_DIR, and
-  ALI_BABA_DIR are set, and doctest reports them as skipped otherwise.
+- The game tests run only where ZORK_DSK, LODE_RUNNER_DIR,
+  ALI_BABA_DIR, and ULTIMA1_DIR are set, and doctest reports them as
+  skipped otherwise.
   Set them before checking a change to a machine (tests/CLAUDE.md
   gives the values on Robert's machine).
 - The runtime's addresses are the same for every layout, and the

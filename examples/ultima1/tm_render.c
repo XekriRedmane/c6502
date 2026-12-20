@@ -361,7 +361,7 @@ static void shape_step(uint8_t col, uint8_t row, const uint8_t *shape)
 
 /* Draws the shape that image starts with at screen byte col and
  * scanline row. Nothing in TM calls it. */
-void shape_draw(uint8_t image, uint8_t col, uint8_t row)
+void tm_shape_draw(uint8_t image, uint8_t col, uint8_t row)
 {
     shape_step(col, row, IMAGES + IMAGE_AT[image]);
 }

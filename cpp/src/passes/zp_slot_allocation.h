@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <optional>
 #include <set>
 #include <string>
@@ -25,7 +26,11 @@ inline constexpr asdl::Int kDefaultSpillEnd = 0x10000;
 // pool's caller-saved half when none is given (the linker gives the
 // whole pool). `fallback` is a zero-page range tried when the window has
 // no room, before the spill region. `shares` are the `SlotShare`s whose
-// slots get one address.
+// slots get one address. `apart`, when given, returns true for two
+// functions that may run at once although neither calls the other, and
+// such functions share no byte. They are functions in memory together
+// across the boundary of an `OVERLAY` member, whose callers the call
+// graph may not show.
 struct ZpAllocationOptions {
   Pool pool;
   asdl::Int spill_start = kDefaultSpillStart;
@@ -34,6 +39,7 @@ struct ZpAllocationOptions {
   std::optional<Range> window;
   std::optional<Range> fallback;
   std::vector<SlotShare> shares;
+  std::function<bool(const std::string&, const std::string&)> apart;
 };
 
 // Returns `abi` with the address of every `ZpLayout` slot symbol chosen

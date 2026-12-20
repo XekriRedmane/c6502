@@ -69,7 +69,10 @@ memory to the top do.
 `startup_lines` is code for `__zp_init`, which the boot code calls
 before `main`. It copies each `AT>` section from its load address to
 its run address and clears each `NOLOAD` section, using `DPTR` and the
-first four bytes of `HARGS`, which hold nothing yet then.
+first four bytes of `HARGS`, which hold nothing yet then. Given an
+`OVERLAY` member, it's code for the member's `__init_` routine that
+clears the member's own `NOLOAD` sections, with `HARGS`, which is
+caller-saved at the routine's call.
 
 The script's file patterns match an input's name after its last `/` or
 `\` with `fnmatch::fnmatchcase` (src/fnmatch.h), and so do its section
@@ -79,6 +82,7 @@ value past 64 bits, which the layout keeps them in.
 */
 #include "passes/link_layout.h"
 
+#include <algorithm>
 #include <map>
 #include <set>
 
@@ -332,6 +336,40 @@ std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
   layout_error(loops + " can't each lie in one page, wherever `" + first + "` goes. " + kPageRule);
 }
 
+// Throws when two output sections' bytes share an address, at their run
+// addresses or at the load addresses of two sections with `AT` or
+// `AT>`, unless they're in two members of one `OVERLAY`. `outputs` are
+// the sections of `script`, in its order.
+void check_overlaps(const link_script::Script& script,
+                    const std::vector<binutils::ld::OutputSection>& outputs) {
+  const std::vector<const link_script::OutputSection*> secs = script.output_sections();
+  const auto range = [](std::int64_t start, std::int64_t size) {
+    return address_text(start) + "-" + address_text(start + size - 1);
+  };
+  for (std::size_t i = 0; i < outputs.size(); ++i) {
+    for (std::size_t j = i + 1; j < outputs.size(); ++j) {
+      const binutils::ld::OutputSection& a = outputs[i];
+      const binutils::ld::OutputSection& b = outputs[j];
+      if (a.size == 0 || b.size == 0) continue;
+      if (link_script::exclusive(secs[i]->residence, secs[j]->residence)) continue;
+      const bool a_moved = secs[i]->at || secs[i]->load_region;
+      const bool b_moved = secs[j]->at || secs[j]->load_region;
+      const std::pair<std::int64_t, std::int64_t> starts[] = {{a.addr, b.addr},
+                                                              {a.load_addr, b.load_addr}};
+      for (std::size_t k = 0; k < 2; ++k) {
+        if (k == 1 && !(a_moved && b_moved)) continue;
+        const auto [x, y] = starts[k];
+        if (std::max(x, y) >= std::min(x + a.size, y + b.size)) continue;
+        layout_error(std::string("output sections ") + a.name + " (" + range(x, a.size) +
+                     ") and " + b.name + " (" + range(y, b.size) + ") overlap" +
+                     (k == 1 ? " at their load addresses" : "") +
+                     ". Only the sections of two members of one OVERLAY, which are never in "
+                     "memory together, may share addresses");
+      }
+    }
+  }
+}
+
 }  // namespace
 
 std::string address_text(asdl::Int n) {
@@ -501,7 +539,40 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
   OrderedMap<std::string, asdl::Int> cursor;
   for (const auto& [name, r] : script.regions) cursor.insert_or_assign(name, r.origin);
   std::optional<asdl::Int> prev_end;
+  // Each member of an `OVERLAY` starts from the regions' next free
+  // addresses as they were where the `OVERLAY` begins, and after it
+  // each region's next free address is the highest any member left.
+  struct Frame {
+    OrderedMap<std::string, asdl::Int> cursor;
+    std::optional<asdl::Int> prev_end;
+    OrderedMap<std::string, asdl::Int> highest;
+    std::optional<asdl::Int> highest_end;
+  };
+  std::vector<Frame> frames;
+  const auto fold = [&](Frame& f) {
+    for (const auto& [name, at] : cursor) {
+      const asdl::Int* h = f.highest.find(name);
+      if (h == nullptr || at > *h) f.highest.insert_or_assign(name, at);
+    }
+    if (prev_end && (!f.highest_end || *prev_end > *f.highest_end)) f.highest_end = prev_end;
+  };
   for (const link_script::Statement& stmt : script.statements) {
+    if (const auto* mark = std::get_if<link_script::OverlayMark>(&stmt)) {
+      using Kind = link_script::OverlayMark::Kind;
+      if (mark->kind == Kind::Begin) {
+        frames.push_back(Frame{cursor, prev_end, cursor, prev_end});
+      } else if (mark->kind == Kind::Member) {
+        fold(frames.back());
+        cursor = frames.back().cursor;
+        prev_end = frames.back().prev_end;
+      } else {
+        fold(frames.back());
+        cursor = frames.back().highest;
+        prev_end = frames.back().highest_end;
+        frames.pop_back();
+      }
+      continue;
+    }
     if (const auto* assign = std::get_if<link_script::Assign>(&stmt)) {
       if (assign->symbol == ".") layout_error("`.` can only be set inside a section");
       const std::int64_t v = to_i64(ev(assign->expr, prev_end));
@@ -682,6 +753,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     layout.padding += padding;
     prev_end = end;
   }
+  check_overlaps(script, layout.outputs);
   std::string unplaced;
   for (const Unit& unit : units) {
     for (const ItemMeta& it : unit.items) {
@@ -694,7 +766,23 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
   return layout;
 }
 
-std::vector<std::string> startup_lines(const link_script::Script& script) {
+std::optional<std::size_t> output_for(const link_script::Script& script, const std::string& path,
+                                      const std::string& section) {
+  const std::vector<const link_script::OutputSection*> secs = script.output_sections();
+  for (std::size_t k = 0; k < secs.size(); ++k) {
+    for (const link_script::Content& c : secs[k]->contents) {
+      const auto* in = std::get_if<link_script::Input>(&c);
+      if (in == nullptr || !fnmatch::fnmatchcase(file_name(path), in->file)) continue;
+      for (const std::string& p : in->patterns) {
+        if (fnmatch::fnmatchcase(section, p)) return k;
+      }
+    }
+  }
+  return std::nullopt;
+}
+
+std::vector<std::string> startup_lines(const link_script::Script& script,
+                                       const link_script::MemberRef* member) {
   using asm_emit::instr_line;
   std::vector<std::string> out;
   const auto add = [&](std::initializer_list<std::string> lines) {
@@ -703,8 +791,12 @@ std::vector<std::string> startup_lines(const link_script::Script& script) {
   const auto secs = script.output_sections();
   for (std::size_t k = 0; k < secs.size(); ++k) {
     const link_script::OutputSection& sec = *secs[k];
-    const bool relocated = sec.at.has_value() || sec.load_region.has_value();
+    const bool relocated = member == nullptr && (sec.at.has_value() || sec.load_region.has_value());
     if (!(relocated || sec.noload)) continue;
+    if (member == nullptr ? !sec.residence.empty()
+                          : sec.residence.empty() || sec.residence.back() != *member) {
+      continue;
+    }
     const std::string s = section_symbol(sec.name);
     const std::string size = size_symbol(s);
     const std::string n = std::to_string(k);

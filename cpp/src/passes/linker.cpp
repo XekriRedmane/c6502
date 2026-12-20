@@ -9,7 +9,7 @@
 //     `global_definitions` for the absolute names.
 //  3. `rename_locals`, with `rename_meta` inside it.
 //  4. `merge`, `validate_eligibility`, and `drop_unused_locals`.
-//  5. `merge_zp_objects`, `startup_lines` under a script,
+//  5. `merge_zp_objects`, `startup_lines` and `member_init_parts` under a script,
 //     `choose_layout`, and `place_zp_objects`.
 //  6. `link_shares`.
 //  7. `synthesize`, `allocate_zp_slots`, `allocate_function_locals`,
@@ -18,7 +18,8 @@
 //     when a name it reached in zero page lands above $FF.
 //  9. `ld::relax` on every section, `merge_identical`, and
 //     `make_split_tables`.
-// 10. The assembly of the linker's own code (`init_lines`, `__spill`,
+// 10. The assembly of the linker's own code (`init_lines` for `__zp_init`
+//     and for each OVERLAY member's `__init_` routine, `__spill`,
 //     and `data_lines` for a promoted object put back in the data
 //     segment).
 // 11. `jump_targets`, `lay_out`, the `Resolver`, and `output_symbols`.
@@ -31,6 +32,7 @@
 #include <initializer_list>
 #include <optional>
 #include <set>
+#include <unordered_map>
 #include <string>
 #include <vector>
 #include <utility>
@@ -44,6 +46,7 @@
 #include "passes/linker_metadata.h"
 #include "passes/linker_objects.h"
 #include "passes/optimization/pool.h"
+#include "passes/runtime_library.h"
 #include "passes/zp_globals.h"
 #include "passes/zp_local_allocation.h"
 #include "passes/zp_slot_allocation.h"
@@ -88,6 +91,28 @@ void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadat
   }
 }
 
+// Throws when a compiled unit defines a function, static or not, with
+// the name of a runtime helper. The helper's calls in that unit, and in
+// every unit when the function isn't static, would reach the function,
+// which takes its arguments where C puts them, and the helper's callers
+// put them elsewhere. An assembled file may define a helper, which then
+// replaces the library's. `compiled[i]` is whether `inputs[i]` was
+// compiled.
+void check_helper_names(const ld::Objects& inputs, const std::vector<bool>& compiled) {
+  const NameSet helpers = helper_names();
+  for (std::size_t i = 0; i < inputs.size(); ++i) {
+    if (!compiled[i]) continue;
+    for (const elf::SymbolPtr& s : inputs[i].second.symbols) {
+      if (s->section != nullptr && s->type == elf::STT_FUNC && helpers.contains(s->name)) {
+        throw link_error(inputs[i].first + " defines a function `" + s->name +
+                         "`, which has the name of the runtime helper `" + s->name +
+                         "` that the compiler calls, so the compiled calls of the helper would "
+                         "reach the function. Rename the function");
+      }
+    }
+  }
+}
+
 // Throws when one compiled unit was compiled with -O and another without
 // it. Without -O a unit calls every function on the soft stack, and
 // under -O it gives each function that qualifies zp_abi, from the
@@ -119,6 +144,154 @@ void check_one_convention(const ld::Objects& inputs, const std::vector<LinkMetad
 
 constexpr Int kSpillStandIn = 0xF000;
 constexpr const char* kSpill = "__spill";
+
+// Returns the `OVERLAY` members that hold each item of the objects, by
+// the item's name, for the items that `script` puts in a member.
+// `metas[k]` is the metadata of `objects[k]`.
+OrderedMap<std::string, link_script::Residence> item_residences(
+    const link_script::Script& script, const ld::Objects& objects,
+    const std::vector<LinkMetadata>& metas) {
+  OrderedMap<std::string, link_script::Residence> out;
+  const std::vector<const link_script::OutputSection*> secs = script.output_sections();
+  bool any = false;
+  for (const link_script::OutputSection* sec : secs) any = any || !sec->residence.empty();
+  if (!any) return out;
+  for (std::size_t k = 0; k < objects.size() && k < metas.size(); ++k) {
+    for (const ItemMeta& it : metas[k].items) {
+      const std::optional<std::size_t> at =
+          link_layout::output_for(script, objects[k].first, it.section);
+      if (at && !secs[*at]->residence.empty()) out.insert_or_assign(it.name, secs[*at]->residence);
+    }
+  }
+  return out;
+}
+
+// Returns the `OVERLAY` members that are in memory whenever a unit that
+// names each zero-page object runs, for the objects that some member
+// holds. A unit runs while any of its items is in memory, so the
+// members of a unit are those that hold all of its items, and those of
+// an object are the ones its units have in common.
+OrderedMap<std::string, link_script::Residence> zp_object_residences(
+    const link_script::Script& script, const ld::Objects& objects,
+    const std::vector<LinkMetadata>& metas) {
+  const std::vector<const link_script::OutputSection*> secs = script.output_sections();
+  OrderedMap<std::string, std::optional<link_script::Residence>> of_object;
+  for (std::size_t k = 0; k < objects.size() && k < metas.size(); ++k) {
+    std::optional<link_script::Residence> unit;
+    for (const ItemMeta& it : metas[k].items) {
+      const std::optional<std::size_t> at =
+          link_layout::output_for(script, objects[k].first, it.section);
+      const link_script::Residence r = at ? secs[*at]->residence : link_script::Residence{};
+      unit = unit ? link_script::common(*unit, r) : r;
+    }
+    if (!unit) continue;
+    for (const ZpObjectMeta& z : metas[k].zp_objects) {
+      std::optional<link_script::Residence>* seen = of_object.find(z.name);
+      if (seen == nullptr) {
+        of_object.insert_or_assign(z.name, unit);
+      } else {
+        *seen = link_script::common(**seen, *unit);
+      }
+    }
+  }
+  OrderedMap<std::string, link_script::Residence> out;
+  for (const auto& [name, r] : of_object) {
+    if (!r->empty()) out.insert_or_assign(name, *r);
+  }
+  return out;
+}
+
+// An `OVERLAY` member's `__init_` routine: its name, and the lines that
+// clear the member's NOLOAD sections (link_layout's `startup_lines`).
+struct MemberInit {
+  link_script::MemberRef member;
+  std::string function;
+  std::vector<std::string> startup;
+};
+
+// Returns the routine of each member of `script`'s `OVERLAY`s, in the
+// order the members begin. Throws for two members of one name, whose
+// routines would have one name.
+std::vector<MemberInit> member_init_parts(const link_script::Script& script) {
+  std::vector<MemberInit> out;
+  NameSet names;
+  for (const link_script::Statement& s : script.statements) {
+    const auto* mark = std::get_if<link_script::OverlayMark>(&s);
+    if (mark == nullptr || mark->kind != link_script::OverlayMark::Kind::Member) continue;
+    if (!names.insert(mark->member.name).second) {
+      throw link_error("two OVERLAY members are named `" + mark->member.name +
+                       "`, so their routines that set their initial values would both be `" +
+                       kMemberInitPrefix + mark->member.name + "`");
+    }
+    out.push_back(MemberInit{mark->member, kMemberInitPrefix + mark->member.name,
+                             link_layout::startup_lines(script, &mark->member)});
+  }
+  return out;
+}
+
+// Returns how a message names the `OVERLAY` members `r` stands for.
+std::string residence_text(const link_script::Residence& r) {
+  if (r.empty()) return "outside every OVERLAY";
+  std::string out = "in OVERLAY member `" + r.back().name + "`";
+  for (std::size_t i = r.size() - 1; i-- > 0;) out += " of member `" + r[i].name + "`";
+  return out;
+}
+
+// Throws when a section of the program refers to a symbol defined in a
+// section that may not be in memory with it: one in another member of
+// an `OVERLAY` that holds both, or one in a member that the referring
+// section is outside of. Also throws when `__spill`, whose bytes every
+// function may use, is in a member. `outputs` are the sections of
+// `script` in its order.
+void check_residence(const link_script::Script& script,
+                     const std::vector<ld::OutputSection>& outputs, const ld::Objects& objects,
+                     const ld::Definitions& definitions) {
+  const std::vector<const link_script::OutputSection*> secs = script.output_sections();
+  bool any = false;
+  for (const link_script::OutputSection* sec : secs) any = any || !sec->residence.empty();
+  if (!any) return;
+  std::unordered_map<const elf::Section*, std::size_t> output_of;
+  for (std::size_t i = 0; i < outputs.size(); ++i) {
+    for (const ld::Placed& p : outputs[i].parts) output_of.emplace(p.section.get(), i);
+  }
+  for (std::size_t i = 0; i < outputs.size(); ++i) {
+    const link_script::Residence& from = secs[i]->residence;
+    for (const ld::Placed& p : outputs[i].parts) {
+      const std::string& path = objects[static_cast<std::size_t>(p.unit)].first;
+      if (!from.empty()) {
+        for (const elf::SymbolPtr& s : objects[static_cast<std::size_t>(p.unit)].second.symbols) {
+          if (s->section == p.section && s->name == kSpill) {
+            throw link_error(std::string(kSpill) +
+                             ", which holds the zero-page bytes that don't fit in zero page "
+                             "for functions throughout the program, is in output section " +
+                             outputs[i].name + " " + residence_text(from) +
+                             ". Place it in a section outside every OVERLAY");
+          }
+        }
+      }
+      for (const elf::Reloc& r : p.section->relocs) {
+        const elf::Section* target = r.symbol->section.get();
+        if (target == nullptr) {
+          const auto* def = definitions.defs.find(r.symbol->name);
+          if (def == nullptr) continue;
+          target = def->second->section.get();
+        }
+        const auto it = output_of.find(target);
+        if (it == output_of.end()) continue;
+        const link_script::Residence& to = secs[it->second]->residence;
+        if (link_script::resident_with(from, to)) continue;
+        const std::string why =
+            link_script::exclusive(from, to)
+                ? "The two members are never in memory together"
+                : "Code " + residence_text(from) + " can't assume that the member is loaded";
+        throw link_error(path + " refers to `" + r.symbol->name + "` from output section " +
+                         outputs[i].name + " " + residence_text(from) + ", and output section " +
+                         outputs[it->second].name + ", which holds `" + r.symbol->name +
+                         "`, is " + residence_text(to) + ". " + why);
+      }
+    }
+  }
+}
 
 bool is_runtime_name(const std::string& name) {
   return name == "SSP" || name == "FP" || name == "HARGS" || name == "DPTR";
@@ -170,6 +343,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   }
   check_one_convention(inputs, metas, compiled);
   check_stack_resets(inputs, metas);
+  check_helper_names(inputs, compiled);
   if (std::optional<Library> library = runtime_library(objects, defsyms)) {
     objects.push_back(std::move(library->object));
     metas.push_back(std::move(library->meta));
@@ -183,6 +357,10 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   const ZpObjects zp_objects = merge_zp_objects(metas);
   std::vector<std::string> startup;
   if (script) startup = link_layout::startup_lines(*script);
+  std::vector<MemberInit> member_inits;
+  if (script) member_inits = member_init_parts(*script);
+  const bool clears = std::any_of(member_inits.begin(), member_inits.end(),
+                                  [](const MemberInit& m) { return !m.startup.empty(); });
   std::set<Int> param_bytes;
   for (const LinkMetadata& m : metas) {
     for (const FunctionMeta& r : m.defs) {
@@ -197,9 +375,21 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     }
   }
   const LayoutDict layout =
-      choose_layout(metas, zp_objects, startup.empty() ? 0 : 4, param_bytes);
+      choose_layout(metas, zp_objects, startup.empty() && !clears ? 0 : 4, param_bytes);
+  const OrderedMap<std::string, link_script::Residence> zp_residences =
+      script ? zp_object_residences(*script, objects, metas)
+             : OrderedMap<std::string, link_script::Residence>{};
+  ZpMayShare zp_may_share;
+  if (!zp_residences.empty()) {
+    zp_may_share = [&zp_residences](const std::string& a, const std::string& b) {
+      const link_script::Residence* ra = zp_residences.find(a);
+      const link_script::Residence* rb = zp_residences.find(b);
+      return ra != nullptr && rb != nullptr && link_script::exclusive(*ra, *rb);
+    };
+  }
+  const NameSet pointers = pointer_names(objects);
   const auto [zp_addrs, demoted] =
-      place_zp_objects(zp_objects, layout, param_bytes, pointer_names(objects));
+      place_zp_objects(zp_objects, layout, param_bytes, pointers, zp_may_share);
   std::set<Int> zp_bytes = param_bytes;
   for (const auto& [name, addr] : zp_addrs) {
     const Int size = zp_objects.at(name).at(0).size;
@@ -246,6 +436,18 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   options.reserved = zp_bytes;
   for (Int b : runtime_bytes(layout)) options.reserved.insert(b);
   options.shares = merged.shares;
+  const OrderedMap<std::string, link_script::Residence> residences =
+      script ? item_residences(*script, objects, metas) : OrderedMap<std::string, link_script::Residence>{};
+  if (!residences.empty()) {
+    options.apart = [&residences](const std::string& a, const std::string& b) {
+      static const link_script::Residence outside;
+      const link_script::Residence* ra = residences.find(a);
+      const link_script::Residence* rb = residences.find(b);
+      const link_script::Residence& x = ra == nullptr ? outside : *ra;
+      const link_script::Residence& y = rb == nullptr ? outside : *rb;
+      return x != y && !link_script::exclusive(x, y);
+    };
+  }
   if (script) {
     options.spill_start = kSpillStandIn;
     options.spill_end = 0x10000;
@@ -301,10 +503,73 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     }
   }
 
-  merge_identical(objects, metas);
+  ItemResidence item_residence;
+  if (!residences.empty()) {
+    item_residence = [&](std::size_t k, const ItemMeta& it) {
+      const std::optional<std::size_t> at =
+          link_layout::output_for(*script, objects[k].first, it.section);
+      return at ? script->output_sections()[*at]->residence : link_script::Residence{};
+    };
+  }
+  merge_identical(objects, metas, item_residence);
   make_split_tables(objects, metas);
 
-  std::vector<std::string> own_lines = init_lines(merged.zp_objects, startup);
+  // A member's zero-page objects may share bytes with another member's,
+  // so `__zp_init` writes none of them, as it copies none of a member's
+  // sections. The `__init_` routine of the innermost member that holds
+  // every unit naming an object writes it, each time the member starts.
+  std::vector<ZpObjectMeta> initialized;
+  OrderedMap<std::string, std::vector<ZpObjectMeta>> member_objects;
+  for (const ZpObjectMeta& z : merged.zp_objects) {
+    const link_script::Residence* r = zp_residences.find(z.name);
+    if (r == nullptr) {
+      initialized.push_back(z);
+    } else if (z.defined && !z.init.empty()) {
+      member_objects[r->back().name].push_back(z);
+    }
+  }
+  std::vector<std::string> own_lines = init_lines(initialized, startup);
+  // Each routine goes in a section `.text.<routine>` of an object of its
+  // own with the path of the first unit that names it, so that a script
+  // pattern for that unit's `.text.*` puts the routine with its caller,
+  // and a pattern that names the section can put it elsewhere. A member
+  // with nothing to set gets a routine only when some unit names it.
+  std::vector<std::pair<std::size_t, std::vector<std::string>>> routine_lines;
+  for (const MemberInit& m : member_inits) {
+    std::optional<std::size_t> caller;
+    for (std::size_t k = 0; k < objects.size() && !caller; ++k) {
+      for (const elf::SectionPtr& s : objects[k].second.sections) {
+        if (std::any_of(s->relocs.begin(), s->relocs.end(),
+                        [&](const elf::Reloc& r) { return r.symbol->name == m.function; })) {
+          caller = k;
+          break;
+        }
+      }
+    }
+    static const std::vector<ZpObjectMeta> none;
+    const std::vector<ZpObjectMeta>* objs = member_objects.find(m.member.name);
+    if (objs == nullptr) objs = &none;
+    if (!caller) {
+      if (objs->empty() && m.startup.empty()) continue;
+      std::string what;
+      for (const ZpObjectMeta& z : *objs) what += (what.empty() ? "`" : ", `") + z.name + "`";
+      what = what.empty() ? "NOLOAD sections"
+                          : "zero-page objects with initial values (" + what + ")" +
+                                (m.startup.empty() ? "" : " and NOLOAD sections");
+      throw link_error("OVERLAY member `" + m.member.name + "` has " + what +
+                       ", which loading the member doesn't set, and no unit calls `" + m.function +
+                       "`, the routine the linker writes to set them. Call it where the member "
+                       "starts");
+    }
+    std::vector<std::string> lines{"; @zp-link-meta-begin",
+                                   "; item " + m.function + " section=.text." + m.function +
+                                       " local=false zero=false",
+                                   "; @zp-link-meta-end"};
+    for (std::string& line : init_lines(*objs, m.startup, m.function, true)) {
+      lines.push_back(std::move(line));
+    }
+    routine_lines.emplace_back(*caller, std::move(lines));
+  }
   Int spill_size = 0;
   for (const auto& [_, offset] : spilled) spill_size = std::max(spill_size, offset + 1);
   if (spill_size != 0) {
@@ -312,45 +577,66 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     own_lines.push_back(std::string(kSpill) + ":");
     own_lines.push_back(asm_emit::instr_line("DS.B", asdl::int_to_string(spill_size)));
   }
+  // A demoted object of a member goes in an object of its own with the
+  // path of the unit that defines it, so that the script's pattern for
+  // that unit puts it in the member. Every other one goes in the
+  // linker's own code.
+  OrderedMap<std::size_t, std::vector<std::string>> unit_lines;
   for (const std::string& name : demoted) {
     const ZpObjectMeta* record = nullptr;
-    for (const ZpObjectMeta& r : zp_objects.at(name)) {
-      if (r.defined) {
-        record = &r;
-        break;
+    std::optional<std::size_t> definer;
+    for (std::size_t k = 0; k < metas.size() && !record; ++k) {
+      for (const ZpObjectMeta& r : metas[k].zp_objects) {
+        if (r.name == name && r.defined) {
+          record = &r;
+          definer = k;
+          break;
+        }
       }
     }
     if (record == nullptr) {
       throw InternalError("the demoted object `" + name + "` has no definition");
     }
-    own_lines.push_back("");
-    for (std::string& line : data_lines(*record)) own_lines.push_back(std::move(line));
+    std::vector<std::string>& lines =
+        zp_residences.contains(name) ? unit_lines[*definer] : own_lines;
+    lines.push_back("");
+    for (std::string& line : data_lines(*record)) lines.push_back(std::move(line));
   }
   std::vector<link_layout::Unit> units;
   for (std::size_t k = 0; k < objects.size() && k < metas.size(); ++k) {
     units.push_back(unit(static_cast<int>(k), objects[k].first, objects[k].second, metas[k].items,
                          metas[k].keeps));
   }
-  if (!own_lines.empty()) {
+  binutils::assembler::LinkSymbols link_symbols;
+  {
+    SymbolAddrs table = runtime;
+    for (const auto& [name, v] : zp_addrs) table.insert_or_assign(name, v);
+    for (const auto& [name, v] : table) link_symbols.emplace_back(name, v);
+  }
+  // Adds the object assembled from `lines` as one more unit at `path`.
+  const auto add_unit = [&](const std::vector<std::string>& lines, const std::string& path) {
     std::string text;
-    for (const std::string& line : own_lines) text += line + "\n";
-    binutils::assembler::LinkSymbols link_symbols;
-    {
-      SymbolAddrs table = runtime;
-      for (const auto& [name, v] : zp_addrs) table.insert_or_assign(name, v);
-      for (const auto& [name, v] : table) link_symbols.emplace_back(name, v);
-    }
-    elf::ElfFile own;
+    for (const std::string& line : lines) text += line + "\n";
+    elf::ElfFile obj;
     try {
-      own = binutils::assembler::assemble(text, "the linker", &link_symbols);
+      obj = binutils::assembler::assemble(text, path, &link_symbols);
     } catch (const CompileError& e) {
       if (e.python_type() != "AssemblerError") throw;
       throw link_error(std::string("the linker's own code: ") + e.what());
     }
-    const std::vector<ItemMeta> own_items = object_items(LinkMetadata{}, own, "the linker");
-    objects.emplace_back("the linker", own);
-    units.push_back(unit(static_cast<int>(units.size()), "the linker", own, own_items));
+    const std::vector<ItemMeta> items = object_items(LinkMetadata{}, obj, path);
+    objects.emplace_back(path, obj);
+    units.push_back(unit(static_cast<int>(units.size()), path, obj, items));
+  };
+  for (const auto& [k, lines] : unit_lines) {
+    const std::string path = objects[k].first;
+    add_unit(lines, path);
   }
+  for (const auto& [k, lines] : routine_lines) {
+    const std::string path = objects[k].first;
+    add_unit(lines, path);
+  }
+  if (!own_lines.empty()) add_unit(own_lines, "the linker");
 
   ld::Names placed = to_names(placed_names);
   JumpTargets jumps = jump_targets(objects);
@@ -406,6 +692,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     for (const auto& [name, v] : *table) extra.insert_or_assign(name, v);
   }
   const ld::Resolver resolver(objects, parts, std::move(extra));
+  if (script) check_residence(*script, placement.outputs, objects, resolver.definitions());
   const std::vector<ld::OutputSymbol> symbols = output_symbols(
       objects, placement.outputs, addr_of, placed, zp_objects, placement.symbols, defsyms);
   std::int64_t entry = 0;

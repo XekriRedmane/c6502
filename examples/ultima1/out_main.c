@@ -12,7 +12,7 @@
     - OUT_MAIN resets the 6502 stack (LDX #$FF; TXS) on every lap, so
       that a command can leave with JMP OUT_MAIN from any depth. Here
       out_main() resets the stack only at its entry, and its laps are a
-      loop. cmd_cast() calls out_main() where CMD_CAST jumps back to
+      loop. out_cmd_cast() calls out_main() where CMD_CAST jumps back to
       OUT_MAIN, which skips the world's turn.
     - OUT_MAIN dispatches a command through a JSR whose operand it
       copies from CMD_TBL. Here the dispatch is a switch, and CMD_TBL
@@ -43,6 +43,7 @@ static void resurrect(void);
  * is resurrected first. */
 [[noreturn, c6502::section(".entry")]] void out_entry(void)
 {
+    __init_out();
     ZP_PLR_X = player.out_x;
     ZP_PLR_Y = player.out_y;
     /* Double-buffering is back on, drawing first on page 2. */
@@ -99,22 +100,22 @@ static void dispatch(uint8_t cmd)
         sound_toggle();
         break;
     case CMD_ATTACK:
-        cmd_attack();
+        out_cmd_attack();
         break;
     case CMD_BOARD:
         cmd_board();
         break;
     case CMD_CAST:
-        cmd_cast();
+        out_cmd_cast();
         break;
     case CMD_ENTER:
         cmd_enter();
         break;
     case CMD_FIRE:
-        cmd_fire();
+        out_cmd_fire();
         break;
     case CMD_INFORM:
-        cmd_inform();
+        out_cmd_inform();
         break;
     case CMD_NOISE:
         sfx_toggle();

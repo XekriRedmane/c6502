@@ -96,7 +96,7 @@ enum : uint8_t {
     GLYPH_WENCH = 0x5F,
 };
 
-/* What npc_at() and cell_probe() find at a cell. open is true when
+/* What npc_at() and twn_cell_probe() find at a cell. open is true when
  * the cell can be walked onto, and then code is the cell's code. When
  * open is false, code is the code of a cell that's in the way, $60 for
  * a cell off the map, NPC_CODE + the kind of a person standing there
@@ -120,7 +120,7 @@ extern bool aggro;
 extern uint8_t map_index;
 /* Set when someone spoke during town_tick(), so that the idle loop
  * starts a new prompt line. */
-extern bool idle_msg;
+extern bool twn_idle_msg;
 /* The number of drinks bought in this visit. */
 extern uint8_t pub_visits;
 
@@ -133,7 +133,7 @@ extern uint8_t STR_NPCS[37];
 
 /* Polls the keyboard with key_get() up to 128 times and returns the
  * first key, or 0 when none came. */
-uint8_t key_idle(void);
+uint8_t twn_key_idle(void);
 /* Scrolls the text window and leaves for the outdoors as dead, with
  * respawn(). */
 [[noreturn]] void twn_death(void);
@@ -141,18 +141,18 @@ uint8_t key_idle(void);
 void cmd_pass(void);
 /* Draws the whole map, then the player and the townspeople, and
  * leaves the message window selected. */
-void map_draw(void);
+void twn_map_draw(void);
 /* Draws glyph glyph at column col and row row of the map, and leaves
  * the message window selected. */
-void plot_glyph(uint8_t col, uint8_t row, uint8_t glyph);
+void twn_plot_glyph(uint8_t col, uint8_t row, uint8_t glyph);
 /* Each returns what's at column col and row row of the map (see struct
- * cell). cell_probe() also finds the player in the way. */
+ * cell). twn_cell_probe() also finds the player in the way. */
 struct cell npc_at(uint8_t col, uint8_t row);
-struct cell cell_probe(uint8_t col, uint8_t row);
+struct cell twn_cell_probe(uint8_t col, uint8_t row);
 
 /* ---- twn_combat.c ------------------------------------------------------- */
 
-void cmd_attack(void);
+void twn_cmd_attack(void);
 /* Gives every townsperson a turn. */
 void town_tick(void);
 /* Returns the distance from the person in slot slot to the player,
@@ -161,18 +161,18 @@ uint8_t npc_dist(uint8_t slot);
 
 /* ---- twn_drop.c ------------------------------------------------------------ */
 
-void cmd_drop(void);
-void cmd_steal(void);
+void twn_cmd_drop(void);
+void twn_cmd_steal(void);
 /* Reads a number of up to four digits, echoing it, and returns it.
  * Return ends it early, and backspace or Delete takes back a digit. */
-uint16_t num_input(void);
+uint16_t twn_num_input(void);
 /* Each limits its value to 9,999. */
 void cap_food(void);
 void cap_coin(void);
 
 /* ---- twn_shops.c ----------------------------------------------------------- */
 
-void cmd_transact(void);
+void twn_cmd_transact(void);
 /* Prints an item's line of a shop's list at the cursor, "c) Mace - 9",
  * and starts a new line at column 1. */
 void print_ware(uint8_t item, const uint8_t *names, uint16_t price);
@@ -208,7 +208,7 @@ uint16_t price_transport(uint8_t item);
 extern const uint8_t ITEM_COST[16];
 /* Clears rows 7-14, the popup's message rows, and puts the cursor on
  * row 10. */
-void clear_msgs(void);
+void twn_clear_msgs(void);
 /* Empties the keyboard, waits up to 24 vdelay(0)s for a key, and
  * empties the keyboard again. */
 void flush_keys(void);

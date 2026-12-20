@@ -330,6 +330,7 @@ static void inform_cmd(void)
  * for the view. */
 [[noreturn, c6502::section(".entry")]] void dng_entry(void)
 {
+    __init_dng();
     dir_str_ptr = DIR_STRS;
     dng_x = 1;
     dng_y = 1;

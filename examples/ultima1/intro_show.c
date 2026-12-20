@@ -163,6 +163,7 @@ static uint8_t score_pos;
 /* Builds the artwork by running MAKE.INDATA, trying again until it
  * loads, seeds ZP_RAND, and runs the show. */
 [[noreturn, c6502::section(".entry")]] void intro_cold(void) {
+    __init_intro();
     INTRO_FLAG = 0;
     while (mlib_brun("MAKE.INDATA") != 0) {
     }

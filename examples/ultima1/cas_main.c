@@ -34,7 +34,7 @@
       the castles hold (0-5), and cell_at() returns the cell closed.
       CELL_PROBE returns the map's byte for an open cell, which is what
       cell_at() returns for one.
-    - The entry is cas_entry(), in the section .entry, which cas.ld
+    - The entry is cas_entry(), in the section .entry, which ultima1.ld
       places at $8956, because engine.h declares overlay_entry() at
       that address for the engine's calls.
 */
@@ -44,7 +44,7 @@ uint8_t castle_idx;
 uint8_t king_reject;
 uint8_t key_kind;
 uint8_t store_permit;
-uint8_t idle_msg;
+uint8_t cas_idle_msg;
 uint8_t hit_slot;
 
 /* The eight Princesses, by castle_idx, each padded with spaces in front
@@ -80,23 +80,23 @@ static void dispatch(uint8_t cmd)
     case CMD_WEST: cmd_move(-1, 0); break;
     case CMD_PASS: cmd_pass(); break;
     case CMD_ACCEL: sound_toggle(); break;
-    case CMD_ATTACK: cmd_attack(); break;
-    case CMD_CAST: cmd_cast(); break;
-    case CMD_DROP: cmd_drop(); break;
+    case CMD_ATTACK: cas_cmd_attack(); break;
+    case CMD_CAST: cas_cmd_cast(); break;
+    case CMD_DROP: cas_cmd_drop(); break;
     case CMD_GET: cmd_get(); break;
-    case CMD_INFORM: cmd_inform(); break;
+    case CMD_INFORM: cas_cmd_inform(); break;
     case CMD_NOISE: sfx_toggle(); break;
     case CMD_QUIT: cmd_quit(); break;
     case CMD_READY: cmd_ready(); break;
-    case CMD_STEAL: cmd_steal(); break;
-    case CMD_TRANSACT: cmd_transact(); break;
+    case CMD_STEAL: cas_cmd_steal(); break;
+    case CMD_TRANSACT: cas_cmd_transact(); break;
     case CMD_UNLOCK: cmd_unlock(); break;
-    case CMD_ZTATS: cmd_ztats(); break;
+    case CMD_ZTATS: cas_cmd_ztats(); break;
     default: query_mark(); break;
     }
 }
 
-uint8_t key_idle(void)
+uint8_t cas_key_idle(void)
 {
     for (uint8_t i = 128; i != 0; i--) {
         uint8_t key = key_get();
@@ -117,20 +117,20 @@ static uint8_t map_prompt(void)
         char_out(0x0E);
         for (;;) {
             stats_values();
-            uint8_t key = key_idle();
+            uint8_t key = cas_key_idle();
             if (key != 0) {
                 struct command c = get_command(key);
                 if (!c.none)
                     return c.cmd;
                 break;
             }
-            idle_msg = 0;
+            cas_idle_msg = 0;
             cursor_col1();
             font_draw(' ');
             castle_tick();
             tick(1, 0x10, true);
             sfx_drain();
-            if (idle_msg != 0)
+            if (cas_idle_msg != 0)
                 break;
             MON_CV = 23;
             cursor_col1();
@@ -146,6 +146,7 @@ void cas_death(void)
 
 [[noreturn, c6502::section(".entry")]] void cas_entry(void)
 {
+    __init_cas();
     ZP_PLR_Y = 9;
     ZP_PLR_X = 0;
     king_reject = 0;
@@ -171,7 +172,7 @@ void cas_death(void)
         disk_prompt(DISK_ULTIMA);
     }
     CASTLE_MAP = *TCMAPS_DIR[record];
-    map_draw();
+    cas_map_draw();
     for (;;) {
         if (player.stats[STAT_HITS] == 0 || player.food == 0)
             cas_death();
@@ -188,15 +189,15 @@ static void move_step(int8_t dx, int8_t dy)
 {
     uint8_t tx = ZP_PLR_X + dx;
     uint8_t ty = ZP_PLR_Y + dy;
-    if (!cell_probe(tx, ty).open) {
+    if (!cas_cell_probe(tx, ty).open) {
         sfx_play(SFX_TICK);
         cursor_col1();
         msg_print("Blocked");
     } else {
-        plot_glyph(ZP_PLR_X, ZP_PLR_Y, GLYPH_BLANK);
+        cas_plot_glyph(ZP_PLR_X, ZP_PLR_Y, GLYPH_BLANK);
         ZP_PLR_X = tx;
         ZP_PLR_Y = ty;
-        plot_glyph(tx, ty, GLYPH_PLAYER);
+        cas_plot_glyph(tx, ty, GLYPH_PLAYER);
     }
     tick(1, 0x10, true);
     sfx_drain();
@@ -222,7 +223,7 @@ static void move_step(int8_t dx, int8_t dy)
                   "   and that there is a time~ machine far to the northwest!");
         player.tm_reveal = 1;
     }
-    clear_msgs();
+    cas_clear_msgs();
     exit_to_out();
 }
 
@@ -248,7 +249,7 @@ static void cmd_pass(void)
 
 /* ---- The map --------------------------------------------------------------- */
 
-void cmd_inform(void)
+void cas_cmd_inform(void)
 {
     text_scroll();
     str_nth(STR_PLACES, player.place);
@@ -266,7 +267,7 @@ static void font_swap(void)
     }
 }
 
-void map_draw(void)
+void cas_map_draw(void)
 {
     win_view();
     font_swap();
@@ -296,7 +297,7 @@ void map_draw(void)
     win_text();
 }
 
-void plot_glyph(uint8_t x, uint8_t y, uint8_t g)
+void cas_plot_glyph(uint8_t x, uint8_t y, uint8_t g)
 {
     win_view();
     MON_CH = x;
@@ -305,7 +306,7 @@ void plot_glyph(uint8_t x, uint8_t y, uint8_t g)
     win_text();
 }
 
-struct cell cell_probe(uint8_t x, uint8_t y)
+struct cell cas_cell_probe(uint8_t x, uint8_t y)
 {
     struct cell c = cell_at(x, y);
     if (c.open && ZP_PLR_X == x && ZP_PLR_Y == y)

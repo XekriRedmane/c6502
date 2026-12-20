@@ -1,11 +1,14 @@
 #include "sim/games.h"
 
+#include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
 #include <sstream>
 #include <stdexcept>
 
+#include "binutils/objcopy.h"
 #include "sim/harness.h"
 
 namespace c6502::sim::games {
@@ -418,6 +421,351 @@ std::unique_ptr<ali_baba::Machine> ali_baba_program(AliBabaFiles& files, const b
   options.clear = ali_baba::link_regions(linker_script);
   return ali_baba::program_machine(files.main_bin, exe, files.disk, script.keys, script.swaps, files.disks(script),
                                    options);
+}
+
+namespace {
+
+// Returns `count` copies of `word`, each followed by a space.
+std::string repeat(std::string_view word, int count) {
+  std::string out;
+  for (int i = 0; i < count; ++i) {
+    out += word;
+    out += ' ';
+  }
+  return out;
+}
+
+// The keys of the script "new". At the title, SPC loads the game and A
+// creates a character. Ten right arrows on each of the first three
+// attributes raise Strength, Agility, and Stamina to 20, a slash after
+// each moves down to the next, and SPC ends the point-buy. The character
+// is a human (A), male (A), fighter (A) named ROBERT, saved with Y. B
+// continues the saved game outdoors at (39,33) on the first continent.
+// One step north and ten west put the player on the town at
+// (29,32), and E enters Britain. Inside, the player walks three steps
+// north and two west.
+std::string new_game_keys() {
+  std::string keys = "100:SPC 300:A ";
+  for (int attribute = 0; attribute < 3; ++attribute) keys += repeat("30:$15", 10) + "30:/ ";
+  keys += "50:SPC 100:A 100:A 100:A 100:R 20:O 20:B 20:E 20:R 20:T 20:RET 100:Y ";
+  keys += "100:B 200:$0B " + repeat("60:$08", 10) + "60:E ";
+  keys += "300:$0B 60:$0B 60:$0B 60:$08 60:$08";
+  return keys;
+}
+
+// The arrow keys, which move the player one cell outdoors and in a town
+// or castle. In a dungeon, up steps forward, down turns around, and
+// left and right turn. In space, up thrusts, down fires the retros, and
+// left and right turn the craft.
+constexpr std::string_view kUp = "$0B";
+constexpr std::string_view kDown = "$0A";
+constexpr std::string_view kLeft = "$08";
+constexpr std::string_view kRight = "$15";
+
+// Returns `count` presses of `key`, each 60 KBD reads after the last.
+std::string steps(std::string_view key, int count) {
+  return repeat("60:" + std::string(key), count);
+}
+
+// The keys that continue the saved game. SPC at the title loads it, B
+// continues it, and SPC closes the message after the load. The player
+// is then outdoors where the save puts them.
+constexpr std::string_view kContinue = "100:SPC 300:B 300:SPC ";
+
+// The keys of the script "towns", which start outdoors at (32,32) on
+// the first continent with the shipped player block. Three steps west
+// and E enter Britain at (29,32). In the town the player walks to the
+// food shop and buys 5 packs (T, B, 5, RET), walks to the pub and buys
+// a drink (T, B), and leaves by the town's south edge. Outdoors, one
+// step north and one east reach Lord British's castle at (30,31), and
+// E enters it. The player walks to the king, pays him 100 pence for
+// 150 hits (T, P, 100, RET), and then walks to a guard and attacks
+// north (A, up).
+std::string towns_keys() {
+  std::string keys(kContinue);
+  keys += steps(kLeft, 3) + "60:E 400:SPC ";
+  keys += steps(kUp, 7) + steps(kRight, 3) + steps(kDown, 1) + steps(kRight, 1);
+  keys += "60:T 100:B 100:5 60:RET ";
+  keys += steps(kLeft, 1) + steps(kUp, 1) + steps(kLeft, 3) + steps(kUp, 3) + steps(kRight, 9) +
+          steps(kDown, 1) + steps(kRight, 2) + steps(kUp, 3);
+  keys += "60:T 100:B 300:SPC ";
+  keys += steps(kDown, 3) + steps(kLeft, 2) + steps(kUp, 1) + steps(kLeft, 9) + steps(kDown, 11);
+  keys += steps(kUp, 1) + steps(kRight, 1) + "60:E 400:SPC ";
+  keys += steps(kRight, 2) + steps(kUp, 4) + steps(kRight, 9) + steps(kDown, 3) + steps(kRight, 19) +
+          steps(kUp, 3) + steps(kRight, 1);
+  keys += "60:T 100:P 100:1 60:0 60:0 60:RET 300:SPC ";
+  keys += steps(kLeft, 1) + steps(kDown, 3) + steps(kLeft, 5);
+  keys += "60:A 60:" + std::string(kUp);
+  return keys;
+}
+
+// The keys of the script "dungeon", whose save puts the player on the
+// entrance of the Mines of Mt. Drash at (49,22). E enters level 1. The
+// player turns around, walks four steps, turns right and walks four,
+// and turns left and walks four, into a room with a ladder, where a
+// thief attacks. Then the player turns around and attacks six times at
+// the empty cell ahead.
+std::string dungeon_keys() {
+  std::string keys(kContinue);
+  keys += "60:E 600:SPC ";
+  keys += steps(kDown, 1) + steps(kUp, 4) + steps(kRight, 1) + steps(kUp, 4) + steps(kLeft, 1) + steps(kUp, 4);
+  keys += steps(kDown, 1) + repeat("60:A", 6);
+  return keys;
+}
+
+// The keys of the script "space", whose save parks a shuttle one cell
+// west of the player. One step west and B board it, and SPC after the
+// countdown lifts off. In space, I scans the sector and SPC closes the
+// scan. V opens the front view, where F fires twice, 3 sets the speed,
+// and F fires twice more, and V closes it. Then the craft turns right
+// twice, and H tries a hyperjump, which only the front view allows.
+std::string space_keys() {
+  std::string keys(kContinue);
+  keys += "60:" + std::string(kLeft) + " 60:B 600:SPC ";
+  keys += "60:I 200:SPC 60:V 100:F 100:F 60:3 100:F 100:F 60:V ";
+  keys += steps(kRight, 2) + "60:H";
+  return keys;
+}
+
+// The keys of the script "tm", whose save parks a time machine one cell
+// west of the player and gives them the four gems. One step west and B
+// board it, and five SPCs page through the journey to Mondain's
+// chamber. There the player walks, attacks north twice, and walks
+// again while Mondain casts at them.
+std::string tm_keys() {
+  std::string keys(kContinue);
+  keys += "60:" + std::string(kLeft) + " 60:B 600:SPC 600:SPC 300:SPC 600:SPC 600:SPC ";
+  keys += steps(kUp, 2) + steps(kRight, 1) + steps(kUp, 1);
+  keys += "60:A 60:" + std::string(kUp) + " 60:A 60:" + std::string(kUp) + " ";
+  keys += steps(kLeft, 2);
+  return keys;
+}
+
+// The offsets of the fields of the player block (struct player_block in
+// examples/ultima1/engine.h) that the scripts' saves change.
+constexpr std::size_t kOutX = 6;
+constexpr std::size_t kOwnedGems = 8;
+constexpr std::size_t kObjCount = 137;
+constexpr std::size_t kObjX = 138;
+constexpr std::size_t kObjYc = 218;
+constexpr std::size_t kObjTile = 298;
+constexpr std::size_t kObjUnder = 378;
+
+// Returns the edits that make the save's one object record a craft
+// whose map cell is `cell`, at (31,32) on the first continent, one cell
+// west of where the shipped block puts the player, on grass (cell 2).
+std::vector<Ultima1SaveEdit> parked(std::uint8_t cell) {
+  return {{kObjCount, {1, 31}}, {kObjYc, {32}}, {kObjTile, {cell}}, {kObjUnder, {2}}};
+}
+
+}  // namespace
+
+const std::vector<Ultima1Script>& ultima1_scripts() {
+  // The map cells of a parked shuttle (transport 6) and of a time
+  // machine, twice their codes (out.h).
+  constexpr std::uint8_t kShuttleCell = 2 * (8 + 6);
+  constexpr std::uint8_t kTimeMachineCell = 2 * 15;
+  static const std::vector<Ultima1Script> scripts = [] {
+    std::vector<Ultima1SaveEdit> tm = parked(kTimeMachineCell);
+    tm.push_back({kOwnedGems, {1, 1, 1, 1}});
+    return std::vector<Ultima1Script>{
+        {"title", {}, 2000},
+        {"new", ultima1_keys(new_game_keys()), 60},
+        {"towns", ultima1_keys(towns_keys()), 60, 4'000'000'000, std::vector<Ultima1SaveEdit>{}},
+        {"dungeon", ultima1_keys(dungeon_keys()), 60, 4'000'000'000,
+         std::vector<Ultima1SaveEdit>{{kOutX, {49, 22}}}},
+        {"space", ultima1_keys(space_keys()), 60, 4'000'000'000, parked(kShuttleCell)},
+        {"tm", ultima1_keys(tm_keys()), 60, 4'000'000'000, tm},
+    };
+  }();
+  return scripts;
+}
+
+const Ultima1Script& ultima1_script(std::string_view name) {
+  for (const Ultima1Script& s : ultima1_scripts()) {
+    if (s.name == name) return s;
+  }
+  throw std::runtime_error("no Ultima I script named " + std::string(name));
+}
+
+std::vector<ultima1::KeyPress> ultima1_keys(std::string_view text) {
+  std::vector<ultima1::KeyPress> out;
+  std::istringstream words{std::string(text)};
+  std::string word;
+  while (words >> word) {
+    const std::size_t colon = word.find(':');
+    const auto bad = [&word]() { return std::runtime_error("a key is GAP:KEY, not " + word); };
+    if (colon == std::string::npos || colon == 0 || colon + 1 == word.size()) throw bad();
+    const std::string gap = word.substr(0, colon);
+    const std::string key = word.substr(colon + 1);
+    if (gap.find_first_not_of("0123456789") != std::string::npos) throw bad();
+    std::uint8_t code = 0;
+    if (key.size() == 1) {
+      code = static_cast<std::uint8_t>(key[0]);
+    } else if (key == "RET") {
+      code = 0x0D;
+    } else if (key == "ESC") {
+      code = 0x1B;
+    } else if (key == "SPC") {
+      code = 0x20;
+    } else if (key.size() == 3 && key[0] == '$' && std::isxdigit(static_cast<unsigned char>(key[1])) != 0 &&
+               std::isxdigit(static_cast<unsigned char>(key[2])) != 0) {
+      code = static_cast<std::uint8_t>(std::stoi(key.substr(1), nullptr, 16) & 0x7F);
+    } else {
+      throw bad();
+    }
+    out.push_back(ultima1::KeyPress{std::stoi(gap), code});
+  }
+  return out;
+}
+
+std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int end) {
+  return [keys, end](const ultima1::Machine& m) { return m.keys_taken >= keys && m.reads_since_key >= end; };
+}
+
+prodos::Volume ultima1_volume(const std::string& root) {
+  return prodos::read_volume(read_bytes(root + "/" + std::string(kUltima1Disk)));
+}
+
+prodos::Volume ultima1_player_disk(const prodos::Volume& game, const Ultima1Script& script) {
+  prodos::Volume disk = ultima1::blank_player_disk();
+  if (!script.save) return disk;
+  // The player block is PLR_SAVE through OBJ_UNDER of MI.U1.
+  constexpr std::uint16_t kPlayerBlock = 0x7E6D;
+  constexpr std::size_t kPlayerBlockSize = 0x1CA;
+  prodos::Volume volume = game;
+  const prodos::File* miu1 = volume.find("MI.U1");
+  if (miu1 == nullptr || miu1->aux > kPlayerBlock || miu1->aux + miu1->data.size() < kPlayerBlock + kPlayerBlockSize) {
+    throw std::runtime_error("the volume /" + game.name + " has no MI.U1 that holds the player block");
+  }
+  const auto first = miu1->data.begin() + (kPlayerBlock - miu1->aux);
+  prodos::Bytes block(first, first + kPlayerBlockSize);
+  for (const Ultima1SaveEdit& e : *script.save) {
+    if (e.offset + e.bytes.size() > block.size()) {
+      throw std::runtime_error("script " + script.name + " edits bytes past the player block");
+    }
+    std::copy(e.bytes.begin(), e.bytes.end(), block.begin() + e.offset);
+  }
+  disk.files.push_back(prodos::File{"U1.VARS", 0x06, kPlayerBlock, prodos::kAccessUnlocked, std::move(block)});
+  return disk;
+}
+
+namespace {
+
+// Returns the machine with U1.SYSTEM of `game` at its entry, and the
+// code the program copies before it runs it, `copies`.
+std::unique_ptr<ultima1::Machine> ultima1_machine(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                  std::vector<ultima1::KeyPress> keys,
+                                                  std::vector<ultima1::Machine::Copy> copies) {
+  prodos::Volume volume = game;
+  const prodos::File* system = volume.find("U1.SYSTEM");
+  if (system == nullptr) throw std::runtime_error("the volume /" + volume.name + " has no U1.SYSTEM");
+  Cpu cpu = ultima1::entry_cpu(system->data);
+  const std::size_t system_size = system->data.size();
+  auto machine = std::make_unique<ultima1::Machine>(
+      std::move(cpu), ultima1::entry_mli(std::move(volume), std::move(player)), std::move(keys));
+  machine->program_files = ultima1_departures(game).program_files;
+  machine->copies = std::move(copies);
+  machine->own("U1.SYSTEM", ultima1::kEntry, system_size);
+  return machine;
+}
+
+}  // namespace
+
+std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                   std::vector<ultima1::KeyPress> keys) {
+  // U1.SYSTEM copies its page-one helpers and the file library, and
+  // MAKE.INDATA its 8 pages at $2000, which hold the logo's unpacker.
+  auto machine = ultima1_machine(game, std::move(player), std::move(keys),
+                                 {{"U1.SYSTEM", 0x0100, 0x2223, 0x2292 - 0x2223},
+                                  {"U1.SYSTEM", 0xB700, 0x2292, 0x2692 - 0x2292},
+                                  {"MAKE.INDATA", 0x8700, 0x2000, 0x800}});
+  // STUPH's SFX_THUD patches the BIT at $1C0D to read KBD, which does
+  // nothing, and examples/ultima1/stuph_machine.c leaves the read out.
+  machine->unheard_kbd_reads = {0x1C0D};
+  return machine;
+}
+
+const std::vector<Ultima1File>& ultima1_files() {
+  static const std::vector<Ultima1File> files = [] {
+    std::vector<Ultima1File> out = {
+        {"U1.SYSTEM", {".sys_entry", ".sys_header", ".launcher", ".page1", ".mlib"}, ".page1_over"},
+        {"U1.INTRO", {".intro_entry", ".intro"}, ".intro_over"},
+        {"MAKE.INDATA", {".mi_entry", ".mi_low", ".mi_art", ".mi_high"}, ".mi_over"},
+        {"STUPH",
+         {".font_bank", ".tile_bank", ".hgr_rows", ".plot_tables", ".code_stubs", ".int_handler", ".stuph"},
+         ".stuph_over"},
+        {"MI.U1", {".miu1_entry", ".quit_stub", ".engine", ".bootstrap"}, ".engine_over"},
+    };
+    for (const char* overlay : {"OUT", "TWN", "CAS", "DNG", "SPA", "GEN", "TM"}) {
+      std::string s = ".";
+      for (const char* c = overlay; *c != '\0'; ++c) s += static_cast<char>(std::tolower(static_cast<unsigned char>(*c)));
+      out.push_back({overlay, {s + "_entry", s}, s + "_over"});
+    }
+    return out;
+  }();
+  return files;
+}
+
+namespace {
+
+ultima1::Placed placed(const binutils::elf::ElfFile& exe, const std::vector<std::string>& sections) {
+  const binutils::objcopy::Binary b = binutils::objcopy::binary(exe, sections);
+  return ultima1::Placed{static_cast<std::uint16_t>(b.address), prodos::Bytes(b.bytes.begin(), b.bytes.end())};
+}
+
+bool has_section(const binutils::elf::ElfFile& exe, const std::string& name) {
+  for (const binutils::elf::SectionPtr& s : exe.sections) {
+    if (s->name == name && !s->data.empty()) return true;
+  }
+  return false;
+}
+
+}  // namespace
+
+Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::ElfFile& exe) {
+  Ultima1Port port;
+  port.game = original;
+  for (const Ultima1File& f : ultima1_files()) {
+    prodos::File* file = port.game.find(f.name);
+    if (file == nullptr) throw std::runtime_error("the volume /" + original.name + " has no " + f.name);
+    const ultima1::Placed p = placed(exe, f.sections);
+    file->aux = p.address;
+    file->data = p.bytes;
+    if (has_section(exe, f.over)) {
+      port.read_with["/" + port.game.name + "/" + f.name].push_back(placed(exe, {f.over}));
+    }
+    for (const binutils::elf::SectionPtr& s : exe.sections) {
+      if (std::find(f.sections.begin(), f.sections.end(), s->name) == f.sections.end() || s->size() == 0) continue;
+      const auto at = static_cast<std::uint16_t>(s->addr);
+      port.copies.push_back({f.name, at, at, static_cast<std::size_t>(s->size())});
+    }
+  }
+  if (has_section(exe, ".rest")) port.resident.push_back(placed(exe, {".rest"}));
+  return port;
+}
+
+std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
+                                                  std::vector<ultima1::KeyPress> keys) {
+  std::unique_ptr<ultima1::Machine> machine = ultima1_machine(port.game, std::move(player), std::move(keys), port.copies);
+  machine->read_with = port.read_with;
+  const auto place = [&machine](const ultima1::Placed& p, const std::string& owner) {
+    std::copy(p.bytes.begin(), p.bytes.end(), machine->cpu.memory.begin() + p.address);
+    machine->own(owner, p.address, p.bytes.size());
+  };
+  for (const ultima1::Placed& p : port.resident) place(p, "runtime");
+  const auto system = port.read_with.find("/" + port.game.name + "/U1.SYSTEM");
+  if (system != port.read_with.end()) {
+    for (const ultima1::Placed& p : system->second) place(p, "U1.SYSTEM");
+  }
+  return machine;
+}
+
+ultima1::Departures ultima1_departures(const prodos::Volume& game) {
+  ultima1::Departures out;
+  for (const Ultima1File& f : ultima1_files()) out.program_files.insert("/" + game.name + "/" + f.name);
+  out.written_from_elsewhere.insert("/U1.PLAYER/U1.VARS");
+  return out;
 }
 
 }  // namespace c6502::sim::games

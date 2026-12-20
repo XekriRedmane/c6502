@@ -407,6 +407,7 @@ static enum spa_step spa_loop(void)
 */
 [[noreturn, c6502::section(".entry")]] void spa_entry(void)
 {
+    __init_spa();
     rng_state[0] = player.space_x;
     rng_state[1] = player.space_y;
     dir_str_ptr = DIR_STR_FLIGHT;

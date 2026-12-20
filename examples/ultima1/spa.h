@@ -264,10 +264,10 @@ void pan_reset(void);
 
 /* The front view's commands: Fire, HyperJump, View (which returns true
  * when it closes the front view), and Ztats. */
-void cmd_fire(void);
+void spa_cmd_fire(void);
 void cmd_hyper(void);
 bool cmd_view(void);
-void cmd_ztats(void);
+void spa_cmd_ztats(void);
 /* Prints "Not enough fuel!". */
 void msg_nofuel(void);
 /* Marks an unknown key with a '?' and empties the queues. */

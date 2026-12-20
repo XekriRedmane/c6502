@@ -1,7 +1,7 @@
-// The scripts the three games are played with and the machines they
-// are played on. The games' files come from the reverse-engineering
+// The scripts the games are played with and the machines they are
+// played on. The games' files come from the reverse-engineering
 // projects, which aren't part of this repository, through ZORK_DSK,
-// LODE_RUNNER_DIR, and ALI_BABA_DIR.
+// LODE_RUNNER_DIR, ALI_BABA_DIR, and ULTIMA1_DIR.
 #pragma once
 
 #include <cstdint>
@@ -18,7 +18,9 @@
 #include "sim/apple2.h"
 #include "sim/cpu.h"
 #include "sim/lode_runner.h"
+#include "sim/prodos.h"
 #include "sim/runtime.h"
+#include "sim/ultima1.h"
 
 namespace c6502::sim::games {
 
@@ -154,5 +156,88 @@ class AliBabaFiles {
 // `script`.
 std::unique_ptr<ali_baba::Machine> ali_baba_program(AliBabaFiles& files, const binutils::elf::ElfFile& exe,
                                                     const std::string& linker_script, const AliBabaScript& script);
+
+inline constexpr std::string_view kUltima1Disk = "Ultima I - The Beginning (4am crack).dsk";
+
+// A change to the player block of a script's save: `bytes` at `offset`.
+struct Ultima1SaveEdit {
+  std::size_t offset;
+  std::vector<std::uint8_t> bytes;
+};
+
+// A script is the keys, the number of KBD reads after the program takes
+// the last one at which the run ends, and the save on the player disk
+// it starts with, if any (`ultima1_player_disk`).
+struct Ultima1Script {
+  std::string name;
+  std::vector<ultima1::KeyPress> keys;
+  int end;
+  std::uint64_t max_cycles = 4'000'000'000;
+  std::optional<std::vector<Ultima1SaveEdit>> save;
+};
+const std::vector<Ultima1Script>& ultima1_scripts();
+const Ultima1Script& ultima1_script(std::string_view name);
+
+// Returns the keys that `text` writes as words of the form GAP:KEY, where
+// KEY is a character, RET, ESC, or SPC, or $ and two hex digits. Throws
+// `std::runtime_error` for a word of any other form.
+std::vector<ultima1::KeyPress> ultima1_keys(std::string_view text);
+
+// Returns a predicate that is true once the program has taken every key
+// of `keys` and read KBD `end` times since.
+std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int end);
+
+// Returns the volume /U1 of the game's disk in the reverse-engineering
+// project at `root`.
+prodos::Volume ultima1_volume(const std::string& root);
+
+// Returns the player disk that `script` starts with: an empty one, or
+// one whose U1.VARS is the player block that MI.U1 of `game` ships, the
+// character Glinda, with the script's save edits.
+prodos::Volume ultima1_player_disk(const prodos::Volume& game, const Ultima1Script& script);
+
+// Returns the original ready to play `keys` from U1.SYSTEM, with
+// `player` in drive 2.
+std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                   std::vector<ultima1::KeyPress> keys);
+
+// A program file of the game, the output sections of
+// examples/ultima1/ultima1.ld that the C program's copy is written
+// from, and the section of the file's part at $D000, which may be
+// absent.
+struct Ultima1File {
+  std::string name;
+  std::vector<std::string> sections;
+  std::string over;
+};
+const std::vector<Ultima1File>& ultima1_files();
+
+// The C program's files, from `exe`, the link of every unit of
+// examples/ultima1 by ultima1.ld: `game` is the volume /U1 of
+// `original` with the program files replaced, `read_with` the part at
+// $D000 of each program file that has one, by its path, and `resident`
+// what lies at $D000 throughout, the runtime's helpers. `copies` gives
+// each file's output sections at the addresses they run at, which
+// differ from where the file puts them for those the program copies.
+struct Ultima1Port {
+  prodos::Volume game;
+  std::map<std::string, std::vector<ultima1::Placed>> read_with;
+  std::vector<ultima1::Placed> resident;
+  std::vector<ultima1::Machine::Copy> copies;
+};
+Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::ElfFile& exe);
+
+// Returns the C program ready to play `keys` from U1.SYSTEM, with
+// `player` in drive 2, and with U1.SYSTEM's part at $D000 and
+// `resident` in memory, as for the original. The machine's owner of
+// `resident` is "runtime".
+std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
+                                                  std::vector<ultima1::KeyPress> keys);
+
+// Returns the parts of MLI calls that differ between the original and
+// the C program with the game's volume `game`: the program files of
+// ultima1_files(), and the save file, which examples/ultima1 writes
+// from its player block, whose address differs (engine_state.c).
+ultima1::Departures ultima1_departures(const prodos::Volume& game);
 
 }  // namespace c6502::sim::games

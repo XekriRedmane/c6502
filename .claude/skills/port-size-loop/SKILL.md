@@ -4,8 +4,9 @@ description: >-
   Runs the size loop for a game port in examples/: translates hand-written
   6502 assembly into idiomatic C23, compiles it with -O, writes the
   port's size table against the original, picks the units more than 5%
-  larger than the original, works out which compiler improvements close
-  the gap, implements them, and repeats until every unit is within 5%.
+  larger or slower than the original, works out which compiler
+  improvements close the gap, implements them, and repeats until every
+  unit is within 5%.
   Triggers: "size loop", "port loop", /port-size-loop.
 ---
 
@@ -15,7 +16,8 @@ A game port in `examples/<game>/` exists to find what the compiler
 should do better. The loop below measures each C unit against the
 original assembly it translates, and turns the largest differences into
 compiler improvements, until no unit is more than 5% larger than the
-original's code and data.
+original's code and data, or more than 5% slower than the original's
+code on the port's game scripts, where the port has them.
 
 The argument names the port's directory, such as `ultima1`. The port's
 own `PORTING.md` holds the rules its translators follow, its
@@ -60,8 +62,25 @@ done
 for f in examples/ultima1/*.c; do
     cpp/build/bin/c6502cpp compile $f -c -O -o $O/$(basename ${f%.c}).o
 done
-bash .claude/skills/port-size-loop/size_table.sh examples/ultima1/sizes.txt $L $O
+cpp/build/bin/c6502cpp compile -T examples/ultima1/ultima1.ld $O/*.o -o $O/ultima1.elf
+P=fuzz_out/ultima1/prof; mkdir -p $P
+for s in new towns dungeon space tm; do
+    cpp/build/bin/c6502cpp game-run ultima1 $s --profile $P/orig.$s -o /dev/null
+    cpp/build/bin/c6502cpp game-run ultima1 $s --exe $O/ultima1.elf --profile $P/c.$s -o /dev/null
+done
+cat $P/orig.* > $P/orig.prof; cat $P/c.* > $P/c.prof
+bash .claude/skills/port-size-loop/size_table.sh examples/ultima1/sizes.txt $L $O \
+    $P/orig.prof $P/c.prof $O/ultima1.elf
 ```
+
+The `game-run` commands play each game script of
+`cpp/src/sim/games.cpp` on the original and on the link, and write the
+cycles spent at each address. With the profiles and the link,
+`size_table.sh` adds each unit's cycles in the original and in the C,
+and their difference. A cycle goes to the unit whose label or
+function holds the instruction's address. The runtime's helpers and
+the Monitor and MLI hooks get rows of their own after the total. The
+port's README names the scripts that the table covers.
 
 `orig_sizes.awk` splits a dasm listing into code and data by label.
 HEX, DC, DS, BYTE, WORD, and ALIGN lines are data, and every other line
@@ -75,6 +94,12 @@ object, just as the original's zero-page variables have none in its
 listing. The script exits with status 1 and names the label when a
 label is in no range, so a unit that loses a routine shows up.
 
+Link the game too, as the port's README does. For Ultima I that's one
+link of every object with `examples/ultima1/ultima1.ld`, which fails
+when a file's region overflows. When a unit has shrunk enough for its
+file's region to hold what the script puts in `over`, move it back and
+update the script's comment, which gives each region's shortfall.
+
 ## Step 3. Write the table into the README
 
 The port's README has a "Size" section with the table that
@@ -86,8 +111,11 @@ the loop made (`examples/CLAUDE.md`).
 
 ## Step 4. Pick the units over 5%
 
-The units whose difference is more than +5.0% are the work of this
-round. Write them, with their percentages, into the plan, and stop the
+The units whose difference in bytes or in cycles is more than +5.0%
+are the work of this round. A unit whose original takes fewer than
+10,000 cycles over all the scripts isn't judged on cycles, because one
+branch taken differently or one page crossed in a loop is a large
+share of so few. Write them, with their percentages, into the plan, and stop the
 loop when there are none.
 
 ## Step 5. Find what the compiler should learn
@@ -134,8 +162,9 @@ golden program that shows the new output), and for each:
   `C6502_CHECK_IR=1`.
 - Play the other games where their files are present:
   `ZORK_DSK="F:/Projects/zorki-r15-reveng/Zork I r15 (4am crack).dsk"`,
-  `LODE_RUNNER_DIR=F:/Projects/lode_runner_reveng`, and
-  `ALI_BABA_DIR=F:/Projects/ali_baba_reveng`, set for the ctest run.
+  `LODE_RUNNER_DIR=F:/Projects/lode_runner_reveng`,
+  `ALI_BABA_DIR=F:/Projects/ali_baba_reveng`, and
+  `ULTIMA1_DIR=F:/Projects/ultima1_reveng`, set for the ctest run.
 - Report the size change with its cycle cost, measured on a game
   session.
 - Fix any compiler bug found along the way, with its own test and

@@ -21,4 +21,5 @@ run when `F:/dasm-2.20.14.1-win-x64` is on the PATH.
 ZORK_DSK="F:/Projects/zorki-r15-reveng/Zork I r15 (4am crack).dsk"
 LODE_RUNNER_DIR=F:/Projects/lode_runner_reveng
 ALI_BABA_DIR=F:/Projects/ali_baba_reveng
+ULTIMA1_DIR=F:/Projects/ultima1_reveng
 ```

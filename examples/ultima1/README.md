@@ -3,20 +3,22 @@
 This is Origin Systems' Ultima I: The First Age of Darkness (the 1986
 remake) for the Apple II, rewritten in C. The original is the literate
 program `main.nw` of https://github.com/XekriRedmane/ultima1_reveng,
-whose code chunks assemble with dasm into the game's ProDOS files. Each
-of those files is a program of its own here: the launcher and the file
-library it installs, the title, the title-screen builder, the resident
-library STUPH, the resident engine MI.U1, and the seven mode overlays
-that load at `$8956` one at a time.
+whose code chunks assemble with dasm into the game's ProDOS files. The
+C is linked once, as one program, and each of those files is written
+from the link: the launcher and the file library it installs, the
+title, the title-screen builder, the resident library STUPH, the
+resident engine MI.U1, and the seven mode overlays that load at `$8956`
+one at a time.
 
-It doesn't run yet. Nothing plays it, so each translation has been
-checked by review against the original and by linking its program, and
-every program is larger than the span of memory the original's fills. Each linker script puts what doesn't fit in a region
-at `$D000`, where ProDOS sits, and the size loop
-(`.claude/skills/port-size-loop/`) shrinks the C until those regions
-are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
-plays it": their translator ran both on a 6502 simulator against the
-originals and compared the screens and soft-switch accesses.
+The C runs on the stand-in Apple II of `cpp/src/sim/ultima1.h`, which
+plays the same keys on the original and on the C and compares what
+each does (see "Playing it"). Five of the files are larger than the
+span of memory the original's fills, and the linker script puts what
+doesn't fit at `$D000`, where ProDOS sits. A real Apple II can't run
+the C until the size loop (`.claude/skills/port-size-loop/`) has shrunk
+it so that nothing is left there. The stand-in machine has no ProDOS in
+memory, and it puts each file's part at `$D000` when the MLI reads the
+file.
 
 The C is 0.3% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
@@ -25,24 +27,23 @@ listings.
 
 ## Files
 
-| Files | Program | What it is |
+| Files | ProDOS file | What it is |
 |---|---|---|
-| `system_*.c`, `system.h`, `mlib.h`, `u1system.ld` | `u1system`, at `$2000` | The launcher, and the file library it copies to `$B700` |
-| `intro_*.c`, `intro.h`, `u1intro.ld` | `u1intro`, at `$0800` | The title's animation and the main menu |
-| `makeindata*.c`, `makeindata.h`, `makeindata.ld` | `makeindata`, at `$1E00` | Builds the two title screens, then is discarded |
-| `stuph_*.c`, `stuph.h` | `stuph`, at `$0800` | The resident library: glyphs, blitters, keyboard, sound, random numbers, file loading |
-| `engine_*.c`, `engine.h` | `miu1`, at `$7000` | The resident engine: the player's state, strings, text, numbers, commands, the overlay loader |
-| `resident.ld` | | Links STUPH and the engine alone |
-| `out_*.c`, `out.h`, `out.ld` | `out`, at `$8956` | The outdoors |
-| `twn_*.c`, `twn.h`, `twn.ld` | `twn` | Towns |
-| `cas_*.c`, `cas.h`, `cas.ld` | `cas` | Castles |
-| `dng_*.c`, `dng.h`, `dng.ld` | `dng` | Dungeons and their wireframe view |
-| `spa_*.c`, `spa.h`, `spa.ld` | `spa` | Space flight and combat |
-| `gen_*.c`, `gen.h`, `gen.ld` | `gen` | Character generation and the disk formatter |
-| `tm_*.c`, `tm.h`, `tm.ld` | `tm` | The time machine and the final battle |
+| `system_*.c`, `system.h`, `mlib.h` | U1.SYSTEM, at `$2000` | The launcher, and the file library it copies to `$B700` |
+| `intro_*.c`, `intro.h` | U1.INTRO, at `$0800` | The title's animation and the main menu |
+| `makeindata*.c`, `makeindata.h` | MAKE.INDATA, at `$1E00` | Builds the two title screens, then is discarded |
+| `stuph_*.c`, `stuph.h` | STUPH, at `$0800` | The resident library: glyphs, blitters, keyboard, sound, random numbers, file loading |
+| `engine_*.c`, `engine.h` | MI.U1, at `$7000` | The resident engine: the player's state, strings, text, numbers, commands, the overlay loader |
+| `out_*.c`, `out.h` | OUT, at `$8956` | The outdoors |
+| `twn_*.c`, `twn.h` | TWN | Towns |
+| `cas_*.c`, `cas.h` | CAS | Castles |
+| `dng_*.c`, `dng.h` | DNG | Dungeons and their wireframe view |
+| `spa_*.c`, `spa.h` | SPA | Space flight and combat |
+| `gen_*.c`, `gen.h` | GEN | Character generation and the disk formatter |
+| `tm_*.c`, `tm.h` | TM | The time machine and the final battle |
 | `apple2.h` | | The soft switches, the Monitor ROM, and the ProDOS global page |
 | `prodos_mli.asm` | | The call into the ProDOS MLI, the port's only assembly |
-| `overlay_template.ld` | | The part every overlay's linker script shares |
+| `ultima1.ld` | | The linker script, which places every file's sections |
 | `PORTING.md` | | The rules the translators followed |
 | `sizes.txt` | | Which of the original's labels each C file translates |
 
@@ -57,13 +58,13 @@ either.
 
 ## Building
 
-From `examples/ultima1`, compile each unit to its object, and link
-each program with its script. An overlay links with STUPH's and the
-engine's objects (all but `engine_boot.o`) and with a copy of the file
-library, `system_mlib.o` and `prodos_mli.o`, at `$B700`. The file
-library is a program of U1.SYSTEM's that the others call, and c6502
-can't call a separately linked program's C functions, so each program
-that calls it links that copy in place of the one U1.SYSTEM installs.
+From `examples/ultima1`, compile each unit to its object and link them
+all with `ultima1.ld`. The script's OVERLAYs tell the linker which
+files are never in memory together, so that the overlays share `$8956`,
+U1.INTRO and MAKE.INDATA share STUPH's addresses, and every file calls
+the one copy of STUPH, the engine, the file library, and the runtime's
+helpers, with one layout of zero page
+(docs/linker_scripts.md, "Overlays").
 
 ```sh
 C=../../cpp/build/bin/c6502cpp
@@ -71,16 +72,50 @@ mkdir -p obj
 for f in *.c; do $C compile $f -c -O -o obj/${f%.c}.o; done
 $C compile prodos_mli.asm -c -o obj/prodos_mli.o
 cd obj
-$C compile -T ../u1system.ld system_launcher.o system_mlib.o prodos_mli.o -o u1system.elf
-$C compile -T ../resident.ld stuph_*.o engine_*.o system_mlib.o prodos_mli.o -o resident.elf
-$C compile -T ../out.ld stuph_*.o engine_modes.o engine_popups.o engine_state.o \
-    engine_strings.o engine_text.o system_mlib.o prodos_mli.o out_*.o -o out.elf
+$C compile -T ../ultima1.ld *.o -o ultima1.elf
+$C objcopy -O binary -j .sys_entry -j .sys_header -j .launcher -j .page1 -j .mlib \
+    ultima1.elf U1.SYSTEM
+$C objcopy -O binary -j .page1_over ultima1.elf U1.SYSTEM.over
 ```
 
-The other overlays link as OUT does, with their own objects and
-script, and U1.INTRO and MAKE.INDATA link alone with theirs (U1.INTRO
-with the file library's copy too). Neither the objects nor the linked
-programs are checked in.
+`objcopy` writes each file from its output sections, which this table
+lists, from the lowest load address to the end of the highest. A
+file's part of the region at `$D000` is written to a file of its own,
+since a real Apple II has ProDOS there and can't hold it. `.rest`, the
+runtime's helpers, is at `$D000` too and stays in memory throughout.
+
+| File | Output sections | Part at `$D000` |
+|---|---|---|
+| U1.SYSTEM | `.sys_entry .sys_header .launcher .page1 .mlib` | `.page1_over` |
+| U1.INTRO | `.intro_entry .intro` | `.intro_over` |
+| MAKE.INDATA | `.mi_entry .mi_low .mi_art .mi_high` | `.mi_over` |
+| STUPH | `.font_bank .tile_bank .hgr_rows .plot_tables .code_stubs .int_handler .stuph` | |
+| MI.U1 | `.miu1_entry .quit_stub .engine .bootstrap` | `.engine_over` |
+| OUT | `.out_entry .out` | `.out_over` |
+| TWN, CAS, DNG, SPA, GEN, TM | `.twn_entry .twn`, and so on | |
+
+Neither the objects nor the linked game are checked in.
+
+## Playing it
+
+`c6502cpp game-run ultima1 SCRIPT` plays one of the scripts of
+`cpp/src/sim/games.cpp` on the original, with ULTIMA1_DIR set to the
+directory of https://github.com/XekriRedmane/ultima1_reveng, and
+`--exe obj/ultima1.elf` plays it on the C. Each writes the soft-switch
+accesses, Monitor calls, and MLI calls it made, and the tests
+"ultima1: program: ..." in `cpp/tests/test_ultima1_sim.cpp` build the
+C and compare the two on the scripts `new`, `towns`, `dungeon`,
+`space`, and `tm`. The comparison leaves out what differs by one of
+the C's departures.
+
+- The program files' bytes, wherever a READ moves them, and in the
+  hi-res pages until the program writes over them. MAKE.INDATA shows
+  page 2 while its file's bytes are still there.
+- The read of KBD in STUPH's SFX_THUD, which the C leaves out
+  (`stuph_machine.c`). The original's read doesn't count toward the
+  reads of KBD after which a script's key arrives.
+- The buffer that U1.VARS is written from, the player block, whose
+  address differs (`engine_state.c`).
 
 ## Size
 
@@ -90,84 +125,112 @@ into code and data comes from its dasm listings: HEX, DC, DS, BYTE,
 WORD, and ALIGN lines are data, and every other line that emits bytes
 is code. The C's code and data are the symbol sizes of each unit's
 `-c -O` object (`c6502cpp nm -S`), leaving out the `__zp_init` the
-linker writes. The difference is that of the C file's code and data
+linker writes. The routines that the linker writes for the files that
+load over one another, which set each file's zero page when it loads,
+such as `__init_spa`, are in no unit's object either. They come to 240
+bytes, from 5 for TWN's to 41 each for SPA's and for the one of STUPH
+and MI.U1. The difference is that of the C file's code and data
 together against the original's. An object is measured before the
 link, so a function that ends in `JMP g` counts those 3 bytes even
 when the linker places it right before `g` and drops the jump, as it
 does wherever it can.
 
-`bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt
-<listings> <objects>` prints this table from the original's listings
-and the units' objects.
+The cycles are those of the scripts `new`, `towns`, `dungeon`,
+`space`, and `tm`, played on the original and on the C (above). Each
+instruction's cycles go to the unit whose label or function holds its
+address. The runtime's helpers have a row of their own, so a unit's
+row leaves out the cycles it spends in `mul16` or `udiv8`. A unit with
+no cycles in either column runs in none of the scripts. The linker's
+routines that set each file's zero page run 1183 of the 1228 cycles in
+the row "In no unit".
 
-| File | Original code | Original data | C code | C data | Difference |
-|---|---:|---:|---:|---:|---:|
-| `system_launcher.c` | 376 | 282 | 547 | 133 | +3.3% |
-| `system_mlib.c` | 734 | 230 | 600 | 221 | -14.8% |
-| *u1system* | *1110* | *512* | *1147* | *354* | *-7.5%* |
-| `intro_show.c` | 745 | 499 | 824 | 677 | +20.7% |
-| `intro_actors.c` | 1143 | 78 | 1169 | 79 | +2.2% |
-| *u1intro* | *1888* | *577* | *1993* | *756* | *+11.5%* |
-| `makeindata.c` | 501 | 8 | 557 | 10 | +11.4% |
-| `makeindata_logo.c` | 0 | 1981 | 126 | 1872 | +0.9% |
-| `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% |
-| *makeindata* | *501* | *13373* | *683* | *13266* | *+0.5%* |
-| `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% |
-| `stuph_machine.c` | 920 | 71 | 1082 | 31 | +12.3% |
-| `stuph_draw.c` | 602 | 17 | 670 | 18 | +11.1% |
-| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% |
-| *stuph* | *2001* | *3569* | *2256* | *3524* | *+3.8%* |
-| `engine_boot.c` | 100 | 6 | 104 | 6 | +3.8% |
-| `engine_modes.c` | 247 | 997 | 317 | 961 | +2.7% |
-| `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% |
-| `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% |
-| `engine_popups.c` | 1059 | 292 | 1378 | 70 | +7.2% |
-| `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% |
-| *miu1* | *2152* | *4437* | *2595* | *4160* | *+2.5%* |
-| `out_main.c` | 683 | 94 | 945 | 0 | +21.6% |
-| `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% |
-| `out_places.c` | 793 | 1034 | 1310 | 639 | +6.7% |
-| `out_world.c` | 1220 | 207 | 1537 | 130 | +16.8% |
-| *out* | *3554* | *1630* | *5016* | *827* | *+12.7%* |
-| `twn_main.c` | 709 | 247 | 942 | 76 | +6.5% |
-| `twn_combat.c` | 1140 | 175 | 1260 | 16 | -3.0% |
-| `twn_drop.c` | 929 | 225 | 1061 | 29 | -5.5% |
-| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% |
-| `twn_buy.c` | 786 | 218 | 772 | 96 | -13.5% |
-| `twn_sell.c` | 499 | 206 | 566 | 0 | -19.7% |
-| `twn_pub.c` | 506 | 1059 | 1610 | 7 | +3.3% |
-| *twn* | *4995* | *3412* | *6866* | *1315* | *-2.7%* |
-| `cas_main.c` | 794 | 439 | 1155 | 94 | +1.3% |
-| `cas_combat.c` | 1283 | 243 | 1429 | 52 | -2.9% |
-| `cas_items.c` | 1004 | 328 | 1298 | 34 | +0.0% |
-| `cas_king.c` | 573 | 860 | 1421 | 8 | -0.3% |
-| *cas* | *3654* | *1870* | *5303* | *188* | *-0.6%* |
-| `dng_main.c` | 745 | 376 | 1026 | 70 | -2.2% |
-| `dng_view.c` | 1915 | 287 | 1750 | 194 | -11.7% |
-| `dng_gen.c` | 360 | 187 | 374 | 185 | +2.2% |
-| `dng_combat.c` | 1570 | 514 | 1900 | 113 | -3.4% |
-| `dng_monsters.c` | 1072 | 130 | 1119 | 1 | -6.8% |
-| `dng_shape.c` | 159 | 2568 | 161 | 2567 | +0.0% |
-| *dng* | *5821* | *4062* | *6330* | *3130* | *-4.3%* |
-| `spa_main.c` | 1082 | 729 | 1735 | 130 | +3.0% |
-| `spa_flight.c` | 1278 | 366 | 1540 | 136 | +1.9% |
-| `spa_combat.c` | 1248 | 235 | 1397 | 0 | -5.8% |
-| `spa_draw.c` | 1299 | 3693 | 1215 | 3669 | -2.2% |
-| *spa* | *4907* | *5023* | *5887* | *3935* | *-1.1%* |
-| `gen_main.c` | 1150 | 933 | 1986 | 146 | +2.4% |
-| `gen_format.c` | 1107 | 1298 | 1423 | 1049 | +2.8% |
-| `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% |
-| `gen_rwts.c` | 1028 | 54 | 961 | 24 | -9.0% |
-| *gen* | *3285* | *5574* | *4370* | *4547* | *+0.7%* |
-| `tm_main.c` | 404 | 874 | 1277 | 0 | -0.1% |
-| `tm_math.c` | 370 | 12 | 344 | 0 | -9.9% |
-| `tm_attack.c` | 700 | 171 | 901 | 43 | +8.4% |
-| `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% |
-| `tm_mondain.c` | 953 | 310 | 1188 | 0 | -5.9% |
-| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% |
-| `tm_render.c` | 1046 | 1193 | 1063 | 1121 | -2.5% |
-| *tm* | *4865* | *3258* | *6374* | *1453* | *-3.6%* |
-| **Total** | **38733** | **47297** | **48820** | **37455** | **+0.3%** |
+These commands print the table from the original's listings, the
+units' objects, and the link, with ULTIMA1_DIR set.
+
+```sh
+for s in new towns dungeon space tm; do
+    c6502cpp game-run ultima1 $s --profile <profiles>/orig.$s -o /dev/null
+    c6502cpp game-run ultima1 $s --exe obj/ultima1.elf --profile <profiles>/c.$s -o /dev/null
+done
+cat <profiles>/orig.* > orig.prof
+cat <profiles>/c.* > c.prof
+bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <objects> \
+    orig.prof c.prof obj/ultima1.elf
+```
+
+| File | Original code | Original data | C code | C data | Difference | Original cycles | C cycles | Cycles difference |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `system_launcher.c` | 376 | 282 | 550 | 133 | +3.8% | 20670 | 25475 | +23.2% |
+| `system_mlib.c` | 734 | 230 | 598 | 221 | -15.0% | 50122 | 32052 | -36.1% |
+| *u1system* | *1110* | *512* | *1148* | *354* | *-7.4%* | *70792* | *57527* | *-18.7%* |
+| `intro_show.c` | 745 | 499 | 826 | 677 | +20.8% | 665050 | 706165 | +6.2% |
+| `intro_actors.c` | 1143 | 78 | 1169 | 79 | +2.2% | 180 | 170 | -5.6% |
+| *u1intro* | *1888* | *577* | *1995* | *756* | *+11.6%* | *665230* | *706335* | *+6.2%* |
+| `makeindata.c` | 501 | 8 | 558 | 10 | +11.6% | 6375705 | 7669060 | +20.3% |
+| `makeindata_logo.c` | 0 | 1981 | 126 | 1872 | +0.9% | 2277715 | 3478640 | +52.7% |
+| `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% | 0 | 0 | n/a |
+| *makeindata* | *501* | *13373* | *684* | *13266* | *+0.5%* | *8653420* | *11147700* | *+28.8%* |
+| `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% | 0 | 0 | n/a |
+| `stuph_machine.c` | 920 | 71 | 1067 | 31 | +10.8% | 348608507 | 345037154 | -1.0% |
+| `stuph_draw.c` | 602 | 17 | 669 | 18 | +11.0% | 32068388 | 42710902 | +33.2% |
+| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 44410008 | +59.4% |
+| *stuph* | *2001* | *3569* | *2240* | *3524* | *+3.5%* | *408546002* | *432158064* | *+5.8%* |
+| `engine_boot.c` | 100 | 6 | 111 | 6 | +10.4% | 22315 | 37360 | +67.4% |
+| `engine_modes.c` | 247 | 997 | 312 | 961 | +2.3% | 2525 | 2333 | -7.6% |
+| `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% | 0 | 0 | n/a |
+| `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% | 0 | 0 | n/a |
+| `engine_popups.c` | 1059 | 292 | 1378 | 70 | +7.2% | 110412 | 115522 | +4.6% |
+| `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% | 2915094 | 2203436 | -24.4% |
+| *miu1* | *2152* | *4437* | *2597* | *4160* | *+2.5%* | *3050346* | *2358651* | *-22.7%* |
+| `out_main.c` | 683 | 94 | 951 | 0 | +22.4% | 1217613 | 1318925 | +8.3% |
+| `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% | 0 | 0 | n/a |
+| `out_places.c` | 793 | 1034 | 1293 | 639 | +5.7% | 5620 | 6885 | +22.5% |
+| `out_world.c` | 1220 | 207 | 1540 | 130 | +17.0% | 6992 | 7212 | +3.1% |
+| *out* | *3554* | *1630* | *5008* | *827* | *+12.6%* | *1230225* | *1333022* | *+8.4%* |
+| `twn_main.c` | 709 | 247 | 944 | 76 | +6.7% | 366949 | 480979 | +31.1% |
+| `twn_combat.c` | 1140 | 175 | 1264 | 16 | -2.7% | 47316 | 54657 | +15.5% |
+| `twn_drop.c` | 929 | 225 | 1062 | 29 | -5.5% | 505 | 429 | -15.0% |
+| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% | 760 | 736 | -3.2% |
+| `twn_buy.c` | 786 | 218 | 772 | 96 | -13.5% | 415 | 302 | -27.2% |
+| `twn_sell.c` | 499 | 206 | 568 | 0 | -19.4% | 0 | 0 | n/a |
+| `twn_pub.c` | 506 | 1059 | 1598 | 7 | +2.6% | 171 | 196 | +14.6% |
+| *twn* | *4995* | *3412* | *6863* | *1315* | *-2.7%* | *416116* | *537299* | *+29.1%* |
+| `cas_main.c` | 794 | 439 | 1155 | 94 | +1.3% | 148750 | 193246 | +29.9% |
+| `cas_combat.c` | 1283 | 243 | 1404 | 52 | -4.6% | 44727 | 48268 | +7.9% |
+| `cas_items.c` | 1004 | 328 | 1296 | 34 | -0.2% | 1160 | 1106 | -4.7% |
+| `cas_king.c` | 573 | 860 | 1422 | 8 | -0.2% | 246 | 220 | -10.6% |
+| *cas* | *3654* | *1870* | *5277* | *188* | *-1.1%* | *194883* | *242840* | *+24.6%* |
+| `dng_main.c` | 745 | 376 | 1023 | 70 | -2.5% | 22964 | 8964 | -61.0% |
+| `dng_view.c` | 1915 | 287 | 1750 | 194 | -11.7% | 48463 | 69078 | +42.5% |
+| `dng_gen.c` | 360 | 187 | 377 | 185 | +2.7% | 7017 | 8944 | +27.5% |
+| `dng_combat.c` | 1570 | 514 | 1896 | 113 | -3.6% | 846 | 912 | +7.8% |
+| `dng_monsters.c` | 1072 | 130 | 1111 | 1 | -7.5% | 50186 | 39274 | -21.7% |
+| `dng_shape.c` | 159 | 2568 | 161 | 2567 | +0.0% | 24475 | 16455 | -32.8% |
+| *dng* | *5821* | *4062* | *6318* | *3130* | *-4.4%* | *153951* | *143627* | *-6.7%* |
+| `spa_main.c` | 1082 | 729 | 1737 | 130 | +3.1% | 23843 | 29464 | +23.6% |
+| `spa_flight.c` | 1278 | 366 | 1532 | 136 | +1.5% | 1973977 | 2390646 | +21.1% |
+| `spa_combat.c` | 1248 | 235 | 1384 | 0 | -6.7% | 18120 | 19557 | +7.9% |
+| `spa_draw.c` | 1299 | 3693 | 1202 | 3669 | -2.4% | 1686264 | 2422743 | +43.7% |
+| *spa* | *4907* | *5023* | *5855* | *3935* | *-1.4%* | *3702204* | *4862410* | *+31.3%* |
+| `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391127 | +0.9% |
+| `gen_format.c` | 1107 | 1298 | 1408 | 1049 | +2.2% | 0 | 0 | n/a |
+| `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% | 0 | 0 | n/a |
+| `gen_rwts.c` | 1028 | 54 | 957 | 24 | -9.3% | 0 | 0 | n/a |
+| *gen* | *3285* | *5574* | *4349* | *4547* | *+0.4%* | *387555* | *391127* | *+0.9%* |
+| `tm_main.c` | 404 | 874 | 1279 | 0 | +0.1% | 341736 | 364746 | +6.7% |
+| `tm_math.c` | 370 | 12 | 334 | 0 | -12.6% | 850 | 0 | -100.0% |
+| `tm_attack.c` | 700 | 171 | 900 | 43 | +8.3% | 163 | 193 | +18.4% |
+| `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% | 0 | 0 | n/a |
+| `tm_mondain.c` | 953 | 310 | 1188 | 0 | -5.9% | 187818 | 206395 | +9.9% |
+| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 24019 | -5.4% |
+| `tm_render.c` | 1046 | 1193 | 1054 | 1121 | -2.9% | 168064243 | 184495382 | +9.8% |
+| *tm* | *4865* | *3258* | *6356* | *1453* | *-3.9%* | *168620212* | *185090735* | *+9.8%* |
+| **Total** | **38733** | **47297** | **48690** | **37455** | **+0.1%** | **595690936** | **639029337** | **+7.3%** |
+| `prodos_mli.asm`, in no program | | | | | | | 6072 | |
+| *The runtime's helpers* | | | | | | | 55880344 | |
+| *The Monitor and MLI hooks* | | | | | | 4518 | 4518 | +0.0% |
+| *In no unit* | | | | | | 0 | 1228 | |
+| *All of the runs* | | | | | | 595978837 | 694921499 | +16.6% |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

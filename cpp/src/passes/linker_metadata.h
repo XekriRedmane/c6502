@@ -9,6 +9,7 @@
 #pragma once
 
 #include <cstddef>
+#include <functional>
 #include <optional>
 #include <set>
 #include <string>
@@ -22,6 +23,7 @@
 #include "passes/abi_selection.h"
 #include "passes/asm_context.h"
 #include "passes/slot_sharing.h"
+#include "passes/zp_globals.h"
 #include "passes/zp_link_metadata.h"
 #include "tac_ast.h"
 
@@ -121,12 +123,19 @@ void rename_meta(LinkMetadata& meta, const Renames& renames);
 // define it, or none defines one that has no address.
 ZpObjects merge_zp_objects(const std::vector<LinkMetadata>& metas);
 
+// Returns whether zero-page objects `a` and `b` may share bytes, because
+// no code that uses one runs while the other holds a value.
+using ZpMayShare = std::function<bool(const std::string& a, const std::string& b)>;
+
 // Returns the address of each zero-page object, in the order they were
 // placed, and the promoted objects that didn't fit, which go back in the
-// data segment. Throws LinkError on an overlap or a full range.
+// data segment. Two objects share a byte only when `may_share` allows
+// it, and never when it's empty. Throws LinkError on an overlap or a
+// full range.
 std::pair<SymbolAddrs, std::vector<std::string>> place_zp_objects(
     const ZpObjects& objects, const LayoutDict& layout,
-    const std::set<asdl::Int>& param_bytes = {}, const NameSet& pointers = {});
+    const std::set<asdl::Int>& param_bytes = {}, const NameSet& pointers = {},
+    const ZpMayShare& may_share = {});
 
 // Returns the program's runtime layout, from every unit's HARGS need
 // and the bytes of the zero-page objects with addresses and of
@@ -161,12 +170,16 @@ void bind_extern_params(const LinkMetadata& merged, const std::vector<ExternMeta
 // of one of them.
 void drop_unused_locals(LinkMetadata& merged, const Objects& objects);
 
-// Returns the lines of the program's `__zp_init`: `startup`
+// Returns the lines of the function `function`, the program's
+// `__zp_init` or an `OVERLAY` member's `__init_` routine: `startup`
 // (link_layout's `startup_lines`), then the stores of every object's
 // initial bytes, each value loaded once, zero first. Empty when there's
-// nothing to store and no startup code.
+// nothing to store and no startup code, unless `always`, which gives a
+// function that only returns.
 std::vector<std::string> init_lines(const std::vector<ZpObjectMeta>& objects,
-                                    const std::vector<std::string>& startup = {});
+                                    const std::vector<std::string>& startup = {},
+                                    std::string_view function = kZpInitFunction,
+                                    bool always = false);
 
 // Returns the lines of a promoted object put back in the data segment,
 // with its initial bytes.

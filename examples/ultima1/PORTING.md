@@ -39,8 +39,8 @@ write.
 `mlib.h` declares the file library that U1.SYSTEM installs at
 `$B700`, and `system.h`, `stuph.h`, and `intro.h` include it, so a
 unit that includes `stuph.h` or `engine.h` reaches the library too.
-Every program that calls the library links its own copy of
-`system_mlib.o` and `prodos_mli.o` at `$B700`, as `mlib.h` explains.
+Every program calls the one copy of `system_mlib.o` and
+`prodos_mli.o` at `$B700`, since the whole game is one link.
 
 The boot block (`boot1`) and the data files (`mapchars`, `tcmaps`,
 `nif`) aren't translated. The data files are loaded at fixed
@@ -185,51 +185,46 @@ From `examples/ultima1`, each unit compiles with
 ../../cpp/build/bin/c6502cpp compile <unit>.c -c -O -o <dir>/<unit>.o
 ```
 
-and each program links with its linker script, `<program>.ld`, which
-places the program where the original's was.
+and every object links at once with `ultima1.ld`, as the README's
+"Building" shows.
 
 ### Linking
 
-Each region of a linker script is the span the original's program
-occupies, and the link fails with a message when a region's contents
-don't fit. What doesn't fit goes in a region named `over`, at
-`$D000-$FFEF`, which is where ProDOS sits, so that the program can't
-run until `over` is empty. The script assigns units to `over` one by
-one, or one kind of section of a unit at a time (such as
-`engine_modes.o(.rodata .rodata.*)`), and its comment says how many
-bytes `over` holds, which units are there, and by how much each
-region is too small without them. As the loop shrinks the C, units
-move back out of `over`.
+`ultima1.ld` places every file of the game where the original's was.
+Its OVERLAYs give the files that are never in memory together, so
+that the seven overlays share `$8956` and U1.INTRO and MAKE.INDATA
+share STUPH's addresses, and the linker lays out zero page and the
+runtime's helpers once for all of them (docs/linker_scripts.md,
+"Overlays"). A unit's code may call the code that's in memory
+whenever the unit is, and the link fails when it calls into a file
+that may not be loaded, such as another overlay. Two units of
+different overlays may each have a `static` function of one name, but
+an external name is defined once in the whole game, so a function
+that two overlays each define is named after its overlay, as
+`twn_cmd_attack` and `cas_cmd_attack` are. No function is named after
+one of the runtime's helpers, such as `mul8`, `mul16`, or `udivmod16`.
+A definition of that name takes the helper's place in the whole link,
+so every multiply in the game would call it.
 
-An overlay's script, `<overlay>.ld`, is a copy of
-`overlay_template.ld` with its three `EDIT` places filled in. That
-template holds these parts.
+Each region of the script is the span the original's file occupies,
+and the link fails with a message when a region's contents don't fit.
+What doesn't fit goes in a region named `over`, at `$D000-$FFEF`,
+which is where ProDOS sits, so that the game can't run on a real
+machine until `over` is empty. The script assigns units to `over` one
+by one, or one kind of section of a unit at a time (such as
+`engine_modes.o(.rodata .rodata.*)`), in an output section named after
+the file's, such as `.out_over`, and its comment says which units are
+there and by how much each region is too small without them. As the
+loop shrinks the C, units move back out of `over`.
 
-- STUPH's and the engine's sections, placed exactly as `resident.ld`
-  places them, so that each has the address it has in `resident.ld`'s
-  link. `engine_boot.o` is left out, because its startup code belongs
-  at `$8956`, where the overlay loads over it.
-- The stand-in file library, `system_mlib.o` and `prodos_mli.o`, at
-  `$B700` (`mlib.h`).
+An overlay's member in the script holds these sections.
+
+- The overlay's entry, a function in a section named `.entry`, at
+  `$8956`, where `engine.h` declares `overlay_entry`.
 - The overlay's own region, which starts at `$8956` and is as long as
   the overlay's binary in `C:/w/u1orig/`. OUT's `out.bin` is 5,230
   bytes, so OUT's region is `$8956-$9DC3`.
-- The overlay's entry, a function in a section named `.entry`, at
-  `$8956`, where `engine.h` declares `overlay_entry`.
-- `over`, with the sections of STUPH and the engine that `resident.ld`
-  puts there first, and the overlay's own after them, where
-  `resident.ld` puts `engine_boot.o`'s. The runtime library's helpers,
-  `__zp_init`, and `__spill` follow the overlay's sections in the
-  overlay's region.
-
-The overlay links with its own objects, the stand-in library, and
-every object of STUPH and the engine except `engine_boot.o`.
-
-```sh
-c6502cpp compile stuph_banks.o stuph_machine.o stuph_draw.o stuph_input.o \
-    engine_modes.o engine_popups.o engine_state.o engine_strings.o engine_text.o \
-    system_mlib.o prodos_mli.o out_*.o -T out.ld -o out.elf
-```
+- The overlay's part of `over`, if it has one.
 
 Compile each unit with `C6502_CHECK_IR=1` in the environment too,
 which checks the compiler's IR after every pass. A compile that fails

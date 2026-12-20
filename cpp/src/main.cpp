@@ -27,6 +27,7 @@
 #include "binutils/checks.h"
 #include "binutils/nm.h"
 #include "binutils/objdump.h"
+#include "binutils/objcopy.h"
 #include "capture.h"
 #include "compile_command.h"
 #include "errors.h"
@@ -54,6 +55,7 @@ const char kUsage[] =
     "usage: c6502cpp compile [<argument>...]\n"
     "       c6502cpp nm [<option>...] <file>...\n"
     "       c6502cpp objdump [<option>...] <file>...\n"
+    "       c6502cpp objcopy -O binary [-j <section>]... <input> <output>\n"
     "       c6502cpp check-golden [--root <dir>] [-j <n>] [--manifest <name>,...]\n"
     "                             [--label <label>] [--update] [--verbose]\n"
     "       c6502cpp check-frozen [--verbose] [<frozen dir>]\n"
@@ -66,6 +68,7 @@ const char kUsage[] =
     "       c6502cpp pass-order\n"
     "       c6502cpp game-run <game> <script> [--exe <path>] [--events <n>] [--ld <path>]\n"
     "                         [--steps-after <event> --steps <n>] [-o <file>]\n"
+    "                         [--keys <keys>] [--memory <file>] [--profile <file>]\n"
     "       c6502cpp fuzz <generator> [--start <n>] [--count <n>] [--out <dir>] [-j <n>]\n"
     "                     [--verbose]\n"
     "       c6502cpp fuzz programs <generator> [--start <n>] [--count <n>] --out <dir>\n"
@@ -113,7 +116,7 @@ const char kUsage[] =
     "each of the optimizer's drivers, the passes of its first run in the\n"
     "order it ran them, one `<driver> <pass>` line each (src/pass_order.h).\n"
     "\n"
-    "game-run plays a script of zork, lode_runner, or ali_baba on the\n"
+    "game-run plays a script of zork, lode_runner, ali_baba, or ultima1 on the\n"
     "game's machine, the original or with --exe a linked C program, and\n"
     "writes each event and the machine's state at the end (src/sim/game_run.h).\n"
     "\n"
@@ -708,6 +711,15 @@ int main(int argc, char** argv) {
 #ifdef _WIN32
       _setmode(_fileno(stderr), _O_BINARY);
 #endif
+      std::fwrite(err.data(), 1, err.size(), stderr);
+      return status;
+    }
+    if (command == "objcopy") {
+      std::vector<std::string> argv_tool{"c6502cpp objcopy"};
+      const std::vector<std::string> utf8 = utf8_args(argc, argv);
+      argv_tool.insert(argv_tool.end(), utf8.begin() + 2, utf8.end());
+      std::string err;
+      const int status = binutils::objcopy::main(argv_tool, binutils::nm::read_path, err);
       std::fwrite(err.data(), 1, err.size(), stderr);
       return status;
     }

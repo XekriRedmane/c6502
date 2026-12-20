@@ -30,7 +30,7 @@
       then, and its callers return.
     - NUM_INPUT keeps its four latest values in NUM_UNDO, NUM_T,
       PENCE_HALF, and AMOUNT, which are num_history here.
-    - MUL8 multiplies by shifting and adding. mul8() multiplies.
+    - MUL8 multiplies by shifting and adding. cas_mul8() multiplies.
 */
 #include "cas.h"
 
@@ -45,18 +45,18 @@ static const uint8_t DROP_STRINGS[26] =
 /* ---- Numbers --------------------------------------------------------------- */
 
 /*
-    The values num_input() has held, oldest first. Each digit typed
+    The values cas_num_input() has held, oldest first. Each digit typed
     pushes the next value onto the end, dropping the oldest, and each
     backspace pops one, duplicating the oldest. num_history[3] is the
     number typed, and num_history[2] is the number before the last
-    digit. num_input() clears only those two. The other two keep an
+    digit. cas_num_input() clears only those two. The other two keep an
     earlier call's values, which never return to the end, since a
     backspace with no digits typed is ignored.
 */
 static uint16_t num_history[4];
 static uint8_t num_digits;
 
-uint16_t num_input(void)
+uint16_t cas_num_input(void)
 {
     num_history[3] = 0;
     num_history[2] = 0;
@@ -97,28 +97,28 @@ uint16_t num_input(void)
  * MUL8 adds a shifted multiplicand for each of the multiplier's low
  * seven bits that's clear, where a multiply adds one for each bit
  * that's set. */
-static uint8_t mul8(uint8_t a, uint8_t m)
+static uint8_t cas_mul8(uint8_t a, uint8_t m)
 {
     return (uint16_t)(a * (uint8_t)(~m & 0x7F)) >> 8;
 }
 
-/* Returns mul8() of a random byte by itself, which is at most 63. */
+/* Returns cas_mul8() of a random byte by itself, which is at most 63. */
 static uint8_t rnd_byte(void)
 {
     uint8_t r = rnd();
-    return mul8(r, r);
+    return cas_mul8(r, r);
 }
 
-/* Returns mul8() of mul8(r, r) by r, for a random byte r. */
+/* Returns cas_mul8() of cas_mul8(r, r) by r, for a random byte r. */
 static uint8_t rnd_two(void)
 {
     uint8_t r = rnd();
-    return mul8(mul8(r, r), r);
+    return cas_mul8(cas_mul8(r, r), r);
 }
 
 /* ---- Cast, Quit, and Ready ----------------------------------------------- */
 
-void cmd_cast(void)
+void cas_cmd_cast(void)
 {
     msg_print("-- Hmmmm... no effect?");
     sfx_play(SFX_TONE);
@@ -133,10 +133,10 @@ void cmd_quit(void)
 
 void cmd_ready(void)
 {
-    uint8_t key = key_idle();
+    uint8_t key = cas_key_idle();
     if (key == 'S' || key == 'W' || key == 'A') {
         ready_cmd(key);
-        map_draw();
+        cas_map_draw();
     }
 }
 
@@ -156,7 +156,7 @@ static void cap_food(void)
 static void drop_pence(void)
 {
     msg_print("~How much? ");
-    uint16_t amount = num_input();
+    uint16_t amount = cas_num_input();
     if (amount == 0)
         return;
     if (player.coin < amount) {
@@ -261,7 +261,7 @@ static void drop_weapon(void)
         if (w == player.ready_weapon)
             player.ready_weapon = 0;
     }
-    map_draw();
+    cas_map_draw();
 }
 
 /* Drops an armour the player picks, which unreadies it, and redraws the
@@ -276,17 +276,17 @@ static void drop_armour(void)
         if (a == player.ready_armour)
             player.ready_armour = 0;
     }
-    map_draw();
+    cas_map_draw();
 }
 
 /* The Drop command. Asks for pence, a weapon, or an armour, and echoes
  * the choice over the question. */
-void cmd_drop(void)
+void cas_cmd_drop(void)
 {
     enum : uint8_t { NOTHING, PENCE, WEAPON, ARMOUR };
     msg_print(" Pence,Weapon,Armour: ");
     uint8_t choice;
-    switch (key_idle()) {
+    switch (cas_key_idle()) {
     case 'P': choice = PENCE; break;
     case 'W': choice = WEAPON; break;
     case 'A': choice = ARMOUR; break;
@@ -380,7 +380,7 @@ void cmd_get(void)
 /* The Steal command, which takes an item from a storeroom unless the
  * player is caught, which angers the King. A thief is caught only on the
  * lowest rolls, and anyone is caught once the King is angry. */
-void cmd_steal(void)
+void cas_cmd_steal(void)
 {
     uint8_t code = storeroom_here();
     if (code == 0)

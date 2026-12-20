@@ -268,6 +268,8 @@ json::Value script_json(const ls::Script& script) {
   for (const ls::Statement& s : script.statements) {
     if (const auto* a = std::get_if<ls::Assign>(&s)) {
       statements.push_back(assign_json(*a));
+    } else if (std::holds_alternative<ls::OverlayMark>(s)) {
+      throw InternalError("link_checks: the frozen records hold no script with an OVERLAY");
     } else {
       statements.push_back(section_json(std::get<ls::OutputSection>(s)));
     }

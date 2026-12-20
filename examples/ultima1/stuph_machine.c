@@ -22,14 +22,14 @@
     - A call through a function pointer can't pass arguments in A, X,
       and Y, which the mouse firmware's entry points take. CODE_STUBS
       holds the two jumps the original makes to them as bytes, at a
-      fixed address that resident.ld gives it ($1583, where the vector
+      fixed address that ultima1.ld gives it ($1583, where the vector
       table was), and the functions declared with those addresses call
       them. TODO: c6502 has no call through a pointer with register
       arguments. With one the stubs go away.
     - ProDOS takes the interrupt handler's address in INT_PARM, and the
       handler has to return with the carry clear. c6502 can't take the
       address of a function that returns its result in the carry, so
-      resident.ld places int_handler at INT_HANDLER_ADDR, and INT_PARM
+      ultima1.ld places int_handler at INT_HANDLER_ADDR, and INT_PARM
       holds that number.
     - INT_HANDLER starts with CLD. The compiled code never sets the
       decimal flag, so int_handler doesn't clear it.
@@ -86,7 +86,7 @@ static volatile uint8_t vbl_tick;
 static uint8_t mouse_cn = 0xC0;
 static uint8_t mouse_n0;
 
-/* Where resident.ld places int_handler. */
+/* Where ultima1.ld places int_handler. */
 constexpr uint16_t INT_HANDLER_ADDR = 0x1594;
 
 /* The parameter block of the MLI's ALLOC_INTERRUPT and

@@ -96,9 +96,10 @@ TEST_CASE("preserves: register local iny: runs") {
 }  // namespace register_local_in_y
 
 namespace immediate_in_x {
-// `redundant_load` keeps an immediate it knows X holds across a
-// call that preserves X, but not one that doesn't, and never a
-// memory equivalence, since the callee may write the memory.
+// `redundant_load` keeps an immediate that X holds across a call
+// that preserves X, but not across one that doesn't, and keeps no
+// fact about memory across either, since a function the unit
+// doesn't define has no summary of its writes (call_writes.h).
 const std::string kDecls = R"c([[c6502::zp_abi, c6502::preserves_x, c6502::address(0xD000)]]
 void keep(register unsigned char c [[c6502::in_x]]);
 [[c6502::zp_abi, c6502::address(0xD000)]]

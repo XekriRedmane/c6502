@@ -216,10 +216,11 @@ struct KnownStateOptions {
   // followed.
   const AsmContext* ctx = nullptr;
   MayAliasOptions alias;
-  // The locations (`fact_loc`) of the bytes that a volatile `Mov` treats
-  // as ordinary memory, as the comment at the top describes. Null treats
-  // every byte a volatile `Mov` names as volatile. `KnownStateAnalysis`
-  // fills it in from the function's instructions.
+  // The locations (`fact_loc`) of the bytes that the analysis treats as
+  // ordinary memory at a volatile `Mov`, as the comment at the top
+  // describes. With null, the transfer function treats every byte a
+  // volatile `Mov` names as volatile. `KnownStateAnalysis` fills it in
+  // from the function's instructions.
   const std::vector<MemLoc>* plain = nullptr;
 };
 

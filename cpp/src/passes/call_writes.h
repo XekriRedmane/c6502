@@ -49,8 +49,8 @@ using CallWrites = std::map<std::string, std::vector<MemLoc>, std::less<>>;
 CallWrites call_writes(const asm_ast::Program& prog, const NameSet& noreturn);
 
 // What one run of a pass of the peephole sweep that reads the summaries
-// keeps for the next: the functions it left as they were and the
-// summaries it ran under.
+// keeps for the next run, which is the functions it left as they were
+// and the summaries it ran under.
 struct SummaryMemo {
   UnchangedFunctions unchanged;
   CallWrites summaries;

@@ -194,8 +194,9 @@ std::optional<Instructions> table_for(const Instructions& instrs, std::size_t i,
   places.push_back(default_at);
   // A case that reads A, which holds the case's value on every way into
   // it, gets an `LDA #value` after its labels, since the table enters it
-  // with A holding the index. Earlier passes drop that load where the
-  // `CMP #value; BEQ` of the chain shows A's value.
+  // with A holding the index. A holds the value there without a load
+  // because earlier passes drop a load of it after the chain's
+  // `CMP #value; BEQ`, which shows A's value.
   std::optional<KnownStateAnalysis> known;
   std::map<std::size_t, asdl::Int> loads;
   for (std::size_t k = 0; k < places.size(); ++k) {

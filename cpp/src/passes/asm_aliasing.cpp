@@ -21,8 +21,9 @@
 //     the linker resolves, and `ZP(addr, off)` gives the address. Only
 //     the register allocator makes ZP operands, for slots in the pool,
 //     and the runtime's symbols are named as Data, never as ZP.
-//   * Data and Data alias when they have the same name and offset. Two
-//     zero-page symbols that the layout, the user zero-page objects, or
+//   * Data and Data alias when they have the same name and offset. When
+//     the options give `zp_slot_symbols`, two names of the runtime's
+//     zero-page bytes or of the compiler's slots that the layout or
 //     `zp_slot_symbols` give addresses alias when the addresses are
 //     equal, since the zero-page plan gives the slots of two functions
 //     that never run at once the same bytes. Otherwise two different

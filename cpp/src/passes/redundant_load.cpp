@@ -24,15 +24,15 @@
 // replace leaves them, except that a drop of an `LDY #off` setup leaves
 // Y where nothing reads it before writing it, and the analysis has no
 // fact about Y from such a setup. A drop where nothing reads N and Z
-// leaves them different, though, while the analysis still takes them to
-// reflect the loaded value. A drop of a later load whose N and Z a
-// branch reads, made because N and Z already reflect its value, would
+// leaves them different, though, while the analysis's facts still have
+// them reflecting the loaded value. A drop of a later load whose N and Z
+// a branch reads, made because N and Z already reflect its value, would
 // then leave the branch reading the flags from before both loads. So
 // the rewrites run in two walks. The first makes those that leave N and
 // Z as they were, by the facts of the analysis. The second makes those
-// that need N and Z dead, by the liveness of the first walk's output,
-// and dropping a write of N and Z where they're dead leaves them dead
-// wherever they were.
+// that are correct only where N and Z are dead, by the liveness of the
+// first walk's output, and dropping a write of N and Z where they're
+// dead leaves them dead wherever they were.
 #include "passes/redundant_load.h"
 
 #include <algorithm>
@@ -163,10 +163,10 @@ class Pass {
   MayAliasOptions alias_;
 };
 
-// Returns whether the registers the `Mov` `m` writes all hold its
-// source in `s` already, apart from the Y of an `LDY #off` setup, so
-// that the `Mov` changes no register but that Y, and no flag but N and
-// Z.
+// Returns whether the `Mov` `m` loads a register and every register its
+// code writes holds its source in `s` already, apart from the Y of an
+// `LDY #off` setup, so that the `Mov` changes no register but that Y,
+// and no flag but N and Z.
 bool leaves_registers(const ir::Mov& m, const Effects& e, const KnownState& s,
                       const KnownStateAnalysis& known) {
   const Locs dst = loc_of(m.dst);
@@ -194,8 +194,7 @@ Pass::store_const_via_index(Instrs instrs, const LabelMap& labels, std::size_t i
   }
   // A value that A holds as an immediate comes back with an `LDA #`, and
   // `constant_store_order` groups the stores of each constant, which
-  // saves more than this rewrite does. In a loop that clears an array,
-  // this rewrite left an `LDX #` in the loop for the call after it.
+  // saves more than this rewrite does.
   if (known.value(s, kLocA)) {
     return std::nullopt;
   }
@@ -256,7 +255,8 @@ Pass::store_const_via_index(Instrs instrs, const LabelMap& labels, std::size_t i
 
 // Returns whether the next load of A from `instrs[start]`, in the state
 // `s`, loads a value A holds, past labels, branches, steps of memory, and
-// stores of X or Y. The rewrite that asks pays only then.
+// stores of X or Y. `LDY #k; STY M` is the size of `LDA #k; STA M`, so
+// `store_const_via_index` saves bytes only when that load goes.
 bool Pass::reloads_a(Instrs instrs, std::size_t start, KnownState s,
                      const KnownStateAnalysis& known) {
   for (std::size_t k = start; k < instrs.size(); ++k) {
@@ -299,8 +299,8 @@ bool Pass::meets(const MemLoc& p, const MemLoc& q) const {
 }
 
 // Returns whether the code of the instructions `a` and that of `b` may
-// run in either order as far as memory goes: neither writes a byte the
-// other reads or writes. Two stores into `name+k1,R` and `name+k2,R`
+// run in either order as far as memory goes, which is so when neither
+// writes a byte the other reads or writes. Two stores into `name+k1,R` and `name+k2,R`
 // that `same_index_apart` puts apart in `window` write different bytes.
 bool Pass::commute(Instrs a, Instrs b, Instrs window) const {
   const auto clash = [&](const ir::Type_instruction& x, const ir::Type_instruction& y) {
@@ -400,7 +400,8 @@ bool Pass::swap_loads_ok(Instrs instrs, const LabelMap& labels, std::size_t i,
     return false;
   }
   if (i > 0) {
-    // `STA M1; LDX M1` becomes `TAX` by another rewrite.
+    // After `STA M1`, A holds M1, and `index_load_to_transfer` can turn
+    // the `LDX M1` into `TAX` without the swap.
     if (const auto* prev = as<ir::Mov>(instrs[i - 1]);
         prev != nullptr && is_reg_a(prev->src) && prev->dst == first->src) {
       return false;
@@ -477,8 +478,8 @@ std::optional<std::vector<ir::Type_instruction>> Pass::reorder(Instrs instrs,
 }
 
 // Returns `LDX M` / `LDY M` as `TAX` / `TAY` when A holds M in `s` and
-// the load needs no `LDY` setup. `prev` is the instruction before it in
-// the output.
+// the load's code has no `LDY` setup. `prev` is the instruction before
+// it in the output.
 std::optional<ir::Mov> Pass::index_load_to_transfer(const ir::Mov& m, const KnownState& s,
                                                     const KnownStateAnalysis& known,
                                                     const ir::Type_instruction* prev) const {
@@ -487,8 +488,6 @@ std::optional<ir::Mov> Pass::index_load_to_transfer(const ir::Mov& m, const Know
     return std::nullopt;
   }
   const auto* pm = prev != nullptr ? as<ir::Mov>(*prev) : nullptr;
-  // A volatile load right after the store of A into its byte reads what
-  // the store wrote.
   if (m.is_volatile &&
       !(pm != nullptr && !pm->is_volatile && is_reg_a(pm->src) && pm->dst == m.src)) {
     return std::nullopt;
@@ -506,8 +505,9 @@ std::vector<ir::Type_instruction> Pass::rewrite(const ir::Function& fn,
                                                 const KnownStateAnalysis& known) {
   const Instrs instrs = fn.instructions;
   const LabelMap labels(instrs);
-  // The first walk. `from` gives the index in `instrs` of each output
-  // instruction the analysis's state before it is that of.
+  // The first walk writes `first`. `from[k]` is the index in `instrs` of
+  // the instruction that `first[k]` keeps or replaces, so that
+  // `known.before(from[k])` is the state before `first[k]`.
   std::vector<ir::Type_instruction> first;
   std::vector<std::size_t> from;
   std::vector<Pending> pending;
@@ -526,7 +526,8 @@ std::vector<ir::Type_instruction> Pass::rewrite(const ir::Function& fn,
       continue;
     }
     const Effects& e = known.effects_of(i);
-    // A rewrite that drops an `LDY #off` setup leaves Y as it was.
+    // A rewrite that drops an `LDY #off` setup leaves Y holding its
+    // earlier value, so it's made only where Y is dead after the `Mov`.
     const auto y_free = [&] { return !sets_up_y(instr) || y_dead_at(instrs, labels, i + 1); };
     if (leaves_registers(*m, e, s, known)) {
       if (!y_free()) {

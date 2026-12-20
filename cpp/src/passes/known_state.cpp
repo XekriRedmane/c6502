@@ -797,9 +797,7 @@ void forget_volatile(KnownState& s, const ir::Mov& m, const StateNames& names,
 }
 
 // Adds what the code of a `Mov` writes to memory or loads from it, after
-// the facts it may change are gone from `out`. For a volatile `Mov`,
-// `forget_volatile` then takes away the facts about the bytes the
-// access may reach.
+// the facts it may change are gone from `out`.
 void add_mov_memory(KnownState& out, const ir::Mov& m, const Effects& e, const MemEffects& me,
                     StateNames& names, const KnownStateOptions& o) {
   if (m.src == m.dst) {

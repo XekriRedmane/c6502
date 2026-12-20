@@ -121,12 +121,12 @@ static inline uint8_t *hgr1_row(uint8_t s)
 
 /* TM's arithmetic routines, which nothing in TM calls. The one division
  * TM does, in tm_move(), is written with C's /. */
-uint16_t mul8(uint8_t a, uint8_t b);
-uint32_t mul16(uint16_t a, uint8_t b);
-uint32_t mul16b(uint16_t a, uint16_t b);
+uint16_t tm_mul8(uint8_t a, uint8_t b);
+uint32_t tm_mul16(uint16_t a, uint8_t b);
+uint32_t tm_mul16b(uint16_t a, uint16_t b);
 /* Returns n / d, and stores n % d at *rem. A divisor of 0 gives a
  * quotient of $FFFF and a remainder of n. */
-uint16_t div16(uint16_t n, uint16_t d, uint16_t *rem);
+uint16_t tm_div16(uint16_t n, uint16_t d, uint16_t *rem);
 /* Returns the binary value of a BCD byte (bcd_dbl) or of a BCD word
  * (bin2bcd16), each nibble taken as a digit even when it's above 9. */
 uint8_t bcd_dbl(uint8_t bcd);

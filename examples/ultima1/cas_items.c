@@ -30,7 +30,7 @@
       then, and its callers return.
     - NUM_INPUT keeps its four latest values in NUM_UNDO, NUM_T,
       PENCE_HALF, and AMOUNT, which are num_history here.
-    - MUL8 multiplies by shifting and adding. mul8() multiplies.
+    - MUL8 multiplies by shifting and adding. cas_mul8() multiplies.
 */
 #include "cas.h"
 
@@ -97,23 +97,23 @@ uint16_t num_input(void)
  * MUL8 adds a shifted multiplicand for each of the multiplier's low
  * seven bits that's clear, where a multiply adds one for each bit
  * that's set. */
-static uint8_t mul8(uint8_t a, uint8_t m)
+static uint8_t cas_mul8(uint8_t a, uint8_t m)
 {
     return (uint16_t)(a * (uint8_t)(~m & 0x7F)) >> 8;
 }
 
-/* Returns mul8() of a random byte by itself, which is at most 63. */
+/* Returns cas_mul8() of a random byte by itself, which is at most 63. */
 static uint8_t rnd_byte(void)
 {
     uint8_t r = rnd();
-    return mul8(r, r);
+    return cas_mul8(r, r);
 }
 
-/* Returns mul8() of mul8(r, r) by r, for a random byte r. */
+/* Returns cas_mul8() of cas_mul8(r, r) by r, for a random byte r. */
 static uint8_t rnd_two(void)
 {
     uint8_t r = rnd();
-    return mul8(mul8(r, r), r);
+    return cas_mul8(cas_mul8(r, r), r);
 }
 
 /* ---- Cast, Quit, and Ready ----------------------------------------------- */

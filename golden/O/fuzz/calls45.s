@@ -8,6 +8,7 @@ __local_f4__compound_literal	EQU	$80
 __local_main__0	EQU	$80
 __local_f4__0	EQU	$81
 __local_main__1	EQU	$81
+__local_f4__1	EQU	$82
 __local_main__2	EQU	$82
 __local_main__3	EQU	$83
 __local_f4__3	EQU	$84
@@ -318,14 +319,14 @@ f4:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   TAX
+   PHA
    LDY   #$03
    LDA   (FP),Y
    INY
    LDA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   PHA
+   STA   __local_f4__1
    LDA   g0
    CLC
    LDY   #$0A
@@ -335,18 +336,18 @@ f4:
    INY
    ADC   (FP),Y
    STA   __local_f4__compound_literal
-   TXA
+   PLA
    CLC
    ADC   __local_f4__0
-   STA   __local_f4__0
-   PLA
+   PHA
+   LDA   __local_f4__1
    ADC   __local_f4__compound_literal
-   TAX
+   STA   __local_f4__compound_literal
    LDY   #$03
    LDA   (FP),Y
    INY
    LDA   (FP),Y
-   LDA   __local_f4__0
+   PLA
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$03
@@ -355,7 +356,7 @@ f4:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   TXA
+   LDA   __local_f4__compound_literal
    LDY   #$01
    STA   (DPTR),Y
    LDA   __local_f4__4
@@ -363,16 +364,15 @@ f4:
    LDA   __local_f4__3
    ROR
    BMI   .sx_neg@4
-   LDA   #$00
+   TXA
    BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
    ASL
-   LDA   #$00
+   TXA
    ROL
    EOR   #$01
-   LDX   #$00
    PHA
    TXA
    PHA
@@ -498,14 +498,13 @@ f3:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   $81
    STA   HARGS+4
    LDA   $80
    STA   HARGS+5
-   TYA
+   LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
@@ -580,6 +579,7 @@ f2:
    ORA   (__local_f2__pp),Y
    BEQ   .and_false@5
    LDA   #$01
+   BNE   .and_end@6
 .and_false@5:
 .and_end@6:
    STA   __local_f2__0
@@ -878,7 +878,6 @@ f1:
    LDA   $82
    INY
    STA   (SSP),Y
-   LDA   $81
    INY
    STA   (SSP),Y
    LDA   $80

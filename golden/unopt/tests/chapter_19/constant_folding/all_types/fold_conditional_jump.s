@@ -26,20 +26,10 @@ target_jz_to_jmp:
    STA   FP+1
 
    LDA   #$00
-   BEQ   .and_false@0
-   LDA   #$01
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
    LDY   #$01
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    TAX
 
    ; epilogue
@@ -143,24 +133,12 @@ target_jnz_to_jmp:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$4C
-   BNE   .or_true@4
-   LDA   #$63
-   BNE   .or_true@4
-   LDA   #$00
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@5
-.or_true@4:
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@5:
    TAX
    LDA   #$01
 
@@ -275,9 +253,7 @@ main:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -328,7 +304,7 @@ main:
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@3
-   LDA   #$00
+   TXA
    JMP   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -380,7 +356,7 @@ main:
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@6
-   LDA   #$00
+   TXA
    JMP   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -432,7 +408,7 @@ main:
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@9
-   LDA   #$00
+   TXA
    JMP   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
@@ -473,7 +449,6 @@ main:
    RTS
 .if_end@11:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

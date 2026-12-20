@@ -48,7 +48,6 @@ __local_check__4	EQU	$95
 __local_check__5	EQU	$96
 __local_ckd11__v0	EQU	$96
 __local_ckd8__0	EQU	$96
-__local_ckd9__v5	EQU	$96
 __local_check__6	EQU	$97
 __local_ckd10__0	EQU	$97
 __local_ckd11__0	EQU	$97
@@ -80,8 +79,7 @@ __local_check__v0	EQU	$A3
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v3_0,__zpabi_ckd__v3_1 member=ckd10:__zpabi_ckd10__v3_0,__zpabi_ckd10__v3_1 member=ckd8:__zpabi_ckd8__v3_0,__zpabi_ckd8__v3_1 live=ckd:ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd8
 ; share member=ckd:__zpabi_ckd__v2_0,__zpabi_ckd__v2_1,__zpabi_ckd__v2_2,__zpabi_ckd__v2_3 member=ckd9:__zpabi_ckd9__v2_0,__zpabi_ckd9__v2_1,__zpabi_ckd9__v2_2,__zpabi_ckd9__v2_3 live=ckd:ckd8 forward=ckd>ckd9
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -132,10 +130,6 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -143,7 +137,6 @@ ckd8@tail0:
 ckd9:
    SUBROUTINE
 
-   STY   __local_ckd9__v5
    TYA
    BMI   .sx_neg@2
    LDA   #$00
@@ -168,12 +161,10 @@ ckd9:
    STA   HARGS+3
    LDA   #$00
    STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDA   __local_ckd9__v5
-   STA   HARGS+8
+   STY   HARGS+8
    JSR   mul64
    LDA   HARGS+16
    CMP   #$80
@@ -223,11 +214,12 @@ ckd9:
    ORA   __local_ckd9__0
    BNE   .or_true@2
    LDA   HARGS+16
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -241,11 +233,12 @@ ckd10:
    BVS   .or_true@4
    LDA   __local_ckd10__1
    ORA   __local_ckd10__0
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@1
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@1:
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -269,11 +262,11 @@ ckd11:
    ORA   __local_ckd11__1
    ORA   __local_ckd11__0
    ORA   __local_ckd11__v0
-   BNE   .or_true@6
-   TAX
+   BEQ   .tail@2
+   LDA   #$01
+.tail@2:
+   LDX   #$00
    RTS
-.or_true@6:
-   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE
@@ -368,7 +361,7 @@ check:
 .if_end@14:
    LDA   __local_check__v5
    BMI   .sx_neg@12
-   TYA
+   TXA
    BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
@@ -376,7 +369,7 @@ check:
    STA   __local_check__16
    LDA   __local_check__v5
    BMI   .sx_neg@14
-   TYA
+   TXA
    BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
@@ -393,7 +386,7 @@ check:
    SBC   __local_check__1
    LDA   __zpabi_check__v2_3
    SBC   __local_check__0
-   TYA
+   TXA
    ROL
    EOR   #$FE
    STA   __local_check__15
@@ -401,18 +394,18 @@ check:
    CLC
    ADC   __local_check__v5
    STA   __local_check__1
-   TYA
+   TXA
    ADC   __local_check__16
    STA   __local_check__0
    SEC
-   TYA
+   TXA
    SBC   __local_check__1
    STA   __local_check__7
-   TYA
+   TXA
    SBC   __local_check__0
    STA   __local_check__6
    BMI   .sx_neg@16
-   TYA
+   TXA
    BEQ   .sx_done@17
 .sx_neg@16:
    LDA   #$FF
@@ -457,7 +450,7 @@ check:
    LDA   __local_check__v0
    CMP   #$80
    BEQ   .cmp_true@21
-   TYA
+   TXA
    BEQ   .cmp_end@22
 .cmp_true@21:
    LDA   #$01
@@ -471,7 +464,7 @@ check:
    EOR   #$80
 .cmp_novf@23:
    ASL
-   TYA
+   TXA
    ROL
    STA   __local_check__1
    LDA   __zpabi_check__v1_1
@@ -483,7 +476,7 @@ check:
    STA   HARGS
    LDA   __local_check__2
    CMP   #$01
-   TYA
+   TXA
    ROL
    JSR   umul8x8
    ORA   HARGS+1
@@ -497,8 +490,8 @@ check:
    LDA   __local_check__fail
    ORA   #$80
    STA   __local_check__fail
-.if_end@19:
    TYA
+.if_end@19:
    TAX
    LDA   __local_check__fail
    RTS

@@ -241,10 +241,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -257,9 +253,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$04
-   STA   a
-   LDA   #$00
    STA   a+1
    STA   a+2
    STA   a+3
@@ -267,6 +260,9 @@ main:
    STA   a+5
    STA   a+6
    STA   a+7
+   LDA   #$04
+   STA   a
+   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -295,10 +291,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -311,7 +303,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    LDY   #$23
    CMP   (FP),Y
    INY
@@ -373,10 +364,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
@@ -488,10 +475,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
    INY
    STA   (FP),Y
    INY
@@ -575,10 +558,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -662,10 +641,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -826,7 +801,7 @@ main:
    LDA   (FP),Y
    CMP   #$06
    BNE   .cmp_true@22
-   LDA   #$00
+   TXA
    JMP   .cmp_end@23
 .cmp_true@22:
    LDA   #$01
@@ -914,7 +889,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

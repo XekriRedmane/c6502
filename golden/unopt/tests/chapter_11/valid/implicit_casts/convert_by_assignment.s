@@ -284,8 +284,7 @@ main:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@5
    LDA   #$00
    JMP   .sx_done@6
@@ -308,9 +307,8 @@ main:
    LDA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$0C
+   TXA
+   INY
    STA   (FP),Y
    LDY   #$05
    LDA   (FP),Y
@@ -333,14 +331,13 @@ main:
    SEC
    SEC
    SEC
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@7
-   DEY
+   LDY   #$0B
    LDA   (FP),Y
    CMP   #$02
    BNE   .cmp_true@7
-   LDA   #$00
+   TXA
    JMP   .cmp_end@8
 .cmp_true@7:
    LDA   #$01
@@ -381,7 +378,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$15
    STA   (FP),Y
@@ -470,24 +466,20 @@ main:
    STA   (FP),Y
    LDY   #$22
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$F6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@10
-   LDA   #$00
-.sx_neg@10:
-   LDY   #$23
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$21
    STA   (FP),Y
    LDY   #$12
    LDA   (FP),Y
@@ -573,15 +565,7 @@ main:
    DEY
    STA   (FP),Y
    LDA   #$01
-   BNE   .cmp_true@15
-   LDA   (FP),Y
-   CMP   #$02
-   BNE   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
-.cmp_true@15:
-   LDA   #$01
-.cmp_end@16:
+   SEC
    LDY   #$2F
    STA   (FP),Y
    LDA   #$00

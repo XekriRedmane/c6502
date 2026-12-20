@@ -186,11 +186,10 @@ increment_ptr:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$14
    STA   HARGS+14
@@ -700,7 +699,6 @@ main:
    RTS
 .if_end@6:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$23
    STA   (FP),Y
@@ -708,16 +706,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$26
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@15
-   LDA   #$00
-.sx_neg@15:
-   LDY   #$27
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -729,7 +720,8 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
+   INY
+   STA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -861,7 +853,6 @@ main:
    PLA
    RTS
 .if_end@7:
-   LDA   #$00
    LDY   #$37
    STA   (FP),Y
    INY
@@ -960,9 +951,7 @@ main:
    BNE   .cmp_true@20
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
+   BEQ   .cmp_end@21
 .cmp_true@20:
    LDA   #$01
 .cmp_end@21:
@@ -1002,7 +991,6 @@ main:
    RTS
 .if_end@8:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -76,7 +76,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$FE
    LDY   #$03
    STA   (FP),Y
@@ -89,13 +88,7 @@ main:
    LDA   #$02
    DEY
    STA   (FP),Y
-   LDA   #$80
-   BMI   .sx_neg@3
-   LDA   #$00
-   JMP   .sx_done@4
-.sx_neg@3:
    LDA   #$FF
-.sx_done@4:
    LDY   #$07
    STA   (FP),Y
    INY
@@ -153,7 +146,6 @@ main:
    RTS
 .if_end@1:
    SEC
-   LDA   #$00
    SBC   #$64
    LDY   #$0B
    STA   (FP),Y
@@ -426,7 +418,6 @@ main:
    RTS
 .if_end@5:
    SEC
-   LDA   #$00
    SBC   #$6A
    LDY   #$1B
    STA   (FP),Y
@@ -439,13 +430,7 @@ main:
    LDA   #$96
    DEY
    STA   (FP),Y
-   LDA   #$80
-   BMI   .sx_neg@20
-   LDA   #$00
-   JMP   .sx_done@21
-.sx_neg@20:
    LDA   #$FF
-.sx_done@21:
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -553,7 +538,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

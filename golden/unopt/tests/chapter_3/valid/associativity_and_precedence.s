@@ -58,12 +58,11 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+3
    LDA   #$03
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
    STA   HARGS+2
-   STY   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+6
    LDY   #$07

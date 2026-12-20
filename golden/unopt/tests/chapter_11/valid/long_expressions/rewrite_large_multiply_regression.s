@@ -50,9 +50,8 @@ main:
    LDA   #$00
    STA   HARGS+8
    STA   HARGS+12
-   LDY   #$00
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+16
@@ -117,10 +116,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -502,10 +497,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -908,9 +899,7 @@ main:
    BNE   .cmp_true@4
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
+   BEQ   .cmp_end@5
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
@@ -932,7 +921,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA
@@ -959,7 +947,6 @@ main:
    RTS
 .if_end@0:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1852,7 +1839,6 @@ check_12_ints:
    RTS
 .if_end@12:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -446,10 +446,10 @@ f1:
    TYA
    ADC   #$FF
    EOR   #$FF
-   LDX   #<__local_f1__box2
-   STX   __zpabi_f2__pp_0
    LDX   #>__local_f1__box2
    STX   __zpabi_f2__pp_1
+   LDX   #<__local_f1__box2
+   STX   __zpabi_f2__pp_0
    SEC
    JSR   f2@str0
    LDA   #$00
@@ -591,10 +591,10 @@ f0:
    SEI
    LDA   __zpabi_f0__p3_0
    AND   __local_f0__p1
-   LDX   #<__local_f0__box2
-   STX   __zpabi_f2__pp_0
    LDX   #>__local_f0__box2
    STX   __zpabi_f2__pp_1
+   LDX   #<__local_f0__box2
+   STX   __zpabi_f2__pp_0
    CLC
    JSR   f2@str0
    STX   __local_f0__t1_1

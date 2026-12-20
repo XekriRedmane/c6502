@@ -32,10 +32,7 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   CMP   #$02
-   BNE   .cmp_true@0
-   LDA   #$00
-.cmp_true@0:
+   CLC
    INY
    STA   (FP),Y
    LDA   #$00

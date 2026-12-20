@@ -42,15 +42,14 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+3
    LDA   #$09
    DEY
    STA   (FP),Y
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   INY
-   STY   HARGS+2
-   STA   HARGS+3
+   LDA   #$02
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+4
    LDY   #$05

@@ -34,10 +34,7 @@ foo:
    BEQ   .cmp_true@0
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -75,7 +72,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@13
 .and_false@12:
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -113,7 +109,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -151,7 +146,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -189,7 +183,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -227,7 +220,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -265,7 +257,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -303,7 +294,6 @@ foo:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -428,10 +418,7 @@ main:
    BEQ   .cmp_true@24
 .thread@8:
    LDA   #$00
-   JMP   .cmp_end@25
 .cmp_true@24:
-   LDA   #$01
-.cmp_end@25:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00

@@ -354,13 +354,9 @@ fin1:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   DEY
+   INY
    STA   (SSP),Y
-   LDY   #$05
-   LDA   (FP),Y
-   DEY
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga5+1
@@ -396,13 +392,9 @@ fin1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$09
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga5+2
@@ -438,13 +430,9 @@ fin1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga5+3
@@ -480,13 +468,9 @@ fin1:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -777,10 +761,7 @@ f7:
    CMP   #$01
    BEQ   .cmp_true@8
    LDA   #$00
-   JMP   .cmp_end@9
 .cmp_true@8:
-   LDA   #$01
-.cmp_end@9:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -908,9 +889,6 @@ f7:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@12
-   EOR   #$80
-.cmp_novf@12:
    ASL
    LDA   #$00
    ROL
@@ -1223,7 +1201,6 @@ f7:
    DEY
    LDA   (FP),Y
    BNE   .switch@7_break
-   LDA   #$00
    LDY   #$6C
    STA   (FP),Y
    INY
@@ -2124,13 +2101,9 @@ f14:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$9F
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$A0
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   g2
@@ -2231,9 +2204,7 @@ f14:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$B1
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDY   #$B6
@@ -2366,10 +2337,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@41
-   LDA   #$FF
-.sx_done@41:
    INY
    STA   (FP),Y
    INY
@@ -2491,9 +2458,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .case@27
-.lb_skip@4:
+.lb_skip@3:
 .lb_skip@2:
    JMP   .switch@11_break
 .case@12:
@@ -2598,8 +2565,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@3
-.lb_skip@3:
+   BNE   .switch@11_break
    JMP   .switch@11_break
 .case@14:
    LDA   #$7F
@@ -2660,9 +2626,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@66
-   EOR   #$80
-.cmp_novf@66:
    ASL
    LDA   #$00
    ROL

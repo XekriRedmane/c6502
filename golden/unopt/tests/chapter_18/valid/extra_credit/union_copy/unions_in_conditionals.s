@@ -34,16 +34,11 @@ choose_union:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$04
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -240,11 +235,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
-   CMP   #$FF
+   CPX   #$FF
    BNE   .cmp_true@2
-   DEY
+   LDY   #$01
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@2
@@ -312,7 +305,7 @@ main:
    LDA   (FP),Y
    CMP   #$64
    BNE   .cmp_true@5
-   LDA   #$00
+   TXA
    JMP   .cmp_end@6
 .cmp_true@5:
    LDA   #$01
@@ -353,7 +346,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

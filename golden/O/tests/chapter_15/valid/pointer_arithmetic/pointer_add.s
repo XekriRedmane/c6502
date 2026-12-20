@@ -109,7 +109,8 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; call test_add_complex_expressions -> return_one
 ; call test_subtract_complex_expressions -> get_elem1_ptr
 ; call test_subtract_complex_expressions -> get_elem2_ptr
-; item test_add_constant_to_pointer section=.text local=false zero=false
+; item test_add_constant_to_pointer section=.text local=false zero=false into=test_add_constant_to_pointer@tail0
+; item test_add_constant_to_pointer@tail0 section=.text local=true zero=false
 ; item test_add_negative_index section=.text local=false zero=false
 ; item test_add_pointer_to_int section=.text local=false zero=false
 ; item test_add_different_index_types section=.text local=false zero=false
@@ -121,8 +122,7 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; item test_add_multi_dimensional section=.text local=false zero=false
 ; item test_add_to_subarray_pointer section=.text local=false zero=false
 ; item test_subtract_from_pointer section=.text local=false zero=false
-; item test_subtract_negative_index section=.text local=false zero=false into=test_add_pointer_to_int@tail0
-; item test_add_pointer_to_int@tail0 section=.text local=true zero=false
+; item test_subtract_negative_index section=.text local=false zero=false
 ; item test_subtract_different_index_types section=.text local=false zero=false
 ; item test_subtract_complex_expressions section=.text local=false zero=false
 ; item test_subtract_multi_dimensional section=.text local=false zero=false
@@ -158,17 +158,21 @@ test_add_constant_to_pointer:
    STA   (__local_test_add_constant_to_pointer__0),Y
    LDA   __local_test_add_constant_to_pointer__4
    BNE   .clear@0
-   TAX
+
+test_add_constant_to_pointer@tail0:
+   SUBROUTINE
+
    LDA   #$01
+   LDX   #$00
    RTS
 
 test_add_negative_index:
    SUBROUTINE
 
    LDA   #$00
-   LDY   #$02
-   STY   __local_test_add_negative_index__unsigned_arr+4
    STA   __local_test_add_negative_index__unsigned_arr+5
+   LDA   #$02
+   STA   __local_test_add_negative_index__unsigned_arr+4
    LDA   #$0E
    STA   __local_test_add_negative_index__4
 .clear@1:
@@ -185,14 +189,13 @@ test_add_negative_index:
    STA   (__local_test_add_negative_index__0),Y
    LDA   __local_test_add_negative_index__4
    BNE   .clear@1
-   LDY   #$00
    LDA   __local_test_add_negative_index__unsigned_arr+5
-   BNE   .thread@0
+   BNE   .thread@1
    LDA   __local_test_add_negative_index__unsigned_arr+4
    CMP   #$02
    BEQ   .cmp_true@3
-.thread@0:
-   TYA
+.thread@1:
+   LDA   #$00
    BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -203,7 +206,6 @@ test_add_negative_index:
 test_add_pointer_to_int:
    SUBROUTINE
 
-   LDY   #$00
    LDA   #>__local_test_add_pointer_to_int__int_arr
    STA   __local_test_add_pointer_to_int__5
    LDA   #<__local_test_add_pointer_to_int__int_arr
@@ -228,9 +230,9 @@ test_add_pointer_to_int:
    LDA   __local_test_add_pointer_to_int__3
    CMP   __local_test_add_pointer_to_int__0
    BNE   .and_false@2
-   JMP   test_add_pointer_to_int@tail0
+   JMP   test_add_constant_to_pointer@tail0
 .and_false@2:
-   TYA
+   LDA   #$00
    TAX
    RTS
 
@@ -244,11 +246,10 @@ test_add_different_index_types:
    STA   __local_test_add_different_index_types__double_arr,Y
    BNE   .clear@4
    STA   __local_test_add_different_index_types__double_arr+40
-   LDY   #$00
-   STY   __local_test_add_different_index_types__double_arr+41
-   STY   __local_test_add_different_index_types__double_arr+42
-   STY   __local_test_add_different_index_types__double_arr+43
-   STY   __local_test_add_different_index_types__double_arr+44
+   STA   __local_test_add_different_index_types__double_arr+41
+   STA   __local_test_add_different_index_types__double_arr+42
+   STA   __local_test_add_different_index_types__double_arr+43
+   STA   __local_test_add_different_index_types__double_arr+44
    STA   __local_test_add_different_index_types__double_arr+45
    LDA   #$18
    STA   __local_test_add_different_index_types__double_arr+46
@@ -334,7 +335,7 @@ test_add_different_index_types:
    BNE   .and_false@6
    LDA   __local_test_add_different_index_types__double_arr+40
    BNE   .and_false@6
-   JMP   test_add_pointer_to_int@tail0
+   JMP   test_add_constant_to_pointer@tail0
 .and_false@6:
    LDA   #$00
    TAX
@@ -392,7 +393,7 @@ test_add_complex_expressions:
    LDA   __local_test_add_complex_expressions__1
    CMP   #$02
    BNE   .and_false@14
-   JMP   test_add_pointer_to_int@tail0
+   JMP   test_add_constant_to_pointer@tail0
 .and_false@14:
    LDA   #$00
    TAX
@@ -432,30 +433,30 @@ test_add_multi_dimensional:
    STA   __local_test_add_multi_dimensional__nested_arr
    LDA   #$00
    STA   __local_test_add_multi_dimensional__nested_arr+1
-   LDY   #$02
-   STY   __local_test_add_multi_dimensional__nested_arr+2
    STA   __local_test_add_multi_dimensional__nested_arr+3
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+4
    STA   __local_test_add_multi_dimensional__nested_arr+5
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+6
    STA   __local_test_add_multi_dimensional__nested_arr+7
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+8
    STA   __local_test_add_multi_dimensional__nested_arr+9
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+10
    STA   __local_test_add_multi_dimensional__nested_arr+11
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+12
    STA   __local_test_add_multi_dimensional__nested_arr+13
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+14
    STA   __local_test_add_multi_dimensional__nested_arr+15
-   INY
-   STY   __local_test_add_multi_dimensional__nested_arr+16
    STA   __local_test_add_multi_dimensional__nested_arr+17
+   LDA   #$02
+   STA   __local_test_add_multi_dimensional__nested_arr+2
+   LDA   #$03
+   STA   __local_test_add_multi_dimensional__nested_arr+4
+   LDA   #$04
+   STA   __local_test_add_multi_dimensional__nested_arr+6
+   LDA   #$05
+   STA   __local_test_add_multi_dimensional__nested_arr+8
+   LDA   #$06
+   STA   __local_test_add_multi_dimensional__nested_arr+10
+   LDA   #$07
+   STA   __local_test_add_multi_dimensional__nested_arr+12
+   LDA   #$08
+   STA   __local_test_add_multi_dimensional__nested_arr+14
+   LDA   #$09
+   STA   __local_test_add_multi_dimensional__nested_arr+16
    LDA   @22.index
    ASL
    STA   __local_test_add_multi_dimensional__4
@@ -487,11 +488,11 @@ test_add_multi_dimensional:
    STA   __local_test_add_multi_dimensional__1
    INY
    LDA   (__local_test_add_multi_dimensional__2),Y
-   BNE   .thread@1
+   BNE   .thread@2
    LDA   __local_test_add_multi_dimensional__1
    CMP   #$07
    BEQ   .cmp_true@6
-.thread@1:
+.thread@2:
    LDA   #$00
    BEQ   .cmp_end@7
 .cmp_true@6:
@@ -507,30 +508,30 @@ test_add_to_subarray_pointer:
    STA   __local_test_add_to_subarray_pointer__nested_arr
    LDA   #$00
    STA   __local_test_add_to_subarray_pointer__nested_arr+1
-   LDY   #$02
-   STY   __local_test_add_to_subarray_pointer__nested_arr+2
    STA   __local_test_add_to_subarray_pointer__nested_arr+3
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+4
    STA   __local_test_add_to_subarray_pointer__nested_arr+5
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+6
    STA   __local_test_add_to_subarray_pointer__nested_arr+7
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+8
    STA   __local_test_add_to_subarray_pointer__nested_arr+9
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+10
    STA   __local_test_add_to_subarray_pointer__nested_arr+11
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+12
    STA   __local_test_add_to_subarray_pointer__nested_arr+13
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+14
    STA   __local_test_add_to_subarray_pointer__nested_arr+15
-   INY
-   STY   __local_test_add_to_subarray_pointer__nested_arr+16
    STA   __local_test_add_to_subarray_pointer__nested_arr+17
+   LDA   #$02
+   STA   __local_test_add_to_subarray_pointer__nested_arr+2
+   LDA   #$03
+   STA   __local_test_add_to_subarray_pointer__nested_arr+4
+   LDA   #$04
+   STA   __local_test_add_to_subarray_pointer__nested_arr+6
+   LDA   #$05
+   STA   __local_test_add_to_subarray_pointer__nested_arr+8
+   LDA   #$06
+   STA   __local_test_add_to_subarray_pointer__nested_arr+10
+   LDA   #$07
+   STA   __local_test_add_to_subarray_pointer__nested_arr+12
+   LDA   #$08
+   STA   __local_test_add_to_subarray_pointer__nested_arr+14
+   LDA   #$09
+   STA   __local_test_add_to_subarray_pointer__nested_arr+16
    LDA   @25.index
    ASL
    TAY
@@ -549,11 +550,11 @@ test_add_to_subarray_pointer:
    STA   __local_test_add_to_subarray_pointer__1
    INY
    LDA   (__local_test_add_to_subarray_pointer__2),Y
-   BNE   .thread@2
+   BNE   .thread@3
    LDA   __local_test_add_to_subarray_pointer__1
    CMP   #$06
    BEQ   .cmp_true@9
-.thread@2:
+.thread@3:
    LDA   #$00
    BEQ   .cmp_end@10
 .cmp_true@9:
@@ -571,30 +572,26 @@ test_subtract_from_pointer:
    STA   __local_test_subtract_from_pointer__long_arr+1
    STA   __local_test_subtract_from_pointer__long_arr+2
    STA   __local_test_subtract_from_pointer__long_arr+3
-   LDY   #$09
-   STY   __local_test_subtract_from_pointer__long_arr+4
-   LDY   #$00
-   STY   __local_test_subtract_from_pointer__long_arr+5
-   STY   __local_test_subtract_from_pointer__long_arr+6
+   STA   __local_test_subtract_from_pointer__long_arr+5
+   STA   __local_test_subtract_from_pointer__long_arr+6
    STA   __local_test_subtract_from_pointer__long_arr+7
-   LDY   #$08
-   STY   __local_test_subtract_from_pointer__long_arr+8
-   LDY   #$00
-   STY   __local_test_subtract_from_pointer__long_arr+9
-   STY   __local_test_subtract_from_pointer__long_arr+10
+   STA   __local_test_subtract_from_pointer__long_arr+9
+   STA   __local_test_subtract_from_pointer__long_arr+10
    STA   __local_test_subtract_from_pointer__long_arr+11
-   LDY   #$07
-   STY   __local_test_subtract_from_pointer__long_arr+12
-   LDY   #$00
-   STY   __local_test_subtract_from_pointer__long_arr+13
-   STY   __local_test_subtract_from_pointer__long_arr+14
+   STA   __local_test_subtract_from_pointer__long_arr+13
+   STA   __local_test_subtract_from_pointer__long_arr+14
    STA   __local_test_subtract_from_pointer__long_arr+15
-   LDY   #$06
-   STY   __local_test_subtract_from_pointer__long_arr+16
-   LDY   #$00
-   STY   __local_test_subtract_from_pointer__long_arr+17
-   STY   __local_test_subtract_from_pointer__long_arr+18
+   STA   __local_test_subtract_from_pointer__long_arr+17
+   STA   __local_test_subtract_from_pointer__long_arr+18
    STA   __local_test_subtract_from_pointer__long_arr+19
+   LDA   #$09
+   STA   __local_test_subtract_from_pointer__long_arr+4
+   LDA   #$08
+   STA   __local_test_subtract_from_pointer__long_arr+8
+   LDA   #$07
+   STA   __local_test_subtract_from_pointer__long_arr+12
+   LDA   #$06
+   STA   __local_test_subtract_from_pointer__long_arr+16
    LDA   #>__local_test_subtract_from_pointer__long_arr
    STA   __local_test_subtract_from_pointer__7
    LDA   #<__local_test_subtract_from_pointer__long_arr
@@ -619,6 +616,7 @@ test_subtract_from_pointer:
    LDA   __local_test_subtract_from_pointer__7
    SBC   __local_test_subtract_from_pointer__1
    STA   __local_test_subtract_from_pointer__5
+   LDY   #$00
    LDA   (__local_test_subtract_from_pointer__4),Y
    STA   __local_test_subtract_from_pointer__3
    INY
@@ -629,15 +627,15 @@ test_subtract_from_pointer:
    STA   __local_test_subtract_from_pointer__1
    INY
    LDA   (__local_test_subtract_from_pointer__4),Y
-   BNE   .thread@3
+   BNE   .thread@4
    LDA   __local_test_subtract_from_pointer__1
-   BNE   .thread@3
+   BNE   .thread@4
    LDA   __local_test_subtract_from_pointer__2
-   BNE   .thread@3
+   BNE   .thread@4
    LDA   __local_test_subtract_from_pointer__3
    CMP   #$08
    BEQ   .cmp_true@12
-.thread@3:
+.thread@4:
    LDA   #$00
    BEQ   .cmp_end@13
 .cmp_true@12:
@@ -649,12 +647,7 @@ test_subtract_from_pointer:
 test_subtract_negative_index:
    SUBROUTINE
 
-test_add_pointer_to_int@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
+   JMP   test_add_constant_to_pointer@tail0
 
 test_subtract_different_index_types:
    SUBROUTINE
@@ -666,11 +659,10 @@ test_subtract_different_index_types:
    STA   __local_test_subtract_different_index_types__double_arr,Y
    BNE   .clear@16
    STA   __local_test_subtract_different_index_types__double_arr+48
-   LDY   #$00
-   STY   __local_test_subtract_different_index_types__double_arr+49
-   STY   __local_test_subtract_different_index_types__double_arr+50
-   STY   __local_test_subtract_different_index_types__double_arr+51
-   STY   __local_test_subtract_different_index_types__double_arr+52
+   STA   __local_test_subtract_different_index_types__double_arr+49
+   STA   __local_test_subtract_different_index_types__double_arr+50
+   STA   __local_test_subtract_different_index_types__double_arr+51
+   STA   __local_test_subtract_different_index_types__double_arr+52
    STA   __local_test_subtract_different_index_types__double_arr+53
    LDA   #$18
    STA   __local_test_subtract_different_index_types__double_arr+54
@@ -771,7 +763,7 @@ test_subtract_different_index_types:
    BEQ   .lb_skip@0
    JMP   .and_false@18
 .lb_skip@0:
-   JMP   test_add_pointer_to_int@tail0
+   JMP   test_add_constant_to_pointer@tail0
 
 test_subtract_complex_expressions:
    SUBROUTINE
@@ -817,11 +809,11 @@ test_subtract_complex_expressions:
    STA   __local_test_subtract_complex_expressions__1
    INY
    LDA   (__local_test_subtract_complex_expressions__2),Y
-   BNE   .thread@5
+   BNE   .thread@6
    LDA   __local_test_subtract_complex_expressions__1
    CMP   #$04
    BEQ   .cmp_true@18
-.thread@5:
+.thread@6:
    LDA   #$00
    BEQ   .cmp_end@19
 .cmp_true@18:
@@ -837,30 +829,30 @@ test_subtract_multi_dimensional:
    STA   __local_test_subtract_multi_dimensional__nested_arr
    LDA   #$00
    STA   __local_test_subtract_multi_dimensional__nested_arr+1
-   LDY   #$02
-   STY   __local_test_subtract_multi_dimensional__nested_arr+2
    STA   __local_test_subtract_multi_dimensional__nested_arr+3
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+4
    STA   __local_test_subtract_multi_dimensional__nested_arr+5
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+6
    STA   __local_test_subtract_multi_dimensional__nested_arr+7
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+8
    STA   __local_test_subtract_multi_dimensional__nested_arr+9
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+10
    STA   __local_test_subtract_multi_dimensional__nested_arr+11
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+12
    STA   __local_test_subtract_multi_dimensional__nested_arr+13
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+14
    STA   __local_test_subtract_multi_dimensional__nested_arr+15
-   INY
-   STY   __local_test_subtract_multi_dimensional__nested_arr+16
    STA   __local_test_subtract_multi_dimensional__nested_arr+17
+   LDA   #$02
+   STA   __local_test_subtract_multi_dimensional__nested_arr+2
+   LDA   #$03
+   STA   __local_test_subtract_multi_dimensional__nested_arr+4
+   LDA   #$04
+   STA   __local_test_subtract_multi_dimensional__nested_arr+6
+   LDA   #$05
+   STA   __local_test_subtract_multi_dimensional__nested_arr+8
+   LDA   #$06
+   STA   __local_test_subtract_multi_dimensional__nested_arr+10
+   LDA   #$07
+   STA   __local_test_subtract_multi_dimensional__nested_arr+12
+   LDA   #$08
+   STA   __local_test_subtract_multi_dimensional__nested_arr+14
+   LDA   #$09
+   STA   __local_test_subtract_multi_dimensional__nested_arr+16
    LDA   #>__local_test_subtract_multi_dimensional__nested_arr
    STA   __local_test_subtract_multi_dimensional__8
    LDA   #<__local_test_subtract_multi_dimensional__nested_arr
@@ -901,11 +893,11 @@ test_subtract_multi_dimensional:
    STA   __local_test_subtract_multi_dimensional__1
    INY
    LDA   (__local_test_subtract_multi_dimensional__2),Y
-   BNE   .thread@6
+   BNE   .thread@7
    LDA   __local_test_subtract_multi_dimensional__1
    CMP   #$04
    BEQ   .cmp_true@21
-.thread@6:
+.thread@7:
    LDA   #$00
    BEQ   .cmp_end@22
 .cmp_true@21:

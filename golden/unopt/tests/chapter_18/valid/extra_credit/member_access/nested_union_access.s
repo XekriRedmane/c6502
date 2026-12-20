@@ -94,6 +94,9 @@ test_auto_dot:
    INY
    STA   (FP),Y
    CMP   #$00
+   BNE   .cmp_true@2
+   CLC
+.cmp_true@2:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -197,6 +200,9 @@ test_static_dot:
    INY
    STA   (FP),Y
    CMP   #$00
+   BNE   .cmp_true@20
+   CLC
+.cmp_true@20:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -385,7 +391,6 @@ test_auto_arrow:
    RTS
 .if_end@11:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$1B
    STA   (FP),Y
@@ -395,16 +400,12 @@ test_auto_arrow:
    STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   LDA   #$F6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@33
-   LDA   #$00
-.sx_neg@33:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$F6
+   LDY   #$1D
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
@@ -474,216 +475,25 @@ test_auto_arrow:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@35
-   LDY   #$26
-   LDA   (FP),Y
-   LDY   #$28
-   CMP   (FP),Y
-   BNE   .cmp_true@35
-   LDA   #$00
-   JMP   .cmp_end@36
-.cmp_true@35:
+   CLC
    LDA   #$01
-.cmp_end@36:
-   LDY   #$2A
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$01
-   BEQ   .lb_skip@1
-   JMP   .or_true@14
-.lb_skip@1:
-   LDY   #$11
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$2C
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2D
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$2E
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$2F
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$0A
    INY
    STA   (FP),Y
    LDA   #$00
-   SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$2F
-   LDA   (FP),Y
-   LDY   #$31
-   CMP   (FP),Y
-   BNE   .cmp_true@38
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$30
-   CMP   (FP),Y
-   BNE   .cmp_true@38
-   LDA   #$00
-   JMP   .cmp_end@39
-.cmp_true@38:
-   LDA   #$01
-.cmp_end@39:
-   LDY   #$32
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@14
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@15
-.or_true@14:
    LDA   #$01
    LDY   #$34
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@15:
-   LDA   #$01
-   BEQ   .lb_skip@0
-   JMP   .or_true@12
-.lb_skip@0:
-   LDY   #$11
-   LDA   (FP),Y
-   STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$36
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$37
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$38
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$39
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$3A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$3B
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$0A
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$3F
-   STA   (FP),Y
-   LDY   #$3C
-   LDA   (FP),Y
-   LDY   #$3E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@41
-   LDA   #$00
-   JMP   .sx_done@42
-.sx_neg@41:
-   LDA   #$FF
-.sx_done@42:
-   LDY   #$40
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$3B
-   LDA   (FP),Y
-   LDY   #$41
-   CMP   (FP),Y
-   BNE   .cmp_true@43
-   LDY   #$3A
-   LDA   (FP),Y
-   LDY   #$40
-   CMP   (FP),Y
-   BNE   .cmp_true@43
-   LDY   #$39
-   LDA   (FP),Y
-   LDY   #$3F
-   CMP   (FP),Y
-   BNE   .cmp_true@43
-   LDY   #$38
-   LDA   (FP),Y
-   LDY   #$3E
-   CMP   (FP),Y
-   BNE   .cmp_true@43
-   LDA   #$00
-   JMP   .cmp_end@44
-.cmp_true@43:
-   LDA   #$01
-.cmp_end@44:
-   LDY   #$42
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@12
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@13
-.or_true@12:
    LDA   #$01
    LDY   #$44
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@13:
    LDX   #$00
 
    ; epilogue
@@ -817,7 +627,6 @@ test_static_arrow:
    RTS
 .if_end@22:
    SEC
-   LDA   #$00
    SBC   #$0A
    LDY   #$0B
    STA   (FP),Y
@@ -827,19 +636,15 @@ test_static_arrow:
    STA   (FP),Y
    LDY   #$0E
    STA   (FP),Y
-   LDA   #$F6
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@55
-   LDA   #$00
-.sx_neg@55:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$F6
+   LDY   #$0D
    STA   (FP),Y
    LDA   @15.outer
-   INY
+   LDY   #$11
    STA   (FP),Y
    STA   DPTR
    LDA   @15.outer+1
@@ -886,210 +691,25 @@ test_static_arrow:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@57
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$18
-   CMP   (FP),Y
-   BNE   .cmp_true@57
-   LDA   #$00
-   JMP   .cmp_end@58
-.cmp_true@57:
+   CLC
    LDA   #$01
-.cmp_end@58:
-   LDY   #$1A
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$01
-   BNE   .or_true@25
-   LDA   @16.outer_ptr
-   STA   DPTR
-   LDA   @16.outer_ptr+1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$1C
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$1D
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$1E
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$1F
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$0A
    INY
    STA   (FP),Y
    LDA   #$00
-   SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$1F
-   LDA   (FP),Y
-   LDY   #$21
-   CMP   (FP),Y
-   BNE   .cmp_true@60
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$20
-   CMP   (FP),Y
-   BNE   .cmp_true@60
-   LDA   #$00
-   JMP   .cmp_end@61
-.cmp_true@60:
-   LDA   #$01
-.cmp_end@61:
-   LDY   #$22
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@25
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@26
-.or_true@25:
    LDA   #$01
    LDY   #$24
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@26:
-   LDA   #$01
-   BEQ   .lb_skip@2
-   JMP   .or_true@23
-.lb_skip@2:
-   LDA   @16.outer_ptr
-   STA   DPTR
-   LDA   @16.outer_ptr+1
-   STA   DPTR+1
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$26
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$27
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$28
-   STA   (FP),Y
-   LDY   #$01
-   LDA   (DPTR),Y
-   LDY   #$29
-   STA   (FP),Y
-   LDY   #$02
-   LDA   (DPTR),Y
-   LDY   #$2A
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (DPTR),Y
-   LDY   #$2B
-   STA   (FP),Y
-   SEC
-   LDA   #$00
-   SBC   #$0A
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   SBC   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$2F
-   STA   (FP),Y
-   LDY   #$2C
-   LDA   (FP),Y
-   LDY   #$2E
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BMI   .sx_neg@63
-   LDA   #$00
-   JMP   .sx_done@64
-.sx_neg@63:
-   LDA   #$FF
-.sx_done@64:
-   LDY   #$30
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   LDY   #$31
-   CMP   (FP),Y
-   BNE   .cmp_true@65
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$30
-   CMP   (FP),Y
-   BNE   .cmp_true@65
-   LDY   #$29
-   LDA   (FP),Y
-   LDY   #$2F
-   CMP   (FP),Y
-   BNE   .cmp_true@65
-   LDY   #$28
-   LDA   (FP),Y
-   LDY   #$2E
-   CMP   (FP),Y
-   BNE   .cmp_true@65
-   LDA   #$00
-   JMP   .cmp_end@66
-.cmp_true@65:
-   LDA   #$01
-.cmp_end@66:
-   LDY   #$32
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@23
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@24
-.or_true@23:
    LDA   #$01
    LDY   #$34
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@24:
    LDX   #$00
 
    ; epilogue
@@ -1152,13 +772,7 @@ test_array_of_unions:
    LDA   #$F0
    DEY
    STA   (FP),Y
-   LDA   #$D8
-   BMI   .sx_neg@74
-   LDA   #$00
-   JMP   .sx_done@75
-.sx_neg@74:
    LDA   #$FF
-.sx_done@75:
    LDY   #$05
    STA   (FP),Y
    INY
@@ -1370,13 +984,7 @@ test_array_of_unions:
    LDA   #$F0
    DEY
    STA   (FP),Y
-   LDA   #$D8
-   BMI   .sx_neg@76
-   LDA   #$00
-   JMP   .sx_done@77
-.sx_neg@76:
    LDA   #$FF
-.sx_done@77:
    LDY   #$42
    STA   (FP),Y
    INY
@@ -1409,9 +1017,7 @@ test_array_of_unions:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@4
-   JMP   .or_true@35
-.lb_skip@4:
+   BNE   .or_true@35
    CLC
    LDA   FP
    ADC   #$07
@@ -1464,32 +1070,13 @@ test_array_of_unions:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@81
-   LDY   #$4D
-   LDA   (FP),Y
-   LDY   #$4F
-   CMP   (FP),Y
-   BNE   .cmp_true@81
-   LDA   #$00
-   JMP   .cmp_end@82
-.cmp_true@81:
+   CLC
    LDA   #$01
-.cmp_end@82:
-   LDY   #$51
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .or_true@35
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@36
 .or_true@35:
    LDA   #$01
    LDY   #$53
@@ -1497,98 +1084,12 @@ test_array_of_unions:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@36:
-   LDA   #$01
-   BEQ   .lb_skip@3
-   JMP   .or_true@33
-.lb_skip@3:
-   CLC
-   LDA   FP
-   ADC   #$07
-   LDY   #$57
-   STA   (FP),Y
-   LDA   FP+1
-   ADC   #$00
-   INY
-   STA   (FP),Y
-   LDA   #$08
-   STA   HARGS
-   LDA   #$02
-   JSR   umul8x8
-   LDY   #$56
-   STA   (FP),Y
-   LDA   HARGS+1
-   DEY
-   STA   (FP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   CLC
-   LDY   #$55
-   ADC   (FP),Y
-   LDY   #$59
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$56
-   ADC   (FP),Y
-   LDY   #$5A
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   CLC
-   LDY   #$5B
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   ADC   #$00
-   LDY   #$5C
-   STA   (FP),Y
-   STA   DPTR+1
-   DEY
-   LDA   (FP),Y
-   STA   DPTR
-   LDY   #$00
-   LDA   (DPTR),Y
-   LDY   #$5D
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   CMP   #$88
-   BNE   .cmp_true@84
-   LDA   #$00
-   JMP   .cmp_end@85
-.cmp_true@84:
-   LDA   #$01
-.cmp_end@85:
-   LDY   #$60
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@33
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@34
-.or_true@33:
    LDA   #$01
    LDY   #$62
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@34:
    LDX   #$00
 
    ; epilogue
@@ -1660,19 +1161,15 @@ test_array_of_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@2
    JMP   .loop@0_break
-.lb_skip@7:
+.lb_skip@2:
    LDA   #$01
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@88
-   LDA   #$FF
-.sx_done@88:
    INY
    STA   (FP),Y
    INY
@@ -1774,10 +1271,6 @@ test_array_of_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@90
-   LDA   #$FF
-.sx_done@90:
    INY
    STA   (FP),Y
    INY
@@ -2083,10 +1576,6 @@ test_array_of_union_pointers:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@94
-   LDA   #$FF
-.sx_done@94:
    INY
    STA   (FP),Y
    INY
@@ -2102,9 +1591,7 @@ test_array_of_union_pointers:
    BNE   .cmp_true@95
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@95
-   LDA   #$00
-   JMP   .cmp_end@96
+   BEQ   .cmp_end@96
 .cmp_true@95:
    LDA   #$01
 .cmp_end@96:
@@ -2115,9 +1602,9 @@ test_array_of_union_pointers:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@6
+   BEQ   .lb_skip@1
    JMP   .or_true@40
-.lb_skip@6:
+.lb_skip@1:
    CLC
    LDA   FP
    ADC   #$0F
@@ -2199,10 +1686,6 @@ test_array_of_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@99
-   LDA   #$FF
-.sx_done@99:
    INY
    STA   (FP),Y
    INY
@@ -2233,7 +1716,6 @@ test_array_of_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@40
-   LDA   #$00
    LDY   #$6B
    STA   (FP),Y
    INY
@@ -2249,9 +1731,9 @@ test_array_of_union_pointers:
 .or_end@41:
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@0
    JMP   .or_true@38
-.lb_skip@5:
+.lb_skip@0:
    CLC
    LDA   FP
    ADC   #$0F
@@ -2332,10 +1814,6 @@ test_array_of_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@104
-   LDA   #$FF
-.sx_done@104:
    INY
    STA   (FP),Y
    INY
@@ -2366,7 +1844,6 @@ test_array_of_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@38
-   LDA   #$00
    LDY   #$81
    STA   (FP),Y
    INY
@@ -2766,7 +2243,6 @@ main:
    RTS
 .if_end@48:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

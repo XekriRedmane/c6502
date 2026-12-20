@@ -108,10 +108,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -321,11 +317,10 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$24
    STA   HARGS+14
@@ -582,10 +577,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
@@ -714,10 +705,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    INY
@@ -904,10 +891,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -1069,10 +1052,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
    INY
    STA   (FP),Y
    INY
@@ -1136,10 +1115,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
    INY
    STA   (FP),Y
    INY
@@ -1327,10 +1302,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
    INY
    STA   (FP),Y
    INY
@@ -1454,7 +1425,6 @@ main:
    RTS
 .if_end@8:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

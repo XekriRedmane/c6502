@@ -45,7 +45,6 @@ __zpabi_f2__p1_1	EQU	$8C
 __local_f1__l0_0	EQU	$8D
 __zpabi_f2__p1_2	EQU	$8D
 __zpabi_f2__p1_3	EQU	$8E
-__local_f1__py	EQU	$8F
 __zpabi_f2__p2_0	EQU	$8F
 __zpabi_f2__p2_1	EQU	$90
 __zpabi_f2__p2_2	EQU	$91
@@ -233,12 +232,11 @@ f4:
    CMP   __local_f4__1
    BEQ   .cmp_true@5
 .thread@0:
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@6
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:
-   LDX   #$00
    PHA
    TXA
    PHA
@@ -448,10 +446,10 @@ f3:
 .shift_done@15:
    PHA
    SEC
-   LDA   #$00
+   TXA
    SBC   g2
    STA   __local_f3__1
-   LDA   #$00
+   TXA
    SBC   g2+1
    STA   __local_f3__0
    LDA   __zpabi_f3__p0_0
@@ -474,7 +472,6 @@ f1:
    SUBROUTINE
 
    STX   __local_f1__l0_0
-   STY   __local_f1__py
    JSR   inline_str_arg
    STA   __local_f1__q
    STX   __local_f1__ps_1
@@ -515,7 +512,7 @@ f1:
    LDA   #$FF
 .sx_done@23:
    STA   __local_f1__0
-   LDA   __local_f1__py
+   TYA
    CLC
    ADC   g0
    STA   __local_f1__1
@@ -706,7 +703,7 @@ f0:
    STA   HARGS
    TYA
    STA   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   udivmod32
    LDY   HARGS+9

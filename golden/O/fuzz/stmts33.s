@@ -296,12 +296,11 @@ f9:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -353,12 +352,11 @@ main:
    BEQ   .if_else@3
    LDA   #$00
    STA   gs7+4
-   LDY   #$00
-   STY   gs7+5
+   STA   gs7+5
    STA   gs7+6
    LDA   z5
    BMI   .sx_neg@18
-   TYA
+   LDA   #$00
    BEQ   .sx_done@19
 .sx_neg@18:
    LDA   #$FF
@@ -374,7 +372,7 @@ main:
    BPL   .lb_skip@0
    JMP   .sx_neg@20
 .lb_skip@0:
-   TYA
+   LDA   #$00
    JMP   .sx_done@21
 .if_else@3:
    LDA   gs7+3
@@ -449,23 +447,23 @@ main:
    LDA   gs7+3
    CLC
    ADC   __local_main__3
-   TAX
-   TYA
+   TAY
+   LDA   #$00
    ADC   __local_main__2
    STA   __local_main__2
-   TYA
+   LDA   #$00
    ADC   __local_main__1
    STA   __local_main__1
-   TYA
+   LDA   #$00
    ADC   __local_main__0
    STA   __local_main__0
-   TXA
+   TYA
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0
    BEQ   .if_else@5
    LDA   g1
-   DEY
+   LDY   #$FF
    STY   HARGS
    STA   HARGS+1
    JSR   mul8
@@ -502,6 +500,7 @@ main:
    LDX   __local_main__1
    JMP   .loop@12_continue
 .if_else@5:
+   LDY   #$00
    LDA   (gp8),Y
    CMP   #$80
    LDA   #$00

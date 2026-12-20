@@ -283,10 +283,7 @@ beep:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$05
@@ -450,7 +447,6 @@ play_note:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -539,17 +535,15 @@ append_note:
    LDY   #$0B
    LDA   (FP),Y
    STA   SOUND_PITCH,X
-   LDA   NOTE_INDEX
+   TXA
    LDY   #$06
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$0C
    LDA   (FP),Y
    STA   SOUND_DURATION,X
@@ -620,10 +614,7 @@ load_sound_data:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
-.cmp_true@6:
+   BEQ   .cmp_end@7
    LDA   #$01
 .cmp_end@7:
    LDY   #$06
@@ -759,10 +750,7 @@ play_sound:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@9
    LDA   #$01
 .cmp_end@9:
    LDY   #$04
@@ -790,18 +778,15 @@ play_sound:
    LDA   SOUND_PITCH,X
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$0A
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   SOUND_DURATION,X
    INY
    STA   (FP),Y
@@ -820,9 +805,8 @@ play_sound:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$03
+   TXA
+   INY
    STA   (SSP),Y
    JSR   play_note
    LDA   NOTE_INDEX
@@ -885,18 +869,15 @@ play_sound:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$1C
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1E
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   SOUND_DURATION,X
    INY
    STA   (FP),Y

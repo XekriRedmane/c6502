@@ -50,8 +50,8 @@ aliased_src:
    BEQ   .if_end@0
    LDA   #<__zpabi_aliased_src__x_0
    STA   __local_aliased_src__ptr
-   LDY   #>__zpabi_aliased_src__x_0
-   STY   __local_aliased_src__0
+   LDA   #>__zpabi_aliased_src__x_0
+   STA   __local_aliased_src__0
 .if_end@0:
    LDA   #$64
    LDY   #$00
@@ -80,8 +80,8 @@ aliased_dst:
    BEQ   .if_end@1
    LDA   #<__local_aliased_dst__y
    STA   __local_aliased_dst__ptr
-   LDY   #>__local_aliased_dst__y
-   STY   __local_aliased_dst__0
+   LDA   #>__local_aliased_dst__y
+   STA   __local_aliased_dst__0
 .if_end@1:
    LDA   #$64
    LDY   #$00
@@ -102,6 +102,7 @@ main:
    LDA   #$01
    STA   __zpabi_aliased_src__x_0
    JSR   main@run1
+   LDX   #$00
    TXA
    JSR   aliased_src
    STA   __local_main__1
@@ -121,7 +122,6 @@ main:
    CMP   #$64
    BEQ   .if_end@3
 .jcmp_skip@1:
-   LDX   #$00
    LDA   #$02
    RTS
 .if_end@3:
@@ -146,7 +146,6 @@ main:
    LDA   __local_main__i
    ORA   __local_main__i+1
    BEQ   .if_end@5
-   LDX   #$00
    LDA   #$04
    RTS
 .if_end@5:
@@ -170,7 +169,6 @@ main:
    CMP   #$64
    BEQ   .if_end@7
 .jcmp_skip@4:
-   LDX   #$00
    LDA   #$06
    RTS
 .if_end@7:
@@ -193,7 +191,6 @@ main:
    LDA   __local_main__i
    ORA   __local_main__i+1
    BEQ   .if_end@9
-   LDX   #$00
    LDA   #$08
    RTS
 .if_end@9:
@@ -208,7 +205,6 @@ main@run1:
    STA   __zpabi_aliased_src__ptr_0
    LDA   #>__local_main__i
    STA   __zpabi_aliased_src__ptr_1
-   LDX   #$00
    RTS
 
 main@run0:
@@ -222,5 +218,4 @@ main@run0:
    STA   __zpabi_aliased_dst__ptr_0
    LDA   #>__local_main__i
    STA   __zpabi_aliased_dst__ptr_1
-   LDX   #$00
    RTS

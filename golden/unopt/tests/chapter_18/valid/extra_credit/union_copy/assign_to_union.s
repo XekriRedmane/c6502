@@ -334,7 +334,6 @@ main:
    PLA
    RTS
 .if_end@1:
-   LDA   #$00
    LDY   #$45
    STA   (FP),Y
    INY
@@ -350,8 +349,7 @@ main:
    LDA   #$34
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC
@@ -437,8 +435,7 @@ main:
    LDA   #$3E
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC
@@ -524,8 +521,7 @@ main:
    LDA   #$44
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    CLC
@@ -774,8 +770,7 @@ main:
    LDA   #$34
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$7C
@@ -803,9 +798,7 @@ main:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -927,8 +920,7 @@ main:
    LDA   #$3E
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$94
@@ -956,9 +948,7 @@ main:
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
@@ -1080,8 +1070,7 @@ main:
    LDA   #$44
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$AC
@@ -1109,9 +1098,7 @@ main:
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
+   BEQ   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -1151,7 +1138,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

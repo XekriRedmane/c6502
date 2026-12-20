@@ -17,41 +17,37 @@ DPTR	EQU	$24
 target:
    SUBROUTINE
 
-   LDA   #$00
-   LDY   #$64
-   STY   glob
-   LDY   #$00
-   STY   glob+1
-   STY   glob+2
-   STY   glob+3
-   STY   glob+4
-   STY   glob+5
-   STY   glob+6
-   STA   glob+7
-   LDY   #$C8
-   STY   glob+8
-   LDY   #$00
-   STY   glob+9
-   STY   glob+10
-   STY   glob+11
-   STY   glob+12
-   STY   glob+13
-   STY   glob+14
-   STA   glob+15
+   LDA   #$64
+   STA   glob
    LDA   #$C8
+   STA   glob+8
    STA   HARGS+16
-   TYA
-   STA   HARGS+17
+   LDA   #$00
+   STA   glob+1
+   STA   glob+2
+   STA   glob+3
+   STA   glob+4
+   STA   glob+5
+   STA   glob+6
+   STA   glob+7
+   STA   glob+9
+   STA   glob+10
+   STA   glob+11
+   STA   glob+12
+   STA   glob+13
+   STA   glob+14
+   STA   glob+15
+   STA   HARGS+23
 
 target@tail0:
    SUBROUTINE
 
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
-   STA   HARGS+23
+   STA   HARGS+22
+   STA   HARGS+21
+   STA   HARGS+20
+   STA   HARGS+19
+   STA   HARGS+18
+   STA   HARGS+17
    RTS
 
 main:
@@ -79,8 +75,7 @@ main:
    LDA   #$01
    STA   HARGS+16
    LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
+   STA   HARGS+23
    JMP   target@tail0
 .if_end@0:
    LDA   glob+7
@@ -124,10 +119,10 @@ main:
    BEQ   .if_end@2
 .jcmp_skip@2:
    LDA   #$03
-   BNE   .tail@0
+   STA   HARGS+16
+   RTS
 .if_end@2:
    LDA   #$00
-.tail@0:
    STA   HARGS+16
    RTS
 

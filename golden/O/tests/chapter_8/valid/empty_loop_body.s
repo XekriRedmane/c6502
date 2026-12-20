@@ -22,7 +22,7 @@ main:
    BCS   .carry_inc@0
    DEX
 .carry_inc@0:
-   CPY   #$32
+   CMP   #$32
    TXA
    EOR   #$80
    SBC   #$80

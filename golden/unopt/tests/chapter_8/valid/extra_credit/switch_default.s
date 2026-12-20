@@ -38,7 +38,6 @@ main:
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

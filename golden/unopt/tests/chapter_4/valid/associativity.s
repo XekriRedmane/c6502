@@ -28,11 +28,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    LDY   #$01
@@ -40,26 +36,18 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$01
    SEC
+   SBC   #$01
    SBC   #$00
-   BVC   .cmp_novf@1
-   EOR   #$80
-.cmp_novf@1:
    ASL
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    SEC
-   SBC   #$00
-   BVC   .cmp_novf@2
-   EOR   #$80
-.cmp_novf@2:
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    INY

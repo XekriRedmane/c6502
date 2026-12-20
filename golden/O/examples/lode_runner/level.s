@@ -463,9 +463,10 @@ load_level:
    LDA   VERBATIM
    BNE   .i0_if_end@4
    STA   __local_load_level__src
-   STA   __local_load_level__dst
    LDA   #>HGR2
    STA   __local_load_level__index
+   LDA   #$00
+   STA   __local_load_level__dst
    LDA   #>HGR1
    STA   __local_load_level__0
    LDY   #$00
@@ -601,9 +602,8 @@ access_compressed_level_data:
    LDA   DISK_LEVEL_LOC
    AND   #$0F
    JSR   access_compressed_level_data@run0
-   LDY   #>DISK_BUFFER
-   STY   DOS_IOB+9
-   STA   DOS_IOB+3
+   LDA   #>DISK_BUFFER
+   STA   DOS_IOB+9
 
 access_disk_or_reset_game:
    SUBROUTINE
@@ -622,6 +622,7 @@ access_compressed_level_data@run0:
    STA   DOS_IOB+5
    LDA   #$00
    STA   DOS_IOB+8
+   STA   DOS_IOB+3
    RTS
 
 access_hi_score_data_from_disk:
@@ -632,16 +633,16 @@ access_hi_score_data_from_disk:
    STA   DOS_IOB+4
    LDA   #$0F
    JSR   access_compressed_level_data@run0
-   LDY   #>HI_SCORES
-   STY   DOS_IOB+9
-   STA   DOS_IOB+3
+   LDA   #>HI_SCORES
+   STA   DOS_IOB+9
    LDA   #>DOS_IOB
    LDY   #<DOS_IOB
    JSR   RWTS
-   BCC   .if_end@18
+   LDA   #$00
+   ROL
+   BEQ   .if_end@18
    JMP   reset_game
 .if_end@18:
-   LDA   #$00
    STA   __local_access_hi_score_data_from_disk__differ
    TAX
 .access_hi_score_data_from_disk@rot@7:

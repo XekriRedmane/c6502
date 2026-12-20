@@ -30,18 +30,15 @@ target:
    SUBROUTINE
 
    LDA   #$FF
-   LDY   #$9C
-   STY   __zpabi_callee__a_0
-   LDY   #$FF
-   STY   __zpabi_callee__a_1
-   STY   __zpabi_callee__a_2
+   STA   __zpabi_callee__a_1
+   STA   __zpabi_callee__a_2
    STA   __zpabi_callee__a_3
-   LDY   #$9C
-   STY   __zpabi_callee__b_0
-   LDY   #$FF
-   STY   __zpabi_callee__b_1
-   STY   __zpabi_callee__b_2
+   STA   __zpabi_callee__b_1
+   STA   __zpabi_callee__b_2
    STA   __zpabi_callee__b_3
+   LDA   #$9C
+   STA   __zpabi_callee__a_0
+   STA   __zpabi_callee__b_0
 
 callee:
    SUBROUTINE

@@ -190,11 +190,11 @@ ckd9:
    JSR   mul16
    LDA   HARGS+4
    ORA   HARGS+5
-   BNE   .or_true@2
-   TAX
+   BEQ   .tail@0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
    RTS
-.or_true@2:
-   JMP   ckd8@tail0
 
 ckd10:
    SUBROUTINE
@@ -384,8 +384,7 @@ check:
    CMP   #$01
    SBC   #$00
    LDA   __local_check__8
-   JSR   check@run0
-   SEC
+   JSR   check@run1
    ADC   __local_check__fail_0
    STA   __local_check__7
    LDA   #$00
@@ -400,9 +399,10 @@ check:
    ORA   __zpabi_check__v4_6
    ORA   __zpabi_check__v4_7
    BEQ   .and_false@13
-   JSR   check@run1
+   JSR   check@run0
    BEQ   .and_false@13
    LDA   #$01
+   BNE   .and_end@14
 .and_false@13:
 .and_end@14:
    STA   __local_check__fail_0
@@ -422,8 +422,7 @@ check:
    LDA   __zpabi_check__v4_6
    SBC   #$00
    LDA   __zpabi_check__v4_7
-   JSR   check@run0
-   SEC
+   JSR   check@run1
    ADC   __local_check__7
    BCS   .carry_inc@0
    DEC   __local_check__6
@@ -488,18 +487,17 @@ check:
    ORA   #$08
    STA   __local_check__fail_0
 .if_end@17:
-   JSR   check@run1
+   JSR   check@run0
    BEQ   .and_false@18
    LDA   #$01
 .and_false@18:
-.and_end@19:
    STA   __local_check__15
    LDA   __zpabi_check__v4_0
    EOR   __zpabi_check__v4_0
-   TAX
+   PHA
    LDA   __zpabi_check__v4_1
    EOR   __zpabi_check__v4_1
-   PHA
+   STA   __local_check__6
    LDA   __zpabi_check__v4_2
    EOR   __zpabi_check__v4_2
    STA   __local_check__5
@@ -518,10 +516,10 @@ check:
    LDA   __zpabi_check__v4_7
    EOR   __zpabi_check__v4_7
    STA   __local_check__0
-   TXA
+   PLA
    CLC
    SBC   __local_check__15
-   PLA
+   LDA   __local_check__6
    SBC   #$00
    LDA   __local_check__5
    SBC   #$00
@@ -534,7 +532,10 @@ check:
    LDA   __local_check__1
    SBC   #$00
    LDA   __local_check__0
-   JSR   check@run0
+   SBC   #$00
+   TXA
+   ROL
+   EOR   #$FF
    CLC
    ADC   __zpabi_check__v5_0
    LDA   __zpabi_check__v5_1
@@ -551,7 +552,7 @@ check:
    SBC   #$00
    LDA   __zpabi_check__v5_7
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    CMP   #$01
    BEQ   .if_end@20
@@ -570,30 +571,30 @@ check:
    BNE   .or_true@22
    SEC
    SBC   __zpabi_check__v4_0
-   TAX
-   LDA   #$00
+   PHA
+   TXA
    SBC   __zpabi_check__v4_1
    STA   __local_check__6
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_2
    STA   __local_check__5
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_3
    STA   __local_check__4
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_4
    STA   __local_check__3
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_5
    STA   __local_check__2
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_6
    STA   __local_check__1
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_7
    AND   #$07
    STA   __local_check__0
-   TXA
+   PLA
    ORA   __local_check__6
    ORA   __local_check__5
    ORA   __local_check__4
@@ -613,7 +614,7 @@ check:
    EOR   #$FF
    STA   __local_check__6
    BMI   .sx_neg@19
-   LDA   #$00
+   TXA
    BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
@@ -700,19 +701,20 @@ check:
 check@run1:
    SUBROUTINE
 
-   LDA   __zpabi_check__v1_0
-   ORA   __zpabi_check__v1_1
-   ORA   __zpabi_check__v1_2
-   ORA   __zpabi_check__v1_3
+   SBC   #$00
+   LDA   #$00
+   ROL
+   EOR   #$FF
+   SEC
    RTS
 
 check@run0:
    SUBROUTINE
 
-   SBC   #$00
-   LDA   #$00
-   ROL
-   EOR   #$FF
+   LDA   __zpabi_check__v1_0
+   ORA   __zpabi_check__v1_1
+   ORA   __zpabi_check__v1_2
+   ORA   __zpabi_check__v1_3
    RTS
 
 main:

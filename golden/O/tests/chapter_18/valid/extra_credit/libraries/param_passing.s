@@ -700,6 +700,7 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_11	EQU	$B7
 __zpabi_strcmp__s2_0	EQU	$B7
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_12	EQU	$B8
 __zpabi_strcmp__s2_1	EQU	$B8
+__local_pass_in_mem_first__0	EQU	$B9
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_13	EQU	$B9
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_14	EQU	$BA
 __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
@@ -759,7 +760,7 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 ; call pass_borderline_union -> strcmp
 ; call pass_in_mem_first -> strcmp
 ; call pass_uneven_union_in_memory -> strcmp
-; item pass_unions_and_structs section=.text local=false zero=false into=pass_unions_and_structs@tail0
+; item pass_unions_and_structs section=.text local=false zero=false
 ; item pass_unions_and_structs@tail0 section=.text local=true zero=false into=pass_unions_and_structs@tail0@tail1
 ; item pass_unions_and_structs@tail0@tail1 section=.text local=true zero=false
 ; item pass_gp_union_in_memory section=.text local=false zero=false
@@ -781,48 +782,53 @@ pass_unions_and_structs:
 
    STA   __local_pass_unions_and_structs__i1_0
    TXA
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __local_pass_unions_and_structs__i1_0
    CMP   #$01
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i2_1
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i2_0
    CMP   #$02
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_7
    CMP   #$40
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_6
    CMP   #$10
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_5
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_4
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_3
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_2
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_1
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__d1_0
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i3_1
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i3_0
    CMP   #$64
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i4_1
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i4_0
    CMP   #$78
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i5_1
-   BNE   .if_end@10
+   BNE   .pass_unions_and_structs@jthread@4
    LDA   __zpabi_pass_unions_and_structs__i5_0
    CMP   #$82
+   BEQ   .if_end@10
+.pass_unions_and_structs@jthread@4:
+   JMP   pass_unions_and_structs@tail0
 .if_end@10:
+   TXA
+   RTS
 
 pass_unions_and_structs@tail0:
    SUBROUTINE
@@ -848,28 +854,28 @@ pass_gp_union_in_memory:
    BNE   .pass_gp_union_in_memory@jthread@4
    LDA   __zpabi_pass_gp_union_in_memory__i2_0
    CMP   #$FE
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@4
    LDA   __zpabi_pass_gp_union_in_memory__i3_1
    CMP   #$FF
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@4
    LDA   __zpabi_pass_gp_union_in_memory__i3_0
    CMP   #$FD
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@4
    LDA   __zpabi_pass_gp_union_in_memory__i4_1
    CMP   #$FF
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@4
    LDA   __zpabi_pass_gp_union_in_memory__i4_0
    CMP   #$FC
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__i5_1
    CMP   #$FF
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__i5_0
    CMP   #$FB
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__i6_1
    CMP   #$FF
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__i6_0
    CMP   #$FA
    BEQ   .if_end@28
@@ -878,29 +884,45 @@ pass_gp_union_in_memory:
 .if_end@28:
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+7
    CMP   #$C0
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+6
    CMP   #$24
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+5
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+4
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+3
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+2
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+1
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+15
    CMP   #$C0
-   BNE   .if_end@31
+   BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+14
    CMP   #$26
-.if_end@31:
+   BNE   .pass_gp_union_in_memory@jthread@5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+13
+   BNE   .pass_gp_union_in_memory@jthread@5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+12
+   BNE   .pass_gp_union_in_memory@jthread@5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+11
+   BNE   .pass_gp_union_in_memory@jthread@5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+10
+   BNE   .pass_gp_union_in_memory@jthread@5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+9
+   BNE   .pass_gp_union_in_memory@jthread@5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+8
+   BEQ   .if_end@31
+.pass_gp_union_in_memory@jthread@5:
    JMP   pass_unions_and_structs@tail0@tail1
+.if_end@31:
+   TAX
+   RTS
 
 pass_xmm_union_in_memory:
    SUBROUTINE
@@ -1495,7 +1517,7 @@ pass_borderline_union:
    BNE   .tail@0
    LDA   __zpabi_pass_borderline_union__i5_0
    CMP   #$05
-   BNE   .tail@0
+   BNE   .tail@3
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0
@@ -1507,7 +1529,10 @@ pass_borderline_union:
    ORA   __local_pass_borderline_union__i1_1
    BEQ   .if_end@61
 .tail@0:
-   JMP   pass_unions_and_structs@tail0
+   LDX   #$00
+.tail@3:
+   TXA
+   RTS
 .if_end@61:
    TAX
    LDA   #$01
@@ -2298,15 +2323,15 @@ pass_in_mem_first:
    CMP   #$56
    BNE   .pass_in_mem_first@jthread@1
    LDA   __zpabi_pass_in_mem_first__mem_0+21
-   BNE   .if_end@121
+   BNE   .pass_in_mem_first@jthread@1
    LDA   __zpabi_pass_in_mem_first__mem_0+20
-   BNE   .if_end@121
+   BNE   .pass_in_mem_first@jthread@1
    LDA   __zpabi_pass_in_mem_first__mem_0+19
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mem_0+18
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mem_0+17
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mem_0+16
    BEQ   .if_end@117
 .pass_in_mem_first@jthread@1:
@@ -2320,26 +2345,26 @@ pass_in_mem_first:
    ORA   __zpabi_pass_in_mem_first__mixed_regs_0+5
    ORA   __zpabi_pass_in_mem_first__mixed_regs_0+6
    ORA   __zpabi_pass_in_mem_first__mixed_regs_0+7
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+15
    CMP   #$40
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+14
    CMP   #$62
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+13
    CMP   #$D0
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+12
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+11
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+10
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+9
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0+8
-   BNE   .if_end@121
+   BNE   .tail@2
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2
@@ -2347,8 +2372,14 @@ pass_in_mem_first:
    LDX   #>__zpabi_pass_in_mem_first__two_gp_0
    LDA   #<__zpabi_pass_in_mem_first__two_gp_0
    JSR   strcmp
-.if_end@121:
+   STX   __local_pass_in_mem_first__0
+   ORA   __local_pass_in_mem_first__0
+   BEQ   .if_end@121
+.tail@2:
    JMP   pass_unions_and_structs@tail0@tail1
+.if_end@121:
+   TAX
+   RTS
 
 str@0:
    DC.B  $2B, $5F, $29, $28, $2A, $26, $5E, $25, $24, $23, $00

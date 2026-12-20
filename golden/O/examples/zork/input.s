@@ -509,22 +509,27 @@ match_dictionary_word:
    LDA   ZCHAR_SCRATCH2+1
    LDY   #$00
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@1
+   BCC   .match_dictionary_word@cmp3@3
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@1
+   BCC   .match_dictionary_word@cmp3@3
    BNE   .if_end@41
    INY
    LDA   ZCHAR_SCRATCH2+3
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@1
+   BCC   .match_dictionary_word@cmp3@3
    BNE   .if_end@43
    INY
    LDA   ZCHAR_SCRATCH2+2
    CMP   (__local_match_dictionary_word__entry_0),Y
-   BCC   .tail@1
+   BCS   .match_dictionary_word@cmp3@4
+.match_dictionary_word@cmp3@3:
+   LDX   #$00
+   TXA
+   RTS
+.match_dictionary_word@cmp3@4:
    BNE   .match_dictionary_word@asm_ssa_split@3
    LDA   __local_match_dictionary_word__entry_0
    SBC   Z_HEADER_ADDR
@@ -551,9 +556,7 @@ match_dictionary_word:
 .carry_inc@6:
    ORA   __local_match_dictionary_word__count_1
    BNE   .loop@9_start
-.tail@1:
-   LDX   #$00
-   TXA
+   TAX
    RTS
 
 instr_sread:

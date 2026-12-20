@@ -172,10 +172,7 @@ copy_data_to_buff:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$0F
@@ -305,10 +302,7 @@ copy_data_from_buff:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$0F
@@ -524,7 +518,6 @@ instr_save:
 .lb_skip@5:
    JMP   .instr_save@fail
 .lb_skip@4:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -672,10 +665,7 @@ instr_save:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   BEQ   .cmp_end@5
    LDA   #$01
 .cmp_end@5:
    LDY   #$31
@@ -792,7 +782,6 @@ instr_restore:
    BEQ   .lb_skip@9
    JMP   .instr_restore@fail
 .lb_skip@9:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -999,7 +988,6 @@ instr_restore:
 .lb_skip@10:
    JMP   .instr_restore@fail
 .lb_skip@7:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1140,10 +1128,7 @@ instr_restore:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@9
    LDA   #$01
 .cmp_end@9:
    LDY   #$3F

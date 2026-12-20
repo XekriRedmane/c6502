@@ -1190,55 +1190,67 @@ pass_borderline_struct_in_memory:
 
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0
    CMP   #$5F
-   BNE   .if_end@67
+   BNE   .pass_borderline_struct_in_memory@jthread@2
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+2
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+1
    CMP   #$05
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+4
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+3
    CMP   #$06
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+6
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__t_i_0+5
    CMP   #$07
-   BNE   .if_end@67
+   BEQ   .if_end@62
+.pass_borderline_struct_in_memory@jthread@2:
+   JMP   pass_small_structs@tail0
+.if_end@62:
    LDA   __zpabi_pass_borderline_struct_in_memory__c_1
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__c_0
    CMP   #$21
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0
    CMP   #$70
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+8
    CMP   #$40
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+7
    CMP   #$12
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+6
    CMP   #$3D
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+5
    CMP   #$70
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+4
    CMP   #$A3
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+3
    CMP   #$D7
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+2
    CMP   #$0A
-   BNE   .if_end@67
+   BNE   .tail@0
    LDA   __zpabi_pass_borderline_struct_in_memory__i_x_0+1
    CMP   #$3D
+   BNE   .tail@0
+   LDA   __zpabi_pass_borderline_struct_in_memory__ptr_0
+   ORA   __zpabi_pass_borderline_struct_in_memory__ptr_1
+   BEQ   .if_end@67
+.tail@0:
+   LDX   #$00
+   TXA
+   RTS
 .if_end@67:
-   JMP   pass_small_structs@tail0
+   TAX
+   RTS
 
 pass_uneven_struct_in_mem:
    SUBROUTINE

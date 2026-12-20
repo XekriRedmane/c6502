@@ -68,7 +68,6 @@ __local_f0__box5	EQU	$A8
 __local_f4__0	EQU	$AA
 __local_f4__4	EQU	$AE
 __local_f4__5	EQU	$AF
-__local_f4__6	EQU	$B0
 __local_f4__8	EQU	$B2
 __local_f4__9	EQU	$B3
 __local_f4__10	EQU	$B4
@@ -447,7 +446,6 @@ f4:
    LDA   #$FF
 .sx_done@7:
    PHA
-   STA   __local_f4__6
    LDA   __local_f4__p0
    SEC
    SBC   __zpabi_f4__p1_0
@@ -480,7 +478,6 @@ f4:
    STA   __zpabi_f5__p0_1
    PLA
    STA   __zpabi_f5__p0_2
-   LDA   __local_f4__6
    STA   __zpabi_f5__p0_3
    LDA   __local_f4__5
    STA   __zpabi_f5__p1_0
@@ -505,7 +502,6 @@ f3:
 
    STA   __local_f3__p0_0
    STX   __local_f3__l2
-   STY   __local_f3__l0_1
    JSR   inline_str_arg
    STA   __local_f3__it_1
    STX   __local_f3__it_0
@@ -531,7 +527,7 @@ f3:
    LDA   #$01
 .cmp_end@12:
    STA   __local_f3__l2
-   LDA   __local_f3__l0_1
+   TYA
    CLC
    ADC   __local_f3__1
    STA   __local_f3__l0_1

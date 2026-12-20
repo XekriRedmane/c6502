@@ -112,11 +112,9 @@ floor_enemy_draw:
 .sx_done@7:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$11
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   enemy_col,X
    INY
    STA   (FP),Y
@@ -137,18 +135,15 @@ floor_enemy_draw:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$19
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   proj_frame_idx,X
    INY
    STA   (FP),Y

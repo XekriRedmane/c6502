@@ -238,9 +238,7 @@ fin0:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga4
@@ -1188,9 +1186,7 @@ f8:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   gp7
@@ -1816,9 +1812,6 @@ f21:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@20
-   EOR   #$80
-.cmp_novf@20:
    ASL
    LDA   #$00
    ROL
@@ -1834,7 +1827,6 @@ f21:
    LSR
    LDY   #$16
    STA   (FP),Y
-   LDA   #$00
    ROR
    DEY
    STA   (FP),Y
@@ -1844,6 +1836,7 @@ f21:
    LDA   #$00
    INY
    STA   (FP),Y
+   AND   #$07
    INY
    STA   (FP),Y
    INY
@@ -1870,9 +1863,9 @@ f21:
    STA   (FP),Y
    STA   HARGS
    STA   HARGS+1
-   LDY   #$02
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$02
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+4
    LDY   #$32
@@ -2182,10 +2175,6 @@ f21:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@36
-   LDA   #$FF
-.sx_done@36:
    INY
    STA   (FP),Y
    INY
@@ -2393,18 +2382,15 @@ main:
    STA   (FP),Y
    LDA   #$00
    ASL
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDY   #$06
+   LDY   #$05
    STA   (FP),Y
-   LDA   #$00
-   DEY
+   INY
    STA   (FP),Y
    LDA   gp7
    STA   DPTR
@@ -2510,21 +2496,19 @@ main:
    STA   HARGS+2
    LDA   #$00
    STA   HARGS+3
-   LDY   #$00
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$06
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
    STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
+   LDA   #$06
+   STA   HARGS+8
    JSR   sdivmod64
    LDA   HARGS+16
    LDY   #$2A
@@ -2733,10 +2717,7 @@ main:
    CMP   #$01
    BEQ   .cmp_true@50
    LDA   #$00
-   JMP   .cmp_end@51
 .cmp_true@50:
-   LDA   #$01
-.cmp_end@51:
    LDY   #$50
    STA   (FP),Y
    LDA   #$00
@@ -2953,9 +2934,6 @@ main:
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@56
-   EOR   #$80
-.cmp_novf@56:
    ASL
    LDA   #$00
    ROL
@@ -3283,8 +3261,7 @@ main:
    LDA   (FP),Y
    LDY   #$B6
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@59
    LDA   #$00
    JMP   .sx_done@60
@@ -3306,17 +3283,14 @@ main:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$B7
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDY   #$B8
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$B9
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #$FF

@@ -169,11 +169,12 @@ ckd10:
    ORA   __local_ckd10__3
    ORA   __local_ckd10__2
    ORA   __local_ckd10__1
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -336,12 +337,12 @@ check:
    STA   __local_check__fail_0
 .if_end@16:
    SEC
-   LDA   #$00
+   TXA
    SBC   v1
    TAY
-   LDA   #$00
+   TXA
    SBC   v1+1
-   TAX
+   PHA
    LDA   v1
    AND   v3
    STA   __local_check__r_2
@@ -350,9 +351,9 @@ check:
    STA   __local_check__r_3
    TYA
    CMP   __local_check__r_2
-   TXA
+   PLA
    SBC   __local_check__r_3
-   LDA   #$00
+   TXA
    ROL
    ORA   v3
    STA   __local_check__r_2
@@ -366,7 +367,7 @@ check:
    ORA   #$20
    STA   __local_check__fail_0
 .if_end@17:
-   LDA   #$00
+   TXA
    CMP   v5+3
    BNE   .cmp_true@9
    CMP   v5+2
@@ -374,24 +375,23 @@ check:
    LDA   #$01
    CMP   v5+1
    BNE   .cmp_true@9
-   LDA   #$00
-   CMP   v5
+   CPX   v5
+   BNE   .cmp_true@9
+   TXA
    BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
-   STA   __local_check__r_3
-   LDA   #$00
-   CMP   v1+1
+   CPX   v1+1
    BNE   .cmp_true@12
-   LDA   __local_check__r_3
-   LDX   #$00
    CMP   v1
+   BNE   .cmp_true@12
+   TXA
    BEQ   .cmp_end@13
 .cmp_true@12:
-   LDX   #$01
+   LDA   #$01
 .cmp_end@13:
-   STX   __local_check__r_1
+   STA   __local_check__r_1
    LDA   v0
    ORA   v0+1
    BEQ   .and_false@18
@@ -399,6 +399,7 @@ check:
    ORA   v0+1
    BEQ   .and_false@18
    LDA   #$01
+   BNE   .and_end@19
 .and_false@18:
 .and_end@19:
    STA   __local_check__r_3
@@ -415,10 +416,10 @@ check:
    LDA   v2+1
    AND   v5+1
    STA   HARGS+1
-   LDA   #$00
+   TXA
    AND   v5+2
    STA   HARGS+2
-   LDA   #$00
+   TXA
    AND   v5+3
    STA   HARGS+3
    LDA   v2

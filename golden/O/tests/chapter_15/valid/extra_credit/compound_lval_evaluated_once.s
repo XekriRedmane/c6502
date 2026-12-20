@@ -37,15 +37,15 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$0B
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   INY
-   STY   __local_main__arr+4
    STA   __local_main__arr+5
-   INY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
+   LDA   #$0B
+   STA   __local_main__arr+2
+   LDA   #$0C
+   STA   __local_main__arr+4
+   LDA   #$0D
+   STA   __local_main__arr+6
    LDA   #>__local_main__arr
    STA   __local_main__3
    JSR   get_call_count
@@ -128,7 +128,6 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
-   LDX   #$00
    TXA
    RTS
 

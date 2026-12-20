@@ -777,7 +777,6 @@ main:
    JMP   .loop@1_start
 .loop@1_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

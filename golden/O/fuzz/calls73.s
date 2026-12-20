@@ -359,7 +359,6 @@ f4:
    BEQ   .and_false@1
    LDA   #$01
 .and_false@1:
-.and_end@2:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9

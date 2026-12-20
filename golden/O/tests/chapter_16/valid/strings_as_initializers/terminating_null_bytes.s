@@ -36,10 +36,9 @@ __local_test_nested_auto_without_null_byte__nested	EQU	$8E
 ; call test_nested_static_without_null_byte -> strcmp
 ; item test_flat_static_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail1
 ; item test_flat_static_with_null_byte@tail1 section=.text local=true zero=false
-; item test_flat_static_with_null_byte@tail0 section=.text local=true zero=false
 ; item test_nested_static_with_null_byte section=.text local=false zero=false
-; item test_flat_auto_with_null_byte section=.text local=false zero=false into=test_flat_auto_with_null_byte@tail2
-; item test_flat_auto_with_null_byte@tail2 section=.text local=true zero=false
+; item test_flat_auto_with_null_byte section=.text local=false zero=false into=test_flat_static_with_null_byte@tail0
+; item test_flat_static_with_null_byte@tail0 section=.text local=true zero=false
 ; item test_nested_auto_with_null_byte section=.text local=false zero=false
 ; item test_flat_static_without_null_byte section=.text local=false zero=false
 ; item test_nested_static_without_null_byte section=.text local=false zero=false
@@ -85,13 +84,6 @@ test_flat_static_with_null_byte@tail1:
    TAX
    RTS
 
-test_flat_static_with_null_byte@tail0:
-   SUBROUTINE
-
-   LDA   #$01
-   LDX   #$00
-   RTS
-
 test_nested_static_with_null_byte:
    SUBROUTINE
 
@@ -124,17 +116,17 @@ test_nested_static_with_null_byte:
 test_flat_auto_with_null_byte:
    SUBROUTINE
 
-test_flat_auto_with_null_byte@tail2:
+test_flat_static_with_null_byte@tail0:
    SUBROUTINE
 
-   LDX   #$00
    LDA   #$01
+   LDX   #$00
    RTS
 
 test_nested_auto_with_null_byte:
    SUBROUTINE
 
-   JMP   test_flat_auto_with_null_byte@tail2
+   JMP   test_flat_static_with_null_byte@tail0
 
 test_flat_static_without_null_byte:
    SUBROUTINE
@@ -205,7 +197,7 @@ test_nested_static_without_null_byte:
 test_flat_auto_without_null_byte:
    SUBROUTINE
 
-   JMP   test_flat_auto_with_null_byte@tail2
+   JMP   test_flat_static_with_null_byte@tail0
 
 test_nested_auto_without_null_byte:
    SUBROUTINE
@@ -220,12 +212,12 @@ test_nested_auto_without_null_byte:
    STA   __local_test_nested_auto_without_null_byte__nested+3
    LDA   #$6F
    STA   __local_test_nested_auto_without_null_byte__nested+4
-   LDY   #$00
-   STY   __local_test_nested_auto_without_null_byte__nested+5
    STA   __local_test_nested_auto_without_null_byte__nested+6
+   LDA   #$00
+   STA   __local_test_nested_auto_without_null_byte__nested+5
+   STA   __local_test_nested_auto_without_null_byte__nested+8
    LDA   #$6B
    STA   __local_test_nested_auto_without_null_byte__nested+7
-   STY   __local_test_nested_auto_without_null_byte__nested+8
    LDA   #>__local_test_nested_auto_without_null_byte__nested
    STA   __local_test_nested_auto_without_null_byte__7
    LDA   #<__local_test_nested_auto_without_null_byte__nested

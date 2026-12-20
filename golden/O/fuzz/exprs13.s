@@ -330,9 +330,8 @@ check:
    STA   HARGS+6
    STA   HARGS+7
    STA   HARGS+11
-   LDY   #$00
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
    JSR   udivmod64

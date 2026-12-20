@@ -43,9 +43,9 @@ main:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$01
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$01
+   STA   HARGS+2
    JSR   mul16
    LDA   HARGS+4
    LDY   #$05

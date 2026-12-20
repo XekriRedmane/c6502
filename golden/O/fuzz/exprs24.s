@@ -33,8 +33,7 @@ __local_check__4	EQU	$8B
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
@@ -78,10 +77,6 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -115,7 +110,9 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -131,21 +128,20 @@ ckd10:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    LDA   HARGS+8
    ORA   HARGS+9
    ORA   HARGS+10
    ORA   HARGS+11
-   BNE   .or_true@4
-   TAX
+   BEQ   .tail@0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
    RTS
-.or_true@4:
-   JMP   ckd8@tail0
 
 ckd11:
    SUBROUTINE

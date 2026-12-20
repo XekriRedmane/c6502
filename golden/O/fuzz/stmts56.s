@@ -72,9 +72,8 @@ __local_mix__2	EQU	$A7
 ; call main -> mix
 ; item fin0 section=.text local=false zero=false into=fin0@tail0
 ; item fin0@tail0 section=.text local=true zero=false
-; item fin0@run3 section=.text local=true zero=false into=mix
+; item fin0@run2 section=.text local=true zero=false into=mix
 ; item mix section=.text local=false zero=false
-; item fin0@run2 section=.text local=true zero=false
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
@@ -110,7 +109,8 @@ fin0:
    LDA   #$FF
 .sx_done@1:
    STA   __zpabi_mix__v_2
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_3
+   JSR   mix
    LDA   g2
    STA   __zpabi_mix__v_0
    LDA   g2+1
@@ -136,10 +136,10 @@ fin0@tail0:
    JSR   fin0@run1
    JMP   mix
 
-fin0@run3:
+fin0@run2:
    SUBROUTINE
 
-   STA   __zpabi_mix__v_3
+   STA   __zpabi_mix__v_0
 
 mix:
    SUBROUTINE
@@ -165,12 +165,6 @@ mix:
    EOR   __zpabi_mix__v_3
    STA   acc+1
    RTS
-
-fin0@run2:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
-   JMP   mix
 
 fin0@run1:
    SUBROUTINE
@@ -199,7 +193,8 @@ fin1:
    LDA   z5+2
    STA   __zpabi_mix__v_2
    LDA   z5+3
-   JSR   fin0@run3
+   STA   __zpabi_mix__v_3
+   JSR   mix
    LDA   ga6
    BMI   .sx_neg@4
    LDA   #$00
@@ -285,16 +280,15 @@ f9:
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$05
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
+   LDA   #$05
+   STA   HARGS+8
    JSR   mul64
    LDX   HARGS+16
    LDY   HARGS+17
@@ -316,13 +310,6 @@ f9:
    DEC   __local_f9__i14
    BNE   .f9@rot@0
    INC   z5
-   BNE   .inc_done@0
-   INC   z5+1
-   BNE   .inc_done@0
-   INC   z5+2
-   BNE   .inc_done@0
-   INC   z5+3
-.inc_done@0:
    LDA   g1
    STA   __zpabi_f9__p11_5
    LDA   g1+1
@@ -471,7 +458,6 @@ f26:
    LDA   #$00
    STA   __local_f26__l30
    STA   __local_f26__0
-   STA   __local_f26__l30
    TAX
 .loop@20_continue:
    TXA
@@ -523,7 +509,6 @@ f26:
    ORA   __local_f26__0
    BEQ   .if_end@4
    LDA   #$00
-.sx_done@26:
    JSR   fin0@run0
    JSR   fin0@run2
    LDA   z5
@@ -538,15 +523,12 @@ f26:
    STA   z5+2
    BCS   .default@24
    DEC   z5+3
-   LDA   #$00
-   CMP   #$03
 .default@24:
    LDA   __local_f26__2
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   JSR   fin0@run3
+   JSR   mix
 .if_end@4:
    LDX   __local_f26__2
    JMP   .loop@20_continue
@@ -585,10 +567,10 @@ main:
    LDA   z5
    CLC
    ADC   #$FF
-   LDX   #<__local_main__l37
-   STX   __zpabi_f26__pp28_0
    LDX   #>__local_main__l37
    STX   __zpabi_f26__pp28_1
+   LDX   #<__local_main__l37
+   STX   __zpabi_f26__pp28_0
    JSR   f26
 .case@28:
 .switch@25_break:

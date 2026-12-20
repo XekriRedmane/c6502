@@ -77,19 +77,17 @@ target:
    LDA   __local_target__i+1
    INY
    STA   (__zpabi_target__ptr2_0),Y
-   DEY
-   TYA
-   TAX
+   LDX   #$00
    LDA   #$18
    RTS
 
 main:
    SUBROUTINE
 
-   LDA   #<__local_main__callee_check2
-   STA   __zpabi_target__ptr2_0
    LDA   #>__local_main__callee_check2
    STA   __zpabi_target__ptr2_1
+   LDA   #<__local_main__callee_check2
+   STA   __zpabi_target__ptr2_0
    LDX   #>__local_main__callee_check1
    LDA   #<__local_main__callee_check1
    JSR   target
@@ -125,6 +123,5 @@ main:
    LDA   #$03
    RTS
 .if_end@3:
-   LDX   #$00
    TXA
    RTS

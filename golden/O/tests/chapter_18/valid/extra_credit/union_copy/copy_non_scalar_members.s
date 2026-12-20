@@ -48,11 +48,8 @@ __local_test_arrow__7	EQU	$95
 test_dot:
    SUBROUTINE
 
-   LDY   #$FF
-   TYA
-   STA   @7.my_union
-   STY   @7.my_union+1
-   STY   @7.my_union+2
+   LDA   #$FF
+   STA   @7.my_union+2
    STA   @7.my_union+3
    LDA   #$A0
    STA   @7.my_union+4
@@ -62,10 +59,9 @@ test_dot:
    STA   @7.my_union+6
    LDA   #$00
    STA   @7.my_union+7
-.if_end@3:
-   LDY   #$2D
-   STY   @7.my_union
    STA   @7.my_union+1
+   LDA   #$2D
+   STA   @7.my_union
    LDX   #$08
 .copy@5:
    DEX
@@ -90,11 +86,9 @@ test_dot:
    CMP   #$2D
    BEQ   .if_end@8
 .test_dot@jthread@1:
-   LDX   #$00
    TXA
    RTS
 .if_end@8:
-   LDX   #$00
    LDA   #$01
    RTS
 
@@ -160,16 +154,11 @@ test_arrow:
    DEY
    LDA   (__local_test_arrow__3),Y
    STA   __local_test_arrow__another_union_0
-   INY
-   LDA   (__local_test_arrow__3),Y
-   STA   __local_test_arrow__another_union_1
-   DEY
-   LDA   (__local_test_arrow__3),Y
    STA   __local_test_arrow__small_union_1
    INY
    LDA   (__local_test_arrow__3),Y
+   STA   __local_test_arrow__another_union_1
    STA   __local_test_arrow__5
-   LDA   __local_test_arrow__another_union_1
    CMP   __local_test_arrow__5
    BNE   .jcmp_skip@2
    LDA   __local_test_arrow__another_union_0

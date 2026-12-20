@@ -332,20 +332,19 @@ f3:
    BEQ   .and_false@4
    LDA   #$01
 .and_false@4:
-.and_end@5:
    CMP   HARGS+4
    LDA   #$00
    ROL
-   TAX
-   LDY   #$00
+   TAY
    LDA   __local_f3__compound_literal_4
    ASL
-   TYA
+   LDA   #$00
    ROL
-   PHA
+   TAX
    LDA   g1
-   STA   __local_f3__pc
-   TXA
+   PHA
+   TYA
+   LDY   #$00
    STA   (__local_f3__0),Y
    LDA   #$00
    INY
@@ -354,10 +353,10 @@ f3:
    STA   (__local_f3__0),Y
    INY
    STA   (__local_f3__0),Y
-   PLA
+   TXA
    INY
    STA   (__local_f3__0),Y
-   LDA   __local_f3__pc
+   PLA
    INY
    STA   (__local_f3__0),Y
    LDA   #$00
@@ -408,7 +407,6 @@ f2:
    BEQ   .and_false@6
    LDA   #$01
 .and_false@6:
-.and_end@7:
    JSR   f2@run0
    SBC   __local_f2__10
    LDA   #$00
@@ -656,25 +654,25 @@ f1:
 .shift_done@37:
    LDA   #$11
    CMP   __local_f1__0
-   LDA   #$00
+   TXA
    SBC   __local_f1__1
    BVC   .cmp_novf@38
    EOR   #$80
 .cmp_novf@38:
    ASL
-   LDA   #$00
+   TXA
    ROL
    STA   __local_f1__5
    SEC
-   LDA   #$00
+   TXA
    SBC   __local_f1__p0
    STA   __zpabi_f3__p1_0
-   LDA   #$00
+   TXA
    SBC   __zpabi_f3__p2_2
    STA   __zpabi_f3__p1_1
    LDA   __zpabi_f1__p1_1
    BMI   .sx_neg@39
-   LDA   #$00
+   TXA
    BEQ   .sx_done@40
 .sx_neg@39:
    LDA   #$FF

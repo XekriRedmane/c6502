@@ -29,32 +29,30 @@ main:
 
    LDA   #$00
    STA   __local_main__x
-   LDY   #$00
-   STY   __local_main__x+1
-   STY   __local_main__x+2
-   STY   __local_main__x+3
-   STY   __local_main__x+4
-   STY   __local_main__x+5
-   STY   __local_main__x+6
-   STY   __local_main__x+7
-   STY   __local_main__x+8
-   STY   __local_main__x+9
-   STY   __local_main__x+10
-   STY   __local_main__x+11
-   STY   __local_main__x+12
+   STA   __local_main__x+1
+   STA   __local_main__x+2
+   STA   __local_main__x+3
+   STA   __local_main__x+4
+   STA   __local_main__x+5
+   STA   __local_main__x+6
+   STA   __local_main__x+7
+   STA   __local_main__x+8
+   STA   __local_main__x+9
+   STA   __local_main__x+10
+   STA   __local_main__x+11
+   STA   __local_main__x+12
    STA   __local_main__x+13
+   STA   __local_main__x+16
+   STA   __local_main__x+17
+   STA   __local_main__x+18
+   STA   __local_main__x+19
+   STA   __local_main__x+20
+   STA   __local_main__x+21
+   STA   __local_main__x+22
    LDA   #$F0
    STA   __local_main__x+14
    LDA   #$3F
    STA   __local_main__x+15
-   TYA
-   STA   __local_main__x+16
-   STY   __local_main__x+17
-   STY   __local_main__x+18
-   STY   __local_main__x+19
-   STY   __local_main__x+20
-   STY   __local_main__x+21
-   STA   __local_main__x+22
    LDA   #$40
    STA   __local_main__x+23
    LDA   #>__local_main__x

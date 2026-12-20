@@ -71,9 +71,6 @@ main:
 check_round_trip:
    SUBROUTINE
 
-   LDA   #$FF
-   SEC
-.if_end@4:
    LDX   #$00
    TXA
    RTS

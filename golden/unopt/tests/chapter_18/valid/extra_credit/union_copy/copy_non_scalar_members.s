@@ -80,16 +80,11 @@ test_dot:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$10
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
-   LDY   #$11
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -295,16 +290,11 @@ test_dot:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$30
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@5
-   LDA   #$00
-.sx_neg@5:
-   LDY   #$31
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -337,7 +327,6 @@ test_dot:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -754,7 +743,6 @@ test_dot:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$6B
    STA   (FP),Y
    INY
@@ -853,10 +841,6 @@ test_arrow:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@23
-   LDA   #$FF
-.sx_done@23:
    INY
    STA   (FP),Y
    INY
@@ -915,10 +899,6 @@ test_arrow:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@25
-   LDA   #$FF
-.sx_done@25:
    INY
    STA   (FP),Y
    INY
@@ -985,10 +965,6 @@ test_arrow:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@27
-   LDA   #$FF
-.sx_done@27:
    INY
    STA   (FP),Y
    INY
@@ -1353,7 +1329,6 @@ test_arrow:
    DEY
    LDA   (FP),Y
    BNE   .or_true@9
-   LDA   #$00
    LDY   #$55
    STA   (FP),Y
    INY
@@ -1398,7 +1373,6 @@ test_arrow:
    RTS
 .if_end@11:
    SEC
-   LDA   #$00
    SBC   #$0F
    LDY   #$57
    STA   (FP),Y
@@ -1697,7 +1671,6 @@ main:
    RTS
 .if_end@14:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

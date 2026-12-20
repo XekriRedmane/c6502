@@ -237,17 +237,13 @@ check:
 .shift_done@11:
    LDA   v2
    ORA   v2+1
-   BEQ   .and_false@12
-   LDA   v5
-   BEQ   .and_false@12
-   LDX   #$01
-   BNE   .shift_loop@12
-.and_false@12:
    BEQ   .vthread@6
-.shift_loop@12:
+   LDA   v5
+   BEQ   .vthread@6
+   LDX   #$01
    DEX
+   TXA
 .vthread@6:
-   LDA   #$00
    STA   __local_check__fail_0
    LDA   v3+3
    CMP   #$22
@@ -262,7 +258,8 @@ check:
    CMP   #$BD
    BEQ   .if_end@15
 .jcmp_skip@14:
-   LDA   #$02
+   TXA
+   ORA   #$02
    STA   __local_check__fail_0
 .if_end@15:
    LDA   v5
@@ -295,7 +292,7 @@ check:
 .if_end@20:
    LDA   v1
    BMI   .sx_neg@17
-   LDA   #$00
+   TXA
    BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
@@ -305,30 +302,30 @@ check:
    CMP   #$01
    TYA
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    TAY
    LDA   v5
    CLC
    SBC   v3
-   LDA   #$00
+   TXA
    SBC   v3+1
-   LDA   #$00
+   TXA
    SBC   v3+2
-   LDA   #$00
+   TXA
    SBC   v3+3
    TYA
    ADC   #$00
    CLC
    ADC   v3
    STA   __local_check__r_0
-   LDA   #$00
+   TXA
    ADC   v3+1
    STA   __local_check__r_1
-   LDA   #$00
+   TXA
    ADC   v3+2
    STA   __local_check__r_2
-   LDA   #$00
+   TXA
    ADC   v3+3
    CMP   #$22
    BNE   .jcmp_skip@19
@@ -361,17 +358,19 @@ check:
    STA   __local_check__fail_0
 .if_end@23:
    LDA   v3+3
-   BNE   .if_end@24
+   BNE   .cmp_true@21
    LDA   v3+2
-   BNE   .if_end@24
+   BNE   .cmp_true@21
    LDA   v3+1
-   BNE   .if_end@24
+   BNE   .cmp_true@21
    LDA   v3
    CMP   #$80
-.if_end@24:
+   BEQ   .cmp_end@22
+.cmp_true@21:
+.cmp_end@22:
    LDA   v1
    BMI   .sx_neg@24
-   LDA   #$00
+   TXA
    BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF

@@ -53,7 +53,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
@@ -65,15 +64,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -81,14 +77,11 @@ main:
    SEC
    SEC
    SEC
-   LDA   #$FD
-   CMP   #$FD
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00

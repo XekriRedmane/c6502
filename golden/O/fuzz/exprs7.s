@@ -177,9 +177,8 @@ ckd9:
    STA   HARGS+11
    LDA   #$00
    STA   HARGS+12
-   LDY   #$00
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+23
@@ -429,6 +428,7 @@ check:
    ORA   HARGS+11
    BEQ   .and_false@14
    LDA   #$01
+   BNE   .and_end@15
 .and_false@14:
 .and_end@15:
    STA   __local_check__1
@@ -523,18 +523,18 @@ check:
 .if_end@18:
    LDA   #$07
    CMP   __zpabi_check__v1_0
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v1_1
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v1_2
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v1_3
-   LDA   #$00
+   TXA
    ROL
    STA   __local_check__4
    LDA   __local_check__v2
    BMI   .sx_neg@24
-   LDA   #$00
+   TXA
    BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF

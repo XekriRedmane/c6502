@@ -392,12 +392,6 @@ main:
    LDA   #$00
    STA   __local_main__some_other_ptr
    STA   __local_main__some_other_ptr+1
-   ORA   #>__local_main__some_other_ptr
-   BEQ   .if_end@11
-   LDX   #$00
-   LDA   #$08
-   RTS
-.if_end@11:
    LDX   __local_main__long_ptr_array_5
    LDA   __local_main__long_ptr_array_4
    JSR   free
@@ -509,57 +503,49 @@ main:
    STA   __local_main__arr1+1
    STA   __local_main__arr1+2
    STA   __local_main__arr1+3
-   LDY   #$02
-   STY   __local_main__arr1+4
-   LDY   #$00
-   STY   __local_main__arr1+5
-   STY   __local_main__arr1+6
+   STA   __local_main__arr1+5
+   STA   __local_main__arr1+6
    STA   __local_main__arr1+7
-   LDY   #$03
-   STY   __local_main__arr1+8
-   LDY   #$00
-   STY   __local_main__arr1+9
-   STY   __local_main__arr1+10
+   STA   __local_main__arr1+9
+   STA   __local_main__arr1+10
    STA   __local_main__arr1+11
-   INY
-   STY   __local_main__arr2
-   DEY
-   STY   __local_main__arr2+1
-   STY   __local_main__arr2+2
+   STA   __local_main__arr2+1
+   STA   __local_main__arr2+2
    STA   __local_main__arr2+3
-   LDY   #$02
-   STY   __local_main__arr2+4
-   LDY   #$00
-   STY   __local_main__arr2+5
-   STY   __local_main__arr2+6
+   STA   __local_main__arr2+5
+   STA   __local_main__arr2+6
    STA   __local_main__arr2+7
-   LDY   #$03
-   STY   __local_main__arr2+8
-   LDY   #$00
-   STY   __local_main__arr2+9
-   STY   __local_main__arr2+10
+   STA   __local_main__arr2+9
+   STA   __local_main__arr2+10
    STA   __local_main__arr2+11
-   INY
-   STY   __local_main__arr3
-   DEY
-   STY   __local_main__arr3+1
-   STY   __local_main__arr3+2
+   STA   __local_main__arr3+1
+   STA   __local_main__arr3+2
    STA   __local_main__arr3+3
-   LDY   #$02
-   STY   __local_main__arr3+4
-   LDY   #$00
-   STY   __local_main__arr3+5
-   STY   __local_main__arr3+6
+   STA   __local_main__arr3+5
+   STA   __local_main__arr3+6
    STA   __local_main__arr3+7
-   LDY   #$04
-   STY   __local_main__arr3+8
-   LDY   #$00
-   STY   __local_main__arr3+9
-   STY   __local_main__arr3+10
+   STA   __local_main__arr3+9
+   STA   __local_main__arr3+10
    STA   __local_main__arr3+11
-   LDA   #<__local_main__arr2
-   STA   __zpabi_memcmp__s2_0
+   LDA   #$02
+   STA   __local_main__arr1+4
+   LDA   #$03
+   STA   __local_main__arr1+8
+   LDA   #$01
+   STA   __local_main__arr2
+   LDA   #$02
+   STA   __local_main__arr2+4
+   LDA   #$03
+   STA   __local_main__arr2+8
+   LDA   #$01
+   STA   __local_main__arr3
+   LDA   #$02
+   STA   __local_main__arr3+4
+   LDA   #$04
+   STA   __local_main__arr3+8
    LDA   #>__local_main__arr2
+   STA   __zpabi_memcmp__s2_1
+   LDA   #<__local_main__arr2
    JSR   main@run1
    JSR   memcmp
    STX   __local_main__0
@@ -569,9 +555,9 @@ main:
    LDA   #$0A
    RTS
 .if_end@13:
-   LDA   #<__local_main__arr3
-   STA   __zpabi_memcmp__s2_0
    LDA   #>__local_main__arr3
+   STA   __zpabi_memcmp__s2_1
+   LDA   #<__local_main__arr3
    JSR   main@run1
    JSR   memcmp
    CPX   #$FF
@@ -590,7 +576,7 @@ main:
 main@run1:
    SUBROUTINE
 
-   STA   __zpabi_memcmp__s2_1
+   STA   __zpabi_memcmp__s2_0
    LDA   #$0C
    STA   __zpabi_memcmp__n_0
    LDA   #$00

@@ -365,25 +365,10 @@ handle_timers:
    LDX   __local_handle_timers__i
    LDA   BRICK_FILL_TIMERS,X
    BEQ   .loop@3_continue
-   DEC   BRICK_FILL_TIMERS,X
-   BNE   .if_end@21
-   LDA   BRICK_DIG_ROWS,X
-   STA   __local_handle_timers__2
-   STA   GAME_ROWNUM
-   LDA   BRICK_DIG_COLS,X
-   STA   __local_handle_timers__saved_guard_num
-   STA   GAME_COLNUM
-   LDX   __local_handle_timers__2
-   LDA   LEVEL_BG@lo,X
-   STA   __local_handle_timers__0
-   LDA   LEVEL_MAP@hi,X
-   STA   __local_handle_timers__1
-   LDY   __local_handle_timers__saved_guard_num
-   LDA   (__local_handle_timers__0),Y
-   CMP   #$09
-   BNE   .i2_if_else@14
-   LSR   ALIVE
-   JMP   .i2_if_end@13
+   SEC
+   SBC   #$01
+   STA   BRICK_FILL_TIMERS,X
+   BEQ   .handle_timers@reach@0
 .if_end@21:
    LDA   BRICK_DIG_COLS,X
    STA   GAME_COLNUM
@@ -414,8 +399,6 @@ handle_timers:
 .loop@3_continue:
    DEC   __local_handle_timers__i
    JMP   .loop@3_start
-.loop@3_break:
-   RTS
 .i2_i1_if_end@10:
    DEC   __local_handle_timers__g
    BNE   .i2_i1_loop@1_start
@@ -431,6 +414,26 @@ handle_timers:
    LDA   __local_handle_timers__2
    JSR   draw_brick
    JMP   .loop@3_continue
+.loop@3_break:
+   RTS
+.handle_timers@reach@0:
+   LDA   BRICK_DIG_ROWS,X
+   STA   __local_handle_timers__2
+   STA   GAME_ROWNUM
+   LDA   BRICK_DIG_COLS,X
+   STA   __local_handle_timers__saved_guard_num
+   STA   GAME_COLNUM
+   LDX   __local_handle_timers__2
+   LDA   LEVEL_BG@lo,X
+   STA   __local_handle_timers__0
+   LDA   LEVEL_MAP@hi,X
+   STA   __local_handle_timers__1
+   LDY   __local_handle_timers__saved_guard_num
+   LDA   (__local_handle_timers__0),Y
+   CMP   #$09
+   BNE   .i2_if_else@14
+   LSR   ALIVE
+   JMP   .i2_if_end@13
 .i2_if_else@14:
    CMP   #$08
    BNE   .i2_if_else@16

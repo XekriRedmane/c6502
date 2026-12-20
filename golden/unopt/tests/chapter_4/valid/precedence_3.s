@@ -28,11 +28,7 @@ main:
    SEC
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
    ASL
-   LDA   #$00
    ROL
    EOR   #$01
    LDY   #$01

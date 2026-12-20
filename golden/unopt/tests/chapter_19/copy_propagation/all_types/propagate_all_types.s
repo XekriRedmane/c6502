@@ -67,28 +67,23 @@ target:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+4
-   LDA   #$70
-   STA   HARGS+5
-   LDA   #$97
-   STA   HARGS+6
-   LDA   #$40
-   STA   HARGS+7
-   TYA
    STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    STA   HARGS+12
    LDA   #$70
+   STA   HARGS+5
    STA   HARGS+13
    LDA   #$97
+   STA   HARGS+6
    STA   HARGS+14
    LDA   #$40
+   STA   HARGS+7
    STA   HARGS+15
    JSR   dadd
    LDA   HARGS+16
@@ -203,7 +198,6 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    INY
@@ -282,15 +276,14 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
+   LDY   #$42
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$02
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
+   LDY   #$41
    STA   (FP),Y
    LDY   #$1B
    LDA   (FP),Y

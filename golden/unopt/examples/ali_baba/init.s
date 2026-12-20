@@ -231,18 +231,15 @@ draw_border_cell:
    INY
    STA   (FP),Y
    STA   TEXT_ROW
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$05
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$07
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   border_col,X
    INY
    STA   (FP),Y
@@ -321,10 +318,7 @@ move_border_icons:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$06
@@ -357,9 +351,8 @@ move_border_icons:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   INY
-   LDA   (FP),Y
-   LDY   #$01
+   TXA
+   DEY
    STA   (SSP),Y
    INY
    LDA   (FP),Y
@@ -394,10 +387,7 @@ move_border_icons:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$12
@@ -408,18 +398,15 @@ move_border_icons:
    DEY
    LDA   (FP),Y
    BEQ   .if_end@2
-   LDY   #$03
-   LDA   (FP),Y
+   TXA
    LDY   #$14
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$16
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   border_glyph,X
    INY
    STA   (FP),Y
@@ -428,18 +415,15 @@ move_border_icons:
    LDA   #$00
    LDY   #$18
    STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$19
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$00
    STA   border_glyph,X
    INY
@@ -451,8 +435,7 @@ move_border_icons:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$03
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    LDA   #$00
@@ -652,7 +635,7 @@ start_border_passes:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   BORDER_TICK_CELL
+   TXA
    STA   (SSP),Y
    LDA   (FP),Y
    INY
@@ -993,10 +976,7 @@ border_anim_step:
    CMP   #$01
    BEQ   .cmp_true@12
    LDA   #$00
-   JMP   .cmp_end@13
 .cmp_true@12:
-   LDA   #$01
-.cmp_end@13:
    LDY   #$05
    STA   (FP),Y
    LDA   #$00
@@ -1192,10 +1172,7 @@ border_anim_step:
    CMP   #$01
    BEQ   .cmp_true@18
    LDA   #$00
-   JMP   .cmp_end@19
 .cmp_true@18:
-   LDA   #$01
-.cmp_end@19:
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -1361,9 +1338,7 @@ plot_title_glyphs:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@3
-   JMP   .loop@6_break
-.lb_skip@3:
+   BEQ   .loop@6_break
    LDY   #$01
    LDA   (FP),Y
    LDY   #$08
@@ -1396,18 +1371,15 @@ plot_title_glyphs:
    INY
    STA   (FP),Y
    STA   TEXT_COL
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$10
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$12
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   TITLE_GLYPH_ROW,X
    INY
    STA   (FP),Y
@@ -1490,18 +1462,15 @@ draw_border_strings:
    INY
    STA   (FP),Y
    STA   TEXT_COL
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$06
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   BORDER_LABEL_ROW,X
    INY
    STA   (FP),Y
@@ -1563,9 +1532,9 @@ draw_border_strings:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@4
+   BEQ   .lb_skip@3
    JMP   .loop@7_start
-.lb_skip@4:
+.lb_skip@3:
 
    ; epilogue
    CLC
@@ -2359,9 +2328,9 @@ select_input_mode:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@7
+   BNE   .lb_skip@6
    JMP   .loop@9_break
-.lb_skip@7:
+.lb_skip@6:
    LDA   BUTN
    LDY   #$10
    STA   (FP),Y
@@ -2402,9 +2371,9 @@ select_input_mode:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@6
+   BNE   .lb_skip@5
    JMP   .loop@9_continue
-.lb_skip@6:
+.lb_skip@5:
    LDA   #$01
    LDY   #$19
    STA   (FP),Y
@@ -2466,10 +2435,9 @@ select_input_mode:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@5
+   BEQ   .lb_skip@4
    JMP   .loop@8_start
-.lb_skip@5:
-   LDA   #$00
+.lb_skip@4:
    LDY   #$1F
    STA   (FP),Y
    STA   INPUT_MODE
@@ -2579,9 +2547,9 @@ init_mob_count:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@9
+   BNE   .lb_skip@8
    JMP   .loop@10_break
-.lb_skip@9:
+.lb_skip@8:
    LDA   CHAR_PTR
    CLC
    ADC   #$08
@@ -2689,7 +2657,7 @@ init_mob_count:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@8
+   BEQ   .lb_skip@7
    LDA   CHAR_PTR
    CLC
    ADC   #$01
@@ -2703,7 +2671,7 @@ init_mob_count:
    DEY
    LDA   (FP),Y
    STA   CHAR_PTR
-.lb_skip@8:
+.lb_skip@7:
    JMP   .loop@10_continue
 .loop@10_break:
 

@@ -46,9 +46,7 @@ main:
 .if_end@0:
    LDA   #$FF
    STA   ul+1
-   LDA   #$00
-.if_end@1:
-   TAX
+   LDX   #$00
    LDA   #$03
    RTS
 

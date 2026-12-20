@@ -19,8 +19,7 @@ DPTR	EQU	$24
 ; item target_and@tail2 section=.text local=true zero=false into=target_and@tail0
 ; item target_and@tail0 section=.text local=true zero=false
 ; item target_or section=.text local=false zero=false into=target_or@tail1
-; item target_or@tail1 section=.text local=true zero=false into=target_or@tail1@tail3
-; item target_or@tail1@tail3 section=.text local=true zero=false
+; item target_or@tail1 section=.text local=true zero=false
 ; item target_xor section=.text local=false zero=false
 ; item target_shift_left section=.text local=false zero=false
 ; item target_shift_right section=.text local=false zero=false
@@ -33,22 +32,21 @@ target_and:
 
    LDA   #$0F
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
    STA   HARGS+18
-   TYA
-   STA   HARGS+19
+   LDA   #$00
+   STA   HARGS+17
 
 target_and@tail2:
    SUBROUTINE
 
-   STY   HARGS+20
+   STA   HARGS+19
 
 target_and@tail0:
    SUBROUTINE
 
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -61,17 +59,11 @@ target_or@tail1:
    SUBROUTINE
 
    STA   HARGS+16
-   LDY   #$0F
-   STY   HARGS+17
    STA   HARGS+18
-   STY   HARGS+19
+   LDA   #$0F
+   STA   HARGS+17
+   STA   HARGS+19
    LDA   #$00
-
-target_or@tail1@tail3:
-   SUBROUTINE
-
-   STA   HARGS+20
-   LDY   #$00
    JMP   target_and@tail0
 
 target_xor:
@@ -90,7 +82,7 @@ target_shift_left:
    LDA   #$00
    STA   HARGS+16
    STA   HARGS+17
-   JMP   target_or@tail1@tail3
+   JMP   target_and@tail0
 
 target_shift_right:
    SUBROUTINE
@@ -101,8 +93,6 @@ target_shift_right:
    LDA   #$07
    STA   HARGS+18
    LDA   #$00
-   STA   HARGS+19
-   LDY   #$00
    JMP   target_and@tail2
 
 main:
@@ -133,9 +123,7 @@ main:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
+   STA   HARGS+18
    JMP   target_and@tail2
 .if_end@0:
    JSR   target_or
@@ -237,7 +225,6 @@ main:
 .if_end@4:
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
+   STA   HARGS+17
+   STA   HARGS+18
    RTS

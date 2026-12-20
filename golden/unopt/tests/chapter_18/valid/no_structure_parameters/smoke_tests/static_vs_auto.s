@@ -437,7 +437,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@1
-   LDA   #$00
    LDY   #$45
    STA   (FP),Y
    INY
@@ -574,7 +573,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$55
    STA   (FP),Y
    INY
@@ -639,7 +637,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

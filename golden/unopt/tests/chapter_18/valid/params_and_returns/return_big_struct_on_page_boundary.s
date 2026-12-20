@@ -61,7 +61,6 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #<on_page_boundary
@@ -462,20 +461,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@4
-   LDY   #$36
-   LDA   (FP),Y
-   LDY   #$38
-   CMP   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   CLC
    LDA   #$01
-.cmp_end@5:
-   LDY   #$3A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -543,20 +531,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@10
-   LDY   #$3E
-   LDA   (FP),Y
-   LDY   #$40
-   CMP   (FP),Y
-   BNE   .cmp_true@10
-   LDA   #$00
-   JMP   .cmp_end@11
-.cmp_true@10:
+   CLC
    LDA   #$01
-.cmp_end@11:
-   LDY   #$42
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -624,20 +601,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@16
-   LDY   #$46
-   LDA   (FP),Y
-   LDY   #$48
-   CMP   (FP),Y
-   BNE   .cmp_true@16
-   LDA   #$00
-   JMP   .cmp_end@17
-.cmp_true@16:
+   CLC
    LDA   #$01
-.cmp_end@17:
-   LDY   #$4A
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -831,7 +797,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

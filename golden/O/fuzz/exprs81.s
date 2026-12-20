@@ -273,11 +273,11 @@ ckd11:
    ORA   HARGS+21
    ORA   HARGS+22
    ORA   HARGS+23
-   BNE   .or_true@6
-   TAX
+   BEQ   .tail@0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
    RTS
-.or_true@6:
-   JMP   ckd8@tail0
 
 ckd:
    SUBROUTINE

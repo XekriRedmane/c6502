@@ -113,7 +113,6 @@ f2:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -125,10 +124,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -162,7 +157,7 @@ f2:
    LDY   #$13
    LDA   (FP),Y
    TAX
-   BEQ   .shift_done@3
+   BEQ   .vthread@0
 .shift_loop@2:
    LDY   #$17
    LDA   (FP),Y
@@ -174,15 +169,12 @@ f2:
    STA   (FP),Y
    DEX
    BNE   .shift_loop@2
-.shift_done@3:
-   LDY   #$18
-   LDA   (FP),Y
+   CMP   #$00
    BNE   .cmp_true@4
-   DEY
+.vthread@0:
+   LDY   #$17
    LDA   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
+   BEQ   .cmp_end@5
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
@@ -326,23 +318,18 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$19
+   STA   (FP),Y
+   LDY   #$1B
+   STA   (FP),Y
    LDY   #$0F
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
    LDY   #$17
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$1B
-   STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    CLC
@@ -583,10 +570,6 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    INY
@@ -597,7 +580,6 @@ f0:
    DEY
    CMP   (FP),Y
    BNE   .thread@1
-   LDA   #$00
    DEY
    CMP   (FP),Y
    BNE   .thread@1
@@ -715,10 +697,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY

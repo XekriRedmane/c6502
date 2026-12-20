@@ -149,6 +149,7 @@ void step(uint8_t n) {
     case 12: f(7); break;
     case 14: g(8, 3); break;
     case 16: f(9); break;
+    case 18: g(10, 2); break;
     default: acc += 1; break;
     }
 }

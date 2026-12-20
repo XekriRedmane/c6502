@@ -47,9 +47,6 @@ main:
    ASL
    ROR   y+1
    ROR   y
-   LDA   #$FF
-   SEC
-.if_end@1:
    LDX   #$00
    TXA
    RTS

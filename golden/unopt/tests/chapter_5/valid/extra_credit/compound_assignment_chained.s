@@ -88,9 +88,9 @@ main:
    STA   HARGS
    LDA   #$FF
    STA   HARGS+1
-   LDY   #$F9
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$F9
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+6
    LDY   #$13
@@ -242,7 +242,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$21
    STA   (FP),Y
    INY
@@ -290,7 +289,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -338,7 +336,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
@@ -386,7 +383,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -434,7 +430,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -473,7 +468,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$3D
    STA   (FP),Y
    INY

@@ -3,17 +3,8 @@
 #include "asm_ast.h"
 #include "passes/asm_context.h"
 #include "passes/call_writes.h"
-#include "passes/unchanged_functions.h"
 
 namespace c6502::passes {
-
-// What one run of the pass keeps for the next in a peephole sweep,
-// which is the functions it left as they were and the call summaries it
-// ran under.
-struct MemoryValueMemo {
-  UnchangedFunctions unchanged;
-  CallWrites summaries;
-};
 
 // Rewrites operands by what `KnownStateAnalysis` gives for each byte of
 // memory. An access through DPTR or a zero-page pointer whose bytes copy
@@ -32,6 +23,6 @@ asm_ast::Program apply_memory_value_propagation(asm_ast::Program prog,
                                                 const AsmContext& ctx,
                                                 const SymbolAddrs* zp_symbol_addrs,
                                                 const NameSet& noreturn,
-                                                MemoryValueMemo* memo = nullptr);
+                                                SummaryMemo* memo = nullptr);
 
 }  // namespace c6502::passes

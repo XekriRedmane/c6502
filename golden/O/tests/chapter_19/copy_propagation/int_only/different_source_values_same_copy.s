@@ -37,7 +37,6 @@ __zpabi_callee__b_7	EQU	$97
 ; item callee section=.text local=false zero=false
 ; item target@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
 ; item @3.x section=.bss local=true zero=true
 ; item @4.y section=.bss local=true zero=true
 ; runtime hargs_size=32 hargs_need=24
@@ -138,7 +137,14 @@ main:
    LDA   #$00
    STA   __zpabi_target__flag_0
    STA   __zpabi_target__flag_1
-   JSR   main@run1
+   STA   __zpabi_target__flag_2
+   STA   __zpabi_target__flag_3
+   STA   __zpabi_target__flag_4
+   STA   __zpabi_target__flag_5
+   STA   __zpabi_target__flag_6
+   STA   __zpabi_target__flag_7
+   JSR   target
+   LDA   HARGS+23
    BNE   .jcmp_skip@0
    LDA   HARGS+22
    BNE   .jcmp_skip@0
@@ -161,12 +167,11 @@ main:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 .if_end@2:
@@ -174,7 +179,8 @@ main:
    STA   __zpabi_target__flag_0
    LDA   #$00
    STA   __zpabi_target__flag_1
-   JSR   main@run1
+   JSR   target
+   LDA   HARGS+23
    BNE   .jcmp_skip@1
    LDA   HARGS+22
    BNE   .jcmp_skip@1
@@ -197,19 +203,6 @@ main:
 .if_end@3:
    LDA   #$00
    STA   HARGS+16
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   STA   __zpabi_target__flag_2
-   STA   __zpabi_target__flag_3
-   STA   __zpabi_target__flag_4
-   STA   __zpabi_target__flag_5
-   STA   __zpabi_target__flag_6
-   STA   __zpabi_target__flag_7
-   JSR   target
-   LDA   HARGS+23
    RTS
 
 @3.x:

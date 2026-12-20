@@ -1394,7 +1394,6 @@ hrcg_advance_cursor:
    STA   FP
    RTS
 .if_end@4:
-   LDA   #$00
    LDY   #$08
    STA   (FP),Y
    STA   TEXT_COL
@@ -1525,7 +1524,6 @@ hrcg_draw_char:
    STA   (FP),Y
    JMP   .and_end@8
 .and_false@7:
-   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    INY
@@ -1569,7 +1567,6 @@ hrcg_draw_char:
    STA   (FP),Y
    JMP   .and_end@6
 .and_false@5:
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY
@@ -1939,7 +1936,6 @@ hrcg_select_font:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -2425,7 +2421,6 @@ hrcg_restore:
    LDY   #$03
    LDA   (FP),Y
    BNE   .copy@18
-   LDA   #$00
    STA   hrcg_saved_valid
    LDY   #$0F
    STA   (FP),Y
@@ -2829,10 +2824,7 @@ hrcg_control:
    CMP   #$01
    BEQ   .cmp_true@26
    LDA   #$00
-   JMP   .cmp_end@27
 .cmp_true@26:
-   LDA   #$01
-.cmp_end@27:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00

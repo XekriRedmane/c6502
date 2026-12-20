@@ -474,6 +474,9 @@ check:
    SBC   __local_check__2
    LDA   __local_check__0
    SBC   __local_check__1
+   TXA
+   ROL
+   LSR
    BCC   .if_end@18
    LDA   __local_check__fail_0
    ORA   #$10

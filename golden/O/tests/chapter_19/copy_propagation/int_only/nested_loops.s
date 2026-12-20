@@ -79,9 +79,8 @@ __local_target__a_0	EQU	$98
 ; share member=inner_loop1:__zpabi_inner_loop1__c_0,__zpabi_inner_loop1__c_1 holder=target live=target:inner_loop1,inner_loop2,inner_loop4 forward=target>inner_loop1 writer=target
 ; share member=inner_loop1:__zpabi_inner_loop1__d_0,__zpabi_inner_loop1__d_1 holder=target live=target:inner_loop1,inner_loop2,inner_loop3 forward=target>inner_loop1 writer=target
 ; share member=inner_loop1:__zpabi_inner_loop1__e_0,__zpabi_inner_loop1__e_1 holder=target live=target:inner_loop1,inner_loop2,inner_loop3,inner_loop4 forward=target>inner_loop1 writer=target
-; item inner_loop1 section=.text local=false zero=false into=inner_loop1@tail0
+; item inner_loop1 section=.text local=false zero=false
 ; item inner_loop1@tail0 section=.text local=true zero=false
-; item inner_loop1@tail1 section=.text local=true zero=false
 ; item inner_loop2 section=.text local=false zero=false
 ; item inner_loop3 section=.text local=false zero=false
 ; item inner_loop4 section=.text local=false zero=false
@@ -130,17 +129,12 @@ inner_loop1:
    CMP   #$64
    BEQ   .if_end@10
 .inner_loop1@jthread@4:
-   JMP   inner_loop1@tail1
+   JMP   inner_loop1@tail0
 .if_end@10:
-
-inner_loop1@tail0:
-   SUBROUTINE
-
-   LDX   #$00
    LDA   #$01
    RTS
 
-inner_loop1@tail1:
+inner_loop1@tail0:
    SUBROUTINE
 
    LDX   #$00
@@ -185,7 +179,7 @@ inner_loop2:
    CMP   #$64
    BEQ   .if_end@11
 .inner_loop2@jthread@4:
-   JMP   inner_loop1@tail1
+   JMP   inner_loop1@tail0
 .if_else@12:
    TXA
    BNE   .inner_loop2@jthread@9
@@ -223,7 +217,8 @@ inner_loop2:
    RTS
 .if_end@34:
 .if_end@11:
-   JMP   inner_loop1@tail0
+   LDA   #$01
+   RTS
 
 inner_loop3:
    SUBROUTINE
@@ -270,7 +265,7 @@ inner_loop3:
    CMP   #$64
    BEQ   .if_end@35
 .inner_loop3@jthread@4:
-   JMP   inner_loop1@tail1
+   JMP   inner_loop1@tail0
 .if_else@38:
    TXA
    BNE   .inner_loop3@jthread@9
@@ -308,7 +303,8 @@ inner_loop3:
    RTS
 .if_end@71:
 .if_end@35:
-   JMP   inner_loop1@tail0
+   LDA   #$01
+   RTS
 .if_else@36:
    TXA
    BNE   .inner_loop3@jthread@14
@@ -420,9 +416,10 @@ validate:
    CMP   #$64
    BEQ   .if_end@82
 .validate@jthread@4:
-   JMP   inner_loop1@tail1
-.if_end@82:
    JMP   inner_loop1@tail0
+.if_end@82:
+   LDA   #$01
+   RTS
 
 target@run0:
    SUBROUTINE
@@ -504,7 +501,6 @@ target:
    LDA   #$00
    STA   inner_flag
    STA   inner_flag+1
-   STA   __zpabi_inner_loop1__e_1
    BEQ   .loop@0_continue
 .loop@0_break:
    LDA   __zpabi_inner_loop1__b_0
@@ -535,7 +531,7 @@ target:
    LDA   #$04
    RTS
 .if_end@86:
-   JMP   inner_loop1@tail1
+   JMP   inner_loop1@tail0
 .target@rot@0:
    LDA   #$64
    STA   __zpabi_inner_loop1__f_0
@@ -600,7 +596,6 @@ target:
    STA   __zpabi_inner_loop1__b_0
    LDA   #$00
    STA   inner_flag+1
-   STA   __zpabi_inner_loop1__b_1
 .loop@2_continue:
    LDA   inner_flag
    CMP   #$02

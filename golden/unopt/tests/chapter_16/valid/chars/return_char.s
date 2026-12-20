@@ -591,7 +591,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$53
    STA   (FP),Y
    INY
@@ -679,7 +678,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$60
    STA   (FP),Y
    INY
@@ -919,7 +917,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$7C
    STA   (FP),Y
    INY
@@ -1007,7 +1004,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$89
    STA   (FP),Y
    INY
@@ -1220,7 +1216,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    LDY   #$A3
    STA   (FP),Y
    INY
@@ -1287,7 +1282,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@12
-   LDA   #$00
    LDY   #$AE
    STA   (FP),Y
    INY
@@ -1521,7 +1515,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@18
-   LDA   #$00
    LDY   #$CA
    STA   (FP),Y
    INY
@@ -1566,7 +1559,6 @@ main:
    RTS
 .if_end@20:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

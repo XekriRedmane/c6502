@@ -34,10 +34,10 @@ target_to_long:
 
    LDA   #$00
    STA   HARGS+8
-   LDY   #$04
-   STY   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   LDA   #$04
+   STA   HARGS+9
    RTS
 
 main:

@@ -14,14 +14,12 @@ main:
 
    LDA   #$00
    STA   HARGS+20
-   LDY   #$00
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
-   LDY   #$C8
-   STY   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
+   STA   HARGS+17
+   STA   HARGS+18
    STA   HARGS+19
+   LDA   #$C8
+   STA   HARGS+16
    RTS

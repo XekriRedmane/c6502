@@ -54,8 +54,7 @@ main:
    STA   HARGS+6
    LDA   __local_main__d_7
    JSR   main@run0
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+14
    STA   HARGS+15
    JSR   dle
    LDX   __local_main__a_1
@@ -81,7 +80,6 @@ main:
    STA   HARGS+6
    LDA   __local_main__d_7
    JSR   main@run0
-   STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
    LDA   #$3F
@@ -114,9 +112,9 @@ main@run0:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    RTS

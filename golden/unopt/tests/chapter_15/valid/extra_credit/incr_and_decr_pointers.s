@@ -311,9 +311,7 @@ main:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -610,9 +608,7 @@ main:
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
+   BEQ   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -821,9 +817,7 @@ main:
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
+   BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
@@ -1039,9 +1033,7 @@ main:
    BNE   .cmp_true@24
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@24
-   LDA   #$00
-   JMP   .cmp_end@25
+   BEQ   .cmp_end@25
 .cmp_true@24:
    LDA   #$01
 .cmp_end@25:
@@ -1140,7 +1132,6 @@ main:
    RTS
 .if_end@9:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

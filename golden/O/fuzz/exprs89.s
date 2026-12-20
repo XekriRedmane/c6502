@@ -44,6 +44,8 @@ __local_ckd9__8	EQU	$90
 ; item ckd8 section=.text local=false zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
+; item ckd10@run1 section=.text local=true zero=false
+; item ckd10@run0 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
@@ -126,11 +128,10 @@ ckd9:
    CMP   #$80
    BNE   .or_true@2
    LDA   __local_ckd9__8
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -143,23 +144,12 @@ ckd10:
    STA   HARGS,X
    DEX
    BPL   .ckd10@reroll@0
-   LDA   #$00
-   STA   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
    LDA   v4
    STA   HARGS+8
    LDA   v4+1
    STA   HARGS+9
-   TYA
-   STA   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
-   STA   HARGS+15
+   JSR   ckd10@run1
+   JSR   ckd10@run0
    JSR   mul64
    SEC
    LDA   HARGS+18
@@ -190,6 +180,27 @@ ckd10:
 .or_true@4:
    LDA   #$01
    LDX   #$00
+   RTS
+
+ckd10@run1:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   RTS
+
+ckd10@run0:
+   SUBROUTINE
+
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
+   STA   HARGS+15
    RTS
 
 ckd11:
@@ -327,21 +338,11 @@ check:
    STA   HARGS,X
    DEX
    BPL   .check@reroll@0
-   LDA   #$00
-   STA   HARGS+4
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   LDY   #$02
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
-   STA   HARGS+14
-   STA   HARGS+15
+   JSR   ckd10@run1
+   STA   HARGS+9
+   JSR   ckd10@run0
+   LDA   #$02
+   STA   HARGS+8
    JSR   udivmod64
    LDA   HARGS+24
    STA   __local_check__8

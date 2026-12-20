@@ -29,7 +29,6 @@ main:
    LDY   #$02
    STA   (FP),Y
    ASL
-   LDA   #$00
    ROR
    STA   (FP),Y
    LDA   #$21
@@ -39,7 +38,6 @@ main:
    STA   (FP),Y
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    INY
    STA   (FP),Y

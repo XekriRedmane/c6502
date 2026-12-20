@@ -33,12 +33,11 @@ switch_on_int:
    BEQ   .case@3
    BNE   .default@4
 .case@1:
-   LDX   #$00
    TXA
    RTS
 .case@2:
-   TAX
-   LDA   #$01
+   TXA
+   LDX   #$00
    RTS
 .case@3:
    LDX   #$00
@@ -89,8 +88,8 @@ main:
    LDA   #$03
    RTS
 .if_end@2:
+   TXA
    LDX   #$01
-   LDA   #$00
    JSR   switch_on_int
    STA   __local_main__1
    TXA
@@ -103,6 +102,5 @@ main:
    LDA   #$04
    RTS
 .if_end@3:
-   LDX   #$00
    TXA
    RTS

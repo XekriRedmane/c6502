@@ -322,14 +322,11 @@ void gone(const ir::Type_operand& op, Ctx& ctx) {
 }
 
 // Returns what a read of `op` in the state `s` may read in its place.
-// `indexed` allows an `abs,X` / `abs,Y` element. With `held`, the
-// register the read loads already holds the byte, and only a constant
-// may take the byte's place, since `redundant_load` drops the load and
-// a load of another byte could stay. Only a read of zero page is
-// rewritten, and `mem_const_prop` replaces the reads of other bytes that
-// hold an immediate.
+// `indexed` allows an `abs,X` / `abs,Y` element. Only a read of zero
+// page is rewritten, and `mem_const_prop` replaces the reads of other
+// bytes that hold an immediate.
 std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const KnownState& s, Ctx& ctx,
-                                            bool indexed, bool held) {
+                                            bool indexed) {
   if (!zp_addr(op, ctx.zp_addrs)) {
     return std::nullopt;
   }
@@ -337,13 +334,6 @@ std::optional<ir::Type_operand> rewrite_src(const ir::Type_operand& op, const Kn
   if (v.value) {
     gone(op, ctx);
     return v.value;
-  }
-  // The load stays a read of the slot, which keeps the slot's stores in
-  // `allowed_slot_reads`. `redundant_load` drops the load only while the
-  // code shows the register mirroring the slot, and a rewrite of an
-  // earlier read may remove that copy.
-  if (held) {
-    return std::nullopt;
   }
   // An element of a zero-page array costs what the zero-page byte does,
   // so any zero-page byte that copies one reads the element. The read
@@ -525,8 +515,7 @@ void rewrite_instr(ir::Type_instruction& instr, const KnownState& s, Ctx& ctx) {
       return;
     }
     const auto* r = as<ir::Reg>(mov->dst);
-    const bool held = r != nullptr && ctx.known.holds(s, loc_of(r->reg), mov->src);
-    auto src = rewrite_src(mov->src, s, ctx, true, held);
+    auto src = rewrite_src(mov->src, s, ctx, true);
     if (!src) {
       return;
     }
@@ -539,7 +528,7 @@ void rewrite_instr(ir::Type_instruction& instr, const KnownState& s, Ctx& ctx) {
     mov->src = std::move(*src);
     return;
   }
-  rewrite_reads(instr, [&](const ir::Type_operand& op) { return rewrite_src(op, s, ctx, false, false); }, true);
+  rewrite_reads(instr, [&](const ir::Type_operand& op) { return rewrite_src(op, s, ctx, false); }, true);
 }
 
 class Webs {
@@ -728,43 +717,11 @@ bool rewrite_function(ir::Function& fn, const AsmContext& actx, const SymbolAddr
   return changed;
 }
 
-// Forgets each function of `prog` that calls a function whose summary
-// differs between `before` and `after`, since a function's rewrites
-// follow from its callees' summaries.
-void forget_callers(const ir::Program& prog, const CallWrites& before, const CallWrites& after,
-                    UnchangedFunctions& unchanged) {
-  const auto summary = [](const CallWrites& w, const std::string& name) -> const std::vector<MemLoc>* {
-    const auto it = w.find(name);
-    return it == w.end() ? nullptr : &it->second;
-  };
-  for (const auto& tl : prog.top_level) {
-    const auto* fn = as<ir::Function>(tl);
-    if (fn == nullptr) {
-      continue;
-    }
-    const bool affected = std::any_of(fn->instructions.begin(), fn->instructions.end(), [&](const auto& instr) {
-      const MemEffects me = memory_effects(instr);
-      return std::any_of(me.writes.begin(), me.writes.end(), [&](const MemLoc& w) {
-        if (w.kind != MemLoc::Kind::kCallWrite) {
-          return false;
-        }
-        const std::string& callee = std::get<ir::Data>(w.op).name;
-        const auto* b = summary(before, callee);
-        const auto* a = summary(after, callee);
-        return (b == nullptr) != (a == nullptr) || (b != nullptr && *b != *a);
-      });
-    });
-    if (affected) {
-      unchanged.forget(fn->name);
-    }
-  }
-}
-
 }  // namespace
 
 asm_ast::Program apply_memory_value_propagation(asm_ast::Program prog, const AsmContext& ctx,
                                                 const SymbolAddrs* zp_symbol_addrs,
-                                                const NameSet& noreturn, MemoryValueMemo* memo) {
+                                                const NameSet& noreturn, SummaryMemo* memo) {
   if (memo != nullptr && memo->unchanged.unchanged(prog)) {
     return prog;
   }
@@ -774,11 +731,7 @@ asm_ast::Program apply_memory_value_propagation(asm_ast::Program prog, const Asm
       addrs[name] = addr;
     }
   }
-  CallWrites summaries = call_writes(prog, noreturn);
-  if (memo != nullptr && summaries != memo->summaries) {
-    forget_callers(prog, memo->summaries, summaries, memo->unchanged);
-    memo->summaries = summaries;
-  }
+  const CallWrites summaries = memo != nullptr ? call_writes(prog, noreturn, *memo) : call_writes(prog, noreturn);
   return rewrite_functions(std::move(prog), ctx, memo != nullptr ? &memo->unchanged : nullptr,
                            [&](ir::Function& fn, const AsmContext& inner) {
                              return rewrite_function(fn, inner, addrs, summaries);

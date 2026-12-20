@@ -264,12 +264,10 @@ f9:
    TXA
    EOR   #$FF
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   EOR   #$7F
+   LDA   #$7F
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
    JSR   mix
    LDA   #$FF
    STA   g2
@@ -313,6 +311,7 @@ main:
    ORA   g2+1
    BEQ   .and_false@5
    LDA   #$01
+   BNE   .and_end@6
 .and_false@5:
 .and_end@6:
    STA   __local_main__0

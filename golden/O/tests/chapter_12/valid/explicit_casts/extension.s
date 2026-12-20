@@ -186,9 +186,6 @@ main:
    STA   __zpabi_int_to_ulong__expected_3
    LDA   #$00
    STA   __zpabi_int_to_ulong__expected_4
-   STA   __zpabi_int_to_ulong__expected_5
-   STA   __zpabi_int_to_ulong__expected_6
-   STA   __zpabi_int_to_ulong__expected_7
    LDX   #$FF
    LDA   #$F6
    JSR   int_to_ulong

@@ -249,9 +249,9 @@ test_copy_to_and_from_pointer:
    STA   __local_test_copy_to_and_from_pointer__my_struct+3
    LDA   #$03
    STA   __local_test_copy_to_and_from_pointer__my_struct+4
-   LDY   #$E9
-   STY   __local_test_copy_to_and_from_pointer__my_struct+5
    STA   __local_test_copy_to_and_from_pointer__my_struct+6
+   LDA   #$E9
+   STA   __local_test_copy_to_and_from_pointer__my_struct+5
    LDA   #$00
    STA   __local_test_copy_to_and_from_pointer__my_struct+7
    STA   __local_test_copy_to_and_from_pointer__my_struct+8
@@ -686,27 +686,25 @@ test_copy_array_element_with_padding:
    LDA   #$00
    STA   __local_test_copy_array_element_with_padding__arr
    STA   __local_test_copy_array_element_with_padding__arr+1
-   LDY   #$01
-   STY   __local_test_copy_array_element_with_padding__arr+2
    STA   __local_test_copy_array_element_with_padding__arr+3
+   STA   __local_test_copy_array_element_with_padding__arr+6
+   STA   __local_test_copy_array_element_with_padding__arr+8
+   STA   __local_test_copy_array_element_with_padding__arr+11
+   STA   __local_test_copy_array_element_with_padding__arr+13
+   LDA   #$01
+   STA   __local_test_copy_array_element_with_padding__arr+2
    LDA   #$02
    STA   __local_test_copy_array_element_with_padding__arr+4
    LDA   #$03
    STA   __local_test_copy_array_element_with_padding__arr+5
-   LDA   #$00
-   STA   __local_test_copy_array_element_with_padding__arr+6
-   LDY   #$04
-   STY   __local_test_copy_array_element_with_padding__arr+7
-   STA   __local_test_copy_array_element_with_padding__arr+8
+   LDA   #$04
+   STA   __local_test_copy_array_element_with_padding__arr+7
    LDA   #$05
    STA   __local_test_copy_array_element_with_padding__arr+9
    LDA   #$06
    STA   __local_test_copy_array_element_with_padding__arr+10
-   LDA   #$00
-   STA   __local_test_copy_array_element_with_padding__arr+11
-   LDY   #$07
-   STY   __local_test_copy_array_element_with_padding__arr+12
-   STA   __local_test_copy_array_element_with_padding__arr+13
+   LDA   #$07
+   STA   __local_test_copy_array_element_with_padding__arr+12
    LDA   #$08
    STA   __local_test_copy_array_element_with_padding__arr+14
    LDA   #>__local_test_copy_array_element_with_padding__arr

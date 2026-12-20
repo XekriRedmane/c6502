@@ -166,7 +166,6 @@ check_null_ptr_cast:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -223,20 +222,14 @@ check_round_trip:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$04
-   STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$FF
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -297,16 +290,11 @@ check_round_trip:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$1A
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@2
-   LDA   #$00
-.sx_neg@2:
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -367,7 +355,6 @@ check_round_trip:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -430,8 +417,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@5
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -471,11 +456,6 @@ main:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA

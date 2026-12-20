@@ -220,9 +220,7 @@ guard_resurrections:
    BEQ   .lb_skip@3
    JMP   .loop@0_continue
 .lb_skip@3:
-   LDY   #$01
-   LDA   (FP),Y
-   STA   GUARD_NUM
+   STX   GUARD_NUM
    JSR   load_guard_data
    LDA   #$7F
    LDY   #$0F
@@ -257,18 +255,15 @@ guard_resurrections:
    INY
    STA   (FP),Y
    STA   GAME_COLNUM
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$17
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$19
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_LOCS_ROW,X
    INY
    STA   (FP),Y
@@ -279,16 +274,14 @@ guard_resurrections:
    LDA   #>GUARD_RESURRECTION_TIMERS
    INY
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$1D
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1F
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -747,10 +740,7 @@ guard_resurrections:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   BEQ   .cmp_end@13
    LDA   #$01
 .cmp_end@13:
    LDY   #$6E
@@ -855,18 +845,15 @@ kill_guard_in_hole:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@8
-   LDY   #$01
-   LDA   (FP),Y
+   TXA
    LDY   #$0C
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0E
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_LOCS_ROW,X
    INY
    STA   (FP),Y
@@ -907,7 +894,6 @@ kill_guard_in_hole:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY
@@ -918,18 +904,15 @@ kill_guard_in_hole:
    BNE   .lb_skip@6
    JMP   .if_end@10
 .lb_skip@6:
-   LDY   #$01
-   LDA   (FP),Y
+   TXA
    LDY   #$18
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_GOLD_TIMERS,X
    INY
    STA   (FP),Y
@@ -969,18 +952,15 @@ kill_guard_in_hole:
    LDA   #$7F
    LDY   #$23
    STA   (FP),Y
-   LDY   #$01
-   LDA   (FP),Y
-   LDY   #$24
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$26
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$7F
    STA   GUARD_GOLD_TIMERS,X
    LDY   #$01
@@ -1070,10 +1050,7 @@ kill_guard_in_hole:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@21
    LDA   #$01
 .cmp_end@21:
    LDY   #$3A
@@ -1260,10 +1237,8 @@ kill_guard_in_hole:
    PLA
    RTS
 .if_end@10:
-   LDY   #$01
-   LDA   (FP),Y
-   SEC
-   SBC   #$01
+   DEX
+   TXA
    LDY   #$5A
    STA   (FP),Y
    LDY   #$01
@@ -1273,15 +1248,11 @@ kill_guard_in_hole:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@23
-   LDA   #$00
-   JMP   .cmp_end@24
-.cmp_true@23:
+   TXA
+   BEQ   .cmp_end@24
    LDA   #$01
 .cmp_end@24:
-   LDY   #$5D
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1291,7 +1262,6 @@ kill_guard_in_hole:
    BEQ   .lb_skip@5
    JMP   .loop@1_start
 .lb_skip@5:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -1496,18 +1466,15 @@ fill_hole:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$06
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   BRICK_DIG_COLS,X
    INY
    STA   (FP),Y
@@ -1976,16 +1943,14 @@ handle_timers:
    LDA   #>BRICK_FILL_TIMERS
    INY
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$18
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1A
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2079,18 +2044,15 @@ handle_timers:
    INY
    STA   (FP),Y
    STA   GAME_COLNUM
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$2A
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2C
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   BRICK_DIG_ROWS,X
    INY
    STA   (FP),Y
@@ -2143,7 +2105,6 @@ handle_timers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@22
-   LDA   #$00
    LDY   #$36
    STA   (FP),Y
    INY

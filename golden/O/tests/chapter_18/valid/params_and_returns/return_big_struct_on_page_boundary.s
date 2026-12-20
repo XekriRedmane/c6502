@@ -90,19 +90,16 @@ main:
    BNE   .if_else@11
    CPY   #$07
    BNE   .vthread@0
-   LDX   #$00
    LDA   #$01
    RTS
 .vthread@0:
    CPY   #$08
    BNE   .vthread@1
-   LDX   #$00
    LDA   #$02
    RTS
 .vthread@1:
    CPY   #$09
    BNE   .vthread@2
-   LDX   #$00
    LDA   #$03
    RTS
 .vthread@2:
@@ -110,7 +107,6 @@ main:
    BNE   .if_else@11
    CMP   #$0C
    BEQ   .if_end@10
-   LDX   #$00
    LDA   #$04
    RTS
 .if_else@11:

@@ -1,5 +1,6 @@
-// `redundant_load` on moves that `asm_emit` writes through A, which
-// change what A holds though A appears in neither operand.
+// `redundant_load` on moves whose code reads or writes more than their
+// operands show, such as the moves that `asm_emit` writes through A,
+// which change what A holds though A appears in neither operand.
 #include <string>
 
 #include "asm_text.h"
@@ -48,4 +49,34 @@ TEST_CASE("redundant_load still drops a load of A after a move that leaves A") {
   // `STX c` leaves A alone.
   CHECK(run(kLda5 + R"(Mov(Reg(X) Data("c" 0) false) )" + kLda5 + kStaB + kRet) ==
         expect(kLda5 + R"(Mov(Reg(X) Data("c" 0) false) )" + kStaB + kRet));
+}
+
+TEST_CASE("redundant_load keeps a move from X to Y that changes A") {
+  // `Mov(X, Y)` is `TXA; TAY`. Y already holds X's value, but A holds 1
+  // and the return reads it.
+  const std::string text = std::string("Mov(Imm(1) Reg(A) false) Mov(Imm(5) Reg(X) false) ") +
+                           "Mov(Imm(5) Reg(Y) false) Mov(Reg(X) Reg(Y) false) " +
+                           "Return(true false false false) ";
+  CHECK(run(text) == expect(text));
+}
+
+TEST_CASE("redundant_load keeps a frame load whose Y a later read takes") {
+  // The second load is `LDY #2; LDA (FP),Y`, and `LDX tab,Y` reads the 2
+  // it leaves in Y, where Y would hold 7 without it.
+  const std::string text = std::string("Mov(Frame(2) Reg(A) false) Mov(Imm(7) Reg(Y) false) ") +
+                           "Mov(Frame(2) Reg(A) false) " +
+                           "Mov(IndexedData(\"tab\" 0 Y) Reg(X) false) " +
+                           "Return(true true false false) ";
+  CHECK(run(text) == expect(text));
+}
+
+TEST_CASE("redundant_load keeps a store through a pointer before a store into the pointer") {
+  // A holds $82 at `LDA $84`. Running `LDA $82; STA $90` first would
+  // make `STA ($90),Y` store through the new pointer.
+  const std::string text =
+      std::string("Mov(ZP(130 0) Reg(A) false) Mov(Reg(A) Data(\"c\" 0) false) ") +
+      "Mov(ZP(132 0) Reg(A) false) Mov(Reg(A) IndirectZpY(144) false) " +
+      "Mov(ZP(130 0) Reg(A) false) Mov(Reg(A) ZP(144 0) false) " +
+      "Mov(Imm(0) Reg(A) false) Return(true false false false) ";
+  CHECK(run(text) == expect(text));
 }

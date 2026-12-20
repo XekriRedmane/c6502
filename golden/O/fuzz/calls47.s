@@ -617,19 +617,16 @@ f0:
 .shift_done@12:
    LDA   __zpabi_f0__p2
    BEQ   .lnot_true@13
-   LDA   #$00
+   TXA
    BEQ   .lnot_end@14
 .lnot_true@13:
    LDA   #$01
 .lnot_end@14:
-   STA   __local_f0__0
-   LDA   #$00
-   CMP   g0+1
+   CPX   g0+1
    BNE   .cmp_true@15
-   LDA   __local_f0__0
    CMP   g0
    BNE   .cmp_true@15
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
@@ -696,12 +693,12 @@ f0:
    SEC
    SBC   __local_f0__p0_0
    STA   __local_f0__1
-   LDA   #$00
+   TXA
    SBC   __local_f0__p0_1
    STA   __local_f0__0
    LDA   #$15
    CMP   __local_f0__1
-   LDA   #$00
+   TXA
    SBC   __local_f0__0
    BVC   .cmp_novf@24
    EOR   #$80
@@ -834,12 +831,12 @@ main:
    EOR   $C0
    STA   $87
    LDA   #$00
+   STA   $86
    STA   $89
    LDA   $88
    EOR   tcount
    STA   $88
    LDA   #$00
-   STA   $86
    STA   $85
    LDA   $C5
    EOR   $88

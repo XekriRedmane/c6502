@@ -270,9 +270,7 @@ kill_aliased:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -311,7 +309,6 @@ kill_aliased:
    PLA
    RTS
 .if_end@0:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -387,9 +384,7 @@ kill_aliased:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -554,7 +549,7 @@ main:
    LDA   (FP),Y
    CMP   #$0A
    BNE   .cmp_true@6
-   LDA   #$00
+   TXA
    JMP   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -619,9 +614,7 @@ main:
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
@@ -660,7 +653,6 @@ main:
    PLA
    RTS
 .if_end@3:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -735,9 +727,7 @@ main:
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
+   BEQ   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -799,9 +789,7 @@ main:
    BNE   .cmp_true@15
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@15
-   LDA   #$00
-   JMP   .cmp_end@16
+   BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
@@ -841,7 +829,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

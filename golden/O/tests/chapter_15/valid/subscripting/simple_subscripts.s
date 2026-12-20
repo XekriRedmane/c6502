@@ -24,7 +24,6 @@ __local_reverse_subscript__arr_0	EQU	$B8
 __local_update_element__0	EQU	$B8
 __local_integer_types__1	EQU	$B9
 __local_reverse_subscript__0	EQU	$B9
-__local_update_element__1	EQU	$B9
 __local_integer_types__arr	EQU	$BA
 __local_reverse_subscript__1	EQU	$BA
 __local_update_element__arr	EQU	$BA
@@ -299,13 +298,11 @@ update_element:
    LDA   __local_update_element__0
    DEY
    STA   (__local_update_element__arr),Y
-   LDA   (__local_update_element__arr),Y
-   STA   __local_update_element__1
    INY
    LDA   (__local_update_element__arr),Y
    CMP   __zpabi_update_element__expected_1
    BNE   .jcmp_skip@10
-   LDA   __local_update_element__1
+   LDA   __local_update_element__0
    CMP   __zpabi_update_element__expected_0
    BEQ   .if_end@10
 .jcmp_skip@10:
@@ -421,31 +418,26 @@ main:
    LDA   __local_main__1
    RTS
 .if_end@20:
-   LDA   #$64
-   STA   __local_main__long_arr
-   LDA   #$00
    STA   __local_main__long_arr+1
    STA   __local_main__long_arr+2
    STA   __local_main__long_arr+3
-   LDY   #$66
-   STY   __local_main__long_arr+4
-   LDY   #$00
-   STY   __local_main__long_arr+5
-   STY   __local_main__long_arr+6
+   STA   __local_main__long_arr+5
+   STA   __local_main__long_arr+6
    STA   __local_main__long_arr+7
-   LDY   #$68
-   STY   __local_main__long_arr+8
-   LDY   #$00
-   STY   __local_main__long_arr+9
-   STY   __local_main__long_arr+10
+   STA   __local_main__long_arr+9
+   STA   __local_main__long_arr+10
    STA   __local_main__long_arr+11
-   LDY   #$6A
-   STY   __local_main__long_arr+12
-   LDY   #$00
-   STY   __local_main__long_arr+13
-   STY   __local_main__long_arr+14
+   STA   __local_main__long_arr+13
+   STA   __local_main__long_arr+14
    STA   __local_main__long_arr+15
+   LDA   #$64
+   STA   __local_main__long_arr
+   LDA   #$66
+   STA   __local_main__long_arr+4
+   LDA   #$68
+   STA   __local_main__long_arr+8
    LDA   #$6A
+   STA   __local_main__long_arr+12
    STA   __zpabi_reverse_subscript__expected_0
    LDA   #$00
    STA   __zpabi_reverse_subscript__expected_1

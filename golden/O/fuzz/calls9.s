@@ -216,7 +216,6 @@ f5:
    BEQ   .and_false@1
    LDA   #$01
 .and_false@1:
-.and_end@2:
    CMP   g0
    LDA   #$00
    SBC   g0+1
@@ -426,9 +425,6 @@ f2:
    LDY   #$01
    LDA   (DPTR),Y
    STA   $82
-   LDA   #$FF
-.or_true@11:
-.or_end@12:
    LDA   $83
    CLC
    ADC   #$01

@@ -40,11 +40,11 @@ __zpabi_copysign__y_7	EQU	$8F
 ; call main -> target_from_truncated_uchar
 ; call main -> target_from_uchar
 ; item target_from_neg_int section=.text local=false zero=false
-; item target_from_neg_long section=.text local=false zero=false
-; item target_from_neg_long@run0 section=.text local=true zero=false
-; item target_from_char section=.text local=false zero=false into=target_from_char@tail0
-; item target_from_char@tail0 section=.text local=true zero=false into=target_from_char@tail0@tail1
-; item target_from_char@tail0@tail1 section=.text local=true zero=false
+; item target_from_neg_long section=.text local=false zero=false into=target_from_neg_long@tail1
+; item target_from_neg_long@tail1 section=.text local=true zero=false
+; item target_from_char section=.text local=false zero=false into=target_from_char@tail2
+; item target_from_char@tail2 section=.text local=true zero=false into=target_from_char@tail0
+; item target_from_char@tail0 section=.text local=true zero=false
 ; item target_from_schar section=.text local=false zero=false
 ; item target_from_uchar section=.text local=false zero=false
 ; item target_from_truncated_char section=.text local=false zero=false
@@ -57,9 +57,6 @@ __zpabi_copysign__y_7	EQU	$8F
 target_from_neg_int:
    SUBROUTINE
 
-   LDA   #$00
-   STA   HARGS+16
-   STA   HARGS+17
    LDA   #$C0
    STA   HARGS+18
    LDA   #$FF
@@ -70,94 +67,92 @@ target_from_neg_int:
    STA   HARGS+22
    LDA   #$C1
    STA   HARGS+23
+   LDA   #$00
+   STA   HARGS+17
+   STA   HARGS+16
    RTS
 
 target_from_neg_long:
    SUBROUTINE
 
-   JSR   target_from_neg_long@run0
-   STY   HARGS+20
-   STA   HARGS+21
    LDA   #$D0
    STA   HARGS+22
    LDA   #$C3
    STA   HARGS+23
-   RTS
+   LDA   #$00
+   STA   HARGS+21
+   STA   HARGS+20
 
-target_from_neg_long@run0:
+target_from_neg_long@tail1:
    SUBROUTINE
 
-   LDA   #$00
+   STA   HARGS+19
+   STA   HARGS+18
+   STA   HARGS+17
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
    RTS
 
 target_from_char:
    SUBROUTINE
 
+target_from_char@tail2:
+   SUBROUTINE
+
+   LDA   #$5F
+   STA   HARGS+22
+   LDA   #$C0
+   STA   HARGS+21
+
 target_from_char@tail0:
    SUBROUTINE
 
-   JSR   target_from_neg_long@run0
-   STA   HARGS+20
-   LDA   #$C0
-   STA   HARGS+21
-   LDA   #$5F
-
-target_from_char@tail0@tail1:
-   SUBROUTINE
-
-   STA   HARGS+22
    LDA   #$40
    STA   HARGS+23
-   RTS
+   LDA   #$00
+   STA   HARGS+20
+   JMP   target_from_neg_long@tail1
 
 target_from_schar:
    SUBROUTINE
 
-   JSR   target_from_neg_long@run0
-   STA   HARGS+20
    LDA   #$20
    STA   HARGS+21
    LDA   #$60
-   JMP   target_from_char@tail0@tail1
+   STA   HARGS+22
+   JMP   target_from_char@tail0
 
 target_from_uchar:
    SUBROUTINE
 
-   JSR   target_from_neg_long@run0
-   STA   HARGS+20
    LDA   #$E0
    STA   HARGS+21
    LDA   #$6F
-   JMP   target_from_char@tail0@tail1
+   STA   HARGS+22
+   JMP   target_from_char@tail0
 
 target_from_truncated_char:
    SUBROUTINE
 
-   JMP   target_from_char@tail0
+   JMP   target_from_char@tail2
 
 target_from_truncated_uchar:
    SUBROUTINE
 
-   JSR   target_from_neg_long@run0
-   STY   HARGS+20
+   LDA   #$00
    STA   HARGS+21
    LDA   #$6D
-   JMP   target_from_char@tail0@tail1
+   STA   HARGS+22
+   JMP   target_from_char@tail0
 
 target_from_negated_int_zero:
    SUBROUTINE
 
-   JSR   target_from_neg_long@run0
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   LDA   #$00
+   STA   HARGS+22
    STA   HARGS+23
-   RTS
+   STA   HARGS+21
+   STA   HARGS+20
+   JMP   target_from_neg_long@tail1
 
 main:
    SUBROUTINE

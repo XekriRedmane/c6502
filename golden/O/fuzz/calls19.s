@@ -805,10 +805,9 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8

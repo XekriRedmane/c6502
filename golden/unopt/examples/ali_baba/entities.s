@@ -308,8 +308,6 @@ setup_char_sprite:
    STA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$0A
-   STA   (FP),Y
    LDY   #$04
    LDA   (FP),Y
    LDY   #$06
@@ -318,12 +316,14 @@ setup_char_sprite:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$0B
+   TXA
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0C
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -418,10 +418,7 @@ find_entity_at_pos:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$07
@@ -461,10 +458,9 @@ find_entity_at_pos:
    ADC   #$03
    LDY   #$0D
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0E
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -508,10 +504,9 @@ find_entity_at_pos:
    LDA   (FP),Y
    LDY   #$16
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    ORA   #$80
-   LDY   #$17
+   INY
    STA   (FP),Y
    TAX
    DEY
@@ -547,10 +542,9 @@ find_entity_at_pos:
    ADC   #$02
    LDY   #$18
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$19
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -747,7 +741,6 @@ find_entity_at_pos:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -890,10 +883,7 @@ get_entity_fontchar:
    LDY   #$11
    STA   (FP),Y
    CMP   #$00
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
-.cmp_true@13:
+   BEQ   .cmp_end@14
    LDA   #$01
 .cmp_end@14:
    INY
@@ -1409,10 +1399,7 @@ appearance_to_fontchar:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@29
-   LDA   #$00
-   JMP   .cmp_end@30
-.cmp_true@29:
+   BEQ   .cmp_end@30
    LDA   #$01
 .cmp_end@30:
    LDY   #$15
@@ -1431,7 +1418,6 @@ appearance_to_fontchar:
    STA   (FP),Y
    JMP   .and_end@22
 .and_false@21:
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -1720,7 +1706,6 @@ adjust_pc_count:
    STA   (FP),Y
    JMP   .and_end@25
 .and_false@24:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    INY
@@ -1865,7 +1850,6 @@ reorder_char:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    SEC
@@ -1879,9 +1863,8 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDY   #$73
    LDA   (FP),Y
@@ -1945,8 +1928,7 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    LDY   #$74
    CMP   (FP),Y
    BNE   .thread@1
@@ -1975,10 +1957,9 @@ reorder_char:
    ADC   #$02
    LDY   #$14
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$15
+   INY
    STA   (FP),Y
    LDY   #$0B
    STA   (FP),Y
@@ -2148,9 +2129,8 @@ reorder_char:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDY   #$73
    LDA   (FP),Y
@@ -2197,10 +2177,7 @@ reorder_char:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@42
-   LDA   #$00
-   JMP   .cmp_end@43
-.cmp_true@42:
+   BEQ   .cmp_end@43
    LDA   #$01
 .cmp_end@43:
    LDY   #$35
@@ -2319,7 +2296,6 @@ reorder_char:
    DEY
    LDA   (FP),Y
    BNE   .or_true@31
-   LDA   #$00
    LDY   #$48
    STA   (FP),Y
    INY
@@ -2346,10 +2322,9 @@ reorder_char:
    ADC   #$0B
    LDY   #$4A
    STA   (FP),Y
-   LDY   #$11
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$4B
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -2757,9 +2732,8 @@ draw_char_at_pos:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   get_entity_fontchar
    LDY   #$0B
@@ -4023,10 +3997,7 @@ set_blink_target:
    CMP   #$01
    BEQ   .cmp_true@78
    LDA   #$00
-   JMP   .cmp_end@79
 .cmp_true@78:
-   LDA   #$01
-.cmp_end@79:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00

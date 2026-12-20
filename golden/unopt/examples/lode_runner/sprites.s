@@ -479,10 +479,9 @@ compute_shifted_sprite:
    CLC
    LDY   #$27
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$28
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -648,10 +647,9 @@ compute_shifted_sprite:
    CLC
    LDY   #$46
    STA   (FP),Y
-   LDY   #$39
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$47
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -854,17 +852,15 @@ draw_sprite:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   GAME_COLNUM
+   TXA
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0D
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   COL_SHIFT_TABLE,X
    INY
    STA   (FP),Y
@@ -885,18 +881,15 @@ draw_sprite:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$15
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$17
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   PIXEL_MASK1,X
    INY
    STA   (FP),Y
@@ -913,9 +906,8 @@ draw_sprite:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0F
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   compute_shifted_sprite
    LDA   #$00
@@ -985,10 +977,9 @@ draw_sprite:
    ADC   (FP),Y
    LDY   #$24
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$25
+   INY
    STA   (FP),Y
    LDY   #$27
    STA   (FP),Y
@@ -1537,18 +1528,15 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$61
-   LDA   (FP),Y
-   LDY   #$06
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    INY
    STA   (FP),Y
@@ -1680,11 +1668,10 @@ erase_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$1E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    CLC
    ADC   #$20
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDY   #$21
    STA   (FP),Y
@@ -2023,18 +2010,15 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$75
-   LDA   (FP),Y
-   LDY   #$06
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   HALF_SCREEN_COL_SHIFT_TABLE,X
    INY
    STA   (FP),Y
@@ -2171,11 +2155,10 @@ draw_sprite_at_pixel_coords:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    CLC
    ADC   #$20
-   LDY   #$21
+   INY
    STA   (FP),Y
    LDY   #$23
    STA   (FP),Y

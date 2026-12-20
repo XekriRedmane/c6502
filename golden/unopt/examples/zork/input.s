@@ -231,9 +231,8 @@ print_status_line:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$14
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   print_number
    LDA   #$2F
@@ -280,9 +279,8 @@ print_status_line:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   print_number
    JSR   dump_buffer_to_screen
@@ -393,8 +391,7 @@ read_line:
    DEY
    LDA   (FP),Y
    BEQ   .loop@0_break
-   LDY   #$05
-   LDA   (FP),Y
+   TXA
    LDY   #$0E
    STA   (FP),Y
    CLC
@@ -405,8 +402,7 @@ read_line:
    STA   (FP),Y
    JMP   .loop@0_continue
 .loop@0_break:
-   LDY   #$05
-   LDA   (FP),Y
+   TXA
    LDY   #$10
    STA   (FP),Y
    CLC
@@ -544,10 +540,7 @@ read_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   BEQ   .cmp_end@4
    LDA   #$01
 .cmp_end@4:
    LDY   #$2B
@@ -661,7 +654,6 @@ read_line:
    STA   (FP),Y
    JMP   .and_end@4
 .and_false@3:
-   LDA   #$00
    LDY   #$42
    STA   (FP),Y
    INY
@@ -690,8 +682,7 @@ read_line:
    LDY   #$47
    STA   (FP),Y
 .if_end@5:
-   LDY   #$2E
-   LDA   (FP),Y
+   TXA
    LDY   #$49
    STA   (FP),Y
    CLC
@@ -762,10 +753,7 @@ read_line:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
-.cmp_true@9:
+   BEQ   .cmp_end@10
    LDA   #$01
 .cmp_end@10:
    LDY   #$56
@@ -977,10 +965,9 @@ is_dict_separator:
    CLC
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1037,7 +1024,6 @@ is_dict_separator:
    PLA
    RTS
 .if_end@7:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -1074,10 +1060,9 @@ is_dict_separator:
    ADC   (FP),Y
    LDY   #$15
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$16
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1304,8 +1289,7 @@ is_std_separator:
    PLA
    RTS
 .if_end@10:
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    LDY   #$11
    STA   (FP),Y
    CLC
@@ -1316,7 +1300,6 @@ is_std_separator:
    STA   (FP),Y
    JMP   .loop@3_start
 .loop@3_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -1464,10 +1447,7 @@ skip_separators:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@21
-   LDA   #$00
-   JMP   .cmp_end@22
-.cmp_true@21:
+   BEQ   .cmp_end@22
    LDA   #$01
 .cmp_end@22:
    LDY   #$03
@@ -1667,7 +1647,6 @@ get_alphabet_for_char:
    STA   (FP),Y
    JMP   .and_end@14
 .and_false@13:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -1762,7 +1741,6 @@ get_alphabet_for_char:
    STA   (FP),Y
    JMP   .and_end@17
 .and_false@16:
-   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    INY
@@ -1836,7 +1814,6 @@ get_alphabet_for_char:
    DEY
    LDA   (FP),Y
    BNE   .or_true@19
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -1973,18 +1950,16 @@ search_nonalpha_table:
    DEY
    LDA   (FP),Y
    BEQ   .if_end@22
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    LDY   #$0D
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    CLC
    ADC   #$08
-   LDY   #$0F
+   INY
    STA   (FP),Y
    LDA   #$00
    ADC   #$00
@@ -2015,8 +1990,7 @@ search_nonalpha_table:
    PLA
    RTS
 .if_end@22:
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    LDY   #$12
    STA   (FP),Y
    SEC
@@ -2025,22 +1999,17 @@ search_nonalpha_table:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
+   TXA
    LDY   #$14
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@31
-   LDA   #$00
-   JMP   .cmp_end@32
-.cmp_true@31:
+   TXA
+   BEQ   .cmp_end@32
    LDA   #$01
 .cmp_end@32:
-   LDY   #$16
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -2050,7 +2019,6 @@ search_nonalpha_table:
    BEQ   .lb_skip@5
    JMP   .loop@5_start
 .lb_skip@5:
-   LDA   #$00
    LDY   #$18
    STA   (FP),Y
 
@@ -2600,9 +2568,8 @@ ascii_to_zchar:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$13
-   LDA   (FP),Y
-   LDY   #$19
+   TXA
+   INY
    STA   (FP),Y
    CLC
    ADC   #$01
@@ -3157,10 +3124,12 @@ ascii_to_zchar:
    AND   #$03
    LDY   #$80
    STA   (FP),Y
-   LDY   #$82
+   TXA
+   INY
    STA   (FP),Y
-   LDA   #$00
    DEY
+   LDA   (FP),Y
+   LDY   #$82
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y
@@ -3355,10 +3324,9 @@ match_dictionary_word:
    CLC
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3390,10 +3358,9 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0E
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3452,10 +3419,9 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$1C
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3505,10 +3471,9 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$28
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -3565,10 +3530,9 @@ match_dictionary_word:
    ADC   (FP),Y
    LDY   #$38
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$39
+   INY
    STA   (FP),Y
    LDY   #$3B
    STA   (FP),Y
@@ -3688,7 +3652,6 @@ match_dictionary_word:
    DEY
    LDA   (FP),Y
    BNE   .or_true@37
-   LDA   #$00
    LDY   #$4F
    STA   (FP),Y
    INY
@@ -3769,17 +3732,22 @@ match_dictionary_word:
    LDA   ZCHAR_SCRATCH2
    LDY   #$5C
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$60
-   STA   (FP),Y
-   LDY   #$5D
+   DEY
    LDA   (FP),Y
    LDY   #$5F
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$60
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    LDY   #$61
    STA   (FP),Y
    LDY   #$5B
@@ -3788,15 +3756,18 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$62
    STA   (FP),Y
-   LDY   #$64
-   STA   (FP),Y
-   LDY   #$61
+   DEY
    LDA   (FP),Y
    LDY   #$63
    STA   (FP),Y
-   LDA   ZCHAR_SCRATCH2+3
-   LDY   #$65
+   DEY
+   LDA   (FP),Y
+   LDY   #$64
    STA   (FP),Y
+   LDA   ZCHAR_SCRATCH2+3
+   INY
+   STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -3812,16 +3783,19 @@ match_dictionary_word:
    LDA   ZCHAR_SCRATCH2+2
    LDY   #$6A
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$6E
-   STA   (FP),Y
-   LDY   #$6B
+   DEY
    LDA   (FP),Y
    LDY   #$6D
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$6E
    STA   (FP),Y
    LDY   #$68
    LDA   (FP),Y
@@ -3835,11 +3809,13 @@ match_dictionary_word:
    ORA   (FP),Y
    LDY   #$70
    STA   (FP),Y
-   LDY   #$72
-   STA   (FP),Y
-   LDY   #$6F
+   DEY
    LDA   (FP),Y
    LDY   #$71
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$72
    STA   (FP),Y
 .loop@9_start:
    LDY   #$3A
@@ -3902,6 +3878,7 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$7F
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$81
    STA   (FP),Y
    LDY   #$79
@@ -3916,6 +3893,7 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$83
    STA   (FP),Y
+   LDA   (FP),Y
    CLC
    LDY   #$63
    SBC   (FP),Y
@@ -4049,6 +4027,7 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$95
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$97
    STA   (FP),Y
    LDY   #$8F
@@ -4063,6 +4042,7 @@ match_dictionary_word:
    LDA   (FP),Y
    LDY   #$99
    STA   (FP),Y
+   LDA   (FP),Y
    CLC
    LDY   #$71
    SBC   (FP),Y
@@ -4504,7 +4484,6 @@ instr_sread:
    STA   (FP),Y
    JMP   .and_end@47
 .and_false@46:
-   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    INY
@@ -4815,10 +4794,7 @@ instr_sread:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@77
-   LDA   #$00
-   JMP   .cmp_end@78
-.cmp_true@77:
+   BEQ   .cmp_end@78
    LDA   #$01
 .cmp_end@78:
    LDY   #$60
@@ -4889,7 +4865,6 @@ instr_sread:
    STA   (FP),Y
    JMP   .and_end@54
 .and_false@53:
-   LDA   #$00
    LDY   #$6A
    STA   (FP),Y
    INY
@@ -4946,7 +4921,7 @@ instr_sread:
    INY
    STA   (FP),Y
    STA   input_count
-   LDA   char_count
+   TXA
    INY
    STA   (FP),Y
    CLC
@@ -5048,9 +5023,8 @@ instr_sread:
    LDA   #$00
    LDY   #$8C
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$8D
+   TXA
+   INY
    STA   (FP),Y
    LDA   token_idx
    INY
@@ -5072,8 +5046,7 @@ instr_sread:
    DEY
    LDA   (FP),Y
    STA   DPTR
-   LDY   #$8D
-   LDA   (FP),Y
+   TXA
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$89

@@ -93,8 +93,7 @@ __local_ckd8__15	EQU	$A8
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v3_2,__zpabi_ckd__v3_3 member=ckd10:__zpabi_ckd10__v3_0,__zpabi_ckd10__v3_1,__zpabi_ckd10__v3_2,__zpabi_ckd10__v3_3 live=ckd:ckd8,ckd9 forward=ckd>ckd10
 ; share member=ckd:__zpabi_ckd__v4_0,__zpabi_ckd__v4_1,__zpabi_ckd__v4_2,__zpabi_ckd__v4_3 member=ckd8:__zpabi_ckd8__v4_0,__zpabi_ckd8__v4_1,__zpabi_ckd8__v4_2,__zpabi_ckd8__v4_3 member=ckd9:__zpabi_ckd9__v4_0,__zpabi_ckd9__v4_1,__zpabi_ckd9__v4_2,__zpabi_ckd9__v4_3 live=ckd:ckd8 forward=ckd>ckd8 forward=ckd>ckd9
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd9@run1 section=.text local=true zero=false
 ; item ckd9@run0 section=.text local=true zero=false
@@ -193,15 +192,10 @@ ckd8:
    LDA   __local_ckd8__7
    BNE   .or_true@0
    LDA   __local_ckd8__8
-   BNE   .or_true@0
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -261,12 +255,11 @@ ckd9:
    STA   HARGS+15
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
    LDA   __local_ckd9__9
    STA   HARGS+7
@@ -302,9 +295,10 @@ ckd9:
 .cmp_end@8:
    AND   __local_ckd9__1
    STA   __local_ckd9__2
+   LDA   #$00
    CLC
    JSR   ckd9@run0
-   JSR   ckd9@run0
+   LDA   #$00
    JSR   ckd9@run0
    LDA   __local_ckd9__9
    SBC   #$00
@@ -317,7 +311,9 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd9@run1:
    SUBROUTINE
@@ -331,6 +327,7 @@ ckd9@run1:
 ckd9@run0:
    SUBROUTINE
 
+   SBC   #$00
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -367,7 +364,9 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -423,11 +422,12 @@ ckd11:
    BNE   .or_true@6
    LDA   HARGS+8
    ORA   HARGS+9
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@1
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@1:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE

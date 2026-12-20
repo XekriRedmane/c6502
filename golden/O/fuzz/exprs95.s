@@ -167,9 +167,8 @@ ckd10:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+6
    STA   HARGS+7
    STX   HARGS+5
    JSR   mul32
@@ -364,18 +363,17 @@ check:
    STA   HARGS+5
    LDA   __zpabi_check__v0_6
    STA   HARGS+6
-   LDA   #$00
+   TXA
    STA   HARGS+7
-   LDY   #$FD
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$FD
+   STA   HARGS+8
    JSR   udivmod64
    LDA   __zpabi_check__v5_0
    AND   HARGS+16
@@ -480,7 +478,6 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@21:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

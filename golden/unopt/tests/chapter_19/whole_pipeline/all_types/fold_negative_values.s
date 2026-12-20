@@ -34,15 +34,12 @@ target_remainder_test:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$01
    INY
    STA   (FP),Y
@@ -60,29 +57,24 @@ target_remainder_test:
    STA   (FP),Y
    LDA   #$07
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    LDA   #$FE
    STA   HARGS+4
    LDA   #$FF
    STA   HARGS+5
-   DEY
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
-   LDY   #$FA
-   STY   HARGS+8
    STA   HARGS+9
-   LDY   #$FF
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
+   LDA   #$FA
+   STA   HARGS+8
    LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+12
-   INY
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+24
@@ -187,15 +179,12 @@ target_long_subtraction:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -221,10 +210,6 @@ target_long_subtraction:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -250,7 +235,6 @@ target_long_subtraction:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
@@ -258,30 +242,25 @@ target_long_subtraction:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$AC
-   INY
-   STA   (FP),Y
-   LDA   #$FF
-   INY
+   LDY   #$1A
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    STA   HARGS+9
-   LDY   #$AC
-   STY   HARGS+8
-   LDY   #$FF
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
+   LDA   #$AC
+   LDY   #$19
+   STA   (FP),Y
+   STA   HARGS+8
 
    ; epilogue
    CLC
@@ -332,15 +311,12 @@ target_long_division:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -366,10 +342,6 @@ target_long_division:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -378,18 +350,15 @@ target_long_division:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    LDA   #$06
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
-   DEY
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   #$80
    STA   HARGS+8
@@ -504,60 +473,22 @@ target_long_complement:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
-   INY
-   STA   (FP),Y
-   LDA   #$01
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$80
-   EOR   #$FF
    INY
    STA   (FP),Y
    LDA   #$FE
@@ -570,11 +501,28 @@ target_long_complement:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   STA   HARGS+9
-   LDY   #$FE
-   STY   HARGS+8
    INY
-   STY   HARGS+10
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$7F
+   INY
+   STA   (FP),Y
+   LDA   #$FE
+   INY
+   STA   (FP),Y
+   STA   HARGS+8
+   LDA   #$FF
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -585,7 +533,7 @@ target_long_complement:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$15
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -638,8 +586,7 @@ target_double_add:
    LDA   #$68
    INY
    STA   (FP),Y
-   LDA   #$4C
-   EOR   #$80
+   LDA   #$CC
    INY
    STA   (FP),Y
    LDA   #$6B
@@ -660,11 +607,10 @@ target_double_add:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -924,16 +870,9 @@ target_double_div:
    LDA   #$91
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
-   LDA   #$32
-   STA   HARGS+5
-   LDA   #$91
-   STA   HARGS+6
-   LDA   #$C0
-   STA   HARGS+7
    LDA   #$00
    STA   HARGS
    STA   HARGS+1
@@ -941,11 +880,16 @@ target_double_div:
    STA   HARGS+3
    STA   HARGS+4
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    STA   HARGS+12
+   LDA   #$32
+   STA   HARGS+5
+   LDA   #$91
+   STA   HARGS+6
+   LDA   #$C0
+   STA   HARGS+7
    LDA   #$88
    STA   HARGS+13
    LDA   #$B3
@@ -1200,6 +1144,10 @@ main:
    LDY   #$16
    LDA   (FP),Y
    CMP   #$FF
+   BNE   .cmp_true@9
+   SEC
+   SEC
+.cmp_true@9:
    LDA   #$01
    LDY   #$1F
    STA   (FP),Y

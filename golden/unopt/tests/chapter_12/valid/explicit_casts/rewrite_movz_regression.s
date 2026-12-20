@@ -751,7 +751,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA
@@ -778,7 +777,6 @@ main:
    RTS
 .if_end@0:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1671,7 +1669,6 @@ check_12_ints:
    RTS
 .if_end@12:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

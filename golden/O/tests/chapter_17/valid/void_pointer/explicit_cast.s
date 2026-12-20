@@ -76,6 +76,5 @@ main:
    LDA   __local_main__8
    JSR   free
    LDA   #$00
-.if_end@4:
    TAX
    RTS

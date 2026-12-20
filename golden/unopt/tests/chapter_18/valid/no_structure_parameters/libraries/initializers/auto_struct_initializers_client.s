@@ -8,8 +8,7 @@ get_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
+   STA   HARGS+17
    STA   HARGS+18
    LDA   #$A2
    STA   HARGS+19
@@ -305,7 +304,6 @@ test_full_initialization:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -442,10 +440,6 @@ test_partial_initialization:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -606,7 +600,6 @@ test_partial_initialization:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -662,10 +655,6 @@ test_implicit_type_conversions:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -935,10 +924,6 @@ test_implicit_type_conversions:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY
@@ -1038,7 +1023,6 @@ test_implicit_type_conversions:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1406,7 +1390,6 @@ test_single_exp_initializer:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -1661,7 +1644,6 @@ main:
    RTS
 .if_end@4:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

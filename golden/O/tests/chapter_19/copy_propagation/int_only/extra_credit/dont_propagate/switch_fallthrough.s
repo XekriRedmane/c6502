@@ -27,16 +27,13 @@ target:
    BNE   .default@3
    LDA   __local_target__flag_0
    CMP   #$01
-   BEQ   .case@1
+   BEQ   .tail@0
    CMP   #$02
    BNE   .default@3
    LDA   #$0A
-   LDX   #$00
-   RTS
-.case@1:
-   LDA   #$00
    RTS
 .default@3:
    LDX   #$FF
+.tail@0:
    TXA
    RTS

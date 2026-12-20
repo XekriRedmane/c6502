@@ -483,9 +483,8 @@ Values function_values(const ir::Function& fn, const HelperContext& hctx) {
                      }));
   }
 
-  // cfg and redundant_load's tolerant builder.
+  // cfg.
   out.emplace_back("build_cfg", cfg_text([&] { return build_cfg(fn); }));
-  out.emplace_back("build_cfg_tolerant", cfg_text([&] { return build_cfg_tolerant(fn); }));
 
   // sim.assembler.
   out.emplace_back("instruction_size", sizes(instrs, nullptr));
@@ -545,7 +544,7 @@ std::size_t value_count(const std::string& name, const std::string& value) {
   if (name == "runtime_bytes") {
     return static_cast<std::size_t>(std::count(value.begin(), value.end(), ',')) + 1;
   }
-  if (name == "operands" || name == "build_cfg" || name == "build_cfg_tolerant") {
+  if (name == "operands" || name == "build_cfg") {
     return 1;
   }
   if (kLists.count(name) != 0) {

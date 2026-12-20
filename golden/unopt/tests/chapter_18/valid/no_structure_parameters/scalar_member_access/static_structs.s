@@ -78,7 +78,6 @@ test_static_local:
    INY
    ORA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

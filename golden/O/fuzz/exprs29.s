@@ -96,8 +96,7 @@ __local_ckd10__v5	EQU	$B1
 ; call main -> check
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v4_0,__zpabi_ckd__v4_1,__zpabi_ckd__v4_2,__zpabi_ckd__v4_3 member=ckd11:__zpabi_ckd11__v4_0,__zpabi_ckd11__v4_1,__zpabi_ckd11__v4_2,__zpabi_ckd11__v4_3 member=ckd8:__zpabi_ckd8__v4_0,__zpabi_ckd8__v4_1,__zpabi_ckd8__v4_2,__zpabi_ckd8__v4_3 member=ckd9:__zpabi_ckd9__v4_0,__zpabi_ckd9__v4_1,__zpabi_ckd9__v4_2,__zpabi_ckd9__v4_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11 forward=ckd>ckd8 forward=ckd>ckd9
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd8@run2 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd9@run1 section=.text local=true zero=false
@@ -137,10 +136,6 @@ ckd8:
    TAX
    RTS
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
    LDX   #$00
    RTS
@@ -191,11 +186,12 @@ ckd9:
    ORA   HARGS+9
    ORA   HARGS+10
    ORA   HARGS+11
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd9@run1:
    SUBROUTINE
@@ -373,11 +369,12 @@ ckd10:
    CMP   #$01
    BNE   .or_true@4
    LDA   __local_ckd10__16
-   BNE   .or_true@4
-   TAX
-   RTS
+   BEQ   .tail@1
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@1:
+   LDX   #$00
+   RTS
 
 ckd10@run0:
    SUBROUTINE
@@ -445,7 +442,9 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE

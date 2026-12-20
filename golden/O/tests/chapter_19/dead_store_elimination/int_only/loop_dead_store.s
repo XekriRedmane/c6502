@@ -26,8 +26,8 @@ target:
 
    LDA   #$41
    STA   __local_target__y_0
-   LDY   #$00
-   STY   __local_target__y_1
+   LDA   #$00
+   STA   __local_target__y_1
 .loop@0_start:
    LDA   __local_target__y_0
    CLC

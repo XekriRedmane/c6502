@@ -675,9 +675,8 @@ npc_move_ai:
 .if_end@28:
    LDA   #$00
    STA   DIR_SCORES+1
-   LDY   #$00
-   STY   DIR_SCORES+2
-   STY   DIR_SCORES+3
+   STA   DIR_SCORES+2
+   STA   DIR_SCORES+3
    STA   DIR_SCORES+4
    LDA   #$0A
    STA   DIR_SCORES

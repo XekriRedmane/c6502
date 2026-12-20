@@ -559,8 +559,8 @@ check:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0
-.if_end@18:
    LDA   #$00
+.if_end@18:
    CMP   v4+3
    BNE   .if_end@19
    CMP   v4+2

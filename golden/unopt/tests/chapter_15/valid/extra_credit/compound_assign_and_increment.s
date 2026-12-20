@@ -693,9 +693,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .or_true@8
-.lb_skip@2:
+.lb_skip@1:
    CLC
    LDA   FP
    ADC   #$03
@@ -769,7 +769,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$65
    STA   (FP),Y
    INY
@@ -785,9 +784,9 @@ main:
 .or_end@9:
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .or_true@6
-.lb_skip@1:
+.lb_skip@0:
    CLC
    LDA   FP
    ADC   #$03
@@ -860,7 +859,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$73
    STA   (FP),Y
    INY
@@ -876,9 +874,7 @@ main:
 .or_end@7:
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .or_true@4
-.lb_skip@0:
+   BNE   .or_true@4
    CLC
    LDA   FP
    ADC   #$03
@@ -926,9 +922,7 @@ main:
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
+   BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
@@ -940,7 +934,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$7F
    STA   (FP),Y
    INY
@@ -985,7 +978,6 @@ main:
    RTS
 .if_end@10:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

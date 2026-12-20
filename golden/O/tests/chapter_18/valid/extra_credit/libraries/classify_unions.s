@@ -1226,8 +1226,16 @@ test_two_eightbyte_has_struct:
    BNE   .and_false@50
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0+4
    CMP   #$2C
+   BNE   .and_false@50
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+7
+   BNE   .and_false@50
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+6
+   BEQ   .vthread@98
 .and_false@50:
-   JMP   test_char_int_mixed@tail2
+   LDA   #$00
+.vthread@98:
+   TAX
+   RTS
 
 test_two_structs:
    SUBROUTINE

@@ -33,9 +33,7 @@ test_shared_member_names:
 test_same_name_var_member_and_tag:
    SUBROUTINE
 
-   LDA   #$00
-.if_end@5:
-   TAX
+   LDX   #$00
    LDA   #$01
    RTS
 
@@ -61,7 +59,6 @@ test_same_name_fun_and_tag:
    TXA
    RTS
 .if_end@6:
-   LDX   #$00
    LDA   #$01
    RTS
 

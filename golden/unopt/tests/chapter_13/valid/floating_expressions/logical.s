@@ -323,7 +323,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -389,7 +388,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@12
 .and_false@11:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -442,7 +440,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@15
 .and_false@14:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -495,7 +492,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@18
 .and_false@17:
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
@@ -548,7 +544,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@21
 .and_false@20:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -607,35 +602,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@25
-   LDX   #$00
-   LDA   #$0D
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$2C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$2B
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@25:
    LDA   zero
    ORA   zero+1
    ORA   zero+2
@@ -654,7 +620,6 @@ main:
    ORA   rounded_to_zero+6
    ORA   rounded_to_zero+7
    BNE   .or_true@26
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -708,35 +673,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@31
-   LDX   #$00
-   LDA   #$0F
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$2C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$2B
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@31:
    LDA   non_zero
    ORA   non_zero+1
    ORA   non_zero+2
@@ -746,7 +682,6 @@ main:
    ORA   non_zero+6
    ORA   non_zero+7
    BNE   .or_true@32
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -813,35 +748,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@37
-   LDX   #$00
-   LDA   #$11
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$2C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@37:
    LDX   #$00
 
    ; epilogue

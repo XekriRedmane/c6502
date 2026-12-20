@@ -160,7 +160,6 @@ test_block_scope_forward_decl:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -275,9 +274,8 @@ test_file_scope_forward_decl:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   validate_struct
    LDY   #$05
@@ -285,7 +283,6 @@ test_file_scope_forward_decl:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -380,10 +377,6 @@ make_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    INY
@@ -391,9 +384,7 @@ make_struct:
    LDY   #$07
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
+   STX   DPTR+1
    LDA   #$64
    LDY   #$00
    STA   (DPTR),Y
@@ -415,10 +406,6 @@ make_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@9
-   LDA   #$FF
-.sx_done@9:
    INY
    STA   (FP),Y
    INY
@@ -530,10 +517,6 @@ validate_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    INY
@@ -604,10 +587,6 @@ validate_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@16
-   LDA   #$FF
-.sx_done@16:
    INY
    STA   (FP),Y
    INY
@@ -647,7 +626,6 @@ validate_struct:
    STA   (FP),Y
    JMP   .and_end@4
 .and_false@3:
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -729,7 +707,6 @@ test_incomplete_var:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -988,10 +965,6 @@ test_deref_incomplete_var:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
    INY
    STA   (FP),Y
    INY
@@ -1025,8 +998,8 @@ test_deref_incomplete_var:
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   TXA
    INY
-   LDA   (FP),Y
    CMP   (FP),Y
    BNE   .thread@2
    DEY
@@ -1197,10 +1170,6 @@ test_use_incomplete_struct_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@29
-   LDA   #$FF
-.sx_done@29:
    INY
    STA   (FP),Y
    INY
@@ -1211,10 +1180,6 @@ test_use_incomplete_struct_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@31
-   LDA   #$FF
-.sx_done@31:
    INY
    STA   (FP),Y
    INY
@@ -1263,10 +1228,6 @@ test_use_incomplete_struct_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@33
-   LDA   #$FF
-.sx_done@33:
    INY
    STA   (FP),Y
    INY
@@ -1277,10 +1238,6 @@ test_use_incomplete_struct_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@35
-   LDA   #$FF
-.sx_done@35:
    INY
    STA   (FP),Y
    INY
@@ -1372,7 +1329,6 @@ test_use_incomplete_struct_pointers:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@7
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1436,10 +1392,9 @@ test_use_incomplete_struct_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@12
-   LDY   #$18
-   LDA   (FP),Y
+   TXA
    BNE   .thread@5
-   DEY
+   LDY   #$17
    LDA   (FP),Y
    BEQ   .cmp_true@39
 .thread@5:
@@ -1456,7 +1411,6 @@ test_use_incomplete_struct_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@12
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -1497,7 +1451,6 @@ test_use_incomplete_struct_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@10
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -1558,9 +1511,8 @@ test_use_incomplete_struct_pointers:
    LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$2E
+   TXA
+   INY
    STA   (FP),Y
 .cond_end@16:
    LDY   #$30
@@ -1977,7 +1929,6 @@ main:
    RTS
 .if_end@23:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

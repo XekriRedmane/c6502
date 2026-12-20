@@ -227,7 +227,6 @@ switch_on_long:
    RTS
 .default@4:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$07
    STA   (FP),Y
@@ -236,7 +235,6 @@ switch_on_long:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA
@@ -340,7 +338,7 @@ main:
    LDA   (FP),Y
    CMP   #$02
    BNE   .cmp_true@11
-   LDA   #$00
+   TXA
    JMP   .cmp_end@12
 .cmp_true@11:
    LDA   #$01
@@ -386,10 +384,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY
@@ -439,7 +433,7 @@ main:
    LDA   (FP),Y
    CMP   #$01
    BNE   .cmp_true@16
-   LDA   #$00
+   TXA
    JMP   .cmp_end@17
 .cmp_true@16:
    LDA   #$01
@@ -480,7 +474,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

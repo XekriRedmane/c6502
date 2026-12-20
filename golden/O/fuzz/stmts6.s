@@ -42,9 +42,9 @@ __local_mix__2	EQU	$94
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
 ; item fin0@run3 section=.text local=true zero=false
-; item fin0@run1 section=.text local=true zero=false
+; item fin0@run2 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run2 section=.text local=true zero=false
+; item fin1@run1 section=.text local=true zero=false
 ; item fin1@run0 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f7 section=.text local=false zero=false
@@ -74,17 +74,17 @@ fin0:
    LDA   g2
    STA   __zpabi_mix__v_0
    LDA   g2+1
-   JSR   fin0@run1
-   JSR   mix
+   JSR   fin0@run2
    LDA   z3
    STA   __zpabi_mix__v_0
    LDA   z3+1
-   JSR   fin0@run1
-   JSR   mix
+   JSR   fin0@run2
    LDA   z4
    STA   __zpabi_mix__v_0
    LDA   z4+1
-   JSR   fin0@run1
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
 
 mix:
    SUBROUTINE
@@ -117,14 +117,13 @@ fin0@run3:
    STA   __zpabi_mix__v_3
    JMP   mix
 
-fin0@run1:
+fin0@run2:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   RTS
+   JMP   mix
 
 fin1:
    SUBROUTINE
@@ -138,7 +137,7 @@ fin1:
 .sx_done@1:
    JSR   fin1@run0
    LDA   ga5
-   JSR   fin1@run2
+   JSR   fin1@run1
    LDA   ga5+1
    BMI   .sx_neg@2
    LDA   #$00
@@ -148,7 +147,7 @@ fin1:
 .sx_done@3:
    JSR   fin1@run0
    LDA   ga5+1
-   JSR   fin1@run2
+   JSR   fin1@run1
    LDA   ga5+2
    BMI   .sx_neg@4
    LDA   #$00
@@ -158,7 +157,7 @@ fin1:
 .sx_done@5:
    JSR   fin1@run0
    LDA   ga5+2
-   JSR   fin1@run2
+   JSR   fin1@run1
    LDA   ga5+3
    BMI   .sx_neg@6
    LDA   #$00
@@ -171,7 +170,7 @@ fin1:
    STA   __zpabi_mix__v_0
    JMP   mix
 
-fin1@run2:
+fin1@run1:
    SUBROUTINE
 
    STA   __zpabi_mix__v_0
@@ -324,7 +323,7 @@ f14:
 .sx_done@11:
    JSR   fin1@run0
    LDA   __local_f14__0
-   JSR   fin1@run2
+   JSR   fin1@run1
    LDA   g2
    EOR   #$03
    STA   g2

@@ -25,12 +25,10 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$02
-   EOR   #$FF
+   LDA   #$FD
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    SEC
@@ -42,12 +40,12 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
    LDA   #$FD
    STA   HARGS
+   LDA   #$FE
+   STA   HARGS+2
    LDA   #$FF
-   STA   HARGS+1
-   LDY   #$FE
-   STY   HARGS+2
    STA   HARGS+3
    JSR   mul16
    LDA   HARGS+4

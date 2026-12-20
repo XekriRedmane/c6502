@@ -775,16 +775,12 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDA   #$9C
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@6
-   LDA   #$00
-.sx_neg@6:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$9C
+   LDY   #$03
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -865,7 +861,6 @@ main:
    RTS
 .if_end@2:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$0B
    STA   (FP),Y
@@ -873,16 +868,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$0E
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@10
-   LDA   #$00
-.sx_neg@10:
-   LDY   #$0F
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -973,7 +963,6 @@ main:
    RTS
 .if_end@3:
    SEC
-   LDA   #$00
    SBC   #$64
    LDY   #$15
    STA   (FP),Y
@@ -1179,7 +1168,6 @@ main:
    RTS
 .if_end@5:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$25
    STA   (FP),Y
@@ -1306,7 +1294,6 @@ main:
    RTS
 .if_end@6:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$31
    STA   (FP),Y
@@ -1314,16 +1301,11 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$34
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@20
-   LDA   #$00
-.sx_neg@20:
-   LDY   #$35
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1411,7 +1393,6 @@ main:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

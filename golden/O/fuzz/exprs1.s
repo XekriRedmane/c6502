@@ -38,6 +38,7 @@ __local_ckd10__4	EQU	$8C
 ; call main -> ckd
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail0
 ; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -69,10 +70,7 @@ ckd8:
    LDA   #$F8
    STA   HARGS
    LDA   #$FF
-   STA   HARGS+1
-   LDA   #$00
-   STA   HARGS+2
-   STA   HARGS+3
+   JSR   ckd8@run0
    LDA   v1
    STA   HARGS+4
    LDA   v1+1
@@ -123,6 +121,15 @@ ckd8@tail0:
 
    LDA   #$01
    LDX   #$00
+   RTS
+
+ckd8@run0:
+   SUBROUTINE
+
+   STA   HARGS+1
+   LDA   #$00
+   STA   HARGS+2
+   STA   HARGS+3
    RTS
 
 ckd9:
@@ -184,13 +191,9 @@ ckd11:
    LDA   v4
    STA   HARGS
    LDA   v4+1
-   STA   HARGS+1
-   LDA   #$00
-   STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+5
-   STY   HARGS+6
+   JSR   ckd8@run0
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   v0
    STA   HARGS+4

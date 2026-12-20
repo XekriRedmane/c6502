@@ -519,6 +519,7 @@ f1:
    ORA   $C4
    BEQ   .i0_and_false@5
    LDA   #$01
+   BNE   .i0_and_end@6
 .i0_and_false@5:
 .i0_and_end@6:
    STA   $81
@@ -527,6 +528,7 @@ f1:
    LDA   $84
    BEQ   .i0_and_false@7
    LDA   #$01
+   BNE   .i0_and_end@8
 .i0_and_false@7:
 .i0_and_end@8:
    STA   $80

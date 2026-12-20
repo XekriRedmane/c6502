@@ -118,10 +118,7 @@ main:
    LDA   (FP),Y
    BEQ   .and_false@0
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@4
-   LDA   #$00
-.cmp_true@4:
+   SEC
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -135,7 +132,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY

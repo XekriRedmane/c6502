@@ -356,7 +356,6 @@ fin1:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    SEC
@@ -415,9 +414,7 @@ fin1:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga8
@@ -463,9 +460,7 @@ fin1:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -552,9 +547,7 @@ fin2:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$06
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga8+4
@@ -600,9 +593,7 @@ fin2:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga8+6
@@ -648,9 +639,7 @@ fin2:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   #<gs9
@@ -1105,9 +1094,7 @@ f10:
    LDA   @1.s13+1
    BNE   .cmp_true@14
    LDA   @1.s13
-   BNE   .cmp_true@14
-   LDA   #$00
-   JMP   .cmp_end@15
+   BEQ   .cmp_end@15
 .cmp_true@14:
    LDA   #$01
 .cmp_end@15:
@@ -1469,7 +1456,6 @@ f10:
    JSR   mix
    JMP   .loop@0_continue
 .loop@0_break:
-   LDA   #$00
    LDY   #$6F
    STA   (FP),Y
    INY
@@ -1977,9 +1963,8 @@ f20:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -2089,9 +2074,8 @@ f20:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDA   #$00
    INY
@@ -2282,33 +2266,12 @@ f20:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BNE   .or_true@2
-   LDA   #$7F
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .or_true@2
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@3
-.or_true@2:
    LDA   #$01
    LDY   #$4B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@3:
    LDA   #$01
    INY
    STA   (FP),Y
@@ -2776,7 +2739,7 @@ main:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDA   #$00
+   TXA
    INY
    STA   (SSP),Y
    INY

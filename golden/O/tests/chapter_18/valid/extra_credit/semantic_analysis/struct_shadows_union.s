@@ -35,7 +35,5 @@ main:
    LDA   #$00
    INY
    STA   (__local_main__2),Y
-   ORA   #$00
-.if_end@1:
    TAX
    RTS

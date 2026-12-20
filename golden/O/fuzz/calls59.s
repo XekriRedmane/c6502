@@ -520,20 +520,17 @@ f2:
    LDA   (FP),Y
    EOR   #$FF
    STA   $8D
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    STA   $8C
-.sx_neg@8:
    STA   $8B
    STA   $8A
    LDA   $8D
    EOR   #$FF
    STA   $80
-   LDA   #$FF
-   EOR   #$FF
-   STA   $C5
-   LDA   $80
+   LDY   #$00
+   STY   $C5
    SEC
+   LDY   #$0B
    SBC   (FP),Y
    STA   $C4
    BCS   .carry_inc@2
@@ -573,9 +570,9 @@ f2:
    STA   $89
    LDA   #$00
    STA   $88
-   LDY   #$00
-   STY   $87
-   STY   $86
+   STA   $87
+   STA   $86
+   AND   #$3F
    STA   $85
    LDA   $C3
    ORA   g0
@@ -590,10 +587,10 @@ f2:
    CLC
    ADC   $81
    STA   $81
-   TYA
+   LDA   #$00
    ADC   $80
    STA   $80
-   TYA
+   LDA   #$00
    ADC   $84
    STA   $84
    LDA   $8D
@@ -855,13 +852,12 @@ f1:
    BEQ   .and_false@3
    LDA   #$01
 .and_false@3:
-.and_end@4:
    STA   $89
    LDA   #$00
    STA   $88
-   LDY   #$00
-   STY   $87
-   STY   $86
+   STA   $87
+   STA   $86
+   AND   #$3F
    STA   $85
    LDY   #$06
    LDA   (FP),Y
@@ -1234,20 +1230,20 @@ f0:
    LDA   #$01
    STA   $81
    LDA   #$00
-   STA   $80
    BEQ   .and_end@10
 .and_false@9:
    STA   $81
-   STA   $80
 .and_end@10:
-   STA   $C3
-   STA   $C2
+   STA   $80
    LDA   $81
    STA   $C4
-   LDY   #$00
-   STY   $C1
-   STY   $C0
-   LDY   #$11
+   LDA   #$00
+   STA   $C3
+   STA   $C2
+   STA   $C1
+   AND   #$3F
+   STA   $C0
+   INY
    LDA   (FP),Y
    STA   HARGS
    INY
@@ -1266,17 +1262,15 @@ f0:
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$00
-   STY   HARGS+9
+   STA   HARGS+9
    STA   HARGS+10
-   LDA   $C6
-   STA   HARGS+8
-   STY   HARGS+11
-   STY   HARGS+12
-   TYA
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
+   LDA   $C6
+   STA   HARGS+8
    JSR   mul64
    LDA   HARGS+16
    STA   $80

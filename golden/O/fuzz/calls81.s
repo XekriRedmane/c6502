@@ -279,7 +279,7 @@ f2:
    BNE   .shift_loop@1
    LDA   __zpabi_f4__p1_1
    BMI   .sx_neg@3
-   LDA   #$00
+   TXA
    BEQ   .sx_done@4
 .sx_neg@3:
    LDA   #$FF
@@ -290,7 +290,7 @@ f2:
    ORA   __local_f2__l0_2
    ORA   __local_f2__l0_3
    BEQ   .lnot_true@5
-   LDA   #$00
+   TXA
    BEQ   .lnot_end@6
 .lnot_true@5:
    LDA   #$01

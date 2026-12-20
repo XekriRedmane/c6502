@@ -37,11 +37,7 @@ target:
    STA   (FP),Y
    LDY   #$06
    STA   (FP),Y
-   LDA   #$FA
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$07
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -54,24 +50,25 @@ target:
    INY
    STA   (FP),Y
    STA   HARGS+1
-   LDY   #$FA
-   STY   HARGS
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$02
-   STY   HARGS+8
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
+   LDA   #$FA
+   LDY   #$05
+   STA   (FP),Y
+   STA   HARGS
+   LDA   #$02
+   STA   HARGS+8
    JSR   mul64
    LDA   HARGS+16
    LDY   #$0D
@@ -204,16 +201,15 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    STA   HARGS+12
    LDA   #$40
    STA   HARGS+13
-   LDY   #$8F
-   STY   HARGS+14
    STA   HARGS+15
+   LDA   #$8F
+   STA   HARGS+14
    JSR   dmul
    LDA   HARGS+16
    LDY   #$25
@@ -297,11 +293,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$18
    STA   HARGS+14
@@ -488,11 +483,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$14
    STA   HARGS+14
@@ -1068,7 +1062,6 @@ main:
    PLA
    RTS
 .if_end@0:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY

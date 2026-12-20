@@ -372,10 +372,9 @@ f1:
    STA   $80
    EOR   #$FF
    STA   $C5
-   LDA   #$00
+   TXA
    EOR   #$FF
    STA   $C4
-.sx_neg@7:
    STA   $C3
    STA   $C2
    LDA   #$00

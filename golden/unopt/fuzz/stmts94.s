@@ -742,13 +742,9 @@ fin2:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$1A
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 
@@ -932,14 +928,13 @@ f10:
    STA   (FP),Y
    LDY   #$26
    STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDY   #$23
    LDA   (FP),Y
    LDY   #$25
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$27
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    SEC
    LDA   SSP
@@ -948,7 +943,6 @@ f10:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$25
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
@@ -1003,10 +997,6 @@ f10:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@6
-   LDA   #$FF
-.sx_done@6:
    INY
    STA   (FP),Y
    INY
@@ -1675,10 +1665,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -2015,24 +2001,17 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$02
-   EOR   #$FF
+   LDA   #$FD
    INY
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$57
+   STA   (FP),Y
+   LDA   #$FF
+   DEY
    STA   (FP),Y
    LDY   #$58
    STA   (FP),Y
-   LDA   #$FD
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@27
-   LDA   #$00
-.sx_neg@27:
-   LDY   #$59
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2093,10 +2072,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@30
-   LDA   #$FF
-.sx_done@30:
    INY
    STA   (FP),Y
    INY
@@ -2217,8 +2192,7 @@ main:
    LDA   (FP),Y
    LDY   #$7E
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@31
    LDA   #$00
    JMP   .sx_done@32
@@ -2240,17 +2214,14 @@ main:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$7F
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    LDY   #$80
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$81
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
 .if_end@3:
@@ -2370,10 +2341,7 @@ main:
    CMP   #$01
    BEQ   .cmp_true@33
    LDA   #$00
-   JMP   .cmp_end@34
 .cmp_true@33:
-   LDA   #$01
-.cmp_end@34:
    LDY   #$93
    STA   (FP),Y
    LDA   #$00
@@ -2468,7 +2436,6 @@ main:
    INY
    ORA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

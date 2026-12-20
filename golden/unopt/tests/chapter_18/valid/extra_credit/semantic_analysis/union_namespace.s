@@ -54,11 +54,9 @@ test_shared_member_names:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -68,10 +66,6 @@ test_shared_member_names:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -81,11 +75,9 @@ test_shared_member_names:
    SBC   #$01
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
@@ -132,7 +124,6 @@ test_shared_member_names:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    CLC
@@ -316,9 +307,7 @@ test_shared_member_names:
    BNE   .cmp_true@5
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@5
-   LDA   #$00
-   JMP   .cmp_end@6
+   BEQ   .cmp_end@6
 .cmp_true@5:
    LDA   #$01
 .cmp_end@6:
@@ -330,7 +319,6 @@ test_shared_member_names:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$41
    STA   (FP),Y
    INY
@@ -387,32 +375,13 @@ test_shared_member_names:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@8
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$4A
-   CMP   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   CLC
    LDA   #$01
-.cmp_end@9:
-   LDY   #$4C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .or_true@0
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@1
 .or_true@0:
    LDA   #$01
    LDY   #$4E
@@ -420,7 +389,6 @@ test_shared_member_names:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@1:
    LDX   #$00
 
    ; epilogue
@@ -916,7 +884,6 @@ main:
    RTS
 .if_end@9:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

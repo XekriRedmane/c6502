@@ -47,11 +47,7 @@ main:
    INY
    STA   (FP),Y
    CLC
-   LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@0
-   EOR   #$80
-.cmp_novf@0:
    ASL
    LDA   #$00
    ROL

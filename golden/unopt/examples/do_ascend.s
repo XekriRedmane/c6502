@@ -246,18 +246,15 @@ do_ascend:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$26
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$28
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   floor_thresh,X
    INY
    STA   (FP),Y
@@ -286,9 +283,8 @@ do_ascend:
    BNE   .lb_skip@0
    JMP   .if_end@2
 .lb_skip@0:
+   STX   beam_seed_floor
    LDY   #$3F
-   LDA   (FP),Y
-   STA   beam_seed_floor
    LDA   (FP),Y
    STA   floor_mirror
    LDA   (FP),Y

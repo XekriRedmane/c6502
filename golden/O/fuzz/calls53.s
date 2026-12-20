@@ -148,10 +148,10 @@ f2:
    LDA   #$FF
 .sx_done@6:
    STA   __local_f2__box3+1
-   LDA   #<__local_f2__box3
-   STA   __zpabi_f3__pp_0
    LDA   #>__local_f2__box3
    STA   __zpabi_f3__pp_1
+   LDA   #<__local_f2__box3
+   STA   __zpabi_f3__pp_0
    LDX   #$00
    LDA   #$01
    JSR   f3
@@ -204,25 +204,23 @@ f2:
    LDA   #$7F
    STA   __local_f2__0
    CPX   #$00
-   BEQ   .thread@0
+   BEQ   .cmp_end@15
 .shift_loop@12:
    ASL   __local_f2__t0
    ROL   __local_f2__0
    DEX
    BNE   .shift_loop@12
-   LDA   #$00
-   CMP   __local_f2__0
-   BNE   .thread@0
+   CPX   __local_f2__0
+   BNE   .cmp_end@15
    LDA   __local_f2__1
    CMP   __local_f2__t0
-   BEQ   .cmp_true@14
-.thread@0:
-   CLC
+   BNE   .cmp_end@15
+   SEC
    PLA
    TAY
    RTS
-.cmp_true@14:
-   SEC
+.cmp_end@15:
+   CLC
    PLA
    TAY
    RTS
@@ -288,6 +286,7 @@ f1:
    ORA   __zpabi_f1__p0_1
    BEQ   .and_false@2
    LDA   #$01
+   BNE   .and_end@3
 .and_false@2:
 .and_end@3:
    STA   __local_f1__4
@@ -321,24 +320,22 @@ f1:
    SEI
    LDA   __local_f1__4
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
    LDA   #$7F
    STA   HARGS+5
-   TYA
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDX   HARGS+13
-   LDA   #<__local_f1__box3
-   STA   __zpabi_f3__pp_0
    LDA   #>__local_f1__box3
    STA   __zpabi_f3__pp_1
+   LDA   #<__local_f1__box3
+   STA   __zpabi_f3__pp_0
    LDA   HARGS+12
    JSR   f3
    STA   __local_f1__2
@@ -403,13 +400,14 @@ f1:
    ORA   __local_f1__1
    ORA   __local_f1__l0
    ORA   __local_f1__0
-   BNE   .or_true@6
-   CLC
+   BEQ   .or_end@7
+.or_true@6:
+   SEC
    PLA
    TAY
    RTS
-.or_true@6:
-   SEC
+.or_end@7:
+   CLC
    PLA
    TAY
    RTS
@@ -510,7 +508,7 @@ f0:
    PHA
    TYA
    STA   HARGS+9
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

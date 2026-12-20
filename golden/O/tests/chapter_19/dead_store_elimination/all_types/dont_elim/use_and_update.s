@@ -19,8 +19,8 @@ __local_main__3	EQU	$83
 target:
    SUBROUTINE
 
-   LDX   #>(global_struct+2)
    LDA   #<(global_struct+2)
+   LDX   #>(global_struct+2)
    RTS
 
 main:

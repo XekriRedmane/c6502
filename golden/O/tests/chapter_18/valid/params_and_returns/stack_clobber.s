@@ -174,8 +174,8 @@ return_int_struct:
 
    STA   __local_return_int_struct__0
    STX   __local_return_int_struct__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_int_struct__0),Y
    INY
    STA   (__local_return_int_struct__0),Y
@@ -420,8 +420,8 @@ return_one_xmm_struct:
 
    STA   __local_return_one_xmm_struct__0
    STX   __local_return_one_xmm_struct__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_one_xmm_struct__0),Y
    INY
    STA   (__local_return_one_xmm_struct__0),Y
@@ -506,8 +506,8 @@ return_two_xmm_struct:
 
    STA   __local_return_two_xmm_struct__0
    STX   __local_return_two_xmm_struct__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_two_xmm_struct__0),Y
    INY
    STA   (__local_return_two_xmm_struct__0),Y

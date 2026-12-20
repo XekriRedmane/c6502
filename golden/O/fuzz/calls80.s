@@ -431,7 +431,7 @@ f3:
    LDY   #$04
    AND   (FP),Y
    STA   $81
-   LDA   #$00
+   TXA
    INY
    AND   (FP),Y
    STA   $80

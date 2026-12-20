@@ -14,7 +14,6 @@ __local_main__y	EQU	$88
 main:
    SUBROUTINE
 
-   LDY   #$00
    LDA   #>__local_main__x
    CMP   #>__local_main__y
    BNE   .thread@0
@@ -22,7 +21,7 @@ main:
    CMP   #<__local_main__y
    BEQ   .cmp_true@0
 .thread@0:
-   TYA
+   LDA   #$00
    BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01

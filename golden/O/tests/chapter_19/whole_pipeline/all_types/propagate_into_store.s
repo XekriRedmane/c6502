@@ -19,15 +19,14 @@ target:
    SUBROUTINE
 
    LDA   #$1E
-   LDY   #$00
    STA   i
-   STY   i+1
    LDA   #$0A
    STA   glob
    LDA   #$00
+   STA   i+1
    STA   glob+1
-   LDX   i+1
    LDA   #$1E
+   LDX   i+1
    RTS
 
 main:
@@ -51,11 +50,9 @@ main:
    CMP   #$0A
    BEQ   .if_end@1
 .jcmp_skip@1:
-   LDX   #$00
    LDA   #$02
    RTS
 .if_end@1:
-   LDX   #$00
    TXA
    RTS
 

@@ -22,15 +22,15 @@ main:
    STA   __local_main__array
    LDA   #$00
    STA   __local_main__array+1
-   LDY   #$02
-   STY   __local_main__array+2
    STA   __local_main__array+3
-   INY
-   STY   __local_main__array+4
    STA   __local_main__array+5
-   INY
-   STY   __local_main__array+6
    STA   __local_main__array+7
+   LDA   #$02
+   STA   __local_main__array+2
+   LDA   #$03
+   STA   __local_main__array+4
+   LDA   #$04
+   STA   __local_main__array+6
    LDA   #<(__local_main__array+4)
    STA   __zpabi_missing_return_value__i_0
    LDA   #>(__local_main__array+4)

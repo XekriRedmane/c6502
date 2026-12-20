@@ -58,7 +58,6 @@ main:
    LDA   #$01
    RTS
 .if_end@1:
-   LDX   #$00
    LDA   #$01
    JSR   target
    STA   __local_main__1
@@ -78,11 +77,9 @@ main:
    CMP   #$01
    BEQ   .if_end@3
 .jcmp_skip@2:
-   LDX   #$00
    LDA   #$03
    RTS
 .if_end@3:
-   LDX   #$00
    TXA
    RTS
 

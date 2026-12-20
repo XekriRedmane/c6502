@@ -31,101 +31,17 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cmp_end@3
-   LDX   #$00
-   LDA   #$01
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
+   SEC
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   SEC
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    CLC
-   LDA   FP
-   ADC   #$12
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$11
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.cmp_end@3:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BEQ   .cmp_end@5
-   LDX   #$00
-   LDA   #$02
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$12
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$11
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.cmp_end@5:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BEQ   .cmp_true@6
-   LDX   #$00
-   LDA   #$03
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$12
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$11
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.cmp_true@6:
    LDA   #$01
    INY
    STA   (FP),Y

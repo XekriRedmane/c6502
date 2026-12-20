@@ -34,12 +34,10 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$81
-   EOR   #$FF
+   LDA   #$7E
    INY
    STA   (FP),Y
-   LDA   #$FF
-   EOR   #$FF
+   LDA   #$00
    INY
    STA   (FP),Y
    TAX

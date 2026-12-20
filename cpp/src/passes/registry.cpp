@@ -157,8 +157,8 @@ std::string run_memory_value_propagation(asm_ast::Program input, const AsmContex
 std::string run_redundant_load(asm_ast::Program input, const AsmContext& ctx,
                                const json::Value&, const json::Value& kwargs) {
   const auto addrs = capture_args::symbol_addrs(kwargs.get("zp_symbol_addrs"));
-  return asdl::dump(
-      apply_redundant_load_elimination(std::move(input), ctx, addrs ? &*addrs : nullptr));
+  return asdl::dump(apply_redundant_load_elimination(std::move(input), ctx, addrs ? &*addrs : nullptr,
+                                                     capture_args::name_set(kwargs.get("noreturn"))));
 }
 
 std::string run_redundant_store(asm_ast::Program input, const AsmContext& ctx,

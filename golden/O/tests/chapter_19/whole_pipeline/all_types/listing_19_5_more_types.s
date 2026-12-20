@@ -36,13 +36,11 @@ target:
    STA   (__local_target__0),Y
    LDA   __local_target__4
    BNE   .clear@0
-   LDY   #$00
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDA   #$09
    STA   HARGS+8
-   TYA
-   STA   HARGS+9
-   STY   HARGS+10
-   STA   HARGS+11
    RTS
 
 main:

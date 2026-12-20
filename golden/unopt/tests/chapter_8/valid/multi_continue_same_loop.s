@@ -204,7 +204,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -242,7 +241,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$1B
    STA   (FP),Y
    INY

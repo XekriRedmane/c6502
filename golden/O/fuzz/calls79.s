@@ -276,7 +276,7 @@ f2:
    STA   $86
    ORA   #$00
    BMI   .sx_neg@4
-   LDA   #$00
+   TXA
    BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
@@ -456,16 +456,14 @@ f1:
    ROL
    STA   $C1
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    LDA   #$FF
    STA   HARGS+4
    LDA   #$7F
    STA   HARGS+5
-   TYA
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+6
    STA   HARGS+7
    JSR   sdivmod32
@@ -533,7 +531,7 @@ f1:
    LDA   g0+1
    STA   $87
    BMI   .sx_neg@20
-   LDA   #$00
+   TXA
    BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
@@ -542,17 +540,17 @@ f1:
    STA   $85
    LDA   $C1
    CMP   $88
-   LDA   #$00
+   TXA
    SBC   $87
-   LDA   #$00
+   TXA
    SBC   $86
-   LDA   #$00
+   TXA
    SBC   $85
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
    ASL
-   LDA   #$00
+   TXA
    ROL
    EOR   #$01
    STA   __zpabi_f3__py
@@ -562,7 +560,6 @@ f1:
    STA   __zpabi_f3__p0_1
    LDA   $8B
    STA   __zpabi_f3__p0_2
-   LDA   $8A
    STA   __zpabi_f3__p0_3
    LDA   $89
    JSR   f3

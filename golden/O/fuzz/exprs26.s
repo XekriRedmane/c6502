@@ -37,7 +37,6 @@ __local_check__0	EQU	$8A
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run1 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item v0 section=.bss local=false zero=true
@@ -215,7 +214,7 @@ check:
    BEQ   .and_false@12
    LDA   v2
    BMI   .sx_neg@9
-   LDA   #$00
+   TXA
    BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
@@ -223,14 +222,14 @@ check:
    STA   __local_check__fail_0
    LDA   v2
    BMI   .sx_neg@11
-   LDA   #$00
+   TXA
    BEQ   .sx_done@12
 .sx_neg@11:
    LDA   #$FF
 .sx_done@12:
    STA   __local_check__r_2
    BMI   .sx_neg@13
-   LDA   #$00
+   TXA
    BEQ   .sx_done@14
 .sx_neg@13:
    LDA   #$FF
@@ -239,12 +238,15 @@ check:
    STA   __local_check__fail_1
    LDA   v5
    CMP   v2
-   LDA   #$00
+   TXA
    SBC   __local_check__fail_0
    BVC   .cmp_novf@15
    EOR   #$80
 .cmp_novf@15:
-   JSR   check@run1
+   ASL
+   TXA
+   ROL
+   EOR   #$01
    STA   __local_check__fail_0
    LDA   v4
    CMP   v2
@@ -257,7 +259,10 @@ check:
    BVC   .cmp_novf@16
    EOR   #$80
 .cmp_novf@16:
-   JSR   check@run1
+   ASL
+   TXA
+   ROL
+   EOR   #$01
    STA   __local_check__fail_1
    LDA   __local_check__fail_0
    CMP   __local_check__fail_1
@@ -279,19 +284,18 @@ check:
    LDA   v2
    STA   __local_check__r_0
    BMI   .sx_neg@17
-   LDA   #$00
+   TXA
    BEQ   .sx_done@18
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
    PHA
    LDA   v3
+   STX   HARGS
    STA   HARGS+1
    LDA   v1
    STA   HARGS+2
-   LDA   #$00
-   STA   HARGS
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   mul16
    LDA   HARGS+4
    STA   HARGS+2
@@ -318,7 +322,10 @@ check:
    BVC   .cmp_novf@22
    EOR   #$80
 .cmp_novf@22:
-   JSR   check@run1
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    STA   __local_check__0
    LDA   v0+3
    CMP   v4+3
@@ -390,15 +397,6 @@ check:
 .if_end@25:
    LDX   #$00
    LDA   __local_check__fail_0
-   RTS
-
-check@run1:
-   SUBROUTINE
-
-   ASL
-   LDA   #$00
-   ROL
-   EOR   #$01
    RTS
 
 check@run0:

@@ -133,6 +133,7 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@2
+   SEC
    LDA   #$01
    LDY   #$15
    STA   (FP),Y
@@ -147,7 +148,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -156,6 +156,7 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .and_false@0
+   SEC
    LDA   #$01
    LDY   #$19
    STA   (FP),Y
@@ -170,7 +171,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$1B
    STA   (FP),Y
    INY

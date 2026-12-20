@@ -107,12 +107,7 @@ f:
 
    LDY   #$00
    LDX   #$00
-.loop@0_start:
-   CPY   #$09
-   TXA
-   EOR   #$80
-   SBC   #$80
-   BCS   .loop@0_break
+.f@rot@0:
    LDA   __zpabi_f__in_reg_0,Y
    STA   __local_f__2
    LDA   __zpabi_f__on_stack_0,Y
@@ -128,7 +123,6 @@ f:
    CMP   #$04
    BEQ   .if_end@0
 .f@jthread@0:
-   LDX   #$00
    LDA   #$01
    RTS
 .vthread@0:
@@ -141,7 +135,6 @@ f:
    CMP   #$05
    BEQ   .if_end@5
 .f@jthread@1:
-   LDX   #$00
    LDA   #$02
    RTS
 .vthread@1:
@@ -154,7 +147,6 @@ f:
    CMP   #$06
    BEQ   .if_end@10
 .f@jthread@2:
-   LDX   #$00
    LDA   #$03
    RTS
 .if_else@11:
@@ -173,8 +165,12 @@ f:
    INY
    BNE   .loop@0_start
    INX
-   JMP   .loop@0_start
-.loop@0_break:
+.loop@0_start:
+   CPY   #$09
+   TXA
+   EOR   #$80
+   SBC   #$80
+   BCC   .f@rot@0
    LDA   __zpabi_f__a_1
    BNE   .f@jthread@7
    LDA   __zpabi_f__a_0

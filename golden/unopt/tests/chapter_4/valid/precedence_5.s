@@ -25,6 +25,7 @@ main:
    LDA   SSP+1
    STA   FP+1
 
+   SEC
    LDA   #$01
    LDY   #$01
    STA   (FP),Y
@@ -41,11 +42,7 @@ main:
    INY
    STA   (FP),Y
    CLC
-   LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@2
-   EOR   #$80
-.cmp_novf@2:
    ASL
    LDA   #$00
    ROL
@@ -60,21 +57,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .and_false@0
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    CLC
    ADC   #$01
    INY

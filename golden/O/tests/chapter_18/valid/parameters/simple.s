@@ -51,13 +51,11 @@ test_struct_param:
 .test_struct_param@jthread@0:
    LDA   #$00
    JSR   test_struct_param@run0
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 .if_end@2:
    JSR   test_struct_param@run0
-   STA   HARGS+21
    LDA   #$F0
    STA   HARGS+22
    LDA   #$3F
@@ -68,11 +66,11 @@ test_struct_param@run0:
    SUBROUTINE
 
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
    RTS
 
 main:
@@ -82,13 +80,12 @@ main:
    STA   __zpabi_test_struct_param__p_0
    LDA   #$00
    STA   __zpabi_test_struct_param__p_1
-   LDY   #$00
-   STY   __zpabi_test_struct_param__p_2
-   STY   __zpabi_test_struct_param__p_3
-   STY   __zpabi_test_struct_param__p_4
-   STY   __zpabi_test_struct_param__p_5
-   STY   __zpabi_test_struct_param__p_6
-   STY   __zpabi_test_struct_param__p_7
+   STA   __zpabi_test_struct_param__p_2
+   STA   __zpabi_test_struct_param__p_3
+   STA   __zpabi_test_struct_param__p_4
+   STA   __zpabi_test_struct_param__p_5
+   STA   __zpabi_test_struct_param__p_6
+   STA   __zpabi_test_struct_param__p_7
    STA   __zpabi_test_struct_param__p_8
    LDA   #$40
    STA   __zpabi_test_struct_param__p_9

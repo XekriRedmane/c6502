@@ -49,17 +49,14 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    ADC   #$00
    INY
    STA   (FP),Y
    SEC
    SEC
+   SEC
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@0
-   LDA   #$00
-.cmp_true@0:
+   SEC
    INY
    STA   (FP),Y
    LDA   #$00

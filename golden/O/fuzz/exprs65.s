@@ -72,6 +72,7 @@ __local_ckd8__0	EQU	$94
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
+; item ckd11@run3 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -195,10 +196,9 @@ ckd9:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+6
    STA   HARGS+7
    STX   HARGS+5
    JSR   mul32
@@ -289,10 +289,7 @@ ckd11:
    LDA   #$FF
    STA   HARGS+2
    STA   HARGS+3
-   STX   HARGS+5
-   LDA   #$00
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   ckd11@run3
    JSR   mul32
    JSR   ckd8@run1
    EOR   #$80
@@ -309,6 +306,15 @@ ckd11:
    RTS
 .or_true@6:
    JMP   ckd8@tail0
+
+ckd11@run3:
+   SUBROUTINE
+
+   STX   HARGS+5
+   LDA   #$00
+   STA   HARGS+6
+   STA   HARGS+7
+   RTS
 
 ckd:
    SUBROUTINE
@@ -373,18 +379,14 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
 .if_end@12:
-   LDY   #$FF
-   STY   HARGS
-   INY
-   STY   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+1
+   STA   HARGS+2
    STA   HARGS+3
+   LDA   #$FF
+   STA   HARGS
    LDA   __local_check__v0_0
    STA   HARGS+4
-   STX   HARGS+5
-   TYA
-   STA   HARGS+6
-   STA   HARGS+7
+   JSR   ckd11@run3
    JSR   udivmod32
    LDX   #$03
 .check@reroll@0:
@@ -503,7 +505,6 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

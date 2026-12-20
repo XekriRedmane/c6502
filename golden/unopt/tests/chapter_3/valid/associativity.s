@@ -34,7 +34,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
    SBC   #$03
    INY

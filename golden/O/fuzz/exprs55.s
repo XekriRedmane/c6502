@@ -199,9 +199,9 @@ check:
 .or_true@14:
    LDA   #$01
 .or_end@15:
-   STA   __local_check__1
+   STA   __local_check__0
    LDA   v3
-   CMP   __local_check__1
+   CMP   __local_check__0
    LDA   #$00
    SBC   #$00
    LDA   #$00
@@ -242,7 +242,7 @@ check:
    BNE   .shift_loop@8
    LDA   __local_check__3
    BMI   .sx_neg@10
-   LDA   #$00
+   TXA
    BEQ   .sx_done@11
 .sx_neg@10:
    LDA   #$FF
@@ -255,7 +255,7 @@ check:
    SBC   v5+1
    TYA
    SBC   v5+2
-   LDA   #$00
+   TXA
    ROL
    CMP   #$01
    BEQ   .if_end@22
@@ -265,15 +265,16 @@ check:
 .if_end@22:
    LDA   v2
    STA   HARGS
-   LDA   #$00
+   TXA
    STA   HARGS+1
+   AND   #$03
    STA   HARGS+2
    STA   HARGS+3
    STA   HARGS+4
-   LDY   #$80
-   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   LDA   #$80
+   STA   HARGS+5
    JSR   udivmod32
    LDX   #$02
 .check@reroll@0:
@@ -283,12 +284,11 @@ check:
    BPL   .check@reroll@0
    LDA   #$00
    STA   HARGS+3
-   LDY   #$07
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
+   LDA   #$07
+   STA   HARGS+4
    JSR   mul32
    LDA   HARGS+8
    STA   __local_check__r

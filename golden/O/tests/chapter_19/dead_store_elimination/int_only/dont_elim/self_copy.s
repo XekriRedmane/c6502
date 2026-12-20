@@ -45,7 +45,6 @@ main:
    LDA   #$01
    RTS
 .if_end@1:
-   LDX   #$00
    LDA   #$01
    JSR   target
    STA   __local_main__1
@@ -59,6 +58,5 @@ main:
    LDA   #$02
    RTS
 .if_end@2:
-   LDX   #$00
    TXA
    RTS

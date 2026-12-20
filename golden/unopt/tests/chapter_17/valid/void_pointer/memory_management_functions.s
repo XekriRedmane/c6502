@@ -31,10 +31,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -142,10 +138,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@4
-   LDA   #$FF
-.sx_done@4:
    INY
    STA   (FP),Y
    INY
@@ -196,10 +188,9 @@ main:
    ADC   #$4B
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$1C
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -417,10 +408,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@12
-   LDA   #$FF
-.sx_done@12:
    INY
    STA   (FP),Y
    INY
@@ -698,16 +685,17 @@ main:
    STA   (FP),Y
    LDY   #$08
    STA   (FP),Y
-   LDY   #$5A
-   STA   (FP),Y
    LDY   #$57
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    LDY   #$59
    STA   (FP),Y
+   TXA
+   INY
+   STA   (FP),Y
    LDA   #$00
-   LDY   #$5B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -724,18 +712,15 @@ main:
    LDY   #$59
    LDA   (FP),Y
    STA   HARGS
-   INY
-   LDA   (FP),Y
-   STA   HARGS+1
+   STX   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
+   STA   HARGS+3
    STA   HARGS+4
-   INY
-   STY   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   LDA   #$01
+   STA   HARGS+5
    JSR   udivmod32
    LDA   HARGS+12
    LDY   #$61

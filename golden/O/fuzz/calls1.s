@@ -174,17 +174,17 @@ f2:
    LDA   __local_f2__l0
    CLC
    ADC   __local_f2__1
-   TAX
+   PHA
    LDA   __local_f2__0
    ADC   __local_f2__2
    LDY   #$01
    STA   (__local_f2__pp),Y
-   TXA
+   PLA
    DEY
    STA   (__local_f2__pp),Y
    LDA   g0
    BMI   .sx_neg@5
-   LDA   #$00
+   TXA
    BEQ   .sx_done@6
 .sx_neg@5:
    LDA   #$FF
@@ -197,14 +197,14 @@ f2:
    LDA   __zpabi_f2__py
    ADC   #$00
    STA   __local_f2__l0
-   LDA   #$00
+   TXA
    ADC   #$00
    STA   __local_f2__0
    LDA   __local_f2__6
    CLC
    ADC   __local_f2__l0
    STA   __local_f2__2
-   LDA   #$00
+   TXA
    ADC   __local_f2__0
    STA   __local_f2__1
    LDA   __local_f2__pc

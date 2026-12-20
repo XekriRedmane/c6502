@@ -72,31 +72,31 @@ test_simple:
 
    LDA   #$01
    STA   __local_test_simple__arr
+   LDA   #$02
+   STA   __local_test_simple__arr+2
+   LDA   #$03
+   STA   __local_test_simple__arr+4
+   LDA   #$04
+   STA   __local_test_simple__arr+6
+   LDA   #$05
+   STA   __local_test_simple__arr+8
+   LDA   #$06
+   STA   __local_test_simple__arr+10
+   LDA   #$07
+   STA   __local_test_simple__arr+12
+   LDA   #$08
+   STA   __local_test_simple__arr+14
+   LDA   #$09
+   STA   __local_test_simple__arr+16
    LDA   #$00
    STA   __local_test_simple__arr+1
-   LDY   #$02
-   STY   __local_test_simple__arr+2
    STA   __local_test_simple__arr+3
-   INY
-   STY   __local_test_simple__arr+4
    STA   __local_test_simple__arr+5
-   INY
-   STY   __local_test_simple__arr+6
    STA   __local_test_simple__arr+7
-   INY
-   STY   __local_test_simple__arr+8
    STA   __local_test_simple__arr+9
-   INY
-   STY   __local_test_simple__arr+10
    STA   __local_test_simple__arr+11
-   INY
-   STY   __local_test_simple__arr+12
    STA   __local_test_simple__arr+13
-   INY
-   STY   __local_test_simple__arr+14
    STA   __local_test_simple__arr+15
-   INY
-   STY   __local_test_simple__arr+16
    STA   __local_test_simple__arr+17
    STA   __local_test_simple__i_0
    STA   __local_test_simple__i_1
@@ -198,12 +198,12 @@ test_partial:
    STA   __local_test_partial__first_half_only
    LDA   #$00
    STA   __local_test_partial__first_half_only+1
-   LDY   #$02
-   STY   __local_test_partial__first_half_only+2
    STA   __local_test_partial__first_half_only+3
-   INY
-   STY   __local_test_partial__first_half_only+4
    STA   __local_test_partial__first_half_only+5
+   LDA   #$02
+   STA   __local_test_partial__first_half_only+2
+   LDA   #$03
+   STA   __local_test_partial__first_half_only+4
    LDA   #$12
    STA   __local_test_partial__k_1
 .clear@1:
@@ -220,16 +220,15 @@ test_partial:
    STA   (__local_test_partial__0),Y
    LDA   __local_test_partial__k_1
    BNE   .clear@1
+   STA   __local_test_partial__first_half_only+25
    LDA   #$04
    STA   __local_test_partial__first_half_only+24
+   LDA   #$05
+   STA   __local_test_partial__first_half_only+26
    LDA   #$00
-   STA   __local_test_partial__first_half_only+25
-   DEY
-   STY   __local_test_partial__first_half_only+26
    STA   __local_test_partial__first_half_only+27
-   INY
-   STY   __local_test_partial__first_half_only+28
    STA   __local_test_partial__first_half_only+29
+   STY   __local_test_partial__first_half_only+28
    LDA   #$42
    STA   __local_test_partial__k_1
 .clear@2:

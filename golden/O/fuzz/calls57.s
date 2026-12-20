@@ -482,6 +482,7 @@ f0:
    LDA   g0
    BEQ   .and_false@1
    LDA   #$01
+   BNE   .and_end@2
 .and_false@1:
 .and_end@2:
    STA   $81
@@ -781,16 +782,15 @@ f0:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
 
    ; epilogue
-   INY
+   LDY   #$01
    LDA   (FP),Y
    STA   $C0
    INY

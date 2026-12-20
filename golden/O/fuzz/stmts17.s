@@ -306,9 +306,6 @@ f7:
    BNE   .default@7
 .case@4:
 .case@5:
-   LDA   #$00
-   ASL
-   ASL
    LDA   ga5,X
    STA   __local_f7__i11
    LDA   ga5+1,X
@@ -322,13 +319,13 @@ f7:
    ORA   __local_f7__2
    ORA   __local_f7__0
    BEQ   .lnot_true@14
-   LDA   #$00
+   TXA
    BEQ   .lnot_end@15
 .lnot_true@14:
    LDA   #$01
 .lnot_end@15:
    STA   __local_f7__1
-   LDA   #$00
+   TXA
    CMP   __local_f7__0
    BNE   .cmp_true@16
    CMP   __local_f7__2
@@ -342,7 +339,7 @@ f7:
 .cmp_end@17:
    CLC
    SBC   __local_f7__1
-   LDA   #$00
+   TXA
    ROL
    STA   __zpabi_mix__v_0
    LDA   #$00
@@ -356,6 +353,12 @@ f7:
    BMI   .sx_neg@19
    LDA   #$00
    BEQ   .sx_done@20
+.sx_neg@19:
+   LDA   #$FF
+.sx_done@20:
+   TAX
+   LDA   gs6+1
+   RTS
 .case@3:
    LDA   gs6+2
    STA   __local_f7__0
@@ -384,12 +387,6 @@ f7:
    BCS   .switch@2_break
    DEC   ga5+7
    BCC   .switch@2_break
-.sx_neg@19:
-   LDA   #$FF
-.sx_done@20:
-   TAX
-   LDA   gs6+1
-   RTS
 
 f13:
    SUBROUTINE
@@ -446,9 +443,8 @@ f13:
 .if_end@2:
    LDA   #$FF
    STA   HARGS+8
-   LDY   #$FF
-   STY   HARGS+9
-   STY   HARGS+10
+   STA   HARGS+9
+   STA   HARGS+10
    STA   HARGS+11
    RTS
 

@@ -46,32 +46,27 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDA   #$02
-   DEY
-   STA   (FP),Y
-   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$0A
+   INY
    STA   (FP),Y
-   DEY
+   INY
    STA   (FP),Y
    LDA   #$02
-   CMP   #$02
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   LDY   #$01
+   STA   (FP),Y
+   SEC
+   SEC
    LDA   #$01
-.cmp_end@3:
    LDY   #$0B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$01
+   SEC
    INY
    STA   (FP),Y
    LDA   #$00

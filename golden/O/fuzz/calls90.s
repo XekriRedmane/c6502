@@ -68,10 +68,10 @@ __local_ssum__3	EQU	$A9
 ; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
 ; item f3 section=.text local=true zero=false
-; item f3@run1 section=.text local=true zero=false
 ; item f3@run0 section=.text local=true zero=false
 ; item f2@in section=.text local=false zero=false into=f2
 ; item f2 section=.text local=false zero=false
+; item f2@run1 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -171,33 +171,26 @@ f3:
    LDA   g2+1
    BNE   .or_true@0
    LDA   g2
-   LDX   #$00
+   LDY   #$00
    CMP   g2
    BEQ   .or_end@1
 .or_true@0:
-   LDX   #$01
+   LDY   #$01
 .or_end@1:
-   STX   __local_f3__3
+   STY   __local_f3__3
    LDA   g2
    CLC
    SBC   g0
    JSR   f3@run0
-   JSR   f3@run1
+   TXA
+   ROL
+   EOR   #$01
    TAY
    LDA   g2
    CMP   __local_f3__3
    JSR   f3@run0
    TYA
    ADC   #$00
-   LDX   #$00
-   RTS
-
-f3@run1:
-   SUBROUTINE
-
-   LDA   #$00
-   ROL
-   EOR   #$01
    RTS
 
 f3@run0:
@@ -259,8 +252,7 @@ f2:
    BVC   .cmp_novf@5
    EOR   #$80
 .cmp_novf@5:
-   ASL
-   JSR   f3@run1
+   JSR   f2@run1
    AND   g0
    EOR   #$FF
    CLC
@@ -315,13 +307,21 @@ f2:
    BVC   .cmp_novf@8
    EOR   #$80
 .cmp_novf@8:
-   ASL
-   JSR   f3@run1
+   JSR   f2@run1
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   RTS
+
+f2@run1:
+   SUBROUTINE
+
+   ASL
+   LDA   #$00
+   ROL
+   EOR   #$01
    RTS
 
 f1:
@@ -424,8 +424,7 @@ f0:
    BVC   .cmp_novf@13
    EOR   #$80
 .cmp_novf@13:
-   ASL
-   JSR   f3@run1
+   JSR   f2@run1
    STA   HARGS
    LDA   g1
    CLC
@@ -522,7 +521,7 @@ f0:
    BNE   .shift_loop@17
    LDA   __zpabi_f2__p0_1
    BMI   .sx_neg@19
-   LDA   #$00
+   TXA
    BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF

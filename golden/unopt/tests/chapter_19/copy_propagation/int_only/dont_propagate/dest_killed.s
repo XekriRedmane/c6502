@@ -50,11 +50,6 @@ main:
    LDA   (FP),Y
    LDY   #$01
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   TAX
-   DEY
-   LDA   (FP),Y
 
    ; epilogue
    PHA

@@ -45,7 +45,7 @@ main:
 
    LDA   i
    ORA   i+1
-   BNE   .jcmp_skip@0
+   BNE   .jcmp_skip@3
    LDA   #$0A
    STA   __zpabi_update_static_or_global__new_val_0
    LDA   #$00
@@ -55,17 +55,12 @@ main:
    JSR   update_static_or_global
    STX   __local_main__0
    ORA   __local_main__0
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   i+1
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   i
    CMP   #$0A
-   BEQ   .if_end@4
-.jcmp_skip@0:
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@4:
+   BNE   .jcmp_skip@3
    LDA   #$09
    STA   __zpabi_update_static_or_global__new_val_0
    LDA   #$00
@@ -74,7 +69,7 @@ main:
    JSR   update_static_or_global
    STA   __local_main__1
    TXA
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   __local_main__1
    CMP   #$09
    BNE   .jcmp_skip@4
@@ -91,21 +86,24 @@ main:
    JSR   update_static_or_global
    STA   __local_main__1
    TXA
-   BNE   .jcmp_skip@4
+   BNE   .jcmp_skip@3
    LDA   __local_main__1
    CMP   #$09
-   BNE   .jcmp_skip@4
+   BEQ   .if_end@7
+.jcmp_skip@3:
+   LDX   #$00
+   LDA   #$01
+   RTS
+.if_end@7:
    LDA   i+1
    BNE   .jcmp_skip@4
    LDA   i
    CMP   #$0B
    BEQ   .if_end@8
 .jcmp_skip@4:
-   LDX   #$00
    LDA   #$01
    RTS
 .if_end@8:
-   LDX   #$00
    TXA
    RTS
 

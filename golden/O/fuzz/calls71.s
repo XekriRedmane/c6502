@@ -45,7 +45,6 @@ __local_f3__compound_literal_0	EQU	$87
 __zpabi_f0__p2_2	EQU	$87
 __local_f1__8	EQU	$88
 __local_f2__2	EQU	$88
-__local_f3__3	EQU	$88
 __zpabi_f0__p2_3	EQU	$88
 __local_f1__9	EQU	$89
 __local_f2__3	EQU	$89
@@ -428,7 +427,6 @@ f3:
    STA   __local_f3__5
    LDA   __local_f3__0
    STA   __local_f3__4
-   STA   __local_f3__3
    AND   #$07
    STA   __local_f3__2
    LDA   g1
@@ -438,7 +436,7 @@ f3:
    LDA   __local_f3__0
    SBC   __local_f3__4
    LDA   __local_f3__0
-   SBC   __local_f3__3
+   SBC   __local_f3__0
    LDA   __local_f3__2
    SBC   __local_f3__2
    LDA   #$00
@@ -492,8 +490,8 @@ f3:
    STA   HARGS+9
    LDA   #$00
    STA   HARGS+10
-   LDY   #$00
-   STY   HARGS+11
+   STA   HARGS+11
+   AND   #$07
    STA   HARGS+12
    LDA   __local_f3__6
    STA   HARGS
@@ -501,11 +499,10 @@ f3:
    STA   HARGS+1
    LDA   __local_f3__4
    STA   HARGS+2
-   LDA   __local_f3__3
    STA   HARGS+3
    LDA   __local_f3__2
    STA   HARGS+4
-   TYA
+   LDA   #$00
    STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
@@ -520,6 +517,7 @@ f3:
    ORA   HARGS+20
    BEQ   .and_false@3
    LDA   #$01
+   BNE   .and_end@4
 .and_false@3:
 .and_end@4:
    STA   __local_f3__compound_literal_1

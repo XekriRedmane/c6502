@@ -228,9 +228,7 @@ test_copy_from_nested_member_pointer:
    INY
    LDA   (__local_test_copy_from_nested_member_pointer__2),Y
    STA   __local_test_copy_from_nested_member_pointer__small_9
-   INY
-   LDA   (__local_test_copy_from_nested_member_pointer__2),Y
-   STA   __local_test_copy_from_nested_member_pointer__small_8
+   STX   __local_test_copy_from_nested_member_pointer__small_8
    LDA   #$65
    LDY   #$00
    STA   (__local_test_copy_from_nested_member_pointer__small_9),Y
@@ -384,10 +382,9 @@ test_copy_to_nested_member_pointer:
    TXA
    INY
    STA   (__local_test_copy_to_nested_member_pointer__3),Y
-   LDA   (__local_test_copy_to_nested_member_pointer__3),Y
-   STA   __local_test_copy_to_nested_member_pointer__1
    DEY
    LDA   (__local_test_copy_to_nested_member_pointer__3),Y
+   STX   __local_test_copy_to_nested_member_pointer__1
    CLC
    ADC   #$02
    STA   __local_test_copy_to_nested_member_pointer__0
@@ -519,9 +516,7 @@ test_mixed_nested_access:
    DEY
    LDA   (__local_test_mixed_nested_access__5),Y
    STA   __local_test_mixed_nested_access__0
-   INY
-   LDA   (__local_test_mixed_nested_access__5),Y
-   STA   __local_test_mixed_nested_access__1
+   STX   __local_test_mixed_nested_access__1
    LDA   #$05
    LDY   #$00
    STA   (__local_test_mixed_nested_access__0),Y
@@ -697,10 +692,7 @@ test_member_from_cast:
    LDA   #$00
    INY
    STA   (__local_test_member_from_cast__1),Y
-   LDA   #$40
-   SEC
-.if_end@32:
-   LDX   #$00
+   TAX
    LDA   #$01
    RTS
 

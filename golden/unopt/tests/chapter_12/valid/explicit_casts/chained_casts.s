@@ -179,6 +179,11 @@ main:
    INY
    STA   (FP),Y
    CMP   #$00
+   BNE   .cmp_true@7
+   SEC
+   SEC
+   CLC
+.cmp_true@7:
    LDA   #$01
    INY
    STA   (FP),Y

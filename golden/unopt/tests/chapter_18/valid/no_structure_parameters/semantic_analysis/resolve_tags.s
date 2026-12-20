@@ -528,12 +528,12 @@ test_function_declaration:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$07
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$0B
@@ -670,10 +670,6 @@ copy_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -724,10 +720,8 @@ copy_struct:
    LDY   #$07
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
-   INY
+   STX   DPTR+1
+   LDY   #$09
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
@@ -911,11 +905,10 @@ test_for_loop:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -1009,10 +1002,7 @@ test_for_loop:
    BEQ   .cmp_true@15
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
-.cmp_end@16:
    LDY   #$23
    STA   (FP),Y
    LDA   #$00
@@ -1078,9 +1068,7 @@ test_for_loop:
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
+   BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
@@ -1234,10 +1222,6 @@ test_cast:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@22
-   LDA   #$FF
-.sx_done@22:
    INY
    STA   (FP),Y
    INY
@@ -1285,10 +1269,9 @@ test_cast:
    ADC   #$02
    LDY   #$0A
    STA   (FP),Y
-   LDY   #$08
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0B
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -1374,10 +1357,6 @@ test_cast:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@26
-   LDA   #$FF
-.sx_done@26:
    INY
    STA   (FP),Y
    INY
@@ -1407,12 +1386,12 @@ test_cast:
    STA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$18
    LDA   (FP),Y
    LDY   #$1A
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDA   #$0A
    LDY   #$00
    STA   (DPTR),Y
@@ -1537,14 +1516,8 @@ test_sizeof:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$04
-   CMP   #$08
-   BNE   .cmp_true@29
-   LDA   #$00
-   JMP   .cmp_end@30
-.cmp_true@29:
+   CLC
    LDA   #$01
-.cmp_end@30:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -1625,10 +1598,6 @@ test_derived_types:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@36
-   LDA   #$FF
-.sx_done@36:
    INY
    STA   (FP),Y
    INY
@@ -1708,10 +1677,6 @@ test_derived_types:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@38
-   LDA   #$FF
-.sx_done@38:
    INY
    STA   (FP),Y
    INY
@@ -2444,7 +2409,6 @@ test_contentless_tag_noop:
    DEY
    LDA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -2946,7 +2910,6 @@ main:
    RTS
 .if_end@24:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

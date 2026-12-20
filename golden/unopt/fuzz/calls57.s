@@ -167,10 +167,9 @@ rec:
    ADC   #$01
    LDY   #$0F
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$10
+   INY
    STA   (FP),Y
    TAX
    DEY
@@ -343,9 +342,7 @@ f2:
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   LDY   #$1C
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -385,8 +382,7 @@ f2:
    LDA   (FP),Y
    LDY   #$21
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BMI   .sx_neg@5
    LDA   #$00
    JMP   .sx_done@6
@@ -1187,7 +1183,6 @@ f0:
    STA   (FP),Y
    JMP   .and_end@2
 .and_false@1:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -1340,7 +1335,6 @@ f0:
    BNE   .or_true@3
    LDA   g0
    BNE   .or_true@3
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1360,6 +1354,10 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDY   #$2E
+   STA   (FP),Y
+   LDY   #$30
+   STA   (FP),Y
    LDY   #$27
    LDA   (FP),Y
    LDY   #$29
@@ -1370,9 +1368,7 @@ f0:
    LDY   #$2F
    STA   (FP),Y
    LDA   #$00
-   DEY
-   STA   (FP),Y
-   LDY   #$30
+   LDY   #$31
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1380,8 +1376,8 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
+   SEC
+   SEC
    SEC
    SEC
    SEC
@@ -1695,25 +1691,15 @@ f0:
    LDA   (FP),Y
    LDY   #$0F
    STA   (SSP),Y
-   LDY   #$56
-   LDA   (FP),Y
-   LDY   #$10
+   INY
    STA   (SSP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   LDY   #$11
+   INY
    STA   (SSP),Y
-   LDY   #$58
-   LDA   (FP),Y
-   LDY   #$12
+   INY
    STA   (SSP),Y
-   LDY   #$59
-   LDA   (FP),Y
-   LDY   #$13
+   INY
    STA   (SSP),Y
-   LDY   #$5A
-   LDA   (FP),Y
-   LDY   #$14
+   INY
    STA   (SSP),Y
    LDY   #$61
    LDA   (FP),Y
@@ -1732,8 +1718,7 @@ f0:
    ADC   (FP),Y
    LDY   #$64
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    LDY   #$48
    ADC   (FP),Y
    LDY   #$65
@@ -2085,12 +2070,11 @@ f0:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
 
    ; epilogue
@@ -2101,7 +2085,7 @@ f0:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$AA
+   INY
    LDA   (FP),Y
    TAX
    INY

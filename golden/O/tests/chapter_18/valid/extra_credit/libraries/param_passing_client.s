@@ -937,33 +937,32 @@ main:
 
    LDA   #$00
    STA   $F6
-   LDY   #$00
-   STY   $F5
-   STY   $F4
-   STY   $F3
-   STY   $F2
+   STA   $F5
+   STA   $F4
+   STA   $F3
+   STA   $F2
    STA   $F1
    LDA   #$24
    STA   $F0
    LDA   #$C0
    STA   $EF
-   TYA
+   LDA   #$00
    STA   $EE
-   STY   $ED
-   STY   $EC
-   STY   $EB
-   STY   $EA
+   STA   $ED
+   STA   $EC
+   STA   $EB
+   STA   $EA
    STA   $E9
    LDA   #$26
    STA   $E8
    LDA   #$C0
    STA   $E7
-   TYA
+   LDA   #$00
    STA   $E6
-   STY   $E5
-   STY   $E4
-   STY   $E3
-   STY   $E2
+   STA   $E5
+   STA   $E4
+   STA   $E3
+   STA   $E2
    STA   $E1
    LDA   #$2A
    STA   $E0
@@ -979,14 +978,6 @@ main:
    STA   $DB
    LDA   #$02
    STA   __zpabi_pass_unions_and_structs__i2_0
-   TYA
-   STA   __zpabi_pass_unions_and_structs__i2_1
-   STA   __zpabi_pass_unions_and_structs__d1_0
-   STA   __zpabi_pass_unions_and_structs__d1_1
-   STA   __zpabi_pass_unions_and_structs__d1_2
-   STA   __zpabi_pass_unions_and_structs__d1_3
-   STA   __zpabi_pass_unions_and_structs__d1_4
-   STA   __zpabi_pass_unions_and_structs__d1_5
    LDA   #$E8
    STA   __zpabi_pass_unions_and_structs__one_gp_struct_0
    LDA   #$FF
@@ -999,46 +990,48 @@ main:
    STA   __zpabi_pass_unions_and_structs__d1_6
    LDA   #$40
    STA   __zpabi_pass_unions_and_structs__d1_7
-   TYA
-   STA   __zpabi_pass_unions_and_structs__two_xmm_0
-   STY   __zpabi_pass_unions_and_structs__two_xmm_1
-   STY   __zpabi_pass_unions_and_structs__two_xmm_2
-   STY   __zpabi_pass_unions_and_structs__two_xmm_3
-   STY   __zpabi_pass_unions_and_structs__two_xmm_4
-   STA   __zpabi_pass_unions_and_structs__two_xmm_5
+   STA   __zpabi_pass_unions_and_structs__one_gp_7
    LDA   #$24
    STA   __zpabi_pass_unions_and_structs__two_xmm_6
    LDA   #$C0
    STA   __zpabi_pass_unions_and_structs__two_xmm_7
-   TYA
-   STA   __zpabi_pass_unions_and_structs__two_xmm_8
-   STY   __zpabi_pass_unions_and_structs__two_xmm_9
-   STY   __zpabi_pass_unions_and_structs__two_xmm_10
-   STY   __zpabi_pass_unions_and_structs__two_xmm_11
-   STY   __zpabi_pass_unions_and_structs__two_xmm_12
-   STA   __zpabi_pass_unions_and_structs__two_xmm_13
+   STA   __zpabi_pass_unions_and_structs__two_xmm_15
    LDA   #$26
    STA   __zpabi_pass_unions_and_structs__two_xmm_14
-   LDA   #$C0
-   STA   __zpabi_pass_unions_and_structs__two_xmm_15
-   TYA
-   STA   __zpabi_pass_unions_and_structs__one_gp_0
-   STY   __zpabi_pass_unions_and_structs__one_gp_1
-   STY   __zpabi_pass_unions_and_structs__one_gp_2
-   STY   __zpabi_pass_unions_and_structs__one_gp_3
-   STY   __zpabi_pass_unions_and_structs__one_gp_4
-   STA   __zpabi_pass_unions_and_structs__one_gp_5
    LDA   #$2A
    STA   __zpabi_pass_unions_and_structs__one_gp_6
-   LDA   #$40
-   STA   __zpabi_pass_unions_and_structs__one_gp_7
    LDA   #$64
    STA   __zpabi_pass_unions_and_structs__i3_0
    LDA   #$78
    STA   __zpabi_pass_unions_and_structs__i4_0
    LDA   #$82
    STA   __zpabi_pass_unions_and_structs__i5_0
-   TYA
+   LDA   #$00
+   STA   __zpabi_pass_unions_and_structs__i2_1
+   STA   __zpabi_pass_unions_and_structs__d1_0
+   STA   __zpabi_pass_unions_and_structs__d1_1
+   STA   __zpabi_pass_unions_and_structs__d1_2
+   STA   __zpabi_pass_unions_and_structs__d1_3
+   STA   __zpabi_pass_unions_and_structs__d1_4
+   STA   __zpabi_pass_unions_and_structs__d1_5
+   STA   __zpabi_pass_unions_and_structs__two_xmm_0
+   STA   __zpabi_pass_unions_and_structs__two_xmm_1
+   STA   __zpabi_pass_unions_and_structs__two_xmm_2
+   STA   __zpabi_pass_unions_and_structs__two_xmm_3
+   STA   __zpabi_pass_unions_and_structs__two_xmm_4
+   STA   __zpabi_pass_unions_and_structs__two_xmm_5
+   STA   __zpabi_pass_unions_and_structs__two_xmm_8
+   STA   __zpabi_pass_unions_and_structs__two_xmm_9
+   STA   __zpabi_pass_unions_and_structs__two_xmm_10
+   STA   __zpabi_pass_unions_and_structs__two_xmm_11
+   STA   __zpabi_pass_unions_and_structs__two_xmm_12
+   STA   __zpabi_pass_unions_and_structs__two_xmm_13
+   STA   __zpabi_pass_unions_and_structs__one_gp_0
+   STA   __zpabi_pass_unions_and_structs__one_gp_1
+   STA   __zpabi_pass_unions_and_structs__one_gp_2
+   STA   __zpabi_pass_unions_and_structs__one_gp_3
+   STA   __zpabi_pass_unions_and_structs__one_gp_4
+   STA   __zpabi_pass_unions_and_structs__one_gp_5
    STA   __zpabi_pass_unions_and_structs__i3_1
    STA   __zpabi_pass_unions_and_structs__i4_1
    STA   __zpabi_pass_unions_and_structs__i5_1
@@ -1518,9 +1511,8 @@ main:
 .if_end@1:
    LDA   #$00
    STA   $CB
-   LDY   #$00
-   STY   $CA
-   STY   $C9
+   STA   $CA
+   STA   $C9
    STA   $C8
    LDA   #$40
    STA   $C7
@@ -1530,10 +1522,10 @@ main:
    STA   $C5
    LDA   #$41
    STA   $C4
-   TYA
+   LDA   #$00
    STA   $CF
-   STY   $CE
-   STY   $CD
+   STA   $CE
+   STA   $CD
    STA   $CC
    LDA   #$DE
    STA   $C3
@@ -1551,7 +1543,7 @@ main:
    SBC   #$00
    STA   SSP+1
    LDA   #$00
-   INY
+   LDY   #$01
    STA   (SSP),Y
    INY
    STA   (SSP),Y
@@ -2243,12 +2235,11 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15
@@ -2287,12 +2278,11 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    LDA   #$40
    STA   HARGS+15
@@ -2712,18 +2702,17 @@ main:
 .if_end@4:
    LDA   #$00
    STA   $CF
-   LDY   #$00
-   STY   $CE
-   STY   $CD
-   STY   $CC
-   STY   $CB
-   STY   $CA
-   STY   $C9
-   STY   $C8
-   STY   $C7
-   STY   $C6
-   STY   $C5
-   STY   $C4
+   STA   $CE
+   STA   $CD
+   STA   $CC
+   STA   $CB
+   STA   $CA
+   STA   $C9
+   STA   $C8
+   STA   $C7
+   STA   $C6
+   STA   $C5
+   STA   $C4
    STA   $C3
    LDA   #$D0
    STA   $C2
@@ -2745,11 +2734,6 @@ main:
    STA   __zpabi_pass_mixed_reg_in_memory__d1_6
    STA   __zpabi_pass_mixed_reg_in_memory__d2_6
    STA   __zpabi_pass_mixed_reg_in_memory__d3_6
-   LDA   #$40
-   STA   __zpabi_pass_mixed_reg_in_memory__d1_7
-   STA   __zpabi_pass_mixed_reg_in_memory__d2_7
-   STA   __zpabi_pass_mixed_reg_in_memory__d3_7
-   STA   __zpabi_pass_mixed_reg_in_memory__d4_7
    LDA   #$33
    STA   __zpabi_pass_mixed_reg_in_memory__d2_0
    STA   __zpabi_pass_mixed_reg_in_memory__d2_1
@@ -2767,6 +2751,31 @@ main:
    STA   __zpabi_pass_mixed_reg_in_memory__d3_4
    LDA   #$D9
    STA   __zpabi_pass_mixed_reg_in_memory__d3_5
+   LDA   #$00
+   STA   __zpabi_pass_mixed_reg_in_memory__d4_0
+   STA   __zpabi_pass_mixed_reg_in_memory__d4_1
+   STA   __zpabi_pass_mixed_reg_in_memory__d4_2
+   STA   __zpabi_pass_mixed_reg_in_memory__d4_3
+   STA   __zpabi_pass_mixed_reg_in_memory__d4_4
+   STA   __zpabi_pass_mixed_reg_in_memory__i1_1
+   STA   __zpabi_pass_mixed_reg_in_memory__i2_1
+   STA   __zpabi_pass_mixed_reg_in_memory__i3_1
+   STA   __zpabi_pass_mixed_reg_in_memory__i4_1
+   STA   __zpabi_pass_mixed_reg_in_memory__i5_1
+   STA   __zpabi_pass_mixed_reg_in_memory__i6_1
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_1
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_2
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_3
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_4
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_5
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_6
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_7
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_8
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_9
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_10
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_11
+   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_12
    LDA   #$20
    STA   __zpabi_pass_mixed_reg_in_memory__d4_5
    LDA   #$5A
@@ -2781,36 +2790,15 @@ main:
    STA   __zpabi_pass_mixed_reg_in_memory__i5_0
    LDA   #$50
    STA   __zpabi_pass_mixed_reg_in_memory__i6_0
-   TYA
-   STA   __zpabi_pass_mixed_reg_in_memory__d4_0
-   STA   __zpabi_pass_mixed_reg_in_memory__d4_1
-   STA   __zpabi_pass_mixed_reg_in_memory__d4_2
-   STA   __zpabi_pass_mixed_reg_in_memory__d4_3
-   STA   __zpabi_pass_mixed_reg_in_memory__d4_4
-   STA   __zpabi_pass_mixed_reg_in_memory__i1_1
-   STA   __zpabi_pass_mixed_reg_in_memory__i2_1
-   STA   __zpabi_pass_mixed_reg_in_memory__i3_1
-   STA   __zpabi_pass_mixed_reg_in_memory__i4_1
-   STA   __zpabi_pass_mixed_reg_in_memory__i5_1
-   STA   __zpabi_pass_mixed_reg_in_memory__i6_1
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_1
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_2
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_3
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_4
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_5
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_6
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_7
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_8
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_9
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_10
-   STY   __zpabi_pass_mixed_reg_in_memory__mixed_regs_11
-   STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_12
    LDA   #$D0
    STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_13
    LDA   #$62
    STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_14
    LDA   #$40
+   STA   __zpabi_pass_mixed_reg_in_memory__d1_7
+   STA   __zpabi_pass_mixed_reg_in_memory__d2_7
+   STA   __zpabi_pass_mixed_reg_in_memory__d3_7
+   STA   __zpabi_pass_mixed_reg_in_memory__d4_7
    STA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_15
    JSR   pass_mixed_reg_in_memory
    STA   $BD
@@ -3287,39 +3275,33 @@ main:
 .if_end@6:
    LDA   #$00
    STA   __zpabi_pass_in_mem_first__mem_0
-   LDY   #$00
-   STY   __zpabi_pass_in_mem_first__mem_1
-   STY   __zpabi_pass_in_mem_first__mem_2
-   STY   __zpabi_pass_in_mem_first__mem_3
+   STA   __zpabi_pass_in_mem_first__mem_1
+   STA   __zpabi_pass_in_mem_first__mem_2
+   STA   __zpabi_pass_in_mem_first__mem_3
    STA   __zpabi_pass_in_mem_first__mem_4
+   STA   __zpabi_pass_in_mem_first__mem_8
+   STA   __zpabi_pass_in_mem_first__mem_9
+   STA   __zpabi_pass_in_mem_first__mem_10
+   STA   __zpabi_pass_in_mem_first__mem_11
+   STA   __zpabi_pass_in_mem_first__mem_12
+   STA   __zpabi_pass_in_mem_first__mem_16
+   STA   __zpabi_pass_in_mem_first__mem_17
+   STA   __zpabi_pass_in_mem_first__mem_18
+   STA   __zpabi_pass_in_mem_first__mem_19
+   STA   __zpabi_pass_in_mem_first__mem_20
+   STA   __zpabi_pass_in_mem_first__mem_21
    LDA   #$80
    STA   __zpabi_pass_in_mem_first__mem_5
    LDA   #$50
    STA   __zpabi_pass_in_mem_first__mem_6
-   LDA   #$40
-   STA   __zpabi_pass_in_mem_first__mem_7
-   TYA
-   STA   __zpabi_pass_in_mem_first__mem_8
-   STY   __zpabi_pass_in_mem_first__mem_9
-   STY   __zpabi_pass_in_mem_first__mem_10
-   STY   __zpabi_pass_in_mem_first__mem_11
-   STA   __zpabi_pass_in_mem_first__mem_12
-   LDA   #$40
-   STA   __zpabi_pass_in_mem_first__mem_13
-   LDY   #$53
-   STY   __zpabi_pass_in_mem_first__mem_14
-   STA   __zpabi_pass_in_mem_first__mem_15
-   LDA   #$00
-   STA   __zpabi_pass_in_mem_first__mem_16
-   LDY   #$00
-   STY   __zpabi_pass_in_mem_first__mem_17
-   STY   __zpabi_pass_in_mem_first__mem_18
-   STY   __zpabi_pass_in_mem_first__mem_19
-   STY   __zpabi_pass_in_mem_first__mem_20
-   STA   __zpabi_pass_in_mem_first__mem_21
+   LDA   #$53
+   STA   __zpabi_pass_in_mem_first__mem_14
    LDA   #$56
    STA   __zpabi_pass_in_mem_first__mem_22
    LDA   #$40
+   STA   __zpabi_pass_in_mem_first__mem_7
+   STA   __zpabi_pass_in_mem_first__mem_13
+   STA   __zpabi_pass_in_mem_first__mem_15
    STA   __zpabi_pass_in_mem_first__mem_23
    LDA   $CF
    STA   __zpabi_pass_in_mem_first__mixed_regs_0

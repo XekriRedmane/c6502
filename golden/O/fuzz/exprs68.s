@@ -170,12 +170,11 @@ ckd9:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    SEC
@@ -224,11 +223,12 @@ ckd9:
    ORA   HARGS+17
    ORA   HARGS+18
    ORA   HARGS+19
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -413,13 +413,12 @@ check:
    DEX
    BNE   .shift_loop@12
 .shift_done@13:
-   LDA   #$00
-   CMP   __zpabi_check__v4_0
+   CPX   __zpabi_check__v4_0
    LDA   #$01
    SBC   __zpabi_check__v4_1
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_2
-   LDA   #$00
+   TXA
    SBC   __zpabi_check__v4_3
    LDA   __local_check__v2
    ADC   #$00
@@ -452,7 +451,7 @@ check:
 .if_end@18:
    LDA   __zpabi_check__v3_0
    BMI   .sx_neg@15
-   LDA   #$00
+   TXA
    BEQ   .sx_done@16
 .sx_neg@15:
    LDA   #$FF

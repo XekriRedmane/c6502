@@ -62,10 +62,6 @@ f3:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -108,18 +104,14 @@ f3:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$64
-   EOR   #$F9
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
+   LDY   #$16
    STA   (FP),Y
    LDY   #$18
    STA   (FP),Y
    LDA   #$9D
-   DEY
+   LDY   #$15
+   STA   (FP),Y
+   LDY   #$17
    STA   (FP),Y
    LDX   #$FF
 
@@ -179,7 +171,6 @@ tail_g:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -241,7 +232,6 @@ tail_p:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -369,10 +359,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@8
-   LDA   #$FF
-.sx_done@8:
    INY
    STA   (FP),Y
    INY
@@ -429,10 +415,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
    INY
    STA   (FP),Y
    INY
@@ -656,10 +638,6 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@21
-   LDA   #$FF
-.sx_done@21:
    INY
    STA   (FP),Y
    INY
@@ -689,8 +667,7 @@ f2:
    STA   HARGS+4
    LDA   #$00
    STA   HARGS+5
-   LDY   #$00
-   STY   HARGS+6
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+8
@@ -826,23 +803,18 @@ f2:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@23
-   LDA   #$FF
-.sx_done@23:
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$60
+   STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$06
    LDY   #$5F
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
 .cond_end@1:
    LDY   #$21
@@ -929,10 +901,6 @@ f2:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@25
-   LDA   #$FF
-.sx_done@25:
    INY
    STA   (FP),Y
    INY
@@ -1213,7 +1181,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@33
-   LDA   #$00
+   TXA
    JMP   .sx_done@34
 .sx_neg@33:
    LDA   #$FF
@@ -1263,7 +1231,7 @@ f1:
    ADC   (FP),Y
    LDY   #$33
    STA   (FP),Y
-   LDA   #$00
+   TXA
    LDY   #$51
    ADC   (FP),Y
    LDY   #$34
@@ -1274,7 +1242,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@35
-   LDA   #$00
+   TXA
    JMP   .sx_done@36
 .sx_neg@35:
    LDA   #$FF
@@ -1332,7 +1300,7 @@ f1:
    STA   (FP),Y
    ORA   #$00
    BMI   .sx_neg@37
-   LDA   #$00
+   TXA
    JMP   .sx_done@38
 .sx_neg@37:
    LDA   #$FF

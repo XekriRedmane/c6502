@@ -92,8 +92,8 @@ main:
    STX   __local_main__2
    LDA   #$00
    STA   __local_main__i_0
+   STA   __local_main__i_1
    LDY   #$00
-   STY   __local_main__i_1
 .main@rot@0:
    LDA   #$00
    CMP   __local_main__i_1

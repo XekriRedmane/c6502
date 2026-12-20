@@ -57,9 +57,9 @@ __local_ckd10__17	EQU	$99
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd10@run2 section=.text local=true zero=false
-; item ckd10@run1 section=.text local=true zero=false
+; item ckd10@run0 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
-; item ckd11@run0 section=.text local=true zero=false
+; item ckd11@run1 section=.text local=true zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -136,10 +136,7 @@ ckd10:
    LDA   __local_ckd10__17
    STA   HARGS
    LDA   #$00
-   STA   HARGS+2
-   LDY   #$00
-   JSR   ckd10@run2
-   STA   HARGS+7
+   JSR   ckd10@run0
    LDA   #$D3
    STA   HARGS+8
    LDA   #$BC
@@ -187,17 +184,17 @@ ckd10:
    LDA   __local_ckd10__1
    ADC   #$00
    STA   HARGS+9
-   JSR   ckd10@run1
+   JSR   ckd10@run2
    STA   HARGS+10
-   JSR   ckd10@run1
+   JSR   ckd10@run2
    STA   HARGS+11
-   JSR   ckd10@run1
+   JSR   ckd10@run2
    STA   HARGS+12
-   JSR   ckd10@run1
+   JSR   ckd10@run2
    STA   HARGS+13
-   JSR   ckd10@run1
+   JSR   ckd10@run2
    STA   HARGS+14
-   JSR   ckd10@run1
+   JSR   ckd10@run2
    STA   HARGS+15
    LDA   __local_ckd10__16
    STA   HARGS
@@ -288,17 +285,19 @@ ckd10:
 ckd10@run2:
    SUBROUTINE
 
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   RTS
-
-ckd10@run1:
-   SUBROUTINE
-
    LDA   #$00
    ADC   #$00
+   RTS
+
+ckd10@run0:
+   SUBROUTINE
+
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    RTS
 
 ckd11:
@@ -308,7 +307,7 @@ ckd11:
    CMP   #$02
    LDA   v3+1
    SBC   #$00
-   JSR   ckd11@run0
+   JSR   ckd11@run1
    BVC   .cmp_novf@9
    EOR   #$80
 .cmp_novf@9:
@@ -346,7 +345,7 @@ ckd11:
 .or_true@6:
    JMP   ckd8@tail0
 
-ckd11@run0:
+ckd11@run1:
    SUBROUTINE
 
    LDA   v3+2
@@ -400,7 +399,7 @@ check:
    SEC
    LDA   v3+1
    SBC   #$80
-   JSR   ckd11@run0
+   JSR   ckd11@run1
    BVC   .cmp_novf@14
    EOR   #$80
 .cmp_novf@14:
@@ -602,20 +601,20 @@ check:
    BNE   .shift_loop@18
    LDA   __local_check__r_0
    BMI   .sx_neg@20
-   LDA   #$00
+   TXA
    BEQ   .sx_done@21
 .sx_neg@20:
    LDA   #$FF
 .sx_done@21:
    TAY
-   TAX
+   PHA
    LDA   __local_check__r_1
    CMP   v3
    LDA   __local_check__r_0
    SBC   v3+1
    TYA
    SBC   v3+2
-   TXA
+   PLA
    SBC   v3+3
    BVC   .jcmp_novf@22
    EOR   #$80
@@ -627,7 +626,7 @@ check:
 .if_end@16:
    LDA   v3+3
    BMI   .sx_neg@23
-   LDA   #$00
+   TXA
    BEQ   .sx_done@24
 .sx_neg@23:
    LDA   #$FF
@@ -636,7 +635,7 @@ check:
    STA   __local_check__r_2
    AND   #$7F
    STA   __local_check__r_3
-   LDA   #$00
+   TXA
    CMP   __local_check__r_3
    BNE   .thread@0
    CMP   __local_check__r_2
@@ -653,28 +652,25 @@ check:
    CMP   v3
    BEQ   .cmp_true@25
 .thread@0:
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@26
 .cmp_true@25:
    LDA   #$01
 .cmp_end@26:
    STA   HARGS+8
-   LDA   #$00
+   TXA
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   AND   #$07
    STA   HARGS+14
-   LDY   #$02
-   STY   HARGS
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   JSR   ckd10@run2
-   STY   HARGS+7
+   JSR   ckd10@run0
    STA   HARGS+15
+   LDA   #$02
+   STA   HARGS
    JSR   mul64
    LDA   HARGS+22
    AND   #$07
@@ -730,7 +726,6 @@ check:
    ORA   #$80
    STA   __local_check__fail_0
 .if_end@19:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

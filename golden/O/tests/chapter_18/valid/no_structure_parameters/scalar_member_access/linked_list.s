@@ -73,8 +73,8 @@ array_to_list:
    STX   __local_array_to_list__4
    LDA   #$01
    STA   __local_array_to_list__i_0
-   LDY   #$00
-   STY   __local_array_to_list__i_1
+   LDA   #$00
+   STA   __local_array_to_list__i_1
 .loop@0_start:
    LDA   __local_array_to_list__i_0
    CMP   __zpabi_array_to_list__count_0
@@ -83,12 +83,7 @@ array_to_list:
    BVC   .jcmp_novf@0
    EOR   #$80
 .jcmp_novf@0:
-   BMI   .array_to_list@reach@0
-.loop@0_break:
-   LDX   __local_array_to_list__6
-   LDA   __local_array_to_list__5
-   RTS
-.array_to_list@reach@0:
+   BPL   .loop@0_break
    JSR   array_to_list@run0
    LDY   #$02
    STA   (__local_array_to_list__current),Y
@@ -98,11 +93,8 @@ array_to_list:
    DEY
    LDA   (__local_array_to_list__current),Y
    STA   __local_array_to_list__0
-   INY
-   LDA   (__local_array_to_list__current),Y
-   STA   __local_array_to_list__1
+   STX   __local_array_to_list__1
    LDA   #$00
-   DEY
    STA   (__local_array_to_list__0),Y
    INY
    STA   (__local_array_to_list__0),Y
@@ -141,6 +133,10 @@ array_to_list:
    LDA   __local_array_to_list__0
    STA   __local_array_to_list__current
    JMP   .loop@0_start
+.loop@0_break:
+   LDX   __local_array_to_list__6
+   LDA   __local_array_to_list__5
+   RTS
 
 array_to_list@run0:
    SUBROUTINE
@@ -160,15 +156,16 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$08
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   DEY
-   STY   __local_main__arr+4
+   LDA   #$08
+   STA   __local_main__arr+2
+   LDA   #$07
+   STA   __local_main__arr+4
+   LDA   #$00
    STA   __local_main__arr+5
-   DEY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
+   LDA   #$06
+   STA   __local_main__arr+6
    LDA   #$04
    STA   __zpabi_array_to_list__count_0
    LDA   #$00

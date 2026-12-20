@@ -99,7 +99,10 @@ fin0:
    LDA   g2
    JSR   fin0@run0
    LDA   g3
-   JSR   fin0@run0
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   JSR   mix
    LDA   z4+1
    BMI   .sx_neg@0
    LDA   #$00
@@ -301,9 +304,9 @@ f8:
 .case@3:
    LDA   #$00
    STA   __local_f8__i13
-   CLC
 .f8@rot@0:
    LDA   #$00
+   ASL
    ADC   g1
    TAY
    LDA   #$00
@@ -573,7 +576,7 @@ main:
    BNE   .shift_loop@16
    LDA   __zpabi_mix__v_1
    BMI   .sx_neg@18
-   LDA   #$00
+   TXA
    BEQ   .sx_done@19
 .sx_neg@18:
    LDA   #$FF

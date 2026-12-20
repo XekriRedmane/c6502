@@ -303,7 +303,7 @@ f5:
    LDA   #$00
    INY
    STA   (SSP),Y
-   LDA   $80
+   TXA
    INY
    STA   (SSP),Y
    LDA   #$00
@@ -422,19 +422,14 @@ f3:
    LDA   $88
    INY
    STA   (SSP),Y
-   LDA   $87
    INY
    STA   (SSP),Y
-   LDA   $86
    INY
    STA   (SSP),Y
-   LDA   $85
    INY
    STA   (SSP),Y
-   LDA   $84
    INY
    STA   (SSP),Y
-   LDA   $83
    INY
    STA   (SSP),Y
    LDA   #$00

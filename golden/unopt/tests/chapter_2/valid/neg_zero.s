@@ -30,12 +30,10 @@ main:
    SBC   #$00
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA

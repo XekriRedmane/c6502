@@ -36,16 +36,12 @@ test_copy_to_pointer:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDA   #$EC
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
-   LDY   #$05
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$EC
+   LDY   #$03
    STA   (FP),Y
    CLC
    LDA   FP
@@ -112,12 +108,12 @@ test_copy_to_pointer:
    STA   (FP),Y
    LDY   #$14
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$11
    LDA   (FP),Y
    LDY   #$13
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDY   #$07
    LDA   (FP),Y
    LDY   #$00
@@ -167,16 +163,12 @@ test_copy_to_pointer:
    STA   (FP),Y
    LDY   #$1C
    STA   (FP),Y
-   LDA   #$EC
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@2
-   LDA   #$00
-.sx_neg@2:
-   LDY   #$1D
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$EC
+   LDY   #$1B
    STA   (FP),Y
    LDY   #$18
    LDA   (FP),Y
@@ -249,7 +241,6 @@ test_copy_to_pointer:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -305,7 +296,6 @@ test_copy_to_pointer:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$30
    STA   (FP),Y
    INY
@@ -363,7 +353,6 @@ test_copy_to_pointer:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -421,7 +410,6 @@ test_copy_to_pointer:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$42
    STA   (FP),Y
    INY
@@ -809,9 +797,7 @@ test_copy_from_pointer:
    BNE   .cmp_true@16
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@16
-   LDA   #$00
-   JMP   .cmp_end@17
+   BEQ   .cmp_end@17
 .cmp_true@16:
    LDA   #$01
 .cmp_end@17:
@@ -822,9 +808,9 @@ test_copy_from_pointer:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@1
+   BEQ   .lb_skip@0
    JMP   .or_true@11
-.lb_skip@1:
+.lb_skip@0:
    CLC
    LDA   FP
    ADC   #$2B
@@ -905,9 +891,7 @@ test_copy_from_pointer:
    BNE   .cmp_true@19
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
+   BEQ   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
 .cmp_end@20:
@@ -919,7 +903,6 @@ test_copy_from_pointer:
    DEY
    LDA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    LDY   #$4F
    STA   (FP),Y
    INY
@@ -935,9 +918,7 @@ test_copy_from_pointer:
 .or_end@12:
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@0
-   JMP   .or_true@9
-.lb_skip@0:
+   BNE   .or_true@9
    CLC
    LDA   FP
    ADC   #$2B
@@ -981,35 +962,13 @@ test_copy_from_pointer:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$80
-   BNE   .cmp_true@22
-   CMP   #$00
-   BNE   .cmp_true@22
-   LDY   #$58
-   LDA   (FP),Y
-   BNE   .cmp_true@22
-   DEY
-   LDA   (FP),Y
-   CMP   #$02
-   BNE   .cmp_true@22
-   LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   CLC
    LDA   #$01
-.cmp_end@23:
-   LDY   #$5B
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .or_true@9
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   JMP   .or_end@10
 .or_true@9:
    LDA   #$01
    LDY   #$5D
@@ -1017,7 +976,6 @@ test_copy_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-.or_end@10:
    LDX   #$00
 
    ; epilogue
@@ -1934,9 +1892,9 @@ test_copy_array_members:
    LDA   (FP),Y
    INY
    ORA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .or_true@16
-.lb_skip@3:
+.lb_skip@2:
    CLC
    LDA   FP
    ADC   #$01
@@ -2008,7 +1966,6 @@ test_copy_array_members:
    INY
    ORA   (FP),Y
    BNE   .or_true@16
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -2024,9 +1981,9 @@ test_copy_array_members:
 .or_end@17:
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@2
+   BEQ   .lb_skip@1
    JMP   .or_true@14
-.lb_skip@2:
+.lb_skip@1:
    CLC
    LDA   FP
    ADC   #$01
@@ -2098,7 +2055,6 @@ test_copy_array_members:
    INY
    ORA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -2497,7 +2453,6 @@ main:
    RTS
 .if_end@23:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

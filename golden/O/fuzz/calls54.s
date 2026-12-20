@@ -59,7 +59,6 @@ __local_f3__p0_0	EQU	$B1
 ; call rec -> rec saved
 ; item rec section=.text local=false zero=false
 ; item f3 section=.text local=true zero=false
-; item f3@run0 section=.text local=true zero=false
 ; item f2 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -317,7 +316,7 @@ f3:
    SBC   __local_f3__2
    LDA   __local_f3__1
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    STA   __local_f3__2
    LDA   g1
@@ -338,16 +337,13 @@ f3:
    LDA   __local_f3__p0_1
    STA   HARGS+3
    LDA   __local_f3__2
-   JSR   f3@run0
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   JSR   sdivmod16
    LDA   HARGS+6
    ORA   HARGS+7
-   BNE   .or_true@1
-   CLC
-   PLA
-   TAY
-   PLA
-   TAX
-   RTS
+   BEQ   .or_end@2
 .or_true@1:
    SEC
    PLA
@@ -355,14 +351,13 @@ f3:
    PLA
    TAX
    RTS
-
-f3@run0:
-   SUBROUTINE
-
-   STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   JMP   sdivmod16
+.or_end@2:
+   CLC
+   PLA
+   TAY
+   PLA
+   TAX
+   RTS
 
 f2:
    SUBROUTINE
@@ -383,10 +378,10 @@ f2:
    BNE   .shift_loop@8
 .shift_done@9:
    SEC
-   LDA   #$00
+   TXA
    SBC   __local_f2__p2
    STA   __local_f2__3
-   LDA   #$00
+   TXA
    SBC   __local_f2__0
    STA   __local_f2__2
    LDY   #$01
@@ -466,7 +461,6 @@ f0:
    JSR   udivmod32
    LDA   __local_f0__p0
    BEQ   .or_end@10
-.or_true@9:
    LDA   #$01
 .or_end@10:
    AND   HARGS+8
@@ -509,7 +503,7 @@ f0:
    STA   (__zpabi_f0__pp_0),Y
    LDA   __zpabi_f0__p1_0
    BMI   .sx_neg@12
-   LDA   #$00
+   TXA
    BEQ   .sx_done@13
 .sx_neg@12:
    LDA   #$FF
@@ -521,7 +515,9 @@ f0:
    TYA
    STA   HARGS+3
    LDA   __local_f0__5
-   JSR   f3@run0
+   STA   HARGS
+   STX   HARGS+1
+   JSR   sdivmod16
    LDA   __zpabi_f0__py
    CLC
    ADC   HARGS+6
@@ -559,6 +555,7 @@ f0:
    ORA   g1+1
    BEQ   .and_false@13
    LDA   #$01
+   BNE   .and_end@14
 .and_false@13:
 .and_end@14:
    STA   __local_f0__2

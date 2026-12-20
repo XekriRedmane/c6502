@@ -42,22 +42,18 @@ main:
    INY
    STA   (FP),Y
    LDA   #$01
-   CMP   #$01
-   BEQ   .cmp_true@3
-   LDA   #$00
-.cmp_true@3:
+   SEC
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+3
    LDA   #$01
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$02
-   STY   HARGS+2
-   STA   HARGS+3
+   LDA   #$02
+   STA   HARGS+2
    JSR   mul16
    LDA   HARGS+4
    LDY   #$07

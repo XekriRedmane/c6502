@@ -113,6 +113,8 @@ main:
    SEC
    SEC
    SEC
+   SEC
+   SEC
    LDA   #$01
    LDY   #$0B
    STA   (FP),Y
@@ -147,7 +149,6 @@ main:
    RTS
 .if_end@0:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

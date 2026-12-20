@@ -26,45 +26,10 @@ target:
    STA   FP+1
 
    LDA   #$00
-   BEQ   .and_false@0
-   SEC
-   LDA   SSP
-   SBC   #$02
-   STA   SSP
-   LDA   SSP+1
-   SBC   #$00
-   STA   SSP+1
-   LDA   #$61
-   LDY   #$01
-   STA   (SSP),Y
-   LDA   #$00
-   INY
-   STA   (SSP),Y
-   JSR   putchar
-   LDY   #$01
-   STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BEQ   .and_false@0
-   LDA   #$01
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .and_end@1
-.and_false@0:
-   LDA   #$00
    LDY   #$03
    STA   (FP),Y
    INY
    STA   (FP),Y
-.and_end@1:
    TAX
 
    ; epilogue
@@ -119,7 +84,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

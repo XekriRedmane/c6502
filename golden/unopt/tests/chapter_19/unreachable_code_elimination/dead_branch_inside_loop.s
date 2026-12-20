@@ -29,8 +29,7 @@ callee:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4
@@ -123,10 +122,20 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$0A
+   STA   (FP),Y
    INY
    STA   (FP),Y
    INY
@@ -140,10 +149,10 @@ target:
    INY
    STA   (FP),Y
    LDA   #$69
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$11
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -159,25 +168,6 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -201,10 +191,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    INY
@@ -257,68 +243,6 @@ target:
    BNE   .lb_skip@0
    JMP   .loop@0_break
 .lb_skip@0:
-   LDA   #$00
-   BEQ   .if_end@0
-   JSR   callee
-   LDA   HARGS+16
-   LDY   #$2B
-   STA   (FP),Y
-   LDA   HARGS+17
-   INY
-   STA   (FP),Y
-   LDA   HARGS+18
-   INY
-   STA   (FP),Y
-   LDA   HARGS+19
-   INY
-   STA   (FP),Y
-   LDA   HARGS+20
-   INY
-   STA   (FP),Y
-   LDA   HARGS+21
-   INY
-   STA   (FP),Y
-   LDA   HARGS+22
-   INY
-   STA   (FP),Y
-   LDA   HARGS+23
-   INY
-   STA   (FP),Y
-   LDY   #$2B
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-   INY
-   LDA   (FP),Y
-
-   ; epilogue
-   CLC
-   LDA   FP
-   ADC   #$4C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$4B
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   RTS
-.if_end@0:
    LDY   #$09
    LDA   (FP),Y
    SEC
@@ -406,10 +330,6 @@ target:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
    INY
    STA   (FP),Y
    INY
@@ -601,13 +521,7 @@ main:
    LDA   #$13
    DEY
    STA   (FP),Y
-   LDA   #$ED
-   BMI   .sx_neg@11
-   LDA   #$00
-   JMP   .sx_done@12
-.sx_neg@11:
    LDA   #$FF
-.sx_done@12:
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -671,10 +585,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
    INY
    STA   (FP),Y
    INY
@@ -687,9 +597,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$01
-   STA   HARGS+16
-   LDA   #$00
    STA   HARGS+17
    STA   HARGS+18
    STA   HARGS+19
@@ -697,6 +604,8 @@ main:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
+   LDA   #$01
+   STA   HARGS+16
 
    ; epilogue
    CLC
@@ -716,15 +625,10 @@ main:
    STA   FP
    RTS
 .if_end@1:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    INY
@@ -737,7 +641,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
    STA   HARGS+16
    STA   HARGS+17
    STA   HARGS+18

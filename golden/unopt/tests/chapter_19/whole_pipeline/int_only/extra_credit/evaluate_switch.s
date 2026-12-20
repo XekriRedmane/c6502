@@ -46,13 +46,12 @@ target:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$06
+   INY
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    LDA   #$0A
-   LDY   #$07
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -61,7 +60,6 @@ target:
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$0A
@@ -78,14 +76,8 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$0A
-   CMP   #$0A
-   BEQ   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   SEC
    LDA   #$01
-.cmp_end@5:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -95,7 +87,7 @@ target:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDX   #$00
+   TAX
 
    ; epilogue
    PHA
@@ -149,7 +141,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

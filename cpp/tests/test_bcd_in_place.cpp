@@ -61,16 +61,22 @@ TEST_CASE("bcd_in_place keeps a branch on the carry after the chain") {
   CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(want));
 }
 
+TEST_CASE("bcd_in_place loads the memory again for a branch on Z") {
+  // N and Z after a decimal ADC come from the binary sum on the NMOS
+  // 6502, and the LDA of the slot set them from the decimal one, as the
+  // LDA of cnt,X after the chain does.
+  const auto in = function(R"(
+    DecimalArith(false [Data("m" 0)] [Imm(1)] [Data("__local_f__1" 0)])
+    Mov(Data("__local_f__1" 0) Reg(A) false) Mov(Reg(A) IndexedData("cnt" 0 X) false)
+    Branch(EQ ".e") Call("g" [] [] None) Label(".e") Return(false false false false))");
+  const auto want = function(R"(
+    DecimalArith(false [Data("m" 0)] [Imm(1)] [IndexedData("cnt" 0 X)])
+    Mov(IndexedData("cnt" 0 X) Reg(A) false)
+    Branch(EQ ".e") Call("g" [] [] None) Label(".e") Return(false false false false))");
+  CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(want));
+}
+
 TEST_CASE("bcd_in_place leaves the slots it can't fold") {
-  SUBCASE("a branch on Z reads the flags the reload set") {
-    // N and Z after a decimal ADC come from the binary sum on the NMOS
-    // 6502, and the LDA of the slot sets them from the decimal one.
-    const auto in = function(R"(
-      DecimalArith(false [Data("m" 0)] [Imm(1)] [Data("__local_f__1" 0)])
-      Mov(Data("__local_f__1" 0) Reg(A) false) Mov(Reg(A) IndexedData("cnt" 0 X) false)
-      Branch(EQ ".e") Call("g" [] [] None) Label(".e") Return(false false false false))");
-    CHECK(dump(apply_bcd_in_place(in, kCtx, kNoSlots)) == dump(in));
-  }
   SUBCASE("the loaded slot is read again") {
     const auto in = function(R"(
       Mov(IndexedData("cnt" 0 X) Reg(A) false) Mov(Reg(A) Data("__local_f__0" 0) false)

@@ -685,8 +685,7 @@ f0:
    STA   $84
    LDA   $87
    STA   __zpabi_f1__p1_0
-   LDA   $86
-   STA   __zpabi_f1__p1_1
+   STX   __zpabi_f1__p1_1
    LDA   $85
    STA   __zpabi_f1__p1_2
    LDA   $84

@@ -283,23 +283,23 @@ check:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+2
+   STA   HARGS+3
+   AND   #$7F
    STA   HARGS+4
    LDA   v2
    AND   v1
    STA   HARGS+8
-   TYA
+   LDA   #$00
    AND   v1+1
    STA   HARGS+9
-   TYA
+   LDA   #$00
    AND   v1+2
    STA   HARGS+10
-   TYA
+   LDA   #$00
    AND   v1+3
    STA   HARGS+11
-   TYA
+   LDA   #$00
    STA   HARGS+12
    STA   HARGS+5
    STA   HARGS+6
@@ -328,14 +328,18 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@20:
-   CLC
+   SEC
    LDA   #$00
+   SBC   #$80
+   LDA   #$00
+   SBC   #$00
+   LDA   #$00
+   ROL
    ROL
    TAX
    LDA   #$02
    CPX   #$00
 .if_end@21:
-   LDX   #$00
    LDA   __local_check__fail_0
    RTS
 

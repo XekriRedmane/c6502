@@ -226,8 +226,8 @@ f2:
    LDA   #$00
    ROL
    STA   __local_f2__12
-   SEC
    LDA   #$00
+   SEC
    SBC   g0
    EOR   #$FF
    SEC
@@ -406,7 +406,6 @@ f1:
    BEQ   .and_false@0
    LDA   #$01
 .and_false@0:
-.and_end@1:
    JSR   sfwd
    DC.B  $48, $45, $4C, $4C, $4F, $00
    JSR   f2

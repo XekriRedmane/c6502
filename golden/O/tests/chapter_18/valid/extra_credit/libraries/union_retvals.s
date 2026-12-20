@@ -786,8 +786,8 @@ return_one_double:
 
    STA   __local_return_one_double__0
    STX   __local_return_one_double__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_one_double__0),Y
    INY
    STA   (__local_return_one_double__0),Y
@@ -813,8 +813,8 @@ return_one_int_nested:
 
    STA   __local_return_one_int_nested__0
    STX   __local_return_one_int_nested__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_one_int_nested__0),Y
    INY
    STA   (__local_return_one_int_nested__0),Y
@@ -841,8 +841,8 @@ return_has_dbl_struct:
 
    STA   __local_return_has_dbl_struct__0
    STX   __local_return_has_dbl_struct__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_has_dbl_struct__0),Y
    INY
    STA   (__local_return_has_dbl_struct__0),Y
@@ -969,8 +969,8 @@ return_xmm_and_gp:
 
    STA   __local_return_xmm_and_gp__0
    STX   __local_return_xmm_and_gp__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_xmm_and_gp__0),Y
    INY
    STA   (__local_return_xmm_and_gp__0),Y

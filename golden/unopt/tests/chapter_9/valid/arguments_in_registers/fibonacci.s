@@ -54,10 +54,7 @@ fib:
    BEQ   .cmp_true@3
 .thread@1:
    LDA   #$00
-   JMP   .cmp_end@4
 .cmp_true@3:
-   LDA   #$01
-.cmp_end@4:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -66,7 +63,6 @@ fib:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY

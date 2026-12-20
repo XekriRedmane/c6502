@@ -477,10 +477,7 @@ tune_player:
    CMP   #$01
    BEQ   .cmp_true@2
    LDA   #$00
-   JMP   .cmp_end@3
 .cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
    LDY   #$0F
    STA   (FP),Y
    LDA   #$00
@@ -1075,7 +1072,6 @@ tune_player:
    STA   TUNE_PC+1
    JMP   .loop@6_start
 .if_end@9:
-   LDA   #$00
    LDY   #$62
    STA   (FP),Y
    STA   TUNE_LOOP_CTR

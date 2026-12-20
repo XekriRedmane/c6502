@@ -692,7 +692,6 @@ f0:
    BEQ   .and_false@2
    LDA   #$01
 .and_false@2:
-.and_end@3:
    CLC
    ADC   $83
    STA   $81
@@ -825,7 +824,6 @@ f0:
    LDA   $81
    INY
    STA   (SSP),Y
-   LDA   $80
    INY
    STA   (SSP),Y
    LDA   $C5

@@ -61,10 +61,7 @@ target:
    CMP   #$01
    BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -112,8 +109,8 @@ target:
 .case@1:
    LDA   #$01
    STA   globvar
-   LDY   #$00
-   STY   globvar+1
+   LDA   #$00
+   STA   globvar+1
 .case@2:
    LDA   globvar
    CLC
@@ -233,14 +230,12 @@ main:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@6
-   DEY
    LDA   (FP),Y
    CMP   #$03
    BNE   .cmp_true@6
-   LDA   #$00
+   TXA
    JMP   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -326,7 +321,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

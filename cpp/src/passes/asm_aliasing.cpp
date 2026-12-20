@@ -21,8 +21,13 @@
 //     the linker resolves, and `ZP(addr, off)` gives the address. Only
 //     the register allocator makes ZP operands, for slots in the pool,
 //     and the runtime's symbols are named as Data, never as ZP.
-//   * Data and Data alias when they have the same name and offset, and
-//     two different names with offsets 0 don't. With an offset on
+//   * Data and Data alias when they have the same name and offset. When
+//     the options give `zp_slot_symbols`, two names of the runtime's
+//     zero-page bytes or of the compiler's slots that the layout or
+//     `zp_slot_symbols` give addresses alias when the addresses are
+//     equal, since the zero-page plan gives the slots of two functions
+//     that never run at once the same bytes. Otherwise two different
+//     names with offsets 0 don't alias. With an offset on
 //     either, two parameter slots of one function alias when their
 //     addresses are equal or not known, since the bytes of a zp_abi
 //     parameter each have a symbol of their own and an access through
@@ -218,8 +223,22 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
   const auto* da = as<ir::Data>(a);
   const auto* db = as<ir::Data>(b);
   if (da != nullptr && db != nullptr) {
-    if (da->name == db->name || (da->offset == 0 && db->offset == 0)) {
-      return da->name == db->name && da->offset == db->offset;
+    if (da->name == db->name) {
+      return da->offset == db->offset;
+    }
+    // The zero-page plan gives the slots of two functions that never run
+    // at once the same bytes, and `slot_coalescing` gives a temporary a
+    // byte of another slot, so two names may share a byte.
+    if (options.zp_slot_symbols != nullptr && is_zp_symbol(da->name) && is_zp_symbol(db->name)) {
+      const std::optional<asdl::Int> addr_a = zp_address(*da, ctx, options.zp_slot_symbols);
+      const std::optional<asdl::Int> addr_b = addr_a ? zp_address(*db, ctx, options.zp_slot_symbols)
+                                                     : std::nullopt;
+      if (addr_a && addr_b) {
+        return *addr_a == *addr_b;
+      }
+    }
+    if (da->offset == 0 && db->offset == 0) {
+      return false;
     }
     return zp_bytes_alias(*da, *db, ctx, options.zp_slot_symbols);
   }

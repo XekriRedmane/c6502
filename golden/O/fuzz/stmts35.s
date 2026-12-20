@@ -48,9 +48,6 @@ __local_main__7	EQU	$A9
 __local_main__l31	EQU	$AA
 __local_main__l29	EQU	$AE
 __local_main__l32	EQU	$AF
-__local_f24__8	EQU	$B9
-__local_f24__9	EQU	$BA
-__local_f24__10	EQU	$BB
 __local_f24__11	EQU	$BC
 __local_f24__12	EQU	$BD
 __local_f24__13	EQU	$BE
@@ -94,17 +91,18 @@ __local_mix__2	EQU	$E0
 ; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
 ; item fin1 section=.text local=false zero=false
+; item fin1@run8 section=.text local=true zero=false
 ; item fin1@run7 section=.text local=true zero=false
-; item fin1@run6 section=.text local=true zero=false
 ; item fin1@run1 section=.text local=true zero=false into=fin0@run0
 ; item fin0@run0 section=.text local=true zero=false
 ; item f16 section=.text local=false zero=false
 ; item f16@run5 section=.text local=true zero=false
 ; item f24 section=.text local=false zero=false
+; item f24@run6 section=.text local=true zero=false
 ; item f24@run4 section=.text local=true zero=false
 ; item f24@run2 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run8 section=.text local=true zero=false
+; item main@run9 section=.text local=true zero=false
 ; item main@run3 section=.text local=true zero=false into=f7
 ; item f7 section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
@@ -194,9 +192,9 @@ fin1:
    STA   __zpabi_mix__v_2
    LDA   ga3+11
    JSR   fin0@run0
-   JSR   fin1@run6
-   STA   __zpabi_mix__v_1
    JSR   fin1@run7
+   STA   __zpabi_mix__v_1
+   JSR   fin1@run8
    JSR   fin0@run0
    LDA   gs4+1
    JSR   fin1@run1
@@ -210,7 +208,7 @@ fin1:
    STA   __zpabi_mix__v_3
    JMP   mix
 
-fin1@run7:
+fin1@run8:
    SUBROUTINE
 
    LDA   ga3+14
@@ -218,7 +216,7 @@ fin1@run7:
    LDA   ga3+15
    RTS
 
-fin1@run6:
+fin1@run7:
    SUBROUTINE
 
    LDA   ga3+12
@@ -306,10 +304,9 @@ f16:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   LDY   #$00
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
    STA   HARGS+21
    RTS
 .f16@reach@0:
@@ -410,9 +407,6 @@ f24:
    LDA   #$FF
 .sx_done@7:
    STA   __local_f24__11
-   STA   __local_f24__10
-   STA   __local_f24__9
-   STA   __local_f24__8
    LDX   #$03
 .f24@reroll@0:
    LDA   gs4+2,X
@@ -433,12 +427,7 @@ f24:
    STA   __zpabi_f16__p17_1
    LDA   __local_f24__11
    STA   __zpabi_f16__p17_2
-   LDA   __local_f24__10
-   STA   __zpabi_f16__p17_3
-   LDA   __local_f24__9
-   STA   __zpabi_f16__p17_4
-   LDA   __local_f24__8
-   STA   __zpabi_f16__p17_5
+   JSR   f24@run6
    LDA   #$80
    STA   __zpabi_f16__p18_0
    LDA   #$00
@@ -478,6 +467,14 @@ f24:
    JSR   f16
    JSR   f24@run2
    LDA   #$FE
+   RTS
+
+f24@run6:
+   SUBROUTINE
+
+   STA   __zpabi_f16__p17_3
+   STA   __zpabi_f16__p17_4
+   STA   __zpabi_f16__p17_5
    RTS
 
 f24@run4:
@@ -570,12 +567,10 @@ main:
    STA   __zpabi_f16__p17_1
    LDA   #$00
    STA   __zpabi_f16__p17_2
-   STA   __zpabi_f16__p17_3
-   STA   __zpabi_f16__p17_4
-   STA   __zpabi_f16__p17_5
+   JSR   f24@run6
    LDA   __local_main__2
    STA   __zpabi_f16__p18_0
-   JSR   main@run8
+   JSR   main@run9
    LDY   #$FF
    JSR   f16
    LDA   HARGS+16
@@ -619,16 +614,14 @@ main:
    STA   __zpabi_f16__p17_0
    STA   __zpabi_f16__p17_1
    STA   __zpabi_f16__p17_2
-   STA   __zpabi_f16__p17_3
-   STA   __zpabi_f16__p17_4
-   STA   __zpabi_f16__p17_5
+   JSR   f24@run6
    LDA   __local_main__l29
    STA   __zpabi_f16__p18_0
    LDA   #$00
    STA   __zpabi_f16__p18_1
    STA   __zpabi_f16__p18_2
    STA   __zpabi_f16__p18_3
-   JSR   main@run8
+   JSR   main@run9
    JSR   f16
    JSR   f24@run2
    LDA   gs4+1
@@ -698,7 +691,7 @@ main:
    LDA   acc
    RTS
 
-main@run8:
+main@run9:
    SUBROUTINE
 
    LDA   #<__local_main__l29
@@ -718,9 +711,9 @@ main@run3:
 f7:
    SUBROUTINE
 
-   JSR   fin1@run6
-   STA   __local_f7__w13
    JSR   fin1@run7
+   STA   __local_f7__w13
+   JSR   fin1@run8
    STA   __zpabi_mix__v_3
    LDA   __zpabi_mix__v_0
    SEC
@@ -741,10 +734,10 @@ f7:
    LDA   #$00
    STA   __local_f7__w13
 .loop@4_start:
-   LDA   #$FE
-   STA   g1
    LDA   #$00
    STA   g1+1
+   LDA   #$FE
+   STA   g1
    LDA   gs4+1
    ASL
    CLC
@@ -786,12 +779,11 @@ f7:
    DEC   __local_f7__i14
    JMP   .loop@5_start
 .loop@5_break:
-   LDA   #$FF
-   STA   HARGS+8
-   LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
+   LDA   #$FF
+   STA   HARGS+8
    RTS
 .sx_neg@2:
    LDA   #$FF

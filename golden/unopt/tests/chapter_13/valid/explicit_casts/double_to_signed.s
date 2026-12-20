@@ -323,8 +323,7 @@ main:
    LDA   #$59
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    SEC
@@ -379,11 +378,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$16
-   LDA   (FP),Y
-   CMP   #$FF
+   CPX   #$FF
    BNE   .cmp_true@3
-   DEY
+   LDY   #$15
    LDA   (FP),Y
    CMP   #$9C
    BNE   .cmp_true@3
@@ -428,7 +425,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

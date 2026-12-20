@@ -829,7 +829,6 @@ f0:
 .thread@1:
    LDA   #$00
 .cmp_true@37:
-.cmp_end@38:
    STA   __local_f0__1
    LDY   #$00
    LDA   (__local_f0__pp),Y
@@ -860,6 +859,7 @@ f0:
    LDA   __local_f0__1
    BEQ   .and_false@2
    LDA   #$01
+   BNE   .and_end@3
 .and_false@2:
 .and_end@3:
    STA   __local_f0__1
@@ -883,9 +883,9 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$03
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$03
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+6
    LDY   HARGS+7

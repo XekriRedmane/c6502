@@ -80,9 +80,27 @@ TEST_CASE("loop_constant_a leaves a loop whose transfer's A is read") {
   Instrs loop = clear_loop();
   insert_at(loop, 6, {mov(kA, ir::Data{.name = "out"})});
   CHECK(run(loop) == loop);
-  // With the store after the loop, the TYA's A is read there.
+  // In a loop that stores 1, the TYA leaves 0 in A for the store after
+  // the loop, where a hoisted `LDA #1` would leave 1.
   loop = clear_loop({mov(kA, ir::Data{.name = "out"})});
+  std::get<ir::Mov>(loop[3]).src = imm(1);
   CHECK(run(loop) == loop);
+}
+
+TEST_CASE("loop_constant_a moves the load out of a loop whose transfer leaves the constant for a read after it") {
+  // The BNE falls through when Y is 0, so the TYA leaves 0 in A for the
+  // store after the loop, which the hoisted `LDA #0` leaves there too.
+  CHECK(run(clear_loop({mov(kA, ir::Data{.name = "out"})})) ==
+        Instrs{
+            mov(imm(20), kY),
+            mov(imm(0), kA),
+            ir::Label{.name = ".clear"},
+            ir::Dec{.dst = kY},
+            mov(kA, ir::IndexedData{.name = "v", .offset = 0, .index = ir::Y{}}),
+            ir::Branch{.cond = ir::NE{}, .target = ".clear"},
+            mov(kA, ir::Data{.name = "out"}),
+            ir::Return{},
+        });
 }
 
 TEST_CASE("loop_constant_a leaves a loop with two constants") {

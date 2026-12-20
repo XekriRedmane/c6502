@@ -74,7 +74,6 @@ main:
    CMP   #$04
    BEQ   .if_end@1
 .jcmp_skip@1:
-   LDX   #$00
    LDA   #$02
    RTS
 .if_end@1:
@@ -84,11 +83,9 @@ main:
    CMP   #$02
    BEQ   .if_end@2
 .jcmp_skip@2:
-   LDX   #$00
    LDA   #$03
    RTS
 .if_end@2:
-   LDX   #$00
    TXA
    RTS
 

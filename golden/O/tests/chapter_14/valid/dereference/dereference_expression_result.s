@@ -66,8 +66,8 @@ main:
 .cond_else@1:
    LDA   #<__local_main__val
    STA   __local_main__2
-   LDY   #>__local_main__val
-   STY   __local_main__3
+   LDA   #>__local_main__val
+   STA   __local_main__3
 .cond_end@2:
    LDY   #$00
    LDA   (__local_main__2),Y

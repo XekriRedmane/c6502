@@ -34,7 +34,6 @@ return_struct:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #<on_page_boundary
@@ -454,20 +453,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@1
-   LDY   #$2A
-   LDA   (FP),Y
-   LDY   #$2C
-   CMP   (FP),Y
-   BNE   .cmp_true@1
-   LDA   #$00
-   JMP   .cmp_end@2
-.cmp_true@1:
+   CLC
    LDA   #$01
-.cmp_end@2:
-   LDY   #$2E
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

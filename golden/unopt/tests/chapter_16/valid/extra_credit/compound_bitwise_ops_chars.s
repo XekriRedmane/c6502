@@ -470,10 +470,6 @@ do_unsigned_ops:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@11
-   LDA   #$FF
-.sx_done@11:
    INY
    STA   (FP),Y
    INY
@@ -556,11 +552,11 @@ do_unsigned_ops:
    LDY   #$1B
    STA   (FP),Y
    SEC
-   LDA   #$00
+   TXA
    SBC   #$8F
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$01
    INY
    STA   (FP),Y
@@ -576,10 +572,13 @@ do_unsigned_ops:
    ORA   #$71
    LDY   #$20
    STA   (FP),Y
-   LDY   #$22
+   TXA
+   ORA   #$FE
+   INY
    STA   (FP),Y
-   LDA   #$FE
    DEY
+   LDA   (FP),Y
+   LDY   #$22
    STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
@@ -590,35 +589,35 @@ do_unsigned_ops:
    LDY   #$00
    STA   (DPTR),Y
    SEC
-   LDA   #$00
+   TXA
    SBC   #$C8
    LDY   #$23
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$04
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
@@ -672,15 +671,15 @@ do_unsigned_ops:
    EOR   #$38
    LDY   #$36
    STA   (FP),Y
-   LDA   #$00
+   TXA
    EOR   #$FB
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    EOR   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
+   TXA
    EOR   #$FF
    INY
    STA   (FP),Y
@@ -696,7 +695,6 @@ do_unsigned_ops:
    LDA   (FP),Y
    LDY   #$00
    STA   (DPTR),Y
-   LDX   #$00
    TXA
 
    ; epilogue
@@ -1461,9 +1459,7 @@ main:
    BNE   .cmp_true@36
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@36
-   LDA   #$00
-   JMP   .cmp_end@37
+   BEQ   .cmp_end@37
 .cmp_true@36:
    LDA   #$01
 .cmp_end@37:
@@ -1690,10 +1686,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@43
-   LDA   #$00
-   JMP   .cmp_end@44
-.cmp_true@43:
+   BEQ   .cmp_end@44
    LDA   #$01
 .cmp_end@44:
    LDY   #$82
@@ -1766,10 +1759,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@45
-   LDA   #$00
-   JMP   .cmp_end@46
-.cmp_true@45:
+   BEQ   .cmp_end@46
    LDA   #$01
 .cmp_end@46:
    LDY   #$8B
@@ -1808,7 +1798,6 @@ main:
    RTS
 .if_end@8:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -19,9 +19,9 @@
 // `zp_global_symbols` are the user zero-page globals. The passes given
 // `zp_addrs` get them merged with the slots, so that
 // `memory_value_propagation` can use a zero-page pointer global as an
-// `(zp),Y` base. `memory_value_propagation` gets `noreturn` too, the
-// functions that never return, whose calls end its call summaries'
-// paths.
+// `(zp),Y` base. `memory_value_propagation` and `redundant_load` get
+// `noreturn` too, the functions that never return, whose calls end
+// their call summaries' paths.
 //
 // The cap
 //
@@ -156,7 +156,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
       {"dead_pha_pla", [](P p) { return apply_dead_pha_pla(std::move(p)); }},
       {"cpx_cpy", [ctx](P p) { return apply_cpx_cpy_peephole(std::move(p), ctx); }},
       {"memory_value_propagation",
-       [ctx, zp_cells, zp_addrs, nr, memo = std::make_shared<MemoryValueMemo>()](P p) {
+       [ctx, zp_cells, zp_addrs, nr, memo = std::make_shared<SummaryMemo>()](P p) {
          return apply_memory_value_propagation(std::move(p), ctx, zp_addrs, *nr, memo.get());
        }},
       {"copied_y_index",
@@ -167,8 +167,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
       {"redundant_load_after_rmw",
        [](P p) { return apply_redundant_load_after_rmw(std::move(p)); }},
       {"redundant_load",
-       [ctx, zp_cells, zp_addrs](P p) {
-         return apply_redundant_load_elimination(std::move(p), ctx, zp_addrs);
+       [ctx, zp_cells, zp_addrs, nr, memo = std::make_shared<SummaryMemo>()](P p) {
+         return apply_redundant_load_elimination(std::move(p), ctx, zp_addrs, *nr, memo.get());
        }},
       {"redundant_store",
        [ctx](P p) { return apply_redundant_store_elimination(std::move(p), ctx); }},

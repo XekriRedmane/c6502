@@ -125,7 +125,6 @@ validate_full_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@10
-   LDA   #$00
    LDY   #$10
    STA   (FP),Y
    INY
@@ -194,7 +193,6 @@ validate_full_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$1B
    STA   (FP),Y
    INY
@@ -263,7 +261,6 @@ validate_full_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$26
    STA   (FP),Y
    INY
@@ -324,7 +321,6 @@ validate_full_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$2E
    STA   (FP),Y
    INY
@@ -416,9 +412,7 @@ validate_full_initialization:
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
@@ -430,7 +424,6 @@ validate_full_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$3C
    STA   (FP),Y
    INY
@@ -534,9 +527,7 @@ validate_full_initialization:
    BNE   .cmp_true@12
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
+   BEQ   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -548,7 +539,6 @@ validate_full_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$4C
    STA   (FP),Y
    INY
@@ -726,7 +716,6 @@ validate_partial_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@15
-   LDA   #$00
    LDY   #$0E
    STA   (FP),Y
    INY
@@ -795,7 +784,6 @@ validate_partial_initialization:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -1004,7 +992,6 @@ validate_partial_initialization:
    INY
    ORA   (FP),Y
    BNE   .or_true@21
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1049,7 +1036,6 @@ validate_partial_initialization:
    INY
    ORA   (FP),Y
    BNE   .or_true@19
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1224,7 +1210,6 @@ validate_converted:
    DEY
    LDA   (FP),Y
    BNE   .or_true@34
-   LDA   #$00
    LDY   #$0E
    STA   (FP),Y
    INY
@@ -1293,7 +1278,6 @@ validate_converted:
    DEY
    LDA   (FP),Y
    BNE   .or_true@32
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -1362,7 +1346,6 @@ validate_converted:
    DEY
    LDA   (FP),Y
    BNE   .or_true@30
-   LDA   #$00
    LDY   #$24
    STA   (FP),Y
    INY
@@ -1407,7 +1390,6 @@ validate_converted:
    INY
    ORA   (FP),Y
    BNE   .or_true@28
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1497,9 +1479,7 @@ validate_converted:
    BNE   .cmp_true@30
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@30
-   LDA   #$00
-   JMP   .cmp_end@31
+   BEQ   .cmp_end@31
 .cmp_true@30:
    LDA   #$01
 .cmp_end@31:
@@ -1511,7 +1491,6 @@ validate_converted:
    DEY
    LDA   (FP),Y
    BNE   .or_true@26
-   LDA   #$00
    LDY   #$38
    STA   (FP),Y
    INY
@@ -1611,9 +1590,7 @@ validate_converted:
    BNE   .cmp_true@33
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@33
-   LDA   #$00
-   JMP   .cmp_end@34
+   BEQ   .cmp_end@34
 .cmp_true@33:
    LDA   #$01
 .cmp_end@34:
@@ -1625,7 +1602,6 @@ validate_converted:
    DEY
    LDA   (FP),Y
    BNE   .or_true@24
-   LDA   #$00
    LDY   #$48
    STA   (FP),Y
    INY
@@ -1818,7 +1794,6 @@ validate_two_structs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@47
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -1886,7 +1861,6 @@ validate_two_structs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@45
-   LDA   #$00
    LDY   #$18
    STA   (FP),Y
    INY
@@ -1955,7 +1929,6 @@ validate_two_structs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@43
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -2016,7 +1989,6 @@ validate_two_structs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@41
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -2106,9 +2078,7 @@ validate_two_structs:
    BNE   .cmp_true@46
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@46
-   LDA   #$00
-   JMP   .cmp_end@47
+   BEQ   .cmp_end@47
 .cmp_true@46:
    LDA   #$01
 .cmp_end@47:
@@ -2120,7 +2090,6 @@ validate_two_structs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@39
-   LDA   #$00
    LDY   #$39
    STA   (FP),Y
    INY
@@ -2241,7 +2210,6 @@ validate_two_structs:
    DEY
    LDA   (FP),Y
    BNE   .or_true@37
-   LDA   #$00
    LDY   #$49
    STA   (FP),Y
    INY

@@ -52,18 +52,15 @@ compute_screen_x:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$34
-   LDA   (FP),Y
+   TXA
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   perspective_xoff_lo,X
    INY
    STA   (FP),Y
@@ -146,18 +143,15 @@ compute_screen_x:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$33
-   LDA   (FP),Y
+   TXA
    LDY   #$23
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_pos_lo,X
    INY
    STA   (FP),Y
@@ -339,11 +333,9 @@ find_active_entity:
 .sx_done@7:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$13
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   entity_hit_row,X
    INY
    STA   (FP),Y
@@ -409,7 +401,6 @@ find_active_entity:
    STA   (FP),Y
    JMP   .loop@0_start
 .loop@0_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -641,7 +632,6 @@ entity_proximity:
    STA   (FP),Y
    JMP   .and_end@4
 .and_false@3:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    INY
@@ -655,18 +645,15 @@ entity_proximity:
    LDA   #$FF
    LDY   #$1B
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$1C
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1E
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$FF
    STA   companion_state,X
    LDY   #$53
@@ -703,18 +690,15 @@ entity_proximity:
    LDA   (FP),Y
    LDY   #$27
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$28
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2A
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$27
    LDA   (FP),Y
    STA   companion_row,X
@@ -737,18 +721,15 @@ entity_proximity:
    STA   FP
    RTS
 .if_end@5:
-   LDY   #$53
-   LDA   (FP),Y
+   TXA
    LDY   #$2B
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$2D
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_dir,X
    INY
    STA   (FP),Y
@@ -844,7 +825,6 @@ entity_proximity:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$3D
    STA   (FP),Y
    INY
@@ -856,18 +836,15 @@ entity_proximity:
    LDA   #$00
    LDY   #$3F
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$40
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$42
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$00
    STA   companion_state,X
 .lb_skip@1:
@@ -934,7 +911,6 @@ entity_proximity:
    STA   (FP),Y
    JMP   .and_end@12
 .and_false@11:
-   LDA   #$00
    LDY   #$4B
    STA   (FP),Y
    INY
@@ -946,18 +922,15 @@ entity_proximity:
    LDA   #$00
    LDY   #$4D
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$4E
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$50
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$00
    STA   companion_state,X
 .if_end@13:
@@ -1033,10 +1006,7 @@ smc_body_draw:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@21
    LDA   #$01
 .cmp_end@21:
    LDY   #$09
@@ -1568,7 +1538,6 @@ player_catch:
    DEY
    LDA   (FP),Y
    BNE   .or_true@20
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -1720,18 +1689,15 @@ player_catch:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$2E
-   LDA   (FP),Y
-   LDY   #$23
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$25
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_row,X
    INY
    STA   (FP),Y
@@ -1896,18 +1862,15 @@ active_pos_step:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
+   TXA
    LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_pos_lo,X
    INY
    STA   (FP),Y
@@ -1951,18 +1914,15 @@ active_pos_step:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$21
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$20
    LDA   (FP),Y
    STA   companion_pos_lo,X
@@ -2053,7 +2013,6 @@ active_pos_step:
    STA   (FP),Y
    JMP   .and_end@27
 .and_false@26:
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -2268,18 +2227,15 @@ active_neg_step:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
+   TXA
    LDY   #$12
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$14
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_pos_lo,X
    INY
    STA   (FP),Y
@@ -2323,18 +2279,15 @@ active_neg_step:
    STA   (FP),Y
    LDY   #$20
    STA   (FP),Y
-   LDY   #$47
-   LDA   (FP),Y
-   LDY   #$21
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$23
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$20
    LDA   (FP),Y
    STA   companion_pos_lo,X
@@ -2423,7 +2376,6 @@ active_neg_step:
    STA   (FP),Y
    JMP   .and_end@31
 .and_false@30:
-   LDA   #$00
    LDY   #$33
    STA   (FP),Y
    INY
@@ -2629,7 +2581,6 @@ drift_step:
    DEY
    LDA   (FP),Y
    BNE   .or_true@35
-   LDA   #$00
    LDY   #$0E
    STA   (FP),Y
    INY
@@ -2670,7 +2621,6 @@ drift_step:
    DEY
    LDA   (FP),Y
    BNE   .or_true@33
-   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    INY
@@ -2764,18 +2714,15 @@ drift_step:
    LDA   #$00
    DEY
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
+   TXA
    LDY   #$27
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$29
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_pos_lo,X
    INY
    STA   (FP),Y
@@ -2800,18 +2747,15 @@ drift_step:
    STA   (FP),Y
    LDY   #$32
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$33
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$35
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_dir,X
    INY
    STA   (FP),Y
@@ -2870,18 +2814,15 @@ drift_step:
 .if_end@39:
    LDY   #$3F
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
-   LDY   #$40
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$42
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$3F
    LDA   (FP),Y
    STA   companion_pos_lo,X
@@ -2936,18 +2877,15 @@ drift_step:
    STA   (FP),Y
    LDY   #$05
    STA   (FP),Y
-   LDY   #$53
-   LDA   (FP),Y
+   TXA
    LDY   #$4E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$50
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDY   #$05
    LDA   (FP),Y
    STA   companion_row,X
@@ -3131,8 +3069,7 @@ companion_update:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$14
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    LDY   #$16
@@ -3197,18 +3134,15 @@ companion_update:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1E
-   LDA   (FP),Y
-   LDY   #$24
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$26
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   proj_frame_idx,X
    INY
    STA   (FP),Y
@@ -3244,8 +3178,7 @@ companion_update:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$29
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    LDY   #$23
@@ -3332,11 +3265,9 @@ companion_update:
 .sx_done@51:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$36
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   #$01
    STA   companion_state,X
    JMP   .if_end@43
@@ -3353,11 +3284,9 @@ companion_update:
 .sx_done@53:
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$39
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   companion_dir,X
    INY
    STA   (FP),Y
@@ -3377,8 +3306,7 @@ companion_update:
    DEY
    LDA   (FP),Y
    BEQ   .cond_else@45
-   LDY   #$06
-   LDA   (FP),Y
+   TXA
    LDY   #$3F
    STA   (FP),Y
    SEC
@@ -3388,7 +3316,7 @@ companion_update:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    LDY   #$7A
@@ -3411,8 +3339,7 @@ companion_update:
    STA   (FP),Y
    JMP   .cond_end@46
 .cond_else@45:
-   LDY   #$06
-   LDA   (FP),Y
+   TXA
    LDY   #$45
    STA   (FP),Y
    SEC
@@ -3422,7 +3349,7 @@ companion_update:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    LDY   #$7A
@@ -3505,15 +3432,11 @@ companion_update:
    LDA   #$00
    LDY   #$53
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   BNE   .cmp_true@56
-   LDA   #$00
-   JMP   .cmp_end@57
-.cmp_true@56:
+   TXA
+   BEQ   .cmp_end@57
    LDA   #$01
 .cmp_end@57:
-   LDY   #$54
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -3618,18 +3541,15 @@ companion_update:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$57
-   LDA   (FP),Y
-   LDY   #$67
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$69
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   proj_frame_idx,X
    INY
    STA   (FP),Y
@@ -3665,8 +3585,7 @@ companion_update:
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
-   LDY   #$6C
-   LDA   (FP),Y
+   TXA
    LDY   #$01
    STA   (SSP),Y
    LDY   #$66

@@ -80,18 +80,16 @@ f5:
    STA   __local_f5__0
    STA   __local_f5__1
    CPX   #$00
-   BEQ   .shift_done@3
+   BEQ   .shift_done@5
 .shift_loop@2:
    ASL   __local_f5__0
    ROL   __local_f5__1
    DEX
    BNE   .shift_loop@2
-.shift_done@3:
-   AND   #$07
 .shift_done@5:
    LDA   __local_f5__2
    BMI   .sx_neg@6
-   LDA   #$00
+   TXA
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
@@ -103,7 +101,7 @@ f5:
    ORA   __local_f5__1
    ORA   __local_f5__0
    BEQ   .lnot_true@8
-   LDA   #$00
+   TXA
    BEQ   .lnot_end@9
 .lnot_true@8:
    LDA   #$01
@@ -255,13 +253,11 @@ f0:
    BNE   .shift_loop@15
 .shift_done@16:
    LDA   __local_f0__2
-   LDX   #$00
    CMP   #$01
-   BNE   .cmp_end@18
+   BEQ   .cmp_true@17
+   TXA
 .cmp_true@17:
-   TAX
-.cmp_end@18:
-   STX   __local_f0__0
+   STA   __local_f0__0
    JSR   inline_str_ret
    LDA   __local_f0__0
    CMP   #$01

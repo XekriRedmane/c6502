@@ -98,21 +98,21 @@ __local_main__23	EQU	$AF
 ; call main -> target_sub_overflow
 ; call main -> target_zero_div_by_inf
 ; call main -> target_zero_div_by_neg_inf
-; item is_positive_zero section=.text local=false zero=false into=is_positive_zero@tail2
-; item is_positive_zero@tail2 section=.text local=true zero=false
-; item is_positive_zero@run2 section=.text local=true zero=false
-; item target_infinity_equal section=.text local=false zero=false into=target_infinity_equal@tail4
-; item target_infinity_equal@tail4 section=.text local=true zero=false
+; item is_positive_zero section=.text local=false zero=false into=is_positive_zero@tail1
+; item is_positive_zero@tail1 section=.text local=true zero=false
+; item is_positive_zero@run1 section=.text local=true zero=false
+; item target_infinity_equal section=.text local=false zero=false into=target_infinity_equal@tail6
+; item target_infinity_equal@tail6 section=.text local=true zero=false
 ; item target_infinity_gt section=.text local=false zero=false
 ; item target_neg_infinity_lt section=.text local=false zero=false
-; item target_add_infinity section=.text local=false zero=false into=target_add_infinity@tail0
-; item target_add_infinity@tail0 section=.text local=true zero=false
-; item target_add_infinity@tail0@run3 section=.text local=true zero=false
-; item target_add_infinity@tail0@run0 section=.text local=true zero=false
+; item target_add_infinity section=.text local=false zero=false into=target_add_infinity@tail2
+; item target_add_infinity@tail2 section=.text local=true zero=false into=target_add_infinity@tail0
+; item target_add_infinity@tail0 section=.text local=true zero=false into=target_add_infinity@tail0@tail3
+; item target_add_infinity@tail0@tail3 section=.text local=true zero=false
 ; item target_sub_infinity section=.text local=false zero=false
 ; item target_mult_infinity section=.text local=false zero=false
-; item target_mult_neg_infinity section=.text local=false zero=false into=target_mult_neg_infinity@tail1
-; item target_mult_neg_infinity@tail1 section=.text local=true zero=false
+; item target_mult_neg_infinity section=.text local=false zero=false into=target_mult_neg_infinity@tail4
+; item target_mult_neg_infinity@tail4 section=.text local=true zero=false
 ; item target_mult_neg_infinity_by_neg_number section=.text local=false zero=false
 ; item target_div_infinity_by_num section=.text local=false zero=false
 ; item target_negate_inf section=.text local=false zero=false
@@ -121,12 +121,12 @@ __local_main__23	EQU	$AF
 ; item target_add_overflow section=.text local=false zero=false
 ; item target_sub_overflow section=.text local=false zero=false
 ; item target_zero_div_by_inf section=.text local=false zero=false
-; item target_zero_div_by_neg_inf section=.text local=false zero=false into=target_zero_div_by_neg_inf@tail3
-; item target_zero_div_by_neg_inf@tail3 section=.text local=true zero=false
+; item target_zero_div_by_neg_inf section=.text local=false zero=false into=target_zero_div_by_neg_inf@tail5
+; item target_zero_div_by_neg_inf@tail5 section=.text local=true zero=false
 ; item target_negative_zero_div_by_inf section=.text local=false zero=false
 ; item target_infinity_is_true section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false into=is_negative_zero
+; item main@run0 section=.text local=true zero=false into=is_negative_zero
 ; item is_negative_zero section=.text local=false zero=false
 ; item zero section=.bss local=false zero=true
 ; runtime hargs_size=32 hargs_need=24
@@ -148,7 +148,7 @@ is_positive_zero:
    TXA
    RTS
 .if_end@0:
-   JSR   is_positive_zero@run2
+   JSR   is_positive_zero@run1
    LDA   __zpabi_is_positive_zero__d_0
    STA   __zpabi_copysign__y_0
    LDA   __zpabi_is_positive_zero__d_1
@@ -169,7 +169,7 @@ is_positive_zero:
    LDA   HARGS+23
    CMP   #$40
 
-is_positive_zero@tail2:
+is_positive_zero@tail1:
    SUBROUTINE
 
    BNE   .thread@0
@@ -197,7 +197,7 @@ is_positive_zero@tail2:
    LDX   #$00
    RTS
 
-is_positive_zero@run2:
+is_positive_zero@run1:
    SUBROUTINE
 
    STA   __zpabi_copysign__x_0
@@ -215,7 +215,7 @@ is_positive_zero@run2:
 target_infinity_equal:
    SUBROUTINE
 
-target_infinity_equal@tail4:
+target_infinity_equal@tail6:
    SUBROUTINE
 
    LDX   #$00
@@ -225,143 +225,136 @@ target_infinity_equal@tail4:
 target_infinity_gt:
    SUBROUTINE
 
-   JMP   target_infinity_equal@tail4
+   JMP   target_infinity_equal@tail6
 
 target_neg_infinity_lt:
    SUBROUTINE
 
-   JMP   target_infinity_equal@tail4
+   JMP   target_infinity_equal@tail6
 
 target_add_infinity:
    SUBROUTINE
 
+target_add_infinity@tail2:
+   SUBROUTINE
+
+   LDA   #$7F
+   STA   HARGS+23
+
 target_add_infinity@tail0:
    SUBROUTINE
 
-   JSR   target_add_infinity@tail0@run3
-   LDA   #$7F
-   STA   HARGS+23
-   RTS
-
-target_add_infinity@tail0@run3:
-   SUBROUTINE
-
-   JSR   target_add_infinity@tail0@run0
-   STA   HARGS+21
    LDA   #$F0
    STA   HARGS+22
-   RTS
+   LDA   #$00
+   STA   HARGS+21
 
-target_add_infinity@tail0@run0:
+target_add_infinity@tail0@tail3:
    SUBROUTINE
 
-   LDA   #$00
+   STA   HARGS+20
+   STA   HARGS+19
+   STA   HARGS+18
+   STA   HARGS+17
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
    RTS
 
 target_sub_infinity:
    SUBROUTINE
 
-   JMP   target_add_infinity@tail0
+   JMP   target_add_infinity@tail2
 
 target_mult_infinity:
    SUBROUTINE
 
-   JMP   target_add_infinity@tail0
+   JMP   target_add_infinity@tail2
 
 target_mult_neg_infinity:
    SUBROUTINE
 
-target_mult_neg_infinity@tail1:
+target_mult_neg_infinity@tail4:
    SUBROUTINE
 
-   JSR   target_add_infinity@tail0@run3
    LDA   #$FF
    STA   HARGS+23
-   RTS
+   JMP   target_add_infinity@tail0
 
 target_mult_neg_infinity_by_neg_number:
    SUBROUTINE
 
-   JMP   target_add_infinity@tail0
+   JMP   target_add_infinity@tail2
 
 target_div_infinity_by_num:
    SUBROUTINE
 
-   JMP   target_add_infinity@tail0
+   JMP   target_add_infinity@tail2
 
 target_negate_inf:
    SUBROUTINE
 
-   JMP   target_mult_neg_infinity@tail1
+   JMP   target_mult_neg_infinity@tail4
 
 target_mult_overflow:
    SUBROUTINE
 
-   JMP   target_add_infinity@tail0
+   JMP   target_add_infinity@tail2
 
 target_div_overflow:
    SUBROUTINE
 
-   JMP   target_mult_neg_infinity@tail1
+   JMP   target_mult_neg_infinity@tail4
 
 target_add_overflow:
    SUBROUTINE
 
-   JMP   target_add_infinity@tail0
+   JMP   target_add_infinity@tail2
 
 target_sub_overflow:
    SUBROUTINE
 
-   JMP   target_mult_neg_infinity@tail1
+   JMP   target_mult_neg_infinity@tail4
 
 target_zero_div_by_inf:
    SUBROUTINE
 
-   JSR   target_add_infinity@tail0@run0
-   STY   HARGS+21
-   STY   HARGS+22
+   LDA   #$00
    STA   HARGS+23
-   RTS
+   STA   HARGS+22
+   STA   HARGS+21
+   JMP   target_add_infinity@tail0@tail3
 
 target_zero_div_by_neg_inf:
    SUBROUTINE
 
-target_zero_div_by_neg_inf@tail3:
+target_zero_div_by_neg_inf@tail5:
    SUBROUTINE
 
-   JSR   target_add_infinity@tail0@run0
-   STY   HARGS+21
-   STA   HARGS+22
    LDA   #$80
    STA   HARGS+23
-   RTS
+   LDA   #$00
+   STA   HARGS+22
+   STA   HARGS+21
+   JMP   target_add_infinity@tail0@tail3
 
 target_negative_zero_div_by_inf:
    SUBROUTINE
 
-   JMP   target_zero_div_by_neg_inf@tail3
+   JMP   target_zero_div_by_neg_inf@tail5
 
 target_infinity_is_true:
    SUBROUTINE
 
-   JMP   target_infinity_equal@tail4
+   JMP   target_infinity_equal@tail6
 
 main:
    SUBROUTINE
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
@@ -787,7 +780,7 @@ main:
    RTS
 .if_end@17:
    JSR   target_zero_div_by_neg_inf
-   JSR   main@run1
+   JSR   main@run0
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@18
@@ -796,7 +789,7 @@ main:
    RTS
 .if_end@18:
    JSR   target_negative_zero_div_by_inf
-   JSR   main@run1
+   JSR   main@run0
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .if_end@19
@@ -816,11 +809,10 @@ main:
    LDA   #$12
    RTS
 .if_end@20:
-   LDX   #$00
    TXA
    RTS
 
-main@run1:
+main@run0:
    SUBROUTINE
 
    LDA   HARGS+16
@@ -856,7 +848,7 @@ is_negative_zero:
    TXA
    RTS
 .if_end@1:
-   JSR   is_positive_zero@run2
+   JSR   is_positive_zero@run1
    LDA   __zpabi_is_negative_zero__d_0
    STA   __zpabi_copysign__y_0
    LDA   __zpabi_is_negative_zero__d_1
@@ -876,7 +868,7 @@ is_negative_zero:
    JSR   copysign
    LDA   HARGS+23
    CMP   #$C0
-   JMP   is_positive_zero@tail2
+   JMP   is_positive_zero@tail1
 
 zero:
    DS.B  8

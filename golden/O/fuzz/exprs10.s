@@ -60,9 +60,9 @@ __local_ckd9__16	EQU	$98
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
-; item ckd9 section=.text local=false zero=false
+; item ckd8 section=.text local=false zero=false
+; item ckd9 section=.text local=false zero=false into=ckd9@tail0
+; item ckd9@tail0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
@@ -95,15 +95,9 @@ ckd8:
    LDA   v4
    JSR   umul8x8
    ORA   HARGS+1
-   BNE   .or_true@0
-   TAX
-   RTS
-.or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
+   BEQ   .tail@0
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -260,7 +254,13 @@ ckd9:
    TAX
    RTS
 .or_true@2:
-   JMP   ckd8@tail0
+
+ckd9@tail0:
+   SUBROUTINE
+
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -289,7 +289,7 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail0
+   JMP   ckd9@tail0
 
 ckd11:
    SUBROUTINE
@@ -330,7 +330,7 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   JMP   ckd9@tail0
 
 ckd:
    SUBROUTINE
@@ -391,7 +391,6 @@ check:
    STA   __local_check__fail_0
    LDA   v1
    BEQ   .cmp_end@22
-.cmp_true@21:
    LDA   #$01
 .cmp_end@22:
    STA   HARGS+4

@@ -67,10 +67,9 @@ main:
    ADC   #$03
    LDY   #$09
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0A
+   INY
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y

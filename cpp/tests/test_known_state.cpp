@@ -1241,11 +1241,15 @@ sym::Node precondition(const KnownState& s, const Bits& start, Memory& memory, c
 // Proves `fn` on the code of `instr` for each input, with the facts
 // about memory. `extra` adds a condition on the starting state. The
 // code's writes are matched against `listed`, or against the memory
-// effects of `instr` when `listed` is null.
+// effects of `instr` when `listed` is null. `given` gives the facts the
+// starting state satisfies for an input, when they're fewer than the
+// input's, as for a byte a volatile access reads, which can change
+// after the input's facts were made.
 FormResult prove_memory_code(const ir::Type_instruction& instr, const std::optional<std::string>& code,
                              const Transfer& fn, const std::vector<KnownState>& inputs,
                              const std::function<sym::Node(sym::Machine&, Memory&)>& extra,
-                             const MemEffects* listed = nullptr) {
+                             const MemEffects* listed = nullptr,
+                             const std::function<KnownState(const KnownState&)>& given = nullptr) {
   FormResult out;
   if (!code) return out;
   out.emitted = true;
@@ -1259,9 +1263,10 @@ FormResult prove_memory_code(const ir::Type_instruction& instr, const std::optio
   StateNames symbols = symbol_table();
   std::unordered_map<sym::Node, sym::Node> memo;
   for (const KnownState& s : inputs) {
-    const std::vector<std::int8_t> values = constants(s, start, symbols);
+    const KnownState held = given ? given(s) : s;
+    const std::vector<std::int8_t> values = constants(held, start, symbols);
     memo.clear();
-    const sym::Node pre = precondition(s, start, memory, symbols, assumed, values, memo);
+    const sym::Node pre = precondition(held, start, memory, symbols, assumed, values, memo);
     if (pre == sym::kFalse) continue;
     ++out.states;
     const KnownState t = fn(instr, s, symbols);
@@ -2047,24 +2052,172 @@ TEST_CASE("known_state: a chain of compares that falls through leaves the byte d
   CHECK(!a.taken(9).reached);
 }
 
-TEST_CASE("known_state: a volatile access keeps no fact about the byte") {
-  const ir::Type_operand m = ir::Data{.name = "m", .offset = 0};
+namespace {
+
+bool is_memory_operand(const ir::Type_operand& op) {
+  return !c6502::asdl::isa<ir::Reg, ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(op);
+}
+
+// The operand of a volatile `Mov` that the proof takes to be volatile.
+enum class VolatileSide { kSrc, kDst };
+
+const ir::Type_operand& volatile_operand(const ir::Type_instruction& instr, VolatileSide side) {
+  const auto& m = std::get<ir::Mov>(instr);
+  return side == VolatileSide::kSrc ? m.src : m.dst;
+}
+
+const ir::Type_operand& plain_operand(const ir::Type_instruction& instr, VolatileSide side) {
+  const auto& m = std::get<ir::Mov>(instr);
+  return side == VolatileSide::kSrc ? m.dst : m.src;
+}
+
+// The volatile `Mov`s between two operands, whose `side` is a byte of
+// memory. The pointers that `(zp),Y` and the indexed operands follow
+// make the proof take minutes, and `IndirectZp` stands for them.
+std::vector<ir::Type_instruction> volatile_moves(VolatileSide side) {
+  const std::vector<ir::Type_operand> ops = {
+      ir::Imm{.value = 5}, kA, kX, kY, ir::Frame{.offset = 3}, ir::Stack{.offset = 3}, ir::Data{.name = "m", .offset = 1},
+      ir::ZP{.address = 0x82, .offset = 1}, ir::IndirectZp{.address = 0x80, .offset = 2}};
+  std::vector<ir::Type_instruction> out;
+  for (const auto& s : ops) {
+    for (const auto& d : ops) {
+      if (s == d || c6502::asdl::isa<ir::Imm>(d)) continue;
+      const ir::Type_instruction instr = ir::Mov{.src = s, .dst = d, .is_volatile = true};
+      if (is_memory_operand(volatile_operand(instr, side)) && code_of(instr)) out.push_back(instr);
+    }
+  }
+  return out;
+}
+
+// The transfer of a volatile `Mov` whose operand on `side` is volatile
+// and whose other operand a non-volatile access of the function names.
+Transfer volatile_transfer(VolatileSide side) {
+  return [side](const ir::Type_instruction& instr, const KnownState& s, StateNames& symbols) {
+    std::vector<MemLoc> plain;
+    if (const auto loc = fact_loc(plain_operand(instr, side))) plain.push_back(*loc);
+    KnownStateOptions options = memory_options();
+    options.plain = &plain;
+    return transfer(instr, s, symbols, options);
+  };
+}
+
+// Proves `fn` on the volatile `Mov`s of `side`. The byte the volatile
+// operand names has a value no fact of the input gives, since it may
+// have changed since the facts were made, and no fact may be about it
+// after the move, since it may change again.
+std::vector<std::string> prove_volatile(VolatileSide side, const Transfer& fn, const std::vector<KnownState>& inputs) {
+  const std::vector<ir::Type_instruction> forms = volatile_moves(side);
+  const Prover prover = [side](const ir::Type_instruction& instr, const std::optional<std::string>& code,
+                               const Transfer& f, const std::vector<KnownState>& given) {
+    const ir::Type_operand& v = volatile_operand(instr, side);
+    const auto fresh = [&](const KnownState& s) {
+      const StateNames symbols = symbol_table();
+      KnownState out = s;
+      std::erase_if(out.mem, [&](const MemFact& g) { return may_alias(symbols.loc(g.loc), v, kContext); });
+      return out;
+    };
+    FormResult r = prove_memory_code(instr, code, f, given, nullptr, nullptr, fresh);
+    StateNames symbols = symbol_table();
+    for (const KnownState& s : given) {
+      const KnownState t = f(instr, s, symbols);
+      for (const MemFact& g : t.mem) {
+        if (may_alias(symbols.loc(g.loc), v, kContext) && r.failures.size() < 4) {
+          r.failures.push_back("a fact about " + c6502::asdl::dump(symbols.loc(g.loc).op) +
+                               ", which the volatile operand may reach, after " + describe(s, symbols));
+        }
+      }
+    }
+    return r;
+  };
+  std::vector<std::string> out;
+  const std::vector<FormResult> results = prove_forms(forms, fn, inputs, prover);
+  for (std::size_t i = 0; i < forms.size(); ++i) {
+    if (!results[i].unsupported.empty()) out.push_back(name_of(forms[i]) + ": " + results[i].unsupported);
+    for (const std::string& f : results[i].failures) out.push_back(name_of(forms[i]) + ": " + f);
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("known_state: a volatile move keeps the facts about its ordinary operand, as proven") {
+  MESSAGE("assumed: " << std::string(addr::kNamedPlainIsOrdinary));
+  StateNames table = symbol_table();
+  const std::vector<KnownState> inputs = memory_family(table, 60);
+  for (const VolatileSide side : {VolatileSide::kSrc, VolatileSide::kDst}) {
+    const std::string which = side == VolatileSide::kSrc ? "the source is volatile" : "the destination is volatile";
+    CAPTURE(which);
+    REQUIRE(!volatile_moves(side).empty());
+    const std::vector<std::string> failures = prove_volatile(side, volatile_transfer(side), inputs);
+    for (const std::string& f : failures) MESSAGE(f);
+    CHECK(failures.empty());
+    // Taking both operands to be ordinary keeps facts about the
+    // volatile byte after the move.
+    const Transfer both_plain = [](const ir::Type_instruction& instr, const KnownState& s, StateNames& symbols) {
+      const auto& m = std::get<ir::Mov>(instr);
+      std::vector<MemLoc> plain;
+      for (const ir::Type_operand* op : {&m.src, &m.dst}) {
+        if (const auto loc = fact_loc(*op)) plain.push_back(*loc);
+      }
+      KnownStateOptions options = memory_options();
+      options.plain = &plain;
+      return transfer(instr, s, symbols, options);
+    };
+    CHECK(!prove_volatile(side, both_plain, inputs).empty());
+    if (side == VolatileSide::kDst) continue;
+    // Forgetting the volatile byte only after the move takes the value
+    // it read from a fact made before it. A volatile destination is
+    // written by the move, so no fact about it outlasts the move.
+    const Transfer forgets_after = [side](const ir::Type_instruction& instr, const KnownState& s, StateNames& symbols) {
+      ir::Mov m = std::get<ir::Mov>(instr);
+      m.is_volatile = false;
+      KnownState t = memory_transfer(m, s, symbols);
+      const ir::Type_operand& v = volatile_operand(instr, side);
+      std::erase_if(t.mem, [&](const MemFact& g) { return may_alias(symbols.loc(g.loc), v, kContext); });
+      return t;
+    };
+    CHECK(!prove_volatile(side, forgets_after, inputs).empty());
+  }
+}
+
+TEST_CASE("known_state: a volatile access keeps facts only about the compiler's bytes that plain accesses name") {
+  // `m` is a slot of f's, which a non-volatile access names, so the
+  // volatile moves take it to be ordinary memory. `g` is a static that
+  // a non-volatile access names too, which may be a device's register.
+  // `k` and `n` only volatile accesses name.
+  const ir::Type_operand m = ir::Data{.name = "__local_f__m", .offset = 0};
+  const ir::Type_operand g = ir::Data{.name = "g", .offset = 0};
+  const ir::Type_operand k = ir::Data{.name = "k", .offset = 0};
+  const ir::Type_operand n = ir::Data{.name = "n", .offset = 0};
   const ir::Type_operand o = ir::Data{.name = "o", .offset = 0};
   const std::vector<ir::Type_instruction> body = parse_body({
       ir::Mov{.src = ir::Imm{.value = 5}, .dst = m},                       // 0
-      ir::Mov{.src = m, .dst = kA, .is_volatile = true},                   // 1
+      ir::Mov{.src = k, .dst = kA, .is_volatile = true},                   // 1
       ir::Mov{.src = kA, .dst = o},                                        // 2
-      ir::Mov{.src = ir::Imm{.value = 3}, .dst = o, .is_volatile = true},  // 3
-      ir::Return{.save_a = true},                                          // 4
+      ir::Mov{.src = m, .dst = n, .is_volatile = true},                    // 3
+      ir::Mov{.src = m, .dst = kY, .is_volatile = true},                   // 4
+      ir::Mov{.src = ir::Imm{.value = 3}, .dst = k, .is_volatile = true},  // 5
+      ir::Mov{.src = ir::Imm{.value = 7}, .dst = g},                       // 6
+      ir::Mov{.src = g, .dst = kA, .is_volatile = true},                   // 7
+      ir::Return{.save_a = true},                                          // 8
   });
   const KnownStateAnalysis a(body, memory_options());
-  CHECK(a.mem_value(a.before(1), m) == ir::Type_operand{ir::Imm{.value = 5}});
-  CHECK(!a.mem_value(a.after(1), m));
   CHECK(!a.constant(a.after(1), kLocA));
-  CHECK(!a.holds(a.after(1), kLocA, m));
+  CHECK(!a.holds(a.after(1), kLocA, k));
   CHECK(a.mem_holds(a.after(2), o, kA));
-  CHECK(!a.mem_holds(a.after(3), o, kA));
-  CHECK(!a.mem_value(a.after(3), o));
+  // The move between two bytes reads m as ordinary memory, and n is the
+  // volatile byte.
+  CHECK(a.constant(a.after(3), kLocA) == 5);
+  CHECK(a.mem_value(a.after(3), m) == ir::Type_operand{ir::Imm{.value = 5}});
+  CHECK(!a.mem_value(a.after(3), n));
+  // A `register volatile` variable in Y takes m's value.
+  CHECK(a.constant(a.after(4), kLocY) == 5);
+  CHECK(a.mem_value(a.after(4), m) == ir::Type_operand{ir::Imm{.value = 5}});
+  CHECK(!a.mem_value(a.after(5), k));
+  CHECK(a.constant(a.after(5), kLocA) == 3);
+  CHECK(a.mem_value(a.after(6), g) == ir::Type_operand{ir::Imm{.value = 7}});
+  CHECK(!a.constant(a.after(7), kLocA));
+  CHECK(!a.mem_value(a.after(7), g));
 }
 
 TEST_CASE("known_state: a loop's back edge takes away what the loop changes") {

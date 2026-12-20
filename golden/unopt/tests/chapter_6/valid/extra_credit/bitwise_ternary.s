@@ -25,29 +25,12 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   EOR   #$01
+   LDA   #$00
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
+   EOR   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .cond_else@0
-   LDA   #$04
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   LDY   #$06
-   STA   (FP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   LDY   #$05
-   STA   (FP),Y
-   JMP   .cond_end@1
-.cond_else@0:
    LDA   #$05
    INY
    STA   (FP),Y
@@ -59,9 +42,7 @@ main:
    LDA   #$05
    DEY
    STA   (FP),Y
-.cond_end@1:
    LDX   #$00
-   LDA   #$05
 
    ; epilogue
    PHA

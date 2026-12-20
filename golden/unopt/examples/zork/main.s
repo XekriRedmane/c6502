@@ -156,8 +156,10 @@ locate_last_ram_page:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$11
@@ -208,8 +210,10 @@ locate_last_ram_page:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$0E
    LDA   (FP),Y
    LDY   #$00
@@ -275,8 +279,10 @@ locate_last_ram_page:
    STA   (FP),Y
    LDY   #$0B
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$26
    LDA   (FP),Y
    LDY   #$00
@@ -402,7 +408,6 @@ main:
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
-   LDA   #$00
    STA   FRAME_Z_SP
    STA   FRAME_Z_SP+1
    LDY   #$12
@@ -428,7 +433,6 @@ main:
    DEY
    LDA   (FP),Y
    STA   PAGE_L_TABLE
-   LDA   #<page_tables
    LDY   #$16
    STA   (FP),Y
    LDA   #>page_tables
@@ -469,7 +473,6 @@ main:
    DEY
    LDA   (FP),Y
    STA   NEXT_PAGE_TABLE
-   LDA   #<page_tables
    LDY   #$1E
    STA   (FP),Y
    LDA   #>page_tables
@@ -672,9 +675,9 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@3
+   BEQ   .lb_skip@2
    JMP   .loop@2_start
-.lb_skip@3:
+.lb_skip@2:
    LDA   #$FF
    LDY   #$46
    STA   (FP),Y
@@ -826,9 +829,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@2
-   JMP   .loop@3_break
-.lb_skip@2:
+   BEQ   .loop@3_break
    LDY   #$5C
    LDA   (FP),Y
    LDY   #$63
@@ -840,8 +841,6 @@ main:
    DEY
    LDA   (FP),Y
    STA   disk_sector
-   LDY   #$5C
-   LDA   (FP),Y
    LDY   #$65
    STA   (FP),Y
    LDA   #$00

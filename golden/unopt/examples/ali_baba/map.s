@@ -238,16 +238,17 @@ load_map_tiles:
    AND   #$03
    LDY   #$05
    STA   (FP),Y
+   TXA
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$06
-   STA   (FP),Y
    LDA   TILE_BLINK_CHAR
    STA   BLINK_ALT_CHAR
-   LDY   #$08
    LDA   (FP),Y
    INY
    STA   (FP),Y
@@ -614,9 +615,8 @@ draw_map_col:
    LDA   (FP),Y
    DEY
    STA   (SSP),Y
-   LDY   #$03
-   LDA   (FP),Y
-   DEY
+   TXA
+   INY
    STA   (SSP),Y
    JSR   get_entity_fontchar
    LDY   #$04
@@ -818,10 +818,7 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
-.cmp_true@8:
+   BEQ   .cmp_end@9
    LDA   #$01
 .cmp_end@9:
    LDY   #$15
@@ -1003,12 +1000,8 @@ draw_map_entities:
    LDA   (FP),Y
    LDY   #$2F
    STA   (FP),Y
-   INY
-   LDA   (FP),Y
-   CMP   ENTITY_NONE+1
+   CPX   ENTITY_NONE+1
    BNE   .thread@0
-   DEY
-   LDA   (FP),Y
    CMP   ENTITY_NONE
    BEQ   .cmp_true@12
 .thread@0:
@@ -1025,11 +1018,9 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    BNE   .or_true@5
-   DEY
-   LDA   (FP),Y
-   CMP   ENTITY_EDGE+1
+   CPX   ENTITY_EDGE+1
    BNE   .thread@1
-   DEY
+   LDY   #$2F
    LDA   (FP),Y
    CMP   ENTITY_EDGE
    BEQ   .cmp_true@15
@@ -1047,7 +1038,6 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    BNE   .or_true@5
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -1077,9 +1067,8 @@ draw_map_entities:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$30
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   get_entity_fontchar
    LDY   #$37
@@ -1182,7 +1171,6 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    BNE   .or_true@10
-   LDA   #$00
    LDY   #$48
    STA   (FP),Y
    INY
@@ -1207,7 +1195,6 @@ draw_map_entities:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$4A
    STA   (FP),Y
    INY
@@ -1249,9 +1236,8 @@ draw_map_entities:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$4D
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   print_bottom_centered
    JSR   draw_map_icon_b
@@ -1386,9 +1372,8 @@ draw_map_entities:
    LDA   #$00
    LDY   #$60
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$61
+   TXA
+   INY
    STA   (FP),Y
    STA   FONT_ROW
    LDY   #$5D
@@ -1504,10 +1489,7 @@ draw_map_entities:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@26
-   LDA   #$00
-   JMP   .cmp_end@27
-.cmp_true@26:
+   BEQ   .cmp_end@27
    LDA   #$01
 .cmp_end@27:
    LDY   #$79
@@ -1518,7 +1500,6 @@ draw_map_entities:
    DEY
    LDA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    LDY   #$7B
    STA   (FP),Y
    INY
@@ -1546,9 +1527,7 @@ draw_map_entities:
    LDA   MOB_PTR+1
    BNE   .cmp_true@28
    LDA   MOB_PTR
-   BNE   .cmp_true@28
-   LDA   #$00
-   JMP   .cmp_end@29
+   BEQ   .cmp_end@29
 .cmp_true@28:
    LDA   #$01
 .cmp_end@29:
@@ -2069,8 +2048,6 @@ check_at_boundary:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
-   LDY   #$07
-   STA   (FP),Y
    LDY   #$01
    LDA   (FP),Y
    LDY   #$03
@@ -2079,12 +2056,14 @@ check_at_boundary:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   LDY   #$08
+   TXA
+   INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$09
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -2150,7 +2129,6 @@ check_at_boundary:
    DEY
    LDA   (FP),Y
    BNE   .or_true@25
-   LDA   #$00
    LDY   #$17
    STA   (FP),Y
    INY
@@ -2167,8 +2145,7 @@ check_at_boundary:
    DEY
    LDA   (FP),Y
    BNE   .or_true@23
-   LDY   #$0A
-   LDA   (FP),Y
+   TXA
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
@@ -2180,9 +2157,8 @@ check_at_boundary:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$19
-   LDA   (FP),Y
-   LDY   #$1B
+   TXA
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@43
    LDA   #$00
@@ -2198,7 +2174,6 @@ check_at_boundary:
    DEY
    LDA   (FP),Y
    BNE   .or_true@23
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -2215,8 +2190,7 @@ check_at_boundary:
    DEY
    LDA   (FP),Y
    BNE   .or_true@21
-   LDY   #$0A
-   LDA   (FP),Y
+   TXA
    LDY   #$21
    STA   (FP),Y
    LDA   #$00
@@ -2228,9 +2202,8 @@ check_at_boundary:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$21
-   LDA   (FP),Y
-   LDY   #$23
+   TXA
+   DEY
    CMP   (FP),Y
    BEQ   .cmp_true@45
    LDA   #$00
@@ -2246,7 +2219,6 @@ check_at_boundary:
    DEY
    LDA   (FP),Y
    BNE   .or_true@21
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -2465,10 +2437,9 @@ scene_setup:
    ADC   #$03
    LDY   #$05
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$06
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -2595,16 +2566,14 @@ scene_setup:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   LDY   #$22
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$24
+   TXA
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -3595,7 +3564,6 @@ load_scene_from_disk:
    PLA
    RTS
 .loop@6_break:
-   LDA   #$00
 
    ; epilogue
    PHA

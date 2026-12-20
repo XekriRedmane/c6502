@@ -48,21 +48,21 @@ int_array:
    STA   __local_int_array__arr
    LDA   #$00
    STA   __local_int_array__arr+1
-   LDY   #$02
-   STY   __local_int_array__arr+2
    STA   __local_int_array__arr+3
-   INY
-   STY   __local_int_array__arr+4
    STA   __local_int_array__arr+5
-   INY
-   STY   __local_int_array__arr+6
    STA   __local_int_array__arr+7
-   INY
-   STY   __local_int_array__arr+8
    STA   __local_int_array__arr+9
-   INY
-   STY   __local_int_array__arr+10
    STA   __local_int_array__arr+11
+   LDA   #$02
+   STA   __local_int_array__arr+2
+   LDA   #$03
+   STA   __local_int_array__arr+4
+   LDA   #$04
+   STA   __local_int_array__arr+6
+   LDA   #$05
+   STA   __local_int_array__arr+8
+   LDA   #$06
+   STA   __local_int_array__arr+10
    LDA   #>__local_int_array__arr
    STA   __local_int_array__8
    LDA   #<__local_int_array__arr
@@ -71,7 +71,6 @@ int_array:
    STA   __local_int_array__3
    BCC   .if_end@0
    INC   __local_int_array__8
-   LDA   #$00
 .if_end@0:
    LDA   #>__local_int_array__arr
    STA   __local_int_array__2

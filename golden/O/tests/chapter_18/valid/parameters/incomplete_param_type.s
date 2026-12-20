@@ -23,9 +23,9 @@ main:
    STA   __zpabi_foo__blah_0
    LDA   #$00
    STA   __zpabi_foo__blah_1
-   LDY   #$02
-   STY   __zpabi_foo__blah_2
    STA   __zpabi_foo__blah_3
+   LDA   #$02
+   STA   __zpabi_foo__blah_2
 
 foo:
    SUBROUTINE

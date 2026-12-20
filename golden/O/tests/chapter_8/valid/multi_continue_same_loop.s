@@ -63,9 +63,8 @@ main:
    CMP   #$0A
    BNE   .and_false@2
    LDA   #$01
-   LDX   #$00
    RTS
 .and_false@2:
-   LDA   #$00
+   TYA
    TAX
    RTS

@@ -439,7 +439,7 @@ f1:
    BNE   .shift_loop@5
    LDA   $86
    BMI   .sx_neg@7
-   LDA   #$00
+   TXA
    BEQ   .sx_done@8
 .sx_neg@7:
    LDA   #$FF

@@ -76,22 +76,19 @@ target_add:
    ADC   #$00
    INY
    STA   (FP),Y
-   LDA   #$09
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   INY
+   LDY   #$12
    STA   (FP),Y
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
    STA   HARGS+9
-   LDY   #$09
-   STY   HARGS+8
-   LDY   #$00
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
+   LDA   #$09
+   LDY   #$11
+   STA   (FP),Y
+   STA   HARGS+8
 
    ; epilogue
    CLC
@@ -150,13 +147,11 @@ target_sub:
    SBC   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDA   #$FE
    STA   HARGS+8
-   LDA   #$FF
-   STA   HARGS+9
-   LDY   #$FF
-   STY   HARGS+10
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -166,7 +161,7 @@ target_sub:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -217,18 +212,17 @@ target_mult:
    INY
    STA   (FP),Y
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
    LDA   #$80
    STA   HARGS+7
    LDA   #$03
    STA   HARGS+8
-   TYA
+   LDA   #$00
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -352,12 +346,11 @@ target_div:
    STA   HARGS
    LDA   #$FF
    STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   #$0A
    STA   HARGS+8
@@ -485,12 +478,11 @@ target_rem:
    STA   HARGS
    LDA   #$FF
    STA   HARGS+1
-   LDY   #$FF
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   #$0A
    STA   HARGS+8
@@ -596,28 +588,19 @@ target_complement:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$01
-   EOR   #$FF
+   LDA   #$FE
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$FE
    STA   HARGS+8
    LDA   #$FF
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    STA   HARGS+9
-   LDY   #$FF
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -628,7 +611,7 @@ target_complement:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -696,6 +679,7 @@ target_neg:
    LDA   #$A4
    INY
    STA   (FP),Y
+   STA   HARGS+8
    LDA   #$FF
    INY
    STA   (FP),Y
@@ -704,10 +688,7 @@ target_neg:
    INY
    STA   (FP),Y
    STA   HARGS+9
-   LDY   #$A4
-   STY   HARGS+8
-   LDY   #$FF
-   STY   HARGS+10
+   STA   HARGS+10
    STA   HARGS+11
 
    ; epilogue
@@ -718,7 +699,7 @@ target_neg:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -803,7 +784,6 @@ target_eq:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$FF
    SEC
    SEC
    SEC
@@ -811,13 +791,8 @@ target_eq:
    SEC
    SEC
    SEC
-   CMP   #$FF
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   SEC
    LDA   #$01
-.cmp_end@3:
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
@@ -890,37 +865,9 @@ target_neq:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$80
-   BNE   .cmp_true@5
-   LDA   #$00
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
+   SEC
    LDA   #$01
-   DEY
-   CMP   (FP),Y
-   BNE   .cmp_true@5
-   LDA   #$00
-   JMP   .cmp_end@6
-.cmp_true@5:
-   LDA   #$01
-.cmp_end@6:
-   LDY   #$09
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -1175,21 +1122,15 @@ target_lt:
    SBC   #$00
    LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$80
    LDA   #$00
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -1262,7 +1203,6 @@ target_le:
    ROL
    INY
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    TAX
@@ -1313,22 +1253,17 @@ target_le2:
    LDA   SSP+1
    STA   FP+1
 
+   LDA   #$01
    SEC
-   LDA   #$00
+   SBC   #$01
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
-   LDA   #$00
    SBC   #$00
    LDA   #$80
    SBC   #$80
-   LDA   #$00
    ROL
    LDY   #$01
    STA   (FP),Y
@@ -1487,30 +1422,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@11
-   LDY   #$0E
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@11
-   DEY
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@11
-   DEY
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@11
-   DEY
-   LDA   (FP),Y
-   CMP   #$FE
-   BNE   .cmp_true@11
-   LDA   #$00
-   JMP   .cmp_end@12
-.cmp_true@11:
+   CLC
    LDA   #$01
-.cmp_end@12:
-   LDY   #$13
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

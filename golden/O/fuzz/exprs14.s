@@ -382,7 +382,7 @@ check:
    SBC   #$10
    STA   __local_check__1
    BMI   .sx_neg@10
-   LDA   #$00
+   TXA
    BEQ   .sx_done@11
 .sx_neg@10:
    LDA   #$FF
@@ -396,7 +396,7 @@ check:
    EOR   #$80
 .cmp_novf@12:
    ASL
-   LDA   #$00
+   TXA
    ROL
    STA   HARGS+4
    LDA   __local_check__6

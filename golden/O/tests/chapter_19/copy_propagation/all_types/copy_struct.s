@@ -29,18 +29,16 @@ main:
 target:
    SUBROUTINE
 
+   LDA   #$03
+   STA   __zpabi_callee__a_0
+   STA   __zpabi_callee__b_0
+   LDA   #$04
+   STA   __zpabi_callee__a_2
+   STA   __zpabi_callee__b_2
    LDA   #$00
-   LDY   #$03
-   STY   __zpabi_callee__a_0
    STA   __zpabi_callee__a_1
-   INY
-   STY   __zpabi_callee__a_2
    STA   __zpabi_callee__a_3
-   DEY
-   STY   __zpabi_callee__b_0
    STA   __zpabi_callee__b_1
-   INY
-   STY   __zpabi_callee__b_2
    STA   __zpabi_callee__b_3
 
 callee:

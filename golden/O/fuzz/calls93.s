@@ -314,6 +314,7 @@ f5:
    ORA   g0+3
    BEQ   .and_false@1
    LDA   #$01
+   BNE   .and_end@2
 .and_false@1:
 .and_end@2:
    STA   $80
@@ -362,6 +363,7 @@ f5:
    ORA   $82
    BEQ   .and_false@3
    LDA   #$01
+   BNE   .and_end@4
 .and_false@3:
 .and_end@4:
    STA   $84
@@ -418,8 +420,7 @@ f5:
    STA   HARGS+1
    LDA   $84
    STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
+   STX   HARGS+3
    JSR   mul16
    LDA   HARGS+4
    STA   $81

@@ -63,29 +63,25 @@ target:
    LDA   #$43
    INY
    STA   (FP),Y
+   STA   HARGS+7
    LDA   #$FF
    STA   HARGS
-   LDY   #$FF
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
-   LDA   #$3F
-   STA   HARGS+6
-   LDA   #$43
-   STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   INY
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
    LDA   #$3F
+   STA   HARGS+6
    STA   HARGS+15
    JSR   dadd
    LDA   HARGS+16
@@ -202,11 +198,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -322,23 +317,21 @@ target:
    STA   (FP),Y
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
+   STA   HARGS+8
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    LDA   #$24
    STA   HARGS+6
    LDA   #$40
    STA   HARGS+7
-   TYA
-   STA   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
    LDA   #$3F
@@ -490,11 +483,10 @@ target:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -683,7 +675,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$65
    STA   (FP),Y
    INY
@@ -760,7 +751,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$69
    STA   (FP),Y
    INY
@@ -831,7 +821,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$6D
    STA   (FP),Y
    INY
@@ -968,7 +957,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@10
 .and_false@9:
-   LDA   #$00
    LDY   #$75
    STA   (FP),Y
    INY
@@ -1025,7 +1013,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@8
 .and_false@7:
-   LDA   #$00
    LDY   #$79
    STA   (FP),Y
    INY
@@ -1075,7 +1062,6 @@ target:
    RTS
 .if_end@11:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1129,7 +1115,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

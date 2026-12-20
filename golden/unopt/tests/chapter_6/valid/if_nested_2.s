@@ -36,22 +36,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_else@1
-   LDA   #$01
-   DEY
-   STA   (FP),Y
-   LDA   #$00
+   LDA   #$FE
    INY
    STA   (FP),Y
-   JMP   .if_end@0
-.if_else@1:
-   LDA   #$01
-   EOR   #$FF
-   INY
-   STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #$02
@@ -60,8 +48,7 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-.if_end@0:
-   LDX   #$00
+   TAX
    LDA   #$02
 
    ; epilogue

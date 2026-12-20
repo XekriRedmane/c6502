@@ -35,7 +35,6 @@ main:
 .shift_loop@0:
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    LDY   #$02
    STA   (FP),Y
@@ -58,13 +57,13 @@ main:
    LDA   #$06
    LDY   #$01
    CMP   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    BVC   .cmp_novf@2
    EOR   #$80
 .cmp_novf@2:
    ASL
-   LDA   #$00
+   TXA
    ROL
    EOR   #$01
    LDY   #$05
@@ -72,7 +71,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

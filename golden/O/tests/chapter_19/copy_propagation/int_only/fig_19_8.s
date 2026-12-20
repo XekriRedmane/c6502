@@ -49,7 +49,7 @@ callee:
    BNE   .if_end@5
    LDA   #$02
    STA   called_counter
-   LDA   #$00
+   TXA
    RTS
 .if_end@5:
    LDA   #$FF
@@ -98,11 +98,9 @@ main:
    CMP   #$02
    BEQ   .if_end@7
 .jcmp_skip@1:
-   LDX   #$00
    LDA   #$02
    RTS
 .if_end@7:
-   LDX   #$00
    TXA
    RTS
 

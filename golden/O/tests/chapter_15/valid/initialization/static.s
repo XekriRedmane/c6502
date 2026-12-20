@@ -619,37 +619,33 @@ test_local:
 
    LDA   #$00
    STA   __local_test_local__local_double_arr
-   LDY   #$00
-   STY   __local_test_local__local_double_arr+1
-   STY   __local_test_local__local_double_arr+2
-   STY   __local_test_local__local_double_arr+3
-   STY   __local_test_local__local_double_arr+4
+   STA   __local_test_local__local_double_arr+1
+   STA   __local_test_local__local_double_arr+2
+   STA   __local_test_local__local_double_arr+3
+   STA   __local_test_local__local_double_arr+4
    STA   __local_test_local__local_double_arr+5
+   STA   __local_test_local__local_double_arr+8
+   STA   __local_test_local__local_double_arr+9
+   STA   __local_test_local__local_double_arr+10
+   STA   __local_test_local__local_double_arr+11
+   STA   __local_test_local__local_double_arr+12
+   STA   __local_test_local__local_double_arr+13
+   STA   __local_test_local__local_double_arr+14
+   STA   __local_test_local__local_double_arr+16
+   STA   __local_test_local__local_double_arr+17
+   STA   __local_test_local__local_double_arr+18
+   STA   __local_test_local__local_double_arr+19
+   STA   __local_test_local__local_double_arr+20
+   STA   __local_test_local__local_double_arr+21
    LDA   #$F0
    STA   __local_test_local__local_double_arr+6
    LDA   #$3F
    STA   __local_test_local__local_double_arr+7
-   TYA
-   STA   __local_test_local__local_double_arr+8
-   STY   __local_test_local__local_double_arr+9
-   STY   __local_test_local__local_double_arr+10
-   STY   __local_test_local__local_double_arr+11
-   STY   __local_test_local__local_double_arr+12
-   STY   __local_test_local__local_double_arr+13
-   STA   __local_test_local__local_double_arr+14
-   LDY   #$40
-   STY   __local_test_local__local_double_arr+15
-   LDY   #$00
-   STY   __local_test_local__local_double_arr+16
-   STY   __local_test_local__local_double_arr+17
-   STY   __local_test_local__local_double_arr+18
-   STY   __local_test_local__local_double_arr+19
-   STY   __local_test_local__local_double_arr+20
-   STA   __local_test_local__local_double_arr+21
+   LDA   #$40
+   STA   __local_test_local__local_double_arr+15
+   STA   __local_test_local__local_double_arr+23
    LDA   #$08
    STA   __local_test_local__local_double_arr+22
-   LDA   #$40
-   STA   __local_test_local__local_double_arr+23
    LDX   #>__local_test_local__local_double_arr
    LDA   #<__local_test_local__local_double_arr
    JSR   check_double_arr

@@ -44,25 +44,19 @@ target:
 
    STX   __local_target__result_7
    ORA   __local_target__result_7
-   BEQ   .target@asm_ssa_split@0
-   LDA   #$00
-   LDY   #$80
-   STY   __local_target__result_7
-.if_end@0:
-   STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STA   HARGS+22
-   LDA   __local_target__result_7
-   STA   HARGS+23
-   RTS
-.target@asm_ssa_split@0:
-   STA   __local_target__result_7
    BEQ   .if_end@0
+   LDA   #$80
+.if_end@0:
+   STA   HARGS+23
+   LDA   #$00
+   STA   HARGS+16
+   STA   HARGS+17
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
+   RTS
 
 main:
    SUBROUTINE
@@ -135,11 +129,10 @@ main@run0:
 
    LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6

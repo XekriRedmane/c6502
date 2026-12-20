@@ -42,9 +42,7 @@ main:
    LDA   inf+1
    BNE   .cmp_true@0
    LDA   inf
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -170,11 +168,10 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$24
    STA   HARGS+14
@@ -275,13 +272,11 @@ main:
    PLA
    RTS
 .if_end@2:
-   LDA   #$00
    STA   HARGS
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
    STA   HARGS+5
    LDA   #$F0
    STA   HARGS+6
@@ -471,8 +466,7 @@ main:
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDA   #$00
@@ -750,7 +744,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

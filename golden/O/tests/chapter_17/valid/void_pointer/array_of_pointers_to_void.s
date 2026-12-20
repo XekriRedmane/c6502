@@ -47,10 +47,10 @@ main:
    JSR   calloc
    STA   __local_main__arr
    STX   __local_main__arr+1
-   LDA   #<__local_main__i
-   STA   __local_main__arr+2
    LDA   #>__local_main__i
    STA   __local_main__arr+3
+   LDA   #<__local_main__i
+   STA   __local_main__arr+2
    LDA   #$00
    STA   __local_main__arr+4
    STA   __local_main__arr+5

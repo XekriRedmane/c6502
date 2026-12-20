@@ -35,13 +35,13 @@ __local_mix__2	EQU	$95
 ; call main -> fin1
 ; call main -> fin2
 ; call main -> mix
-; item fin0 section=.text local=false zero=false into=fin0@tail0
-; item fin0@tail0 section=.text local=true zero=false
-; item fin0@run1 section=.text local=true zero=false into=fin0@run0
-; item fin0@run0 section=.text local=true zero=false into=mix
+; item fin0 section=.text local=false zero=false into=mix
 ; item mix section=.text local=false zero=false
+; item fin0@run2 section=.text local=true zero=false
+; item fin0@run1 section=.text local=true zero=false into=fin0@run0
+; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run2 section=.text local=true zero=false
+; item fin1@run3 section=.text local=true zero=false
 ; item fin2 section=.text local=false zero=false
 ; item f9 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
@@ -87,28 +87,7 @@ fin0:
    LDA   g4
    STA   __zpabi_mix__v_0
    LDA   g4+1
-
-fin0@tail0:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   JMP   mix
-
-fin0@run1:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-
-fin0@run0:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_3
+   JSR   fin0@run2
 
 mix:
    SUBROUTINE
@@ -135,6 +114,28 @@ mix:
    STA   acc+1
    RTS
 
+fin0@run2:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_1
+   LDA   #$00
+   STA   __zpabi_mix__v_2
+   RTS
+
+fin0@run1:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_2
+
+fin0@run0:
+   SUBROUTINE
+
+   STA   __zpabi_mix__v_3
+   JMP   mix
+
 fin1:
    SUBROUTINE
 
@@ -146,7 +147,7 @@ fin1:
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
-   JSR   fin1@run2
+   JSR   fin1@run3
    LDA   ga6
    STA   __zpabi_mix__v_0
    LDA   ga6+1
@@ -173,7 +174,7 @@ fin1:
    STA   __zpabi_mix__v_3
    JMP   mix
 
-fin1@run2:
+fin1@run3:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -202,7 +203,9 @@ fin2:
    LDA   gs7+5
    STA   __zpabi_mix__v_0
    LDA   gs7+6
-   JMP   fin0@tail0
+   JSR   fin0@run2
+   STA   __zpabi_mix__v_3
+   JMP   mix
 
 f9:
    SUBROUTINE
@@ -225,7 +228,7 @@ f9:
    EOR   g4
    STA   __zpabi_mix__v_0
    LDA   #$00
-   JSR   fin1@run2
+   JSR   fin1@run3
 .if_end@0:
    LDX   #$03
 .f9@reroll@0:
@@ -399,9 +402,7 @@ main:
    STA   __zpabi_mix__v_0
    TYA
    ADC   #$00
-   STA   __zpabi_mix__v_1
-   LDA   #$00
-   STA   __zpabi_mix__v_2
+   JSR   fin0@run2
    JSR   fin0@run0
 .if_end@8:
    JSR   fin0

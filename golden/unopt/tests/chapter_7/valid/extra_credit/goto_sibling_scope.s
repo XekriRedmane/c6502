@@ -82,7 +82,7 @@ main:
    STA   (FP),Y
    JMP   .main@first_if
 .if_end@1:
-   LDX   #$00
+   TAX
    LDA   #$0B
 
    ; epilogue

@@ -100,11 +100,10 @@ increment_ptr:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$14
    STA   HARGS+14
@@ -142,15 +141,10 @@ increment_ptr:
 main:
    SUBROUTINE
 
-   LDA   #$14
-   STA   x
-   LDY   #$00
-   STY   x+1
-.if_end@1:
+   LDA   #$00
+   STA   x+1
    LDA   #$64
    STA   x
-   TYA
-.if_end@2:
    LDA   w+3
    BNE   .jcmp_skip@2
    LDA   w+2

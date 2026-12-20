@@ -333,17 +333,9 @@ f17:
    JSR   fin0@run0
    INC   gs7+1
    LDA   __local_f17__l18
-   STA   __local_f17__0
    LDA   __local_f17__2
-   STA   __local_f17__1
-   LDA   __local_f17__0
-   BNE   .carry_inc@1
-   DEC   __local_f17__1
-.carry_inc@1:
-   DEC   __local_f17__0
-   LDA   __local_f17__0
-   STA   __local_f17__l18
-   LDA   __local_f17__1
+   LDY   #$FE
+   STY   __local_f17__l18
    STA   __local_f17__2
    LDA   #$FF
    STA   gs7+1
@@ -478,10 +470,10 @@ main:
    JSR   mix
 .if_end@3:
    LDX   g2+1
-   LDA   #<__local_main__l24
-   STA   __zpabi_f10__pp12_0
    LDA   #>__local_main__l24
    STA   __zpabi_f10__pp12_1
+   LDA   #<__local_main__l24
+   STA   __zpabi_f10__pp12_0
    LDA   g2
    JSR   f10
    LDA   __local_main__l24

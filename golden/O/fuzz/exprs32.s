@@ -210,11 +210,12 @@ ckd9:
    CMP   #$FF
    BNE   .or_true@2
    LDA   __local_ckd9__6
-   BNE   .or_true@2
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@2:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd10:
    SUBROUTINE
@@ -501,8 +502,8 @@ check:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
+   LDA   #$00
 .if_end@14:
-   LDA   __zpabi_check__v4
    BMI   .sx_neg@22
    LDA   #$00
    BEQ   .sx_done@23

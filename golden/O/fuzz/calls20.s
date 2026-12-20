@@ -173,8 +173,7 @@ f2:
    LDA   __zpabi_f2__p1
    EOR   #$FF
    STA   HARGS
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    STA   HARGS+1
    LDA   __local_f2__p0
    ORA   #$01
@@ -348,6 +347,7 @@ f1:
    ORA   __zpabi_f1__p0_1
    BEQ   .and_false@4
    LDA   #$01
+   BNE   .and_end@5
 .and_false@4:
 .and_end@5:
    STA   __local_f1__1

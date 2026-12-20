@@ -283,13 +283,13 @@ f2:
 .shift_done@2:
    TYA
    BMI   .sx_neg@3
-   LDA   #$00
+   TXA
    BEQ   .sx_done@4
 .sx_neg@3:
    LDA   #$FF
 .sx_done@4:
    STA   HARGS+3
-   LDA   #$00
+   TXA
    STA   HARGS
    STA   HARGS+1
    STY   HARGS+2
@@ -318,7 +318,6 @@ f2:
    TXA
    DEY
    STA   (__zpabi_f2__pp_0),Y
-   LDA   (__zpabi_f2__pp_0),Y
    STA   __local_f2__0
    INY
    LDA   (__zpabi_f2__pp_0),Y
@@ -446,7 +445,7 @@ f0:
    BNE   .f0@rot@0
    LDA   __local_f0__l0_1
    BMI   .sx_neg@14
-   TYA
+   TXA
    BEQ   .sx_done@15
 .sx_neg@14:
    LDA   #$FF
@@ -456,7 +455,7 @@ f0:
    LDA   #$00
    STA   __local_f0__l1_1
    STA   __local_f0__it_0
-   STY   __local_f0__it_1
+   STA   __local_f0__it_1
 .loop@1_start:
    LDA   __local_f0__it_0
    CMP   #$03

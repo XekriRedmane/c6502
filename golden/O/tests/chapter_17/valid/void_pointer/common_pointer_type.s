@@ -45,13 +45,13 @@ main:
    STA   __local_main__5
    LDA   #$01
    STA   __local_main__array
+   LDA   #$02
+   STA   __local_main__array+2
+   LDA   #$03
+   STA   __local_main__array+4
    LDA   #$00
    STA   __local_main__array+1
-   LDY   #$02
-   STY   __local_main__array+2
    STA   __local_main__array+3
-   INY
-   STY   __local_main__array+4
    STA   __local_main__array+5
    TXA
    ORA   __local_main__5
@@ -77,7 +77,7 @@ main:
    CMP   #<__local_main__array
    BNE   .if_end@2
    LDX   #$00
-   TYA
+   LDA   #$03
    RTS
 .if_end@2:
    LDA   @5.null_ptr
@@ -90,8 +90,8 @@ main:
 .cond_else@3:
    LDA   #<__local_main__array
    STA   __local_main__2
-   LDY   #>__local_main__array
-   STY   __local_main__3
+   LDA   #>__local_main__array
+   STA   __local_main__3
 .cond_end@4:
    LDY   #$02
    LDA   (__local_main__2),Y

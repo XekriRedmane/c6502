@@ -113,18 +113,18 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$04
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   DEY
-   STY   __local_main__arr+4
    STA   __local_main__arr+5
-   DEY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
-   DEY
-   STY   __local_main__arr+8
    STA   __local_main__arr+9
+   LDA   #$04
+   STA   __local_main__arr+2
+   LDA   #$03
+   STA   __local_main__arr+4
+   LDA   #$02
+   STA   __local_main__arr+6
+   LDA   #$01
+   STA   __local_main__arr+8
    LDA   #<(__local_main__arr+10)
    STA   __zpabi_get_ptr_diff__ptr2_0
    LDA   #>(__local_main__arr+10)
@@ -152,10 +152,10 @@ main:
    BCC   .carry_inc@0
    INC   __local_main__4
 .carry_inc@0:
-   LDA   #<__local_main__long_arr
-   STA   __zpabi_get_long_ptr_diff__ptr2_0
    LDA   #>__local_main__long_arr
    STA   __zpabi_get_long_ptr_diff__ptr2_1
+   LDA   #<__local_main__long_arr
+   STA   __zpabi_get_long_ptr_diff__ptr2_0
    LDX   __local_main__4
    LDA   __local_main__2
    JSR   get_long_ptr_diff

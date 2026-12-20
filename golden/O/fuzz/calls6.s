@@ -295,7 +295,6 @@ f0:
    BEQ   .and_false@8
    LDA   #$01
 .and_false@8:
-.and_end@9:
    JSR   ssum
    DC.B  $C1, $FF, $00
    STA   __local_f0__2

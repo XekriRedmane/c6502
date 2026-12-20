@@ -162,7 +162,7 @@ target:
    INY
    ORA   (FP),Y
    BNE   .lb_skip@0
-   JMP   .if_else@5
+   JMP   .vthread@0
 .lb_skip@0:
    LDY   #$01
    LDA   (FP),Y
@@ -206,7 +206,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -250,7 +249,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -294,7 +292,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -356,7 +353,7 @@ target:
    TAX
    PLA
    RTS
-.if_else@5:
+.vthread@0:
    LDY   #$01
    LDA   (FP),Y
    CMP   #$03
@@ -399,7 +396,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@18
 .and_false@17:
-   LDA   #$00
    LDY   #$2F
    STA   (FP),Y
    INY
@@ -443,7 +439,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@16
 .and_false@15:
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -487,7 +482,6 @@ target:
    STA   (FP),Y
    JMP   .and_end@14
 .and_false@13:
-   LDA   #$00
    LDY   #$3B
    STA   (FP),Y
    INY
@@ -674,7 +668,6 @@ main:
    RTS
 .if_end@21:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -139,16 +139,15 @@ f3:
    BEQ   .and_false@0
    LDA   __local_f3__7
    STA   HARGS
-   LDA   #$00
+   TXA
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    LDA   __local_f3__3
    STA   HARGS+4
    LDA   __local_f3__1
    STA   HARGS+5
-   TYA
+   TXA
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
@@ -158,6 +157,7 @@ f3:
    ORA   HARGS+11
    BEQ   .and_false@0
    LDA   #$01
+   BNE   .and_end@1
 .and_false@0:
 .and_end@1:
    STA   __local_f3__r
@@ -173,7 +173,6 @@ f3:
    DEX
    BNE   .shift_loop@6
 .shift_done@7:
-   LDX   #$00
    RTS
 
 f2:
@@ -387,7 +386,7 @@ f1:
    BNE   .shift_loop@22
    LDA   __local_f1__it_1
    BMI   .sx_neg@24
-   LDA   #$00
+   TXA
    BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF

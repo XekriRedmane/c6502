@@ -205,10 +205,9 @@ ckd10:
    STX   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
    SEC
@@ -248,12 +247,11 @@ ckd11:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_ckd11__v3_0
    STA   HARGS+8
@@ -310,11 +308,12 @@ ckd11:
    ORA   HARGS+17
    ORA   HARGS+18
    ORA   HARGS+19
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -399,9 +398,8 @@ check:
    STA   __local_check__fail_0
    LDA   #$00
 .if_end@12:
-   LDY   #$00
-   STY   HARGS
-   STY   HARGS+1
+   STA   HARGS
+   STA   HARGS+1
    STA   HARGS+2
    LDA   #$80
    STA   HARGS+3
@@ -409,7 +407,7 @@ check:
    STA   HARGS+4
    LDA   __zpabi_check__v1_1
    STA   HARGS+5
-   TYA
+   LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32

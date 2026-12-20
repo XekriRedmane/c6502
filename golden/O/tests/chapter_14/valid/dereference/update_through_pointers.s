@@ -13,6 +13,5 @@ main:
    SUBROUTINE
 
    LDA   #$00
-.if_end@2:
    TAX
    RTS

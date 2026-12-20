@@ -335,15 +335,13 @@ put_status_draw:
    SUBROUTINE
 
    LDA   DRAW_PAGE
+   LDX   #>HGR2
    CMP   #$40
-   BNE   .cond_else@0
-   LDA   #>HGR2
-   STA   __local_put_status_draw__8
-   JMP   .cond_end@1
+   BEQ   .cond_end@1
 .cond_else@0:
-   LDY   #>HGR1
-   STY   __local_put_status_draw__8
+   LDX   #>HGR1
 .cond_end@1:
+   STX   __local_put_status_draw__8
    JSR   put_status_draw@run0
    STA   __local_put_status_draw__6
    LDA   __local_put_status_draw__8

@@ -44,7 +44,6 @@ __local_subtraction__7	EQU	$89
 ; item remaind section=.text local=false zero=false
 ; item complement section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run3 section=.text local=true zero=false
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
@@ -257,12 +256,11 @@ division_by_literal:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   udivmod64
    LDA   HARGS+23
@@ -372,7 +370,8 @@ main:
    STA   ui_a
    LDA   #$00
    STA   ui_a+1
-   JSR   main@run1
+   STA   ui_a+2
+   STA   ui_a+3
    JSR   addition
    STX   __local_main__0
    ORA   __local_main__0
@@ -395,7 +394,7 @@ main:
    JSR   main@run0
    STA   ul_b+2
    STA   ul_b+3
-   JSR   main@run2
+   JSR   main@run1
    JSR   subtraction
    STX   __local_main__0
    ORA   __local_main__0
@@ -410,9 +409,9 @@ main:
    STA   ui_b
    LDA   #$00
    STA   ui_a
-   JSR   main@run1
    STA   ui_b+1
-   JSR   main@run3
+   STA   ui_b+2
+   STA   ui_b+3
    JSR   multiplication
    STX   __local_main__0
    ORA   __local_main__0
@@ -429,8 +428,7 @@ main:
    STA   ui_b+1
    LDA   #$00
    STA   ui_a+1
-   JSR   main@run1
-   JSR   main@run3
+   JSR   main@run2
    JSR   division
    STX   __local_main__0
    ORA   __local_main__0
@@ -447,8 +445,7 @@ main:
    LDA   #$7F
    STA   ui_b+1
    LDA   #$00
-   JSR   main@run1
-   JSR   main@run3
+   JSR   main@run2
    JSR   division_large_dividend
    STX   __local_main__0
    ORA   __local_main__0
@@ -485,7 +482,7 @@ main:
    STA   ul_a+2
    STA   ul_a+3
    JSR   main@run0
-   JSR   main@run2
+   JSR   main@run1
    JSR   remaind
    STX   __local_main__0
    ORA   __local_main__0
@@ -512,27 +509,22 @@ main:
    TXA
    RTS
 
-main@run3:
+main@run2:
    SUBROUTINE
 
+   STA   ui_a+2
+   STA   ui_a+3
    STA   ui_b+2
    STA   ui_b+3
    RTS
 
-main@run2:
+main@run1:
    SUBROUTINE
 
    STA   ul_b+4
    STA   ul_b+5
    STA   ul_b+6
    STA   ul_b+7
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   STA   ui_a+2
-   STA   ui_a+3
    RTS
 
 main@run0:

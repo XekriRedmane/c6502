@@ -93,10 +93,10 @@ main:
    STA   __local_main__y
    LDA   #$00
    STA   __local_main__y+1
-   LDA   #<__local_main__y
-   STA   __zpabi_target__ptr2_0
    LDA   #>__local_main__y
    STA   __zpabi_target__ptr2_1
+   LDA   #<__local_main__y
+   STA   __zpabi_target__ptr2_0
    LDX   #>__local_main__x
    LDA   #<__local_main__x
 

@@ -43,62 +43,25 @@ main:
    ROL
    LDY   #$05
    STA   (FP),Y
-   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$05
    INY
    STA   (FP),Y
-   CMP   #$05
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
-   BNE   .case@1
-   LDY   #$07
-   LDA   (FP),Y
-   CMP   #$06
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@3:
-   LDY   #$0A
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   INY
-   ORA   (FP),Y
-   BNE   .case@2
-   JMP   .switch@0_break
-.case@1:
    LDA   #$0A
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   JMP   .switch@0_break
-.case@2:
-   LDA   #$00
-   LDY   #$01
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-.switch@0_break:
-   LDX   #$00
+   TAX
    LDA   #$0A
 
    ; epilogue

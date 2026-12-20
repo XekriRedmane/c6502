@@ -479,7 +479,6 @@ main:
    PLA
    RTS
 .if_end@0:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -618,7 +617,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@2
 .and_false@1:
-   LDA   #$00
    LDY   #$41
    STA   (FP),Y
    INY
@@ -674,7 +672,6 @@ main:
    JMP   .loop@0_start
 .loop@0_break:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$45
    STA   (FP),Y
@@ -1186,7 +1183,6 @@ main:
    PLA
    RTS
 .if_end@4:
-   LDA   #$00
    LDY   #$9F
    STA   (FP),Y
    INY
@@ -1221,7 +1217,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    SEC
    LDY   #$9F
    SBC   (FP),Y
@@ -1304,7 +1299,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@7
-   LDA   #$00
    LDY   #$B1
    STA   (FP),Y
    INY
@@ -1429,7 +1423,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@6
 .and_false@5:
-   LDA   #$00
    LDY   #$C5
    STA   (FP),Y
    INY
@@ -1504,7 +1497,6 @@ main:
    JMP   .loop@1_start
 .loop@1_break:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

@@ -30,13 +30,11 @@ main:
    LDA   d+1
    BNE   .jcmp_skip@0
    LDA   d
-   BEQ   .if_end@0
+   BEQ   .if_end@5
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.if_end@0:
-   LDY   #$00
 .if_end@5:
    TAX
    RTS

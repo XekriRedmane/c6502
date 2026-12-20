@@ -7,11 +7,6 @@ target_if:
    SUBROUTINE
 
    LDA   #$00
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
    LDX   #$00
    RTS
 
@@ -25,12 +20,6 @@ target_if_else_true:
 target_if_else_false:
    SUBROUTINE
 
-   LDA   #$00
-   BEQ   .if_else@4
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_else@4:
    LDX   #$00
    LDA   #$03
    RTS
@@ -112,23 +101,12 @@ target_conditional_false:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   BEQ   .cond_else@7
-   LDA   #$04
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .cond_end@8
-.cond_else@7:
    LDA   #$05
    LDY   #$01
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.cond_end@8:
    TAX
    LDA   #$05
 
@@ -189,7 +167,7 @@ target_do_loop:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDX   #$00
+   TAX
    LDA   #$0A
 
    ; epilogue
@@ -243,19 +221,7 @@ target_while_loop_false:
    STA   (FP),Y
    INY
    STA   (FP),Y
-.loop@1_continue:
-   ORA   #$00
-   BEQ   .loop@1_break
-   LDA   #$0A
-   LDY   #$01
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .loop@1_continue
-.loop@1_break:
-   LDX   #$00
-   TXA
+   TAX
 
    ; epilogue
    PHA
@@ -268,7 +234,7 @@ target_while_loop_false:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$03
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -314,7 +280,7 @@ target_while_loop_true:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDX   #$00
+   TAX
    LDA   #$0A
 
    ; epilogue
@@ -374,12 +340,14 @@ target_for_loop_true:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
    LDA   #$64
-   DEY
+   LDY   #$01
    STA   (FP),Y
-   LDX   #$00
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   TAX
+   LDA   #$64
 
    ; epilogue
    PHA
@@ -438,19 +406,7 @@ target_for_loop_false:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .loop@4_break
-   DEY
-   LDA   (FP),Y
-   LDY   #$01
-   STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-.loop@4_break:
-   LDX   #$00
-   TXA
+   TAX
 
    ; epilogue
    PHA
@@ -463,7 +419,7 @@ target_for_loop_false:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$05
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -508,9 +464,7 @@ main:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -561,7 +515,7 @@ main:
    LDA   (FP),Y
    CMP   #$02
    BNE   .cmp_true@3
-   LDA   #$00
+   TXA
    JMP   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -613,7 +567,7 @@ main:
    LDA   (FP),Y
    CMP   #$03
    BNE   .cmp_true@6
-   LDA   #$00
+   TXA
    JMP   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
@@ -665,7 +619,7 @@ main:
    LDA   (FP),Y
    CMP   #$02
    BNE   .cmp_true@9
-   LDA   #$00
+   TXA
    JMP   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
@@ -717,7 +671,7 @@ main:
    LDA   (FP),Y
    CMP   #$05
    BNE   .cmp_true@12
-   LDA   #$00
+   TXA
    JMP   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
@@ -769,7 +723,7 @@ main:
    LDA   (FP),Y
    CMP   #$0A
    BNE   .cmp_true@15
-   LDA   #$00
+   TXA
    JMP   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
@@ -819,9 +773,7 @@ main:
    BNE   .cmp_true@18
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
+   BEQ   .cmp_end@19
 .cmp_true@18:
    LDA   #$01
 .cmp_end@19:
@@ -872,7 +824,7 @@ main:
    LDA   (FP),Y
    CMP   #$0A
    BNE   .cmp_true@21
-   LDA   #$00
+   TXA
    JMP   .cmp_end@22
 .cmp_true@21:
    LDA   #$01
@@ -924,7 +876,7 @@ main:
    LDA   (FP),Y
    CMP   #$64
    BNE   .cmp_true@24
-   LDA   #$00
+   TXA
    JMP   .cmp_end@25
 .cmp_true@24:
    LDA   #$01
@@ -974,9 +926,7 @@ main:
    BNE   .cmp_true@27
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@27
-   LDA   #$00
-   JMP   .cmp_end@28
+   BEQ   .cmp_end@28
 .cmp_true@27:
    LDA   #$01
 .cmp_end@28:
@@ -1016,7 +966,6 @@ main:
    RTS
 .if_end@18:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

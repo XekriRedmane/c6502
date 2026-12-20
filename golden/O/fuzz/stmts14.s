@@ -336,15 +336,13 @@ main:
    STA   gs5+1
    ORA   gs5+2
    BEQ   .if_end@0
-   LDA   gs5+1
-   LDY   #$00
-   STY   gs5+2
-   STA   ga4+4
-   TYA
+   LDA   #$00
+   STA   gs5+2
    STA   ga4+5
-   STY   ga4+6
+   STA   ga4+6
    STA   ga4+7
-   LDA   ga4+4
+   LDA   gs5+1
+   STA   ga4+4
    EOR   #$81
    STA   gs5+1
    AND   #$07
@@ -363,7 +361,8 @@ main:
    SEC
    SBC   #$10
    STA   g1
-   STY   gs5+3
+   LDA   #$00
+   STA   gs5+3
    INC   g2
    BNE   .inc_done@0
    INC   g2+1

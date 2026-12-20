@@ -218,9 +218,7 @@ fin0:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$08
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   ga3
@@ -645,11 +643,7 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$1A
-   STA   (FP),Y
-   DEY
-   STA   (FP),Y
-   LDY   #$1B
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -663,6 +657,13 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
+   AND   #$1F
+   INY
+   STA   (FP),Y
+   EOR   #$00
+   INY
+   STA   (FP),Y
+   EOR   #$00
    INY
    STA   (FP),Y
    EOR   #$01
@@ -710,12 +711,6 @@ f7:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$32
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$2B
    LDA   (FP),Y
    LDY   #$2D
@@ -723,7 +718,15 @@ f7:
    LDY   #$31
    STA   (FP),Y
    LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   AND   #$1F
+   INY
+   STA   (FP),Y
    SEC
+   LDY   #$31
    SBC   (FP),Y
    LDY   #$35
    STA   (FP),Y
@@ -783,7 +786,6 @@ f7:
    LDA   @3.s13
    ORA   @3.s13+1
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$3D
    STA   (FP),Y
    INY
@@ -1298,27 +1300,29 @@ f14:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$52
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   STA   HARGS+17
    LDY   #$4A
    LDA   (FP),Y
    LDY   #$4C
    STA   (FP),Y
    LDY   #$51
    STA   (FP),Y
-   STA   HARGS+16
    LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   AND   #$01
+   INY
+   STA   (FP),Y
+   STA   HARGS+17
    STA   HARGS+18
-   LDY   #$00
-   STY   HARGS+19
+   STA   HARGS+19
    STA   HARGS+20
+   LDY   #$51
+   LDA   (FP),Y
+   STA   HARGS+16
 
    ; epilogue
    CLC
@@ -1469,20 +1473,22 @@ f17:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$20
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$19
    LDA   (FP),Y
    LDY   #$1B
    STA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   AND   #$1F
+   INY
+   STA   (FP),Y
    LDA   #<gs4
-   LDY   #$23
+   INY
    STA   (FP),Y
    LDA   #>gs4
    INY

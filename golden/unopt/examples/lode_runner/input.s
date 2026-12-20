@@ -703,7 +703,6 @@ button_pressed:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
@@ -728,7 +727,6 @@ button_pressed:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -1059,7 +1057,6 @@ check_for_mode_1_input:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@20
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1394,10 +1391,7 @@ check_for_input:
    CMP   #$01
    BEQ   .cmp_true@15
    LDA   #$00
-   JMP   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
-.cmp_end@16:
    LDY   #$03
    STA   (FP),Y
    LDA   #$00
@@ -2058,10 +2052,7 @@ check_for_input:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@53
-   LDA   #$00
-   JMP   .cmp_end@54
-.cmp_true@53:
+   BEQ   .cmp_end@54
    LDA   #$01
 .cmp_end@54:
    LDY   #$67
@@ -2226,7 +2217,6 @@ return_handler:
    DEY
    LDA   (FP),Y
    BNE   .or_true@32
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -2263,7 +2253,6 @@ return_handler:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@37
-   LDA   #$00
    LDY   #$11
    STA   (FP),Y
    INY
@@ -2290,7 +2279,6 @@ return_handler:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@35
-   LDA   #$00
    LDY   #$14
    STA   (FP),Y
    INY
@@ -2587,34 +2575,28 @@ return_handler:
    BEQ   .lb_skip@18
    JMP   .loop@21_continue
 .lb_skip@18:
-   LDY   #$3F
-   LDA   (FP),Y
+   TXA
    LDY   #$4E
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$50
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   BRICK_DIG_ROWS,X
    INY
    STA   (FP),Y
    STA   GAME_ROWNUM
-   LDY   #$3F
-   LDA   (FP),Y
-   LDY   #$52
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$54
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   BRICK_DIG_COLS,X
    INY
    STA   (FP),Y
@@ -2742,10 +2724,7 @@ return_handler:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@69
-   LDA   #$00
-   JMP   .cmp_end@70
-.cmp_true@69:
+   BEQ   .cmp_end@70
    LDA   #$01
 .cmp_end@70:
    LDY   #$66
@@ -2798,34 +2777,28 @@ return_handler:
    BEQ   .lb_skip@16
    JMP   .loop@22_continue
 .lb_skip@16:
-   LDY   #$63
-   LDA   (FP),Y
+   TXA
    LDY   #$71
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$73
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_LOCS_COL,X
    INY
    STA   (FP),Y
    STA   GAME_COLNUM
-   LDY   #$63
-   LDA   (FP),Y
-   LDY   #$75
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$77
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   GUARD_LOCS_ROW,X
    INY
    STA   (FP),Y
@@ -2990,9 +2963,7 @@ check_joystick_or_delay:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@24
-   JMP   .if_end@49
-.lb_skip@24:
+   BEQ   .if_end@49
    LDA   #$02
    LDY   #$05
    STA   (FP),Y
@@ -3006,10 +2977,7 @@ check_joystick_or_delay:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@77
-   LDA   #$00
-   JMP   .cmp_end@78
-.cmp_true@77:
+   BEQ   .cmp_end@78
    LDA   #$01
 .cmp_end@78:
    LDY   #$09
@@ -3048,7 +3016,6 @@ check_joystick_or_delay:
    STA   (FP),Y
    JMP   .loop@23_start
 .loop@23_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -3171,7 +3138,6 @@ check_joystick_or_delay:
    DEY
    LDA   (FP),Y
    BNE   .or_true@50
-   LDA   #$00
    LDY   #$23
    STA   (FP),Y
    INY
@@ -3213,8 +3179,7 @@ check_joystick_or_delay:
    PLA
    RTS
 .if_end@52:
-   LDY   #$11
-   LDA   (FP),Y
+   TXA
    LDY   #$25
    STA   (FP),Y
    CLC
@@ -3308,7 +3273,6 @@ check_joystick_or_delay:
    PLA
    RTS
 .if_end@54:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -3365,10 +3329,7 @@ poll_for_key:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@84
-   LDA   #$00
-   JMP   .cmp_end@85
-.cmp_true@84:
+   BEQ   .cmp_end@85
    LDA   #$01
 .cmp_end@85:
    LDY   #$05
@@ -3378,9 +3339,9 @@ poll_for_key:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@25
+   BNE   .lb_skip@24
    JMP   .loop@26_break
-.lb_skip@25:
+.lb_skip@24:
    LDA   KBD
    LDY   #$07
    STA   (FP),Y
@@ -3443,7 +3404,6 @@ poll_for_key:
    STA   (FP),Y
    JMP   .and_end@57
 .and_false@56:
-   LDA   #$00
    LDY   #$0E
    STA   (FP),Y
    INY
@@ -3486,7 +3446,6 @@ poll_for_key:
    STA   (FP),Y
    JMP   .loop@26_start
 .loop@26_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -3586,7 +3545,6 @@ wait_for_key:
    STA   (FP),Y
    ORA   #$00
    BNE   .loop@27_break
-   LDA   #$00
    INY
    STA   (FP),Y
    SEC
@@ -3627,9 +3585,9 @@ wait_for_key:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@26
+   BEQ   .lb_skip@25
    JMP   .loop@27_start
-.lb_skip@26:
+.lb_skip@25:
 .loop@27_break:
    SEC
    LDA   SSP
@@ -3774,9 +3732,9 @@ wait_for_key_with_cursor_page_1:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BEQ   .lb_skip@27
+   BEQ   .lb_skip@26
    JMP   .loop@28_start
-.lb_skip@27:
+.lb_skip@26:
 .loop@28_break:
    SEC
    LDA   SSP
@@ -3913,9 +3871,7 @@ detect_lack_of_joystick:
    BNE   .cmp_true@90
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@90
-   LDA   #$00
-   JMP   .cmp_end@91
+   BEQ   .cmp_end@91
 .cmp_true@90:
    LDA   #$01
 .cmp_end@91:

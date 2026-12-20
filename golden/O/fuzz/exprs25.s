@@ -42,10 +42,8 @@ __local_check__4	EQU	$94
 __local_ckd__v0_0	EQU	$94
 __local_check__5	EQU	$95
 __local_ckd11__0	EQU	$95
-__local_check__6	EQU	$96
 __local_ckd11__v4	EQU	$96
 __local_ckd8__v0_0	EQU	$96
-__local_check__7	EQU	$97
 __local_ckd10__v0_0	EQU	$97
 __local_ckd11__1	EQU	$97
 __local_ckd8__1	EQU	$97
@@ -400,8 +398,6 @@ check:
    LDA   #$FF
 .sx_done@13:
    STA   __local_check__8
-   STA   __local_check__7
-   STA   __local_check__6
    STA   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
@@ -520,9 +516,7 @@ check:
    STA   HARGS
    LDA   __local_check__8
    STA   HARGS+1
-   LDA   __local_check__7
    STA   HARGS+2
-   LDA   __local_check__6
    STA   HARGS+3
    JSR   check@run0
    JSR   udivmod32

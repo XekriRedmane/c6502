@@ -67,16 +67,12 @@ callee:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDA   #$9C
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@0
-   LDA   #$00
-.sx_neg@0:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$9C
+   LDY   #$09
    STA   (FP),Y
    LDY   #$06
    LDA   (FP),Y
@@ -176,16 +172,12 @@ callee:
    STA   (FP),Y
    LDY   #$18
    STA   (FP),Y
-   LDA   #$9C
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@5
-   LDA   #$00
-.sx_neg@5:
-   LDY   #$19
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$9C
+   LDY   #$17
    STA   (FP),Y
    LDY   #$14
    LDA   (FP),Y
@@ -244,7 +236,6 @@ callee:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -326,16 +317,12 @@ target:
    STA   (FP),Y
    LDY   #$0A
    STA   (FP),Y
-   LDA   #$9C
-   DEY
-   STA   (FP),Y
-   LDA   #$FF
-   BMI   .sx_neg@10
-   LDA   #$00
-.sx_neg@10:
-   LDY   #$0B
+   INY
    STA   (FP),Y
    INY
+   STA   (FP),Y
+   LDA   #$9C
+   LDY   #$09
    STA   (FP),Y
    CLC
    LDA   FP
@@ -424,7 +411,6 @@ target:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -480,7 +466,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

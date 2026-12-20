@@ -25,12 +25,10 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$02
-   EOR   #$FF
+   LDA   #$FD
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    LDA   #$FD
@@ -43,7 +41,6 @@ main:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$00
 
    ; epilogue
    PHA

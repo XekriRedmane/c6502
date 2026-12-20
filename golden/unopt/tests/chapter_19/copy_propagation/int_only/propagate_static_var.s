@@ -102,14 +102,12 @@ target:
    LDA   @2.x
    LDY   #$01
    STA   (SSP),Y
+   LDY   #$03
+   STA   (SSP),Y
    LDA   @2.x+1
-   INY
+   DEY
    STA   (SSP),Y
-   LDA   @3.y
-   INY
-   STA   (SSP),Y
-   LDA   @3.y+1
-   INY
+   LDY   #$04
    STA   (SSP),Y
    JSR   callee
    LDY   #$01
@@ -136,10 +134,7 @@ target:
    DEY
    LDA   (FP),Y
    STA   @2.x
-   DEY
-   LDA   (FP),Y
-   TAX
-   DEY
+   LDY   #$03
    LDA   (FP),Y
 
    ; epilogue
@@ -200,7 +195,7 @@ main:
    LDA   (FP),Y
    CMP   #$06
    BNE   .cmp_true@0
-   LDA   #$00
+   TXA
    JMP   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
@@ -252,7 +247,7 @@ main:
    LDA   (FP),Y
    CMP   #$08
    BNE   .cmp_true@3
-   LDA   #$00
+   TXA
    JMP   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
@@ -293,7 +288,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

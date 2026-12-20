@@ -441,9 +441,8 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   STA   HARGS+1
-   LDA   #$FF
    STA   HARGS
+   STA   HARGS+1
    LDA   #$08
    STA   HARGS+2
    LDA   #$00
@@ -916,7 +915,6 @@ main:
    RTS
 .if_end@2:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

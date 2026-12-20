@@ -160,8 +160,8 @@ return_double_struct:
 
    STA   __local_return_double_struct__0
    STX   __local_return_double_struct__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_double_struct__0),Y
    INY
    STA   (__local_return_double_struct__0),Y
@@ -233,8 +233,8 @@ return_mixed:
 
    STA   __local_return_mixed__0
    STX   __local_return_mixed__1
+   LDA   #$00
    LDY   #$00
-   TYA
    STA   (__local_return_mixed__0),Y
    INY
    STA   (__local_return_mixed__0),Y

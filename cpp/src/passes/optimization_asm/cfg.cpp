@@ -55,20 +55,14 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-std::size_t total_size(const Cfg& cfg) {
-  return cfg.function_instructions.size() + cfg.extra.size();
-}
-
-// Fills in `cfg.blocks` and `cfg.block_order` from the instruction list
-// that `cfg.function_instructions` and `cfg.extra` make.
+// Fills in `cfg.blocks` and `cfg.block_order` from
+// `cfg.function_instructions`.
 void partition_and_link(Cfg& cfg) {
   cfg.blocks.clear();
   cfg.blocks.push_back(BasicBlock{.id = kEntryId});
   cfg.blocks.push_back(BasicBlock{.id = kExitId});
   cfg.block_order.clear();
-  const std::size_t n = total_size(cfg);
-  // The blocks of the synthetic instructions never take in an
-  // instruction of the function's, since each starts with a `Label`.
+  const std::size_t n = cfg.function_instructions.size();
   std::size_t start = 0;
   const auto finalize = [&](std::size_t end) {
     if (end == start) {
@@ -133,34 +127,17 @@ void partition_and_link(Cfg& cfg) {
 }  // namespace
 
 const ir::Type_instruction& Cfg::instruction(std::size_t i) const {
-  if (i < function_instructions.size()) {
-    return function_instructions[i];
-  }
-  return extra[i - function_instructions.size()];
+  return function_instructions[i];
 }
 
 std::span<const ir::Type_instruction> Cfg::instructions(int id) const {
   const BasicBlock& b = blocks[id];
-  if (b.begin >= function_instructions.size()) {
-    const std::size_t k = function_instructions.size();
-    return std::span<const ir::Type_instruction>(extra).subspan(b.begin - k,
-                                                                 b.end - b.begin);
-  }
   return function_instructions.subspan(b.begin, b.end - b.begin);
 }
 
 Cfg build_cfg(std::span<const ir::Type_instruction> instrs) {
   Cfg cfg;
   cfg.function_instructions = instrs;
-  partition_and_link(cfg);
-  return cfg;
-}
-
-Cfg build_cfg(std::span<const ir::Type_instruction> instrs,
-              std::vector<ir::Type_instruction> extra) {
-  Cfg cfg;
-  cfg.function_instructions = instrs;
-  cfg.extra = std::move(extra);
   partition_and_link(cfg);
   return cfg;
 }

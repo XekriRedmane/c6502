@@ -74,26 +74,25 @@ main:
    STA   (FP),Y
    LDY   #$02
    STA   (FP),Y
-   LDA   #$03
-   DEY
-   STA   (FP),Y
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
    STA   (FP),Y
+   LDA   #$03
+   LDY   #$01
+   STA   (FP),Y
+   LDA   #$00
    SEC
    SBC   #$01
-   INY
+   LDY   #$0F
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$04
+   LDY   #$03
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    SEC
    SBC   #$01
@@ -108,14 +107,8 @@ main:
    LDA   #$FE
    DEY
    STA   (FP),Y
-   LDA   #$03
-   CMP   #$03
-   BEQ   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   SEC
    LDA   #$01
-.cmp_end@1:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -130,14 +123,8 @@ main:
    INY
    STA   (FP),Y
    SEC
-   LDA   #$FE
-   CMP   #$FE
-   BEQ   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
-.cmp_true@3:
+   SEC
    LDA   #$01
-.cmp_end@4:
    INY
    STA   (FP),Y
    LDA   #$00

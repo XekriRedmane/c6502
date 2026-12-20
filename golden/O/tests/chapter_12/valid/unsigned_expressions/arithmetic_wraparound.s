@@ -33,7 +33,6 @@ __local_subtraction__7	EQU	$89
 ; item subtraction section=.text local=false zero=false
 ; item neg section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
 ; item ui_a section=.bss local=false zero=true
 ; item ui_b section=.bss local=false zero=true
 ; item ul_a section=.bss local=false zero=true
@@ -211,7 +210,12 @@ main:
    STA   ul_b
    LDA   #$00
    STA   ul_a+1
-   JSR   main@run0
+   STA   ul_a+2
+   STA   ul_a+3
+   STA   ul_a+4
+   STA   ul_a+5
+   STA   ul_a+6
+   STA   ul_a+7
    STA   ul_b+1
    STA   ul_b+2
    STA   ul_b+3
@@ -231,7 +235,6 @@ main:
    STA   ul_a
    LDA   #$00
    STA   ul_a+1
-   JSR   main@run0
    JSR   neg
    STX   __local_main__0
    ORA   __local_main__0
@@ -242,17 +245,6 @@ main:
 .if_end@2:
    LDX   #$00
    TXA
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   STA   ul_a+2
-   STA   ul_a+3
-   STA   ul_a+4
-   STA   ul_a+5
-   STA   ul_a+6
-   STA   ul_a+7
    RTS
 
 ui_a:

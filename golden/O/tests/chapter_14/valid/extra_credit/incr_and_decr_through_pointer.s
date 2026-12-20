@@ -12,8 +12,6 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$00
-.jcmp_skip@8:
-   TAX
+   LDX   #$00
    LDA   #$0A
    RTS

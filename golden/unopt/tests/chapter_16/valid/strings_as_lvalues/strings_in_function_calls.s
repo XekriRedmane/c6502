@@ -121,7 +121,6 @@ pass_string_args:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$05
    STA   (FP),Y
    INY
@@ -199,10 +198,6 @@ pass_string_args:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@7
-   LDA   #$FF
-.sx_done@7:
    INY
    STA   (FP),Y
    INY
@@ -342,7 +337,6 @@ pass_string_args:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -400,7 +394,6 @@ pass_string_args:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$28
    STA   (FP),Y
    INY
@@ -605,10 +598,9 @@ main:
    CLC
    LDY   #$07
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$08
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -646,10 +638,9 @@ main:
    ADC   #$01
    LDY   #$0E
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$0F
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -681,7 +672,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@13
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -704,10 +694,9 @@ main:
    ADC   #$0D
    LDY   #$17
    STA   (FP),Y
-   LDY   #$02
-   LDA   (FP),Y
+   TXA
    ADC   #$00
-   LDY   #$18
+   INY
    STA   (FP),Y
    STA   DPTR+1
    DEY
@@ -719,7 +708,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@11
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -850,7 +838,6 @@ main:
    RTS
 .if_end@16:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

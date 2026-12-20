@@ -539,7 +539,6 @@ f4:
    BEQ   .and_false@3
    LDA   #$01
 .and_false@3:
-.and_end@4:
    JSR   ssum
    DC.B  $00
    STA   __local_f4__1
@@ -650,7 +649,6 @@ f2:
    BEQ   .and_false@9
    LDA   #$01
 .and_false@9:
-.and_end@10:
    CMP   g1
    LDA   #$00
    SBC   g1+1
@@ -735,11 +733,11 @@ f2:
    LDA   #$00
    STA   __local_f2__box4+1
    STA   __zpabi_f4__p0_1
-   STA   __local_f2__it_0
    LDA   __local_f2__10
    STA   __zpabi_f4__p0_0
-   LDY   #$00
-   STY   __local_f2__it_1
+   LDA   #$00
+   STA   __local_f2__it_0
+   STA   __local_f2__it_1
    CLC
 .f2@rot@2:
    LDA   __local_f2__10
@@ -747,6 +745,7 @@ f2:
    JSR   f2@run1
    BEQ   .and_false@13
    LDA   #$01
+   BNE   .and_end@14
 .and_false@13:
 .and_end@14:
    STA   __zpabi_f4__p2
@@ -895,7 +894,7 @@ f1:
    BNE   .shift_loop@17
    LDA   $8F
    BMI   .sx_neg@19
-   LDA   #$00
+   TXA
    BEQ   .sx_done@20
 .sx_neg@19:
    LDA   #$FF
@@ -905,7 +904,7 @@ f1:
    LDY   #$0E
    LDA   (FP),Y
    BMI   .sx_neg@21
-   LDA   #$00
+   TXA
    BEQ   .sx_done@22
 .sx_neg@21:
    LDA   #$FF
@@ -926,7 +925,7 @@ f1:
    CMP   (FP),Y
    BEQ   .cmp_true@23
 .thread@1:
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@24
 .cmp_true@23:
    LDA   #$01
@@ -961,7 +960,7 @@ f1:
    LDY   #$01
    LDA   (DPTR),Y
    STA   $80
-   LDA   #$00
+   TXA
    LDY   #$12
    CMP   (FP),Y
    BNE   .thread@2
@@ -979,7 +978,7 @@ f1:
    CMP   (FP),Y
    BEQ   .cmp_true@26
 .thread@2:
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@27
 .cmp_true@26:
    LDA   #$01
@@ -991,7 +990,6 @@ f1:
    STA   __zpabi_f5__p0_1
    LDA   $8D
    STA   __zpabi_f5__p0_2
-   LDA   $84
    STA   __zpabi_f5__p0_3
    LDA   $83
    STA   __zpabi_f5__p1
@@ -1054,10 +1052,9 @@ f1:
    STA   $C5
    LDA   #$00
    STA   $C4
-   LDY   #$00
-   STY   $C3
-   STY   $C2
-   STY   $C1
+   STA   $C3
+   STA   $C2
+   STA   $C1
 .if_end@17:
    STA   $C0
    PLP
@@ -1256,9 +1253,13 @@ f0:
    LDA   #$00
    ROL
    EOR   #$01
-   LDX   #$00
-.shift_done@39:
    STA   __local_f0__1
+   CLC
+   LDA   #$00
+   ROL
+   AND   #$07
+   TAX
+.shift_done@39:
    JSR   inline_str_ret
    LDA   __local_f0__1
    RTS

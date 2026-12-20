@@ -30,14 +30,8 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$04
-   CMP   #$04
-   BEQ   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   SEC
    LDA   #$01
-.cmp_end@3:
    INY
    STA   (FP),Y
    LDA   #$00

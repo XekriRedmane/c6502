@@ -127,13 +127,12 @@ f5:
    LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
-   LDY   #$00
-   STY   HARGS+8
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
+   STA   HARGS+8
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
    STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
@@ -157,10 +156,9 @@ f5:
    STA   HARGS+1
    LDA   #$00
    STA   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    STA   HARGS+14
@@ -365,6 +363,7 @@ f4:
    ORA   $81
    BEQ   .and_false@0
    LDA   #$01
+   BNE   .and_end@1
 .and_false@0:
 .and_end@1:
    STA   $82
@@ -595,10 +594,9 @@ f2:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   DEY
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+6
    STA   HARGS+7
    JSR   udivmod32
    LDA   HARGS+12

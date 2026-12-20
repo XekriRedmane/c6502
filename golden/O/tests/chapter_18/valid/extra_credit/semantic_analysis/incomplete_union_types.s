@@ -45,9 +45,6 @@ __local_test_use_incomplete_union_pointers__4	EQU	$8E
 test_block_scope_forward_decl:
    SUBROUTINE
 
-   LDA   #$FF
-   SEC
-.if_end@2:
    LDX   #$00
    LDA   #$01
    RTS

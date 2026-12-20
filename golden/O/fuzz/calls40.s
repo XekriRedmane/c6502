@@ -307,7 +307,7 @@ f4:
    LDA   g0
    STA   $81
    BMI   .sx_neg@9
-   LDA   #$00
+   TXA
    BEQ   .sx_done@10
 .sx_neg@9:
    LDA   #$FF
@@ -316,13 +316,13 @@ f4:
    LDY   #$04
    LDA   (FP),Y
    CMP   $81
-   LDA   #$00
+   TXA
    SBC   $80
    BVC   .cmp_novf@11
    EOR   #$80
 .cmp_novf@11:
    ASL
-   LDA   #$00
+   TXA
    ROL
    AND   #$07
    TAX
@@ -339,7 +339,7 @@ f4:
    CMP   #$08
    LDA   g2+1
    SBC   #$00
-   LDA   #$00
+   TXA
    ROL
    TAX
    LDA   $82

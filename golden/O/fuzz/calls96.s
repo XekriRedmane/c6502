@@ -73,7 +73,6 @@ __local_f2__4	EQU	$B3
 ; item f3 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
 ; item f0 section=.text local=true zero=false
-; item f0@run2 section=.text local=true zero=false
 ; item f0@run1 section=.text local=true zero=false
 ; item f0@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
@@ -150,14 +149,11 @@ f2:
    LDA   __local_f2__2
    ADC   #$00
    STA   (__zpabi_f2__pp_0),Y
+   STA   HARGS+1
    TXA
    DEY
    STA   (__zpabi_f2__pp_0),Y
-   LDA   (__zpabi_f2__pp_0),Y
    STA   HARGS
-   INY
-   LDA   (__zpabi_f2__pp_0),Y
-   STA   HARGS+1
    SEC
    LDA   #$00
    SBC   __zpabi_f2__p1_0
@@ -252,14 +248,14 @@ f0:
    CLC
    ADC   __zpabi_f0__py
    STA   __local_f0__compound_literal_1
-   LDA   #$00
+   TXA
    ADC   #$00
    STA   __local_f0__compound_literal_2
    LDA   __local_f0__compound_literal_0
    CLC
    ADC   __local_f0__compound_literal_1
    STA   __local_f0__4
-   LDA   #$00
+   TXA
    ADC   __local_f0__compound_literal_2
    STA   __local_f0__3
    LDA   g0
@@ -268,13 +264,16 @@ f0:
    LDA   __local_f0__4
    AND   #$07
    STA   HARGS+8
-   LDX   #$04
+   LDY   #$04
 .f0@reroll@0:
-   LDA   g0,X
-   STA   HARGS,X
-   DEX
+   LDA   g0,Y
+   STA   HARGS,Y
+   DEY
    BPL   .f0@reroll@0
-   JSR   f0@run2
+   TXA
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    JSR   asl64
    LDA   HARGS+13
    AND   #$03
@@ -485,15 +484,6 @@ f0:
    LDY   #$00
    RTS
 
-f0@run2:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   RTS
-
 f0@run1:
    SUBROUTINE
 
@@ -515,7 +505,10 @@ f0@run0:
    STA   HARGS+3
    LDA   __zpabi_f0__p0_4
    STA   HARGS+4
-   JSR   f0@run2
+   LDA   #$00
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    RTS
 
 main:

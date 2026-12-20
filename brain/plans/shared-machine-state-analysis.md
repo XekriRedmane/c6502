@@ -89,9 +89,6 @@ carry_branch_fold, and bcd_in_place take the memory an instruction
 reads or writes from them.
 
 Still to do in steps 2 and 3:
-- redundant_load runs its own dataflow of the operands each register
-  mirrors, with a dozen rewrites on it, and hasn't been examined for a
-  move yet.
 - Passes that keep a rule of their own on purpose: short_jumps and
   `sets_up_y` model code size and setups, counter_to_index_reg treats
   `Ret`, `Return`, and the compound atoms as barriers, and
@@ -173,7 +170,39 @@ DPTR.
 `carry_const_fold`, `branch_known_a`, `carry_known`, `short_jumps`,
 `mem_const_prop`, `carry_recompute`, `pointer_self_store`,
 `transfer_pm1_store`, `rotate_loop_test`, `branch_value_thread`, and
-`memory_value_propagation` take their facts from it.
+`memory_value_propagation`, and `redundant_load` take their facts from
+it.
+`redundant_load` makes its rewrites in two walks. The first makes those
+that leave N and Z as the code they replace leaves them, by the
+analysis's facts, and the second drops the loads whose N and Z are
+dead, by the liveness of the first walk's output. Its rewrites that
+reorder code or keep A build the analysis again after each round.
+`redundant_load_after_rmw` stays a pass of its own, since it reads only
+the instruction after a read-modify-write and needs no facts.
+`memory_value_propagation` rewrites a load whose register already
+holds the byte as it rewrites any other load. With both passes on one
+analysis, a rule that declined those rewrites saved one byte of
+golden/ (stmts97, an `ORA` of a slot in place of an absolute byte), so
+the rule was dropped.
+A volatile `Mov` keeps the facts about an operand that names a byte of
+the compiler's own, a pseudo, a frame or soft-stack byte, or a slot,
+when a non-volatile access of the function names that byte too, and
+forgets the facts about every other byte it may reach, before the move
+and after it. The `is_volatile` bit doesn't say which operand is
+volatile, and the rule rests on `kNamedPlainIsOrdinary` in
+cpp/tests/memory_addresses.h, that such a byte belongs to no volatile
+object. cpp/tests/test_known_state.cpp proves the transfer under that
+assumption, and refutes a version that keeps the facts about both
+operands and one that keeps the source's facts after the move.
+`may_alias` takes two zero-page symbols whose addresses it knows to
+alias when the addresses are equal. The zero-page plan gives the slots
+of two functions that never run at once the same bytes, and
+`slot_coalescing` gives a temporary a byte of another slot, so a store
+through one name has to forget the facts under the other.
+`memory_value_propagation` gathers the facts about a byte by address,
+and before this it read a stale fact of `mix`'s argument slot as the
+value of a temporary that `slot_coalescing` had put in `f10`'s slot
+(stmts seed 20170).
 `branch_value_thread` walks from a branch's target with the analysis's
 transfer function and refinement, and it takes a target only after it
 has decided a branch on the way. `memory_value_propagation` reads the

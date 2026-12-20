@@ -31,10 +31,6 @@ check_args:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -104,8 +100,7 @@ check_args:
    LDA   #$18
    INY
    STA   (FP),Y
-   LDA   #$40
-   EOR   #$80
+   LDA   #$C0
    INY
    STA   (FP),Y
    LDY   #$28
@@ -156,7 +151,6 @@ check_args:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -195,9 +189,8 @@ return_double:
 
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
-   STY   HARGS+18
+   STA   HARGS+17
+   STA   HARGS+18
    STA   HARGS+19
    LDA   #$65
    STA   HARGS+20
@@ -533,9 +526,7 @@ main:
    BNE   .cmp_true@13
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
+   BEQ   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
@@ -652,7 +643,6 @@ main:
    PLA
    RTS
 .if_end@4:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -678,39 +668,13 @@ main:
    SEC
    SEC
    LDA   #$00
+   SEC
+   SEC
+   SEC
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@5
-   LDX   #$00
-   LDA   #$04
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$28
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@5:
    LDX   #$00
 
    ; epilogue

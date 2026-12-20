@@ -44,9 +44,7 @@ main:
    LDA   d1+1
    BNE   .cmp_true@0
    LDA   d1
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -104,9 +102,7 @@ main:
    LDA   d2+1
    BNE   .cmp_true@3
    LDA   d2
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -164,9 +160,7 @@ main:
    LDA   d3+1
    BNE   .cmp_true@6
    LDA   d3
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -288,9 +282,7 @@ main:
    LDA   d5+1
    BNE   .cmp_true@12
    LDA   d5
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
+   BEQ   .cmp_end@13
 .cmp_true@12:
    LDA   #$01
 .cmp_end@13:
@@ -606,9 +598,7 @@ main:
    CMP   #$CA
    BNE   .cmp_true@27
    LDA   l
-   BNE   .cmp_true@27
-   LDA   #$00
-   JMP   .cmp_end@28
+   BEQ   .cmp_end@28
 .cmp_true@27:
    LDA   #$01
 .cmp_end@28:
@@ -665,9 +655,7 @@ main:
    CMP   #$28
    BNE   .cmp_true@30
    LDA   ul
-   BNE   .cmp_true@30
-   LDA   #$00
-   JMP   .cmp_end@31
+   BEQ   .cmp_end@31
 .cmp_true@30:
    LDA   #$01
 .cmp_end@31:
@@ -707,7 +695,6 @@ main:
    RTS
 .if_end@11:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

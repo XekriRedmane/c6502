@@ -120,6 +120,7 @@ f1:
    LDA   __zpabi_f1__p1_0
    BEQ   .and_false@4
    LDA   #$01
+   BNE   .and_end@5
 .and_false@4:
 .and_end@5:
    STA   __local_f1__1
@@ -155,9 +156,8 @@ f0:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+7
    JSR   udivmod32
    LDA   g0+1

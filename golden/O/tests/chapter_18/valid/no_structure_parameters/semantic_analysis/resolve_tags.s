@@ -62,9 +62,9 @@ __local_copy_struct__4	EQU	$95
 ; call test_cast -> malloc
 ; call test_derived_types -> calloc
 ; call test_function_declaration -> copy_struct
-; item test_var_declaration section=.text local=false zero=false
-; item test_member_declaration section=.text local=false zero=false into=test_member_declaration@tail0
-; item test_member_declaration@tail0 section=.text local=true zero=false
+; item test_var_declaration section=.text local=false zero=false into=test_var_declaration@tail0
+; item test_var_declaration@tail0 section=.text local=true zero=false
+; item test_member_declaration section=.text local=false zero=false
 ; item test_function_declaration section=.text local=false zero=false
 ; item copy_struct section=.text local=false zero=false
 ; item copy_struct@run2 section=.text local=true zero=false into=copy_struct@run1
@@ -84,24 +84,17 @@ __local_copy_struct__4	EQU	$95
 test_var_declaration:
    SUBROUTINE
 
-   LDA   #$00
-.if_end@1:
-   TAX
+test_var_declaration@tail0:
+   SUBROUTINE
+
+   LDX   #$00
    LDA   #$01
    RTS
 
 test_member_declaration:
    SUBROUTINE
 
-   LDY   #$00
-.if_end@2:
-
-test_member_declaration@tail0:
-   SUBROUTINE
-
-   LDX   #$00
-   LDA   #$01
-   RTS
+   JMP   test_var_declaration@tail0
 
 test_function_declaration:
    SUBROUTINE
@@ -128,7 +121,7 @@ test_function_declaration:
 .jcmp_skip@3:
    JMP   test_function_declaration@tail1
 .if_end@3:
-   JMP   test_member_declaration@tail0
+   JMP   test_var_declaration@tail0
 
 copy_struct:
    SUBROUTINE
@@ -184,11 +177,10 @@ test_for_loop:
    BPL   .test_for_loop@reroll@0
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$F0
    STA   HARGS+14
@@ -238,7 +230,7 @@ test_for_loop:
    LDA   __local_test_for_loop__loop_struct_1
    JMP   .loop@0_start
 .loop@0_break:
-   JMP   test_member_declaration@tail0
+   JMP   test_var_declaration@tail0
 
 test_cast:
    SUBROUTINE
@@ -263,10 +255,9 @@ test_cast:
    LDA   #$00
    INY
    STA   (__local_test_cast__0),Y
-   LDA   #$0A
-   SEC
-.if_end@8:
-   JMP   test_member_declaration@tail0
+   TAX
+   LDA   #$01
+   RTS
 
 test_sizeof:
    SUBROUTINE
@@ -298,26 +289,22 @@ test_derived_types:
    LDA   #<__local_test_derived_types__outer_struct
    LDY   #$00
    STA   (__local_test_derived_types__6),Y
-   LDA   #>__local_test_derived_types__outer_struct
-   INY
-   STA   (__local_test_derived_types__6),Y
-   LDA   #<__local_test_derived_types__outer_struct
-   INY
+   LDY   #$02
    STA   (__local_test_derived_types__6),Y
    LDA   #>__local_test_derived_types__outer_struct
-   INY
+   DEY
+   STA   (__local_test_derived_types__6),Y
+   LDY   #$03
    STA   (__local_test_derived_types__6),Y
    LDA   #<__local_test_derived_types__inner_struct
    LDY   #$00
    STA   (__local_test_derived_types__4),Y
-   LDA   #>__local_test_derived_types__inner_struct
-   INY
-   STA   (__local_test_derived_types__4),Y
-   LDA   #<__local_test_derived_types__inner_struct
    LDY   #$04
    STA   (__local_test_derived_types__4),Y
    LDA   #>__local_test_derived_types__inner_struct
-   INY
+   LDY   #$01
+   STA   (__local_test_derived_types__4),Y
+   LDY   #$05
    STA   (__local_test_derived_types__4),Y
    LDY   #$00
    LDA   (__local_test_derived_types__6),Y
@@ -342,7 +329,7 @@ test_derived_types:
 .jcmp_skip@6:
    JMP   test_function_declaration@tail1
 .if_end@13:
-   JMP   test_member_declaration@tail0
+   JMP   test_var_declaration@tail0
 
 test_derived_types@run0:
    SUBROUTINE
@@ -363,11 +350,7 @@ test_derived_types@run0:
 test_contentless_tag_noop:
    SUBROUTINE
 
-   LDA   #$00
-.if_end@16:
-   TAX
-   LDA   #$01
-   RTS
+   JMP   test_var_declaration@tail0
 
 main:
    SUBROUTINE

@@ -19,7 +19,6 @@ __local_test_unary__arg_0	EQU	$82
 __zpabi_test_binary__arg2_0	EQU	$82
 __zpabi_test_binary__arg2_1	EQU	$83
 __local_main__0	EQU	$84
-__local_main__1	EQU	$85
 __local_f__arg	EQU	$86
 __local_test_binary__arg2_1	EQU	$86
 __local_test_binary__arg2_0	EQU	$87
@@ -189,10 +188,10 @@ main:
    TAX
    LDA   #$01
    JSR   test_jz
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@0
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$02
    BEQ   .if_end@11
 .jcmp_skip@0:
@@ -202,10 +201,10 @@ main:
 .if_end@11:
    JSR   main@run1
    JSR   test_jz
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@1
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$01
    BEQ   .if_end@12
 .jcmp_skip@1:
@@ -213,7 +212,6 @@ main:
    LDA   #$02
    RTS
 .if_end@12:
-   STA   __zpabi_test_jnz__arg_0
    LDA   #$00
    STA   __zpabi_test_jnz__arg_1
    LDA   #$01
@@ -231,10 +229,10 @@ main:
    STA   __zpabi_test_jnz__arg_1
    TAX
    JSR   test_jnz
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@2
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$01
    BEQ   .if_end@14
 .jcmp_skip@2:
@@ -244,10 +242,10 @@ main:
 .if_end@14:
    JSR   main@run0
    JSR   test_binary
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@3
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$24
    BEQ   .if_end@15
 .jcmp_skip@3:
@@ -258,10 +256,10 @@ main:
    JSR   main@run0
    LDA   #$01
    JSR   test_binary
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@4
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$18
    BEQ   .if_end@16
 .jcmp_skip@4:
@@ -272,10 +270,10 @@ main:
    JSR   main@run0
    LDA   #$02
    JSR   test_binary
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@5
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$48
    BEQ   .if_end@17
 .jcmp_skip@5:
@@ -314,10 +312,10 @@ main:
    TAX
    LDA   #$01
    JSR   test_funcall
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@8
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$08
    BEQ   .if_end@20
 .jcmp_skip@8:
@@ -330,10 +328,10 @@ main:
    LDA   #$00
    STA   __zpabi_test_funcall__arg_1
    JSR   test_funcall
-   STA   __local_main__1
+   STA   __zpabi_test_jnz__arg_0
    TXA
    BNE   .jcmp_skip@9
-   LDA   __local_main__1
+   LDA   __zpabi_test_jnz__arg_0
    CMP   #$0A
    BEQ   .if_end@21
 .jcmp_skip@9:
@@ -341,7 +339,6 @@ main:
    LDA   #$0B
    RTS
 .if_end@21:
-   LDX   #$00
    TXA
    RTS
 
@@ -370,7 +367,7 @@ main@run0:
    STA   __zpabi_test_binary__arg1_0
    LDA   #$09
    STA   __zpabi_test_binary__arg2_0
-   LDA   #$00
+   TXA
    STA   __zpabi_test_binary__arg1_1
    STA   __zpabi_test_binary__arg2_1
    RTS

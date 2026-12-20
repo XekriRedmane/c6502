@@ -48,178 +48,17 @@ __local_main__0	EQU	$8C
 ; call main -> long_to_uint
 ; call main -> ulong_to_int
 ; call main -> ulong_to_uint
-; item main section=.text local=false zero=false
-; item main@run5 section=.text local=true zero=false
-; item main@run4 section=.text local=true zero=false into=long_to_uint
 ; item long_to_uint section=.text local=false zero=false
+; item main section=.text local=false zero=false
+; item main@run4 section=.text local=true zero=false
 ; item main@run3 section=.text local=true zero=false into=ulong_to_uint
 ; item ulong_to_uint section=.text local=false zero=false
-; item main@run2 section=.text local=true zero=false into=ulong_to_int
+; item main@run2 section=.text local=true zero=false
+; item main@run1 section=.text local=true zero=false into=ulong_to_int
 ; item ulong_to_int section=.text local=false zero=false
-; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-main:
-   SUBROUTINE
-
-   LDA   #$64
-   STA   __zpabi_long_to_uint__l_0
-   STA   __zpabi_long_to_uint__expected_0
-   LDA   #$00
-   STA   __zpabi_long_to_uint__l_1
-   STA   __zpabi_long_to_uint__l_2
-   STA   __zpabi_long_to_uint__l_3
-   JSR   main@run5
-   STA   __zpabi_long_to_uint__expected_1
-   JSR   main@run4
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@0
-   TAX
-   LDA   #$01
-   RTS
-.if_end@0:
-   LDA   #$D2
-   STA   __zpabi_long_to_uint__l_0
-   STA   __zpabi_long_to_uint__expected_0
-   LDA   #$04
-   STA   __zpabi_long_to_uint__l_1
-   STA   __zpabi_long_to_uint__expected_1
-   LDA   #$80
-   STA   __zpabi_long_to_uint__l_3
-   LDA   #$FF
-   JSR   main@run5
-   LDA   #$00
-   STA   __zpabi_long_to_uint__l_2
-   JSR   main@run4
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@1
-   TAX
-   LDA   #$02
-   RTS
-.if_end@1:
-   LDA   #$64
-   STA   __zpabi_ulong_to_int__ul_0
-   STA   __zpabi_ulong_to_int__expected_0
-   LDA   #$00
-   STA   __zpabi_ulong_to_int__ul_1
-   STA   __zpabi_ulong_to_int__ul_2
-   JSR   main@run0
-   STA   __zpabi_ulong_to_int__expected_1
-   JSR   main@run2
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@2
-   TAX
-   LDA   #$03
-   RTS
-.if_end@2:
-   LDA   #$64
-   STA   __zpabi_ulong_to_uint__ul_0
-   STA   __zpabi_ulong_to_uint__expected_0
-   LDA   #$00
-   STA   __zpabi_ulong_to_uint__ul_1
-   STA   __zpabi_ulong_to_uint__ul_2
-   JSR   main@run1
-   STA   __zpabi_ulong_to_uint__expected_1
-   JSR   main@run3
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@3
-   TAX
-   LDA   #$04
-   RTS
-.if_end@3:
-   LDA   #$A0
-   STA   __zpabi_ulong_to_uint__ul_0
-   STA   __zpabi_ulong_to_uint__expected_0
-   LDA   #$FF
-   STA   __zpabi_ulong_to_uint__ul_1
-   STA   __zpabi_ulong_to_uint__expected_1
-   LDA   #$00
-   STA   __zpabi_ulong_to_uint__ul_2
-   JSR   main@run1
-   JSR   main@run3
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@4
-   TAX
-   LDA   #$05
-   RTS
-.if_end@4:
-   LDA   #$A0
-   STA   __zpabi_ulong_to_int__ul_0
-   STA   __zpabi_ulong_to_int__expected_0
-   LDA   #$00
-   STA   __zpabi_ulong_to_int__ul_2
-   JSR   main@run0
-   LDA   #$FF
-   STA   __zpabi_ulong_to_int__ul_1
-   STA   __zpabi_ulong_to_int__expected_1
-   JSR   main@run2
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@5
-   TAX
-   LDA   #$06
-   RTS
-.if_end@5:
-   LDA   #$80
-   STA   __zpabi_ulong_to_uint__ul_1
-   STA   __zpabi_ulong_to_uint__expected_1
-   LDA   #$01
-   STA   __zpabi_ulong_to_uint__ul_2
-   LDA   #$00
-   STA   __zpabi_ulong_to_uint__ul_0
-   JSR   main@run1
-   STA   __zpabi_ulong_to_uint__expected_0
-   JSR   main@run3
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@6
-   TAX
-   LDA   #$07
-   RTS
-.if_end@6:
-   LDA   #$00
-   STA   __zpabi_ulong_to_int__ul_0
-   JSR   main@run0
-   STA   __zpabi_ulong_to_int__expected_0
-   LDA   #$80
-   STA   __zpabi_ulong_to_int__ul_1
-   STA   __zpabi_ulong_to_int__expected_1
-   LDA   #$01
-   STA   __zpabi_ulong_to_int__ul_2
-   LDA   #$FF
-   JSR   main@run2
-   STX   __local_main__0
-   ORA   __local_main__0
-   BNE   .if_end@7
-   TAX
-   LDA   #$08
-   RTS
-.if_end@7:
-   LDX   #$00
-   LDA   #$09
-   RTS
-
-main@run5:
-   SUBROUTINE
-
-   STA   __zpabi_long_to_uint__l_4
-   STA   __zpabi_long_to_uint__l_5
-   STA   __zpabi_long_to_uint__l_6
-   STA   __zpabi_long_to_uint__l_7
-   RTS
-
-main@run4:
-   SUBROUTINE
-
-   STA   __zpabi_long_to_uint__expected_2
-   STA   __zpabi_long_to_uint__expected_3
 
 long_to_uint:
    SUBROUTINE
@@ -243,6 +82,157 @@ long_to_uint:
    LDA   #$01
 .cmp_end@7:
    LDX   #$00
+   RTS
+
+main:
+   SUBROUTINE
+
+   LDA   #$64
+   STA   __zpabi_long_to_uint__l_0
+   STA   __zpabi_long_to_uint__expected_0
+   LDA   #$00
+   STA   __zpabi_long_to_uint__l_1
+   STA   __zpabi_long_to_uint__l_2
+   STA   __zpabi_long_to_uint__l_3
+   JSR   main@run4
+   STA   __zpabi_long_to_uint__expected_1
+   STA   __zpabi_long_to_uint__expected_2
+   STA   __zpabi_long_to_uint__expected_3
+   JSR   long_to_uint
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@0
+   TAX
+   LDA   #$01
+   RTS
+.if_end@0:
+   LDA   #$D2
+   STA   __zpabi_long_to_uint__l_0
+   STA   __zpabi_long_to_uint__expected_0
+   LDA   #$04
+   STA   __zpabi_long_to_uint__l_1
+   STA   __zpabi_long_to_uint__expected_1
+   LDA   #$80
+   STA   __zpabi_long_to_uint__l_3
+   LDA   #$FF
+   JSR   main@run4
+   JSR   long_to_uint
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@1
+   TAX
+   LDA   #$02
+   RTS
+.if_end@1:
+   LDA   #$64
+   STA   __zpabi_ulong_to_int__ul_0
+   STA   __zpabi_ulong_to_int__expected_0
+   LDA   #$00
+   STA   __zpabi_ulong_to_int__ul_1
+   STA   __zpabi_ulong_to_int__ul_2
+   JSR   main@run0
+   STA   __zpabi_ulong_to_int__expected_1
+   JSR   main@run1
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@2
+   TAX
+   LDA   #$03
+   RTS
+.if_end@2:
+   LDA   #$64
+   STA   __zpabi_ulong_to_uint__ul_0
+   STA   __zpabi_ulong_to_uint__expected_0
+   LDA   #$00
+   STA   __zpabi_ulong_to_uint__ul_1
+   STA   __zpabi_ulong_to_uint__ul_2
+   JSR   main@run2
+   STA   __zpabi_ulong_to_uint__expected_1
+   JSR   main@run3
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@3
+   TAX
+   LDA   #$04
+   RTS
+.if_end@3:
+   LDA   #$A0
+   STA   __zpabi_ulong_to_uint__ul_0
+   STA   __zpabi_ulong_to_uint__expected_0
+   LDA   #$FF
+   STA   __zpabi_ulong_to_uint__ul_1
+   STA   __zpabi_ulong_to_uint__expected_1
+   JSR   ulong_to_uint
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@4
+   TAX
+   LDA   #$05
+   RTS
+.if_end@4:
+   LDA   #$A0
+   STA   __zpabi_ulong_to_int__ul_0
+   STA   __zpabi_ulong_to_int__expected_0
+   LDA   #$00
+   STA   __zpabi_ulong_to_int__ul_2
+   JSR   main@run0
+   LDA   #$FF
+   STA   __zpabi_ulong_to_int__ul_1
+   STA   __zpabi_ulong_to_int__expected_1
+   JSR   main@run1
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@5
+   TAX
+   LDA   #$06
+   RTS
+.if_end@5:
+   LDA   #$80
+   STA   __zpabi_ulong_to_uint__ul_1
+   STA   __zpabi_ulong_to_uint__expected_1
+   LDA   #$01
+   STA   __zpabi_ulong_to_uint__ul_2
+   LDA   #$00
+   STA   __zpabi_ulong_to_uint__ul_0
+   JSR   main@run2
+   STA   __zpabi_ulong_to_uint__expected_0
+   JSR   main@run3
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@6
+   TAX
+   LDA   #$07
+   RTS
+.if_end@6:
+   LDA   #$00
+   STA   __zpabi_ulong_to_int__ul_0
+   JSR   main@run0
+   STA   __zpabi_ulong_to_int__expected_0
+   LDA   #$80
+   STA   __zpabi_ulong_to_int__ul_1
+   STA   __zpabi_ulong_to_int__expected_1
+   LDA   #$01
+   STA   __zpabi_ulong_to_int__ul_2
+   LDA   #$FF
+   JSR   main@run1
+   STX   __local_main__0
+   ORA   __local_main__0
+   BNE   .if_end@7
+   TAX
+   LDA   #$08
+   RTS
+.if_end@7:
+   LDX   #$00
+   LDA   #$09
+   RTS
+
+main@run4:
+   SUBROUTINE
+
+   STA   __zpabi_long_to_uint__l_4
+   STA   __zpabi_long_to_uint__l_5
+   STA   __zpabi_long_to_uint__l_6
+   STA   __zpabi_long_to_uint__l_7
    RTS
 
 main@run3:
@@ -278,6 +268,16 @@ ulong_to_uint:
 main@run2:
    SUBROUTINE
 
+   STA   __zpabi_ulong_to_uint__ul_3
+   STA   __zpabi_ulong_to_uint__ul_4
+   STA   __zpabi_ulong_to_uint__ul_5
+   STA   __zpabi_ulong_to_uint__ul_6
+   STA   __zpabi_ulong_to_uint__ul_7
+   RTS
+
+main@run1:
+   SUBROUTINE
+
    STA   __zpabi_ulong_to_int__expected_2
    STA   __zpabi_ulong_to_int__expected_3
 
@@ -303,16 +303,6 @@ ulong_to_int:
    LDA   #$01
 .cmp_end@1:
    LDX   #$00
-   RTS
-
-main@run1:
-   SUBROUTINE
-
-   STA   __zpabi_ulong_to_uint__ul_3
-   STA   __zpabi_ulong_to_uint__ul_4
-   STA   __zpabi_ulong_to_uint__ul_5
-   STA   __zpabi_ulong_to_uint__ul_6
-   STA   __zpabi_ulong_to_uint__ul_7
    RTS
 
 main@run0:

@@ -43,13 +43,12 @@ __local_subtraction__7	EQU	$89
 ; item subtraction section=.text local=false zero=false
 ; item multiplication section=.text local=false zero=false
 ; item division section=.text local=false zero=false
-; item division@run3 section=.text local=true zero=false
+; item division@run2 section=.text local=true zero=false
 ; item remaind section=.text local=false zero=false
 ; item complement section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false into=main@run0
+; item main@run3 section=.text local=true zero=false into=main@run0
 ; item main@run0 section=.text local=true zero=false
-; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item a section=.bss local=false zero=true
 ; item b section=.bss local=false zero=true
@@ -223,11 +222,9 @@ division:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   JSR   division@run3
+   STA   HARGS+10
+   STA   HARGS+11
+   JSR   division@run2
    LDA   HARGS+16
    STA   b
    LDA   HARGS+17
@@ -271,11 +268,12 @@ division:
    LDX   #$00
    RTS
 
-division@run3:
+division@run2:
    SUBROUTINE
 
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JMP   sdivmod64
 
@@ -315,9 +313,7 @@ remaind:
    STA   HARGS+11
    LDA   #$00
    STA   HARGS+8
-   STA   HARGS+12
-   LDY   #$00
-   JSR   division@run3
+   JSR   division@run2
    LDA   HARGS+24
    STA   b
    LDA   HARGS+25
@@ -416,7 +412,6 @@ complement:
 .thread@5:
    LDA   #$00
 .cmp_true@15:
-.cmp_end@16:
    LDX   #$00
    RTS
 
@@ -433,9 +428,14 @@ main:
    LDA   #$05
    STA   b
    LDA   #$00
-   STA   a+4
-   JSR   main@run0
    JSR   main@run1
+   STA   b+1
+   STA   b+2
+   STA   b+3
+   STA   b+4
+   STA   b+5
+   STA   b+6
+   STA   b+7
    JSR   addition
    STX   __local_main__0
    ORA   __local_main__0
@@ -451,13 +451,11 @@ main:
    LDA   #$88
    STA   a+3
    LDA   #$FF
-   STA   a+4
-   JSR   main@run0
+   JSR   main@run1
    LDA   #$5A
    STA   b
    LDA   #$00
    STA   a
-   JSR   main@run1
    JSR   subtraction
    STX   __local_main__0
    ORA   __local_main__0
@@ -471,7 +469,9 @@ main:
    LDA   #$CD
    STA   a+2
    LDA   #$1D
-   JSR   main@run2
+   STA   a+3
+   LDA   #$00
+   JSR   main@run1
    JSR   multiplication
    STX   __local_main__0
    ORA   __local_main__0
@@ -485,7 +485,10 @@ main:
    LDA   #$F5
    STA   a+2
    LDA   #$05
-   JSR   main@run2
+   STA   a+3
+   LDA   #$00
+   STA   a
+   JSR   main@run1
    JSR   division
    STX   __local_main__0
    ORA   __local_main__0
@@ -502,7 +505,7 @@ main:
    STA   a+2
    LDA   #$3B
    STA   a+3
-   JSR   main@run4
+   JSR   main@run3
    JSR   remaind
    STX   __local_main__0
    ORA   __local_main__0
@@ -518,7 +521,7 @@ main:
    STA   a+2
    LDA   #$7F
    STA   a+3
-   JSR   main@run4
+   JSR   main@run3
    JSR   complement
    STX   __local_main__0
    ORA   __local_main__0
@@ -531,7 +534,7 @@ main:
    TXA
    RTS
 
-main@run4:
+main@run3:
    SUBROUTINE
 
    LDA   #$00
@@ -545,26 +548,11 @@ main@run0:
    STA   a+7
    RTS
 
-main@run2:
-   SUBROUTINE
-
-   STA   a+3
-   LDA   #$00
-   STA   a
-   STA   a+4
-   JMP   main@run0
-
 main@run1:
    SUBROUTINE
 
-   STA   b+1
-   STA   b+2
-   STA   b+3
-   STA   b+4
-   STA   b+5
-   STA   b+6
-   STA   b+7
-   RTS
+   STA   a+4
+   JMP   main@run0
 
 a:
    DS.B  8

@@ -89,6 +89,7 @@ __local_main__0	EQU	$90
 ; item check_long section=.text local=false zero=false
 ; item check_ulong section=.text local=false zero=false
 ; item return_extended_uint section=.text local=false zero=false
+; item return_extended_uint@run0 section=.text local=true zero=false
 ; item return_extended_int section=.text local=false zero=false
 ; item return_truncated_ulong section=.text local=false zero=false
 ; item extend_on_assignment section=.text local=false zero=false
@@ -204,10 +205,15 @@ return_extended_uint:
    LDA   __zpabi_return_extended_uint__u_3
    STA   HARGS+19
    LDA   #$00
+   JSR   return_extended_uint@run0
+   RTS
+
+return_extended_uint@run0:
+   SUBROUTINE
+
    STA   HARGS+20
-   LDY   #$00
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -224,10 +230,7 @@ return_extended_int:
 .sx_done@10:
    STA   HARGS+18
    STA   HARGS+19
-   STA   HARGS+20
-   STA   HARGS+21
-   STA   HARGS+22
-   STA   HARGS+23
+   JSR   return_extended_uint@run0
    LDA   __local_return_extended_int__i_0
    STA   HARGS+16
    STX   HARGS+17

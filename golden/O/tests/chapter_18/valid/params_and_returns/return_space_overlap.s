@@ -88,18 +88,16 @@ main:
    STA   __local_main__my_struct+1
    STA   __local_main__my_struct+2
    STA   __local_main__my_struct+3
-   LDY   #$09
-   STY   __local_main__my_struct+4
-   LDY   #$00
-   STY   __local_main__my_struct+5
-   STY   __local_main__my_struct+6
+   STA   __local_main__my_struct+5
+   STA   __local_main__my_struct+6
    STA   __local_main__my_struct+7
-   LDY   #$08
-   STY   __local_main__my_struct+8
-   LDY   #$00
-   STY   __local_main__my_struct+9
-   STY   __local_main__my_struct+10
+   STA   __local_main__my_struct+9
+   STA   __local_main__my_struct+10
    STA   __local_main__my_struct+11
+   LDA   #$09
+   STA   __local_main__my_struct+4
+   LDA   #$08
+   STA   __local_main__my_struct+8
    LDA   #<__local_main__my_struct
    STA   __zpabi_overlap_with_pointer__ptr_0
    LDA   #>__local_main__my_struct

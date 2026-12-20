@@ -212,7 +212,6 @@ modify_simple_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$1F
    STA   (FP),Y
    INY
@@ -325,9 +324,7 @@ modify_simple_struct:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -390,7 +387,6 @@ modify_simple_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    LDY   #$35
    STA   (FP),Y
    INY
@@ -553,10 +549,6 @@ modify_nested_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@10
-   LDA   #$FF
-.sx_done@10:
    INY
    STA   (FP),Y
    INY
@@ -861,9 +853,7 @@ modify_nested_struct:
    BNE   .cmp_true@14
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@14
-   LDA   #$00
-   JMP   .cmp_end@15
+   BEQ   .cmp_end@15
 .cmp_true@14:
    LDA   #$01
 .cmp_end@15:
@@ -875,7 +865,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@12
-   LDA   #$00
    LDY   #$3F
    STA   (FP),Y
    INY
@@ -940,10 +929,6 @@ modify_nested_struct:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@18
-   LDA   #$FF
-.sx_done@18:
    INY
    STA   (FP),Y
    INY
@@ -974,7 +959,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@10
-   LDA   #$00
    LDY   #$4F
    STA   (FP),Y
    INY
@@ -1084,9 +1068,7 @@ modify_nested_struct:
    BNE   .cmp_true@22
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@22
-   LDA   #$00
-   JMP   .cmp_end@23
+   BEQ   .cmp_end@23
 .cmp_true@22:
    LDA   #$01
 .cmp_end@23:
@@ -1098,7 +1080,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    LDY   #$61
    STA   (FP),Y
    INY
@@ -1191,7 +1172,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@6
-   LDA   #$00
    LDY   #$6F
    STA   (FP),Y
    INY
@@ -1358,9 +1338,7 @@ modify_nested_struct:
    BNE   .cmp_true@31
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@31
-   LDA   #$00
-   JMP   .cmp_end@32
+   BEQ   .cmp_end@32
 .cmp_true@31:
    LDA   #$01
 .cmp_end@32:
@@ -1372,7 +1350,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@21
-   LDA   #$00
    LDY   #$85
    STA   (FP),Y
    INY
@@ -1469,7 +1446,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@19
-   LDA   #$00
    LDY   #$95
    STA   (FP),Y
    INY
@@ -1579,9 +1555,7 @@ modify_nested_struct:
    BNE   .cmp_true@39
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@39
-   LDA   #$00
-   JMP   .cmp_end@40
+   BEQ   .cmp_end@40
 .cmp_true@39:
    LDA   #$01
 .cmp_end@40:
@@ -1593,7 +1567,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@17
-   LDA   #$00
    LDY   #$A7
    STA   (FP),Y
    INY
@@ -1686,7 +1659,6 @@ modify_nested_struct:
    DEY
    LDA   (FP),Y
    BNE   .or_true@15
-   LDA   #$00
    LDY   #$B5
    STA   (FP),Y
    INY

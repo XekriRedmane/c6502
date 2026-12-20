@@ -73,10 +73,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -106,12 +102,12 @@ main:
    STA   (FP),Y
    LDY   #$10
    STA   (FP),Y
-   STA   DPTR+1
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
    STA   DPTR
+   STX   DPTR+1
    LDA   #$0A
    LDY   #$00
    STA   (DPTR),Y
@@ -257,7 +253,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

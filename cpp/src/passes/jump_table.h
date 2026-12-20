@@ -7,8 +7,9 @@ namespace c6502::passes {
 
 // Turns each chain of at least four `CMP #k; BEQ case` on A, with k
 // from 0 to 255, into a `JumpTable`, in every function of the program,
-// when A, N/Z, C, and the index register are dead at every case and the
-// default. The table is indexed by k / 2^s for an s such that 2^s
+// when N/Z, C, and the index register are dead at every case and the
+// default. A has to be dead there too, except at a case where it holds
+// the case's k on every way in, which gets an `LDA #k`. The table is indexed by k / 2^s for an s such that 2^s
 // divides every k, after s rounds of `LSR A; BCS default`, and the
 // index goes up to 127, so a chain with a k above 127 takes a table
 // only when every k is even. Where it saves bytes, points

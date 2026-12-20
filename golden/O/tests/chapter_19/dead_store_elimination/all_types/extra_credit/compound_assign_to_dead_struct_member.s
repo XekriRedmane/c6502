@@ -23,9 +23,9 @@ target:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$02
-   STY   HARGS+2
    STA   HARGS+3
+   LDA   #$02
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   glob_struct
    LDX   glob_struct+1

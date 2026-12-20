@@ -19,32 +19,29 @@ main:
 
    LDA   #$00
    STA   __local_main__auto_array
-   LDY   #$00
-   STY   __local_main__auto_array+1
-   STY   __local_main__auto_array+2
-   STY   __local_main__auto_array+3
-   STY   __local_main__auto_array+4
-   STY   __local_main__auto_array+5
+   STA   __local_main__auto_array+1
+   STA   __local_main__auto_array+2
+   STA   __local_main__auto_array+3
+   STA   __local_main__auto_array+4
+   STA   __local_main__auto_array+5
    STA   __local_main__auto_array+6
+   STA   __local_main__auto_array+9
+   STA   __local_main__auto_array+10
+   STA   __local_main__auto_array+11
+   STA   __local_main__auto_array+16
+   STA   __local_main__auto_array+17
+   STA   __local_main__auto_array+18
    LDA   #$02
    STA   __local_main__auto_array+7
    LDA   #$03
    STA   __local_main__auto_array+8
-   TYA
-   STA   __local_main__auto_array+9
-   STY   __local_main__auto_array+10
-   STA   __local_main__auto_array+11
    LDA   #$04
    STA   __local_main__auto_array+12
-   LDY   #$05
-   STY   __local_main__auto_array+13
    STA   __local_main__auto_array+14
+   LDA   #$05
+   STA   __local_main__auto_array+13
    LDA   #$06
    STA   __local_main__auto_array+15
-   LDA   #$00
-   STA   __local_main__auto_array+16
-   STA   __local_main__auto_array+17
-   STA   __local_main__auto_array+18
    LDA   #$08
    STA   __local_main__auto_array+19
    LDA   #$0A

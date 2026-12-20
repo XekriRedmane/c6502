@@ -89,9 +89,9 @@ fin0:
    STA   __zpabi_mix__v_1
    JSR   mix
    LDA   ga3
-   JSR   fin0@run2
-   LDA   ga3+1
    JSR   fin0@run0
+   LDA   ga3+1
+   JSR   fin0@run2
 
 mix:
    SUBROUTINE
@@ -121,8 +121,10 @@ mix:
 fin0@run2:
    SUBROUTINE
 
-   JSR   fin0@run0
-   JMP   mix
+   STA   __zpabi_mix__v_0
+   LDA   #$00
+   STA   __zpabi_mix__v_1
+   RTS
 
 fin0@run1:
    SUBROUTINE
@@ -137,20 +139,19 @@ fin0@run1:
 fin0@run0:
    SUBROUTINE
 
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   __zpabi_mix__v_1
+   JSR   fin0@run2
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
-   RTS
+   JMP   mix
 
 fin1:
    SUBROUTINE
 
    LDA   ga3+2
-   JSR   fin0@run2
+   JSR   fin0@run0
    LDA   ga3+3
    JSR   fin0@run2
+   JSR   mix
    LDA   gs4+1
    STA   __zpabi_mix__v_0
    LDA   gs4+2
@@ -267,17 +268,14 @@ f7:
    STA   @4.s13
    STA   HARGS+8
    LDA   #$00
+.xjump@0:
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
    RTS
 .if_end@0:
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STA   HARGS+11
-   RTS
+   BEQ   .xjump@0
 
 f14:
    SUBROUTINE
@@ -466,7 +464,7 @@ main:
    LDA   __zpabi_mix__v_0
    STA   g1
    BMI   .sx_neg@22
-   LDA   #$00
+   TXA
    BEQ   .sx_done@23
 .sx_neg@22:
    LDA   #$FF

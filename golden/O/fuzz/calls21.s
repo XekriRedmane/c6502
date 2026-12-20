@@ -93,7 +93,7 @@ f3:
    LDA   __local_f3__1
    BMI   .sx_neg@2
 .vthread@0:
-   LDA   #$00
+   TXA
    BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
@@ -640,7 +640,6 @@ f1:
    LDA   $83
    INY
    STA   (SSP),Y
-   LDA   $82
    INY
    STA   (SSP),Y
    LDA   $81

@@ -250,12 +250,11 @@ ckd11:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   __zpabi_ckd11__v0_0
    STA   HARGS+8
@@ -313,11 +312,12 @@ ckd11:
    ORA   HARGS+17
    ORA   HARGS+18
    ORA   HARGS+19
-   BNE   .or_true@6
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+.tail@0:
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE

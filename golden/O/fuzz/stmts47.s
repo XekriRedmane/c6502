@@ -27,8 +27,6 @@ __zpabi_mix__v_2	EQU	$90
 __zpabi_mix__v_3	EQU	$91
 __local_main__1	EQU	$93
 __local_main__i31	EQU	$96
-__local_f22__0	EQU	$97
-__local_f22__1	EQU	$98
 __local_f22__l25	EQU	$99
 __local_f22__2	EQU	$9A
 __local_f22__l26	EQU	$9C
@@ -67,7 +65,8 @@ __local_mix__2	EQU	$AA
 ; item fin2@run2 section=.text local=true zero=false into=fin0@run1
 ; item fin0@run1 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
-; item f14 section=.text local=false zero=false
+; item f14 section=.text local=false zero=false into=f14@tail0
+; item f14@tail0 section=.text local=true zero=false
 ; item f22 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
@@ -302,13 +301,11 @@ f7:
    LDA   gs6+1
    AND   #$81
    STA   gs6+1
-   LDY   #$00
-   STY   gs6+2
    STA   __zpabi_mix__v_0
-   TYA
+   LDA   #$00
+   STA   gs6+2
    STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   JSR   fin0@run1
+   JSR   mix
 .if_end@0:
    LDA   g2
    STA   __local_f7__3
@@ -376,6 +373,10 @@ f14:
    LDA   #$01
    STA   HARGS+8
    LDA   #$00
+
+f14@tail0:
+   SUBROUTINE
+
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -399,16 +400,10 @@ f22:
    STA   __local_f22__l26+6
    STA   __local_f22__l26+7
    LDA   __local_f22__l25
-   STA   __local_f22__0
    LDA   __local_f22__2
-   STA   __local_f22__1
-   INC   __local_f22__0
-   BNE   .inc_done@0
-   INC   __local_f22__1
-.inc_done@0:
-   LDA   __local_f22__0
+   LDA   #$80
    STA   __local_f22__l25
-   LDA   __local_f22__1
+   LDA   #$00
    STA   __local_f22__2
    LDA   z4
    STA   HARGS
@@ -430,12 +425,11 @@ f22:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+24
@@ -486,11 +480,7 @@ f22:
    JSR   f7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STA   HARGS+11
-   RTS
+   JMP   f14@tail0
 
 main:
    SUBROUTINE

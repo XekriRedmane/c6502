@@ -75,7 +75,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@4
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -97,7 +96,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@2
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -119,7 +117,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@0
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -229,7 +226,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@11
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -251,7 +247,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@9
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -273,7 +268,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@7
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -347,7 +341,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@16
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -369,7 +362,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@14
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -414,7 +406,6 @@ main:
    RTS
 .if_end@18:
    SEC
-   LDA   #$00
    SBC   #$04
    LDY   #$30
    STA   (FP),Y
@@ -749,7 +740,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@25
-   LDA   #$00
    LDY   #$6D
    STA   (FP),Y
    INY
@@ -824,7 +814,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@23
-   LDA   #$00
    LDY   #$78
    STA   (FP),Y
    INY
@@ -871,7 +860,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@21
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -918,7 +906,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@19
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1062,7 +1049,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@30
-   LDA   #$00
    LDY   #$98
    STA   (FP),Y
    INY
@@ -1109,7 +1095,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@28
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1232,7 +1217,6 @@ main:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@33
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1277,7 +1261,6 @@ main:
    RTS
 .if_end@35:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

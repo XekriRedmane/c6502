@@ -107,15 +107,13 @@ main:
    PLA
    RTS
 .if_end@0:
-   LDA   #$00
    LDY   #$13
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    BNE   .thread@1
-   DEY
+   LDY   #$03
    LDA   (FP),Y
    BEQ   .cmp_true@3
 .thread@1:
@@ -177,9 +175,7 @@ main:
    BNE   .cmp_true@8
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@8
-   LDA   #$00
-   JMP   .cmp_end@9
+   BEQ   .cmp_end@9
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
@@ -231,19 +227,15 @@ main:
    PLA
    RTS
 .if_end@2:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$04
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@13
-   DEY
+   LDY   #$03
    LDA   (FP),Y
-   BNE   .cmp_true@13
-   LDA   #$00
-   JMP   .cmp_end@14
+   BEQ   .cmp_end@14
 .cmp_true@13:
    LDA   #$01
 .cmp_end@14:
@@ -283,7 +275,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

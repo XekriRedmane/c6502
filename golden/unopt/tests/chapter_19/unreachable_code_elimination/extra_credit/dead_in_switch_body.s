@@ -35,7 +35,6 @@ callee:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA
@@ -119,10 +118,7 @@ target:
    CMP   #$01
    BEQ   .cmp_true@0
    LDA   #$00
-   JMP   .cmp_end@1
 .cmp_true@0:
-   LDA   #$01
-.cmp_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
@@ -202,7 +198,6 @@ target:
    INY
    STA   (FP),Y
    TAX
-   LDA   #$FF
 
    ; epilogue
    PHA
@@ -297,7 +292,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

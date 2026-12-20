@@ -840,7 +840,7 @@ f1:
    STA   __local_f1__2
    ORA   #$00
    BMI   .sx_neg@24
-   LDA   #$00
+   TXA
    BEQ   .sx_done@25
 .sx_neg@24:
    LDA   #$FF
@@ -850,16 +850,15 @@ f1:
    LDA   (__local_f1__pp),Y
    CLC
    ADC   __local_f1__2
-   TAX
+   PHA
    INY
    LDA   (__local_f1__pp),Y
    ADC   __local_f1__1
    STA   (__local_f1__pp),Y
-   TXA
+   PLA
    DEY
    STA   (__local_f1__pp),Y
-   LDA   #$00
-   TAX
+   TXA
    PLA
    TAY
    TXA
@@ -918,6 +917,7 @@ f0:
    INC   __local_f0__ps_1
 .loop@1_start:
    LDA   (__local_f0__q),Y
+   STA   __local_f0__pc
    BNE   .f0@rot@0
    PHP
    SEI
@@ -941,11 +941,9 @@ f0:
    ORA   __zpabi_f0__p1_2
    ORA   __zpabi_f0__p1_3
    BEQ   .or_end@5
-.or_true@4:
    LDA   #$01
-.or_end@5:
    STA   __local_f0__pc
-   LDX   #$00
+.or_end@5:
    LDA   __local_f0__p0_0
    CMP   #$E8
    LDA   __local_f0__p0_1

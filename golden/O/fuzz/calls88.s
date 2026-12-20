@@ -76,9 +76,6 @@ __local_f4__3	EQU	$D1
 __local_f4__pc	EQU	$D2
 __local_f4__4	EQU	$D3
 __local_f4__5	EQU	$D4
-__local_f4__6	EQU	$D5
-__local_f4__7	EQU	$D6
-__local_f4__8	EQU	$D7
 __local_f4__9	EQU	$D8
 __local_f5__0	EQU	$E0
 __local_f5__1	EQU	$E1
@@ -99,9 +96,9 @@ __local_f5__4	EQU	$E4
 ; call main -> f0
 ; item f5 section=.text local=true zero=false
 ; item f4 section=.text local=false zero=false
-; item f4@run0 section=.text local=true zero=false
+; item f4@run1 section=.text local=true zero=false
 ; item f3 section=.text local=false zero=false
-; item f3@run1 section=.text local=true zero=false
+; item f3@run0 section=.text local=true zero=false
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
@@ -168,6 +165,7 @@ f5:
    ORA   __local_f5__0
    BEQ   .and_false@2
    LDA   #$01
+   BNE   .and_end@3
 .and_false@2:
 .and_end@3:
    STA   __local_f5__0
@@ -186,7 +184,9 @@ f4:
    STA   __local_f4__pc
    LDA   g0
    CMP   #$FF
-   JSR   f4@run0
+   JSR   f4@run1
+   LDA   #$00
+   ROL
    STA   __zpabi_f5__p0_0
    LDA   __zpabi_f4__p1_0
    AND   #$07
@@ -205,7 +205,7 @@ f4:
    CLC
    ADC   __local_f4__3
    STA   __local_f4__it_0
-   LDA   #$00
+   TXA
    ADC   #$00
    STA   __local_f4__it_1
    LDA   __local_f4__pc
@@ -223,25 +223,22 @@ f4:
    STA   __local_f4__l0_1
    LDA   __zpabi_f4__p2_1
    BMI   .sx_neg@2
-   LDA   #$00
+   TXA
    BEQ   .sx_done@3
 .sx_neg@2:
    LDA   #$FF
 .sx_done@3:
    STA   __local_f4__9
-   STA   __local_f4__8
-   STA   __local_f4__7
-   STA   __local_f4__6
    LDA   __zpabi_f4__p1_0
    BMI   .sx_neg@4
-   LDA   #$00
+   TXA
    BEQ   .sx_done@5
 .sx_neg@4:
    LDA   #$FF
 .sx_done@5:
    STA   __local_f4__5
    BMI   .sx_neg@6
-   LDA   #$00
+   TXA
    BEQ   .sx_done@7
 .sx_neg@6:
    LDA   #$FF
@@ -354,11 +351,8 @@ f4:
    STA   __zpabi_f5__p2_1
    LDA   __local_f4__9
    STA   __zpabi_f5__p2_2
-   LDA   __local_f4__8
    STA   __zpabi_f5__p2_3
-   LDA   __local_f4__7
    STA   __zpabi_f5__p2_4
-   LDA   __local_f4__6
    STA   __zpabi_f5__p2_5
    LDA   #$00
    STA   __zpabi_f5__p3_1
@@ -388,7 +382,7 @@ f4:
 .lb_skip@0:
    JMP   .loop@1_start
 
-f4@run0:
+f4@run1:
    SUBROUTINE
 
    LDA   g0+1
@@ -397,8 +391,6 @@ f4@run0:
    SBC   #$00
    LDA   g0+3
    SBC   #$00
-   LDA   #$00
-   ROL
    RTS
 
 f3:
@@ -406,7 +398,7 @@ f3:
 
    STA   __local_f3__pp
    STX   __local_f3__10
-   JSR   f3@run1
+   JSR   f3@run0
    BEQ   .lnot_true@11
    LDA   #$00
    BEQ   .lnot_end@12
@@ -428,20 +420,23 @@ f3:
    LDA   __local_f3__9
    CMP   __local_f3__9
    BEQ   .cmp_true@15
-   LDA   #$00
+   TXA
    BEQ   .cmp_end@16
 .cmp_true@15:
    LDA   #$01
 .cmp_end@16:
-   CMP   __local_f3__1
-   LDA   #$00
+   EOR   #$FF
+   CLC
+   ADC   __local_f3__1
+   TXA
    ROL
-   EOR   #$01
    STA   __local_f3__8
    LDA   g0
    CLC
    SBC   __local_f3__9
-   JSR   f4@run0
+   JSR   f4@run1
+   TXA
+   ROL
    AND   __local_f3__8
    STA   __local_f3__7
    LDY   #$01
@@ -635,9 +630,10 @@ f3:
    STA   __local_f3__1
    LDA   __local_f3__9
    BEQ   .and_false@8
-   JSR   f3@run1
+   JSR   f3@run0
    BEQ   .and_false@8
    LDA   #$01
+   BNE   .and_end@9
 .and_false@8:
 .and_end@9:
    STA   __local_f3__0
@@ -652,7 +648,7 @@ f3:
    STA   HARGS+11
    RTS
 
-f3@run1:
+f3@run0:
    SUBROUTINE
 
    LDA   g0
@@ -667,7 +663,7 @@ f0:
    JSR   inline_str_arg
    STA   __local_f0__q
    STX   __local_f0__ps_1
-   JSR   f3@run1
+   JSR   f3@run0
    BEQ   .and_false@20
    SEC
    LDA   #$00
@@ -823,14 +819,14 @@ main:
    STA   __local_main__mbox
    LDA   #$00
    STA   __local_main__mbox+1
-   LDY   #$8C
-   STY   __zpabi_f0__p0_0
    STA   __zpabi_f0__p0_1
    STA   __zpabi_f0__p0_2
    STA   __zpabi_f0__p0_3
    STA   __zpabi_f0__p0_4
    STA   __zpabi_f0__p0_5
    STA   __zpabi_f0__p1_1
+   LDA   #$8C
+   STA   __zpabi_f0__p0_0
    LDA   #$AE
    STA   __zpabi_f0__p1_0
    LDA   #<__local_main__mbox

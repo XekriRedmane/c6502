@@ -207,9 +207,6 @@ main:
    LDA   #>my_union
    INY
    STA   (FP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$10
    CMP   (FP),Y
    BNE   .cmp_true@11
    LDY   #$0D
@@ -394,7 +391,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

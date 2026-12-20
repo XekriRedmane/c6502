@@ -133,15 +133,15 @@ __local_ckd8__34	EQU	$C0
 ; share member=ckd:__zpabi_ckd__v5_0,__zpabi_ckd__v5_1,__zpabi_ckd__v5_2,__zpabi_ckd__v5_3 member=ckd10:__zpabi_ckd10__v5_0,__zpabi_ckd10__v5_1,__zpabi_ckd10__v5_2,__zpabi_ckd10__v5_3 member=ckd11:__zpabi_ckd11__v5_0,__zpabi_ckd11__v5_1,__zpabi_ckd11__v5_2,__zpabi_ckd11__v5_3 member=ckd8:__zpabi_ckd8__v5_0,__zpabi_ckd8__v5_1,__zpabi_ckd8__v5_2,__zpabi_ckd8__v5_3 member=ckd9:__zpabi_ckd9__v5_0,__zpabi_ckd9__v5_1,__zpabi_ckd9__v5_2,__zpabi_ckd9__v5_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd10 forward=ckd>ckd11 forward=ckd>ckd8 forward=ckd>ckd9
 ; item ckd8 section=.text local=false zero=false into=ckd8@tail0
 ; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8@run2 section=.text local=true zero=false
 ; item ckd8@run1 section=.text local=true zero=false
-; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd9@run3 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
-; item check@run2 section=.text local=true zero=false
+; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
@@ -184,19 +184,19 @@ ckd8:
    SEC
    SBC   __local_ckd8__7
    STA   __local_ckd8__30
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__29
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__28
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__27
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__26
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__25
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__24
-   JSR   ckd8@run1
+   JSR   ckd8@run2
    STA   __local_ckd8__23
    LDA   __local_ckd8__v1
    EOR   __local_ckd8__30
@@ -272,7 +272,7 @@ ckd8:
    LDA   __zpabi_ckd8__v5_3
    STA   HARGS+11
    LDA   __local_ckd8__34
-   JSR   ckd8@run0
+   JSR   ckd8@run1
    LDA   HARGS+16
    STA   __local_ckd8__16
    LDA   HARGS+17
@@ -473,14 +473,14 @@ ckd8@tail0:
    LDX   #$00
    RTS
 
-ckd8@run1:
+ckd8@run2:
    SUBROUTINE
 
    LDA   #$00
    SBC   #$00
    RTS
 
-ckd8@run0:
+ckd8@run1:
    SUBROUTINE
 
    STA   HARGS+12
@@ -798,11 +798,12 @@ check:
    STA   __local_check__0
    LDA   __local_check__1
    CMP   __local_check__0
-   JSR   check@run2
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
+   JSR   check@run0
+   AND   #$0F
    STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    LDA   __zpabi_check__v0_0
    STA   HARGS+8
    LDA   __zpabi_check__v0_1
@@ -811,11 +812,8 @@ check:
    STA   HARGS+10
    LDA   __zpabi_check__v0_3
    STA   HARGS+11
-   TYA
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   ckd8@run0
+   LDA   #$00
+   JSR   ckd8@run1
    LDA   HARGS+20
    AND   #$0F
    BNE   .jcmp_skip@25
@@ -864,9 +862,7 @@ check:
    SBC   __zpabi_check__v2_2
    LDA   __zpabi_check__v0_3
    SBC   __zpabi_check__v2_3
-   JSR   check@run2
-   STA   HARGS+2
-   STA   HARGS+3
+   JSR   check@run0
    LDA   __zpabi_check__v0_0
    STA   HARGS+4
    LDA   __zpabi_check__v0_1
@@ -889,7 +885,7 @@ check:
    LDA   __local_check__fail_0
    RTS
 
-check@run2:
+check@run0:
    SUBROUTINE
 
    LDA   #$00
@@ -897,6 +893,8 @@ check@run2:
    STA   HARGS
    LDA   #$00
    STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    RTS
 
 main:

@@ -325,12 +325,11 @@ multiplication:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    LDA   HARGS+16
@@ -464,12 +463,11 @@ division:
    STA   HARGS+8
    LDA   #$00
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+16
@@ -665,9 +663,8 @@ remaind:
    LDA   #$00
    STA   HARGS+8
    STA   HARGS+12
-   LDY   #$00
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   sdivmod64
    LDA   HARGS+24
@@ -877,11 +874,9 @@ complement:
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$FF
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$7F
    INY
    STA   (FP),Y
@@ -933,10 +928,7 @@ complement:
    BEQ   .cmp_true@15
 .thread@5:
    LDA   #$00
-   JMP   .cmp_end@16
 .cmp_true@15:
-   LDA   #$01
-.cmp_end@16:
    LDY   #$11
    STA   (FP),Y
    LDA   #$00
@@ -1065,11 +1057,8 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
-   SBC   #$00
    LDY   #$05
    STA   (FP),Y
-   LDA   #$00
    SBC   #$94
    INY
    STA   (FP),Y
@@ -1181,6 +1170,7 @@ main:
    PLA
    RTS
 .if_end@1:
+   STA   a
    LDA   #$65
    STA   a+1
    LDA   #$CD
@@ -1188,7 +1178,6 @@ main:
    LDA   #$1D
    STA   a+3
    LDA   #$00
-   STA   a
    STA   a+4
    STA   a+5
    STA   a+6
@@ -1244,6 +1233,7 @@ main:
    PLA
    RTS
 .if_end@2:
+   STA   a
    LDA   #$E1
    STA   a+1
    LDA   #$F5
@@ -1251,7 +1241,6 @@ main:
    LDA   #$05
    STA   a+3
    LDA   #$00
-   STA   a
    STA   a+4
    STA   a+5
    STA   a+6
@@ -1435,7 +1424,6 @@ main:
    RTS
 .if_end@5:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

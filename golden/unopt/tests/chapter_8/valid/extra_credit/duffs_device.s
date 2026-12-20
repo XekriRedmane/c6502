@@ -174,10 +174,7 @@ main:
    BEQ   .cmp_true@12
 .thread@4:
    LDA   #$00
-   JMP   .cmp_end@13
 .cmp_true@12:
-   LDA   #$01
-.cmp_end@13:
    LDY   #$13
    STA   (FP),Y
    LDA   #$00
@@ -366,7 +363,6 @@ main:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY

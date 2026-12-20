@@ -298,10 +298,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$11
@@ -311,9 +308,7 @@ main:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@1
-   JMP   .if_end@1
-.lb_skip@1:
+   BEQ   .if_end@1
    JSR   enter_location
    LDA   CURRENT_PLAYER
    LDY   #$13
@@ -326,10 +321,7 @@ main:
    CMP   #$01
    BEQ   .cmp_true@4
    LDA   #$00
-   JMP   .cmp_end@5
 .cmp_true@4:
-   LDA   #$01
-.cmp_end@5:
    LDY   #$15
    STA   (FP),Y
    LDA   #$00
@@ -361,7 +353,6 @@ main:
    DEY
    LDA   (FP),Y
    BNE   .or_true@2
-   LDA   #$00
    LDY   #$1B
    STA   (FP),Y
    INY
@@ -630,10 +621,7 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@12
-   LDA   #$00
-   JMP   .cmp_end@13
-.cmp_true@12:
+   BEQ   .cmp_end@13
    LDA   #$01
 .cmp_end@13:
    LDY   #$0E
@@ -703,10 +691,7 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@14
-   LDA   #$00
-   JMP   .cmp_end@15
-.cmp_true@14:
+   BEQ   .cmp_end@15
    LDA   #$01
 .cmp_end@15:
    LDY   #$16
@@ -777,10 +762,7 @@ check_mob_needs_turn:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@16
-   LDA   #$00
-   JMP   .cmp_end@17
-.cmp_true@16:
+   BEQ   .cmp_end@17
    LDA   #$01
 .cmp_end@17:
    LDY   #$1E
@@ -1067,10 +1049,7 @@ process_mob_groups:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@22
-   LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   BEQ   .cmp_end@23
    LDA   #$01
 .cmp_end@23:
    LDY   #$0D
@@ -1080,9 +1059,9 @@ process_mob_groups:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .lb_skip@2
+   BNE   .lb_skip@1
    JMP   .loop@2_break
-.lb_skip@2:
+.lb_skip@1:
    SEC
    LDA   SSP
    SBC   #$01
@@ -1107,7 +1086,7 @@ process_mob_groups:
    ADC   #$02
    LDY   #$11
    STA   (FP),Y
-   LDA   ENTITY_PTR+1
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -1125,7 +1104,7 @@ process_mob_groups:
    ADC   #$06
    INY
    STA   (FP),Y
-   LDA   ENTITY_PTR+1
+   TXA
    ADC   #$00
    INY
    STA   (FP),Y
@@ -1242,11 +1221,11 @@ toggle_sound:
    LDA   (FP),Y
    LDY   #$03
    STA   (FP),Y
-   STA   SOUND_ON
    ORA   #$00
-   BNE   .lb_skip@3
+   STA   SOUND_ON
+   BNE   .lb_skip@2
    JMP   .if_else@14
-.lb_skip@3:
+.lb_skip@2:
    LDA   #$CE
    INY
    STA   (FP),Y

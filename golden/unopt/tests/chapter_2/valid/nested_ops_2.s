@@ -25,12 +25,9 @@ main:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    LDY   #$01
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
    INY
    STA   (FP),Y
    SEC

@@ -129,11 +129,9 @@ f4:
    BEQ   .and_false@0
    LDA   #$01
 .and_false@0:
-.and_end@1:
    ORA   g0
    ORA   g0+1
    BEQ   .or_end@3
-.or_true@2:
    LDA   #$01
 .or_end@3:
    CLC

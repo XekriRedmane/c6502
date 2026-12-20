@@ -139,18 +139,15 @@ refresh_hit_entities:
    BNE   .lb_skip@1
    JMP   .if_end@1
 .lb_skip@1:
-   LDY   #$01
-   LDA   (FP),Y
+   TXA
    LDY   #$19
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$1B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   entity_hit_state,X
    INY
    STA   (FP),Y
@@ -187,18 +184,15 @@ refresh_hit_entities:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
-   LDY   #$26
+   TXA
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$28
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   hit_spr_neg_lo,X
    INY
    STA   (FP),Y
@@ -223,18 +217,15 @@ refresh_hit_entities:
    STA   (FP),Y
    LDY   #$25
    STA   (FP),Y
-   LDY   #$51
-   LDA   (FP),Y
+   TXA
    LDY   #$2F
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$31
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   hit_spr_pos_lo,X
    INY
    STA   (FP),Y

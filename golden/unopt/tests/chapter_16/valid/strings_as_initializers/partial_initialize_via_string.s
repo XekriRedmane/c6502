@@ -83,7 +83,6 @@ test_static:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$0B
    STA   (FP),Y
    INY
@@ -104,7 +103,6 @@ test_static:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@6
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -126,7 +124,6 @@ test_static:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@4
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -164,7 +161,6 @@ test_static:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$16
    STA   (FP),Y
    INY
@@ -351,10 +347,7 @@ test_static_nested:
    BEQ   .cmp_true@8
 .thread@0:
    LDA   #$00
-   JMP   .cmp_end@9
 .cmp_true@8:
-   LDA   #$01
-.cmp_end@9:
    LDY   #$1A
    STA   (FP),Y
    LDA   #$00
@@ -391,7 +384,6 @@ test_static_nested:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$1E
    STA   (FP),Y
    INY
@@ -416,10 +408,7 @@ test_static_nested:
    BEQ   .cmp_true@14
 .thread@2:
    LDA   #$00
-   JMP   .cmp_end@15
 .cmp_true@14:
-   LDA   #$01
-.cmp_end@15:
    LDY   #$21
    STA   (FP),Y
    LDA   #$00
@@ -437,10 +426,7 @@ test_static_nested:
    BEQ   .cmp_true@17
 .thread@3:
    LDA   #$00
-   JMP   .cmp_end@18
 .cmp_true@17:
-   LDA   #$01
-.cmp_end@18:
    LDY   #$23
    STA   (FP),Y
    LDA   #$00
@@ -457,7 +443,6 @@ test_static_nested:
    STA   (FP),Y
    JMP   .and_end@13
 .and_false@12:
-   LDA   #$00
    LDY   #$25
    STA   (FP),Y
    INY
@@ -799,7 +784,6 @@ test_automatic:
    STA   (FP),Y
    JMP   .and_end@19
 .and_false@18:
-   LDA   #$00
    LDY   #$1D
    STA   (FP),Y
    INY
@@ -870,7 +854,6 @@ test_automatic:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@20
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -908,7 +891,6 @@ test_automatic:
    STA   (FP),Y
    JMP   .and_end@17
 .and_false@16:
-   LDA   #$00
    LDY   #$2D
    STA   (FP),Y
    INY
@@ -1398,7 +1380,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@23
 .and_false@22:
-   LDA   #$00
    LDY   #$4E
    STA   (FP),Y
    INY
@@ -1445,10 +1426,7 @@ test_automatic_nested:
    BEQ   .cmp_true@45
 .thread@7:
    LDA   #$00
-   JMP   .cmp_end@46
 .cmp_true@45:
-   LDA   #$01
-.cmp_end@46:
    LDY   #$53
    STA   (FP),Y
    LDA   #$00
@@ -1478,7 +1456,6 @@ test_automatic_nested:
    DEY
    LDA   (FP),Y
    BNE   .or_true@28
-   LDA   #$00
    LDY   #$57
    STA   (FP),Y
    INY
@@ -1512,10 +1489,7 @@ test_automatic_nested:
    BEQ   .cmp_true@51
 .thread@9:
    LDA   #$00
-   JMP   .cmp_end@52
 .cmp_true@51:
-   LDA   #$01
-.cmp_end@52:
    LDY   #$5A
    STA   (FP),Y
    LDA   #$00
@@ -1552,7 +1526,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@34
 .and_false@33:
-   LDA   #$00
    LDY   #$5E
    STA   (FP),Y
    INY
@@ -1589,7 +1562,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@32
 .and_false@31:
-   LDA   #$00
    LDY   #$62
    STA   (FP),Y
    INY
@@ -1614,10 +1586,7 @@ test_automatic_nested:
    BEQ   .cmp_true@60
 .thread@12:
    LDA   #$00
-   JMP   .cmp_end@61
 .cmp_true@60:
-   LDA   #$01
-.cmp_end@61:
    LDY   #$65
    STA   (FP),Y
    LDA   #$00
@@ -1635,10 +1604,7 @@ test_automatic_nested:
    BEQ   .cmp_true@63
 .thread@13:
    LDA   #$00
-   JMP   .cmp_end@64
 .cmp_true@63:
-   LDA   #$01
-.cmp_end@64:
    LDY   #$67
    STA   (FP),Y
    LDA   #$00
@@ -1655,7 +1621,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@40
 .and_false@39:
-   LDA   #$00
    LDY   #$69
    STA   (FP),Y
    INY
@@ -1692,7 +1657,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@38
 .and_false@37:
-   LDA   #$00
    LDY   #$6D
    STA   (FP),Y
    INY
@@ -1717,10 +1681,7 @@ test_automatic_nested:
    BEQ   .cmp_true@69
 .thread@15:
    LDA   #$00
-   JMP   .cmp_end@70
 .cmp_true@69:
-   LDA   #$01
-.cmp_end@70:
    LDY   #$70
    STA   (FP),Y
    LDA   #$00
@@ -1738,10 +1699,7 @@ test_automatic_nested:
    BEQ   .cmp_true@72
 .thread@16:
    LDA   #$00
-   JMP   .cmp_end@73
 .cmp_true@72:
-   LDA   #$01
-.cmp_end@73:
    LDY   #$72
    STA   (FP),Y
    LDA   #$00
@@ -1758,7 +1716,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@46
 .and_false@45:
-   LDA   #$00
    LDY   #$74
    STA   (FP),Y
    INY
@@ -1776,10 +1733,7 @@ test_automatic_nested:
    BEQ   .cmp_true@75
 .thread@17:
    LDA   #$00
-   JMP   .cmp_end@76
 .cmp_true@75:
-   LDA   #$01
-.cmp_end@76:
    LDY   #$76
    STA   (FP),Y
    LDA   #$00
@@ -1796,7 +1750,6 @@ test_automatic_nested:
    STA   (FP),Y
    JMP   .and_end@44
 .and_false@43:
-   LDA   #$00
    LDY   #$78
    STA   (FP),Y
    INY
@@ -2201,7 +2154,6 @@ main:
    RTS
 .if_end@52:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

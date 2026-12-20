@@ -403,7 +403,7 @@ f2:
    BNE   .shift_loop@9
 .shift_done@10:
    STA   HARGS+8
-   LDA   #$00
+   TXA
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11
@@ -477,11 +477,11 @@ f1:
 .shift_done@12:
    LDA   #$64
    CMP   __zpabi_f1__p2_0
-   LDA   #$00
+   TXA
    SBC   __zpabi_f1__p2_1
-   LDA   #$00
+   TXA
    SBC   __zpabi_f1__p2_2
-   LDA   #$00
+   TXA
    SBC   __zpabi_f1__p2_3
    LDA   __local_f1__0
    EOR   #$FF

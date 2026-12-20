@@ -85,7 +85,6 @@ callee:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$05
    STA   (FP),Y
@@ -390,7 +389,6 @@ main:
    RTS
 .if_end@1:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$0F
    STA   (FP),Y
@@ -446,14 +444,13 @@ main:
    PLA
    RTS
 .if_end@2:
-   LDY   #$0C
-   LDA   (FP),Y
+   TXA
    BNE   .cmp_true@9
-   DEY
+   LDY   #$0B
    LDA   (FP),Y
    CMP   #$18
    BNE   .cmp_true@9
-   LDA   #$00
+   TXA
    JMP   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
@@ -494,7 +491,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

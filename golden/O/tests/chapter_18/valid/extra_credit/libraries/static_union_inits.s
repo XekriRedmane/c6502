@@ -57,14 +57,13 @@ validate_has_union_array:
 
    LDA   #$00
    STA   __local_validate_has_union_array__i_0
-   LDY   #$00
-   STY   __local_validate_has_union_array__i_1
+   STA   __local_validate_has_union_array__i_1
    CLC
 .validate_has_union_array@rot@0:
    LDA   #$61
    ADC   __local_validate_has_union_array__i_0
    STA   __local_validate_has_union_array__3
-   TYA
+   LDA   #$00
    ADC   __local_validate_has_union_array__i_1
    STA   __local_validate_has_union_array__2
    LDA   __local_validate_has_union_array__i_0
@@ -72,13 +71,16 @@ validate_has_union_array:
    ASL
    ASL
    TAX
-   CPY   __local_validate_has_union_array__2
+   LDA   #$00
+   CMP   __local_validate_has_union_array__2
    BNE   .validate_has_union_array@jthread@2
    LDA   my_struct,X
    CMP   __local_validate_has_union_array__3
    BNE   .validate_has_union_array@jthread@2
-   CPY   __local_validate_has_union_array__2
+   LDA   #$00
+   CMP   __local_validate_has_union_array__2
    BNE   .validate_has_union_array@jthread@2
+   LDA   my_struct,X
    CMP   __local_validate_has_union_array__3
    BNE   .validate_has_union_array@jthread@2
    LDA   my_struct+1,X

@@ -67,7 +67,6 @@ __local_mix__2	EQU	$A2
 ; item fin0@run3 section=.text local=true zero=false into=fin0@run0
 ; item fin0@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run6 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item g4 section=.bss local=false zero=true
 ; item ga7 section=.data local=false zero=false
@@ -315,8 +314,7 @@ f11:
    STA   gs8+1
    LDA   #$00
    STA   gs8+2
-   LDY   #$00
-   STY   gs8+3
+   STA   gs8+3
    STA   gs8+4
    LDA   g4
    STA   __local_f11__0
@@ -325,10 +323,10 @@ f11:
    LDA   gs8+1
    AND   __local_f11__0
    STA   __zpabi_mix__v_0
-   TYA
+   LDA   #$00
    AND   __local_f11__l16
    STA   __zpabi_mix__v_1
-   TYA
+   LDA   #$00
    JSR   fin0@run3
    LDA   g1
    STA   __local_f11__l16
@@ -560,7 +558,10 @@ main:
    LDA   g4
    STA   __zpabi_f11__p14
    LDA   g4+1
-   JSR   main@run6
+   LDA   #>__local_main__l22
+   STA   __zpabi_f11__pp15_1
+   LDA   #<__local_main__l22
+   STA   __zpabi_f11__pp15_0
    TXA
    TAY
    JSR   f11
@@ -611,7 +612,10 @@ main:
    STA   __zpabi_f11__p12_2
    STA   __zpabi_f11__p12_3
    STA   __zpabi_f11__p12_4
-   JSR   main@run6
+   LDA   #<__local_main__l22
+   STA   __zpabi_f11__pp15_0
+   LDA   #>__local_main__l22
+   STA   __zpabi_f11__pp15_1
    JSR   f11
    LDA   z5
    SEC
@@ -626,9 +630,8 @@ main:
    BCS   .switch@5_break
    DEC   z5+3
    BCC   .switch@5_break
+.main@asm_ssa_split@0:
 .default@10:
-   LDX   #$00
-.loop@11_start:
    LDA   g3
    STA   __local_main__l20
    LDA   g3+1
@@ -639,7 +642,7 @@ main:
 .loop@12_break:
    INX
    CPX   #$04
-   BCC   .loop@11_start
+   BCC   .main@asm_ssa_split@0
 .switch@5_break:
    JSR   fin0
    JSR   fin1
@@ -768,15 +771,6 @@ main:
    STA   g2+1
    LDA   __local_main__6
    JMP   .loop@12_continue
-
-main@run6:
-   SUBROUTINE
-
-   LDA   #<__local_main__l22
-   STA   __zpabi_f11__pp15_0
-   LDA   #>__local_main__l22
-   STA   __zpabi_f11__pp15_1
-   RTS
 
 acc:
    DS.B  2

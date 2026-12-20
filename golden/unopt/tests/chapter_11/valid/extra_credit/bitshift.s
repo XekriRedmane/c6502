@@ -52,15 +52,13 @@ main:
    STA   (FP),Y
    STA   HARGS
    STA   HARGS+1
-   LDY   #$02
-   STY   HARGS+2
-   LDY   #$00
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
    STA   HARGS+7
    LDA   #$02
+   STA   HARGS+2
    STA   HARGS+8
    JSR   lsr64
    LDA   HARGS+9
@@ -110,9 +108,7 @@ main:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -226,9 +222,7 @@ main:
    BNE   .cmp_true@3
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@3
-   LDA   #$00
-   JMP   .cmp_end@4
+   BEQ   .cmp_end@4
 .cmp_true@3:
    LDA   #$01
 .cmp_end@4:
@@ -341,9 +335,7 @@ main:
    BNE   .cmp_true@6
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@6
-   LDA   #$00
-   JMP   .cmp_end@7
+   BEQ   .cmp_end@7
 .cmp_true@6:
    LDA   #$01
 .cmp_end@7:
@@ -382,17 +374,15 @@ main:
    PLA
    RTS
 .if_end@2:
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    LDA   #$28
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
-   STY   HARGS+6
-   STA   HARGS+7
    LDA   #$14
    STA   HARGS+8
    JSR   asl64
@@ -444,9 +434,7 @@ main:
    BNE   .cmp_true@9
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
+   BEQ   .cmp_end@10
 .cmp_true@9:
    LDA   #$01
 .cmp_end@10:
@@ -546,11 +534,11 @@ main:
    DEX
    BNE   .shift_loop@12
    SEC
-   LDA   #$00
+   TXA
    SBC   #$10
    LDY   #$45
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
@@ -559,7 +547,7 @@ main:
    LDA   (FP),Y
    CMP   #$F0
    BNE   .cmp_true@14
-   LDA   #$00
+   TXA
    JMP   .cmp_end@15
 .cmp_true@14:
    LDA   #$01
@@ -572,7 +560,6 @@ main:
    DEY
    LDA   (FP),Y
    BEQ   .if_end@4
-   LDX   #$00
    LDA   #$05
 
    ; epilogue
@@ -600,18 +587,16 @@ main:
    RTS
 .if_end@4:
    SEC
-   LDA   #$00
    SBC   #$01
    LDY   #$49
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$40
+   LDY   #$3F
    STA   (FP),Y
-   LDA   #$FF
-   DEY
+   INY
    STA   (FP),Y
    LDY   #$4B
    STA   (FP),Y
@@ -619,64 +604,32 @@ main:
    STA   (FP),Y
    LDX   #$03
 .shift_loop@17:
-   LDA   #$FF
    ASL
    LDA   #$FF
    ROR
    LDY   #$4C
    STA   (FP),Y
-   LDA   #$FF
    ROR
    DEY
    STA   (FP),Y
    DEX
    BNE   .shift_loop@17
    SEC
-   LDA   #$00
+   TXA
    SBC   #$01
    LDY   #$4D
    STA   (FP),Y
-   LDA   #$00
+   TXA
    SBC   #$00
    INY
    STA   (FP),Y
    SEC
    SEC
-   LDA   #$00
+   TXA
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@7
-   LDX   #$00
-   LDA   #$06
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$52
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   INY
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@7:
-   LDX   #$00
 
    ; epilogue
    PHA

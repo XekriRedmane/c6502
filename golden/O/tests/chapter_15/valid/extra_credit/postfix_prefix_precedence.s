@@ -26,18 +26,18 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$02
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   INY
-   STY   __local_main__arr+4
    STA   __local_main__arr+5
-   INY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
-   INY
-   STY   __local_main__arr+8
    STA   __local_main__arr+9
+   LDA   #$02
+   STA   __local_main__arr+2
+   LDA   #$03
+   STA   __local_main__arr+4
+   LDA   #$04
+   STA   __local_main__arr+6
+   LDA   #$05
+   STA   __local_main__arr+8
    LDA   #>__local_main__arr
    STA   __local_main__i_1
    LDA   #<__local_main__arr

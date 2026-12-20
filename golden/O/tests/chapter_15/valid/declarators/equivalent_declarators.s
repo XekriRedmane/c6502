@@ -40,8 +40,7 @@ test_arr:
 
    LDA   #$00
    STA   __local_test_arr__i_0
-   LDY   #$00
-   STY   __local_test_arr__i_1
+   STA   __local_test_arr__i_1
 .loop@0_start:
    LDA   __local_test_arr__i_0
    CMP   #$04
@@ -59,7 +58,7 @@ test_arr:
 .inc_done@0:
    LDA   __local_test_arr__i_1
    BMI   .sx_neg@0
-   TYA
+   LDA   #$00
    BEQ   .sx_done@1
 .sx_neg@0:
    LDA   #$FF
@@ -99,13 +98,12 @@ test_ptr_to_arr:
 .if_end@1:
    LDA   #<@1.nested_arr
    STA   ptr_to_arr
-   LDY   #>@1.nested_arr
-   STY   ptr_to_arr+1
+   LDA   #>@1.nested_arr
+   STA   ptr_to_arr+1
    LDA   #$64
    STA   @1.nested_arr+32
    LDA   #$00
    STA   @1.nested_arr+33
-.if_end@2:
    TAX
    RTS
 

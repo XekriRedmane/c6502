@@ -1019,6 +1019,31 @@ TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_frame_setup_kill
       "])\n");
 }
 
+// `g` and `h` never run at once, so the zero-page plan gives their slots
+// one byte, and `slot_coalescing` can give a temporary of `main` the slot
+// of `g`. A store into `__zpabi_g__a` writes the byte of
+// `__zpabi_h__b`, so the 0 stored into `__zpabi_h__b` isn't the byte's
+// value after it (stmts seed 20170).
+TEST_CASE("memory_value_propagation takes no value from another function's slot at the same byte") {
+  const std::string program =
+      "Program([\n"
+      "  Function(\"main\" true [] [\n"
+      "    Mov(Imm(0) Data(\"__zpabi_h__b\" 0) false)\n"
+      "    Mov(Data(\"x\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__zpabi_g__a\" 0) false)\n"
+      "    Mov(Data(\"w\" 0) Reg(A) false)\n"
+      "    Mov(Data(\"__zpabi_g__a\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"y\" 0) false)\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case(
+      "memory_value_propagation",
+      "{\"args\": [], \"kwargs\": {\"zp_symbol_addrs\": {\"dict\": [[\"__zpabi_g__a\", 150], [\"__zpabi_h__b\", "
+      "150]]}}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}", program, program);
+}
+
 TEST_CASE("memory_value_propagation: TestYSetupInvalidates.test_indirect_zp_setup_kills_fact") {
   check_pass_case(
       "memory_value_propagation",

@@ -235,7 +235,6 @@ main:
    STA   i
    LDA   #$00
    STA   l+2
-   STA   l+3
    JSR   main@run0
    STA   i+1
    JSR   addition
@@ -254,7 +253,6 @@ main:
    STA   l+2
    LDA   #$00
    STA   l+3
-   JSR   main@run0
    JSR   division
    STX   __local_main__0
    ORA   __local_main__0
@@ -273,7 +271,6 @@ main:
    STA   l+1
    LDA   #$00
    STA   l+2
-   STA   l+3
    JSR   main@run0
    JSR   comparison
    STX   __local_main__0
@@ -290,8 +287,6 @@ main:
    LDA   #$00
    STA   l
    STA   l+1
-   STA   l+2
-   JSR   main@run0
    STA   i+1
    JSR   conditional
    STX   __local_main__0
@@ -308,6 +303,7 @@ main:
 main@run0:
    SUBROUTINE
 
+   STA   l+3
    STA   l+4
    STA   l+5
    STA   l+6

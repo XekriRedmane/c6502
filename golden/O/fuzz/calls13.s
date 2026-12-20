@@ -330,12 +330,11 @@ f4:
 .cmp_end@4:
    STX   HARGS
    LDA   #$00
-   LDY   #$00
-   STY   HARGS+1
-   STY   HARGS+2
-   STY   HARGS+3
-   STY   HARGS+4
-   STY   HARGS+5
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
    LDY   #$05
@@ -835,10 +834,8 @@ f1:
    LDA   $84
    INY
    STA   (SSP),Y
-   LDA   $83
    INY
    STA   (SSP),Y
-   LDA   $82
    INY
    STA   (SSP),Y
    LDA   #$E8
@@ -1207,15 +1204,14 @@ f0:
    STA   HARGS+9
    LDA   #$00
    STA   HARGS+10
-   LDY   #$00
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   $C3
    STA   HARGS
    LDA   $C0
    STA   HARGS+1
-   TYA
+   LDA   #$00
    STA   HARGS+6
    STA   HARGS+7
    STA   HARGS+14

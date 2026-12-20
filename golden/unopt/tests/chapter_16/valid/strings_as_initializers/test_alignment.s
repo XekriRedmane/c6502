@@ -57,10 +57,6 @@ check_aligment:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -74,12 +70,11 @@ check_aligment:
    LDA   #$00
    STA   HARGS+2
    STA   HARGS+3
-   LDY   #$10
-   STY   HARGS+4
-   LDY   #$00
-   STY   HARGS+5
+   STA   HARGS+5
    STA   HARGS+6
    STA   HARGS+7
+   LDA   #$10
+   STA   HARGS+4
    JSR   udivmod32
    LDA   HARGS+12
    LDY   #$0D
@@ -98,10 +93,6 @@ check_aligment:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -472,7 +463,6 @@ main:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

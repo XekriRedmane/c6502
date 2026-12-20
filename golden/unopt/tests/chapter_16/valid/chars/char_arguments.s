@@ -143,13 +143,7 @@ check_args:
    LDA   #$F4
    LDY   #$1B
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@2
-   LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
    LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    LDY   #$48
@@ -437,11 +431,10 @@ check_args:
    PLA
    RTS
 .if_end@5:
-   LDA   #$3C
-   LDY   #$39
+   LDY   #$3A
    STA   (FP),Y
-   LDA   #$00
-   INY
+   LDA   #$3C
+   DEY
    STA   (FP),Y
    LDY   #$4D
    LDA   (FP),Y
@@ -561,7 +554,6 @@ check_args:
    RTS
 .if_end@7:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -704,7 +696,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

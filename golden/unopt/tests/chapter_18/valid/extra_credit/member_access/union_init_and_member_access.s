@@ -129,9 +129,7 @@ main:
    BNE   .cmp_true@0
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
+   BEQ   .cmp_end@1
 .cmp_true@0:
    LDA   #$01
 .cmp_end@1:
@@ -425,20 +423,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@9
-   LDY   #$32
-   LDA   (FP),Y
-   LDY   #$34
-   CMP   (FP),Y
-   BNE   .cmp_true@9
-   LDA   #$00
-   JMP   .cmp_end@10
-.cmp_true@9:
+   CLC
    LDA   #$01
-.cmp_end@10:
-   LDY   #$36
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

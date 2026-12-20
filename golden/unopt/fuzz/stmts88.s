@@ -191,7 +191,6 @@ fin0:
    LDA   (FP),Y
    STA   (SSP),Y
    INY
-   LDA   (FP),Y
    STA   (SSP),Y
    JSR   mix
    LDA   g2
@@ -964,9 +963,7 @@ f11:
    LDA   (FP),Y
    LDY   #$03
    STA   (SSP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    LDA   z6
@@ -1648,13 +1645,9 @@ main:
    LDA   (FP),Y
    LDY   #$02
    STA   (SSP),Y
-   LDY   #$1C
-   LDA   (FP),Y
-   LDY   #$03
+   INY
    STA   (SSP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$04
+   INY
    STA   (SSP),Y
    JSR   mix
    JMP   .loop@1_continue
@@ -1694,8 +1687,10 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
    SEC
@@ -1725,19 +1720,24 @@ main:
    LDA   z7
    LDY   #$28
    STA   (FP),Y
+   LDA   z7
    CLC
    ADC   #$01
    INY
    STA   (FP),Y
+   LDA   (FP),Y
    STA   z7
    LDY   #$1F
    LDA   (FP),Y
    LDY   #$2A
    STA   (FP),Y
+   LDY   #$1F
+   LDA   (FP),Y
    CLC
    ADC   #$01
-   INY
+   LDY   #$2B
    STA   (FP),Y
+   LDA   (FP),Y
    LDY   #$1F
    STA   (FP),Y
    JMP   .loop@2_start

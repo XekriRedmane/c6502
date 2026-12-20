@@ -61,7 +61,6 @@ __local_main__int_and_xmm_1	EQU	$020F
 __local_main__int_and_xmm_0	EQU	$0210
 __local_main__two_ints_6	EQU	$0211
 __local_main__two_ints_5	EQU	$0212
-__local_main__two_ints_4	EQU	$0213
 __local_main__two_ints_3	EQU	$0214
 __local_main__two_ints_2	EQU	$0215
 __local_main__two_ints_1	EQU	$0216
@@ -119,19 +118,18 @@ main:
    STA   __local_main__one_long_1
    LDA   #$08
    STA   __local_main__one_long_2
+   LDA   #$00
+   STA   __local_main__one_long_3
+   STA   __local_main__two_ints_2
+   STA   __local_main__two_ints_6
    LDA   #$5F
    STA   __local_main__two_ints_0
    LDA   #$05
    STA   __local_main__two_ints_1
-   LDA   #$00
-   STA   __local_main__one_long_3
-   STA   __local_main__two_ints_2
-   LDY   #$06
-   STY   __local_main__two_ints_3
-   STA   __local_main__two_ints_4
-   INY
-   STY   __local_main__two_ints_5
-   STA   __local_main__two_ints_6
+   LDA   #$06
+   STA   __local_main__two_ints_3
+   LDA   #$07
+   STA   __local_main__two_ints_5
    LDA   #$70
    STA   __local_main__int_and_xmm_0
    STA   __local_main__int_and_xmm_5
@@ -189,9 +187,9 @@ main:
    LDA   __local_main__addr_%20
    CMP   #$0A
    BNE   .main@jthread@1
+   LDA   #>__local_main__s2
+   STA   __local_main__s1_2
    LDA   #<__local_main__s2
-   LDY   #>__local_main__s2
-   STY   __local_main__s1_2
    CLC
    ADC   #$02
    STA   __local_main__s1_0
@@ -344,9 +342,9 @@ main:
    BNE   .main@jthread@3
    LDA   __local_main__addr_%49
    BNE   .main@jthread@3
+   LDA   #>__local_main__s5
+   STA   __local_main__s1_2
    LDA   #<__local_main__s5
-   LDY   #>__local_main__s5
-   STY   __local_main__s1_2
    CLC
    ADC   #$08
    STA   __local_main__s1_0
@@ -456,9 +454,9 @@ main:
    BNE   .main@jthread@7
    LDA   __local_main__addr_%70
    BNE   .main@jthread@7
+   LDA   #>__local_main__s7
+   STA   __local_main__s1_2
    LDA   #<__local_main__s7
-   LDY   #>__local_main__s7
-   STY   __local_main__s1_2
    CLC
    ADC   #$08
    STA   __local_main__s1_0
@@ -536,10 +534,9 @@ main:
    STA   __zpabi_pass_and_return_regs__t_i_1
    LDA   __local_main__two_ints_2
    STA   __zpabi_pass_and_return_regs__t_i_2
+   STA   __zpabi_pass_and_return_regs__t_i_4
    LDA   __local_main__two_ints_3
    STA   __zpabi_pass_and_return_regs__t_i_3
-   LDA   __local_main__two_ints_4
-   STA   __zpabi_pass_and_return_regs__t_i_4
    LDA   __local_main__two_ints_5
    STA   __zpabi_pass_and_return_regs__t_i_5
    LDA   __local_main__two_ints_6

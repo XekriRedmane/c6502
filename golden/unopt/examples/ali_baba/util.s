@@ -305,10 +305,7 @@ timed_wait:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$03
@@ -773,7 +770,6 @@ idle_anim_handler:
    STA   WAIT_LOOP_COUNT
    JMP   .if_end@6
 .if_else@7:
-   LDA   #$00
    LDY   #$19
    STA   (FP),Y
    STA   WAIT_LOOP_COUNT
@@ -1241,7 +1237,6 @@ get_char_record:
    PLA
    RTS
 .if_end@8:
-   LDA   #$00
    LDY   #$07
    STA   (FP),Y
    LDA   #>LOCATIONS
@@ -1959,10 +1954,7 @@ find_first_pc:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@18
-   LDA   #$00
-   JMP   .cmp_end@19
-.cmp_true@18:
+   BEQ   .cmp_end@19
    LDA   #$01
 .cmp_end@19:
    LDY   #$09
@@ -2010,9 +2002,8 @@ find_first_pc:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0E
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   is_player_character
    LDY   #$0F
@@ -2080,7 +2071,6 @@ find_first_pc:
    STA   (FP),Y
    JMP   .loop@4_continue
 .loop@4_break:
-   LDA   #$00
 
    ; epilogue
    PHA
@@ -2220,7 +2210,7 @@ find_next_pc:
    LDA   MOB_PTR
    LDY   #$01
    STA   (SSP),Y
-   LDA   MOB_PTR+1
+   TXA
    INY
    STA   (SSP),Y
    JSR   is_player_character
@@ -2363,9 +2353,8 @@ find_prev_pc:
    LDA   (FP),Y
    LDY   #$01
    STA   (SSP),Y
-   LDY   #$0B
-   LDA   (FP),Y
-   LDY   #$02
+   TXA
+   INY
    STA   (SSP),Y
    JSR   copy_pc_name_to_buf
 
@@ -2619,7 +2608,6 @@ random_in_range:
    PLA
    RTS
 .if_end@16:
-   LDA   #$00
    LDY   #$06
    STA   (FP),Y
    INY
@@ -2705,7 +2693,7 @@ random_in_range:
    EOR   #$80
 .cmp_novf@29:
    ASL
-   LDA   #$00
+   TXA
    ROL
    INY
    STA   (FP),Y
@@ -2748,7 +2736,6 @@ random_in_range:
 .shift_loop@30:
    LDA   #$00
    ASL
-   LDA   #$00
    ROR
    LDY   #$1A
    STA   (FP),Y
@@ -3435,9 +3422,7 @@ cold_restart:
    BNE   .cmp_true@50
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@50
-   LDA   #$00
-   JMP   .cmp_end@51
+   BEQ   .cmp_end@51
 .cmp_true@50:
    LDA   #$01
 .cmp_end@51:
@@ -3460,12 +3445,10 @@ cold_restart:
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
+   STA   DPTR+1
    LDY   #$01
    LDA   (FP),Y
    STA   DPTR
-   INY
-   LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$07
    LDA   (FP),Y
    LDY   #$00

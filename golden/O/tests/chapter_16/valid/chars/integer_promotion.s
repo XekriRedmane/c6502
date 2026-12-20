@@ -69,11 +69,7 @@ complement:
    SUBROUTINE
 
    EOR   #$FF
-   TAY
-   LDA   #$00
-   EOR   #$FF
-   TAX
-   TYA
+   LDX   #$FF
    RTS
 
 add_then_div:
@@ -167,7 +163,7 @@ main:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   #$01
+   TXA
    JSR   negate
    CPX   #$FF
    BNE   .jcmp_skip@9

@@ -255,7 +255,6 @@ buffer_char:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$12
    STA   (FP),Y
    INY
@@ -434,10 +433,8 @@ buffer_char:
    DEY
    LDA   (FP),Y
    BNE   .loop@0_break
-   LDY   #$01
-   LDA   (FP),Y
-   SEC
-   SBC   #$01
+   DEX
+   TXA
    LDY   #$35
    STA   (FP),Y
    LDY   #$01
@@ -447,15 +444,14 @@ buffer_char:
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
+   TXA
    BEQ   .cmp_true@8
    LDA   #$00
    JMP   .cmp_end@9
 .cmp_true@8:
    LDA   #$01
 .cmp_end@9:
-   LDY   #$38
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -922,7 +918,6 @@ dump_buffer_to_screen:
    STA   (FP),Y
    JMP   .loop@3_start
 .loop@3_break:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    STA   BUFF_END
@@ -1406,10 +1401,7 @@ cout_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@20
-   LDA   #$00
-   JMP   .cmp_end@21
-.cmp_true@20:
+   BEQ   .cmp_end@21
    LDA   #$01
 .cmp_end@21:
    LDY   #$12
@@ -1532,10 +1524,7 @@ print_ascii_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@22
-   LDA   #$00
-   JMP   .cmp_end@23
-.cmp_true@22:
+   BEQ   .cmp_end@23
    LDA   #$01
 .cmp_end@23:
    LDY   #$0D

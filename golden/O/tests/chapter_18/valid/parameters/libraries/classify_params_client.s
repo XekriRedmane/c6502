@@ -171,20 +171,12 @@ main:
 .if_end@2:
    LDA   #$40
    STA   __zpabi_test_large__s_0
+   STA   __zpabi_test_large__s_7
+   STA   __zpabi_test_large__s_9
    LDA   #$0D
    STA   __zpabi_test_large__s_1
-   LDA   #$00
-   STA   __zpabi_test_large__s_2
-   LDY   #$00
-   STY   __zpabi_test_large__s_3
-   STY   __zpabi_test_large__s_4
-   STY   __zpabi_test_large__s_5
-   STA   __zpabi_test_large__s_6
-   LDA   #$40
-   STA   __zpabi_test_large__s_7
-   LDY   #$37
-   STY   __zpabi_test_large__s_8
-   STA   __zpabi_test_large__s_9
+   LDA   #$37
+   STA   __zpabi_test_large__s_8
    LDA   #$61
    STA   __zpabi_test_large__s_10
    LDA   #$62
@@ -204,6 +196,11 @@ main:
    LDA   #$69
    STA   __zpabi_test_large__s_18
    LDA   #$00
+   STA   __zpabi_test_large__s_2
+   STA   __zpabi_test_large__s_3
+   STA   __zpabi_test_large__s_4
+   STA   __zpabi_test_large__s_5
+   STA   __zpabi_test_large__s_6
    STA   __zpabi_test_large__s_19
    JSR   test_large
    STX   __local_main__0
@@ -217,9 +214,9 @@ main:
    STA   __zpabi_test_two_ints__s_0
    LDA   #$03
    STA   __zpabi_test_two_ints__s_1
-   LDY   #$78
-   STY   __zpabi_test_two_ints__s_2
    STA   __zpabi_test_two_ints__s_3
+   LDA   #$78
+   STA   __zpabi_test_two_ints__s_2
    JSR   test_two_ints
    STX   __local_main__0
    ORA   __local_main__0
@@ -230,9 +227,8 @@ main:
 .if_end@4:
    LDA   #$00
    STA   __zpabi_test_nested_double__s_0
-   LDY   #$00
-   STY   __zpabi_test_nested_double__s_1
-   STY   __zpabi_test_nested_double__s_2
+   STA   __zpabi_test_nested_double__s_1
+   STA   __zpabi_test_nested_double__s_2
    STA   __zpabi_test_nested_double__s_3
    LDA   #$89
    STA   __zpabi_test_nested_double__s_5
@@ -251,16 +247,15 @@ main:
 .if_end@5:
    LDA   #$00
    STA   __zpabi_test_two_eightbytes__s_0
-   LDY   #$00
-   STY   __zpabi_test_two_eightbytes__s_1
-   STY   __zpabi_test_two_eightbytes__s_2
-   STY   __zpabi_test_two_eightbytes__s_3
+   STA   __zpabi_test_two_eightbytes__s_1
+   STA   __zpabi_test_two_eightbytes__s_2
+   STA   __zpabi_test_two_eightbytes__s_3
    STA   __zpabi_test_two_eightbytes__s_4
    LDA   #$40
    STA   __zpabi_test_two_eightbytes__s_5
-   LDY   #$8F
-   STY   __zpabi_test_two_eightbytes__s_6
    STA   __zpabi_test_two_eightbytes__s_7
+   LDA   #$8F
+   STA   __zpabi_test_two_eightbytes__s_6
    LDA   #$78
    STA   __zpabi_test_two_eightbytes__s_8
    JSR   test_two_eightbytes
@@ -298,12 +293,11 @@ main:
    STA   __zpabi_test_pass_in_memory__s_15
    LDA   #$01
    STA   __zpabi_test_pass_in_memory__s_16
-   LDY   #$00
-   STY   __zpabi_test_pass_in_memory__s_17
    STA   __zpabi_test_pass_in_memory__s_18
-   TYA
+   LDA   #$00
+   STA   __zpabi_test_pass_in_memory__s_17
    STA   __zpabi_test_pass_in_memory__s_19
-   STY   __zpabi_test_pass_in_memory__s_20
+   STA   __zpabi_test_pass_in_memory__s_20
    STA   __zpabi_test_pass_in_memory__s_21
    JSR   test_pass_in_memory
    STX   __local_main__0

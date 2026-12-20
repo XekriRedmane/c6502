@@ -36,29 +36,21 @@ main:
    STA   (FP),Y
    LDY   #$04
    STA   (FP),Y
+   LDY   #$06
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    LDA   #$CE
-   DEY
+   LDY   #$03
    STA   (FP),Y
    LDY   #$05
-   STA   (FP),Y
-   LDA   #$FF
-   INY
-   STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-   JMP   .sx_done@1
-.sx_neg@0:
-   LDA   #$FF
-.sx_done@1:
-   INY
-   STA   (FP),Y
-   INY
    STA   (FP),Y
    LDA   ul
    CLC
    ADC   #$CE
-   INY
+   LDY   #$09
    STA   (FP),Y
    LDA   ul+1
    ADC   #$FF
@@ -135,11 +127,10 @@ main:
    STA   HARGS+7
    LDA   #$00
    STA   HARGS+8
-   LDY   #$00
-   STY   HARGS+9
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
    STA   HARGS+13
    LDA   #$09
    STA   HARGS+14

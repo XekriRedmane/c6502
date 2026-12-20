@@ -1,6 +1,7 @@
 // Retargets a branch or `JMP` past the tests at its target that the
 // facts on its edge decide, and sends the way a branch falls through
-// past the tests that the facts on that way decide. The facts come
+// past the tests that the facts on that way decide. A branch that the
+// facts show is always taken becomes a `JMP`. The facts come
 // from `KnownStateAnalysis`
 // (known_state.h), and the walk from the target follows the code with
 // the analysis's transfer function and branch refinement. The walk
@@ -24,6 +25,7 @@
 #include <functional>
 #include <map>
 #include <optional>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -274,6 +276,17 @@ std::optional<std::size_t> fall_target(Instrs instrs, const LabelMap& labels, co
   return dest;
 }
 
+// Returns whether the label nearest before `instrs[k]` lies inside a
+// `keep` loop.
+bool in_keep_loop(Instrs instrs, std::size_t k) {
+  for (std::size_t i = k; i > 0; --i) {
+    if (const auto* label = as<ir::Label>(instrs[i - 1])) {
+      return keep_loops::anchor_loop(label->name).has_value();
+    }
+  }
+  return false;
+}
+
 // Returns whether it changed `fn`.
 bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ctx,
                       const SymbolAddrs* zp_slot_symbols) {
@@ -281,6 +294,7 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
   std::map<std::size_t, std::string> retarget;
   std::map<std::size_t, std::string> jump_after;
   std::map<std::size_t, std::string> added;
+  std::set<std::size_t> always;
   {
     const LabelMap labels(instrs);
     const KnownStateAnalysis known(
@@ -309,11 +323,21 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
       if (at < 0) {
         continue;
       }
+      const KnownState edge = known.taken(k);
+      // A branch that is always taken becomes a `JMP`, which leaves the
+      // code it fell into for `unreachable_drop`. Where a label follows
+      // the branch, nothing becomes unreachable, and the `JMP` would
+      // only add a byte. A `keep` loop keeps its branches, so that its
+      // code stays the loop that `keep_loops` finds.
+      if (branch != nullptr && edge.reached && known.before(k).reached && !known.after(k).reached &&
+          k + 1 < instrs.size() && !isa<ir::Label>(instrs[k + 1]) && !in_keep_loop(instrs, k)) {
+        always.insert(k);
+        continue;
+      }
       if (const auto dest = fall_target(instrs, labels, known, k)) {
         jump_after[k] = label_at(*dest);
         continue;
       }
-      const KnownState edge = known.taken(k);
       // A branch that is never taken goes to the instruction after it,
       // where `branch_to_next_drop` drops it, and the code at its target
       // may then be unreachable.
@@ -342,7 +366,7 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
       retarget[k] = label_at(*dest);
     }
   }
-  if (retarget.empty() && jump_after.empty()) {
+  if (retarget.empty() && jump_after.empty() && always.empty()) {
     return false;
   }
   std::vector<ir::Type_instruction> out;
@@ -357,6 +381,10 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
       } else {
         std::get<ir::Jump>(instrs[k]).target = it->second;
       }
+    }
+    if (always.contains(k)) {
+      out.push_back(ir::Jump{.target = std::get<ir::Branch>(instrs[k]).target});
+      continue;
     }
     out.push_back(std::move(instrs[k]));
     if (const auto it = jump_after.find(k); it != jump_after.end()) {

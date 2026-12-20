@@ -152,11 +152,11 @@ or_char:
    ORA   #$00
    BNE   .or_true@2
    TXA
-   BEQ   .or_char@rts@0
+   BEQ   .or_end@3
 .or_true@2:
    LDA   #$01
    LDX   #$00
-.or_char@rts@0:
+.or_end@3:
    RTS
 
 test_for_loop_char:
@@ -243,15 +243,15 @@ main:
    STA   __local_main__arr
    LDA   #$00
    STA   __local_main__arr+1
-   LDY   #$0C
-   STY   __local_main__arr+2
    STA   __local_main__arr+3
-   INY
-   STY   __local_main__arr+4
    STA   __local_main__arr+5
-   INY
-   STY   __local_main__arr+6
    STA   __local_main__arr+7
+   LDA   #$0C
+   STA   __local_main__arr+2
+   LDA   #$0D
+   STA   __local_main__arr+4
+   LDA   #$0E
+   STA   __local_main__arr+6
    LDA   #<__local_main__arr
    LDX   #>__local_main__arr
    LDY   #$02

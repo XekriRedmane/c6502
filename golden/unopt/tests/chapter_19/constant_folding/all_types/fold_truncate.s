@@ -1147,9 +1147,7 @@ main:
    SBC   one+1
    INY
    STA   (FP),Y
-   LDY   #$1D
-   LDA   (FP),Y
-   LDY   #$1F
+   TXA
    CMP   (FP),Y
    BNE   .cmp_true@16
    LDY   #$1C
@@ -1214,22 +1212,9 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@19
-   LDY   #$25
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@19
-   DEY
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@19
-   LDA   #$00
-   JMP   .cmp_end@20
-.cmp_true@19:
+   CLC
    LDA   #$01
-.cmp_end@20:
-   LDY   #$28
+   INY
    STA   (FP),Y
    LDA   #$00
    INY

@@ -139,7 +139,6 @@ if_cond:
    RTS
 .if_end@0:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -217,7 +216,6 @@ and:
    STA   (FP),Y
    JMP   .and_end@2
 .and_false@1:
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -287,7 +285,6 @@ or:
    INY
    ORA   (FP),Y
    BNE   .or_true@3
-   LDA   #$00
    LDY   #$01
    STA   (FP),Y
    INY
@@ -864,7 +861,6 @@ main:
    RTS
 .if_end@10:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

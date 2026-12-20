@@ -13,69 +13,10 @@ __local_main__1	EQU	$85
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
 ; def switch_on_uint params=__zpabi_switch_on_uint__ui_0,__zpabi_switch_on_uint__ui_1,__zpabi_switch_on_uint__ui_2,__zpabi_switch_on_uint__ui_3 locals= indirect=false in_cycle=false
 ; call main -> switch_on_uint
-; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false into=switch_on_uint
 ; item switch_on_uint section=.text local=false zero=false
+; item main section=.text local=false zero=false
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
-
-main:
-   SUBROUTINE
-
-   LDA   #$05
-   STA   __zpabi_switch_on_uint__ui_0
-   JSR   main@run0
-   STX   __local_main__0
-   ORA   __local_main__0
-   BEQ   .if_end@0
-   LDX   #$00
-   LDA   #$01
-   RTS
-.if_end@0:
-   LDA   #$F6
-   STA   __zpabi_switch_on_uint__ui_0
-   LDA   #$FF
-   STA   __zpabi_switch_on_uint__ui_1
-   LDA   #$00
-   STA   __zpabi_switch_on_uint__ui_2
-   STA   __zpabi_switch_on_uint__ui_3
-   JSR   switch_on_uint
-   STA   __local_main__1
-   TXA
-   BNE   .jcmp_skip@3
-   LDA   __local_main__1
-   CMP   #$01
-   BEQ   .if_end@1
-.jcmp_skip@3:
-   LDX   #$00
-   LDA   #$02
-   RTS
-.if_end@1:
-   LDA   #$0A
-   STA   __zpabi_switch_on_uint__ui_0
-   JSR   main@run0
-   STA   __local_main__1
-   TXA
-   BNE   .jcmp_skip@4
-   LDA   __local_main__1
-   CMP   #$02
-   BEQ   .if_end@2
-.jcmp_skip@4:
-   LDX   #$00
-   LDA   #$03
-   RTS
-.if_end@2:
-   LDX   #$00
-   TXA
-   RTS
-
-main@run0:
-   SUBROUTINE
-
-   LDA   #$00
-   STA   __zpabi_switch_on_uint__ui_1
-   STA   __zpabi_switch_on_uint__ui_2
-   STA   __zpabi_switch_on_uint__ui_3
 
 switch_on_uint:
    SUBROUTINE
@@ -121,4 +62,58 @@ switch_on_uint:
 .default@4:
    LDX   #$00
    LDA   #$03
+   RTS
+
+main:
+   SUBROUTINE
+
+   LDA   #$05
+   STA   __zpabi_switch_on_uint__ui_0
+   LDA   #$00
+   STA   __zpabi_switch_on_uint__ui_1
+   STA   __zpabi_switch_on_uint__ui_2
+   STA   __zpabi_switch_on_uint__ui_3
+   JSR   switch_on_uint
+   STX   __local_main__0
+   ORA   __local_main__0
+   BEQ   .if_end@0
+   LDX   #$00
+   LDA   #$01
+   RTS
+.if_end@0:
+   LDA   #$F6
+   STA   __zpabi_switch_on_uint__ui_0
+   LDA   #$FF
+   STA   __zpabi_switch_on_uint__ui_1
+   LDA   #$00
+   STA   __zpabi_switch_on_uint__ui_2
+   JSR   switch_on_uint
+   STA   __local_main__1
+   TXA
+   BNE   .jcmp_skip@3
+   LDA   __local_main__1
+   CMP   #$01
+   BEQ   .if_end@1
+.jcmp_skip@3:
+   LDX   #$00
+   LDA   #$02
+   RTS
+.if_end@1:
+   LDA   #$0A
+   STA   __zpabi_switch_on_uint__ui_0
+   LDA   #$00
+   STA   __zpabi_switch_on_uint__ui_1
+   JSR   switch_on_uint
+   STA   __local_main__1
+   TXA
+   BNE   .jcmp_skip@4
+   LDA   __local_main__1
+   CMP   #$02
+   BEQ   .if_end@2
+.jcmp_skip@4:
+   LDX   #$00
+   LDA   #$03
+   RTS
+.if_end@2:
+   TXA
    RTS

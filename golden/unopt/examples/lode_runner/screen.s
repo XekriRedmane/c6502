@@ -148,10 +148,7 @@ clear_page:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@0
-   LDA   #$00
-   JMP   .cmp_end@1
-.cmp_true@0:
+   BEQ   .cmp_end@1
    LDA   #$01
 .cmp_end@1:
    LDY   #$05
@@ -214,10 +211,7 @@ clear_page:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@2
-   LDA   #$00
-   JMP   .cmp_end@3
-.cmp_true@2:
+   BEQ   .cmp_end@3
    LDA   #$01
 .cmp_end@3:
    LDY   #$11
@@ -463,7 +457,6 @@ put_status_draw:
    STA   (FP),Y
    JMP   .cond_end@1
 .cond_else@0:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    LDA   #>HGR1
@@ -932,18 +925,15 @@ row_to_addr:
    LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
-   LDY   #$1B
-   LDA   (FP),Y
+   TXA
    LDY   #$09
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-   DEY
-   LDA   (FP),Y
-   LDY   #$0B
+   TXA
+   INY
    STA   (FP),Y
-   TAX
    LDA   ROW_TO_OFFSET_HI,X
    INY
    STA   (FP),Y
@@ -2021,7 +2011,6 @@ char_to_sprite_num:
    STA   (FP),Y
    JMP   .and_end@5
 .and_false@4:
-   LDA   #$00
    LDY   #$09
    STA   (FP),Y
    INY
@@ -2120,7 +2109,6 @@ char_to_sprite_num:
    PLA
    RTS
 .if_end@7:
-   LDA   #$00
    LDY   #$15
    STA   (FP),Y
    INY
@@ -2197,8 +2185,7 @@ char_to_sprite_num:
    DEY
    LDA   (FP),Y
    BEQ   .if_end@8
-   LDY   #$16
-   LDA   (FP),Y
+   TXA
    LDY   #$25
    STA   (FP),Y
    LDA   #$00
@@ -2239,8 +2226,7 @@ char_to_sprite_num:
    PLA
    RTS
 .if_end@8:
-   LDY   #$16
-   LDA   (FP),Y
+   TXA
    LDY   #$2A
    STA   (FP),Y
    CLC
@@ -2478,10 +2464,7 @@ put_string:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@25
-   LDA   #$00
-   JMP   .cmp_end@26
-.cmp_true@25:
+   BEQ   .cmp_end@26
    LDA   #$01
 .cmp_end@26:
    LDY   #$04

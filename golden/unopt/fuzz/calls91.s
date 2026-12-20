@@ -230,7 +230,6 @@ sfwd:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -344,7 +343,6 @@ f2:
    STA   (FP),Y
    JMP   .and_end@1
 .and_false@0:
-   LDA   #$00
    LDY   #$08
    STA   (FP),Y
    INY
@@ -424,7 +422,6 @@ f2:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1043,10 +1040,6 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@20
-   LDA   #$FF
-.sx_done@20:
    INY
    STA   (FP),Y
    INY
@@ -1341,6 +1334,7 @@ f1:
    LDA   #$00
    INY
    STA   (FP),Y
+   SEC
    LDA   #$01
    DEY
    CMP   (FP),Y
@@ -1451,15 +1445,17 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$7A
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$74
    LDA   (FP),Y
    LDY   #$76
    STA   (FP),Y
    LDY   #$79
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   AND   #$1F
+   INY
    STA   (FP),Y
    LDY   #$6F
    LDA   (FP),Y
@@ -1621,7 +1617,6 @@ f0:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$0D
    STA   (FP),Y
    INY
@@ -1631,15 +1626,17 @@ f0:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$13
-   STA   (FP),Y
-   INY
-   STA   (FP),Y
    LDY   #$0D
    LDA   (FP),Y
    LDY   #$0F
    STA   (FP),Y
    LDY   #$12
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   AND   #$1F
+   INY
    STA   (FP),Y
    LDY   #$0C
    LDA   (FP),Y
@@ -2021,7 +2018,6 @@ f0:
    INY
    ORA   (FP),Y
    BNE   .or_true@8
-   LDA   #$00
    INY
    STA   (FP),Y
    INY

@@ -56,13 +56,7 @@ test_block_scope_forward_decl:
    LDA   #$FA
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@0
-   LDA   #$00
-   JMP   .sx_done@1
-.sx_neg@0:
    LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -173,7 +167,6 @@ test_block_scope_forward_decl:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
    SBC   #$E1
    INY
    STA   (FP),Y
@@ -197,13 +190,7 @@ test_block_scope_forward_decl:
    LDA   #$FA
    INY
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@2
-   LDA   #$00
-   JMP   .sx_done@3
-.sx_neg@2:
    LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -242,9 +229,7 @@ test_block_scope_forward_decl:
    BNE   .cmp_true@4
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
+   BEQ   .cmp_end@5
 .cmp_true@4:
    LDA   #$01
 .cmp_end@5:
@@ -271,10 +256,7 @@ test_block_scope_forward_decl:
    STA   (FP),Y
    DEY
    LDA   (FP),Y
-   BNE   .cmp_true@7
-   LDA   #$00
-   JMP   .cmp_end@8
-.cmp_true@7:
+   BEQ   .cmp_end@8
    LDA   #$01
 .cmp_end@8:
    LDY   #$34
@@ -285,7 +267,6 @@ test_block_scope_forward_decl:
    DEY
    LDA   (FP),Y
    BNE   .or_true@0
-   LDA   #$00
    LDY   #$36
    STA   (FP),Y
    INY
@@ -481,10 +462,6 @@ test_use_incomplete_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@13
-   LDA   #$FF
-.sx_done@13:
    INY
    STA   (FP),Y
    INY
@@ -495,10 +472,6 @@ test_use_incomplete_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@15
-   LDA   #$FF
-.sx_done@15:
    INY
    STA   (FP),Y
    INY
@@ -547,10 +520,6 @@ test_use_incomplete_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@17
-   LDA   #$FF
-.sx_done@17:
    INY
    STA   (FP),Y
    INY
@@ -561,10 +530,6 @@ test_use_incomplete_union_pointers:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@19
-   LDA   #$FF
-.sx_done@19:
    INY
    STA   (FP),Y
    INY
@@ -656,7 +621,6 @@ test_use_incomplete_union_pointers:
    STA   (FP),Y
    ORA   #$00
    BNE   .or_true@4
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -720,10 +684,9 @@ test_use_incomplete_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@9
-   LDY   #$18
-   LDA   (FP),Y
+   TXA
    BNE   .thread@2
-   DEY
+   LDY   #$17
    LDA   (FP),Y
    BEQ   .cmp_true@23
 .thread@2:
@@ -740,7 +703,6 @@ test_use_incomplete_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@9
-   LDA   #$00
    LDY   #$27
    STA   (FP),Y
    INY
@@ -781,7 +743,6 @@ test_use_incomplete_union_pointers:
    DEY
    LDA   (FP),Y
    BNE   .or_true@7
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -842,9 +803,8 @@ test_use_incomplete_union_pointers:
    LDA   (FP),Y
    LDY   #$2D
    STA   (FP),Y
-   LDY   #$18
-   LDA   (FP),Y
-   LDY   #$2E
+   TXA
+   INY
    STA   (FP),Y
 .cond_end@13:
    LDY   #$30
@@ -1108,7 +1068,6 @@ main:
    RTS
 .if_end@17:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

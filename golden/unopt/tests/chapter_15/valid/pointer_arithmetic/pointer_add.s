@@ -63,10 +63,6 @@ test_add_constant_to_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@1
-   LDA   #$FF
-.sx_done@1:
    INY
    STA   (FP),Y
    INY
@@ -162,10 +158,6 @@ test_add_constant_to_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@3
-   LDA   #$FF
-.sx_done@3:
    INY
    STA   (FP),Y
    INY
@@ -285,10 +277,6 @@ test_add_constant_to_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@5
-   LDA   #$FF
-.sx_done@5:
    INY
    STA   (FP),Y
    INY
@@ -888,7 +876,6 @@ test_add_pointer_to_int:
    STA   (FP),Y
    JMP   .and_end@3
 .and_false@2:
-   LDA   #$00
    LDY   #$29
    STA   (FP),Y
    INY
@@ -1302,7 +1289,6 @@ test_add_different_index_types:
    STA   (FP),Y
    JMP   .and_end@11
 .and_false@10:
-   LDA   #$00
    LDY   #$95
    STA   (FP),Y
    INY
@@ -1343,7 +1329,6 @@ test_add_different_index_types:
    STA   (FP),Y
    JMP   .and_end@9
 .and_false@8:
-   LDA   #$00
    LDY   #$99
    STA   (FP),Y
    INY
@@ -1438,7 +1423,6 @@ test_add_different_index_types:
    STA   (FP),Y
    JMP   .and_end@7
 .and_false@6:
-   LDA   #$00
    LDY   #$A5
    STA   (FP),Y
    INY
@@ -1552,9 +1536,8 @@ test_add_complex_expressions:
    ADC   (FP),Y
    LDY   #$0D
    STA   (FP),Y
-   LDY   #$0A
-   LDA   (FP),Y
-   LDY   #$0C
+   TXA
+   DEY
    ADC   (FP),Y
    LDY   #$0E
    STA   (FP),Y
@@ -1760,7 +1743,6 @@ test_add_complex_expressions:
    STA   (FP),Y
    JMP   .and_end@15
 .and_false@14:
-   LDA   #$00
    LDY   #$2B
    STA   (FP),Y
    INY
@@ -2618,10 +2600,6 @@ test_subtract_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@43
-   LDA   #$FF
-.sx_done@43:
    INY
    STA   (FP),Y
    INY
@@ -2662,10 +2640,6 @@ test_subtract_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@45
-   LDA   #$FF
-.sx_done@45:
    INY
    STA   (FP),Y
    INY
@@ -2706,10 +2680,6 @@ test_subtract_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@47
-   LDA   #$FF
-.sx_done@47:
    INY
    STA   (FP),Y
    INY
@@ -2750,10 +2720,6 @@ test_subtract_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@49
-   LDA   #$FF
-.sx_done@49:
    INY
    STA   (FP),Y
    INY
@@ -2794,10 +2760,6 @@ test_subtract_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@51
-   LDA   #$FF
-.sx_done@51:
    INY
    STA   (FP),Y
    INY
@@ -2927,10 +2889,6 @@ test_subtract_from_pointer:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@53
-   LDA   #$FF
-.sx_done@53:
    INY
    STA   (FP),Y
    INY
@@ -3601,7 +3559,6 @@ test_subtract_different_index_types:
    STA   (FP),Y
    JMP   .and_end@23
 .and_false@22:
-   LDA   #$00
    LDY   #$95
    STA   (FP),Y
    INY
@@ -3642,7 +3599,6 @@ test_subtract_different_index_types:
    STA   (FP),Y
    JMP   .and_end@21
 .and_false@20:
-   LDA   #$00
    LDY   #$99
    STA   (FP),Y
    INY
@@ -3737,7 +3693,6 @@ test_subtract_different_index_types:
    STA   (FP),Y
    JMP   .and_end@19
 .and_false@18:
-   LDA   #$00
    LDY   #$A5
    STA   (FP),Y
    INY
@@ -4895,7 +4850,6 @@ main:
    RTS
 .if_end@36:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

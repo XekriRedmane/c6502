@@ -63,8 +63,7 @@ __local_check__v0_0	EQU	$9D
 ; call ckd -> ckd9
 ; call main -> check
 ; call main -> ckd
-; item ckd8 section=.text local=false zero=false into=ckd8@tail0
-; item ckd8@tail0 section=.text local=true zero=false
+; item ckd8 section=.text local=false zero=false
 ; item ckd9 section=.text local=false zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -78,16 +77,14 @@ ckd8:
    SUBROUTINE
 
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   LDY   #$00
-   STY   HARGS+2
-   STA   HARGS+3
    LDA   #$72
    STA   HARGS+4
    LDA   #$58
    STA   HARGS+5
-   TYA
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
    STA   HARGS+6
    STA   HARGS+7
    JSR   mul32
@@ -99,15 +96,10 @@ ckd8:
    BCS   .or_true@0
    LDA   HARGS+8
    ORA   HARGS+9
-   BNE   .or_true@0
-   TAX
-   RTS
+   BEQ   .tail@0
 .or_true@0:
-
-ckd8@tail0:
-   SUBROUTINE
-
    LDA   #$01
+.tail@0:
    LDX   #$00
    RTS
 
@@ -148,7 +140,9 @@ ckd10:
    TAX
    RTS
 .or_true@4:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd11:
    SUBROUTINE
@@ -167,7 +161,9 @@ ckd11:
    TAX
    RTS
 .or_true@6:
-   JMP   ckd8@tail0
+   LDA   #$01
+   LDX   #$00
+   RTS
 
 ckd:
    SUBROUTINE
@@ -288,14 +284,13 @@ check:
    LDA   __zpabi_check__v4_7
    STA   HARGS+7
    STY   HARGS+8
-   LDA   #$00
+   TXA
    STA   HARGS+9
-   LDY   #$00
-   STY   HARGS+10
-   STY   HARGS+11
-   STY   HARGS+12
-   STY   HARGS+13
-   STY   HARGS+14
+   STA   HARGS+10
+   STA   HARGS+11
+   STA   HARGS+12
+   STA   HARGS+13
+   STA   HARGS+14
    STA   HARGS+15
    JSR   mul64
    PLA
@@ -372,8 +367,8 @@ check:
    LDA   __local_check__fail_0
    ORA   #$40
    STA   __local_check__fail_0
-.if_end@20:
    LDA   #$00
+.if_end@20:
    CMP   __zpabi_check__v4_7
    BNE   .cmp_true@5
    CMP   __zpabi_check__v4_6

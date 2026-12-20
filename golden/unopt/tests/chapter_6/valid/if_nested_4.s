@@ -30,24 +30,18 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .lnot_true@0
-   LDA   #$00
-   JMP   .lnot_end@1
-.lnot_true@0:
    LDA   #$01
-.lnot_end@1:
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
+   STA   HARGS+1
+   STA   HARGS+3
    LDA   #$03
    STA   HARGS
-   LDA   #$00
-   STA   HARGS+1
-   STY   HARGS+2
-   STA   HARGS+3
+   LDA   #$04
+   STA   HARGS+2
    JSR   sdivmod16
    LDA   HARGS+4
    LDY   #$05
@@ -68,12 +62,12 @@ main:
    STA   (FP),Y
    JMP   .if_end@1
 .if_else@2:
+   STA   HARGS+1
    LDA   #$08
    STA   HARGS
+   LDA   #$02
+   STA   HARGS+2
    LDA   #$00
-   STA   HARGS+1
-   LDY   #$02
-   STY   HARGS+2
    STA   HARGS+3
    JSR   sdivmod16
    LDA   HARGS+4

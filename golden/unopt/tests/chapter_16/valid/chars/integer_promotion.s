@@ -197,8 +197,7 @@ complement:
    EOR   #$FF
    LDY   #$03
    STA   (FP),Y
-   LDA   #$00
-   EOR   #$FF
+   LDA   #$FF
    INY
    STA   (FP),Y
    TAX
@@ -640,11 +639,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$0C
-   LDA   (FP),Y
-   CMP   #$FF
+   CPX   #$FF
    BNE   .cmp_true@13
-   DEY
+   LDY   #$0B
    LDA   (FP),Y
    CMP   #$FF
    BNE   .cmp_true@13
@@ -714,11 +711,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDY   #$12
-   LDA   (FP),Y
-   CMP   #$FF
+   CPX   #$FF
    BNE   .cmp_true@16
-   DEY
+   LDY   #$11
    LDA   (FP),Y
    CMP   #$FE
    BNE   .cmp_true@16
@@ -805,7 +800,7 @@ main:
    LDA   (FP),Y
    CMP   #$41
    BNE   .cmp_true@19
-   LDA   #$00
+   TXA
    JMP   .cmp_end@20
 .cmp_true@19:
    LDA   #$01
@@ -846,7 +841,6 @@ main:
    RTS
 .if_end@3:
    SEC
-   LDA   #$00
    SBC   #$03
    LDY   #$21
    STA   (FP),Y
@@ -892,11 +886,9 @@ main:
    SBC   #$02
    INY
    STA   (FP),Y
-   LDY   #$28
-   LDA   (FP),Y
-   CMP   #$FD
+   CPX   #$FD
    BNE   .cmp_true@22
-   DEY
+   LDY   #$27
    LDA   (FP),Y
    CMP   #$12
    BNE   .cmp_true@22
@@ -941,7 +933,6 @@ main:
    RTS
 .if_end@4:
    SEC
-   LDA   #$00
    SBC   #$80
    LDY   #$2D
    STA   (FP),Y
@@ -949,26 +940,19 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
+   LDY   #$31
+   STA   (FP),Y
    LDA   #$80
-   INY
+   LDY   #$2F
    STA   (FP),Y
    LDY   #$24
    STA   (FP),Y
    LDY   #$30
    STA   (FP),Y
-   ORA   #$00
-   BMI   .sx_neg@25
-   LDA   #$00
-   JMP   .sx_done@26
-.sx_neg@25:
-   LDA   #$FF
-.sx_done@26:
-   INY
-   STA   (FP),Y
    SEC
    LDA   #$00
    SBC   #$80
-   INY
+   LDY   #$32
    STA   (FP),Y
    LDA   #$00
    SBC   #$00
@@ -981,35 +965,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_end@5
-   LDX   #$00
-   LDA   #$06
-
-   ; epilogue
-   PHA
-   TXA
-   PHA
-   CLC
-   LDA   FP
-   ADC   #$3C
-   STA   SSP
-   LDA   FP+1
-   ADC   #$00
-   STA   SSP+1
-   LDY   #$3B
-   LDA   (FP),Y
-   TAX
-   INY
-   LDA   (FP),Y
-   STA   FP+1
-   TXA
-   STA   FP
-   PLA
-   TAX
-   PLA
-   RTS
-.if_end@5:
    SEC
    LDA   SSP
    SBC   #$01
@@ -1081,7 +1036,6 @@ main:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

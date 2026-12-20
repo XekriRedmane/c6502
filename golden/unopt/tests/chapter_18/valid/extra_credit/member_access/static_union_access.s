@@ -35,7 +35,6 @@ main:
    DEY
    LDA   (FP),Y
    STA   union_ptr
-   LDA   #<my_union
    LDY   #$03
    STA   (FP),Y
    LDA   #>my_union
@@ -134,16 +133,12 @@ main:
    PLA
    RTS
 .if_end@0:
-   LDA   #$00
    LDY   #$0F
    STA   (FP),Y
    INY
    STA   (FP),Y
    CLC
    SBC   #$00
-   BVC   .cmp_novf@3
-   EOR   #$80
-.cmp_novf@3:
    ASL
    LDA   #$00
    ROL
@@ -196,20 +191,9 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$00
-   CMP   #$FF
-   BNE   .cmp_true@4
-   LDY   #$1B
-   LDA   (FP),Y
-   LDY   #$1D
-   CMP   (FP),Y
-   BNE   .cmp_true@4
-   LDA   #$00
-   JMP   .cmp_end@5
-.cmp_true@4:
+   CLC
    LDA   #$01
-.cmp_end@5:
-   LDY   #$1F
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
@@ -275,6 +259,7 @@ main:
    LDA   (FP),Y
    LDY   #$29
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -293,15 +278,17 @@ main:
    ADC   (FP),Y
    LDY   #$2D
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$2E
    STA   (FP),Y
-   ORA   #$00
+   LDA   (FP),Y
    BEQ   .if_end@2
    LDX   #$00
    LDA   #$07
@@ -341,32 +328,38 @@ main:
    ADC   #$00
    LDY   #$30
    STA   (FP),Y
-   LDY   #$24
-   STA   (FP),Y
-   LDY   #$2F
+   DEY
    LDA   (FP),Y
    LDY   #$23
+   STA   (FP),Y
+   LDY   #$30
+   LDA   (FP),Y
+   LDY   #$24
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
    LDA   #$00
    LDY   #$31
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
    LDA   #$F0
    INY
    STA   (FP),Y
-   LDA   #$3F
-   EOR   #$80
+   LDA   #$BF
    INY
    STA   (FP),Y
    LDA   union_ptr
@@ -444,10 +437,14 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@9
+   LDA   #$00
+   BMI   .sx_neg@8
+   LDA   #$00
+   JMP   .sx_done@9
+.sx_neg@8:
    LDA   #$FF
 .sx_done@9:
    INY
@@ -547,11 +544,14 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   #$00
    INY
    STA   (FP),Y
 .loop@2_start:
+   LDY   #$4B
+   LDA   (FP),Y
    CMP   #$06
-   LDY   #$4C
+   INY
    LDA   (FP),Y
    SBC   #$00
    BVC   .cmp_novf@13
@@ -582,6 +582,7 @@ main:
    LDA   (FP),Y
    LDY   #$51
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
@@ -600,15 +601,17 @@ main:
    ADC   (FP),Y
    LDY   #$55
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$56
    STA   (FP),Y
-   ORA   #$00
+   LDA   (FP),Y
    BEQ   .if_end@4
    LDX   #$00
    LDA   #$04
@@ -648,11 +651,13 @@ main:
    ADC   #$00
    LDY   #$58
    STA   (FP),Y
-   LDY   #$4C
-   STA   (FP),Y
-   LDY   #$57
+   DEY
    LDA   (FP),Y
    LDY   #$4B
+   STA   (FP),Y
+   LDY   #$58
+   LDA   (FP),Y
+   LDY   #$4C
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
@@ -665,20 +670,24 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$5B
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    SEC
+   LDA   #$00
    SBC   #$10
    INY
    STA   (FP),Y
@@ -747,20 +756,24 @@ main:
    ADC   #$00
    INY
    STA   (FP),Y
-   STA   DPTR+1
    DEY
    LDA   (FP),Y
    STA   DPTR
+   INY
+   LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    LDY   #$64
    STA   (FP),Y
+   LDA   (FP),Y
    INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    SEC
+   LDA   #$00
    SBC   #$41
    INY
    STA   (FP),Y
@@ -821,7 +834,7 @@ main:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
+   LDA   #$00
 
    ; epilogue
    PHA

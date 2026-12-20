@@ -90,8 +90,7 @@ main:
    STA   __local_main__i_4
    STA   __local_main__i_5
    STA   __local_main__i_6
-   LDY   #$00
-   STY   __local_main__i_7
+   STA   __local_main__i_7
 .main@rot@0:
    INC   __local_main__sum_0
    BNE   .inc_done@0
@@ -105,8 +104,7 @@ main:
    ROR   __local_main__i_2
    ROR   __local_main__i_1
    ROR   __local_main__i_0
-   TYA
-   ORA   __local_main__i_0
+   LDA   __local_main__i_0
    ORA   __local_main__i_1
    ORA   __local_main__i_2
    ORA   __local_main__i_3
@@ -117,7 +115,7 @@ main:
    STA   __zpabi_my_function__y_0
    LDA   #$03
    STA   __zpabi_my_function__z_0
-   TYA
+   LDA   #$00
    STA   __zpabi_my_function__x_1
    STA   __zpabi_my_function__x_2
    STA   __zpabi_my_function__x_3
@@ -157,11 +155,9 @@ main:
    CMP   #$1F
    BEQ   .if_end@4
 .jcmp_skip@2:
-   LDX   #$00
    LDA   #$05
    RTS
 .if_end@4:
-   LDX   #$00
    TXA
    RTS
 

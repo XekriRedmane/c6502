@@ -34,7 +34,6 @@ main:
    SBC   #$00
    INY
    STA   (FP),Y
-   LDA   #$FF
    STA   y
    LDA   (FP),Y
    STA   y+1
@@ -108,7 +107,6 @@ main:
    RTS
 .if_end@0:
    SEC
-   LDA   #$00
    SBC   #$05
    LDY   #$09
    STA   (FP),Y
@@ -214,7 +212,6 @@ main:
    RTS
 .if_end@1:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

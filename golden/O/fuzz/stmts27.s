@@ -27,6 +27,7 @@ __local_f14__4	EQU	$94
 __local_f14__5	EQU	$95
 __local_f14__6	EQU	$96
 __local_f7__l12	EQU	$98
+__local_f7__p8	EQU	$99
 __local_mix__2	EQU	$9E
 
 ; @zp-link-meta-begin
@@ -53,7 +54,6 @@ __local_mix__2	EQU	$9E
 ; item fin0@run1 section=.text local=true zero=false
 ; item fin0@run0 section=.text local=true zero=false
 ; item fin1 section=.text local=false zero=false
-; item fin1@run2 section=.text local=true zero=false
 ; item f7 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
 ; item f17 section=.text local=false zero=false
@@ -126,14 +126,14 @@ fin0@run1:
    STA   __zpabi_mix__v_0
    LDA   #$00
    STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
    RTS
 
 fin0@run0:
    SUBROUTINE
 
    JSR   fin0@run1
+   STA   __zpabi_mix__v_2
+   STA   __zpabi_mix__v_3
    JMP   mix
 
 fin1:
@@ -142,14 +142,15 @@ fin1:
    LDA   ga3+2
    JSR   fin0@run0
    LDA   ga3+3
-   JSR   fin0@run0
+   JSR   fin0@run1
+   JSR   mix
    LDA   gs4+1
    STA   __zpabi_mix__v_0
    LDA   gs4+2
    STA   __zpabi_mix__v_1
    LDA   #$00
    STA   __zpabi_mix__v_2
-   JSR   fin1@run2
+   JSR   mix
    LDA   gs4+3
    STA   __zpabi_mix__v_0
    LDA   gs4+4
@@ -160,42 +161,25 @@ fin1:
    STA   __zpabi_mix__v_3
    JMP   mix
 
-fin1@run2:
-   SUBROUTINE
-
-   STA   __zpabi_mix__v_3
-   JMP   mix
-
 f7:
    SUBROUTINE
 
-   STA   __zpabi_mix__v_1
+   STA   __local_f7__p8
    LDA   #$02
    STA   __local_f7__l12
    LDY   #$00
    LDA   (gp6),Y
-   AND   __zpabi_mix__v_1
+   AND   __local_f7__p8
    JSR   fin0@run0
    LDA   __local_f7__l12
    LSR
    LSR
    STA   __local_f7__l12
-   EOR   #$FF
-   SEC
-   ADC   #$00
-   STA   __zpabi_mix__v_0
-   LDA   #$00
-   SBC   #$00
-   STA   __zpabi_mix__v_1
    LDA   #$01
-   SBC   #$00
-   STA   __local_f7__l12
+   STA   __zpabi_mix__v_2
    LDA   #$00
-   SBC   #$00
-   LDX   __local_f7__l12
-   STX   __zpabi_mix__v_2
-   AND   #$1F
-   JSR   fin1@run2
+   STA   __zpabi_mix__v_0
+   JSR   mix
    LDA   g2
    ORA   g2+1
    BNE   .or_true@0
@@ -280,9 +264,9 @@ f14:
    STA   HARGS+16
    LDA   #$00
    STA   HARGS+17
-   DEY
-   STY   HARGS+18
-   STY   HARGS+19
+   STA   HARGS+18
+   STA   HARGS+19
+   AND   #$01
    STA   HARGS+20
    RTS
 
@@ -314,7 +298,8 @@ f17:
    LDA   #$00
    SBC   gs4+6
    AND   #$1F
-   JSR   fin1@run2
+   STA   __zpabi_mix__v_3
+   JSR   mix
    LDA   @11.s23
    SEC
    SBC   #$01

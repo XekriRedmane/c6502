@@ -240,6 +240,7 @@ f4:
    LDA   __local_f4__l3
    BEQ   .and_false@12
    LDA   #$01
+   BNE   .and_end@13
 .and_false@12:
 .and_end@13:
    STA   __zpabi_f5__p1_0
@@ -464,6 +465,7 @@ f2:
    ORA   __local_f2__l0_3
    BEQ   .and_false@16
    LDA   #$01
+   BNE   .and_end@17
 .and_false@16:
 .and_end@17:
    STA   __zpabi_f4__p1_0
@@ -675,7 +677,7 @@ f0:
    BPL   .f0@reroll@0
    TYA
    STA   HARGS+1
-   STY   HARGS+2
+   STA   HARGS+2
    STA   HARGS+3
    JSR   sdivmod32
    LDX   #$03

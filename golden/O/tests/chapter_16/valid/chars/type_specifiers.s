@@ -47,18 +47,17 @@ main:
    INX
 .inc_done@0:
    DEC   __local_main__d
+   LDA   __local_main__d
    BNE   .main@rot@0
    CPX   #$00
    BNE   .jcmp_skip@0
    CPY   #$64
    BEQ   .if_end@3
 .jcmp_skip@0:
-   LDX   #$00
+   TAX
    LDA   #$04
    RTS
 .if_end@3:
-   LDX   #$00
-   TXA
    RTS
 
 a:

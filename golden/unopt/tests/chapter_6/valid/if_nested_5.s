@@ -30,33 +30,12 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   ORA   #$00
-   BEQ   .if_else@1
-   LDA   #$00
-   BEQ   .if_else@3
-   LDA   #$03
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .if_end@0
-.if_else@3:
-   LDA   #$04
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   INY
-   STA   (FP),Y
-   JMP   .if_end@0
-.if_else@1:
    LDA   #$01
    DEY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
-.if_end@0:
    TAX
    LDA   #$01
 

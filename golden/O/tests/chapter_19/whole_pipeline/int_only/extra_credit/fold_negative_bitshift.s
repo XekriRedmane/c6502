@@ -21,16 +21,15 @@ target:
    LDA   #$F6
    STA   HARGS+17
    LDA   #$FF
-   STA   HARGS+18
-   LDY   #$FF
 
 target@tail0:
    SUBROUTINE
 
-   STY   HARGS+19
-   STY   HARGS+20
-   STY   HARGS+21
-   STY   HARGS+22
+   STA   HARGS+18
+   STA   HARGS+19
+   STA   HARGS+20
+   STA   HARGS+21
+   STA   HARGS+22
    STA   HARGS+23
    RTS
 
@@ -66,14 +65,10 @@ main:
    LDA   #$01
    STA   HARGS+16
    LDA   #$00
-   STA   HARGS+17
-   LDY   #$00
 .xjump@0:
-   STY   HARGS+18
+   STA   HARGS+17
    JMP   target@tail0
 .if_end@0:
    LDA   #$00
    STA   HARGS+16
-   LDY   #$00
-   STY   HARGS+17
    BEQ   .xjump@0

@@ -398,7 +398,6 @@ integer_types:
    RTS
 .if_end@3:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -741,7 +740,6 @@ reverse_subscript:
    RTS
 .if_end@6:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1072,7 +1070,6 @@ subscript_static:
    RTS
 .if_end@9:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1286,7 +1283,6 @@ update_element:
    RTS
 .if_end@10:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1564,7 +1560,6 @@ check_increment_static_element:
    INY
    ORA   (FP),Y
    BNE   .or_true@14
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1619,7 +1614,6 @@ check_increment_static_element:
    INY
    ORA   (FP),Y
    BNE   .or_true@12
-   LDA   #$00
    INY
    STA   (FP),Y
    INY
@@ -1806,7 +1800,6 @@ check_increment_static_element:
    RTS
 .if_end@18:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA
@@ -1973,8 +1966,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@20
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2008,10 +1999,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@43
-   LDA   #$FF
-.sx_done@43:
    INY
    STA   (FP),Y
    INY
@@ -2052,10 +2039,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@45
-   LDA   #$FF
-.sx_done@45:
    INY
    STA   (FP),Y
    INY
@@ -2096,10 +2079,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@47
-   LDA   #$FF
-.sx_done@47:
    INY
    STA   (FP),Y
    INY
@@ -2140,10 +2119,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@49
-   LDA   #$FF
-.sx_done@49:
    INY
    STA   (FP),Y
    INY
@@ -2193,10 +2168,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   ORA   #$00
-   BPL   .sx_done@51
-   LDA   #$FF
-.sx_done@51:
    INY
    STA   (FP),Y
    INY
@@ -2241,8 +2212,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@21
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2285,8 +2254,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@22
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2433,8 +2400,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@24
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2477,8 +2442,6 @@ main:
    INY
    ORA   (FP),Y
    BEQ   .if_end@25
-   LDA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 
@@ -2507,7 +2470,6 @@ main:
    RTS
 .if_end@25:
    LDX   #$00
-   TXA
 
    ; epilogue
    PHA

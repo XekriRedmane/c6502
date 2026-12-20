@@ -83,6 +83,7 @@ target:
    LDA   (FP),Y
    LDY   #$09
    STA   (FP),Y
+   LDA   (FP),Y
    CMP   #$01
    BEQ   .cmp_true@1
    LDA   #$00
@@ -131,10 +132,12 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
-   STA   @1.x+1
    DEY
    LDA   (FP),Y
    STA   @1.x
+   INY
+   LDA   (FP),Y
+   STA   @1.x+1
 .case@4:
    LDA   @1.x
    CLC
@@ -145,10 +148,12 @@ target:
    ADC   #$00
    INY
    STA   (FP),Y
-   STA   @1.x+1
    DEY
    LDA   (FP),Y
    STA   @1.x
+   INY
+   LDA   (FP),Y
+   STA   @1.x+1
 .default@5:
    LDA   @1.x
    STA   HARGS
@@ -162,10 +167,14 @@ target:
    LDA   HARGS+4
    LDY   #$12
    STA   (FP),Y
-   STA   @1.x
    LDA   HARGS+5
    INY
    STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   STA   @1.x
+   INY
+   LDA   (FP),Y
    STA   @1.x+1
    LDY   #$01
    LDA   (FP),Y
@@ -178,11 +187,13 @@ target:
    ADC   #$00
    LDY   #$15
    STA   (FP),Y
-   LDY   #$02
-   STA   (FP),Y
-   LDY   #$14
+   DEY
    LDA   (FP),Y
    LDY   #$01
+   STA   (FP),Y
+   LDY   #$15
+   LDA   (FP),Y
+   LDY   #$02
    STA   (FP),Y
    JMP   .loop@1_start
 .loop@1_break:
@@ -281,7 +292,6 @@ main:
    TXA
    INY
    STA   (FP),Y
-   TAX
    DEY
    LDA   (FP),Y
 

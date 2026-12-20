@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <map>
 #include <optional>
@@ -28,6 +29,10 @@ struct SwitchAccess {
 // indirect modes can reach one, and JMP and JSR don't access their
 // operand.
 std::optional<SwitchAccess> soft_switch_access(const Cpu& cpu);
+
+// The cycles the Monitor's WAIT ($FCA8) takes after the JSR, not
+// counting its RTS, for each A.
+const std::array<std::uint64_t, 256>& wait_cycles();
 
 // The CRC-32 of the bytes from `start` up to `end`, computed again only
 // when they differ from the copy kept with the last one.

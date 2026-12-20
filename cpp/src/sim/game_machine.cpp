@@ -46,6 +46,46 @@ const std::array<Decoded, 256>& decoded() {
   return table;
 }
 
+// The cycles WAIT takes after the JSR, for each A, by running the ROM's
+// loop (SEC; PHA; SBC #1 until zero; PLA; SBC #1 and again until zero;
+// RTS, less the RTS, which each machine's hook counts).
+std::array<std::uint64_t, 256> wait_table() {
+  std::array<std::uint64_t, 256> out{};
+  for (int a0 = 0; a0 < 256; ++a0) {
+    int a = a0;
+    int c = 1;
+    std::uint64_t cycles = 2;
+    for (;;) {
+      cycles += 3;
+      const int outer = a;
+      for (;;) {
+        const int r = a - 1 - (1 - c);
+        c = r >= 0 ? 1 : 0;
+        a = r & 0xFF;
+        cycles += 2;
+        if (a == 0) {
+          cycles += 2;
+          break;
+        }
+        cycles += 3;
+      }
+      a = outer;
+      cycles += 4;
+      const int r = a - 1 - (1 - c);
+      c = r >= 0 ? 1 : 0;
+      a = r & 0xFF;
+      cycles += 2;
+      if (a == 0) {
+        cycles += 2;
+        break;
+      }
+      cycles += 3;
+    }
+    out[static_cast<std::size_t>(a0)] = cycles;
+  }
+  return out;
+}
+
 }  // namespace
 
 std::optional<SwitchAccess> soft_switch_access(const Cpu& cpu) {
@@ -73,6 +113,11 @@ std::optional<SwitchAccess> soft_switch_access(const Cpu& cpu) {
   if (ea >> 8 != 0xC0) return std::nullopt;
   const std::uint8_t value = d.stored == Register::kX ? cpu.x : d.stored == Register::kY ? cpu.y : cpu.a;
   return SwitchAccess{static_cast<std::uint16_t>(ea), d.access, value};
+}
+
+const std::array<std::uint64_t, 256>& wait_cycles() {
+  static const std::array<std::uint64_t, 256> table = wait_table();
+  return table;
 }
 
 std::uint32_t PageCrc::operator()(const std::vector<std::uint8_t>& memory) {

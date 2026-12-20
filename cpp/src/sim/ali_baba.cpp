@@ -70,51 +70,6 @@ bool reads_a(std::uint16_t addr) { return addr == kWait || addr == kCout || addr
 // step: DEX, DEY, and ROL zp.
 bool loop_head(std::uint8_t op) { return op == 0xCA || op == 0x88 || op == 0x26; }
 
-// The cycles WAIT takes after the JSR, for each A, by running the ROM's
-// loop (SEC; PHA; SBC #1 until zero; PLA; SBC #1 and again until zero;
-// RTS, less the RTS, which `Machine::rts` counts).
-std::array<std::uint64_t, 256> wait_cycles() {
-  std::array<std::uint64_t, 256> out{};
-  for (int a0 = 0; a0 < 256; ++a0) {
-    int a = a0;
-    int c = 1;
-    std::uint64_t cycles = 2;
-    for (;;) {
-      cycles += 3;
-      const int outer = a;
-      for (;;) {
-        const int r = a - 1 - (1 - c);
-        c = r >= 0 ? 1 : 0;
-        a = r & 0xFF;
-        cycles += 2;
-        if (a == 0) {
-          cycles += 2;
-          break;
-        }
-        cycles += 3;
-      }
-      a = outer;
-      cycles += 4;
-      const int r = a - 1 - (1 - c);
-      c = r >= 0 ? 1 : 0;
-      a = r & 0xFF;
-      cycles += 2;
-      if (a == 0) {
-        cycles += 2;
-        break;
-      }
-      cycles += 3;
-    }
-    out[static_cast<std::size_t>(a0)] = cycles;
-  }
-  return out;
-}
-
-const std::array<std::uint64_t, 256>& wait_table() {
-  static const std::array<std::uint64_t, 256> table = wait_cycles();
-  return table;
-}
-
 std::string hex(unsigned value, int digits) {
   char buf[16];
   std::snprintf(buf, sizeof buf, "%0*X", digits, value);
@@ -566,7 +521,7 @@ void Machine::cleop1_steps() {
 
 // WAIT: A=0, with N and V clear and Z and C set, after the ROM's time.
 Machine::RomExit Machine::wait() {
-  cpu.cycles += wait_table()[cpu.a];
+  cpu.cycles += game::wait_cycles()[cpu.a];
   cpu.a = 0;
   cpu.p = static_cast<std::uint8_t>((cpu.p & ~0xC0) | 0x03);
   return RomExit::kReturn;

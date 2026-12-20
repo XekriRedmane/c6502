@@ -22,8 +22,8 @@
     - The page-one helpers are in the section .text.page1, and the
       file library is system_mlib.c. ultima1.ld runs both where the
       original's copies run and loads them in the file after the
-      launcher, as the original's file
-      holds them, and sys_init and sys_install copy them with MON_MOVE
+      launcher, as the original's file holds them, and sys_init and
+      sys_install copy them with MON_MOVE
       from the addresses the linker gives (__page1_load and
       __mlib_load) as the original copies them from PAGE1_SRC and
       MLIB_SRC.

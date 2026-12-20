@@ -115,8 +115,8 @@ struct OutputSection {
 
 // Where an `OVERLAY` statement begins, where each of its members begins,
 // and where it ends, among the statements of `SECTIONS`. The statements
-// between two marks are those of one member. `member` is the member
-// that begins, for a `Member` mark.
+// between two adjacent marks are all in the same members. `member` is
+// the member that begins, for a `Member` mark.
 struct OverlayMark {
   enum class Kind { Begin, Member, End };
   Kind kind = Kind::Begin;

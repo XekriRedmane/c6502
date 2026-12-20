@@ -72,7 +72,8 @@ void put_word(Memory& memory, std::uint16_t addr, unsigned value) {
 
 unsigned word(const Memory& memory, std::uint16_t addr) { return memory[addr] | memory[addr + 1] << 8; }
 
-// The parameter blocks of the calls below, and the pathname they name.
+// Where the calls below put the pathname, the parameter block, the file
+// buffer, and the data.
 constexpr std::uint16_t kPath = 0x0300;
 constexpr std::uint16_t kParams = 0x0320;
 constexpr std::uint16_t kFileBuffer = 0x1000;
@@ -117,8 +118,8 @@ std::vector<std::string> load_paths(const ultima1::Machine& machine) {
   return out;
 }
 
-// True when `want` appears in `paths` in its order, with other paths
-// anywhere between.
+// Returns whether `want` appears in `paths` in its order, with other
+// paths anywhere between.
 bool in_order(const std::vector<std::string>& paths, const std::vector<std::string>& want) {
   auto at = paths.begin();
   for (const std::string& w : want) {
@@ -139,7 +140,7 @@ std::unique_ptr<ultima1::Machine> play(const games::Ultima1Script& script, bool 
   return machine;
 }
 
-// The units of examples/ultima1, for suite::build_example.
+// Returns the units of examples/ultima1, for suite::build_example.
 std::vector<std::string> port_units() {
   std::vector<std::string> out;
   for (const auto& entry : std::filesystem::directory_iterator(suite::repo_path("examples/ultima1"))) {
@@ -284,8 +285,8 @@ TEST_CASE("prodos: the MLI creates, writes, and reads back a file") {
   CHECK(mli.volume("TEST").find("NEW")->data == prodos::Bytes{0x11, 0x22, 0x33});
   CHECK(mli.volume("TEST").find("NEW")->aux == 0x4000);
 
-  // A READ that asks for more than is left moves what's left, and the
-  // READ after it finds the end of the file.
+  // A READ of more bytes than are left moves what's left, and the READ
+  // after it returns END OF FILE.
   REQUIRE(open(mli, memory, "NEW") == prodos::kNoError);
   const std::uint8_t again = memory[kParams + 5];
   const prodos::Call read = transfer(mli, memory, prodos::kRead, again, 0x3000, 10);

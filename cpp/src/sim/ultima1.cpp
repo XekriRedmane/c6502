@@ -48,7 +48,7 @@ std::string hex(unsigned value, int digits) {
   return buf;
 }
 
-// The address of the first byte of text line `row` of page 1.
+// Returns the address of the first byte of text line `row` of page 1.
 unsigned text_line(unsigned row) { return 0x400 + 0x80 * (row % 8) + 40 * (row / 8); }
 
 std::uint32_t crc_of(const std::vector<std::uint8_t>& memory, std::uint16_t at, std::size_t n) {

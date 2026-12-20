@@ -118,7 +118,7 @@ std::vector<ld::OutputSymbol> output_symbols(
 // same contents, the first in the order of the units and their items,
 // and points every other copy's references at it, in `objects` and in
 // the items of `metas`. `residence`, when given, gives the `OVERLAY`
-// members that hold item `name` of unit `k`, and a copy then goes to the
+// members that hold item `item` of unit `k`, and a copy then goes to the
 // first kept copy that is in memory whenever it is, or is kept itself.
 using ItemResidence =
     std::function<link_script::Residence(std::size_t k, const ItemMeta& item)>;

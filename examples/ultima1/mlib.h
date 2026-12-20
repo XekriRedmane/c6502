@@ -170,7 +170,7 @@ void mlib_buzz(void);
     in three places, GO_RESET and DO_QUIT through RESET_VEC and
     CALL_LOADED through the load address. Here each calls mlib_jump_to,
     which writes the address into mlib_jmp, a JMP instruction that
-    every program's linker script places at $B700, and calls
+    ultima1.ld places at $B700, and calls
     mlib_jmp_run, which is declared at $B700. The C should call through
     a pointer once the compiler can link it.
 */

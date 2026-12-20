@@ -94,8 +94,8 @@ void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadat
 // Throws when a compiled unit defines a function, static or not, with
 // the name of a runtime helper. The helper's calls in that unit, and in
 // every unit when the function isn't static, would reach the function,
-// which takes its arguments where C puts them and not where the
-// helper's callers do. An assembled file may define a helper, which then
+// which takes its arguments where C puts them, and the helper's callers
+// put them elsewhere. An assembled file may define a helper, which then
 // replaces the library's. `compiled[i]` is whether `inputs[i]` was
 // compiled.
 void check_helper_names(const ld::Objects& inputs, const std::vector<bool>& compiled) {

@@ -414,9 +414,7 @@ class Parser {
     }
   }
 
-  // `OVERLAY { name { statements } ... }`. GNU ld's form, with a start
-  // address or a colon after the keyword and a single output section
-  // for each member, isn't this one, and is refused.
+  // Reads `OVERLAY { name { statements } ... }`.
   void overlay(Script& out) {
     take("OVERLAY");
     if (!is(peek(), "{")) {

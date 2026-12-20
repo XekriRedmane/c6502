@@ -65,9 +65,9 @@
 /* The routines that set the zero-page variables of STUPH and MI.U1, and
  * those of each overlay, to their initial values, which the original's
  * get when their files load. The linker writes one for each OVERLAY
- * member of ultima1.ld (docs/linker_scripts.md, "Overlays"), and each is
- * called first where its member starts: __init_game() by the startup
- * code, and an overlay's by its entry. */
+ * member of ultima1.ld (docs/linker_scripts.md, "Overlays").
+ * bootstrap() calls __init_game() through hook_reset(), and each
+ * overlay's entry calls its own routine first. */
 void __init_game(void);
 void __init_out(void);
 void __init_twn(void);

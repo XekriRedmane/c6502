@@ -414,9 +414,8 @@ uint8_t mlib_bsave(const void *addr, uint16_t len, const char *path)
     return epilogue(err);
 }
 
-/* TODO: compiler bug. Each program's linker script places the section
- * .mlib_jmp at $B700, where mlib.h declares mlib_jmp_run, and mlib.h
- * says why. */
+/* TODO: compiler bug. ultima1.ld places the section .mlib_jmp at $B700,
+ * where mlib.h declares mlib_jmp_run, and mlib.h says why. */
 struct jmp_instruction mlib_jmp [[c6502::section(".mlib_jmp")]] = { .opcode = 0x4C };
 
 void mlib_jump_to(void *target)

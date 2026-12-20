@@ -337,9 +337,9 @@ std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
 }
 
 // Throws when two output sections' bytes share an address, at their run
-// addresses or at the load addresses of two sections with `AT`, unless
-// they're in two members of one `OVERLAY`. `outputs` are the sections of
-// `script`, in its order.
+// addresses or at the load addresses of two sections with `AT` or
+// `AT>`, unless they're in two members of one `OVERLAY`. `outputs` are
+// the sections of `script`, in its order.
 void check_overlaps(const link_script::Script& script,
                     const std::vector<binutils::ld::OutputSection>& outputs) {
   const std::vector<const link_script::OutputSection*> secs = script.output_sections();

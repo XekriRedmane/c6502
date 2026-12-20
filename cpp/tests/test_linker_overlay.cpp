@@ -279,8 +279,8 @@ TEST_CASE("two members share zero page, and a member keeps off the bytes of code
   CHECK(flat.symbols.at("lcount") != flat.symbols.at("rcount"));
   // main_work is on no call path with left_work, so the two share bytes
   // without the OVERLAY. A member's code may run while main_work's
-  // values are kept, by a call that the linker can't see, so with the
-  // OVERLAY they don't.
+  // values are kept, by a call that the call graph doesn't show, so with
+  // the OVERLAY they don't.
   CHECK(share_a_byte(bytes_of(flat, "__local_main_work"), bytes_of(flat, "__local_left_work")));
   CHECK_FALSE(
       share_a_byte(bytes_of(over, "__local_main_work"), bytes_of(over, "__local_left_work")));

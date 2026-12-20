@@ -23,9 +23,9 @@
 //
 // `Mli::call` performs one call on the volumes, reading its parameter
 // block from memory and writing the results there, as ProDOS 8 1.1.1's
-// MLI does for the calls listed in `Mli::call`. Pathnames are resolved
-// against the prefix, letters are compared without case, and only the
-// volumes' root directories exist.
+// MLI does for each call that `Mli::do_call` handles. Pathnames are
+// resolved against the prefix, letters are compared without case, and
+// only the volumes' root directories exist.
 #pragma once
 
 #include <array>
@@ -105,8 +105,8 @@ struct Volume {
   bool operator==(const Volume&) const = default;
 
   File* find(const std::string& file);
-  // The blocks the volume's files take, with the boot blocks, the four
-  // directory blocks, and the bitmap.
+  // Returns the blocks the volume's files take, with the boot blocks,
+  // the four directory blocks, and the bitmap.
   std::size_t blocks_used() const;
 };
 
@@ -119,7 +119,8 @@ Bytes dsk_block(const Bytes& dsk, std::size_t block);
 // sapling, or tree.
 Volume read_volume(const Bytes& dsk);
 
-// The blocks a file of `size` bytes takes, its index blocks included.
+// Returns the blocks a file of `size` bytes takes, its index blocks
+// included.
 std::size_t file_blocks(std::size_t size);
 
 // A call of the MLI as `Mli::call` performed it: the call number, the
@@ -147,7 +148,8 @@ class Mli {
 
   // Performs the call with number `number` and parameter block at
   // `params` on `memory`, and returns what it did. Throws
-  // `std::runtime_error` for a call number this MLI doesn't perform.
+  // `std::runtime_error` for a call number this MLI doesn't perform, and
+  // for a call on a directory or a storage type it doesn't model.
   Call call(std::vector<std::uint8_t>& memory, std::uint8_t number, std::uint16_t params);
 
   Volume& volume(const std::string& name);
@@ -159,14 +161,14 @@ class Mli {
     std::uint32_t mark = 0;
   };
 
-  // Resolves the pathname at `addr` against the prefix, as the volume's
-  // index and the file's name (empty for the volume itself), or returns
-  // the error.
   struct Resolved {
     std::size_t volume = 0;
     std::string file;
     std::string path;
   };
+  // Resolves the pathname at `addr` against the prefix, as the volume's
+  // index and the file's name (empty for the volume itself), or returns
+  // the error.
   std::uint8_t resolve(const std::vector<std::uint8_t>& memory, std::uint16_t addr, Resolved& out) const;
   File& file_of(const Open& open);
   std::uint8_t do_call(std::vector<std::uint8_t>& memory, std::uint8_t number, std::uint16_t params, Call& c);

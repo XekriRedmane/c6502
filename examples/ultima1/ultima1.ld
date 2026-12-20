@@ -17,7 +17,7 @@
                  which U1.INTRO runs and which returns to it. MAKE.INDATA
                  is a member of an OVERLAY of its own, since U1.INTRO
                  calls it through the file library's JMP at $B700, a call
-                 the linker can't see.
+                 that the linker's call graph doesn't show.
       game       STUPH at $0800-$1FFF and MI.U1 from $7000, and inside it
                  the startup code at $8956 and the seven overlays that
                  replace it there, one at a time.
@@ -29,9 +29,9 @@
     Each region is the span the original's file has there, and what
     doesn't fit in it goes in the region over, at $D000-$FFEF, where
     ProDOS sits, so that the game can't run on a real machine until over
-    is empty. Each member's part of over starts where the part outside
-    the OVERLAYs ends, so the members share over as they share their
-    other addresses. The parts in over are these.
+    is empty. The members of an OVERLAY start their parts of over at
+    one address, so the members share over as they share their other
+    addresses. The parts in over are these.
 
       U1.SYSTEM    launch_intro (59 bytes, with the error message after
                    its JSR to print_inline, in .text.page1.over), since

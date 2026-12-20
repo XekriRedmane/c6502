@@ -322,7 +322,8 @@ void run_ali_baba(const Options& o, std::ostream& out) {
 
 // Returns where the C program's bytes at `address` come from, for the
 // profile: the output section of `exe` that holds them among those of
-// the program file `owner`, or `owner` when the address is in none.
+// the program file `owner`, .rest when `owner` is the runtime, or
+// `owner` when the address is in none.
 std::string section_of(const binutils::elf::ElfFile& exe, const std::string& owner, std::uint16_t address) {
   for (const games::Ultima1File& f : games::ultima1_files()) {
     if (f.name != owner) continue;

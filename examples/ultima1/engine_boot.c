@@ -30,8 +30,9 @@
 }
 
 /* Sets the game's zero-page objects to their initial values, and hooks
- * Reset to quit(). The routine sits in the engine, since the startup
- * code fills its region. */
+ * Reset to quit(). hook_reset() and __init_game() are in the engine,
+ * since in the section .bootstrap they would put bootstrap() past the
+ * end of the region boot (ultima1.ld). */
 [[c6502::section(".text.hook_reset")]] static void hook_reset(void)
 {
     __init_game();

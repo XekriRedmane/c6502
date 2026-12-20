@@ -271,7 +271,8 @@ TEST_CASE("merge_identical merges a copy only into one that is in memory wheneve
   // A copy in a member merges into one outside every OVERLAY.
   CHECK(merge({{}, left, right}) == std::vector<std::string>{"T0@lo", "T0@lo", "T0@lo"});
   // Copies in two members are never in memory together, and a copy
-  // outside can't rely on a member's, so each stays.
+  // outside every OVERLAY runs while a member's may be absent, so each
+  // stays.
   CHECK(merge({left, right}) == std::vector<std::string>{"T0@lo", "T1@lo"});
   CHECK(merge({left, {}}) == std::vector<std::string>{"T0@lo", "T1@lo"});
   // A copy merges into the first kept copy that is in memory whenever

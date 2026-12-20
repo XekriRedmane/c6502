@@ -32,17 +32,17 @@
 // Monitor routine and of the MLI. An event records the address (or the
 // routine's, or the MLI call's number), whether it read or wrote, a CRC
 // of hi-res pages 1 and 2 ($2000-$5FFF), which the game draws on both,
-// and an argument: A for COUT and TABV, and the error for an MLI call.
-// Until the program first touches a display switch, the events record 0
-// for the CRC, since the pages hold the programs that U1.SYSTEM and
-// MAKE.INDATA load there. After that, the CRC leaves out each byte of
-// the pages that a READ of one of `program_files` put there and the
-// program hasn't written since. MAKE.INDATA shows page 2 while it still
-// holds the file's bytes, which differ between the original's file and
-// the C program's. The machine learns of the program's writes to the
-// pages through the CPU's write callback, which no soft switch uses. An
-// MLI call's event has a record of what it
-// did (`prodos::Call`) and a CRC of the bytes a READ or WRITE moved.
+// and an argument: A for COUT, TABV, and WAIT, and the error for an MLI
+// call. Until the program first touches a display switch, the events
+// record 0 for the CRC, since the pages hold the programs that
+// U1.SYSTEM and MAKE.INDATA load there. After that, the CRC leaves out
+// each byte of the pages that a READ of one of `program_files` put there
+// and the program hasn't written since. MAKE.INDATA shows page 2 while
+// it still holds the file's bytes, which differ between the original's
+// file and the C program's. The program's writes to the pages reach the
+// machine through the CPU's write callback, which no soft switch uses.
+// An MLI call's event has a record of what it did (`prodos::Call`) and a
+// CRC of the bytes a READ or WRITE moved.
 // Each event also records the program counter and the cycle count,
 // which differ between the two programs and only help find where a
 // difference comes from.
@@ -55,12 +55,11 @@
 // cursor flash, one for each KEY_GET, so the same reads give the same
 // random numbers. A read of KBD by an instruction at one of
 // `unheard_kbd_reads` records no event and doesn't count toward a key's
-// gap. The Disk II's Q6 and Q7 switches in slot 6
-// ($C0EC-$C0EF) end the run with an error, since only GEN's formatter,
-// which writes the disk's nibbles itself, touches them. The other
-// switches of the drive read 0 and do nothing, which is all STUPH
-// needs of DRIVE_OFF ($C0E8), the switch it reads to slow an
-// accelerator card.
+// gap. The Disk II's Q6 and Q7 switches in slot 6 ($C0EC-$C0EF) end the
+// run with an error, since only GEN's formatter, which writes the
+// disk's nibbles itself, touches them. The other switches of the drive
+// read 0 and do nothing, which is enough for DRIVE_OFF ($C0E8), the
+// switch STUPH reads to slow an accelerator card.
 //
 // The machine starts as ProDOS 1.1.1 leaves it when it runs U1.SYSTEM:
 // the file at $2000, its pathname at $0280, the prefix /U1/, the global
@@ -110,7 +109,8 @@ inline constexpr std::uint16_t kPagesEnd = 0x6000;
 inline constexpr std::uint32_t kRomEvent = 0x10000;
 inline constexpr std::uint32_t kMliEvent = 0x20000;
 
-// The name of each Monitor routine the machine has a stand-in for.
+// Returns the name of each Monitor routine the machine has a stand-in
+// for.
 const std::map<std::uint16_t, std::string>& rom_names();
 
 struct Event {
@@ -182,8 +182,8 @@ std::string end_name(End end);
 
 class Machine {
  public:
-  // A hook runs in place of the code at its address, and returns with
-  // PC moved past it.
+  // A hook runs in place of the code at its address, and leaves PC
+  // where the routine it stands in for returns to.
   using Hook = std::function<void()>;
 
   Machine(Cpu cpu, prodos::Mli mli, std::vector<KeyPress> keys);
@@ -226,7 +226,7 @@ class Machine {
   bool page2 = false;
   bool hires = false;
   bool display_set = false;
-  // Marks every address an instruction was fetched from.
+  // 1 at every address an instruction was fetched from.
   std::vector<std::uint8_t> seen = std::vector<std::uint8_t>(0x10000);
   // Called after each event is recorded.
   std::function<void(const Cpu&)> on_event;

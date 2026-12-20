@@ -441,7 +441,7 @@ std::string repeat(std::string_view word, int count) {
 // each moves down to the next, and SPC ends the point-buy. The character
 // is a human (A), male (A), fighter (A) named ROBERT, saved with Y. B
 // continues the saved game outdoors at (39,33) on the first continent.
-// One step north and ten west put the player next to the town at
+// One step north and ten west put the player on the town at
 // (29,32), and E enters Britain. Inside, the player walks three steps
 // north and two west.
 std::string new_game_keys() {

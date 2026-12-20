@@ -187,8 +187,8 @@ std::vector<ultima1::KeyPress> ultima1_keys(std::string_view text);
 // of `keys` and read KBD `end` times since.
 std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int end);
 
-// The volume /U1 of the game's disk in the reverse-engineering project
-// at `root`.
+// Returns the volume /U1 of the game's disk in the reverse-engineering
+// project at `root`.
 prodos::Volume ultima1_volume(const std::string& root);
 
 // Returns the player disk that `script` starts with: an empty one, or
@@ -234,8 +234,8 @@ Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::El
 std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
                                                   std::vector<ultima1::KeyPress> keys);
 
-// The parts of MLI calls that differ between the original and the C
-// program with the game's volume `game`: the program files of
+// Returns the parts of MLI calls that differ between the original and
+// the C program with the game's volume `game`: the program files of
 // ultima1_files(), and the save file, which examples/ultima1 writes
 // from its player block, whose address differs (engine_state.c).
 ultima1::Departures ultima1_departures(const prodos::Volume& game);

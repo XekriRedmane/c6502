@@ -84,7 +84,7 @@ void buy_food(void)
     win_text();
     MON_CV = 23;
     MON_CH = 15;
-    uint16_t packs = num_input();
+    uint16_t packs = twn_num_input();
     win_restore();
     if (packs >= 0x1A00 || packs == 0) {
         shop_nothing(15);

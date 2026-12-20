@@ -60,10 +60,10 @@ static int8_t step_toward(uint8_t a, uint8_t b)
  * there. */
 static void move_npc(uint8_t slot, uint8_t x, uint8_t y, uint8_t g)
 {
-    plot_glyph(CASTLE_MAP.npc_x[slot], CASTLE_MAP.npc_y[slot], GLYPH_BLANK);
+    cas_plot_glyph(CASTLE_MAP.npc_x[slot], CASTLE_MAP.npc_y[slot], GLYPH_BLANK);
     CASTLE_MAP.npc_x[slot] = x;
     CASTLE_MAP.npc_y[slot] = y;
-    plot_glyph(x, y, g);
+    cas_plot_glyph(x, y, g);
 }
 
 /* Returns the distance from the player to the person in slot, rounded
@@ -126,7 +126,7 @@ static void award_exp(uint8_t n, uint8_t x, uint8_t y)
     player.exp += n;
     if (player.exp >= 9999)
         player.exp = 9999;
-    plot_glyph(x, y, GLYPH_BLANK);
+    cas_plot_glyph(x, y, GLYPH_BLANK);
 }
 
 /* Prints the miss of an attack. */
@@ -209,7 +209,7 @@ static void attack_hit(uint8_t kind, uint8_t x, uint8_t y)
 /* The Attack command. Asks for a direction and strikes the first person
  * within the readied weapon's reach along it. The attack passes over
  * open cells and over the cells below $16, and stops at anything else. */
-void cmd_attack(void)
+void cas_cmd_attack(void)
 {
     msg_print("with ");
     str_nth(STR_WEAPONS_S, player.ready_weapon);
@@ -223,7 +223,7 @@ void cmd_attack(void)
     msg_print(": ");
     int8_t dx = 0;
     int8_t dy = 0;
-    uint8_t key = key_idle();
+    uint8_t key = cas_key_idle();
     if (key != 0) {
         key = key_alias(key);
         switch (key) {
@@ -245,7 +245,7 @@ void cmd_attack(void)
     for (uint8_t reach = WEAPON_HITKIND[weapon]; reach != 0; reach--) {
         x += dx;
         y += dy;
-        struct cell c = cell_probe(x, y);
+        struct cell c = cas_cell_probe(x, y);
         if (c.code < 0x16 || c.open)
             continue;
         if (c.code >= CELL_NPC && c.code < CELL_NPC + 6)
@@ -272,7 +272,7 @@ static void guard_combat(void)
                                 + 8 * player.ready_armour + 0x38);
     /* The original stores the defence as the flag, which makes the
      * command loop print its prompt again, since it's never 0. */
-    idle_msg = defence;
+    cas_idle_msg = defence;
     if (rnd() < defence) {
         msg_print("Missed!");
         return;
@@ -302,12 +302,12 @@ static void guard_step(uint8_t slot, uint8_t tx, uint8_t ty, bool horizontal)
         uint8_t x = CASTLE_MAP.npc_x[slot];
         uint8_t y = CASTLE_MAP.npc_y[slot];
         if (horizontal) {
-            if (cell_probe(tx, y).open) {
+            if (cas_cell_probe(tx, y).open) {
                 move_npc(slot, tx, y, GLYPH_GUARD);
                 return;
             }
         } else {
-            if (cell_probe(x, ty).open) {
+            if (cas_cell_probe(x, ty).open) {
                 move_npc(slot, x, ty, GLYPH_GUARD);
                 return;
             }
@@ -326,7 +326,7 @@ static void guard_home(void)
         uint8_t ny = CASTLE_MAP.npc_y[1];
         uint8_t tx = nx + step_toward(nx, ZP_PLR_X);
         uint8_t ty = ny + step_toward(ny, ZP_PLR_Y);
-        if (cell_probe(tx, ty).open)
+        if (cas_cell_probe(tx, ty).open)
             move_npc(1, tx, ty, GLYPH_WALKER);
     }
     for (int8_t i = NPC_SLOTS - 1; i >= 0; i--) {
@@ -356,14 +356,14 @@ static void guard_home(void)
 static void wander_jester(uint8_t slot)
 {
     struct cell_xy t = rand_adj(slot);
-    struct cell c = cell_probe(t.x, t.y);
+    struct cell c = cas_cell_probe(t.x, t.y);
     if (c.open) {
         move_npc(slot, t.x, t.y, GLYPH_JESTER);
         return;
     }
     if (c.code != CELL_PLAYER) {
         if (rnd() < 0x28) {
-            idle_msg++;
+            cas_idle_msg++;
             text_scroll();
             msg_print(" Gwino the Jester sings:~I've got the key!");
         }
@@ -377,7 +377,7 @@ static void wander_jester(uint8_t slot)
         }
     }
     if (rnd() < (uint8_t)(0x80 + player.stats[STAT_WIS]) && stolen != 0) {
-        idle_msg++;
+        cas_idle_msg++;
         text_scroll();
         msg_print(" The jester stole something!");
     }
@@ -388,7 +388,7 @@ static void wander_jester(uint8_t slot)
 static void wander_drift(uint8_t slot)
 {
     struct cell_xy t = rand_adj(slot);
-    if (cell_probe(t.x, t.y).open)
+    if (cas_cell_probe(t.x, t.y).open)
         move_npc(slot, t.x, t.y, GLYPH_WALKER);
 }
 

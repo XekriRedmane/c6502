@@ -23,7 +23,7 @@
       here dmg_amt gets the whole 16 bits, the high byte 0. Nothing
       reads the high byte after OUT writes it.
     - CMD_CAST compares the class by its low byte alone, and
-      cmd_cast() compares the whole class, which is 0-4.
+      out_cmd_cast() compares the whole class, which is 0-4.
     - TGT_REMOVE also sets ZP_REC to 0, which nothing reads before
       TURN_PASS sets it again.
 */
@@ -217,7 +217,7 @@ static void mon_hit(uint8_t rec, uint8_t dmg)
     tgt_remove();
 }
 
-void cmd_attack(void)
+void out_cmd_attack(void)
 {
     msg_print("with ");
     uint8_t weapon = player.ready_weapon;
@@ -273,7 +273,7 @@ static void prayer(void)
  * cast, and any other spell is used up for nothing. A cast aims like
  * an attack with a reach of 3, and fails when rnd() >= wisdom + 128,
  * except for a cleric (class 2). */
-void cmd_cast(void)
+void out_cmd_cast(void)
 {
     print_spell();
     uint8_t spell = player.ready_spell;
@@ -336,7 +336,7 @@ void cmd_cast(void)
 /* Fires the cannons of a frigate (transport 4) or the lasers of an
  * aircar (5), with a reach of 3. A shot misses 51 times in 256, and a
  * hit deals rnd(TIER_HP[transport]) + 31. */
-void cmd_fire(void)
+void out_cmd_fire(void)
 {
     uint8_t t = player.ready_transport;
     if (t == 4) {

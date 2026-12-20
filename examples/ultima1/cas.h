@@ -70,7 +70,7 @@ extern struct castle_map CASTLE_MAP [[c6502::address(0xB400)]];
 extern const struct castle_map *const TCMAPS_DIR [[c6502::address(0x4000)]][10];
 
 /* The MAPCHARS glyph bank, laid out as FONT_BANK is (stuph.h).
- * map_draw() exchanges the two banks to draw the map and exchanges them
+ * cas_map_draw() exchanges the two banks to draw the map and exchanges them
  * back afterward. */
 extern uint8_t MAPCHARS_BANK [[c6502::address(0xB000)]][8][128];
 
@@ -89,7 +89,7 @@ enum : uint8_t {
 /* The cell codes and glyphs the castle's routines test or draw. */
 enum : uint8_t {
     GLYPH_BLANK = 0x20,       /* draws over a person who moved away */
-    CELL_PLAYER = 0x2F,       /* cell_probe()'s code for the player's cell */
+    CELL_PLAYER = 0x2F,       /* cas_cell_probe()'s code for the player's cell */
     GLYPH_GUARD = 0x2F,
     CELL_NPC = 0x30,          /* cell_at() returns CELL_NPC + the person's kind */
     GLYPH_JESTER = 0x5C,
@@ -107,7 +107,7 @@ enum : uint8_t {
     GLYPH_PLAYER = 0x7B,
 };
 
-/* What cell_at() and cell_probe() find at a cell. open is true when the
+/* What cell_at() and cas_cell_probe() find at a cell. open is true when the
  * player or a person can step there. */
 struct cell {
     uint8_t code;
@@ -130,7 +130,7 @@ extern uint8_t key_kind;
 extern uint8_t store_permit;
 /* Set when a person's turn printed a message, so that the command loop
  * prints its prompt again. */
-extern uint8_t idle_msg;
+extern uint8_t cas_idle_msg;
 /* The slot of the person cell_at() found last. */
 extern uint8_t hit_slot;
 
@@ -139,28 +139,28 @@ extern uint8_t hit_slot;
 /* Leaves for the outdoors after the player's death. */
 [[noreturn]] void cas_death(void);
 /* Returns key_get()'s key, trying up to 128 times, or 0 if no key came. */
-uint8_t key_idle(void);
+uint8_t cas_key_idle(void);
 /* The Inform command, which names the castle. */
-void cmd_inform(void);
+void cas_cmd_inform(void);
 /* Draws the map in the viewport, then the player and each person over
  * it, and leaves the window on the message area. */
-void map_draw(void);
+void cas_map_draw(void);
 /* Draws glyph g at column x and row y of the map. */
-void plot_glyph(uint8_t x, uint8_t y, uint8_t g);
+void cas_plot_glyph(uint8_t x, uint8_t y, uint8_t g);
 /* Returns the cell code at column x, row y, and records the person's
  * slot in hit_slot when one stands there. A cell off the map is
  * CELL_FLOOR and closed. */
 struct cell cell_at(uint8_t x, uint8_t y);
 /* Returns cell_at()'s cell, except that the player's own cell is
  * CELL_PLAYER and closed. */
-struct cell cell_probe(uint8_t x, uint8_t y);
+struct cell cas_cell_probe(uint8_t x, uint8_t y);
 /* Returns value + 500, or 9,999 when that's more. */
 uint16_t add_cap(uint16_t value);
 
 /* ---- cas_combat.c ------------------------------------------------------- */
 
 /* The Attack command. */
-void cmd_attack(void);
+void cas_cmd_attack(void);
 /* The people's turn, after every command and whenever no key comes.
  * Once king_reject is set, the guards strike a player standing next to
  * them. */
@@ -168,22 +168,22 @@ void castle_tick(void);
 
 /* ---- cas_items.c -------------------------------------------------------- */
 
-void cmd_cast(void);
-void cmd_drop(void);
+void cas_cmd_cast(void);
+void cas_cmd_drop(void);
 void cmd_get(void);
 void cmd_quit(void);
 void cmd_ready(void);
-void cmd_steal(void);
+void cas_cmd_steal(void);
 /* Reads a number of up to four digits and returns it. */
-uint16_t num_input(void);
+uint16_t cas_num_input(void);
 
 /* ---- cas_king.c --------------------------------------------------------- */
 
-void cmd_transact(void);
+void cas_cmd_transact(void);
 void cmd_unlock(void);
-void cmd_ztats(void);
+void cas_cmd_ztats(void);
 /* Moves the window to the message area, scrolls it a row, and waits with
  * press_space(). */
-void clear_msgs(void);
+void cas_clear_msgs(void);
 
 #endif

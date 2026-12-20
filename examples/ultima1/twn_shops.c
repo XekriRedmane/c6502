@@ -152,7 +152,7 @@ static void shop_open(uint8_t shop)
  * buying or selling, then redraws the map over the popup. Nobody
  * trades with a player who has been caught stealing or has hit
  * someone. */
-void cmd_transact(void)
+void twn_cmd_transact(void)
 {
     if (aggro) {
         msg_print("~None will talk to thee!");
@@ -165,7 +165,7 @@ void cmd_transact(void)
     }
     uint8_t shop = NPC_SHOPCLASS[counter - 0x64];
     msg_print("-Buy, Sell: ");
-    uint8_t key = key_idle();
+    uint8_t key = twn_key_idle();
     MON_CH = 9;
     if (key == 'B') {
         msg_print("-Buy: ");
@@ -190,7 +190,7 @@ void cmd_transact(void)
             buy_transport();
             break;
         }
-        map_draw();
+        twn_map_draw();
     } else if (key == 'S') {
         msg_print("-Sell: ");
         shop_open(shop);
@@ -214,7 +214,7 @@ void cmd_transact(void)
             sell_transport();
             break;
         }
-        map_draw();
+        twn_map_draw();
     } else {
         msg_print("-none");
         clr_eol();
@@ -282,25 +282,25 @@ void shop_debit(uint16_t price)
 
 void shop_sold(void)
 {
-    clear_msgs();
+    twn_clear_msgs();
     msg_print("\x7F\x0BSold!");
 }
 
 void shop_done(void)
 {
-    clear_msgs();
+    twn_clear_msgs();
     msg_print("\x7F\x0B" "Done!");
 }
 
 void shop_toopoor(void)
 {
-    clear_msgs();
+    twn_clear_msgs();
     msg_print("  Thou canst not afford it!   ");
     beep_huh();
     flush_keys();
 }
 
-void clear_msgs(void)
+void twn_clear_msgs(void)
 {
     MON_CV = 6;
     cursor_col1();

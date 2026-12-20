@@ -31,7 +31,7 @@ static const uint8_t CASTLE_COL[8] = {
     0x04, 0x07, 0x03, 0x07, 0x08, 0x0C, 0x02, 0x0B,
 };
 
-void clear_msgs(void)
+void cas_clear_msgs(void)
 {
     win_text();
     text_scroll();
@@ -43,7 +43,7 @@ void clear_msgs(void)
 static void king_pence(void)
 {
     msg_print("pence~How much? ");
-    uint16_t amount = num_input();
+    uint16_t amount = cas_num_input();
     if (amount == 0)
         return;
     if (player.coin < amount) {
@@ -85,8 +85,8 @@ static void quest_assign(void)
         str_nth(STR_PLACES, 2 + 21 * (3 - player.cont));
     }
     msg_print("||\x7F\x06" "Do not return until|\x7F\x06" "thy quest is done!");
-    clear_msgs();
-    map_draw();
+    cas_clear_msgs();
+    cas_map_draw();
 }
 
 /* Tells the prophecy of the player's continent and gives its gem.
@@ -120,8 +120,8 @@ static void quest_reward_hint(void)
     default:
         break;
     }
-    clear_msgs();
-    map_draw();
+    cas_clear_msgs();
+    cas_map_draw();
 }
 
 /* Ends this castle's quest and rewards it. An even castle's King gives
@@ -151,15 +151,15 @@ static void quest_complete(void)
         char_out('s');
     msg_print(" of strength.");
     player.stats[STAT_STR] = (player.stats[STAT_STR] & 0xFF00) | (uint8_t)(str + points);
-    clear_msgs();
-    map_draw();
+    cas_clear_msgs();
+    cas_map_draw();
 }
 
 /* The Transact command, an audience with the King, given from the cell
  * in front of him. He refuses the player once king_reject is set,
  * rewards a quest done, and otherwise takes pence for hit points or
  * gives a quest. */
-void cmd_transact(void)
+void cas_cmd_transact(void)
 {
     msg_print(" with King");
     if (cell_at(ZP_PLR_X, ZP_PLR_Y).code != CELL_KING) {
@@ -175,7 +175,7 @@ void cmd_transact(void)
         return;
     }
     msg_print("~Dost thou offer pence~or service: ");
-    uint8_t key = key_idle();
+    uint8_t key = cas_key_idle();
     if (key == 'P')
         king_pence();
     else if (key == 'S')
@@ -210,11 +210,11 @@ void cmd_unlock(void)
     }
     CASTLE_MAP.cells[ZP_PLR_Y - 1][ZP_PLR_X] = CELL_FLOOR;
     msg_print("~The door is open!");
-    plot_glyph(ZP_PLR_X, ZP_PLR_Y - 1, GLYPH_BLANK);
+    cas_plot_glyph(ZP_PLR_X, ZP_PLR_Y - 1, GLYPH_BLANK);
 }
 
-void cmd_ztats(void)
+void cas_cmd_ztats(void)
 {
     inventory();
-    map_draw();
+    cas_map_draw();
 }

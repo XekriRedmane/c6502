@@ -506,7 +506,7 @@ enum spa_step front_view(void)
             sound_toggle();
             break;
         case CMD_FIRE:
-            cmd_fire();
+            spa_cmd_fire();
             break;
         case CMD_HYPERJUMP:
             cmd_hyper();
@@ -526,7 +526,7 @@ enum spa_step front_view(void)
                 return STEP_LOOP;
             break;
         case CMD_ZTATS:
-            cmd_ztats();
+            spa_cmd_ztats();
             break;
         default:
             beep_bad();

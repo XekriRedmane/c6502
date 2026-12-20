@@ -40,7 +40,7 @@
 
 bool aggro;
 uint8_t map_index;
-bool idle_msg;
+bool twn_idle_msg;
 uint8_t pub_visits;
 
 uint8_t STR_NPCS[37] =
@@ -101,7 +101,7 @@ static void npc_draw(void)
     win_text();
 }
 
-void map_draw(void)
+void twn_map_draw(void)
 {
     win_view();
     font_swap();
@@ -115,7 +115,7 @@ void map_draw(void)
     npc_draw();
 }
 
-void plot_glyph(uint8_t col, uint8_t row, uint8_t glyph)
+void twn_plot_glyph(uint8_t col, uint8_t row, uint8_t glyph)
 {
     win_view();
     MON_CH = col;
@@ -139,7 +139,7 @@ struct cell npc_at(uint8_t col, uint8_t row)
     return (struct cell){.code = code, .open = true};
 }
 
-struct cell cell_probe(uint8_t col, uint8_t row)
+struct cell twn_cell_probe(uint8_t col, uint8_t row)
 {
     struct cell c = npc_at(col, row);
     if (c.open && col == ZP_PLR_X && row == ZP_PLR_Y)
@@ -163,11 +163,11 @@ static void cmd_move(uint8_t dx, uint8_t dy)
 {
     uint8_t col = ZP_PLR_X + dx;
     uint8_t row = ZP_PLR_Y + dy;
-    if (cell_probe(col, row).open) {
-        plot_glyph(ZP_PLR_X, ZP_PLR_Y, GLYPH_BLANK);
+    if (twn_cell_probe(col, row).open) {
+        twn_plot_glyph(ZP_PLR_X, ZP_PLR_Y, GLYPH_BLANK);
         ZP_PLR_X = col;
         ZP_PLR_Y = row;
-        plot_glyph(col, row, GLYPH_PLAYER);
+        twn_plot_glyph(col, row, GLYPH_PLAYER);
     } else {
         if (col >= TOWN_W || row >= TOWN_H)
             exit_to_out();
@@ -205,18 +205,18 @@ static void cmd_quit(void)
  * W, or A, and redraws the map over the picker. */
 static void cmd_ready(void)
 {
-    uint8_t key = key_idle();
+    uint8_t key = twn_key_idle();
     if (key != 'S' && key != 'W' && key != 'A')
         return;
     ready_cmd(key);
-    map_draw();
+    twn_map_draw();
 }
 
 /* The Ztats command. Shows the inventory and redraws the map over it. */
 static void cmd_ztats(void)
 {
     inventory();
-    map_draw();
+    twn_map_draw();
 }
 
 /* The Inform command, which names the town. */
@@ -228,7 +228,7 @@ static void cmd_inform(void)
 
 /* ---- The command loop ------------------------------------------------------ */
 
-uint8_t key_idle(void)
+uint8_t twn_key_idle(void)
 {
     for (uint8_t tries = 128; tries != 0; tries--) {
         uint8_t key = key_get();
@@ -255,19 +255,19 @@ static uint8_t read_command(void)
         char_out(PROMPT_GLYPH);
         for (;;) {
             stats_values();
-            uint8_t key = key_idle();
+            uint8_t key = twn_key_idle();
             if (key != 0) {
                 struct command c = get_command(key);
                 if (!c.none)
                     return c.cmd;
                 break;
             }
-            idle_msg = false;
+            twn_idle_msg = false;
             cursor_col1();
             char_out(' ');
             town_tick();
             cmd_pass();
-            if (idle_msg)
+            if (twn_idle_msg)
                 break;
             MON_CV = 23;
             cursor_col1();
@@ -302,13 +302,13 @@ static uint8_t read_command(void)
             sound_toggle();
             break;
         case CMD_ATTACK:
-            cmd_attack();
+            twn_cmd_attack();
             break;
         case CMD_CAST:
             cmd_cast();
             break;
         case CMD_DROP:
-            cmd_drop();
+            twn_cmd_drop();
             break;
         case CMD_GET:
         case CMD_UNLOCK:
@@ -327,10 +327,10 @@ static uint8_t read_command(void)
             cmd_ready();
             break;
         case CMD_STEAL:
-            cmd_steal();
+            twn_cmd_steal();
             break;
         case CMD_TRANSACT:
-            cmd_transact();
+            twn_cmd_transact();
             break;
         case CMD_ZTATS:
             cmd_ztats();
@@ -375,6 +375,6 @@ static void load_at(const char *path, void *addr)
     load_at("TCMAPS", TCMAPS_DIR);
     load_at("MAPCHARS", MAPCHARS_BANK);
     TOWN_MAP = *TCMAPS_DIR[2 + map_index];
-    map_draw();
+    twn_map_draw();
     twn_dispatch();
 }

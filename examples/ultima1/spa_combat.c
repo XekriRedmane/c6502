@@ -148,7 +148,7 @@ static void explode(void)
 
 /* Fires, for 10 fuel. Stops the reticle, draws the shot, and blows up
  * the enemy when the reticle is inside its shape. */
-void cmd_fire(void)
+void spa_cmd_fire(void)
 {
     if (player.fuel < 10) {
         msg_nofuel();
@@ -290,7 +290,7 @@ bool cmd_view(void)
     return true;
 }
 
-void cmd_ztats(void)
+void spa_cmd_ztats(void)
 {
     inventory();
     view_wipe();

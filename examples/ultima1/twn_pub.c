@@ -83,7 +83,7 @@ static void pub_hint(void)
                   " evil gem.  With this gem, he~  is immortal and cannot be~"
                   "\x7F\x0A" "defeated.");
         pause_abortable();
-        clear_msgs();
+        twn_clear_msgs();
         MON_CV = 8;
         msg_print("The quest of --Ultima-- is to~ traverse the lands in search~"
                   "\x7F\x03of a time machine.  Upon~ finding such a device, thou~"
@@ -113,7 +113,7 @@ void buy_pub(void)
     msg_at(15, 23, "ale");
     win_restore();
     pause_abortable();
-    clear_msgs();
+    twn_clear_msgs();
     MON_CV = 8;
     pub_visits++;
     if (((uint8_t)player.stats[STAT_STA] >> 2) > pub_visits || npc_dist(WENCH_SLOT) >= 2) {

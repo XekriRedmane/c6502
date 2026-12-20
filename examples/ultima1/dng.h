@@ -158,7 +158,7 @@ void dng_draw(void);
  * column 128, with its row 0 on the baseline DNG_GEOM[GEOM_SHAPE_Y +
  * halvings], or a baseline of its own for shapes 9, 11, and 14.
  * Shape s is monster s + 21, and shape 11 is the chest too. */
-void shape_draw(uint8_t shape, uint8_t halvings);
+void dng_shape_draw(uint8_t shape, uint8_t halvings);
 
 /* ---- The level (dng_gen.c) and its monsters (dng_monsters.c) -------------- */
 

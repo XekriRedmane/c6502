@@ -17,7 +17,7 @@
       pause_abortable().
     - CMD_INFORM leaves the cell code it named in UNDER_TYPE, a byte
       past the end of the overlay's file, which CMD_ENTER reads. Here
-      cmd_inform() returns it. LANDMARK keeps its landmark in LM_SAVE,
+      out_cmd_inform() returns it. LANDMARK keeps its landmark in LM_SAVE,
       another such byte, and here it's a parameter.
     - GEM_MARK draws its six strokes by calling its own tail, and here
       it's a loop.
@@ -25,7 +25,7 @@
 #include "out.h"
 
 /* Inform's report for each of the terrains 0-2, a name table.
- * cmd_inform() prints the continent's name after "the lands of". */
+ * out_cmd_inform() prints the continent's name after "the lands of". */
 static const uint8_t STR_YOUARE[58] =
     "You are at se\xE1"
     "You are in the lands~of\xA0"
@@ -285,7 +285,7 @@ void cmd_enter(void)
     }
     /* Completes the echo, "Entering...". */
     msg_print("ing...");
-    code = cmd_inform();
+    code = out_cmd_inform();
     if (code == 5) {
         for (int8_t lm = 7; lm >= 0; lm--) {
             if (player.place == LM_PLACE[lm]) {
@@ -337,7 +337,7 @@ void cmd_xit(void)
 /* Mountains are reported as "the lands of", and so is an object whose
  * record can't be found. Standing on an object, the terrain under its
  * record is reported. */
-uint8_t cmd_inform(void)
+uint8_t out_cmd_inform(void)
 {
     putch_nl_cond();
     uint8_t code = cell_here();

@@ -9,9 +9,9 @@
     engine. It hooks Reset to quit(), loads STUPH, clears the bytes of
     hi-res page 2 that the screen doesn't show, sets up the library and
     double-buffering, restores the sound setting, and loads GEN, which
-    replaces it. resident.ld places miu1_entry at $7000 and bootstrap at
-    $8956. An overlay's link leaves this unit out, since the overlay
-    takes $8956.
+    replaces it. ultima1.ld places miu1_entry at $7000, and bootstrap at
+    $8956 in an OVERLAY member of its own, since each overlay loads over
+    it there.
 
     Departures from the original:
 

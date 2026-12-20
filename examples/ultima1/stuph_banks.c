@@ -6,13 +6,13 @@
     XCOL_TBL, XMASK_TBL, SOUND_ON, SFX_ON, and PLAYER_TILE.
 
     stuph.h describes each table's layout. Each table is in a section of
-    its own, which resident.ld places at the original's address, so that
+    its own, which ultima1.ld places at the original's address, so that
     STUPH's image keeps the original's layout from $0800 to $157F.
 
     Departures from the original:
 
     - The jump-vector table at $1583, which follows these, isn't
-      translated (PORTING.md). resident.ld puts stuph_machine.c's code
+      translated (PORTING.md). ultima1.ld puts stuph_machine.c's code
       stubs at its address.
 */
 #include "stuph.h"

@@ -18,13 +18,8 @@
 
     In the original, U1.SYSTEM copies the library to $B700, where it
     stays while the game runs, and every later program calls it there.
-    c6502 can't call a separately linked program's C functions, since
-    their zero-page parameters and the helpers they call are placed by
-    that program's link. So every program that calls the library links
-    its own copy of system_mlib.o and prodos_mli.o, which its linker
-    script places at $B700 as u1system.ld does, as a stand-in for the
-    copy that U1.SYSTEM installs. The size table counts system_mlib.c
-    once, under u1system.
+    The port's files come from one link (ultima1.ld), so every file
+    calls the one copy that U1.SYSTEM's file holds and installs.
 */
 #ifndef ULTIMA1_MLIB_H
 #define ULTIMA1_MLIB_H

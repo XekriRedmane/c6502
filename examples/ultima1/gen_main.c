@@ -27,7 +27,7 @@
       save_prompt() reset the stack at their entry, which the original
       doesn't, so that a call of one from inside another step drops the
       calls it's made from, as the original's jump does.
-    - The entry is gen_entry(), in the section .entry, which gen.ld
+    - The entry is gen_entry(), in the section .entry, which ultima1.ld
       places at $8956, where engine.h declares overlay_entry().
     - LAUNCH_GAME's and CHARGEN's copy loops patch the operands of
       their LDA and STA instructions. Here LAUNCH_GAME's first loop is a

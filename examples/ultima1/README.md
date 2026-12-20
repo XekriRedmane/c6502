@@ -3,20 +3,22 @@
 This is Origin Systems' Ultima I: The First Age of Darkness (the 1986
 remake) for the Apple II, rewritten in C. The original is the literate
 program `main.nw` of https://github.com/XekriRedmane/ultima1_reveng,
-whose code chunks assemble with dasm into the game's ProDOS files. Each
-of those files is a program of its own here: the launcher and the file
-library it installs, the title, the title-screen builder, the resident
-library STUPH, the resident engine MI.U1, and the seven mode overlays
-that load at `$8956` one at a time.
+whose code chunks assemble with dasm into the game's ProDOS files. The
+C is linked once, as one program, and each of those files is written
+from the link: the launcher and the file library it installs, the
+title, the title-screen builder, the resident library STUPH, the
+resident engine MI.U1, and the seven mode overlays that load at `$8956`
+one at a time.
 
 It doesn't run yet. Nothing plays it, so each translation has been
-checked by review against the original and by linking its program, and
-every program is larger than the span of memory the original's fills. Each linker script puts what doesn't fit in a region
-at `$D000`, where ProDOS sits, and the size loop
-(`.claude/skills/port-size-loop/`) shrinks the C until those regions
-are empty. U1.INTRO and MAKE.INDATA are the exception to "nothing
-plays it": their translator ran both on a 6502 simulator against the
-originals and compared the screens and soft-switch accesses.
+checked by review against the original and by linking the game. Five
+of the files are larger than the span of memory the original's fills,
+and the linker script puts what doesn't fit at `$D000`, where ProDOS
+sits. The size loop (`.claude/skills/port-size-loop/`) shrinks the C
+until nothing is left there. U1.INTRO and MAKE.INDATA are the
+exception to "nothing plays it": their translator ran both on a 6502
+simulator against the originals and compared the screens and
+soft-switch accesses.
 
 The C is 0.3% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
@@ -25,24 +27,23 @@ listings.
 
 ## Files
 
-| Files | Program | What it is |
+| Files | ProDOS file | What it is |
 |---|---|---|
-| `system_*.c`, `system.h`, `mlib.h`, `u1system.ld` | `u1system`, at `$2000` | The launcher, and the file library it copies to `$B700` |
-| `intro_*.c`, `intro.h`, `u1intro.ld` | `u1intro`, at `$0800` | The title's animation and the main menu |
-| `makeindata*.c`, `makeindata.h`, `makeindata.ld` | `makeindata`, at `$1E00` | Builds the two title screens, then is discarded |
-| `stuph_*.c`, `stuph.h` | `stuph`, at `$0800` | The resident library: glyphs, blitters, keyboard, sound, random numbers, file loading |
-| `engine_*.c`, `engine.h` | `miu1`, at `$7000` | The resident engine: the player's state, strings, text, numbers, commands, the overlay loader |
-| `resident.ld` | | Links STUPH and the engine alone |
-| `out_*.c`, `out.h`, `out.ld` | `out`, at `$8956` | The outdoors |
-| `twn_*.c`, `twn.h`, `twn.ld` | `twn` | Towns |
-| `cas_*.c`, `cas.h`, `cas.ld` | `cas` | Castles |
-| `dng_*.c`, `dng.h`, `dng.ld` | `dng` | Dungeons and their wireframe view |
-| `spa_*.c`, `spa.h`, `spa.ld` | `spa` | Space flight and combat |
-| `gen_*.c`, `gen.h`, `gen.ld` | `gen` | Character generation and the disk formatter |
-| `tm_*.c`, `tm.h`, `tm.ld` | `tm` | The time machine and the final battle |
+| `system_*.c`, `system.h`, `mlib.h` | U1.SYSTEM, at `$2000` | The launcher, and the file library it copies to `$B700` |
+| `intro_*.c`, `intro.h` | U1.INTRO, at `$0800` | The title's animation and the main menu |
+| `makeindata*.c`, `makeindata.h` | MAKE.INDATA, at `$1E00` | Builds the two title screens, then is discarded |
+| `stuph_*.c`, `stuph.h` | STUPH, at `$0800` | The resident library: glyphs, blitters, keyboard, sound, random numbers, file loading |
+| `engine_*.c`, `engine.h` | MI.U1, at `$7000` | The resident engine: the player's state, strings, text, numbers, commands, the overlay loader |
+| `out_*.c`, `out.h` | OUT, at `$8956` | The outdoors |
+| `twn_*.c`, `twn.h` | TWN | Towns |
+| `cas_*.c`, `cas.h` | CAS | Castles |
+| `dng_*.c`, `dng.h` | DNG | Dungeons and their wireframe view |
+| `spa_*.c`, `spa.h` | SPA | Space flight and combat |
+| `gen_*.c`, `gen.h` | GEN | Character generation and the disk formatter |
+| `tm_*.c`, `tm.h` | TM | The time machine and the final battle |
 | `apple2.h` | | The soft switches, the Monitor ROM, and the ProDOS global page |
 | `prodos_mli.asm` | | The call into the ProDOS MLI, the port's only assembly |
-| `overlay_template.ld` | | The part every overlay's linker script shares |
+| `ultima1.ld` | | The linker script, which places every file's sections |
 | `PORTING.md` | | The rules the translators followed |
 | `sizes.txt` | | Which of the original's labels each C file translates |
 
@@ -57,13 +58,13 @@ either.
 
 ## Building
 
-From `examples/ultima1`, compile each unit to its object, and link
-each program with its script. An overlay links with STUPH's and the
-engine's objects (all but `engine_boot.o`) and with a copy of the file
-library, `system_mlib.o` and `prodos_mli.o`, at `$B700`. The file
-library is a program of U1.SYSTEM's that the others call, and c6502
-can't call a separately linked program's C functions, so each program
-that calls it links that copy in place of the one U1.SYSTEM installs.
+From `examples/ultima1`, compile each unit to its object and link them
+all with `ultima1.ld`. The script's OVERLAYs tell the linker which
+files are never in memory together, so that the overlays share `$8956`,
+U1.INTRO and MAKE.INDATA share STUPH's addresses, and every file calls
+the one copy of STUPH, the engine, the file library, and the runtime's
+helpers, with one layout of zero page
+(docs/linker_scripts.md, "Overlays").
 
 ```sh
 C=../../cpp/build/bin/c6502cpp
@@ -71,16 +72,29 @@ mkdir -p obj
 for f in *.c; do $C compile $f -c -O -o obj/${f%.c}.o; done
 $C compile prodos_mli.asm -c -o obj/prodos_mli.o
 cd obj
-$C compile -T ../u1system.ld system_launcher.o system_mlib.o prodos_mli.o -o u1system.elf
-$C compile -T ../resident.ld stuph_*.o engine_*.o system_mlib.o prodos_mli.o -o resident.elf
-$C compile -T ../out.ld stuph_*.o engine_modes.o engine_popups.o engine_state.o \
-    engine_strings.o engine_text.o system_mlib.o prodos_mli.o out_*.o -o out.elf
+$C compile -T ../ultima1.ld *.o -o ultima1.elf
+$C objcopy -O binary -j .sys_entry -j .sys_header -j .launcher -j .page1 -j .mlib \
+    ultima1.elf U1.SYSTEM
+$C objcopy -O binary -j .page1_over ultima1.elf U1.SYSTEM.over
 ```
 
-The other overlays link as OUT does, with their own objects and
-script, and U1.INTRO and MAKE.INDATA link alone with theirs (U1.INTRO
-with the file library's copy too). Neither the objects nor the linked
-programs are checked in.
+`objcopy` writes each file from its output sections, which this table
+lists, from the lowest load address to the end of the highest. A
+file's part of the region at `$D000` is written to a file of its own,
+since a real Apple II has ProDOS there and can't hold it. `.rest`, the
+runtime's helpers, is at `$D000` too and stays in memory throughout.
+
+| File | Output sections | Part at `$D000` |
+|---|---|---|
+| U1.SYSTEM | `.sys_entry .sys_header .launcher .page1 .mlib` | `.page1_over` |
+| U1.INTRO | `.intro_entry .intro` | `.intro_over` |
+| MAKE.INDATA | `.mi_entry .mi_low .mi_art .mi_high` | `.mi_over` |
+| STUPH | `.font_bank .tile_bank .hgr_rows .plot_tables .code_stubs .int_handler .stuph` | |
+| MI.U1 | `.miu1_entry .quit_stub .engine .bootstrap` | `.engine_over` |
+| OUT | `.out_entry .out` | `.out_over` |
+| TWN, CAS, DNG, SPA, GEN, TM | `.twn_entry .twn`, and so on | |
+
+Neither the objects nor the linked game are checked in.
 
 ## Size
 

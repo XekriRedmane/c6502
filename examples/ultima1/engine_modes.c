@@ -28,7 +28,7 @@
       LDA, which here is an ordinary pointer.
     - QUIT keeps ProDOS's reset vector in the operand of its last JMP,
       QUIT_VEC, which here is the variable quit_vec. quit() ends by
-      calling QUIT_STUB, which resident.ld places at $7003. It holds
+      calling QUIT_STUB, which ultima1.ld places at $7003. It holds
       JMP ($03F2), an indirect jump through the reset vector that quit()
       has just set to quit_vec.
 */

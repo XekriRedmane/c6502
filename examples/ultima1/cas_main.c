@@ -34,7 +34,7 @@
       the castles hold (0-5), and cell_at() returns the cell closed.
       CELL_PROBE returns the map's byte for an open cell, which is what
       cell_at() returns for one.
-    - The entry is cas_entry(), in the section .entry, which cas.ld
+    - The entry is cas_entry(), in the section .entry, which ultima1.ld
       places at $8956, because engine.h declares overlay_entry() at
       that address for the engine's calls.
 */

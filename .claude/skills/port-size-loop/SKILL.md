@@ -75,6 +75,12 @@ object, just as the original's zero-page variables have none in its
 listing. The script exits with status 1 and names the label when a
 label is in no range, so a unit that loses a routine shows up.
 
+Link the game too, as the port's README does. For Ultima I that's one
+link of every object with `examples/ultima1/ultima1.ld`, which fails
+when a file's region overflows. When a unit has shrunk enough for its
+file's region to hold what the script puts in `over`, move it back and
+update the script's comment, which gives each region's shortfall.
+
 ## Step 3. Write the table into the README
 
 The port's README has a "Size" section with the table that

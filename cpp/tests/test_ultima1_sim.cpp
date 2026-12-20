@@ -110,6 +110,18 @@ std::vector<std::string> load_paths(const ultima1::Machine& machine) {
   return out;
 }
 
+// True when `want` appears in `paths` in its order, with other paths
+// anywhere between.
+bool in_order(const std::vector<std::string>& paths, const std::vector<std::string>& want) {
+  auto at = paths.begin();
+  for (const std::string& w : want) {
+    at = std::find(at, paths.end(), w);
+    if (at == paths.end()) return false;
+    ++at;
+  }
+  return true;
+}
+
 std::unique_ptr<ultima1::Machine> play(const games::Ultima1Script& script) {
   std::unique_ptr<ultima1::Machine> machine = games::ultima1_original(
       games::ultima1_volume(*games::env("ULTIMA1_DIR")), ultima1::blank_player_disk(), script.keys);
@@ -260,4 +272,22 @@ TEST_CASE("ultima1: original: the title screen loads U1.INTRO and MAKE.INDATA" *
   const std::unique_ptr<ultima1::Machine> machine = play(games::ultima1_script("title"));
   CHECK(load_paths(*machine) == std::vector<std::string>{"/U1/U1.INTRO", "/U1/MAKE.INDATA"});
   CHECK(machine->display_set);
+}
+
+TEST_CASE("ultima1: original: a new character is saved and enters Britain" * doctest::skip(kNoFiles)) {
+  const games::Ultima1Script& script = games::ultima1_script("new");
+  const std::unique_ptr<ultima1::Machine> machine = play(script);
+  CHECK(in_order(load_paths(*machine), {"/U1/U1.INTRO", "/U1/MAKE.INDATA", "/U1/MI.U1", "/U1/STUPH", "/U1/GEN",
+                                        "/U1.PLAYER/U1.VARS", "/U1/OUT", "/U1/TWN", "/U1/TCMAPS"}));
+  const prodos::File* vars = machine->mli.volume("U1.PLAYER").find("U1.VARS");
+  REQUIRE(vars != nullptr);
+  CHECK(vars->data.size() == 0x1CA);
+  CHECK(machine->events.counts().at("MLI $CB") >= 1);
+
+  // A second run takes the same keys at the same reads of KBD, so it
+  // makes the same events.
+  const std::unique_ptr<ultima1::Machine> again = play(script);
+  CHECK(again->events.size() == machine->events.size());
+  CHECK_FALSE(ultima1::first_difference(machine->events, again->events).has_value());
+  CHECK(again->cpu.cycles == machine->cpu.cycles);
 }

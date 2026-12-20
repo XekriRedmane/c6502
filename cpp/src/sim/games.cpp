@@ -421,9 +421,42 @@ std::unique_ptr<ali_baba::Machine> ali_baba_program(AliBabaFiles& files, const b
                                    options);
 }
 
+namespace {
+
+// Returns `count` copies of `word`, each followed by a space.
+std::string repeat(std::string_view word, int count) {
+  std::string out;
+  for (int i = 0; i < count; ++i) {
+    out += word;
+    out += ' ';
+  }
+  return out;
+}
+
+// The keys of the script "new". At the title, SPC loads the game and A
+// creates a character. Ten right arrows on each of the first three
+// attributes raise Strength, Agility, and Stamina to 20, a slash after
+// each moves down to the next, and SPC ends the point-buy. The character
+// is a human (A), male (A), fighter (A) named ROBERT, saved with Y. B
+// continues the saved game outdoors at (39,33) on the first continent.
+// One step north and ten west put the player next to the town at
+// (29,32), and E enters Britain. Inside, the player walks three steps
+// north and two west.
+std::string new_game_keys() {
+  std::string keys = "100:SPC 300:A ";
+  for (int attribute = 0; attribute < 3; ++attribute) keys += repeat("30:$15", 10) + "30:/ ";
+  keys += "50:SPC 100:A 100:A 100:A 100:R 20:O 20:B 20:E 20:R 20:T 20:RET 100:Y ";
+  keys += "100:B 200:$0B " + repeat("60:$08", 10) + "60:E ";
+  keys += "300:$0B 60:$0B 60:$0B 60:$08 60:$08";
+  return keys;
+}
+
+}  // namespace
+
 const std::vector<Ultima1Script>& ultima1_scripts() {
   static const std::vector<Ultima1Script> scripts = {
       {"title", {}, 2000},
+      {"new", ultima1_keys(new_game_keys()), 60},
   };
   return scripts;
 }

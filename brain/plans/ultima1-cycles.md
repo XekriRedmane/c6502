@@ -118,11 +118,15 @@ doesn't.
 
 ## Scripts
 
-Each script starts from the launcher and leaves the title with a key.
+Each script starts from the launcher and leaves the title with a key,
+apart from `title`, which only waits at the title screen and serves
+as the machine's first check.
 
 1. `new`: GEN's questionnaire and point-buy, the save to
-   `/U1.PLAYER/U1.VARS`, the title again, "Continue previous game",
-   and a few moves outdoors.
+   `/U1.PLAYER/U1.VARS`, GEN's menu again, "Continue previous game",
+   a walk outdoors to Britain, and a few steps in the town, which
+   loads TWN, TCMAPS, and MAPCHARS. The original runs it in 55.3
+   million cycles.
 2. `towns`: from `new`'s player disk, a town and a castle, with a
    purchase, an attack, and the King.
 3. `dungeon`: a dungeon's levels, a fight, and the climb out.
@@ -137,9 +141,9 @@ script covers it, since it drives the Disk II itself.
 
 ## Stages
 
-1. The machine and loading, with doctest cases of the volume reader
-   and the MLI calls.
-2. `new` on the original.
+1. Done: the machine and loading, with doctest cases of the volume
+   reader and the MLI calls.
+2. Done: `new` on the original.
 3. The port on `new`, with the events compared. Blocked on the linker
    change above.
 4. Attribution.

@@ -137,4 +137,5 @@ script covers it, since it drives the Disk II itself.
 4. Done: attribution.
 5. The other scripts. `towns`, `dungeon`, and `tm` agree with the
    original. `space` is blocked on the finding above.
-6. The table, size_table.sh's columns, and the skill's update.
+6. Done: the README's table has the cycles of the four scripts that
+   agree, and the size loop judges units on cycles too.

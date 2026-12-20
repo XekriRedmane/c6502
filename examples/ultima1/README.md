@@ -104,11 +104,9 @@ directory of https://github.com/XekriRedmane/ultima1_reveng, and
 `--exe obj/ultima1.elf` plays it on the C. Each writes the soft-switch
 accesses, Monitor calls, and MLI calls it made, and the tests
 "ultima1: program: ..." in `cpp/tests/test_ultima1_sim.cpp` build the
-C and compare the two on the scripts `new`, `towns`, `dungeon`, and
-`tm`. The C's run of `space` differs from the original's, because a
-zero-page global of SPA's that another overlay shares isn't zero when
-SPA loads.
-The comparison leaves out what differs by one of the C's departures.
+C and compare the two on the scripts `new`, `towns`, `dungeon`,
+`space`, and `tm`. The comparison leaves out what differs by one of
+the C's departures.
 
 - The program files' bytes, wherever a READ moves them, and in the
   hi-res pages until the program writes over them. MAKE.INDATA shows
@@ -127,26 +125,30 @@ into code and data comes from its dasm listings: HEX, DC, DS, BYTE,
 WORD, and ALIGN lines are data, and every other line that emits bytes
 is code. The C's code and data are the symbol sizes of each unit's
 `-c -O` object (`c6502cpp nm -S`), leaving out the `__zp_init` the
-linker writes. The difference is that of the C file's code and data
+linker writes. The routines that the linker writes for the files that
+load over one another, which set each file's zero page when it loads,
+such as `__init_spa`, are in no unit's object either. They come to 240
+bytes, from 5 for TWN's to 41 each for SPA's and for the one of STUPH
+and MI.U1. The difference is that of the C file's code and data
 together against the original's. An object is measured before the
 link, so a function that ends in `JMP g` counts those 3 bytes even
 when the linker places it right before `g` and drops the jump, as it
 does wherever it can.
 
-The cycles are those of the scripts `new`, `towns`, `dungeon`, and
-`tm`, played on the original and on the C (above). Each instruction's
-cycles go to the unit whose label or function holds its address. The
-runtime's helpers have a row of their own, so a unit's row leaves out
-the cycles it spends in `mul16` or `udiv8`. A unit with no cycles in
-either column runs in none of the scripts. SPA's units run in `space`,
-which the table leaves out until the C's run of it agrees with the
-original's.
+The cycles are those of the scripts `new`, `towns`, `dungeon`,
+`space`, and `tm`, played on the original and on the C (above). Each
+instruction's cycles go to the unit whose label or function holds its
+address. The runtime's helpers have a row of their own, so a unit's
+row leaves out the cycles it spends in `mul16` or `udiv8`. A unit with
+no cycles in either column runs in none of the scripts. The linker's
+routines that set each file's zero page run 1183 of the 1228 cycles in
+the row "In no unit".
 
 These commands print the table from the original's listings, the
 units' objects, and the link, with ULTIMA1_DIR set.
 
 ```sh
-for s in new towns dungeon tm; do
+for s in new towns dungeon space tm; do
     c6502cpp game-run ultima1 $s --profile <profiles>/orig.$s -o /dev/null
     c6502cpp game-run ultima1 $s --exe obj/ultima1.elf --profile <profiles>/c.$s -o /dev/null
 done
@@ -158,77 +160,77 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 
 | File | Original code | Original data | C code | C data | Difference | Original cycles | C cycles | Cycles difference |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `system_launcher.c` | 376 | 282 | 550 | 133 | +3.8% | 16536 | 20380 | +23.2% |
-| `system_mlib.c` | 734 | 230 | 598 | 221 | -15.0% | 42587 | 27076 | -36.4% |
-| *u1system* | *1110* | *512* | *1148* | *354* | *-7.4%* | *59123* | *47456* | *-19.7%* |
-| `intro_show.c` | 745 | 499 | 823 | 677 | +20.6% | 532040 | 564908 | +6.2% |
-| `intro_actors.c` | 1143 | 78 | 1169 | 79 | +2.2% | 144 | 136 | -5.6% |
-| *u1intro* | *1888* | *577* | *1992* | *756* | *+11.5%* | *532184* | *565044* | *+6.2%* |
-| `makeindata.c` | 501 | 8 | 555 | 10 | +11.0% | 5100564 | 6135224 | +20.3% |
-| `makeindata_logo.c` | 0 | 1981 | 126 | 1872 | +0.9% | 1822172 | 2782912 | +52.7% |
+| `system_launcher.c` | 376 | 282 | 550 | 133 | +3.8% | 20670 | 25475 | +23.2% |
+| `system_mlib.c` | 734 | 230 | 598 | 221 | -15.0% | 50122 | 32052 | -36.1% |
+| *u1system* | *1110* | *512* | *1148* | *354* | *-7.4%* | *70792* | *57527* | *-18.7%* |
+| `intro_show.c` | 745 | 499 | 826 | 677 | +20.8% | 665050 | 706165 | +6.2% |
+| `intro_actors.c` | 1143 | 78 | 1169 | 79 | +2.2% | 180 | 170 | -5.6% |
+| *u1intro* | *1888* | *577* | *1995* | *756* | *+11.6%* | *665230* | *706335* | *+6.2%* |
+| `makeindata.c` | 501 | 8 | 558 | 10 | +11.6% | 6375705 | 7669060 | +20.3% |
+| `makeindata_logo.c` | 0 | 1981 | 126 | 1872 | +0.9% | 2277715 | 3478640 | +52.7% |
 | `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% | 0 | 0 | n/a |
-| *makeindata* | *501* | *13373* | *681* | *13266* | *+0.5%* | *6922736* | *8918136* | *+28.8%* |
+| *makeindata* | *501* | *13373* | *684* | *13266* | *+0.5%* | *8653420* | *11147700* | *+28.8%* |
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% | 0 | 0 | n/a |
-| `stuph_machine.c` | 920 | 71 | 1067 | 31 | +10.8% | 282282570 | 279148687 | -1.1% |
-| `stuph_draw.c` | 602 | 17 | 669 | 18 | +11.0% | 26079056 | 34953180 | +34.0% |
-| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 23985523 | 38081191 | +58.8% |
-| *stuph* | *2001* | *3569* | *2240* | *3524* | *+3.5%* | *332347149* | *352183058* | *+6.0%* |
-| `engine_boot.c` | 100 | 6 | 104 | 6 | +3.8% | 17852 | 29816 | +67.0% |
-| `engine_modes.c` | 247 | 997 | 312 | 961 | +2.3% | 2110 | 1935 | -8.3% |
+| `stuph_machine.c` | 920 | 71 | 1067 | 31 | +10.8% | 348608507 | 345037154 | -1.0% |
+| `stuph_draw.c` | 602 | 17 | 669 | 18 | +11.0% | 32068388 | 42710902 | +33.2% |
+| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 44410008 | +59.4% |
+| *stuph* | *2001* | *3569* | *2240* | *3524* | *+3.5%* | *408546002* | *432158064* | *+5.8%* |
+| `engine_boot.c` | 100 | 6 | 111 | 6 | +10.4% | 22315 | 37360 | +67.4% |
+| `engine_modes.c` | 247 | 997 | 312 | 961 | +2.3% | 2525 | 2333 | -7.6% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% | 0 | 0 | n/a |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% | 0 | 0 | n/a |
-| `engine_popups.c` | 1059 | 292 | 1378 | 70 | +7.2% | 103592 | 108308 | +4.6% |
-| `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% | 2747295 | 2075909 | -24.4% |
-| *miu1* | *2152* | *4437* | *2590* | *4160* | *+2.4%* | *2870849* | *2215968* | *-22.8%* |
-| `out_main.c` | 683 | 94 | 948 | 0 | +22.0% | 1014924 | 1116165 | +10.0% |
+| `engine_popups.c` | 1059 | 292 | 1378 | 70 | +7.2% | 110412 | 115522 | +4.6% |
+| `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% | 2915094 | 2203436 | -24.4% |
+| *miu1* | *2152* | *4437* | *2597* | *4160* | *+2.5%* | *3050346* | *2358651* | *-22.7%* |
+| `out_main.c` | 683 | 94 | 951 | 0 | +22.4% | 1217613 | 1318925 | +8.3% |
 | `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% | 0 | 0 | n/a |
-| `out_places.c` | 793 | 1034 | 1293 | 639 | +5.7% | 5408 | 6699 | +23.9% |
-| `out_world.c` | 1220 | 207 | 1540 | 130 | +17.0% | 6300 | 6389 | +1.4% |
-| *out* | *3554* | *1630* | *5005* | *827* | *+12.5%* | *1026632* | *1129253* | *+10.0%* |
-| `twn_main.c` | 709 | 247 | 941 | 76 | +6.4% | 366949 | 480940 | +31.1% |
+| `out_places.c` | 793 | 1034 | 1293 | 639 | +5.7% | 5620 | 6885 | +22.5% |
+| `out_world.c` | 1220 | 207 | 1540 | 130 | +17.0% | 6992 | 7212 | +3.1% |
+| *out* | *3554* | *1630* | *5008* | *827* | *+12.6%* | *1230225* | *1333022* | *+8.4%* |
+| `twn_main.c` | 709 | 247 | 944 | 76 | +6.7% | 366949 | 480979 | +31.1% |
 | `twn_combat.c` | 1140 | 175 | 1264 | 16 | -2.7% | 47316 | 54657 | +15.5% |
 | `twn_drop.c` | 929 | 225 | 1062 | 29 | -5.5% | 505 | 429 | -15.0% |
-| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% | 760 | 735 | -3.3% |
+| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% | 760 | 736 | -3.2% |
 | `twn_buy.c` | 786 | 218 | 772 | 96 | -13.5% | 415 | 302 | -27.2% |
 | `twn_sell.c` | 499 | 206 | 568 | 0 | -19.4% | 0 | 0 | n/a |
 | `twn_pub.c` | 506 | 1059 | 1598 | 7 | +2.6% | 171 | 196 | +14.6% |
-| *twn* | *4995* | *3412* | *6860* | *1315* | *-2.8%* | *416116* | *537259* | *+29.1%* |
-| `cas_main.c` | 794 | 439 | 1152 | 94 | +1.1% | 148750 | 195330 | +31.3% |
-| `cas_combat.c` | 1283 | 243 | 1404 | 52 | -4.6% | 44727 | 48212 | +7.8% |
+| *twn* | *4995* | *3412* | *6863* | *1315* | *-2.7%* | *416116* | *537299* | *+29.1%* |
+| `cas_main.c` | 794 | 439 | 1155 | 94 | +1.3% | 148750 | 193246 | +29.9% |
+| `cas_combat.c` | 1283 | 243 | 1404 | 52 | -4.6% | 44727 | 48268 | +7.9% |
 | `cas_items.c` | 1004 | 328 | 1296 | 34 | -0.2% | 1160 | 1106 | -4.7% |
 | `cas_king.c` | 573 | 860 | 1422 | 8 | -0.2% | 246 | 220 | -10.6% |
-| *cas* | *3654* | *1870* | *5274* | *188* | *-1.1%* | *194883* | *244868* | *+25.6%* |
-| `dng_main.c` | 745 | 376 | 1020 | 70 | -2.8% | 22964 | 8958 | -61.0% |
-| `dng_view.c` | 1915 | 287 | 1750 | 194 | -11.7% | 48463 | 69073 | +42.5% |
-| `dng_gen.c` | 360 | 187 | 377 | 185 | +2.7% | 7017 | 8941 | +27.4% |
+| *cas* | *3654* | *1870* | *5277* | *188* | *-1.1%* | *194883* | *242840* | *+24.6%* |
+| `dng_main.c` | 745 | 376 | 1023 | 70 | -2.5% | 22964 | 8964 | -61.0% |
+| `dng_view.c` | 1915 | 287 | 1750 | 194 | -11.7% | 48463 | 69078 | +42.5% |
+| `dng_gen.c` | 360 | 187 | 377 | 185 | +2.7% | 7017 | 8944 | +27.5% |
 | `dng_combat.c` | 1570 | 514 | 1896 | 113 | -3.6% | 846 | 912 | +7.8% |
 | `dng_monsters.c` | 1072 | 130 | 1111 | 1 | -7.5% | 50186 | 39274 | -21.7% |
 | `dng_shape.c` | 159 | 2568 | 161 | 2567 | +0.0% | 24475 | 16455 | -32.8% |
-| *dng* | *5821* | *4062* | *6315* | *3130* | *-4.4%* | *153951* | *143613* | *-6.7%* |
-| `spa_main.c` | 1082 | 729 | 1734 | 130 | +2.9% | 0 | 0 | n/a |
-| `spa_flight.c` | 1278 | 366 | 1532 | 136 | +1.5% | 0 | 0 | n/a |
-| `spa_combat.c` | 1248 | 235 | 1384 | 0 | -6.7% | 0 | 0 | n/a |
-| `spa_draw.c` | 1299 | 3693 | 1202 | 3669 | -2.4% | 0 | 0 | n/a |
-| *spa* | *4907* | *5023* | *5852* | *3935* | *-1.4%* | *0* | *0* | *+0.0%* |
-| `gen_main.c` | 1150 | 933 | 1981 | 146 | +2.1% | 321755 | 324719 | +0.9% |
+| *dng* | *5821* | *4062* | *6318* | *3130* | *-4.4%* | *153951* | *143627* | *-6.7%* |
+| `spa_main.c` | 1082 | 729 | 1737 | 130 | +3.1% | 23843 | 29464 | +23.6% |
+| `spa_flight.c` | 1278 | 366 | 1532 | 136 | +1.5% | 1973977 | 2390646 | +21.1% |
+| `spa_combat.c` | 1248 | 235 | 1384 | 0 | -6.7% | 18120 | 19557 | +7.9% |
+| `spa_draw.c` | 1299 | 3693 | 1202 | 3669 | -2.4% | 1686264 | 2422743 | +43.7% |
+| *spa* | *4907* | *5023* | *5855* | *3935* | *-1.4%* | *3702204* | *4862410* | *+31.3%* |
+| `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391127 | +0.9% |
 | `gen_format.c` | 1107 | 1298 | 1408 | 1049 | +2.2% | 0 | 0 | n/a |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% | 0 | 0 | n/a |
 | `gen_rwts.c` | 1028 | 54 | 957 | 24 | -9.3% | 0 | 0 | n/a |
-| *gen* | *3285* | *5574* | *4346* | *4547* | *+0.4%* | *321755* | *324719* | *+0.9%* |
-| `tm_main.c` | 404 | 874 | 1276 | 0 | -0.2% | 341736 | 364740 | +6.7% |
+| *gen* | *3285* | *5574* | *4349* | *4547* | *+0.4%* | *387555* | *391127* | *+0.9%* |
+| `tm_main.c` | 404 | 874 | 1279 | 0 | +0.1% | 341736 | 364746 | +6.7% |
 | `tm_math.c` | 370 | 12 | 334 | 0 | -12.6% | 850 | 0 | -100.0% |
 | `tm_attack.c` | 700 | 171 | 900 | 43 | +8.3% | 163 | 193 | +18.4% |
 | `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% | 0 | 0 | n/a |
 | `tm_mondain.c` | 953 | 310 | 1188 | 0 | -5.9% | 187818 | 206395 | +9.9% |
-| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 24016 | -5.5% |
-| `tm_render.c` | 1046 | 1193 | 1054 | 1121 | -2.9% | 168064243 | 184445151 | +9.7% |
-| *tm* | *4865* | *3258* | *6353* | *1453* | *-3.9%* | *168620212* | *185040495* | *+9.7%* |
-| **Total** | **38733** | **47297** | **48656** | **37455** | **+0.1%** | **513465590** | **551349869** | **+7.4%** |
-| `prodos_mli.asm`, in no program | | | | | | | 5088 | |
-| *The runtime's helpers* | | | | | | | 55691450 | |
-| *The Monitor and MLI hooks* | | | | | | 3672 | 3672 | +0.0% |
-| *In no unit* | | | | | | 0 | 36 | |
-| *All of the runs* | | | | | | 513611075 | 607050115 | +18.2% |
+| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 24019 | -5.4% |
+| `tm_render.c` | 1046 | 1193 | 1054 | 1121 | -2.9% | 168064243 | 184495382 | +9.8% |
+| *tm* | *4865* | *3258* | *6356* | *1453* | *-3.9%* | *168620212* | *185090735* | *+9.8%* |
+| **Total** | **38733** | **47297** | **48690** | **37455** | **+0.1%** | **595690936** | **639029337** | **+7.3%** |
+| `prodos_mli.asm`, in no program | | | | | | | 6072 | |
+| *The runtime's helpers* | | | | | | | 55880344 | |
+| *The Monitor and MLI hooks* | | | | | | 4518 | 4518 | +0.0% |
+| *In no unit* | | | | | | 0 | 1228 | |
+| *All of the runs* | | | | | | 595978837 | 694921499 | +16.6% |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which

@@ -64,7 +64,7 @@ for f in examples/ultima1/*.c; do
 done
 cpp/build/bin/c6502cpp compile -T examples/ultima1/ultima1.ld $O/*.o -o $O/ultima1.elf
 P=fuzz_out/ultima1/prof; mkdir -p $P
-for s in new towns dungeon tm; do
+for s in new towns dungeon space tm; do
     cpp/build/bin/c6502cpp game-run ultima1 $s --profile $P/orig.$s -o /dev/null
     cpp/build/bin/c6502cpp game-run ultima1 $s --exe $O/ultima1.elf --profile $P/c.$s -o /dev/null
 done

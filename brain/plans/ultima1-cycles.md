@@ -15,41 +15,22 @@ couldn't call another's. Robert chose one link of the whole game, with
 the overlays as members of `OVERLAY`s (docs/linker_scripts.md,
 "Overlays"), and examples/ultima1/ultima1.ld is that link.
 
-## The finding that blocks the space script
+## The overlays' zero page
 
 The linker lets two members of one `OVERLAY` put their zero-page
-globals on the same bytes. A global that `-O` promoted to zero page
-and whose initial value isn't zero goes back in its unit's data, which
-the member's file holds, so each load of the member gives it that
-value again. A promoted global whose initial value is zero stays in
-zero page, where nothing writes it when the member loads, so it holds
-whatever the last member left in those bytes. SPA's `draw_flag` is at
-$0C with OUT's `park_cnt`, and after OUT leaves 1 there, SPA's first
-redraw skips the frame sync that the original's makes, because
-`draw_flag` is 0 after its decrement where the original's DRAW_FLAG,
-reloaded from SPA's file as 0, is $FF. The space script's events then
-differ from the original's at event 1204.
+globals on the same bytes, and loading a member's file doesn't write
+zero page. SPA's `draw_flag` is at $0C with OUT's `park_cnt`, and when
+nothing set it on SPA's load, OUT left 1 there, SPA's first redraw
+skipped the frame sync that the original's makes, and the space
+script's events differed from the original's at event 1204.
 
-Making every promoted member global with a definition go back in its
-unit's data was tried on 19 Dec 2026. GEN's section then ran 102 bytes
-past its region, and five objects that units reach as `(zp),Y`
-pointers, which can't leave zero page, had no fix: `src` and
-`strip_src` of MAKE.INDATA, `fv_buf` of GEN, and two return slots of
-TM's `hgr1_row`. The choice among these is Robert's.
-
-- Every promoted member global with a definition goes back in its
-  unit's data, and a member's zero-page pointer with a definition is a
-  link error. GEN has to lose 102 bytes, and the five pointers become
-  locals or move out of the members.
-- The linker writes a routine for each member that sets the member's
-  zero-page globals to their initial values, and the program calls it
-  where the member starts (in Ultima I, each overlay's entry). The
-  globals keep sharing bytes.
-- A promoted member global whose initial value is zero gets bytes no
-  other object uses, which `__zp_init` clears once. It then keeps its
-  value from one load of the member to the next, where the member's
-  other globals are reloaded from its file, so `-O`'s choice of what
-  to promote changes what the program does.
+On 20 Dec 2026 Robert chose a routine per member, which the linker
+writes and the member's entry calls (docs/linker_scripts.md,
+"Overlays"). `__init_spa` sets `draw_flag` and SPA's other globals each
+time SPA loads, as the original's file does, and the space script
+agrees with the original. Each overlay's entry, `intro_cold`,
+`mi_build`, and `hook_reset` in the startup code call their routines,
+and ultima1.ld places the routines of game and GEN in the engine.
 
 ## Decisions
 
@@ -135,7 +116,7 @@ script covers it, since it drives the Disk II itself.
 2. Done: `new` on the original.
 3. Done: the port on `new`, with the events compared.
 4. Done: attribution.
-5. The other scripts. `towns`, `dungeon`, and `tm` agree with the
-   original. `space` is blocked on the finding above.
-6. Done: the README's table has the cycles of the four scripts that
-   agree, and the size loop judges units on cycles too.
+5. Done: the other scripts. `towns`, `dungeon`, `space`, and `tm`
+   agree with the original.
+6. Done: the README's table has the cycles of the five scripts, and
+   the size loop judges units on cycles too.

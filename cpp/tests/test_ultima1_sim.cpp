@@ -388,6 +388,10 @@ TEST_CASE("ultima1: program: the time machine script makes the original's events
   compare(games::ultima1_script("tm"));
 }
 
+TEST_CASE("ultima1: program: the space script makes the original's events" * doctest::skip(kNoFiles)) {
+  compare(games::ultima1_script("space"));
+}
+
 TEST_CASE("ultima1: original: the space script lifts off and flies" * doctest::skip(kNoFiles)) {
   const std::unique_ptr<ultima1::Machine> machine = play(games::ultima1_script("space"));
   CHECK(in_order(load_paths(*machine), {"/U1/MI.U1", "/U1/GEN", "/U1.PLAYER/U1.VARS", "/U1/OUT", "/U1/SPA"}));

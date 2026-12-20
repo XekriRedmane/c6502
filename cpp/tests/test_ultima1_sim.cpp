@@ -130,8 +130,9 @@ bool in_order(const std::vector<std::string>& paths, const std::vector<std::stri
 }
 
 std::unique_ptr<ultima1::Machine> play(const games::Ultima1Script& script, bool profiling = false) {
-  std::unique_ptr<ultima1::Machine> machine = games::ultima1_original(
-      games::ultima1_volume(*games::env("ULTIMA1_DIR")), ultima1::blank_player_disk(), script.keys);
+  const prodos::Volume game = games::ultima1_volume(*games::env("ULTIMA1_DIR"));
+  std::unique_ptr<ultima1::Machine> machine =
+      games::ultima1_original(game, games::ultima1_player_disk(game, script), script.keys);
   machine->profiling = profiling;
   const ultima1::End end = machine->run(script.max_cycles, games::ultima1_end(script.keys.size(), script.end));
   REQUIRE(ultima1::end_name(end) == ultima1::end_name(ultima1::End::kStop));
@@ -181,7 +182,7 @@ void compare(const games::Ultima1Script& script) {
   check_profile(*original);
   const games::Ultima1Port port = games::ultima1_port(game, port_exe());
   const std::unique_ptr<ultima1::Machine> ours =
-      games::ultima1_program(port, ultima1::blank_player_disk(), script.keys);
+      games::ultima1_program(port, games::ultima1_player_disk(game, script), script.keys);
   ours->profiling = true;
   const ultima1::End end = ours->run(script.max_cycles, games::ultima1_end(script.keys.size(), script.end));
   CHECK(ultima1::end_name(end) == ultima1::end_name(ultima1::End::kStop));
@@ -373,4 +374,21 @@ TEST_CASE("ultima1: original: a new character is saved and enters Britain" * doc
 
 TEST_CASE("ultima1: program: a new character makes the original's events" * doctest::skip(kNoFiles)) {
   compare(games::ultima1_script("new"));
+}
+
+TEST_CASE("ultima1: program: the towns script makes the original's events" * doctest::skip(kNoFiles)) {
+  compare(games::ultima1_script("towns"));
+}
+
+TEST_CASE("ultima1: program: the dungeon script makes the original's events" * doctest::skip(kNoFiles)) {
+  compare(games::ultima1_script("dungeon"));
+}
+
+TEST_CASE("ultima1: program: the time machine script makes the original's events" * doctest::skip(kNoFiles)) {
+  compare(games::ultima1_script("tm"));
+}
+
+TEST_CASE("ultima1: original: the space script lifts off and flies" * doctest::skip(kNoFiles)) {
+  const std::unique_ptr<ultima1::Machine> machine = play(games::ultima1_script("space"));
+  CHECK(in_order(load_paths(*machine), {"/U1/MI.U1", "/U1/GEN", "/U1.PLAYER/U1.VARS", "/U1/OUT", "/U1/SPA"}));
 }

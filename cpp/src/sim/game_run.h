@@ -15,7 +15,8 @@
 // default). The games' files come from ZORK_DSK, LODE_RUNNER_DIR,
 // ALI_BABA_DIR, and ULTIMA1_DIR.
 //
-// Ultima I runs with a blank player disk in drive 2. With --exe, PATH is
+// Ultima I runs with the script's player disk in drive 2
+// (`games::ultima1_player_disk`). With --exe, PATH is
 // the link of examples/ultima1 by ultima1.ld, whose files
 // `games::ultima1_port` writes, and the C program runs until the same
 // end as the original. --keys plays the keys KEYS, written as

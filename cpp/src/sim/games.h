@@ -159,13 +159,21 @@ std::unique_ptr<ali_baba::Machine> ali_baba_program(AliBabaFiles& files, const b
 
 inline constexpr std::string_view kUltima1Disk = "Ultima I - The Beginning (4am crack).dsk";
 
-// A script is the keys, and the number of KBD reads after the program
-// takes the last one at which the run ends.
+// A change to the player block of a script's save: `bytes` at `offset`.
+struct Ultima1SaveEdit {
+  std::size_t offset;
+  std::vector<std::uint8_t> bytes;
+};
+
+// A script is the keys, the number of KBD reads after the program takes
+// the last one at which the run ends, and the save on the player disk
+// it starts with, if any (`ultima1_player_disk`).
 struct Ultima1Script {
   std::string name;
   std::vector<ultima1::KeyPress> keys;
   int end;
   std::uint64_t max_cycles = 4'000'000'000;
+  std::optional<std::vector<Ultima1SaveEdit>> save;
 };
 const std::vector<Ultima1Script>& ultima1_scripts();
 const Ultima1Script& ultima1_script(std::string_view name);
@@ -182,6 +190,11 @@ std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int e
 // The volume /U1 of the game's disk in the reverse-engineering project
 // at `root`.
 prodos::Volume ultima1_volume(const std::string& root);
+
+// Returns the player disk that `script` starts with: an empty one, or
+// one whose U1.VARS is the player block that MI.U1 of `game` ships, the
+// character Glinda, with the script's save edits.
+prodos::Volume ultima1_player_disk(const prodos::Volume& game, const Ultima1Script& script);
 
 // Returns the original ready to play `keys` from U1.SYSTEM, with
 // `player` in drive 2.

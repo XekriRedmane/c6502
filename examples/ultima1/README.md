@@ -102,9 +102,12 @@ Neither the objects nor the linked game are checked in.
 `cpp/src/sim/games.cpp` on the original, with ULTIMA1_DIR set to the
 directory of https://github.com/XekriRedmane/ultima1_reveng, and
 `--exe obj/ultima1.elf` plays it on the C. Each writes the soft-switch
-accesses, Monitor calls, and MLI calls it made, and the test
-"ultima1: program: a new character makes the original's events" in
-`cpp/tests/test_ultima1_sim.cpp` builds the C and compares the two.
+accesses, Monitor calls, and MLI calls it made, and the tests
+"ultima1: program: ..." in `cpp/tests/test_ultima1_sim.cpp` build the
+C and compare the two on the scripts `new`, `towns`, `dungeon`, and
+`tm`. The C's run of `space` differs from the original's, because a
+zero-page global of SPA's that another overlay shares isn't zero when
+SPA loads.
 The comparison leaves out what differs by one of the C's departures.
 
 - The program files' bytes, wherever a READ moves them, and in the

@@ -361,8 +361,9 @@ void run_ultima1(const Options& o, std::ostream& out) {
   std::optional<binutils::elf::ElfFile> exe;
   if (o.exe) exe = read_exe(*o.exe);
   const std::unique_ptr<ultima1::Machine> machine =
-      exe ? games::ultima1_program(games::ultima1_port(volume, *exe), ultima1::blank_player_disk(), std::move(keys))
-          : games::ultima1_original(volume, ultima1::blank_player_disk(), std::move(keys));
+      exe ? games::ultima1_program(games::ultima1_port(volume, *exe), games::ultima1_player_disk(volume, script),
+                                   std::move(keys))
+          : games::ultima1_original(volume, games::ultima1_player_disk(volume, script), std::move(keys));
   Recorder rec{{}, o.steps_after, o.steps, {}};
   ultima1::Machine& m = *machine;
   m.profiling = o.profile.has_value();

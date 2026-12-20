@@ -453,13 +453,131 @@ std::string new_game_keys() {
   return keys;
 }
 
+// The arrow keys, which move the player one cell outdoors and in a town
+// or castle. In a dungeon, up steps forward, down turns around, and
+// left and right turn. In space, up thrusts, down fires the retros, and
+// left and right turn the craft.
+constexpr std::string_view kUp = "$0B";
+constexpr std::string_view kDown = "$0A";
+constexpr std::string_view kLeft = "$08";
+constexpr std::string_view kRight = "$15";
+
+// Returns `count` presses of `key`, each 60 KBD reads after the last.
+std::string steps(std::string_view key, int count) {
+  return repeat("60:" + std::string(key), count);
+}
+
+// The keys that continue the saved game. SPC at the title loads it, B
+// continues it, and SPC closes the message after the load. The player
+// is then outdoors where the save puts them.
+constexpr std::string_view kContinue = "100:SPC 300:B 300:SPC ";
+
+// The keys of the script "towns", which start outdoors at (32,32) on
+// the first continent with the shipped player block. Three steps west
+// and E enter Britain at (29,32). In the town the player walks to the
+// food shop and buys 5 packs (T, B, 5, RET), walks to the pub and buys
+// a drink (T, B), and leaves by the town's south edge. Outdoors, one
+// step north and one east reach Lord British's castle at (30,31), and
+// E enters it. The player walks to the king, pays him 100 pence for
+// 150 hits (T, P, 100, RET), and then walks to a guard and attacks
+// north (A, up).
+std::string towns_keys() {
+  std::string keys(kContinue);
+  keys += steps(kLeft, 3) + "60:E 400:SPC ";
+  keys += steps(kUp, 7) + steps(kRight, 3) + steps(kDown, 1) + steps(kRight, 1);
+  keys += "60:T 100:B 100:5 60:RET ";
+  keys += steps(kLeft, 1) + steps(kUp, 1) + steps(kLeft, 3) + steps(kUp, 3) + steps(kRight, 9) +
+          steps(kDown, 1) + steps(kRight, 2) + steps(kUp, 3);
+  keys += "60:T 100:B 300:SPC ";
+  keys += steps(kDown, 3) + steps(kLeft, 2) + steps(kUp, 1) + steps(kLeft, 9) + steps(kDown, 11);
+  keys += steps(kUp, 1) + steps(kRight, 1) + "60:E 400:SPC ";
+  keys += steps(kRight, 2) + steps(kUp, 4) + steps(kRight, 9) + steps(kDown, 3) + steps(kRight, 19) +
+          steps(kUp, 3) + steps(kRight, 1);
+  keys += "60:T 100:P 100:1 60:0 60:0 60:RET 300:SPC ";
+  keys += steps(kLeft, 1) + steps(kDown, 3) + steps(kLeft, 5);
+  keys += "60:A 60:" + std::string(kUp);
+  return keys;
+}
+
+// The keys of the script "dungeon", whose save puts the player on the
+// entrance of the Mines of Mt. Drash at (49,22). E enters level 1. The
+// player turns around, walks four steps, turns right and walks four,
+// and turns left and walks four, into a room with a ladder, where a
+// thief attacks. Then the player turns around and attacks six times at
+// the empty cell ahead.
+std::string dungeon_keys() {
+  std::string keys(kContinue);
+  keys += "60:E 600:SPC ";
+  keys += steps(kDown, 1) + steps(kUp, 4) + steps(kRight, 1) + steps(kUp, 4) + steps(kLeft, 1) + steps(kUp, 4);
+  keys += steps(kDown, 1) + repeat("60:A", 6);
+  return keys;
+}
+
+// The keys of the script "space", whose save parks a shuttle one cell
+// west of the player. One step west and B board it, and SPC after the
+// countdown lifts off. In space, I scans the sector and SPC closes the
+// scan. V opens the front view, where F fires twice, 3 sets the speed,
+// and F fires twice more, and V closes it. Then the craft turns right
+// twice, and H tries a hyperjump, which only the front view allows.
+std::string space_keys() {
+  std::string keys(kContinue);
+  keys += "60:" + std::string(kLeft) + " 60:B 600:SPC ";
+  keys += "60:I 200:SPC 60:V 100:F 100:F 60:3 100:F 100:F 60:V ";
+  keys += steps(kRight, 2) + "60:H";
+  return keys;
+}
+
+// The keys of the script "tm", whose save parks a time machine one cell
+// west of the player and gives them the four gems. One step west and B
+// board it, and five SPCs page through the journey to Mondain's
+// chamber. There the player walks, attacks north twice, and walks
+// again while Mondain casts at them.
+std::string tm_keys() {
+  std::string keys(kContinue);
+  keys += "60:" + std::string(kLeft) + " 60:B 600:SPC 600:SPC 300:SPC 600:SPC 600:SPC ";
+  keys += steps(kUp, 2) + steps(kRight, 1) + steps(kUp, 1);
+  keys += "60:A 60:" + std::string(kUp) + " 60:A 60:" + std::string(kUp) + " ";
+  keys += steps(kLeft, 2);
+  return keys;
+}
+
+// The offsets of the fields of the player block (struct player_block in
+// examples/ultima1/engine.h) that the scripts' saves change.
+constexpr std::size_t kOutX = 6;
+constexpr std::size_t kOwnedGems = 8;
+constexpr std::size_t kObjCount = 137;
+constexpr std::size_t kObjX = 138;
+constexpr std::size_t kObjYc = 218;
+constexpr std::size_t kObjTile = 298;
+constexpr std::size_t kObjUnder = 378;
+
+// Returns the edits that make the save's one object record a craft
+// whose map cell is `cell`, at (31,32) on the first continent, one cell
+// west of where the shipped block puts the player, on grass (cell 2).
+std::vector<Ultima1SaveEdit> parked(std::uint8_t cell) {
+  return {{kObjCount, {1, 31}}, {kObjYc, {32}}, {kObjTile, {cell}}, {kObjUnder, {2}}};
+}
+
 }  // namespace
 
 const std::vector<Ultima1Script>& ultima1_scripts() {
-  static const std::vector<Ultima1Script> scripts = {
-      {"title", {}, 2000},
-      {"new", ultima1_keys(new_game_keys()), 60},
-  };
+  // The map cells of a parked shuttle (transport 6) and of a time
+  // machine, twice their codes (out.h).
+  constexpr std::uint8_t kShuttleCell = 2 * (8 + 6);
+  constexpr std::uint8_t kTimeMachineCell = 2 * 15;
+  static const std::vector<Ultima1Script> scripts = [] {
+    std::vector<Ultima1SaveEdit> tm = parked(kTimeMachineCell);
+    tm.push_back({kOwnedGems, {1, 1, 1, 1}});
+    return std::vector<Ultima1Script>{
+        {"title", {}, 2000},
+        {"new", ultima1_keys(new_game_keys()), 60},
+        {"towns", ultima1_keys(towns_keys()), 60, 4'000'000'000, std::vector<Ultima1SaveEdit>{}},
+        {"dungeon", ultima1_keys(dungeon_keys()), 60, 4'000'000'000,
+         std::vector<Ultima1SaveEdit>{{kOutX, {49, 22}}}},
+        {"space", ultima1_keys(space_keys()), 60, 4'000'000'000, parked(kShuttleCell)},
+        {"tm", ultima1_keys(tm_keys()), 60, 4'000'000'000, tm},
+    };
+  }();
   return scripts;
 }
 
@@ -507,6 +625,29 @@ std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int e
 
 prodos::Volume ultima1_volume(const std::string& root) {
   return prodos::read_volume(read_bytes(root + "/" + std::string(kUltima1Disk)));
+}
+
+prodos::Volume ultima1_player_disk(const prodos::Volume& game, const Ultima1Script& script) {
+  prodos::Volume disk = ultima1::blank_player_disk();
+  if (!script.save) return disk;
+  // The player block is PLR_SAVE through OBJ_UNDER of MI.U1.
+  constexpr std::uint16_t kPlayerBlock = 0x7E6D;
+  constexpr std::size_t kPlayerBlockSize = 0x1CA;
+  prodos::Volume volume = game;
+  const prodos::File* miu1 = volume.find("MI.U1");
+  if (miu1 == nullptr || miu1->aux > kPlayerBlock || miu1->aux + miu1->data.size() < kPlayerBlock + kPlayerBlockSize) {
+    throw std::runtime_error("the volume /" + game.name + " has no MI.U1 that holds the player block");
+  }
+  const auto first = miu1->data.begin() + (kPlayerBlock - miu1->aux);
+  prodos::Bytes block(first, first + kPlayerBlockSize);
+  for (const Ultima1SaveEdit& e : *script.save) {
+    if (e.offset + e.bytes.size() > block.size()) {
+      throw std::runtime_error("script " + script.name + " edits bytes past the player block");
+    }
+    std::copy(e.bytes.begin(), e.bytes.end(), block.begin() + e.offset);
+  }
+  disk.files.push_back(prodos::File{"U1.VARS", 0x06, kPlayerBlock, prodos::kAccessUnlocked, std::move(block)});
+  return disk;
 }
 
 namespace {

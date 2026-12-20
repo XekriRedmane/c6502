@@ -1,5 +1,6 @@
 #include "sim/games.h"
 
+#include <cctype>
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
@@ -418,6 +419,69 @@ std::unique_ptr<ali_baba::Machine> ali_baba_program(AliBabaFiles& files, const b
   options.clear = ali_baba::link_regions(linker_script);
   return ali_baba::program_machine(files.main_bin, exe, files.disk, script.keys, script.swaps, files.disks(script),
                                    options);
+}
+
+const std::vector<Ultima1Script>& ultima1_scripts() {
+  static const std::vector<Ultima1Script> scripts = {
+      {"title", {}, 2000},
+  };
+  return scripts;
+}
+
+const Ultima1Script& ultima1_script(std::string_view name) {
+  for (const Ultima1Script& s : ultima1_scripts()) {
+    if (s.name == name) return s;
+  }
+  throw std::runtime_error("no Ultima I script named " + std::string(name));
+}
+
+std::vector<ultima1::KeyPress> ultima1_keys(std::string_view text) {
+  std::vector<ultima1::KeyPress> out;
+  std::istringstream words{std::string(text)};
+  std::string word;
+  while (words >> word) {
+    const std::size_t colon = word.find(':');
+    const auto bad = [&word]() { return std::runtime_error("a key is GAP:KEY, not " + word); };
+    if (colon == std::string::npos || colon == 0 || colon + 1 == word.size()) throw bad();
+    const std::string gap = word.substr(0, colon);
+    const std::string key = word.substr(colon + 1);
+    if (gap.find_first_not_of("0123456789") != std::string::npos) throw bad();
+    std::uint8_t code = 0;
+    if (key.size() == 1) {
+      code = static_cast<std::uint8_t>(key[0]);
+    } else if (key == "RET") {
+      code = 0x0D;
+    } else if (key == "ESC") {
+      code = 0x1B;
+    } else if (key == "SPC") {
+      code = 0x20;
+    } else if (key.size() == 3 && key[0] == '$' && std::isxdigit(static_cast<unsigned char>(key[1])) != 0 &&
+               std::isxdigit(static_cast<unsigned char>(key[2])) != 0) {
+      code = static_cast<std::uint8_t>(std::stoi(key.substr(1), nullptr, 16) & 0x7F);
+    } else {
+      throw bad();
+    }
+    out.push_back(ultima1::KeyPress{std::stoi(gap), code});
+  }
+  return out;
+}
+
+std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int end) {
+  return [keys, end](const ultima1::Machine& m) { return m.keys_taken >= keys && m.reads_since_key >= end; };
+}
+
+prodos::Volume ultima1_volume(const std::string& root) {
+  return prodos::read_volume(read_bytes(root + "/" + std::string(kUltima1Disk)));
+}
+
+std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                   std::vector<ultima1::KeyPress> keys) {
+  prodos::Volume volume = game;
+  const prodos::File* system = volume.find("U1.SYSTEM");
+  if (system == nullptr) throw std::runtime_error("the volume /" + volume.name + " has no U1.SYSTEM");
+  Cpu cpu = ultima1::entry_cpu(system->data);
+  return std::make_unique<ultima1::Machine>(std::move(cpu), ultima1::entry_mli(std::move(volume), std::move(player)),
+                                            std::move(keys));
 }
 
 }  // namespace c6502::sim::games

@@ -1,7 +1,7 @@
-// The scripts the three games are played with and the machines they
-// are played on. The games' files come from the reverse-engineering
+// The scripts the games are played with and the machines they are
+// played on. The games' files come from the reverse-engineering
 // projects, which aren't part of this repository, through ZORK_DSK,
-// LODE_RUNNER_DIR, and ALI_BABA_DIR.
+// LODE_RUNNER_DIR, ALI_BABA_DIR, and ULTIMA1_DIR.
 #pragma once
 
 #include <cstdint>
@@ -18,7 +18,9 @@
 #include "sim/apple2.h"
 #include "sim/cpu.h"
 #include "sim/lode_runner.h"
+#include "sim/prodos.h"
 #include "sim/runtime.h"
+#include "sim/ultima1.h"
 
 namespace c6502::sim::games {
 
@@ -154,5 +156,36 @@ class AliBabaFiles {
 // `script`.
 std::unique_ptr<ali_baba::Machine> ali_baba_program(AliBabaFiles& files, const binutils::elf::ElfFile& exe,
                                                     const std::string& linker_script, const AliBabaScript& script);
+
+inline constexpr std::string_view kUltima1Disk = "Ultima I - The Beginning (4am crack).dsk";
+
+// A script is the keys, and the number of KBD reads after the program
+// takes the last one at which the run ends.
+struct Ultima1Script {
+  std::string name;
+  std::vector<ultima1::KeyPress> keys;
+  int end;
+  std::uint64_t max_cycles = 4'000'000'000;
+};
+const std::vector<Ultima1Script>& ultima1_scripts();
+const Ultima1Script& ultima1_script(std::string_view name);
+
+// Returns the keys that `text` writes as words of the form GAP:KEY, where
+// KEY is a character, RET, ESC, or SPC, or $ and two hex digits. Throws
+// `std::runtime_error` for a word of any other form.
+std::vector<ultima1::KeyPress> ultima1_keys(std::string_view text);
+
+// Returns a predicate that is true once the program has taken every key
+// of `keys` and read KBD `end` times since.
+std::function<bool(const ultima1::Machine&)> ultima1_end(std::size_t keys, int end);
+
+// The volume /U1 of the game's disk in the reverse-engineering project
+// at `root`.
+prodos::Volume ultima1_volume(const std::string& root);
+
+// Returns the original ready to play `keys` from U1.SYSTEM, with
+// `player` in drive 2.
+std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                   std::vector<ultima1::KeyPress> keys);
 
 }  // namespace c6502::sim::games

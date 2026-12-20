@@ -4,15 +4,23 @@
 //
 //     c6502cpp game-run GAME SCRIPT [--exe PATH] [--events N] [--ld PATH]
 //                       [--steps-after EVENT --steps N] [-o FILE]
+//                       [--keys KEYS] [--memory FILE]
 //
-// GAME is zork, lode_runner, or ali_baba, and SCRIPT one of its scripts.
-// Without --exe the original runs as its test runs it. With --exe the
-// linked C program at PATH runs, for Lode Runner and Ali Baba until it
-// has made N events, or as many as the original makes when --events
-// isn't given. Ali Baba's program is loaded with the regions of the
-// linker script at --ld cleared (examples/ali_baba/ali_baba.ld by
-// default). The games' files come from ZORK_DSK, LODE_RUNNER_DIR, and
-// ALI_BABA_DIR.
+// GAME is zork, lode_runner, ali_baba, or ultima1, and SCRIPT one of its
+// scripts. Without --exe the original runs as its test runs it. With
+// --exe the linked C program at PATH runs, for Lode Runner and Ali Baba
+// until it has made N events, or as many as the original makes when
+// --events isn't given. Ali Baba's program is loaded with the regions of
+// the linker script at --ld cleared (examples/ali_baba/ali_baba.ld by
+// default). The games' files come from ZORK_DSK, LODE_RUNNER_DIR,
+// ALI_BABA_DIR, and ULTIMA1_DIR.
+//
+// Ultima I runs only the original, with a blank player disk in drive 2,
+// and --exe is an error. --keys plays the keys KEYS, written as
+// `games::ultima1_keys` reads them, in place of the script's, and the run
+// ends at the script's count of KBD reads after the last key. --memory
+// writes the 64K of memory at the end to FILE. After the events, the
+// text has a `file` line for each file on the two volumes at the end.
 //
 // `c6502cpp game-run ali_baba coverage` plays every script on the
 // original and lists, for each, how many of the original's routines it

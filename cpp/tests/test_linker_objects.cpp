@@ -237,3 +237,46 @@ TEST_CASE("merge_identical redefines the later copies' symbols in place") {
   CHECK(mc->name == "C@lo");
   CHECK(mc->bind == elf::STB_LOCAL);
 }
+
+TEST_CASE("merge_identical merges a copy only into one that is in memory whenever it is") {
+  namespace ls = c6502::passes::link_script;
+  const auto table = [](const std::string& name) {
+    auto s = std::make_shared<elf::Section>();
+    s->name = ".rodata";
+    s->flags = elf::SHF_ALLOC;
+    s->data = "\x01\x02";
+    const elf::SymbolPtr me = sym(name, 0, s, 0, elf::STT_OBJECT, elf::STB_LOCAL);
+    return std::make_pair(obj_with({me}, {text(), s}), me);
+  };
+  const ls::Residence left{{0, 0, "left"}};
+  const ls::Residence right{{0, 1, "right"}};
+  // `residences[k]` holds the members of object k's table.
+  const auto merge = [&](const std::vector<ls::Residence>& residences) {
+    ld::Objects objects;
+    std::vector<c6502::passes::LinkMetadata> metas(residences.size());
+    std::vector<elf::SymbolPtr> syms;
+    for (std::size_t k = 0; k < residences.size(); ++k) {
+      const std::string name = "T" + std::to_string(k) + "@lo";
+      auto [o, me] = table(name);
+      objects.emplace_back("u" + std::to_string(k) + ".o", o);
+      metas[k].items = {{.name = name, .section = ".rodata", .merge = true}};
+      syms.push_back(me);
+    }
+    linker::merge_identical(objects, metas,
+                            [&](std::size_t k, const c6502::passes::ItemMeta&) { return residences[k]; });
+    std::vector<std::string> names;
+    for (const elf::SymbolPtr& s : syms) names.push_back(s->name);
+    return names;
+  };
+  // A copy in a member merges into one outside every OVERLAY.
+  CHECK(merge({{}, left, right}) == std::vector<std::string>{"T0@lo", "T0@lo", "T0@lo"});
+  // Copies in two members are never in memory together, and a copy
+  // outside can't rely on a member's, so each stays.
+  CHECK(merge({left, right}) == std::vector<std::string>{"T0@lo", "T1@lo"});
+  CHECK(merge({left, {}}) == std::vector<std::string>{"T0@lo", "T1@lo"});
+  // A copy merges into the first kept copy that is in memory whenever
+  // it is, so the third merges into the first, in the same member, and
+  // the fourth into the second, outside every OVERLAY.
+  CHECK(merge({left, {}, left, right}) ==
+        std::vector<std::string>{"T0@lo", "T1@lo", "T0@lo", "T1@lo"});
+}

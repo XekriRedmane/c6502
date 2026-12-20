@@ -116,7 +116,7 @@ const char kUsage[] =
     "each of the optimizer's drivers, the passes of its first run in the\n"
     "order it ran them, one `<driver> <pass>` line each (src/pass_order.h).\n"
     "\n"
-    "game-run plays a script of zork, lode_runner, or ali_baba on the\n"
+    "game-run plays a script of zork, lode_runner, ali_baba, or ultima1 on the\n"
     "game's machine, the original or with --exe a linked C program, and\n"
     "writes each event and the machine's state at the end (src/sim/game_run.h).\n"
     "\n"

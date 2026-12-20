@@ -188,4 +188,39 @@ prodos::Volume ultima1_volume(const std::string& root);
 std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
                                                    std::vector<ultima1::KeyPress> keys);
 
+// A program file of the game, the output sections of
+// examples/ultima1/ultima1.ld that the C program's copy is written
+// from, and the section of the file's part at $D000, which may be
+// absent.
+struct Ultima1File {
+  std::string name;
+  std::vector<std::string> sections;
+  std::string over;
+};
+const std::vector<Ultima1File>& ultima1_files();
+
+// The C program's files, from `exe`, the link of every unit of
+// examples/ultima1 by ultima1.ld: `game` is the volume /U1 of
+// `original` with the program files replaced, `read_with` the part at
+// $D000 of each program file that has one, by its path, and `resident`
+// what lies at $D000 throughout, the runtime's helpers.
+struct Ultima1Port {
+  prodos::Volume game;
+  std::map<std::string, std::vector<ultima1::Placed>> read_with;
+  std::vector<ultima1::Placed> resident;
+};
+Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::ElfFile& exe);
+
+// Returns the C program ready to play `keys` from U1.SYSTEM, with
+// `player` in drive 2, and with U1.SYSTEM's part at $D000 and
+// `resident` in memory, as for the original.
+std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
+                                                  std::vector<ultima1::KeyPress> keys);
+
+// The parts of MLI calls that differ between the original and the C
+// program with the game's volume `game`: the program files of
+// ultima1_files(), and the save file, which examples/ultima1 writes
+// from its player block, whose address differs (engine_state.c).
+ultima1::Departures ultima1_departures(const prodos::Volume& game);
+
 }  // namespace c6502::sim::games

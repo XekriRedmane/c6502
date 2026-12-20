@@ -116,7 +116,7 @@ std::map<std::string, std::size_t> Events::counts() const {
   return out;
 }
 
-std::optional<std::size_t> first_difference(const Events& a, const Events& b) {
+std::optional<std::size_t> first_difference(const Events& a, const Events& b, const Departures& departures) {
   const std::size_t common = std::min(a.size(), b.size());
   for (std::size_t i = 0; i < common; ++i) {
     const Event& x = a.events[i];
@@ -126,8 +126,11 @@ std::optional<std::size_t> first_difference(const Events& a, const Events& b) {
     if (mx == a.mli.end()) continue;
     const prodos::Call& cx = mx->second.call;
     const prodos::Call& cy = b.mli.at(i).call;
-    if (cx.path != cy.path || cx.error != cy.error || cx.buffer != cy.buffer || cx.request != cy.request ||
-        cx.moved != cy.moved || mx->second.data != b.mli.at(i).data) {
+    if (cx.path != cy.path || cx.error != cy.error) return i;
+    const bool program = cx.number == prodos::kRead && departures.program_files.contains(cx.path);
+    const bool elsewhere = cx.number == prodos::kWrite && departures.written_from_elsewhere.contains(cx.path);
+    if (!elsewhere && cx.buffer != cy.buffer) return i;
+    if (!program && (cx.request != cy.request || cx.moved != cy.moved || mx->second.data != b.mli.at(i).data)) {
       return i;
     }
   }
@@ -146,10 +149,35 @@ Machine::Machine(Cpu cpu_in, prodos::Mli mli_in, std::vector<KeyPress> keys)
     hooks.emplace(addr, [this, addr = addr, routine = routine]() { rom(addr, routine); });
   }
   hooks.emplace(kMli, [this]() { mli_call(); });
+  // The write callback watches the pages' memory, which has no soft
+  // switches, so it only clears the marks of the bytes a program file
+  // put there.
+  cpu.set_io(kPages, kPagesEnd - 1, {}, [this](std::uint16_t addr, std::uint8_t) {
+    if (file_bytes_[addr - kPages] != 0) mark_file_bytes(addr, 1, false);
+  });
+}
+
+void Machine::mark_file_bytes(std::uint16_t address, std::size_t n, bool from_file) {
+  for (std::size_t i = 0; i < n; ++i) {
+    const auto at = static_cast<std::uint16_t>(address + i);
+    if (at < kPages || at >= kPagesEnd) continue;
+    std::uint8_t& mark = file_bytes_[at - kPages];
+    file_byte_count_ += static_cast<std::size_t>(from_file) - mark;
+    mark = from_file ? 1 : 0;
+  }
+}
+
+std::uint32_t Machine::pages_crc() {
+  if (file_byte_count_ == 0) return pages_crc_(cpu.memory);
+  std::string bytes(cpu.memory.begin() + kPages, cpu.memory.begin() + kPagesEnd);
+  for (std::size_t i = 0; i < bytes.size(); ++i) {
+    if (file_bytes_[i] != 0) bytes[i] = 0;
+  }
+  return cpu_run::crc32(bytes);
 }
 
 void Machine::record(std::uint32_t code, std::uint16_t pc, std::uint16_t arg) {
-  const std::uint32_t pages = display_set ? pages_crc_(cpu.memory) : 0;
+  const std::uint32_t pages = display_set ? pages_crc() : 0;
   events.events.push_back(Event{code, pages, arg, pc, cpu.cycles});
   if (on_event) on_event(cpu);
 }
@@ -163,12 +191,13 @@ void Machine::access(const game::SwitchAccess& sw, std::uint16_t pc) {
                              ", which the stand-in machine doesn't have");
   }
   if ((addr & 0xF0) == 0x50) display_set = true;
-  if (reads) record(std::uint32_t{addr} << 1, pc);
+  const unsigned page = addr & 0xF0;
+  const bool heard = !(page == 0x00 && unheard_kbd_reads.contains(pc));
+  if (reads && heard) record(std::uint32_t{addr} << 1, pc);
   if (writes) record(std::uint32_t{addr} << 1 | 1, pc);
   std::uint8_t& mem = cpu.memory[addr];
-  const unsigned page = addr & 0xF0;
   if (page == 0x00) {
-    if (reads) {
+    if (reads && heard) {
       if ((kbd_latch & 0x80) == 0 && keys_taken < keys_.size() && reads_since_key >= keys_[keys_taken].gap) {
         kbd_latch = keys_[keys_taken].key | 0x80;
       }
@@ -230,6 +259,9 @@ void Machine::mli_call() {
                                                  mem[static_cast<std::uint16_t>(at + 2)] << 8);
   MliRecord r;
   r.call = mli.call(mem, number, params);
+  if (number == prodos::kRead && r.call.error == prodos::kNoError) {
+    mark_file_bytes(r.call.buffer, r.call.moved, program_files.contains(r.call.path));
+  }
   if ((number == prodos::kRead || number == prodos::kWrite) && r.call.error == prodos::kNoError) {
     r.data = crc_of(mem, r.call.buffer, r.call.moved);
   }
@@ -237,6 +269,9 @@ void Machine::mli_call() {
   events.mli[events.size() - 1] = r;
   if (number == prodos::kRead && r.call.error == prodos::kNoError) {
     loads.push_back(Load{events.size() - 1, r.call.path, r.call.buffer, r.call.moved});
+    if (const auto it = read_with.find(r.call.path); it != read_with.end()) {
+      for (const Placed& p : it->second) std::copy(p.bytes.begin(), p.bytes.end(), mem.begin() + p.address);
+    }
   }
   cpu.a = r.call.error;
   cpu.p = static_cast<std::uint8_t>((cpu.p & ~0x83) | (cpu.a & 0x80) | (cpu.a == 0 ? 0x02 : 0x01));
@@ -385,6 +420,7 @@ void Machine::move() {
   const unsigned a2 = word(kA2);
   unsigned a4 = word(kA4);
   for (;;) {
+    mark_file_bytes(static_cast<std::uint16_t>(a4 + cpu.y), 1, false);
     mem[(a4 + cpu.y) & 0xFFFF] = mem[(a1 + cpu.y) & 0xFFFF];
     const bool last = a1 >= a2;
     a1 = (a1 + 1) & 0xFFFF;

@@ -4,19 +4,26 @@
 // disk image.
 #include <algorithm>
 #include <cstdint>
+#include <filesystem>
+#include <map>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
 #include "doctest.h"
+#include "game_case.h"
+#include "sim/game_machine.h"
 #include "sim/games.h"
 #include "sim/prodos.h"
 #include "sim/ultima1.h"
 
 namespace {
 
+namespace suite = c6502::suite;
 namespace games = c6502::sim::games;
+namespace elf = c6502::binutils::elf;
 namespace prodos = c6502::sim::prodos;
 namespace ultima1 = c6502::sim::ultima1;
 
@@ -128,6 +135,62 @@ std::unique_ptr<ultima1::Machine> play(const games::Ultima1Script& script) {
   const ultima1::End end = machine->run(script.max_cycles, games::ultima1_end(script.keys.size(), script.end));
   REQUIRE(ultima1::end_name(end) == ultima1::end_name(ultima1::End::kStop));
   return machine;
+}
+
+// The units of examples/ultima1, for suite::build_example.
+std::vector<std::string> port_units() {
+  std::vector<std::string> out;
+  for (const auto& entry : std::filesystem::directory_iterator(suite::repo_path("examples/ultima1"))) {
+    const std::filesystem::path& p = entry.path();
+    if (p.extension() == ".c") out.push_back(p.stem().string());
+    if (p.extension() == ".asm") out.push_back(p.filename().string());
+  }
+  std::sort(out.begin(), out.end());
+  return out;
+}
+
+const elf::ElfFile& port_exe() {
+  static const elf::ElfFile e = [] {
+    const suite::TempDir tmp;
+    const std::string path =
+        suite::build_example(tmp, "ultima1", port_units(), "ultima1.ld", suite::Helpers::kRuntimeLibrary);
+    return elf::read(suite::read_file(path), path);
+  }();
+  return e;
+}
+
+// Plays `script` on the original and on the C program, and checks that
+// the two make the same events, apart from the C program's departures,
+// and leave the same files on the player disk.
+void compare(const games::Ultima1Script& script) {
+  const prodos::Volume game = games::ultima1_volume(*games::env("ULTIMA1_DIR"));
+  const std::unique_ptr<ultima1::Machine> original = play(script);
+  const games::Ultima1Port port = games::ultima1_port(game, port_exe());
+  const std::unique_ptr<ultima1::Machine> ours =
+      games::ultima1_program(port, ultima1::blank_player_disk(), script.keys);
+  const ultima1::End end = ours->run(script.max_cycles, games::ultima1_end(script.keys.size(), script.end));
+  CHECK(ultima1::end_name(end) == ultima1::end_name(ultima1::End::kStop));
+  const ultima1::Events& a = original->events;
+  const ultima1::Events& b = ours->events;
+  std::optional<std::size_t> i = ultima1::first_difference(a, b, games::ultima1_departures(game));
+  if (!i && a.size() != b.size()) i = std::min(a.size(), b.size());
+  if (i) {
+    const std::map<std::int64_t, std::string> functions = c6502::sim::game::function_names(port_exe());
+    std::string lines = "the programs differ at event " + std::to_string(*i) + " of " + std::to_string(a.size());
+    for (std::size_t j = *i >= 3 ? *i - 3 : 0; j <= *i; ++j) {
+      if (j < a.size()) lines += "\n  original: " + a.describe(j);
+      if (j < b.size()) {
+        lines += "\n  program:  " + b.describe(j) + " in " + c6502::sim::game::routine_at(functions, b.events[j].pc);
+      }
+    }
+    FAIL(lines);
+  }
+  for (const prodos::File& file : original->mli.volume("U1.PLAYER").files) {
+    INFO("the player disk's " << file.name);
+    const prodos::File* same = ours->mli.volume("U1.PLAYER").find(file.name);
+    REQUIRE(same != nullptr);
+    CHECK(same->data == file.data);
+  }
 }
 
 }  // namespace
@@ -290,4 +353,8 @@ TEST_CASE("ultima1: original: a new character is saved and enters Britain" * doc
   CHECK(again->events.size() == machine->events.size());
   CHECK_FALSE(ultima1::first_difference(machine->events, again->events).has_value());
   CHECK(again->cpu.cycles == machine->cpu.cycles);
+}
+
+TEST_CASE("ultima1: program: a new character makes the original's events" * doctest::skip(kNoFiles)) {
+  compare(games::ultima1_script("new"));
 }

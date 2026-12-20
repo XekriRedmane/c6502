@@ -10,10 +10,13 @@ std::string build_example(const TempDir& tmp, std::string_view example, const st
   const std::string dir = "examples/" + std::string(example) + "/";
   std::vector<std::string> link{"c6502", "-T", repo_path(dir + std::string(script))};
   for (const std::string& unit : units) {
-    const std::string source = repo_path(dir + unit + ".c");
+    const bool assembly = unit.ends_with(".asm");
+    const std::string source = repo_path(dir + unit + (assembly ? "" : ".c"));
     if (!std::filesystem::exists(source)) continue;
-    const std::string obj = tmp.file(unit + ".o");
-    const auto o = compile_main({"c6502", source, "-c", "-O", "-o", obj});
+    const std::string obj = tmp.file(std::filesystem::path(unit).stem().string() + ".o");
+    std::vector<std::string> args{"c6502", source, "-c", "-o", obj};
+    if (!assembly) args.push_back("-O");
+    const auto o = compile_main(args);
     if (o.status != 0) throw std::runtime_error(unit + ": " + o.err());
     link.push_back(obj);
   }

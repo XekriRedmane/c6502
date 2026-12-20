@@ -1,5 +1,6 @@
 #include "sim/games.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cstdlib>
 #include <fstream>
@@ -7,6 +8,7 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "binutils/objcopy.h"
 #include "sim/harness.h"
 
 namespace c6502::sim::games {
@@ -513,8 +515,88 @@ std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, s
   const prodos::File* system = volume.find("U1.SYSTEM");
   if (system == nullptr) throw std::runtime_error("the volume /" + volume.name + " has no U1.SYSTEM");
   Cpu cpu = ultima1::entry_cpu(system->data);
-  return std::make_unique<ultima1::Machine>(std::move(cpu), ultima1::entry_mli(std::move(volume), std::move(player)),
-                                            std::move(keys));
+  auto machine = std::make_unique<ultima1::Machine>(
+      std::move(cpu), ultima1::entry_mli(std::move(volume), std::move(player)), std::move(keys));
+  // STUPH's SFX_THUD patches the BIT at $1C0D to read KBD, which does
+  // nothing, and examples/ultima1/stuph_machine.c leaves the read out.
+  machine->unheard_kbd_reads = {0x1C0D};
+  machine->program_files = ultima1_departures(game).program_files;
+  return machine;
+}
+
+const std::vector<Ultima1File>& ultima1_files() {
+  static const std::vector<Ultima1File> files = [] {
+    std::vector<Ultima1File> out = {
+        {"U1.SYSTEM", {".sys_entry", ".sys_header", ".launcher", ".page1", ".mlib"}, ".page1_over"},
+        {"U1.INTRO", {".intro_entry", ".intro"}, ".intro_over"},
+        {"MAKE.INDATA", {".mi_entry", ".mi_low", ".mi_art", ".mi_high"}, ".mi_over"},
+        {"STUPH",
+         {".font_bank", ".tile_bank", ".hgr_rows", ".plot_tables", ".code_stubs", ".int_handler", ".stuph"},
+         ".stuph_over"},
+        {"MI.U1", {".miu1_entry", ".quit_stub", ".engine", ".bootstrap"}, ".engine_over"},
+    };
+    for (const char* overlay : {"OUT", "TWN", "CAS", "DNG", "SPA", "GEN", "TM"}) {
+      std::string s = ".";
+      for (const char* c = overlay; *c != '\0'; ++c) s += static_cast<char>(std::tolower(static_cast<unsigned char>(*c)));
+      out.push_back({overlay, {s + "_entry", s}, s + "_over"});
+    }
+    return out;
+  }();
+  return files;
+}
+
+namespace {
+
+ultima1::Placed placed(const binutils::elf::ElfFile& exe, const std::vector<std::string>& sections) {
+  const binutils::objcopy::Binary b = binutils::objcopy::binary(exe, sections);
+  return ultima1::Placed{static_cast<std::uint16_t>(b.address), prodos::Bytes(b.bytes.begin(), b.bytes.end())};
+}
+
+bool has_section(const binutils::elf::ElfFile& exe, const std::string& name) {
+  for (const binutils::elf::SectionPtr& s : exe.sections) {
+    if (s->name == name && !s->data.empty()) return true;
+  }
+  return false;
+}
+
+}  // namespace
+
+Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::ElfFile& exe) {
+  Ultima1Port port;
+  port.game = original;
+  for (const Ultima1File& f : ultima1_files()) {
+    prodos::File* file = port.game.find(f.name);
+    if (file == nullptr) throw std::runtime_error("the volume /" + original.name + " has no " + f.name);
+    const ultima1::Placed p = placed(exe, f.sections);
+    file->aux = p.address;
+    file->data = p.bytes;
+    if (has_section(exe, f.over)) {
+      port.read_with["/" + port.game.name + "/" + f.name].push_back(placed(exe, {f.over}));
+    }
+  }
+  if (has_section(exe, ".rest")) port.resident.push_back(placed(exe, {".rest"}));
+  return port;
+}
+
+std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
+                                                  std::vector<ultima1::KeyPress> keys) {
+  std::unique_ptr<ultima1::Machine> machine = ultima1_original(port.game, std::move(player), std::move(keys));
+  machine->unheard_kbd_reads.clear();
+  machine->read_with = port.read_with;
+  std::vector<ultima1::Placed> now = port.resident;
+  const auto system = port.read_with.find("/" + port.game.name + "/U1.SYSTEM");
+  if (system != port.read_with.end()) now.insert(now.end(), system->second.begin(), system->second.end());
+  for (const ultima1::Placed& p : now) {
+    std::copy(p.bytes.begin(), p.bytes.end(), machine->cpu.memory.begin() + p.address);
+  }
+  return machine;
+}
+
+ultima1::Departures ultima1_departures(const prodos::Volume& game) {
+  ultima1::Departures out;
+  for (const Ultima1File& f : ultima1_files()) out.program_files.insert("/" + game.name + "/" + f.name);
+  out.written_from_elsewhere.insert("/U1.PLAYER/U1.VARS");
+  return out;
 }
 
 }  // namespace c6502::sim::games

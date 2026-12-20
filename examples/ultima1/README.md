@@ -10,15 +10,15 @@ title, the title-screen builder, the resident library STUPH, the
 resident engine MI.U1, and the seven mode overlays that load at `$8956`
 one at a time.
 
-It doesn't run yet. Nothing plays it, so each translation has been
-checked by review against the original and by linking the game. Five
-of the files are larger than the span of memory the original's fills,
-and the linker script puts what doesn't fit at `$D000`, where ProDOS
-sits. The size loop (`.claude/skills/port-size-loop/`) shrinks the C
-until nothing is left there. U1.INTRO and MAKE.INDATA are the
-exception to "nothing plays it": their translator ran both on a 6502
-simulator against the originals and compared the screens and
-soft-switch accesses.
+The C runs on the stand-in Apple II of `cpp/src/sim/ultima1.h`, which
+plays the same keys on the original and on the C and compares what
+each does (see "Playing it"). Five of the files are larger than the
+span of memory the original's fills, and the linker script puts what
+doesn't fit at `$D000`, where ProDOS sits. A real Apple II can't run
+the C until the size loop (`.claude/skills/port-size-loop/`) has shrunk
+it so that nothing is left there. The stand-in machine has no ProDOS in
+memory, and it puts each file's part at `$D000` when the MLI reads the
+file.
 
 The C is 0.3% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
@@ -95,6 +95,26 @@ runtime's helpers, is at `$D000` too and stays in memory throughout.
 | TWN, CAS, DNG, SPA, GEN, TM | `.twn_entry .twn`, and so on | |
 
 Neither the objects nor the linked game are checked in.
+
+## Playing it
+
+`c6502cpp game-run ultima1 SCRIPT` plays one of the scripts of
+`cpp/src/sim/games.cpp` on the original, with ULTIMA1_DIR set to the
+directory of https://github.com/XekriRedmane/ultima1_reveng, and
+`--exe obj/ultima1.elf` plays it on the C. Each writes the soft-switch
+accesses, Monitor calls, and MLI calls it made, and the test
+"ultima1: program: a new character makes the original's events" in
+`cpp/tests/test_ultima1_sim.cpp` builds the C and compares the two.
+The comparison leaves out what differs by one of the C's departures.
+
+- The program files' bytes, wherever a READ moves them, and in the
+  hi-res pages until the program writes over them. MAKE.INDATA shows
+  page 2 while its file's bytes are still there.
+- The read of KBD in STUPH's SFX_THUD, which the C leaves out
+  (`stuph_machine.c`). The original's read doesn't count toward the
+  reads of KBD after which a script's key arrives.
+- The buffer that U1.VARS is written from, the player block, whose
+  address differs (`engine_state.c`).
 
 ## Size
 

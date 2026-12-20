@@ -22,6 +22,11 @@
 
     - PATH_VARS, the second half of PATH_PLAYER's bytes (engine.h), has
       no name of its own, since nothing reads it on its own.
+    - The player block lies where the linker places it, and the
+      original's is at $7E6D. The save file U1.VARS is written from
+      the block, so its aux type, the address that a BLOAD with no
+      address loads it at, is the block's address. Both programs load
+      the save at GEN's GAME_VARS, so nothing reads the aux type.
 */
 #include "engine.h"
 

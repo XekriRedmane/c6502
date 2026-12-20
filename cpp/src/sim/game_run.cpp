@@ -315,17 +315,14 @@ void run_ali_baba(const Options& o, std::ostream& out) {
 }
 
 void run_ultima1(const Options& o, std::ostream& out) {
-  if (o.exe) {
-    throw std::runtime_error(
-        "the port's programs don't run together yet, since each link lays out the shared code's zero page itself "
-        "(brain/plans/ultima1-cycles.md)");
-  }
   const games::Ultima1Script& script = games::ultima1_script(o.script);
   std::vector<ultima1::KeyPress> keys = o.keys ? games::ultima1_keys(*o.keys) : script.keys;
   const std::size_t n_keys = keys.size();
+  const prodos::Volume volume = games::ultima1_volume(required_env("ULTIMA1_DIR"));
   const std::unique_ptr<ultima1::Machine> machine =
-      games::ultima1_original(games::ultima1_volume(required_env("ULTIMA1_DIR")), ultima1::blank_player_disk(),
-                              std::move(keys));
+      o.exe ? games::ultima1_program(games::ultima1_port(volume, read_exe(*o.exe)), ultima1::blank_player_disk(),
+                                     std::move(keys))
+            : games::ultima1_original(volume, ultima1::blank_player_disk(), std::move(keys));
   Recorder rec{{}, o.steps_after, o.steps, {}};
   ultima1::Machine& m = *machine;
   m.on_event = [&](const Cpu& cpu) { rec.event(m.events.size() - 1, cpu); };

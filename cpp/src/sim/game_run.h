@@ -15,8 +15,10 @@
 // default). The games' files come from ZORK_DSK, LODE_RUNNER_DIR,
 // ALI_BABA_DIR, and ULTIMA1_DIR.
 //
-// Ultima I runs only the original, with a blank player disk in drive 2,
-// and --exe is an error. --keys plays the keys KEYS, written as
+// Ultima I runs with a blank player disk in drive 2. With --exe, PATH is
+// the link of examples/ultima1 by ultima1.ld, whose files
+// `games::ultima1_port` writes, and the C program runs until the same
+// end as the original. --keys plays the keys KEYS, written as
 // `games::ultima1_keys` reads them, in place of the script's, and the run
 // ends at the script's count of KBD reads after the last key. --memory
 // writes the 64K of memory at the end to FILE. After the events, the

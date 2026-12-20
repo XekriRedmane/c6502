@@ -35,7 +35,13 @@
 // and an argument: A for COUT and TABV, and the error for an MLI call.
 // Until the program first touches a display switch, the events record 0
 // for the CRC, since the pages hold the programs that U1.SYSTEM and
-// MAKE.INDATA load there. An MLI call's event has a record of what it
+// MAKE.INDATA load there. After that, the CRC leaves out each byte of
+// the pages that a READ of one of `program_files` put there and the
+// program hasn't written since. MAKE.INDATA shows page 2 while it still
+// holds the file's bytes, which differ between the original's file and
+// the C program's. The machine learns of the program's writes to the
+// pages through the CPU's write callback, which no soft switch uses. An
+// MLI call's event has a record of what it
 // did (`prodos::Call`) and a CRC of the bytes a READ or WRITE moved.
 // Each event also records the program counter and the cycle count,
 // which differ between the two programs and only help find where a
@@ -47,7 +53,9 @@
 // gap counts from the start). The program takes a key by reading or
 // writing KBDSTRB, which clears bit 7. STUPH's RNG moves on with each
 // cursor flash, one for each KEY_GET, so the same reads give the same
-// random numbers. The Disk II's Q6 and Q7 switches in slot 6
+// random numbers. A read of KBD by an instruction at one of
+// `unheard_kbd_reads` records no event and doesn't count toward a key's
+// gap. The Disk II's Q6 and Q7 switches in slot 6
 // ($C0EC-$C0EF) end the run with an error, since only GEN's formatter,
 // which writes the disk's nibbles itself, touches them. The other
 // switches of the drive read 0 and do nothing, which is all STUPH
@@ -64,6 +72,7 @@
 #include <functional>
 #include <map>
 #include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -92,6 +101,9 @@ inline constexpr std::uint16_t kSysPath = 0x0280;
 inline constexpr std::uint16_t kEntry = 0x2000;
 inline constexpr std::uint8_t kGameUnit = 0x60;
 inline constexpr std::uint8_t kPlayerUnit = 0xE0;
+// Hi-res pages 1 and 2, whose CRC each event records.
+inline constexpr std::uint16_t kPages = 0x2000;
+inline constexpr std::uint16_t kPagesEnd = 0x6000;
 
 // Event codes, in place of a soft switch's address: a Monitor routine
 // is kRomEvent + its address, and an MLI call kMliEvent + its number.
@@ -128,11 +140,22 @@ struct Events {
   std::map<std::string, std::size_t> counts() const;
 };
 
+// The parts of MLI calls' records that differ between the original and
+// the C program by a departure of the C program, by the file's path.
+struct Departures {
+  // Files whose bytes differ. A READ's request, the count it moved, and
+  // the CRC of its bytes aren't compared.
+  std::set<std::string> program_files;
+  // Files written from a block whose address differs. A WRITE's buffer
+  // isn't compared.
+  std::set<std::string> written_from_elsewhere;
+};
+
 // Returns the index of the first event at which the two streams differ,
 // in the access, the pages, the argument, or an MLI call's record other
-// than its parameter block's address, or none when one is a prefix of
-// the other.
-std::optional<std::size_t> first_difference(const Events& a, const Events& b);
+// than its parameter block's address and the parts `departures` leaves
+// out, or none when one is a prefix of the other.
+std::optional<std::size_t> first_difference(const Events& a, const Events& b, const Departures& departures = {});
 
 struct KeyPress {
   int gap;
@@ -146,6 +169,12 @@ struct Load {
   std::string path;
   std::uint16_t address;
   std::uint16_t size;
+};
+
+// Bytes to put in memory at `address`.
+struct Placed {
+  std::uint16_t address = 0;
+  prodos::Bytes bytes;
 };
 
 enum class End { kCycles, kStop, kBrk };
@@ -167,6 +196,21 @@ class Machine {
   prodos::Mli mli;
   Events events;
   std::vector<Load> loads;
+  // The bytes the MLI puts in memory with each successful READ of a
+  // file, by the file's path ("/U1/OUT"). They hold the parts of the C
+  // program's files that lie at $D000-$FFEF, where a real Apple II has
+  // ProDOS, which no file on the volume can hold.
+  std::map<std::string, std::vector<Placed>> read_with;
+  // The addresses of instructions whose reads of KBD record no event
+  // and don't count toward a key's gap. They're reads the C program
+  // leaves out on purpose, so that the two programs' events, and the
+  // KBD reads at which each takes a key, can be compared.
+  std::set<std::uint16_t> unheard_kbd_reads;
+  // The paths of the program files ("/U1/MAKE.INDATA"). The pages' CRC
+  // leaves out each byte that a READ of one of them put in the pages,
+  // until the program writes the byte, since the original's files and
+  // the C program's hold different bytes there.
+  std::set<std::string> program_files;
   std::map<std::uint16_t, Hook> hooks;
   // The reads of KBD so far, and the keys of the script the program has
   // taken.
@@ -225,8 +269,15 @@ class Machine {
   void move();
   void wait();
 
+  void mark_file_bytes(std::uint16_t address, std::size_t n, bool from_file);
+  std::uint32_t pages_crc();
+
   std::vector<KeyPress> keys_;
-  game::PageCrc pages_crc_{0x2000, 0x6000};
+  game::PageCrc pages_crc_{kPages, kPagesEnd};
+  // For each byte of the pages, 1 while it holds what a READ of a
+  // program file put there, and the count of those bytes.
+  std::vector<std::uint8_t> file_bytes_ = std::vector<std::uint8_t>(kPagesEnd - kPages);
+  std::size_t file_byte_count_ = 0;
 };
 
 // Returns the memory and CPU as ProDOS leaves them when it runs the

@@ -884,17 +884,18 @@ void drop_unused_locals(LinkMetadata& merged, const Objects& objects) {
 }
 
 std::vector<std::string> init_lines(const std::vector<ZpObjectMeta>& objects,
-                                    const std::vector<std::string>& startup) {
+                                    const std::vector<std::string>& startup,
+                                    std::string_view function, bool always) {
   OrderedMap<std::string, std::vector<std::string>> stores;
   for (const ZpObjectMeta& z : objects) {
     for (std::size_t k = 0; k < z.init.size(); ++k) {
       stores[z.init[k]].push_back(k == 0 ? z.name : z.name + "+" + std::to_string(k));
     }
   }
-  if (stores.empty() && startup.empty()) {
+  if (stores.empty() && startup.empty() && !always) {
     return {};
   }
-  std::vector<std::string> lines{std::string(kZpInitFunction) + ":",
+  std::vector<std::string> lines{std::string(function) + ":",
                                  asm_emit::instr_line("SUBROUTINE"), ""};
   lines.insert(lines.end(), startup.begin(), startup.end());
   for (const bool zero : {true, false}) {

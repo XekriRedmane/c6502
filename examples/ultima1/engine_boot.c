@@ -29,13 +29,22 @@
     overlay_entry();
 }
 
+/* Sets the game's zero-page objects to their initial values, and hooks
+ * Reset to quit(). The routine sits in the engine, since the startup
+ * code fills its region. */
+[[c6502::section(".text.hook_reset")]] static void hook_reset(void)
+{
+    __init_game();
+    quit_vec = RESET_VEC;
+    RESET_VEC = (uint16_t)(uintptr_t)quit;
+    PWREDUP = (uint8_t)((uintptr_t)quit >> 8) ^ 0xA5;
+}
+
 [[noreturn, c6502::section(".bootstrap")]] void bootstrap(void)
 {
     __c6502_reset_stack();
     __c6502_sei();
-    quit_vec = RESET_VEC;
-    RESET_VEC = (uint16_t)(uintptr_t)quit;
-    PWREDUP = (uint8_t)((uintptr_t)quit >> 8) ^ 0xA5;
+    hook_reset();
     while (mlib_bload("STUPH") != 0) {
     }
     /* Each 128-byte half of a page of page 2 ends in 8 bytes that the

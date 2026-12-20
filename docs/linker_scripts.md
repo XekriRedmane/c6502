@@ -132,9 +132,9 @@ region's next free address is the highest that any member left.
 The program loads a member's sections by its own means, such as
 reading a file. A section in a member may still have a load address
 (`AT` or `AT>`), which places its bytes in the file that holds the
-member, but `__zp_init` neither copies a member's sections to where
-they run nor clears a member's `NOLOAD` section, since the member may
-not be in memory when the program starts.
+member, but `__zp_init` doesn't copy a member's sections to where
+they run, since the member may not be in memory when the program
+starts.
 
 GNU ld's `OVERLAY` has a different form, whose members are single
 output sections that start at one address. A program that keeps
@@ -183,15 +183,47 @@ merged one is.
 
 A zero-page global belongs to the members that every unit naming it
 lies in, and two globals of two members of one `OVERLAY` may have the
-same bytes. `__zp_init` writes no global of a member, and loading the
-member doesn't write zero page, so a global that `-O` promoted to zero
-page and that has an initial value goes back in the data of its own
-unit, which the member's file holds. A global that the source puts in
-zero page with `[[c6502::zeropage]]` stays there, and an initial value
-for one fails the link.
+same bytes.
+
+Loading a member's file sets neither its zero-page globals nor its
+`NOLOAD` sections, and `__zp_init` writes neither, since the member
+may not be in memory when the program starts. So for each member, the
+linker writes a routine named `__init_` and the member's name, such as
+`__init_town`, which stores the initial value of each zero-page global
+whose innermost member is that member, a global with no initializer
+taking zero, and clears the member's `NOLOAD` sections. The member's
+code declares the routine and calls it where the member starts, each
+time the program loads the member, so that the member starts with the
+values it would have if zero page were part of its file. A global of
+an outer member keeps its value while an inner member comes and goes.
+The routine clears memory through the first four bytes of `HARGS`, as
+`__zp_init` does, and changes A and Y.
+
+```c
+void __init_town(void);
+
+void town_entry(void)
+{
+    __init_town();
+    /* ... */
+}
+```
+
+The routine is in a section `.text.__init_town` of an object with the
+path of the first unit that names it, so a pattern for that unit's
+`.text.*` places it with the caller. A pattern that names the section,
+such as `town_main.o(.text.__init_town)` in an output section outside
+the `OVERLAY`, places it anywhere that's in memory whenever the member
+is. A member with nothing to set gets a routine only when some unit
+names it, and that routine is a lone `RTS`.
+
+A member with something to set fails the link when no unit names its
+routine, and two members of one name fail it, since their routines
+would have the same name.
 
 ```
-c6502: link error: zero-page object `count` has an initial value, and every unit that names it is in OVERLAY member `town`. Loading the member doesn't write zero page, and __zp_init doesn't write a member's objects, so nothing would give it that value. Assign it when the member starts, or move it out of zero page
+c6502: link error: OVERLAY member `town` has zero-page objects with initial values (`count`), which loading the member doesn't set, and no unit calls `__init_town`, the routine the linker writes to set them. Call it where the member starts
+c6502: link error: two OVERLAY members are named `town`, so their routines that set their initial values would both be `__init_town`
 ```
 
 `c6502cpp objcopy` writes the bytes of chosen output sections as a
@@ -378,7 +410,9 @@ assembly or C code that declares them `extern`.
 The boot code calls `__zp_init` before `main` (it initializes the
 zero-page globals). With a script, `__zp_init` also copies each
 section with `AT>` or `AT(...)` from its load address to its run
-address, and fills each `NOLOAD` section with zeros, so `.data` in
+address, and fills each `NOLOAD` section with zeros, leaving out the
+sections of `OVERLAY` members, which each member's `__init_` routine
+clears ("Overlays"), so `.data` in
 ROM and `.bss` in RAM hold the values C expects when `main` starts.
 The copy uses `DPTR` and the first four bytes of `HARGS`.
 

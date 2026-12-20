@@ -563,6 +563,7 @@ static bool save_player(void)
 
 [[noreturn, c6502::section(".entry")]] void gen_entry(void)
 {
+    __init_gen();
     mlib_quiet = 0xFF;
     title_redraw();
 }

@@ -33,4 +33,10 @@ extern const uint8_t MI_TITLE_STREAM[2633];
 /* Unpacks the logo into LOGO_BUF (makeindata_logo.c). */
 void mi_payload(void);
 
+/* Sets MAKE.INDATA's zero-page variables to their initial values, which
+ * the original's get when its file loads. The linker writes it for the
+ * OVERLAY member makeindata of ultima1.ld (docs/linker_scripts.md,
+ * "Overlays"), and mi_build() calls it first. */
+void __init_makeindata(void);
+
 #endif

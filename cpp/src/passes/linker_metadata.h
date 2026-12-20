@@ -23,6 +23,7 @@
 #include "passes/abi_selection.h"
 #include "passes/asm_context.h"
 #include "passes/slot_sharing.h"
+#include "passes/zp_globals.h"
 #include "passes/zp_link_metadata.h"
 #include "tac_ast.h"
 
@@ -169,12 +170,16 @@ void bind_extern_params(const LinkMetadata& merged, const std::vector<ExternMeta
 // of one of them.
 void drop_unused_locals(LinkMetadata& merged, const Objects& objects);
 
-// Returns the lines of the program's `__zp_init`: `startup`
+// Returns the lines of the function `function`, the program's
+// `__zp_init` or an `OVERLAY` member's `__init_` routine: `startup`
 // (link_layout's `startup_lines`), then the stores of every object's
 // initial bytes, each value loaded once, zero first. Empty when there's
-// nothing to store and no startup code.
+// nothing to store and no startup code, unless `always`, which gives a
+// function that only returns.
 std::vector<std::string> init_lines(const std::vector<ZpObjectMeta>& objects,
-                                    const std::vector<std::string>& startup = {});
+                                    const std::vector<std::string>& startup = {},
+                                    std::string_view function = kZpInitFunction,
+                                    bool always = false);
 
 // Returns the lines of a promoted object put back in the data segment,
 // with its initial bytes.

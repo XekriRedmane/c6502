@@ -146,6 +146,7 @@ void cas_death(void)
 
 [[noreturn, c6502::section(".entry")]] void cas_entry(void)
 {
+    __init_cas();
     ZP_PLR_Y = 9;
     ZP_PLR_X = 0;
     king_reject = 0;

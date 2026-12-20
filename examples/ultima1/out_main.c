@@ -43,6 +43,7 @@ static void resurrect(void);
  * is resurrected first. */
 [[noreturn, c6502::section(".entry")]] void out_entry(void)
 {
+    __init_out();
     ZP_PLR_X = player.out_x;
     ZP_PLR_Y = player.out_y;
     /* Double-buffering is back on, drawing first on page 2. */

@@ -156,8 +156,11 @@ std::optional<std::size_t> output_for(const link_script::Script& script, const s
                                       const std::string& section);
 
 // Returns the lines of `__zp_init` code that copy each relocated output
-// section of `script` to its run address and clear each NOLOAD one, or
-// none when there are none.
-std::vector<std::string> startup_lines(const link_script::Script& script);
+// section of `script` outside every `OVERLAY` to its run address and
+// clear each NOLOAD one, or none when there are none. With `member`,
+// returns instead the lines that clear each NOLOAD section whose
+// innermost member is `member`, for the member's `__init_` routine.
+std::vector<std::string> startup_lines(const link_script::Script& script,
+                                       const link_script::MemberRef* member = nullptr);
 
 }  // namespace c6502::passes::link_layout

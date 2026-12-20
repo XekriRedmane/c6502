@@ -16,6 +16,7 @@
 #include "doctest.h"
 #include "errors.h"
 #include "passes/link_script.h"
+#include "sim_case.h"
 
 namespace {
 
@@ -40,7 +41,9 @@ std::string parse_error(const std::string& text) {
 // A program in three units. main.o holds `shared`, which the members
 // call, and `main_work`, which no member calls. left.o and right.o each
 // hold a function with zero-page locals and a zero-page counter, and
-// the script makes them two members of one OVERLAY.
+// the script makes them two members of one OVERLAY. Each function
+// starts its member, so it calls the member's `__init_` routine, which
+// sets the counter to 0.
 const std::string kMain = R"(#include <stdint.h>
 volatile uint8_t port;
 void shared(uint8_t v) { port = v; }
@@ -50,15 +53,38 @@ int main(void) { main_work(); return 0; }
 
 const std::string kLeft = R"(#include <stdint.h>
 void shared(uint8_t v);
+void __init_left(void);
 [[c6502::zeropage]] uint8_t lcount;
-void left_work(void) { for (uint16_t i = 0; i < 1000; ++i) { shared((uint8_t)(i >> 2)); ++lcount; } }
+void left_work(void) {
+    __init_left();
+    for (uint16_t i = 0; i < 1000; ++i) { shared((uint8_t)(i >> 2)); ++lcount; }
+}
 )";
 
 const std::string kRight = R"(#include <stdint.h>
 void shared(uint8_t v);
+void __init_right(void);
 [[c6502::zeropage]] uint8_t rcount;
-void right_work(void) { for (uint16_t i = 0; i < 1000; ++i) { shared((uint8_t)(i >> 1)); ++rcount; } }
+void right_work(void) {
+    __init_right();
+    for (uint16_t i = 0; i < 1000; ++i) { shared((uint8_t)(i >> 1)); ++rcount; }
+}
 )";
+
+// Returns `source` without its calls of `__init_` routines, for a link
+// without an OVERLAY, which has no members and so no routines.
+std::string without_init_calls(const std::string& source) {
+  std::string out;
+  std::size_t at = 0;
+  while (at < source.size()) {
+    std::size_t end = source.find('\n', at);
+    end = end == std::string::npos ? source.size() : end + 1;
+    const std::string line = source.substr(at, end - at);
+    if (line.find("__init_") == std::string::npos) out += line;
+    at = end;
+  }
+  return out;
+}
 
 const std::string kAll = "(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)";
 
@@ -243,7 +269,8 @@ TEST_CASE("two members share zero page, and a member keeps off the bytes of code
   const suite::TempDir tmp;
   const Linked over = link_three(tmp, overlay_script());
   REQUIRE_MESSAGE(over.status == 0, over.err);
-  const Linked flat = link_three(tmp, flat_script());
+  const Linked flat = link_three(tmp, flat_script(), kMain, without_init_calls(kLeft),
+                                 without_init_calls(kRight));
   REQUIRE_MESSAGE(flat.status == 0, flat.err);
   // The members' locals and counters share bytes, which the units'
   // counters can't without the OVERLAY.
@@ -261,37 +288,133 @@ TEST_CASE("two members share zero page, and a member keeps off the bytes of code
       share_a_byte(bytes_of(over, "__local_main_work"), bytes_of(over, "__local_right_work")));
 }
 
-TEST_CASE("a member's zero-page object with an initial value goes in its unit or is an error") {
+TEST_CASE("a member whose zero-page objects have initial values has to call its routine") {
   const suite::TempDir tmp;
-  // -O promotes `level` to zero page, which nothing would set to 5 when
-  // the member loads, so the linker puts it back in left.o's data, in
-  // the member. Without the OVERLAY it stays in zero page.
-  const std::string promoted = R"(#include <stdint.h>
+  // -O promotes `level` to zero page, where loading the member doesn't
+  // set it to 5, and nothing calls `__init_left`, which would.
+  const std::string uncalled = R"(#include <stdint.h>
 void shared(uint8_t v);
 uint8_t level = 5;
 void left_work(void) { for (uint16_t i = 0; i < 1000; ++i) { shared(level); ++level; } }
 )";
-  const Linked over = link_three(tmp, overlay_script(), kMain, promoted);
-  REQUIRE_MESSAGE(over.status == 0, over.err);
-  CHECK(over.symbols.at("level") >= over.symbols.at("__left_start"));
-  CHECK(over.symbols.at("level") < over.symbols.at("__left_end"));
-  const Linked flat = link_three(tmp, flat_script(), kMain, promoted);
-  REQUIRE_MESSAGE(flat.status == 0, flat.err);
-  CHECK(flat.symbols.at("level") < 0x100);
-  // An object the source puts in zero page has to stay there.
-  const std::string declared = R"(#include <stdint.h>
-void shared(uint8_t v);
-[[c6502::zeropage]] uint8_t lcount = 3;
-void left_work(void) { for (uint16_t i = 0; i < 1000; ++i) { shared((uint8_t)(i >> 2)); ++lcount; } }
-)";
-  const Linked error = link_three(tmp, overlay_script(), kMain, declared);
+  const Linked error = link_three(tmp, overlay_script(), kMain, uncalled);
   CHECK(error.status == 1);
   CHECK(suite::contains(
       error.err,
-      "link error: zero-page object `lcount` has an initial value, and every unit that names it "
-      "is in OVERLAY member `left`. Loading the member doesn't write zero page, and __zp_init "
-      "doesn't write a member's objects, so nothing would give it that value. Assign it when "
-      "the member starts, or move it out of zero page"));
+      "link error: OVERLAY member `left` has zero-page objects with initial values (`level`), "
+      "which loading the member doesn't set, and no unit calls `__init_left`, the routine the "
+      "linker writes to set them. Call it where the member starts"));
+  // With the call, `level` stays in zero page, and the routine goes in
+  // the member with left.o's code.
+  const std::string called = R"(#include <stdint.h>
+void shared(uint8_t v);
+void __init_left(void);
+uint8_t level = 5;
+void left_work(void) {
+    __init_left();
+    for (uint16_t i = 0; i < 1000; ++i) { shared(level); ++level; }
+}
+)";
+  const Linked over = link_three(tmp, overlay_script(), kMain, called);
+  REQUIRE_MESSAGE(over.status == 0, over.err);
+  CHECK(over.symbols.at("level") < 0x100);
+  CHECK(over.symbols.at("__init_left") >= over.symbols.at("__left_start"));
+  CHECK(over.symbols.at("__init_left") < over.symbols.at("__left_end"));
+  // Two members of one name would have routines of one name.
+  const std::string twice =
+      kMemory + "SECTIONS\n{\n    .main : { main.o" + kAll + " } > ram\n" +
+      "    OVERLAY\n    {\n        left { .left : { left.o" + kAll + " } > ovl }\n" +
+      "        right { .right : { right.o" + kAll + " } > ovl }\n    }\n" +
+      "    OVERLAY\n    {\n        left { .other : { *(.other) } > ovl }\n" +
+      "        spare { .spare : { *(.spare) } > ovl }\n    }\n" +
+      "    .rest : { *" + kAll + " } > ram\n}\n";
+  const Linked named_twice = link_three(tmp, twice);
+  CHECK(named_twice.status == 1);
+  CHECK(suite::contains(named_twice.err,
+                        "link error: two OVERLAY members are named `left`, so their routines "
+                        "that set their initial values would both be `__init_left`"));
+}
+
+TEST_CASE("each member starts with its own initial values in the bytes it shares") {
+  // left.o and right.o are members of one OVERLAY, in two regions, so
+  // that the simulator holds both and main can enter each at the
+  // address of its `.entry` section, as a program enters a member it
+  // has just loaded, by an address the linker doesn't follow. `lval` and
+  // `rval` share a zero-page byte, and right.o's `rbuf` is in a NOLOAD
+  // section of its member. Each entry calls its member's routine, so
+  // `lval` is 5 and `rval` 40 again on every entry after the other
+  // member wrote their byte, and `rbuf` is all zero.
+  const std::string main = R"(#include <stdint.h>
+volatile uint8_t port;
+void shared(uint8_t v) { port = v; }
+[[c6502::zp_abi, c6502::address(0x2000)]] uint8_t left_at(void);
+[[c6502::zp_abi, c6502::address(0x3000)]] uint8_t right_at(void);
+int main(void) {
+    uint8_t a = left_at();
+    uint8_t b = right_at();
+    uint8_t c = left_at();
+    uint8_t d = right_at();
+    return (a == 6) | (b == 45) << 1 | (c == 6) << 2 | (d == 45) << 3;
+}
+)";
+  const std::string left = R"(#include <stdint.h>
+void __init_left(void);
+[[c6502::zeropage]] uint8_t lval = 5;
+[[c6502::section(".entry")]] uint8_t left_entry(void) {
+    __init_left();
+    lval += 1;
+    return lval;
+}
+)";
+  const std::string right = R"(#include <stdint.h>
+void __init_right(void);
+[[c6502::zeropage]] uint8_t rval = 40;
+uint8_t rbuf[4];
+[[c6502::section(".entry")]] uint8_t right_entry(void) {
+    __init_right();
+    rval += 2;
+    rbuf[1] += 3;
+    return rval + rbuf[1];
+}
+)";
+  const std::string script = R"(
+MEMORY
+{
+    ram (rwx) : ORIGIN = 0x0800, LENGTH = 0x1000
+    lo (rwx) : ORIGIN = 0x2000, LENGTH = 0x0800
+    hi (rwx) : ORIGIN = 0x3000, LENGTH = 0x0800
+}
+SECTIONS
+{
+    .main : { main.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*) } > ram
+    OVERLAY
+    {
+        left
+        {
+            .left_entry 0x2000 : { left.o(.entry) } > lo
+            .left : { left.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*) } > lo
+        }
+        right
+        {
+            .right_entry 0x3000 : { right.o(.entry) } > hi
+            .right : { right.o(.text .text.* .rodata .rodata.* .data .data.*) } > hi
+            .right_bss (NOLOAD) : { right.o(.bss .bss.*) } > hi
+        }
+    }
+    .rest : { *(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*) } > ram
+}
+)";
+  const suite::TempDir tmp;
+  const Linked l = link_three(tmp, script, main, left, right);
+  REQUIRE_MESSAGE(l.status == 0, l.err);
+  CHECK(l.symbols.at("lval") == l.symbols.at("rval"));
+  c6502::sim::Simulation sim = suite::build_linked_sim(l.exe_path);
+  // The bytes of `rbuf` hold something other than zero when the program
+  // starts, as they would after another program ran there.
+  for (std::int64_t i = 0; i < 4; ++i) {
+    sim.cpu.memory[static_cast<std::size_t>(l.symbols.at("rbuf") + i)] = 0xA5;
+  }
+  CHECK(sim.run().return_int() == 15);
 }
 
 TEST_CASE("objcopy writes chosen sections from their load addresses") {

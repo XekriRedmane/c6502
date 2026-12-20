@@ -19,6 +19,12 @@ namespace c6502::passes {
 // unit's zero-page objects, which the boot code calls before `main`.
 inline constexpr const char* kZpInitFunction = "__zp_init";
 
+// The start of the name of the routine that the linker writes for each
+// `OVERLAY` member, followed by the member's name, which sets the
+// member's zero-page objects to their initial values and clears its
+// NOLOAD sections. The member's code calls it where the member starts.
+inline constexpr const char* kMemberInitPrefix = "__init_";
+
 // Each 6502 helper's HARGS footprint in bytes, counting the helpers it
 // calls.
 using HelperFootprints = std::map<std::string, asdl::Int, std::less<>>;

@@ -69,7 +69,10 @@ memory to the top do.
 `startup_lines` is code for `__zp_init`, which the boot code calls
 before `main`. It copies each `AT>` section from its load address to
 its run address and clears each `NOLOAD` section, using `DPTR` and the
-first four bytes of `HARGS`, which hold nothing yet then.
+first four bytes of `HARGS`, which hold nothing yet then. Given an
+`OVERLAY` member, it's code for the member's `__init_` routine that
+clears the member's own `NOLOAD` sections, with `HARGS`, which is
+caller-saved at the routine's call.
 
 The script's file patterns match an input's name after its last `/` or
 `\` with `fnmatch::fnmatchcase` (src/fnmatch.h), and so do its section
@@ -778,7 +781,8 @@ std::optional<std::size_t> output_for(const link_script::Script& script, const s
   return std::nullopt;
 }
 
-std::vector<std::string> startup_lines(const link_script::Script& script) {
+std::vector<std::string> startup_lines(const link_script::Script& script,
+                                       const link_script::MemberRef* member) {
   using asm_emit::instr_line;
   std::vector<std::string> out;
   const auto add = [&](std::initializer_list<std::string> lines) {
@@ -787,8 +791,12 @@ std::vector<std::string> startup_lines(const link_script::Script& script) {
   const auto secs = script.output_sections();
   for (std::size_t k = 0; k < secs.size(); ++k) {
     const link_script::OutputSection& sec = *secs[k];
-    const bool relocated = sec.at.has_value() || sec.load_region.has_value();
-    if (!(relocated || sec.noload) || !sec.residence.empty()) continue;
+    const bool relocated = member == nullptr && (sec.at.has_value() || sec.load_region.has_value());
+    if (!(relocated || sec.noload)) continue;
+    if (member == nullptr ? !sec.residence.empty()
+                          : sec.residence.empty() || sec.residence.back() != *member) {
+      continue;
+    }
     const std::string s = section_symbol(sec.name);
     const std::string size = size_symbol(s);
     const std::string n = std::to_string(k);

@@ -361,6 +361,7 @@ static void load_at(const char *path, void *addr)
  * town. */
 [[noreturn, c6502::section(".entry")]] void twn_entry(void)
 {
+    __init_twn();
     ZP_PLR_Y = 17;
     ZP_PLR_X = 19;
     if (player.sex != 0) {

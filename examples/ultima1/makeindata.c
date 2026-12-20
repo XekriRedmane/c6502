@@ -209,6 +209,7 @@ static void mi_fizzle(void) {
  * of the file describes, and then waits ten times for 32,896 passes of
  * a loop, stopping early when a key is down. */
 [[c6502::section(".entry")]] void mi_build(void) {
+    __init_makeindata();
     mi_page_copy(ART_BASE, MI_ART_IMAGE, sizeof MI_ART_IMAGE);
     mi_decomp(MI_TITLE_STREAM);
     mi_payload();

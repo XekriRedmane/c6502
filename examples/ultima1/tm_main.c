@@ -66,6 +66,7 @@ static void turn_end(void)
 
 [[noreturn, c6502::section(".entry")]] void tm_entry(void)
 {
+    __init_tm();
     player.gem_hp = 1000;
     player.cur_mon = MONDAIN_IDLE;
     place_shape(ALL_ACTORS, false);

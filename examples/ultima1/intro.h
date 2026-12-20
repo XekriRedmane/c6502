@@ -188,4 +188,10 @@ void gate_glint(void);
 void bird_reset(void);
 void banner_gate(void);
 
+/* Sets U1.INTRO's zero-page variables to their initial values, which
+ * the original's get when its file loads. The linker writes it for the
+ * OVERLAY member intro of ultima1.ld (docs/linker_scripts.md,
+ * "Overlays"), and intro_cold() calls it first. */
+void __init_intro(void);
+
 #endif

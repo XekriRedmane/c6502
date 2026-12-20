@@ -49,6 +49,14 @@
 
     STUPH, TWN, CAS, DNG, SPA, GEN, and TM fit their regions.
 
+    Each member that sets zero page or has a NOLOAD section calls the
+    routine that the linker writes for it, `__init_` and the member's
+    name, where the member starts (docs/linker_scripts.md, "Overlays").
+    The routines of game and of GEN go in engine, which has room for
+    them. Game's routine and hook_reset(), which calls it, would put
+    the startup code past the end of boot, and GEN's routine would put
+    GEN 27 bytes past the end of gen.
+
     The runtime's helpers, __zp_init, and __spill go in over after every
     member's part, in .rest. __zp_init exists because .mlib has a load
     address, and nothing calls it, since the launcher copies the file
@@ -165,7 +173,8 @@ SECTIONS
                 engine_state.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
                 engine_strings.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
                 engine_text.o(.text .text.* .rodata .rodata.* .data .data.* .bss .bss.*)
-                engine_boot.o(.rodata .rodata.*)
+                engine_boot.o(.rodata .rodata.* .text.hook_reset .text.__init_game)
+                gen_main.o(.text.__init_gen)
             } > engine
             .engine_over : { engine_modes.o(.rodata .rodata.*) } > over
 

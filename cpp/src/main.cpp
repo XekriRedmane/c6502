@@ -68,7 +68,7 @@ const char kUsage[] =
     "       c6502cpp pass-order\n"
     "       c6502cpp game-run <game> <script> [--exe <path>] [--events <n>] [--ld <path>]\n"
     "                         [--steps-after <event> --steps <n>] [-o <file>]\n"
-    "                         [--keys <keys>] [--memory <file>]\n"
+    "                         [--keys <keys>] [--memory <file>] [--profile <file>]\n"
     "       c6502cpp fuzz <generator> [--start <n>] [--count <n>] [--out <dir>] [-j <n>]\n"
     "                     [--verbose]\n"
     "       c6502cpp fuzz programs <generator> [--start <n>] [--count <n>] --out <dir>\n"

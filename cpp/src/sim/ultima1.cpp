@@ -1,5 +1,6 @@
 #include "sim/ultima1.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <stdexcept>
 #include <string_view>
@@ -149,12 +150,31 @@ Machine::Machine(Cpu cpu_in, prodos::Mli mli_in, std::vector<KeyPress> keys)
     hooks.emplace(addr, [this, addr = addr, routine = routine]() { rom(addr, routine); });
   }
   hooks.emplace(kMli, [this]() { mli_call(); });
+  for (const auto& [addr, routine] : routines) own("ROM", addr, 1);
+  own("MLI", kMli, 1);
   // The write callback watches the pages' memory, which has no soft
   // switches, so it only clears the marks of the bytes a program file
   // put there.
   cpu.set_io(kPages, kPagesEnd - 1, {}, [this](std::uint16_t addr, std::uint8_t) {
     if (file_bytes_[addr - kPages] != 0) mark_file_bytes(addr, 1, false);
   });
+}
+
+void Machine::own(const std::string& name, std::uint16_t address, std::size_t n) {
+  auto it = std::find(owners.begin(), owners.end(), name);
+  if (it == owners.end()) it = owners.insert(owners.end(), name);
+  const auto index = static_cast<std::size_t>(it - owners.begin());
+  const auto set = [&](std::uint16_t at, std::size_t count, std::uint16_t shift) {
+    for (std::size_t i = 0; i < count; ++i) {
+      const auto a = static_cast<std::uint16_t>(at + i);
+      owner_[a] = index;
+      owner_shift_[a] = shift;
+    }
+  };
+  set(address, n, 0);
+  for (const Copy& c : copies) {
+    if (c.file == name) set(c.address, c.n, static_cast<std::uint16_t>(c.source - c.address));
+  }
 }
 
 void Machine::mark_file_bytes(std::uint16_t address, std::size_t n, bool from_file) {
@@ -269,8 +289,13 @@ void Machine::mli_call() {
   events.mli[events.size() - 1] = r;
   if (number == prodos::kRead && r.call.error == prodos::kNoError) {
     loads.push_back(Load{events.size() - 1, r.call.path, r.call.buffer, r.call.moved});
+    const std::string name = r.call.path.substr(r.call.path.rfind('/') + 1);
+    if (program_files.contains(r.call.path)) own(name, r.call.buffer, r.call.moved);
     if (const auto it = read_with.find(r.call.path); it != read_with.end()) {
-      for (const Placed& p : it->second) std::copy(p.bytes.begin(), p.bytes.end(), mem.begin() + p.address);
+      for (const Placed& p : it->second) {
+        std::copy(p.bytes.begin(), p.bytes.end(), mem.begin() + p.address);
+        own(name, p.address, p.bytes.size());
+      }
     }
   }
   cpu.a = r.call.error;
@@ -449,10 +474,18 @@ End Machine::run(std::uint64_t max_cycles, const std::function<bool(const Machin
     n_events = events.size();
     return stop(*this);
   };
+  const auto count = [this](std::uint16_t pc, std::uint64_t before) {
+    if (!profiling) return;
+    std::vector<std::uint64_t>& cycles = profile[owner_[pc]];
+    if (cycles.empty()) cycles.resize(0x10000);
+    cycles[static_cast<std::uint16_t>(pc + owner_shift_[pc])] += cpu.cycles - before;
+  };
   while (cpu.cycles < max_cycles) {
     const std::uint16_t pc = cpu.pc;
+    const std::uint64_t before = cpu.cycles;
     if (const auto it = hooks.find(pc); it != hooks.end()) {
       it->second();
+      count(pc, before);
       if (stopped()) return End::kStop;
       continue;
     }
@@ -462,6 +495,7 @@ End Machine::run(std::uint64_t max_cycles, const std::function<bool(const Machin
     if (const std::optional<game::SwitchAccess> sw = game::soft_switch_access(cpu)) access(*sw, pc);
     cpu.step();
     ++instructions;
+    count(pc, before);
     if (after_step) after_step(cpu, op);
     if (stopped()) return End::kStop;
   }

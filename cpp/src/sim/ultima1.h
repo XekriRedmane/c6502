@@ -235,6 +235,31 @@ class Machine {
   // Called after each instruction `run` executes, with the opcode it
   // executed.
   std::function<void(const Cpu&, std::uint8_t)> after_step;
+  // When set, `run` adds the cycles of each instruction, and of each
+  // hook, to `profile`, by the owner of the instruction's address and
+  // the address, or for a copy (`copies`) the address in its source.
+  bool profiling = false;
+  // The owners' names, by index. An address's owner is the name given
+  // to `own` for it last, or "-" (index 0) when it has none. The machine
+  // owns its hooks' addresses as "ROM" and "MLI", and a READ of one of
+  // `program_files` owns the bytes it moves, and the file's
+  // `read_with`, by the file's name ("MAKE.INDATA").
+  std::vector<std::string> owners{"-"};
+  // The cycles by owner index and then address. An owner that no
+  // instruction ran in has no vector.
+  std::map<std::size_t, std::vector<std::uint64_t>> profile;
+  // Code that a program file copies before it runs it: the `n` bytes
+  // that the file `file` puts at `source` run at `address`.
+  struct Copy {
+    std::string file;
+    std::uint16_t address;
+    std::uint16_t source;
+    std::size_t n;
+  };
+  std::vector<Copy> copies;
+  // Makes `name` the owner of the `n` bytes from `address`, and of
+  // the addresses its `copies` run at.
+  void own(const std::string& name, std::uint16_t address, std::size_t n);
 
   const std::vector<KeyPress>& keys() const { return keys_; }
 
@@ -278,6 +303,10 @@ class Machine {
   // program file put there, and the count of those bytes.
   std::vector<std::uint8_t> file_bytes_ = std::vector<std::uint8_t>(kPagesEnd - kPages);
   std::size_t file_byte_count_ = 0;
+  // Each address's owner, an index into `owners`, and what to add to the
+  // address for the profile's address.
+  std::vector<std::size_t> owner_ = std::vector<std::size_t>(0x10000);
+  std::vector<std::uint16_t> owner_shift_ = std::vector<std::uint16_t>(0x10000);
 };
 
 // Returns the memory and CPU as ProDOS leaves them when it runs the

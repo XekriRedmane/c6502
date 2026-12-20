@@ -509,18 +509,39 @@ prodos::Volume ultima1_volume(const std::string& root) {
   return prodos::read_volume(read_bytes(root + "/" + std::string(kUltima1Disk)));
 }
 
-std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
-                                                   std::vector<ultima1::KeyPress> keys) {
+namespace {
+
+// Returns the machine with U1.SYSTEM of `game` at its entry, and the
+// code the program copies before it runs it, `copies`.
+std::unique_ptr<ultima1::Machine> ultima1_machine(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                  std::vector<ultima1::KeyPress> keys,
+                                                  std::vector<ultima1::Machine::Copy> copies) {
   prodos::Volume volume = game;
   const prodos::File* system = volume.find("U1.SYSTEM");
   if (system == nullptr) throw std::runtime_error("the volume /" + volume.name + " has no U1.SYSTEM");
   Cpu cpu = ultima1::entry_cpu(system->data);
+  const std::size_t system_size = system->data.size();
   auto machine = std::make_unique<ultima1::Machine>(
       std::move(cpu), ultima1::entry_mli(std::move(volume), std::move(player)), std::move(keys));
+  machine->program_files = ultima1_departures(game).program_files;
+  machine->copies = std::move(copies);
+  machine->own("U1.SYSTEM", ultima1::kEntry, system_size);
+  return machine;
+}
+
+}  // namespace
+
+std::unique_ptr<ultima1::Machine> ultima1_original(const prodos::Volume& game, std::optional<prodos::Volume> player,
+                                                   std::vector<ultima1::KeyPress> keys) {
+  // U1.SYSTEM copies its page-one helpers and the file library, and
+  // MAKE.INDATA its 8 pages at $2000, which hold the logo's unpacker.
+  auto machine = ultima1_machine(game, std::move(player), std::move(keys),
+                                 {{"U1.SYSTEM", 0x0100, 0x2223, 0x2292 - 0x2223},
+                                  {"U1.SYSTEM", 0xB700, 0x2292, 0x2692 - 0x2292},
+                                  {"MAKE.INDATA", 0x8700, 0x2000, 0x800}});
   // STUPH's SFX_THUD patches the BIT at $1C0D to read KBD, which does
   // nothing, and examples/ultima1/stuph_machine.c leaves the read out.
   machine->unheard_kbd_reads = {0x1C0D};
-  machine->program_files = ultima1_departures(game).program_files;
   return machine;
 }
 
@@ -573,6 +594,11 @@ Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::El
     if (has_section(exe, f.over)) {
       port.read_with["/" + port.game.name + "/" + f.name].push_back(placed(exe, {f.over}));
     }
+    for (const binutils::elf::SectionPtr& s : exe.sections) {
+      if (std::find(f.sections.begin(), f.sections.end(), s->name) == f.sections.end() || s->size() == 0) continue;
+      const auto at = static_cast<std::uint16_t>(s->addr);
+      port.copies.push_back({f.name, at, at, static_cast<std::size_t>(s->size())});
+    }
   }
   if (has_section(exe, ".rest")) port.resident.push_back(placed(exe, {".rest"}));
   return port;
@@ -580,14 +606,16 @@ Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::El
 
 std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
                                                   std::vector<ultima1::KeyPress> keys) {
-  std::unique_ptr<ultima1::Machine> machine = ultima1_original(port.game, std::move(player), std::move(keys));
-  machine->unheard_kbd_reads.clear();
+  std::unique_ptr<ultima1::Machine> machine = ultima1_machine(port.game, std::move(player), std::move(keys), port.copies);
   machine->read_with = port.read_with;
-  std::vector<ultima1::Placed> now = port.resident;
-  const auto system = port.read_with.find("/" + port.game.name + "/U1.SYSTEM");
-  if (system != port.read_with.end()) now.insert(now.end(), system->second.begin(), system->second.end());
-  for (const ultima1::Placed& p : now) {
+  const auto place = [&machine](const ultima1::Placed& p, const std::string& owner) {
     std::copy(p.bytes.begin(), p.bytes.end(), machine->cpu.memory.begin() + p.address);
+    machine->own(owner, p.address, p.bytes.size());
+  };
+  for (const ultima1::Placed& p : port.resident) place(p, "runtime");
+  const auto system = port.read_with.find("/" + port.game.name + "/U1.SYSTEM");
+  if (system != port.read_with.end()) {
+    for (const ultima1::Placed& p : system->second) place(p, "U1.SYSTEM");
   }
   return machine;
 }

@@ -203,17 +203,21 @@ const std::vector<Ultima1File>& ultima1_files();
 // examples/ultima1 by ultima1.ld: `game` is the volume /U1 of
 // `original` with the program files replaced, `read_with` the part at
 // $D000 of each program file that has one, by its path, and `resident`
-// what lies at $D000 throughout, the runtime's helpers.
+// what lies at $D000 throughout, the runtime's helpers. `copies` gives
+// each file's output sections at the addresses they run at, which
+// differ from where the file puts them for those the program copies.
 struct Ultima1Port {
   prodos::Volume game;
   std::map<std::string, std::vector<ultima1::Placed>> read_with;
   std::vector<ultima1::Placed> resident;
+  std::vector<ultima1::Machine::Copy> copies;
 };
 Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::ElfFile& exe);
 
 // Returns the C program ready to play `keys` from U1.SYSTEM, with
 // `player` in drive 2, and with U1.SYSTEM's part at $D000 and
-// `resident` in memory, as for the original.
+// `resident` in memory, as for the original. The machine's owner of
+// `resident` is "runtime".
 std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
                                                   std::vector<ultima1::KeyPress> keys);
 

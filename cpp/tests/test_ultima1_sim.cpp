@@ -129,9 +129,10 @@ bool in_order(const std::vector<std::string>& paths, const std::vector<std::stri
   return true;
 }
 
-std::unique_ptr<ultima1::Machine> play(const games::Ultima1Script& script) {
+std::unique_ptr<ultima1::Machine> play(const games::Ultima1Script& script, bool profiling = false) {
   std::unique_ptr<ultima1::Machine> machine = games::ultima1_original(
       games::ultima1_volume(*games::env("ULTIMA1_DIR")), ultima1::blank_player_disk(), script.keys);
+  machine->profiling = profiling;
   const ultima1::End end = machine->run(script.max_cycles, games::ultima1_end(script.keys.size(), script.end));
   REQUIRE(ultima1::end_name(end) == ultima1::end_name(ultima1::End::kStop));
   return machine;
@@ -159,17 +160,32 @@ const elf::ElfFile& port_exe() {
   return e;
 }
 
+// Checks that every cycle of the run is in the machine's profile, at an
+// address with an owner.
+void check_profile(const ultima1::Machine& m) {
+  std::uint64_t total = 0;
+  for (const auto& [owner, cycles] : m.profile) {
+    for (const std::uint64_t c : cycles) total += c;
+  }
+  CHECK(total == m.cpu.cycles);
+  CHECK_FALSE(m.profile.contains(0));
+}
+
 // Plays `script` on the original and on the C program, and checks that
 // the two make the same events, apart from the C program's departures,
-// and leave the same files on the player disk.
+// and leave the same files on the player disk, and that each profile
+// holds every cycle of its run.
 void compare(const games::Ultima1Script& script) {
   const prodos::Volume game = games::ultima1_volume(*games::env("ULTIMA1_DIR"));
-  const std::unique_ptr<ultima1::Machine> original = play(script);
+  const std::unique_ptr<ultima1::Machine> original = play(script, true);
+  check_profile(*original);
   const games::Ultima1Port port = games::ultima1_port(game, port_exe());
   const std::unique_ptr<ultima1::Machine> ours =
       games::ultima1_program(port, ultima1::blank_player_disk(), script.keys);
+  ours->profiling = true;
   const ultima1::End end = ours->run(script.max_cycles, games::ultima1_end(script.keys.size(), script.end));
   CHECK(ultima1::end_name(end) == ultima1::end_name(ultima1::End::kStop));
+  check_profile(*ours);
   const ultima1::Events& a = original->events;
   const ultima1::Events& b = ours->events;
   std::optional<std::size_t> i = ultima1::first_difference(a, b, games::ultima1_departures(game));

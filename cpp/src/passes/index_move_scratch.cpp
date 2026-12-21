@@ -23,7 +23,8 @@ using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 using Instructions = std::vector<ir::Type_instruction>;
 
-// Returns the register `op` names when it's X or Y, as a `Locs` bit.
+// Returns the register `op` names when it's X or Y, as a `Locs` bit, and
+// 0 otherwise.
 Locs index_reg(const ir::Type_operand& op) {
   if (is_reg_x(op)) {
     return kLocX;
@@ -57,9 +58,9 @@ const ir::Mov* plain_mov(const ir::Type_instruction& instr) {
 }
 
 // Returns the source register of the move between X and Y that starts at
-// `instrs[j]`, and the number of its instructions: one `Mov` between the
-// two, which `asm_emit` writes through A, or a `TXA` and a `TAY` (`TYA`
-// and `TAX`).
+// `instrs[j]`, and the number of its instructions. The move is one `Mov`
+// between the two, which `asm_emit` writes through A, or a `TXA` and a
+// `TAY` (`TYA` and `TAX`).
 std::optional<std::pair<Locs, std::size_t>> index_move_at(const Instructions& instrs,
                                                          std::size_t j) {
   const ir::Mov* first = j < instrs.size() ? plain_mov(instrs[j]) : nullptr;
@@ -113,8 +114,8 @@ std::optional<Window> window_at(const Instructions& instrs, std::size_t i) {
   return std::nullopt;
 }
 
-// Returns whether `instrs[i]` loads A from a byte of memory, which
-// `dead_pha_pla` moves after a `PHA; ...; PLA` that follows it.
+// Returns whether the instruction before `instrs[i]` loads A from a byte
+// of memory.
 bool loads_a_from_memory(const Instructions& instrs, std::size_t i) {
   if (i == 0) {
     return false;
@@ -184,8 +185,9 @@ std::optional<ir::Type_operand> known_copy(const KnownStateAnalysis& known, std:
   return std::nullopt;
 }
 
-// Returns whether a load of `op` takes 2 bytes: an immediate, a `ZP`
-// byte, or a slot that `zp_slot_symbols` (which may be null) places.
+// Returns whether a load of `op` takes 2 bytes, as it does for an
+// immediate, a `ZP` byte, and a slot that `zp_slot_symbols` (which may be
+// null) places.
 bool two_byte_load(const ir::Type_operand& op, const SymbolAddrs* zp_slot_symbols) {
   if (isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::ZP>(op)) {
     return true;
@@ -223,8 +225,6 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
       if (!labels) {
         labels.emplace(instrs);
       }
-      // A parked byte has to be dead after the window, since every
-      // rewrite drops the store of A into it.
       const auto dead_after = [&](const ir::Type_operand& t) {
         return asm_dead_store::mem_dead_after(instrs, *labels, last, t, ctx, fn.name,
                                               zp_slot_symbols);
@@ -237,11 +237,6 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
                                                 .alias = MayAliasOptions{
                                                     .zp_slot_symbols = zp_slot_symbols}});
       }
-      // When A holds a constant or a copy of a byte, the move keeps its
-      // transfers and A is loaded again after it, which sets N and Z as
-      // the `PLA` or `LDA s` did. The transfers stay where
-      // `copied_y_index` and the other passes that read them find them.
-      // In place of a `PLA`, only a load of 2 bytes keeps the size.
       const auto reload = [&](const ir::Type_operand& v) {
         return w->parked ? v != *w->parked : two_byte_load(v, zp_slot_symbols);
       };
@@ -263,8 +258,6 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
         replace({ir::Mov{.src = *copy, .dst = reg_operand(to)}});
         continue;
       }
-      // DPTR comes first, so that a parked slot whose store goes may
-      // leave the function's pool.
       std::optional<ir::Type_operand> through;
       for (const asdl::Int offset : {0, 1}) {
         const ir::Type_operand dptr = ir::Data{.name = "DPTR", .offset = offset};

@@ -70,8 +70,8 @@ TEST_CASE("index_move_scratch sim: an index moved from X into Y beside a value i
     for (int k = 0; k < 48; ++k) got_line.push_back(r.word(s.symbol("line") + k, 1));
     CHECK(got_line == want_line);
   }
-  // With -O the move goes through a zero-page byte, `STX t; LDY t`, where
-  // it went through the stack, `PHA; TXA; TAY; PLA`.
+  // With -O the move goes through a zero-page byte as `STX t; LDY t`, and
+  // no `PHA` parks A around it.
   const std::string text = codegen(kSource, true);
   for (const char* fn : {"draw", "blit"}) {
     INFO("function=" << fn);

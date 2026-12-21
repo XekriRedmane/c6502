@@ -32,11 +32,9 @@ const string kY = "Reg(Y)";
 const string kRts = "Return(false false false false) ";
 const string kDptr = R"(Data("DPTR" 0))";
 const string kDptr1 = R"(Data("DPTR" 1))";
-// `(src),Y` and `(dst),Y` through two zero-page pointers.
 const string kSrc = "IndirectZpY(144)";
 const string kDst = "IndirectZpY(146)";
 
-// Returns `PHA; <move>; PLA`.
 string stacked(const string& from, const string& to) {
   return "Push(Reg(A)) " + mov(from, to) + "Pop(Reg(A)) ";
 }
@@ -45,7 +43,7 @@ string stacked(const string& from, const string& to) {
 
 TEST_CASE("index_move_scratch moves an index without the stack") {
   SUBCASE("X into Y through DPTR, between a load and a store through pointers") {
-    // `dst[i] = plane[codes[i]]` with i in X: the code is the index of
+    // `dst[i] = plane[codes[i]]` with i in X. The code is the index of
     // the load, and i the index of the store.
     CHECK(run(mov(kSrc, kA) + stacked(kX, kY) + mov(kA, kDst) + kRts) ==
           expect(mov(kSrc, kA) + mov(kX, kDptr) + mov(kDptr, kY) + mov(kA, kDst) + kRts));

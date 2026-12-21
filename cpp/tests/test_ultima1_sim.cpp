@@ -169,8 +169,13 @@ void check_profile(const ultima1::Machine& m) {
   for (const auto& [owner, cycles] : m.profile) {
     for (const std::uint64_t c : cycles) total += c;
   }
+  for (const auto& [charge, cycles] : m.helper_profile) total += cycles;
   CHECK(total == m.cpu.cycles);
   CHECK_FALSE(m.profile.contains(0));
+  const auto helpers = std::find(m.owners.begin(), m.owners.end(), ultima1::Machine::kHelpers);
+  if (helpers != m.owners.end()) {
+    CHECK_FALSE(m.profile.contains(static_cast<std::size_t>(helpers - m.owners.begin())));
+  }
 }
 
 // Plays `script` on the original and on the C program, and checks that
@@ -347,6 +352,52 @@ TEST_CASE("ultima1: game keys are written as GAP:KEY words") {
   CHECK_THROWS_AS(games::ultima1_keys("SPC"), std::runtime_error);
   CHECK_THROWS_AS(games::ultima1_keys("10:TAB"), std::runtime_error);
   CHECK_THROWS_AS(games::ultima1_keys("x:A"), std::runtime_error);
+}
+
+TEST_CASE("ultima1: the profile charges a helper's cycles to the call of the outermost helper") {
+  ultima1::Machine m(c6502::sim::Cpu{}, prodos::Mli{}, {});
+  // UNIT calls helper A twice, the first time through B. Helper B
+  // calls a routine of UNIT's, which counts as UNIT's own.
+  //
+  //   UNIT  $0800  JSR $E000     6   A first time, through B
+  //         $0803  LDY #3        2
+  //         $0805  JSR $E010     6   B
+  //         $0808  BRK
+  //         $0900  LDX #2        2   called back by B
+  //         $0902  RTS           6
+  //   A     $E000  JSR $E010     6
+  //         $E003  RTS           6
+  //   B     $E010  LDA #1        2
+  //         $E012  JSR $0900     6
+  //         $E015  RTS           6
+  const std::vector<std::pair<std::uint16_t, std::vector<std::uint8_t>>> code = {
+      {0x0800, {0x20, 0x00, 0xE0, 0xA0, 0x03, 0x20, 0x10, 0xE0, 0x00}},
+      {0x0900, {0xA2, 0x02, 0x60}},
+      {0xE000, {0x20, 0x10, 0xE0, 0x60}},
+      {0xE010, {0xA9, 0x01, 0x20, 0x00, 0x09, 0x60}},
+  };
+  for (const auto& [at, bytes] : code) std::copy(bytes.begin(), bytes.end(), m.cpu.memory.begin() + at);
+  m.own("UNIT", 0x0800, 0x200);
+  m.own(ultima1::Machine::kHelpers, 0xE000, 0x20);
+  m.cpu.pc = 0x0800;
+  m.profiling = true;
+  CHECK(ultima1::end_name(m.run(1000)) == ultima1::end_name(ultima1::End::kBrk));
+  check_profile(m);
+
+  const auto unit = static_cast<std::size_t>(std::find(m.owners.begin(), m.owners.end(), "UNIT") - m.owners.begin());
+  REQUIRE(m.profile.contains(unit));
+  const std::vector<std::uint64_t>& own = m.profile.at(unit);
+  CHECK(own[0x0800] == 6);
+  CHECK(own[0x0803] == 2);
+  CHECK(own[0x0805] == 6);
+  CHECK(own[0x0900] == 4);
+  CHECK(own[0x0902] == 12);
+  const std::map<ultima1::Machine::HelperCharge, std::uint64_t> want = {
+      {{unit, 0x0800, 0xE000}, 6}, {{unit, 0x0800, 0xE003}, 6}, {{unit, 0x0800, 0xE010}, 2},
+      {{unit, 0x0800, 0xE012}, 6}, {{unit, 0x0800, 0xE015}, 6}, {{unit, 0x0805, 0xE010}, 2},
+      {{unit, 0x0805, 0xE012}, 6}, {{unit, 0x0805, 0xE015}, 6},
+  };
+  CHECK(m.helper_profile == want);
 }
 
 TEST_CASE("ultima1: original: the title screen loads U1.INTRO and MAKE.INDATA" * doctest::skip(kNoFiles)) {

@@ -753,7 +753,7 @@ std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::
     std::copy(p.bytes.begin(), p.bytes.end(), machine->cpu.memory.begin() + p.address);
     machine->own(owner, p.address, p.bytes.size());
   };
-  for (const ultima1::Placed& p : port.resident) place(p, "runtime");
+  for (const ultima1::Placed& p : port.resident) place(p, ultima1::Machine::kHelpers);
   const auto system = port.read_with.find("/" + port.game.name + "/U1.SYSTEM");
   if (system != port.read_with.end()) {
     for (const ultima1::Placed& p : system->second) place(p, "U1.SYSTEM");

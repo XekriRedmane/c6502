@@ -28,7 +28,11 @@
 // is the program file whose READ put the address's bytes in memory last
 // ("OUT"), ROM or MLI for a hook, or - for none. For the C program it is
 // the output section of the program file that holds the address
-// (".out"), or .rest for the runtime's helpers. After the events, the
+// (".out"). The cycles of the runtime's helpers go to the instruction
+// that called the outermost helper, usually a JSR, in a line "WHERE
+// ADDRESS CYCLES .rest HADDRESS" for each address HADDRESS of a helper
+// that ran for the call at ADDRESS, so that the cycles of every line
+// add up to the run's. After the events, the
 // text has a `file` line for each file on the two volumes at the end.
 //
 // `c6502cpp game-run ali_baba coverage` plays every script on the

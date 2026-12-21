@@ -322,8 +322,8 @@ void run_ali_baba(const Options& o, std::ostream& out) {
 
 // Returns where the C program's bytes at `address` come from, for the
 // profile: the output section of `exe` that holds them among those of
-// the program file `owner`, .rest when `owner` is the runtime, or
-// `owner` when the address is in none.
+// the program file `owner`, .rest when `owner` is the runtime's helpers,
+// or `owner` when the address is in none.
 std::string section_of(const binutils::elf::ElfFile& exe, const std::string& owner, std::uint16_t address) {
   for (const games::Ultima1File& f : games::ultima1_files()) {
     if (f.name != owner) continue;
@@ -334,22 +334,32 @@ std::string section_of(const binutils::elf::ElfFile& exe, const std::string& own
       if (address >= s->addr && address < s->addr + s->size()) return s->name;
     }
   }
-  if (owner == "runtime") return ".rest";
+  if (owner == ultima1::Machine::kHelpers) return ".rest";
   return owner;
 }
 
 // Writes the profile of `m`, a line "WHERE ADDRESS CYCLES" for each
-// address an instruction ran at, where WHERE is the address's owner, or
-// with `exe` the C program's output section.
+// address an instruction ran at, and a line "WHERE ADDRESS CYCLES
+// HWHERE HADDRESS" for each address HADDRESS of a helper that ran for
+// the call at ADDRESS (`helper_profile`). WHERE and HWHERE are the
+// addresses' owners, or with `exe` the C program's output sections.
 void write_profile(const ultima1::Machine& m, const binutils::elf::ElfFile* exe, const std::string& path) {
   std::ofstream file(path, std::ios::binary);
+  const auto where = [&](std::size_t owner, std::uint16_t address) {
+    const std::string& name = m.owners[owner];
+    return exe != nullptr ? section_of(*exe, name, address) : name;
+  };
   for (const auto& [owner, cycles] : m.profile) {
     for (std::size_t a = 0; a < cycles.size(); ++a) {
       if (cycles[a] == 0) continue;
-      const auto address = static_cast<std::uint16_t>(a);
-      const std::string& name = m.owners[owner];
-      file << (exe != nullptr ? section_of(*exe, name, address) : name) << ' ' << a << ' ' << cycles[a] << '\n';
+      file << where(owner, static_cast<std::uint16_t>(a)) << ' ' << a << ' ' << cycles[a] << '\n';
     }
+  }
+  const auto helpers = std::find(m.owners.begin(), m.owners.end(), ultima1::Machine::kHelpers);
+  const auto helper_owner = static_cast<std::size_t>(helpers - m.owners.begin());
+  for (const auto& [charge, cycles] : m.helper_profile) {
+    file << where(charge.site_owner, charge.site) << ' ' << charge.site << ' ' << cycles << ' '
+         << where(helper_owner, charge.helper) << ' ' << charge.helper << '\n';
   }
   if (!file) throw std::runtime_error("can't write " + path);
 }

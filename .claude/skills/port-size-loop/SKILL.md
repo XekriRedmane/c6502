@@ -78,9 +78,14 @@ The `game-run` commands play each game script of
 cycles spent at each address. With the profiles and the link,
 `size_table.sh` adds each unit's cycles in the original and in the C,
 and their difference. A cycle goes to the unit whose label or
-function holds the instruction's address. The runtime's helpers and
-the Monitor and MLI hooks get rows of their own after the total. The
-port's README names the scripts that the table covers.
+function holds the instruction's address. The original has no runtime
+helpers, so a cycle spent in a helper goes to the unit of the
+instruction that called the outermost helper, and the unit's row
+counts the helpers it calls, directly or through another helper. The
+Monitor and MLI hooks get a row of their own after the total, and the
+last rows break down the helpers' cycles, which the units' rows
+already count, by helper. The port's README names the scripts that
+the table covers.
 
 `orig_sizes.awk` splits a dasm listing into code and data by label.
 HEX, DC, DS, BYTE, WORD, and ALIGN lines are data, and every other line

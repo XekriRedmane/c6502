@@ -29,11 +29,15 @@
 # (MAKE.INDATA is makeindata). The C program's go to the function whose
 # bytes hold the address, in the profile's output section, and the
 # function's unit is the object that defines it, named after its source
-# in MAP's directory, a .c or .asm file. Rows after the total give the
-# cycles of the units that no line of MAP names, of the runtime's
-# helpers (output section .rest), of the Monitor and MLI hooks, of the
+# in MAP's directory, a .c or .asm file. The cycles of the runtime's
+# helpers are on the profile's lines of the calls that ran them
+# (cpp/src/sim/game_run.h), so they go to the calling function's unit,
+# since the original has no helpers. Rows after the total give the cycles of the
+# units that no line of MAP names, of the Monitor and MLI hooks, of the
 # addresses in no unit's label or function, and of all the runs, those
-# of the original's labels left untranslated included.
+# of the original's labels left untranslated included. The last rows
+# break down the runtime's helpers' cycles, which the rows above
+# already count, by helper.
 #
 # Any label of a listed program that no line covers is reported on
 # stderr, with its bytes, and the script exits with status 1.
@@ -73,7 +77,7 @@ while read -r unit; do
         END { print u, c + 0, d + 0 }'
 done > "$tmp/c"
 
-# $tmp/csym gets a line "section start size unit" for each function of
+# $tmp/csym gets a line "section start size unit name" for each function of
 # EXE. A local function's unit is the object whose STT_FILE symbol comes
 # before it, and a global's is the object that defines it, since the
 # link puts the globals after every object's locals.
@@ -94,7 +98,7 @@ if [ -n "$exe" ]; then
             if ($4 == ".rest") u = "runtime"
             else if ($2 == "g") u = ($6 in glob) ? glob[$6] : "?"
             else u = (unit ".c" in units) ? unit ".c" : unit ".asm"
-            print $4, strtonum("0x" $1), strtonum("0x" $5), u
+            print $4, strtonum("0x" $1), strtonum("0x" $5), u, $6
         }' > "$tmp/csym"
 fi
 
@@ -149,11 +153,18 @@ BEGIN {
         }
         while ((getline l < csymfile) > 0) {
             split(l, f, " ")
-            k = ++ns[f[1]]; ss[f[1], k] = f[2]; sz[f[1], k] = f[3]; su[f[1], k] = f[4]
+            k = ++ns[f[1]]; ss[f[1], k] = f[2]; sz[f[1], k] = f[3]; su[f[1], k] = f[4]; sn[f[1], k] = f[5]
         }
         while ((getline l < cprof) > 0) {
-            split(l, f, " ")
+            m = split(l, f, " ")
             w = f[1]; a = f[2] + 0; c = f[3] + 0
+            # A line of five fields gives the cycles of a helper at
+            # address f[5] of section f[4], for the call at f[2] of f[1].
+            if (m >= 5) {
+                h = "?"
+                for (i = 1; i <= ns[f[4]]; i++) if (ss[f[4], i] <= f[5] + 0 && f[5] + 0 < ss[f[4], i] + sz[f[4], i]) { h = sn[f[4], i]; break }
+                hcyc[h] += c; thcyc += c
+            }
             if (w == "ROM" || w == "MLI") { chook += c; continue }
             u = ""
             for (i = 1; i <= ns[w]; i++) if (ss[w, i] <= a && a < ss[w, i] + sz[w, i]) { u = su[w, i]; break }
@@ -197,11 +208,16 @@ BEGIN {
         for (u in ccyc) {
             if (!(u in shown)) printf("| `%s`, in no program | | | | | | | %d | |\n", u, ccyc[u])
         }
-        printf("| *The runtime'"'"'s helpers* | | | | | | | %d | |\n", crt)
+        # The cycles of helpers that ran with no call from outside the
+        # helpers open. game-run writes none of these for the C program.
+        if (crt) printf("| *The runtime'"'"'s helpers, called from no unit* | | | | | | | %d | |\n", crt)
         printf("| *The Monitor and MLI hooks* | | | | | |%s\n", cyc(ohook, chook))
         printf("| *In no unit* | | | | | | %d | %d | |\n", ostray, cstray)
         for (u in ccyc) if (!(u in shown)) tccy += ccyc[u]
         printf("| *All of the runs* | | | | | |%s\n", cyc(tocy + ountr + ohook + ostray, tccy + crt + chook + cstray))
+        printf("| *The runtime'"'"'s helpers, counted in the rows above* | | | | | | | %d | |\n", thcyc)
+        PROCINFO["sorted_in"] = "@val_num_desc"
+        for (h in hcyc) printf("| `%s` | | | | | | | %d | |\n", h, hcyc[h])
     }
     exit bad
 }'

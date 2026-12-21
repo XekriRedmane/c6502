@@ -67,6 +67,7 @@
 // RESET, and the registers A=X=Y=0, SP=$FF, and P=$30, at $2000.
 #pragma once
 
+#include <compare>
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -238,6 +239,8 @@ class Machine {
   // When set, `run` adds the cycles of each instruction, and of each
   // hook, to `profile`, by the owner of the instruction's address and
   // the address, or for a copy (`copies`) the address in its source.
+  // The cycles of an instruction at an address that `kHelpers` owns go
+  // to `helper_profile` instead.
   bool profiling = false;
   // The owners' names, by index. An address's owner is the name given
   // to `own` for it last, or "-" (index 0) when it has none. The machine
@@ -248,6 +251,25 @@ class Machine {
   // The cycles by owner index and then address. An owner that no
   // instruction ran in has no vector.
   std::map<std::size_t, std::vector<std::uint64_t>> profile;
+  // The owner of the runtime's helpers in the C program. The original
+  // has no helpers, so its machine has no such owner.
+  static constexpr const char* kHelpers = "runtime";
+  // A helper's instruction at `helper` that ran for the call at `site`,
+  // an address that `site_owner` owns, given as `profile` gives it. The
+  // site is the instruction that last went from outside the helpers into
+  // them, usually a JSR, and it stays the site until the stack pointer
+  // rises back to where it was before that instruction ran, outside the
+  // helpers. So a helper that calls another, or that calls back into
+  // the program, charges the whole call to the site of the outermost
+  // helper.
+  struct HelperCharge {
+    std::size_t site_owner;
+    std::uint16_t site;
+    std::uint16_t helper;
+    auto operator<=>(const HelperCharge&) const = default;
+  };
+  // The cycles of the helpers' instructions, by the call they ran for.
+  std::map<HelperCharge, std::uint64_t> helper_profile;
   // Code that a program file copies before it runs it: the `n` bytes
   // that the file `file` puts at `source` run at `address`.
   struct Copy {
@@ -307,6 +329,17 @@ class Machine {
   // address for the profile's address.
   std::vector<std::size_t> owner_ = std::vector<std::size_t>(0x10000);
   std::vector<std::uint16_t> owner_shift_ = std::vector<std::uint16_t>(0x10000);
+  // For `helper_profile`: the last instruction or hook that `run`
+  // profiled, its owner, its address as `profile` gives it, and the
+  // stack pointer before it ran, and the call whose site it is while a
+  // helper's call is open.
+  struct Site {
+    std::size_t owner;
+    std::uint16_t address;
+    std::uint8_t sp;
+  };
+  std::optional<Site> last_;
+  std::optional<Site> helper_call_;
 };
 
 // Returns the memory and CPU as ProDOS leaves them when it runs the

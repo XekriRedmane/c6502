@@ -230,7 +230,7 @@ Ultima1Port ultima1_port(const prodos::Volume& original, const binutils::elf::El
 // Returns the C program ready to play `keys` from U1.SYSTEM, with
 // `player` in drive 2, and with U1.SYSTEM's part at $D000 and
 // `resident` in memory, as for the original. The machine's owner of
-// `resident` is "runtime".
+// `resident` is `ultima1::Machine::kHelpers`.
 std::unique_ptr<ultima1::Machine> ultima1_program(const Ultima1Port& port, std::optional<prodos::Volume> player,
                                                   std::vector<ultima1::KeyPress> keys);
 

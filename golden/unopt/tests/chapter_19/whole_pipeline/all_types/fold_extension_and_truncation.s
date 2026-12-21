@@ -267,37 +267,24 @@ target_extend_int_to_ulong:
    LDA   #$FF
    STA   HARGS+2
    STA   HARGS+3
+   LDX   #$03
    LDA   #$32
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+12
+   JSR   udivmod_by8
    LDY   #$0D
    STA   (FP),Y
-   LDA   HARGS+13
+   LDA   #$00
    INY
    STA   (FP),Y
-   LDA   HARGS+14
    INY
    STA   (FP),Y
-   LDA   HARGS+15
    INY
    STA   (FP),Y
+   STA   HARGS+9
+   STA   HARGS+10
+   STA   HARGS+11
    LDY   #$0D
    LDA   (FP),Y
    STA   HARGS+8
-   INY
-   LDA   (FP),Y
-   STA   HARGS+9
-   INY
-   LDA   (FP),Y
-   STA   HARGS+10
-   INY
-   LDA   (FP),Y
-   STA   HARGS+11
 
    ; epilogue
    CLC
@@ -307,7 +294,7 @@ target_extend_int_to_ulong:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   INY
+   LDY   #$11
    LDA   (FP),Y
    TAX
    INY
@@ -988,15 +975,13 @@ target_truncate_ulong_to_uint:
    STA   (FP),Y
    STA   HARGS
    STA   HARGS+1
+   LDX   #$01
    LDA   #$14
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$0D
    STA   (FP),Y
-   LDA   HARGS+5
+   LDA   HARGS+1
    INY
    STA   (FP),Y
    TAX

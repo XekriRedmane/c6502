@@ -413,14 +413,10 @@ f24:
    STA   HARGS,X
    DEX
    BPL   .f24@reroll@0
+   LDX   #$03
    LDA   #$05
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDY   HARGS+8
+   JSR   udivmod_by8
+   LDY   HARGS
    LDA   __local_f24__13
    STA   __zpabi_f16__p17_0
    LDA   __local_f24__12
@@ -545,11 +541,9 @@ main:
    STA   HARGS
    LDA   g1+1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$05
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
+   JSR   udivmod_by8
    LDA   __local_main__l29
    STA   __local_main__2
    BMI   .sx_neg@15
@@ -561,9 +555,9 @@ main:
    STA   __zpabi_f16__p18_1
    STA   __zpabi_f16__p18_2
    STA   __zpabi_f16__p18_3
-   LDA   HARGS+4
+   LDA   HARGS
    STA   __zpabi_f16__p17_0
-   LDA   HARGS+5
+   LDA   HARGS+1
    STA   __zpabi_f16__p17_1
    LDA   #$00
    STA   __zpabi_f16__p17_2

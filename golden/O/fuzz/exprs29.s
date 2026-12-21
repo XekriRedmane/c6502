@@ -49,7 +49,6 @@ __local_main__3	EQU	$92
 __local_ckd__fail_1	EQU	$93
 __local_check__fail_0	EQU	$94
 __local_ckd__0	EQU	$95
-__local_check__1	EQU	$96
 __local_check__2	EQU	$97
 __local_ckd11__0	EQU	$97
 __local_ckd9__v5	EQU	$97
@@ -97,9 +96,8 @@ __local_ckd10__v5	EQU	$B1
 ; call main -> ckd
 ; share member=ckd:__zpabi_ckd__v4_0,__zpabi_ckd__v4_1,__zpabi_ckd__v4_2,__zpabi_ckd__v4_3 member=ckd11:__zpabi_ckd11__v4_0,__zpabi_ckd11__v4_1,__zpabi_ckd11__v4_2,__zpabi_ckd11__v4_3 member=ckd8:__zpabi_ckd8__v4_0,__zpabi_ckd8__v4_1,__zpabi_ckd8__v4_2,__zpabi_ckd8__v4_3 member=ckd9:__zpabi_ckd9__v4_0,__zpabi_ckd9__v4_1,__zpabi_ckd9__v4_2,__zpabi_ckd9__v4_3 live=ckd:ckd10,ckd8,ckd9 forward=ckd>ckd11 forward=ckd>ckd8 forward=ckd>ckd9
 ; item ckd8 section=.text local=false zero=false
-; item ckd8@run2 section=.text local=true zero=false
+; item ckd8@run1 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false
-; item ckd9@run1 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
 ; item ckd10@run0 section=.text local=true zero=false
 ; item ckd11 section=.text local=false zero=false
@@ -112,7 +110,7 @@ __local_ckd10__v5	EQU	$B1
 ckd8:
    SUBROUTINE
 
-   JSR   ckd8@run2
+   JSR   ckd8@run1
    CLC
    ADC   #$13
    STA   __local_ckd8__0
@@ -140,7 +138,7 @@ ckd8:
    LDX   #$00
    RTS
 
-ckd8@run2:
+ckd8@run1:
    SUBROUTINE
 
    ASL
@@ -158,7 +156,7 @@ ckd9:
    BVC   .cmp_novf@0
    EOR   #$80
 .cmp_novf@0:
-   JSR   ckd8@run2
+   JSR   ckd8@run1
    CLC
    ADC   #$0B
    STA   __local_ckd9__v5
@@ -178,7 +176,9 @@ ckd9:
    LDA   __local_ckd9__v5
    STA   HARGS+4
    LDA   #$00
-   JSR   ckd9@run1
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    JSR   mul32
    LDA   HARGS+11
    BMI   .or_true@2
@@ -191,14 +191,6 @@ ckd9:
    LDA   #$01
 .tail@0:
    LDX   #$00
-   RTS
-
-ckd9@run1:
-   SUBROUTINE
-
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
    RTS
 
 ckd10:
@@ -518,33 +510,12 @@ check:
    STY   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
-   STY   HARGS+4
-   LDA   #$00
-   JSR   ckd9@run1
-   JSR   udivmod32
-   LDA   HARGS+12
+   LDX   #$03
+   TYA
+   JSR   udivmod_by8
    EOR   #$FF
-   STA   __local_check__3
-   LDA   HARGS+13
-   EOR   #$FF
-   STA   __local_check__2
-   LDA   HARGS+14
-   EOR   #$FF
-   STA   __local_check__1
-   LDA   HARGS+15
-   EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@14
-   LDA   __local_check__1
-   CMP   #$FF
-   BNE   .jcmp_skip@14
-   LDA   __local_check__2
-   CMP   #$FF
-   BNE   .jcmp_skip@14
-   LDA   __local_check__3
    CMP   #$FF
    BEQ   .if_end@13
-.jcmp_skip@14:
    LDA   __local_check__fail_0
    ORA   #$02
    STA   __local_check__fail_0
@@ -556,7 +527,9 @@ check:
 .sx_neg@17:
    LDA   #$FF
 .sx_done@18:
-   JSR   ckd9@run1
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    LDA   __zpabi_check__v0_0
    STA   HARGS
    LDA   __zpabi_check__v0_1
@@ -648,7 +621,7 @@ check:
    BVC   .cmp_novf@25
    EOR   #$80
 .cmp_novf@25:
-   JSR   ckd8@run2
+   JSR   ckd8@run1
    STA   HARGS+4
    LDA   __local_check__v3
    STA   HARGS

@@ -1579,19 +1579,15 @@ check:
    LDY   #$65
    STA   (FP),Y
    STA   HARGS+1
+   LDX   #$01
    LDA   #$07
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$66
    STA   (FP),Y
-   STA   HARGS
-   LDA   HARGS+5
+   LDA   HARGS+1
    INY
    STA   (FP),Y
-   STA   HARGS+1
    LDY   #$93
    LDA   (FP),Y
    STA   HARGS+2

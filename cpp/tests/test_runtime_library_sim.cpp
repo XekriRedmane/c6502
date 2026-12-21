@@ -310,6 +310,22 @@ TEST_CASE("runtime_library sim: udivmod32") {
 TEST_CASE("runtime_library sim: sdivmod32") {
   check({"sdivmod32", "udivmod32"}, S32, S32, {{"x / y", trunc_div}, {"x % y", kTruncMod}}, true);
 }
+// A divide or remainder of an unsigned 2- or 4-byte value by a constant
+// byte calls `udivmod_by8` in place of the general helper. 255 takes the
+// helper's path for a remainder of 128 or more.
+TEST_CASE("runtime_library sim: udivmod_by8") {
+  const auto by = [](int d) {
+    return std::vector<std::pair<std::string, Fn>>{
+        {"x / " + std::to_string(d) + "u", [d](Int x, Int) { return x / Int(d); }},
+        {"x % " + std::to_string(d) + "u", [d](Int x, Int) { return x % Int(d); }}};
+  };
+  for (const int d : {7, 10, 255}) {
+    INFO("divisor " << d);
+    check({"udivmod_by8"}, U16, U16, by(d), false, 0, {"udivmod16"});
+    check({"udivmod_by8"}, U32, U32, by(d), false, 0, {"udivmod32"});
+  }
+}
+
 TEST_CASE("runtime_library sim: asl32") { check({"asl32"}, U32, COUNT, {{"x << y", kShl}}, false, 32); }
 TEST_CASE("runtime_library sim: lsr32") { check({"lsr32"}, U32, COUNT, {{"x >> y", kShr}}, false, 32); }
 TEST_CASE("runtime_library sim: asr32") { check({"asr32"}, S32, COUNT, {{"x >> y", kShr}}, false, 32); }
@@ -498,7 +514,7 @@ TEST_CASE("runtime_library sim: every helper is tested") {
                                         "udivmod16", "sdivmod16", "asl16",    "lsr16", "asr16", "mul32", "udivmod32",
                                         "sdivmod32", "asl32",     "lsr32",    "asr32", "bin16_to_bcd",
                                         "inline_str_arg", "inline_str_ret", "umul8x8",
-                                        "inline_args", "icall"};
+                                        "inline_args", "icall", "udivmod_by8"};
   for (const std::string& name : helper_names()) CHECK_MESSAGE(tested.count(name) == 1, name);
 }
 

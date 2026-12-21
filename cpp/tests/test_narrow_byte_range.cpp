@@ -1,7 +1,8 @@
 // The lowerings that value_range, narrow_byte_range, and strength
 // reduction's rule for a nonnegative signed dividend lead to in
-// tac_to_asm (`inline_byte_divide`, `shift_loop`, the call of
-// `umul8x8`, and the pairing of a divide with a remainder).
+// tac_to_asm (`inline_byte_divide`, `shift_loop`, the calls of
+// `umul8x8` and `udivmod_by8`, and the pairing of a divide with a
+// remainder).
 #include <string>
 #include <string_view>
 
@@ -55,6 +56,40 @@ TEST_CASE("narrow_byte_range: a word's / and % share one call") {
                                             true),
                              "f");
   CHECK(suite::count(b, "udivmod16") == 1);
+}
+
+TEST_CASE("narrow_byte_range: a word divided by a constant byte calls udivmod_by8") {
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                              "uint16_t f(uint16_t x) { return x / 7; }\n",
+                                              optimize),
+                               "f");
+    CHECK(suite::contains(b, "LDX   #$01"));
+    CHECK(suite::contains(b, "LDA   #$07"));
+    CHECK(suite::contains(b, "JSR   udivmod_by8"));
+    CHECK_FALSE(suite::contains(b, "udivmod16"));
+  }
+}
+
+TEST_CASE("narrow_byte_range: a word's / and % by a constant byte share one call") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint16_t q;\n"
+                                            "uint16_t f(uint16_t v) { q = v / 10; v %= 10; return v; }\n",
+                                            true),
+                             "f");
+  CHECK(suite::count(b, "udivmod_by8") == 1);
+}
+
+TEST_CASE("narrow_byte_range: a long divided by a constant byte calls udivmod_by8") {
+  const std::string b = body(suite::codegen("#include <stdint.h>\n"
+                                            "uint32_t f(uint32_t x) { return x % 200; }\n",
+                                            true),
+                             "f");
+  CHECK(suite::contains(b, "LDX   #$03"));
+  CHECK(suite::contains(b, "LDA   #$C8"));
+  CHECK(suite::contains(b, "JSR   udivmod_by8"));
+  CHECK_FALSE(suite::contains(b, "udivmod32"));
 }
 
 TEST_CASE("narrow_byte_range: shifts by a variable are loops") {

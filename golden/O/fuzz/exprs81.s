@@ -332,26 +332,22 @@ check:
    STA   HARGS+2
    LDA   __zpabi_check__v5_3
    STA   HARGS+3
+   LDX   #$03
    LDA   #$07
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+8
+   JSR   udivmod_by8
+   LDA   HARGS
    ORA   #$45
    TAY
-   LDA   HARGS+9
+   LDA   HARGS+1
    ORA   #$23
    STA   __local_check__1
-   LDA   HARGS+10
+   LDA   HARGS+2
    ORA   #$01
    STA   __local_check__0
    TYA
    ORA   __local_check__1
    ORA   __local_check__0
-   ORA   HARGS+11
+   ORA   HARGS+3
    BEQ   .check@ssa_block@6
    LDA   __zpabi_check__v4
    BMI   .sx_neg@11

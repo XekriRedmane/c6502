@@ -83,7 +83,7 @@ __local_mix__2	EQU	$9E
 ; zp g1 size=1 at=auto def=true init=$00 weight=11
 ; zp @8.s19 size=2 at=auto def=true init=$00,$80 weight=8 local=true
 ; zp g2 size=1 at=auto def=true init=$FF weight=3
-; runtime hargs_size=32 hargs_need=20
+; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 
 fin0:
@@ -303,17 +303,10 @@ f8:
    STA   HARGS,X
    DEX
    BPL   .f8@reroll@0
-   LDA   #$03
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+12
-   ORA   HARGS+13
-   ORA   HARGS+14
-   ORA   HARGS+15
+   LDX   #$03
+   TXA
+   JSR   udivmod_by8
+   ORA   #$00
    BEQ   .if_end@0
    LDA   ga6+2
    BMI   .sx_neg@16

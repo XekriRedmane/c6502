@@ -400,14 +400,12 @@ f3:
    STA   HARGS
    LDA   __zpabi_f3__p1_1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$65
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
+   JSR   udivmod_by8
    SEC
    LDA   #$00
-   SBC   HARGS+4
+   SBC   HARGS
    RTS
 
 f2:

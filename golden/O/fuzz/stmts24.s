@@ -52,7 +52,7 @@ __local_mix__2	EQU	$94
 ; item __zp_init section=.text local=false zero=false
 ; zp z3 size=1 at=auto def=true init=$00
 ; zp @3.s12 size=1 at=auto def=true init=$FF weight=5 local=true
-; runtime hargs_size=32 hargs_need=20
+; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 
 fin0:
@@ -244,20 +244,16 @@ f6:
    PLA
    ORA   #$BC
    STA   HARGS+3
+   LDX   #$03
    LDA   #$06
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+8
+   JSR   udivmod_by8
+   LDA   HARGS
    STA   __zpabi_mix__v_0
-   LDA   HARGS+9
+   LDA   HARGS+1
    STA   __zpabi_mix__v_1
-   LDA   HARGS+10
+   LDA   HARGS+2
    STA   __zpabi_mix__v_2
-   LDA   HARGS+11
+   LDA   HARGS+3
    JSR   fin0@run1
    LDA   z3
    STA   __local_f6__0

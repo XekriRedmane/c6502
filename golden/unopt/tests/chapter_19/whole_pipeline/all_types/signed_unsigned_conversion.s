@@ -48,15 +48,13 @@ target_int_to_uint:
    STA   (FP),Y
    STA   HARGS
    STA   HARGS+1
+   LDX   #$01
    LDA   #$0A
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$09
    STA   (FP),Y
-   LDA   HARGS+5
+   LDA   HARGS+1
    INY
    STA   (FP),Y
    TAX

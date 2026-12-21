@@ -781,6 +781,92 @@ ir::Function inline_args() {
        ret()});
 }
 
+// The quotient and remainder of an n-byte N, n from 2 to 4, by a byte
+// D from 1 to 255, for N at HARGS+0..n-1, D in A, and n - 1 in X. The
+// quotient replaces N, and the remainder comes back in A. The divisor
+// is kept at HARGS+4, past the widest N, so that the footprint covers
+// every n. A divide or remainder of an unsigned 2- or 4-byte value by
+// a constant byte calls it in place of `udivmod16` or `udivmod32`.
+//
+//         STA HARGS+4
+//         LDA #0
+//         LDY HARGS,X       ; the top byte
+//         CPY HARGS+4
+//         BCS byte
+//         STA HARGS,X       ; below D, so its quotient byte is 0
+//         TYA               ; and it's the remainder so far
+//         DEX
+//     byte:
+//         LDY #8
+//     loop:
+//         ROL HARGS,X
+//         ROL A
+//         BCS over
+//         CMP HARGS+4
+//         BCC next
+//         SBC HARGS+4
+//     next:
+//         DEY
+//         BNE loop
+//         ROL HARGS,X
+//         DEX
+//         BPL byte
+//         RTS
+//     over:
+//         SBC HARGS+4
+//         SEC
+//         BCS next
+//
+// Since the remainder is below D, it fits in A, and each step is long
+// division over eight bits: a bit of N goes from the byte into A, and
+// D is subtracted when A is at least D, which leaves C set. Each byte's
+// next ROL shifts that C in as the quotient's bit, so after the ninth
+// ROL the byte holds its eight quotient bits, and the bit that the
+// first ROL shifted in comes out in C, to be shifted out of the next
+// byte. A remainder of 128 or more shifts out of A into C, which only
+// a D of 129 or more allows, and `over` subtracts D from the 9-bit
+// value and sets C for the quotient's bit. Skipping a top byte below D
+// saves eight steps, about 180 cycles, for any N below 256 * D.
+ir::Function udivmod_by8() {
+  const std::string byte = ".udivmod_by8_byte";
+  const std::string loop = ".udivmod_by8_loop";
+  const std::string next = ".udivmod_by8_next";
+  const std::string over = ".udivmod_by8_over";
+  const ir::Type_operand y = ir::Reg{.reg = ir::Y{}};
+  const ir::Type_operand d = hargs(4);
+  const ir::Type_operand n_byte = ir::IndexedData{.name = "HARGS", .offset = 0, .index = ir::X{}};
+  return helper(kUdivmodBy8, {
+                                 mov(reg_a(), d),
+                                 mov(imm(0), reg_a()),
+                                 mov(n_byte, y),
+                                 ir::Compare{.left = y, .right = d},
+                                 branch(ir::CS{}, byte),
+                                 mov(reg_a(), n_byte),
+                                 mov(y, reg_a()),
+                                 ir::Dec{.dst = reg_x()},
+                                 label(byte),
+                                 mov(imm(8), y),
+                                 label(loop),
+                                 ir::RotateLeft{.dst = n_byte},
+                                 ir::RotateLeft{.dst = reg_a()},
+                                 branch(ir::CS{}, over),
+                                 ir::Compare{.left = reg_a(), .right = d},
+                                 branch(ir::CC{}, next),
+                                 ir::Sub{.src = d, .dst = reg_a()},
+                                 label(next),
+                                 ir::Dec{.dst = y},
+                                 branch(ir::NE{}, loop),
+                                 ir::RotateLeft{.dst = n_byte},
+                                 ir::Dec{.dst = reg_x()},
+                                 branch(ir::PL{}, byte),
+                                 ret(),
+                                 label(over),
+                                 ir::Sub{.src = d, .dst = reg_a()},
+                                 ir::SetCarry{},
+                                 branch(ir::CS{}, next),
+                             });
+}
+
 std::vector<ir::Function> build_helpers() {
   return {
       mul8(),
@@ -807,6 +893,7 @@ std::vector<ir::Function> build_helpers() {
       inline_str_ret(),
       umul8x8(),
       inline_args(),
+      udivmod_by8(),
   };
 }
 

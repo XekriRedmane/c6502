@@ -1427,23 +1427,19 @@ check:
    INY
    LDA   (FP),Y
    STA   HARGS+3
+   LDX   #$03
    LDA   #$FF
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+8
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$6D
    STA   (FP),Y
-   LDA   HARGS+9
+   LDA   HARGS+1
    INY
    STA   (FP),Y
-   LDA   HARGS+10
+   LDA   HARGS+2
    INY
    STA   (FP),Y
-   LDA   HARGS+11
+   LDA   HARGS+3
    INY
    STA   (FP),Y
    LDY   #$65

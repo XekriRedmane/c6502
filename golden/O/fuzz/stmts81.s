@@ -67,7 +67,7 @@ __local_mix__2	EQU	$98
 ; zp g2 size=1 at=auto def=true init=$FF weight=10
 ; zp gp6 size=2 at=auto def=true init=<g3,>g3 weight=9
 ; zp g1 size=4 at=auto def=true init=$00,$00,$00,$80 weight=17
-; runtime hargs_size=32 hargs_need=9
+; runtime hargs_size=32 hargs_need=5
 ; @zp-link-meta-end
 
 fin0:
@@ -302,16 +302,14 @@ main:
    STA   HARGS
    LDA   gs5+2
    STA   HARGS+1
+   LDX   #$01
    LDA   #$07
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
+   JSR   udivmod_by8
    PLA
-   ORA   HARGS+4
+   ORA   HARGS
    STA   gs5+1
    LDA   __local_main__1
-   ORA   HARGS+5
+   ORA   HARGS+1
    STA   gs5+2
    LDA   gs5+1
    STA   gs5+3

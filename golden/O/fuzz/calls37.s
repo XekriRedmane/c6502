@@ -85,7 +85,7 @@ __local_ssum__3	EQU	$BB
 ; item __zp_init section=.text local=false zero=false
 ; zp g0 size=4 at=auto def=true init=$BF,$00,$00,$00 weight=19
 ; zp g2 size=1 at=auto def=true init=$A1 weight=4
-; runtime hargs_size=32 hargs_need=20
+; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
 
 sfwd:
@@ -413,22 +413,18 @@ f1:
    STA   HARGS,X
    DEX
    BPL   .f1@reroll@0
+   LDX   #$03
    LDA   #$65
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
+   JSR   udivmod_by8
    LDA   __local_f1__2
    CLC
-   SBC   HARGS+8
+   SBC   HARGS
    LDA   #$00
-   SBC   HARGS+9
+   SBC   HARGS+1
    LDA   #$00
-   SBC   HARGS+10
+   SBC   HARGS+2
    LDA   #$00
-   SBC   HARGS+11
+   SBC   HARGS+3
    LDA   #$00
    ROL
    LDX   #$00

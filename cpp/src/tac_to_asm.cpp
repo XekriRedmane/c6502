@@ -119,7 +119,8 @@
 // (passes/runtime_layout.h places it, and sizes it to what the
 // program's helpers need when a fixed zero-page object takes those
 // bytes). The inputs sit at the low offsets and survive the call, and
-// the outputs follow them. The signed and unsigned divides follow C99
+// the outputs follow them, except that `udivmod_by8` writes its
+// quotient over its dividend. The signed and unsigned divides follow C99
 // §6.5.5.6: `sdivmod*` truncates toward zero and gives the remainder the
 // dividend's sign, and `udivmod*` divides unsigned values.
 //
@@ -137,6 +138,9 @@
 //                                          count's high byte is dropped)
 //   umul8x8    A:+0, B in the register A -> A*B, the low byte at +1
 //                                          and the high byte in A
+//   udivmod_   num:+0..+w-1, w-1 in X,  -> quot:+0..+w-1 in place of
+//    by8        den in A, w 2 to 4         num, rem in A (an unsigned
+//                                          num by a constant byte)
 //   mul32      A:+0..+3, B:+4..+7       -> the low half:+8..+11
 //   udivmod32/ num:+0..+3, den:+4..+7   -> quot:+8..+11, rem:+12..+15
 //    sdivmod32

@@ -1,8 +1,7 @@
 // Tests of `udivmod_by8`, the helper that divides an unsigned 2- to
-// 4-byte value by a byte. The helper is run on its own for every 16-bit
-// dividend of a divisor from each of its paths, and C programs that
-// divide by a constant check their results on every 16-bit dividend
-// with -O and on every 37th without it.
+// 4-byte value by a byte. The helper runs on its own over every 16-bit
+// dividend for divisors that between them take each of its paths, and
+// C programs that divide by a constant check their own results.
 #include <algorithm>
 #include <cstdint>
 #include <string>
@@ -56,7 +55,8 @@ struct HelperRunner {
   }
 };
 
-// Checks the helper on every 16-bit dividend of `den`.
+// Checks the helper's quotient and remainder for every 16-bit dividend
+// and the divisor `den`.
 void every_dividend(std::uint8_t den) {
   HelperRunner runner;
   int bad = 0;
@@ -69,8 +69,8 @@ void every_dividend(std::uint8_t den) {
   CHECK(bad == 0);
 }
 
-// A 32-bit generator of the values the wider tests divide, so that the
-// tests don't depend on a library's random numbers.
+// A linear congruential generator of the pseudo-random dividends, so
+// that the tests don't depend on a library's random numbers.
 struct Lcg {
   std::uint32_t state = 12345;
   std::uint32_t next() { return state = state * 1664525u + 1013904223u; }
@@ -116,8 +116,8 @@ std::string self_check_source(int den, int step) {
          "}\n";
 }
 
-// Checks every dividend with -O, and every 37th without it, whose code
-// is several times slower.
+// Runs `self_check_source` on every dividend with -O, and on every 37th
+// without -O, since the unoptimized program runs several times slower.
 void self_check(int den) {
   for (const bool optimize : {false, true}) {
     INFO("optimize " << optimize);
@@ -183,7 +183,8 @@ TEST_CASE("udivmod_by8 sim: 3- and 4-byte dividends") {
 }
 
 TEST_CASE("udivmod_by8 sim: the helper's cycles") {
-  // HARGS is a named symbol, so `ROL HARGS,X` is absolute indexed, 7
+  // The simulator's assembler keeps a named indexed operand absolute
+  // (`zp_indexed` in sim/assembler.cpp), so `ROL HARGS,X` takes 7
   // cycles. A step takes 22 cycles without a subtraction, 24 with one,
   // and 25 through `over`, and the last step's BNE falls through, 1
   // fewer. With the JSR and the RTS, a dividend below 256 * D takes 31

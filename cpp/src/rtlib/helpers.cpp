@@ -784,7 +784,7 @@ ir::Function inline_args() {
 // The quotient and remainder of an n-byte N, n from 2 to 4, by a byte
 // D from 1 to 255, for N at HARGS+0..n-1, D in A, and n - 1 in X. The
 // quotient replaces N, and the remainder comes back in A. The divisor
-// is kept at HARGS+4, past the widest N, so that the footprint covers
+// is kept at HARGS+4, past the widest N, so that one address serves
 // every n. A divide or remainder of an unsigned 2- or 4-byte value by
 // a constant byte calls it in place of `udivmod16` or `udivmod32`.
 //

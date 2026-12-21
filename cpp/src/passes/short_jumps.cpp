@@ -28,7 +28,11 @@
 //   right after the `JMP` and N and Z from A, becomes `B!xx` to the
 //   instruction after the test (`jumps_into_tests`). So does any
 //   `JMP .L`, with `.T` right after it, into a test `.L: Bxx .T` with
-//   no load, whatever flag `Bxx` reads.
+//   no load, whatever flag `Bxx` reads. These rewrites come before the
+//   known-flag branches above. A `JMP` that both could take costs the
+//   same 2 bytes either way, and the branch past the test saves the
+//   test's run, where a branch to `.L` on a known carry also runs the
+//   test (`anim_frame` in examples/ultima1/tm_render.c, once a row).
 //
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
@@ -592,8 +596,8 @@ asm_ast::Program apply_short_jumps(asm_ast::Program prog, const NameSet& promise
   asm_ast::Program all = prog;
   for (auto& tl : all.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      fn->instructions = jumps_into_tests(
-          known_flag_jumps_to_branches(std::move(fn->instructions), nullptr), fn->name);
+      fn->instructions = known_flag_jumps_to_branches(
+          jumps_into_tests(std::move(fn->instructions), fn->name), nullptr);
     }
   }
   if (promised.empty() || !broken_nz_return(all, promised, noreturn)) {

@@ -1475,3 +1475,46 @@ TEST_CASE("short_jumps: a jump into a loop's test of the byte just stored") {
           "  ])\n" +
           g_h_k + "])\n");
 }
+
+// The carry is known clear at the `JMP`, so a branch on it could also
+// take the jump's place, but that branch would run the lone `BNE` of the
+// test as well. The jump becomes `BEQ` past the test.
+TEST_CASE("short_jumps: a jump into a lone test goes past it when the carry is known") {
+  c6502::testing::check_record(
+      "c6502-capture 2\n"
+      "pass short_jumps\n"
+      "source a jump into a lone test goes past it when the carry is known\n"
+      "args {\"args\": [], \"kwargs\": {}}\n"
+      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
+      "input\n"
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    ClearCarry\n"
+      "    Mov(Data(\"cnt\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"i\" 0) false)\n"
+      "    Jump(\".test\" [])\n"
+      "    Label(\".body\")\n"
+      "    Inc(Reg(X))\n"
+      "    Dec(Data(\"i\" 0))\n"
+      "    Label(\".test\")\n"
+      "    Branch(NE \".body\")\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "])\n"
+      "output\n"
+      "Program([\n"
+      "  Function(\"f\" false [] [\n"
+      "    ClearCarry\n"
+      "    Mov(Data(\"cnt\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"i\" 0) false)\n"
+      "    Branch(EQ \".f@test@0\")\n"
+      "    Label(\".body\")\n"
+      "    Inc(Reg(X))\n"
+      "    Dec(Data(\"i\" 0))\n"
+      "    Label(\".test\")\n"
+      "    Branch(NE \".body\")\n"
+      "    Label(\".f@test@0\")\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "])\n");
+}

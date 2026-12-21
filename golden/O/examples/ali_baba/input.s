@@ -840,7 +840,7 @@ setup_input:
    LDY   #$00
    LDA   (MENU_DESC_PTR),Y
    STA   __local_setup_input__n
-   BCS   .i13_loop@2_start
+   BEQ   .setup_input@test@0
 .setup_input@rot@2:
    JSR   option
    LDY   #$00
@@ -877,6 +877,7 @@ setup_input:
 .i13_loop@2_start:
    LDA   __local_setup_input__n
    BNE   .setup_input@rot@2
+.setup_input@test@0:
    LDA   #$15
    STA   TEXT_ROW
    LDA   #$00

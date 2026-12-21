@@ -857,8 +857,8 @@ bool is_volatile_name(const Translator& t, const std::string& name) {
   return isa<c99::Volatile>(*type);
 }
 
-// Returns the divisor of an unsigned divide or remainder of `size`
-// bytes by a constant from 1 to 255, else none.
+// Returns the divisor of an unsigned divide or remainder by a constant
+// from 1 to 255, else none.
 std::optional<asdl::Int> constant_byte_divisor(const Translator& t, const tac::Type_val& src1,
                                                const tac::Type_val& src2) {
   if (!t.is_unsigned_val(src1)) {
@@ -897,8 +897,9 @@ std::optional<asdl::Int> wide_byte_divisor(const Translator& t, const tac::Type_
 // The quotient replaces the dividend at HARGS+0..size-1. Against a call
 // of `udivmod16`, the divisor needs no high byte and no store, and the
 // sixteen 16-bit steps become eight or sixteen 8-bit ones. For `x / 7`
-// of a `uint16_t` below 1792, the helper takes 231 cycles with its JSR
-// and RTS, where `udivmod16` takes about 790.
+// of a `uint16_t` below 1792, the simulator's copy of the helper takes
+// 223 to 239 cycles with its JSR and RTS, 231 on average, where
+// `udivmod16` takes about 790.
 Instrs divide_by_byte_call(const ir::Type_operand& src_op, int size, asdl::Int divisor,
                            const std::optional<ir::Type_operand>& quot_op,
                            const std::optional<ir::Type_operand>& rem_op) {

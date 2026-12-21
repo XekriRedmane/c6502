@@ -311,8 +311,9 @@ TEST_CASE("runtime_library sim: sdivmod32") {
   check({"sdivmod32", "udivmod32"}, S32, S32, {{"x / y", trunc_div}, {"x % y", kTruncMod}}, true);
 }
 // A divide or remainder of an unsigned 2- or 4-byte value by a constant
-// byte calls `udivmod_by8` in place of the general helper. 255 takes the
-// helper's path for a remainder of 128 or more.
+// byte calls `udivmod_by8` in place of the general helper. A divisor of
+// 255 leaves remainders of 128 or more, which go through the helper's
+// `over` path.
 TEST_CASE("runtime_library sim: udivmod_by8") {
   const auto by = [](int d) {
     return std::vector<std::pair<std::string, Fn>>{

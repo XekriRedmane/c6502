@@ -130,8 +130,8 @@ void self_check(int den) {
 }  // namespace
 
 // A divisor up to 128 never sets C in the ROL of the remainder, and 129
-// and 255 do. 1 takes the full sixteen steps for every dividend, and 255
-// skips the top byte for every dividend below $FF00.
+// and 255 do. 1 skips the top byte only for a dividend below 256, and
+// 255 skips it for every dividend below $FF00.
 TEST_CASE("udivmod_by8 sim: every dividend of 1") { every_dividend(1); }
 TEST_CASE("udivmod_by8 sim: every dividend of 3") { every_dividend(3); }
 TEST_CASE("udivmod_by8 sim: every dividend of 7") { every_dividend(7); }
@@ -189,8 +189,9 @@ TEST_CASE("udivmod_by8 sim: the helper's cycles") {
   // fewer. With the JSR and the RTS, a dividend below 256 * D takes 31
   // cycles to skip the top byte, its eight steps, and 17 for the last
   // ROL, the DEX, the BPL, and the RTS. Any other dividend takes 23 to
-  // start, and each byte's eight steps, with 12 between the bytes. The
-  // helper sits within one page, so no branch crosses one.
+  // start, and each byte's eight steps, with 14 between the bytes for
+  // the ROL, the DEX, the BPL, and the LDY #8. The helper sits within
+  // one page, so no branch crosses one.
   HelperRunner runner;
   const std::int64_t last = runner.addr + 44;
   REQUIRE((runner.addr >> 8) == (last >> 8));

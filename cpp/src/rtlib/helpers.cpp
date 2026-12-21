@@ -826,7 +826,7 @@ ir::Function inline_args() {
 // byte. A remainder of 128 or more shifts out of A into C, which only
 // a D of 129 or more allows, and `over` subtracts D from the 9-bit
 // value and sets C for the quotient's bit. Skipping a top byte below D
-// saves eight steps, about 180 cycles, for any N below 256 * D.
+// saves eight steps, about 180 cycles, for any N below D * 256^(n-1).
 ir::Function udivmod_by8() {
   const std::string byte = ".udivmod_by8_byte";
   const std::string loop = ".udivmod_by8_loop";

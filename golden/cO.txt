@@ -451,9 +451,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `add_and_update_score`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=add_and_update_score=0x9000", "--defsym=draw_sprite_at_pixel_coords=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=erase_sprite_at_pixel_coords=0x9006", "--defsym=half_screen_col_for=0x9008", "--defsym=load_sound_data=0x900A", "--defsym=screen_row_for=0x900C", "-o", "prog_t"]
 status 0
-file prog_t sha256 1b1449df812c40421c8b615122323c4127a84b705a348c30dbed1f35a1767f4e 31860
+file prog_t sha256 143695241eca1692b613858453bcab8daac9ff6320b875ef735d670b84372a9e 31368
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 644fac0d2df7cd457aafbe18339d755a8a2a3ce69b202090fdc919c682aae0ef 92712
+file unit.o sha256 d3ab23cff3761e2c62e33c7fa467cf3df0a33477c1ab4a5bc30ac316182bd1c6 91320
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]

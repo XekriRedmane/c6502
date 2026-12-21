@@ -173,7 +173,7 @@ end
 job examples/lode_runner/guards.c
 run ["c6502", "examples/lode_runner/guards.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 2b5bcd2943bc3a44ecbdd4d18d8efd71317dbd9242601b49cb88f1f3e46313cd 163982
+file out.txt sha256 6cd17255324e26cd19573f8de8e7b3419eed3e71ada04941278d2ada343adf12 166009
 end
 job examples/lode_runner/hiscore.c
 run ["c6502", "examples/lode_runner/hiscore.c", "-I", "examples/lode_runner", "--tac", "-O", "-o", "out.txt"]

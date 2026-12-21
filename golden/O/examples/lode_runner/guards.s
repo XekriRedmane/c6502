@@ -83,43 +83,40 @@ __local_move_guards__pattern	EQU	$B2
 __local_guard_take_move__c	EQU	$B3
 __local_guard_take_move__col	EQU	$B4
 __local_guard_take_move__0	EQU	$B5
-__local_guard_take_move__1	EQU	$B6
-__local_guard_take_move__2	EQU	$B7
-__local_check_for_gold_picked_up_by_guard__0	EQU	$BA
-__local_consider_column__0	EQU	$BA
-__local_draw_guard_sprite__0	EQU	$BA
-__local_enter_cell__0	EQU	$BA
-__local_erase_guard__0	EQU	$BA
-__local_leave_cell__0	EQU	$BA
-__local_check_for_gold_picked_up_by_guard__1	EQU	$BB
-__local_consider_column__1	EQU	$BB
-__local_enter_cell__1	EQU	$BB
-__local_guard_drop_gold__1	EQU	$BB
-__local_leave_cell__1	EQU	$BB
-__local_check_for_gold_picked_up_by_guard__col	EQU	$BC
-__local_consider_column__down	EQU	$BC
-__local_enter_cell__row	EQU	$BC
-__local_guard_drop_gold__2	EQU	$BC
-__local_leave_cell__2	EQU	$BC
-__local_check_for_gold_picked_up_by_guard__row	EQU	$BD
-__local_consider_column__col	EQU	$BD
-__local_leave_cell__row	EQU	$BD
-__local_consider_column__row	EQU	$BE
-__local_guard_find_candidate_row_above__0	EQU	$BF
-__local_guard_find_candidate_row_below__right_row	EQU	$BF
-__local_guard_find_candidate_row_above__1	EQU	$C0
-__local_guard_find_candidate_row_below__0	EQU	$C0
-__local_guard_find_candidate_row_above__2	EQU	$C1
-__local_guard_find_candidate_row_below__1	EQU	$C1
-__local_guard_find_candidate_row_above__3	EQU	$C2
-__local_guard_find_candidate_row_below__2	EQU	$C2
-__local_guard_find_candidate_row_above__4	EQU	$C3
-__local_guard_find_candidate_row_below__3	EQU	$C3
-__local_guard_find_candidate_row_above__5	EQU	$C4
-__local_guard_find_candidate_row_below__row	EQU	$C4
-__local_guard_find_candidate_row_above__row	EQU	$C5
-__local_guard_find_candidate_row_below__col	EQU	$C5
-__local_guard_find_candidate_row_above__col	EQU	$C6
+__local_check_for_gold_picked_up_by_guard__0	EQU	$B8
+__local_consider_column__0	EQU	$B8
+__local_draw_guard_sprite__0	EQU	$B8
+__local_enter_cell__0	EQU	$B8
+__local_erase_guard__0	EQU	$B8
+__local_leave_cell__0	EQU	$B8
+__local_check_for_gold_picked_up_by_guard__1	EQU	$B9
+__local_consider_column__1	EQU	$B9
+__local_enter_cell__1	EQU	$B9
+__local_guard_drop_gold__1	EQU	$B9
+__local_leave_cell__1	EQU	$B9
+__local_check_for_gold_picked_up_by_guard__col	EQU	$BA
+__local_consider_column__down	EQU	$BA
+__local_enter_cell__row	EQU	$BA
+__local_guard_drop_gold__2	EQU	$BA
+__local_leave_cell__2	EQU	$BA
+__local_check_for_gold_picked_up_by_guard__row	EQU	$BB
+__local_consider_column__col	EQU	$BB
+__local_leave_cell__row	EQU	$BB
+__local_consider_column__row	EQU	$BC
+__local_guard_find_candidate_row_above__0	EQU	$BD
+__local_guard_find_candidate_row_below__0	EQU	$BD
+__local_guard_find_candidate_row_above__1	EQU	$BE
+__local_guard_find_candidate_row_below__1	EQU	$BE
+__local_guard_find_candidate_row_above__2	EQU	$BF
+__local_guard_find_candidate_row_below__2	EQU	$BF
+__local_guard_find_candidate_row_above__3	EQU	$C0
+__local_guard_find_candidate_row_below__3	EQU	$C0
+__local_guard_find_candidate_row_above__4	EQU	$C1
+__local_guard_find_candidate_row_below__4	EQU	$C1
+__local_guard_find_candidate_row_above__row	EQU	$C2
+__local_guard_find_candidate_row_below__row	EQU	$C2
+__local_guard_find_candidate_row_above__col	EQU	$C3
+__local_guard_find_candidate_row_below__col	EQU	$C3
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -188,10 +185,10 @@ DISK_IO	EQU	$C088
 ; def erase_guard params= locals=__local_erase_guard__0,__local_erase_guard__1 indirect=false in_cycle=false
 ; def guard_can_cross params=__zpabi_guard_can_cross__row,__zpabi_guard_can_cross__col locals=__local_guard_can_cross__0,__local_guard_can_cross__1,__local_guard_can_cross__row indirect=false in_cycle=false param_regs=A,X carry=true
 ; def guard_drop_gold params= locals=__local_guard_drop_gold__0,__local_guard_drop_gold__1,__local_guard_drop_gold__2 indirect=false in_cycle=false
-; def guard_find_candidate_row_above params=__zpabi_guard_find_candidate_row_above__row,__zpabi_guard_find_candidate_row_above__col locals=__local_guard_find_candidate_row_above__0,__local_guard_find_candidate_row_above__1,__local_guard_find_candidate_row_above__2,__local_guard_find_candidate_row_above__3,__local_guard_find_candidate_row_above__4,__local_guard_find_candidate_row_above__5,__local_guard_find_candidate_row_above__row,__local_guard_find_candidate_row_above__col indirect=false in_cycle=false param_regs=A,X
-; def guard_find_candidate_row_below params=__zpabi_guard_find_candidate_row_below__row,__zpabi_guard_find_candidate_row_below__col locals=__local_guard_find_candidate_row_below__right_row,__local_guard_find_candidate_row_below__0,__local_guard_find_candidate_row_below__1,__local_guard_find_candidate_row_below__2,__local_guard_find_candidate_row_below__3,__local_guard_find_candidate_row_below__row,__local_guard_find_candidate_row_below__col,__local_guard_find_candidate_row_below__4 indirect=false in_cycle=false param_regs=A,X
+; def guard_find_candidate_row_above params=__zpabi_guard_find_candidate_row_above__row,__zpabi_guard_find_candidate_row_above__col locals=__local_guard_find_candidate_row_above__0,__local_guard_find_candidate_row_above__1,__local_guard_find_candidate_row_above__2,__local_guard_find_candidate_row_above__3,__local_guard_find_candidate_row_above__4,__local_guard_find_candidate_row_above__row,__local_guard_find_candidate_row_above__col indirect=false in_cycle=false param_regs=A,X
+; def guard_find_candidate_row_below params=__zpabi_guard_find_candidate_row_below__row,__zpabi_guard_find_candidate_row_below__col locals=__local_guard_find_candidate_row_below__0,__local_guard_find_candidate_row_below__1,__local_guard_find_candidate_row_below__2,__local_guard_find_candidate_row_below__3,__local_guard_find_candidate_row_below__4,__local_guard_find_candidate_row_below__row,__local_guard_find_candidate_row_below__col indirect=false in_cycle=false param_regs=A,X
 ; def guard_is_supported params= locals=__local_guard_is_supported__0,__local_guard_is_supported__1 indirect=false in_cycle=false carry=true
-; def guard_take_move params= locals=__local_guard_take_move__c,__local_guard_take_move__col,__local_guard_take_move__0,__local_guard_take_move__1,__local_guard_take_move__2,__local_guard_take_move__row,__local_guard_take_move__3 indirect=false in_cycle=false
+; def guard_take_move params= locals=__local_guard_take_move__c,__local_guard_take_move__col,__local_guard_take_move__0,__local_guard_take_move__row,__local_guard_take_move__1 indirect=false in_cycle=false
 ; def inc_guard_anim_state params=__zpabi_inc_guard_anim_state__first,__zpabi_inc_guard_anim_state__last locals=__local_inc_guard_anim_state__0,__local_inc_guard_anim_state__last,__local_inc_guard_anim_state__first indirect=false in_cycle=false param_regs=A,X
 ; def is_floor params=__zpabi_is_floor__sprite locals=__local_is_floor__sprite.eqm0 indirect=false in_cycle=false param_regs=A carry=true
 ; def leave_cell params=__zpabi_leave_cell__row,__zpabi_leave_cell__col locals=__local_leave_cell__0,__local_leave_cell__1,__local_leave_cell__2,__local_leave_cell__row indirect=false in_cycle=false param_regs=A,X
@@ -274,8 +271,6 @@ DISK_IO	EQU	$C088
 ; call erase_guard -> half_screen_col_for
 ; call erase_guard -> screen_row_for
 ; call guard_drop_gold -> draw_gold_at_game_cell
-; call guard_find_candidate_row_above -> is_floor
-; call guard_find_candidate_row_below -> is_floor
 ; call guard_is_supported -> is_floor
 ; call guard_take_move -> check_for_gold_picked_up_by_guard
 ; call guard_take_move -> consider_column
@@ -285,7 +280,6 @@ DISK_IO	EQU	$C088
 ; call guard_take_move -> guard_can_cross
 ; call guard_take_move -> guard_drop_gold
 ; call guard_take_move -> inc_guard_anim_state
-; call guard_take_move -> is_floor
 ; call guard_take_move -> leave_cell
 ; call guard_take_move -> nudge_guard_towards_exact_column
 ; call guard_take_move -> try_guard_move_down
@@ -430,9 +424,9 @@ move_guards:
    LDA   GUARD_COUNT
    BNE   .if_end@0
    RTS
-.i19_i16_if_else@49:
+.i25_i22_if_else@49:
    CMP   #$02
-   BNE   .i19_i16_if_end@50
+   BNE   .i25_i22_if_end@50
    JSR   check_for_gold_picked_up_by_guard
    JSR   move_guards@run0
    STA   __local_move_guards__0
@@ -441,11 +435,11 @@ move_guards:
    LDY   GUARD_LOC_COL
    LDA   (__local_move_guards__0),Y
    CMP   #$01
-   BNE   .i19_i16_if_end@51
+   BNE   .i25_i22_if_end@51
    LDA   GUARD_GOLD_TIMER
-   BPL   .i19_i16_if_end@52
+   BPL   .i25_i22_if_end@52
    DEC   GOLD_COUNT
-.i19_i16_if_end@52:
+.i25_i22_if_end@52:
    LDA   GUARD_GOLD_TIMER_START_VALUE
    STA   GUARD_GOLD_TIMER
    LDX   #$00
@@ -454,11 +448,11 @@ move_guards:
    LDX   #>guard_in_hole_tune
    LDA   #<guard_in_hole_tune
    JSR   load_sound_data
-.i19_i16_if_end@51:
-.i19_i16_if_end@50:
-.i19_i16_if_end@48:
+.i25_i22_if_end@51:
+.i25_i22_if_end@50:
+.i25_i22_if_end@48:
    JSR   draw_guard
-.i19_if_end@102:
+.i25_if_end@102:
    LDX   GUARD_NUM
    LDA   GUARD_LOC_COL
    STA   GUARD_LOCS_COL,X
@@ -500,27 +494,27 @@ move_guards:
    INC   GUARD_NUM
    LDA   GUARD_COUNT
    CMP   GUARD_NUM
-   BCS   .i19_if_end@101
+   BCS   .i25_if_end@101
    LDA   #$01
    STA   GUARD_NUM
-.i19_if_end@101:
+.i25_if_end@101:
    JSR   load_guard_data
    LDA   GUARD_GOLD_TIMER
-   BMI   .i19_if_else@103
-   BEQ   .i19_if_else@103
+   BMI   .i25_if_else@103
+   BEQ   .i25_if_else@103
    DEC   GUARD_GOLD_TIMER
    LDA   GUARD_GOLD_TIMER
    CMP   #$0D
-   BCC   .i19_if_else@105
+   BCC   .i25_if_else@105
    LDX   GUARD_NUM
    LDA   GUARD_RESURRECTION_TIMERS,X
    BNE   .lb_skip@0
    JSR   draw_guard
 .lb_skip@0:
-   JMP   .i19_if_end@102
-.i19_if_else@105:
+   JMP   .i25_if_end@102
+.i25_if_else@105:
    CMP   #$07
-   BCC   .i19_if_else@108
+   BCC   .i25_if_else@108
    JSR   erase_guard
    LDA   GUARD_GOLD_TIMER
    SEC
@@ -529,27 +523,27 @@ move_guards:
    LDA   GUARD_X_ADJ_TABLE,X
    STA   GUARD_X_ADJ
    JSR   draw_guard
-   JMP   .i19_if_end@102
-.i19_if_else@108:
+   JMP   .i25_if_end@102
+.i25_if_else@108:
    JSR   guard_take_move
-   JMP   .i19_if_end@102
-.i19_if_else@103:
+   JMP   .i25_if_end@102
+.i25_if_else@103:
    JSR   guard_is_supported
-   BCS   .i19_if_else@108
+   BCS   .i25_if_else@108
    JSR   move_guards@run1
    LDA   GUARD_FACING_DIRECTION
-   BPL   .i19_i16_cond_else@46
+   BPL   .i25_i22_cond_else@46
    LDA   #$06
-   BNE   .i19_i16_cond_end@47
-.i19_i16_cond_else@46:
+   BNE   .i25_i22_cond_end@47
+.i25_i22_cond_else@46:
    LDA   #$0D
-.i19_i16_cond_end@47:
+.i25_i22_cond_end@47:
    STA   GUARD_ANIM_STATE
    INC   GUARD_Y_ADJ
    LDA   GUARD_Y_ADJ
    CMP   #$05
    BCS   .lb_skip@1
-   JMP   .i19_i16_if_else@49
+   JMP   .i25_i22_if_else@49
 .lb_skip@1:
    LDA   GUARD_LOC_COL
    STA   __local_move_guards__col
@@ -571,9 +565,9 @@ move_guards:
    LDY   __local_move_guards__col
    LDA   (__local_move_guards__0),Y
    CMP   #$01
-   BNE   .i19_i16_i12_if_end@43
+   BNE   .i25_i22_i18_if_end@43
    LDA   GUARD_GOLD_TIMER
-   BPL   .i19_i16_i12_if_end@43
+   BPL   .i25_i22_i18_if_end@43
    DEX
    STX   GAME_ROWNUM
    STY   GAME_COLNUM
@@ -582,7 +576,7 @@ move_guards:
    LDA   LEVEL_BG@hi,X
    STA   __local_move_guards__1
    LDA   (__local_move_guards__0),Y
-   BNE   .i19_i16_i12_if_else@45
+   BNE   .i25_i22_i18_if_else@45
    LDA   LEVEL_MAP@hi,X
    STA   __local_move_guards__1
    LDA   #$07
@@ -592,17 +586,17 @@ move_guards:
    LDA   #$07
    STA   (__local_move_guards__0),Y
    JSR   draw_gold_at_game_cell
-   JMP   .i19_i16_i12_if_end@44
-.i19_i16_i12_if_else@45:
+   JMP   .i25_i22_i18_if_end@44
+.i25_i22_i18_if_else@45:
    DEC   GOLD_COUNT
-.i19_i16_i12_if_end@44:
+.i25_i22_i18_if_end@44:
    LDA   #$00
    STA   GUARD_GOLD_TIMER
-.i19_i16_i12_if_end@43:
+.i25_i22_i18_if_end@43:
    LDX   __local_move_guards__col
    LDA   __local_move_guards__2
    JSR   enter_cell
-   JMP   .i19_i16_if_end@48
+   JMP   .i25_i22_if_end@48
 
 move_guards@run1:
    SUBROUTINE
@@ -1133,43 +1127,43 @@ guard_take_move:
    LDY   GUARD_LOC_COL
    LDA   (__local_guard_take_move__c),Y
    CMP   #$01
-   BNE   .i18_if_end@182
+   BNE   .i24_if_end@182
    LDA   GUARD_GOLD_TIMER
-   BMI   .i18_if_end@182
+   BMI   .i24_if_end@182
    BEQ   .lb_skip@2
    JMP   .case@4
 .lb_skip@2:
-.i18_if_end@182:
+.i24_if_end@182:
    CPX   PLAYER_ROW
-   BNE   .i18_if_end@183
+   BNE   .i24_if_end@183
    TYA
    CMP   PLAYER_COL
    STA   __local_guard_take_move__col
-   BCS   .i18_i15_if_end@177
-.i18_i15_loop@10_start:
+   BCS   .i24_i21_if_end@177
+.i24_i21_loop@10_start:
    INC   __local_guard_take_move__col
    LDX   __local_guard_take_move__col
    LDA   GUARD_LOC_ROW
    JSR   guard_can_cross
-   BCC   .i18_if_end@184
+   BCC   .i24_if_end@184
    LDA   __local_guard_take_move__col
    CMP   PLAYER_COL
-   BNE   .i18_i15_loop@10_start
+   BNE   .i24_i21_loop@10_start
    JMP   try_guard_move_right
-.i18_i15_if_end@177:
-.i18_i15_loop@11_start:
+.i24_i21_if_end@177:
+.i24_i21_loop@11_start:
    DEC   __local_guard_take_move__col
    LDX   __local_guard_take_move__col
    LDA   GUARD_LOC_ROW
    JSR   guard_can_cross
-   BCC   .i18_if_end@184
+   BCC   .i24_if_end@184
    LDA   __local_guard_take_move__col
    CMP   PLAYER_COL
-   BNE   .i18_i15_loop@11_start
+   BNE   .i24_i21_loop@11_start
    LDA   #$01
    JMP   try_guard_move_left
-.i18_if_end@184:
-.i18_if_end@183:
+.i24_if_end@184:
+.i24_if_end@183:
    LDA   #$00
    STA   guard_action
    LDA   #$FF
@@ -1181,45 +1175,46 @@ guard_take_move:
    LDY   #$04
    JSR   consider_column
    LDA   GUARD_LOC_COL
-   JMP   .i18_i13_loop@8_continue
+   STA   __local_guard_take_move__c
+   BEQ   .guard_take_move@test@0
 .guard_take_move@rot@0:
    JSR   move_guards@run0
-   STA   __local_guard_take_move__1
+   STA   __local_guard_take_move__col
    LDA   LEVEL_MAP@hi,X
-   STA   __local_guard_take_move__2
-   LDA   __local_guard_take_move__c
-   SEC
-   SBC   #$01
    STA   __local_guard_take_move__0
-   TAY
-   LDA   (__local_guard_take_move__1),Y
+   LDY   __local_guard_take_move__c
+   DEY
+   LDA   (__local_guard_take_move__col),Y
    CMP   #$01
-   BEQ   .i18_loop@12_start
+   BEQ   .i24_loop@12_start
    CMP   #$02
-   BEQ   .i18_loop@12_start
+   BEQ   .i24_loop@12_start
    CMP   #$03
-   BEQ   .i18_i13_if_end@151
+   BEQ   .i24_i19_if_end@151
    CMP   #$04
-   BEQ   .i18_i13_if_end@151
+   BEQ   .i24_i19_if_end@151
    CPX   #$0F
-   BEQ   .i18_i13_if_end@151
+   BEQ   .i24_i19_if_end@151
    LDA   LEVEL_BG@lo+1,X
    STA   __local_guard_take_move__c
    LDA   LEVEL_BG@hi+1,X
    STA   __local_guard_take_move__col
    LDA   (__local_guard_take_move__c),Y
-   JSR   is_floor
-   BCS   .i18_i13_if_end@152
-   LDA   __local_guard_take_move__0
-   STA   __local_guard_take_move__c
-   BCC   .i18_loop@12_start
-.i18_i13_if_end@152:
-.i18_i13_if_end@151:
-   LDA   __local_guard_take_move__0
-.i18_i13_loop@8_continue:
-   STA   __local_guard_take_move__c
+   CMP   #$01
+   BEQ   .i24_i19_if_end@152
+   AND   #$FE
+   CMP   #$02
+   BEQ   .i24_i19_if_end@152
+   STY   __local_guard_take_move__c
+   BNE   .i24_loop@12_start
+.i24_i19_if_end@152:
+.i24_i19_if_end@151:
+   STY   __local_guard_take_move__c
+.i24_i19_loop@8_continue:
+   LDA   __local_guard_take_move__c
    BNE   .guard_take_move@rot@0
-   BEQ   .i18_loop@12_start
+.guard_take_move@test@0:
+   BEQ   .i24_loop@12_start
 .guard_take_move@rot@1:
    LDA   #$01
    STA   __zpabi_consider_column__up
@@ -1228,51 +1223,51 @@ guard_take_move:
    LDY   #$01
    JSR   consider_column
    INC   __local_guard_take_move__c
-.i18_loop@12_start:
+.i24_loop@12_start:
    LDA   __local_guard_take_move__c
    CMP   GUARD_LOC_COL
    BNE   .guard_take_move@rot@1
    LDA   GUARD_LOC_COL
-   JMP   .i18_i14_loop@9_continue
+   STA   __local_guard_take_move__c
+   JMP   .i24_i20_loop@9_continue
 .guard_take_move@rot@2:
    JSR   move_guards@run0
-   STA   __local_guard_take_move__1
+   STA   __local_guard_take_move__col
    LDA   LEVEL_MAP@hi,X
-   STA   __local_guard_take_move__2
-   LDA   __local_guard_take_move__c
-   CLC
-   ADC   #$01
    STA   __local_guard_take_move__0
-   TAY
-   LDA   (__local_guard_take_move__1),Y
+   LDY   __local_guard_take_move__c
+   INY
+   LDA   (__local_guard_take_move__col),Y
    CMP   #$01
-   BEQ   .i18_loop@13_start
+   BEQ   .i24_loop@13_start
    CMP   #$02
-   BEQ   .i18_loop@13_start
+   BEQ   .i24_loop@13_start
    CMP   #$03
-   BEQ   .i18_i14_if_end@160
+   BEQ   .i24_i20_if_end@160
    CMP   #$04
-   BEQ   .i18_i14_if_end@160
+   BEQ   .i24_i20_if_end@160
    CPX   #$0F
-   BEQ   .i18_i14_if_end@160
+   BEQ   .i24_i20_if_end@160
    LDA   LEVEL_BG@lo+1,X
    STA   __local_guard_take_move__c
    LDA   LEVEL_BG@hi+1,X
    STA   __local_guard_take_move__col
    LDA   (__local_guard_take_move__c),Y
-   JSR   is_floor
-   BCS   .i18_i14_if_end@161
-   LDA   __local_guard_take_move__0
-   STA   __local_guard_take_move__c
-   BCC   .i18_loop@13_start
-.i18_i14_if_end@161:
-.i18_i14_if_end@160:
-   LDA   __local_guard_take_move__0
-.i18_i14_loop@9_continue:
-   STA   __local_guard_take_move__c
+   CMP   #$01
+   BEQ   .i24_i20_if_end@161
+   AND   #$FE
+   CMP   #$02
+   BEQ   .i24_i20_if_end@161
+   STY   __local_guard_take_move__c
+   BNE   .i24_loop@13_start
+.i24_i20_if_end@161:
+.i24_i20_if_end@160:
+   STY   __local_guard_take_move__c
+.i24_i20_loop@9_continue:
+   LDA   __local_guard_take_move__c
    CMP   #$1B
    BNE   .guard_take_move@rot@2
-   BEQ   .i18_loop@13_start
+   BEQ   .i24_loop@13_start
 .guard_take_move@rot@3:
    LDA   #$02
    STA   __zpabi_consider_column__up
@@ -1281,7 +1276,7 @@ guard_take_move:
    LDY   #$02
    JSR   consider_column
    DEC   __local_guard_take_move__c
-.i18_loop@13_start:
+.i24_loop@13_start:
    LDA   __local_guard_take_move__c
    CMP   GUARD_LOC_COL
    BNE   .guard_take_move@rot@3
@@ -1302,9 +1297,9 @@ guard_take_move:
 .case@4:
    LDA   GUARD_Y_ADJ
    CMP   #$03
-   BCS   .i17_if_end@63
+   BCS   .i23_if_end@63
    LDX   GUARD_LOC_ROW
-   BEQ   .guard_take_move@ssa_block@42
+   BEQ   .guard_take_move@ssa_block@50
    LDA   LEVEL_BG@lo-1,X
    STA   __local_guard_take_move__c
    LDA   LEVEL_MAP@hi-1,X
@@ -1312,25 +1307,25 @@ guard_take_move:
    LDY   GUARD_LOC_COL
    LDA   (__local_guard_take_move__c),Y
    CMP   #$01
-   BEQ   .guard_take_move@ssa_block@42
+   BEQ   .guard_take_move@ssa_block@50
    CMP   #$02
-   BEQ   .guard_take_move@ssa_block@42
+   BEQ   .guard_take_move@ssa_block@50
    CMP   #$05
-   BEQ   .guard_take_move@ssa_block@42
+   BEQ   .guard_take_move@ssa_block@50
    CMP   #$08
-   BNE   .i17_if_end@63
-.guard_take_move@ssa_block@42:
+   BNE   .i23_if_end@63
+.guard_take_move@ssa_block@50:
    LDA   GUARD_GOLD_TIMER
    BMI   .switch@1_break
    BEQ   .switch@1_break
    INC   GUARD_GOLD_TIMER
    RTS
-.i17_if_end@63:
+.i23_if_end@63:
    JSR   move_guards@run1
    LDA   GUARD_LOC_COL
    STA   __local_guard_take_move__col
    DEC   GUARD_Y_ADJ
-   BPL   .i17_if_else@65
+   BPL   .i23_if_else@65
    JSR   guard_drop_gold
    LDX   __local_guard_take_move__col
    LDA   GUARD_LOC_ROW
@@ -1341,10 +1336,10 @@ guard_take_move:
    JSR   enter_cell
    LDA   #$04
    STA   GUARD_Y_ADJ
-   BNE   .i17_if_end@64
-.i17_if_else@65:
+   BNE   .i23_if_end@64
+.i23_if_else@65:
    JSR   check_for_gold_picked_up_by_guard
-.i17_if_end@64:
+.i23_if_end@64:
    JMP   try_guard_move_down@tail1
 .case@5:
    JSR   try_guard_move_down
@@ -1392,39 +1387,37 @@ guard_find_candidate_row_above:
 .loop@6_start:
    LDX   __local_guard_find_candidate_row_above__row
    LDA   LEVEL_BG@lo,X
-   STA   __local_guard_find_candidate_row_above__4
+   STA   __local_guard_find_candidate_row_above__3
    LDA   LEVEL_BG@hi,X
-   STA   __local_guard_find_candidate_row_above__5
+   STA   __local_guard_find_candidate_row_above__4
    LDY   __local_guard_find_candidate_row_above__col
-   LDA   (__local_guard_find_candidate_row_above__4),Y
+   LDA   (__local_guard_find_candidate_row_above__3),Y
    CMP   #$03
    BEQ   .if_end@114
    TXA
    RTS
 .if_end@114:
    DEX
-   STX   __local_guard_find_candidate_row_above__3
+   STX   __local_guard_find_candidate_row_above__2
    TYA
    BEQ   .guard_find_candidate_row_above@cthread@0
-   SEC
-   SBC   #$01
-   STA   __local_guard_find_candidate_row_above__2
-   TAY
-   LDA   (__local_guard_find_candidate_row_above__4),Y
-   JSR   is_floor
-   BCS   .guard_find_candidate_row_above@jthread@0
-   LDX   __local_guard_find_candidate_row_above__3
+   DEY
+   LDA   (__local_guard_find_candidate_row_above__3),Y
+   CMP   #$01
+   BEQ   .guard_find_candidate_row_above@jthread@2
+   AND   #$FE
+   CMP   #$02
+   BEQ   .guard_find_candidate_row_above@jthread@2
    LDA   LEVEL_BG@lo,X
    STA   __local_guard_find_candidate_row_above__0
    LDA   LEVEL_BG@hi,X
    STA   __local_guard_find_candidate_row_above__1
-   LDY   __local_guard_find_candidate_row_above__2
    LDA   (__local_guard_find_candidate_row_above__0),Y
    CMP   #$04
    BNE   .if_end@119
-.guard_find_candidate_row_above@jthread@0:
+.guard_find_candidate_row_above@jthread@2:
    LDA   PLAYER_ROW
-   CMP   __local_guard_find_candidate_row_above__3
+   CMP   __local_guard_find_candidate_row_above__2
    BCS   .tail@1
 .if_end@119:
    LDA   __local_guard_find_candidate_row_above__col
@@ -1436,34 +1429,33 @@ guard_find_candidate_row_above:
    STA   __local_guard_find_candidate_row_above__0
    LDA   LEVEL_BG@hi,X
    STA   __local_guard_find_candidate_row_above__1
-   LDA   __local_guard_find_candidate_row_above__col
-   CLC
-   ADC   #$01
-   STA   __local_guard_find_candidate_row_above__2
-   TAY
+   LDY   __local_guard_find_candidate_row_above__col
+   INY
    LDA   (__local_guard_find_candidate_row_above__0),Y
-   JSR   is_floor
-   BCS   .guard_find_candidate_row_above@jthread@1
-   LDX   __local_guard_find_candidate_row_above__3
+   CMP   #$01
+   BEQ   .guard_find_candidate_row_above@jthread@4
+   AND   #$FE
+   CMP   #$02
+   BEQ   .guard_find_candidate_row_above@jthread@4
+   LDX   __local_guard_find_candidate_row_above__2
    LDA   LEVEL_BG@lo,X
    STA   __local_guard_find_candidate_row_above__0
    LDA   LEVEL_BG@hi,X
    STA   __local_guard_find_candidate_row_above__1
-   LDY   __local_guard_find_candidate_row_above__2
    LDA   (__local_guard_find_candidate_row_above__0),Y
    CMP   #$04
    BNE   .if_end@125
-.guard_find_candidate_row_above@jthread@1:
+.guard_find_candidate_row_above@jthread@4:
    LDA   PLAYER_ROW
-   CMP   __local_guard_find_candidate_row_above__3
+   CMP   __local_guard_find_candidate_row_above__2
    BCC   .if_end@126
 .tail@1:
-   LDA   __local_guard_find_candidate_row_above__3
+   LDA   __local_guard_find_candidate_row_above__2
 .guard_find_candidate_row_above@rts@0:
    RTS
 .if_end@126:
 .if_end@125:
-   LDA   __local_guard_find_candidate_row_above__3
+   LDA   __local_guard_find_candidate_row_above__2
    BEQ   .guard_find_candidate_row_above@rts@0
 .if_end@127:
    STA   __local_guard_find_candidate_row_above__row
@@ -1480,11 +1472,11 @@ guard_find_candidate_row_below:
    BEQ   .loop@7_break
    LDX   __local_guard_find_candidate_row_below__row
    LDA   LEVEL_BG@lo+1,X
-   STA   __local_guard_find_candidate_row_below__2
-   LDA   LEVEL_BG@hi+1,X
    STA   __local_guard_find_candidate_row_below__3
+   LDA   LEVEL_BG@hi+1,X
+   STA   __local_guard_find_candidate_row_below__4
    LDY   __local_guard_find_candidate_row_below__col
-   LDA   (__local_guard_find_candidate_row_below__2),Y
+   LDA   (__local_guard_find_candidate_row_below__3),Y
    CMP   #$01
    BEQ   .guard_find_candidate_row_below@jthread@0
    CMP   #$02
@@ -1494,10 +1486,13 @@ guard_find_candidate_row_below:
    RTS
 .if_else@134:
    INX
-   STX   __local_guard_find_candidate_row_below__right_row
-   LDA   (__local_guard_find_candidate_row_below__2),Y
-   JSR   is_floor
-   BCC   .if_end@136
+   LDA   (__local_guard_find_candidate_row_below__3),Y
+   CMP   #$01
+   BEQ   .guard_find_candidate_row_below@jthread@2
+   AND   #$FE
+   CMP   #$02
+   BNE   .if_end@136
+.guard_find_candidate_row_below@jthread@2:
    LDA   __local_guard_find_candidate_row_below__row
    CMP   PLAYER_ROW
    BCS   .loop@7_break
@@ -1508,25 +1503,27 @@ guard_find_candidate_row_below:
    CMP   #$1B
    BCS   .if_end@142
 .vthread@0:
-   LDX   __local_guard_find_candidate_row_below__right_row
    LDA   LEVEL_BG@lo,X
-   STA   __local_guard_find_candidate_row_below__right_row
-   LDA   LEVEL_BG@hi,X
    STA   __local_guard_find_candidate_row_below__0
+   LDA   LEVEL_BG@hi,X
+   STA   __local_guard_find_candidate_row_below__1
    LDY   __local_guard_find_candidate_row_below__col
    INY
-   LDA   (__local_guard_find_candidate_row_below__right_row),Y
+   LDA   (__local_guard_find_candidate_row_below__0),Y
    CMP   #$04
-   BEQ   .guard_find_candidate_row_below@jthread@1
+   BEQ   .guard_find_candidate_row_below@jthread@4
    LDX   __local_guard_find_candidate_row_below__row
    LDA   LEVEL_BG@lo+1,X
-   STA   __local_guard_find_candidate_row_below__right_row
-   LDA   LEVEL_BG@hi+1,X
    STA   __local_guard_find_candidate_row_below__0
-   LDA   (__local_guard_find_candidate_row_below__right_row),Y
-   JSR   is_floor
-   BCC   .if_end@142
-.guard_find_candidate_row_below@jthread@1:
+   LDA   LEVEL_BG@hi+1,X
+   STA   __local_guard_find_candidate_row_below__1
+   LDA   (__local_guard_find_candidate_row_below__0),Y
+   CMP   #$01
+   BEQ   .guard_find_candidate_row_below@jthread@4
+   AND   #$FE
+   CMP   #$02
+   BNE   .if_end@142
+.guard_find_candidate_row_below@jthread@4:
    LDA   __local_guard_find_candidate_row_below__row
    CMP   PLAYER_ROW
    BCS   .loop@7_break
@@ -1539,26 +1536,21 @@ guard_find_candidate_row_below:
    RTS
 .if_end@130:
    LDA   LEVEL_BG@lo,X
-   STA   __local_guard_find_candidate_row_below__0
-   LDA   LEVEL_BG@hi,X
    STA   __local_guard_find_candidate_row_below__1
-   LDA   (__local_guard_find_candidate_row_below__0),Y
+   LDA   LEVEL_BG@hi,X
+   STA   __local_guard_find_candidate_row_below__2
+   LDA   (__local_guard_find_candidate_row_below__1),Y
    BEQ   .loop@7_continue
    TYA
-   BNE   .guard_find_candidate_row_below@asm_ssa_block@5
-   STX   __local_guard_find_candidate_row_below__right_row
    BEQ   .vthread@0
-.guard_find_candidate_row_below@asm_ssa_block@5:
    DEY
-   LDA   (__local_guard_find_candidate_row_below__0),Y
+   LDA   (__local_guard_find_candidate_row_below__1),Y
    CMP   #$04
    BNE   .if_else@134
    TXA
    CMP   PLAYER_ROW
-   BCS   .loop@7_break
-.if_end@135:
-   STA   __local_guard_find_candidate_row_below__right_row
    BCC   .if_end@133
+   RTS
 
 consider_column:
    SUBROUTINE

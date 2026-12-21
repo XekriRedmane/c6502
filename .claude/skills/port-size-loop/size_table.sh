@@ -12,6 +12,11 @@
 #              UNIT NAME FIRST [LAST]   the labels FIRST through LAST of
 #                                       program NAME, in the listing's order,
 #                                       are translated by UNIT, a C file
+#              runs NAME LABEL[:N]...   the first N bytes of the data
+#                                       lines under each LABEL of program
+#                                       NAME, or all of them without N,
+#                                       hold code that the program runs,
+#                                       and count as code
 #            A UNIT of "-" marks labels left untranslated. Their bytes are
 #            listed in a row of their own and left out of the totals. "#"
 #            starts a comment.
@@ -57,13 +62,14 @@ trap 'rm -rf "$tmp"' EXIT
 grep -E '^[[:space:]]*program[[:space:]]' "$map" | while read -r _ prog base; do
     size=$(stat -c %s "$listdir/$prog.bin")
     end=$(printf "0x%X" $((0x${base#0x} + size)))
-    awk -v end="$end" -f "$here/orig_sizes.awk" "$listdir/$prog.lst" |
+    runs=$(sed 's/#.*//' "$map" | awk -v p="$prog" '$1 == "runs" && $2 == p { for (i = 3; i <= NF; i++) printf("%s ", $i) }')
+    awk -v end="$end" -v runs="$runs" -f "$here/orig_sizes.awk" "$listdir/$prog.lst" |
         awk -v p="$prog" '$1 != "TOTAL" { print p, $1, $3, $4, $2 }'
 done > "$tmp/orig"
 
 # $tmp/c gets a line "unit code data" for each C unit. __zp_init is left
 # out, because the linker writes one __zp_init for the whole program.
-grep -vE '^[[:space:]]*(#|program[[:space:]]|$)' "$map" | awk '{ print $1 }' | sort -u |
+grep -vE '^[[:space:]]*(#|program[[:space:]]|runs[[:space:]]|$)' "$map" | awk '{ print $1 }' | sort -u |
 while read -r unit; do
     [ "$unit" = "-" ] && continue
     obj="$objdir/${unit%.*}.o"
@@ -127,6 +133,13 @@ BEGIN {
         m = split(l, f, " ")
         if (m == 0) continue
         if (f[1] == "program") { progs[++np] = f[2]; continue }
+        if (f[1] == "runs") {
+            for (i = 3; i <= m; i++) {
+                L = f[i]; sub(/:.*/, "", L)
+                if (!((f[2], L) in idx)) { printf("%s: no label %s in %s\n", mapfile, L, f[2]) > "/dev/stderr"; bad = 1 }
+            }
+            continue
+        }
         unit = f[1]; p = f[2]; first = f[3]; last = (m >= 4) ? f[4] : f[3]
         if (!((p, first) in idx)) { printf("%s: no label %s in %s\n", mapfile, first, p) > "/dev/stderr"; bad = 1; continue }
         if (!((p, last) in idx)) { printf("%s: no label %s in %s\n", mapfile, last, p) > "/dev/stderr"; bad = 1; continue }

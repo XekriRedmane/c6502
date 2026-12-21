@@ -89,7 +89,12 @@ the table covers.
 
 `orig_sizes.awk` splits a dasm listing into code and data by label.
 HEX, DC, DS, BYTE, WORD, and ALIGN lines are data, and every other line
-that emits bytes is code. `size_table.sh` adds up the labels of each
+that emits bytes is code. Some programs hold code in data lines, such
+as a routine kept as a HEX block that the program copies elsewhere and
+runs there. Each such label goes on a line `runs PROGRAM LABEL[:N]` of
+the size map, and the first N bytes of its data lines count as code,
+or all of them when N is left out, so that a packed stream after the
+code stays data. `size_table.sh` adds up the labels of each
 unit's ranges and compares them with the unit's object, whose code is
 its `T` and `t` symbols and whose data is its `D`, `R`, and `B`
 symbols, as `c6502cpp nm -S` gives them. `__zp_init` is left out,

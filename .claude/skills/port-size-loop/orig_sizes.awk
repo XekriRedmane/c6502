@@ -6,9 +6,12 @@
 # shows, or the distance to the ORG's address when the listing cuts them
 # off.
 #
-# Usage: awk -v end=0xADDR -f orig_sizes.awk NAME.lst
+# Usage: awk -v end=0xADDR [-v runs="LABEL[:N] ..."] -f orig_sizes.awk NAME.lst
 # where end is the address just past the binary, for when the listing
-# cuts off the bytes of its last line.
+# cuts off the bytes of its last line, and runs lists the labels whose
+# data lines hold code that the program runs, such as a HEX block that
+# it copies elsewhere and jumps to. The first N bytes of a label's data
+# lines count as code, or all of them without N.
 # Prints "LABEL ADDR CODE DATA" for each global label, in listing order,
 # and "TOTAL - CODE DATA" last. Bytes before the first label go to "-".
 
@@ -41,6 +44,11 @@ function is_mnemonic(t) {
     tr[n] = trunc; mnem[n] = mn; label[n] = lab
 }
 END {
+    nr = split(runs, r, " ")
+    for (j = 1; j <= nr; j++) {
+        if (split(r[j], rn, ":") == 2) ran[rn[1]] = rn[2] + 0
+        else ran[r[j]] = -1
+    }
     cur = "-"; order[++no] = "-"; laddr["-"] = "-"
     for (k = 1; k <= n; k++) {
         # A label on a SUBROUTINE line names the code after it, and a
@@ -62,7 +70,15 @@ END {
         else if (tr[k] && x > n && end != "")
             sz = strtonum(end) - addr[k]
         else if (tr[k]) printf("warning: a truncated line at $%04X comes before a %s\n", addr[k], mnem[x]) > "/dev/stderr"
-        if (is_data(mnem[k])) { data[cur] += sz; td += sz } else { code[cur] += sz; tc += sz }
+        run = 0
+        if (is_data(mnem[k]) && (cur in ran)) {
+            run = ran[cur] < 0 ? sz : ran[cur] - ranseen[cur]
+            if (run > sz) run = sz
+            if (run < 0) run = 0
+            ranseen[cur] += sz
+        }
+        if (is_data(mnem[k])) { data[cur] += sz - run; td += sz - run; code[cur] += run; tc += run }
+        else { code[cur] += sz; tc += sz }
     }
     for (j = 1; j <= no; j++) {
         l = order[j]

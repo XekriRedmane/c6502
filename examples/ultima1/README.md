@@ -123,9 +123,12 @@ In bytes, for each C file and the original's code and data it
 translates (the labels `sizes.txt` gives it). The original's split
 into code and data comes from its dasm listings: HEX, DC, DS, BYTE,
 WORD, and ALIGN lines are data, and every other line that emits bytes
-is code. The C's code and data are the symbol sizes of each unit's
-`-c -O` object (`c6502cpp nm -S`), leaving out the `__zp_init` the
-linker writes. The routines that the linker writes for the files that
+is code. The exception is the first 111 bytes of MI_PAYLOAD_IMAGE,
+the unpacker that MAKE.INDATA keeps as a HEX block and runs at $8700,
+which count as code (the `runs` line of `sizes.txt`). The C's code
+and data are the symbol sizes of each unit's `-c -O` object
+(`c6502cpp nm -S`), leaving out the `__zp_init` the linker writes. The
+routines that the linker writes for the files that
 load over one another, which set each file's zero page when it loads,
 such as `__init_spa`, are in no unit's object either. They come to 240
 bytes, from 5 for TWN's to 41 each for SPA's and for the one of STUPH

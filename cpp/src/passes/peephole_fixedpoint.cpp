@@ -86,6 +86,7 @@
 #include "passes/inc_low_byte_test.h"
 #include "passes/inc_peephole.h"
 #include "passes/index_inc_cmp_y.h"
+#include "passes/index_move_scratch.h"
 #include "passes/index_swap.h"
 #include "passes/ir_check.h"
 #include "passes/join_store.h"
@@ -154,6 +155,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
        [ctx, slots](P p) { return apply_element_in_place(std::move(p), ctx, slots); }},
       {"direct_index_load", [](P p) { return apply_direct_index_load(std::move(p)); }},
       {"dead_pha_pla", [](P p) { return apply_dead_pha_pla(std::move(p)); }},
+      {"index_move_scratch",
+       [ctx, slots](P p) { return apply_index_move_scratch(std::move(p), ctx, slots); }},
       {"cpx_cpy", [ctx](P p) { return apply_cpx_cpy_peephole(std::move(p), ctx); }},
       {"memory_value_propagation",
        [ctx, zp_cells, zp_addrs, nr, memo = std::make_shared<SummaryMemo>()](P p) {

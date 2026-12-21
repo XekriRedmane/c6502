@@ -581,9 +581,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `row_to_addr`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=put_status_level=0x9000", "--defsym=put_status_lives=0x9002", "--defsym=row_to_addr=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 7f55a4ec2114f178c348aedfb34f72bb142350013a8a185ecbd53fb6b539ecf4 20220
+file prog_t sha256 b3f0b66760cbf57a49aba4c250777286668c0f5fa1da9d3964b1427ccd74752d 20220
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a40204b26a6841bd3362ecc41b9583e0024903ff49b417616aa6df19ab7bc737 51280
+file unit.o sha256 f77ac975521283196637e6772771b8dc41cf57b77dae3bc07fb78aaab9790aa6 51328
 end
 job examples/zork/decode.c
 run ["c6502", "examples/zork/decode.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]

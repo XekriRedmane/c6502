@@ -34,3 +34,18 @@ TEST_CASE("branch_value_thread leaves an always-taken branch that a label follow
   CHECK(out.find(R"(Branch(EQ ".t"))") != std::string::npos);
   CHECK(out.find("Jump") == std::string::npos);
 }
+
+TEST_CASE("branch_value_thread keeps the function's own slots across a call") {
+  // A loop that runs once, `for (i = 0; i == 0; i++) g();`, with the
+  // test at the bottom and no load of i. The call can't reach the
+  // function's slot, so i is 0 at the top and 1 after the INC, and the
+  // `BEQ` is never taken.
+  const auto loop = [](const std::string& slot) {
+    return R"(Mov(Imm(0) Data(")" + slot + R"(" 0) false) Label(".top") Call("g" [] [] None) )" +
+           R"(Inc(Data(")" + slot + R"(" 0)) Branch(EQ ".top") Return(false false false false))";
+  };
+  CHECK(run(loop("__local_f__i")).find(R"(Branch(EQ ".top"))") == std::string::npos);
+  SUBCASE("but not another function's slot, which the call may write") {
+    CHECK(run(loop("__local_g__i")).find(R"(Branch(EQ ".top"))") != std::string::npos);
+  }
+}

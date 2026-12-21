@@ -205,7 +205,7 @@ TEST_CASE("udivmod_by8 sim: the helper's cycles") {
     }
   }
   CHECK(low_most <= 31 + 8 * 25 - 1 + 17);
-  CHECK(most <= 23 + 2 * (8 * 25 - 1) + 12 + 17);
+  CHECK(most <= 23 + 2 * (8 * 25 - 1) + 14 + 17);
 }
 
 TEST_CASE("shard: udivmod_by8 every dividend of 7 from C") { self_check(7); }

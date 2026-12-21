@@ -30,11 +30,13 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/keep_loops.h"
 #include "passes/known_state.h"
 #include "passes/label_numbers.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -297,8 +299,16 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
   std::set<std::size_t> always;
   {
     const LabelMap labels(instrs);
+    // A direct call leaves the function's own slots alone when the
+    // function doesn't take their address, so a loop counter's step
+    // after such a call can still decide the branch on the counter.
+    const NameSet taken = asm_dead_store::collect_address_taken_names(instrs);
+    const std::string prefix = local_slot_prefix(fn.name);
     const KnownStateAnalysis known(
-        instrs, KnownStateOptions{.ctx = &ctx, .alias = MayAliasOptions{.zp_slot_symbols = zp_slot_symbols}});
+        instrs, KnownStateOptions{.ctx = &ctx,
+                                  .alias = MayAliasOptions{.zp_slot_symbols = zp_slot_symbols,
+                                                           .local_prefix = prefix,
+                                                           .address_taken = &taken}});
     // Returns the name of the label just before `instrs[dest]`, which it
     // adds when there's none.
     const auto label_at = [&](std::size_t dest) {

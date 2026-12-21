@@ -625,7 +625,6 @@ check_for_input:
    LDA   GUARD_COUNT
    STA   __local_check_for_input__g
 .i4_loop@22_start:
-   LDA   __local_check_for_input__g
    BNE   .lb_skip@2
    JMP   .loop@2_start
 .lb_skip@2:
@@ -694,11 +693,10 @@ check_joystick_or_delay:
    CPX   #$02
    BCC   .check_joystick_or_delay@rot@5
    LDX   BUTN1
-   BMI   .if_end@53
+   BMI   .thread@0
    LDX   BUTN0
-.if_end@53:
-   TXA
    BPL   .if_end@54
+.thread@0:
    STX   wait_result
    RTS
 .if_end@54:

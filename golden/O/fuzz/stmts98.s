@@ -503,7 +503,6 @@ main:
    LDA   #$01
    STA   __local_main__i26
 .loop@11_start:
-   LDA   __local_main__i26
    BNE   .lb_skip@0
    JMP   .loop@11_break
 .lb_skip@0:

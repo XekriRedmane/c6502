@@ -30,8 +30,8 @@ floor_enemy_advance:
    LDA   #$03
    STA   __local_floor_enemy_advance__slot
 .loop@0_start:
-   LDA   __local_floor_enemy_advance__slot
    BMI   .loop@0_break
+.floor_enemy_advance@test@0:
    LDX   __local_floor_enemy_advance__slot
    LDA   enemy_flag,X
    BNE   .if_else@1
@@ -78,7 +78,7 @@ floor_enemy_advance:
    STA   enemy_flag,X
 .sink@0:
    DEC   __local_floor_enemy_advance__slot
-   JMP   .loop@0_start
+   BPL   .floor_enemy_advance@test@0
 .loop@0_break:
    LDA   #$00
    STA   jump_flag

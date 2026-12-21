@@ -557,7 +557,6 @@ main:
    LDA   #$01
    STA   __local_main__i28
 .loop@19_start:
-   LDA   __local_main__i28
    BNE   .main@reach@0
 .loop@19_break:
    LDY   #$00

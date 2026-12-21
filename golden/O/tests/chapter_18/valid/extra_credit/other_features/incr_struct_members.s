@@ -26,6 +26,9 @@ __local_main__my_struct_5	EQU	$8B
 main:
    SUBROUTINE
 
+   LDA   #$03
+   STA   __zpabi_calloc__nmemb_0
+   STA   __zpabi_calloc__size_0
    LDA   #$00
    STA   __zpabi_calloc__nmemb_1
    STA   __zpabi_calloc__nmemb_2
@@ -33,9 +36,6 @@ main:
    STA   __zpabi_calloc__size_1
    STA   __zpabi_calloc__size_2
    STA   __zpabi_calloc__size_3
-   LDA   #$03
-   STA   __zpabi_calloc__nmemb_0
-   STA   __zpabi_calloc__size_0
    JSR   calloc
    STA   __local_main__my_struct_4
    STX   __local_main__my_struct_5

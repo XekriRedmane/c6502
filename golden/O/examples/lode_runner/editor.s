@@ -570,7 +570,7 @@ get_level_from_keyboard:
    TYA
    BNE   .get_level_from_keyboard@rot@4
    LDY   DIGITS+1
-   JMP   .loop@8_start
+   BEQ   .get_level_from_keyboard@test@0
 .get_level_from_keyboard@rot@5:
    LDA   __local_get_level_from_keyboard__level
    CLC
@@ -581,8 +581,8 @@ get_level_from_keyboard:
 .carry_inc@1:
    DEY
 .loop@8_start:
-   TYA
    BNE   .get_level_from_keyboard@rot@5
+.get_level_from_keyboard@test@0:
    LDA   __local_get_level_from_keyboard__level
    CLC
    ADC   DIGITS+2

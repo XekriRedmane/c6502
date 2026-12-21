@@ -254,8 +254,8 @@ f12:
    LDA   #$04
    STA   __local_f12__i16
 .loop@0_start:
-   LDA   __local_f12__i16
    BEQ   .loop@0_break
+.f12@test@0:
    LDX   #$00
 .loop@1_continue:
    TXA
@@ -294,7 +294,7 @@ f12:
    JMP   .loop@1_continue
 .loop@1_break:
    DEC   __local_f12__i16
-   JMP   .loop@0_start
+   BNE   .f12@test@0
 .loop@0_break:
    JSR   f7
    LDA   g1

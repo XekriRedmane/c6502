@@ -674,8 +674,8 @@ enable_next_level_ladders:
    LDA   LADDER_COUNT
    STA   __local_enable_next_level_ladders__n
 .loop@20_start:
-   LDA   __local_enable_next_level_ladders__n
    BEQ   .loop@20_break
+.enable_next_level_ladders@test@0:
    LDX   __local_enable_next_level_ladders__n
    LDA   LADDER_LOCS_COL,X
    STA   __local_enable_next_level_ladders__6
@@ -723,7 +723,7 @@ enable_next_level_ladders:
    STA   LADDER_LOCS_COL,X
 .loop@20_continue:
    DEC   __local_enable_next_level_ladders__n
-   JMP   .loop@20_start
+   BNE   .enable_next_level_ladders@test@0
 .loop@20_break:
    LDA   LADDER_LOCS_COL
    BNE   .if_end@25

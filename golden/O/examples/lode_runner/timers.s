@@ -360,7 +360,6 @@ handle_timers:
    LDA   #$1E
    STA   __local_handle_timers__i
 .loop@3_start:
-   LDA   __local_handle_timers__i
    BMI   .loop@3_break
    LDX   __local_handle_timers__i
    LDA   BRICK_FILL_TIMERS,X

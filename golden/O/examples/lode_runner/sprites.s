@@ -489,18 +489,15 @@ erase_sprite_at_pixel_coords:
    STA   __local_erase_sprite_at_pixel_coords__b
    LDY   __local_erase_sprite_at_pixel_coords__6
    LDX   __local_erase_sprite_at_pixel_coords__i
-   JMP   .loop@3_start
 .erase_sprite_at_pixel_coords@rot@2:
    LDA   BLOCK_DATA,X
    EOR   #$7F
    AND   (__local_erase_sprite_at_pixel_coords__3),Y
    ORA   (__local_erase_sprite_at_pixel_coords__1),Y
    STA   (__local_erase_sprite_at_pixel_coords__3),Y
-   DEC   __local_erase_sprite_at_pixel_coords__b
    INY
    INX
-.loop@3_start:
-   LDA   __local_erase_sprite_at_pixel_coords__b
+   DEC   __local_erase_sprite_at_pixel_coords__b
    BNE   .erase_sprite_at_pixel_coords@rot@2
    INC   __local_erase_sprite_at_pixel_coords__row
    LDA   __local_erase_sprite_at_pixel_coords__i
@@ -550,7 +547,6 @@ draw_sprite_at_pixel_coords:
    STA   __local_draw_sprite_at_pixel_coords__b
    LDY   __local_draw_sprite_at_pixel_coords__7
    LDX   __local_draw_sprite_at_pixel_coords__i
-   JMP   .loop@5_start
 .draw_sprite_at_pixel_coords@rot@4:
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
    EOR   (__local_draw_sprite_at_pixel_coords__2),Y
@@ -560,11 +556,9 @@ draw_sprite_at_pixel_coords:
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
    ORA   BLOCK_DATA,X
    STA   (__local_draw_sprite_at_pixel_coords__4),Y
-   DEC   __local_draw_sprite_at_pixel_coords__b
    INY
    INX
-.loop@5_start:
-   LDA   __local_draw_sprite_at_pixel_coords__b
+   DEC   __local_draw_sprite_at_pixel_coords__b
    BNE   .draw_sprite_at_pixel_coords@rot@4
    INC   __local_draw_sprite_at_pixel_coords__row
    LDA   __local_draw_sprite_at_pixel_coords__i

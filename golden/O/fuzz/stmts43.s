@@ -34,7 +34,6 @@ __local_f12__2	EQU	$8F
 __local_f12__3	EQU	$90
 __local_f8__2	EQU	$99
 __local_f8__3	EQU	$9A
-__local_f8__i11	EQU	$9B
 __local_mix__2	EQU	$9E
 
 ; @zp-link-meta-begin
@@ -353,25 +352,7 @@ f8:
    SEC
    SBC   #$01
    STA   z3
-.loop@0_break:
-.if_end@0:
-   LDA   __zpabi_f8__p9_0
-   STA   HARGS
-   LDA   __zpabi_f8__p9_1
-   STA   HARGS+1
-   LDA   __zpabi_f8__p9_2
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   LDA   #$03
-   STA   HARGS+4
-   JSR   udivmod32
-   LDA   #$00
-   STA   HARGS+11
-   RTS
+   JMP   .if_end@0
 .if_else@1:
    LDA   __zpabi_f8__p9_0
    CLC
@@ -384,11 +365,6 @@ f8:
    ADC   #$00
    AND   #$7F
    STA   __zpabi_f8__p9_2
-   LDA   #$00
-   STA   __local_f8__i11
-.loop@0_start:
-   LDA   __local_f8__i11
-   BNE   .loop@0_break
    INC   g1
    BNE   .inc_done@0
    INC   g1+1
@@ -445,8 +421,24 @@ f8:
    LDA   __zpabi_mix__v_0
    INY
    STA   (gp6),Y
-   INC   __local_f8__i11
-   JMP   .loop@0_start
+.if_end@0:
+   LDA   __zpabi_f8__p9_0
+   STA   HARGS
+   LDA   __zpabi_f8__p9_1
+   STA   HARGS+1
+   LDA   __zpabi_f8__p9_2
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   LDA   #$03
+   STA   HARGS+4
+   JSR   udivmod32
+   LDA   #$00
+   STA   HARGS+11
+   RTS
 
 f18:
    SUBROUTINE

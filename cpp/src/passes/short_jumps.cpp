@@ -26,16 +26,20 @@
 // - `Bxx .L1; B!xx .L2; .L1:` becomes `B!xx .L2`.
 // - `STA n; JMP .L` into a loop's test `.L: LDA n; Bxx .T`, with `.T`
 //   right after the `JMP` and N and Z from A, becomes `B!xx` to the
-//   instruction after the test (`jumps_into_tests`).
+//   instruction after the test (`jumps_into_tests`). So does any
+//   `JMP .L`, with `.T` right after it, into a test `.L: Bxx .T` with
+//   no load, whatever flag `Bxx` reads.
 //
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
 // The passes after this one move code into other functions whole, and
 // a `JSR` and an `RTS` leave the flags, so those passes keep the flags
 // the branch reads. `apply_y_peephole` keeps an `LDY #k` whose N and Z
-// a branch may read, so the flags of an `LDY #k` hold in the text. A
-// call counts as forgetting every flag, so no branch reads the N and Z
-// of a call whose callee promises them (nz_return.h). The promise's
+// a branch may read, so the flags of an `LDY #k` hold in the text.
+// `KnownStateAnalysis` takes a call to forget every flag, so a branch
+// made from a known flag never reads the N and Z of a call whose callee
+// promises them (nz_return.h). A branch made from a `JMP` into a lone
+// `Bxx` reads the flags that the `Bxx` read on that way. The promise's
 // check takes a branch to fall through as well as to go. When the
 // branches that the flags allow make the check fail, a `JMP` becomes a
 // branch only where that extra way leaves the check's states as they
@@ -337,8 +341,10 @@ const ir::Type_operand* plain_store_of_a(const ir::Type_instruction& ins) {
 // test, `.T` is the label right after the `JMP`, and N and Z at the
 // `JMP` come from A, as `B!xx .E` to the instruction after `Bxx .T`.
 // A holds n on both ways, as the load would leave it, and N and Z are
-// the load's, so the test goes the same way it went. The branch is a
-// byte shorter than the `JMP` and saves the load and the test. `.E`
+// the load's, so the test goes the same way it went. A test that is
+// `.L: Bxx .T` alone reads the flags the `JMP` leaves, so any `JMP .L`
+// with `.T` right after it becomes `B!xx .E` the same way. The branch is
+// a byte shorter than the `JMP` and saves the load and the test. `.E`
 // gets a label when it has none, and the rewrite takes only a branch
 // that reaches it with a byte to spare each way, so the bytes the
 // rewrites remove keep every branch in reach.
@@ -352,15 +358,7 @@ Instructions jumps_into_tests(Instructions instrs, const std::string& fn_name) {
   int counter = 0;
   for (std::size_t k = 1; k < instrs.size(); ++k) {
     const auto* jump = as<ir::Jump>(instrs[k]);
-    const ir::Type_operand* n = plain_store_of_a(instrs[k - 1]);
-    if (jump == nullptr || !jump->reg_args.empty() || n == nullptr) {
-      continue;
-    }
-    std::size_t setter = k - 1;
-    while (setter > 0 && plain_store_of_a(instrs[setter]) != nullptr) {
-      --setter;
-    }
-    if (!sets_nz_from_a(instrs[setter])) {
+    if (jump == nullptr || !jump->reg_args.empty()) {
       continue;
     }
     const LabelMap labels(instrs);
@@ -372,15 +370,29 @@ Instructions jumps_into_tests(Instructions instrs, const std::string& fn_name) {
     while (load < instrs.size() && isa<ir::Label>(instrs[load])) {
       ++load;
     }
-    if (load + 1 >= instrs.size()) {
+    if (load >= instrs.size()) {
       continue;
     }
-    const auto* lda = as<ir::Mov>(instrs[load]);
-    const auto* test = as<ir::Branch>(instrs[load + 1]);
-    if (lda == nullptr || lda->is_volatile || !is_reg_a(lda->dst) || !(lda->src == *n) ||
-        test == nullptr || !isa<ir::EQ, ir::NE, ir::MI, ir::PL>(test->cond)) {
-      continue;
+    std::size_t test_at = load;
+    if (!isa<ir::Branch>(instrs[load])) {
+      const ir::Type_operand* n = plain_store_of_a(instrs[k - 1]);
+      if (n == nullptr || load + 1 >= instrs.size()) {
+        continue;
+      }
+      std::size_t setter = k - 1;
+      while (setter > 0 && plain_store_of_a(instrs[setter]) != nullptr) {
+        --setter;
+      }
+      const auto* lda = as<ir::Mov>(instrs[load]);
+      const auto* branch = as<ir::Branch>(instrs[load + 1]);
+      if (!sets_nz_from_a(instrs[setter]) || lda == nullptr || lda->is_volatile ||
+          !is_reg_a(lda->dst) || !(lda->src == *n) || branch == nullptr ||
+          !isa<ir::EQ, ir::NE, ir::MI, ir::PL>(branch->cond)) {
+        continue;
+      }
+      test_at = load + 1;
     }
+    const auto* test = as<ir::Branch>(instrs[test_at]);
     bool falls_to_target = false;
     for (std::size_t j = k + 1; j < instrs.size() && isa<ir::Label>(instrs[j]); ++j) {
       falls_to_target = falls_to_target || std::get<ir::Label>(instrs[j]).name == test->target;
@@ -388,7 +400,7 @@ Instructions jumps_into_tests(Instructions instrs, const std::string& fn_name) {
     if (!falls_to_target) {
       continue;
     }
-    const std::size_t exit = load + 2;
+    const std::size_t exit = test_at + 1;
     if (exit >= instrs.size()) {
       continue;
     }

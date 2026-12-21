@@ -239,8 +239,8 @@ f7:
    LDA   #$01
    STA   __local_f7__i11
 .loop@0_start:
-   LDA   __local_f7__i11
    BEQ   .loop@0_break
+.f7@test@0:
    LDA   g2
    LDX   g2+1
    STX   __local_f7__3
@@ -277,7 +277,7 @@ f7:
 .sx_done@9:
    JSR   fin2@run0
    DEC   __local_f7__i11
-   JMP   .loop@0_start
+   BNE   .f7@test@0
 .loop@0_break:
    LDX   #$05
 .shift_loop@10:

@@ -167,6 +167,7 @@ test_for_loop:
    STA   __local_test_for_loop__loop_struct_1
 .loop@0_start:
    BMI   .loop@0_break
+.test_for_loop@test@0:
    ORA   __local_test_for_loop__loop_struct_0
    BEQ   .loop@0_break
    LDX   #$07
@@ -228,7 +229,7 @@ test_for_loop:
    DEC   __local_test_for_loop__loop_struct_1
 .carry_inc@0:
    LDA   __local_test_for_loop__loop_struct_1
-   JMP   .loop@0_start
+   BPL   .test_for_loop@test@0
 .loop@0_break:
    JMP   test_var_declaration@tail0
 

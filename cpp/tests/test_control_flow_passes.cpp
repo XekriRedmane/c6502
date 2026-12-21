@@ -697,6 +697,40 @@ TEST_CASE("short_jumps branches on a flag that every path to the JMP knows") {
   }
 }
 
+TEST_CASE("short_jumps turns a JMP into a test that is a lone branch into the inverted branch") {
+  // counter_step_sink drops the load of a test whose flags the counter's
+  // step and the loop's entry both set, which leaves the branch alone.
+  SUBCASE("on N and Z") {
+    const auto in = function(R"(
+      Mov(Data("cnt" 0) Reg(A) false) Mov(Reg(A) Data("i" 0) false) Jump(".test" [])
+      Label(".body") Inc(Data("p" 0)) Dec(Data("i" 0)) Label(".test") Branch(NE ".body")
+      Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
+    const auto want = function(R"(
+      Mov(Data("cnt" 0) Reg(A) false) Mov(Reg(A) Data("i" 0) false) Branch(EQ ".f@test@0")
+      Label(".body") Inc(Data("p" 0)) Dec(Data("i" 0)) Label(".test") Branch(NE ".body")
+      Label(".f@test@0") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+  SUBCASE("on C, which the JMP leaves as the code before it set it") {
+    const auto in = function(R"(
+      Compare(Reg(A) Imm(9)) Jump(".test" []) Label(".body") Inc(Data("p" 0))
+      Compare(Reg(A) Data("q" 0)) Label(".test") Branch(CC ".body")
+      Label(".out") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
+    const auto want = function(R"(
+      Compare(Reg(A) Imm(9)) Branch(CS ".out") Label(".body") Inc(Data("p" 0))
+      Compare(Reg(A) Data("q" 0)) Label(".test") Branch(CC ".body")
+      Label(".out") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(want));
+  }
+  SUBCASE("not when the branch goes elsewhere than right after the JMP") {
+    const auto in = function(R"(
+      Mov(Data("cnt" 0) Reg(A) false) Jump(".test" []) Label(".body")
+      Inc(Data("p" 0)) Label(".top") Inc(Data("q" 0)) Label(".test") Branch(NE ".top")
+      Branch(VS ".body") Mov(Data("w" 0) Reg(A) false) Return(false false false false))");
+    CHECK(dump(apply_short_jumps(in)) == dump(in));
+  }
+}
+
 TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
   // `f` promises to return its byte with N and Z set from it. The walk
   // of `check_nz_returns` takes a `BNE` in place of the `JMP` after

@@ -321,10 +321,9 @@ get_next_code_byte:
    LDY   Z_PC
    INC   Z_PC
    BNE   .if_end@7
-   INC   Z_PC+1
    LDA   #$00
    STA   ZCODE_PAGE_VALID
-   LDA   Z_PC+1
+   INC   Z_PC+1
    BNE   .if_end@8
    INC   Z_PC+2
 .if_end@8:
@@ -437,10 +436,9 @@ get_next_code_byte2:
    LDY   Z_PC2
    INC   Z_PC2
    BNE   .if_end@17
-   INC   Z_PC2+1
    LDA   #$00
    STA   ZCODE_PAGE_VALID2
-   LDA   Z_PC2+1
+   INC   Z_PC2+1
    BNE   .if_end@18
    INC   Z_PC2+2
 .if_end@18:

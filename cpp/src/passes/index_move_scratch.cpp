@@ -114,17 +114,6 @@ std::optional<Window> window_at(const Instructions& instrs, std::size_t i) {
   return std::nullopt;
 }
 
-// Returns whether the instruction before `instrs[i]` loads A from a byte
-// of memory.
-bool loads_a_from_memory(const Instructions& instrs, std::size_t i) {
-  if (i == 0) {
-    return false;
-  }
-  const auto* load = as<ir::Mov>(instrs[i - 1]);
-  return load != nullptr && is_reg_a(load->dst) && !load->is_volatile &&
-         isa<ir::Data, ir::ZP>(load->src);
-}
-
 // Returns the bytes of the function's own `__local_` slots that it
 // names as a whole `Data` operand, leaving out those whose address it
 // takes and those a volatile access names. They come in the order the
@@ -212,7 +201,7 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
     std::optional<std::vector<ir::Type_operand>> slots;
     for (std::size_t i = 0; i < instrs.size(); ++i) {
       const std::optional<Window> w = window_at(instrs, i);
-      if (!w || (!w->parked && loads_a_from_memory(instrs, i))) {
+      if (!w) {
         continue;
       }
       const Locs from = w->from;

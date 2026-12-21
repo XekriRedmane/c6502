@@ -116,6 +116,13 @@ TEST_CASE("index_move_scratch moves an index without the stack") {
     CHECK(run(mov(m, kX) + mov(kSrc, kA) + stacked(kX, kY) + mov(kA, kDst) + kRts) ==
           expect(mov(m, kX) + mov(kSrc, kA) + mov(m, kY) + mov(kA, kDst) + kRts));
   }
+  SUBCASE("through DPTR when A was loaded from an absolute byte before the PHA") {
+    // dead_pha_pla leaves this window alone, since the move writes Y
+    // and not A.
+    const string v = R"(Data("v" 0))";
+    CHECK(run(mov(v, kA) + stacked(kX, kY) + mov(kA, kDst) + kRts) ==
+          expect(mov(v, kA) + mov(kX, kDptr) + mov(kDptr, kY) + mov(kA, kDst) + kRts));
+  }
   SUBCASE("dropped when Y already holds X") {
     CHECK(run(mov(kX, kY) + mov(kSrc, kA) + stacked(kX, kY) + mov(kA, kDst) + kRts) ==
           expect(mov(kX, kY) + mov(kSrc, kA) + mov(kA, kDst) + kRts));
@@ -158,9 +165,6 @@ TEST_CASE("index_move_scratch keeps the stack's move where a rewrite isn't sound
     const string slot = R"(Data("__local_g__t" 0))";
     check_kept(mov("Imm(3)", slot) + mov(kSrc, kA) + stacked(kX, kY) +
                mov(kA, "IndirectY") + kRts);
-  }
-  SUBCASE("a load of A from memory before the PHA, which dead_pha_pla moves after the move") {
-    check_kept(mov(R"(Data("v" 0))", kA) + stacked(kX, kY) + mov(kA, kDst) + kRts);
   }
   SUBCASE("a volatile move between the registers") {
     check_kept(mov(kSrc, kA) + "Push(Reg(A)) " + mov(kX, kY, true) + "Pop(Reg(A)) " +

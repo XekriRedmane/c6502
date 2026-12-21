@@ -7282,9 +7282,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `malloc`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=dadd=0x9002", "--defsym=malloc=0x9004", "-o", "prog_t"]
 status 0
-file prog_t sha256 2ff716a8cec8cb6d76195c94a46a5785b6f6ec91207f2d6e227e89c12adcab13 9020
+file prog_t sha256 cc838ccb338437b4f8ccb0e946cac20e747fbd25e903568ba385d3d9ff7db19e 9060
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 4788bc5e087c768651486098974ca2211981fcb406409a62f5871b1e090934a8 23960
+file unit.o sha256 07827428ef0380d86b7dfae39547d393ad0c871818427316ec086c53c866344b 24016
 end
 job tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/member_comparisons.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/member_comparisons.c", "-c", "-O", "-o", "unit.o"]

@@ -100,8 +100,8 @@ TEST_CASE("the sweep holds c6502's passes in its order") {
       "carry_branch_fold", "compare_unswap", "round_trip_load_drop", "and_sign_bit_branch",
       "self_store_drop", "pointer_self_store_drop", "redundant_compare",
       "cmp_through_tmp_fold", "adc_commute", "cmp_sbc_fusion",
-      "dec_inc_branch_fold", "branch_hoist", "tail_call", "tail_merge", "cross_jump",
-      "select_constant", "via_a_store_fold", "test_before_step", "transfer_pm1_store",
+      "dec_inc_branch_fold", "counter_step_sink", "branch_hoist", "tail_call", "tail_merge",
+      "cross_jump", "select_constant", "via_a_store_fold", "test_before_step", "transfer_pm1_store",
   };
   CHECK(names == expected);
 }

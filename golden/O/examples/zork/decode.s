@@ -920,7 +920,6 @@ do_var:
    BNE   .i0_loop@1_start
 .i0_if_end@21:
    LDY   OPERAND_COUNT
-   DEY
    LDA   #$00
    STA   __local_do_var__i
    BEQ   .i0_loop@2_continue
@@ -933,11 +932,10 @@ do_var:
    LDA   OPERANDS+2,X
    STA   LOCAL_ZVARS+1,X
    INC   __local_do_var__i
-   DEY
 .i0_loop@2_continue:
-   TYA
+   DEY
    BNE   .do_var@rot@0
-   TAX
+   LDX   #$00
    LDA   __local_do_var__1
    JSR   push
    LDA   STACK_COUNT

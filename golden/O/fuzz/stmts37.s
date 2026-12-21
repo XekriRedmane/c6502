@@ -61,7 +61,6 @@ __local_mix__2	EQU	$96
 ; item f9 section=.text local=false zero=false
 ; item f13 section=.text local=false zero=false
 ; item f18 section=.text local=false zero=false
-; item f18@run5 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
@@ -453,7 +452,8 @@ f18:
 .sx_neg@26:
    LDA   #$FF
 .sx_done@27:
-   JSR   f18@run5
+   STA   gs8+3
+   STA   gs8+4
 .switch@8_break:
    LDA   g1+1
    BMI   .sx_neg@28
@@ -467,7 +467,8 @@ f18:
    STA   gs8+1
    LDA   #$00
    STA   gs8+2
-   JSR   f18@run5
+   STA   gs8+3
+   STA   gs8+4
    LDA   g3
    BMI   .sx_neg@30
    LDA   #$00
@@ -514,13 +515,6 @@ f18:
    LDA   __local_f18__p19
    RTS
 
-f18@run5:
-   SUBROUTINE
-
-   STA   gs8+3
-   STA   gs8+4
-   RTS
-
 main:
    SUBROUTINE
 
@@ -548,8 +542,8 @@ main:
    LDA   #$02
    STA   __local_main__i28
 .loop@15_start:
-   LDA   __local_main__i28
    BEQ   .loop@15_break
+.main@test@0:
    LDA   gs8+5
    BMI   .sx_neg@34
    LDA   #$00
@@ -566,7 +560,7 @@ main:
 .switch@22_break:
 .switch@16_break:
    DEC   __local_main__i28
-   JMP   .loop@15_start
+   BNE   .main@test@0
 .loop@15_break:
    JSR   fin0
    JSR   fin1
@@ -587,7 +581,8 @@ main:
    AND   z4+1
    STA   gs8+2
    LDA   #$00
-   JSR   f18@run5
+   STA   gs8+3
+   STA   gs8+4
    LDA   g3
    AND   #$07
    CMP   #$01

@@ -759,7 +759,6 @@ f7:
    LDA   #$04
    STA   __local_f7__i15
 .loop@6_start:
-   LDA   __local_f7__i15
    BEQ   .loop@6_break
    LDA   g2
    STA   __zpabi_mix__v_3

@@ -268,9 +268,9 @@ __main_end	EQU	$095C
 __main_load_end	EQU	$095C
 __text_load	EQU	$095C
 __text_start	EQU	$095C
-__text_size	EQU	$0F18
-__text_end	EQU	$1874
-__text_load_end	EQU	$1874
+__text_size	EQU	$0F11
+__text_end	EQU	$186D
+__text_load_end	EQU	$186D
 RWTS	EQU	$2900
 __text_rest_load	EQU	$2C00
 __text_rest_start	EQU	$2C00
@@ -718,9 +718,9 @@ do_0op:
    PHA
    RTS
 .jtab@0:
-   DC.B  $CF, $0A, $D6, $0A, $CD, $10, $DC, $0A
+   DC.B  $CF, $0A, $D6, $0A, $C8, $10, $DC, $0A
    DC.B  $EE, $0A, $CC, $31, $61, $32, $FF, $2B
-   DC.B  $E5, $0A, $82, $09, $05, $2C, $D6, $11
+   DC.B  $E5, $0A, $82, $09, $05, $2C, $D1, $11
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -755,9 +755,9 @@ do_1op:
    PHA
    RTS
 .jtab@1:
-   DC.B  $23, $0B, $FD, $13, $B0, $14, $BC, $14
-   DC.B  $71, $16, $76, $0A, $91, $0A, $31, $0B
-   DC.B  $1B, $2C, $AD, $12, $39, $0B, $3E, $0B
+   DC.B  $23, $0B, $F8, $13, $AB, $14, $B7, $14
+   DC.B  $6A, $16, $76, $0A, $91, $0A, $31, $0B
+   DC.B  $1B, $2C, $A8, $12, $39, $0B, $3E, $0B
    DC.B  $43, $0B, $4E, $0B, $56, $0B, $5E, $0B
 .case@18:
    TXA
@@ -818,9 +818,9 @@ do_var:
    PHA
    RTS
 .jtab@3:
-   DC.B  $91, $0B, $20, $0C, $4D, $0C, $9B, $16
-   DC.B  $A6, $2D, $6E, $0C, $73, $0C, $FE, $17
-   DC.B  $7A, $0C, $81, $0C
+   DC.B  $91, $0B, $1F, $0C, $4C, $0C, $94, $16
+   DC.B  $A6, $2D, $6D, $0C, $72, $0C, $F7, $17
+   DC.B  $79, $0C, $80, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -876,7 +876,6 @@ do_var:
    BNE   .i0_loop@1_start
 .i0_if_end@21:
    LDY   OPERAND_COUNT
-   DEY
    LDA   #$00
    STA   __local_do_2op__1
    BEQ   .i0_loop@2_continue
@@ -889,11 +888,10 @@ do_var:
    LDA   OPERANDS+2,X
    STA   LOCAL_ZVARS+1,X
    INC   __local_do_2op__1
-   DEY
 .i0_loop@2_continue:
-   TYA
+   DEY
    BNE   .do_var@rot@0
-   TAX
+   LDX   #$00
    LDA   __local_branch__hi
    JSR   __main_end
    LDA   STACK_COUNT
@@ -1131,19 +1129,19 @@ do_2op:
 .lb_skip@1:
    ASL
    TAY
-   LDA   $0DAE,Y
+   LDA   $0DAD,Y
    PHA
    LDA   .jtab@2,Y
    PHA
    RTS
 .jtab@2:
-   DC.B  $1B, $2C, $DE, $0D, $2F, $0E, $42, $0E
-   DC.B  $4E, $0E, $5A, $0E, $CA, $14, $6D, $0E
-   DC.B  $8A, $0E, $9A, $0E, $26, $15, $35, $15
-   DC.B  $49, $15, $A7, $0E, $EC, $12, $B4, $0E
-   DC.B  $CD, $0E, $A0, $15, $FD, $15, $3B, $16
-   DC.B  $E4, $0E, $F2, $0E, $2F, $17, $A8, $17
-   DC.B  $E6, $17
+   DC.B  $1B, $2C, $DD, $0D, $2E, $0E, $41, $0E
+   DC.B  $4D, $0E, $59, $0E, $C5, $14, $6C, $0E
+   DC.B  $89, $0E, $99, $0E, $1F, $15, $2E, $15
+   DC.B  $42, $15, $A6, $0E, $E7, $12, $B3, $0E
+   DC.B  $CC, $0E, $99, $15, $F6, $15, $34, $16
+   DC.B  $E3, $0E, $F1, $0E, $28, $17, $A1, $17
+   DC.B  $DF, $17
 .case@35:
    LDA   OPERAND_COUNT
    SEC
@@ -1383,10 +1381,9 @@ get_next_code_byte:
    LDY   Z_PC
    INC   Z_PC
    BNE   .if_end@7
-   INC   Z_PC+1
    LDA   #$00
    STA   ZCODE_PAGE_VALID
-   LDA   Z_PC+1
+   INC   Z_PC+1
    BNE   .if_end@7
    INC   Z_PC+2
 .if_end@7:
@@ -1489,10 +1486,9 @@ get_next_code_byte2:
    LDY   Z_PC2
    INC   Z_PC2
    BNE   .if_end@17
-   INC   Z_PC2+1
    LDA   #$00
    STA   ZCODE_PAGE_VALID2
-   LDA   Z_PC2+1
+   INC   Z_PC2+1
    BNE   .if_end@17
    INC   Z_PC2+2
 .if_end@17:
@@ -2301,14 +2297,14 @@ attr_ptr_and_mask:
    SEC
    SBC   __local_attr_ptr_and_mask__attr
    TAX
-   JMP   .loop@1_start
+   BEQ   .attr_ptr_and_mask@test@0
 .attr_ptr_and_mask@rot@0:
    ASL   attr_mask
    ROL   attr_mask+1
    DEX
 .loop@1_start:
-   TXA
    BNE   .attr_ptr_and_mask@rot@0
+.attr_ptr_and_mask@test@0:
    LDY   #$00
    LDA   (attr_ptr),Y
    INY

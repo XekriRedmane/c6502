@@ -571,14 +571,14 @@ attr_ptr_and_mask:
    SEC
    SBC   __local_attr_ptr_and_mask__attr
    TAX
-   JMP   .loop@1_start
+   BEQ   .attr_ptr_and_mask@test@0
 .attr_ptr_and_mask@rot@0:
    ASL   attr_mask
    ROL   attr_mask+1
    DEX
 .loop@1_start:
-   TXA
    BNE   .attr_ptr_and_mask@rot@0
+.attr_ptr_and_mask@test@0:
    LDY   #$00
    LDA   (attr_ptr),Y
    INY

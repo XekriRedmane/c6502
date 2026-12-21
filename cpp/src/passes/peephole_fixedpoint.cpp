@@ -70,6 +70,7 @@
 #include "passes/const_arith_fold.h"
 #include "passes/constant_store_order.h"
 #include "passes/copy_first.h"
+#include "passes/counter_step_sink.h"
 #include "passes/cpx_cpy_peephole.h"
 #include "passes/copied_y_index.h"
 #include "passes/cross_jump.h"
@@ -244,6 +245,10 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
        [ctx, slots](P p) { return apply_adc_commute(std::move(p), ctx, slots); }},
       {"cmp_sbc_fusion", [](P p) { return apply_cmp_sbc_fusion(std::move(p)); }},
       {"dec_inc_branch_fold", [](P p) { return apply_dec_inc_branch_fold(std::move(p)); }},
+      {"counter_step_sink",
+       [ctx, slots, unchanged = std::make_shared<UnchangedFunctions>()](P p) {
+         return apply_counter_step_sink(std::move(p), ctx, slots, unchanged.get());
+       }},
       {"branch_hoist", [](P p) { return apply_branch_hoist(std::move(p)); }},
       {"tail_call", [ctx](P p) { return apply_tail_call(std::move(p), ctx); }},
       {"tail_merge", [](P p) { return apply_tail_merge(std::move(p)); }},

@@ -495,10 +495,9 @@ erase_sprite_at_pixel_coords:
    AND   (__local_erase_sprite_at_pixel_coords__3),Y
    ORA   (__local_erase_sprite_at_pixel_coords__1),Y
    STA   (__local_erase_sprite_at_pixel_coords__3),Y
-   DEC   __local_erase_sprite_at_pixel_coords__b
    INY
    INX
-   LDA   __local_erase_sprite_at_pixel_coords__b
+   DEC   __local_erase_sprite_at_pixel_coords__b
    BNE   .erase_sprite_at_pixel_coords@rot@2
    INC   __local_erase_sprite_at_pixel_coords__row
    LDA   __local_erase_sprite_at_pixel_coords__i
@@ -557,10 +556,9 @@ draw_sprite_at_pixel_coords:
    LDA   (__local_draw_sprite_at_pixel_coords__4),Y
    ORA   BLOCK_DATA,X
    STA   (__local_draw_sprite_at_pixel_coords__4),Y
-   DEC   __local_draw_sprite_at_pixel_coords__b
    INY
    INX
-   LDA   __local_draw_sprite_at_pixel_coords__b
+   DEC   __local_draw_sprite_at_pixel_coords__b
    BNE   .draw_sprite_at_pixel_coords@rot@4
    INC   __local_draw_sprite_at_pixel_coords__row
    LDA   __local_draw_sprite_at_pixel_coords__i

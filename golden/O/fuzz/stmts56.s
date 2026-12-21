@@ -353,7 +353,6 @@ f9:
    LDY   #$7F
    TAX
 .cond_end@1:
-   TXA
    BMI   .sx_neg@14
    LDA   #$00
    BEQ   .sx_done@15

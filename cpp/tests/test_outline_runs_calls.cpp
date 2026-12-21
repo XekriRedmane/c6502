@@ -364,3 +364,56 @@ TEST_CASE("outline_runs: test_outline_runs.py::TestPass::test_short_run_left_alo
       "  ])\n"
       "])\n");
 }
+
+// `f`, `h`, and `k` each repeat a 6-byte run inside a loop of more than
+// 64 bytes. Moved out, the run would save 2 bytes over the three places,
+// less than a byte for each call it would put in a loop, so it stays.
+// With a fourth place, after `f`'s loop, it saves 5 bytes, at least a
+// byte for each of the three calls in loops, and it moves.
+TEST_CASE("outline_runs: a small run in long loops stays") {
+  const std::string run =
+      "    Mov(Data(\"OPS\" 0) Reg(A) false)\n"
+      "    And(Imm(254) Reg(A))\n"
+      "    Compare(Reg(A) Imm(2))\n";
+  const auto pads = [](const char* prefix) {
+    std::string out;
+    for (int k = 0; k < 22; ++k) {
+      out += std::string("    Inc(Data(\"") + prefix + std::to_string(k) + "\" 0))\n";
+    }
+    return out;
+  };
+  const auto looping = [&](const char* name, const std::string& after) {
+    return std::string("  Function(\"") + name + "\" true [] [\n" +
+           "    Label(\".top\")\n" + run + pads(name) + "    Branch(NE \".top\")\n" + after +
+           "    Return(false false false false)\n"
+           "  ])\n";
+  };
+  const std::string header =
+      "c6502-capture 2\n"
+      "pass outline_runs\n"
+      "source a small run in long loops stays\n"
+      "args {\"args\": [{\"dict\": []}], \"kwargs\": {\"zp_names\": {\"set\": [\"OPS\"]}}}\n"
+      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
+      "input\n";
+  const std::string program =
+      "Program([\n" + looping("f", "") + looping("h", "") + looping("k", "") + "])\n";
+  c6502::testing::check_record(header + program + "output\n" + program);
+
+  const std::string call = "    Call(\"f@run0\" [] [] None)\n";
+  const auto called = [&](const char* name, const std::string& after) {
+    return std::string("  Function(\"") + name + "\" true [] [\n" +
+           "    Label(\".top\")\n" + call + pads(name) + "    Branch(NE \".top\")\n" + after +
+           "    Return(false false false false)\n"
+           "  ])\n";
+  };
+  c6502::testing::check_record(
+      header + "Program([\n" + looping("f", run) + looping("h", "") + looping("k", "") +
+      "])\n"
+      "output\n"
+      "Program([\n" +
+      called("f", call) +
+      "  Function(\"f@run0\" false [] [\n" + run +
+      "    Return(false false false false)\n"
+      "  ])\n" +
+      called("h", "") + called("k", "") + "])\n");
+}

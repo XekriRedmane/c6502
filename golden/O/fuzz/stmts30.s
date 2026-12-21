@@ -72,7 +72,6 @@ __local_mix__2	EQU	$9E
 ; item f8 section=.text local=false zero=false
 ; item f15 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run3 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga6 section=.data local=false zero=false
 ; item gs7 section=.data local=false zero=false
@@ -564,20 +563,26 @@ main:
    SEC
    SBC   __local_main__17
    STA   __local_main__7
-   JSR   main@run3
+   LDA   #$00
+   SBC   #$00
    STA   __local_main__6
-   JSR   main@run3
+   LDA   #$00
+   SBC   #$00
    STA   __local_main__5
    LDA   #$80
    SBC   #$00
    STA   __local_main__4
-   JSR   main@run3
+   LDA   #$00
+   SBC   #$00
    STA   __local_main__3
-   JSR   main@run3
+   LDA   #$00
+   SBC   #$00
    STA   __local_main__2
-   JSR   main@run3
+   LDA   #$00
+   SBC   #$00
    STA   __local_main__1
-   JSR   main@run3
+   LDA   #$00
+   SBC   #$00
    STA   __local_main__0
    LDA   ga6,X
    SEC
@@ -646,13 +651,6 @@ main:
    AND   #$7F
    TAX
    LDA   acc
-   RTS
-
-main@run3:
-   SUBROUTINE
-
-   LDA   #$00
-   SBC   #$00
    RTS
 
 acc:

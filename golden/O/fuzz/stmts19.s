@@ -76,7 +76,6 @@ __local_mix__2	EQU	$BB
 ; item fin2 section=.text local=false zero=false
 ; item f9 section=.text local=false zero=false
 ; item f17 section=.text local=false zero=false
-; item f17@run7 section=.text local=true zero=false
 ; item f17@run0 section=.text local=true zero=false
 ; item f22 section=.text local=false zero=false
 ; item f22@run6 section=.text local=true zero=false into=fin0@run1
@@ -452,7 +451,10 @@ f17:
    LDA   g2
    EOR   #$FF
    TAY
-   JSR   f17@run7
+   LDA   #>__local_f17__l19
+   STA   __zpabi_f9__pp12_1
+   LDA   #<__local_f17__l19
+   STA   __zpabi_f9__pp12_0
    TXA
    LDX   __local_f17__3
    JSR   f9
@@ -498,7 +500,10 @@ f17:
    STX   HARGS+3
    JSR   sdivmod16
    LDY   HARGS+4
-   JSR   f17@run7
+   LDA   #>__local_f17__l19
+   STA   __zpabi_f9__pp12_1
+   LDA   #<__local_f17__l19
+   STA   __zpabi_f9__pp12_0
    LDA   __local_f17__3
    LDX   __local_f17__2
    JSR   f9
@@ -565,15 +570,6 @@ f17:
 .carry_inc@0:
    INC   __local_f17__i21
    JMP   .loop@5_start
-
-f17@run7:
-   SUBROUTINE
-
-   LDA   #>__local_f17__l19
-   STA   __zpabi_f9__pp12_1
-   LDA   #<__local_f17__l19
-   STA   __zpabi_f9__pp12_0
-   RTS
 
 f17@run0:
    SUBROUTINE

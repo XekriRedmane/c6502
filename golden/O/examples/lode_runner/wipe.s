@@ -329,10 +329,8 @@ DISK_IO	EQU	$C088
 div_by_7:
    SUBROUTINE
 
-   PHA
-   TXA
-   TAY
-   PLA
+   STX   DPTR
+   LDY   DPTR
    CLC
    ADC   #$23
    STA   __local_div_by_7__n

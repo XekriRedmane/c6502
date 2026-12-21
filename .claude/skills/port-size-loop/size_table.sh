@@ -223,7 +223,7 @@ BEGIN {
         }
         # crt holds the cycles of helpers that ran while no call into them
         # from outside was open, which game-run never writes for the C
-        # program, so the row is left out when it's zero.
+        # program, so a row of zero is left out.
         if (crt) printf("| *The runtime'"'"'s helpers, called from no unit* | | | | | | | %d | |\n", crt)
         printf("| *The Monitor and MLI hooks* | | | | | |%s\n", cyc(ohook, chook))
         printf("| *In no unit* | | | | | | %d | %d | |\n", ostray, cstray)

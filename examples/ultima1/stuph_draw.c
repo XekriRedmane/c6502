@@ -177,8 +177,9 @@ void text_scroll(void)
         uint8_t x = MON_WNDWDTH;
         do {
             x--;
-            dst1[x] = src[x];
-            dst2[x] = src[x];
+            uint8_t b = src[x];
+            dst1[x] = b;
+            dst2[x] = b;
         } while (x != 0);
     } while (++s < last);
     clr_row();

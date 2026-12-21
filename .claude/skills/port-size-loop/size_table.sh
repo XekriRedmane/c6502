@@ -12,6 +12,11 @@
 #              UNIT NAME FIRST [LAST]   the labels FIRST through LAST of
 #                                       program NAME, in the listing's order,
 #                                       are translated by UNIT, a C file
+#              runs NAME LABEL[:N]...   the first N bytes of the data
+#                                       lines under each LABEL of program
+#                                       NAME, or all of them without N,
+#                                       hold code that the program runs,
+#                                       and count as code
 #            A UNIT of "-" marks labels left untranslated. Their bytes are
 #            listed in a row of their own and left out of the totals. "#"
 #            starts a comment.
@@ -29,11 +34,15 @@
 # (MAKE.INDATA is makeindata). The C program's go to the function whose
 # bytes hold the address, in the profile's output section, and the
 # function's unit is the object that defines it, named after its source
-# in MAP's directory, a .c or .asm file. Rows after the total give the
-# cycles of the units that no line of MAP names, of the runtime's
-# helpers (output section .rest), of the Monitor and MLI hooks, of the
-# addresses in no unit's label or function, and of all the runs, those
-# of the original's labels left untranslated included.
+# in MAP's directory, a .c or .asm file. The cycles of the runtime's
+# helpers are on the profile's lines of the calls that ran them
+# (cpp/src/sim/game_run.h), so they go to the calling function's unit,
+# since the original has no helpers. Rows after the total give the
+# cycles of the units that no line of MAP names, of the Monitor and MLI
+# hooks, of the addresses in no unit's label or function, and of all
+# the runs, those of the original's labels left untranslated included.
+# The last rows break down the runtime's helpers' cycles, which the rows
+# above already count, by helper.
 #
 # Any label of a listed program that no line covers is reported on
 # stderr, with its bytes, and the script exits with status 1.
@@ -53,13 +62,14 @@ trap 'rm -rf "$tmp"' EXIT
 grep -E '^[[:space:]]*program[[:space:]]' "$map" | while read -r _ prog base; do
     size=$(stat -c %s "$listdir/$prog.bin")
     end=$(printf "0x%X" $((0x${base#0x} + size)))
-    awk -v end="$end" -f "$here/orig_sizes.awk" "$listdir/$prog.lst" |
+    runs=$(sed 's/#.*//' "$map" | awk -v p="$prog" '$1 == "runs" && $2 == p { for (i = 3; i <= NF; i++) printf("%s ", $i) }')
+    awk -v end="$end" -v runs="$runs" -f "$here/orig_sizes.awk" "$listdir/$prog.lst" |
         awk -v p="$prog" '$1 != "TOTAL" { print p, $1, $3, $4, $2 }'
 done > "$tmp/orig"
 
 # $tmp/c gets a line "unit code data" for each C unit. __zp_init is left
 # out, because the linker writes one __zp_init for the whole program.
-grep -vE '^[[:space:]]*(#|program[[:space:]]|$)' "$map" | awk '{ print $1 }' | sort -u |
+grep -vE '^[[:space:]]*(#|program[[:space:]]|runs[[:space:]]|$)' "$map" | awk '{ print $1 }' | sort -u |
 while read -r unit; do
     [ "$unit" = "-" ] && continue
     obj="$objdir/${unit%.*}.o"
@@ -73,7 +83,7 @@ while read -r unit; do
         END { print u, c + 0, d + 0 }'
 done > "$tmp/c"
 
-# $tmp/csym gets a line "section start size unit" for each function of
+# $tmp/csym gets a line "section start size unit name" for each function of
 # EXE. A local function's unit is the object whose STT_FILE symbol comes
 # before it, and a global's is the object that defines it, since the
 # link puts the globals after every object's locals.
@@ -94,7 +104,7 @@ if [ -n "$exe" ]; then
             if ($4 == ".rest") u = "runtime"
             else if ($2 == "g") u = ($6 in glob) ? glob[$6] : "?"
             else u = (unit ".c" in units) ? unit ".c" : unit ".asm"
-            print $4, strtonum("0x" $1), strtonum("0x" $5), u
+            print $4, strtonum("0x" $1), strtonum("0x" $5), u, $6
         }' > "$tmp/csym"
 fi
 
@@ -123,6 +133,13 @@ BEGIN {
         m = split(l, f, " ")
         if (m == 0) continue
         if (f[1] == "program") { progs[++np] = f[2]; continue }
+        if (f[1] == "runs") {
+            for (i = 3; i <= m; i++) {
+                L = f[i]; sub(/:.*/, "", L)
+                if (!((f[2], L) in idx)) { printf("%s: no label %s in %s\n", mapfile, L, f[2]) > "/dev/stderr"; bad = 1 }
+            }
+            continue
+        }
         unit = f[1]; p = f[2]; first = f[3]; last = (m >= 4) ? f[4] : f[3]
         if (!((p, first) in idx)) { printf("%s: no label %s in %s\n", mapfile, first, p) > "/dev/stderr"; bad = 1; continue }
         if (!((p, last) in idx)) { printf("%s: no label %s in %s\n", mapfile, last, p) > "/dev/stderr"; bad = 1; continue }
@@ -149,11 +166,18 @@ BEGIN {
         }
         while ((getline l < csymfile) > 0) {
             split(l, f, " ")
-            k = ++ns[f[1]]; ss[f[1], k] = f[2]; sz[f[1], k] = f[3]; su[f[1], k] = f[4]
+            k = ++ns[f[1]]; ss[f[1], k] = f[2]; sz[f[1], k] = f[3]; su[f[1], k] = f[4]; sn[f[1], k] = f[5]
         }
         while ((getline l < cprof) > 0) {
-            split(l, f, " ")
+            m = split(l, f, " ")
             w = f[1]; a = f[2] + 0; c = f[3] + 0
+            # A line of five fields gives the cycles of a helper at
+            # address f[5] of section f[4], for the call at f[2] of f[1].
+            if (m >= 5) {
+                h = "?"
+                for (i = 1; i <= ns[f[4]]; i++) if (ss[f[4], i] <= f[5] + 0 && f[5] + 0 < ss[f[4], i] + sz[f[4], i]) { h = sn[f[4], i]; break }
+                hcyc[h] += c; thcyc += c
+            }
             if (w == "ROM" || w == "MLI") { chook += c; continue }
             u = ""
             for (i = 1; i <= ns[w]; i++) if (ss[w, i] <= a && a < ss[w, i] + sz[w, i]) { u = su[w, i]; break }
@@ -197,11 +221,17 @@ BEGIN {
         for (u in ccyc) {
             if (!(u in shown)) printf("| `%s`, in no program | | | | | | | %d | |\n", u, ccyc[u])
         }
-        printf("| *The runtime'"'"'s helpers* | | | | | | | %d | |\n", crt)
+        # crt holds the cycles of helpers that ran while no call into them
+        # from outside was open, which game-run never writes for the C
+        # program, so the row is left out when it's zero.
+        if (crt) printf("| *The runtime'"'"'s helpers, called from no unit* | | | | | | | %d | |\n", crt)
         printf("| *The Monitor and MLI hooks* | | | | | |%s\n", cyc(ohook, chook))
         printf("| *In no unit* | | | | | | %d | %d | |\n", ostray, cstray)
         for (u in ccyc) if (!(u in shown)) tccy += ccyc[u]
         printf("| *All of the runs* | | | | | |%s\n", cyc(tocy + ountr + ohook + ostray, tccy + crt + chook + cstray))
+        printf("| *The runtime'"'"'s helpers, counted in the rows above* | | | | | | | %d | |\n", thcyc)
+        PROCINFO["sorted_in"] = "@val_num_desc"
+        for (h in hcyc) printf("| `%s` | | | | | | | %d | |\n", h, hcyc[h])
     }
     exit bad
 }'

@@ -474,18 +474,34 @@ End Machine::run(std::uint64_t max_cycles, const std::function<bool(const Machin
     n_events = events.size();
     return stop(*this);
   };
-  const auto count = [this](std::uint16_t pc, std::uint64_t before) {
+  const auto found = std::find(owners.begin(), owners.end(), kHelpers);
+  const std::optional<std::size_t> helpers =
+      found == owners.end() ? std::nullopt : std::optional(static_cast<std::size_t>(found - owners.begin()));
+  const auto count = [this, helpers](std::uint16_t pc, std::uint8_t sp, std::uint64_t before) {
     if (!profiling) return;
-    std::vector<std::uint64_t>& cycles = profile[owner_[pc]];
+    const Site here{owner_[pc], static_cast<std::uint16_t>(pc + owner_shift_[pc]), sp};
+    const std::uint64_t spent = cpu.cycles - before;
+    if (here.owner == helpers) {
+      if (!helper_call_ && last_) helper_call_ = last_;
+    } else if (helper_call_ && sp >= helper_call_->sp) {
+      helper_call_.reset();
+    }
+    last_ = here;
+    if (here.owner == helpers && helper_call_) {
+      helper_profile[{helper_call_->owner, helper_call_->address, here.address}] += spent;
+      return;
+    }
+    std::vector<std::uint64_t>& cycles = profile[here.owner];
     if (cycles.empty()) cycles.resize(0x10000);
-    cycles[static_cast<std::uint16_t>(pc + owner_shift_[pc])] += cpu.cycles - before;
+    cycles[here.address] += spent;
   };
   while (cpu.cycles < max_cycles) {
     const std::uint16_t pc = cpu.pc;
+    const std::uint8_t sp = cpu.sp;
     const std::uint64_t before = cpu.cycles;
     if (const auto it = hooks.find(pc); it != hooks.end()) {
       it->second();
-      count(pc, before);
+      count(pc, sp, before);
       if (stopped()) return End::kStop;
       continue;
     }
@@ -495,7 +511,7 @@ End Machine::run(std::uint64_t max_cycles, const std::function<bool(const Machin
     if (const std::optional<game::SwitchAccess> sw = game::soft_switch_access(cpu)) access(*sw, pc);
     cpu.step();
     ++instructions;
-    count(pc, before);
+    count(pc, sp, before);
     if (after_step) after_step(cpu, op);
     if (stopped()) return End::kStop;
   }

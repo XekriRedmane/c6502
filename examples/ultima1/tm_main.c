@@ -22,9 +22,8 @@
 
     - OVERLAY_ENTRY, at $8956, jumps to TM_ENTRY. Here tm_entry() is
       at $8956 itself.
-    - TM_ENTRY calls SETUP_SHAPE and SCENE_CLEAR, which set up the
-      renderer's zero-page pointers and its tables of x / 7 and x % 7.
-      tm_render.c needs neither.
+    - TM_ENTRY calls SETUP_SHAPE, which sets up the renderer's
+      zero-page pointers. tm_render.c doesn't use them.
     - MAIN_LOOP resets the 6502 stack (LDX #$FF; TXS) before each
       command, and DISPATCH calls the command's routine through a JSR
       whose operand it copies from DISPATCH_TBL. Here the loop is a
@@ -69,6 +68,7 @@ static void turn_end(void)
     __init_tm();
     player.gem_hp = 1000;
     player.cur_mon = MONDAIN_IDLE;
+    scene_clear();
     place_shape(ALL_ACTORS, false);
     popup_text_nf("|\x7F\x03" "Entering the craft, thou dost|"
                   "\x7F\x03remark upon four holes marked:|||"

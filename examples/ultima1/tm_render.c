@@ -28,12 +28,6 @@
       SHAPE_NEXT saves the zero page there in $B600, and COPY_SCENE_ROW
       puts it back afterward. Here the tables are arrays, so the
       offsets, the pointers, and the saved copy aren't needed.
-    - SCENE_CLEAR fills tables of x / 7 and x % 7, for x from 0 to 255,
-      at $B400 and $B500, which ANIM_SETUP reads to find a pixel
-      column's screen byte and shift, taking any column from 256 up as
-      256 plus its low byte. Here the C divides by 7. The two give the
-      same results for columns below 508, and no figure is drawn past
-      column 259.
     - The original keeps each 16-bit value of the actors and sprites
       (the pixel columns, the times, and the addresses of the frame
       lists and the images) as a table of low bytes and a table of high
@@ -227,6 +221,20 @@ static uint16_t actor_timer[ACTOR_COUNT] = {0};
 static uint8_t tracked_actor;
 static bool tracked_advanced;
 
+/* The screen byte and the shift within it of each pixel column from 0
+ * to 255, x / 7 and x % 7, which scene_clear() fills. */
+extern uint8_t SCENE_BUF [[c6502::address(0xB400)]][256];
+extern uint8_t SCENE_BUF2 [[c6502::address(0xB500)]][256];
+
+void scene_clear(void)
+{
+    uint8_t x = 0;
+    do {
+        SCENE_BUF[x] = x / 7;
+        SCENE_BUF2[x] = x % 7;
+    } while (++x != 0);
+}
+
 void place_shape(uint8_t actor, bool on)
 {
     if (actor != ALL_ACTORS) {
@@ -417,8 +425,21 @@ static void draw_actor(uint8_t actor)
     uint8_t y = flags & 0x40 ? actor_y[actor] - SPRITE_DY[sprite] : actor_y[actor] + SPRITE_DY[sprite];
     if (SPRITE_IMAGE[sprite] == NO_IMAGE)
         return;
-    uint8_t col = x / 7;
-    const uint8_t *image = IMAGES + IMAGE_AT[SPRITE_IMAGE[sprite] + x % 7];
+    /* The original takes any column from 256 up as 256 + lo, and 256
+     * is 7 * 36 + 4, so the byte and shift are those of lo + 4 with 36
+     * more bytes. That's right for columns from 256 to 507, and past
+     * them the original reads beyond SCENE_BUF, but no figure is drawn
+     * past column 259. */
+    uint8_t lo = x & 0xFF;
+    uint8_t col, shift;
+    if (x >> 8 != 0) {
+        col = SCENE_BUF[lo + 4] + 36;
+        shift = SCENE_BUF2[lo + 4];
+    } else {
+        col = SCENE_BUF[lo];
+        shift = SCENE_BUF2[lo];
+    }
+    const uint8_t *image = IMAGES + IMAGE_AT[SPRITE_IMAGE[sprite] + shift];
     switch (SPRITE_BLIT[sprite]) {
     case BLIT_COPY:
         blit_copy(col, y, image);

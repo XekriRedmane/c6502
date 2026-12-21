@@ -112,6 +112,18 @@ original patches its own operands. Also to do: count MAKE.INDATA's
 MI_PAYLOAD_IMAGE, a HEX block that runs, as code, and read `src[x]`
 once in `stuph_draw`'s `text_scroll`.
 
+Merged 21 Dec 2026: `udivmod_by8` for an unsigned word or long divided
+by a constant byte (89f219380), then the helper cycles charged to
+their callers, the `runs` lines of sizes.txt (111 bytes of
+MI_PAYLOAD_IMAGE as code), TM's column tables, and text_scroll's
+single read. Units +0.1% in bytes and +7.7% in cycles with the
+helpers, which now take 2.7M. 29 units are over: 12 on bytes, 23 on
+cycles (`engine_text`, `dng_monsters`, and `tm_cells` crossed the
+line once helper cycles counted). `tm_render` stays +10.3%, 1.95M of
+it two blit-loop branches that cross from page $9E to $9D since the
+tables moved `anim_frame` (a layout matter, rank 15). Running: SWAP_STACK
+(rank 3).
+
 ### All twelve programs merged (5 Dec 2026, evening)
 
 The seven overlays merged after their comment reviews (main 9203f9df),

@@ -123,11 +123,14 @@ In bytes, for each C file and the original's code and data it
 translates (the labels `sizes.txt` gives it). The original's split
 into code and data comes from its dasm listings: HEX, DC, DS, BYTE,
 WORD, and ALIGN lines are data, and every other line that emits bytes
-is code. The C's code and data are the symbol sizes of each unit's
-`-c -O` object (`c6502cpp nm -S`), leaving out the `__zp_init` the
-linker writes. The routines that the linker writes for the files that
-load over one another, which set each file's zero page when it loads,
-such as `__init_spa`, are in no unit's object either. They come to 240
+is code. The exception is the first 111 bytes of MI_PAYLOAD_IMAGE,
+the unpacker that MAKE.INDATA keeps as a HEX block and runs at $8700,
+which count as code (the `runs` line of `sizes.txt`). The C's code
+and data are the symbol sizes of each unit's `-c -O` object
+(`c6502cpp nm -S`), leaving out the `__zp_init` the linker writes. The
+routines that the linker writes for the files that load over one
+another, which set each file's zero page when it loads, such as
+`__init_spa`, are in no unit's object either. They come to 240
 bytes, from 5 for TWN's to 41 each for SPA's and for the one of STUPH
 and MI.U1. The difference is that of the C file's code and data
 together against the original's. An object is measured before the
@@ -138,9 +141,12 @@ does wherever it can.
 The cycles are those of the scripts `new`, `towns`, `dungeon`,
 `space`, and `tm`, played on the original and on the C (above). Each
 instruction's cycles go to the unit whose label or function holds its
-address. The runtime's helpers have a row of their own, so a unit's
-row leaves out the cycles it spends in `mul16` or `udiv8`. A unit with
-no cycles in either column runs in none of the scripts. The linker's
+address, except that the cycles of a runtime helper, such as `mul16`
+or `udivmod16`, go to the unit whose call entered the outermost
+helper, since the original has no helpers and does that work in its
+own routines. The rows at the end break those cycles down by helper,
+and the rows above them already count them. A unit with no cycles in
+either column runs in none of the scripts. The linker's
 routines that set each file's zero page run 1183 of the 1228 cycles in
 the row "In no unit".
 
@@ -167,70 +173,79 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 | `intro_actors.c` | 1143 | 78 | 1169 | 79 | +2.2% | 180 | 170 | -5.6% |
 | *u1intro* | *1888* | *577* | *1995* | *756* | *+11.6%* | *665230* | *706335* | *+6.2%* |
 | `makeindata.c` | 501 | 8 | 558 | 10 | +11.6% | 6375705 | 7669060 | +20.3% |
-| `makeindata_logo.c` | 0 | 1981 | 126 | 1872 | +0.9% | 2277715 | 3478640 | +52.7% |
+| `makeindata_logo.c` | 111 | 1870 | 126 | 1872 | +0.9% | 2277715 | 3478640 | +52.7% |
 | `makeindata_art.c` | 0 | 11384 | 0 | 11384 | +0.0% | 0 | 0 | n/a |
-| *makeindata* | *501* | *13373* | *684* | *13266* | *+0.5%* | *8653420* | *11147700* | *+28.8%* |
+| *makeindata* | *612* | *13262* | *684* | *13266* | *+0.5%* | *8653420* | *11147700* | *+28.8%* |
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% | 0 | 0 | n/a |
 | `stuph_machine.c` | 920 | 71 | 1067 | 31 | +10.8% | 348608507 | 345037154 | -1.0% |
-| `stuph_draw.c` | 602 | 17 | 669 | 18 | +11.0% | 32068388 | 42710902 | +33.2% |
-| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 44410008 | +59.4% |
-| *stuph* | *2001* | *3569* | *2240* | *3524* | *+3.5%* | *408546002* | *432158064* | *+5.8%* |
+| `stuph_draw.c` | 602 | 17 | 667 | 18 | +10.7% | 32068388 | 41605702 | +29.7% |
+| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 44396609 | +59.3% |
+| *stuph* | *2001* | *3569* | *2238* | *3524* | *+3.4%* | *408546002* | *431039465* | *+5.5%* |
 | `engine_boot.c` | 100 | 6 | 111 | 6 | +10.4% | 22315 | 37360 | +67.4% |
 | `engine_modes.c` | 247 | 997 | 312 | 961 | +2.3% | 2525 | 2333 | -7.6% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% | 0 | 0 | n/a |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% | 0 | 0 | n/a |
 | `engine_popups.c` | 1059 | 292 | 1378 | 70 | +7.2% | 110412 | 115522 | +4.6% |
-| `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% | 2915094 | 2203436 | -24.4% |
-| *miu1* | *2152* | *4437* | *2597* | *4160* | *+2.5%* | *3050346* | *2358651* | *-22.7%* |
+| `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% | 2915094 | 4745916 | +62.8% |
+| *miu1* | *2152* | *4437* | *2597* | *4160* | *+2.5%* | *3050346* | *4901131* | *+60.7%* |
 | `out_main.c` | 683 | 94 | 951 | 0 | +22.4% | 1217613 | 1318925 | +8.3% |
 | `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% | 0 | 0 | n/a |
 | `out_places.c` | 793 | 1034 | 1293 | 639 | +5.7% | 5620 | 6885 | +22.5% |
 | `out_world.c` | 1220 | 207 | 1540 | 130 | +17.0% | 6992 | 7212 | +3.1% |
 | *out* | *3554* | *1630* | *5008* | *827* | *+12.6%* | *1230225* | *1333022* | *+8.4%* |
-| `twn_main.c` | 709 | 247 | 944 | 76 | +6.7% | 366949 | 480979 | +31.1% |
+| `twn_main.c` | 709 | 247 | 944 | 76 | +6.7% | 366949 | 510609 | +39.1% |
 | `twn_combat.c` | 1140 | 175 | 1264 | 16 | -2.7% | 47316 | 54657 | +15.5% |
-| `twn_drop.c` | 929 | 225 | 1062 | 29 | -5.5% | 505 | 429 | -15.0% |
-| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% | 760 | 736 | -3.2% |
-| `twn_buy.c` | 786 | 218 | 772 | 96 | -13.5% | 415 | 302 | -27.2% |
+| `twn_drop.c` | 929 | 225 | 1058 | 29 | -5.8% | 505 | 429 | -15.0% |
+| `twn_shops.c` | 426 | 1282 | 655 | 1091 | +2.2% | 760 | 735 | -3.3% |
+| `twn_buy.c` | 786 | 218 | 772 | 96 | -13.5% | 415 | 827 | +99.3% |
 | `twn_sell.c` | 499 | 206 | 568 | 0 | -19.4% | 0 | 0 | n/a |
 | `twn_pub.c` | 506 | 1059 | 1598 | 7 | +2.6% | 171 | 196 | +14.6% |
-| *twn* | *4995* | *3412* | *6863* | *1315* | *-2.7%* | *416116* | *537299* | *+29.1%* |
-| `cas_main.c` | 794 | 439 | 1155 | 94 | +1.3% | 148750 | 193246 | +29.9% |
-| `cas_combat.c` | 1283 | 243 | 1404 | 52 | -4.6% | 44727 | 48268 | +7.9% |
+| *twn* | *4995* | *3412* | *6859* | *1315* | *-2.8%* | *416116* | *567453* | *+36.4%* |
+| `cas_main.c` | 794 | 439 | 1155 | 94 | +1.3% | 148750 | 216615 | +45.6% |
+| `cas_combat.c` | 1283 | 243 | 1404 | 52 | -4.6% | 44727 | 50262 | +12.4% |
 | `cas_items.c` | 1004 | 328 | 1296 | 34 | -0.2% | 1160 | 1106 | -4.7% |
 | `cas_king.c` | 573 | 860 | 1422 | 8 | -0.2% | 246 | 220 | -10.6% |
-| *cas* | *3654* | *1870* | *5277* | *188* | *-1.1%* | *194883* | *242840* | *+24.6%* |
+| *cas* | *3654* | *1870* | *5277* | *188* | *-1.1%* | *194883* | *268203* | *+37.6%* |
 | `dng_main.c` | 745 | 376 | 1023 | 70 | -2.5% | 22964 | 8964 | -61.0% |
-| `dng_view.c` | 1915 | 287 | 1750 | 194 | -11.7% | 48463 | 69078 | +42.5% |
-| `dng_gen.c` | 360 | 187 | 377 | 185 | +2.7% | 7017 | 8944 | +27.5% |
-| `dng_combat.c` | 1570 | 514 | 1896 | 113 | -3.6% | 846 | 912 | +7.8% |
-| `dng_monsters.c` | 1072 | 130 | 1111 | 1 | -7.5% | 50186 | 39274 | -21.7% |
-| `dng_shape.c` | 159 | 2568 | 161 | 2567 | +0.0% | 24475 | 16455 | -32.8% |
-| *dng* | *5821* | *4062* | *6318* | *3130* | *-4.4%* | *153951* | *143627* | *-6.7%* |
+| `dng_view.c` | 1915 | 287 | 1750 | 194 | -11.7% | 48463 | 92279 | +90.4% |
+| `dng_gen.c` | 360 | 187 | 377 | 185 | +2.7% | 7017 | 8918 | +27.1% |
+| `dng_combat.c` | 1570 | 514 | 1886 | 113 | -4.1% | 846 | 912 | +7.8% |
+| `dng_monsters.c` | 1072 | 130 | 1111 | 1 | -7.5% | 50186 | 59886 | +19.3% |
+| `dng_shape.c` | 159 | 2568 | 161 | 2567 | +0.0% | 24475 | 16450 | -32.8% |
+| *dng* | *5821* | *4062* | *6308* | *3130* | *-4.5%* | *153951* | *187409* | *+21.7%* |
 | `spa_main.c` | 1082 | 729 | 1737 | 130 | +3.1% | 23843 | 29464 | +23.6% |
 | `spa_flight.c` | 1278 | 366 | 1532 | 136 | +1.5% | 1973977 | 2390646 | +21.1% |
-| `spa_combat.c` | 1248 | 235 | 1384 | 0 | -6.7% | 18120 | 19557 | +7.9% |
-| `spa_draw.c` | 1299 | 3693 | 1202 | 3669 | -2.4% | 1686264 | 2422743 | +43.7% |
-| *spa* | *4907* | *5023* | *5855* | *3935* | *-1.4%* | *3702204* | *4862410* | *+31.3%* |
+| `spa_combat.c` | 1248 | 235 | 1384 | 0 | -6.7% | 18120 | 21362 | +17.9% |
+| `spa_draw.c` | 1299 | 3693 | 1202 | 3669 | -2.4% | 1686264 | 2477430 | +46.9% |
+| *spa* | *4907* | *5023* | *5855* | *3935* | *-1.4%* | *3702204* | *4918902* | *+32.9%* |
 | `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391127 | +0.9% |
 | `gen_format.c` | 1107 | 1298 | 1408 | 1049 | +2.2% | 0 | 0 | n/a |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% | 0 | 0 | n/a |
 | `gen_rwts.c` | 1028 | 54 | 957 | 24 | -9.3% | 0 | 0 | n/a |
 | *gen* | *3285* | *5574* | *4349* | *4547* | *+0.4%* | *387555* | *391127* | *+0.9%* |
-| `tm_main.c` | 404 | 874 | 1279 | 0 | +0.1% | 341736 | 364746 | +6.7% |
-| `tm_math.c` | 370 | 12 | 334 | 0 | -12.6% | 850 | 0 | -100.0% |
-| `tm_attack.c` | 700 | 171 | 900 | 43 | +8.3% | 163 | 193 | +18.4% |
+| `tm_main.c` | 404 | 874 | 1283 | 0 | +0.4% | 341736 | 364752 | +6.7% |
+| `tm_math.c` | 370 | 12 | 329 | 0 | -13.9% | 850 | 0 | -100.0% |
+| `tm_attack.c` | 700 | 171 | 900 | 43 | +8.3% | 163 | 194 | +19.0% |
 | `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% | 0 | 0 | n/a |
-| `tm_mondain.c` | 953 | 310 | 1188 | 0 | -5.9% | 187818 | 206395 | +9.9% |
-| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 24019 | -5.4% |
-| `tm_render.c` | 1046 | 1193 | 1054 | 1121 | -2.9% | 168064243 | 184495382 | +9.8% |
-| *tm* | *4865* | *3258* | *6356* | *1453* | *-3.9%* | *168620212* | *185090735* | *+9.8%* |
-| **Total** | **38733** | **47297** | **48690** | **37455** | **+0.1%** | **595690936** | **639029337** | **+7.3%** |
+| `tm_mondain.c` | 953 | 310 | 1184 | 0 | -6.3% | 187818 | 206604 | +10.0% |
+| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 28063 | +10.5% |
+| `tm_render.c` | 1046 | 1193 | 1082 | 1121 | -1.6% | 168064243 | 185291843 | +10.3% |
+| *tm* | *4865* | *3258* | *6379* | *1453* | *-3.6%* | *168620212* | *185891456* | *+10.2%* |
+| **Total** | **38844** | **47186** | **48697** | **37455** | **+0.1%** | **595690936** | **641409730** | **+7.7%** |
 | `prodos_mli.asm`, in no program | | | | | | | 6072 | |
-| *The runtime's helpers* | | | | | | | 55880344 | |
 | *The Monitor and MLI hooks* | | | | | | 4518 | 4518 | +0.0% |
 | *In no unit* | | | | | | 0 | 1228 | |
-| *All of the runs* | | | | | | 595978837 | 694921499 | +16.6% |
+| *All of the runs* | | | | | | 595978837 | 641421548 | +7.6% |
+| *The runtime's helpers, counted in the rows above* | | | | | | | 2702525 | |
+| `lsr32` | | | | | | | 1486944 | |
+| `bin16_to_bcd` | | | | | | | 1055544 | |
+| `umul8x8` | | | | | | | 118958 | |
+| `mul8` | | | | | | | 23196 | |
+| `udivmod8` | | | | | | | 14307 | |
+| `udivmod16` | | | | | | | 2254 | |
+| `mul16` | | | | | | | 1050 | |
+| `udivmod_by8` | | | | | | | 215 | |
+| `sdivmod16` | | | | | | | 57 | |
 
 The original's bytes that no C file translates are left out of the
 table: the jump-vector tables of STUPH and the file library, which
@@ -239,17 +254,48 @@ that nothing calls, and padding. They come to 413 bytes of code and
 569 of data, and `sizes.txt` gives the reason for each. The runtime
 library's helpers that a link adds, such as `mul16`, `bin16_to_bcd`,
 and the 55 bytes of `inline_str_arg` and `inline_str_ret` that read
-the text after a `JSR`, are outside the units and so outside the
-table.
+the text after a `JSR`, are outside the units, so their bytes are
+outside the table, but their cycles count in the units that call
+them.
 
 The C's tables are the original's, so the data columns differ mostly
 by the text after each `JSR`, which counts as code in the C's objects.
-The rest of the difference is in the code. The largest differences are in
-OUT and U1.INTRO. The original saves code with techniques the C doesn't copy: operands
-patched in place, routines with two entry points, dispatch through
-tables of addresses, and arguments other than text placed in the bytes
-after a `JSR`.
-The rest comes from code the compiler could write better, such as
-arithmetic redone on every pass of a loop, a signed byte widened to 16
-bits for a comparison with zero, and a `switch` case that does nothing
-but call a function compiled as a call and a jump.
+The rest of the difference is in the code. The largest differences
+are in OUT and U1.INTRO. The original saves code with techniques the C
+doesn't copy, which are operands patched in place, routines with two
+entry points, dispatch through tables of addresses, and arguments
+other than text placed in the bytes after a `JSR`. The rest comes from
+code the compiler could write better, such as arithmetic redone on
+every pass of a loop, a signed byte widened to 16 bits for a
+comparison with zero, and a `switch` case that does nothing but call a
+function compiled as a call and a jump.
+
+In cycles, STUPH's inner loops make most of the difference. The
+original's DRAW_MAP, FONT_DRAW, TEXT_SCROLL, CLR_EOL, and PLOT_PAIR
+patch their own operands, writing the screen address or the source
+row they work on into an absolute `LDA` or `STA`, or a color into an
+immediate `LDA`. The C keeps those addresses in pointers and reads and
+writes through `(zp),Y`, which takes a cycle more for each access, and
+the compiler doesn't patch operands, so `stuph_input.c` and
+`stuph_draw.c` stay over the original. In `draw_map`, whose loop
+`dst[i] = plane[codes[i]]` needs both X and Y, the compiler also moves
+the index into Y through the stack for each byte. In `stuph_draw.c`
+the compiler's loops also redo work whose result doesn't change from
+one pass to the next, such as copying the low byte of `dst1` into
+`dst2` in `font_draw` and loading `background` in
+`clear_row_from_cursor`. `tm_render.c` calls `hgr1_row`, a 12-byte
+function, for each scanline it draws, where BLIT_LINE reads the tables
+of row addresses in line, and two backward branches of its blit loop
+cross a page, which costs 1.95 million cycles over the scripts.
+`makeindata.c` computes the address of each screen line from its
+three bit fields, `(line & 7) * 0x400 + (line >> 3 & 7) * 0x80 +
+(line >> 6) * 0x28`, for each of the 38,400 bytes it decodes, where
+MI_DECOMP builds the address with ROR and ROL. Of the units that call
+helpers, `engine_text.c` spends the most in them. Its `print_digits`
+shifts a 32-bit BCD number with `lsr32` for each digit it prints,
+`bcd >> (4 * i)`, which takes 1.49 million cycles. `dng_view.c`
+computes `view_depth * dng_dx` with `mul8`, where DNG_MARCH adds
+DNG_DX in a loop. `twn_main.c` and `cas_main.c` index the map, 38
+cells to a row, with a multiply by `umul8x8`, where the original adds,
+and exchange the town's glyphs with the font's through two pointers,
+a byte at a time, where FONT_SWAP addresses the four pages directly.

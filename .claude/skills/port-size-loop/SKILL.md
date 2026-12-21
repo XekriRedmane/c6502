@@ -78,13 +78,23 @@ The `game-run` commands play each game script of
 cycles spent at each address. With the profiles and the link,
 `size_table.sh` adds each unit's cycles in the original and in the C,
 and their difference. A cycle goes to the unit whose label or
-function holds the instruction's address. The runtime's helpers and
-the Monitor and MLI hooks get rows of their own after the total. The
-port's README names the scripts that the table covers.
+function holds the instruction's address. The original has no runtime
+helpers, so a cycle spent in a helper goes to the unit of the
+instruction that called the outermost helper, and the unit's row
+counts the helpers it calls, directly or through another helper. The
+Monitor and MLI hooks get a row of their own after the total, and the
+last rows break down the helpers' cycles, which the units' rows
+already count, by helper. The port's README names the scripts that
+the table covers.
 
 `orig_sizes.awk` splits a dasm listing into code and data by label.
 HEX, DC, DS, BYTE, WORD, and ALIGN lines are data, and every other line
-that emits bytes is code. `size_table.sh` adds up the labels of each
+that emits bytes is code. Some programs hold code in data lines, such
+as a routine kept as a HEX block that the program copies elsewhere and
+runs there. Each such label goes on a line `runs PROGRAM LABEL[:N]` of
+the size map, and the first N bytes of its data lines count as code,
+or all of them when N is left out, so that a packed stream after the
+code stays data. `size_table.sh` adds up the labels of each
 unit's ranges and compares them with the unit's object, whose code is
 its `T` and `t` symbols and whose data is its `D`, `R`, and `B`
 symbols, as `c6502cpp nm -S` gives them. `__zp_init` is left out,

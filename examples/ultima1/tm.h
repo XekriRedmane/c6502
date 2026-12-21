@@ -235,6 +235,10 @@ uint8_t coord_sub(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2);
 /* Whether each actor is on (CRAFT_GFX's flags at $A889). */
 extern bool actor_on[ACTOR_COUNT];
 
+/* Fills the renderer's tables of x / 7 and x % 7 at $B400 and $B500,
+ * which anim_frame() reads. */
+void scene_clear(void);
+
 /* Turns actor on or off, or every actor for ALL_ACTORS. An actor that's
  * on is drawn by every pass, and turning it off leaves its picture on
  * the screen. */

@@ -127,8 +127,10 @@ Then SWAP_STACK (rank 3), as the peephole pass `index_move_scratch`
 (6f0ac3a3d): 15.9M cycles saved with no change in bytes. Units +0.1%
 in bytes and +5.0% in cycles, `tm_render` +4.2%, `stuph_input` +38.6%.
 28 units are over: 12 on bytes, 22 on cycles, 6 of them on both. Next:
-RELOAD_Z (rank 4), which saves bytes and cycles. TINY_CALL (rank 2)
-costs about 8 bytes a site, a trade for Robert to decide.
+RELOAD_Z (rank 4), which saves bytes and cycles, and then TINY_CALL
+(rank 2). Robert decided on 21 Dec 2026 that `-O` may spend a few
+bytes (about 8 a site) to inline a very small function that's called
+inside a loop. Elsewhere size still comes first.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

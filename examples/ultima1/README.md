@@ -20,7 +20,7 @@ it so that nothing is left there. The stand-in machine has no ProDOS in
 memory, and it puts each file's part at `$D000` when the MLI reads the
 file.
 
-The C is 0.3% larger than the original's code and data (see "Size").
+The C is 0.1% larger than the original's code and data (see "Size").
 The code columns alone don't compare, because the text that follows a
 `JSR` counts as code in the C's objects and as data in the original's
 listings.
@@ -179,8 +179,8 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% | 0 | 0 | n/a |
 | `stuph_machine.c` | 920 | 71 | 1067 | 31 | +10.8% | 348608507 | 345037154 | -1.0% |
 | `stuph_draw.c` | 602 | 17 | 667 | 18 | +10.7% | 32068388 | 41605702 | +29.7% |
-| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 44396609 | +59.3% |
-| *stuph* | *2001* | *3569* | *2238* | *3524* | *+3.4%* | *408546002* | *431039465* | *+5.5%* |
+| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 38623649 | +38.6% |
+| *stuph* | *2001* | *3569* | *2238* | *3524* | *+3.4%* | *408546002* | *425266505* | *+4.1%* |
 | `engine_boot.c` | 100 | 6 | 111 | 6 | +10.4% | 22315 | 37360 | +67.4% |
 | `engine_modes.c` | 247 | 997 | 312 | 961 | +2.3% | 2525 | 2333 | -7.6% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% | 0 | 0 | n/a |
@@ -229,13 +229,13 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 | `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% | 0 | 0 | n/a |
 | `tm_mondain.c` | 953 | 310 | 1184 | 0 | -6.3% | 187818 | 206604 | +10.0% |
 | `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 28063 | +10.5% |
-| `tm_render.c` | 1046 | 1193 | 1082 | 1121 | -1.6% | 168064243 | 185291843 | +10.3% |
-| *tm* | *4865* | *3258* | *6379* | *1453* | *-3.6%* | *168620212* | *185891456* | *+10.2%* |
-| **Total** | **38844** | **47186** | **48697** | **37455** | **+0.1%** | **595690936** | **641409730** | **+7.7%** |
+| `tm_render.c` | 1046 | 1193 | 1082 | 1121 | -1.6% | 168064243 | 175194473 | +4.2% |
+| *tm* | *4865* | *3258* | *6379* | *1453* | *-3.6%* | *168620212* | *175794086* | *+4.3%* |
+| **Total** | **38844** | **47186** | **48697** | **37455** | **+0.1%** | **595690936** | **625539400** | **+5.0%** |
 | `prodos_mli.asm`, in no program | | | | | | | 6072 | |
 | *The Monitor and MLI hooks* | | | | | | 4518 | 4518 | +0.0% |
 | *In no unit* | | | | | | 0 | 1228 | |
-| *All of the runs* | | | | | | 595978837 | 641421548 | +7.6% |
+| *All of the runs* | | | | | | 595978837 | 625551218 | +5.0% |
 | *The runtime's helpers, counted in the rows above* | | | | | | | 2702525 | |
 | `lsr32` | | | | | | | 1486944 | |
 | `bin16_to_bcd` | | | | | | | 1055544 | |
@@ -279,7 +279,7 @@ writes through `(zp),Y`, which takes a cycle more for each access, and
 the compiler doesn't patch operands, so `stuph_input.c` and
 `stuph_draw.c` stay over the original. In `draw_map`, whose loop
 `dst[i] = plane[codes[i]]` needs both X and Y, the compiler also moves
-the index into Y through the stack for each byte. In `stuph_draw.c`
+the index into Y through a zero-page byte on every pass. In `stuph_draw.c`
 the compiler's loops also redo work whose result doesn't change from
 one pass to the next, such as copying the low byte of `dst1` into
 `dst2` in `font_draw` and loading `background` in

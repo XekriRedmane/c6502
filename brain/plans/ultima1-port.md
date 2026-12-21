@@ -121,8 +121,21 @@ helpers, which now take 2.7M. 29 units are over: 12 on bytes, 23 on
 cycles (`engine_text`, `dng_monsters`, and `tm_cells` crossed the
 line once helper cycles counted). `tm_render` stays +10.3%, 1.95M of
 it two blit-loop branches that cross from page $9E to $9D since the
-tables moved `anim_frame` (a layout matter, rank 15). Running: SWAP_STACK
-(rank 3).
+tables moved `anim_frame` (a layout matter, rank 15).
+
+Then SWAP_STACK (rank 3), as the peephole pass `index_move_scratch`
+(6f0ac3a3d): 15.9M cycles saved with no change in bytes. Units +0.1%
+in bytes and +5.0% in cycles, `tm_render` +4.2%, `stuph_input` +38.6%.
+28 units are over: 12 on bytes, 22 on cycles, 6 of them on both. Next:
+RELOAD_Z (rank 4), which saves bytes and cycles. TINY_CALL (rank 2)
+costs about 8 bytes a site, a trade for Robert to decide.
+C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
+
+A comment edit broke size_table.sh, and the merge script had neither
+ULTIMA1_DIR nor the fuzzers, so the merges f623c0f80 to 222d41475 went
+in with those checks run only on their branches. merge_build_fuzz.sh
+now has both and runs `bash -n` on every tracked script, and it passed
+on 6f0ac3a3d, which holds all of those merges.
 
 ### All twelve programs merged (5 Dec 2026, evening)
 

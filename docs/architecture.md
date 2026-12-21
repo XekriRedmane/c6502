@@ -272,6 +272,7 @@ the rest.
 | a shift of 1 or 2 bytes by a variable | the value copied into the result, then `LDX n; CPX #0; BEQ .shift_done@N`, and `.shift_loop@N:` with an `ASL` / `ROL`, `LSR` / `ROR`, or `LDA hi; ASL A; ROR` of the result's bytes, `DEX; BNE .shift_loop@N`. The `CPX` goes after an `LDX`. |
 | `/` or `%` of an unsigned byte by a constant | `LDA x; LDX #$FF; SEC; .div_loop@N: INX; SBC #c; BCS .div_loop@N`, with the quotient in X and, after `ADC #c`, the remainder in A. A `/` and a `%` of the same byte share the loop. With `-O`, a promoted byte divided by a constant from 1 to 255 is done this way. |
 | a 16-bit `*` of two values from 0 to 255 | `LDA a; STA HARGS; LDA b; JSR umul8x8`, with the high byte in A and the low byte in `HARGS+1` |
+| `/` or `%` of an unsigned 2- or 4-byte value by a constant from 1 to 255 | the dividend stored at `HARGS`, then `LDX #w-1; LDA #c; JSR udivmod_by8`, with the remainder in A and the quotient in place of the dividend. A `/` and a `%` of the same value share the call. |
 | a call through a pointer | the pointer copied to `DPTR`, then `JSR icall`, and `icall` is `JMP (DPTR)`. The callee's arguments go on the soft stack. With `-O`, a call right before a return from a function with no frame to tear down is `JMP (DPTR)`, or `JMP (ptr)` with no copy when the pointer is in zero page or at a fixed address. A pointer in any other static object keeps the copy, because c6502's linker refuses a unit compiled with `-O` that calls through a pointer, so such a unit links only through its `-S` text and another assembler, which places that object, and nothing keeps it off an address whose low byte is $FF, where the NMOS 6502's `JMP (addr)` reads the target's high byte from the start of the page. The linker keeps every operand of `JMP (addr)` off an address whose low byte is $FF, and rejects one it can't move. |
 | a static object | `Data`, with absolute or zero-page addressing, and `DC.B`, `DC.W`, `DC.L`, or `DS.B` for its storage |
 | `+`, `-`, `*`, `<<`, unary `-`, or a conversion on a `_BitInt(N)` whose N isn't a multiple of 8 | the operation at the storage width, then an `AND` with the mask of the N bits, and for a signed type an `EOR` and an `SBC` of the sign bit, which copy bit N-1 into the padding. Below the top byte the mask is `$FF` and the sign bit's bytes are 0, and `-O` drops most of those bytes' instructions. |
@@ -351,8 +352,9 @@ A `return_bool_in_carry` function returns its `bool` in C.
 ### The helpers' exchange block
 
 A caller stores a helper's inputs at the bottom of `HARGS`, calls it,
-and loads the result from the offset below. A helper leaves its
-inputs as they were and may use the rest of `HARGS` as scratch.
+and loads the result from the offset below. A helper other than
+`udivmod_by8` leaves its inputs as they were, and any helper may use
+the rest of `HARGS` as scratch.
 Compiled code keeps no value in A, X, Y, `DPTR`, or `HARGS` across a
 call, so a helper may overwrite all of them, and a result in `HARGS`
 is read right after the call. `w` is the operand's width in bytes, 1, 2, 4, or 8, and the
@@ -365,6 +367,7 @@ to that width (`odd_width_helper_op` in cpp/src/tac_to_asm_arith.cpp).
 | `mul8` to `mul64` | `a` at `+0`, `b` at `+w` | the low `w` bytes of `a * b` at `+2w` |
 | `umul8x8` | a byte `a` at `+0`, a byte `b` in A | the 16-bit `a * b`, its low byte at `+1` and its high byte in A. It leaves Y alone. |
 | `udivmod8` to `udivmod64`, `sdivmod8` to `sdivmod64` | the dividend at `+0`, the divisor at `+w` | the quotient at `+2w`, the remainder at `+3w`. The signed ones round toward zero. |
+| `udivmod_by8` | an unsigned dividend of 2 to 4 bytes at `+0`, its width less one in X, and a divisor from 1 to 255 in A | the quotient in place of the dividend, and the remainder in A. It keeps the divisor at `+4`. An unsigned `/` or `%` of 2 or 4 bytes by a constant from 1 to 255 calls it. |
 | `asl8` to `asl64`, `lsr8` to `lsr64`, `asr8` to `asr64` | the value at `+0`, a 1-byte count at `+w` | the result at `+w+1` |
 | `fadd`, `fsub`, `fmul`, `fdiv` | `a` at `+0`, `b` at `+4` | the result at `+8` |
 | `dadd`, `dsub`, `dmul`, `ddiv` | `a` at `+0`, `b` at `+8` | the result at `+16` |

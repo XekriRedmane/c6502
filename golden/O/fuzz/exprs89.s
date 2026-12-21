@@ -345,53 +345,49 @@ check:
    STA   HARGS+8
    JSR   udivmod64
    LDA   HARGS+24
-   STA   __local_check__8
-   LDA   HARGS+25
-   STA   __local_check__7
-   LDA   HARGS+26
-   STA   __local_check__6
-   LDA   HARGS+27
    STA   __local_check__5
-   LDA   HARGS+28
+   LDA   HARGS+25
    STA   __local_check__4
+   LDA   HARGS+26
+   STA   __local_check__3
+   LDA   HARGS+27
+   STA   __local_check__2
+   LDA   HARGS+28
+   STA   __local_check__1
    LDX   #$03
 .check@reroll@1:
    LDA   v4,X
    STA   HARGS,X
    DEX
    BPL   .check@reroll@1
+   LDX   #$03
    LDA   #$07
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   __local_check__8
+   JSR   udivmod_by8
+   EOR   #$FF
    SEC
-   SBC   HARGS+12
-   STA   __local_check__3
-   LDA   __local_check__7
-   SBC   HARGS+13
-   STA   __local_check__2
-   LDA   __local_check__6
-   SBC   HARGS+14
-   STA   __local_check__1
-   LDA   __local_check__5
-   SBC   HARGS+15
+   ADC   __local_check__5
    STA   __local_check__0
-   BCS   .carry_inc@1
-   DEC   __local_check__4
-.carry_inc@1:
-   LDA   __local_check__3
-   STA   __local_check__9
-   LDA   __local_check__2
-   STA   __local_check__8
-   LDA   __local_check__1
-   STA   __local_check__7
-   LDA   __local_check__0
-   STA   __local_check__6
    LDA   __local_check__4
+   SBC   #$00
+   STA   __local_check__4
+   LDA   __local_check__3
+   SBC   #$00
+   STA   __local_check__3
+   LDA   __local_check__2
+   SBC   #$00
+   STA   __local_check__2
+   BCS   .carry_inc@1
+   DEC   __local_check__1
+.carry_inc@1:
+   LDA   __local_check__0
+   STA   __local_check__9
+   LDA   __local_check__4
+   STA   __local_check__8
+   LDA   __local_check__3
+   STA   __local_check__7
+   LDA   __local_check__2
+   STA   __local_check__6
+   LDA   __local_check__1
    AND   #$01
    STA   __local_check__5
    LDA   v2+1

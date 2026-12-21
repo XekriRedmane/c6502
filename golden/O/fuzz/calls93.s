@@ -581,14 +581,10 @@ f3:
    STA   HARGS,X
    DEX
    BPL   .f3@reroll@0
-   LDA   #$03
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+8
+   LDX   #$03
+   TXA
+   JSR   udivmod_by8
+   LDA   HARGS
    STA   $88
    LDA   $C1
    EOR   g0

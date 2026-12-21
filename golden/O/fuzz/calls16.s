@@ -239,11 +239,10 @@ f0:
    STA   HARGS
    LDA   g1+1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$FF
-   STA   HARGS+2
-   STX   HARGS+3
-   JSR   udivmod16
-   LDY   HARGS+6
+   JSR   udivmod_by8
+   TAY
    LDA   __zpabi_f0__p1_0
    AND   #$07
    TAX

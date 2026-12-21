@@ -665,14 +665,12 @@ f3:
    INY
    LDA   (FP),Y
    STA   HARGS+1
+   LDX   #$01
    LDA   #$07
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    STA   $81
-   LDA   HARGS+5
+   LDA   HARGS+1
    STA   $80
    LDA   $82
    EOR   $81

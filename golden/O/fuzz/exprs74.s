@@ -35,7 +35,6 @@ __local_check__6	EQU	$8F
 ; call main -> check
 ; call main -> ckd
 ; item ckd8 section=.text local=false zero=false
-; item ckd8@run0 section=.text local=true zero=false
 ; item ckd9 section=.text local=false zero=false into=ckd9@tail0
 ; item ckd9@tail0 section=.text local=true zero=false
 ; item ckd10 section=.text local=false zero=false
@@ -70,7 +69,11 @@ ckd8:
    LDA   v3+1
    STA   HARGS+1
    LDA   v1
-   JSR   ckd8@run0
+   STA   HARGS+4
+   LDA   #$00
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
    JSR   mul32
    SEC
    LDA   HARGS+9
@@ -109,16 +112,6 @@ ckd8:
    LDA   #$01
 .tail@0:
    LDX   #$00
-   RTS
-
-ckd8@run0:
-   SUBROUTINE
-
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
    RTS
 
 ckd9:
@@ -378,29 +371,27 @@ check:
    LDX   #$01
 .cmp_end@17:
    STX   __local_check__1
-   LDA   v0+3
-   STA   HARGS+3
-   LDX   #$02
+   LDX   #$03
 .check@reroll@1:
    LDA   v0,X
    STA   HARGS,X
    DEX
    BPL   .check@reroll@1
+   LDX   #$03
    LDA   #$FF
-   JSR   ckd8@run0
-   JSR   udivmod32
+   JSR   udivmod_by8
    LDA   __local_check__1
    CLC
-   ADC   HARGS+8
+   ADC   HARGS
    STA   __local_check__6
    LDA   #$00
-   ADC   HARGS+9
+   ADC   HARGS+1
    STA   __local_check__5
    LDA   #$00
-   ADC   HARGS+10
+   ADC   HARGS+2
    STA   __local_check__4
    LDA   #$00
-   ADC   HARGS+11
+   ADC   HARGS+3
    STA   __local_check__3
    LDA   v5
    BMI   .sx_neg@19

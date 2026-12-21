@@ -352,15 +352,9 @@ check:
    STA   HARGS
    LDA   __zpabi_check__v3_1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$07
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
-   STA   HARGS
-   LDA   HARGS+5
-   STA   HARGS+1
+   JSR   udivmod_by8
    LDA   __zpabi_check__v1_0
    STA   HARGS+2
    LDA   __zpabi_check__v1_1

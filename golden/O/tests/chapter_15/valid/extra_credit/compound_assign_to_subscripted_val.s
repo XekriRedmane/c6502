@@ -11,7 +11,6 @@ __local_main__5	EQU	$85
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
-; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item unsigned_arr section=.data local=false zero=false
@@ -47,7 +46,7 @@ main:
    BNE   .carry_inc@0
    INC   unsigned_arr+7
 .carry_inc@0:
-   JSR   main@run2
+   JSR   main@run1
    BEQ   .if_end@0
    LDX   #$00
    LDA   #$01
@@ -147,17 +146,19 @@ main:
    INY
    LDA   (__local_main__4),Y
    STA   HARGS+3
-   JSR   main@run1
-   LDA   HARGS+8
+   LDX   #$03
+   LDA   #$0A
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$00
    STA   (__local_main__4),Y
-   LDA   HARGS+9
+   LDA   HARGS+1
    INY
    STA   (__local_main__4),Y
-   LDA   HARGS+10
+   LDA   HARGS+2
    INY
    STA   (__local_main__4),Y
-   LDA   HARGS+11
+   LDA   HARGS+3
    INY
    STA   (__local_main__4),Y
    LDA   unsigned_arr+15
@@ -256,17 +257,17 @@ main:
    ASL
    STA   __local_main__4
    JSR   main@run0
-   JSR   main@run1
+   LDX   #$03
+   LDA   #$0A
+   JSR   udivmod_by8
+   TAY
    LDX   __local_main__4
-   LDA   HARGS+12
    STA   unsigned_arr,X
-   LDA   HARGS+13
+   LDA   #$00
    STA   unsigned_arr+1,X
-   LDA   HARGS+14
    STA   unsigned_arr+2,X
-   LDA   HARGS+15
    STA   unsigned_arr+3,X
-   LDA   HARGS+12
+   TYA
    CMP   #$05
    BEQ   .if_end@4
    LDX   #$00
@@ -288,7 +289,7 @@ main:
    RTS
 .if_end@5:
    LDA   unsigned_arr+4
-   JSR   main@run2
+   JSR   main@run1
    BEQ   .if_end@6
    LDX   #$00
    LDA   #$07
@@ -327,24 +328,13 @@ main:
    TXA
    RTS
 
-main@run2:
+main@run1:
    SUBROUTINE
 
    ORA   unsigned_arr+5
    ORA   unsigned_arr+6
    ORA   unsigned_arr+7
    RTS
-
-main@run1:
-   SUBROUTINE
-
-   LDA   #$0A
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JMP   udivmod32
 
 main@run0:
    SUBROUTINE

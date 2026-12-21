@@ -100,7 +100,7 @@ __local_ckd11__7	EQU	$9F
 ; item check section=.text local=false zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; runtime hargs_size=32 hargs_need=20
+; runtime hargs_size=32 hargs_need=5
 ; @zp-link-meta-end
 
 ckd8:
@@ -506,17 +506,10 @@ check:
    STA   HARGS+2
    LDA   __zpabi_check__v5_3
    STA   HARGS+3
+   LDX   #$03
    LDA   #$FF
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+12
-   ORA   HARGS+13
-   ORA   HARGS+14
-   ORA   HARGS+15
+   JSR   udivmod_by8
+   ORA   #$00
    BEQ   .if_end@27
    LDA   __zpabi_check__v1_0
    ORA   __zpabi_check__v1_1

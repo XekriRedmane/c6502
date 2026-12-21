@@ -403,22 +403,12 @@ check:
    STA   __local_check__4
    STA   HARGS+1
    STY   HARGS
+   LDX   #$01
    LDA   #$07
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+6
+   JSR   udivmod_by8
    EOR   #$FF
-   STA   __local_check__1
-   LDA   HARGS+7
-   EOR   #$FF
-   CMP   #$FF
-   BNE   .jcmp_skip@10
-   LDA   __local_check__1
    CMP   #$FE
    BEQ   .if_end@20
-.jcmp_skip@10:
    LDA   __local_check__fail_0
    ORA   #$10
    STA   __local_check__fail_0

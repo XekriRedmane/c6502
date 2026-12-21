@@ -8,7 +8,8 @@
 //
 // Each helper reads its inputs at the low offsets of HARGS and writes
 // its outputs at higher offsets, as `tac_to_asm` passes them, and the
-// inputs survive the call. docs/architecture.md gives each layout. A
+// inputs survive the call, apart from `udivmod_by8`, which writes its
+// quotient over its dividend. docs/architecture.md gives each layout. A
 // helper may use more of HARGS as scratch, since HARGS is caller-saved.
 //
 // A shift by a count of the width or more gives 0 (`asl`, `lsr`) or the
@@ -73,6 +74,10 @@ inline constexpr const char* kInlineArgs = "inline_args";
 // the return address of the function that calls them, so that no pass
 // moves a call of one into another function or turns it into a `JMP`.
 bool reads_return_address(const std::string& name);
+
+// The helper that divides an unsigned value of 2 to 4 bytes by a byte
+// (helpers.cpp gives its layout).
+inline constexpr const char* kUdivmodBy8 = "udivmod_by8";
 
 // Throws `InternalError` when a helper reaches itself through the
 // helpers of `fns` that it calls or jumps to. A footprint

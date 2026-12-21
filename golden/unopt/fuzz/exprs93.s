@@ -1607,15 +1607,12 @@ check:
    LDY   #$3E
    STA   (FP),Y
    STA   HARGS
+   LDX   #$01
    LDA   #$07
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+6
+   JSR   udivmod_by8
    LDY   #$40
    STA   (FP),Y
-   LDA   HARGS+7
+   LDA   #$00
    INY
    STA   (FP),Y
    DEY
@@ -1623,19 +1620,15 @@ check:
    EOR   #$FF
    LDY   #$42
    STA   (FP),Y
+   LDY   #$44
+   STA   (FP),Y
+   LDA   #$FF
    DEY
-   LDA   (FP),Y
-   EOR   #$FF
-   LDY   #$43
    STA   (FP),Y
    LDY   #$45
    STA   (FP),Y
-   LDY   #$42
-   LDA   (FP),Y
-   LDY   #$44
-   STA   (FP),Y
    LDA   #$00
-   LDY   #$46
+   INY
    STA   (FP),Y
    INY
    STA   (FP),Y
@@ -1643,20 +1636,16 @@ check:
    LDA   (FP),Y
    LDY   #$48
    STA   (FP),Y
-   LDY   #$45
-   LDA   (FP),Y
-   LDY   #$49
+   LDA   #$FF
+   INY
    STA   (FP),Y
    LDA   #$00
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   CMP   #$FF
-   BNE   .cmp_true@63
-   DEY
+   SEC
+   LDY   #$48
    LDA   (FP),Y
    CMP   #$FE
    BNE   .cmp_true@63

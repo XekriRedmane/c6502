@@ -24,7 +24,7 @@ TEST_CASE("the helpers come in the library's order") {
       "mul8",      "mul16",     "mul32",  "udivmod8", "sdivmod8", "udivmod16", "sdivmod16",
       "udivmod32", "sdivmod32", "asl8",   "asr8",     "lsr8",     "asl16",     "asr16",
       "lsr16",     "asl32",     "asr32",  "lsr32",    "bin16_to_bcd", "icall",
-      "inline_str_arg", "inline_str_ret", "umul8x8", "inline_args"};
+      "inline_str_arg", "inline_str_ret", "umul8x8", "inline_args", "udivmod_by8"};
   CHECK(names == expected);
 }
 
@@ -54,7 +54,7 @@ TEST_CASE("every helper's footprint counts the helpers it calls") {
       {"sdivmod32", 22}, {"asl8", 3},      {"asr8", 3},       {"lsr8", 3},
       {"asl16", 5},      {"asr16", 5},     {"lsr16", 5},      {"asl32", 9},
       {"asr32", 9},      {"lsr32", 9},     {"bin16_to_bcd", 7}, {"icall", 0}, {"inline_str_arg", 0},
-      {"inline_str_ret", 0}, {"umul8x8", 2}, {"inline_args", 1}};
+      {"inline_str_ret", 0}, {"umul8x8", 2}, {"inline_args", 1}, {"udivmod_by8", 5}};
   const passes::HelperFootprints& fp = passes::helper_footprints();
   CHECK(fp.size() == expected.size());
   for (const auto& [name, bytes] : expected) {
@@ -88,7 +88,9 @@ TEST_CASE("no helper reaches memory through a zero-page pointer named by its add
 // calls it, and `apply_inline_entries` makes the entries after register
 // allocation, which sees a call of that function in their place. `icall`
 // reads only DPTR, but the function it jumps to may write the pool, so
-// `pool_safe_callees` leaves it out (test_regalloc.cpp).
+// `pool_safe_callees` leaves it out (test_regalloc.cpp). `udivmod_by8`
+// reaches the dividend's bytes as `HARGS,X`, with X from 0 to 3, which
+// its footprint covers.
 TEST_CASE("a helper touches only HARGS, DPTR, the stack page, and the registers") {
   using namespace asm_ast;
   for (const auto& f : rtlib::all_helper_functions()) {
@@ -97,8 +99,11 @@ TEST_CASE("a helper touches only HARGS, DPTR, the stack page, and the registers"
       passes::for_each_operand<true>(instr, [&](const Type_operand& op) {
         if (const auto* d = asdl::as<Data>(op)) {
           CHECK((d->name == "HARGS" || d->name == "DPTR"));
-        } else if (const auto* x = asdl::as<IndexedData>(op)) {
-          CHECK(x->name.empty());
+        } else if (const auto* x = asdl::as<IndexedData>(op); x != nullptr && !x->name.empty()) {
+          CHECK(f.name == rtlib::kUdivmodBy8);
+          CHECK(x->name == "HARGS");
+          CHECK(x->offset == 0);
+        } else if (x != nullptr) {
           CHECK(((0x100 <= x->offset && x->offset < 0x200) ||
                  (f.name == rtlib::kInlineArgs && x->offset == 0)));
         } else if (asdl::isa<IndirectY>(op)) {

@@ -566,11 +566,10 @@ f2:
    STA   HARGS
    LDA   g0+1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$65
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
+   JSR   udivmod_by8
+   STA   __local_f2__2
    LDA   g1
    BEQ   .and_false@5
    LDY   #$01
@@ -583,7 +582,7 @@ f2:
 .and_false@5:
 .and_end@6:
    STA   __local_f2__0
-   LDA   HARGS+6
+   LDA   __local_f2__2
    LDX   #$00
    CMP   __local_f2__0
    BNE   .cmp_end@9

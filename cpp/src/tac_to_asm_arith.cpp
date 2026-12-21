@@ -15,6 +15,7 @@
 #include "passes/recursion_saves.h"
 #include "passes/shift_cost.h"
 #include "passes/significant_bytes.h"
+#include "rtlib/helpers.h"
 #include "tac_to_asm_translator.h"
 
 namespace c6502::tac_to_asm {
@@ -856,11 +857,11 @@ bool is_volatile_name(const Translator& t, const std::string& name) {
   return isa<c99::Volatile>(*type);
 }
 
-// Returns the divisor of an unsigned 1-byte divide or remainder by a
-// constant from 1 to 255, which `inline_byte_divide` lowers, else none.
-std::optional<asdl::Int> byte_divisor(const Translator& t, const tac::Type_val& src1,
-                                      const tac::Type_val& src2, int size) {
-  if (size != 1 || !t.is_unsigned_val(src1)) {
+// Returns the divisor of an unsigned divide or remainder by a constant
+// from 1 to 255, else none.
+std::optional<asdl::Int> constant_byte_divisor(const Translator& t, const tac::Type_val& src1,
+                                               const tac::Type_val& src2) {
+  if (!t.is_unsigned_val(src1)) {
     return std::nullopt;
   }
   const auto* c = as<tac::Constant>(src2);
@@ -872,6 +873,57 @@ std::optional<asdl::Int> byte_divisor(const Translator& t, const tac::Type_val& 
     return std::nullopt;
   }
   return v;
+}
+
+// Returns the divisor of an unsigned 1-byte divide or remainder by a
+// constant from 1 to 255, which `inline_byte_divide` lowers, else none.
+std::optional<asdl::Int> byte_divisor(const Translator& t, const tac::Type_val& src1,
+                                      const tac::Type_val& src2, int size) {
+  return size == 1 ? constant_byte_divisor(t, src1, src2) : std::nullopt;
+}
+
+// Returns the divisor of an unsigned 2- or 4-byte divide or remainder
+// by a constant from 1 to 255, which `divide_by_byte_call` lowers, else
+// none.
+std::optional<asdl::Int> wide_byte_divisor(const Translator& t, const tac::Type_val& src1,
+                                           const tac::Type_val& src2, int size) {
+  return size == 2 || size == 4 ? constant_byte_divisor(t, src1, src2) : std::nullopt;
+}
+
+// Returns a call of `udivmod_by8` that divides the `size`-byte
+// `src_op` by `divisor`, with the quotient stored into `quot_op` and the
+// remainder into `rem_op`, each when given. The remainder comes back in
+// A, so it's stored first, and its bytes above the low one are zero.
+// The quotient replaces the dividend at HARGS+0..size-1. Against a call
+// of `udivmod16`, the divisor needs no high byte and no store, and the
+// sixteen 16-bit steps become eight or sixteen 8-bit ones. For `x / 7`
+// of a `uint16_t` below 1792, the simulator's copy of the helper takes
+// 223 to 239 cycles with its JSR and RTS, 231 on average, where
+// `udivmod16` takes about 790.
+Instrs divide_by_byte_call(const ir::Type_operand& src_op, int size, asdl::Int divisor,
+                           const std::optional<ir::Type_operand>& quot_op,
+                           const std::optional<ir::Type_operand>& rem_op) {
+  Instrs out;
+  for (int k = 0; k < size; ++k) {
+    out.push_back(ir::Mov{.src = byte_at(src_op, k), .dst = reg_a()});
+    out.push_back(ir::Mov{.src = reg_a(), .dst = hargs(k)});
+  }
+  out.push_back(ir::Mov{.src = imm(size - 1), .dst = reg_x()});
+  out.push_back(ir::Mov{.src = imm(divisor), .dst = reg_a()});
+  out.push_back(ir::Call{.name = rtlib::kUdivmodBy8, .reg_args = {"A", "X"}});
+  if (rem_op) {
+    out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(*rem_op, 0)});
+    for (int k = 1; k < size; ++k) {
+      out.push_back(ir::Mov{.src = imm(0), .dst = byte_at(*rem_op, k)});
+    }
+  }
+  if (quot_op) {
+    for (int k = 0; k < size; ++k) {
+      out.push_back(ir::Mov{.src = hargs(k), .dst = reg_a()});
+      out.push_back(ir::Mov{.src = reg_a(), .dst = byte_at(*quot_op, k)});
+    }
+  }
+  return out;
 }
 
 // Returns whether only the low byte of `val` can be nonzero: a constant
@@ -1332,6 +1384,10 @@ Instrs Translator::translate_divmod_pair(const tac::Type_val& src1, const tac::T
     return inline_byte_divide(translate_val(src1), *divisor, translate_val(pair.quot),
                               translate_val(pair.rem), loop);
   }
+  if (const auto divisor = wide_byte_divisor(*this, src1, src2, size)) {
+    return divide_by_byte_call(translate_val(src1), size, *divisor, translate_val(pair.quot),
+                               translate_val(pair.rem));
+  }
   Instrs out = translate_helper_call({{translate_val(src1), size}, {translate_val(src2), size}},
                                      divmod_helper(is_unsigned_val(src1), size), 2 * size, size,
                                      translate_val(pair.quot));
@@ -1510,6 +1566,12 @@ Instrs Translator::translate_binary(const tac::Type_binary_operator& op, const t
                                   divide ? std::optional<ir::Type_operand>(dst_op) : std::nullopt,
                                   divide ? std::nullopt : std::optional<ir::Type_operand>(dst_op),
                                   loop);
+      }
+      if (const auto divisor = wide_byte_divisor(*this, src1, src2, size)) {
+        return divide_by_byte_call(
+            src1_op, size, *divisor,
+            divide ? std::optional<ir::Type_operand>(dst_op) : std::nullopt,
+            divide ? std::nullopt : std::optional<ir::Type_operand>(dst_op));
       }
       const std::string helper = width_name(is_unsigned_val(src1) ? "udivmod" : "sdivmod");
       const int out_off = divide ? by_size(2, 4, 8, 16) : by_size(3, 6, 12, 24);

@@ -5968,15 +5968,13 @@ init_drop_gold:
    STA   HARGS
    LDA   DROP_AMOUNT+1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$02
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$0A
    STA   (FP),Y
-   LDA   HARGS+5
+   LDA   HARGS+1
    INY
    STA   (FP),Y
    DEY
@@ -6273,15 +6271,13 @@ adj_drop:
    STA   HARGS
    LDA   DROP_STEP+1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$02
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$06
    STA   (FP),Y
-   LDA   HARGS+5
+   LDA   HARGS+1
    INY
    STA   (FP),Y
    DEY
@@ -6331,15 +6327,13 @@ adj_drop:
    STA   HARGS
    LDA   DROP_STEP+1
    STA   HARGS+1
+   LDX   #$01
    LDA   #$02
-   STA   HARGS+2
-   LDA   #$00
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+4
+   JSR   udivmod_by8
+   LDA   HARGS
    LDY   #$0A
    STA   (FP),Y
-   LDA   HARGS+5
+   LDA   HARGS+1
    INY
    STA   (FP),Y
    DEY

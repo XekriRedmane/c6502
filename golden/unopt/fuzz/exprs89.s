@@ -1315,43 +1315,30 @@ check:
    STA   HARGS+2
    LDA   v4+3
    STA   HARGS+3
+   LDX   #$03
    LDA   #$07
-   STA   HARGS+4
-   LDA   #$00
-   STA   HARGS+5
-   STA   HARGS+6
-   STA   HARGS+7
-   JSR   udivmod32
-   LDA   HARGS+12
+   JSR   udivmod_by8
    LDY   #$47
    STA   (FP),Y
-   LDA   HARGS+13
+   LDA   #$00
    INY
    STA   (FP),Y
-   LDA   HARGS+14
    INY
    STA   (FP),Y
-   LDA   HARGS+15
+   INY
+   STA   (FP),Y
+   LDY   #$4C
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
    INY
    STA   (FP),Y
    LDY   #$47
    LDA   (FP),Y
    LDY   #$4B
    STA   (FP),Y
-   LDY   #$48
-   LDA   (FP),Y
-   LDY   #$4C
-   STA   (FP),Y
-   LDY   #$49
-   LDA   (FP),Y
-   LDY   #$4D
-   STA   (FP),Y
-   LDY   #$4A
-   LDA   (FP),Y
-   LDY   #$4E
-   STA   (FP),Y
    LDA   #$00
-   INY
+   LDY   #$4F
    STA   (FP),Y
    LDY   #$42
    LDA   (FP),Y
@@ -1362,20 +1349,17 @@ check:
    STA   (FP),Y
    LDY   #$43
    LDA   (FP),Y
-   LDY   #$4C
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$51
    STA   (FP),Y
    LDY   #$44
    LDA   (FP),Y
-   LDY   #$4D
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$52
    STA   (FP),Y
    LDY   #$45
    LDA   (FP),Y
-   LDY   #$4E
-   SBC   (FP),Y
+   SBC   #$00
    LDY   #$53
    STA   (FP),Y
    LDY   #$46

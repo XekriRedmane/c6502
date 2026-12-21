@@ -13,10 +13,10 @@ TEST_CASE("sim harness: the helpers are where links have given them") {
   // The addresses `--defsym` gives the runtime helpers' copies in the
   // simulator, which the linked programs of the tests were made with,
   // and the addresses after the traps of the helpers that read a return
-  // address and of `umul8x8`.
+  // address, of `umul8x8`, and of `udivmod_by8`.
   const std::map<std::string, std::int64_t> want = {
       {"inline_str_arg", 0xE6D0}, {"inline_str_ret", 0xE6E0}, {"umul8x8", 0xE707},
-      {"inline_args", 0xE71B},
+      {"inline_args", 0xE71B}, {"udivmod_by8", 0xE773},
       {"asl16", 0xE338},     {"asl32", 0xE377},     {"asl64", 0xE440},     {"asl8", 0xE30F},
       {"asr16", 0xE34C},     {"asr32", 0xE397},     {"asr64", 0xE450},     {"asr8", 0xE31C},
       {"bin16_to_bcd", 0xE3DA}, {"d2f", 0xE600},    {"d2i", 0xE590},       {"d2l", 0xE5B0},
@@ -49,11 +49,11 @@ TEST_CASE("sim harness: the helpers are where links have given them") {
   CHECK(args.front() == "--defsym=__ssp_init=0x7FFF");
   CHECK(args[1] == "--defsym=asl16=0xE338");
   // `icall` is `JMP (DPTR)` after `bin16_to_bcd`, and the helpers that read
-  // a return address and `umul8x8` end the image, the last of them the
-  // 88 bytes of `inline_args`.
+  // a return address, `umul8x8`, and `udivmod_by8` end the image, the
+  // last of them the 45 bytes of `udivmod_by8`.
   const sim::Runtime rt = sim::build_runtime(moved);
   const std::size_t at = static_cast<std::size_t>(rt.symbols.at("icall") - rt.helper_origin);
-  REQUIRE(rt.helper_image.size() == static_cast<std::size_t>(0xE71B + 88 - rt.helper_origin));
+  REQUIRE(rt.helper_image.size() == static_cast<std::size_t>(0xE773 + 45 - rt.helper_origin));
   CHECK(rt.helper_image[at] == 0x6C);
   CHECK(rt.helper_image[at + 1] == 0x64);
   CHECK(rt.helper_image[at + 2] == 0x00);

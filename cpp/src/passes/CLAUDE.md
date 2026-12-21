@@ -136,9 +136,12 @@ doesn't show.
   operations breaks them. `short_jumps` runs after all of these and
   turns a `JMP` into a branch on a flag that earlier instructions set,
   so no pass after it may change what an instruction does to the
-  flags. It takes a call to leave every flag unknown, so it never
-  reads the N and Z of a promised call, and it adds and removes no
-  instruction that sets a flag. `check_nz_returns` takes a branch to
+  flags. It takes a call to leave every flag unknown, so a branch it
+  makes from a known flag never reads the N and Z of a promised call.
+  A `JMP` into a lone `Bxx` becomes a branch on the flag that the
+  `Bxx` already read on that way, which may be a promised call's. The
+  pass adds and removes no instruction that sets a flag.
+  `check_nz_returns` takes a branch to
   fall through too. When the branches that the flags allow make that
   check fail, `short_jumps` makes a branch only where the path into
   the next instruction, which no run takes, leaves the check's states

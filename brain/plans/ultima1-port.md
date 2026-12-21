@@ -85,6 +85,33 @@ cse-element-addresses (dirty), licm (dirty), hargs (dirty),
 enum/struct-copy/inline and struct-return (nothing). Each is resumed
 with t3_thread_send to its child thread, a few at a time.
 
+### Round 9 analysis, the first with cycles (20 Dec 2026)
+
+C:/w/u1loop/analysis9/round9.md, measured on main at f623c0f80, which
+links the whole game with ultima1.ld and plays five scripts (new,
+towns, dungeon, space, tm) on the original and the C. Bytes +0.1%,
+the units' cycles +7.3%, and every run +16.6% with the runtime's
+helpers (55.9M cycles). 26 units are over: 12 on bytes, 20 on cycles.
+Three loops make up most of the cycles: `tm_render`'s `x / 7` and
+`x % 7` through `udivmod16` (53.2M), `stuph_input` (+16.5M), and
+`stuph_draw` (+10.6M). Ranked patterns: (1) a `uint16_t` divided by
+a byte constant through `udivmod16`; (2) a small leaf called once per
+pass of a loop (`hgr1_row`), 13 to 17M; (3) an index moved into Y
+through the stack between two `(zp),Y` accesses, 15.9M; (4) a loop
+counter's Z clobbered after its `DEC`, 6.6M and 57 bytes; (5) `LDY #k`
+before each access through a pointer the loop steps, up to 10.6M;
+(6) loop-invariant stores and loads, 2.0M; (7) a nibble of a
+`uint32_t` through `lsr32`, 1.35M.
+
+Robert's decisions of 20 Dec 2026: `tm_render` ports the original's
+x/7 and x%7 tables, and the compiler also learns a faster division of
+a `uint16_t` by a byte constant. A unit's cycles include the cycles
+of the runtime helpers it calls. Feature 7 stays declined, and the
+README records `stuph_input` and `stuph_draw` as over because the
+original patches its own operands. Also to do: count MAKE.INDATA's
+MI_PAYLOAD_IMAGE, a HEX block that runs, as code, and read `src[x]`
+once in `stuph_draw`'s `text_scroll`.
+
 ### All twelve programs merged (5 Dec 2026, evening)
 
 The seven overlays merged after their comment reviews (main 9203f9df),

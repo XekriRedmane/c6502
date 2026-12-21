@@ -30,7 +30,11 @@ inline constexpr asdl::Int kDefaultSpillEnd = 0x10000;
 // functions that may run at once although neither calls the other, and
 // such functions share no byte. They are functions in memory together
 // across the boundary of an `OVERLAY` member, whose callers the call
-// graph may not show.
+// graph may not show. `pointer_pools` names the functions whose local
+// pool holds a byte that their code uses as a `(zp),Y` or `(zp,X)`
+// pointer, which has to be in zero page, and
+// `allocate_function_locals` gives those pools zero page before the
+// others when it can't give it to all of them in the call graph's order.
 struct ZpAllocationOptions {
   Pool pool;
   asdl::Int spill_start = kDefaultSpillStart;
@@ -40,6 +44,7 @@ struct ZpAllocationOptions {
   std::optional<Range> fallback;
   std::vector<SlotShare> shares;
   std::function<bool(const std::string&, const std::string&)> apart;
+  std::set<std::string, std::less<>> pointer_pools;
 };
 
 // Returns `abi` with the address of every `ZpLayout` slot symbol chosen

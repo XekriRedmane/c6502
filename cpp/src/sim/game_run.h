@@ -32,8 +32,8 @@
 // that called the outermost helper, usually a JSR, in a line "WHERE
 // ADDRESS CYCLES .rest HADDRESS" for each address HADDRESS of a helper
 // that ran for the call at ADDRESS, so that the cycles of every line
-// add up to the run's. After the events, the
-// text has a `file` line for each file on the two volumes at the end.
+// add up to the run's. After the events, the text has a `file` line for
+// each file on the two volumes at the end.
 //
 // `c6502cpp game-run ali_baba coverage` plays every script on the
 // original and lists, for each, how many of the original's routines it

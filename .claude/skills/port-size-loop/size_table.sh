@@ -37,12 +37,12 @@
 # in MAP's directory, a .c or .asm file. The cycles of the runtime's
 # helpers are on the profile's lines of the calls that ran them
 # (cpp/src/sim/game_run.h), so they go to the calling function's unit,
-# since the original has no helpers. Rows after the total give the cycles of the
-# units that no line of MAP names, of the Monitor and MLI hooks, of the
-# addresses in no unit's label or function, and of all the runs, those
-# of the original's labels left untranslated included. The last rows
-# break down the runtime's helpers' cycles, which the rows above
-# already count, by helper.
+# since the original has no helpers. Rows after the total give the
+# cycles of the units that no line of MAP names, of the Monitor and MLI
+# hooks, of the addresses in no unit's label or function, and of all
+# the runs, those of the original's labels left untranslated included.
+# The last rows break down the runtime's helpers' cycles, which the rows
+# above already count, by helper.
 #
 # Any label of a listed program that no line covers is reported on
 # stderr, with its bytes, and the script exits with status 1.
@@ -221,8 +221,9 @@ BEGIN {
         for (u in ccyc) {
             if (!(u in shown)) printf("| `%s`, in no program | | | | | | | %d | |\n", u, ccyc[u])
         }
-        # The cycles of helpers that ran with no call from outside the
-        # helpers open. game-run writes none of these for the C program.
+        # crt holds the cycles of helpers that ran while no call into them
+        # from outside was open, which game-run never writes for the C
+        # program, so the row is left out when it's zero.
         if (crt) printf("| *The runtime'"'"'s helpers, called from no unit* | | | | | | | %d | |\n", crt)
         printf("| *The Monitor and MLI hooks* | | | | | |%s\n", cyc(ohook, chook))
         printf("| *In no unit* | | | | | | %d | %d | |\n", ostray, cstray)

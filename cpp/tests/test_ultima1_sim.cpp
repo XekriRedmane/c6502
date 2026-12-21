@@ -356,10 +356,10 @@ TEST_CASE("ultima1: game keys are written as GAP:KEY words") {
 
 TEST_CASE("ultima1: the profile charges a helper's cycles to the call of the outermost helper") {
   ultima1::Machine m(c6502::sim::Cpu{}, prodos::Mli{}, {});
-  // UNIT calls helper A twice, the first time through B. Helper B
+  // UNIT calls helper B twice, the first time through helper A. Helper B
   // calls a routine of UNIT's, which counts as UNIT's own.
   //
-  //   UNIT  $0800  JSR $E000     6   A first time, through B
+  //   UNIT  $0800  JSR $E000     6   A, which calls B
   //         $0803  LDY #3        2
   //         $0805  JSR $E010     6   B
   //         $0808  BRK

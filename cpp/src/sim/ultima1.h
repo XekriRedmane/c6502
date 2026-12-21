@@ -259,9 +259,10 @@ class Machine {
   // site is the instruction that last went from outside the helpers into
   // them, usually a JSR, and it stays the site until the stack pointer
   // rises back to where it was before that instruction ran, outside the
-  // helpers. So a helper that calls another, or that calls back into
-  // the program, charges the whole call to the site of the outermost
-  // helper.
+  // helpers. So the cycles of a helper that another helper calls go to
+  // the site of the outermost helper, and so do a helper's cycles after
+  // it calls back into the program. The program's own instructions in
+  // that callback stay in `profile`.
   struct HelperCharge {
     std::size_t site_owner;
     std::uint16_t site;
@@ -329,10 +330,10 @@ class Machine {
   // address for the profile's address.
   std::vector<std::size_t> owner_ = std::vector<std::size_t>(0x10000);
   std::vector<std::uint16_t> owner_shift_ = std::vector<std::uint16_t>(0x10000);
-  // For `helper_profile`: the last instruction or hook that `run`
-  // profiled, its owner, its address as `profile` gives it, and the
-  // stack pointer before it ran, and the call whose site it is while a
-  // helper's call is open.
+  // An instruction or hook that `run` profiled, by its owner, its address
+  // as `profile` gives it, and the stack pointer before it ran. `last_`
+  // is the last one, and `helper_call_` is the site of the call into the
+  // helpers while one is open (`HelperCharge`).
   struct Site {
     std::size_t owner;
     std::uint16_t address;

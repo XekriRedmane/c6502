@@ -117,8 +117,8 @@ TEST_CASE("index_move_scratch moves an index without the stack") {
           expect(mov(m, kX) + mov(kSrc, kA) + mov(m, kY) + mov(kA, kDst) + kRts));
   }
   SUBCASE("through DPTR when A was loaded from an absolute byte before the PHA") {
-    // dead_pha_pla leaves this window alone, since the move writes Y
-    // and not A.
+    // dead_pha_pla leaves this window to this pass, since it rewrites
+    // only a window whose body writes A, and the Mov writes Y.
     const string v = R"(Data("v" 0))";
     CHECK(run(mov(v, kA) + stacked(kX, kY) + mov(kA, kDst) + kRts) ==
           expect(mov(v, kA) + mov(kX, kDptr) + mov(kDptr, kY) + mov(kA, kDst) + kRts));

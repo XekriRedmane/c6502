@@ -7,7 +7,7 @@ namespace c6502::suite {
 
 TEST_CASE("counter_step_sink sim: a byte loop that steps a pointer with its counter") {
   // tm_render.c's blit_copy. The count n is decremented in front of the
-  // source pointer's `INC src; BNE`, and the row loop's entry jumps to
+  // source pointer's `INC src; BNE`, and the byte loop's entry jumps to
   // the label that the `BNE` goes to, so the moved `DEC n` takes a
   // `.cstep` label of its own. The first call writes 1, 2, 3 to row 4 and
   // 7, 8, 9 to row 5 at columns 37 to 39, and skips row 6. The second

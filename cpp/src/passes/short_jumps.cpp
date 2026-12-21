@@ -26,17 +26,20 @@
 // - `Bxx .L1; B!xx .L2; .L1:` becomes `B!xx .L2`.
 // - `STA n; JMP .L` into a loop's test `.L: LDA n; Bxx .T`, with `.T`
 //   right after the `JMP` and N and Z from A, becomes `B!xx` to the
-//   instruction after the test (`jumps_into_tests`), and so does any
-//   `JMP .L` into a test `.L: Bxx .T` with no load.
+//   instruction after the test (`jumps_into_tests`). So does any
+//   `JMP .L`, with `.T` right after it, into a test `.L: Bxx .T` with
+//   no load, whatever flag `Bxx` reads.
 //
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).
 // The passes after this one move code into other functions whole, and
 // a `JSR` and an `RTS` leave the flags, so those passes keep the flags
 // the branch reads. `apply_y_peephole` keeps an `LDY #k` whose N and Z
-// a branch may read, so the flags of an `LDY #k` hold in the text. A
-// call counts as forgetting every flag, so no branch reads the N and Z
-// of a call whose callee promises them (nz_return.h). The promise's
+// a branch may read, so the flags of an `LDY #k` hold in the text.
+// `KnownStateAnalysis` takes a call to forget every flag, so a branch
+// made from a known flag never reads the N and Z of a call whose callee
+// promises them (nz_return.h). A branch made from a `JMP` into a lone
+// `Bxx` reads the flags that the `Bxx` read on that way. The promise's
 // check takes a branch to fall through as well as to go. When the
 // branches that the flags allow make the check fail, a `JMP` becomes a
 // branch only where that extra way leaves the check's states as they
@@ -370,8 +373,6 @@ Instructions jumps_into_tests(Instructions instrs, const std::string& fn_name) {
     if (load >= instrs.size()) {
       continue;
     }
-    // A test that is the branch alone reads the flags that the `JMP`
-    // leaves, whatever set them.
     std::size_t test_at = load;
     if (!isa<ir::Branch>(instrs[load])) {
       const ir::Type_operand* n = plain_store_of_a(instrs[k - 1]);

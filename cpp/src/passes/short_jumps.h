@@ -12,8 +12,9 @@ namespace c6502::passes {
 // value is known becomes a branch on that flag when its label is in
 // reach, a branch around an `RTS` goes to another `RTS` in reach on the
 // opposite condition, a branch over a branch on the opposite condition
-// goes, and a `JMP` into a loop's test of the byte just stored becomes
-// a branch past the test. `promised` and
+// goes, and a `JMP` into a loop's test of the byte just stored, or into
+// a loop's test that is a lone branch, becomes a branch past the test.
+// `promised` and
 // `noreturn` are those that `check_nz_returns` (nz_return.h) is given
 // later, and the branches don't change that check's verdict on the
 // program.

@@ -299,9 +299,9 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
   std::set<std::size_t> always;
   {
     const LabelMap labels(instrs);
-    // A call leaves the function's own slots that it doesn't take the
-    // address of as they were, so that a loop counter's step after a
-    // call still decides the branch on it.
+    // A direct call leaves the function's own slots alone when the
+    // function doesn't take their address, so a loop counter's step
+    // after such a call can still decide the branch on the counter.
     const NameSet taken = asm_dead_store::collect_address_taken_names(instrs);
     const std::string prefix = local_slot_prefix(fn.name);
     const KnownStateAnalysis known(

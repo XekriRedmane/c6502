@@ -1,6 +1,6 @@
-// Each loop's target label starts the function with an instruction that
-// writes A, so that A is dead at the branch back, and the function ends
-// in a return that reads no register or flag.
+// The first instruction of each loop writes A, so that A is dead at the
+// branch back, and each function ends in a return that reads no register
+// or flag.
 #include <string>
 
 #include "asm_text.h"
@@ -28,8 +28,7 @@ const string kDecN = R"(Dec(Data("n" 0)) )";
 const string kIncN = R"(Inc(Data("n" 0)) )";
 const string kLdaN = R"(Mov(Data("n" 0) Reg(A) false) )";
 const string kBack = R"(Branch(NE ".loop") )";
-// A pointer's step, whose `INC` sets N and Z from the pointer's low
-// byte, and whose label only its own branch reaches.
+// A pointer's step, whose `INC`s set N and Z from the pointer's bytes.
 const string kStepP =
     R"(Inc(Data("p" 0)) Branch(NE ".s") Inc(Data("p" 1)) Label(".s") )";
 

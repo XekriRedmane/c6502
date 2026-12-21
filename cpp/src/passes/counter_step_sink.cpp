@@ -2,8 +2,9 @@
 // set N and Z from it.
 //
 // A counted loop steps its counter with `DEC M`, `INC M`, `DEX`, or
-// `DEY`, and the test before the branch back reads it again with a load
-// (`LDA M`, `LDX M`, `TXA`) or a `CPX #0` / `CPY #0`. When an
+// `DEY`, and the test before the branch back reads the counter again
+// with a load or transfer (`LDA M`, `LDX M`, `TXA`) or with a `CPX #0`
+// or `CPY #0`. When an
 // instruction between the step and the test sets N and Z again, such as
 // the `INC` of a pointer stepped with the counter, the step's own N and
 // Z are lost. The pass moves the step down to the test, and drops the
@@ -19,11 +20,15 @@
 //         BNE .loop
 //
 // A test is dropped only where `KnownStateAnalysis` (known_state.h)
-// finds N and Z set from the counter's value on every way into it, so
-// the test that needs no move goes too, such as the `LDA n` after a
-// label that the loop's entry jumps to with N and Z set from n. A step
-// is moved only when the test then goes, since the move alone saves
-// nothing.
+// finds N and Z set from the counter's value on every way into the test.
+// Such a test goes without a move when the step's flags already reach it,
+// as an `LDA n` does after a label that the loop's entry jumps to with
+// N and Z set from n. A step is moved only when the test then goes,
+// since the move alone saves nothing.
+//
+// The counter is a `Data` or `ZP` byte, or X or Y, that an `Inc` or
+// `Dec` in the function steps. No volatile access in the function may
+// reach the byte.
 //
 // The test
 //
@@ -31,23 +36,23 @@
 //   `Compare` of X or Y with 0, followed by a branch on N or Z.
 // - writes nothing but its register and the flags. The register is dead
 //   after it, and so is C after a compare, which sets C where the step
-//   leaves it alone. A `Mov` leaves C and V alone, and neither writes V.
+//   leaves C alone.
 //
 // The step's move
 //
 // The region is the instructions between the step and the test.
 //
-// - The counter is a `Data` or `ZP` byte, or X or Y. Nothing in the
-//   region reads or writes it (asm_aliasing.h for a byte, asm_effects.h
-//   for a register), and no volatile access in the function may reach
-//   the byte. The step then changes the same value when it runs later,
-//   and nothing in the region sees the difference.
+// - Nothing in the region reads or writes the counter (asm_aliasing.h
+//   for a byte, asm_effects.h for a register). The step then changes the
+//   same value when it runs later, and no instruction of the region
+//   depends on when it runs.
 // - N and Z are dead after the step, so nothing in the region reads the
 //   flags the step set, and the step leaves C and V alone.
 // - Every path from the step reaches the test, and every path into the
 //   region comes through the step, so the step runs as often as it did.
-//   The region holds no jump, return, or call, and each of its branches
-//   goes to a label between the step and the test. The step goes in
+//   The region holds no jump, return, or call, and no stack setup or
+//   decimal-mode instruction, and each of its branches goes to a label
+//   between the step and the test. The step goes in
 //   front of the first label right before the test that a way from
 //   outside the region reaches, or right before the test, and no way
 //   from outside reaches a label in front of the step's new place. A
@@ -81,8 +86,8 @@ using ::c6502::asdl::isa;
 
 using InstrVec = std::vector<ir::Type_instruction>;
 
-// The most instructions between a step and its test that the walk back
-// from the test passes over.
+// The farthest that a step may be in front of the labels right before
+// its test, in instructions. It bounds the walk back from each test.
 constexpr std::size_t kMaxRegion = 48;
 
 constexpr Locs kRegs = kLocA | kLocX | kLocY;
@@ -268,8 +273,8 @@ std::optional<Sunk> sink_step(Instrs instrs, std::size_t t, const ir::Type_opera
   }
   const LabelMap labels(instrs);
   // Whether a branch of the region goes to a label at or after the
-  // step's new place, which then takes a label of its own in front of the
-  // step.
+  // step's new place, in which case the step gets a `.cstep` label in
+  // front of it for the branch to go to.
   bool past = false;
   for (std::size_t j = d + 1; j < t; ++j) {
     if (const auto* label = as<ir::Label>(instrs[j])) {

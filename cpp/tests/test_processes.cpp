@@ -74,3 +74,14 @@ TEST_CASE("processes: wait_any returns a child that ends within the time limit")
   CHECK_FALSE(e.timed_out);
   CHECK(e.status == 0);
 }
+
+TEST_CASE("processes: the wait for a far deadline is the longest one Windows takes") {
+  // `WaitForMultipleObjects` takes a 32-bit count of milliseconds, and
+  // a limit past about 49.7 days once wrapped to a short wait.
+  using std::chrono::hours;
+  using std::chrono::milliseconds;
+  CHECK(processes::wait_ms(milliseconds(-5)) == 0);
+  CHECK(processes::wait_ms(milliseconds(1500)) == 1500);
+  CHECK(processes::wait_ms(milliseconds(0xFFFFFFFE)) == 0xFFFFFFFEu);
+  CHECK(processes::wait_ms(hours(24 * 100)) == 0xFFFFFFFEu);
+}

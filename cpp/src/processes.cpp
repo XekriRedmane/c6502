@@ -139,6 +139,12 @@ std::vector<int> run_all(const std::vector<std::vector<std::string>>& commands) 
   return statuses;
 }
 
+std::uint32_t wait_ms(std::chrono::milliseconds left) {
+  constexpr std::int64_t kLongest = 0xFFFFFFFE;
+  const std::int64_t ms = left.count();
+  return static_cast<std::uint32_t>(ms < 0 ? 0 : ms > kLongest ? kLongest : ms);
+}
+
 std::size_t max_children() {
 #ifdef _WIN32
   return MAXIMUM_WAIT_OBJECTS;
@@ -193,13 +199,12 @@ Children::Exit Children::wait_any(std::chrono::milliseconds limit) {
       handles.push_back(c.process);
       ids.push_back(id);
     }
-    DWORD wait_ms = INFINITE;
+    DWORD ms = INFINITE;
     if (!unlimited) {
-      const auto left = std::chrono::ceil<std::chrono::milliseconds>(first - Clock::now()).count();
-      wait_ms = static_cast<DWORD>(left < 0 ? 0 : left);
+      ms = wait_ms(std::chrono::ceil<std::chrono::milliseconds>(first - Clock::now()));
     }
-    const DWORD r = WaitForMultipleObjects(static_cast<DWORD>(handles.size()), handles.data(),
-                                           FALSE, wait_ms);
+    const DWORD r =
+        WaitForMultipleObjects(static_cast<DWORD>(handles.size()), handles.data(), FALSE, ms);
     if (r == WAIT_TIMEOUT) continue;
     if (r >= WAIT_OBJECT_0 + handles.size()) {
       throw std::runtime_error("can't wait for a child process");

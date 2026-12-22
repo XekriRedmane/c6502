@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <filesystem>
 #include <map>
 #include <string>
@@ -28,6 +29,12 @@ std::size_t max_children();
 // Returns the path of the running executable, or `fallback` where the
 // platform doesn't say.
 std::filesystem::path self_path(const std::string& fallback);
+
+// Returns the wait in milliseconds that `WaitForMultipleObjects` takes
+// for the time `left`, from 0 up to 0xFFFFFFFE. The wait is a 32-bit
+// count, so a time of more than about 49.7 days waits that long and
+// the caller waits again, and 0xFFFFFFFF is `INFINITE`.
+std::uint32_t wait_ms(std::chrono::milliseconds left);
 
 // Whether a child writes to the parent's stdout and stderr or to the
 // null device.

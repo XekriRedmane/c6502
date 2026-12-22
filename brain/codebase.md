@@ -27,6 +27,7 @@
 - [[codebase/placement-of-statics]]
 - [[codebase/peephole-convergence]]
 - [[codebase/pointer-loads]]
+- [[codebase/promoting-memory-to-registers]]
 - [[codebase/reducing-ir-check-failures]]
 - [[codebase/runtime-helpers]]
 - [[codebase/size-table-and-link]]

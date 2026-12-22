@@ -201,9 +201,9 @@ TEST_CASE("counter_to_index_reg on the inner loop of another loop") {
     return Instrs{
         mov(kN, kX),
         label(".outer"),
-        mov(inner_init, data("y")),
+        mov(inner_init, data("__local_f__y")),
         label(".inner"),
-        ir::Dec{.dst = data("y")},
+        ir::Dec{.dst = data("__local_f__y")},
         ir::Branch{.cond = ir::NE{}, .target = ".inner"},
         ir::Dec{.dst = kX},
         ir::Branch{.cond = ir::NE{}, .target = ".outer"},
@@ -219,6 +219,43 @@ TEST_CASE("counter_to_index_reg on the inner loop of another loop") {
     Instrs instrs = nested(ir::Imm{.value = 0xB4});
     instrs.insert(instrs.begin() + 4, ir::Inc{.dst = kY});
     // Y is used in the inner loop and X holds the outer counter.
-    CHECK(contains(run(instrs), ir::Dec{.dst = data("y")}));
+    CHECK(contains(run(instrs), ir::Dec{.dst = data("__local_f__y")}));
+  }
+}
+
+TEST_CASE("counter_to_index_reg moves only a byte that no other code reads") {
+  // The byte keeps its value from before the loop, so a byte that code
+  // outside the function reads stays in memory.
+  auto counted = [](const ir::Type_operand& counter) {
+    return Instrs{
+        mov(ir::Imm{.value = 8}, counter),
+        label(".loop"),
+        ir::Inc{.dst = data("t")},
+        ir::Dec{.dst = counter},
+        ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+        ir::Return{.save_a = false},
+    };
+  };
+  SUBCASE("the function's own slots move") {
+    for (const char* name : {"__local_f__i", "__zpabi_f__n"}) {
+      INFO(name);
+      CHECK(contains(run(counted(data(name))), ir::Dec{.dst = kX}));
+    }
+  }
+  SUBCASE("a global, another function's slot, and F@ret stay in memory") {
+    for (const char* name : {"gc", "__local_g__i", "__zpabi_g__n", "f@ret"}) {
+      INFO(name);
+      const Instrs in = counted(data(name));
+      CHECK(run(in) == in);
+    }
+  }
+  SUBCASE("a slot whose address the function takes stays in memory") {
+    Instrs in = counted(data("__local_f__i"));
+    in.insert(in.begin(), ir::LoadAddress{.src = data("__local_f__i"), .dst = data("p")});
+    CHECK(run(in) == in);
+  }
+  SUBCASE("a zero-page byte outside the pool stays in memory") {
+    const Instrs in = counted(ir::ZP{.address = 0x40, .offset = 0});
+    CHECK(run(in) == in);
   }
 }

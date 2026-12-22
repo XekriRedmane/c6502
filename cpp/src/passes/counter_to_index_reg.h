@@ -6,7 +6,9 @@
 namespace c6502::passes {
 
 // Moves each pure count-down counter of the program's functions from
-// memory into X, or into Y when the loop uses X. `zp_symbol_addrs`,
+// memory into X, or into Y when the loop uses X. The counter must be a
+// byte that no code outside its function reads, since the byte keeps
+// its value from before the loop. `zp_symbol_addrs`,
 // which may be null, gives the addresses of the slot and zero-page
 // symbols, so that a byte of a `(zp),Y` pointer, which the pointer's
 // reads name by address, is never taken for a counter.

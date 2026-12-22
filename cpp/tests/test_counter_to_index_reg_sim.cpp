@@ -70,5 +70,53 @@ int main(void) {
   }
 }
 
+TEST_CASE("counter_to_index_reg: a global counter keeps the value the loop leaves") {
+  // The pass moved `gc` into X, so neither the store before the loop nor
+  // the count down reached memory. Main read 5, the value from before `f`, in
+  // place of 0 (b1 of the second loops review), and `h`, which keeps X,
+  // read 5 on every call in place of 4, 3, 2, and 1 (b2).
+  SUBCASE("a read after the function returns") {
+    const char* src = R"c(#include <stdint.h>
+uint8_t gc = 5;
+uint8_t g1 = 1;
+void f(void) {
+  gc = 8;
+  do {
+    g1 += g1;
+  } while (--gc);
+}
+int main(void) {
+  f();
+  return gc;
+}
+)c";
+    for (bool optimize : {false, true}) {
+      INFO("optimize=" << optimize);
+      CHECK(build_sim(src, optimize).run().return_int() == 0);
+    }
+  }
+  SUBCASE("a read by a callee that keeps X") {
+    const char* src = R"c(#include <stdint.h>
+uint8_t gc = 5;
+uint8_t g1 = 0;
+[[c6502::preserves_x]] void h(void) { g1 += gc; }
+void f(void) {
+  gc = 4;
+  do {
+    h();
+  } while (--gc);
+}
+int main(void) {
+  f();
+  return g1;
+}
+)c";
+    for (bool optimize : {false, true}) {
+      INFO("optimize=" << optimize);
+      CHECK(build_sim(src, optimize).run().return_int() == 10);
+    }
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

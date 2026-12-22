@@ -138,9 +138,19 @@ Elsewhere size still comes first. That is TINY_CALL (rank 2), in
 inline_functions.cpp: 11.1M cycles saved for 27 bytes. Units +0.1% in
 bytes and +2.0% in cycles, `tm_render` -6.0%, and the same 28 units
 are over. Its limits were set to admit `hgr1_row`, so they rest on one
-function. Next: PAGE_CROSS (rank 15), worth 2.1M cycles, 1.95M of them
-in `anim_frame`, and `intro_show` is over in cycles by one such branch.
-Then LOOP_INV (rank 6) for `stuph_draw`.
+function.
+
+Then PAGE_CROSS (rank 15, 6a1b0420d): the link metadata weighs the
+branches in loops, and the linker reorders functions so that they stay
+in a page. 2.1M cycles saved with no change in bytes. Units +0.1% in
+bytes and +1.7% in cycles, and `intro_show` is no longer over in
+cycles. 28 units are over: 12 on bytes, 21 on cycles, 5 of them on
+both. Padding would save at most 13,600 cycles more, so it wasn't
+added. The functions of a hand-written unit keep their places, since
+one may run on into the next. Open: `fall_through` tries each pair
+once, so a `JMP` to the next instruction can stay when functions of
+two hand-written units chain with a compiled one (3 bytes, seen only
+in made-up layouts). Next: LOOP_INV (rank 6) for `stuph_draw`.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither
@@ -315,8 +325,7 @@ test the optimizer settles late can leave a short-circuit's jumps with
 nothing between them; (e) a shorter unit moves every unit linked after
 it, and Lode Runner's play_note tone loop now straddles $7DFF/$7E00,
 so two branches pay a page-crossing cycle each pass (+0.3% to +0.6%
-cycles in its scripts); keeping a small loop from straddling a page is
-a possible layout improvement.
+cycles in its scripts), which the linker's reordering now addresses.
 
 From call-only jump-table cases: a non-call case ending in `JMP end`
 could end in RTS instead of starting with PLA PLA (~70 bytes over OUT
@@ -343,10 +352,6 @@ before the access. Fix: a constant-fold rule turning x+0, 0+x, x-0 into
 a Copy where widths match (golden review needed); fallback, put p + k
 in the preheader when p is loop-invariant.
 
-Layout: Lode Runner's sound.c play_note tone loop keeps landing across
-a page boundary as code before it shrinks (seen in three separate
-changes, +0.05% to +0.6% cycles each time). A pass or link rule that
-keeps a small hot loop from straddling a page would end this.
 From loop counters: teach apply_jump_tables to take a chain of CPX
 compares.
 

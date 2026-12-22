@@ -268,7 +268,8 @@ TEST_CASE("fall_through keeps the items of a unit without link metadata in place
         "a1- b1- g y ");
   CHECK(order(ll::fall_through({entry("g", std::nullopt), entry("y", std::nullopt),
                                 entry("p", "g", true)})) == "y p- g ");
-  // Functions of two such units join only when nothing is between them.
+  // Functions of two such units join only when each entry between them is
+  // in one of their two chains.
   CHECK(order(ll::fall_through({entry("p", "q", true), entry("y", std::nullopt),
                                 entry("q", std::nullopt, true)})) == "p y q ");
   CHECK(order(ll::fall_through({entry("p", "q", true), entry("q", std::nullopt, true)})) ==

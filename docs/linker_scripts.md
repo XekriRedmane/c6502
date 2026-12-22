@@ -261,10 +261,10 @@ such as two functions that each end by jumping to the other, keeps its
 A hand-written assembly file has no link metadata, so nothing tells
 the linker which of its functions run on into the next with no `JMP`.
 Its functions keep their order and the places the script gives them,
-and nothing goes between two of them. A function of another file that
-ends with a `JMP` to the first of them still moves in front of them
-and loses the `JMP`, and the last of them still loses a `JMP` to a
-function that may move, which then follows it. A chain that holds
+and nothing goes between two that are neighbors. A function of another
+file that ends with a `JMP` to the first of them still moves in front
+of them and loses the `JMP`, and the last of them still loses a `JMP`
+to a function that may move, which then follows it. A chain that holds
 them is laid down where they are. A `.s` file that `-S` writes holds
 its link metadata as comments, which assembling it keeps, so its
 functions move as a compiled file's do.

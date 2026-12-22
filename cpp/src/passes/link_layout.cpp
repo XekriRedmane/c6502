@@ -40,10 +40,10 @@ A unit with no link metadata, such as a hand-written `.asm` file, gives
 no `into`, and any of its functions may run on into the next with no
 `JMP`, as `a1: LDX #2` runs into `b1: INX`. So its functions (a `fixed`
 unit's) keep their order and their places among the other entries, and
-nothing goes between two of them. A function of another unit that
-jumps to the first of them moves in front of them and loses its jump,
-and the last of them loses a jump to a function that may move, which
-then follows it.
+nothing goes between two that are neighbors. A function of another unit
+that jumps to the first of them moves in front of them and loses its
+jump, and the last of them loses a jump to a function that may move,
+which then follows it.
 
 A taken branch whose target is on another page than the instruction
 after it takes a cycle more. Under `-O` the link metadata weighs the
@@ -564,13 +564,14 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // loop is left out. A chain of pairs that holds `fixed` entries is laid
 // down where the first of them is, and any other chain where its first
 // entry is, so no `fixed` entry moves among the others. Two chains that
-// both hold `fixed` entries join only when every entry from the last
-// `fixed` one of the first to the first `fixed` one of the second is in
-// one of the two, since a `fixed` entry would otherwise move past the
-// entries of other chains. Every entry in no
-// pair keeps its place. Dropping the jump keeps any label on it, which
-// then names the target's first instruction, the address the jump went
-// to.
+// both hold `fixed` entries join only when the last `fixed` entry of the
+// first comes before the first `fixed` entry of the second in `entries`,
+// and every entry between those is in one of the two chains, since a
+// `fixed` entry could otherwise move past an entry of another chain.
+// This goes by the pairs made so far, so a jump stays when only a later
+// pair takes away the last entry between them. Every entry in no pair
+// keeps its place. Dropping the jump keeps any label on it, which then
+// names the target's first instruction, the address the jump went to.
 std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entries,
                                                  bool reorder) {
   std::map<std::string, std::size_t, std::less<>> index;
@@ -611,8 +612,8 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
     before.emplace(i + 1, i);
     if (e.function && e.tail == entries[i + 1].name) dropped.insert(i);
   }
-  // Returns whether the chain that ends in entry `i` and the one that
-  // starts with entry `j` join without moving a `fixed` entry.
+  // Returns whether the rule above for `fixed` entries lets the chain
+  // that ends in entry `i` join the one that starts with entry `j`.
   const auto may_join = [&](std::size_t i, std::size_t j) {
     std::set<std::size_t> members;
     std::optional<std::size_t> last;

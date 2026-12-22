@@ -66,7 +66,8 @@ struct HotBranch {
 // a weight. `fixed` says that the unit has no link metadata, as a
 // hand-written `.asm` file has none, so nothing tells whether one of its
 // functions runs on into the next. Its functions then keep their places
-// in the script's order, and nothing goes between two of them.
+// in the script's order, and nothing goes between two that are neighbors
+// there.
 struct Unit {
   std::string path;
   int index = 0;

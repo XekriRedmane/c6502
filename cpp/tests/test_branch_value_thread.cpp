@@ -58,6 +58,20 @@ TEST_CASE("branch_value_thread keeps the carry that a JMP it retargets meets") {
   CHECK(out.rfind("Label(", ret) < cmp);
 }
 
+TEST_CASE("branch_value_thread ends in a loop whose tests the facts all decide") {
+  // X is $81 from `.e` on, so `.e` loops forever through `.l2` and `.e`.
+  // The `BNE` after the `CPX #2` was sent to `.e`, then to the `BNE` at
+  // `.l2`'s end, then to `.l2`, and then to `.e` again, until the pass
+  // threw (`f1` of the review's e1_branch_value_thread_cycles.c, from
+  // 25 of 4,000 programs of gen3.py).
+  const char* loop = R"(Mov(Imm(128) Reg(X) false) Label(".l0") Inc(Reg(X))
+      Compare(Reg(X) Imm(2)) Branch(NE ".e") Jump(".l0" [])
+      Label(".l2") Compare(Reg(X) Imm(128)) Branch(NE ".e")
+      Label(".s") Jump(".s" [])
+      Label(".e") Mov(Reg(X) Reg(A) false) Branch(NE ".l2") Jump(".l2" []))";
+  CHECK_NOTHROW(run(loop));
+}
+
 TEST_CASE("branch_value_thread keeps the function's own slots across a call") {
   // A loop that runs once, `for (i = 0; i == 0; i++) g();`, with the
   // test at the bottom and no load of i. The call can't reach the

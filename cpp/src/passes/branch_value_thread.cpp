@@ -170,6 +170,15 @@ bool equivalent(Instrs instrs, const LabelMap& labels, std::size_t i, const Know
 // the walk has passed such a label, it returns only a point just after
 // a label of that loop, and once it has passed labels of two loops, it
 // returns no point.
+//
+// When the walk comes back to an instruction it has passed, the code
+// from `at` is a loop that the facts never leave, and any point on it
+// is as good as another. Each rewrite would send the branch to a point
+// that the walk from there would move again, around the loop, so the
+// walk returns no point. It goes on past its `kSteps` window, taking no
+// new point, so that a longer loop is found too. A branch is then only
+// ever sent further along a path the facts decide that ends, which
+// leaves fewer of that path's instructions to run after each rewrite.
 std::optional<std::size_t> new_target(Instrs instrs, const LabelMap& labels, const KnownStateAnalysis& known,
                                       const KnownState& start, std::size_t at) {
   KnownState state = start;
@@ -180,9 +189,12 @@ std::optional<std::size_t> new_target(Instrs instrs, const LabelMap& labels, con
   std::optional<std::size_t> best;
   std::size_t i = at;
   std::vector<bool> seen(instrs.size(), false);
-  for (int step = 0; step < kSteps; ++step) {
-    if (i >= instrs.size() || seen[i]) {
+  for (int step = 0;; ++step) {
+    if (i >= instrs.size()) {
       break;
+    }
+    if (seen[i]) {
+      return std::nullopt;
     }
     seen[i] = true;
     const auto& ins = instrs[i];
@@ -197,7 +209,7 @@ std::optional<std::size_t> new_target(Instrs instrs, const LabelMap& labels, con
     const auto* before = i > 0 ? as<ir::Label>(instrs[i - 1]) : nullptr;
     const bool anchored =
         !loop || (!two_loops && before != nullptr && keep_loops::anchor_loop(before->name) == loop);
-    if (decided && anchored && equivalent(instrs, labels, i, start, state, changed)) {
+    if (step < kSteps && decided && anchored && equivalent(instrs, labels, i, start, state, changed)) {
       best = i;
     }
     if (const auto* br = as<ir::Branch>(ins)) {
@@ -419,10 +431,9 @@ asm_ast::Program apply_branch_value_thread(asm_ast::Program prog, const AsmConte
                                            UnchangedFunctions* unchanged) {
   asdl::Int counter = next_label_number(prog, {".vthread@"});
   return rewrite_functions(std::move(prog), ctx, unchanged, [&](ir::Function& fn, const AsmContext& inner) {
-    // In a loop whose tests the facts all decide, each round can give a
-    // branch another target around the loop, so the rewrites may never
-    // run out. More rounds than four per instruction are taken as a sign
-    // of that.
+    // `new_target` sends a branch only along a path that ends, so the
+    // rewrites run out. More rounds than four per instruction would mean
+    // that some rewrite undoes another, which is an error in this pass.
     const std::size_t limit = 4 * fn.instructions.size() + 4;
     const asdl::Int first = counter;
     std::size_t rounds = 0;

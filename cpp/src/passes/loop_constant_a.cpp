@@ -6,8 +6,10 @@
 // equals `k`, A holds `k` wherever the loop reads it once the transfers
 // are gone. The pass removes the loads and the transfers and puts one
 // `LDA #k` in front of the loop's header. The same goes for `LDA m` of
-// one byte `m` that no instruction of the loop may write (asm_aliasing.h),
-// such as the background byte that a loop stores to two screen rows:
+// one byte `m` that isn't volatile and that no instruction of the loop
+// may write (asm_aliasing.h), such as the background byte that a loop
+// stores to two screen rows. Below, `k` stands for the value of either
+// load.
 //
 //     .row:                     LDA bg
 //     LDA bg                    .row:
@@ -17,12 +19,11 @@
 //     CPY width                 CPY width
 //     BCC .row                  BCC .row
 //
-// The loop is then 3 cycles a pass shorter and no larger. `m` isn't
-// volatile, so reading it once reads the value each pass read.
+// With `bg` in zero page, the loop is 3 cycles a pass shorter.
 //
 // The transfers are what a test of an index register leaves, as in the
 // loop that clears an automatic aggregate's bytes
-// (`c99_to_tac._emit_zero_bytes`):
+// (`emit_zero_bytes` in c99_to_tac_lvalues.cpp):
 //
 //     LDY #n                    LDY #n
 //     .clear:                   LDA #0
@@ -314,8 +315,6 @@ asm_ast::Program apply_loop_constant_a(asm_ast::Program prog, const AsmContext& 
     if (fn == nullptr) {
       continue;
     }
-    // No pointer reaches the function's own slots whose address it
-    // doesn't take, so a store through one leaves them alone.
     const std::string local_prefix = local_slot_prefix(fn->name);
     const NameSet address_taken = asm_dead_store::collect_address_taken_names(fn->instructions);
     const MayAliasOptions alias{.zp_slot_symbols = zp_slot_symbols,

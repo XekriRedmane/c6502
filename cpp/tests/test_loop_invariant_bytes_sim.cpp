@@ -1,6 +1,6 @@
-// Loops that store or load a byte that doesn't change in the loop, which
-// asm_licm and loop_constant_a move in front of the loop, run in both
-// pipelines.
+// Loops that store or load a byte that doesn't change in the loop, and
+// loops where moving such a store or load to before the loop would be
+// wrong, run in both pipelines.
 #include "doctest.h"
 #include "sim_case.h"
 
@@ -34,7 +34,8 @@ TEST_CASE("loop invariant bytes sim: the hoisted stores and loads keep the resul
                 page[i] = v + hi;
         }
     }
-    /* The background is loaded once in front of the inner loop. */
+    /* The stores through dst1 and dst2 may write bg, which is a global,
+     * so each pass loads it again. */
     static void fill_rows(uint8_t from) {
         uint8_t *dst1 = buf + 0x40;
         for (uint8_t n = 2; n != 0; n--) {
@@ -87,7 +88,7 @@ TEST_CASE("loop invariant bytes sim: the hoisted stores and loads keep the resul
         return (sum ^ e) + port;
     }
     )c";
-  // The C below computes the same buffer on the host.
+  // The code below computes the same buffer on the host.
   unsigned char buf[0x400] = {};
   unsigned char bg = 0xA0;
   {

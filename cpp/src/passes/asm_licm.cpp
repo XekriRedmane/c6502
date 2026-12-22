@@ -358,8 +358,6 @@ struct BackEdge {
 std::optional<InstrVec> one_pass(const InstrVec& instrs, const std::string& fn_name,
                                  const SymbolAddrs& zp_cells, const AsmContext& ctx) {
   const LabelMap labels(instrs);
-  // No pointer reaches the function's own slots whose address it
-  // doesn't take, so a store through one in the loop leaves them alone.
   const std::string local_prefix = local_slot_prefix(fn_name);
   const NameSet address_taken = asm_dead_store::collect_address_taken_names(instrs);
   const MayAliasOptions alias{.local_prefix = local_prefix, .address_taken = &address_taken};

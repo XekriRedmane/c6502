@@ -370,9 +370,9 @@ Instrs page_clear(ir::Type_instruction inner_extra) {
 }  // namespace
 
 TEST_CASE("licm hoists a store of X that the loop doesn't change") {
-  // A holds the 0 that the inner loop stores, and the `STX` moves in
-  // front of the inner loop past the `LDA #0` without touching it. The
-  // outer loop's `INX` keeps the store in the outer loop.
+  // A holds the 0 that the inner loop stores, and the `STX` can go
+  // between the `LDA #0` and the inner loop because it leaves A alone.
+  // The outer loop's `INX` keeps the store in the outer loop.
   const Instrs out = run(page_clear(ir::Label{.name = ".mid"}));
   const Instrs expected = {
       imm_mov(0x40, kX),

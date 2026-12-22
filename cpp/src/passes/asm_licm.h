@@ -9,13 +9,13 @@
 
 namespace c6502::passes {
 
-// Hoists the loop-invariant constant stores, the copies of stable
-// bytes, and the stores of an X or Y that the loop doesn't write, of
-// every function's natural loops other than the `keep` loops to the
-// loops' preheaders, repeating on each function until nothing more
-// moves. `zp_cells` maps
-// the compiler's zero-page slot symbols and the zero-page globals to
-// their addresses, and may be null.
+// Moves to just before each loop its invariant constant stores, its
+// copies of stable bytes, and its stores of an X or Y that the loop
+// leaves unchanged, repeating on each function until nothing more
+// moves. A loop is the instructions from a label to a later branch or
+// jump back to it, and a `keep` loop is left alone. `zp_cells` maps the
+// compiler's zero-page slot symbols and the zero-page globals to their
+// addresses, and may be null.
 asm_ast::Program apply_licm(asm_ast::Program prog, const AsmContext& ctx,
                             const SymbolAddrs* zp_cells = nullptr);
 

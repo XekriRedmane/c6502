@@ -26,8 +26,9 @@
 // returns 1 for a name the symbol table doesn't have.
 //
 // The algorithm is Cytron et al.'s (1991), as in the TAC `to_ssa`.
-//   1. Build the CFG, and give every block that doesn't start with a
-//      `Label` one, for `AsmPhiArg.pred_label` to name.
+//   1. Drop the blocks that no path from ENTRY reaches, build the CFG,
+//      and give every block that doesn't start with a `Label` one, for
+//      `AsmPhiArg.pred_label` to name.
 //   2. Compute the immediate dominators, the dominance frontiers, and
 //      the children of each block in the dominator tree.
 //   3. Find the promotable pairs.
@@ -755,8 +756,32 @@ ExcludedNames excluded_pseudo_names(const ir::Function& fn) {
   return excluded;
 }
 
+// Returns `fn` without the blocks that no path from ENTRY reaches. The
+// renaming walks only the dominator tree, so a name defined in such a
+// block keeps its original name and can have several definitions, and
+// the passes after `to_ssa`, which take each name to have one, then
+// rewrite the copies in it back and forth forever. A TAC pass after the
+// TAC optimizer's last unreachable-code sweep can leave such a block, as
+// a folded test of a counter that a loop before it has run to zero
+// does.
+ir::Function drop_unreachable_blocks(const ir::Function& fn) {
+  OwnedCfg cfg = build_owned_cfg(fn);
+  std::vector<bool> reached(cfg.graph.blocks.size(), false);
+  for (const int id : reverse_postorder(cfg.graph)) {
+    reached[static_cast<std::size_t>(id)] = true;
+  }
+  bool dropped = false;
+  for (const int id : cfg.graph.block_order) {
+    if (!reached[static_cast<std::size_t>(id)] && !cfg.code[id].empty()) {
+      cfg.code[id].clear();
+      dropped = true;
+    }
+  }
+  return dropped ? owned_cfg_to_function(fn, cfg) : fn;
+}
+
 ir::Function to_ssa(const ir::Function& input, const StaticNames& statics) {
-  const ir::Function fn = maybe_prepend_preheader(input);
+  const ir::Function fn = maybe_prepend_preheader(drop_unreachable_blocks(input));
   OwnedCfg cfg = build_owned_cfg(fn);
   ensure_block_labels(cfg, fn.name);
 

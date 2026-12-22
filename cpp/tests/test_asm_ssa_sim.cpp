@@ -38,4 +38,37 @@ int main(void) {
   }
 }
 
+TEST_CASE("asm to_ssa sim: a loop that no path reaches doesn't stop the compile") {
+  // `i1` is zero after the first loop, so the TAC optimizer folds
+  // `if (i1)` to a jump past the second loop, after its last sweep of
+  // unreachable code. The second loop's bytes kept their names through
+  // `to_ssa`, each with several definitions, and `copy_propagate`
+  // rewrote the copies between them back and forth forever (fuzz
+  // program hang/c of the loops faults).
+  const char* src = R"c(#include <stdint.h>
+uint8_t g2;
+uint8_t f0(void) {
+  uint8_t *r = (uint8_t *)0x5030;
+  uint8_t i1 = 0, i2 = 0;
+  do {
+    --i1;
+  } while (i1 != 0);
+  if (i1) {
+    if (g2 == 0) goto mid2;
+    do {
+      if ((uint16_t)r < 0x5700) r += 0x0100;
+    mid2:
+      g2 = i2;
+    } while (--i2);
+  }
+  return 7;
+}
+int main(void) { return f0(); }
+)c";
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int() == 7);
+  }
+}
+
 }  // namespace c6502::suite

@@ -328,13 +328,8 @@ check:
    ORA   #$40
    STA   __local_check__fail_0
 .if_end@20:
-   SEC
+   CLC
    LDA   #$00
-   SBC   #$80
-   LDA   #$00
-   SBC   #$00
-   LDA   #$00
-   ROL
    ROL
    TAX
    LDA   #$02

@@ -168,19 +168,17 @@ main:
    SEC
    SEC
    SEC
-   LDA   #$00
    SEC
-   INY
+   LDY   #$35
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$33
    STA   (FP),Y
    INY
    STA   (FP),Y
    LDY   #$36
    STA   (FP),Y
-   LDA   #$FF
-   DEY
-   STA   (FP),Y
-   LDA   #$00
-   LDY   #$37
+   INY
    STA   (FP),Y
    EOR   #$FF
    INY

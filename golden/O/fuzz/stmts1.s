@@ -417,18 +417,15 @@ f29:
    TAX
    LDA   ga7,X
    AND   #$81
-   TAY
+   STA   ga7,X
    TXA
    STA   ga7+1,X
-   TYA
-   STA   ga7,X
    LDX   #$06
 .shift_loop@10:
    ASL   __local_f29__l34
    ROL   __local_f29__l34+1
    DEX
    BNE   .shift_loop@10
-   TXA
    STA   __zpabi_f17__p19_0
    STA   __zpabi_f17__p19_1
    STA   __zpabi_f17__p19_2

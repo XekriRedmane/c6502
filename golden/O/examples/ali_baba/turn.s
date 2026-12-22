@@ -649,7 +649,7 @@ run_chain:
    JSR   random_in_range
    CLC
    ADC   #$01
-.xjump@2:
+.xjump@1:
    JMP   .i0_if_end@8
 .i0_if_else@9:
    JSR   check_threats_here
@@ -659,7 +659,7 @@ run_chain:
    CMP   #$02
    BCC   .sink@0
    JSR   random_in_range
-   BNE   .xjump@2
+   BNE   .xjump@1
    LDA   #$01
    JSR   random_in_range
    CLC
@@ -778,7 +778,7 @@ move_loop:
 .if_else@22:
    JSR   configure_input
    BNE   .if_end@30
-.xjump@1:
+.xjump@0:
    LDA   #$12
    RTS
 .if_end@30:
@@ -787,7 +787,7 @@ move_loop:
    JSR   read_keyboard
    STA   __local_move_loop__dir
    STA   INPUT_DIR
-   BEQ   .xjump@1
+   BEQ   .xjump@0
 .if_end@21:
    LDA   ENCOUNTER_RESULT
    CMP   #$02

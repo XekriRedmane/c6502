@@ -37,8 +37,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
    LDX   #$00
+   LDA   #$01
 
    ; epilogue
    PHA

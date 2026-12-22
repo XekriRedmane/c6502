@@ -2845,14 +2845,13 @@ f0:
    STA   (FP),Y
    JMP   .loop@2_start
 .loop@2_break:
-   LDA   #$07
-   LDY   #$38
+   LDY   #$39
    STA   (FP),Y
-   TXA
-   INY
+   LDA   #$07
+   DEY
    STA   (FP),Y
    LDA   g0
-   INY
+   LDY   #$3A
    STA   (FP),Y
    LDA   g0+1
    INY

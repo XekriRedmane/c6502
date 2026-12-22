@@ -91,9 +91,10 @@ f5:
    STA   __local_f5__3
    STA   __local_f5__2
    STA   __local_f5__1
+   TAX
    LDA   (FP),Y
    STA   __local_f5__5
-   LDA   __local_f5__3
+   TXA
    AND   #$03
    STA   __local_f5__0
    LDA   g1
@@ -830,11 +831,12 @@ f0:
    STA   $83
    STA   $82
    STA   $81
+   STA   $80
    LDA   (FP),Y
    STA   $85
    LDA   $C1
    STA   $84
-   LDA   $83
+   LDA   $80
    AND   #$03
    STA   $80
    LDA   g1+5

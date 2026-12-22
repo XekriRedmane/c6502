@@ -240,6 +240,14 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
        }},
       {"redundant_compare",
        [ctx](P p) { return apply_redundant_compare(std::move(p), ctx); }},
+      // A compare that `memory_value_propagation` decides ends as a load
+      // and a branch to the next instruction once `branch_value_thread`
+      // and `redundant_compare` have run. Dropping both here lets
+      // `cmp_through_tmp_fold` reach the next compare of a multi-byte
+      // chain in the same sweep, where the earlier runs of the two
+      // passes would leave each byte's compare for two more sweeps.
+      {"branch_to_next_drop", [](P p) { return apply_branch_to_next_drop(std::move(p)); }},
+      {"dead_a_arith", [](P p) { return apply_dead_a_arith_elimination(std::move(p)); }},
       {"cmp_through_tmp_fold",
        [ctx, slots](P p) { return apply_cmp_through_tmp_fold(std::move(p), ctx, slots); }},
       {"adc_commute",

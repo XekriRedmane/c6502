@@ -405,9 +405,8 @@ f23:
 .default@9:
    LDA   #$FF
    STA   z3
+   STA   HARGS
    LDA   z3+1
-   LDY   #$FF
-   STY   HARGS
    STA   HARGS+1
    LDA   #$03
    STA   HARGS+2

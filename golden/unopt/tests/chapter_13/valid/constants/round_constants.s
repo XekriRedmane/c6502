@@ -27,12 +27,12 @@ main:
 
    SEC
    SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$00
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
    LDY   #$01
    STA   (FP),Y
    INY

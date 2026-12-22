@@ -31,8 +31,8 @@ beam_target_tick:
    JSR   snd_delay_up
 .if_end@0:
    LDX   beam_state
-   TXA
    BPL   .if_end@1
+   TXA
    AND   #$0F
    TAX
    LDA   beam_y
@@ -49,6 +49,7 @@ beam_target_tick:
    LDA   #$10
    JMP   snd_delay_down
 .if_end@1:
+   TXA
    BEQ   .if_end@3
    LDY   floor_ceil,X
    INY

@@ -1425,8 +1425,8 @@ check:
    LDA   #$01
    DEY
    STA   (FP),Y
-   LDA   #$00
    SEC
+   LDA   #$00
    LDY   #$46
    STA   (FP),Y
    INY

@@ -301,11 +301,11 @@ f7:
    JSR   fin2@run2
    LDA   gs6+1
    AND   #$81
+   LDY   #$00
+   STY   gs6+2
    STA   gs6+1
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   gs6+2
-   STA   __zpabi_mix__v_1
+   STY   __zpabi_mix__v_1
    JSR   mix
 .if_end@0:
    LDA   g2

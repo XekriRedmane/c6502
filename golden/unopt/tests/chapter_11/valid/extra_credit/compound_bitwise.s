@@ -209,8 +209,8 @@ main:
    SEC
    SEC
    SEC
-   LDA   #$00
    SEC
+   LDA   #$00
    INY
    STA   (FP),Y
    INY

@@ -295,10 +295,9 @@ ckd9:
 .cmp_end@8:
    AND   __local_ckd9__1
    STA   __local_ckd9__2
-   LDA   #$00
    CLC
    JSR   ckd9@run0
-   LDA   #$00
+   JSR   ckd9@run0
    JSR   ckd9@run0
    LDA   __local_ckd9__9
    SBC   #$00
@@ -327,7 +326,6 @@ ckd9@run1:
 ckd9@run0:
    SUBROUTINE
 
-   SBC   #$00
    LDA   #$00
    SBC   #$00
    LDA   #$00

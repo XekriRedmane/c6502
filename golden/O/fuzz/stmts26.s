@@ -267,13 +267,11 @@ main:
    TAX
    LDA   ga4,X
    AND   #$5A
-   TAY
+   STA   ga4,X
    TXA
    STA   ga4+1,X
    STA   ga4+2,X
    STA   ga4+3,X
-   TYA
-   STA   ga4,X
    LDA   gs5+3
    AND   z3
    LDX   g1

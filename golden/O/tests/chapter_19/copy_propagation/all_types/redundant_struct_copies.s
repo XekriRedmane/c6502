@@ -41,6 +41,18 @@ target:
    LDA   __zpabi_target__y_0
    STA   HARGS+8
    STA   HARGS
+   LDA   __zpabi_target__y_1
+   STA   HARGS+1
+   LDA   __zpabi_target__y_2
+   STA   HARGS+2
+   LDA   __zpabi_target__y_3
+   STA   HARGS+3
+   LDA   __zpabi_target__y_4
+   STA   HARGS+4
+   LDA   __zpabi_target__y_5
+   STA   HARGS+5
+   LDA   __zpabi_target__y_6
+   STA   HARGS+6
    LDA   __zpabi_target__y_0+1
    STA   HARGS+9
    LDA   __zpabi_target__y_0+2
@@ -55,18 +67,6 @@ target:
    STA   HARGS+14
    LDA   __zpabi_target__y_0+7
    STA   HARGS+15
-   LDA   __zpabi_target__y_1
-   STA   HARGS+1
-   LDA   __zpabi_target__y_2
-   STA   HARGS+2
-   LDA   __zpabi_target__y_3
-   STA   HARGS+3
-   LDA   __zpabi_target__y_4
-   STA   HARGS+4
-   LDA   __zpabi_target__y_5
-   STA   HARGS+5
-   LDA   __zpabi_target__y_6
-   STA   HARGS+6
    LDA   __zpabi_target__y_7
    STA   HARGS+7
    JSR   dadd

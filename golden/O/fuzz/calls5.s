@@ -213,14 +213,14 @@ f2:
    LDA   __zpabi_f2__p2_1
    AND   #$7F
    STA   __local_f2__l1_1
+   TYA
+   STA   __local_f2__box4
    LDA   #$00
    STA   __local_f2__l1_2
    STA   __local_f2__l1_3
    STA   __local_f2__box4+1
    STA   __local_f2__it_0
    STA   __local_f2__it_1
-   TYA
-   STA   __local_f2__box4
 .loop@0_start:
    LDA   __local_f2__it_0
    CMP   #$03

@@ -237,3 +237,25 @@ TEST_CASE("loop_invariant_a puts no reload before a way out of the loop where A 
   CHECK(out[q - 1] == ir::Type_instruction{ir::Mov{.src = kY, .dst = kA, .is_volatile = false}});
   CHECK(out[q + 1] == ir::Type_instruction{ir::Dec{.dst = kCount}});
 }
+
+TEST_CASE("loop_invariant_a puts no reload before a branch on the N and Z it would change") {
+  // `.q` doesn't touch A, but its `BEQ` reads the Z that the load of the
+  // second table byte set. The `LDA key` that the way into `.q` needs
+  // would set Z from the key, so the pass leaves the loop alone.
+  const Instrs instrs = {
+      ir::Mov{.src = ir::Imm{.value = 0}, .dst = kY, .is_volatile = false},
+      label(".loop"),
+      lda(tab(0x2200)),
+      ir::Compare{.left = kA, .right = kKey},
+      ir::Branch{.cond = ir::NE{}, .target = ".next"},
+      lda(tab(0x2280)),
+      label(".q"),
+      ir::Branch{.cond = ir::EQ{}, .target = ".loop"},
+      label(".next"),
+      ir::Inc{.dst = kY},
+      ir::Dec{.dst = kCount},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Return{.save_a = false},
+  };
+  CHECK(run(instrs) == instrs);
+}

@@ -67,7 +67,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   const pass_order::Run pass_run("optimized_asm");
   asm_dump::section("optimized_region", prog);
   pass_order::ran("licm");
-  prog = apply_licm(std::move(prog), ctx, &pointer_symbols);
+  prog = apply_licm(std::move(prog), ctx, &pointer_symbols, &args.slot_symbols);
   asm_dump::after("licm", prog);
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("promote_loop_carried_to_a");
@@ -107,6 +107,13 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_rotate_loop_test(std::move(prog), ctx);
   asm_dump::after("rotate_loop_test", prog);
   prog = run_to_fixed_point(std::move(prog), sweep);
+  // The sweeps reduce the byte of a 16-bit operation that an operand
+  // leaves unchanged, such as the low byte of `p ^ 0x2000`, to a copy,
+  // and the rotation takes the loops' tests out of their headers, so
+  // licm finds copies here that its first run didn't see.
+  pass_order::ran("licm");
+  prog = apply_licm(std::move(prog), ctx, &pointer_symbols, &args.slot_symbols);
+  asm_dump::after("licm", prog);
   pass_order::ran("counter_to_index_reg");
   prog = apply_counter_to_index_reg(std::move(prog), &pointer_symbols);
   asm_dump::after("counter_to_index_reg", prog);
@@ -222,7 +229,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_late_select_constant(std::move(prog), promised);
   asm_dump::after("late_select_constant", prog);
   pass_order::ran("branch_known_a");
-  prog = apply_branch_known_a(std::move(prog), promised);
+  prog = apply_branch_known_a(std::move(prog), promised, noreturn);
   asm_dump::after("branch_known_a", prog);
   pass_order::ran("reach_layout");
   prog = apply_reach_layout(std::move(prog));

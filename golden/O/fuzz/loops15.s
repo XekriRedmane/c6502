@@ -155,11 +155,10 @@ f0:
    AND   #$07
    TAX
    INX
+   LDA   g2
 .loop@1_start:
    DEX
-   LDA   g2
    STA   buf,X
-   TXA
    BNE   .loop@1_start
    LDA   __local_f0__a
    AND   #$1F

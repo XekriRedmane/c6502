@@ -178,16 +178,16 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 | *makeindata* | *612* | *13262* | *684* | *13266* | *+0.5%* | *8653420* | *11106900* | *+28.4%* |
 | `stuph_banks.c` | 0 | 3459 | 0 | 3459 | +0.0% | 0 | 0 | n/a |
 | `stuph_machine.c` | 920 | 71 | 1067 | 31 | +10.8% | 348608507 | 345037154 | -1.0% |
-| `stuph_draw.c` | 602 | 17 | 663 | 18 | +10.0% | 32068388 | 41157649 | +28.3% |
-| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 38588892 | +38.5% |
-| *stuph* | *2001* | *3569* | *2234* | *3524* | *+3.4%* | *408546002* | *424783695* | *+4.0%* |
-| `engine_boot.c` | 100 | 6 | 111 | 6 | +10.4% | 22315 | 37360 | +67.4% |
+| `stuph_draw.c` | 602 | 17 | 662 | 18 | +9.9% | 32068388 | 39298078 | +22.5% |
+| `stuph_input.c` | 479 | 22 | 504 | 16 | +3.8% | 27869107 | 38588928 | +38.5% |
+| *stuph* | *2001* | *3569* | *2233* | *3524* | *+3.4%* | *408546002* | *422924160* | *+3.5%* |
+| `engine_boot.c` | 100 | 6 | 111 | 6 | +10.4% | 22315 | 34000 | +52.4% |
 | `engine_modes.c` | 247 | 997 | 312 | 961 | +2.3% | 2525 | 2333 | -7.6% |
 | `engine_strings.c` | 0 | 2589 | 0 | 2589 | +0.0% | 0 | 0 | n/a |
 | `engine_state.c` | 0 | 534 | 0 | 534 | +0.0% | 0 | 0 | n/a |
 | `engine_popups.c` | 1059 | 292 | 1376 | 70 | +7.0% | 110412 | 115522 | +4.6% |
 | `engine_text.c` | 746 | 19 | 796 | 0 | +4.1% | 2915094 | 4729278 | +62.2% |
-| *miu1* | *2152* | *4437* | *2595* | *4160* | *+2.5%* | *3050346* | *4884493* | *+60.1%* |
+| *miu1* | *2152* | *4437* | *2595* | *4160* | *+2.5%* | *3050346* | *4881133* | *+60.0%* |
 | `out_main.c` | 683 | 94 | 951 | 0 | +22.4% | 1217613 | 1314477 | +8.0% |
 | `out_combat.c` | 858 | 295 | 1224 | 58 | +11.2% | 0 | 0 | n/a |
 | `out_places.c` | 793 | 1034 | 1293 | 639 | +5.7% | 5620 | 6883 | +22.5% |
@@ -218,24 +218,24 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 | `spa_combat.c` | 1248 | 235 | 1381 | 0 | -6.9% | 18120 | 21362 | +17.9% |
 | `spa_draw.c` | 1299 | 3693 | 1194 | 3669 | -2.6% | 1686264 | 2344160 | +39.0% |
 | *spa* | *4907* | *5023* | *5841* | *3935* | *-1.6%* | *3702204* | *4749211* | *+28.3%* |
-| `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391222 | +0.9% |
-| `gen_format.c` | 1107 | 1298 | 1410 | 1049 | +2.2% | 0 | 0 | n/a |
+| `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391024 | +0.9% |
+| `gen_format.c` | 1107 | 1298 | 1407 | 1049 | +2.1% | 0 | 0 | n/a |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% | 0 | 0 | n/a |
 | `gen_rwts.c` | 1028 | 54 | 971 | 24 | -8.0% | 0 | 0 | n/a |
-| *gen* | *3285* | *5574* | *4365* | *4547* | *+0.6%* | *387555* | *391222* | *+0.9%* |
+| *gen* | *3285* | *5574* | *4362* | *4547* | *+0.6%* | *387555* | *391024* | *+0.9%* |
 | `tm_main.c` | 404 | 874 | 1283 | 0 | +0.4% | 341736 | 364752 | +6.7% |
 | `tm_math.c` | 370 | 12 | 329 | 0 | -13.9% | 850 | 0 | -100.0% |
 | `tm_attack.c` | 700 | 171 | 884 | 43 | +6.4% | 163 | 194 | +19.0% |
 | `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% | 0 | 0 | n/a |
 | `tm_mondain.c` | 953 | 310 | 1184 | 0 | -6.3% | 187818 | 206608 | +10.0% |
-| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 28042 | +10.4% |
-| `tm_render.c` | 1046 | 1193 | 1093 | 1121 | -1.1% | 168064243 | 156071974 | -7.1% |
-| *tm* | *4865* | *3258* | *6374* | *1453* | *-3.6%* | *168620212* | *156671570* | *-7.1%* |
-| **Total** | **38844** | **47186** | **48659** | **37455** | **+0.1%** | **595690936** | **605654201** | **+1.7%** |
+| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 28039 | +10.4% |
+| `tm_render.c` | 1046 | 1193 | 1090 | 1121 | -1.3% | 168064243 | 156071853 | -7.1% |
+| *tm* | *4865* | *3258* | *6371* | *1453* | *-3.7%* | *168620212* | *156671446* | *-7.1%* |
+| **Total** | **38844** | **47186** | **48652** | **37455** | **+0.1%** | **595690936** | **603790984** | **+1.4%** |
 | `prodos_mli.asm`, in no program | | | | | | | 6072 | |
 | *The Monitor and MLI hooks* | | | | | | 4518 | 4518 | +0.0% |
 | *In no unit* | | | | | | 0 | 1228 | |
-| *All of the runs* | | | | | | 595978837 | 605666019 | +1.6% |
+| *All of the runs* | | | | | | 595978837 | 603802802 | +1.3% |
 | *The runtime's helpers, counted in the rows above* | | | | | | | 2702525 | |
 | `lsr32` | | | | | | | 1486944 | |
 | `bin16_to_bcd` | | | | | | | 1055544 | |
@@ -279,11 +279,7 @@ writes through `(zp),Y`, which takes a cycle more for each access, and
 the compiler doesn't patch operands, so `stuph_input.c` and
 `stuph_draw.c` stay over the original. In `draw_map`, whose loop
 `dst[i] = plane[codes[i]]` needs both X and Y, the compiler also moves
-the index into Y through a zero-page byte on every pass. In `stuph_draw.c`
-the compiler's loops also redo work whose result doesn't change from
-one pass to the next, such as copying the low byte of `dst1` into
-`dst2` in `font_draw` and loading `background` in
-`clear_row_from_cursor`.
+the index into Y through a zero-page byte on every pass.
 `makeindata.c` computes the address of each screen line from its
 three bit fields, `(line & 7) * 0x400 + (line >> 3 & 7) * 0x80 +
 (line >> 6) * 0x28`, for each of the 38,400 bytes it decodes, where

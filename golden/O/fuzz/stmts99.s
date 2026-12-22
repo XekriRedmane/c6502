@@ -463,12 +463,11 @@ f21:
    STA   __zpabi_mix__v_0
    JSR   mix
    LDX   #$00
+   STX   g1+1
 .loop@12_start:
    LDA   g1
    AND   #$03
    STA   g1
-   LDA   #$00
-   STA   g1+1
    INX
    CPX   #$02
    BCC   .loop@12_start

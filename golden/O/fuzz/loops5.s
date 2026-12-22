@@ -137,7 +137,6 @@ f1:
    CPX   #$01
    BNE   .f1@rot@6
    LDY   #$03
-.loop@12_start:
    LDA   __local_f1__a
    STA   m1
    LDA   #$05
@@ -146,6 +145,7 @@ f1:
    STA   m0
    LDA   #$02
    STA   g2
+.loop@12_start:
    DEY
    BNE   .loop@12_start
    LDA   #$08
@@ -184,8 +184,8 @@ f2:
    STX   __local_f2__b
    STY   __local_f2__c
    LDX   #$02
-.f2@rot@8:
    LDA   m0
+.f2@rot@8:
    STA   __local_f2__i7
    DEX
    BNE   .f2@rot@8

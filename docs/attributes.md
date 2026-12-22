@@ -1458,7 +1458,8 @@ void sound_delay1(uint8_t count) {
 }
 ```
 
-`keep` makes dead-loop elimination leave the loop alone. The other
+`keep` makes dead-loop elimination leave the loop alone, and so do the
+two passes that move loads and stores out of loops, while the other
 optimizations still apply to it, so the loop may compile to fewer
 instructions than a straightforward translation.
 

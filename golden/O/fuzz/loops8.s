@@ -187,9 +187,9 @@ f2:
    STA   g1
 .if_end@9:
    LDY   #$06
+   STX   g2
 .f2@rot@2:
    STA   m0
-   STX   g2
    DEY
    BNE   .f2@rot@2
    TYA
@@ -202,6 +202,8 @@ h0:
    STA   __local_h0__s
    LDA   #$04
    STA   __local_h0__i
+   LDA   #$50
+   STA   __local_h0__2
    LDY   #$00
 .loop@0_start:
    LDA   __local_h0__s
@@ -214,8 +216,6 @@ h0:
    ADC   __local_h0__i
    AND   #$1F
    STA   __local_h0__1
-   LDA   #$50
-   STA   __local_h0__2
    LDA   (__local_h0__1),Y
    CLC
    ADC   __local_h0__s

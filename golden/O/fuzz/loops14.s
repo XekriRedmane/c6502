@@ -58,6 +58,8 @@ h0:
    STA   __local_h0__s
    LDA   #$04
    STA   __local_h0__i
+   LDA   #$50
+   STA   __local_h0__2
    LDY   #$00
 .loop@0_start:
    LDA   __local_h0__s
@@ -70,8 +72,6 @@ h0:
    ADC   __local_h0__i
    AND   #$1F
    STA   __local_h0__1
-   LDA   #$50
-   STA   __local_h0__2
    LDA   (__local_h0__1),Y
    CLC
    ADC   __local_h0__s

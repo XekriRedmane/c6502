@@ -5,6 +5,7 @@
 #include "compile_case.h"
 #include "doctest.h"
 #include "passes/branch_known_a.h"
+#include "passes/nz_return.h"
 #include "sim_case.h"
 
 namespace c6502::suite {
@@ -220,6 +221,57 @@ TEST_CASE("branch_known_a drops a transfer between registers that hold the same 
   SUBCASE("kept where the registers may differ") {
     const std::string text = kLdaX + tax + "Inc(Reg(X)) " + txa + sta_x + kRet;
     CHECK(run(text) == expect(text));
+  }
+  // `0 >> n` in a function that promises N and Z from A. Both ways to the
+  // return leave 0 in A and X and N and Z set from X, and the promise
+  // takes the `TAX` that nz_returns put there to set them from A.
+  SUBCASE("kept before a promised return where N and Z come from the other register") {
+    const std::string text =
+        kLdaX + "And(Imm(7) Reg(A)) " + tax + kLda0 +
+        R"(Compare(Reg(X) Imm(0)) Branch(EQ ".done") Label(".loop") LogicalShiftRight(Reg(A)) Dec(Reg(X)) )"
+        R"(Branch(NE ".loop") Label(".done") )" +
+        tax + kRetA;
+    CHECK(run(text, {"f"}) == expect(text));
+  }
+}
+
+// Each program ends with two instructions that set N and Z from A after
+// a `CPX #0` that sets them from X. Either of the two can go alone, but
+// without both the return has N and Z from the `CPX #0`, which breaks
+// the promise.
+TEST_CASE("branch_known_a keeps the last of a run of N and Z setters that a promise reads") {
+  const std::string tax = "Mov(Reg(A) Reg(X) false) ";
+  const std::string txa = "Mov(Reg(X) Reg(A) false) ";
+  const std::string cpx0 = "Compare(Reg(X) Imm(0)) ";
+  for (const std::string& text : {
+           kLda0 + tax + cpx0 + txa + kLda0 + kRetA,
+           kLda0 + tax + cpx0 + tax + tax + kRetA,
+           kLda0 + tax + cpx0 + kLda0 + kStaY + tax + kRetA,
+       }) {
+    INFO(text);
+    const asm_ast::Program before = program(text);
+    REQUIRE_FALSE(passes::broken_nz_return(before, {"f"}));
+    CHECK_FALSE(passes::broken_nz_return(passes::apply_branch_known_a(before, {"f"}), {"f"}));
+  }
+  // Both can go here, since the `TAX` before them sets N and Z from A.
+  CHECK(run(kLda0 + tax + txa + kLda0 + kRetA, {"f"}) == expect(kLda0 + tax + kRetA));
+}
+
+TEST_CASE("branch_known_a keeps a promise of N and Z on a shift of 0") {
+  const std::string src = R"c(
+unsigned long g0 = 170;
+[[c6502::preserves_y]] signed char f1(void) {
+    return ((!255)) >> ((g0) & 7);
+}
+int main(void) {
+    return f1();
+}
+)c";
+  for (const Pipeline pipeline : {Pipeline::kUnoptimized, Pipeline::kOptimized}) {
+    auto s = build_sim(src, pipeline);
+    const auto r = s.run(200'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
   }
 }
 

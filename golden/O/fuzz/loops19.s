@@ -120,14 +120,14 @@ f1:
 .inc_done@0:
    LDA   #$00
    STA   __local_f1__i4
+   LDA   w1
+   STA   w0
 .loop@4_start:
    LDA   m0
    BEQ   .if_else@1
    LDA   #$00
    STA   buf,X
 .if_else@1:
-   LDA   w1
-   STA   w0
    LDA   w1+1
    ORA   #$02
    STA   w0+1

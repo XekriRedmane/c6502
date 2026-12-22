@@ -109,7 +109,6 @@ f0:
    LDY   #$00
    LDA   $5001,X
    BEQ   .f0@out
-.if_end@12:
    LDA   #$01
    STA   g1
    LDA   #$03
@@ -117,9 +116,10 @@ f0:
    LDA   __local_f0__t0
    CMP   #$01
    BEQ   .if_else@15
+.vthread@0:
    INY
    CPY   #$04
-   BCC   .if_end@12
+   BCC   .vthread@0
 .if_end@11:
    LDA   m1
    BNE   .if_else@15
@@ -170,6 +170,8 @@ h0:
    STA   __local_h0__s
    LDA   #$04
    STA   __local_h0__i
+   LDA   #$50
+   STA   __local_h0__2
    LDY   #$00
 .loop@0_start:
    LDA   __local_h0__s
@@ -182,8 +184,6 @@ h0:
    ADC   __local_h0__i
    AND   #$1F
    STA   __local_h0__1
-   LDA   #$50
-   STA   __local_h0__2
    LDA   (__local_h0__1),Y
    CLC
    ADC   __local_h0__s

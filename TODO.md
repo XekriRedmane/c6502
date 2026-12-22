@@ -231,19 +231,6 @@ are already smaller. What's left:
   tells the caller that `divu16` leaves its divisor alone. Zork's
   `divu16` works on `SCRATCH1` and `SCRATCH2` in place.
 
-## Keep hot branches from crossing pages
-
-A taken branch that crosses a page takes a cycle more, so where the
-linker places a hot function changes its cycle count. Shrinking
-`objects.c` in Zork's interpreter moved `branch` and `print_zstring`,
-which the linker places after functions of `objects.c` that fall into
-them, and that cost 16,534 cycles in the first test session, more
-than the change had saved. The cycles don't show in a function's own
-code. The linker could place hot functions, or pad in front of a hot
-loop, so that their branches stay within a page, at the cost of a
-few bytes. It would need to know which branches are hot, from a
-profile or from loop depth.
-
 ## Check where `[[fallthrough]];` is
 
 The `attribute_declaration` action in `Declarations::declaration`

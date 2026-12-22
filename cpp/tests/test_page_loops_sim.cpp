@@ -593,4 +593,26 @@ int main(void) {
   CHECK(r.unoptimized == r.optimized);
 }
 
+TEST_CASE("page loops sim: a copy of a global back into itself before a loop") {
+  // `b0 = g1; g1 = b0` gives each of b0 and g1 a copy of the other as
+  // its definition. g1 isn't renamed by SSA, and the walk through the
+  // copies from the loop's counter went around the two forever, so the
+  // compile never ended (gen2.py seed 5208810).
+  const PipelineReturns r = finished_paths(R"c(#include <stdint.h>
+static uint8_t g1 = 7;
+uint8_t gc = 5;
+int8_t f0(void) {
+  uint8_t b0 = g1;
+  g1 = b0;
+  for (gc = 0; gc < 7; gc++) {
+    --b0;
+  }
+  return 1;
+}
+int main(void) { return f0() + gc; }
+)c");
+  CHECK(r.unoptimized == 8);
+  CHECK(r.optimized == 8);
+}
+
 }  // namespace c6502::suite

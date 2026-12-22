@@ -241,8 +241,14 @@ class PageLoops {
     for (const int bid : cfg_.block_order) {
       const auto& instrs = cfg_.blocks.at(bid).instructions;
       for (std::size_t i = 0; i < instrs.size(); ++i) {
+        // Only an SSA name's one definition is its value everywhere. A
+        // global's definition may come after a read of it, and two
+        // copies such as `b0 = g1; g1 = b0` would send a walk through
+        // the copies around the pair forever.
         for (const std::string_view d : defs_in(instrs[i])) {
-          def_at_.emplace(std::string(d), std::pair{bid, i});
+          if (ctx.ssa_dsts->contains(d)) {
+            def_at_.emplace(std::string(d), std::pair{bid, i});
+          }
         }
         for (const std::string_view u : uses_in(instrs[i])) {
           uses_[std::string(u)].emplace_back(bid, i);

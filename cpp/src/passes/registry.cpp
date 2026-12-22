@@ -167,8 +167,10 @@ std::string run_redundant_load(asm_ast::Program input, const AsmContext& ctx,
 }
 
 std::string run_redundant_store(asm_ast::Program input, const AsmContext& ctx,
-                                const json::Value&, const json::Value&) {
-  return asdl::dump(apply_redundant_store_elimination(std::move(input), ctx));
+                                const json::Value&, const json::Value& kwargs) {
+  const auto slots = capture_args::symbol_addrs(kwargs.get("zp_slot_symbols"));
+  return asdl::dump(
+      apply_redundant_store_elimination(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_remat(asm_ast::Program input, const AsmContext& ctx,

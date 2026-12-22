@@ -175,7 +175,7 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& outer,
          return apply_redundant_load_elimination(std::move(p), ctx, zp_addrs, *nr, memo.get());
        }},
       {"redundant_store",
-       [ctx](P p) { return apply_redundant_store_elimination(std::move(p), ctx); }},
+       [ctx, slots](P p) { return apply_redundant_store_elimination(std::move(p), ctx, slots); }},
       {"constant_store_order", [](P p) { return apply_constant_store_order(std::move(p)); }},
       {"copy_first",
        [ctx, unchanged = std::make_shared<UnchangedFunctions>()](P p) {

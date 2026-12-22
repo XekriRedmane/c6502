@@ -9,6 +9,7 @@
 #include <tuple>
 #include <vector>
 
+#include "binutils/assembler.h"
 #include "compile_case.h"
 #include "doctest.h"
 #include "errors.h"
@@ -487,29 +488,60 @@ void fill(uint8_t n) {
   REQUIRE(obj.link_text());
   const LinkMetadata meta = c6502::passes::parse_metadata(*obj.link_text());
   REQUIRE(meta.branches.size() == 1);
-  const auto error = [&](const BranchMeta& record) -> std::string {
+  const auto error = [&](const std::vector<BranchMeta>& records) -> std::string {
     try {
-      const ll::Unit u = c6502::passes::linker::unit(0, "u.o", obj, meta.items, {}, {record});
+      const ll::Unit u = c6502::passes::linker::unit(0, "u.o", obj, meta.items, {}, records);
       return "no error, " + std::to_string(u.hot.size()) + " weighted";
     } catch (const CompileError& e) {
       return e.what();
     }
   };
   const BranchMeta good = meta.branches[0];
+  REQUIRE(!good.weights.empty());
   const std::string count = std::to_string(static_cast<long long>(good.count));
-  CHECK(error(good) == "no error, " + std::to_string(good.weights.size()) + " weighted");
+  const std::string first = std::to_string(static_cast<long long>(good.weights[0].first));
+  CHECK(error({good}) == "no error, " + std::to_string(good.weights.size()) + " weighted");
   BranchMeta more = good;
   more.count += 1;
-  CHECK(error(more) == "u.o: the link metadata weighs the branches of `fill`, and counts " +
-                           std::to_string(static_cast<long long>(more.count)) +
-                           " of them where its code has " + count);
+  CHECK(error({more}) == "u.o: the link metadata weighs the branches of `fill`, and counts " +
+                             std::to_string(static_cast<long long>(more.count)) +
+                             " of them where its code has " + count);
   BranchMeta past = good;
   past.weights.emplace_back(good.count, 2);
-  CHECK(error(past) == "u.o: the link metadata weighs the branches of `fill`, and weighs branch " +
-                           count + " of " + count);
+  CHECK(error({past}) ==
+        "u.o: the link metadata weighs the branches of `fill`, and weighs branch " + count +
+            " of " + count);
   BranchMeta other = good;
   other.function = "buf";
-  CHECK(error(other) ==
+  CHECK(error({other}) ==
         "u.o: the link metadata weighs the branches of `buf`, which isn't a function of the "
         "object");
+  CHECK(error({good, good}) ==
+        "u.o: the link metadata weighs the branches of `fill`, in two records");
+  BranchMeta twice = good;
+  twice.weights.push_back(good.weights[0]);
+  CHECK(error({twice}) ==
+        "u.o: the link metadata weighs the branches of `fill`, and weighs branch " + first +
+            " twice");
+  for (const long long weight : {0LL, -2LL, (2LL << 15) + 1}) {
+    BranchMeta heavy = good;
+    heavy.weights[0].second = weight;
+    CHECK(error({heavy}) ==
+          "u.o: the link metadata weighs the branches of `fill`, and gives branch " + first +
+              " the weight " + std::to_string(weight));
+  }
+}
+
+TEST_CASE("branch_weights: the linker rejects a weight on a branch to another section") {
+  // The assembler leaves the offset of `BNE g` to a relocation, since `g`
+  // is another item.
+  const elf::ElfFile obj = c6502::binutils::assembler::assemble(
+      "f:\n   SUBROUTINE\n   BNE   g\n   RTS\ng:\n   SUBROUTINE\n   RTS\n", "h.asm");
+  const std::vector<c6502::passes::ItemMeta> items =
+      c6502::passes::linker::object_items(LinkMetadata{}, obj, "h.o");
+  const BranchMeta record{.function = "f", .count = 1, .weights = {{0, 2}}};
+  CHECK_THROWS_WITH_AS(c6502::passes::linker::unit(0, "h.o", obj, items, {}, {record}),
+                       "h.o: the link metadata weighs the branches of `f`, and weighs branch 0, "
+                       "whose target a relocation gives",
+                       CompileError);
 }

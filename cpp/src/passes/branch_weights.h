@@ -26,6 +26,10 @@
 
 namespace c6502::passes::branch_weights {
 
+// The weight of a backward branch at depth 6 or more, which no weight
+// passes.
+constexpr std::int64_t kMaxWeight = std::int64_t{2} << 15;
+
 // Returns the weight of each instruction of a function's `nodes` that
 // `branch` flags as a conditional branch, and 0 for every other one.
 std::vector<std::int64_t> weights(const std::vector<keep_loops::Node>& nodes,

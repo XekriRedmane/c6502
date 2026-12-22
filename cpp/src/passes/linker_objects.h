@@ -63,12 +63,14 @@ elf::ElfFile without_init(const elf::ElfFile& obj);
 // `items`: each item's input section, the function each function that
 // ends in a `JMP` to another jumps to (`link_layout::tail_jump`), the
 // bytes of each `keep` loop that `keeps` gives, and the branches that
-// `branches` weighs, without those that have no `target` in
-// `ld::Branch`. Throws `CompileError("LinkError", ...)` when a
+// `branches` weighs. Throws `CompileError("LinkError", ...)` when a
 // `keep` record names a label the object doesn't define, or two labels
 // out of order, and when a `branches` record names no function of
-// `items`, or counts another number of branches than its code has, or
-// weighs one it doesn't have.
+// `items` or one that another record names, counts another number of
+// branches than its code has, weighs one it doesn't have, weighs one
+// twice, gives a weight from outside 1 to `branch_weights::kMaxWeight`,
+// or weighs a branch whose target a relocation gives (no `target` in
+// `ld::Branch`).
 link_layout::Unit unit(int k, const std::string& path, const elf::ElfFile& obj,
                        const std::vector<ItemMeta>& items,
                        const std::vector<KeepMeta>& keeps = {},

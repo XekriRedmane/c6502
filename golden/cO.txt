@@ -18156,3 +18156,263 @@ file prog_t sha256 8bf8afa2a8356bbbf6e3958c76933ebe1be4be0040e04ca38e4844bbf79ee
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 440b6095937b2a8f7207d652ec527ff90d9049b865e2fc74c9635505a2b9e353 24564
 end
+job golden/fuzz/loops0.c
+run ["c6502", "golden/fuzz/loops0.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 dc9b5e5dae9be5a4c1384e15b68876d40f1b394157cc90826d49a207e7f19a8f 4088
+file prog_t sha256 26cc0ae6450b51965d67f42541b3a17c0dd8e246560daff63806e744aabc8583 5764
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 57fbeacb5013cafc709bd989b8983c5d24f7ef6fe319693ff33bd89f55805ae4 12960
+end
+job golden/fuzz/loops1.c
+run ["c6502", "golden/fuzz/loops1.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 9a43d3d14bb6e481f9d7de9f461a8e59f1e150b8c7fda5dbf8533823e6935529 4496
+file prog_t sha256 8f8e3c1441f6c018da964479acf65d9f34cfaee93c8393cf5dabb82291c31c18 6216
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 d5cd1b58df2d9bdb36656368b496d17036878772ca5a1ace5ad8aceac0dc5792 13992
+end
+job golden/fuzz/loops2.c
+run ["c6502", "golden/fuzz/loops2.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 a643b05a085c582bb4890000b370e925fd16c508c0a3393490e57c08d650081a 3324
+file prog_t sha256 61a23e87e268b498da9893b8723c4ea850c495520e24cc7e3ebc49eac5cdbe99 5000
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 e17865d40d6dc8a067a93c5d2d23ceba6b602ce4b158a3e09065a7d89c8e391a 9312
+end
+job golden/fuzz/loops3.c
+run ["c6502", "golden/fuzz/loops3.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 02e5c878a3e9bc7b70fbe754bf993d31d99452e7d29af0c2dfab686daa664cd3 5088
+file prog_t sha256 4a3a53db8bbc247d402f8a9b0b8b52c2265672c4d2fba24a15a74b2ed0df429e 6808
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 d1b049ac96d9cf975e019c6d791ce0bc485b0b36bd63212afeff0ed53a546494 17528
+end
+job golden/fuzz/loops4.c
+run ["c6502", "golden/fuzz/loops4.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 9a4861c611f532d2832d037683e43721439fa5df0e5bd0bceafb298f025feadd 3808
+file prog_t sha256 8ee967cca6614ed70d98f72ebe2002742d136cc2ec4af580d7d5d6f8ce42ce27 5528
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 d90ba5ba6ddc6a43a7c2865b8ab8430d9a0de280539fc873dd8e97dc38ff9014 11224
+end
+job golden/fuzz/loops5.c
+run ["c6502", "golden/fuzz/loops5.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 2ca7faf29357dd888e661fcb5ff20e60b897ff3149cf31bd68458a73cf67c221 4652
+file prog_t sha256 6090397f44a2fffe029f997558125c9db2b3c71380778572b468922b5b926355 6332
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 0ad46d7f049b7f0f40acd5ffbff9409b991ea16456f5f8f49d3a9637a31634a1 15700
+end
+job golden/fuzz/loops6.c
+run ["c6502", "golden/fuzz/loops6.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 efdfffb787f73abf5a94a7ccf9c5328eafa85cfac3b38627fe9e2d2e76b3c90b 3524
+file prog_t sha256 9aa8418cd934634bd2da208ed9d3f6b9cbcab99125a672fd767ea487efa0c2e7 5204
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 42cc778be5e57553e7ff3690fdf68457a7e00f57f0e00f947645b2ac3a06e305 10788
+end
+job golden/fuzz/loops7.c
+run ["c6502", "golden/fuzz/loops7.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 242d6fbc28b9d5ecd43c826584c9b62fed98d879bad5b7b410d88df69bb59258 3344
+file prog_t sha256 838f4ba010b6544c4e28fb2e668c4b5e6e7de764db99bf361b8c1704a7feef09 5064
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 d16a7fb38d2a56c4dccbb9a27d5078864f70f6b2899711d5a76923bd4b3cad48 9008
+end
+job golden/fuzz/loops8.c
+run ["c6502", "golden/fuzz/loops8.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 b100d2c70627febfab452b6f13c84efa43b86ab78c023150529001ffd8372f96 4300
+file prog_t sha256 648c2e9a605a5d050a63c67814ba71e3dce55a141bc655434886f1961644d44b 6020
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 c32e00171386a66bad5bc05e1677625eea1dd8753582cbe679bd7deab9b79c83 14632
+end
+job golden/fuzz/loops9.c
+run ["c6502", "golden/fuzz/loops9.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 e59823fc175e706134b6ea1e55e903acad6c60938652198f692ad812957cbccb 4264
+file prog_t sha256 9e2e207a7b1fb2642479121b9c2014842c44b4783f7d9391fcf67e7c13328bef 5980
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 2aacb969d0003238534d45b75caec9c3230cfdc805f05af80792e4105e9165da 13660
+end
+job golden/fuzz/loops10.c
+run ["c6502", "golden/fuzz/loops10.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 cb9f9620b690ada84078a385b655db30592b7fa5ac44959c505436ca2a887e78 3336
+file prog_t sha256 72ee4fda841628139e260915aa01a7bc2b72b437e75c2c1b64e6d2290bf18c59 5012
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 8b78d59882f26f2528d17bc58051b352aea25a98d89dda19abd527d430cd8bac 9316
+end
+job golden/fuzz/loops11.c
+run ["c6502", "golden/fuzz/loops11.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 20ead3014f489f928cfe10a3f89bc5ac3ef45850ef79137f6f2c5760c6864317 4296
+file prog_t sha256 c43c2239401080473af03f4b66e4d6a257bcba3ba633f3b75fca37399b775ca3 6012
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 5dcb83d20e2f0cf97f783da550c1239666221bd316ad51b7c1e6c595f77e06c2 13692
+end
+job golden/fuzz/loops12.c
+run ["c6502", "golden/fuzz/loops12.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 2427b19068056f9332eb3ad3a1052ad6027ae2938d434b5e430a1642c39ca78c 3440
+file prog_t sha256 f55c847e17c241fff722b9099010273d518349cfa4b130c49d2426786e692abb 5160
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 b3d3fe4c35edf305ce3bb90e6961be465bfa3517d03ce6540faa6d0d4700f61f 9660
+end
+job golden/fuzz/loops13.c
+run ["c6502", "golden/fuzz/loops13.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 81128cfacc38fa6fbb8a00e91782571345ea2ee6231eadbb34991ebb7ec45fbb 3400
+file prog_t sha256 8841e96536d3fa65e7379e0b961ff51fb7a3235809cadc8add3818e8ae8ec49b 5116
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 627dad0b676ce7e3948c5c12fb0e25180bae9748bab5fdd73a00f89ca7ce75ab 9264
+end
+job golden/fuzz/loops14.c
+run ["c6502", "golden/fuzz/loops14.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 eb9bed436b136b833317e24277a9b68c553beaf2eca3e40c01350c0c7b7b94a8 4044
+file prog_t sha256 4d4d825861e705f05b4a7678504dbf45e84c02df8ddc39accab4cb0a056a3335 5764
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 cd2f6f0d1888e8eb4cb55969d8c7c9afd6e7728c43c25a8ce6e76559391c6536 13036
+end
+job golden/fuzz/loops15.c
+run ["c6502", "golden/fuzz/loops15.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 bd95b1abef885628edc3c05e914e925e2377649340da946cc7563049a5908b0e 3528
+file prog_t sha256 c49e68a21a8030884ffa03e2942e1be2a487aaf36e615be4f0c48ea967343788 5204
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 98949ae27b159496db438cc654388ebaa336ef3343c40d1c3425ee2560581b6b 10156
+end
+job golden/fuzz/loops16.c
+run ["c6502", "golden/fuzz/loops16.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 e075ba7dfe8aa2c0e6d7bd37c70e8af40539b2a0a60f2e7dda632e40559bd18f 3792
+file prog_t sha256 e79cfe813ed8ad678bd9825be7427619ae45805a8638b4b5466d68b3fa91dbe2 5508
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 618875652da3c5ba50bc671d6c35d2250c6bafc37aca6eb23ad07975255ee3ae 11304
+end
+job golden/fuzz/loops17.c
+run ["c6502", "golden/fuzz/loops17.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 d348830203d0db23d178c51f0db9503424d0c0e4191a970b699baf242717e487 4104
+file prog_t sha256 bc6f7501f0af06b5165053e0b5a2036bffa48b2a19c2ec10f0e6417c1cd3c484 5784
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 e089fc522f4053ea3b96f2e270747d3b41dcd81d415ba0874223c287b44aa5f0 13072
+end
+job golden/fuzz/loops18.c
+run ["c6502", "golden/fuzz/loops18.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 94814818f6c6f7ba2cc6f605f992dfae934cdcbcaa7769b8a06f68b8d4ca077b 3772
+file prog_t sha256 7b6ab6e7cb2f9f85db8720e4a818244ce2492d1b796c3aed260e165665fb3fe8 5492
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 d7a6fb9b51715d794f5a8ad2d3727147744a4625f2a4e1e737985d48adcdd15d 10596
+end
+job golden/fuzz/loops19.c
+run ["c6502", "golden/fuzz/loops19.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 aa4eb0de3f974c98cf13be98415d7d0ce4d9e3b885aa20961dc03469ec363e60 4960
+file prog_t sha256 d22c5cae23997f8a8af29cc102994b3ef9f6a9eff67c168a07491dc06e6b0611 6640
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 76023f6fcf5450b962e47de026d22ff7ae23a4b88fa7f8ad466653239ac5699e 17332
+end

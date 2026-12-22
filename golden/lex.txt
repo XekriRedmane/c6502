@@ -8940,3 +8940,103 @@ run ["c6502", "golden/fuzz/exprs99.c", "--lex", "-o", "out.txt"]
 status 0
 file out.txt sha256 4d669049049a67231ffe2c13425c56d6bd58604a2ae6eb9ddfb61f94336cb445 13142
 end
+job golden/fuzz/loops0.c
+run ["c6502", "golden/fuzz/loops0.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 6687f87b67e1ce8b0c4216d6fd49d3230b8e527623dfb2c87d996bc147186644 15334
+end
+job golden/fuzz/loops1.c
+run ["c6502", "golden/fuzz/loops1.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 554edee7747a90f2e04f777b0bcffd42446d95d2bed4b19805587d378fcc4f00 18438
+end
+job golden/fuzz/loops2.c
+run ["c6502", "golden/fuzz/loops2.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 aaf1413182cac3cd205318f993b6111e45e8ada46f77382bcad56454015f662c 9270
+end
+job golden/fuzz/loops3.c
+run ["c6502", "golden/fuzz/loops3.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 fc8ee5da9629ff352593dc206e3ca0cf7d05ef5f91273184facd70e59403e75b 29335
+end
+job golden/fuzz/loops4.c
+run ["c6502", "golden/fuzz/loops4.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 aa7fac1ef53b4e1db60f3df0dd49321d296e49005da02ea37abe7ced506b8ca5 14718
+end
+job golden/fuzz/loops5.c
+run ["c6502", "golden/fuzz/loops5.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 57c4968919fdcd438ba0bad7f3d03f840930a6a9a39c2defb0f6e6a985913163 23950
+end
+job golden/fuzz/loops6.c
+run ["c6502", "golden/fuzz/loops6.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 0d1b3001ddfceb2de7b43978bfc4044f6e4f48b653f06ffd78024a37912de6f6 15378
+end
+job golden/fuzz/loops7.c
+run ["c6502", "golden/fuzz/loops7.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 fbadaf8dfe2ddc785947bcfa1fec5c08f50c13e2d256f0471fe91eb87d779e2f 9434
+end
+job golden/fuzz/loops8.c
+run ["c6502", "golden/fuzz/loops8.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 74fea4d1582f25f98a653503f2b7c1f2f747c7996b23a87d776bbfea1af74061 21351
+end
+job golden/fuzz/loops9.c
+run ["c6502", "golden/fuzz/loops9.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 97290d45862e028e8500f210cfbb7085df2199716952ac80828f5ab6360adcde 21614
+end
+job golden/fuzz/loops10.c
+run ["c6502", "golden/fuzz/loops10.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 3bafbfaed1b6b3ae8f9f3e5ed1654e91affe32f86591fa0957e99e9b9c1d9554 10067
+end
+job golden/fuzz/loops11.c
+run ["c6502", "golden/fuzz/loops11.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 a4513b921470c6a0e5b2f96376534d18c9e41421aec9fd596a947fad5d20db94 18703
+end
+job golden/fuzz/loops12.c
+run ["c6502", "golden/fuzz/loops12.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 6da2c04208e3d4c3a7ea9eb04b0e7800e7d91d5dcdd13db1f0c8aeed308e8f31 10165
+end
+job golden/fuzz/loops13.c
+run ["c6502", "golden/fuzz/loops13.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 1b915a997a4966e2b5a57ecd4be21f18b5af7887b37d9a129d74db0ab93c0cf6 9298
+end
+job golden/fuzz/loops14.c
+run ["c6502", "golden/fuzz/loops14.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 9df6b1e8331ff3f3412ef0068579c77f642b40ee1ee9499ab469bbe9ddfbf3fe 12044
+end
+job golden/fuzz/loops15.c
+run ["c6502", "golden/fuzz/loops15.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 25d572aa097437961e1c6e52efaeee51a6f333d6e57ac9f4c7d75c31713ff094 10884
+end
+job golden/fuzz/loops16.c
+run ["c6502", "golden/fuzz/loops16.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 701a6f68fbea82185feb5255cd2f20c11d482de883b400ac790abf019fdf5236 14895
+end
+job golden/fuzz/loops17.c
+run ["c6502", "golden/fuzz/loops17.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 6343d55e0cf543436696ddb4bb9a5742c8ecf70f9fee5cd8912956a2797765de 15713
+end
+job golden/fuzz/loops18.c
+run ["c6502", "golden/fuzz/loops18.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 9af96404e49621fef0ba1ce9d68fa5c3f4f0d2e9ea62ff4a82ca79600d7508a4 16763
+end
+job golden/fuzz/loops19.c
+run ["c6502", "golden/fuzz/loops19.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 03b54300043b4dfc61458e4dcaf5a68b373a837a190b0c4e3df04dbb43cdbfde 23646
+end

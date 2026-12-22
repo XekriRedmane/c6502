@@ -1,4 +1,4 @@
-// The fuzzers' generators (src/fuzz/exprs.h, calls.h, and stmts.h)
+// The fuzzers' generators (src/fuzz/exprs.h, calls.h, stmts.h, and loops.h)
 // against the programs in golden/fuzz/.
 #include <optional>
 #include <string>
@@ -7,6 +7,7 @@
 #include "doctest.h"
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
+#include "fuzz/loops.h"
 #include "fuzz/stmts.h"
 
 namespace fuzz = c6502::fuzz;
@@ -34,4 +35,14 @@ TEST_CASE("fuzz: exprs and calls know main's result only for exprs") {
 TEST_CASE("fuzz: a seed gives the same program twice") {
   CHECK(fuzz::exprs::make_program(7) == fuzz::exprs::make_program(7));
   CHECK(fuzz::calls::make_program(7) == fuzz::calls::make_program(7));
+}
+
+TEST_CASE("fuzz: the loops generator writes golden/fuzz/'s programs") {
+  for (int seed = 0; seed < 20; ++seed) {
+    INFO("seed " << seed);
+    const fuzz::GeneratedProgram p = fuzz::loops::make_program(seed);
+    CHECK(p.source == read_repo_file("golden/fuzz/loops" + std::to_string(seed) + ".c"));
+    CHECK(p.expected == std::nullopt);
+  }
+  CHECK(fuzz::loops::make_program(7) == fuzz::loops::make_program(7));
 }

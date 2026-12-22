@@ -336,5 +336,16 @@ int main(void) {
   CHECK_FALSE(contains(text.substr(start, end - start), "LDA   #$00"));
 }
 
+// The `TAX` makes X dead after `STX m`, so `LDX #5; STX m` becomes `STA
+// m`. The `TAX` then sets X to 5 for the store through X, and the states
+// from before the rewrite still said that X held 5 there, so the walk
+// dropped the `TAX` too.
+TEST_CASE("branch_known_a keeps a transfer that a dropped load of X made needed") {
+  const std::string lda5 = "Mov(Imm(5) Reg(A) false) ";
+  const std::string tax_sta = R"(Mov(Reg(A) Reg(X) false) Mov(Reg(A) IndexedData("t" 0 X) false) )";
+  CHECK(run(lda5 + R"(Mov(Imm(5) Reg(X) false) Mov(Reg(X) Data("m" 0) false) )" + tax_sta + kRet) ==
+        expect(lda5 + R"(Mov(Reg(A) Data("m" 0) false) )" + tax_sta + kRet));
+}
+
 }  // namespace
 }  // namespace c6502::suite

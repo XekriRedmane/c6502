@@ -209,10 +209,11 @@ bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
 
 // Settles the branches or, when none changes, makes the rewrites that
 // keep N and Z. A function of `promised` gets only the first of them,
-// and any other function gets all of them in one walk. When there is
-// none, a function outside `promised` gets the first rewrite that needs
-// N and Z dead, since the states computed before that rewrite don't
-// describe the code after it. Returns whether it changed anything.
+// and any other function gets them in one walk up to the first that
+// drops a load of X or Y. When there is none, a function outside
+// `promised` gets the first rewrite that needs N and Z dead. In each
+// case the states computed before the rewrite don't describe the code
+// after it. Returns whether it changed anything.
 bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& promised,
                   const NameSet& noreturn) {
   const bool flags_may_change = !promised.contains(name);
@@ -233,16 +234,20 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
   Instructions out;
   out.reserve(instrs.size());
   bool changed = false;
+  // `states` describes the code before this walk, and a rewrite can
+  // change which instruction last set N and Z, so a promised function
+  // gets one rewrite per walk. A rewrite that drops the load of
+  // `LDX #k; STX m` or `LDY #k; STY m` leaves the register with another
+  // value than `known` gives it after the store, so it ends the walk too.
+  bool stale = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    // `states` describes the code before this walk, and a rewrite can
-    // change which instruction last set N and Z, so a promised function
-    // gets one rewrite per walk.
     std::optional<Rewrite> r;
-    if (!(changed && states != nullptr)) {
+    if (!stale) {
       r = rewrite_at(instrs, labels, i, known, false, states);
     }
     if (r) {
       changed = true;
+      stale = states != nullptr || r->next.has_value();
       if (r->replacement) {
         out.push_back(std::move(*r->replacement));
       }

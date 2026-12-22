@@ -46,12 +46,13 @@ std::vector<std::pair<std::string, bool>> pass_changes(const std::string& source
 // function.
 bool run_changed(const std::vector<std::pair<std::string, bool>>& runs,
                  std::string_view pass, int nth) {
+  int seen = 0;
   for (const auto& [name, changed] : runs) {
-    if (name == pass && nth-- == 0) {
+    if (name == pass && seen++ == nth) {
       return changed;
     }
   }
-  FAIL("the pass " << pass << " ran fewer than " << nth + 1 << " times");
+  FAIL("the pass " << pass << " ran " << seen << " times, not " << nth + 1);
   return false;
 }
 

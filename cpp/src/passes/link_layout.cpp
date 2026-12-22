@@ -564,8 +564,10 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // loop is left out. A chain of pairs that holds `fixed` entries is laid
 // down where the first of them is, and any other chain where its first
 // entry is, so no `fixed` entry moves among the others. Two chains that
-// both hold `fixed` entries join only when the first ends right before
-// the second, since one of them would move otherwise. Every entry in no
+// both hold `fixed` entries join only when every entry from the last
+// `fixed` one of the first to the first `fixed` one of the second is in
+// one of the two, since a `fixed` entry would otherwise move past the
+// entries of other chains. Every entry in no
 // pair keeps its place. Dropping the jump keeps any label on it, which
 // then names the target's first instruction, the address the jump went
 // to.
@@ -609,16 +611,30 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
     before.emplace(i + 1, i);
     if (e.function && e.tail == entries[i + 1].name) dropped.insert(i);
   }
-  // Returns whether the chain that holds entry `i` holds a `fixed` one.
-  const auto holds_fixed = [&](std::size_t i) {
-    std::size_t n = i;
-    while (before.contains(n)) n = before.at(n);
-    for (;;) {
-      if (entries[n].fixed) return true;
-      const auto it = after.find(n);
-      if (it == after.end()) return false;
-      n = it->second;
+  // Returns whether the chain that ends in entry `i` and the one that
+  // starts with entry `j` join without moving a `fixed` entry.
+  const auto may_join = [&](std::size_t i, std::size_t j) {
+    std::set<std::size_t> members;
+    std::optional<std::size_t> last;
+    for (std::optional<std::size_t> n = i; n;) {
+      members.insert(*n);
+      if (!last && entries[*n].fixed) last = *n;
+      const auto it = before.find(*n);
+      n = it == before.end() ? std::nullopt : std::optional<std::size_t>(it->second);
     }
+    std::optional<std::size_t> first;
+    for (std::optional<std::size_t> n = j; n;) {
+      members.insert(*n);
+      if (!first && entries[*n].fixed) first = *n;
+      const auto it = after.find(*n);
+      n = it == after.end() ? std::nullopt : std::optional<std::size_t>(it->second);
+    }
+    if (!last || !first) return true;
+    if (*first < *last) return false;
+    for (std::size_t n = *last; n < *first; ++n) {
+      if (!members.contains(n)) return false;
+    }
+    return true;
   };
   std::map<std::size_t, std::size_t> jumps;
   for (std::size_t i = 0; i < entries.size(); ++i) {
@@ -632,7 +648,7 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
   }
   for (const auto& [i, j] : jumps) {
     if (before.contains(j) || closes_loop(i, j)) continue;
-    if (j != i + 1 && holds_fixed(i) && holds_fixed(j)) continue;
+    if (!may_join(i, j)) continue;
     after.emplace(i, j);
     before.emplace(j, i);
     dropped.insert(i);

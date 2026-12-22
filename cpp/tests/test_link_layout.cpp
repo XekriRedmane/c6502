@@ -273,6 +273,14 @@ TEST_CASE("fall_through keeps the items of a unit without link metadata in place
                                 entry("q", std::nullopt, true)})) == "p y q ");
   CHECK(order(ll::fall_through({entry("p", "q", true), entry("q", std::nullopt, true)})) ==
         "p- q ");
+  // `i` moves right after `f`, and it keeps its jump to `g`, since `g`
+  // would otherwise move past `m`. With no `m` between them, `g` stays
+  // where it is and the jump goes.
+  CHECK(order(ll::fall_through({entry("f", "i", true), entry("m", std::nullopt),
+                                entry("i", "g"), entry("g", std::nullopt, true)})) ==
+        "f- i m g ");
+  CHECK(order(ll::fall_through({entry("f", "i", true), entry("i", "g"),
+                                entry("g", std::nullopt, true)})) == "f- i- g ");
   // Without reordering, only a neighbor's jump is dropped.
   CHECK(order(ll::fall_through({entry("x", "a1"), entry("y", std::nullopt),
                                 entry("a1", std::nullopt, true)},

@@ -762,10 +762,8 @@ void add_mov(KnownState& out, const ir::Mov& m, const Effects& e, const KnownSta
   }
 }
 
-// Returns whether `op` names a byte of a pseudo, of the frame or the
-// soft stack, or of a zero-page slot, which hold the program's automatic
-// objects and the compiler's temporaries and are never a device's
-// register.
+}  // namespace
+
 bool compiler_owned(const ir::Type_operand& op) {
   if (isa<ir::Pseudo, ir::Frame, ir::Stack>(op)) {
     return true;
@@ -773,6 +771,8 @@ bool compiler_owned(const ir::Type_operand& op) {
   const auto* d = as<ir::Data>(op);
   return d != nullptr && !slot_owner_prefix(d->name).empty();
 }
+
+namespace {
 
 // Returns whether `options.plain` lists the byte `op` names.
 bool plain(const ir::Type_operand& op, const KnownStateOptions& options) {

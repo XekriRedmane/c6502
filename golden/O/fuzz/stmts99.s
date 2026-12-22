@@ -456,12 +456,14 @@ f21:
    STA   @10.s27+5
    STA   @10.s27+6
    STA   @10.s27+7
-   STA   __zpabi_mix__v_1
-   STA   __zpabi_mix__v_2
-   STA   __zpabi_mix__v_3
-   LDA   #$04
+   LDA   __local_f21__l23
+   CLC
+   ADC   #$04
    STA   __zpabi_mix__v_0
-   JSR   mix
+   LDA   #$00
+   ADC   #$00
+   JSR   fin0@run3
+   JSR   fin0@run0
    LDX   #$00
    STX   g1+1
 .loop@12_start:

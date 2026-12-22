@@ -286,9 +286,9 @@ f15:
    EOR   #$FF
    RTS
 .if_end@2:
-   LDA   ga6
+   LDA   __local_f15__l19
    CLC
-   ADC   #$0F
+   ADC   ga6
    RTS
 
 main:

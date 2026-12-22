@@ -228,6 +228,13 @@ struct KnownStateOptions {
 // none when `op` isn't a byte the analysis follows.
 std::optional<MemLoc> fact_loc(const asm_ast::Type_operand& op);
 
+// Returns whether `op` names a byte of a pseudo, of the frame or the
+// soft stack, or of a zero-page slot, which hold the program's automatic
+// objects and the compiler's temporaries and are never a device's
+// register. The analysis can keep facts about such a byte across a
+// volatile `Mov` (`KnownStateOptions::plain`).
+bool compiler_owned(const asm_ast::Type_operand& op);
+
 // Returns the fact of `s` about the byte that `op` names, or null.
 const MemFact* find_fact(const KnownState& s, const asm_ast::Type_operand& op,
                          const StateNames& names);

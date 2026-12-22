@@ -64,4 +64,20 @@ TEST_CASE("volatile reads: a volatile local read twice in one expression") {
   }
 }
 
+// cmp_through_tmp_fold folded the second read into the compare, which
+// carries no volatile bit, and the known store of 5 then made the
+// compare's result a constant, so one read was left and `x != x` gave
+// 0.
+TEST_CASE("volatile reads: a volatile local that holds a constant") {
+  for (const Shape& shape : kShapes) {
+    const std::string src = std::string(R"c(
+        int main(void) {
+            volatile unsigned char x = 5;
+            return x )c") + shape.op +
+                            " x;\n}\n";
+    INFO(shape.op);
+    check_reads(src, Pipeline::kOptimized, "__local_main__x", shape.result);
+  }
+}
+
 }  // namespace c6502::suite

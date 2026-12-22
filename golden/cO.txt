@@ -14589,10 +14589,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 23fe1491d3037dba0704c0920da3bedc94a65c2b6a2ba9ef1e021e4f56cf87da 5876
-file prog_t sha256 f3334cd6122061ad30fc0d1f5979a737c6e6755708c225816fd5fbf1d266c4dc 7592
+file prog sha256 abae2256873495b61a4024a781618cad2398d27138f8cc8bca8f1a8cbcb602c6 5944
+file prog_t sha256 1785344cde2c659bb26afa8adcf7539ead161019bc6a92091af1a3e6af5da5f0 7656
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d5fb19dfe0ec95c114393603e62dfda565a6176ba04341b3116f5703b0867223 21008
+file unit.o sha256 91e9f3b08b32a421a1fbacae485b661ee8dae868eb2f960320190c360d14c5bf 21500
 end
 job golden/fuzz/stmts26.c
 run ["c6502", "golden/fuzz/stmts26.c", "-c", "-O", "-o", "unit.o"]
@@ -15044,10 +15044,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 63b9da8964fe32f7d747a95d7eca8814ea0aff17581e98bfa6143626de67fbf6 5088
-file prog_t sha256 d805a8e6394b8f6638e6b555c39dbeed906951881a728e641502c386dd5b7af7 6676
+file prog sha256 af8a13591fc3a57db03f003e260bb50c973d07d5a6f2f5ed356859db85a699bd 5088
+file prog_t sha256 244525df801f08b68fff2f997594ecf51e531ab2c2498e0a9701f5278ac37c5a 6676
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e8eb6cbf61604e5b2af066905e5a6d0ff5b41f149366df515d04b5589fac912b 16892
+file unit.o sha256 cce1c8e5afc7cc64cc8013873204cf678d46410c113522e42838d8056b818c82 16916
 end
 job golden/fuzz/stmts61.c
 run ["c6502", "golden/fuzz/stmts61.c", "-c", "-O", "-o", "unit.o"]
@@ -15240,9 +15240,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `asr64` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=asl64=0x9000", "--defsym=asr64=0x9002", "-o", "prog_t"]
 status 0
-file prog_t sha256 f444eee895b4a77bdea2dabeee6e2e46c04b543e46760eb4e8d607763e37c1cd 8704
+file prog_t sha256 326cf452150a9e8fc551af9a1cec3d93736c10a0c176b00517156dfaa2ca2eeb 8660
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ea5c2c9e479c38f6dc470b33b8f7c756db0241a3cca92b8b41b1cf8c2a747dc8 30104
+file unit.o sha256 78484d004acf1b1513edb1e78b481d1ef5c87d9ea722835876e8f7cbc3a520d5 30220
 end
 job golden/fuzz/stmts76.c
 run ["c6502", "golden/fuzz/stmts76.c", "-c", "-O", "-o", "unit.o"]
@@ -15304,10 +15304,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 6eaa9c48926d6fe06c8447582c8c6fb71464efc828d66b6bf36dbff4fd678d4c 5416
-file prog_t sha256 b295d7bf7c97ef8bf7fcb1b71204013838c01b90150e6aa5ffca86038444709f 7132
+file prog sha256 e03d0c1022349f81d027999b39f35e411711621bedd02fc3d55e13085ae3a0d2 5416
+file prog_t sha256 1a2eca0c0a37407f1c9c2a1a2f4b120a1accd23bd56749787b6a000b82504901 7136
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7f1609b6d397d496ca4db5604f7f5d2a3943caa1a29093969254d9bc9fc53b7e 19160
+file unit.o sha256 74a48bc0fc8dfa23dfe14fd26ba628fd12a2645d9a8b5c66db04670fff23a4fa 19200
 end
 job golden/fuzz/stmts81.c
 run ["c6502", "golden/fuzz/stmts81.c", "-c", "-O", "-o", "unit.o"]
@@ -15551,10 +15551,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 747abfcb2d3b291dbe8a281ddcd059b286643292973d0bbb9ac3f47bc2755f71 7088
-file prog_t sha256 0aaa1f46463822e54d7d037b588caf22e07ec0459f724a75de0cafc048ebadcf 8676
+file prog sha256 5baaaebd04fd09289aaab6d83203c47262790d9f025067debeac5db5f1b6941e 7092
+file prog_t sha256 87c34527f3b3caf8a69430897011c9fd09d10daf7f48c604e0a67eead404a35f 8680
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 9fe6000ac0ff4ac832c865db325c946ca11f5eda0ec51673fc07f445926aab48 27080
+file unit.o sha256 e902620abe04ffed8abf3c5b14c681d9c38040fc2f804ea872ddace6aa5f9e0d 27080
 end
 job golden/fuzz/calls0.c
 run ["c6502", "golden/fuzz/calls0.c", "-c", "-O", "-o", "unit.o"]

@@ -495,6 +495,23 @@ main:
 .if_end@6:
    LDA   #$00
    STA   z4
+   LDA   __local_main__l31
+   EOR   #$03
+   AND   #$07
+   CMP   #$04
+   BNE   .switch@12_break
+   LDA   gs7+1
+   STA   __zpabi_mix__v_1
+   CLC
+   ADC   #$01
+   STA   gs7+1
+   LDA   z3
+   STA   __zpabi_mix__v_0
+   LDA   z3+1
+   LDA   __zpabi_mix__v_1
+   ORA   __zpabi_mix__v_0
+   STA   g2
+.switch@12_break:
    JSR   fin0
    JSR   fin1
    JSR   fin2

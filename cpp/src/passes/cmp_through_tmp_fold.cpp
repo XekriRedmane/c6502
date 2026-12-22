@@ -9,6 +9,7 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/known_state.h"
 #include "passes/slot_prefix.h"
 
 namespace c6502::passes {
@@ -179,7 +180,14 @@ bool matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& 
   const auto* lda = as<ir::Mov>(a);
   const auto* sta = as<ir::Mov>(b);
   const auto* ldo = as<ir::Mov>(c);
-  if (!(lda != nullptr && (!lda->is_volatile || (ldo != nullptr && !ldo->is_volatile)) &&
+  // A volatile load of a byte of the compiler's own, a volatile local,
+  // stays a `Mov`, the one instruction whose volatile bit the passes
+  // after this one read. Folded into a compare, the read came out as
+  // the value stored before it, which known_state follows for such a
+  // byte (`compiler_owned`), and `x != x` as a constant 0. A device's
+  // register can fold, since no pass follows what it holds.
+  if (!(lda != nullptr && (!lda->is_volatile || !compiler_owned(lda->src)) &&
+        (!lda->is_volatile || (ldo != nullptr && !ldo->is_volatile)) &&
         is_reg_a(lda->dst) && sta != nullptr && !sta->is_volatile && is_reg_a(sta->src) &&
         is_stable_mem(sta->dst) && ldo != nullptr && !ldo->is_volatile && is_reg_a(ldo->dst) &&
         tmp_cmp != nullptr && is_stable_mem(*tmp_cmp))) {

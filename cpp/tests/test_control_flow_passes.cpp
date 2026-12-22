@@ -287,6 +287,21 @@ TEST_CASE("tail_call makes a call and a return a jump") {
   CHECK(dump(apply_tail_call(in)) == dump(want));
 }
 
+TEST_CASE("tail_call keeps a call whose callee preserves a register the return hands back") {
+  // X, the result's high byte, comes from the `LDX #0` before the call,
+  // since h0 leaves X alone. Liveness takes X to be dead at a jump out of
+  // the function, so a `JMP h0` would let a later pass drop the load.
+  const auto kept = function(R"(
+    Mov(Imm(0) Reg(X) false) Call("h0" [] ["X"] None) Return(true true false false))");
+  CHECK(dump(apply_tail_call(kept)) == dump(kept));
+  // A callee that changes X hands back its own X, so the jump is right.
+  const auto in = function(R"(
+    Mov(Imm(0) Reg(X) false) Call("h0" [] [] None) Return(true true false false))");
+  const auto want = function(R"(
+    Mov(Imm(0) Reg(X) false) Jump("h0" []))");
+  CHECK(dump(apply_tail_call(in)) == dump(want));
+}
+
 TEST_CASE("tail_merge branches to one copy of a return tail") {
   const auto in = function(R"(
     Compare(Reg(A) Imm(1)) Branch(CS ".L") Mov(Imm(0) Reg(X) false)

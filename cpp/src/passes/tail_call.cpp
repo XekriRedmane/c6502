@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -51,6 +52,19 @@ bool keeps_promise(const ir::Call& call, const NameSet* promised) {
   return true;
 }
 
+// Returns whether the return `ret` after `call` hands back a register
+// that the callee preserves, whose value then comes from this function.
+// A `JMP` to the callee would hide that read, since liveness takes every
+// register but the `reg_args` to be dead at a jump out of the function,
+// and a later pass drops the load that set it (c1 of the second loops
+// review, whose `LDX #0` for the high byte of the result went).
+bool returns_preserved_register(const ir::Call& call, const ir::Return& ret) {
+  const auto kept = [&](std::string_view reg) {
+    return std::find(call.preserves.begin(), call.preserves.end(), reg) != call.preserves.end();
+  };
+  return (ret.save_x && kept("X")) || (ret.save_y && kept("Y"));
+}
+
 void rewrite_function(ir::Function& fn, const NameSet* promised) {
   const std::vector<ir::Type_instruction>& original = fn.instructions;
   const LabelMap labels(original);
@@ -77,7 +91,8 @@ void rewrite_function(ir::Function& fn, const NameSet* promised) {
       // is an instruction of its own and nothing to jump to.
       if (auto* call = as<ir::Call>(instrs[i]);
           call != nullptr && !call->inline_args && !rtlib::reads_return_address(call->name) &&
-          keeps_promise(*call, promised) && !builtin_functions::is_status_builtin(call->name)) {
+          keeps_promise(*call, promised) && !builtin_functions::is_status_builtin(call->name) &&
+          !returns_preserved_register(*call, std::get<ir::Return>(instrs[i + 1]))) {
         out.push_back(ir::Jump{.target = std::move(call->name),
                                .reg_args = std::move(call->reg_args)});
         i += 2;

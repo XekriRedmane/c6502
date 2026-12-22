@@ -196,6 +196,24 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
       inline_string_fns.insert(name);
     }
   }
+  // The saves go in on these counts of which functions write X and Y,
+  // so late_select_constant keeps to them.
+  NameSet no_x;
+  NameSet no_y;
+  {
+    const NameSet writes_x = register_writers(prog, ctx, "X", /*optimized=*/true, args.noreturn);
+    const NameSet writes_y = register_writers(prog, ctx, "Y", /*optimized=*/true, args.noreturn);
+    for (const auto& tl : prog.top_level) {
+      if (const auto* fn = std::get_if<asm_ast::Function>(&tl)) {
+        if (!writes_x.contains(fn->name)) {
+          no_x.insert(fn->name);
+        }
+        if (!writes_y.contains(fn->name)) {
+          no_y.insert(fn->name);
+        }
+      }
+    }
+  }
   prog = apply_register_promises(std::move(prog), ctx, /*optimized=*/true, args.noreturn,
                                  inline_string_fns);
   asm_dump::after("register_promises", prog);
@@ -238,7 +256,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   // transfer, and short_jumps turns the JMP into a branch, so the late
   // select_constant runs after join_sink and before those two.
   pass_order::ran("late_select_constant");
-  prog = apply_late_select_constant(std::move(prog), promised, keeps_x, keeps_y);
+  prog = apply_late_select_constant(std::move(prog), promised, no_x, no_y);
   asm_dump::after("late_select_constant", prog);
   pass_order::ran("branch_known_a");
   prog = apply_branch_known_a(std::move(prog), promised, noreturn);

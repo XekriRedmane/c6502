@@ -440,6 +440,21 @@ bool trusted_promise(const AsmContext& ctx, std::string_view name, std::string_v
   return ctx.keeps_register(name, reg) && (optimized || ctx.fixed_address(name) != nullptr);
 }
 
+NameSet register_writers(const asm_ast::Program& prog, const AsmContext& ctx,
+                         std::string_view reg, bool optimized, const NameSet& noreturn) {
+  NameSet out;
+  const bool any = ctx.promises == nullptr || ctx.promises->empty();
+  const std::optional<Analysis> analysis =
+      any ? std::nullopt : std::optional<Analysis>(std::in_place, prog, ctx, optimized, noreturn);
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl);
+        fn != nullptr && (any || analysis->callee_writes(fn->name, reg, nullptr))) {
+      out.insert(fn->name);
+    }
+  }
+  return out;
+}
+
 asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext& ctx,
                                          bool optimized, const NameSet& noreturn,
                                          const NameSet& takes_text) {

@@ -252,6 +252,38 @@ int main(void) {
   }
 }
 
+TEST_CASE("register_promises: a select of constants keeps out of X in a callee of a keeper") {
+  // `f6` calls `f5`, which wrote no X when register_promises found that
+  // `f6` needs no save of X. late_select_constant then built
+  // `g2 != p3` in `f5` as `LDX #0` ... `LDX #1`, and `main`'s loop,
+  // which counts in X across the call of `f6`, never ended
+  // (`fuzz.mixed` seed 257689).
+  const std::string src = R"c(unsigned char g2 = 52;
+unsigned char t[8];
+bool f5(signed char p1, unsigned char p3) {
+    return p1 == (g2 != p3);
+}
+[[c6502::preserves_x]] bool f6(signed char p1, unsigned char p3) {
+    bool r = f5(p1, p3);
+    g2 ^= 1;
+    return r;
+}
+int main(void) {
+    probe();
+    for (unsigned char i = 0; i < 8; i++) t[i] = f6(i & 1, i);
+    unsigned s = 0;
+    for (unsigned char i = 0; i < 8; i++) s = s * 3 + t[i] + i;
+    return s;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"f6"});
+    CHECK(r.memory[kOut] == kX);
+    CHECK(r.return_int() == 2456);
+  }
+}
+
 // A caller in another unit keeps its loop counter in X across calls of
 // `put`, which the defining unit makes give X back.
 const std::string kLib = R"c(unsigned char seen[8];

@@ -67,6 +67,15 @@ asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext
                                          bool optimized, const NameSet& noreturn = {},
                                          const NameSet& takes_text = {});
 
+// Returns the functions of `prog` that `apply_register_promises`, given
+// the same arguments, counts as able to come back with `reg` ("X" or
+// "Y") changed, their callees included. A function it counts as keeping
+// `reg` has callers that hold a value in `reg` across a call of it with
+// no save, so a later pass that makes it write `reg` breaks them. With
+// no promises, every function is counted.
+NameSet register_writers(const asm_ast::Program& prog, const AsmContext& ctx,
+                         std::string_view reg, bool optimized, const NameSet& noreturn = {});
+
 // Throws an `InternalError` when a function of `prog` that `ctx.promises`
 // names may return, or tail-call a function that doesn't give the
 // register back, with a register it promises changed. It follows A, X,

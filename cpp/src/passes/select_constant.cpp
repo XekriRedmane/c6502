@@ -329,7 +329,7 @@ asm_ast::Program apply_select_constant(asm_ast::Program prog) {
 }
 
 asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised,
-                                            const NameSet& keeps_x, const NameSet& keeps_y) {
+                                            const NameSet& no_x, const NameSet& no_y) {
   for (auto& tl : prog.top_level) {
     // The liveness walks take a return for the end of every path. A
     // promised function's returns read N and Z, and an `RTS` that
@@ -343,10 +343,10 @@ asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet
     }
     rewrite_arms(fn->instructions, /*late=*/true);
     std::vector<ir::Type_reg> regs;
-    if (!keeps_x.contains(fn->name)) {
+    if (!no_x.contains(fn->name)) {
       regs.push_back(ir::X{});
     }
-    if (!keeps_y.contains(fn->name)) {
+    if (!no_y.contains(fn->name)) {
       regs.push_back(ir::Y{});
     }
     while (rename_one(fn->instructions, regs)) {

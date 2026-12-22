@@ -24,6 +24,7 @@ __local_main__i2	EQU	$D3
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false into=main@run0
 ; item main@run0 section=.text local=true zero=false
+; branches main count=52 weights=0:2
 ; runtime hargs_size=32 hargs_need=32
 ; @zp-link-meta-end
 

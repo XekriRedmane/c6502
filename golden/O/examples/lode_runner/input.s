@@ -222,6 +222,14 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item __zp_init section=.text local=false zero=false
 ; keep check_joystick_or_delay lo=.keep@0_lo hi=.keep@0_hi nth=1 label=.loop@24_keep1_start
+; branches read_paddles count=4 weights=0:1,1:1,3:2
+; branches check_for_input count=42 weights=0:1,5:8,7:8,8:1,9:8,12:8,13:16,14:16,15:8,16:8,17:8,18:8,19:1,20:1,21:1024,22:128,23:8,24:8,25:1,26:1,27:16,28:16,29:16,30:64,31:128,32:16,33:8,34:8,35:8,36:16,37:8,38:8,39:8,40:8
+; branches check_joystick_or_delay count=9 weights=1:16,2:2,5:1,6:2
+; branches poll_for_key count=4 weights=0:1,1:1,3:2
+; branches wait_for_key count=4 weights=0:1,1:1,3:2
+; branches wait_for_key_with_cursor_page_1 count=4 weights=0:1,1:1,3:2
+; branches wait_key count=1 weights=0:2
+; branches detect_lack_of_joystick count=3 weights=1:1,2:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

@@ -73,6 +73,7 @@ __local_test_non_constant__arr_26	EQU	$B5
 ; item test_preserve_stack section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item global_one section=.data local=false zero=false
+; branches test_partial count=20 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

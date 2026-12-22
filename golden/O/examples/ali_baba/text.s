@@ -441,6 +441,12 @@ WAIT	EQU	$FCA8
 ; item set_inverse_video section=.text local=false zero=false
 ; item print_ctrl_n section=.text local=false zero=false
 ; item print_ctrl_ab section=.text local=false zero=false
+; branches num_to_decimal count=7 weights=1:1,2:1,3:1,4:1,5:1,6:2
+; branches text_renderer count=2 weights=0:1
+; branches render_stream count=7 weights=1:2,3:8,4:8,5:8,6:16
+; branches display_message count=5 weights=1:1,2:2,3:1,4:2
+; branches display_message_loop count=8 weights=0:1,1:1,2:1,3:1,4:1,5:1,6:2
+; branches print_string count=3 weights=2:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

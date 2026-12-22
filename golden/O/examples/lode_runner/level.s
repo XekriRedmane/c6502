@@ -215,6 +215,11 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@lo section=.rodata local=true zero=false merge=true
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item LEVEL_MAP@hi section=.rodata local=true zero=false merge=true
+; branches load_level count=31 weights=0:16,1:16,2:64,3:64,4:128,5:16,6:64,7:64,8:64,9:64,10:64,11:64,12:64,13:64,14:64,15:64,16:64,17:1024,18:64,19:8,20:1,21:1,22:1,24:1,25:2,26:1,27:8,28:16,29:2,30:1
+; branches compress_and_save_level_data count=3 weights=0:8,1:16,2:2
+; branches access_compressed_level_data count=2 weights=1:2
+; branches access_hi_score_data_from_disk count=4 weights=1:2
+; branches enable_next_level_ladders count=7 weights=1:1,2:1,3:1,4:1,5:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

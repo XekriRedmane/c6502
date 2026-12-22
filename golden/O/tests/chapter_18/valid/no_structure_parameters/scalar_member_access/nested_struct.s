@@ -115,6 +115,7 @@ __local_test_auto_arrow__in	EQU	$D3
 ; item @12.s section=.bss local=true zero=true
 ; item @19.struct_array section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches test_array_of_struct_pointers count=62 weights=40:1,41:1,43:1,44:1,46:1,47:1,50:1,53:1,59:1
 ; zp @13.s_ptr size=2 at=auto def=true init=$00,$00 weight=150 local=true
 ; runtime hargs_size=32 hargs_need=10
 ; @zp-link-meta-end

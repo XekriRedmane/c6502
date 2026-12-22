@@ -35,6 +35,7 @@ __local_main__0	EQU	$80
 ; item @13.f section=.bss local=true zero=true
 ; item @16.big_struct2 section=.bss local=true zero=true
 ; item @17.small_struct section=.bss local=true zero=true
+; branches test_copy_from_assignment count=6 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

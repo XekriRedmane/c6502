@@ -45,6 +45,11 @@ __local_ssum__3	EQU	$87
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f5 count=7 weights=3:2
+; branches f3 count=28 weights=7:2,16:1,17:1,18:1,19:1,20:1
+; branches f2 count=5 weights=1:1,2:2
+; branches f1 count=12 weights=4:1,5:1,6:1,7:1,8:1
 ; zp g1 size=1 at=auto def=true init=$17 weight=10
 ; zp g2 size=2 at=auto def=true init=$25,$00 weight=15
 ; zp g0 size=4 at=auto def=true init=$5A,$00,$00,$00 weight=21

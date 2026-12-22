@@ -11,6 +11,7 @@ __local_target__nested	EQU	$0205
 ; call main -> target
 ; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
+; branches target count=2 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

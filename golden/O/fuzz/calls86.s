@@ -59,6 +59,8 @@ __local_f2__6	EQU	$AC
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f1 count=5 weights=2:1,3:2
+; branches f0 count=6 weights=1:1,2:1,3:1,4:1,5:2
 ; zp g1 size=1 at=auto def=true init=$C4 weight=15
 ; zp g2 size=1 at=auto def=true init=$B5 weight=15
 ; runtime hargs_size=32 hargs_need=10

@@ -46,6 +46,8 @@ __local_ckd8__4	EQU	$8C
 ; item v4 section=.data local=false zero=false
 ; item v5 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ckd9 count=11 weights=2:2
+; branches check count=24 weights=23:2
 ; zp v2 size=1 at=auto def=true init=$FF weight=6
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end

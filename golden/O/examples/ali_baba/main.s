@@ -406,6 +406,7 @@ WAIT	EQU	$FCA8
 ; item settings_display_init section=.text local=false zero=false
 ; item dec_threshold_wrap section=.text local=false zero=false
 ; item inc_threshold_wrap section=.text local=false zero=false
+; branches main count=9 weights=0:1,1:8,2:8,3:8,4:64,5:64,6:8,7:16,8:128
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

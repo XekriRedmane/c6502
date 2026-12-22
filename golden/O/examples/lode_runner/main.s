@@ -236,6 +236,10 @@ DISK_IO	EQU	$C088
 ; item GUARD_GOLD_TIMER_START_VALUES section=.rodata local=true zero=false
 ; item DIED_TUNE section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches init_game_data count=11 weights=2:1,3:1,4:1,5:16,6:16,7:1,9:2
+; branches poll_inputs count=9 weights=0:1,2:1,3:1,4:1,5:1
+; branches reset_game count=6 weights=0:8,1:1,2:8,3:1,4:16,5:2
+; branches play_level count=8 weights=1:1,2:1,3:1,5:1,7:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

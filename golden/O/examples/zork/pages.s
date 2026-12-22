@@ -179,6 +179,7 @@ COUT1	EQU	$FDF0
 ; item load_packed_address section=.text local=false zero=false
 ; item get_next_code_word section=.text local=false zero=false
 ; item get_next_code_byte2 section=.text local=false zero=false
+; branches find_index_of_page_table count=3 weights=0:1,1:1,2:2
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

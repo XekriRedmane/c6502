@@ -183,6 +183,10 @@ COUT1	EQU	$FDF0
 ; item instr_save@run0 section=.text local=true zero=false
 ; item instr_restore section=.text local=false zero=false into=instr_save@tail0
 ; item instr_save@tail0 section=.text local=true zero=false
+; branches copy_data_to_buff count=1 weights=0:2
+; branches copy_data_from_buff count=1 weights=0:2
+; branches instr_save count=6 weights=4:2
+; branches instr_restore count=6 weights=4:1,5:2
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

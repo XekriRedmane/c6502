@@ -57,6 +57,7 @@ __local_reverse_subscript__arr_1	EQU	$BD
 ; item main section=.text local=false zero=false
 ; item static_array section=.data local=true zero=false
 ; item @10.arr section=.bss local=true zero=true
+; branches main count=7 weights=0:2,4:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

@@ -32,6 +32,8 @@ __local_test_arr__i_0	EQU	$8B
 ; item ptr_to_arr section=.bss local=false zero=true
 ; item array_of_pointers section=.bss local=false zero=true
 ; item @1.nested_arr section=.bss local=true zero=true
+; branches test_arr count=8 weights=1:1,2:1,3:1,7:2
+; branches test_array_of_pointers count=9 weights=0:1,1:1,2:2,6:1,7:1,8:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

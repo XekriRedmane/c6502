@@ -12,6 +12,7 @@ j	EQU	$26
 ; item main section=.text local=false zero=false
 ; item @0.i section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches target count=3 weights=1:1,2:2
 ; zp j size=2 at=auto def=true init=$03,$00 weight=25
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

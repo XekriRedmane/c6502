@@ -402,6 +402,8 @@ WAIT	EQU	$FCA8
 ; item setup_text_pos_col20 section=.text local=false zero=false
 ; item display_char_stats section=.text local=false zero=false
 ; item display_char_stats@run0 section=.text local=true zero=false
+; branches print_panel_name count=1 weights=0:2
+; branches display_char_stats count=7 weights=4:2,6:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

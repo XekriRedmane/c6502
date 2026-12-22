@@ -78,6 +78,7 @@ __local_copy_struct__4	EQU	$95
 ; item test_contentless_tag_noop section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item @17.loop_body_struct section=.bss local=true zero=true
+; branches test_for_loop count=16 weights=2:16,3:16,4:1,5:1,13:1,14:1,15:2
 ; runtime hargs_size=32 hargs_need=23
 ; @zp-link-meta-end
 

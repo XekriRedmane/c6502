@@ -102,6 +102,8 @@ __local_smc_body_draw__sprite_x	EQU	$99
 ; item companion_neg_hi_tbl section=.rodata local=true zero=false
 ; item pos_walk_next section=.bss local=true zero=true
 ; item neg_walk_next section=.bss local=true zero=true
+; branches find_active_entity count=3 weights=1:1,2:2
+; branches companion_update count=9 weights=1:1,2:1,3:1,4:1,5:1,6:1,7:1
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 

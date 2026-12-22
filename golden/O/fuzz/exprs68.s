@@ -93,6 +93,7 @@ __local_ckd8__1	EQU	$9B
 ; item ckd section=.text local=false zero=false
 ; item check section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches check count=15 weights=5:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

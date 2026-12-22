@@ -459,6 +459,17 @@ WAIT	EQU	$FCA8
 ; item ANIM_WAIT_TABLE section=.rodata local=true zero=false
 ; item ANIM_FRAME_TABLE section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches timed_wait count=1 weights=0:2
+; branches delay_with_animation count=1 weights=0:2
+; branches idle_anim_handler count=3 weights=0:2
+; branches pos_to_colrow count=1 weights=0:2
+; branches find_first_pc count=2 weights=0:1,1:2
+; branches find_next_pc count=2 weights=0:1,1:2
+; branches copy_pc_name_to_buf count=2 weights=0:1,1:2
+; branches find_prev_pc count=1 weights=0:2
+; branches random_in_range count=17 weights=3:1,4:16,6:2,8:2,10:2,12:2,14:2,16:2
+; branches verify_integrity count=8 weights=0:1,1:1,3:1,4:2,5:2
+; branches cold_restart count=5 weights=0:1,2:2,3:1,4:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

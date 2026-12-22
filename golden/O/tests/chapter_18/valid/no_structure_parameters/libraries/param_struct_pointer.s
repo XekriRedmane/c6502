@@ -45,6 +45,7 @@ __local_access_members_through_pointer__8	EQU	$97
 ; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
 ; item access_members_through_pointer section=.text local=false zero=false
 ; item update_members_through_pointer section=.text local=false zero=false
+; branches update_members_through_pointer count=2 weights=1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

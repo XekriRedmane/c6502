@@ -13,6 +13,7 @@ __local_main__x	EQU	$85
 ; call main -> get_null_pointer
 ; item get_null_pointer section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches main count=15 weights=11:1,12:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

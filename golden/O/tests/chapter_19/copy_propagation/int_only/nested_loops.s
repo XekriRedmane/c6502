@@ -89,6 +89,7 @@ __local_target__a_0	EQU	$98
 ; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches target count=14 weights=1:16,2:1,3:2,5:8,6:16,7:1,8:8,9:16,10:1,11:8,12:8,13:16
 ; zp inner_flag size=2 at=auto def=true init=$01,$00 weight=521 local=true
 ; zp outer_flag size=2 at=auto def=true init=$00,$00 weight=26 local=true
 ; runtime hargs_size=32 hargs_need=0

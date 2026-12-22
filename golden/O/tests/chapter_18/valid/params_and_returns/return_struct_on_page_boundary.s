@@ -13,6 +13,8 @@ __local_return_struct__2	EQU	$98
 ; call main -> return_struct
 ; item return_struct section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches return_struct count=1 weights=0:2
+; branches main count=3 weights=0:1,1:1,2:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

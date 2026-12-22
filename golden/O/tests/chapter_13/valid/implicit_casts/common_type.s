@@ -48,6 +48,8 @@ __local_main__0	EQU	$90
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item ten section=.data local=false zero=false
+; branches tern_double_flag count=3 weights=2:2
+; branches multiply count=5 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

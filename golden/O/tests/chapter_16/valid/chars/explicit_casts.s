@@ -136,6 +136,7 @@ __local_main__1	EQU	$89
 ; item double_to_uchar section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item @34.null_ptr section=.bss local=true zero=true
+; branches char_to_double@tail1 count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

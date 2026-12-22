@@ -8,6 +8,7 @@ foo	EQU	$26
 ; def main params= locals= indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches main count=2 weights=0:1,1:2
 ; zp foo size=2 at=auto def=true init=$00,$00 weight=17
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

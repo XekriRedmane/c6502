@@ -84,6 +84,8 @@ __local_mix__2	EQU	$9E
 ; item @1.s13 section=.bss local=true zero=true
 ; item @7.s19 section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f10 count=10 weights=0:2,1:2,2:2,3:2,6:1,7:1,8:1,9:2
+; branches main count=11 weights=4:2,7:1,8:1,9:1,10:1
 ; zp z5 size=2 at=auto def=true init=$00,$00
 ; zp z6 size=4 at=auto def=true init=$00,$00,$00,$80
 ; zp z7 size=2 at=auto def=true init=$0A,$00

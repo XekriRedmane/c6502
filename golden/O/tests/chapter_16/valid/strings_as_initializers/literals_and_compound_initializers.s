@@ -17,6 +17,7 @@ __local_main__auto_array	EQU	$89
 ; item str@0 section=.rodata local=true zero=false
 ; item str@1 section=.rodata local=true zero=false
 ; item static_array section=.data local=false zero=false
+; branches main count=13 weights=0:8,1:8,3:8,4:8,5:16,6:1,7:2,8:8,9:8,10:16,11:1,12:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

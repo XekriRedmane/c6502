@@ -27,6 +27,8 @@ __local_rec__4	EQU	$84
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f1 count=18 weights=11:1,12:1
+; branches f0 count=8 weights=0:2,3:2
 ; zp g1 size=4 at=auto def=true init=$10,$00,$00,$00 weight=26
 ; zp g2 size=2 at=auto def=true init=$6A,$00 weight=9
 ; runtime hargs_size=32 hargs_need=20

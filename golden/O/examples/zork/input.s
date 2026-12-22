@@ -218,6 +218,10 @@ COUT1	EQU	$FDF0
 ; item sScore section=.rodata local=true zero=false
 ; item SEPARATORS_TABLE section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches is_dict_separator count=3 weights=1:1,2:2
+; branches is_std_separator count=2 weights=0:1,1:2
+; branches match_dictionary_word count=18 weights=1:1,2:1,4:2,8:1,10:1,12:1,13:1,14:1,15:1,16:1,17:2
+; branches instr_sread count=37 weights=1:2,5:1,6:1,8:2,10:1,11:1,12:1,13:1,14:1,15:16,16:1,17:16,18:1,19:1,20:1,21:1,22:1,23:2,24:16,25:8,26:8,27:8,28:1,29:8,30:8,31:64,32:128,33:8,34:1,35:1,36:1
 ; zp get_dictionary_addr@ret size=2 at=auto def=true init= local=true
 ; zp text size=2 at=auto def=true init=$00,$00 weight=955 local=true
 ; zp input_ptr size=1 at=auto def=true init=$00 weight=369 local=true

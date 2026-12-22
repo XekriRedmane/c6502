@@ -178,6 +178,7 @@ COUT1	EQU	$FDF0
 ; item page_tables section=.tables local=false zero=true
 ; item sEndOfSession section=.rodata local=true zero=false
 ; item sInternalError section=.rodata local=true zero=false
+; branches main count=11 weights=0:2,2:2,5:1,6:2,8:2,9:2
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

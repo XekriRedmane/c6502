@@ -38,6 +38,8 @@ __local_f3__2	EQU	$87
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=12 weights=1:2
+; branches f1 count=9 weights=4:2
 ; zp g1 size=1 at=auto def=true init=$3D weight=15
 ; zp g0 size=2 at=auto def=true init=$98,$00 weight=13
 ; runtime hargs_size=32 hargs_need=22

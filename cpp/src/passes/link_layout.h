@@ -42,6 +42,18 @@ struct KeepSpan {
   std::string what;
 };
 
+// A conditional branch in a loop, by the link metadata's `branches`
+// records (passes/branch_weights.h): the section of its function, the
+// offset of the byte after it and the offset of its target in that
+// section, and its weight. A taken branch costs a cycle more when the
+// two offsets land in different pages.
+struct HotBranch {
+  const elf::Section* section = nullptr;
+  std::int64_t next = 0;
+  std::int64_t target = 0;
+  std::int64_t weight = 0;
+};
+
 // One input file of the link. `path` is its name, for messages and for
 // the script's file patterns, which match it after its last `/` or `\`.
 // `index` is its number in the link, which `Placed::unit` repeats.
@@ -50,7 +62,8 @@ struct KeepSpan {
 // name, in the items' order, and several items may share a section.
 // `tails` gives, for each function that ends in a `JMP` to a function,
 // that function's name (`tail_jump`). `keeps` gives the bytes of each
-// `[[c6502::keep]]` loop of its functions.
+// `[[c6502::keep]]` loop of its functions, and `hot` the branches with
+// a weight.
 struct Unit {
   std::string path;
   int index = 0;
@@ -58,6 +71,7 @@ struct Unit {
   OrderedMap<std::string, elf::SectionPtr> sections;
   OrderedMap<std::string, std::string> tails;
   std::vector<KeepSpan> keeps;
+  std::vector<HotBranch> hot;
 };
 
 // An item for `fall_through`: its name, whether it's a function, the

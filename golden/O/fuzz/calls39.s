@@ -27,6 +27,9 @@ g1	EQU	$27
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=6 weights=0:1,5:1
+; branches f1 count=9 weights=3:2,5:2
+; branches f0 count=7 weights=0:1,1:1,2:1,3:2
 ; zp g0 size=1 at=auto def=true init=$06 weight=9
 ; zp g1 size=2 at=auto def=true init=$38,$00 weight=10
 ; runtime hargs_size=32 hargs_need=11

@@ -57,6 +57,7 @@ __local_f0__p0_0	EQU	$97
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
+; branches f4 count=13 weights=6:1,7:1,8:1,9:1,10:1,11:2
 ; runtime hargs_size=32 hargs_need=21
 ; @zp-link-meta-end
 

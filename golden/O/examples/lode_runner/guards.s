@@ -359,6 +359,10 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item LEVEL_MAP@hi section=.rodata local=true zero=false merge=true
 ; item __zp_init section=.text local=false zero=false
+; branches move_guards count=21 weights=1:1,2:1,3:1,5:1,7:2,8:1,9:1,10:1,11:1,12:1,13:1,14:2,15:1,16:1,17:1,18:1,19:1,20:1
+; branches guard_take_move count=46 weights=6:2,8:2,12:1,13:1,14:1,15:1,16:1,18:2,20:2,23:1,24:1,25:1,26:1,27:1,29:2,31:2
+; branches guard_find_candidate_row_above count=12 weights=0:1,1:1,2:1,3:1,4:1,6:1,7:1,8:1,9:1,10:1
+; branches guard_find_candidate_row_below count=15 weights=2:1,3:1,4:1,6:1,7:1,8:1,9:1,11:2,12:2,13:2,14:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

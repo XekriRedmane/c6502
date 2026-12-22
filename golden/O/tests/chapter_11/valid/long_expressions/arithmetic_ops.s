@@ -52,6 +52,8 @@ __local_subtraction__7	EQU	$89
 ; item main@run1 section=.text local=true zero=false
 ; item a section=.bss local=false zero=true
 ; item b section=.bss local=false zero=true
+; branches multiplication count=10 weights=0:2
+; branches division count=10 weights=0:2
 ; runtime hargs_size=32 hargs_need=32
 ; @zp-link-meta-end
 

@@ -38,6 +38,7 @@ __local_main__i_0	EQU	$9D
 ; ext lots_of_args params=__zpabi_lots_of_args__a_0,__zpabi_lots_of_args__a_1,__zpabi_lots_of_args__b_0,__zpabi_lots_of_args__b_1,__zpabi_lots_of_args__c_0,__zpabi_lots_of_args__c_1,__zpabi_lots_of_args__d_0,__zpabi_lots_of_args__d_1,__zpabi_lots_of_args__e_0,__zpabi_lots_of_args__e_1,__zpabi_lots_of_args__f_0,__zpabi_lots_of_args__f_1,__zpabi_lots_of_args__g_0,__zpabi_lots_of_args__g_1,__zpabi_lots_of_args__h_0,__zpabi_lots_of_args__h_1,__zpabi_lots_of_args__i_0,__zpabi_lots_of_args__i_1,__zpabi_lots_of_args__j_0,__zpabi_lots_of_args__j_1,__zpabi_lots_of_args__k_0,__zpabi_lots_of_args__k_1,__zpabi_lots_of_args__l_0,__zpabi_lots_of_args__l_1,__zpabi_lots_of_args__m_0,__zpabi_lots_of_args__m_1,__zpabi_lots_of_args__n_0,__zpabi_lots_of_args__n_1,__zpabi_lots_of_args__o_0,__zpabi_lots_of_args__o_1 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ; call main -> lots_of_args
 ; item main section=.text local=false zero=false
+; branches main count=1 weights=0:1
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

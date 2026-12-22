@@ -49,6 +49,7 @@ __local_rec__4	EQU	$8D
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f0 count=21 weights=1:2,3:2,4:1,5:1,6:1,7:1,8:1,9:16,10:1,11:1,12:1,13:1,14:1,15:8,16:8,18:16,19:16,20:16
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g1 size=1 at=auto def=true init=$B4 weight=33
 ; zp tcount size=1 at=auto def=true init=$00 weight=3

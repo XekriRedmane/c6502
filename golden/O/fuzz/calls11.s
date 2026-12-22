@@ -96,6 +96,11 @@ __local_f5__6	EQU	$AB
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f5 count=2 weights=0:2
+; branches f3 count=9 weights=3:2,4:2,8:2
+; branches f2 count=8 weights=2:2,5:1,6:1,7:2
+; branches f1 count=10 weights=4:1,5:2
+; branches f0 count=13 weights=4:2,6:1,7:2
 ; zp g2 size=1 at=auto def=true init=$2F weight=17
 ; zp g0 size=2 at=auto def=true init=$73,$00 weight=19
 ; zp g1 size=4 at=auto def=true init=$96,$00,$00,$00 weight=14

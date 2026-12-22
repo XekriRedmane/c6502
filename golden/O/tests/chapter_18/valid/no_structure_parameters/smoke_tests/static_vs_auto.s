@@ -7,6 +7,7 @@ DPTR	EQU	$24
 ; def main params= locals=__local_main__autom_2,__local_main__autom_0,__local_main__0,__local_main__1,__local_main__autom_3,__local_main__autom_1 indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
 ; item @2.stat section=.data local=true zero=false
+; branches main count=10 weights=0:1,1:1,2:1,3:1,7:1,8:1,9:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

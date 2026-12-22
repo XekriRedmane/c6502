@@ -111,6 +111,21 @@ struct KeepMeta {
   bool operator==(const KeepMeta&) const = default;
 };
 
+// The weights of the conditional branches in the loops of function
+// `function`, by which the linker orders functions so that the heavier
+// branches don't cross a page (passes/branch_weights.h). `count` is the
+// number of relative branches in the function's code, which the linker
+// checks against the code, and `weights` pairs a branch's place among
+// them, counted from 0 in address order, with its weight. A branch with
+// no pair weighs nothing.
+struct BranchMeta {
+  std::string function;
+  asdl::Int count = 0;
+  std::vector<std::pair<asdl::Int, asdl::Int>> weights;
+
+  bool operator==(const BranchMeta&) const = default;
+};
+
 struct LinkMetadata {
   std::vector<FunctionMeta> defs;
   std::vector<ExternMeta> externs;
@@ -125,6 +140,7 @@ struct LinkMetadata {
   std::vector<SlotShare> shares;
   std::vector<SplitMeta> splits;
   std::vector<KeepMeta> keeps;
+  std::vector<BranchMeta> branches;
   // Whether the unit's code moves SSP, and the functions whose stack
   // reset leaves SSP alone because the unit's code doesn't move it. The
   // linker rejects a program that has both, in any of its units.

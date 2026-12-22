@@ -29,6 +29,7 @@ __local_floor_enemy_draw__page_flag	EQU	$88
 ; item floor_enemy_spr_s3_hi section=.rodata local=true zero=false
 ; item floor_enemy_spr_lo section=.rodata local=true zero=false
 ; item floor_enemy_spr_hi section=.rodata local=true zero=false
+; branches floor_enemy_draw count=2 weights=0:1,1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

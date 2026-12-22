@@ -19,6 +19,7 @@ __local_main__4	EQU	$87
 ; call main -> free_bytes
 ; call main -> get_100_zeroed_bytes
 ; item main section=.text local=false zero=false
+; branches main count=8 weights=0:1,1:1,2:1,3:2,4:1,5:1,6:1,7:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

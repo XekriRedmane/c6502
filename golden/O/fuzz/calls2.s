@@ -47,6 +47,9 @@ __local_f2__4	EQU	$A5
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=10 weights=2:1,3:1,4:2,6:2
+; branches f1 count=7 weights=1:2,2:1,3:2
+; branches f0 count=9 weights=4:1,5:1,6:1,7:2
 ; zp g0 size=1 at=auto def=true init=$5C weight=12
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end

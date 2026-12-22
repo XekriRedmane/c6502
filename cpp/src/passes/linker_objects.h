@@ -62,12 +62,16 @@ elf::ElfFile without_init(const elf::ElfFile& obj);
 // Returns the layout's unit for object number `k`, named `path`, with
 // `items`: each item's input section, the function each function that
 // ends in a `JMP` to another jumps to (`link_layout::tail_jump`), and
-// the bytes of each `keep` loop that `keeps` gives. Throws
-// `CompileError("LinkError", ...)` when a `keep` record names a label
-// the object doesn't define, or two labels out of order.
+// the bytes of each `keep` loop that `keeps` gives, and the branches
+// that `branches` weighs. Throws `CompileError("LinkError", ...)` when a
+// `keep` record names a label the object doesn't define, or two labels
+// out of order, and when a `branches` record names no function of
+// `items`, or counts another number of branches than its code has, or
+// weighs one it doesn't have.
 link_layout::Unit unit(int k, const std::string& path, const elf::ElfFile& obj,
                        const std::vector<ItemMeta>& items,
-                       const std::vector<KeepMeta>& keeps = {});
+                       const std::vector<KeepMeta>& keeps = {},
+                       const std::vector<BranchMeta>& branches = {});
 
 // Renames each symbol of `obj` that `renames` names, except a global
 // one the object defines.

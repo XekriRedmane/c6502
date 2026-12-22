@@ -38,6 +38,8 @@ __local_f3__1	EQU	$81
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f3 count=4 weights=1:2
+; branches f0 count=7 weights=1:1,2:16,3:1,4:1,5:1
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=4 at=auto def=true init=$6B,$00,$00,$00 weight=21
 ; zp tcount size=1 at=auto def=true init=$00 weight=3

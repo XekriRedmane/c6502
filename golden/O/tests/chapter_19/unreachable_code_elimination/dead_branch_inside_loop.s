@@ -28,6 +28,7 @@ __local_target__result_0	EQU	$97
 ; item callee@tail0 section=.text local=true zero=false
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches target count=8 weights=1:2,2:2,3:1,4:1,5:1,6:1,7:1
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

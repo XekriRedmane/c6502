@@ -27,6 +27,7 @@ __local_main__15	EQU	$8F
 ; item inf section=.data local=false zero=false
 ; item very_large section=.data local=false zero=false
 ; item zero section=.bss local=false zero=true
+; branches main count=39 weights=8:2,10:2,19:2,28:2,29:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

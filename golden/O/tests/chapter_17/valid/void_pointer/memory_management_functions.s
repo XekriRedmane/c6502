@@ -52,6 +52,7 @@ __local_main__10	EQU	$94
 ; call main -> malloc
 ; call main -> realloc
 ; item main section=.text local=false zero=false
+; branches main count=13 weights=0:2,2:1,3:1,4:1,5:2,8:1,9:1,10:2,11:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

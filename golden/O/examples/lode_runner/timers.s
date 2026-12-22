@@ -200,6 +200,7 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@lo section=.rodata local=true zero=false merge=true
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item LEVEL_MAP@hi section=.rodata local=true zero=false merge=true
+; branches handle_timers count=25 weights=1:1,2:1,3:1,4:1,5:1,9:1,10:1,11:1,12:1,13:1,14:8,15:1,16:1,17:1,18:2,19:16,20:16,21:1,22:1,23:8,24:16
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

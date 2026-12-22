@@ -330,6 +330,14 @@ DISK_IO	EQU	$C088
 ; item LEVEL_MAP@lo section=.rodata local=true zero=false merge=true
 ; item LEVEL_MAP@hi section=.rodata local=true zero=false merge=true
 ; item __zp_init section=.text local=false zero=false
+; branches get_level_from_keyboard count=20 weights=0:2,2:1,3:1,5:1,6:1,7:1,8:1,9:1,10:2,11:2,13:1,14:2,16:1,17:2
+; branches editor_command_loop count=8 weights=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1
+; branches editor_clear_level count=2 weights=1:2
+; branches edit_level_key_loop count=19 weights=0:1,1:2,2:1,3:1,4:1,5:1,6:1,7:1,8:1,10:1,11:1,12:1,13:1,14:2,15:1,16:2,17:1,18:1
+; branches editor_initialize_disk count=4 weights=1:2,2:2,3:2
+; branches editor_clear_high_scores count=3 weights=2:2
+; branches level_edit_change_level count=3 weights=2:2
+; branches format_patch count=8 weights=0:1,1:1,2:16,3:2,4:128,5:16,6:1024,7:128
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

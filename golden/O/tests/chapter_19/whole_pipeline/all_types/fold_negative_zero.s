@@ -159,6 +159,7 @@ __local_main__1	EQU	$99
 ; item is_positive_zero@tail3 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false into=is_negative_zero
 ; item is_negative_zero section=.text local=false zero=false
+; branches main count=60 weights=51:2,53:2,55:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

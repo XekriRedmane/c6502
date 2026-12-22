@@ -211,23 +211,34 @@ std::vector<Node> nodes(const std::vector<asm2_ast::Type_instruction>& instrs) {
   return out;
 }
 
-std::vector<Loop> find(const std::vector<Node>& nodes) {
+namespace {
+
+// Returns the instructions each instruction of `nodes` can go to next,
+// by index.
+std::vector<std::vector<std::size_t>> successors(const std::vector<Node>& nodes) {
   const std::size_t n = nodes.size();
   std::unordered_map<std::string, std::size_t> at;
-  std::vector<std::pair<std::string, std::size_t>> anchors;
   for (std::size_t i = 0; i < n; ++i) {
-    if (nodes[i].label.empty()) continue;
-    at.try_emplace(nodes[i].label, i);
-    if (auto id = anchor_loop(nodes[i].label)) anchors.emplace_back(std::move(*id), i);
+    if (!nodes[i].label.empty()) at.try_emplace(nodes[i].label, i);
   }
-  if (anchors.empty()) return {};
   std::vector<std::vector<std::size_t>> succs(n);
-  std::vector<std::vector<std::size_t>> preds(n);
   for (std::size_t i = 0; i < n; ++i) {
     if (nodes[i].falls && i + 1 < n) succs[i].push_back(i + 1);
     for (const std::string& t : nodes[i].targets) {
       if (const auto it = at.find(t); it != at.end()) succs[i].push_back(it->second);
     }
+  }
+  return succs;
+}
+
+}  // namespace
+
+std::vector<std::vector<bool>> loops(const std::vector<Node>& nodes) {
+  const std::size_t n = nodes.size();
+  if (n == 0) return {};
+  const std::vector<std::vector<std::size_t>> succs = successors(nodes);
+  std::vector<std::vector<std::size_t>> preds(n);
+  for (std::size_t i = 0; i < n; ++i) {
     for (const std::size_t s : succs[i]) preds[s].push_back(i);
   }
   std::vector<bool> reached(n, false);
@@ -281,6 +292,18 @@ std::vector<Loop> find(const std::vector<Node>& nodes) {
       regions.push_back(std::move(nested));
     }
   }
+  return loops;
+}
+
+std::vector<Loop> find(const std::vector<Node>& nodes) {
+  const std::size_t n = nodes.size();
+  std::vector<std::pair<std::string, std::size_t>> anchors;
+  for (std::size_t i = 0; i < n; ++i) {
+    if (nodes[i].label.empty()) continue;
+    if (auto id = anchor_loop(nodes[i].label)) anchors.emplace_back(std::move(*id), i);
+  }
+  if (anchors.empty()) return {};
+  const std::vector<std::vector<bool>> loops = keep_loops::loops(nodes);
   std::vector<std::pair<std::string, std::vector<bool>>> found;
   for (const auto& [id, a] : anchors) {
     const std::vector<bool>* best = nullptr;

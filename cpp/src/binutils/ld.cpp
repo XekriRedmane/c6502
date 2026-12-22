@@ -273,6 +273,24 @@ std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
   return out;
 }
 
+std::vector<Branch> relative_branches(const elf::Section& sec,
+                                      const std::vector<elf::SymbolPtr>& symbols) {
+  std::vector<Branch> out;
+  if (sec.type == elf::SHT_NOBITS || (sec.flags & elf::SHF_EXECINSTR) == 0) return out;
+  std::set<std::int64_t> relocated;
+  for (const elf::Reloc& r : sec.relocs) relocated.insert(r.offset);
+  for (const Instr& in : decode(sec, symbols)) {
+    if (in.entry->mode != opcodes::Mode::kRel) continue;
+    Branch b{.next = in.off + 2};
+    if (b.next <= static_cast<std::int64_t>(sec.data.size()) && !relocated.contains(in.off + 1)) {
+      const auto rel = static_cast<std::int8_t>(sec.data[static_cast<std::size_t>(in.off + 1)]);
+      b.target = b.next + rel;
+    }
+    out.push_back(b);
+  }
+  return out;
+}
+
 std::string relocate(const Placed& p, const Resolver& resolver, const std::string& path) {
   const elf::Section& sec = *p.section;
   std::string data = sec.type != elf::SHT_NOBITS ? prefix(sec.data, p.size) : std::string();

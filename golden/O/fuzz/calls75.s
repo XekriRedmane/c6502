@@ -99,6 +99,9 @@ __local_f5__2	EQU	$AD
 ; item main section=.text local=false zero=false
 ; item g2 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f4 count=9 weights=4:1,5:1,6:1,7:2,8:2
+; branches f2 count=10 weights=2:1,3:1,4:1,5:1,6:2
+; branches f0 count=19 weights=10:1,11:1,12:1,13:1,14:2,17:2,18:2
 ; zp g1 size=1 at=auto def=true init=$BA weight=19
 ; zp g0 size=2 at=auto def=true init=$74,$00 weight=10
 ; runtime hargs_size=32 hargs_need=22

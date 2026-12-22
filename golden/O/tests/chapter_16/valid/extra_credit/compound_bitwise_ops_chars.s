@@ -23,6 +23,7 @@ __local_do_unsigned_ops__2	EQU	$92
 ; item do_unsigned_ops section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item x section=.data local=true zero=false
+; branches do_unsigned_ops count=2 weights=1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

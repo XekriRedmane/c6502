@@ -37,6 +37,7 @@ __local_addition__7	EQU	$89
 ; item main@run0 section=.text local=true zero=false
 ; item l section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches division count=8 weights=2:2
 ; zp i size=2 at=auto def=true init=$00,$00 weight=7
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end

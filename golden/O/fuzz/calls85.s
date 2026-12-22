@@ -67,6 +67,8 @@ __local_f3__7	EQU	$AF
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f3 count=11 weights=5:2,10:2
+; branches f1 count=15 weights=2:1,3:1,4:1,5:1,6:2,10:2
 ; zp g2 size=1 at=auto def=true init=$76 weight=8
 ; zp g1 size=2 at=auto def=true init=$31,$00 weight=12
 ; zp g0 size=4 at=auto def=true init=$1B,$00,$00,$00 weight=12

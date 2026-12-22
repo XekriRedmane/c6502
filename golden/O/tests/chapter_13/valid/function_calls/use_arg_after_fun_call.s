@@ -10,6 +10,8 @@ DPTR	EQU	$24
 ; call main -> fun
 ; item fun section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches fun count=2 weights=1:2
+; branches main count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; soft_stack
 ; @zp-link-meta-end

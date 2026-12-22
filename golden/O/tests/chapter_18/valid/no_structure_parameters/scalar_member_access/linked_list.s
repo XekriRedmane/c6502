@@ -36,6 +36,8 @@ __local_array_to_list__7	EQU	$A0
 ; item array_to_list section=.text local=false zero=false
 ; item array_to_list@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
+; branches array_to_list count=5 weights=1:1,3:1,4:1
+; branches main count=5 weights=1:1,3:1,4:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

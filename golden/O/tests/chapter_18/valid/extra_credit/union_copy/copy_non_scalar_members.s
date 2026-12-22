@@ -42,6 +42,7 @@ __local_test_arrow__7	EQU	$95
 ; item main section=.text local=false zero=false
 ; item @7.my_union section=.bss local=true zero=true
 ; item @8.another_struct section=.bss local=true zero=true
+; branches test_dot count=7 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

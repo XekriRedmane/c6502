@@ -56,6 +56,8 @@ __local_ckd9__8	EQU	$90
 ; item v3 section=.bss local=false zero=true
 ; item v4 section=.data local=false zero=false
 ; item v5 section=.bss local=false zero=true
+; branches ckd10 count=4 weights=0:2
+; branches check count=21 weights=12:2,13:2
 ; runtime hargs_size=32 hargs_need=29
 ; @zp-link-meta-end
 

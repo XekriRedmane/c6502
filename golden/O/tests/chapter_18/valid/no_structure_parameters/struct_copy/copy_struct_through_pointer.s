@@ -84,6 +84,10 @@ __local_test_copy_from_array_elem__arr	EQU	$93
 ; item str@7 section=.rodata local=true zero=false
 ; item @5.my_struct section=.data local=true zero=false
 ; item @12.arr section=.bss local=true zero=true
+; branches test_copy_from_pointer count=8 weights=0:2
+; branches test_copy_to_and_from_pointer count=8 weights=0:2
+; branches test_copy_from_array_elem count=9 weights=0:2
+; branches test_copy_to_and_from_array_elem count=24 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

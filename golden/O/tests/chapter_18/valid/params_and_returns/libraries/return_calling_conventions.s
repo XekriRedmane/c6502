@@ -107,6 +107,7 @@ __local_pass_and_return_regs__stackbytes	EQU	$D0
 ; item leaf_call section=.text local=false zero=false
 ; item pass_and_return_regs section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
+; branches pass_and_return_regs count=25 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

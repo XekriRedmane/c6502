@@ -17,6 +17,7 @@ __local_beam_target_draw__page_flag	EQU	$85
 ; item beam_target_draw section=.text local=false zero=false
 ; item floor_y_table section=.rodata local=true zero=false
 ; item proj_screen_col section=.rodata local=true zero=false
+; branches beam_target_draw count=9 weights=3:1,4:1,5:1,6:1,7:1,8:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

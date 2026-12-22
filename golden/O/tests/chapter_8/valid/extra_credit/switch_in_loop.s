@@ -11,6 +11,7 @@ __local_main__ctr	EQU	$85
 ; @zp-link-meta-begin
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__acc_0,__local_main__acc_1,__local_main__i,__local_main__ctr indirect=false in_cycle=false
 ; item main section=.text local=false zero=false
+; branches main count=14 weights=1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

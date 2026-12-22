@@ -64,6 +64,9 @@ __local_f3__p0_0	EQU	$B1
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f3 count=11 weights=6:2,8:2
+; branches f2 count=3 weights=1:2
+; branches f0 count=10 weights=2:2
 ; zp g1 size=2 at=auto def=true init=$7C,$00 weight=10
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack

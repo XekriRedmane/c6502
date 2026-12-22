@@ -35,6 +35,12 @@ struct Node {
 std::vector<Node> nodes(const std::vector<asm_ast::Type_instruction>& instrs);
 std::vector<Node> nodes(const std::vector<asm2_ast::Type_instruction>& instrs);
 
+// Returns every loop of a function's `nodes` that the first instruction
+// reaches, as the set of the instructions it runs, flagged by index. The
+// loops form a nesting forest (keep_loops.cpp gives the method), so two
+// loops are either disjoint or one holds the other.
+std::vector<std::vector<bool>> loops(const std::vector<Node>& nodes);
+
 // A `keep` loop, by `anchor_loop`'s name, and the first and last of
 // the instructions it runs, by their index in the function.
 struct Loop {

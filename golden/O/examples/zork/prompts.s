@@ -185,6 +185,8 @@ COUT1	EQU	$FDF0
 ; item sReinsertGameDiskette section=.rodata local=true zero=false
 ; item sPressReturnToContinue section=.rodata local=true zero=false
 ; item prompts section=.data local=true zero=false
+; branches please_insert_save_diskette count=8 weights=0:2,1:2,2:2,3:2,4:2,5:2,6:2
+; branches please_reinsert_game_diskette count=3 weights=2:2
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

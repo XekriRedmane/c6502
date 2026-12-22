@@ -77,6 +77,8 @@ __local_accept_params__d_divided_0	EQU	$B6
 ; item l section=.data local=true zero=false
 ; item @12.stat section=.bss local=true zero=true
 ; item @13.chr section=.data local=true zero=false
+; branches test_auto count=17 weights=0:2,1:2,16:2
+; branches test_static count=22 weights=0:2,1:2,2:2,3:2,20:2,21:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

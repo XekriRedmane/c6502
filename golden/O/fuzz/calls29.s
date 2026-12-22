@@ -44,6 +44,8 @@ __local_f1__p2_0	EQU	$8E
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f0 count=5 weights=1:2
 ; zp g1 size=2 at=auto def=true init=$16,$00 weight=7
 ; zp g0 size=4 at=auto def=true init=$9B,$00,$00,$00 weight=12
 ; runtime hargs_size=32 hargs_need=9

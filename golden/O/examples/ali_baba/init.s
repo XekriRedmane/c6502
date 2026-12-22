@@ -460,6 +460,10 @@ WAIT	EQU	$FCA8
 ; item TITLE_GLYPH_COL section=.rodata local=true zero=false
 ; item TITLE_GLYPH_ROW section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches move_border_icons count=4 weights=0:1,1:1,2:1,3:1
+; branches plot_title_glyphs count=1 weights=0:2
+; branches draw_border_strings count=1 weights=0:1
+; branches game_init count=9 weights=0:16,1:2,2:1,3:16,4:2,5:1,6:1,7:1,8:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

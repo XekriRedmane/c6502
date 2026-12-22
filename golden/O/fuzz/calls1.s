@@ -70,6 +70,9 @@ __local_f2__8	EQU	$9E
 ; item f0@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=12 weights=4:2,9:1,10:1,11:2
+; branches f1 count=8 weights=2:1,3:1,4:2,6:2
+; branches f0 count=6 weights=2:1,3:1,4:1,5:2
 ; zp g0 size=1 at=auto def=true init=$41 weight=18
 ; zp g1 size=1 at=auto def=true init=$7E weight=4
 ; zp g2 size=2 at=auto def=true init=$78,$00 weight=7

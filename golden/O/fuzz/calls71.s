@@ -125,6 +125,7 @@ __local_rec__4	EQU	$A6
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=4 weights=1:1,2:1,3:2
 ; zp g0 size=1 at=auto def=true init=$43 weight=10
 ; zp g1 size=2 at=auto def=true init=$C1,$00 weight=9
 ; zp g2 size=2 at=auto def=true init=$43,$00 weight=9

@@ -42,6 +42,12 @@ __local_complex_expression__7	EQU	$89
 ; item three section=.data local=false zero=false
 ; item four section=.data local=false zero=false
 ; item twelveE30 section=.data local=false zero=false
+; branches addition count=11 weights=0:2,1:2
+; branches subtraction count=10 weights=0:2
+; branches multiplication count=10 weights=0:2
+; branches division count=10 weights=0:2
+; branches negation count=3 weights=0:2
+; branches complex_expression count=13 weights=0:2,1:2,2:2,3:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

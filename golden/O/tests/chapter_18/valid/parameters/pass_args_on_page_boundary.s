@@ -43,6 +43,7 @@ __local_f__2	EQU	$A3
 ; call main -> f
 ; item main section=.text local=false zero=false into=f
 ; item f section=.text local=false zero=false
+; branches f count=24 weights=0:1,1:1,3:1,4:1,6:1,7:1,9:1,11:1,12:1,13:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

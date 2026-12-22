@@ -103,6 +103,11 @@ __local_f0__p1	EQU	$9D
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=4 weights=1:1,2:1,3:2
+; branches f4 count=9 weights=4:2
+; branches f3 count=7 weights=6:2
+; branches f1 count=10 weights=7:1,8:1,9:2
+; branches f0 count=20 weights=4:1,5:1,6:1,7:2,10:1,11:1,12:1,13:1,14:1,15:2
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=1 at=auto def=true init=$3A weight=17
 ; zp g1 size=1 at=auto def=true init=$63 weight=10

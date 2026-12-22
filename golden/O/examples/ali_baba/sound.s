@@ -399,6 +399,9 @@ WAIT	EQU	$FCA8
 ; item __zp_init section=.text local=false zero=false
 ; keep play_high_tone lo=.keep@0_lo hi=.keep@0_hi nth=1 label=.loop@2_keep1_start
 ; keep play_low_tone lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@5_keep1_start
+; branches play_high_tone count=3 weights=0:128,1:1
+; branches play_low_tone count=3 weights=0:128,1:1
+; branches tune_player count=31 weights=3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1,28:1
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

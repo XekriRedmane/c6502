@@ -61,6 +61,8 @@ __local_f3__ps_1	EQU	$A9
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f3 count=13 weights=6:1,7:2,9:2,11:2
+; branches f0 count=10 weights=4:2,6:1,7:2
 ; zp g0 size=1 at=auto def=true init=$37 weight=13
 ; zp g1 size=1 at=auto def=true init=$31 weight=9
 ; zp g2 size=1 at=auto def=true init=$AB weight=5

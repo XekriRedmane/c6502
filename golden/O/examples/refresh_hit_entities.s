@@ -21,6 +21,7 @@ __local_refresh_hit_entities__player_y	EQU	$87
 ; item hit_spr_pos_hi section=.rodata local=false zero=false
 ; item hit_spr_neg_lo section=.rodata local=false zero=false
 ; item hit_spr_neg_hi section=.rodata local=false zero=false
+; branches refresh_hit_entities count=5 weights=0:1,1:1,2:1,3:1,4:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

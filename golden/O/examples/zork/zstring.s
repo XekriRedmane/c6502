@@ -171,6 +171,9 @@ COUT1	EQU	$FDF0
 ; item get_next_zchar section=.text local=false zero=false
 ; item print_string_literal section=.text local=false zero=false
 ; item a2_table section=.rodata local=false zero=false
+; branches print_zstring count=12 weights=0:64,1:64,2:64,3:2,4:64,5:64,6:64,7:64,8:128,9:64,10:64,11:64
+; branches A_mod_3 count=1 weights=0:2
+; branches print_string_literal count=2 weights=0:2,1:2
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

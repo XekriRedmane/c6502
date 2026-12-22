@@ -29,6 +29,7 @@ __zpabi_double_to_ulong__d_7	EQU	$87
 ; item double_to_ulong section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
+; branches double_to_ulong count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

@@ -320,6 +320,7 @@ DISK_IO	EQU	$C088
 ; item LEVEL_BG@lo section=.rodata local=true zero=false merge=true
 ; item LEVEL_BG@hi section=.rodata local=true zero=false merge=true
 ; item LEVEL_MAP@hi section=.rodata local=true zero=false merge=true
+; branches keep_digging count=18 weights=14:1,16:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

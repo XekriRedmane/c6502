@@ -44,6 +44,7 @@ __local_main__sum_0	EQU	$A1
 ; item my_function section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item a section=.bss local=true zero=true
+; branches main count=6 weights=0:1,1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

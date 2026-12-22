@@ -20,6 +20,8 @@ __zpabi_long_to_double__l_7	EQU	$87
 ; item int_to_double section=.text local=false zero=false
 ; item long_to_double section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches int_to_double count=1 weights=0:2
+; branches long_to_double count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

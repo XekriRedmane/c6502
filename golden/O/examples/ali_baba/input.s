@@ -684,6 +684,18 @@ WAIT	EQU	$FCA8
 ; item DISK_SIGNATURE section=.rodata local=true zero=false
 ; item scenario_init_flag section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches draw_option count=2 weights=1:2
+; branches setup_input count=9 weights=1:2,3:1,4:1,5:1,6:16,7:2,8:2
+; branches read_paddle count=2 weights=1:2
+; branches check_input count=12 weights=10:1,11:2
+; branches read_keyboard count=2 weights=1:2
+; branches input_loop count=7 weights=0:1,1:8,2:1,3:1,4:16,5:1,6:1
+; branches verify_game_disk count=5 weights=1:2
+; branches wait_keypress count=1 weights=0:2
+; branches ensure_game_disk count=1 weights=0:2
+; branches verify_disk_signature count=4 weights=1:2,3:2
+; branches transfer_game_data count=5 weights=1:1,2:2,3:1,4:2
+; branches format_scenario_disk count=6 weights=3:2,5:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

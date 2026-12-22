@@ -26,10 +26,13 @@
 // The cap
 //
 // The peepholes delete or fuse instructions and never grow a program,
-// so the number of sweeps is bounded by the number of instructions that
-// can go. The cap of 16 sweeps exists to surface a bug, such as an
-// unsound pass whose rewrite changes nothing and still compares
-// unequal, and is never reached by a sound sweep on the corpus.
+// so the number of sweeps that shorten it is bounded by the number of
+// instructions that can go. A dead chain of shifts over the bytes of a
+// wide value can lose one instruction a sweep, which took seed 227093 of
+// `fuzz mixed` past 16 sweeps, so those sweeps don't count toward the
+// cap. The cap of 16 sweeps that change the program and leave it no
+// shorter exists to surface a bug, such as two passes that undo each
+// other's rewrites, and is never reached by a sound sweep on the corpus.
 //
 // The IR checks
 //
@@ -38,6 +41,7 @@
 // src/passes/ir_check.h).
 #include "passes/peephole_fixedpoint.h"
 
+#include <cstddef>
 #include <memory>
 #include <optional>
 #include <string>
@@ -277,7 +281,17 @@ asm_ast::Program run_to_fixed_point(asm_ast::Program prog,
   for (const auto& pass : sweep) {
     pass_order::ran(pass.name);
   }
-  for (int i = 0; i < kPeepholeFixedpointCap; ++i) {
+  const auto size = [](const ir::Program& p) {
+    std::size_t n = 0;
+    for (const auto& tl : p.top_level) {
+      if (const auto* fn = std::get_if<ir::Function>(&tl)) {
+        n += fn->instructions.size();
+      }
+    }
+    return n;
+  };
+  std::size_t before = size(prog);
+  for (int stalled = 0; stalled < kPeepholeFixedpointCap;) {
     ir::Program new_prog = prog;
     for (const auto& pass : sweep) {
       new_prog = pass.run(std::move(new_prog));
@@ -287,12 +301,17 @@ asm_ast::Program run_to_fixed_point(asm_ast::Program prog,
     if (new_prog == prog) {
       return new_prog;
     }
+    const std::size_t after = size(new_prog);
+    if (after >= before) {
+      ++stalled;
+    }
+    before = after;
     prog = std::move(new_prog);
   }
-  throw InternalError("asm peephole fixed-point loop didn't converge in " +
+  throw InternalError("asm peephole fixed-point loop didn't converge: " +
                       std::to_string(kPeepholeFixedpointCap) +
-                      " iterations — a peephole pass is reporting changes "
-                      "without actually modifying the IR.");
+                      " sweeps changed the program without making it shorter, so a pass "
+                      "undoes another's rewrite or reports a change it didn't make.");
 }
 
 asm_ast::Program peephole_fixedpoint(asm_ast::Program prog, const AsmContext& ctx,

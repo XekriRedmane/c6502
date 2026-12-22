@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
 
@@ -321,7 +322,14 @@ bool rewrite_one(std::vector<ir::Type_instruction>& instrs,
       if (!dead_at(init_i)) {
         continue;
       }
-      instrs[init_i] = ir::Mov{.src = src, .dst = reg, .is_volatile = false};
+      // A move into memory goes through A, which a later pass may read
+      // for the value the move left there, and the load into the index
+      // register leaves A alone.
+      const ir::Type_instruction load = ir::Mov{.src = src, .dst = reg, .is_volatile = false};
+      if (writes_a(instrs[init_i]) && !writes_a(load) && !a_dead_at(view, labels, init_i + 1)) {
+        continue;
+      }
+      instrs[init_i] = load;
       instrs[dec_i] = ir::Dec{.dst = reg};
       return true;
     }

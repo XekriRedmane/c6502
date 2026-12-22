@@ -77,13 +77,14 @@ TEST_CASE("counter_to_index_reg moves a pure counter into X or Y") {
   }
   SUBCASE("a register use on an exit path is fine") {
     // The `LDX #0` returns without reaching the DEC again, so the
-    // counter is dead there.
+    // counter is dead there. The return reads no A, which still holds
+    // the counter's start on this way.
     const Instrs out = run(loop({
         ir::Branch{.cond = ir::EQ{}, .target = ".found"},
         ir::Jump{.target = ".next"},
         label(".found"),
         mov(ir::Imm{.value = 0}, kX),
-        ir::Return{.save_a = true, .save_x = true},
+        ir::Return{.save_x = true},
         label(".next"),
     }));
     CHECK(out[0] == mov(kN, kX));

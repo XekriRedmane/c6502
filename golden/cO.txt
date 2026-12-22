@@ -9069,10 +9069,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 fd03b0445044f79ebf5715cf81d5477f456e9a63a1d27c3cc714ec0fc237fd87 4196
-file prog_t sha256 e690e0c350d7ab4815117b79ac0d6c9b6c6cb63ef01044b725de566d7f8c1e42 5968
+file prog sha256 e2fae2d7fa74ed2824acafe61608a141a5bfc2d458ea36ac0325d4313844b223 4200
+file prog_t sha256 e6a48f1c7d756291c85d65e08b57c6a412209130f2a9d529661f8b776c46f51a 5972
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 23c63cf40fcb5f3f754c6c94d868c43dbc5e8b87f627a68679182e3bf4a56a68 13156
+file unit.o sha256 fc4926b2895184ba1d7c3584b70ab792114ea261dac8d7fb9f2460c6bfe7bc7c 13188
 end
 job tests/chapter_19/dead_store_elimination/int_only/dont_elim/nested_loops.c
 run ["c6502", "tests/chapter_19/dead_store_elimination/int_only/dont_elim/nested_loops.c", "-c", "-O", "-o", "unit.o"]

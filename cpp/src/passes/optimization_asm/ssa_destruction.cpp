@@ -340,9 +340,10 @@ std::vector<ir::Mov> safe_dst_xy_split(std::vector<ir::Mov> movs) {
 // keeps a value out of Y across one whose moves load Y with a slot's
 // offset, but a cycle's temporary is made after the allocation and
 // takes a frame byte, whose `LDY #off` would overwrite that value. A
-// move into Y gives Y the value the code after the edge reads, and
-// `keep_y_through_copies` has ordered the moves around it. No `Phi`
-// writes A, and every move of memory goes through A, so A is free.
+// move into Y from another place gives Y the value the code after the
+// edge reads, and `keep_y_through_copies` has ordered the moves around
+// it. A move of Y to itself emits nothing, so it gives Y no value. No
+// `Phi` writes A, and every move of memory goes through A, so A is free.
 std::vector<ir::Type_instruction> keep_live_y(const std::vector<ir::Mov>& movs, bool y_live_after,
                                               PseudoHomes homes) {
   std::vector<ir::Type_instruction> out(movs.begin(), movs.end());
@@ -351,7 +352,7 @@ std::vector<ir::Type_instruction> keep_live_y(const std::vector<ir::Mov>& movs, 
   }
   bool writes_y = false;
   for (const ir::Mov& m : movs) {
-    if (is_reg_y(m.dst)) {
+    if (is_reg_y(m.dst) && !is_reg_y(m.src)) {
       return out;
     }
     for (const ir::Type_operand* op : {&m.src, &m.dst}) {

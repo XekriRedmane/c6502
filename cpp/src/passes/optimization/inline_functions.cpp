@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <map>
 #include <optional>
 #include <set>
@@ -10,10 +11,13 @@
 #include <utility>
 #include <vector>
 
+#include "builtin_functions.h"
 #include "c99_to_tac.h"
 #include "errors.h"
 #include "passes/abi_selection.h"
 #include "passes/inline_string.h"
+#include "passes/keep_loops.h"
+#include "passes/optimization/cfg.h"
 #include "passes/optimization/optimizer.h"
 #include "passes/optimization/var_visit.h"
 
@@ -30,6 +34,26 @@ constexpr int kCallBytes = 3;
 constexpr int kArgumentByteCost = 2;
 constexpr int kResultByteCost = 4;
 constexpr int kEarlyReturnBytes = 4;
+
+// Everywhere but in a loop, a call is inlined only when that makes the
+// code no larger. In a loop, the 12 cycles of the `JSR` and `RTS` of a
+// call of a very small function are a large share of its time, and
+// they're spent on every pass, so there `-O` spends a few bytes to
+// inline it. A function is very small when its body, optimized, costs at
+// most `kTinyBodyCost` in the units of `inline_cost`. The other three
+// limits are in the model's bytes, `kBytesPerCost` to a unit. A copy in
+// a loop may make the code up to `kLoopSiteBytes` larger than the call
+// it replaces, and such copies add at most `kLoopCallerBytes` to a
+// caller and `kLoopUnitBytes` to a unit.
+//
+// The first two limits just admit a function that reads a 2-byte address
+// from two byte tables, as a drawing loop does for each row of the
+// screen. That function costs 10, and a copy of it adds 17 bytes. The
+// budgets hold two such copies in a caller and five in a unit.
+constexpr int kTinyBodyCost = 10;
+constexpr int kLoopSiteBytes = 18;
+constexpr int kLoopCallerBytes = 48;
+constexpr int kLoopUnitBytes = 96;
 
 struct Shape {
   int width = 0;
@@ -265,6 +289,77 @@ ir::Type_val rename_val(const ir::Type_val& v, const Renames& locals) {
   }
   return v;
 }
+
+// Returns, for each instruction of `fn`, whether it lies in a loop whose
+// passes are worth bytes to a call of `callee` there. The loops are the
+// natural loops of the flow graph. A block that leaves a loop for good,
+// such as the code before a `break` or a `return`, isn't part of that
+// loop, since it runs at most once each time the loop runs. A call on a
+// rare path that goes on round the loop counts the same as one on every
+// pass, since the compiler has no estimate of how often a path is taken.
+//
+// The innermost loop around the call makes no call of another
+// function, other than a status builtin, which is one instruction. A
+// pass of a loop that does spends the time of that callee's body as
+// well, and the 12 cycles of a `JSR` and `RTS` saved are a small share
+// of it. A loop that holds a `[[c6502::keep]]` loop, or is one, is left
+// out, with every loop inside it. The `keep` attribute marks such a
+// loop's time as its purpose, as a delay or a sound's period, so making
+// its passes faster buys nothing worth a byte.
+std::vector<bool> in_loops(const ir::Function& fn, std::string_view callee) {
+  std::vector<bool> out(fn.instructions.size(), false);
+  const tac_cfg::Cfg cfg = tac_cfg::build_cfg(fn);
+  const auto loops = tac_cfg::natural_loops(cfg);
+  if (loops.empty()) {
+    return out;
+  }
+  const auto block_has = [&](std::int64_t b, const auto& test) {
+    const auto& instrs = cfg.blocks.at(static_cast<int>(b)).instructions;
+    return std::any_of(instrs.begin(), instrs.end(), test);
+  };
+  const auto keep_label = [](const ir::Type_instruction& i) {
+    const auto* label = std::get_if<ir::Label>(&i);
+    return label != nullptr && keep_loops::anchor_loop(label->name).has_value();
+  };
+  const auto other_call = [&](const ir::Type_instruction& i) {
+    const auto* call = std::get_if<ir::FunctionCall>(&i);
+    return std::holds_alternative<ir::IndirectCall>(i) ||
+           (call != nullptr && call->name != callee && !builtin_functions::is_status_builtin(call->name));
+  };
+  PyIntSet timed;
+  std::vector<bool> calls(loops.size(), false);
+  for (std::size_t k = 0; k < loops.size(); ++k) {
+    const auto& blocks = loops[k].second.sorted();
+    if (std::any_of(blocks.begin(), blocks.end(), [&](std::int64_t b) { return block_has(b, keep_label); })) {
+      for (const std::int64_t b : blocks) {
+        timed.add(b);
+      }
+    }
+    calls[k] = std::any_of(blocks.begin(), blocks.end(), [&](std::int64_t b) { return block_has(b, other_call); });
+  }
+  std::size_t idx = 0;
+  for (const int bid : cfg.block_order) {
+    std::optional<std::size_t> innermost;
+    for (std::size_t k = 0; k < loops.size(); ++k) {
+      const PyIntSet& body = loops[k].second;
+      if (body.contains(bid) && (!innermost || body.size() < loops[*innermost].second.size())) {
+        innermost = k;
+      }
+    }
+    const bool counts = innermost && !calls[*innermost] && !timed.contains(bid);
+    for (std::size_t n = cfg.blocks.at(bid).instructions.size(); n > 0; --n) {
+      out[idx++] = counts;
+    }
+  }
+  return out;
+}
+
+// A call in a loop (`in_loops`), by its place among a callee's calls and
+// the function it's in.
+struct LoopSite {
+  std::size_t site = 0;
+  std::string caller;
+};
 
 class Inliner {
  public:
@@ -530,9 +625,13 @@ class Inliner {
     return decl == nullptr || !abi_selection::has_register_local(*decl);
   }
 
+  // Inlines every call of `name` when that pays, or else the calls that
+  // `loop_sites` chooses. Returns whether no call is left, so that the
+  // caller can drop the function.
   bool inline_all(const std::string& name) {
     const ir::Function callee = functions_.at(name);
     std::vector<std::vector<Known>> sites;
+    std::vector<LoopSite> looped;
     int tails = 0;
     bool ok = true;
     for (const auto& [cname, caller] : functions_) {
@@ -541,6 +640,7 @@ class Inliner {
       }
       const Instrs& body = caller.instructions;
       const std::map<std::string, std::string, std::less<>> addresses = address_values(caller);
+      std::vector<bool> loops;
       for (std::size_t idx = 0; idx < body.size(); ++idx) {
         const auto* call = std::get_if<ir::FunctionCall>(&body[idx]);
         if (call == nullptr || call->name != name) {
@@ -557,6 +657,12 @@ class Inliner {
           }
           known.push_back(std::move(k));
         }
+        if (loops.empty()) {
+          loops = in_loops(caller, name);
+        }
+        if (loops[idx]) {
+          looped.push_back(LoopSite{.site = sites.size(), .caller = cname});
+        }
         sites.push_back(std::move(known));
         const ir::Type_instruction* nxt = idx + 1 < body.size() ? &body[idx + 1] : nullptr;
         if (returns_result(*call, nxt)) {
@@ -570,9 +676,14 @@ class Inliner {
     if (sites.empty() || !ok) {
       return false;
     }
+    std::vector<bool> chosen(sites.size(), true);
     if (!pays(callee, sites, tails)) {
-      return false;
+      chosen = loop_sites(callee, sites, looped);
+      if (std::none_of(chosen.begin(), chosen.end(), [](bool c) { return c; })) {
+        return false;
+      }
     }
+    std::size_t site = 0;
     for (auto& [cname, caller] : functions_) {
       if (cname == name) {
         continue;
@@ -592,7 +703,7 @@ class Inliner {
         const auto& ins = body[idx];
         ++idx;
         const auto* call = std::get_if<ir::FunctionCall>(&ins);
-        if (call == nullptr || call->name != name) {
+        if (call == nullptr || call->name != name || !chosen[site++]) {
           out.push_back(ins);
           continue;
         }
@@ -611,7 +722,7 @@ class Inliner {
       caller.instructions = std::move(out);
       changed_ = true;
     }
-    return true;
+    return std::all_of(chosen.begin(), chosen.end(), [](bool c) { return c; });
   }
 
   // Returns each name in `fn` defined once, by a `GetAddress` of an
@@ -634,16 +745,22 @@ class Inliner {
     return out;
   }
 
-  bool pays(const ir::Function& callee, const std::vector<std::vector<Known>>& calls, int tails) {
-    const long long sites = static_cast<long long>(calls.size());
+  // Returns the model's bytes of a call of `callee`, the `JSR` and the
+  // moves of its arguments and result.
+  long long call_bytes(const ir::Function& callee) const {
     const auto& ftype = std::get<c99::FunType>(symbols_.at(callee.name).type);
     long long arg_bytes = 0;
     for (const auto& t : ftype.params) {
       arg_bytes += shape_of(t)->width;
     }
     const auto ret = shape_of(*ftype.ret);
-    const long long call =
-        kCallBytes + kArgumentByteCost * arg_bytes + kResultByteCost * (ret ? ret->width : 0);
+    return kCallBytes + kArgumentByteCost * arg_bytes + kResultByteCost * (ret ? ret->width : 0);
+  }
+
+  // Returns the number of `Ret`s in `callee` before its last instruction.
+  // A copy that doesn't replace a tail call turns each into a jump to its
+  // end.
+  static long long early_returns(const ir::Function& callee) {
     long long early = 0;
     for (std::size_t idx = 0; idx < callee.instructions.size(); ++idx) {
       if (std::holds_alternative<ir::Ret>(callee.instructions[idx]) &&
@@ -651,6 +768,13 @@ class Inliner {
         ++early;
       }
     }
+    return early;
+  }
+
+  bool pays(const ir::Function& callee, const std::vector<std::vector<Known>>& calls, int tails) {
+    const long long sites = static_cast<long long>(calls.size());
+    const long long call = call_bytes(callee);
+    const long long early = early_returns(callee);
     long long added = static_cast<long long>(kEarlyReturnBytes) * early * (sites - tails);
     if (sites > 1) {
       // Inlining puts a copy of the body at every call and drops the
@@ -679,6 +803,90 @@ class Inliner {
       added += kBytesPerCost * (copies - body);
     }
     return added <= sites * call + 1;
+  }
+
+  // Returns whether `fn` calls nothing and has no loop, so that a call
+  // of it runs each of its instructions at most once, and the 12 cycles
+  // of the `JSR` and `RTS` are a large share of its time. A function
+  // that calls another, or loops, as a delay does, takes many times
+  // that, and its call costs little of its time.
+  static bool straight_leaf(const ir::Function& fn) {
+    const bool calls = std::any_of(fn.instructions.begin(), fn.instructions.end(), [](const auto& i) {
+      return std::holds_alternative<ir::FunctionCall>(i) || std::holds_alternative<ir::IndirectCall>(i);
+    });
+    if (calls) {
+      return false;
+    }
+    // Look for an edge that goes back in the reverse postorder, which
+    // every cycle has. `natural_loops` leaves out a loop that a `goto`
+    // enters in the middle.
+    const tac_cfg::Cfg cfg = tac_cfg::build_cfg(fn);
+    std::set<int> seen;
+    for (const int b : tac_cfg::reverse_postorder(cfg)) {
+      seen.insert(b);
+      const std::vector<int>& next = cfg.blocks.at(b).successors;
+      if (std::any_of(next.begin(), next.end(), [&](int s) { return seen.contains(s); })) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // Returns which of `calls` to inline when inlining them all doesn't
+  // pay: the calls in `looped` of a very small `callee`, each of whose
+  // copies costs at most `kLoopSiteBytes` more than its call, as many as
+  // the budgets of their callers and of the unit allow, in the order of
+  // `looped`. When every call is chosen the callee's body goes, and its
+  // bytes are taken off what the copies spent. A call in a loop is
+  // never a tail call, since the block of its `Ret` leaves the loop.
+  //
+  // The callee takes at least one parameter. A copy reads each argument
+  // where the caller holds it, so it also saves the moves into the
+  // callee's slots and out of them, and it can be specialized to a
+  // known argument. A copy of a function with no parameters saves little
+  // more than the `JSR` and `RTS`, which isn't worth the bytes it adds.
+  std::vector<bool> loop_sites(const ir::Function& callee, const std::vector<std::vector<Known>>& calls,
+                               const std::vector<LoopSite>& looped) {
+    std::vector<bool> chosen(calls.size(), false);
+    if (looped.empty() || callee.params.empty() || !straight_leaf(callee)) {
+      return chosen;
+    }
+    const int body = optimized_cost(callee, {});
+    if (body > kTinyBodyCost) {
+      return chosen;
+    }
+    const long long call = call_bytes(callee);
+    const long long early = kEarlyReturnBytes * early_returns(callee);
+    std::vector<std::pair<std::vector<Known>, int>> costs;
+    long long total = 0;
+    for (const LoopSite& s : looped) {
+      const std::vector<Known>& known = calls[s.site];
+      int cost = body;
+      if (std::any_of(known.begin(), known.end(), [](const Known& k) { return k.constant || k.address_of; })) {
+        const auto seen = std::find_if(costs.begin(), costs.end(),
+                                       [&](const auto& e) { return e.first == known; });
+        cost = seen != costs.end() ? seen->second : optimized_cost(callee, known);
+        if (seen == costs.end()) {
+          costs.emplace_back(known, cost);
+        }
+      }
+      const long long grow = kBytesPerCost * cost + early - call;
+      if (grow > kLoopSiteBytes) {
+        continue;
+      }
+      long long& spent = loop_bytes_by_caller_[s.caller];
+      if (spent + grow > kLoopCallerBytes || total + grow > loop_bytes_left_) {
+        continue;
+      }
+      spent += grow;
+      total += grow;
+      chosen[s.site] = true;
+    }
+    if (std::all_of(chosen.begin(), chosen.end(), [](bool c) { return c; })) {
+      total -= kBytesPerCost * body;
+    }
+    loop_bytes_left_ -= std::max(total, 0LL);
+    return chosen;
   }
 
   // Returns the cost of the callee's body once optimized, with each
@@ -815,6 +1023,10 @@ class Inliner {
   OrderedMap<std::string, ir::Function> functions_;
   std::set<std::string, std::less<>> labels_;
   int copies_ = 0;
+  // The bytes that copies in loops may still add to the unit, and that
+  // they have added to each caller (`loop_sites`).
+  long long loop_bytes_left_ = kLoopUnitBytes;
+  std::map<std::string, long long, std::less<>> loop_bytes_by_caller_;
   long long next_at_ = 0;
   long long next_temp_ = 0;
   bool changed_ = false;

@@ -156,6 +156,52 @@ TEST_CASE("linker: parameters go below a full pool") {
   CHECK(linked.result == 1);
 }
 
+// The first unit, compiled without the second's zero-page arrays, keeps
+// `inner`'s pointer `p` in its local pool and stores through it with
+// `STA (p),Y`. In the program, the arrays leave 9 bytes of zero page,
+// where `outer`'s pool of 6 bytes and `inner`'s of 4 don't both fit.
+// In the call graph's order, `outer` would take zero page and `inner`'s
+// pool would go out of it, and assembling the unit again for the program
+// would fail at the `STA (p),Y`. `outer`'s bytes are only read and written,
+// which an absolute address does as well, so its pool is the one to
+// leave zero page.
+TEST_CASE("linker: a local pool that holds a pointer keeps zero page") {
+  const std::string a = R"c(
+    #include <stdint.h>
+    uint8_t rows[4][8];
+    uint8_t *const ROWS[4] = {rows[0], rows[1], rows[2], rows[3]};
+    volatile uint8_t sink;
+    void inner(uint8_t r, uint8_t x, uint8_t v) {
+        uint8_t *p = ROWS[r & 3];
+        for (uint8_t k = 0; k < 8; k++) {
+            p[(uint8_t)(x + k) & 7] = v;
+            sink = k;
+        }
+    }
+    uint8_t outer(uint8_t seed) {
+        uint8_t a = seed, b = seed + 1, c = seed + 2, d = seed + 3;
+        uint8_t e = seed + 4, f = seed + 5, g = seed + 6, h = seed + 7;
+        inner(a, b, c);
+        inner(d, e, f);
+        return a + b + c + d + e + f + g + h + rows[0][1] + rows[3][4];
+    }
+    int main(void) { return outer(sink); }
+  )c";
+  const std::string b =
+      "#include <stdint.h>\n"
+      "uint8_t busy_lo [[c6502::zeropage(0x26)]][0x5A];\n"
+      "uint8_t busy_hi [[c6502::zeropage(0x80)]][0x77];\n";
+  const Linked linked = link_units({a, b});
+  CHECK(search(R"(STA\s+\(__local_inner__\w+\),Y)", linked.text));
+  for (const auto& [name, addr] : linked.equs) {
+    INFO(name);
+    if (name.rfind("__local_inner__", 0) == 0) CHECK(addr < 0x100);
+    if (name.rfind("__local_outer__", 0) == 0) CHECK(addr >= 0x100);
+  }
+  // 0 + 1 + ... + 7, then rows[0], all 2, and rows[3], all 5.
+  CHECK(linked.result == 28 + 2 + 5);
+}
+
 // `f1` and `f2` read through their pointer parameters alike. In their
 // unit, neither calls the other, so their parameter slots share
 // `$80`-`$81`, and the reads are the same instructions, `LDA ($80),Y`.

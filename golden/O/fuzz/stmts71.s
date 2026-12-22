@@ -66,8 +66,6 @@ __local_mix__2	EQU	$9A
 ; item f8 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
-; item main@run4 section=.text local=true zero=false
-; item main@run3 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item g3 section=.data local=false zero=false
 ; item ga6 section=.data local=false zero=false
@@ -466,7 +464,9 @@ main:
    ASL
    ASL
    TAX
-   JSR   main@run3
+   LDA   ga6,X
+   STA   __zpabi_mix__v_1
+   LDA   ga6+1,X
    STA   __local_main__6
    LDA   ga6+2,X
    STA   __local_main__5
@@ -514,7 +514,9 @@ main:
    LDA   __local_main__2
    STA   ga6+5,X
    LDA   __local_main__1
-   JSR   main@run4
+   STA   ga6+6,X
+   LDA   __zpabi_mix__v_1
+   STA   ga6+7,X
    LDA   #$FF
    EOR   __local_main__7
    STA   z4
@@ -531,7 +533,9 @@ main:
    JMP   .if_end@7
 .lb_skip@1:
 .main@jthread@0:
-   JSR   main@run3
+   LDA   ga6,X
+   STA   __zpabi_mix__v_1
+   LDA   ga6+1,X
    STA   __local_main__6
    LDA   ga6+2,X
    STA   __local_main__5
@@ -579,7 +583,9 @@ main:
    LDA   __local_main__2
    STA   ga6+5,X
    LDA   __local_main__1
-   JSR   main@run4
+   STA   ga6+6,X
+   LDA   __zpabi_mix__v_1
+   STA   ga6+7,X
    LDA   gs7+1
    STA   __local_main__1
    LDA   gs7+2
@@ -624,22 +630,6 @@ main:
    AND   #$7F
    TAX
    LDA   acc
-   RTS
-
-main@run4:
-   SUBROUTINE
-
-   STA   ga6+6,X
-   LDA   __zpabi_mix__v_1
-   STA   ga6+7,X
-   RTS
-
-main@run3:
-   SUBROUTINE
-
-   LDA   ga6,X
-   STA   __zpabi_mix__v_1
-   LDA   ga6+1,X
    RTS
 
 acc:

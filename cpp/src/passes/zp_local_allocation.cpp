@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <deque>
+#include <initializer_list>
 #include <map>
 #include <optional>
 #include <set>
@@ -327,78 +328,121 @@ LocalPools allocate_function_locals(const tac::Program& prog, const Abi& abi,
   const ReachSets reach = reach_sets(prog);
   const CallGraph callers_of = zp_local_allocation::invert(callgraph);
 
-  LocalPools local_pools;
-  for (const auto& fn : order) {
-    const Int* wanted = local_bytes.find(fn);
-    const Int size = wanted == nullptr ? 0 : *wanted;
-    if (size == 0) {
-      local_pools.insert_or_assign(fn, {});
-      continue;
+  CallGraph descendants_of;
+  for (const auto& [fn, ancestors] : ancestors_of) {
+    for (const auto& anc : ancestors) {
+      descendants_of[anc].insert(fn);
     }
-    std::set<Int> forbidden = options.reserved;
-    if (const auto it = ancestors_of.find(fn); it != ancestors_of.end()) {
-      for (const auto& anc : it->second) {
-        if (const auto* pool = local_pools.find(anc)) {
-          forbidden.insert(pool->begin(), pool->end());
+  }
+
+  // Gives each function of `in_order` its pool. A function keeps clear
+  // of the pools already given to the functions that call it, directly
+  // or not, and to those it calls. Neither set holds the other members of
+  // its own cycle of calls. In the call graph's order a function comes
+  // before every other function it calls, so the functions it calls have
+  // no pools yet, and the second set matters only for the order below.
+  const auto allocate = [&](const std::vector<std::string>& in_order) {
+    LocalPools local_pools;
+    for (const auto& fn : in_order) {
+      const Int* wanted = local_bytes.find(fn);
+      const Int size = wanted == nullptr ? 0 : *wanted;
+      if (size == 0) {
+        local_pools.insert_or_assign(fn, {});
+        continue;
+      }
+      std::set<Int> forbidden = options.reserved;
+      for (const CallGraph* related : std::initializer_list<const CallGraph*>{&ancestors_of, &descendants_of}) {
+        if (const auto it = related->find(fn); it != related->end()) {
+          for (const auto& other : it->second) {
+            if (const auto* pool = local_pools.find(other)) {
+              forbidden.insert(pool->begin(), pool->end());
+            }
+          }
         }
       }
-    }
-    for (const auto& other :
-         coexisting_zp_functions(fn, callgraph, callers_of, extern_callees, abi)) {
-      if (const auto it = zp_param_addrs.find(other); it != zp_param_addrs.end()) {
+      for (const auto& other :
+           coexisting_zp_functions(fn, callgraph, callers_of, extern_callees, abi)) {
+        if (const auto it = zp_param_addrs.find(other); it != zp_param_addrs.end()) {
+          forbidden.insert(it->second.begin(), it->second.end());
+        }
+      }
+      if (const auto it = zp_param_addrs.find(fn); it != zp_param_addrs.end()) {
         forbidden.insert(it->second.begin(), it->second.end());
       }
-    }
-    if (const auto it = zp_param_addrs.find(fn); it != zp_param_addrs.end()) {
-      forbidden.insert(it->second.begin(), it->second.end());
-    }
-    for (const std::size_t s : share_conflicts(fn, options.shares, reach)) {
-      for (const auto& sym : options.shares[s].slots()) {
-        if (const auto it = slot_addr.find(sym); it != slot_addr.end()) {
-          forbidden.insert(it->second);
-        }
-      }
-    }
-    if (options.apart) {
-      for (const auto& [other, pool] : local_pools) {
-        if (options.apart(fn, other)) forbidden.insert(pool.begin(), pool.end());
-      }
-      for (const auto& [other, addrs] : zp_param_addrs) {
-        if (options.apart(fn, other)) forbidden.insert(addrs.begin(), addrs.end());
-      }
-      for (std::size_t s = 0; s < options.shares.size(); ++s) {
-        const NameSet fns = options.shares[s].functions();
-        if (std::none_of(fns.begin(), fns.end(),
-                         [&](const std::string& f) { return options.apart(fn, f); })) {
-          continue;
-        }
+      for (const std::size_t s : share_conflicts(fn, options.shares, reach)) {
         for (const auto& sym : options.shares[s].slots()) {
           if (const auto it = slot_addr.find(sym); it != slot_addr.end()) {
             forbidden.insert(it->second);
           }
         }
       }
-    }
+      if (options.apart) {
+        for (const auto& [other, pool] : local_pools) {
+          if (options.apart(fn, other)) forbidden.insert(pool.begin(), pool.end());
+        }
+        for (const auto& [other, addrs] : zp_param_addrs) {
+          if (options.apart(fn, other)) forbidden.insert(addrs.begin(), addrs.end());
+        }
+        for (std::size_t s = 0; s < options.shares.size(); ++s) {
+          const NameSet fns = options.shares[s].functions();
+          if (std::none_of(fns.begin(), fns.end(),
+                           [&](const std::string& f) { return options.apart(fn, f); })) {
+            continue;
+          }
+          for (const auto& sym : options.shares[s].slots()) {
+            if (const auto it = slot_addr.find(sym); it != slot_addr.end()) {
+              forbidden.insert(it->second);
+            }
+          }
+        }
+      }
 
-    std::optional<std::vector<Int>> addrs = find_free_range(forbidden, size, zp_start, zp_end);
-    if (!addrs && options.fallback) {
-      addrs = find_free_range(forbidden, size, options.fallback->start, options.fallback->stop);
+      std::optional<std::vector<Int>> addrs = find_free_range(forbidden, size, zp_start, zp_end);
+      if (!addrs && options.fallback) {
+        addrs = find_free_range(forbidden, size, options.fallback->start, options.fallback->stop);
+      }
+      if (!addrs) {
+        addrs = find_free_range(forbidden, size, options.spill_start, options.spill_end);
+      }
+      if (!addrs) {
+        throw CompileError(
+            "ZpLocalAllocationError",
+            "can't allocate " + pyrepr::integer(size) + "-byte local pool for function `" + fn +
+                "`: no contiguous gap in either ZP ($" + pyrepr::hex(zp_start, 2) + "-$" +
+                pyrepr::hex(zp_end - 1, 2) + ") or spill region ($" +
+                pyrepr::hex(options.spill_start, 4) + "-$" + pyrepr::hex(options.spill_end - 1, 4) +
+                ") avoids the " + std::to_string(forbidden.size()) + " forbidden bytes");
+      }
+      local_pools.insert_or_assign(fn, std::move(*addrs));
     }
-    if (!addrs) {
-      addrs = find_free_range(forbidden, size, options.spill_start, options.spill_end);
-    }
-    if (!addrs) {
-      throw CompileError(
-          "ZpLocalAllocationError",
-          "can't allocate " + pyrepr::integer(size) + "-byte local pool for function `" + fn +
-              "`: no contiguous gap in either ZP ($" + pyrepr::hex(zp_start, 2) + "-$" +
-              pyrepr::hex(zp_end - 1, 2) + ") or spill region ($" +
-              pyrepr::hex(options.spill_start, 4) + "-$" + pyrepr::hex(options.spill_end - 1, 4) +
-              ") avoids the " + std::to_string(forbidden.size()) + " forbidden bytes");
-    }
-    local_pools.insert_or_assign(fn, std::move(*addrs));
+    return local_pools;
+  };
+
+  // Returns how many of the pools in `options.pointer_pools` `pools`
+  // puts out of zero page.
+  const auto spilled_pointers = [&](const LocalPools& pools) {
+    return std::count_if(pools.begin(), pools.end(), [&](const auto& e) {
+      return options.pointer_pools.contains(e.first) && !e.second.empty() && e.second.front() > 0xFF;
+    });
+  };
+  LocalPools local_pools = allocate(order);
+  if (spilled_pointers(local_pools) == 0) {
+    return local_pools;
   }
-  return local_pools;
+  // A pool that holds a pointer can't leave zero page, where a pool
+  // whose bytes are only read and written can, with its accesses made
+  // absolute. So the pointers' pools go first, and the others take
+  // what's left.
+  std::vector<std::string> pointers_first;
+  for (const bool pointer : {true, false}) {
+    for (const auto& fn : order) {
+      if (options.pointer_pools.contains(fn) == pointer) {
+        pointers_first.push_back(fn);
+      }
+    }
+  }
+  LocalPools again = allocate(pointers_first);
+  return spilled_pointers(again) < spilled_pointers(local_pools) ? again : local_pools;
 }
 
 OrderedMap<std::string, Int> build_local_slot_symbols(

@@ -436,6 +436,12 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   options.reserved = zp_bytes;
   for (Int b : runtime_bytes(layout)) options.reserved.insert(b);
   options.shares = merged.shares;
+  for (const FunctionMeta& d : merged.defs) {
+    if (std::any_of(d.locals.begin(), d.locals.end(),
+                    [&](const std::string& l) { return pointers.contains(l); })) {
+      options.pointer_pools.insert(d.name);
+    }
+  }
   const OrderedMap<std::string, link_script::Residence> residences =
       script ? item_residences(*script, objects, metas) : OrderedMap<std::string, link_script::Residence>{};
   if (!residences.empty()) {

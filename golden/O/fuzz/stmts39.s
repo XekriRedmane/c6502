@@ -56,10 +56,9 @@ __local_mix__2	EQU	$95
 ; item fin2 section=.text local=false zero=false
 ; item f9 section=.text local=false zero=false
 ; item f16 section=.text local=false zero=false
-; item f16@run4 section=.text local=true zero=false
 ; item f16@run1 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run5 section=.text local=true zero=false
+; item main@run4 section=.text local=true zero=false
 ; item acc section=.bss local=false zero=true
 ; item ga5 section=.data local=false zero=false
 ; item gs6 section=.data local=false zero=false
@@ -295,9 +294,11 @@ f16:
    LDA   __local_f16__0
    LDY   #$00
    STA   (gp7),Y
-   JSR   f16@run4
+   LDA   #>__local_f16__l19
+   STA   __zpabi_f9__pp13_1
+   LDA   #<__local_f16__l19
+   STA   __zpabi_f9__pp13_0
    LDX   #$2A
-   LDY   #$00
    LDA   #$FE
    JSR   f9
    JSR   f16@run1
@@ -328,7 +329,10 @@ f16:
    STA   HARGS+1
    JSR   mul8
    LDY   HARGS+2
-   JSR   f16@run4
+   LDA   #>__local_f16__l19
+   STA   __zpabi_f9__pp13_1
+   LDA   #<__local_f16__l19
+   STA   __zpabi_f9__pp13_0
    PLA
    LDX   __local_f16__2
    JSR   f9
@@ -377,15 +381,6 @@ f16:
    LDX   __local_f16__4
    JMP   .loop@6_continue
 
-f16@run4:
-   SUBROUTINE
-
-   LDA   #>__local_f16__l19
-   STA   __zpabi_f9__pp13_1
-   LDA   #<__local_f16__l19
-   STA   __zpabi_f9__pp13_0
-   RTS
-
 f16@run1:
    SUBROUTINE
 
@@ -411,7 +406,7 @@ main:
    BNE   .cond_end@10
    LDY   z3
 .cond_end@10:
-   JSR   main@run5
+   JSR   main@run4
    LDA   gs6+1
    JSR   f9
    STA   __local_main__l23
@@ -514,7 +509,7 @@ main:
    LDX   __local_main__l21
    LDA   __local_main__4
    LDY   ga5+1
-   JSR   main@run5
+   JSR   main@run4
    PLA
    JSR   f9
    STA   __local_main__l21
@@ -541,7 +536,7 @@ main:
    STA   (gp8),Y
    JMP   .if_end@11
 
-main@run5:
+main@run4:
    SUBROUTINE
 
    LDA   #>__local_main__l23

@@ -1,5 +1,7 @@
+#include <cstddef>
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "compile_case.h"
@@ -72,6 +74,31 @@ const std::vector<ReturnCase> kCases = {
         }
     )c",
      1 + 3 + 6 + 10},
+    // A very small function whose calls in loops are inlined and whose
+    // calls outside them stay, so that the program runs both the copies
+    // and the function.
+    {"tiny_in_loops", R"c(
+        #include <stdint.h>
+        uint8_t screen[4][8];
+        uint8_t LO[4];
+        uint8_t HI[4];
+        static uint8_t *row_at(uint8_t s) { return (uint8_t *)(LO[s] | HI[s] << 8); }
+        void fill(uint8_t v) {
+            for (uint8_t s = 0; s < 4; s++) row_at(s)[s] = v + s;
+        }
+        void put(uint8_t s, uint8_t x, uint8_t v) { row_at(s)[x] = v; }
+        uint8_t get(uint8_t s, uint8_t x) { return row_at(s)[x]; }
+        int main(void) {
+            for (uint8_t s = 0; s < 4; s++) {
+                LO[s] = (uint8_t)(uintptr_t)screen[s];
+                HI[s] = (uint8_t)((uintptr_t)screen[s] >> 8);
+            }
+            fill(10);
+            put(2, 7, 99);
+            return screen[0][0] + screen[1][1] + screen[3][3] + get(2, 7) * 100;
+        }
+    )c",
+     10 + 11 + 13 + 9900},
     // Volatile reads in the body happen once per call.
     {"volatile", R"c(
         volatile unsigned char port;
@@ -235,6 +262,169 @@ TEST_CASE("inline_functions: a local's address as an argument") {
     }
   )c");
   CHECK(a == b);
+}
+
+// `row_at` is a very small leaf, as Ultima I's hgr1_row is. Its body
+// costs 10 units, and a copy grows the code by 17 of the model's bytes
+// over its call, so inlining every call of it doesn't pay.
+const char* const kRowAt = R"c(
+    #include <stdint.h>
+    extern const uint8_t LO[192];
+    extern const uint8_t HI[192];
+    static uint8_t *row_at(uint8_t s) { return (uint8_t *)(LO[s] | HI[s] << 8); }
+)c";
+
+// Returns how many times `fn` of `asm_text` calls `callee`.
+std::size_t calls_in(const std::string& asm_text, std::string_view fn, std::string_view callee) {
+  std::size_t n = 0;
+  for (const std::string& line : function_body(asm_text, fn)) {
+    n += line == "JSR " + std::string(callee) ? 1 : 0;
+  }
+  return n;
+}
+
+TEST_CASE("inline_functions: a very small function's calls in loops are inlined") {
+  const std::string looped = codegen(std::string(kRowAt) + R"c(
+    void fill(uint8_t v) { for (uint8_t s = 0; s < 192; s++) *row_at(s) = v; }
+    void flip(void) { for (uint8_t s = 0; s < 192; s++) *row_at(s) ^= 0x7F; }
+  )c", true);
+  CHECK_FALSE(search(R"(JSR\s+row_at\b)", looped));
+  CHECK_FALSE(search(R"((^|\n)row_at:)", looped));
+
+  // The same calls outside a loop are judged by bytes alone, and stay.
+  const std::string straight = codegen(std::string(kRowAt) + R"c(
+    void put(uint8_t s, uint8_t v) { *row_at(s) = v; }
+    void toggle(uint8_t s) { *row_at(s) ^= 0x7F; }
+  )c", true);
+  CHECK(calls_in(straight, "put", "row_at") == 1);
+  CHECK(calls_in(straight, "toggle", "row_at") == 1);
+
+  // With both, only the call in the loop is inlined, and the function
+  // stays for the others.
+  const std::string mixed = codegen(std::string(kRowAt) + R"c(
+    void fill(uint8_t v) { for (uint8_t s = 0; s < 192; s++) *row_at(s) = v; }
+    void put(uint8_t s, uint8_t v) { *row_at(s) = v; }
+    void toggle(uint8_t s) { *row_at(s) ^= 0x7F; }
+  )c", true);
+  CHECK(calls_in(mixed, "fill", "row_at") == 0);
+  CHECK(calls_in(mixed, "put", "row_at") == 1);
+  CHECK(calls_in(mixed, "toggle", "row_at") == 1);
+}
+
+// `row_at2` costs 11 units, one more than `kTinyBodyCost`, and its calls
+// in loops stay. Its second argument makes the call 2 bytes larger, so
+// a copy would add 18 bytes, which `kLoopSiteBytes` allows, and only the
+// body's size keeps the calls.
+TEST_CASE("inline_functions: a function just over the size limit stays a call in a loop") {
+  const std::string src = R"c(
+    #include <stdint.h>
+    extern const uint8_t LO[192];
+    extern const uint8_t HI[192];
+    static uint8_t *row_at2(uint8_t s, uint8_t k) { return (uint8_t *)((LO[s] ^ k) | HI[s] << 8); }
+    void fill(uint8_t v, uint8_t k) { for (uint8_t s = 0; s < 192; s++) *row_at2(s, k) = v; }
+    void flip(uint8_t k) { for (uint8_t s = 0; s < 192; s++) *row_at2(s, k) ^= 0x7F; }
+  )c";
+  const std::string text = codegen(src, true);
+  CHECK(calls_in(text, "fill", "row_at2") == 1);
+  CHECK(calls_in(text, "flip", "row_at2") == 1);
+}
+
+// A loop that calls another function each pass spends that function's
+// time as well, and a loop that holds a `keep` loop is timed on purpose,
+// so `in_loops` counts neither.
+TEST_CASE("inline_functions: a loop that calls another function, or holds a keep loop, keeps the call") {
+  const std::string calling = codegen(std::string(kRowAt) + R"c(
+    void tick(void);
+    void fill(uint8_t v) { for (uint8_t s = 0; s < 192; s++) { *row_at(s) = v; tick(); } }
+    void flip(void) { for (uint8_t s = 0; s < 192; s++) { *row_at(s) ^= 0x7F; tick(); } }
+  )c", true);
+  CHECK(calls_in(calling, "fill", "row_at") == 1);
+  CHECK(calls_in(calling, "flip", "row_at") == 1);
+  const std::string timed = codegen(std::string(kRowAt) + R"c(
+    void fill(uint8_t v) {
+        for (uint8_t s = 0; s < 192; s++) {
+            [[c6502::keep]] for (uint8_t d = 40; --d;) {
+            }
+            *row_at(s) = v;
+        }
+    }
+    void flip(void) {
+        for (uint8_t s = 0; s < 192; s++) {
+            [[c6502::keep]] for (uint8_t d = 40; --d;) {
+            }
+            *row_at(s) ^= 0x7F;
+        }
+    }
+  )c", true);
+  CHECK(calls_in(timed, "fill", "row_at") == 1);
+  CHECK(calls_in(timed, "flip", "row_at") == 1);
+}
+
+// `step` costs less than `row_at`, but it takes no parameter, so a copy
+// has no argument moves to save, and its calls in loops stay.
+TEST_CASE("inline_functions: a very small function with no parameters stays a call in a loop") {
+  const std::string text = codegen(R"c(
+    #include <stdint.h>
+    uint8_t sa, sb;
+    uint8_t out[64];
+    static uint8_t step(void) {
+        uint8_t a = sa + 9 + sb;
+        sb = sa;
+        sa = a;
+        return a;
+    }
+    void fill(void) { for (uint8_t s = 0; s < 64; s++) out[s] = step(); }
+    void mix(void) { for (uint8_t s = 0; s < 64; s++) out[s] ^= step(); }
+    uint8_t one(void) { return step(); }
+  )c", true);
+  CHECK(calls_in(text, "fill", "step") == 1);
+  CHECK(calls_in(text, "mix", "step") == 1);
+}
+
+// `spin` loops, but its first `goto` enters the loop in the middle, so
+// the loop has no single header and isn't a natural loop.
+TEST_CASE("inline_functions: a very small function with a goto loop stays a call in a loop") {
+  const std::string text = codegen(R"c(
+    #include <stdint.h>
+    extern uint8_t out[64];
+    static uint8_t spin(uint8_t n) {
+        if (n & 1) goto in;
+    top:
+        n--;
+    in:
+        n--;
+        if (n & 6) goto top;
+        return n;
+    }
+    void fill(void) { for (uint8_t s = 0; s < 64; s++) out[s] = spin(s); }
+    void mix(void) { for (uint8_t s = 0; s < 64; s++) out[s] ^= spin(s); }
+  )c", true);
+  CHECK(calls_in(text, "fill", "spin") == 1);
+  CHECK(calls_in(text, "mix", "spin") == 1);
+}
+
+// At 17 bytes a copy, a caller takes two copies within its 48 bytes
+// (`kLoopCallerBytes`) and keeps its third call, and a unit takes five
+// within its 96 (`kLoopUnitBytes`) and keeps its sixth.
+TEST_CASE("inline_functions: the bytes that copies in loops add are bounded") {
+  const std::string caller = codegen(std::string(kRowAt) + R"c(
+    void three(uint8_t v) {
+        for (uint8_t s = 0; s < 64; s++) *row_at(s) = v;
+        for (uint8_t s = 64; s < 128; s++) *row_at(s) ^= v;
+        for (uint8_t s = 128; s < 192; s++) *row_at(s) |= v;
+    }
+  )c", true);
+  CHECK(calls_in(caller, "three", "row_at") == 1);
+  std::string six = kRowAt;
+  for (int k = 0; k < 6; ++k) {
+    six += cat("void f", k, "(uint8_t v) { for (uint8_t s = 0; s < 192; s++) *row_at(s) ^= v + ", k, "; }\n");
+  }
+  const std::string unit = codegen(six, true);
+  std::size_t calls = 0;
+  for (int k = 0; k < 6; ++k) {
+    calls += calls_in(unit, cat("f", k), "row_at");
+  }
+  CHECK(calls == 1);
 }
 
 }  // namespace

@@ -46,9 +46,13 @@
 // function with a soft-stack frame is left alone, and so is a run
 // inside a loop of at most 64 bytes, where the call's 12 cycles a pass
 // would be a large share of the loop's time. In Zork's interpreter that
-// rule costs 2 bytes. A `[[c6502::keep]]` loop of any size is left alone
-// too, since the linker keeps its bytes in one page and a run moved out
-// of it would run elsewhere (passes/keep_loops.h).
+// rule costs 2 bytes. Places in longer loops are taken only when the
+// run saves at least a byte for each of them, and otherwise the run
+// is judged at the other places alone, since a run that saves less puts
+// a call costing 12 cycles a pass into each loop for almost nothing. A
+// `[[c6502::keep]]` loop of any size is left alone too, since the
+// linker keeps its bytes in one page and a run moved out of it would
+// run elsewhere (passes/keep_loops.h).
 //
 // A run of `s` bytes at `n` places takes `s + 1 + 3n` bytes in place of
 // `n * s`, and the pass makes the change only when that's smaller,
@@ -74,6 +78,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <limits>
 #include <map>
 #include <optional>
 #include <string>
@@ -143,8 +148,10 @@ bool runnable(const ir::Type_instruction& ins,
   return true;
 }
 
+// Returns the first and last instruction of each loop in `instrs`, from
+// a label to a branch or jump back to it, of at most `max_size` bytes.
 std::vector<std::pair<std::size_t, std::size_t>> loop_spans(
-    const Instructions& instrs) {
+    const Instructions& instrs, long max_size) {
   const LabelMap at(instrs);
   std::vector<std::pair<std::size_t, std::size_t>> spans;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
@@ -167,7 +174,7 @@ std::vector<std::pair<std::size_t, std::size_t>> loop_spans(
         size += sim::instruction_size(instrs[j]);
       }
     }
-    if (size <= kShortLoop) {
+    if (size <= max_size) {
       spans.emplace_back(static_cast<std::size_t>(lab), k);
     }
   }
@@ -203,6 +210,7 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
   std::vector<Place> keys;
   std::vector<std::vector<long>> ids(top.size());
   std::vector<std::vector<long>> sizes(top.size());
+  std::vector<std::vector<bool>> in_loop(top.size());
   std::unordered_map<std::string, long> intern;
   std::vector<bool> id_is_call;
   // Each function's section, numbered, which leads a run's key so that
@@ -226,7 +234,13 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
     }
     ids[fi].assign(instrs.size(), -1);
     sizes[fi].assign(instrs.size(), 0);
-    const auto loops = loop_spans(instrs);
+    const auto loops = loop_spans(instrs, kShortLoop);
+    const auto all_loops = loop_spans(instrs, std::numeric_limits<long>::max());
+    in_loop[fi].assign(instrs.size(), false);
+    for (const auto& [first, last] : all_loops) {
+      std::fill(in_loop[fi].begin() + static_cast<long>(first),
+                in_loop[fi].begin() + static_cast<long>(last) + 1, true);
+    }
     const std::vector<bool> kept = keep_loops::inside(instrs);
     for (std::size_t k = 0; k < instrs.size(); ++k) {
       if (kept[k] || std::any_of(loops.begin(), loops.end(), [&](const auto& span) {
@@ -276,8 +290,7 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
     bool any_repeat = false;
     for (const auto& [seq, starts] : groups) {
       auto places = non_overlapping(starts, length);
-      const long n = static_cast<long>(places.size());
-      if (n < 2) {
+      if (places.size() < 2) {
         continue;
       }
       any_repeat = true;
@@ -287,7 +300,17 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
         s += sizes[fi][j];
       }
       const long ret = id_is_call[static_cast<std::size_t>(seq.back())] ? 0 : 1;
-      const long gain = n * s - (s + ret + 3 * n);
+      const auto gain_of = [&](const std::vector<Place>& at) {
+        const long n = static_cast<long>(at.size());
+        return n < 2 ? 0 : n * s - (s + ret + 3 * n);
+      };
+      const auto looped = std::count_if(places.begin(), places.end(), [&](const Place& p) {
+        return in_loop[p.first][p.second];
+      });
+      if (gain_of(places) < looped) {
+        std::erase_if(places, [&](const Place& p) { return in_loop[p.first][p.second]; });
+      }
+      const long gain = gain_of(places);
       if (gain > best_gain) {
         best_gain = gain;
         best = Run{.length = length, .places = std::move(places)};

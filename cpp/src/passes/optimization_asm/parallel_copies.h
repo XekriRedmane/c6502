@@ -32,7 +32,9 @@ std::vector<asm_ast::Mov> order_parallel_copies(std::vector<asm_ast::Mov> movs,
 // move that loads Y, and each move that reads Y goes before the first
 // move that loads Y. Where a move in between writes the source of the
 // first or reads the destination of the second, the value goes through
-// a new temporary, named as `order_parallel_copies` names one.
+// a new temporary, named as `order_parallel_copies` names one. The moves
+// that read Y and are blocked so share one copy of Y, made just before
+// the first move that loads Y, since the copy's own move loads Y.
 std::vector<asm_ast::Mov> keep_y_through_copies(std::vector<asm_ast::Mov> movs,
                                                 const std::set<std::string, std::less<>>& frame,
                                                 const std::string& fn_name, int& cycle_counter);

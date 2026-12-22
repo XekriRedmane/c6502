@@ -784,9 +784,9 @@ TEST_CASE("short_jumps leaves the N/Z return promise checking as it did") {
       Mov(Imm(1) Reg(A) false) Mov(Reg(A) Data("y" 0) false) Jump(".end" [])
       Label(".dead") Branch(NE ".dead") Jump("g" []) Label(".end")
       Mov(Data("w" 0) Reg(A) false) Return(true false false false))");
-    const auto out = apply_short_jumps(dead, promised);
-    CHECK(dump(out) == dump(dead));
-    CHECK_NOTHROW(check_nz_returns(out, promised));
+    const auto kept = apply_short_jumps(dead, promised);
+    CHECK(dump(kept) == dump(dead));
+    CHECK_NOTHROW(check_nz_returns(kept, promised));
   }
 }
 

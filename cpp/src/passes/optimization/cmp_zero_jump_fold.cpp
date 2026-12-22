@@ -284,8 +284,8 @@ bool is_unsigned_operand(const ir::Type_val& val, const SymbolTable& symbols) {
   for (;;) {
     if (const auto* q = std::get_if<c99::Const>(t)) {
       t = &*q->referenced_type;
-    } else if (const auto* q = std::get_if<c99::Volatile>(t)) {
-      t = &*q->referenced_type;
+    } else if (const auto* v = std::get_if<c99::Volatile>(t)) {
+      t = &*v->referenced_type;
     } else {
       break;
     }

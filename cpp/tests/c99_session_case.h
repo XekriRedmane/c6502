@@ -97,8 +97,8 @@ inline void check_c99_session(std::string_view symbols, const std::vector<C99Ste
       // rejected ends with the node's repr, `; got Constant(...)`, which
       // the `InternalError` leaves out.
       if (dynamic_cast<const InternalError*>(&e) != nullptr) {
-        if (const auto got = message.find("; got "); got != std::string::npos) {
-          message = message.substr(0, got) + "\n";
+        if (const auto at = message.find("; got "); at != std::string::npos) {
+          message = message.substr(0, at) + "\n";
         }
       }
       CHECK(std::string(e.what()) + "\n" == message);

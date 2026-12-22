@@ -142,4 +142,47 @@ TEST_CASE("loop invariant bytes sim: the hoisted stores and loads keep the resul
   }
 }
 
+TEST_CASE("loop invariant bytes sim: a tail call out of the loop sees the store not yet made") {
+  // The first pass of each loop leaves through a tail call before the
+  // store to glob, and the callee reads glob. f stores a constant and f2
+  // stores the register that holds k.
+  const char* src = R"c(
+    #include <stdint.h>
+    uint8_t glob = 1;
+    uint8_t buf[256];
+    uint8_t h(uint8_t q) { uint8_t s = 0; do { s += glob; buf[q] = s; } while (--q); return s; }
+    uint8_t f(uint8_t n) {
+        for (;;) {
+            if (n == 3) return h(n);
+            glob = 9; buf[n] = n; n--;
+        }
+    }
+    uint8_t g2(void) { return glob; }
+    uint8_t f2(uint8_t n, uint8_t k) {
+        do {
+            if (buf[n] == k) return g2();
+            glob = k;
+        } while (--n);
+        return 0;
+    }
+    int main(void) {
+        uint8_t a = f(3);
+        glob = 2;
+        uint8_t b = f(3);
+        uint8_t c = h(2);
+        buf[5] = 7;
+        glob = 1;
+        return a * 16 + b + c + f2(5, 7) * 64;
+    }
+    )c";
+  // f(3) is h(3) with glob 1, which is 3, then h(3) with glob 2 is 6,
+  // h(2) is 4, and f2(5, 7) returns glob, 1, at once.
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const sim::SimResult out = build_sim(src, optimize).run(5'000'000);
+    CHECK_FALSE(out.timed_out);
+    CHECK(out.return_int() == 3 * 16 + 6 + 4 + 64);
+  }
+}
+
 }  // namespace c6502::suite

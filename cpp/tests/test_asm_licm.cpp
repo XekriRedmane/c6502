@@ -566,3 +566,55 @@ TEST_CASE("licm hoists a copy into the function's own slot past a store through 
   const Instrs taken = loop(true);
   CHECK(run(taken) == taken);
 }
+
+namespace {
+
+// `for (;;) { if (n == 3) return h(n); dst = src; buf[n] = n; n--; }`
+// after tail_call, with the store `store` in the place of `dst = src`
+// and the way out `exit`.
+Instrs tail_call_loop(const Instrs& store, ir::Type_instruction exit) {
+  Instrs out = {
+      ir::Label{.name = ".loop"},
+      ir::Compare{.left = kX, .right = ir::Imm{.value = 3}},
+      ir::Branch{.cond = ir::NE{}, .target = ".skip"},
+      mov(kX, kA),
+      std::move(exit),
+      ir::Label{.name = ".skip"},
+  };
+  out.insert(out.end(), store.begin(), store.end());
+  for (auto ins : Instrs{
+           mov(kX, kA),
+           mov(kA, ir::IndexedData{.name = "buf", .index = ir::X{}}),
+           ir::Dec{.dst = kX},
+           ir::Jump{.target = ".loop"},
+       }) {
+    out.push_back(std::move(ins));
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("licm leaves a store that a tail call out of the loop can skip") {
+  // `h` reads `glob`, and the first pass can leave through the `JMP h`
+  // before the store has run.
+  const ir::Type_instruction tail = ir::Jump{.target = "h", .reg_args = {"A"}};
+  const Instrs constant = tail_call_loop({imm_mov(9, kA), mov(kA, data("glob"))}, tail);
+  CHECK(run(constant) == constant);
+  const Instrs of_y = tail_call_loop({mov(kY, data("glob"))}, tail);
+  CHECK(run(of_y) == of_y);
+  // A branch straight to another function leaves the same way.
+  const Instrs branch = tail_call_loop({mov(kY, data("glob"))},
+                                       ir::Branch{.cond = ir::EQ{}, .target = "h"});
+  CHECK(run(branch) == branch);
+}
+
+TEST_CASE("licm hoists a store to its own slot past a tail call") {
+  // No other function reads the caller's slot, whose address it doesn't
+  // take.
+  const Instrs loop = tail_call_loop({mov(kY, data("__local_f__slot"))},
+                                     ir::Jump{.target = "h", .reg_args = {"A"}});
+  const Instrs out = run(loop);
+  CHECK(stores_to(out, 0, label_index(out, ".loop"), "__local_f__slot"));
+  CHECK_FALSE(stores_to(out, label_index(out, ".loop"), out.size(), "__local_f__slot"));
+}

@@ -123,6 +123,17 @@ std::optional<Candidate> match_candidate(Instrs instrs, std::size_t start,
   return std::nullopt;
 }
 
+// Returns whether `inst` may go on outside the function: a `Jump` or a
+// `Branch` to a name that isn't one of the function's labels, which is
+// a tail call, or a `JumpTable` or `JumpIndirect`.
+bool leaves_function(const ir::Type_instruction& inst, const LabelMap& labels) {
+  if (isa<ir::JumpTable, ir::JumpIndirect>(inst)) {
+    return true;
+  }
+  const auto target = asm_licm::branch_or_jump_target(inst);
+  return target && labels.find(*target) < 0;
+}
+
 // Returns whether moving the store `instrs[k .. k + span_len)` to just
 // before the header changes no value that anything reads: not the dst
 // inside the loop or after it, and not A or the flags around either
@@ -140,14 +151,16 @@ bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
   for (std::size_t p = k; p <= last; ++p) {
     writes |= effects(instrs[p]).writes;
   }
-  if ((writes & (kLocX | kLocY)) != 0) {
+  // `flags_dead_at` follows N and Z, and no argument of a tail call is
+  // passed in them. None of the stores writes C or V.
+  if ((writes & (kLocX | kLocY | kLocC | kLocV)) != 0) {
     return false;
   }
   if ((writes & kLocA) != 0 &&
       !(a_dead_at(instrs, labels, header_idx) && a_dead_at(instrs, labels, last + 1))) {
     return false;
   }
-  if ((writes & (kLocNZ | kLocC | kLocV)) != 0 &&
+  if ((writes & kLocNZ) != 0 &&
       !(flags_dead_at(instrs, labels, header_idx) &&
         flags_dead_at(instrs, labels, last + 1))) {
     return false;
@@ -187,6 +200,13 @@ bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
         return false;
       }
       continue;
+    }
+    // A tail call, or a table or jump that may reach another function,
+    // leaves without a label of this function for the walk below to
+    // follow, and the function it reaches may read the dst.
+    if (!done_p && leaves_function(instrs[p], labels) &&
+        !asm_dead_store::is_dead_at_tail_call(dst, alias.address_taken)) {
+      return false;
     }
     if (out) {
       continue;

@@ -1,10 +1,154 @@
 // Loops that store or load a byte that doesn't change in the loop, and
 // loops where moving such a store or load to before the loop would be
 // wrong, run in both pipelines.
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
 #include "doctest.h"
+#include "passes/asm_dump.h"
 #include "sim_case.h"
 
 namespace c6502::suite {
+
+namespace {
+
+// Returns the passes that ran on the function `fn` of `source` under
+// `-O`, in order, each with whether it changed the function, as
+// `--dump-asm` reports them.
+std::vector<std::pair<std::string, bool>> pass_changes(const std::string& source,
+                                                       const std::string& fn) {
+  std::ostringstream dump;
+  {
+    const passes::asm_dump::Scope dumping(fn, dump);
+    codegen(source, true);
+  }
+  std::vector<std::pair<std::string, bool>> out;
+  constexpr std::string_view kAfter = "after ";
+  constexpr std::string_view kNoChange = ": no change";
+  for (const std::string& line : lines(dump.str())) {
+    if (!line.starts_with(kAfter)) {
+      continue;
+    }
+    std::string name = line.substr(kAfter.size());
+    const bool changed = !name.ends_with(kNoChange);
+    if (!changed) {
+      name.resize(name.size() - kNoChange.size());
+    }
+    out.emplace_back(std::move(name), changed);
+  }
+  return out;
+}
+
+// Returns whether the `nth` run (from 0) of the pass `pass` changed the
+// function.
+bool run_changed(const std::vector<std::pair<std::string, bool>>& runs,
+                 std::string_view pass, int nth) {
+  for (const auto& [name, changed] : runs) {
+    if (name == pass && nth-- == 0) {
+      return changed;
+    }
+  }
+  FAIL("the pass " << pass << " ran fewer than " << nth + 1 << " times");
+  return false;
+}
+
+// Returns whether any run of the pass `pass` changed the function.
+bool any_run_changed(const std::vector<std::pair<std::string, bool>>& runs,
+                     std::string_view pass) {
+  for (const auto& [name, changed] : runs) {
+    if (name == pass && changed) {
+      return true;
+    }
+  }
+  return false;
+}
+
+}  // namespace
+
+TEST_CASE("loop invariant bytes sim: each pass moves its byte and the results stay") {
+  // Each function has one loop with one entry, which the pass named in
+  // its comment changes.
+  const char* src = R"c(
+    #include <stdint.h>
+    #define buf ((uint8_t *)0x5000)
+    uint8_t flag;
+    uint8_t width = 6;
+    /* The first licm stores 5 to flag once, before the loop. */
+    void consts(uint8_t n) {
+        do {
+            flag = 5;
+            buf[n] = n;
+        } while (--n);
+    }
+    /* The sweeps reduce dst2's low byte to a copy of dst1's, which the
+     * loop doesn't change, and the second licm makes that copy once. */
+    void copies(uint8_t v, uint8_t n) {
+        uint8_t *dst1 = buf + 3;
+        do {
+            uint8_t *dst2 = (uint8_t *)((uint16_t)dst1 ^ 0x0200);
+            *dst1 = v;
+            *dst2 = v + 1;
+            dst1 += 0x100;
+        } while (--n);
+    }
+    /* loop_constant_a loads 0x20 into A once. */
+    void clear(uint8_t *p, uint8_t y) {
+        do {
+            --y;
+            p[y] = 0x20;
+        } while (y != 0);
+    }
+    /* loop_constant_a loads bg, a parameter, into A once, since no
+     * pointer reaches it. */
+    void fill(uint8_t *dst1, uint8_t bg, uint8_t from) {
+        uint8_t *dst2 = dst1 + 0x100;
+        uint8_t x = from;
+        do {
+            dst1[x] = bg;
+            dst2[x] = bg;
+        } while (++x < width);
+    }
+    int main(void) {
+        for (uint16_t i = 0; i < 0x400; i++) buf[i] = 0;
+        consts(3);
+        copies(0x10, 3);
+        clear(buf + 0x40, 8);
+        fill(buf + 0x80, 0xA0, 2);
+        uint16_t sum = flag;
+        for (uint16_t i = 0; i < 0x400; i++) sum += buf[i] * (uint8_t)(i | 1);
+        return sum;
+    }
+    )c";
+  CHECK(run_changed(pass_changes(src, "consts"), "licm", 0));
+  const auto copies = pass_changes(src, "copies");
+  CHECK_FALSE(run_changed(copies, "licm", 0));
+  CHECK(run_changed(copies, "licm", 1));
+  CHECK(any_run_changed(pass_changes(src, "clear"), "loop_constant_a"));
+  CHECK(any_run_changed(pass_changes(src, "fill"), "loop_constant_a"));
+  // The code below computes the same buffer on the host.
+  unsigned char buf[0x400] = {};
+  for (unsigned n = 3; n != 0; n--) buf[n] = static_cast<unsigned char>(n);
+  for (unsigned d = 3, n = 3; n != 0; n--, d += 0x100) {
+    buf[d] = 0x10;
+    buf[d ^ 0x200] = 0x11;
+  }
+  for (unsigned y = 8; y != 0; y--) buf[0x40 + y - 1] = 0x20;
+  for (unsigned x = 2; x < 6; x++) {
+    buf[0x80 + x] = 0xA0;
+    buf[0x180 + x] = 0xA0;
+  }
+  unsigned sum = 5;
+  for (unsigned i = 0; i < 0x400; i++) sum += buf[i] * ((i | 1) & 0xFF);
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const sim::SimResult out = build_sim(src, optimize).run(20'000'000);
+    CHECK_FALSE(out.timed_out);
+    CHECK((out.return_int() & 0xFFFF) == static_cast<int>(sum & 0xFFFF));
+  }
+}
 
 TEST_CASE("loop invariant bytes sim: the hoisted stores and loads keep the results") {
   const char* src = R"c(

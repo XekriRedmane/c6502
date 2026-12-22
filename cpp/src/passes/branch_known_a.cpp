@@ -207,10 +207,12 @@ bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
   return changed;
 }
 
-// Applies the rewrites that keep N and Z everywhere in one walk, or the
-// first rewrite that needs them dead when there is none, since the
-// states after that one no longer hold. Returns whether it changed
-// anything.
+// Settles the branches or, when none changes, makes the rewrites that
+// keep N and Z. A function of `promised` gets only the first of them,
+// and any other function gets all of them in one walk. When there is
+// none, a function outside `promised` gets the first rewrite that needs
+// N and Z dead, since the states computed before that rewrite don't
+// describe the code after it. Returns whether it changed anything.
 bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& promised,
                   const NameSet& noreturn) {
   const bool flags_may_change = !promised.contains(name);
@@ -232,9 +234,9 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
   out.reserve(instrs.size());
   bool changed = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    // The states describe the code before this walk, and a rewrite
-    // changes which instruction last set N and Z, so a promised function
-    // takes one rewrite per walk.
+    // `states` describes the code before this walk, and a rewrite can
+    // change which instruction last set N and Z, so a promised function
+    // gets one rewrite per walk.
     std::optional<Rewrite> r;
     if (!(changed && states != nullptr)) {
       r = rewrite_at(instrs, labels, i, known, false, states);

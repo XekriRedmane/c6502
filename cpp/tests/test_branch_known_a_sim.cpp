@@ -235,10 +235,10 @@ TEST_CASE("branch_known_a drops a transfer between registers that hold the same 
   }
 }
 
-// Each walk of the rewrites that keep N and Z decides from the states
-// before it. Dropping the first of two instructions that set N and Z
-// from A, which the second hides from the return, can leave the second
-// the one that sets them from A.
+// Each program ends with two instructions that set N and Z from A after
+// a `CPX #0` that sets them from X. Either of the two can go alone, but
+// without both the return has N and Z from the `CPX #0`, which breaks
+// the promise.
 TEST_CASE("branch_known_a keeps the last of a run of N and Z setters that a promise reads") {
   const std::string tax = "Mov(Reg(A) Reg(X) false) ";
   const std::string txa = "Mov(Reg(X) Reg(A) false) ";
@@ -253,7 +253,7 @@ TEST_CASE("branch_known_a keeps the last of a run of N and Z setters that a prom
     REQUIRE_FALSE(passes::broken_nz_return(before, {"f"}));
     CHECK_FALSE(passes::broken_nz_return(passes::apply_branch_known_a(before, {"f"}), {"f"}));
   }
-  // Both go where N and Z are from A before the first.
+  // Both can go here, since the `TAX` before them sets N and Z from A.
   CHECK(run(kLda0 + tax + txa + kLda0 + kRetA, {"f"}) == expect(kLda0 + tax + kRetA));
 }
 

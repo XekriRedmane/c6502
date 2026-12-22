@@ -2,14 +2,15 @@
 
 #include <optional>
 #include <string>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
-#include "passes/decimal_arith.h"
+#include "passes/known_state.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -18,11 +19,6 @@ namespace {
 namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
-
-bool is_reg_x_or_y(const ir::Type_operand& op) {
-  const auto* r = as<ir::Reg>(op);
-  return r != nullptr && isa<ir::X, ir::Y>(r->reg);
-}
 
 struct OpKey {
   bool zp = false;
@@ -48,121 +44,10 @@ bool has_key(const ir::Type_operand& op, const OpKey& key) {
   return k.has_value() && *k == key;
 }
 
-using Instrs = std::vector<ir::Type_instruction>;
-
-bool followed_by_tax(const Instrs& instrs, std::size_t i) {
-  for (std::size_t j = i + 1; j < instrs.size(); ++j) {
-    const auto& instr = instrs[j];
-    if (isa<ir::Label>(instr)) {
-      continue;
-    }
-    if (const auto* mov = as<ir::Mov>(instr)) {
-      if (is_reg_a(mov->src) && is_reg_x(mov->dst)) {
-        return true;
-      }
-      if (is_reg_a(mov->dst) || is_reg_x(mov->dst)) {
-        return false;
-      }
-      continue;
-    }
-    return false;
-  }
-  return false;
-}
-
-bool x_write_keeps_slot(const Instrs& instrs, std::size_t i, const OpKey& key) {
-  const auto& instr = instrs[i];
-  if (isa<ir::Inc, ir::Dec>(instr)) {
-    return true;
-  }
-  if (const auto* mov = as<ir::Mov>(instr)) {
-    if (has_key(mov->src, key)) {
-      return true;
-    }
-    if (is_reg_a(mov->src) && i > 0) {
-      const auto* prev = as<ir::Mov>(instrs[i - 1]);
-      return prev != nullptr && has_key(prev->dst, key) &&
-             !is_reg_x_or_y(prev->src);
-    }
-    return false;
-  }
-  if (isa<ir::Call>(instr) && i + 1 < instrs.size()) {
-    const auto* nxt = as<ir::Mov>(instrs[i + 1]);
-    return nxt != nullptr && is_reg_x(nxt->dst) && has_key(nxt->src, key);
-  }
-  return false;
-}
-
-std::vector<bool> x_holds_slot(const Instrs& instrs, const OpKey& key) {
-  std::unordered_map<std::string, std::size_t> label_idx;
-  for (std::size_t k = 0; k < instrs.size(); ++k) {
-    if (const auto* l = as<ir::Label>(instrs[k])) {
-      label_idx[l->name] = k;
-    }
-  }
-  const std::size_t n = instrs.size();
-  if (n == 0) {
-    return {};
-  }
-  std::vector<int> state(n, -1);
-  state[0] = 0;
-  std::vector<std::size_t> work = {0};
-  auto target_of = [&](const std::string& name) -> std::optional<std::size_t> {
-    const auto it = label_idx.find(name);
-    if (it == label_idx.end()) {
-      return std::nullopt;
-    }
-    return it->second;
-  };
-  while (!work.empty()) {
-    const std::size_t k = work.back();
-    work.pop_back();
-    const auto& instr = instrs[k];
-    int out = state[k];
-    if (const auto* mov = as<ir::Mov>(instr)) {
-      if ((is_reg_x(mov->src) && has_key(mov->dst, key)) ||
-          (is_reg_x(mov->dst) && has_key(mov->src, key)) ||
-          (is_reg_a(mov->src) && is_reg_x(mov->dst) &&
-           x_write_keeps_slot(instrs, k, key))) {
-        out = 1;
-      }
-    }
-    std::vector<std::size_t> succs;
-    if (isa<ir::Ret, ir::Return>(instr)) {
-    } else if (const auto* jump = as<ir::Jump>(instr)) {
-      if (const auto t = target_of(jump->target)) {
-        succs.push_back(*t);
-      }
-    } else {
-      if (k + 1 < n) {
-        succs.push_back(k + 1);
-      }
-      if (const auto* br = as<ir::Branch>(instr)) {
-        if (const auto t = target_of(br->target)) {
-          succs.push_back(*t);
-        }
-      }
-    }
-    for (const std::size_t succ : succs) {
-      const int old = state[succ];
-      const int now = old < 0 ? out : (old != 0 && out != 0 ? 1 : 0);
-      if (now != old) {
-        state[succ] = now;
-        work.push_back(succ);
-      }
-    }
-  }
-  std::vector<bool> out(n);
-  for (std::size_t k = 0; k < n; ++k) {
-    out[k] = state[k] != 0;
-  }
-  return out;
-}
-
-void rewrite_function(ir::Function& fn) {
-  const Instrs& instrs = fn.instructions;
+void rewrite_function(ir::Function& fn, const AsmContext& ctx,
+                      const SymbolAddrs* zp_slot_symbols) {
   std::vector<OpKey> candidates;
-  for (const auto& instr : instrs) {
+  for (const auto& instr : fn.instructions) {
     if (const auto* mov = as<ir::Mov>(instr); mov != nullptr && is_reg_x(mov->src)) {
       if (auto k = op_key(mov->dst)) {
         bool seen = false;
@@ -180,68 +65,49 @@ void rewrite_function(ir::Function& fn) {
   }
   const OpKey key = candidates[0];
 
-  bool disqualified = false;
-  for (std::size_t i = 0; i < instrs.size() && !disqualified; ++i) {
-    const auto& instr = instrs[i];
-    if (const auto* da = as<ir::DecimalArith>(instr)) {
-      for (const auto& w : decimal_arith::writes(*da)) {
-        disqualified = disqualified || has_key(w, key);
-      }
-      continue;
-    }
-    if (const auto* mov = as<ir::Mov>(instr)) {
-      if (!has_key(mov->dst, key) || is_reg_x(mov->src)) {
-        continue;
-      }
-      if (is_reg_y(mov->src)) {
-        disqualified = true;
-        continue;
-      }
-      if (followed_by_tax(instrs, i)) {
-        continue;
-      }
-      disqualified = true;
-      continue;
-    }
-    if (const ir::Type_operand* dst = dst_operand(instr); dst != nullptr && has_key(*dst, key)) {
-      disqualified = true;
-    }
-  }
-  if (disqualified) {
-    return;
-  }
-  for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (writes_x(instrs[i]) && !x_write_keeps_slot(instrs, i, key)) {
-      return;
-    }
-  }
-
-  // STX has no indirect-Y or absolute,X form.
-  const std::vector<bool> holds = x_holds_slot(instrs, key);
+  // Each rewrite reads the value the analysis found in M from X, and
+  // leaves A, X, and M holding what they held before, so the states of
+  // one analysis stay true for the rewrites after it. The `STX D` form
+  // changes A and the flags only where the code after it doesn't read
+  // them.
+  const Instrs view(fn.instructions);
+  const NameSet taken = asm_dead_store::collect_address_taken_names(view);
+  const std::string prefix = local_slot_prefix(fn.name);
+  const KnownStateAnalysis known(
+      view, KnownStateOptions{.ctx = &ctx,
+                              .alias = MayAliasOptions{.zp_slot_symbols = zp_slot_symbols,
+                                                       .local_prefix = prefix,
+                                                       .address_taken = &taken}});
+  const LabelMap labels(view);
   const ir::Type_operand reg_x = ir::Reg{.reg = ir::X{}};
-  const LabelMap labels(fn.instructions);
-  for (std::size_t k = 0; k < fn.instructions.size(); ++k) {
-    auto* mov = as<ir::Mov>(fn.instructions[k]);
-    if (mov == nullptr || !holds[k] || !has_key(mov->src, key)) {
+  std::vector<std::size_t> rewrites;
+  for (std::size_t k = 0; k < view.size(); ++k) {
+    const auto* mov = as<ir::Mov>(view[k]);
+    if (mov == nullptr || mov->is_volatile || !has_key(mov->src, key) ||
+        !known.holds(known.before(k), kLocX, mov->src)) {
       continue;
     }
     // A move into memory goes through A, and later code may read the
     // value it left in A or the N and Z that its load set. `STX` changes
-    // neither A nor the flags.
+    // neither A nor the flags. STX has no indirect-Y or absolute,X form.
     if (is_reg_a(mov->dst) ||
-        (isa<ir::Data, ir::ZP>(mov->dst) && a_dead_at(fn.instructions, labels, k + 1) &&
-         flags_dead_at(fn.instructions, labels, k + 1))) {
-      mov->src = reg_x;
+        (isa<ir::Data, ir::ZP>(mov->dst) && a_dead_at(view, labels, k + 1) &&
+         flags_dead_at(view, labels, k + 1))) {
+      rewrites.push_back(k);
     }
+  }
+  for (const std::size_t k : rewrites) {
+    std::get<ir::Mov>(fn.instructions[k]).src = reg_x;
   }
 }
 
 }  // namespace
 
-asm_ast::Program apply_x_save_slot_load(asm_ast::Program prog) {
+asm_ast::Program apply_x_save_slot_load(asm_ast::Program prog, const AsmContext& ctx,
+                                        const SymbolAddrs* zp_slot_symbols) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn);
+      rewrite_function(*fn, ctx, zp_slot_symbols);
     }
   }
   return prog;

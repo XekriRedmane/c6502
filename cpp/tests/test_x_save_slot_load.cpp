@@ -24,7 +24,7 @@ ir::Type_instruction mov(ir::Type_operand src, ir::Type_operand dst) {
 Instrs run(Instrs instrs) {
   ir::Program prog{.top_level = {ir::Function{
                        .name = "f", .is_global = true, .instructions = instrs}}};
-  prog = apply_x_save_slot_load(std::move(prog));
+  prog = apply_x_save_slot_load(std::move(prog), c6502::passes::AsmContext{});
   return std::get<ir::Function>(prog.top_level[0]).instructions;
 }
 
@@ -79,9 +79,11 @@ TEST_CASE("x_save_slot_load rewrites reads of the X-save slot") {
                            mov(data(), kA)};
     CHECK(run(instrs)[3] == mov(kX, kA));
   }
-  SUBCASE("the loop with DEX that read a stale slot") {
-    // The move into the callee's slot has to read the value after the
-    // DEX, which X holds.
+  SUBCASE("a copy of the slot in a loop whose X steps away from it stays") {
+    // On the way back from the DEX, X holds one less than M, so the
+    // copy into the callee's slot has to read M. loop_counter_to_x once
+    // left this stale read of M behind, and this pass once covered for
+    // it by taking the DEX for a write that keeps X equal to M.
     const ir::Type_operand callee_slot = data("zpabi_callee_slot");
     const Instrs instrs = {
         mov(ir::Imm{.value = 1}, data()),
@@ -95,7 +97,7 @@ TEST_CASE("x_save_slot_load rewrites reads of the X-save slot") {
         ir::Branch{.cond = ir::PL{}, .target = ".loop"},
         ir::Return{.save_a = false},
     };
-    CHECK(run(instrs)[3] == mov(kX, callee_slot));
+    CHECK(run(instrs) == instrs);
   }
 }
 
@@ -121,8 +123,35 @@ TEST_CASE("x_save_slot_load needs X to equal M wherever it rewrites") {
   }
   SUBCASE("a call with the restore still rewrites") {
     const Instrs instrs = {mov(kX, data()), ir::Call{.name = "f"}, mov(data(), kX),
+                           mov(data(), kA), ir::Return{.save_a = true}};
+    CHECK(run(instrs)[3] == mov(kX, kA));
+  }
+  SUBCASE("a DEX after the restore blocks the rewrite") {
+    // X holds one less than M after the DEX.
+    const Instrs instrs = {mov(kX, data()), ir::Call{.name = "f"}, mov(data(), kX),
                            ir::Dec{.dst = kX}, mov(data(), kA), ir::Return{.save_a = true}};
-    CHECK(run(instrs)[4] == mov(kX, kA));
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("an LDX of a global and a DEX block the rewrite") {
+    // `LDX g1; DEX; LDA g1; STA (p); ...; STX g1` (b3 of the second loops
+    // review). The read of g1 found one less than g1 in X.
+    const Instrs instrs = {mov(data("g1"), kX),
+                           ir::Label{.name = ".loop"},
+                           ir::Dec{.dst = kX},
+                           mov(data("g1"), kA),
+                           mov(kA, ir::IndirectZp{.address = 0x83, .offset = 0}),
+                           ir::Dec{.dst = data("__local_f__i")},
+                           ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+                           mov(kX, data("g1")),
+                           ir::Return{.save_a = false}};
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("a store through a pointer blocks the rewrite") {
+    // The pointer may point at M.
+    const Instrs instrs = {mov(kX, data()), mov(ir::Imm{.value = 9}, kA),
+                           mov(kA, ir::IndirectZpY{.address = 0x80}), mov(data(), kA),
+                           ir::Return{.save_a = true}};
+    CHECK(run(instrs) == instrs);
   }
   SUBCASE("a read before X is given the slot stays") {
     // `LDA p; STA out; LDX p; DEX; STX p`: at the `LDA p`, X still
@@ -136,15 +165,15 @@ TEST_CASE("x_save_slot_load needs X to equal M wherever it rewrites") {
         mov(data("c"), kA),
         ir::Branch{.cond = ir::EQ{}, .target = ".join"},
         mov(data(), kX),
-        ir::Dec{.dst = kX},
         mov(data(), kA),
+        ir::Dec{.dst = kX},
         mov(kX, data()),
         ir::Label{.name = ".join"},
         mov(data(), kA),
         ir::Return{.save_a = true},
     };
     const Instrs out = run(instrs);
-    CHECK(out[4] == mov(kX, kA));
+    CHECK(out[3] == mov(kX, kA));
     CHECK(out[7] == instrs[7]);
   }
 }

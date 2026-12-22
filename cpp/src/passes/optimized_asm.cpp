@@ -80,7 +80,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_counter_to_index_reg(std::move(prog), &pointer_symbols);
   asm_dump::after("counter_to_index_reg", prog);
   pass_order::ran("x_save_slot_load");
-  prog = apply_x_save_slot_load(std::move(prog));
+  prog = apply_x_save_slot_load(std::move(prog), ctx, &args.slot_symbols);
   asm_dump::after("x_save_slot_load", prog);
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("dual_index_promotion");

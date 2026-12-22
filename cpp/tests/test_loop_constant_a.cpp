@@ -176,3 +176,138 @@ TEST_CASE("loop_constant_a moves the load of a loop with no transfer") {
   CHECK(run(loop) ==
         Instrs{loop[0], loop[2], loop[1], loop[3], loop[4], loop[5], loop[6]});
 }
+
+namespace {
+
+const ir::Type_operand kBg = ir::Data{.name = "__local_f__bg"};
+
+// The inner loop of `do { dst1[x] = bg; dst2[x] = bg; } while (++x <
+// width);`, with the two pointers at $8E and $8B. `extra` goes after the
+// stores.
+Instrs row_loop(const ir::Type_operand& bg, const Instrs& extra = {}) {
+  Instrs out = {
+      mov(ir::Data{.name = "from"}, kY),
+      ir::Label{.name = ".row"},
+      mov(bg, kA),
+      mov(kA, ir::IndirectZpY{.address = 0x8E}),
+      mov(kA, ir::IndirectZpY{.address = 0x8B}),
+  };
+  out.insert(out.end(), extra.begin(), extra.end());
+  for (auto ins : Instrs{
+           ir::Inc{.dst = kY},
+           ir::Compare{.left = kY, .right = ir::Data{.name = "width"}},
+           ir::Branch{.cond = ir::CC{}, .target = ".row"},
+           ir::Return{},
+       }) {
+    out.push_back(std::move(ins));
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("loop_constant_a moves the load of a byte the loop doesn't write in front of it") {
+  // No pointer reaches the function's own slot `bg`, since nothing takes
+  // its address.
+  CHECK(run(row_loop(kBg)) == Instrs{
+                                  mov(ir::Data{.name = "from"}, kY),
+                                  mov(kBg, kA),
+                                  ir::Label{.name = ".row"},
+                                  mov(kA, ir::IndirectZpY{.address = 0x8E}),
+                                  mov(kA, ir::IndirectZpY{.address = 0x8B}),
+                                  ir::Inc{.dst = kY},
+                                  ir::Compare{.left = kY, .right = ir::Data{.name = "width"}},
+                                  ir::Branch{.cond = ir::CC{}, .target = ".row"},
+                                  ir::Return{},
+                              });
+}
+
+TEST_CASE("loop_constant_a leaves the load of a byte a store through a pointer may write") {
+  // `bg` is a global, which either pointer may point to.
+  const Instrs loop = row_loop(ir::Data{.name = "bg"});
+  CHECK(run(loop) == loop);
+  // The function takes the address of its slot, so a pointer may reach it.
+  Instrs taken = row_loop(kBg);
+  insert_at(taken, 0, {ir::LoadAddress{.src = kBg, .dst = ir::Data{.name = "out"}}});
+  CHECK(run(taken) == taken);
+}
+
+TEST_CASE("loop_constant_a leaves the load of a byte the loop writes") {
+  const Instrs loop = row_loop(kBg, {ir::Inc{.dst = kBg}});
+  CHECK(run(loop) == loop);
+}
+
+TEST_CASE("loop_constant_a leaves a volatile load") {
+  Instrs loop = row_loop(kBg);
+  std::get<ir::Mov>(loop[2]).is_volatile = true;
+  CHECK(run(loop) == loop);
+}
+
+TEST_CASE("loop_constant_a leaves the load of a byte whose flags are read") {
+  Instrs loop = row_loop(kBg);
+  insert_at(loop, 3, {ir::Branch{.cond = ir::EQ{}, .target = ".row"}});
+  CHECK(run(loop) == loop);
+}
+
+TEST_CASE("loop_constant_a leaves a keep loop") {
+  Instrs loop = row_loop(kBg);
+  loop[1] = ir::Label{.name = ".loop@1_keep1_start"};
+  std::get<ir::Branch>(loop[7]).target = ".loop@1_keep1_start";
+  CHECK(run(loop) == loop);
+}
+
+TEST_CASE("loop_constant_a moves the load of a byte out of the inner loop only") {
+  // The outer loop writes A with the high byte's arithmetic, so the load
+  // stays in the outer loop, in front of the inner one.
+  Instrs inner = row_loop(kBg);
+  inner.pop_back();
+  Instrs loop = {mov(imm(8), kX), ir::Label{.name = ".outer"}};
+  loop.insert(loop.end(), inner.begin(), inner.end());
+  for (auto ins : Instrs{
+           mov(ir::Data{.name = "__local_f__hi"}, kA),
+           ir::ClearCarry{},
+           ir::Add{.src = imm(4), .dst = kA},
+           mov(kA, ir::Data{.name = "__local_f__hi"}),
+           ir::Dec{.dst = kX},
+           ir::Branch{.cond = ir::NE{}, .target = ".outer"},
+           ir::Return{},
+       }) {
+    loop.push_back(std::move(ins));
+  }
+  const Instrs out = run(loop);
+  Instrs expected = loop;
+  std::swap(expected[3], expected[4]);
+  CHECK(out == expected);
+}
+
+TEST_CASE("loop_constant_a keeps a transfer whose A is read after the loop for a byte") {
+  // The clearing loop with `LDA bg` and a store through a pointer. The
+  // `TYA` leaves 0 in A for the store after the loop, which isn't what
+  // `bg` holds.
+  const auto fill = [](const Instrs& after) {
+    Instrs out = {
+        mov(imm(20), kY),
+        ir::Label{.name = ".clear"},
+        ir::Dec{.dst = kY},
+        mov(kBg, kA),
+        mov(kA, ir::IndirectZpY{.address = 0x8E}),
+        mov(kY, kA),
+        ir::Branch{.cond = ir::NE{}, .target = ".clear"},
+    };
+    out.insert(out.end(), after.begin(), after.end());
+    out.push_back(ir::Return{});
+    return out;
+  };
+  const Instrs loop = fill({mov(kA, ir::Data{.name = "out"})});
+  CHECK(run(loop) == loop);
+  // With nothing reading A after it, the `TYA` goes, as for a constant.
+  CHECK(run(fill({})) == Instrs{
+                             mov(imm(20), kY),
+                             mov(kBg, kA),
+                             ir::Label{.name = ".clear"},
+                             ir::Dec{.dst = kY},
+                             mov(kA, ir::IndirectZpY{.address = 0x8E}),
+                             ir::Branch{.cond = ir::NE{}, .target = ".clear"},
+                             ir::Return{},
+                         });
+}

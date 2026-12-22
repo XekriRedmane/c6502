@@ -541,10 +541,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 fa7acb7fa28bdf797d6a4c57ed1d47cbd427a4bddee2f8b989b111479f09e775 12552
-file prog_t sha256 b08cc01eb8cb6949634f40fd6a99991110e53bc8d9087146a94b1690191ae451 14328
+file prog sha256 8a8eb0cbd1908e108b2448cc6f51f8520dcc229ed8e499f6432abdc8f69a496b 12552
+file prog_t sha256 efc295bffcb510ec93bd9ede15ec53cf5ee67e6939b4bf42872ec0c75a20386d 14324
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1ff64acee6a9eb005569f9423e88b39d4ed67312bc1778aa0c7c783f732d1254 25100
+file unit.o sha256 4f120424dd6f43017386a9d485fa1b8187d1a1dfb9ac716408efb3b6570fb738 25092
 end
 job examples/lode_runner/sprites.c
 run ["c6502", "examples/lode_runner/sprites.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]

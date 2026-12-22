@@ -89,9 +89,10 @@ std::string run_element_in_place(asm_ast::Program input, const AsmContext& ctx,
       apply_element_in_place(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
-std::string run_loop_constant_a(asm_ast::Program input, const AsmContext&,
-                                const json::Value&, const json::Value&) {
-  return asdl::dump(apply_loop_constant_a(std::move(input)));
+std::string run_loop_constant_a(asm_ast::Program input, const AsmContext& ctx,
+                                const json::Value&, const json::Value& kwargs) {
+  const auto slots = capture_args::symbol_addrs(kwargs.get("zp_slot_symbols"));
+  return asdl::dump(apply_loop_constant_a(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_dec_register_peephole(asm_ast::Program input, const AsmContext&,

@@ -1,10 +1,24 @@
-// Loads a loop's one constant in A once, before the loop.
+// Loads a loop's one constant, or one byte of memory that the loop
+// doesn't write, in A once, before the loop.
 //
 // In a loop where every write of A is `LDA #k` of one constant `k`,
 // except for `TXA` / `TYA` transfers whose value is read only where it
 // equals `k`, A holds `k` wherever the loop reads it once the transfers
 // are gone. The pass removes the loads and the transfers and puts one
-// `LDA #k` in front of the loop's header.
+// `LDA #k` in front of the loop's header. The same goes for `LDA m` of
+// one byte `m` that no instruction of the loop may write (asm_aliasing.h),
+// such as the background byte that a loop stores to two screen rows:
+//
+//     .row:                     LDA bg
+//     LDA bg                    .row:
+//     STA (p),Y       ->        STA (p),Y
+//     STA (q),Y                 STA (q),Y
+//     INY                       INY
+//     CPY width                 CPY width
+//     BCC .row                  BCC .row
+//
+// The loop is then 3 cycles a pass shorter and no larger. `m` isn't
+// volatile, so reading it once reads the value each pass read.
 //
 // The transfers are what a test of an index register leaves, as in the
 // loop that clears an automatic aggregate's bytes
@@ -32,8 +46,8 @@
 // block, so the code before the loop falls into the new `LDA #k`. Every
 // instruction in the loop is one of these.
 //
-//   * `LDA #k`, all with the same `k`, where N and Z are dead after
-//     it, since the load is gone.
+//   * `LDA #k`, all with the same `k`, or `LDA m`, all of the same `m`,
+//     where N and Z are dead after it, since the load is gone.
 //   * `TXA` or `TYA`, where N and Z are dead after it or already set
 //     from the register (`dead_a_arith::flags_reflect_src_reg`, asked
 //     of the code without the loads), and A is dead after it or holds
@@ -44,7 +58,7 @@
 //
 // A is dead at the header, so nothing in the loop reads the value A held
 // before it, and N and Z are dead there, since the new `LDA #k` sets
-// them.
+// them. A `keep` loop is left as it is, since its time is its effect.
 //
 // Why the values stay the same
 //
@@ -63,11 +77,15 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_licm.h"
 #include "passes/asm_liveness.h"
 #include "passes/dead_a_arith.h"
+#include "passes/keep_loops.h"
 #include "passes/known_state.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -79,10 +97,12 @@ using ::c6502::asdl::isa;
 
 using InstrVec = std::vector<ir::Type_instruction>;
 
-bool is_constant_load(const ir::Type_instruction& ins) {
+// Returns whether `ins` loads A with a constant or with a byte of
+// memory at a fixed address.
+bool is_invariant_load(const ir::Type_instruction& ins) {
   const auto* mov = as<ir::Mov>(ins);
-  return mov != nullptr && is_reg_a(mov->dst) &&
-         isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh>(mov->src);
+  return mov != nullptr && !mov->is_volatile && is_reg_a(mov->dst) &&
+         isa<ir::Imm, ir::ImmLabelLow, ir::ImmLabelHigh, ir::Data, ir::ZP>(mov->src);
 }
 
 bool is_xy(const ir::Type_operand& op) {
@@ -147,11 +167,24 @@ bool reads_see(const InstrVec& instrs, const LabelMap& labels, const KnownStateA
   return true;
 }
 
+// The facts about memory that the pass asks: the context of the alias
+// query and its options for the function being rewritten.
+struct MemoryFacts {
+  const AsmContext& ctx;
+  const MayAliasOptions& alias;
+};
+
 std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& labels,
-                                     std::size_t h, std::size_t b) {
+                                     std::size_t h, std::size_t b, const MemoryFacts& mem) {
   const std::string& header = std::get<ir::Label>(instrs[h]).name;
   if (!asm_licm::is_single_entry(instrs, h, b, header)) {
     return std::nullopt;
+  }
+  for (std::size_t k = h; k <= b; ++k) {
+    if (const auto* label = as<ir::Label>(instrs[k]);
+        label != nullptr && keep_loops::anchor_loop(label->name)) {
+      return std::nullopt;
+    }
   }
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     if (k >= h && k <= b) {
@@ -170,7 +203,7 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   std::optional<ir::Type_operand> value;
   for (std::size_t k = h; k <= b; ++k) {
     const auto& ins = instrs[k];
-    if (is_constant_load(ins)) {
+    if (is_invariant_load(ins)) {
       const auto& src = std::get<ir::Mov>(ins).src;
       if (value && src != *value) {
         return std::nullopt;
@@ -185,6 +218,14 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   }
   if (loads.empty()) {
     return std::nullopt;
+  }
+  const bool from_memory = isa<ir::Data, ir::ZP>(*value);
+  if (from_memory) {
+    for (std::size_t k = h; k <= b; ++k) {
+      if (writes_memory(instrs[k], *value, mem.ctx, mem.alias)) {
+        return std::nullopt;
+      }
+    }
   }
   if (!(a_dead_at(instrs, labels, h) && flags_dead_at(instrs, labels, h))) {
     return std::nullopt;
@@ -208,7 +249,9 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   for (std::size_t k : transfers) {
     if (!a_dead_at(instrs, labels, k + 1)) {
       if (!known) {
-        known.emplace(instrs);
+        known.emplace(instrs, from_memory ? KnownStateOptions{.ctx = &mem.ctx,
+                                                              .alias = mem.alias}
+                                          : KnownStateOptions{});
       }
       if (!reads_see(instrs, labels, *known, k + 1, *value)) {
         return std::nullopt;
@@ -238,7 +281,7 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   return out;
 }
 
-std::optional<InstrVec> one_loop(const InstrVec& instrs) {
+std::optional<InstrVec> one_loop(const InstrVec& instrs, const MemoryFacts& mem) {
   const LabelMap labels(instrs);
   std::vector<std::pair<std::size_t, std::size_t>> loops;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
@@ -255,7 +298,7 @@ std::optional<InstrVec> one_loop(const InstrVec& instrs) {
     return x.second - x.first < y.second - y.first;
   });
   for (const auto& [h, b] : loops) {
-    if (auto out = rewrite_loop(instrs, labels, h, b)) {
+    if (auto out = rewrite_loop(instrs, labels, h, b, mem)) {
       return out;
     }
   }
@@ -264,13 +307,21 @@ std::optional<InstrVec> one_loop(const InstrVec& instrs) {
 
 }  // namespace
 
-asm_ast::Program apply_loop_constant_a(asm_ast::Program prog) {
+asm_ast::Program apply_loop_constant_a(asm_ast::Program prog, const AsmContext& ctx,
+                                       const SymbolAddrs* zp_slot_symbols) {
   for (auto& tl : prog.top_level) {
     auto* fn = as<ir::Function>(tl);
     if (fn == nullptr) {
       continue;
     }
-    while (auto changed = one_loop(fn->instructions)) {
+    // No pointer reaches the function's own slots whose address it
+    // doesn't take, so a store through one leaves them alone.
+    const std::string local_prefix = local_slot_prefix(fn->name);
+    const NameSet address_taken = asm_dead_store::collect_address_taken_names(fn->instructions);
+    const MayAliasOptions alias{.zp_slot_symbols = zp_slot_symbols,
+                                .local_prefix = local_prefix,
+                                .address_taken = &address_taken};
+    while (auto changed = one_loop(fn->instructions, MemoryFacts{ctx, alias})) {
       fn->instructions = std::move(*changed);
     }
   }

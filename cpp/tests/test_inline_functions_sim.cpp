@@ -330,8 +330,8 @@ TEST_CASE("inline_functions: a function just over the size limit stays a call in
 }
 
 // A loop that calls another function each pass spends that function's
-// time as well, and a timed loop's time is its purpose. Neither earns
-// the loop's allowance.
+// time as well, and a loop that holds a `keep` loop is timed on purpose,
+// so `in_loops` counts neither.
 TEST_CASE("inline_functions: a loop that calls another function, or holds a keep loop, keeps the call") {
   const std::string calling = codegen(std::string(kRowAt) + R"c(
     void tick(void);
@@ -360,8 +360,8 @@ TEST_CASE("inline_functions: a loop that calls another function, or holds a keep
   CHECK(calls_in(timed, "flip", "row_at") == 1);
 }
 
-// `step` is as small as `row_at`, but it takes no parameter, so a copy
-// saves only the `JSR` and `RTS`, and its calls in loops stay.
+// `step` costs less than `row_at`, but it takes no parameter, so a copy
+// has no argument moves to save, and its calls in loops stay.
 TEST_CASE("inline_functions: a very small function with no parameters stays a call in a loop") {
   const std::string text = codegen(R"c(
     #include <stdint.h>

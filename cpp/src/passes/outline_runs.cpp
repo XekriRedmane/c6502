@@ -48,10 +48,8 @@
 // would be a large share of the loop's time. In Zork's interpreter that
 // rule costs 2 bytes. Places in longer loops are taken only when the
 // run saves at least a byte for each of them, and otherwise the run
-// is judged at the other places alone. A run that saves less puts a
-// call costing 12 cycles a pass into each loop for almost nothing, as
-// a run of the `is_floor` copies that `-O`'s inliner puts in loops did
-// in examples/lode_runner/guards.c, which saved 1 byte at 6 places. A
+// is judged at the other places alone, since a run that saves less puts
+// a call costing 12 cycles a pass into each loop for almost nothing. A
 // `[[c6502::keep]]` loop of any size is left alone too, since the
 // linker keeps its bytes in one page and a run moved out of it would
 // run elsewhere (passes/keep_loops.h).

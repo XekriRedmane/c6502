@@ -39,13 +39,17 @@ constexpr int kEarlyReturnBytes = 4;
 // code no larger. In a loop, the 12 cycles of the `JSR` and `RTS` of a
 // call of a very small function are a large share of its time, and
 // they're spent on every pass, so there `-O` spends a few bytes to
-// inline it. A function is
-// very small when its body, optimized, costs at most `kTinyBodyCost`,
-// and a copy in a loop may make the code up to `kLoopSiteBytes` larger
-// than the call it replaces. A caller grows by at most
-// `kLoopCallerBytes` and a unit by at most `kLoopUnitBytes` from such
-// copies, so that many sites don't add up unnoticed. All four are in the
-// model's bytes, `kBytesPerCost` to a unit of `inline_cost`.
+// inline it. A function is very small when its body, optimized, costs at
+// most `kTinyBodyCost` in the units of `inline_cost`. The other three
+// limits are in the model's bytes, `kBytesPerCost` to a unit. A copy in
+// a loop may make the code up to `kLoopSiteBytes` larger than the call
+// it replaces, and such copies add at most `kLoopCallerBytes` to a
+// caller and `kLoopUnitBytes` to a unit.
+//
+// The first two limits just admit a function that reads a 2-byte address
+// from two byte tables, as a drawing loop does for each row of the
+// screen. That function costs 10, and a copy of it adds 17 bytes. The
+// budgets hold two such copies in a caller and five in a unit.
 constexpr int kTinyBodyCost = 10;
 constexpr int kLoopSiteBytes = 18;
 constexpr int kLoopCallerBytes = 48;
@@ -287,12 +291,12 @@ ir::Type_val rename_val(const ir::Type_val& v, const Renames& locals) {
 }
 
 // Returns, for each instruction of `fn`, whether it lies in a loop whose
-// passes are worth bytes to a call of `callee` there. That's a natural
-// loop of the flow graph, so a block that leaves the loop for good,
-// such as a `break` or a `return` and the code before it, isn't in one,
-// and a call there runs at most once each time the loop runs. A call on
-// a rare path that goes on round the loop counts the same as one on
-// every pass, since nothing before the profile tells them apart.
+// passes are worth bytes to a call of `callee` there. The loops are the
+// natural loops of the flow graph. A block that leaves a loop for good,
+// such as the code before a `break` or a `return`, isn't part of that
+// loop, since it runs at most once each time the loop runs. A call on a
+// rare path that goes on round the loop counts the same as one on every
+// pass, since the compiler has no estimate of how often a path is taken.
 //
 // The innermost loop around the call makes no call of another
 // function, other than a status builtin, which is one instruction. A
@@ -621,8 +625,9 @@ class Inliner {
     return decl == nullptr || !abi_selection::has_register_local(*decl);
   }
 
-  // Inlines the calls of `name` that pay, and returns whether that was
-  // every call, so that the function goes.
+  // Inlines every call of `name` when that pays, or else the calls that
+  // `loop_sites` chooses. Returns whether no call is left, so that the
+  // caller can drop the function.
   bool inline_all(const std::string& name) {
     const ir::Function callee = functions_.at(name);
     std::vector<std::vector<Known>> sites;
@@ -752,8 +757,9 @@ class Inliner {
     return kCallBytes + kArgumentByteCost * arg_bytes + kResultByteCost * (ret ? ret->width : 0);
   }
 
-  // Returns the number of `Ret`s in `callee` before its last instruction,
-  // each of which a copy turns into a jump to its end.
+  // Returns the number of `Ret`s in `callee` before its last instruction.
+  // A copy that doesn't replace a tail call turns each into a jump to its
+  // end.
   static long long early_returns(const ir::Function& callee) {
     long long early = 0;
     for (std::size_t idx = 0; idx < callee.instructions.size(); ++idx) {
@@ -822,11 +828,8 @@ class Inliner {
   // The callee takes at least one parameter. A copy reads each argument
   // where the caller holds it, so it also saves the moves into the
   // callee's slots and out of them, and it can be specialized to a
-  // known argument. A copy of a function with no parameters saves only
-  // the `JSR` and `RTS`, and over the ports it cost the most bytes per
-  // site for the fewest cycles: 11 bytes a site of `seed_rnd` in
-  // examples/ultima1/dng_gen.c for 770 cycles over Ultima I's scripts,
-  // and 24 bytes for `next_slot` in examples/ali_baba/ai.c for none.
+  // known argument. A copy of a function with no parameters saves little
+  // more than the `JSR` and `RTS`, which isn't worth the bytes it adds.
   std::vector<bool> loop_sites(const ir::Function& callee, const std::vector<std::vector<Known>>& calls,
                                const std::vector<LoopSite>& looped) {
     std::vector<bool> chosen(calls.size(), false);

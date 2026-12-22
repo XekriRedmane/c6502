@@ -337,10 +337,10 @@ LocalPools allocate_function_locals(const tac::Program& prog, const Abi& abi,
 
   // Gives each function of `in_order` its pool. A function keeps clear
   // of the pools already given to the functions that call it, directly
-  // or not, and to those it calls. In the call graph's order a function
-  // comes before every function it calls outside its own cycle of calls,
-  // and the members of that cycle are its callers too, so the second set
-  // adds no byte there. It matters only for the order below.
+  // or not, and to those it calls. Neither set holds the other members of
+  // its own cycle of calls. In the call graph's order a function comes
+  // before every other function it calls, so the functions it calls have
+  // no pools yet, and the second set matters only for the order below.
   const auto allocate = [&](const std::vector<std::string>& in_order) {
     LocalPools local_pools;
     for (const auto& fn : in_order) {

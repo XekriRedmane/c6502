@@ -32,9 +32,10 @@ inline constexpr asdl::Int kDefaultSpillEnd = 0x10000;
 // across the boundary of an `OVERLAY` member, whose callers the call
 // graph may not show. `pointer_pools` names the functions whose local
 // pool holds a byte that their code uses as a `(zp),Y` or `(zp,X)`
-// pointer, which has to be in zero page, and
-// `allocate_function_locals` gives those pools zero page before the
-// others when it can't give it to all of them in the call graph's order.
+// pointer, which has to be in zero page. When the call graph's order
+// puts any of those pools out of zero page, `allocate_function_locals`
+// also tries placing them before the others, and keeps the placement
+// that leaves fewer of them out.
 struct ZpAllocationOptions {
   Pool pool;
   asdl::Int spill_start = kDefaultSpillStart;

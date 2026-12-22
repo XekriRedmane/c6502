@@ -30,9 +30,8 @@
 //   `JMP .L`, with `.T` right after it, into a test `.L: Bxx .T` with
 //   no load, whatever flag `Bxx` reads. These rewrites come before the
 //   known-flag branches above. A `JMP` that both could take costs the
-//   same 2 bytes either way, and the branch past the test saves the
-//   test's run, where a branch to `.L` on a known carry also runs the
-//   test (`anim_frame` in examples/ultima1/tm_render.c, once a row).
+//   same 2 bytes either way, and the branch past the test skips the
+//   test, which a branch to `.L` on a known flag would run.
 //
 // The rewrite reads flags that instructions before the `JMP` set, which
 // the code generator doesn't otherwise do (cpp/src/passes/CLAUDE.md).

@@ -8,11 +8,11 @@ register allocator.
 - A seed must keep naming the same program, since the tests, brain/,
   and docs/ cite seeds as reproductions of their bugs.
   cpp/tests/test_fuzz_generators.cpp checks only seeds 0 to 99 of
-  `exprs`, `calls`, and `stmts`, and 0 to 19 of `loops`, against
-  golden/fuzz/. A new random choice in a generator therefore draws
-  from a random stream of its own, as `choose_bit_precise`, `crng`,
-  `arng`, and `stmts`'s `volatile` RNG do, so that the older draws
-  stay where they were.
+  `exprs`, `calls`, and `stmts`, and 0 to 19 of `loops` and `mixed`,
+  against golden/fuzz/. A new random choice in a generator therefore
+  draws from a random stream of its own, as `choose_bit_precise`,
+  `crng`, `arng`, and `stmts`'s `volatile` RNG do, so that the older
+  draws stay where they were.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

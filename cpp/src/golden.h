@@ -4,8 +4,9 @@
 // texts is the review of the change.
 //
 // The jobs are each program of the corpus (the examples, the games'
-// units, the chapters' programs, and seeds 0 to 99 of `fuzz.stmts`,
-// `fuzz.calls`, and `fuzz.exprs`) in each mode (`O`, `unopt`, `cO`,
+// units, the chapters' programs, seeds 0 to 99 of `fuzz.stmts`,
+// `fuzz.calls`, and `fuzz.exprs`, and seeds 0 to 19 of `fuzz.loops` and
+// `fuzz.mixed`) in each mode (`O`, `unopt`, `cO`,
 // `c`, `lex`, `parse`, `resolve`, `resolveO`, `tac`, `tacO`, and
 // `tacsim`), the `links` jobs, which compile and link the three games
 // and link the damaged files and the bad command lines, and the `cli`

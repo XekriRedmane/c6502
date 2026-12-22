@@ -9040,3 +9040,103 @@ run ["c6502", "golden/fuzz/loops19.c", "--tac", "-o", "out.txt"]
 status 0
 file out.txt sha256 9f4da69366d4a0124525f88beea7a30cfcb63d09b6f5d1660b095bf9d3720b3f 86303
 end
+job golden/fuzz/mixed0.c
+run ["c6502", "golden/fuzz/mixed0.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 75a3f04d512ee28e6bd335bd80d6072d1cfa6d420f60f624299e30b9c814affc 121671
+end
+job golden/fuzz/mixed1.c
+run ["c6502", "golden/fuzz/mixed1.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 47676149c174a8af82e255e361c9eb1625f2031619547c69e010e6049779a4ee 85348
+end
+job golden/fuzz/mixed2.c
+run ["c6502", "golden/fuzz/mixed2.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 d08ab475d0e3568b968f0183318390be968b182a5b77718b135542c7220eaf9b 197394
+end
+job golden/fuzz/mixed3.c
+run ["c6502", "golden/fuzz/mixed3.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 321cd7c112eb012d587dd06deb5523457e410c8b0abe62cce9e4c83f02a35d5f 198048
+end
+job golden/fuzz/mixed4.c
+run ["c6502", "golden/fuzz/mixed4.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 9971252c476013844d7fd0af90e035e79c4544e45d00e0b6b64b42ced0ded337 38131
+end
+job golden/fuzz/mixed5.c
+run ["c6502", "golden/fuzz/mixed5.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 4486f7e8ea78d6062b353eb95b6b0fba19f057d0818e2888d417d0414afb892d 98546
+end
+job golden/fuzz/mixed6.c
+run ["c6502", "golden/fuzz/mixed6.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 a2eece2404e5a8471699e2e50ca776f02ce1a173a99d5b6c819b489ad39a08ba 116403
+end
+job golden/fuzz/mixed7.c
+run ["c6502", "golden/fuzz/mixed7.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 e5e4e850cf2f94b262730d631312f0082c0647c9b3eed0bdeee7788fd36ffded 226939
+end
+job golden/fuzz/mixed8.c
+run ["c6502", "golden/fuzz/mixed8.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 61c086e02d17a84d4ab3ddd7e8c3a38ea0670e074dfdeecf20adecf074de0235 180758
+end
+job golden/fuzz/mixed9.c
+run ["c6502", "golden/fuzz/mixed9.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 4ef05dcd127271330f746725e692c2dc14c40ebd2d997895d1ba40eb0edaae4d 73657
+end
+job golden/fuzz/mixed10.c
+run ["c6502", "golden/fuzz/mixed10.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 22b34edfec16e54a2062414a5986c217f733452621db43f204a541101f925b6f 68379
+end
+job golden/fuzz/mixed11.c
+run ["c6502", "golden/fuzz/mixed11.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 03b6f0263912c0ef34dec0a609b14d56dc6ce486f8a7c29e5e455b9d507343ad 194396
+end
+job golden/fuzz/mixed12.c
+run ["c6502", "golden/fuzz/mixed12.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 912283b53cf88cad1f345fe1ba76c1ee7e89318c61f28d28ba5f7070f3d64fa1 107689
+end
+job golden/fuzz/mixed13.c
+run ["c6502", "golden/fuzz/mixed13.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 38f04e47d517c7bc43207b22f2f0d02b02f8d14be878423752b25d242c129649 111467
+end
+job golden/fuzz/mixed14.c
+run ["c6502", "golden/fuzz/mixed14.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 35e002cc73340e4ebfae59f5373fde8903a7efbb8d7bc1644648db424815425f 53518
+end
+job golden/fuzz/mixed15.c
+run ["c6502", "golden/fuzz/mixed15.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 57978bf51214f5c8f6b4a39595fc86871c7802c7551df90fa7636aef6fee2c6b 167892
+end
+job golden/fuzz/mixed16.c
+run ["c6502", "golden/fuzz/mixed16.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 66f5d48a2b1e8b55ec33770b4842ef8bfbe511caf89fc6d6bf6e6c88f28d2286 128807
+end
+job golden/fuzz/mixed17.c
+run ["c6502", "golden/fuzz/mixed17.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 b71067a14edbc80ebc1c1ccea87ab6596094bf3ee11cbaba360d150f7f82bb35 58809
+end
+job golden/fuzz/mixed18.c
+run ["c6502", "golden/fuzz/mixed18.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 096e22aeb441a6e2068f400769d7764b0c05d39eed47c2794508c350842bcab0 299397
+end
+job golden/fuzz/mixed19.c
+run ["c6502", "golden/fuzz/mixed19.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 e5bd86286851c640d505b38ec13c65255d9ea46c30653a6fa74da2f135a7f55b 45852
+end

@@ -8,6 +8,7 @@
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
 #include "fuzz/loops.h"
+#include "fuzz/mixed.h"
 #include "fuzz/reduce.h"
 #include "fuzz/runner.h"
 #include "fuzz/yarpgen.h"
@@ -51,6 +52,14 @@ TEST_CASE("fuzz: seeds 0 to 2 of loops agree on every path") {
   for (int seed = 0; seed < 3; ++seed) {
     INFO("seed " << seed);
     check_agree(fuzz::loops::make_program(seed));
+  }
+}
+
+TEST_CASE("fuzz: seeds 0, 1, and 4 of mixed agree on every path") {
+  // Seeds 2 and 3 need more than the unoptimized build's 253 bytes of frame.
+  for (int seed : {0, 1, 4}) {
+    INFO("seed " << seed);
+    check_agree(fuzz::mixed::make_program(seed));
   }
 }
 

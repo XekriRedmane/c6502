@@ -9040,3 +9040,103 @@ run ["c6502", "golden/fuzz/loops19.c", "--lex", "-o", "out.txt"]
 status 0
 file out.txt sha256 03b54300043b4dfc61458e4dcaf5a68b373a837a190b0c4e3df04dbb43cdbfde 23646
 end
+job golden/fuzz/mixed0.c
+run ["c6502", "golden/fuzz/mixed0.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 7b9a4164878147d9bdbe3c593cb9e6a4e138faff1e3a54a330f6aacd7be1138e 34338
+end
+job golden/fuzz/mixed1.c
+run ["c6502", "golden/fuzz/mixed1.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 930d1b5a7c20441213394349a74739a730fe699b12e8e139bc48ca65c3b7a29d 25328
+end
+job golden/fuzz/mixed2.c
+run ["c6502", "golden/fuzz/mixed2.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 8ef8a1b385804533a99295d436b787fde0808452da0e69137af1bec27d47eb0e 48076
+end
+job golden/fuzz/mixed3.c
+run ["c6502", "golden/fuzz/mixed3.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 fe2ebe50f7f174000532456ce4f9c272a31477d992289158a6810e3efe76583f 46796
+end
+job golden/fuzz/mixed4.c
+run ["c6502", "golden/fuzz/mixed4.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 76998ec054e9364398f97c74ab20dc7237fbba78bb432fe8caa03f16fdc7c3a7 15187
+end
+job golden/fuzz/mixed5.c
+run ["c6502", "golden/fuzz/mixed5.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 cefc5734e0dbac4a656eb78fa56c70254de358295b51576b9e167bb4ec1d21f8 28077
+end
+job golden/fuzz/mixed6.c
+run ["c6502", "golden/fuzz/mixed6.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 d2976f96f83a1998278e103e09d58836c284b33c3610ca98e58e05f11c73db14 32891
+end
+job golden/fuzz/mixed7.c
+run ["c6502", "golden/fuzz/mixed7.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 f976c31f9186131a5fc9afbafde401818144e07dd735f436b6579d0d2e1d031f 52267
+end
+job golden/fuzz/mixed8.c
+run ["c6502", "golden/fuzz/mixed8.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 18a546ab8d6b16f45ede201637039a7dee1b7960d59e7b8b22a819bd3f9c4877 41310
+end
+job golden/fuzz/mixed9.c
+run ["c6502", "golden/fuzz/mixed9.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 e7d3a1b520d6631dd327289e922bfa43c0e32ea00517d68b42c3ba3aa9ded075 26796
+end
+job golden/fuzz/mixed10.c
+run ["c6502", "golden/fuzz/mixed10.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 498738e4a5dc242d101506733cf298a56911bcd97bb7f891148302364ffca35e 21929
+end
+job golden/fuzz/mixed11.c
+run ["c6502", "golden/fuzz/mixed11.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 a5719665a3650688386d5a050ba5c43b33d2e9b5ecc51834bb646793bae61a98 47101
+end
+job golden/fuzz/mixed12.c
+run ["c6502", "golden/fuzz/mixed12.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 c2de1a6acbddc706c9105f855fb0d156dd112bd89ffad477c8425ca880d8239d 31043
+end
+job golden/fuzz/mixed13.c
+run ["c6502", "golden/fuzz/mixed13.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 0d2465e5488c215e43ddbf3df8f850e4a56259418fc3602008fe0840a162ed26 30266
+end
+job golden/fuzz/mixed14.c
+run ["c6502", "golden/fuzz/mixed14.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 bc2cd62c56b0072ce26b3a7f41af5b8e11e819232f570dd8b76097129b7ff1e9 22279
+end
+job golden/fuzz/mixed15.c
+run ["c6502", "golden/fuzz/mixed15.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 0c2ebc79dc0aa6b24f21a4b9b8b989228f6e7bb5daba435968bf74a2413945e6 41863
+end
+job golden/fuzz/mixed16.c
+run ["c6502", "golden/fuzz/mixed16.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 ee46cc074d7b1f1a1cecfa68eff7072820a9432444349b5449b5550e8fbefa7b 35272
+end
+job golden/fuzz/mixed17.c
+run ["c6502", "golden/fuzz/mixed17.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 8fb627a3807962bde79dc907680e0f77e12893ca8df94b8dfdb1eb4cab80c860 20822
+end
+job golden/fuzz/mixed18.c
+run ["c6502", "golden/fuzz/mixed18.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 119375ee7aaf2d06b501ed94f344aa893d61592e0884bddf650201a7ef52551d 65954
+end
+job golden/fuzz/mixed19.c
+run ["c6502", "golden/fuzz/mixed19.c", "--lex", "-o", "out.txt"]
+status 0
+file out.txt sha256 7c0bf87947723c870b3eec17588d3c05748816784c10f31c770c37ef7a81fbd8 18077
+end

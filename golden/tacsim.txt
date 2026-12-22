@@ -9407,3 +9407,123 @@ result {"value": 19270}
 optimized {"value": 19270}
 found null
 end
+job golden/fuzz/mixed0.c
+tacsim ["golden/fuzz/mixed0.c"]
+result {"value": 17091}
+optimized {"value": 17091}
+found null
+end
+job golden/fuzz/mixed1.c
+tacsim ["golden/fuzz/mixed1.c"]
+result {"value": 4806}
+optimized {"value": 4806}
+found null
+end
+job golden/fuzz/mixed2.c
+tacsim ["golden/fuzz/mixed2.c"]
+result {"value": 31176}
+optimized {"value": 31176}
+found null
+end
+job golden/fuzz/mixed3.c
+tacsim ["golden/fuzz/mixed3.c"]
+result {"value": 809}
+optimized {"value": 809}
+found null
+end
+job golden/fuzz/mixed4.c
+tacsim ["golden/fuzz/mixed4.c"]
+result {"value": 19637}
+optimized {"value": 19637}
+found null
+end
+job golden/fuzz/mixed5.c
+tacsim ["golden/fuzz/mixed5.c"]
+result {"value": 11199}
+optimized {"value": 11199}
+found null
+end
+job golden/fuzz/mixed6.c
+tacsim ["golden/fuzz/mixed6.c"]
+result {"value": 9752}
+optimized {"value": 9752}
+found null
+end
+job golden/fuzz/mixed7.c
+tacsim ["golden/fuzz/mixed7.c"]
+result {"value": 12413}
+optimized {"value": 12413}
+found null
+end
+job golden/fuzz/mixed8.c
+tacsim ["golden/fuzz/mixed8.c"]
+result {"value": 3285}
+optimized {"value": 3285}
+found null
+end
+job golden/fuzz/mixed9.c
+tacsim ["golden/fuzz/mixed9.c"]
+result {"value": 5527}
+optimized {"value": 5527}
+found null
+end
+job golden/fuzz/mixed10.c
+tacsim ["golden/fuzz/mixed10.c"]
+result {"value": 16065}
+optimized {"value": 16065}
+found null
+end
+job golden/fuzz/mixed11.c
+tacsim ["golden/fuzz/mixed11.c"]
+result {"value": 28104}
+optimized {"value": 28104}
+found null
+end
+job golden/fuzz/mixed12.c
+tacsim ["golden/fuzz/mixed12.c"]
+result {"value": 12944}
+optimized {"value": 12944}
+found null
+end
+job golden/fuzz/mixed13.c
+tacsim ["golden/fuzz/mixed13.c"]
+result {"value": 10693}
+optimized {"value": 10693}
+found null
+end
+job golden/fuzz/mixed14.c
+tacsim ["golden/fuzz/mixed14.c"]
+result {"value": 26725}
+optimized {"value": 26725}
+found null
+end
+job golden/fuzz/mixed15.c
+tacsim ["golden/fuzz/mixed15.c"]
+result {"value": 9362}
+optimized {"value": 9362}
+found null
+end
+job golden/fuzz/mixed16.c
+tacsim ["golden/fuzz/mixed16.c"]
+result {"value": 11497}
+optimized {"value": 11497}
+found null
+end
+job golden/fuzz/mixed17.c
+tacsim ["golden/fuzz/mixed17.c"]
+result {"value": 6591}
+optimized {"value": 6591}
+found null
+end
+job golden/fuzz/mixed18.c
+tacsim ["golden/fuzz/mixed18.c"]
+result {"value": 29750}
+optimized {"value": 29750}
+found null
+end
+job golden/fuzz/mixed19.c
+tacsim ["golden/fuzz/mixed19.c"]
+result {"value": 8389}
+optimized {"value": 8389}
+found null
+end

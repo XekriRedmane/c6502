@@ -37,6 +37,18 @@ TEST_CASE("x_save_slot_load rewrites reads of the X-save slot") {
   SUBCASE("a memory-to-memory move becomes STX") {
     CHECK(run({mov(kX, data()), mov(data(), data("other"))})[1] == mov(kX, data("other")));
   }
+  SUBCASE("a memory-to-memory move stays when A is read after it") {
+    // `redundant_load` drops an `LDA M` after the move, since the move
+    // leaves M's value in A, and `STX` doesn't.
+    const Instrs instrs = {mov(kX, data()), mov(data(), data("other")), mov(kA, data("third"))};
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("a memory-to-memory move stays when a branch reads its N and Z") {
+    const Instrs instrs = {mov(kX, data()), mov(data(), data("other")),
+                           ir::Branch{.cond = ir::EQ{}, .target = ".l"}, mov(kX, kA),
+                           ir::Label{.name = ".l"}};
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("LDX M stays") {
     // `Mov(M, Reg(X))`, the LDX M restore, is left for the downstream
     // peepholes, which recognize the save-restore shape.

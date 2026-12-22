@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "passes/asm_effects.h"
+#include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
 
@@ -18,24 +19,9 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
-bool is_reg_x(const ir::Type_operand& op) {
-  const auto* r = as<ir::Reg>(op);
-  return r != nullptr && isa<ir::X>(r->reg);
-}
-
-bool is_reg_a(const ir::Type_operand& op) {
-  const auto* r = as<ir::Reg>(op);
-  return r != nullptr && isa<ir::A>(r->reg);
-}
-
 bool is_reg_x_or_y(const ir::Type_operand& op) {
   const auto* r = as<ir::Reg>(op);
   return r != nullptr && isa<ir::X, ir::Y>(r->reg);
-}
-
-bool is_reg_y(const ir::Type_operand& op) {
-  const auto* r = as<ir::Reg>(op);
-  return r != nullptr && isa<ir::Y>(r->reg);
 }
 
 struct OpKey {
@@ -233,10 +219,18 @@ void rewrite_function(ir::Function& fn) {
   // STX has no indirect-Y or absolute,X form.
   const std::vector<bool> holds = x_holds_slot(instrs, key);
   const ir::Type_operand reg_x = ir::Reg{.reg = ir::X{}};
+  const LabelMap labels(fn.instructions);
   for (std::size_t k = 0; k < fn.instructions.size(); ++k) {
     auto* mov = as<ir::Mov>(fn.instructions[k]);
-    if (mov != nullptr && holds[k] && has_key(mov->src, key) &&
-        (is_reg_a(mov->dst) || isa<ir::Data, ir::ZP>(mov->dst))) {
+    if (mov == nullptr || !holds[k] || !has_key(mov->src, key)) {
+      continue;
+    }
+    // A move into memory goes through A, and a later pass may read the
+    // value it left in A or the N and Z its load set, which `STX` sets
+    // neither of.
+    if (is_reg_a(mov->dst) ||
+        (isa<ir::Data, ir::ZP>(mov->dst) && a_dead_at(fn.instructions, labels, k + 1) &&
+         flags_dead_at(fn.instructions, labels, k + 1))) {
       mov->src = reg_x;
     }
   }

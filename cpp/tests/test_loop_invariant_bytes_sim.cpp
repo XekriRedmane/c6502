@@ -185,4 +185,30 @@ TEST_CASE("loop invariant bytes sim: a tail call out of the loop sees the store 
   }
 }
 
+TEST_CASE("loop invariant bytes sim: a byte written after the loop isn't the value the loop read") {
+  // The loop reads m, and m = i after it writes the 0 that the loop
+  // leaves in i. f returns i.
+  const char* src = R"c(
+    #include <stdint.h>
+    static uint8_t m = 7;
+    uint8_t buf[32];
+    uint8_t f(uint8_t n) {
+        uint8_t i = n;
+        do {
+            --i;
+            buf[i] = m;
+        } while (i != 0);
+        m = i;
+        return i;
+    }
+    int main(void) { return f(5) + buf[4] * 2 + m; }
+    )c";
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const sim::SimResult out = build_sim(src, optimize).run(1'000'000);
+    CHECK_FALSE(out.timed_out);
+    CHECK(out.return_int() == 14);
+  }
+}
+
 }  // namespace c6502::suite

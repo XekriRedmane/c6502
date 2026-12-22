@@ -300,6 +300,13 @@ TEST_CASE("loop_constant_a keeps a transfer whose A is read after the loop for a
   };
   const Instrs loop = fill({mov(kA, ir::Data{.name = "out"})});
   CHECK(run(loop) == loop);
+  // `m = i; return i;` after the loop. The `TYA` leaves 0 in A, and the
+  // store makes `bg` hold 0 too, so an analysis that compared A with `bg`
+  // at the return would take the `TYA` out and return what `bg` held
+  // before the loop.
+  Instrs written = fill({mov(kY, kBg)});
+  written.back() = ir::Return{.save_a = true};
+  CHECK(run(written) == written);
   // With nothing reading A after it, the `TYA` goes, as for a constant.
   CHECK(run(fill({})) == Instrs{
                              mov(imm(20), kY),

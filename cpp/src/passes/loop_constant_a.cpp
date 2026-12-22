@@ -51,10 +51,14 @@
 //     where N and Z are dead after it, since the load is gone.
 //   * `TXA` or `TYA`, where N and Z are dead after it or already set
 //     from the register (`dead_a_arith::flags_reflect_src_reg`, asked
-//     of the code without the loads), and A is dead after it or holds
-//     `k` at every read that its value reaches (known_state.h). The
-//     `TYA` of the clearing loop reaches the code after the loop, which
-//     can read the 0 that `BNE` falling through leaves in A.
+//     of the code without the loads), and A is dead after it. For a
+//     constant, A may instead hold `k` at every read that its value
+//     reaches (known_state.h). The `TYA` of the clearing loop reaches
+//     the code after the loop, which can read the 0 that `BNE` falling
+//     through leaves in A. For a byte of memory, the analysis would
+//     compare A with what `m` holds at the read, and a write of `m`
+//     after the loop makes that differ from what `m` held in the loop,
+//     which is what A holds after the change.
 //   * An instruction whose code doesn't write A (asm_effects.h).
 //
 // A is dead at the header, so nothing in the loop reads the value A held
@@ -63,10 +67,13 @@
 //
 // Why the values stay the same
 //
-// After the change A holds `k` from the header on. A read of A in the
-// loop or after it got its value from one of the loads, which was `k`,
-// or from a transfer at a read where A held `k`, since A is dead at the
-// header. The flags are unchanged wherever they're read. A removed
+// After the change A holds `k` from the header on. For a byte of
+// memory, `k` is what `m` held as the loop began, and every removed
+// load read that same value, since nothing in the loop writes `m`. A
+// read of A in the loop or after it got its value from one of the
+// loads, which was `k`, or, for a constant, from a transfer at a read
+// where A held `k`, since A is dead at the header. The flags are
+// unchanged wherever they're read. A removed
 // load's N and Z are dead, a removed transfer's are what the earlier
 // instruction set from the same register, and the new load's are dead
 // at the header.
@@ -249,10 +256,11 @@ std::optional<InstrVec> rewrite_loop(const InstrVec& instrs, const LabelMap& lab
   std::optional<KnownStateAnalysis> known;
   for (std::size_t k : transfers) {
     if (!a_dead_at(instrs, labels, k + 1)) {
+      if (from_memory) {
+        return std::nullopt;
+      }
       if (!known) {
-        known.emplace(instrs, from_memory ? KnownStateOptions{.ctx = &mem.ctx,
-                                                              .alias = mem.alias}
-                                          : KnownStateOptions{});
+        known.emplace(instrs);
       }
       if (!reads_see(instrs, labels, *known, k + 1, *value)) {
         return std::nullopt;

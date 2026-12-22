@@ -52,7 +52,10 @@
 //   the loop alone.
 // - Blocks between an A-overwriting path and the header must not read
 //   or write A, so that a reload on their incoming edge can't change
-//   what they compute.
+//   what they compute, and A must be dead where they leave the loop,
+//   since the reload reaches those ways out too (fuzz program
+//   loops9964, where `DEC i; BEQ .done` passed the reloaded key to a
+//   call after the loop in place of a 0).
 //
 // Where it runs
 //
@@ -307,12 +310,29 @@ std::optional<InstrList> try_loop(const InstrList& instrs, std::size_t h, std::s
     return true;
   };
 
+  // Returns whether A is dead at every way out of the loop from block
+  // `bi`. A reload at the start of a block that `need` marks reaches
+  // those ways too.
+  auto exits_a_dead = [&](std::size_t bi) {
+    for (std::size_t i = blocks[bi].first; i <= blocks[bi].second; ++i) {
+      if (const std::string* t = target(instrs[i]); t != nullptr && !names_in.contains(*t)) {
+        const long at = labels.find(*t);
+        if (at < 0 || !a_dead_at(instrs, labels, static_cast<std::size_t>(at))) {
+          return false;
+        }
+      }
+    }
+    const std::size_t e = blocks[bi].second;
+    return e != b || is_terminator(instrs[e]) || a_dead_at(instrs, labels, b + 1);
+  };
+
   std::vector<bool> need(nblocks, false);
   need[header] = true;
   for (bool changed = true; changed;) {
     changed = false;
     for (const auto& edge : edges) {
-      if (need[edge.q] && !need[edge.p] && edge.p != header && pure(edge.p)) {
+      if (need[edge.q] && !need[edge.p] && edge.p != header && pure(edge.p) &&
+          exits_a_dead(edge.p)) {
         need[edge.p] = true;
         changed = true;
       }

@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "errors.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_operands.h"
 #include "passes/inline_string.h"
@@ -386,6 +387,99 @@ std::optional<std::string> broken_nz_return(const asm_ast::Program& prog,
     }
   }
   return std::nullopt;
+}
+
+bool nz_reach_return(std::span<const asm_ast::Type_instruction> instrs, const LabelMap& labels,
+                     std::size_t idx, const NameSet& defined, const NameSet& noreturn) {
+  std::vector<char> seen(instrs.size(), 0);
+  std::vector<std::size_t> work{idx};
+  while (!work.empty()) {
+    const std::size_t p = work.back();
+    work.pop_back();
+    if (p >= instrs.size() || seen[p] != 0) {
+      continue;
+    }
+    seen[p] = 1;
+    const ir::Type_instruction& ins = instrs[p];
+    if (isa<ir::Ret, ir::Return>(ins)) {
+      return true;
+    }
+    if (const auto* j = as<ir::Jump>(ins); j != nullptr && !labels.contains(j->target)) {
+      if (!noreturn.contains(j->target)) {
+        return true;
+      }
+      continue;
+    }
+    if (const auto* t = as<ir::JumpTable>(ins)) {
+      for (const std::string& target : t->targets) {
+        if (!labels.contains(target) && !noreturn.contains(target)) {
+          return true;
+        }
+      }
+    }
+    if (const auto* c = as<ir::Call>(ins)) {
+      if (noreturn.contains(c->name)) {
+        continue;
+      }
+      if (defined.contains(c->name)) {
+        work.push_back(p + 1);
+        continue;
+      }
+    }
+    if ((effects(ins).writes & kLocNZ) == kLocNZ) {
+      continue;
+    }
+    for (const std::size_t q : asm_dead_store::successors(instrs, p, labels)) {
+      work.push_back(q);
+    }
+  }
+  return false;
+}
+
+NameSet nz_returns_read(const asm_ast::Program& prog, const NameSet& promised,
+                        const NameSet& noreturn) {
+  std::map<std::string, const ir::Function*, std::less<>> functions;
+  NameSet defined;
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl)) {
+      functions.emplace(fn->name, fn);
+      defined.insert(fn->name);
+    }
+  }
+  NameSet out;
+  std::vector<const ir::Function*> work;
+  const auto read = [&](const std::string& name) {
+    const auto it = functions.find(name);
+    if (it != functions.end() && !noreturn.contains(name) && out.insert(name).second) {
+      work.push_back(it->second);
+    }
+  };
+  for (const auto& [name, fn] : functions) {
+    if (promised.contains(name)) {
+      read(name);
+    }
+  }
+  while (!work.empty()) {
+    const ir::Function& fn = *work.back();
+    work.pop_back();
+    const LabelMap labels(fn.instructions);
+    for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+      const ir::Type_instruction& ins = fn.instructions[i];
+      if (const auto* j = as<ir::Jump>(ins); j != nullptr && !labels.contains(j->target)) {
+        read(j->target);
+      } else if (const auto* t = as<ir::JumpTable>(ins)) {
+        for (const std::string& target : t->targets) {
+          if (!labels.contains(target)) {
+            read(target);
+          }
+        }
+      } else if (const auto* c = as<ir::Call>(ins);
+                 c != nullptr && nz_reach_return(fn.instructions, labels, i + 1, defined, noreturn)) {
+        read(c->name);
+      }
+    }
+  }
+  return out;
 }
 
 void check_nz_returns(const asm_ast::Program& prog, const NameSet& promised,

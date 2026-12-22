@@ -17,13 +17,16 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <map>
 #include <optional>
+#include <span>
 #include <string>
 #include <vector>
 
 #include "asm_ast.h"
 #include "passes/abi_selection.h"
+#include "passes/asm_liveness.h"
 #include "passes/type_checking.h"
 #include "tac_ast.h"
 
@@ -72,6 +75,25 @@ std::map<std::string, NzStates, std::less<>> nz_states(const asm_ast::Program& p
 std::optional<std::string> broken_nz_return(const asm_ast::Program& prog,
                                             const NameSet& promised,
                                             const NameSet& noreturn = {});
+
+// Returns whether the N and Z before `instrs[idx]` can reach a return
+// before an instruction sets them again. A tail call, a `Jump` to a
+// label that `instrs` doesn't have, counts as a return, since the callee
+// may return the flags it was entered with, and a call of a function of
+// `defined` passes them on for the same reason. A call or a jump to a
+// function of `noreturn` ends the path.
+bool nz_reach_return(std::span<const asm_ast::Type_instruction> instrs, const LabelMap& labels,
+                     std::size_t idx, const NameSet& defined, const NameSet& noreturn);
+
+// Returns the functions of `prog` whose N and Z at a return the walks
+// of `check_nz_returns` read: those of `promised`, and each function
+// that one of them reaches by a tail call, or by a call whose N and Z
+// reach its return (`nz_reach_return`). The check takes such a callee
+// to keep the promise where its own walk finds that it does, so a pass
+// that changes the N and Z at the callee's returns breaks the caller's
+// promise as it would the callee's own.
+NameSet nz_returns_read(const asm_ast::Program& prog, const NameSet& promised,
+                        const NameSet& noreturn = {});
 
 // Throws an `InternalError` that names the first function of `promised`
 // that `prog` defines and that returns with N and Z from something

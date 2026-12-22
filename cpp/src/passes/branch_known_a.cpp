@@ -5,7 +5,6 @@
 #include <utility>
 #include <vector>
 
-#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/branch_to_next_drop.h"
@@ -49,30 +48,13 @@ struct Rewrite {
   std::optional<ir::Type_instruction> next;
 };
 
-// Returns whether the N and Z at `instrs[idx]` can reach a return
-// before an instruction sets them again.
-bool nz_reach_return(const Instructions& instrs, const LabelMap& labels, std::size_t idx) {
-  std::vector<char> seen(instrs.size(), 0);
-  std::vector<std::size_t> work{idx};
-  while (!work.empty()) {
-    const std::size_t p = work.back();
-    work.pop_back();
-    if (p >= instrs.size() || seen[p] != 0) {
-      continue;
-    }
-    seen[p] = 1;
-    if (isa<ir::Ret, ir::Return>(instrs[p])) {
-      return true;
-    }
-    if ((effects(instrs[p]).writes & kLocNZ) == kLocNZ) {
-      continue;
-    }
-    for (std::size_t q : asm_dead_store::successors(instrs, p, labels)) {
-      work.push_back(q);
-    }
-  }
-  return false;
-}
+// The functions of the program that a call may enter: those it defines,
+// whose returns may give back the N and Z they were entered with, and
+// those of `noreturn`, which give nothing back.
+struct Callees {
+  const NameSet& defined;
+  const NameSet& noreturn;
+};
 
 // Returns `STA m` for `LDX #k; STX m` or `LDY #k; STY m` at `i`, where
 // the register is dead after the store, or none.
@@ -99,21 +81,23 @@ std::optional<ir::Type_instruction> store_through_a(const Instructions& instrs,
 // `flags_may_change`, it may also be a drop or a store that leaves N and
 // Z different, where they are dead.
 //
-// `promise` holds a promised function's `NzStates`, and is null in any
-// other function. `check_nz_returns` takes such a function's return to
-// need N and Z set from A by the last instruction that set them, and
+// `promise` holds the `NzStates` of a function whose N and Z at a return
+// `check_nz_returns` reads (`nz_returns_read`), and is null in any other
+// function. The check takes such a function's return to need N and Z
+// set from A by the last instruction that set them, and
 // `KnownStateAnalysis` also counts N and Z set from another register
 // that holds A's value. So where the N and Z that a rewrite leaves reach
 // a return, the rewrite is made only where the check's walk finds them
 // set from A before `instrs[i]`.
 std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& labels,
                                   std::size_t i, const KnownStateAnalysis& known,
-                                  bool flags_may_change, const NzStates* promise) {
+                                  bool flags_may_change, const NzStates* promise,
+                                  const Callees& callees) {
   const KnownState& s = known.before(i);
   const auto nz_kept = [&](Locs reg) {
     return (s.nz & reg) != 0 &&
            (promise == nullptr || (*promise)[i][0].value_or(true) ||
-            !nz_reach_return(instrs, labels, i + 1));
+            !nz_reach_return(instrs, labels, i + 1, callees.defined, callees.noreturn));
   };
   if (const auto* c = as<ir::Compare>(instrs[i]);
       c != nullptr && known.value(s, kLocA) && is_reg_a(c->left)) {
@@ -208,15 +192,16 @@ bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
 }
 
 // Settles the branches or, when none changes, makes the rewrites that
-// keep N and Z. A function of `promised` gets only the first of them,
-// and any other function gets them in one walk up to the first that
-// drops a load of X or Y. When there is none, a function outside
-// `promised` gets the first rewrite that needs N and Z dead. In each
-// case the states computed before the rewrite don't describe the code
-// after it. Returns whether it changed anything.
+// keep N and Z. A function of `read`, whose N and Z at a return the
+// promise reads (`nz_returns_read`), gets only the first of them, and
+// any other function gets them in one walk up to the first that drops a
+// load of X or Y. When there is none, a function outside `read` gets
+// the first rewrite that needs N and Z dead. In each case the states
+// computed before the rewrite don't describe the code after it. Returns
+// whether it changed anything.
 bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& promised,
-                  const NameSet& noreturn) {
-  const bool flags_may_change = !promised.contains(name);
+                  const NameSet& read, const Callees& callees) {
+  const bool flags_may_change = !read.contains(name);
   const KnownStateAnalysis known(instrs, KnownStateOptions{.nz_returns = &promised});
   if (settle_branches(instrs, known)) {
     return true;
@@ -227,7 +212,7 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
   if (!flags_may_change) {
     const ir::Program one{.top_level = {ir::Function{
                               .name = name, .is_global = false, .instructions = instrs}}};
-    promise = nz_states(one, promised, noreturn).at(name);
+    promise = nz_states(one, promised, callees.noreturn).at(name);
   }
   const NzStates* states = promise ? &*promise : nullptr;
   const LabelMap labels(instrs);
@@ -235,7 +220,7 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
   out.reserve(instrs.size());
   bool changed = false;
   // `states` describes the code before this walk, and a rewrite can
-  // change which instruction last set N and Z, so a promised function
+  // change which instruction last set N and Z, so a function of `read`
   // gets one rewrite per walk. A rewrite that drops the load of
   // `LDX #k; STX m` or `LDY #k; STY m` leaves the register with another
   // value than `known` gives it after the store, so it ends the walk too.
@@ -243,7 +228,7 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
   for (std::size_t i = 0; i < instrs.size(); ++i) {
     std::optional<Rewrite> r;
     if (!stale) {
-      r = rewrite_at(instrs, labels, i, known, false, states);
+      r = rewrite_at(instrs, labels, i, known, false, states, callees);
     }
     if (r) {
       changed = true;
@@ -267,7 +252,7 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
     return false;
   }
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, true, states)) {
+    if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, true, states, callees)) {
       if (r->next) {
         instrs[i + 1] = std::move(*r->next);
       }
@@ -286,16 +271,25 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
 
 asm_ast::Program apply_branch_known_a(asm_ast::Program prog, const NameSet& promised,
                                       const NameSet& noreturn) {
+  // A promised function's N and Z are live at its returns, and so are
+  // those of each function it returns through by a call or a tail call,
+  // which `flags_dead_at` takes to read no flag. So `rewrite_once`
+  // changes them nowhere in such a function.
+  const NameSet read = nz_returns_read(prog, promised, noreturn);
+  NameSet defined;
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl)) {
+      defined.insert(fn->name);
+    }
+  }
+  const Callees callees{.defined = defined, .noreturn = noreturn};
   for (auto& tl : prog.top_level) {
     auto* fn = as<ir::Function>(tl);
     if (fn == nullptr) {
       continue;
     }
-    // A promised function's N and Z are live at its returns, which
-    // `flags_dead_at` takes to read no flag, so `rewrite_once` changes
-    // them nowhere in such a function.
     bool changed = false;
-    while (rewrite_once(fn->instructions, fn->name, promised, noreturn)) {
+    while (rewrite_once(fn->instructions, fn->name, promised, read, callees)) {
       changed = true;
     }
     if (changed) {

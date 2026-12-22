@@ -316,6 +316,42 @@ the end of its region, or past an address that a later `. = ...` in
 the section gives, fails the link with a message that gives the
 padding's size.
 
+## Loops kept off the ends of pages
+
+Any taken branch whose target is on another page than the instruction
+after it takes a cycle more, so a loop whose branch back crosses a page
+pays that cycle on every pass. Where a function falls decides which of
+its branches cross, and the linker chooses the order of the functions
+it's free to reorder so that fewer of the branches in loops cross. It
+adds no bytes to do this, since under `-O` size comes first.
+
+The linker has no profile of the program, so a file compiled with `-O`
+weighs each conditional branch by the loops around it, in a `branches`
+record of its link metadata. A branch's depth is the number of loops
+that hold both the branch and its target. A branch in no loop weighs
+nothing, a forward branch at depth 1 weighs 1, a backward branch, which
+a loop takes on every pass but its last, weighs twice as much, and each
+level of nesting multiplies the weight by 8, up to a depth of 6. A file
+compiled without `-O`, and an assembled file, has no such records, and
+the linker lays its functions out as the script gives them.
+
+The linker moves only whole chains of functions that fall into each
+other, so every `JMP` it drops stays dropped, and it moves a chain only
+among the chains around it that come from the same input statement of
+the script. An object, a function with a `keep` loop or with the
+pointer of a `JMP (addr)`, and the first item of an output section or
+after an assignment, stay where they are, and the chains between two of
+them take the same bytes in any order, so nothing else moves. A
+`(NOREORDER)` section keeps its order. The search starts from the
+script's order and makes the best single move of a chain while one
+lowers the crossing weight, up to 64 moves, so a group of functions
+with no crossing branch keeps its order.
+
+In Ultima I (examples/ultima1), the order takes the cycles that the
+five game sessions spend on taken branches crossing a page in the C
+code from 2,091,228 to 13,746. Two branches of one loop in `anim_frame`
+had 1,952,161 of them.
+
 ## What's supported
 
 - `MEMORY` regions, `name [(attrs)] : ORIGIN = n, LENGTH = n`, also

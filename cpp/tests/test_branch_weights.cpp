@@ -1,7 +1,11 @@
-// Tests of the weights of the branches in loops (src/passes/branch_weights.*)
-// and of their link metadata.
+// Tests of the weights of the branches in loops (src/passes/branch_weights.*),
+// their link metadata, and the order the layout gives the functions it
+// may reorder so that fewer weighted branches cross a page
+// (src/passes/link_layout.*), with each rule that wins over the order.
 #include <cstdint>
+#include <memory>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "compile_case.h"
@@ -11,6 +15,7 @@
 #include "passes/keep_loops.h"
 #include "passes/linker_objects.h"
 #include "passes/link_layout.h"
+#include "passes/link_script.h"
 #include "passes/zp_link_metadata.h"
 
 namespace {
@@ -20,6 +25,7 @@ namespace bw = c6502::passes::branch_weights;
 namespace elf = c6502::binutils::elf;
 namespace kl = c6502::passes::keep_loops;
 namespace ll = c6502::passes::link_layout;
+namespace ls = c6502::passes::link_script;
 namespace suite = c6502::suite;
 using c6502::passes::BranchMeta;
 using c6502::passes::LinkMetadata;
@@ -28,6 +34,72 @@ kl::Node label(const std::string& name) { return kl::Node{.label = name}; }
 kl::Node op() { return kl::Node{}; }
 kl::Node branch(const std::string& target) { return kl::Node{.targets = {target}}; }
 kl::Node ret() { return kl::Node{.falls = false}; }
+
+elf::SectionPtr section(const std::string& name, std::int64_t size, bool code) {
+  auto s = std::make_shared<elf::Section>();
+  s->name = name;
+  s->flags = elf::SHF_ALLOC | (code ? elf::SHF_EXECINSTR : elf::SHF_WRITE);
+  s->data = std::string(static_cast<std::size_t>(size), '\0');
+  return s;
+}
+
+// A function or object of a unit: its name, section, size, and whether
+// it's code.
+struct Item {
+  std::string name;
+  std::int64_t size = 0;
+  std::string section = ".text";
+  bool code = true;
+};
+
+// A weighted branch of function `fn`: the offsets of the byte after it
+// and of its target, and its weight.
+struct Hot {
+  std::string fn;
+  std::int64_t next = 0;
+  std::int64_t target = 0;
+  std::int64_t weight = 2;
+};
+
+ll::Unit unit(const std::vector<Item>& items, const std::vector<Hot>& hot = {}) {
+  ll::Unit u;
+  u.path = "u.o";
+  for (const Item& it : items) {
+    u.items.push_back({.name = it.name, .section = it.section});
+    u.sections.insert_or_assign(it.name, section(it.section, it.size, it.code));
+  }
+  for (const Hot& h : hot) {
+    u.hot.push_back(ll::HotBranch{.section = u.sections.at(h.fn).get(),
+                                  .next = h.next,
+                                  .target = h.target,
+                                  .weight = h.weight});
+  }
+  return u;
+}
+
+// Returns each placed item's address and size, in the order placed, by
+// the name of its item.
+std::vector<std::tuple<std::string, std::int64_t, std::int64_t>> placed(
+    const ll::Layout& layout, const ll::Unit& u) {
+  std::vector<std::tuple<std::string, std::int64_t, std::int64_t>> out;
+  for (const auto& sec : layout.outputs) {
+    for (const auto& p : sec.parts) {
+      for (const auto& [name, s] : u.sections) {
+        if (s == p.section) out.emplace_back(name, p.addr, p.size);
+      }
+    }
+  }
+  return out;
+}
+
+std::vector<std::tuple<std::string, std::int64_t, std::int64_t>> placed(
+    const std::string& script, const ll::Unit& u, const ll::JumpOperands& jumps = {}) {
+  return placed(ll::lay_out(ls::parse_script(script), {u}, {}, jumps), u);
+}
+
+using Placement = std::vector<std::tuple<std::string, std::int64_t, std::int64_t>>;
+
+const std::string kText = "SECTIONS { .text 0x800 : { *(.text) } }";
 
 }  // namespace
 
@@ -110,6 +182,186 @@ TEST_CASE("branch_weights: a branches record round-trips through the link metada
         "missing weights in branches record: 'branches f count=5 weight=1:2'");
   CHECK(error("; branches f count=5 weights=1:x") ==
         "bad number 'x' in branches record: 'branches f count=5 weights=1:x'");
+}
+
+TEST_CASE("link_layout: reorder moves a function so that its loop's branch stays in a page") {
+  // In the given order `f` starts at $08F0, and its backward branch
+  // goes from $0900 to $08F4. With `h` in front, `f` starts at $0900.
+  const ll::Unit u = unit({{"g", 0xF0}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  CHECK(placed(kText, u) ==
+        Placement{{"g", 0x800, 0xF0}, {"h", 0x8F0, 0x10}, {"f", 0x900, 0x20}});
+  // Without the weight, nothing moves.
+  CHECK(placed(kText, unit({{"g", 0xF0}, {"f", 0x20}, {"h", 0x10}})) ==
+        Placement{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
+  // Nor does it in a section that keeps its order.
+  CHECK(placed("SECTIONS { .text 0x800 (NOREORDER) : { *(.text) } }", u) ==
+        Placement{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
+}
+
+TEST_CASE("link_layout: reorder keeps a function that crosses nothing where it is") {
+  // `f`'s branch is in a page wherever `f` starts in its first $E0
+  // bytes, so the order stays though `h` could go in front.
+  const ll::Unit u = unit({{"g", 0x10}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  CHECK(placed(kText, u) ==
+        Placement{{"g", 0x800, 0x10}, {"f", 0x810, 0x20}, {"h", 0x830, 0x10}});
+}
+
+TEST_CASE("link_layout: reorder weighs one function's branches against another's") {
+  // Each of `a` and `b` has a branch from its offset $0E to its offset
+  // 2, which crosses a page when the function starts $F1 to $FD bytes
+  // into one. In the given order `b` starts at $08F8, and swapping the
+  // two makes `a`'s lighter branch cross in place of `b`'s.
+  const auto layout = [](std::int64_t a, std::int64_t b) {
+    return placed(kText, unit({{"g", 0xE8}, {"a", 0x10}, {"b", 0x10}},
+                              {{"a", 0x0E, 0x02, a}, {"b", 0x0E, 0x02, b}}));
+  };
+  CHECK(layout(2, 16) == Placement{{"g", 0x800, 0xE8}, {"b", 0x8E8, 0x10}, {"a", 0x8F8, 0x10}});
+  // A swap of two equal weights gains nothing, so nothing moves.
+  CHECK(layout(2, 2) == Placement{{"g", 0x800, 0xE8}, {"a", 0x8E8, 0x10}, {"b", 0x8F8, 0x10}});
+}
+
+TEST_CASE("link_layout: reorder never moves the first item of a section") {
+  // `f` starts the section at $08F0, where the script puts it.
+  const ll::Unit u = unit({{"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  CHECK(placed("SECTIONS { .text 0x8F0 : { *(.text) } }", u) ==
+        Placement{{"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
+  // Nor the first after an assignment.
+  ll::Unit after = unit({{"g", 0xF0}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  after.items[1].section = after.items[2].section = ".text2";
+  CHECK(placed("SECTIONS { .text 0x800 : { *(.text) x = .; *(.text2) } }", after) ==
+        Placement{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
+}
+
+TEST_CASE("link_layout: reorder moves a chain that runs into a function as one") {
+  // `e` ends with `JMP f`, which goes, so the chain of `e` (5 bytes) and
+  // `f` starts at $08F0 and `f`'s branch goes from $0905 to $08F9. With
+  // `h` in front, the chain starts at $0900, and `e` still runs into
+  // `f`.
+  ll::Unit u = unit({{"g", 0xF0}, {"e", 8}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  u.tails.insert_or_assign("e", "f");
+  CHECK(placed(kText, u) == Placement{{"g", 0x800, 0xF0},
+                                      {"h", 0x8F0, 0x10},
+                                      {"e", 0x900, 5},
+                                      {"f", 0x905, 0x20}});
+}
+
+TEST_CASE("link_layout: reorder moves nothing past a padded chain, an object, or another input") {
+  const Placement given{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"k", 0x910, 0x10},
+                        {"h", 0x920, 0x10}};
+  // `k` has a `keep` loop, which lies in its page where `k` falls.
+  ll::Unit keep = unit({{"g", 0xF0}, {"f", 0x20}, {"k", 0x10}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  keep.keeps.push_back(ll::KeepSpan{.section = keep.sections.at("k").get(),
+                                    .lo = 0,
+                                    .hi = 4,
+                                    .what = "the 1st `keep` loop of `k`"});
+  CHECK(placed(kText, keep) == given);
+  // `k` holds the pointer of a `JMP (addr)`, which isn't at $xxFF.
+  const ll::Unit jump =
+      unit({{"g", 0xF0}, {"f", 0x20}, {"k", 0x10}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  ll::JumpOperands operands;
+  operands[jump.sections.at("k").get()] = {0};
+  CHECK(placed(kText, jump, operands) == given);
+  // `k` is an object.
+  const ll::Unit data = unit({{"g", 0xF0}, {"f", 0x20}, {"k", 0x10, ".rodata", false}, {"h", 0x10}},
+                             {{"f", 0x10, 0x04}});
+  CHECK(placed("SECTIONS { .text 0x800 : { *(.text .rodata) } }", data) == given);
+  // `h` comes from another input statement.
+  ll::Unit input = unit({{"g", 0xF0}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
+  input.items[2].section = ".text2";
+  CHECK(placed("SECTIONS { .text 0x800 : { *(.text) *(.text2) } }", input) ==
+        Placement{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
+}
+
+namespace {
+
+// A backward branch of the function `hot` in an executable, by the
+// address of the byte after it and of its target.
+struct Linked {
+  std::int64_t next = 0;
+  std::int64_t target = 0;
+};
+
+// Returns the backward branches of `hot` in `objdump -d` of the
+// executable at `exe`, whose lines end with the address and the bytes.
+std::vector<Linked> hot_branches(const std::string& exe) {
+  const suite::ToolOutcome o = suite::objdump_main({"c6502-objdump", "-d", exe});
+  REQUIRE(o.status == 0);
+  std::vector<Linked> out;
+  bool in_hot = false;
+  for (const std::string& line : suite::lines(o.out)) {
+    if (!line.empty() && line[0] != ' ' && line[0] != '.' && line.back() == ':') {
+      in_hot = line == "hot:";
+      continue;
+    }
+    const std::size_t semi = line.find("; ");
+    if (!in_hot || semi == std::string::npos) continue;
+    std::vector<std::string> words;
+    std::string word;
+    for (const char c : line.substr(semi + 2) + " ") {
+      if (c != ' ') {
+        word += c;
+      } else if (!word.empty()) {
+        words.push_back(word);
+        word.clear();
+      }
+    }
+    if (words.size() != 3) continue;
+    const int op = std::stoi(words[1], nullptr, 16);
+    if ((op & 0x1F) != 0x10) continue;
+    const std::int64_t next = std::stoll(words[0], nullptr, 16) + 2;
+    const auto rel = static_cast<std::int8_t>(std::stoi(words[2], nullptr, 16));
+    if (rel < 0) out.push_back({next, next + rel});
+  }
+  return out;
+}
+
+}  // namespace
+
+TEST_CASE("branch_weights: the linker moves a loop off the end of a page") {
+  // `hot` lies between functions that the reordering may put in front
+  // of it or behind it.
+  const std::string source = R"c(
+#include <stdint.h>
+volatile uint8_t v;
+uint8_t buf[64];
+void cold1(void) { v = 1; v = 2; v = 3; v = 4; v = 5; }
+void hot(uint8_t n) {
+    do {
+        v = buf[n];
+    } while (--n);
+}
+void cold2(void) { v = 6; v = 7; v = 8; v = 9; v = 10; v = 11; }
+int main(void) { hot(3); return 0; }
+)c";
+  const suite::TempDir tmp;
+  const std::string obj = tmp.file("u.o");
+  REQUIRE(suite::compile_object(source, obj) == 0);
+  const auto linked = [&](std::int64_t origin, bool reorder) {
+    const std::string name = reorder ? "r" : "n";
+    const std::string script = tmp.file(name + ".ld");
+    suite::write_file(script, "SECTIONS { .text " + std::to_string(origin) +
+                                  (reorder ? "" : " (NOREORDER)") +
+                                  " : { *(.text .text.*) } .rodata : { *(.rodata .rodata.*) } "
+                                  ".data : { *(.data .data.*) } .bss : { *(.bss .bss.*) } }");
+    const std::string exe = tmp.file(name);
+    const auto o = suite::link({obj}, exe, script);
+    REQUIRE(o.status.value_or(1) == 0);
+    return exe;
+  };
+  const std::vector<Linked> given = hot_branches(linked(0x800, false));
+  REQUIRE(given.size() == 1);
+  // Moves the program so that the loop's branch ends at $0900.
+  const std::int64_t origin = 0x800 + ((0x900 - given[0].next) & 0xFF);
+  const std::string kept = linked(origin, false);
+  const std::vector<Linked> crossing = hot_branches(kept);
+  REQUIRE(crossing.size() == 1);
+  CHECK(crossing[0].next == 0x900);
+  CHECK(crossing[0].target < 0x900);
+  const std::string exe = linked(origin, true);
+  const std::vector<Linked> moved = hot_branches(exe);
+  REQUIRE(moved.size() == 1);
+  CHECK((moved[0].next >> 8) == (moved[0].target >> 8));
+  CHECK(suite::symbols(exe).at("__text_size") == suite::symbols(kept).at("__text_size"));
 }
 
 TEST_CASE("branch_weights: the linker rejects a branches record that doesn't match the code") {

@@ -720,7 +720,7 @@ do_0op:
 .jtab@0:
    DC.B  $CF, $0A, $D6, $0A, $C8, $10, $DC, $0A
    DC.B  $EE, $0A, $CC, $31, $61, $32, $FF, $2B
-   DC.B  $E5, $0A, $82, $09, $05, $2C, $D1, $11
+   DC.B  $E5, $0A, $82, $09, $05, $2C, $EE, $10
 .case@4:
    LDX   #$00
    LDA   #$01
@@ -740,70 +740,6 @@ do_0op:
    JMP   internal_error
 .switch@3_break:
    RTS
-do_1op:
-   SUBROUTINE
-   LDX   OPERANDS+1
-   CMP   #$10
-   BCC   .lb_skip@0
-   JMP   internal_error
-.lb_skip@0:
-   ASL
-   TAY
-   LDA   $0B05,Y
-   PHA
-   LDA   .jtab@1,Y
-   PHA
-   RTS
-.jtab@1:
-   DC.B  $23, $0B, $F8, $13, $AB, $14, $B7, $14
-   DC.B  $6A, $16, $76, $0A, $91, $0A, $31, $0B
-   DC.B  $1B, $2C, $A8, $12, $39, $0B, $3E, $0B
-   DC.B  $43, $0B, $4E, $0B, $56, $0B, $5E, $0B
-.case@18:
-   TXA
-   ORA   OPERANDS
-   BEQ   .cmp_true@2
-   LDA   #$00
-   BEQ   .cmp_end@1
-.cmp_true@2:
-   LDA   #$01
-.cmp_end@1:
-   JMP   branch
-.case@25:
-   LDA   OPERANDS
-   JSR   load_address
-   JMP   print_zstring
-.case@27:
-   LDA   OPERANDS
-   JMP   print_obj
-.case@28:
-   LDA   OPERANDS
-   JMP   return_value
-.case@29:
-   LDA   OPERANDS
-   SEC
-   SBC   #$02
-   BCS   .carry_inc@5
-   DEX
-.carry_inc@5:
-   JMP   branch_to_offset
-.case@30:
-   LDA   OPERANDS
-   JSR   load_packed_address
-   JMP   print_zstring
-.case@31:
-   LDA   OPERANDS
-   JSR   var_get
-   JMP   store_result
-.case@32:
-   LDA   OPERANDS
-   EOR   #$FF
-   TAY
-   TXA
-   EOR   #$FF
-   TAX
-   TYA
-   JMP   store_result
 do_var:
    SUBROUTINE
    CMP   #$0A
@@ -812,15 +748,15 @@ do_var:
 .lb_skip@2:
    ASL
    TAY
-   LDA   $0B7F,Y
+   LDA   $0B03,Y
    PHA
    LDA   .jtab@3,Y
    PHA
    RTS
 .jtab@3:
-   DC.B  $91, $0B, $1F, $0C, $4C, $0C, $94, $16
-   DC.B  $A6, $2D, $6D, $0C, $72, $0C, $F7, $17
-   DC.B  $79, $0C, $80, $0C
+   DC.B  $15, $0B, $A3, $0B, $D0, $0B, $94, $16
+   DC.B  $B2, $2D, $F1, $0B, $F6, $0B, $F7, $17
+   DC.B  $FD, $0B, $04, $0C
 .case@61:
    LDA   OPERANDS
    ORA   OPERANDS+1
@@ -1007,6 +943,70 @@ set_nonstack_var:
    INY
    STA   (__local_find_index_of_page_table__compound_literal_0),Y
    RTS
+do_1op:
+   SUBROUTINE
+   LDX   OPERANDS+1
+   CMP   #$10
+   BCC   .lb_skip@0
+   JMP   internal_error
+.lb_skip@0:
+   ASL
+   TAY
+   LDA   $0C69,Y
+   PHA
+   LDA   .jtab@1,Y
+   PHA
+   RTS
+.jtab@1:
+   DC.B  $87, $0C, $F8, $13, $AB, $14, $B7, $14
+   DC.B  $6A, $16, $76, $0A, $91, $0A, $95, $0C
+   DC.B  $1B, $2C, $A8, $12, $9D, $0C, $A2, $0C
+   DC.B  $A7, $0C, $B2, $0C, $BA, $0C, $C2, $0C
+.case@18:
+   TXA
+   ORA   OPERANDS
+   BEQ   .cmp_true@2
+   LDA   #$00
+   BEQ   .cmp_end@1
+.cmp_true@2:
+   LDA   #$01
+.cmp_end@1:
+   JMP   branch
+.case@25:
+   LDA   OPERANDS
+   JSR   load_address
+   JMP   print_zstring
+.case@27:
+   LDA   OPERANDS
+   JMP   print_obj
+.case@28:
+   LDA   OPERANDS
+   JMP   return_value
+.case@29:
+   LDA   OPERANDS
+   SEC
+   SBC   #$02
+   BCS   .carry_inc@5
+   DEX
+.carry_inc@5:
+   JMP   branch_to_offset
+.case@30:
+   LDA   OPERANDS
+   JSR   load_packed_address
+   JMP   print_zstring
+.case@31:
+   LDA   OPERANDS
+   JSR   var_get
+   JMP   store_result
+.case@32:
+   LDA   OPERANDS
+   EOR   #$FF
+   TAY
+   TXA
+   EOR   #$FF
+   TAX
+   TYA
+   JMP   store_result
 do_instruction:
    SUBROUTINE
    LDA   #$00
@@ -1140,7 +1140,7 @@ do_2op:
    DC.B  $89, $0E, $99, $0E, $1F, $15, $2E, $15
    DC.B  $42, $15, $A6, $0E, $E7, $12, $B3, $0E
    DC.B  $CC, $0E, $99, $15, $F6, $15, $34, $16
-   DC.B  $E3, $0E, $F1, $0E, $28, $17, $A1, $17
+   DC.B  $E3, $0E, $F1, $0E, $EB, $16, $A1, $17
    DC.B  $DF, $17
 .case@35:
    LDA   OPERAND_COUNT
@@ -1638,6 +1638,60 @@ print_string_literal:
    LDA   ZCODE_PAGE_ADDR2+1
    STA   ZCODE_PAGE_ADDR+1
    RTS
+new_line:
+   SUBROUTINE
+   LDA   #$0D
+   JSR   buffer_char
+   LDA   #$0A
+buffer_char:
+   SUBROUTINE
+   LDX   BUFF_END
+   CMP   #$0D
+   BNE   .if_end@0
+   JMP   dump_buffer_with_more
+.if_end@0:
+   CMP   #$20
+   BCC   .buffer_char@rts@0
+.if_end@1:
+   CMP   #$60
+   BCC   .if_end@4
+   CMP   #$80
+   BCS   .if_end@4
+   SEC
+   SBC   #$20
+.if_end@4:
+   ORA   #$80
+   STA   BUFF_AREA,X
+   CPX   WNDWDTH
+   BCS   .if_end@5
+   INX
+   STX   BUFF_END
+.buffer_char@rts@0:
+   RTS
+.if_end@5:
+.loop@0_start:
+   LDA   BUFF_AREA,X
+   CMP   #$A0
+   BEQ   .loop@0_break
+   DEX
+   BNE   .if_end@5
+   LDX   WNDWDTH
+.loop@0_break:
+   STX   BUFF_LINE_LEN
+   STX   BUFF_END
+   JSR   dump_buffer_with_more
+.loop@1_start:
+   INC   BUFF_LINE_LEN
+   LDA   WNDWDTH
+   CMP   BUFF_LINE_LEN
+   BCC   .buffer_char@rts@0
+.if_end@8:
+   LDX   BUFF_LINE_LEN
+   LDA   BUFF_AREA,X
+   LDX   BUFF_END
+   INC   BUFF_END
+   STA   BUFF_AREA,X
+   BCS   .loop@1_start
 dump_buffer_line:
    SUBROUTINE
    LDY   #$11
@@ -1768,60 +1822,6 @@ dump_buffer_with_more:
    LDA   #$00
    STA   BUFF_END
    RTS
-new_line:
-   SUBROUTINE
-   LDA   #$0D
-   JSR   buffer_char
-   LDA   #$0A
-buffer_char:
-   SUBROUTINE
-   LDX   BUFF_END
-   CMP   #$0D
-   BNE   .if_end@0
-   JMP   dump_buffer_with_more
-.if_end@0:
-   CMP   #$20
-   BCC   .buffer_char@rts@0
-.if_end@1:
-   CMP   #$60
-   BCC   .if_end@4
-   CMP   #$80
-   BCS   .if_end@4
-   SEC
-   SBC   #$20
-.if_end@4:
-   ORA   #$80
-   STA   BUFF_AREA,X
-   CPX   WNDWDTH
-   BCS   .if_end@5
-   INX
-   STX   BUFF_END
-.buffer_char@rts@0:
-   RTS
-.if_end@5:
-.loop@0_start:
-   LDA   BUFF_AREA,X
-   CMP   #$A0
-   BEQ   .loop@0_break
-   DEX
-   BNE   .if_end@5
-   LDX   WNDWDTH
-.loop@0_break:
-   STX   BUFF_LINE_LEN
-   STX   BUFF_END
-   JSR   dump_buffer_with_more
-.loop@1_start:
-   INC   BUFF_LINE_LEN
-   LDA   WNDWDTH
-   CMP   BUFF_LINE_LEN
-   BCC   .buffer_char@rts@0
-.if_end@8:
-   LDX   BUFF_LINE_LEN
-   LDA   BUFF_AREA,X
-   LDX   BUFF_END
-   INC   BUFF_END
-   STA   BUFF_AREA,X
-   BCS   .loop@1_start
 cout_string:
    SUBROUTINE
    LDY   #$00
@@ -2584,47 +2584,6 @@ instr_put_prop:
    RTS
 .if_else@21:
    JMP   internal_error
-divu16:
-   SUBROUTINE
-   STA   __local_divu16__quotient
-   LDY   #$00
-   LDA   #$00
-   STA   __local_branch__offset_1
-   LDA   #$11
-   STA   __local_divu16__i
-.divu16@rot@0:
-   TYA
-   SEC
-   SBC   __local_attr_ptr_and_mask__attr
-   STA   __local_branch__condition
-   LDA   __local_branch__offset_1
-   SBC   __local_check_sign__a_0
-   BCC   .divu16@asm_ssa_split@0
-   LDY   __local_branch__condition
-   STA   __local_branch__offset_1
-   LDA   #$01
-.if_end@1:
-   LSR
-   ROL   __local_divu16__quotient
-   TXA
-   ROL
-   TAX
-   TYA
-   ROL
-   TAY
-   ROL   __local_branch__offset_1
-   DEC   __local_divu16__i
-   BNE   .divu16@rot@0
-   LDA   __local_branch__offset_1
-   LSR
-   STA   remainder+1
-   STY   remainder
-   ROR   remainder
-   LDA   __local_divu16__quotient
-   RTS
-.divu16@asm_ssa_split@0:
-   LDA   #$00
-   BEQ   .if_end@1
 check_sign:
    SUBROUTINE
    STA   __local_check_sign__a_0
@@ -2711,6 +2670,47 @@ store_with_sign:
    LDX   __local_branch__hi
    LDA   __local_branch__offset_1
    JMP   store_result
+divu16:
+   SUBROUTINE
+   STA   __local_divu16__quotient
+   LDY   #$00
+   LDA   #$00
+   STA   __local_branch__offset_1
+   LDA   #$11
+   STA   __local_divu16__i
+.divu16@rot@0:
+   TYA
+   SEC
+   SBC   __local_attr_ptr_and_mask__attr
+   STA   __local_branch__condition
+   LDA   __local_branch__offset_1
+   SBC   __local_check_sign__a_0
+   BCC   .divu16@asm_ssa_split@0
+   LDY   __local_branch__condition
+   STA   __local_branch__offset_1
+   LDA   #$01
+.if_end@1:
+   LSR
+   ROL   __local_divu16__quotient
+   TXA
+   ROL
+   TAX
+   TYA
+   ROL
+   TAY
+   ROL   __local_branch__offset_1
+   DEC   __local_divu16__i
+   BNE   .divu16@rot@0
+   LDA   __local_branch__offset_1
+   LSR
+   STA   remainder+1
+   STY   remainder
+   ROR   remainder
+   LDA   __local_divu16__quotient
+   RTS
+.divu16@asm_ssa_split@0:
+   LDA   #$00
+   BEQ   .if_end@1
 instr_mul@run0:
    SUBROUTINE
    LDA   OPERANDS+2
@@ -3113,6 +3113,17 @@ match_dictionary_word:
    ORA   __local_match_dictionary_word__count_1
    BNE   .carry_inc@4
    TAX
+   RTS
+copy_data_to_buff:
+   SUBROUTINE
+.loop@0_start:
+   DEY
+   LDA   (__local_dec_var__0),Y
+   STA   BUFF_AREA,X
+   INX
+   TYA
+   BNE   .loop@0_start
+   TXA
    RTS
 instr_sread:
    SUBROUTINE
@@ -3718,17 +3729,6 @@ please_reinsert_game_diskette:
    STA   iob+1
    LDA   #$01
    STA   iob+2
-   RTS
-copy_data_to_buff:
-   SUBROUTINE
-.loop@0_start:
-   DEY
-   LDA   (__local_dec_var__0),Y
-   STA   BUFF_AREA,X
-   INX
-   TYA
-   BNE   .loop@0_start
-   TXA
    RTS
 copy_data_from_buff:
    SUBROUTINE

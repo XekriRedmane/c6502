@@ -36,6 +36,21 @@ functions of a pair are always in the same run of entries, since they
 have the same unit and section, and nothing comes between them in the
 unit's order.
 
+A taken branch whose target is on another page than the instruction
+after it takes a cycle more. Under `-O` the link metadata weighs the
+branches of each function's loops (passes/branch_weights.h), and in a
+section that may be reordered, `reorder` changes the order of the
+chains of functions (`Chain`) so that less of that weight crosses a
+page. It moves a chain only among a run of chains of functions that
+follow one another and come from one input statement. An object, a
+chain that has a `keep` loop or a `JMP (addr)` pointer, and the first
+chain of the section or after an assignment, end a run, so the run's
+bytes start and end where they did and nothing outside the run moves.
+The chains stay whole, so every dropped jump stays dropped, and no byte
+is added. The order of a run depends only on its chains and on where
+in a page it starts, so a change elsewhere in the program reorders only
+the runs that it moves or changes.
+
 A `[[c6502::keep]]` loop, such as a delay loop, takes the same number
 of cycles wherever it's placed only when none of its branches crosses a
 page, since a taken branch to another page than the instruction after
@@ -85,6 +100,7 @@ value past 64 bits, which the layout keeps them in.
 #include <algorithm>
 #include <map>
 #include <set>
+#include <tuple>
 
 #include "asm_emit.h"
 #include "errors.h"
@@ -334,6 +350,126 @@ std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
     loops += (i == 0 ? "" : i + 1 == spans.size() ? " and " : ", ") + named(spans[i]);
   }
   layout_error(loops + " can't each lie in one page, wherever `" + first + "` goes. " + kPageRule);
+}
+
+// A run of the entries that `fall_through` ordered, `first` to `last`,
+// in which each but the last runs on into the next, so that the run
+// moves as one. Its `size` counts its bytes without the dropped jumps,
+// and `spans`, `jumps`, and `hot` give its `keep` loops, its pointers of
+// `JMP (addr)` instructions, and its weighted branches (with no
+// section), by offsets from its first byte. `code` says whether every
+// entry is a function, and `input` is the input statement of its first
+// entry, by its place in the output section. `crossing` is the weight
+// of the branches that cross a page when the chain starts at each
+// address in a page, and is empty when `hot` is.
+struct Chain {
+  std::size_t first = 0;
+  std::size_t last = 0;
+  std::int64_t size = 0;
+  std::vector<ChainSpan> spans;
+  std::set<std::int64_t> jumps;
+  std::vector<HotBranch> hot;
+  bool code = false;
+  std::size_t input = 0;
+  std::vector<std::int64_t> crossing;
+};
+
+// Fills in `c.crossing` from `c.hot`.
+void weigh_crossings(Chain& c) {
+  if (c.hot.empty()) return;
+  c.crossing.assign(kPage, 0);
+  for (std::int64_t addr = 0; addr < kPage; ++addr) {
+    for (const HotBranch& b : c.hot) {
+      if (((addr + b.next) >> 8) != ((addr + b.target) >> 8)) c.crossing[addr] += b.weight;
+    }
+  }
+}
+
+// Returns the weight of the branches of `c` that cross a page when `c`
+// starts at `addr`.
+std::int64_t crossing(const Chain& c, std::int64_t addr) {
+  return c.crossing.empty() ? 0 : c.crossing[static_cast<std::size_t>(addr & (kPage - 1))];
+}
+
+// The most moves `reorder` makes in one run of chains. Each lowers the
+// weight that crosses a page, so the search ends without it, and the
+// cap only bounds the link's time on a long run.
+constexpr int kMaxMoves = 64;
+
+// Returns `order`, chains laid down one after another from `start`, in
+// the order that the search finds puts the least weight of branches
+// across pages. The chains' bytes are the same in any order, so nothing
+// before or after them moves.
+//
+// The search starts from the order given and makes the best of the
+// moves that take one chain out and put it back elsewhere, while some
+// move lowers the weight. Only a move that changes the address of a
+// chain whose branches cross a page can lower it, so the moves tried are
+// those of such a chain to every place and of every chain to beside it.
+// A move changes only the addresses of the chains between its two
+// places. The best move lowers the weight most, then moves a chain over
+// the fewest others, then takes the chain from, and then puts it at, the
+// earliest place, so that the result is the same on every platform.
+// With m chains, of which h have weighted branches, finding each move
+// takes O(h * m * h), since `crossing` looks the weight up in a table.
+std::vector<std::size_t> reorder(std::int64_t start, std::vector<std::size_t> order,
+                                 const std::vector<Chain>& chains) {
+  const std::size_t m = order.size();
+  if (m < 2) return order;
+  for (int move = 0; move < kMaxMoves; ++move) {
+    std::vector<std::int64_t> addr(m + 1, start);
+    std::vector<std::size_t> hot;
+    std::vector<std::int64_t> cost(m, 0);
+    for (std::size_t p = 0; p < m; ++p) {
+      const Chain& c = chains[order[p]];
+      addr[p + 1] = addr[p] + c.size;
+      if (c.hot.empty()) continue;
+      hot.push_back(p);
+      cost[p] = crossing(c, addr[p]);
+    }
+    // Returns how much moving the chain at `i` to place `j` changes the
+    // weight that crosses a page.
+    const auto change = [&](std::size_t i, std::size_t j) {
+      const Chain& moved = chains[order[i]];
+      const std::size_t lo = std::min(i, j);
+      const std::size_t hi = std::max(i, j);
+      const std::int64_t shift = i < j ? -moved.size : moved.size;
+      const std::int64_t to = i < j ? addr[j + 1] - moved.size : addr[j];
+      std::int64_t delta = crossing(moved, to) - cost[i];
+      for (const std::size_t p : hot) {
+        if (p < lo || p > hi || p == i) continue;
+        delta += crossing(chains[order[p]], addr[p] + shift) - cost[p];
+      }
+      return delta;
+    };
+    std::int64_t best = 0;
+    std::size_t best_i = 0;
+    std::size_t best_j = 0;
+    const auto consider = [&](std::size_t i, std::size_t j) {
+      if (i == j) return;
+      const std::int64_t delta = change(i, j);
+      const auto key = [](std::int64_t d, std::size_t a, std::size_t b) {
+        return std::make_tuple(d, a < b ? b - a : a - b, a, b);
+      };
+      if (delta < 0 && (best == 0 || key(delta, i, j) < key(best, best_i, best_j))) {
+        best = delta;
+        best_i = i;
+        best_j = j;
+      }
+    };
+    for (const std::size_t p : hot) {
+      if (cost[p] == 0) continue;
+      for (std::size_t q = 0; q < m; ++q) {
+        consider(p, q);
+        consider(q, p);
+      }
+    }
+    if (best == 0) break;
+    const std::size_t moved = order[best_i];
+    order.erase(order.begin() + static_cast<std::ptrdiff_t>(best_i));
+    order.insert(order.begin() + static_cast<std::ptrdiff_t>(best_j), moved);
+  }
+  return order;
 }
 
 // Throws when two output sections' bytes share an address, at their run
@@ -619,49 +755,85 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     std::vector<Entry> run;
     std::vector<std::pair<const Unit*, elf::SectionPtr>> payloads;
 
+    // The input statement of each payload, by its place in the section.
+    std::vector<std::size_t> inputs;
+
     std::int64_t padding = 0;
     bool jump_padding = false;
     const auto flush = [&]() {
       const std::vector<std::pair<Entry, bool>> ordered = fall_through(run, sec.reorder);
-      // Each chain of functions that run into one another moves as one,
-      // after as many zero bytes as keep its `keep` loops in one page.
+      // Each chain of functions that run into one another moves as one.
+      std::vector<Chain> chains;
       for (std::size_t i = 0; i < ordered.size();) {
-        std::size_t j = i;
-        while (j + 1 < ordered.size() && (ordered[j].second || ordered[j].first.into)) ++j;
-        std::vector<ChainSpan> spans;
-        std::set<std::int64_t> jump_offsets;
-        std::int64_t offset = 0;
-        for (std::size_t k = i; k <= j; ++k) {
+        Chain c{.first = i, .last = i, .code = true, .input = inputs[ordered[i].first.payload]};
+        while (c.last + 1 < ordered.size() &&
+               (ordered[c.last].second || ordered[c.last].first.into)) {
+          ++c.last;
+        }
+        for (std::size_t k = c.first; k <= c.last; ++k) {
           const auto& [unit, it_section] = payloads[ordered[k].first.payload];
           for (const KeepSpan& keep : unit->keeps) {
             if (keep.section == it_section.get()) {
-              spans.push_back(ChainSpan{offset + keep.lo, offset + keep.hi, &keep, unit});
+              c.spans.push_back(ChainSpan{c.size + keep.lo, c.size + keep.hi, &keep, unit});
             }
           }
           if (const auto it = jumps.find(it_section.get()); it != jumps.end()) {
-            for (const std::int64_t o : it->second) jump_offsets.insert(offset + o);
+            for (const std::int64_t o : it->second) c.jumps.insert(c.size + o);
           }
-          offset += it_section->size() - (ordered[k].second ? 3 : 0);
+          for (const HotBranch& b : unit->hot) {
+            if (b.section == it_section.get()) {
+              c.hot.push_back(HotBranch{nullptr, c.size + b.next, c.size + b.target, b.weight});
+            }
+          }
+          if (!ordered[k].first.function) c.code = false;
+          c.size += it_section->size() - (ordered[k].second ? 3 : 0);
         }
-        const std::int64_t pad =
-            spans.empty() && jump_offsets.empty()
-                ? 0
-                : chain_padding(pc, spans, jump_offsets, i == 0, sec.name, ordered[i].first.name);
-        pc = bounded(pc + pad);
-        padding += pad;
-        if (pad != 0 && !jump_offsets.empty()) jump_padding = true;
-        for (std::size_t k = i; k <= j; ++k) {
-          const auto& [entry, dropped] = ordered[k];
-          const auto& [unit, it_section] = payloads[entry.payload];
-          const std::int64_t size = it_section->size() - (dropped ? 3 : 0);
-          out.parts.push_back(binutils::ld::Placed{unit->index, it_section, to_i64(pc), size});
-          if ((it_section->flags & elf::SHF_EXECINSTR) != 0) out.executable = true;
-          pc = bounded(pc + size);
+        i = c.last + 1;
+        weigh_crossings(c);
+        chains.push_back(std::move(c));
+      }
+      // A chain that the reordering may move: one of functions only,
+      // which no rule pads, and which isn't the first, whose address
+      // the script fixes.
+      const auto movable = [&](std::size_t k) {
+        return sec.reorder && k != 0 && chains[k].code && chains[k].spans.empty() &&
+               chains[k].jumps.empty();
+      };
+      for (std::size_t k = 0; k < chains.size();) {
+        std::vector<std::size_t> order = {k};
+        if (movable(k)) {
+          while (k + order.size() < chains.size() && movable(k + order.size()) &&
+                 chains[k + order.size()].input == chains[k].input) {
+            order.push_back(k + order.size());
+          }
+          order = reorder(to_i64(pc), std::move(order), chains);
         }
-        i = j + 1;
+        k += order.size();
+        for (const std::size_t n : order) {
+          const Chain& c = chains[n];
+          // After as many zero bytes as keep its `keep` loops in one
+          // page.
+          const std::int64_t pad =
+              c.spans.empty() && c.jumps.empty()
+                  ? 0
+                  : chain_padding(pc, c.spans, c.jumps, n == 0, sec.name,
+                                  ordered[c.first].first.name);
+          pc = bounded(pc + pad);
+          padding += pad;
+          if (pad != 0 && !c.jumps.empty()) jump_padding = true;
+          for (std::size_t e = c.first; e <= c.last; ++e) {
+            const auto& [entry, dropped] = ordered[e];
+            const auto& [unit, it_section] = payloads[entry.payload];
+            const std::int64_t size = it_section->size() - (dropped ? 3 : 0);
+            out.parts.push_back(binutils::ld::Placed{unit->index, it_section, to_i64(pc), size});
+            if ((it_section->flags & elf::SHF_EXECINSTR) != 0) out.executable = true;
+            pc = bounded(pc + size);
+          }
+        }
       }
       run.clear();
       payloads.clear();
+      inputs.clear();
     };
     // What the messages about the end of the section add when padding
     // moved it.
@@ -672,7 +844,8 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
                                 (jump_padding ? " or `JMP (addr)` pointers off $xxFF" : "");
     };
 
-    for (const link_script::Content& c : sec.contents) {
+    for (std::size_t input = 0; input < sec.contents.size(); ++input) {
+      const link_script::Content& c = sec.contents[input];
       if (const auto* a = std::get_if<link_script::Assign>(&c)) {
         flush();
         if (a->symbol == ".") {
@@ -714,6 +887,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
           entry.into = it.into;
           entry.payload = payloads.size();
           payloads.emplace_back(&unit, it_section);
+          inputs.push_back(input);
           run.push_back(std::move(entry));
         }
       }

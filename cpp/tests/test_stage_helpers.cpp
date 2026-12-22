@@ -82,11 +82,10 @@ TEST_CASE("the var_visit walks read and write what Python's do") {
   CHECK(vals_in(load).size() == 2);
   CHECK(uses_in(load) == std::vector<std::string_view>{"arr", "i"});
   CHECK(defs_in(load) == std::vector<std::string_view>{"t"});
-  // An `IndirectIndexedLoad`'s destination isn't among the definitions
-  // `defs_in` gives.
   const tac::Type_instruction indirect = tac::IndirectIndexedLoad{
       .ptr = tac::Var{.name = "p"}, .index = tac::Var{.name = "i"}, .dst = tac::Var{.name = "t"}};
-  CHECK(defs_in(indirect).empty());
+  CHECK(defs_in(indirect) == std::vector<std::string_view>{"t"});
+  CHECK(uses_in(indirect) == std::vector<std::string_view>{"p", "i"});
   const tac::Type_instruction addr =
       tac::GetAddress{.operand = tac::Var{.name = "x"}, .dst = tac::Var{.name = "p"}};
   CHECK(uses_in(addr).empty());

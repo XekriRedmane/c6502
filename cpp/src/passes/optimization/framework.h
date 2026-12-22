@@ -49,10 +49,7 @@ tac_ast::Function with_instructions(const tac_ast::Function& fn, Instrs instruct
 
 // Returns the name of the `Var` in the `dst` field of `instr`, or none
 // when it has no such field or the field isn't a Var. `DefUsePass`
-// builds its index of definitions with it. It differs from
-// `var_visit.defs_in`, which `RuleSet` uses, in one instruction: it
-// takes an `IndirectIndexedLoad`'s destination, which defs_in leaves
-// out.
+// builds its index of definitions with it.
 std::optional<std::string_view> dst_name(const tac_ast::Type_instruction& instr);
 
 // Runs a `WindowPass`: at each position `i` from the start, when

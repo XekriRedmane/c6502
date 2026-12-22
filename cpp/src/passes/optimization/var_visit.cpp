@@ -186,6 +186,9 @@ std::vector<std::string_view> defs_in(const ir::Type_instruction& instr) {
     case K::IndexedConstLoad:
       add_var(out, std::get<ir::IndexedConstLoad>(instr).dst);
       break;
+    case K::IndirectIndexedLoad:
+      add_var(out, std::get<ir::IndirectIndexedLoad>(instr).dst);
+      break;
     case K::Phi:
       add_var(out, std::get<ir::Phi>(instr).dst);
       break;

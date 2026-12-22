@@ -284,6 +284,21 @@ bool writes_name(const ir::Type_instruction& instr, const std::string& name) {
   return found;
 }
 
+// Returns whether `instr` is a volatile `Mov` with an operand of
+// `name`. A volatile byte may change with no store in the function, so
+// one load at the entry can't stand for the loads the pass drops.
+bool volatile_access_of(const ir::Type_instruction& instr, const std::string& name) {
+  const auto* mov = as<ir::Mov>(instr);
+  if (mov == nullptr || !mov->is_volatile) {
+    return false;
+  }
+  const auto named = [&](const ir::Type_operand& op) {
+    const auto* d = as<ir::Data>(op);
+    return d != nullptr && d->name == name;
+  };
+  return named(mov->src) || named(mov->dst);
+}
+
 void do_promote(ir::Function& fn, const std::string& promoted_name,
                 const std::vector<bool>& rewrite) {
   InstrList& instrs = fn.instructions;
@@ -330,7 +345,8 @@ void rewrite_function(ir::Function& fn) {
     return;
   }
   for (const auto& instr : instrs) {
-    if (isa<ir::Call>(instr) || writes_name(instr, promoted_name)) {
+    if (isa<ir::Call>(instr) || writes_name(instr, promoted_name) ||
+        volatile_access_of(instr, promoted_name)) {
       return;
     }
   }

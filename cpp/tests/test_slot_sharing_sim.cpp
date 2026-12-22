@@ -298,6 +298,41 @@ int main(void) {
   check_runs_no_inlining(src, 41 + 42 + 43 + 44 + 1 + 2 + 3 + 4);
 }
 
+TEST_CASE("slot_sharing sim: a step in place keeps out a value live after it") {
+  // `c1` is held in `f1`'s bytes for `p3`. Its first value, `(p0 & 7) +
+  // 1`, is also `c2`'s first value on every pass of the outer loop, so
+  // it stays live across `c1--`, a step in place. It used to join `c1`
+  // in the bytes, and the second pass started `c2` from `c1`.
+  const std::string src = R"c(
+#include <stdint.h>
+uint8_t g0 = 1, t[16];
+uint8_t *ptr = t;
+static void f1(uint8_t p0, uint8_t p1, uint8_t p2, uint8_t p3) {
+    do {
+        *ptr += (uint8_t)(p0 ^ p1 ^ p2);
+        p3--;
+    } while (p3);
+}
+void f2(uint8_t p0) {
+    uint8_t c1 = (uint8_t)(p0 & 7) + 1;
+    do {
+        uint8_t c2 = (uint8_t)(p0 & 7) + 1;
+        do {
+            f1(g0, 255, (uint8_t)(c2 - p0), c1);
+            c2--;
+        } while (c2);
+        c1--;
+    } while (c1);
+}
+int main(void) {
+    f1(1, 3, 3, 255);
+    f2(2);
+    return t[0];
+}
+)c";
+  check_runs_no_inlining(src, 243);
+}
+
 TEST_CASE("slot_sharing sim: no share while another argument goes to the bytes") {
   // `p` is still needed after `first(0, b)`, which writes the bytes.
   const std::string src = kFirst + R"c(

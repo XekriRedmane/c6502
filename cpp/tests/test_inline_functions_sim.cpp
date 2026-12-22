@@ -381,6 +381,28 @@ TEST_CASE("inline_functions: a very small function with no parameters stays a ca
   CHECK(calls_in(text, "mix", "step") == 1);
 }
 
+// `spin` loops, but its first `goto` enters the loop in the middle, so
+// the loop has no single header and isn't a natural loop.
+TEST_CASE("inline_functions: a very small function with a goto loop stays a call in a loop") {
+  const std::string text = codegen(R"c(
+    #include <stdint.h>
+    extern uint8_t out[64];
+    static uint8_t spin(uint8_t n) {
+        if (n & 1) goto in;
+    top:
+        n--;
+    in:
+        n--;
+        if (n & 6) goto top;
+        return n;
+    }
+    void fill(void) { for (uint8_t s = 0; s < 64; s++) out[s] = spin(s); }
+    void mix(void) { for (uint8_t s = 0; s < 64; s++) out[s] ^= spin(s); }
+  )c", true);
+  CHECK(calls_in(text, "fill", "spin") == 1);
+  CHECK(calls_in(text, "mix", "spin") == 1);
+}
+
 // At 17 bytes a copy, a caller takes two copies within its 48 bytes
 // (`kLoopCallerBytes`) and keeps its third call, and a unit takes five
 // within its 96 (`kLoopUnitBytes`) and keeps its sixth.

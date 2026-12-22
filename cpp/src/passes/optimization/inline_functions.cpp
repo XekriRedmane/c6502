@@ -814,7 +814,22 @@ class Inliner {
     const bool calls = std::any_of(fn.instructions.begin(), fn.instructions.end(), [](const auto& i) {
       return std::holds_alternative<ir::FunctionCall>(i) || std::holds_alternative<ir::IndirectCall>(i);
     });
-    return !calls && tac_cfg::natural_loops(tac_cfg::build_cfg(fn)).empty();
+    if (calls) {
+      return false;
+    }
+    // Look for an edge that goes back in the reverse postorder, which
+    // every cycle has. `natural_loops` leaves out a loop that a `goto`
+    // enters in the middle.
+    const tac_cfg::Cfg cfg = tac_cfg::build_cfg(fn);
+    std::set<int> seen;
+    for (const int b : tac_cfg::reverse_postorder(cfg)) {
+      seen.insert(b);
+      const std::vector<int>& next = cfg.blocks.at(b).successors;
+      if (std::any_of(next.begin(), next.end(), [&](int s) { return seen.contains(s); })) {
+        return false;
+      }
+    }
+    return true;
   }
 
   // Returns which of `calls` to inline when inlining them all doesn't

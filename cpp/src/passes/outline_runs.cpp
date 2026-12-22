@@ -304,7 +304,7 @@ std::optional<Run> best_run(const std::vector<ir::Type_top_level>& top,
         const long n = static_cast<long>(at.size());
         return n < 2 ? 0 : n * s - (s + ret + 3 * n);
       };
-      const long looped = std::count_if(places.begin(), places.end(), [&](const Place& p) {
+      const auto looped = std::count_if(places.begin(), places.end(), [&](const Place& p) {
         return in_loop[p.first][p.second];
       });
       if (gain_of(places) < looped) {

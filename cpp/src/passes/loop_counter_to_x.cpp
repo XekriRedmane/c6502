@@ -252,6 +252,11 @@ Roles operand_roles(const ir::Type_instruction& instr) {
       }
       if (!isa<ir::Reg>(m.dst)) {
         out.emplace_back(Role::kInit, m.dst);
+        // A move between two bytes of memory reads its source through A,
+        // and that read finds M stale once X holds the counter.
+        if (!src_is_reg) {
+          out.emplace_back(Role::kOther, m.src);
+        }
         return out;
       }
       if (!src_is_reg) {

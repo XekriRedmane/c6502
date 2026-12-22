@@ -403,8 +403,10 @@ cpp/build/bin/c6502cpp fuzz yarpgen --start 0 --count 100      # YARPGen's progr
 cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failing program
 ```
 
-Failing programs land in `fuzz_out/`. `c6502cpp fuzz` with no
-arguments prints the usage of each of its forms.
+Failing programs land in `fuzz_out/`. A seed whose compile and runs
+take longer than `--time-limit` seconds (300 by default) is stopped and
+counts as wrong. `c6502cpp fuzz` with no arguments prints the usage of
+each of its forms.
 
 ### The IR classes
 

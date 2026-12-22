@@ -1,5 +1,6 @@
 #pragma once
 
+#include <chrono>
 #include <cstddef>
 #include <filesystem>
 #include <map>
@@ -56,15 +57,26 @@ class Children {
   struct Exit {
     std::size_t id = 0;
     int status = 0;
+    // Whether the child ran past the time limit and was stopped, in
+    // which case `status` is 1.
+    bool timed_out = false;
   };
   // Waits for any of the running children to end, and returns its
   // number and exit status. There must be one running.
   Exit wait_any();
+  // Waits as `wait_any` does, except that a child running for longer
+  // than `limit` since it started is stopped, and returned as timed out.
+  Exit wait_any(std::chrono::milliseconds limit);
 
   std::size_t running() const { return running_.size(); }
 
  private:
-  std::map<std::size_t, Process> running_;
+  using Clock = std::chrono::steady_clock;
+  struct Child {
+    Process process;
+    Clock::time_point started;
+  };
+  std::map<std::size_t, Child> running_;
   std::size_t next_ = 0;
 };
 

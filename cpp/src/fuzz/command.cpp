@@ -1,6 +1,7 @@
 #include "fuzz/command.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <exception>
@@ -42,7 +43,8 @@ namespace {
 namespace fs = std::filesystem;
 
 constexpr const char* kUsage =
-    "usage: c6502cpp fuzz GENERATOR [--start N] [--count N] [--out DIR] [-j N] [--verbose]\n"
+    "usage: c6502cpp fuzz GENERATOR [--start N] [--count N] [--out DIR] [-j N]\n"
+    "                             [--time-limit SECONDS] [--verbose]\n"
     "       c6502cpp fuzz programs GENERATOR [--start N] [--count N] --out DIR\n"
     "       c6502cpp fuzz run PATH...\n"
     "       c6502cpp fuzz reduce [--tac-opt] PATH\n"
@@ -217,14 +219,18 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
   ap.add_store({"--count"}, "count", "number of seeds", "", "int", is_int);
   ap.add_store({"--out"}, "out", "directory for failing programs (default fuzz_out/<name>)");
   ap.add_store({"-j", "--jobs"}, "jobs", "processes to run seeds in (default 1)", "", "int", is_int);
+  ap.add_store({"--time-limit"}, "time_limit",
+               "seconds a seed may take before it counts as wrong (default 300)", "", "int",
+               is_int);
   ap.add_store_true({"--verbose"}, "also write a line for each program that passed");
   const argparse::Namespace ns = parse(ap, args);
   const std::int64_t start = int_value(ns, "start", 0);
   const std::int64_t count = int_value(ns, "count", 100);
-  std::int64_t jobs = int_value(ns, "jobs", 1);
-  if (jobs > 0 && static_cast<std::uint64_t>(jobs) > processes::max_children()) {
+  std::int64_t jobs = std::max<std::int64_t>(int_value(ns, "jobs", 1), 1);
+  if (static_cast<std::uint64_t>(jobs) > processes::max_children()) {
     jobs = static_cast<std::int64_t>(processes::max_children());
   }
+  const std::chrono::seconds limit(std::max<std::int64_t>(int_value(ns, "time_limit", 300), 1));
   const fs::path dir = ns.value("out") ? compile_command::utf8_path(*ns.value("out"))
                                        : fs::path("fuzz_out") / prog;
   const bool verbose = ns.flag("verbose");
@@ -236,50 +242,56 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
   fs::create_directories(dir);
   int wrong = 0;
   int rejected = 0;
-  if (jobs <= 1) {
-    for (std::int64_t seed = start; seed < start + count; ++seed) {
-      wrong += report(prog, seed, check_seed(g, seed, setup), dir, verbose, rejected) ? 1 : 0;
+  // Each seed runs in a worker process of its own, which is stopped when
+  // it runs past the time limit, so that a compile that never ends counts
+  // as a wrong program and the run goes on.
+  const fs::path records = fs::temp_directory_path() / ("c6502-fuzz-" + std::to_string(process_id()));
+  fs::create_directories(records);
+  auto record_path = [&](std::int64_t seed) {
+    return compile_command::path_text(records / ("seed" + std::to_string(seed) + ".txt"));
+  };
+  processes::Children children;
+  std::map<std::size_t, std::int64_t> seed_of;
+  std::map<std::int64_t, processes::Children::Exit> done;
+  std::int64_t next = start;
+  std::int64_t reported = start;
+  int failed = 0;
+  while (reported < start + count) {
+    while (next < start + count && static_cast<std::int64_t>(children.running()) < jobs) {
+      const std::size_t id = children.start({compile_command::path_text(setup.self), "fuzz", "worker",
+                                             prog, std::to_string(next), record_path(next)});
+      seed_of[id] = next++;
     }
-  } else {
-    const fs::path records = fs::temp_directory_path() / ("c6502-fuzz-" + std::to_string(process_id()));
-    fs::create_directories(records);
-    auto record_path = [&](std::int64_t seed) {
-      return compile_command::path_text(records / ("seed" + std::to_string(seed) + ".txt"));
-    };
-    processes::Children children;
-    std::map<std::size_t, std::int64_t> seed_of;
-    std::map<std::int64_t, int> done;
-    std::int64_t next = start;
-    std::int64_t reported = start;
-    int failed = 0;
-    while (reported < start + count) {
-      while (next < start + count && static_cast<std::int64_t>(children.running()) < jobs) {
-        const std::size_t id = children.start({compile_command::path_text(setup.self), "fuzz", "worker",
-                                               prog, std::to_string(next), record_path(next)});
-        seed_of[id] = next++;
-      }
-      const processes::Children::Exit e = children.wait_any();
-      done[seed_of.at(e.id)] = e.status;
-      for (auto it = done.find(reported); it != done.end(); it = done.find(reported)) {
-        if (it->second != 0) {
-          err("seed " + std::to_string(reported) + ": the worker failed with status " +
-              std::to_string(it->second) + "\n");
-          ++failed;
-        } else {
-          const SeedOutcome o = outcome_of(compile_command::read_text(record_path(reported)));
-          wrong += report(prog, reported, o, dir, verbose, rejected) ? 1 : 0;
+    const processes::Children::Exit e = children.wait_any(limit);
+    done[seed_of.at(e.id)] = e;
+    for (auto it = done.find(reported); it != done.end(); it = done.find(reported)) {
+      if (it->second.timed_out) {
+        const std::string path =
+            compile_command::path_text(dir / (prog + std::to_string(reported) + ".c"));
+        if (compile_command::write_bytes(path, make_program(g, reported, setup).source) != 0) {
+          throw std::runtime_error("can't write " + path);
         }
-        done.erase(it);
-        ++reported;
+        out("seed " + std::to_string(reported) + ": TIMEOUT, the worker ran past " +
+            std::to_string(limit.count()) + " s -> " + argparse::path_str(path) + "\n");
+        ++wrong;
+      } else if (it->second.status != 0) {
+        err("seed " + std::to_string(reported) + ": the worker failed with status " +
+            std::to_string(it->second.status) + "\n");
+        ++failed;
+      } else {
+        const SeedOutcome o = outcome_of(compile_command::read_text(record_path(reported)));
+        wrong += report(prog, reported, o, dir, verbose, rejected) ? 1 : 0;
       }
+      done.erase(it);
+      ++reported;
     }
-    std::error_code ec;
-    fs::remove_all(records, ec);
-    if (failed != 0) {
-      out(std::to_string(wrong) + " wrong, " + std::to_string(rejected) + " rejected, of " +
-          std::to_string(count) + " programs, and " + std::to_string(failed) + " workers failed\n");
-      return 1;
-    }
+  }
+  std::error_code ec;
+  fs::remove_all(records, ec);
+  if (failed != 0) {
+    out(std::to_string(wrong) + " wrong, " + std::to_string(rejected) + " rejected, of " +
+        std::to_string(count) + " programs, and " + std::to_string(failed) + " workers failed\n");
+    return 1;
   }
   out(std::to_string(wrong) + " wrong, " + std::to_string(rejected) + " rejected, of " +
       std::to_string(count) + " programs\n");

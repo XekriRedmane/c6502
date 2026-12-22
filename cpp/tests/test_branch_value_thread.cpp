@@ -62,8 +62,7 @@ TEST_CASE("branch_value_thread ends in a loop whose tests the facts all decide")
   // X is $81 from `.e` on, so `.e` loops forever through `.l2` and `.e`.
   // The `BNE` after the `CPX #2` was sent to `.e`, then to the `BNE` at
   // `.l2`'s end, then to `.l2`, and then to `.e` again, until the pass
-  // threw (`f1` of the review's e1_branch_value_thread_cycles.c, from
-  // 25 of 4,000 programs of gen3.py).
+  // threw.
   const char* loop = R"(Mov(Imm(128) Reg(X) false) Label(".l0") Inc(Reg(X))
       Compare(Reg(X) Imm(2)) Branch(NE ".e") Jump(".l0" [])
       Label(".l2") Compare(Reg(X) Imm(128)) Branch(NE ".e")
@@ -76,8 +75,7 @@ TEST_CASE("branch_value_thread leaves a branch to the next instruction") {
   // A is 2 or 130 at `.l0`, so the `BEQ` after `CMP #128` is never
   // taken, and it was sent to `.n`, the instruction after it. Sent
   // there, its edge was reachable to the analysis, and the walk sent it
-  // past the decided tests to `.l4` again, until the pass threw (gen3.py
-  // seed 6100833).
+  // past the decided tests to `.l4` again, until the pass threw.
   const char* loop = R"(Mov(Imm(2) Reg(A) false) Label(".l0")
       Compare(Reg(A) Imm(128)) Branch(EQ ".l4")
       Label(".n") Compare(Reg(A) Imm(1)) Branch(EQ ".l4")

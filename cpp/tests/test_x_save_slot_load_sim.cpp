@@ -9,7 +9,7 @@ TEST_CASE("x_save_slot_load: a DEX leaves X apart from the slot") {
   // `t` lives in X, loaded from g1, and the loop stores g1 through `p`
   // after each `--t`. The pass took the DEX for a write that keeps X
   // equal to g1 and read g1 from X, so the loop stored t in place of g1
-  // and main returned 0 in place of 1792 (b3 of the second loops review).
+  // and main returned 0 in place of 1792.
   const char* src = R"c(#include <stdint.h>
 uint8_t g1 = 7;
 uint8_t buf[4];

@@ -1,9 +1,9 @@
-// The simulator's runs of the chapter corpus: each program of
+// The simulator's runs of the chapter corpus. Each program of
 // `expected_returns` runs in one pipeline or both, and its return, of an
-// `int` or a `long long`, must equal the expected value, or the two pipelines' returns must equal
-// each other with the optimized run no slower. The runs are split into
-// shards, each a case that ctest runs by itself (cpp/CMakeLists.txt),
-// so that `ctest -j` spreads them.
+// `int` or a `long long`, must equal the expected value, or the two
+// pipelines' returns must equal each other with the optimized run no
+// slower. The runs are split into shards, each a case that ctest runs by
+// itself (cpp/CMakeLists.txt), so that `ctest -j` spreads them.
 #include <algorithm>
 #include <cstdio>
 #include <exception>

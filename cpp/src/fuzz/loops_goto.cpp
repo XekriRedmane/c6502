@@ -1,6 +1,4 @@
-// The `loops` programs of labels and `goto`s (loops_families.h), after
-// gen3.py, the generator that a review of branch_value_thread used, with
-// a budget on the functions that `main` calls.
+// The `loops` programs of labels and `goto`s (loops_families.h).
 #include <string>
 #include <vector>
 

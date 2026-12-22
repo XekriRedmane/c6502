@@ -81,9 +81,7 @@ TEST_CASE("x_save_slot_load rewrites reads of the X-save slot") {
   }
   SUBCASE("a copy of the slot in a loop whose X steps away from it stays") {
     // On the way back from the DEX, X holds one less than M, so the
-    // copy into the callee's slot has to read M. loop_counter_to_x once
-    // left this stale read of M behind, and this pass once covered for
-    // it by taking the DEX for a write that keeps X equal to M.
+    // copy into the callee's slot has to read M.
     const ir::Type_operand callee_slot = data("zpabi_callee_slot");
     const Instrs instrs = {
         mov(ir::Imm{.value = 1}, data()),
@@ -133,8 +131,8 @@ TEST_CASE("x_save_slot_load needs X to equal M wherever it rewrites") {
     CHECK(run(instrs) == instrs);
   }
   SUBCASE("an LDX of a global and a DEX block the rewrite") {
-    // `LDX g1; DEX; LDA g1; STA (p); ...; STX g1` (b3 of the second loops
-    // review). The read of g1 found one less than g1 in X.
+    // X holds one less than g1 at the `LDA g1`, until the `STX g1` after
+    // the loop.
     const Instrs instrs = {mov(data("g1"), kX),
                            ir::Label{.name = ".loop"},
                            ir::Dec{.dst = kX},

@@ -99,8 +99,8 @@ TEST_CASE("call_writes: the alias query takes a direct call to write only its su
 TEST_CASE("call_writes: a parameter byte copied into a local counts as written") {
   // slot_coalescing may later give `__local_g__n` the slot
   // `__zpabi_g__w_0` it copies, and the DEC of the local then writes the
-  // slot (d1 of the second loops review). `__zpabi_g__w_1`, which g only
-  // compares, can't be given a local.
+  // slot. `__zpabi_g__w_1`, which g only compares, can't be given a
+  // local.
   const ir::Type_operand w0 = ir::Data{.name = "__zpabi_g__w_0", .offset = 0};
   const ir::Type_operand w1 = ir::Data{.name = "__zpabi_g__w_1", .offset = 0};
   const ir::Type_operand n = ir::Data{.name = "__local_g__n", .offset = 0};

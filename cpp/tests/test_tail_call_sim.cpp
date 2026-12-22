@@ -9,7 +9,7 @@ TEST_CASE("tail_call: a callee that keeps X leaves the caller's high byte") {
   // f1 returns h0's byte widened to 16 bits, and the high byte's `LDX #0`
   // sits before the `JSR h0`, which keeps X. The call became `JMP h0`,
   // after which the `LDX #0` was dropped as dead, so main returned 1537
-  // in place of 1 (c1 of the second loops review).
+  // in place of 1.
   const char* src = R"c(#include <stdint.h>
 uint8_t g0 = 1;
 uint8_t g1 = 7;

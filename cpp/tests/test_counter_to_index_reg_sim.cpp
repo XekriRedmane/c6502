@@ -72,9 +72,9 @@ int main(void) {
 
 TEST_CASE("counter_to_index_reg: a global counter keeps the value the loop leaves") {
   // The pass moved `gc` into X, so neither the store before the loop nor
-  // the count down reached memory. Main read 5, the value from before `f`, in
-  // place of 0 (b1 of the second loops review), and `h`, which keeps X,
-  // read 5 on every call in place of 4, 3, 2, and 1 (b2).
+  // the count down reached memory. Main read 5, the value from before
+  // `f`, in place of 0, and `h`, which keeps X, read 5 on every call in
+  // place of 4, 3, 2, and 1.
   SUBCASE("a read after the function returns") {
     const char* src = R"c(#include <stdint.h>
 uint8_t gc = 5;

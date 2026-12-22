@@ -38,9 +38,7 @@ namespace c6502::fuzz::loops {
 //
 // `main` calls the functions in turn, twice over, with constant
 // arguments, folds each result and every global and array into a
-// checksum, and returns it. The program is the one gen2.py, the
-// generator that a review of the loop passes used, writes for the same
-// seed.
+// checksum, and returns it.
 //
 // While a loop runs, only its own step writes its counter, which a
 // helper may read. `gc` and `gw` aren't nested in a loop of their own

@@ -28,9 +28,8 @@ ir::Mov mov(ir::Type_operand src, ir::Type_operand dst) {
 TEST_CASE("keep_y_through_copies puts the copy of Y after every move that reads Y") {
   // `c -> d` reads c before `Y -> c` writes it, so `Y -> c` can't go
   // before the frame load, and reads a copy of Y. The copy's own move
-  // loads Y for the frame byte, so it has to come after `Y -> b`. It once
-  // went first, and `Y -> b` stored the temporary's offset (f1 of the
-  // second loops review, loops seed 301701).
+  // loads Y for the frame byte, so it has to come after `Y -> b`, which
+  // would otherwise store the temporary's offset (loops seed 301701).
   const ir::Pseudo copy{.name = ".f@asm_cycle_tmp@1", .offset = 0};
   const std::vector<ir::Mov> in = {mov(kY, data("b")), mov(ir::Frame{.offset = 1}, data("a")),
                                    mov(data("c"), data("d")), mov(kY, data("c"))};
@@ -59,7 +58,6 @@ namespace c6502::suite {
 namespace {
 
 TEST_CASE("keep_y_through_copies: a phi copy of Y keeps Y for the moves before it") {
-  // f1 of the second loops review.
   const char* src = R"c(#include <stdint.h>
 uint8_t g0 = 1;
 uint8_t g1 = 7, g2;

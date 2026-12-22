@@ -64,8 +64,9 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   }
   const std::vector<SweepPass> sweep =
       peephole_sweep(ctx, &args.slot_symbols, &args.zp_addrs, args.noreturn);
-  // The call summaries that the sweeps read, narrowed to what each of
-  // them held, against which `check_call_writes` checks the final code.
+  // The call summaries before and after each run of the sweeps, narrowed
+  // to what all of them held, against which `check_call_writes` checks
+  // the final code.
   CallWrites summaries_read;
   const auto run_sweep = [&](asm_ast::Program p) {
     narrow_promises(summaries_read, call_writes(p, args.noreturn));

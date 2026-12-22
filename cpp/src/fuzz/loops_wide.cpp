@@ -1,9 +1,8 @@
 // The `loops` programs over words, signed values, pointers, struct
-// members, and global counters (loops_families.h). The draws are made in
-// the order gen2.py makes them, so that a seed writes the program that
-// gen2.py writes. Python evaluates the items of a list or a tuple from
-// left to right, so each draw that sits inside one is made in a
-// statement of its own here.
+// members, and global counters (loops_families.h). C++ leaves the order
+// of a call's arguments and of the operands of `+` unspecified, so no
+// expression makes two draws, and a seed names the same program
+// whichever compiler built the generator.
 #include <functional>
 #include <set>
 #include <string>
@@ -478,7 +477,6 @@ std::string Wide::function(int i, std::string& params) {
   const asdl::Int n1 = r_.randint(0, 2);
   body += " " + block(n1, 1, false, false);
   const std::string tail = ret();
-  // `b0` and the like may be written in a call's caller only.
   std::string attr = pick({"", "", "", "[[c6502::preserves_x]] ", "[[c6502::preserves_y]] "});
   if ((ftype_ == "uint16_t" || ftype_ == "int16_t") && attr.find("_x") != std::string::npos) attr = "";
   const std::string sto = pick({"", "static "});

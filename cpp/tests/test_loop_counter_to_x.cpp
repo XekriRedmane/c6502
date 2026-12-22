@@ -174,7 +174,7 @@ TEST_CASE("loop_counter_to_x promotes a loop counter to X") {
   SUBCASE("a copy of M into memory disqualifies it") {
     // `LDA b; STA arg` reads M after the DEX of the round before, so
     // with the counter in X it would copy the value from before the
-    // step. The pass once took no notice of the read.
+    // step.
     const Instrs instrs = loop({mov(m("b"), ir::Data{.name = "arg", .offset = 0}),
                                 ir::Call{.name = "g"}});
     CHECK(run(instrs) == instrs);

@@ -421,10 +421,9 @@ TEST_CASE("page loops sim: the rewrite of a loop keeps its pointer's type") {
   // `page_loop` held a reference to the type of a base pointer's symbol
   // while `fresh` added the temporaries of the rewrite, and the symbol
   // table moves its entries when it grows. When it grew there, the
-  // compile read freed memory and crashed (fuzz.loops seed 189, whose
-  // `main` clears five pages). Whether the table grows at that point
-  // depends on how many symbols come before, so the case is the whole
-  // program.
+  // compile read freed memory and crashed. Whether the table grows at
+  // that point depends on how many symbols come before, so the case is
+  // the whole program that crashed.
   const PipelineReturns r = finished_paths(R"c(#include <stdint.h>
 #include <stdbool.h>
 uint8_t g0 = 1;
@@ -597,7 +596,7 @@ TEST_CASE("page loops sim: a copy of a global back into itself before a loop") {
   // `b0 = g1; g1 = b0` gives each of b0 and g1 a copy of the other as
   // its definition. g1 isn't renamed by SSA, and the walk through the
   // copies from the loop's counter went around the two forever, so the
-  // compile never ended (gen2.py seed 5208810).
+  // compile never ended.
   const PipelineReturns r = finished_paths(R"c(#include <stdint.h>
 static uint8_t g1 = 7;
 uint8_t gc = 5;

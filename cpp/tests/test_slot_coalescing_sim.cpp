@@ -120,7 +120,7 @@ TEST_CASE("slot_coalescing: a caller doesn't rely on a parameter slot the pass w
   // The sweeps dropped main's second store of w's high byte, since f0
   // only read the slot then. slot_coalescing gave the counter `i`, a
   // copy of that byte, the slot, so the second call started with the
-  // count the first left there (d1 of the second loops review).
+  // count the first left there.
   const char* src = R"c(#include <stdint.h>
 uint8_t out[8];
 uint8_t g0 = 1;

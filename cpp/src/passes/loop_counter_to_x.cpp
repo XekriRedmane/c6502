@@ -87,8 +87,7 @@
 //     the function's entry, so no read sees M's value at entry.
 //   * X is dead after the step. A read of X there would see the value
 //     of the last `LDX M` before the step, and `DEX` or `INX` changes
-//     it (fuzz program loops3480, whose `g0 = t0` after the loop stored
-//     the counter's final 0 where `t0` held 1).
+//     it.
 //
 // Soundness sketch
 //

@@ -56,8 +56,8 @@ bool keeps_promise(const ir::Call& call, const NameSet* promised) {
 // that the callee preserves, whose value then comes from this function.
 // A `JMP` to the callee would hide that read, since liveness takes every
 // register but the `reg_args` to be dead at a jump out of the function,
-// and a later pass drops the load that set it (c1 of the second loops
-// review, whose `LDX #0` for the high byte of the result went).
+// and a later pass would drop the load that set it, such as the `LDX #0`
+// of a byte widened to 16 bits.
 bool returns_preserved_register(const ir::Call& call, const ir::Return& ret) {
   const auto kept = [&](std::string_view reg) {
     return std::find(call.preserves.begin(), call.preserves.end(), reg) != call.preserves.end();

@@ -67,7 +67,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   const pass_order::Run pass_run("optimized_asm");
   asm_dump::section("optimized_region", prog);
   pass_order::ran("licm");
-  prog = apply_licm(std::move(prog), ctx, &pointer_symbols);
+  prog = apply_licm(std::move(prog), ctx, &pointer_symbols, &args.slot_symbols);
   asm_dump::after("licm", prog);
   prog = run_to_fixed_point(std::move(prog), sweep);
   pass_order::ran("promote_loop_carried_to_a");
@@ -112,7 +112,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   // and the rotation takes the loops' tests out of their headers, so
   // licm finds copies here that its first run didn't see.
   pass_order::ran("licm");
-  prog = apply_licm(std::move(prog), ctx, &pointer_symbols);
+  prog = apply_licm(std::move(prog), ctx, &pointer_symbols, &args.slot_symbols);
   asm_dump::after("licm", prog);
   pass_order::ran("counter_to_index_reg");
   prog = apply_counter_to_index_reg(std::move(prog), &pointer_symbols);

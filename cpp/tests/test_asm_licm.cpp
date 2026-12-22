@@ -618,3 +618,33 @@ TEST_CASE("licm hoists a store to its own slot past a tail call") {
   CHECK(stores_to(out, 0, label_index(out, ".loop"), "__local_f__slot"));
   CHECK_FALSE(stores_to(out, label_index(out, ".loop"), out.size(), "__local_f__slot"));
 }
+
+TEST_CASE("licm counts the writes of a byte that two slot names share") {
+  // The zero-page plan gives the parameter slots of g and h, which never
+  // run at once, the same byte, so the `STX` writes the byte that the
+  // `LDA` after the constant store reads.
+  const ir::Type_operand p = data("__zpabi_g__p0");
+  const ir::Type_operand q = data("__zpabi_h__p1");
+  const Instrs loop = {
+      imm_mov(3, kX),
+      ir::Label{.name = ".loop"},
+      imm_mov(1, p),
+      mov(p, kA),
+      mov(kA, ir::IndexedData{.name = "buf", .index = ir::X{}}),
+      mov(kX, q),
+      ir::Dec{.dst = kX},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Label{.name = ".done"},
+      ir::Return{},
+  };
+  const auto licm = [&](const c6502::passes::SymbolAddrs& slots) {
+    ir::Program prog{.top_level = {ir::Function{
+                         .name = "f", .is_global = false, .instructions = loop}}};
+    prog = apply_licm(std::move(prog), AsmContext{}, &slots, &slots);
+    return std::get<ir::Function>(prog.top_level[0]).instructions;
+  };
+  CHECK(licm({{"__zpabi_g__p0", 0x87}, {"__zpabi_h__p1", 0x87}}) == loop);
+  // At another address, nothing else in the loop writes the byte.
+  const Instrs out = licm({{"__zpabi_g__p0", 0x87}, {"__zpabi_h__p1", 0x88}});
+  CHECK(stores_to(out, 0, label_index(out, ".loop"), "__zpabi_g__p0"));
+}

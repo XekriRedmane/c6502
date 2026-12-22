@@ -72,9 +72,11 @@ namespace c6502::passes {
 namespace {
 
 std::string run_licm(asm_ast::Program input, const AsmContext& ctx,
-                     const json::Value& args, const json::Value&) {
+                     const json::Value& args, const json::Value& kwargs) {
   const auto zp_cells = capture_args::symbol_addrs(args.items.empty() ? nullptr : &args.items[0]);
-  return asdl::dump(apply_licm(std::move(input), ctx, zp_cells ? &*zp_cells : nullptr));
+  const auto slots = capture_args::symbol_addrs(kwargs.get("zp_slot_symbols"));
+  return asdl::dump(apply_licm(std::move(input), ctx, zp_cells ? &*zp_cells : nullptr,
+                               slots ? &*slots : nullptr));
 }
 
 std::string run_split_mem_to_mem(asm_ast::Program input, const AsmContext&,

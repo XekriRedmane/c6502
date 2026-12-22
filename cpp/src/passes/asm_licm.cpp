@@ -66,6 +66,23 @@ std::optional<ir::Type_operand> written_key(const MemLoc& w) {
   return std::nullopt;
 }
 
+// Returns the key under which the writes of the byte `key` are counted.
+// A slot's name in `zp_slot_symbols` becomes the `ZP` byte at its
+// address, since the zero-page plan gives slots of functions that never
+// run at once the same bytes, and one function can name such a byte by
+// two slots, such as the parameters it passes to two callees.
+ir::Type_operand count_key(const ir::Type_operand& key, const SymbolAddrs* zp_slot_symbols) {
+  const auto* d = as<ir::Data>(key);
+  if (d == nullptr || zp_slot_symbols == nullptr) {
+    return key;
+  }
+  const auto it = zp_slot_symbols->find(d->name);
+  if (it == zp_slot_symbols->end() || it->second + d->offset >= 0x100) {
+    return key;
+  }
+  return ir::ZP{.address = it->second + d->offset, .offset = 0};
+}
+
 // Returns whether `inst` may write `cell` other than as a `Data` or
 // `ZP` byte, whose writes are counted exactly by key.
 bool may_write(const ir::Type_instruction& inst, const ir::Type_operand& cell,
@@ -218,7 +235,8 @@ bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
       if (!isa<ir::Label>(instrs[q])) {
         return false;
       }
-      if (!asm_dead_store::mem_dead_after(instrs, labels, q, dst, ctx, fn_name)) {
+      if (!asm_dead_store::mem_dead_after(instrs, labels, q, dst, ctx, fn_name,
+                                          alias.zp_slot_symbols)) {
         return false;
       }
     }
@@ -256,8 +274,9 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
   }
   std::vector<std::pair<ir::Type_operand, int>> write_count;
   const auto count_of = [&](const ir::Type_operand& key) {
+    const ir::Type_operand counted = count_key(key, alias.zp_slot_symbols);
     for (const auto& [k, n] : write_count) {
-      if (k == key) {
+      if (k == counted) {
         return n;
       }
     }
@@ -265,16 +284,17 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
   };
   for (std::size_t k = header_idx; k <= back_edge_idx; ++k) {
     for (const MemLoc& w : memory_effects(instrs[k]).writes) {
-      const auto key = written_key(w);
-      if (!key) {
+      const auto written = written_key(w);
+      if (!written) {
         continue;
       }
+      const ir::Type_operand key = count_key(*written, alias.zp_slot_symbols);
       const auto it = std::find_if(write_count.begin(), write_count.end(),
-                                   [&](const auto& entry) { return entry.first == *key; });
+                                   [&](const auto& entry) { return entry.first == key; });
       if (it != write_count.end()) {
         ++it->second;
       } else {
-        write_count.emplace_back(*key, 1);
+        write_count.emplace_back(key, 1);
       }
     }
   }
@@ -376,11 +396,14 @@ struct BackEdge {
 // performs the hoist. Returns the new instructions, or nothing when no
 // hoist fires.
 std::optional<InstrVec> one_pass(const InstrVec& instrs, const std::string& fn_name,
-                                 const SymbolAddrs& zp_cells, const AsmContext& ctx) {
+                                 const SymbolAddrs& zp_cells,
+                                 const SymbolAddrs* zp_slot_symbols, const AsmContext& ctx) {
   const LabelMap labels(instrs);
   const std::string local_prefix = local_slot_prefix(fn_name);
   const NameSet address_taken = asm_dead_store::collect_address_taken_names(instrs);
-  const MayAliasOptions alias{.local_prefix = local_prefix, .address_taken = &address_taken};
+  const MayAliasOptions alias{.zp_slot_symbols = zp_slot_symbols,
+                              .local_prefix = local_prefix,
+                              .address_taken = &address_taken};
   std::vector<BackEdge> back_edges;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     const auto target = asm_licm::branch_or_jump_target(instrs[k]);
@@ -450,7 +473,8 @@ bool is_single_entry(Instrs instrs, std::size_t begin, std::size_t end,
 }  // namespace asm_licm
 
 asm_ast::Program apply_licm(asm_ast::Program prog, const AsmContext& ctx,
-                            const SymbolAddrs* zp_cells) {
+                            const SymbolAddrs* zp_cells,
+                            const SymbolAddrs* zp_slot_symbols) {
   static const SymbolAddrs kEmpty;
   const SymbolAddrs& cells = zp_cells != nullptr ? *zp_cells : kEmpty;
   for (auto& tl : prog.top_level) {
@@ -458,7 +482,7 @@ asm_ast::Program apply_licm(asm_ast::Program prog, const AsmContext& ctx,
     if (fn == nullptr) {
       continue;
     }
-    while (auto next = one_pass(fn->instructions, fn->name, cells, ctx)) {
+    while (auto next = one_pass(fn->instructions, fn->name, cells, zp_slot_symbols, ctx)) {
       fn->instructions = std::move(*next);
     }
   }

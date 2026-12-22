@@ -15,9 +15,12 @@ namespace c6502::passes {
 // moves. A loop is the instructions from a label to a later branch or
 // jump back to it, and a `keep` loop is left alone. `zp_cells` maps the
 // compiler's zero-page slot symbols and the zero-page globals to their
-// addresses, and may be null.
+// addresses, and `zp_slot_symbols` maps the slot symbols alone. With
+// `zp_slot_symbols`, the slots at one address count as one byte. Either
+// may be null.
 asm_ast::Program apply_licm(asm_ast::Program prog, const AsmContext& ctx,
-                            const SymbolAddrs* zp_cells = nullptr);
+                            const SymbolAddrs* zp_cells = nullptr,
+                            const SymbolAddrs* zp_slot_symbols = nullptr);
 
 namespace asm_licm {
 

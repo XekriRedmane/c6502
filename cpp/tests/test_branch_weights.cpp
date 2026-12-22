@@ -3,6 +3,7 @@
 // may reorder so that fewer weighted branches cross a page
 // (src/passes/link_layout.*), with each rule that wins over the order.
 #include <cstdint>
+#include <map>
 #include <memory>
 #include <string>
 #include <tuple>
@@ -361,6 +362,112 @@ int main(void) { hot(3); return 0; }
   REQUIRE(moved.size() == 1);
   CHECK((moved[0].next >> 8) == (moved[0].target >> 8));
   CHECK(suite::symbols(exe).at("__text_size") == suite::symbols(kept).at("__text_size"));
+}
+
+namespace {
+
+// The objects of a C unit compiled with -O and of a hand-written file,
+// which has no link metadata, linked in that order.
+class HandLink {
+ public:
+  HandLink(const std::string& source, const std::string& hand) {
+    REQUIRE(suite::compile_object(source, obj_) == 0);
+    suite::write_file(tmp_.file("hand.asm"), hand);
+    REQUIRE(suite::compile_main({"c6502", tmp_.file("hand.asm"), "-c", "-o", hand_obj_}).status ==
+            0);
+  }
+
+  // Returns the path of the executable with `.text` at `origin`, in a
+  // `(NOREORDER)` section unless `reorder` is true.
+  std::string link(std::int64_t origin, bool reorder) const {
+    const std::string script = tmp_.file("s.ld");
+    suite::write_file(script, "SECTIONS { .text " + std::to_string(origin) +
+                                  (reorder ? "" : " (NOREORDER)") +
+                                  " : { *(.text .text.*) } .rodata : { *(.rodata .rodata.*) } "
+                                  ".data : { *(.data .data.*) } .bss : { *(.bss .bss.*) } }");
+    const std::string exe = tmp_.file("x");
+    const auto o = suite::link({obj_, hand_obj_}, exe, script);
+    REQUIRE(o.status.value_or(1) == 0);
+    return exe;
+  }
+
+ private:
+  suite::TempDir tmp_;
+  std::string obj_ = tmp_.file("u.o");
+  std::string hand_obj_ = tmp_.file("hand.o");
+};
+
+// `a1` runs on into `b1`, which nothing in the assembled object says.
+const std::string kHandHeader =
+    "a1:\n   SUBROUTINE\n   LDX   #2\n"
+    "b1:\n   SUBROUTINE\n   INX\n   RTS\n";
+
+}  // namespace
+
+TEST_CASE("branch_weights: the linker moves no C function between two hand-written ones") {
+  // At the origins $08F1 and $08F2, putting `hot` between `a1` and `b1`
+  // would keep its loop's branch off the end of a page.
+  const std::string source = R"c(
+#include <stdint.h>
+volatile uint8_t v;
+uint8_t buf[64];
+void a1(void);
+void hot(uint8_t n);
+int main(void) { hot(3); a1(); return 0; }
+void hot(uint8_t n) {
+    do {
+        v = buf[n];
+    } while (--n);
+}
+)c";
+  const HandLink link(source, kHandHeader + "c1:\n   SUBROUTINE\n   LDA   #1\n   RTS\n");
+  for (std::int64_t origin = 0x800; origin < 0x900; ++origin) {
+    CAPTURE(origin);
+    const std::map<std::string, std::int64_t> sym = suite::symbols(link.link(origin, true));
+    CHECK(sym.at("b1") == sym.at("a1") + 2);
+  }
+}
+
+TEST_CASE("branch_weights: a jump to a hand-written function moves only what may move") {
+  // `c1` jumps to `b1`, which `a1` may run on into, so `c1` stays where it
+  // is and keeps its jump. `t` jumps to `a1`, the first of the file's
+  // functions, so `t` moves in front of it and loses its jump.
+  const std::string source = R"c(
+#include <stdint.h>
+volatile uint8_t v;
+uint8_t buf[64];
+void a1(void);
+void c1(void);
+void cold1(void) { v = 1; v = 2; v = 3; v = 4; v = 5; }
+void hot(uint8_t n) {
+    do {
+        v = buf[n];
+    } while (--n);
+}
+void cold2(void) { v = 6; v = 7; v = 8; v = 9; v = 10; v = 11; }
+void t(void) { v = 12; a1(); }
+int main(void) { hot(3); t(); c1(); return 0; }
+)c";
+  const HandLink link(source, kHandHeader + "c1:\n   SUBROUTINE\n   LDA   #1\n   JMP   b1\n");
+  int crossing_kept = 0;
+  int crossing_moved = 0;
+  for (std::int64_t origin = 0x800; origin < 0x900; ++origin) {
+    CAPTURE(origin);
+    for (const bool reorder : {false, true}) {
+      const std::string exe = link.link(origin, reorder);
+      const std::map<std::string, std::int64_t> sym = suite::symbols(exe);
+      CHECK(sym.at("b1") == sym.at("a1") + 2);
+      const std::string text = suite::listing(exe);
+      CHECK(suite::contains(text, "JMP   b1"));
+      CHECK(suite::contains(text, "JMP   a1") == !reorder);
+      for (const Linked& b : hot_branches(exe)) {
+        if ((b.next >> 8) != (b.target >> 8)) ++(reorder ? crossing_moved : crossing_kept);
+      }
+    }
+  }
+  // The C unit's functions still move off the ends of pages.
+  CHECK(crossing_kept > 0);
+  CHECK(crossing_moved < crossing_kept);
 }
 
 TEST_CASE("branch_weights: the linker rejects a branches record that doesn't match the code") {

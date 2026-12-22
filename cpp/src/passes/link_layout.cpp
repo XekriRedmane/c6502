@@ -36,6 +36,15 @@ functions of a pair are always in the same run of entries, since they
 have the same unit and section, and nothing comes between them in the
 unit's order.
 
+A unit with no link metadata, such as a hand-written `.asm` file, gives
+no `into`, and any of its functions may run on into the next with no
+`JMP`, as `a1: LDX #2` runs into `b1: INX`. So its functions (a `fixed`
+unit's) keep their order and their places among the other entries, and
+nothing goes between two of them. A function of another unit that
+jumps to the first of them moves in front of them and loses its jump,
+and the last of them loses a jump to a function that may move, which
+then follows it.
+
 A taken branch whose target is on another page than the instruction
 after it takes a cycle more. Under `-O` the link metadata weighs the
 branches of each function's loops (passes/branch_weights.h), and in a
@@ -43,13 +52,14 @@ section that may be reordered, `reorder` changes the order of the
 chains of functions (`Chain`) so that less of that weight crosses a
 page. It moves a chain only among a run of chains of functions that
 follow one another and come from one input statement. An object, a
-chain that has a `keep` loop or a `JMP (addr)` pointer, and the first
-chain of the section or after an assignment, end a run, so the run's
-bytes start and end where they did and nothing outside the run moves.
-The chains stay whole, so every dropped jump stays dropped, and no byte
-is added. The order of a run depends only on its chains, on the order
-they had, and on where in a page the run starts, so a change elsewhere
-in the program reorders only the runs that it moves or changes.
+chain that has a `keep` loop, a `JMP (addr)` pointer, or a function of
+a `fixed` unit, and the first chain of the section or after an
+assignment, end a run, so the run's bytes start and end where they did
+and nothing outside the run moves. The chains stay whole, so every
+dropped jump stays dropped, and no byte is added. The order of a run
+depends only on its chains, on the order they had, and on where in a
+page the run starts, so a change elsewhere in the program reorders only
+the runs that it moves or changes.
 
 A `[[c6502::keep]]` loop, such as a delay loop, takes the same number
 of cycles wherever it's placed only when none of its branches crosses a
@@ -358,10 +368,11 @@ std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
 // `hot` give its `keep` loops, its pointers of `JMP (addr)`
 // instructions, and its weighted branches (with no section), by offsets
 // from its first byte. `code` says whether every entry is a function,
-// and `input` is the input statement of the first entry, by its place in
-// the output section. `crossing` gives the weight of the branches that
-// cross a page, by the low byte of the address the chain starts at, and
-// is empty when `hot` is.
+// `fixed` whether some entry is an item of a `fixed` unit, and `input`
+// is the input statement of the first entry, by its place in the output
+// section. `crossing` gives the weight of the branches that cross a
+// page, by the low byte of the address the chain starts at, and is
+// empty when `hot` is.
 struct Chain {
   std::size_t first = 0;
   std::size_t last = 0;
@@ -370,6 +381,7 @@ struct Chain {
   std::set<std::int64_t> jumps;
   std::vector<HotBranch> hot;
   bool code = false;
+  bool fixed = false;
   std::size_t input = 0;
   std::vector<std::int64_t> crossing;
 };
@@ -545,12 +557,18 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 }
 
 // The pairs that the units' `into`s make come first, since the compiler
-// has already dropped their jumps. Then a function is the target of at
-// most one pair, the first of the functions jumping to it in `entries`,
-// and a pair that would close a loop is left out. Each chain of pairs
-// is laid down where its first function is, and every other entry
-// keeps its place. Dropping the jump keeps any label on it, which then
-// names the target's first instruction, the address the jump went to.
+// has already dropped their jumps, and so do the pairs of `joined`
+// entries, whose first loses its jump when the jump goes to the second.
+// Then a function is the target of at most one pair, the first of the
+// functions jumping to it in `entries`, and a pair that would close a
+// loop is left out. A chain of pairs that holds `fixed` entries is laid
+// down where the first of them is, and any other chain where its first
+// entry is, so no `fixed` entry moves among the others. Two chains that
+// both hold `fixed` entries join only when the first ends right before
+// the second, since one of them would move otherwise. Every entry in no
+// pair keeps its place. Dropping the jump keeps any label on it, which
+// then names the target's first instruction, the address the jump went
+// to.
 std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entries,
                                                  bool reorder) {
   std::map<std::string, std::size_t, std::less<>> index;
@@ -580,10 +598,32 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
     after.emplace(i, j);
     before.emplace(j, i);
   }
+  std::set<std::size_t> dropped;
+  for (std::size_t i = 0; i < entries.size(); ++i) {
+    const Entry& e = entries[i];
+    if (!e.joined) continue;
+    if (i + 1 == entries.size() || !entries[i + 1].fixed) {
+      throw InternalError("`" + e.name + "` is joined to no entry of its unit after it");
+    }
+    after.emplace(i, i + 1);
+    before.emplace(i + 1, i);
+    if (e.function && e.tail == entries[i + 1].name) dropped.insert(i);
+  }
+  // Returns whether the chain that holds entry `i` holds a `fixed` one.
+  const auto holds_fixed = [&](std::size_t i) {
+    std::size_t n = i;
+    while (before.contains(n)) n = before.at(n);
+    for (;;) {
+      if (entries[n].fixed) return true;
+      const auto it = after.find(n);
+      if (it == after.end()) return false;
+      n = it->second;
+    }
+  };
   std::map<std::size_t, std::size_t> jumps;
   for (std::size_t i = 0; i < entries.size(); ++i) {
     const Entry& e = entries[i];
-    if (!e.function || !e.tail || e.into) continue;
+    if (!e.function || !e.tail || e.into || e.joined) continue;
     const auto it = index.find(*e.tail);
     if (it == index.end()) continue;
     const std::size_t j = it->second;
@@ -592,18 +632,32 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
   }
   for (const auto& [i, j] : jumps) {
     if (before.contains(j) || closes_loop(i, j)) continue;
+    // A chain is laid down where its `fixed` entries are, so two chains
+    // that hold some join only where they already meet.
+    if (j != i + 1 && holds_fixed(i) && holds_fixed(j)) continue;
     after.emplace(i, j);
     before.emplace(j, i);
+    dropped.insert(i);
   }
-  std::vector<std::pair<Entry, bool>> out;
+  // Each chain, by the entry it's laid down at: its first `fixed` entry,
+  // or else its first entry.
+  std::map<std::size_t, std::vector<std::size_t>> chains;
   for (std::size_t i = 0; i < entries.size(); ++i) {
     if (before.contains(i)) continue;
+    std::vector<std::size_t> chain;
+    std::optional<std::size_t> anchor;
     std::optional<std::size_t> n = i;
     while (n) {
-      out.emplace_back(entries[*n], after.contains(*n) && !entries[*n].into);
+      chain.push_back(*n);
+      if (!anchor && entries[*n].fixed) anchor = *n;
       const auto it = after.find(*n);
       n = it == after.end() ? std::nullopt : std::optional<std::size_t>(it->second);
     }
+    chains.emplace(anchor.value_or(i), std::move(chain));
+  }
+  std::vector<std::pair<Entry, bool>> out;
+  for (const auto& [_, chain] : chains) {
+    for (const std::size_t n : chain) out.emplace_back(entries[n], dropped.contains(n));
   }
   return out;
 }
@@ -768,7 +822,8 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
       for (std::size_t i = 0; i < ordered.size();) {
         Chain c{.first = i, .last = i, .code = true, .input = inputs[ordered[i].first.payload]};
         while (c.last + 1 < ordered.size() &&
-               (ordered[c.last].second || ordered[c.last].first.into)) {
+               (ordered[c.last].second || ordered[c.last].first.into ||
+                ordered[c.last].first.joined)) {
           ++c.last;
         }
         for (std::size_t k = c.first; k <= c.last; ++k) {
@@ -787,6 +842,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
             }
           }
           if (!ordered[k].first.function) c.code = false;
+          if (ordered[k].first.fixed) c.fixed = true;
           c.size += it_section->size() - (ordered[k].second ? 3 : 0);
         }
         i = c.last + 1;
@@ -796,10 +852,11 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
       // Returns whether the reordering may move chain `k`. The first
       // chain stays, since the script fixes its address, and so does
       // one with `keep` loops or `JMP (addr)` pointers, since its
-      // padding depends on its address.
+      // padding depends on its address, and one with items of a `fixed`
+      // unit.
       const auto movable = [&](std::size_t k) {
-        return sec.reorder && k != 0 && chains[k].code && chains[k].spans.empty() &&
-               chains[k].jumps.empty();
+        return sec.reorder && k != 0 && chains[k].code && !chains[k].fixed &&
+               chains[k].spans.empty() && chains[k].jumps.empty();
       };
       for (std::size_t k = 0; k < chains.size();) {
         std::vector<std::size_t> order = {k};
@@ -885,6 +942,11 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
           entry.function = (it_section->flags & elf::SHF_EXECINSTR) != 0;
           if (const std::string* tail = unit.tails.find(it.name)) entry.tail = *tail;
           entry.into = it.into;
+          entry.fixed = unit.fixed;
+          if (unit.fixed && entry.function && !run.empty() && run.back().function &&
+              payloads.back().first == &unit) {
+            run.back().joined = true;
+          }
           entry.payload = payloads.size();
           payloads.emplace_back(&unit, it_section);
           inputs.push_back(input);

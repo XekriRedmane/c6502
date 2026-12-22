@@ -63,7 +63,10 @@ struct HotBranch {
 // `tails` gives, for each function that ends in a `JMP` to a function,
 // that function's name (`tail_jump`). `keeps` gives the bytes of each
 // `[[c6502::keep]]` loop of its functions, and `hot` the branches with
-// a weight.
+// a weight. `fixed` says that the unit has no link metadata, as a
+// hand-written `.asm` file has none, so nothing tells whether one of its
+// functions runs on into the next. Its functions then keep their places
+// in the script's order, and nothing goes between two of them.
 struct Unit {
   std::string path;
   int index = 0;
@@ -72,17 +75,23 @@ struct Unit {
   OrderedMap<std::string, std::string> tails;
   std::vector<KeepSpan> keeps;
   std::vector<HotBranch> hot;
+  bool fixed = false;
 };
 
 // An item for `fall_through`: its name, whether it's a function, the
 // function its final `JMP` goes to, if it ends in one, and the function
-// it runs on into with no `JMP` (`ItemMeta::into`). `payload` is the
-// caller's, which `fall_through` hands back unread.
+// it runs on into with no `JMP` (`ItemMeta::into`). `fixed` says that
+// the item is of a `fixed` unit, and `joined` that the item is a
+// function and the next entry a function of the same `fixed` unit, which
+// the first may run on into.
+// `payload` is the caller's, which `fall_through` hands back unread.
 struct Entry {
   std::string name;
   bool function = false;
   std::optional<std::string> tail;
   std::optional<std::string> into;
+  bool fixed = false;
+  bool joined = false;
   std::size_t payload = 0;
 };
 
@@ -119,8 +128,11 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // the second. With `reorder` false, only a function already right
 // before its target loses its jump, and nothing moves. A function with
 // an `into` goes right before that function whatever `reorder` is, and
-// is paired with false, since it has no jump to drop. The comment in
-// link_layout.cpp gives the rules. Throws
+// is paired with false, since it has no jump to drop. The `fixed`
+// entries keep their order and their places among the others, and no
+// function moves between two `joined` ones. The comment in
+// link_layout.cpp gives the rules.
+// Throws
 // `CompileError("LayoutError", ...)` when an `into` names no function
 // of `entries`, or when two of them name one function or close a loop.
 std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entries,

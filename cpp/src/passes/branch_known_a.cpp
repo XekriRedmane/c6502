@@ -232,7 +232,13 @@ bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& 
   out.reserve(instrs.size());
   bool changed = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, false, states);
+    // The states describe the code before this walk, and a rewrite
+    // changes which instruction last set N and Z, so a promised function
+    // takes one rewrite per walk.
+    std::optional<Rewrite> r;
+    if (!(changed && states != nullptr)) {
+      r = rewrite_at(instrs, labels, i, known, false, states);
+    }
     if (r) {
       changed = true;
       if (r->replacement) {

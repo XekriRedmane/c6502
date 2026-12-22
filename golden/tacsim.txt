@@ -9289,14 +9289,14 @@ found null
 end
 job golden/fuzz/loops0.c
 tacsim ["golden/fuzz/loops0.c"]
-result {"value": 13985}
-optimized {"value": 13985}
+result {"value": 22833}
+optimized {"value": 22833}
 found null
 end
 job golden/fuzz/loops1.c
 tacsim ["golden/fuzz/loops1.c"]
-result {"value": 3041}
-optimized {"value": 3041}
+result {"value": 8991}
+optimized {"value": 8991}
 found null
 end
 job golden/fuzz/loops2.c
@@ -9319,8 +9319,8 @@ found null
 end
 job golden/fuzz/loops5.c
 tacsim ["golden/fuzz/loops5.c"]
-result {"value": 20642}
-optimized {"value": 20642}
+result {"value": 30626}
+optimized {"value": 30626}
 found null
 end
 job golden/fuzz/loops6.c
@@ -9331,14 +9331,14 @@ found null
 end
 job golden/fuzz/loops7.c
 tacsim ["golden/fuzz/loops7.c"]
-result {"value": 25028}
-optimized {"value": 25028}
+result {"value": 17}
+optimized {"value": 17}
 found null
 end
 job golden/fuzz/loops8.c
 tacsim ["golden/fuzz/loops8.c"]
-result {"value": 26039}
-optimized {"value": 26039}
+result {"value": 3105}
+optimized {"value": 3105}
 found null
 end
 job golden/fuzz/loops9.c
@@ -9355,20 +9355,20 @@ found null
 end
 job golden/fuzz/loops11.c
 tacsim ["golden/fuzz/loops11.c"]
-result {"value": 27450}
-optimized {"value": 27450}
+result {"value": 9832}
+optimized {"value": 9832}
 found null
 end
 job golden/fuzz/loops12.c
 tacsim ["golden/fuzz/loops12.c"]
-result {"value": 10549}
-optimized {"value": 10549}
+result {"value": 22577}
+optimized {"value": 22577}
 found null
 end
 job golden/fuzz/loops13.c
 tacsim ["golden/fuzz/loops13.c"]
-result {"value": 5131}
-optimized {"value": 5131}
+result {"value": 26518}
+optimized {"value": 26518}
 found null
 end
 job golden/fuzz/loops14.c
@@ -9397,8 +9397,8 @@ found null
 end
 job golden/fuzz/loops18.c
 tacsim ["golden/fuzz/loops18.c"]
-result {"value": 10928}
-optimized {"value": 10928}
+result {"value": 32611}
+optimized {"value": 32611}
 found null
 end
 job golden/fuzz/loops19.c

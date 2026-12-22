@@ -1,120 +1,169 @@
 #include <stdint.h>
 #include <stdbool.h>
-uint8_t g0 = 1;
-uint8_t g1 = 7, g2;
-[[c6502::zeropage]] static uint8_t m0 = 3;
-static uint8_t m1 = 0;
-uint8_t buf[40];
-uint16_t w0, w1 = 0x1234;
-uint8_t h0(uint8_t q) {
-  uint8_t s = 0, i = 4;
-  do {
-    s += g0;
-    s ^= m0;
-    buf[(q + i) & 31] += s;
-  } while (--i);
-  return s + g1;
+struct S {
+uint8_t a;
+uint16_t b;
+int8_t c;
+uint8_t d[4];
+};
+[[c6502::zeropage]] uint8_t g0 = 1;
+[[c6502::zeropage]] static uint8_t g1 = 7;
+uint8_t g2;
+uint8_t gc = 5;
+[[c6502::zeropage]] uint16_t gw = 0x102;
+int8_t sg = -3;
+uint16_t w0 = 0x1234;
+[[c6502::zeropage]] static uint16_t w1 = 0xFF;
+struct S s0 = {1, 0x4567, -2, {1, 2, 3, 4}};
+struct S sa[4];
+uint8_t buf[64];
+uint16_t wa[16];
+int16_t ia[8];
+[[c6502::preserves_x, c6502::preserves_y]] uint8_t h0(void) {
+g1 += gc;
+w0 += gw;
+return g0;
 }
-uint8_t h1(void) {
-  return g0 ^ g2 ^ m1;
+static uint16_t h1(uint16_t v) {
+uint16_t t = 0;
+for (uint8_t i = 3;
+i;
+i--) {
+t += v ^ wa[i];
+wa[i] = t;
+} g0 ^= gc;
+return t;
 }
-[[c6502::preserves_x]] bool f0(uint8_t a, uint8_t b, uint8_t c) {
-  uint8_t t0 = 7;
-  uint8_t s;
-  uint8_t *p = &t0;
-  uint8_t i1 = 0;
-  uint8_t i2 = 0;
-  if (g0 == b) {
-    if (g1 == 5) {
-      w1 += 1;
-      g0 = a;
-    }
-    ++m1;
-  }
-  i1 = (uint8_t)((a & 7) + 1);
-  if (t0 != 0x20) goto mid1;
-  do {
-    i2 = 2;
-    for (;;) {
-      if (i2 == 1) break;
-      --b;
-      c = m1;
-      g0 = 0;
-      i2--;
-    }
-    g0 = *p;
-    mid1: --m1;
-  } while (--i1);
-  return t0;
+[[c6502::preserves_x]] static int8_t f0(uint16_t a0) {
+uint8_t b0 = 0;
+uint8_t tb = 0;
+uint16_t tw = 0;
+uint16_t x0 = w0;
+uint16_t x1 = 1u;
+uint8_t *bp = &g2;
+int8_t k1 = 0;
+if (!b0) {
+++x0;
+b0 = (uint8_t)(g1 | b0);
+} k1 = 2;
+do {
+++b0;
+if (((uint8_t)k1 ^ b0) & 0x80) {
+ia[(uint8_t)k1 & 7] = (int16_t)x1;
+} buf[(uint8_t)k1 & 31] |= (uint8_t)(s0.d[1] ^ 7);
+b0 = 0xFF;
+k1--;
+} while (k1 >= 0);
+if (b0) {
+x0 = 0x8000u;
+} if (2 > 7) {
+sa[b0 & 3].b = (uint16_t)((uint16_t)(x1 + w0) & (uint16_t)g0);
+} return 0;
 }
-[[c6502::preserves_x]] uint8_t f1(uint8_t a, uint8_t b, uint8_t c) {
-  uint8_t t0 = g1;
-  uint8_t s;
-  uint8_t i3 = 0;
-  uint8_t i4 = 0;
-  i3 = (uint8_t)((a & 7) + 1);
-  while (i3) {
-    --i3;
-    m0 = 3;
-    m1 = 0;
-    w1 += i3;
-  }
-  i3 = 0;
-  if (0) {
-    i4 = 1;
-    for (;;) {
-      if (i4 == 0) return h0(i3);
-      m0 = b;
-      i4--;
-    }
-  }
-  return (uint8_t)(b - (uint8_t)(b + c));
+uint8_t f1(void) {
+uint8_t b0 = 0;
+uint8_t tb = 0;
+uint16_t tw = 0;
+uint16_t x0 = 1u;
+uint16_t x1 = 0xFF00u;
+uint8_t b1 = s0.d[1];
+uint8_t *bp = &sa[1].d[2];
+uint8_t i2 = 0;
+if ((int16_t)w0 > (int8_t)b1) {
+h0();
+} else {
+tw = x0 + x1;
+x0 = x1;
+x1 = tw;
+} i2 = 0;
+while (i2 < 2) {
+i2++;
+if (i2 <= 1) continue;
+if (s0.b > sa[i2 & 3].b) return 1;
+buf[b1 & 31] = s0.a;
+if ((uint8_t)(gc | 0x7F) != 0) return 1;
+} if (!171) {
+++x0;
+} else {
+x0 = (uint16_t)(w1 & w0);
+} return 1;
 }
 unsigned acc = 1;
 void mix(uint8_t v) {
-  acc = acc * 5 + v + (acc >> 9);
+acc = acc * 5 + v + (acc >> 9);
+}
+void mixw(uint16_t v) {
+mix((uint8_t)v);
+mix((uint8_t)(v >> 8));
 }
 int main(void) {
-  mix(f0(9, 0, 5));
-  if (f0(9, 0, 5)) mix(1);
+  mixw((uint16_t)f0(0x100u));
   mix(g0);
-  mix(g1);
-  mix(g2);
-  mix(m0);
-  mix(m1);
-  mix(w0);
-  mix(w0 >> 8);
-  mix(w1);
-  mix(f1(0x20, 0x80, 0x80));
-  if (f1(0x20, 0x80, 0x80)) mix(1);
+mix(g1);
+mix(g2);
+mix(gc);
+mixw(gw);
+mix((uint8_t)sg);
+mixw(w0);
+mixw(w1);
+  mix(s0.a);
+mixw(s0.b);
+mix((uint8_t)s0.c);
+mix(s0.d[1]);
+  mixw((uint16_t)f1());
   mix(g0);
-  mix(g1);
-  mix(g2);
-  mix(m0);
-  mix(m1);
-  mix(w0);
-  mix(w0 >> 8);
-  mix(w1);
-  mix(f0(0x20, 9, 3));
-  if (f0(0x20, 9, 3)) mix(1);
+mix(g1);
+mix(g2);
+mix(gc);
+mixw(gw);
+mix((uint8_t)sg);
+mixw(w0);
+mixw(w1);
+  mix(s0.a);
+mixw(s0.b);
+mix((uint8_t)s0.c);
+mix(s0.d[1]);
+  mixw((uint16_t)f0(1u));
   mix(g0);
-  mix(g1);
-  mix(g2);
-  mix(m0);
-  mix(m1);
-  mix(w0);
-  mix(w0 >> 8);
-  mix(w1);
-  mix(f1(0x20, 1, 9));
-  if (f1(0x20, 1, 9)) mix(1);
+mix(g1);
+mix(g2);
+mix(gc);
+mixw(gw);
+mix((uint8_t)sg);
+mixw(w0);
+mixw(w1);
+  mix(s0.a);
+mixw(s0.b);
+mix((uint8_t)s0.c);
+mix(s0.d[1]);
+  mixw((uint16_t)f1());
   mix(g0);
-  mix(g1);
-  mix(g2);
-  mix(m0);
-  mix(m1);
-  mix(w0);
-  mix(w0 >> 8);
-  mix(w1);
-  for (uint8_t i = 0; i < 40; i++) mix(buf[i]);
+mix(g1);
+mix(g2);
+mix(gc);
+mixw(gw);
+mix((uint8_t)sg);
+mixw(w0);
+mixw(w1);
+  mix(s0.a);
+mixw(s0.b);
+mix((uint8_t)s0.c);
+mix(s0.d[1]);
+  for (uint8_t i = 0;
+i < 64;
+i++) mix(buf[i]);
+  for (uint8_t i = 0;
+i < 16;
+i++) mixw(wa[i]);
+  for (uint8_t i = 0;
+i < 8;
+i++) mixw((uint16_t)ia[i]);
+  for (uint8_t i = 0;
+i < 4;
+i++) {
+mix(sa[i].a);
+mixw(sa[i].b);
+mix(sa[i].d[2]);
+}
   return acc & 0x7FFF;
 }

@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "fuzz/bit_precise_types.h"
+#include "fuzz/loops_families.h"
 #include "py_random.h"
 
 namespace c6502::fuzz::loops {
@@ -519,6 +520,17 @@ std::string Generator::program() {
 }  // namespace
 
 GeneratedProgram make_program(asdl::Int seed) {
+  // The family comes from a stream of its own, so that a seed of the
+  // loops over bytes writes the program it wrote before the other
+  // families were added.
+  py_random::Random family(seed * 104729 + 3);
+  const double x = family.random();
+  if (x < 0.25) {
+    return {wide_program(seed), std::nullopt};
+  }
+  if (x < 0.4) {
+    return {goto_program(seed), std::nullopt};
+  }
   py_random::Random rng(seed);
   Generator gen(rng);
   return {gen.program(), std::nullopt};

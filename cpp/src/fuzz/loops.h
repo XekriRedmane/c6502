@@ -1,10 +1,17 @@
-// The fuzzer of small loops over bytes, aimed at the passes that keep a
-// loop's values in registers and the copies on the edges between its
-// blocks.
+// The fuzzer of small loops, aimed at the passes that keep a loop's
+// values in registers and the copies on the edges between its blocks.
 //
-// Each program has two fixed helpers and one to three functions f0..fN,
-// each of whose bodies is random statements around a loop, with up to
-// three loops in a function, one after another or nested two deep:
+// A seed's program is of one of three families, drawn from a random
+// stream of the seed's own. A quarter of the seeds write loops over
+// words, signed values, pointers, struct members, and global counters,
+// and 15 percent write functions of labels and `goto`s
+// (loops_families.h describes both). The rest write the loops over
+// bytes described here.
+//
+// Each program of loops over bytes has two fixed helpers and one to
+// three functions f0..fN, each of whose bodies is random statements
+// around a loop, with up to three loops in a function, one after
+// another or nested two deep:
 //   * `do`, `while`, and `for` loops over a one-byte counter, counting up
 //     to a constant or down to 0 from a constant or from another byte's
 //     low bits plus 1, and a `for (;;)` that tests its counter for 0 or 1

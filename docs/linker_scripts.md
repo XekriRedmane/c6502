@@ -359,9 +359,18 @@ pointer of a `JMP (addr)`, a function of a hand-written assembly file,
 and the first item of an output section or after an assignment, stay
 where they are, and the chains between two of them take the same bytes
 in any order, so nothing else moves. A `(NOREORDER)` section keeps its
-order. The search starts from the script's order and makes the best
-single move of a chain while one lowers the crossing weight, up to 64
-moves, so a group of functions with no crossing branch keeps its order.
+order.
+
+The search starts from the script's order and, up to 64 times, makes
+the best of the moves it tries while one of them lowers the crossing
+weight. A move takes one chain out and puts it back at another place.
+Only a move that shifts a chain with a crossing branch can lower the
+weight, and the search tries moving each such chain to every place,
+and every other chain to just before or just after it. It doesn't try
+moving a chain from one side of such a chain to a place farther on the
+other side, so it can stop while a move of that kind would still lower
+the weight. A run of chains in which no branch crosses a page keeps
+its order.
 
 In Ultima I (examples/ultima1), the order takes the cycles that the
 five game sessions spend on taken branches crossing a page in the C

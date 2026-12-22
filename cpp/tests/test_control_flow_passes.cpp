@@ -849,6 +849,21 @@ TEST_CASE("slot_coalescing gives a copy of a parameter the parameter's slot") {
     CHECK(dump(same) == dump(in));
     CHECK(none.empty());
   }
+  // A sweep can make the copy after callers of m were rewritten on the
+  // strength of m's summary, which then left the slot alone.
+  SUBCASE("a slot that m's callers were promised it leaves alone") {
+    const CallWrites promised = {{"m", {MemLoc{.kind = MemLoc::Kind::kHardwareStack}}}};
+    auto [same, none] = apply_slot_coalescing(in, abi, {}, slots, &promised);
+    CHECK(dump(same) == dump(in));
+    CHECK(none.empty());
+  }
+  SUBCASE("a slot that m's summary already counts as written") {
+    const CallWrites promised = {
+        {"m", {MemLoc{.kind = MemLoc::Kind::kOperand,
+                      .op = ir::Data{.name = "__zpabi_m__a_0", .offset = 0}}}}};
+    auto [merged, slots_written] = apply_slot_coalescing(in, abi, {}, slots, &promised);
+    CHECK(dump(merged) == dump(want));
+  }
 }
 
 TEST_CASE("ret_slot_coalescing keeps a copy of F@ret in F@ret") {

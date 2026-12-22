@@ -152,5 +152,28 @@ int main(void) {
   }
 }
 
+TEST_CASE("slot_coalescing: a copy that a sweep makes keeps its own byte") {
+  // check's code at the start of the first sweep copied no byte of v3,
+  // so its summary left v3's slot alone for callers. The sweep then made
+  // a local copy of v3's low byte, and slot_coalescing gave the copy the
+  // slot, which check_call_writes stopped (exprs seed 5000270).
+  const char* src = R"c(int check(long v1, long v3) {
+  int fail = 0;
+  { long r = v3; if (r != ((long)2147483648UL)) fail |= 1; }
+  { long r = v1; if (r != ((long)4294967295UL)) fail |= 4; }
+  return fail;
+}
+int main(void) {
+  return check(4294967295L, 2147483648L) | check(4294967295L, 2147483648L);
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto r = build_sim(src, optimize).run();
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

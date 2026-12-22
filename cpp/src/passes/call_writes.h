@@ -23,8 +23,12 @@
 //     to a function that its callers' rewrites depend on.
 //     `check_call_writes` checks this for the parameter slots. A
 //     function counts as writing each of its own parameter bytes that
-//     it reads, since slot_coalescing, which runs after the sweeps, may
-//     give a local that copies a parameter the parameter's own slot.
+//     one of its locals copies, since slot_coalescing, which runs after
+//     the sweeps, may give such a local the parameter's own slot. A
+//     sweep can make that copy after callers were rewritten under a
+//     summary without it, so slot_coalescing also takes the summaries
+//     the callers were rewritten under, and renames a local only to a
+//     parameter byte that they all count as written.
 //
 // cpp/tests/test_known_state.cpp proves the analysis's facts across a
 // call of a function that has a summary, by running the callee's code

@@ -12,6 +12,7 @@
 #include "passes/abi_selection.h"
 #include "passes/asm_context.h"
 #include "passes/asm_liveness.h"
+#include "passes/call_writes.h"
 #include "passes/slot_sharing.h"
 
 namespace c6502::passes {
@@ -27,10 +28,14 @@ using WrittenSlots = std::vector<std::pair<std::string, std::vector<std::string>
 // Returns `prog` with the zero-page locals renamed to the parameter
 // slots they copy, as the comment at the top of slot_coalescing.cpp
 // describes, and the slots each function now writes. `slot_symbols`
-// gives each slot symbol's address.
+// gives each slot symbol's address. `promised`, which may be null, gives
+// the call summaries that callers were rewritten under, and a function
+// with an entry there gets a local renamed only to the parameter bytes
+// that its entry counts as written.
 std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(
     asm_ast::Program prog, const AbiLayouts& abi,
-    const std::vector<SlotShare>& shares, const SymbolAddrs& slot_symbols);
+    const std::vector<SlotShare>& shares, const SymbolAddrs& slot_symbols,
+    const CallWrites* promised = nullptr);
 
 // The helpers that ret_slot_coalescing shares.
 namespace slot_coalescing {

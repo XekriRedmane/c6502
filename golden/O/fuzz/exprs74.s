@@ -48,6 +48,7 @@ __local_check__6	EQU	$8F
 ; item v4 section=.data local=false zero=false
 ; item v5 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches check count=37 weights=2:2,24:2
 ; zp v2 size=1 at=auto def=true init=$0D weight=7
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end

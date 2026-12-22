@@ -91,6 +91,10 @@ __local_f5__r_0	EQU	$BB
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f5 count=7 weights=1:2
+; branches f4 count=16 weights=6:1,7:1,8:1,9:1,10:2
+; branches f2 count=19 weights=2:1,3:1,4:1,5:1,6:2
+; branches f0 count=11 weights=3:2
 ; zp g1 size=2 at=auto def=true init=$C4,$00 weight=14
 ; zp g0 size=4 at=auto def=true init=$4A,$00,$00,$00 weight=14
 ; runtime hargs_size=32 hargs_need=24

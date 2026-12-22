@@ -208,6 +208,8 @@ DISK_IO	EQU	$C088
 ; item str@2 section=.rodata local=true zero=false
 ; item str@3 section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches hi_score_screen count=5 weights=1:1,2:1,3:8,4:16
+; branches record_hi_score_data_to_disk count=24 weights=3:1,4:1,5:2,6:16,7:1,9:2,11:2,14:1,15:1,16:1,17:2,18:1,19:1,20:1,21:1,22:2,23:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

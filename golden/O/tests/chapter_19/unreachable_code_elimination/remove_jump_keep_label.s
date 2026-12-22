@@ -14,6 +14,7 @@ __local_f__i	EQU	$80
 ; item f section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item x section=.bss local=false zero=true
+; branches f count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

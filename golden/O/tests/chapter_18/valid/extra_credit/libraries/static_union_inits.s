@@ -26,6 +26,7 @@ __local_validate_has_union_array__i_0	EQU	$85
 ; item str@0 section=.rodata local=true zero=false
 ; item str@1 section=.rodata local=true zero=false
 ; item str@2 section=.rodata local=true zero=false
+; branches validate_has_union_array count=12 weights=6:1,7:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

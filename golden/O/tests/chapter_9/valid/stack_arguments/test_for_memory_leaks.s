@@ -39,6 +39,7 @@ __local_main__i_0	EQU	$9D
 ; call main -> lots_of_args
 ; item lots_of_args section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches main count=5 weights=0:1,4:1
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

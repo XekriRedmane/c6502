@@ -52,6 +52,9 @@ __local_ssum__3	EQU	$87
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f2 count=18 weights=14:2
+; branches f0 count=10 weights=4:1,9:1
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g1 size=1 at=auto def=true init=$3B weight=33
 ; zp g2 size=4 at=auto def=true init=$41,$00,$00,$00 weight=19

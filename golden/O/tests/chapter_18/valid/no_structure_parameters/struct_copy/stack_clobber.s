@@ -70,6 +70,9 @@ __local_validate_array__3	EQU	$95
 ; item @15.b section=.data local=true zero=false
 ; item @16.container section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches validate_array count=3 weights=0:1,1:1,2:2
+; branches test_load count=2 weights=0:2,1:2
+; branches test_copy_from_offset count=2 weights=0:2,1:2
 ; zp ptr size=2 at=auto def=true init=$00,$00 weight=10 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

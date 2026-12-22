@@ -316,6 +316,9 @@ COUT1	EQU	$FDF0
 ; item set_nonstack_var section=.text local=true zero=false
 ; item do_instruction section=.text local=false zero=false into=do_2op
 ; item do_2op section=.text local=true zero=false
+; branches return_value count=2 weights=1:2
+; branches do_var count=6 weights=3:2,5:2
+; branches do_instruction count=12 weights=8:1,9:1
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

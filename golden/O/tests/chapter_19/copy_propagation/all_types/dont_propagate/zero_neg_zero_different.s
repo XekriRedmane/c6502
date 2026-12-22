@@ -36,6 +36,7 @@ __zpabi_copysign__y_7	EQU	$8F
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
+; branches main count=3 weights=0:2,1:2,2:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

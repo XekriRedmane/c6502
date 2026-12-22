@@ -204,6 +204,9 @@ COUT1	EQU	$FDF0
 ; item instr_random section=.text local=false zero=false
 ; item print_number section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches divu16 count=3 weights=0:1,1:2,2:2
+; branches instr_mul count=6 weights=4:1,5:2
+; branches print_number count=3 weights=1:2,2:2
 ; zp remainder size=2 at=auto def=true init=$00,$00 weight=11 local=true
 ; zp sign_bit size=1 at=auto def=true init=$00 weight=3 local=true
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=

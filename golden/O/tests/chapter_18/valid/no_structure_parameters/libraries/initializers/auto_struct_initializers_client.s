@@ -72,6 +72,7 @@ __local_test_single_exp_initializer__s2	EQU	$A7
 ; item str@2 section=.rodata local=true zero=false
 ; item @12.msg section=.data local=true zero=false
 ; item @14.i section=.data local=true zero=false
+; branches test_partial_initialization count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

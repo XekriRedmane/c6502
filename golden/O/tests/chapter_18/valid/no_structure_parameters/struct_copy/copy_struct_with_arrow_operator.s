@@ -84,6 +84,8 @@ __local_test_copy_from_nested_member_pointer__3	EQU	$97
 ; item test_mixed_nested_access section=.text local=false zero=false
 ; item test_member_from_cast section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches test_copy_from_member_pointer count=2 weights=0:2
+; branches test_mixed_nested_access count=16 weights=0:2,3:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

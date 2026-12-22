@@ -58,6 +58,7 @@ __local_f1__3	EQU	$A7
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f0 count=10 weights=9:2
 ; zp g2 size=2 at=auto def=true init=$A3,$00 weight=8
 ; zp g0 size=2 at=auto def=true init=$8B,$00 weight=7
 ; runtime hargs_size=32 hargs_need=20

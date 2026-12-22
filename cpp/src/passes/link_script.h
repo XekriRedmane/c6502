@@ -95,7 +95,7 @@ Residence common(const Residence& a, const Residence& b);
 // An output section. `address` is the expression after the name, `at` that of `AT(...)`,
 // and `align` that of `ALIGN(...)`, each absent when the script gives
 // none. `reorder` is false for `(NOREORDER)`, which keeps the section's
-// functions in the script's order (link_layout's `fall_through`).
+// functions in the script's order (link_layout.cpp).
 // `region` is the region after `>`, and `load_region` the one after
 // `AT>`. `residence` gives the `OVERLAY` members the section is in.
 struct OutputSection {

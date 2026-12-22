@@ -53,6 +53,9 @@ __local_f0__11	EQU	$9B
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
 ; item g1 section=.data local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f1 count=19 weights=12:2
+; branches f0 count=8 weights=4:1,5:2
 ; runtime hargs_size=32 hargs_need=25
 ; soft_stack
 ; @zp-link-meta-end

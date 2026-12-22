@@ -102,6 +102,9 @@ __local_f5__4	EQU	$E4
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f4 count=18 weights=1:2,10:1,16:1,17:1
+; branches f3 count=17 weights=3:2,7:1,8:1,9:1,10:1
+; branches f0 count=20 weights=4:1,5:1,6:2
 ; zp g0 size=4 at=auto def=true init=$2F,$00,$00,$00 weight=32
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end

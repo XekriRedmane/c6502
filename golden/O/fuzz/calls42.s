@@ -31,6 +31,7 @@ __local_f2__pc	EQU	$8E
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item g0 section=.data local=false zero=false
+; branches f2 count=17 weights=13:1,14:2
 ; runtime hargs_size=32 hargs_need=9
 ; soft_stack
 ; @zp-link-meta-end

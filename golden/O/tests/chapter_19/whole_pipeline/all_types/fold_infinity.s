@@ -129,6 +129,7 @@ __local_main__23	EQU	$AF
 ; item main@run0 section=.text local=true zero=false into=is_negative_zero
 ; item is_negative_zero section=.text local=false zero=false
 ; item zero section=.bss local=false zero=true
+; branches main count=97 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

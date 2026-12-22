@@ -48,6 +48,7 @@ __local_fib__n1_0	EQU	$A5
 ; call main -> fib
 ; item fib section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches fib count=9 weights=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1
 ; runtime hargs_size=32 hargs_need=24
 ; soft_stack
 ; @zp-link-meta-end

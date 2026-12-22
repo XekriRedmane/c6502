@@ -17,6 +17,7 @@ __local_main__0	EQU	$80
 ; item multiply_by_large section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item x section=.data local=false zero=false
+; branches multiply_by_large count=10 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

@@ -116,6 +116,8 @@ __local_test_double_to_uint__arg_7	EQU	$90
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item @17.arr section=.data local=true zero=false
+; branches test_int_to_double count=2 weights=1:2
+; branches test_uint_to_double count=2 weights=1:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

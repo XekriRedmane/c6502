@@ -86,6 +86,7 @@ __local_check__v1	EQU	$A1
 ; item check section=.text local=false zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
+; branches check count=34 weights=11:2,17:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

@@ -115,6 +115,8 @@ __local_rec__4	EQU	$C0
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f3 count=11 weights=6:1,7:1,8:2,9:1,10:2
+; branches f0 count=11 weights=1:1,2:2
 ; zp g0 size=2 at=auto def=true init=$52,$00 weight=16
 ; runtime hargs_size=32 hargs_need=20
 ; soft_stack

@@ -23,6 +23,7 @@ __local_target_shift_uint_left__1	EQU	$81
 ; item target_shift_uint_right section=.text local=false zero=false
 ; item target_shift_ulong_right section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches target_shift_uint_left count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end
 

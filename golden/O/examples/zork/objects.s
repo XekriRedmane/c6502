@@ -266,6 +266,12 @@ COUT1	EQU	$FDF0
 ; item instr_get_prop_len section=.text local=false zero=false
 ; item instr_put_prop section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches remove_obj count=4 weights=3:2
+; branches attr_ptr_and_mask count=4 weights=3:2
+; branches instr_get_prop count=4 weights=0:1,1:2
+; branches instr_get_prop_addr count=3 weights=0:1,2:1
+; branches instr_get_next_prop count=3 weights=1:1,2:1
+; branches instr_put_prop count=4 weights=0:1,1:2
 ; zp get_object_addr@ret size=2 at=auto def=true init= local=true
 ; zp props size=2 at=auto def=true init=$00,$00 weight=90 local=true
 ; zp attr_ptr size=2 at=auto def=true init=$00,$00 weight=39 local=true

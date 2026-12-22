@@ -11,6 +11,7 @@ __local_clear_page1__zp_clear_col_end	EQU	$81
 ; call clear_page1 -> interlace_fill_p1
 ; item clear_page1 section=.text local=false zero=false
 ; item TEXT_STRIP_SRC section=.rodata local=false zero=false
+; branches clear_page1 count=2 weights=1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

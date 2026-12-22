@@ -68,6 +68,7 @@ __local_mix__2	EQU	$9A
 ; item ga8 section=.data local=false zero=false
 ; item gs9 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f12 count=2 weights=0:2,1:2
 ; zp z5 size=8 at=auto def=true init=$00,$01,$00,$00,$00,$00,$00,$00
 ; zp z6 size=7 at=auto def=true init=$FF,$7F,$00,$00,$00,$00,$00
 ; zp z7 size=8 at=auto def=true init=$03,$00,$00,$00,$00,$00,$00,$00

@@ -42,6 +42,18 @@ struct KeepSpan {
   std::string what;
 };
 
+// A conditional branch in a loop, by the link metadata's `branches`
+// records (passes/branch_weights.h): the section of its function, the
+// offset of the byte after it and the offset of its target in that
+// section, and its weight. A taken branch costs a cycle more when the
+// two offsets land in different pages.
+struct HotBranch {
+  const elf::Section* section = nullptr;
+  std::int64_t next = 0;
+  std::int64_t target = 0;
+  std::int64_t weight = 0;
+};
+
 // One input file of the link. `path` is its name, for messages and for
 // the script's file patterns, which match it after its last `/` or `\`.
 // `index` is its number in the link, which `Placed::unit` repeats.
@@ -50,7 +62,12 @@ struct KeepSpan {
 // name, in the items' order, and several items may share a section.
 // `tails` gives, for each function that ends in a `JMP` to a function,
 // that function's name (`tail_jump`). `keeps` gives the bytes of each
-// `[[c6502::keep]]` loop of its functions.
+// `[[c6502::keep]]` loop of its functions, and `hot` the branches with
+// a weight. `fixed` says that the unit has no link metadata, as a
+// hand-written `.asm` file has none, so nothing tells whether one of its
+// functions runs on into the next. Its functions then keep their places
+// in the script's order, and nothing goes between two that are neighbors
+// there.
 struct Unit {
   std::string path;
   int index = 0;
@@ -58,17 +75,24 @@ struct Unit {
   OrderedMap<std::string, elf::SectionPtr> sections;
   OrderedMap<std::string, std::string> tails;
   std::vector<KeepSpan> keeps;
+  std::vector<HotBranch> hot;
+  bool fixed = false;
 };
 
 // An item for `fall_through`: its name, whether it's a function, the
 // function its final `JMP` goes to, if it ends in one, and the function
-// it runs on into with no `JMP` (`ItemMeta::into`). `payload` is the
-// caller's, which `fall_through` hands back unread.
+// it runs on into with no `JMP` (`ItemMeta::into`). `fixed` says that
+// the item is of a `fixed` unit, and `joined` that the item is a
+// function and the next entry a function of the same `fixed` unit, which
+// the first may run on into.
+// `payload` is the caller's, which `fall_through` hands back unread.
 struct Entry {
   std::string name;
   bool function = false;
   std::optional<std::string> tail;
   std::optional<std::string> into;
+  bool fixed = false;
+  bool joined = false;
   std::size_t payload = 0;
 };
 
@@ -105,7 +129,9 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // the second. With `reorder` false, only a function already right
 // before its target loses its jump, and nothing moves. A function with
 // an `into` goes right before that function whatever `reorder` is, and
-// is paired with false, since it has no jump to drop. The comment in
+// is paired with false, since it has no jump to drop. The `fixed`
+// entries keep their order and their places among the others, and no
+// function moves between two `joined` ones. The comment in
 // link_layout.cpp gives the rules. Throws
 // `CompileError("LayoutError", ...)` when an `into` names no function
 // of `entries`, or when two of them name one function or close a loop.
@@ -133,7 +159,10 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 
 // Places every item of `units` by `script`. `lookup` gives the value of
 // a symbol the script names that the layout doesn't define, and an
-// empty one gives none for every name. A section with offsets in
+// empty one gives none for every name. In a section without
+// `(NOREORDER)`, chains of functions move among their neighbors so that
+// less of the weight of the units' `hot` branches crosses a page (the
+// comment in link_layout.cpp gives the rules). A section with offsets in
 // `jumps` moves up, with the chain of functions it's in, past
 // addresses that put one of them at $xxFF, unless the script fixes its
 // address. Throws

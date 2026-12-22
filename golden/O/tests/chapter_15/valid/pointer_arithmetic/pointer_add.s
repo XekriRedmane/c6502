@@ -136,6 +136,10 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 ; item @42.four section=.data local=true zero=false
 ; item @43.arr section=.data local=true zero=false
 ; item @45.index section=.data local=true zero=false
+; branches test_add_constant_to_pointer count=1 weights=0:2
+; branches test_add_negative_index count=4 weights=0:2
+; branches test_add_different_index_types count=20 weights=0:2,1:2
+; branches test_subtract_different_index_types count=18 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=11
 ; @zp-link-meta-end
 

@@ -12,6 +12,7 @@ __local_main__i_0	EQU	$81
 ; item foo section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item @0.x section=.bss local=true zero=true
+; branches main count=2 weights=0:1,1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

@@ -33,6 +33,7 @@ __local_return_static_variable__ret_0	EQU	$9F
 ; item return_static_variable section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item @0.d section=.data local=true zero=false
+; branches return_static_variable count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

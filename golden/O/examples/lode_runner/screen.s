@@ -237,6 +237,12 @@ DISK_IO	EQU	$C088
 ; item put_string section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
 ; item PUNCTUATION section=.rodata local=true zero=false
+; branches clear_page count=2 weights=0:16,1:2
+; branches put_status_draw count=2 weights=1:2
+; branches add_and_update_score count=1 weights=0:2
+; branches to_decimal3 count=4 weights=1:2,3:2
+; branches char_to_sprite_num count=5 weights=3:1,4:2
+; branches put_string count=2 weights=0:1,1:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

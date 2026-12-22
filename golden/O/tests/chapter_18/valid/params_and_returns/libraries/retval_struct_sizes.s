@@ -94,6 +94,27 @@ __local_fun9__2	EQU	$82
 ; item fun22 section=.text local=false zero=false
 ; item fun23 section=.text local=false zero=false
 ; item fun24 section=.text local=false zero=false
+; branches fun4 count=1 weights=0:2
+; branches fun5 count=1 weights=0:2
+; branches fun6 count=1 weights=0:2
+; branches fun7 count=1 weights=0:2
+; branches fun8 count=1 weights=0:2
+; branches fun9 count=1 weights=0:2
+; branches fun10 count=1 weights=0:2
+; branches fun11 count=1 weights=0:2
+; branches fun12 count=1 weights=0:2
+; branches fun13 count=1 weights=0:2
+; branches fun14 count=1 weights=0:2
+; branches fun15 count=1 weights=0:2
+; branches fun16 count=1 weights=0:2
+; branches fun17 count=1 weights=0:2
+; branches fun18 count=1 weights=0:2
+; branches fun19 count=1 weights=0:2
+; branches fun20 count=1 weights=0:2
+; branches fun21 count=1 weights=0:2
+; branches fun22 count=1 weights=0:2
+; branches fun23 count=1 weights=0:2
+; branches fun24 count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

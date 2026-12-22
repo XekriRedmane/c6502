@@ -40,6 +40,8 @@ __local_f5__5	EQU	$85
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f5 count=5 weights=4:2
+; branches f0 count=25 weights=18:1,19:1,20:1,21:1,23:2
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=2 at=auto def=true init=$2A,$00 weight=8
 ; zp tcount size=1 at=auto def=true init=$00 weight=3

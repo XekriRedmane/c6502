@@ -18,6 +18,7 @@ __local_validate_struct_array__struct_array_1	EQU	$8B
 ; @zp-link-meta-begin
 ; def validate_struct_array params=__zpabi_validate_struct_array__struct_array_0,__zpabi_validate_struct_array__struct_array_1 locals=__local_validate_struct_array__0,__local_validate_struct_array__1,__local_validate_struct_array__2,__local_validate_struct_array__3,__local_validate_struct_array__4,__local_validate_struct_array__5,__local_validate_struct_array__6,__local_validate_struct_array__7,__local_validate_struct_array__i_1,__local_validate_struct_array__i_0,__local_validate_struct_array__struct_array_0,__local_validate_struct_array__struct_array_1 indirect=false in_cycle=false param_regs=A,X
 ; item validate_struct_array section=.text local=false zero=false
+; branches validate_struct_array count=16 weights=2:1,3:1,4:2,5:2,6:1,7:1
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

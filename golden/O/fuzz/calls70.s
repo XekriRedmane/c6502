@@ -67,6 +67,8 @@ __local_rec__4	EQU	$AF
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=6 weights=1:2
+; branches f0 count=25 weights=8:2,10:1,11:1,12:2,16:1,17:1,18:1,19:1,20:1,21:1,22:1
 ; zp g0 size=4 at=auto def=true init=$75,$00,$00,$00 weight=15
 ; runtime hargs_size=32 hargs_need=12
 ; soft_stack

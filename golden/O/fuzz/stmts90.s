@@ -72,6 +72,8 @@ __local_mix__2	EQU	$9A
 ; item @5.s17 section=.data local=true zero=false
 ; item @13.s26 section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f10 count=15 weights=8:1,9:2
+; branches f20 count=9 weights=5:2
 ; zp z4 size=2 at=auto def=true init=$09,$00
 ; zp z5 size=2 at=auto def=true init=$00,$80
 ; zp g2 size=2 at=auto def=true init=$00,$80 weight=31

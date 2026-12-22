@@ -38,6 +38,7 @@
 #include "binutils/assembler.h"
 #include "binutils/opcodes.h"
 #include "errors.h"
+#include "passes/branch_weights.h"
 #include "passes/keep_loops.h"
 #include "passes/runtime_library.h"
 #include "passes/zp_globals.h"
@@ -172,7 +173,8 @@ elf::ElfFile without_init(const elf::ElfFile& obj) {
 }
 
 link_layout::Unit unit(int k, const std::string& path, const elf::ElfFile& obj,
-                       const std::vector<ItemMeta>& items, const std::vector<KeepMeta>& keeps) {
+                       const std::vector<ItemMeta>& items, const std::vector<KeepMeta>& keeps,
+                       const std::vector<BranchMeta>& branches) {
   link_layout::Unit u;
   u.path = path;
   u.index = k;
@@ -197,6 +199,46 @@ link_layout::Unit unit(int k, const std::string& path, const elf::ElfFile& obj,
                                             .lo = lo->value,
                                             .hi = hi->value,
                                             .what = keep_loops::describe(keep)});
+  }
+  std::set<std::string> weighed;
+  for (const BranchMeta& record : branches) {
+    const elf::SectionPtr* sec = u.sections.find(record.function);
+    const auto bad = [&](const std::string& why) {
+      return CompileError("LinkError", path + ": the link metadata weighs the branches of `" +
+                                           record.function + "`, " + why);
+    };
+    if (sec == nullptr || ((*sec)->flags & elf::SHF_EXECINSTR) == 0) {
+      throw bad("which isn't a function of the object");
+    }
+    if (!weighed.insert(record.function).second) throw bad("in two records");
+    const std::vector<ld::Branch> found = ld::relative_branches(**sec, obj.symbols);
+    if (asdl::Int(found.size()) != record.count) {
+      throw bad("and counts " + pyrepr::integer(record.count) + " of them where its code has " +
+                pyrepr::integer(asdl::Int(found.size())));
+    }
+    std::set<asdl::Int> numbers;
+    for (const auto& [nth, weight] : record.weights) {
+      if (nth < 0 || nth >= record.count) {
+        throw bad("and weighs branch " + pyrepr::integer(nth) + " of " +
+                  pyrepr::integer(record.count));
+      }
+      if (!numbers.insert(nth).second) {
+        throw bad("and weighs branch " + pyrepr::integer(nth) + " twice");
+      }
+      if (weight <= 0 || weight > branch_weights::kMaxWeight) {
+        throw bad("and gives branch " + pyrepr::integer(nth) + " the weight " +
+                  pyrepr::integer(weight));
+      }
+      const ld::Branch& b = found[static_cast<std::size_t>(nth)];
+      if (!b.target) {
+        throw bad("and weighs branch " + pyrepr::integer(nth) +
+                  ", whose target a relocation gives");
+      }
+      u.hot.push_back(link_layout::HotBranch{.section = sec->get(),
+                                             .next = b.next,
+                                             .target = *b.target,
+                                             .weight = static_cast<std::int64_t>(weight)});
+    }
   }
   for (const ItemMeta& it : items) {
     const elf::SectionPtr& sec = u.sections.at(it.name);
@@ -434,6 +476,8 @@ void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas,
     }
     if (!merged.empty()) {
       std::erase_if(meta.items, [&](const ItemMeta& it) { return merged.contains(it.name); });
+      std::erase_if(meta.branches,
+                    [&](const BranchMeta& b) { return merged.contains(b.function); });
     }
   }
 }

@@ -14,6 +14,7 @@ __local_target__my_struct	EQU	$87
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item flag section=.data local=false zero=false
+; branches target count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end
 

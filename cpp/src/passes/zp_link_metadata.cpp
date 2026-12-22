@@ -156,6 +156,14 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
     lines.push_back("; keep " + k.function + " lo=" + k.lo + " hi=" + k.hi +
                     " nth=" + pyrepr::integer(k.nth) + " label=" + k.label);
   }
+  for (const auto& b : meta.branches) {
+    std::vector<std::string> weights;
+    for (const auto& [k, w] : b.weights) {
+      weights.push_back(pyrepr::integer(k) + ":" + pyrepr::integer(w));
+    }
+    lines.push_back("; branches " + b.function + " count=" + pyrepr::integer(b.count) +
+                    " weights=" + join(weights));
+  }
   for (const auto& z : meta.zp_objects) {
     std::string at = "auto";
     if (z.at) {
@@ -527,6 +535,15 @@ void parse_record(std::string_view text, LinkMetadata& out) {
                                  .hi = r.at("hi"),
                                  .nth = r.number(r.at("nth"), 10),
                                  .label = r.at("label")});
+  } else if (kind == "branches") {
+    if (parts.size() != 4) r.malformed();
+    r.read_fields(2);
+    BranchMeta b{.function = parts[1], .count = r.number(r.at("count"), 10)};
+    for (const std::string& pair : split_csv(r.at("weights"))) {
+      const auto [k, w] = partition(pair, ':');
+      b.weights.emplace_back(r.number(k, 10), r.number(w, 10));
+    }
+    out.branches.push_back(std::move(b));
   } else if (kind == "runtime") {
     r.read_fields(1);
     out.hargs_size = r.number(r.at("hargs_size"), 10);

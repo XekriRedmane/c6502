@@ -29,6 +29,7 @@ __local_nested_array_param__0	EQU	$B5
 ; item array_param section=.text local=false zero=false
 ; item nested_array_param section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches main count=20 weights=1:1,2:1,4:1,5:1,6:2,10:1,11:8,12:8,13:8,14:8,16:8,17:8,18:16,19:1
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

@@ -62,6 +62,7 @@ __local_check_12_ints__a_0	EQU	$B1
 ; item check_12_ints section=.text local=false zero=false
 ; item check_12_ints@run0 section=.text local=true zero=false
 ; item glob section=.data local=false zero=false
+; branches main count=11 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

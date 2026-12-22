@@ -145,6 +145,10 @@ __local_return_stack_struct__1	EQU	$CD
 ; item mixed_struct section=.bss local=true zero=true
 ; item stack_struct section=.bss local=true zero=true
 ; item irregular_stack_struct section=.bss local=true zero=true
+; branches validate_one_int_struct count=2 weights=0:1,1:2
+; branches validate_two_int_struct count=3 weights=0:1,1:1,2:2
+; branches validate_stack_struct count=3 weights=0:1,1:1,2:2
+; branches validate_irregular_stack_struct count=3 weights=0:1,1:1,2:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

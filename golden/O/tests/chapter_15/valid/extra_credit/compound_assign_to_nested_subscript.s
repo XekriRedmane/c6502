@@ -29,6 +29,7 @@ __local_main__18	EQU	$96
 ; item long_nested_arr section=.data local=false zero=false
 ; item dbl_nested_arr section=.data local=false zero=false
 ; item unsigned_index section=.data local=false zero=false
+; branches main count=49 weights=8:1,9:8,10:2,11:8,12:8,13:8,14:2,15:8,16:8,17:8,21:8,22:8,23:2,32:8,33:1,34:1,36:2,37:8,38:8,39:8,40:16
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

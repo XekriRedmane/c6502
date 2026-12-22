@@ -59,6 +59,7 @@ __local_test_conditional__z	EQU	$8F
 ; item @6.y section=.bss local=true zero=true
 ; item @8.y section=.bss local=true zero=true
 ; item @9.x section=.data local=true zero=false
+; branches test_static count=8 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

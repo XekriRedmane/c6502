@@ -426,6 +426,10 @@ WAIT	EQU	$FCA8
 ; item FONT_DATA@lo section=.rodata local=true zero=false merge=true
 ; item FONT_DATA@hi section=.rodata local=true zero=false merge=true
 ; item __zp_init section=.text local=false zero=false
+; branches hrcg_fill_line count=2 weights=0:16,1:2
+; branches hrcg_clear_from count=1 weights=0:2
+; branches hrcg_line_feed count=8 weights=4:8,5:128,6:16,7:2
+; branches hrcg_cout count=34 weights=8:2,30:2,33:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

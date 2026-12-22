@@ -59,6 +59,7 @@ __local_ckd8__10	EQU	$92
 ; item v3 section=.bss local=false zero=true
 ; item v4 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches check count=18 weights=15:2,16:2
 ; zp v2 size=1 at=auto def=true init=$FF weight=3
 ; zp v5 size=1 at=auto def=true init=$01 weight=3
 ; runtime hargs_size=32 hargs_need=22

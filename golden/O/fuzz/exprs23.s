@@ -63,6 +63,7 @@ __local_ckd8__7	EQU	$8F
 ; item main section=.text local=false zero=false
 ; item v3 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches check count=54 weights=22:2
 ; zp v1 size=1 at=auto def=true init=$FF weight=7
 ; zp v4 size=1 at=auto def=true init=$FF weight=5
 ; zp v5 size=1 at=auto def=true init=$00 weight=5

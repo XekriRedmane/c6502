@@ -41,6 +41,8 @@ __local_f0__5	EQU	$96
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=10 weights=5:1,6:1,7:1,8:1,9:2
+; branches f1 count=24 weights=9:1,10:1,11:1,12:1,13:1,14:1,15:1
 ; zp g0 size=1 at=auto def=true init=$28 weight=22
 ; runtime hargs_size=32 hargs_need=22
 ; soft_stack

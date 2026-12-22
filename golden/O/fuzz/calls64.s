@@ -61,6 +61,8 @@ __local_f0__p0_0	EQU	$8B
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=8 weights=3:1,4:1,5:1,6:1,7:2
+; branches f0 count=8 weights=1:2
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=1 at=auto def=true init=$09 weight=9
 ; zp tcount size=1 at=auto def=true init=$00 weight=3

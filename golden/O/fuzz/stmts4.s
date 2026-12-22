@@ -60,6 +60,8 @@ __local_mix__2	EQU	$93
 ; item gs7 section=.data local=false zero=false
 ; item @3.s14 section=.bss local=true zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f9 count=14 weights=9:2,10:2,12:16,13:2
+; branches main count=4 weights=2:2,3:2
 ; zp z4 size=1 at=auto def=true init=$FF
 ; zp z5 size=2 at=auto def=true init=$00,$00
 ; zp gp8 size=2 at=auto def=true init=<z4,>z4 weight=54

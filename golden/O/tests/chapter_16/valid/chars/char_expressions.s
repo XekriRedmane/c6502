@@ -46,6 +46,7 @@ __local_subscript_char__ptr_0	EQU	$90
 ; item or_char section=.text local=false zero=false
 ; item test_for_loop_char section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches test_for_loop_char count=6 weights=1:1,2:2
 ; runtime hargs_size=32 hargs_need=4
 ; @zp-link-meta-end
 

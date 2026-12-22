@@ -25,6 +25,7 @@ __local_return_nested_struct__3	EQU	$8B
 ; item return_small_struct section=.text local=false zero=false
 ; item return_nested_struct section=.text local=false zero=false
 ; item @3.ret section=.data local=true zero=false
+; branches return_nested_struct count=2 weights=1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

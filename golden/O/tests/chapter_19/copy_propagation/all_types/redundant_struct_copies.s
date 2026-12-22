@@ -31,6 +31,7 @@ __local_target__x_0	EQU	$9D
 ; call main -> target
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches target count=2 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

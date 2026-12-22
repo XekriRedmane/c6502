@@ -69,6 +69,7 @@ __local_ckd10__17	EQU	$99
 ; item v4 section=.data local=false zero=false
 ; item v5 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches check count=35 weights=1:2,5:2,10:2,33:2
 ; zp v2 size=1 at=auto def=true init=$0A weight=3
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end

@@ -48,6 +48,8 @@ __local_ssum__3	EQU	$99
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f0 count=12 weights=11:2
 ; zp g0 size=5 at=auto def=true init=$05,$00,$00,$00,$00 weight=23
 ; runtime hargs_size=32 hargs_need=25
 ; soft_stack

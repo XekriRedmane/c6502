@@ -58,6 +58,7 @@ __local_main__0	EQU	$80
 ; item target_compare_infininty section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run0 section=.text local=true zero=false
+; branches main count=54 weights=33:2,51:2,52:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

@@ -64,6 +64,8 @@ __local_rec__4	EQU	$9B
 ; item main section=.text local=false zero=false
 ; item g2 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=3 weights=1:2
+; branches f1 count=12 weights=1:1,2:1,3:1,4:1,5:2,7:2
 ; zp g0 size=1 at=auto def=true init=$46 weight=9
 ; zp g1 size=2 at=auto def=true init=$A6,$00 weight=6
 ; runtime hargs_size=32 hargs_need=12

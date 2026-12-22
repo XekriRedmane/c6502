@@ -88,6 +88,7 @@ __local_set_doubles__array_0	EQU	$C8
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
+; branches set_doubles count=4 weights=0:1,1:1,2:1,3:1
 ; runtime hargs_size=32 hargs_need=9
 ; @zp-link-meta-end
 

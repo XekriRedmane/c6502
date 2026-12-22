@@ -489,6 +489,9 @@ void rename_meta(LinkMetadata& meta, const Renames& renames) {
   for (ZpObjectMeta& z : meta.zp_objects) {
     z.name = renamed(renames, z.name);
   }
+  for (BranchMeta& b : meta.branches) {
+    b.function = renamed(renames, b.function);
+  }
   for (FunctionMeta& d : meta.defs) {
     d.name = renamed(renames, d.name);
     rename_all(renames, d.params);

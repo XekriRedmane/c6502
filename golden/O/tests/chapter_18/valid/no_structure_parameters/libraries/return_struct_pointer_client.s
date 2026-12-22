@@ -78,6 +78,7 @@ __local_test_get_struct_ptr__o	EQU	$8C
 ; item main section=.text local=false zero=false into=test_get_struct_ptr@tail0
 ; item test_get_struct_ptr@tail0 section=.text local=true zero=false
 ; item @6.s section=.bss local=true zero=true
+; branches test_get_struct_ptr count=23 weights=10:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

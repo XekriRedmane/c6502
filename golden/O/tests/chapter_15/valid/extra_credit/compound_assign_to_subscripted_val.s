@@ -16,6 +16,7 @@ __local_main__5	EQU	$85
 ; item unsigned_arr section=.data local=false zero=false
 ; item idx section=.data local=false zero=false
 ; item long_idx section=.data local=false zero=false
+; branches main count=33 weights=4:2,5:2,14:2
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end
 

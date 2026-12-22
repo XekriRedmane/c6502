@@ -6,6 +6,7 @@ DPTR	EQU	$24
 ; @zp-link-meta-begin
 ; def snd_delay_up params=__zpabi_snd_delay_up__pitch,__zpabi_snd_delay_up__clicks locals=__local_snd_delay_up__0,__local_snd_delay_up__pitch indirect=false in_cycle=false param_regs=A,X
 ; item snd_delay_up section=.text local=false zero=false
+; branches snd_delay_up count=2 weights=0:16,1:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

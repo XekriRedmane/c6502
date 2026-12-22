@@ -191,6 +191,11 @@ COUT1	EQU	$FDF0
 ; item home section=.text local=false zero=false
 ; item printer_card_initialized_flag section=.bss local=true zero=true
 ; item string_more section=.rodata local=true zero=false
+; branches dump_buffer_to_screen count=2 weights=1:2
+; branches dump_buffer_to_printer count=3 weights=2:2
+; branches buffer_char count=9 weights=6:2,8:2
+; branches cout_string count=1 weights=0:2
+; branches print_ascii_string count=1 weights=0:2
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=
 ; zp WNDLFT size=1 at=$20 def=false init=
 ; zp WNDWDTH size=1 at=$21 def=false init=

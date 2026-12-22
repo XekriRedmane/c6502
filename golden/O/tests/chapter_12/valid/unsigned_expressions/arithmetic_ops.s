@@ -51,6 +51,11 @@ __local_subtraction__7	EQU	$89
 ; item ui_b section=.bss local=false zero=true
 ; item ul_a section=.bss local=false zero=true
 ; item ul_b section=.bss local=false zero=true
+; branches multiplication count=7 weights=0:2,1:2
+; branches division count=7 weights=0:2,1:2
+; branches division_large_dividend count=7 weights=0:2,1:2
+; branches division_by_literal count=10 weights=0:2
+; branches remaind count=11 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=32
 ; @zp-link-meta-end
 

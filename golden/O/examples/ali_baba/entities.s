@@ -470,6 +470,10 @@ WAIT	EQU	$FCA8
 ; item draw_blink_normal section=.text local=false zero=false into=draw_blink_char
 ; item draw_blink_char section=.text local=true zero=false
 ; item font_pos_to_text_pos section=.text local=false zero=false
+; branches render_font_char_direct count=2 weights=0:2
+; branches find_entity_at_pos count=6 weights=0:1,1:2,3:1,4:1,5:2
+; branches appearance_to_fontchar count=3 weights=0:2
+; branches reorder_char count=15 weights=1:1,6:1,8:1,11:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

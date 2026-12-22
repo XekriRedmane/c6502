@@ -251,11 +251,23 @@ one, and drops the `JMP`. When several functions end by jumping to
 the same one, the first of them in the section's order is the one
 placed in front of it, and the others keep their `JMP`s. A chain of
 such functions is laid down where its first function would have
-been, and everything else keeps the script's order. A function
-whose jump would close a loop, such as two functions that each end
-by jumping to the other, keeps its `JMP`. No item moves across an
-assignment inside the section (`. = ...` or `sym = .;`), since an
-assignment marks an address.
+been. Apart from these chains, the only functions that move are those
+the linker reorders to keep loops off the ends of pages, which a
+section below describes. A function whose jump would close a loop,
+such as two functions that each end by jumping to the other, keeps its
+`JMP`. No item moves across an assignment inside the section
+(`. = ...` or `sym = .;`), since an assignment marks an address.
+
+A hand-written assembly file has no link metadata, so nothing tells
+the linker which of its functions run on into the next with no `JMP`.
+Its functions keep their order and the places the script gives them,
+and nothing goes between two that are neighbors. A function of another
+file that ends with a `JMP` to the first of them still moves in front
+of them and loses the `JMP`, and the last of them still loses a `JMP`
+to a function that may move, which then follows it. A chain that holds
+them is laid down where they are. A `.s` file that `-S` writes holds
+its link metadata as comments, which assembling it keeps, so its
+functions move as a compiled file's do.
 
 Under `-O` the compiler makes the same pairs inside each file before
 the link, from the functions that end with a `JMP` to a function of
@@ -315,6 +327,55 @@ items without reordering them. A section that the padding runs past
 the end of its region, or past an address that a later `. = ...` in
 the section gives, fails the link with a message that gives the
 padding's size.
+
+## Loops kept off the ends of pages
+
+Any taken branch whose target is on another page than the instruction
+after it takes a cycle more, so a loop whose branch back crosses a page
+pays that cycle on every pass. Where a function falls decides which of
+its branches cross, and the linker chooses the order of the functions
+it's free to reorder so that fewer of the branches in loops cross. It
+adds no bytes to do this, since under `-O` size comes first.
+
+The linker has no profile of the program, so a file compiled with `-O`
+weighs each conditional branch by the loops around it, in a `branches`
+record of its link metadata. A branch's depth is the number of loops
+that hold both the branch and its target. A branch in no loop weighs
+nothing, a forward branch at depth 1 weighs 1, a backward branch, which
+a loop takes on every pass but its last, weighs twice as much, and each
+level of nesting multiplies the weight by 8, up to a depth of 6. A `.s`
+file that `-S -O` writes holds the records too, and assembling it keeps
+them. A file compiled without `-O` has none, so the linker reorders
+nothing for the loops of a program whose files are all compiled
+without `-O`. A hand-written assembly file has no link metadata at
+all, and its functions stay where the script puts them, as the section
+on functions that fall into each other gives.
+
+The linker moves only whole chains of functions that fall into each
+other, so every `JMP` it drops stays dropped, and it moves a chain only
+among the chains around it that come from the same input statement of
+the script. An object, a function with a `keep` loop or with the
+pointer of a `JMP (addr)`, a function of a hand-written assembly file,
+and the first item of an output section or after an assignment, stay
+where they are, and the chains between two of them take the same bytes
+in any order, so nothing else moves. A `(NOREORDER)` section keeps its
+order.
+
+The search starts from the script's order and, up to 64 times, makes
+the best of the moves it tries while one of them lowers the crossing
+weight. A move takes one chain out and puts it back at another place.
+Only a move that shifts a chain with a crossing branch can lower the
+weight, and the search tries moving each such chain to every place,
+and every other chain to just before or just after it. It doesn't try
+moving a chain from one side of such a chain to a place farther on the
+other side, so it can stop while a move of that kind would still lower
+the weight. A run of chains in which no branch crosses a page keeps
+its order.
+
+In Ultima I (examples/ultima1), the order takes the cycles that the
+five game sessions spend on taken branches crossing a page in the C
+code from 2,091,228 to 13,746. Two branches of one loop in `anim_frame`
+had 1,952,161 of them.
 
 ## What's supported
 

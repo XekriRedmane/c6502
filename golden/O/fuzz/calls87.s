@@ -27,6 +27,8 @@ __zpabi_f1__p2_3	EQU	$85
 ; item main@run0 section=.text local=true zero=false
 ; item g2 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=7 weights=3:1,4:1,5:16,6:1
+; branches f0 count=23 weights=16:1,17:1,18:1,19:1,20:1,21:1,22:1
 ; zp g1 size=1 at=auto def=true init=$47 weight=23
 ; zp g0 size=2 at=auto def=true init=$8A,$00 weight=11
 ; runtime hargs_size=32 hargs_need=20

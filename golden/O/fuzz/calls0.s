@@ -111,6 +111,10 @@ __local_ssum__3	EQU	$B7
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f4 count=28 weights=11:1,12:1,13:1,14:1,15:2,17:1,18:1,23:2,25:1,26:1,27:1
+; branches f3 count=15 weights=2:8,3:8,4:8,5:8,6:1,7:2,9:2,10:16,11:128,13:2
+; branches f2 count=5 weights=0:2
 ; zp g0 size=1 at=auto def=true init=$42 weight=33
 ; runtime hargs_size=32 hargs_need=20
 ; @zp-link-meta-end

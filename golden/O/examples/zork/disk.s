@@ -177,6 +177,7 @@ COUT1	EQU	$FDF0
 ; item iob section=.data local=false zero=false
 ; item dct section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches do_rwts_on_sector count=3 weights=0:1,2:2
 ; zp disk_sector size=2 at=auto def=true init=$00,$00
 ; zp disk_buffer size=2 at=auto def=true init=$00,$00
 ; zp __monitor_zp_1f size=1 at=$1F def=false init=

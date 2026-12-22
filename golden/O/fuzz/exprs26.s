@@ -43,6 +43,7 @@ __local_check__0	EQU	$8A
 ; item v4 section=.data local=false zero=false
 ; item v5 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches check count=35 weights=4:2
 ; zp v3 size=1 at=auto def=true init=$01 weight=6
 ; zp v1 size=1 at=auto def=true init=$01 weight=3
 ; zp v2 size=1 at=auto def=true init=$FF weight=3

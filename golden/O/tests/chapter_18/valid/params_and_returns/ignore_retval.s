@@ -19,6 +19,7 @@ __local_return_in_mem__9	EQU	$AD
 ; item main section=.text local=false zero=false
 ; item globl section=.bss local=false zero=true
 ; item globl2 section=.data local=false zero=false
+; branches return_in_mem count=3 weights=0:2,1:2,2:2
 ; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 

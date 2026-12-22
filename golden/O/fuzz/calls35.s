@@ -70,6 +70,8 @@ __local_rec__4	EQU	$B6
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f1 count=12 weights=1:2,4:1,5:1,6:1,7:1,8:2
+; branches f0 count=11 weights=5:1,6:1,7:2
 ; zp g0 size=4 at=auto def=true init=$27,$00,$00,$00 weight=19
 ; runtime hargs_size=32 hargs_need=12
 ; soft_stack

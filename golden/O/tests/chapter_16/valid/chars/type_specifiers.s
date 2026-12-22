@@ -10,6 +10,7 @@ __local_main__d	EQU	$80
 ; item a section=.data local=true zero=false
 ; item b section=.data local=true zero=false
 ; item c section=.data local=false zero=false
+; branches main count=7 weights=3:1,4:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

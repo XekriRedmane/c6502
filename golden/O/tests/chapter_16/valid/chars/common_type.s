@@ -40,6 +40,7 @@ __local_uchar_gt_long__uc	EQU	$8C
 ; item multiply section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item ten section=.data local=false zero=false
+; branches multiply count=4 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

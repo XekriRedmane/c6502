@@ -339,6 +339,8 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     meta.items = object_items(meta, obj, path);
     objects.emplace_back(path, without_init(obj));
     std::erase_if(meta.items, [](const ItemMeta& it) { return it.name == kZpInitFunction; });
+    std::erase_if(meta.branches,
+                  [](const BranchMeta& b) { return b.function == kZpInitFunction; });
     metas.push_back(std::move(meta));
   }
   check_one_convention(inputs, metas, compiled);
@@ -611,7 +613,8 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   std::vector<link_layout::Unit> units;
   for (std::size_t k = 0; k < objects.size() && k < metas.size(); ++k) {
     units.push_back(unit(static_cast<int>(k), objects[k].first, objects[k].second, metas[k].items,
-                         metas[k].keeps));
+                         metas[k].keeps, metas[k].branches));
+    units.back().fixed = k < compiled.size() && !compiled[k];
   }
   binutils::assembler::LinkSymbols link_symbols;
   {

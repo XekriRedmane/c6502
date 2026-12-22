@@ -26,6 +26,8 @@ __zpabi_ulong_to_double__ul_7	EQU	$87
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
+; branches uint_to_double count=1 weights=0:2
+; branches ulong_to_double count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

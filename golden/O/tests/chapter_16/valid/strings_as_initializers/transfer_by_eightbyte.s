@@ -15,6 +15,7 @@ __local_main__strings	EQU	$87
 ; call main -> strcmp
 ; item main section=.text local=false zero=false
 ; item str@0 section=.rodata local=true zero=false
+; branches main count=6 weights=0:2,3:1,4:1,5:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

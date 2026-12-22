@@ -15,6 +15,7 @@ __local_target__counter_0	EQU	$81
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches target count=4 weights=0:1,1:1,2:1,3:2
 ; zp i size=2 at=auto def=true init=$00,$00 weight=25
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

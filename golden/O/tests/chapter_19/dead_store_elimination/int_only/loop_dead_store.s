@@ -15,6 +15,7 @@ __local_target__x_0	EQU	$84
 ; call target -> putchar
 ; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false
+; branches target count=8 weights=0:1,1:1,2:1,3:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

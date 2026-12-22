@@ -64,6 +64,9 @@ __local_test_partial__first_half_only	EQU	$92
 ; item test_simple@tail1 section=.text local=true zero=false
 ; item @9.x section=.data local=true zero=false
 ; item one section=.data local=false zero=false
+; branches test_simple count=8 weights=0:1,1:1,2:8,4:8,5:8,6:16,7:1
+; branches test_partial count=21 weights=0:2,1:2,3:1,4:8,5:2,6:2,7:16,8:16,9:16,10:64,11:64,12:64,13:64,14:64,15:64,16:64,17:64,18:128,20:128
+; branches test_non_constant_and_type_conversion count=29 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=12
 ; @zp-link-meta-end
 

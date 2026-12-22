@@ -70,6 +70,7 @@ __local_mix__2	EQU	$A1
 ; item gs5 section=.data local=false zero=false
 ; item @10.s21 section=.data local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches main count=10 weights=0:2,3:1,4:8,5:8,6:8,7:8,8:8,9:2
 ; zp z3 size=2 at=auto def=true init=$99,$44
 ; zp gp6 size=2 at=auto def=true init=<g1,>g1 weight=1467
 ; zp gp7 size=2 at=auto def=true init=<g2,>g2 weight=621

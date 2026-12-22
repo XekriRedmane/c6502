@@ -72,6 +72,8 @@ __local_ssum__3	EQU	$B8
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f0 count=28 weights=6:1,7:1,8:1,9:1,10:2,23:1,24:1,25:1,26:1,27:1
 ; zp g1 size=1 at=auto def=true init=$25 weight=14
 ; zp g0 size=2 at=auto def=true init=$09,$00 weight=16
 ; runtime hargs_size=32 hargs_need=20

@@ -38,6 +38,8 @@ __local_test_automatic_nested__nested_auto	EQU	$8E
 ; item main section=.text local=false zero=false
 ; item static_arr section=.data local=true zero=false
 ; item nested_static_arr section=.data local=true zero=false
+; branches test_static_nested count=13 weights=1:8,2:8,3:8,4:8,5:8,6:8,7:8,8:8,9:8,10:16,11:2,12:2
+; branches test_automatic_nested count=31 weights=1:1,2:1,3:64,4:16,5:16,6:2,7:2,8:64,9:64,10:64,11:64,12:64,13:64,14:64,15:64,16:64,17:64,18:64,19:64,20:64,21:128,22:128,23:128,24:64,25:128,26:64,27:64,28:64,29:128,30:128
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

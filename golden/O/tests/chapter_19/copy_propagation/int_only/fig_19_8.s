@@ -17,6 +17,7 @@ __local_callee__i_0	EQU	$85
 ; item target section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches target count=2 weights=1:2
 ; zp called_counter size=2 at=auto def=true init=$00,$00 weight=6 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

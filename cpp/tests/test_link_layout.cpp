@@ -233,6 +233,61 @@ TEST_CASE("fall_through keeps a unit's into pairs together and ahead of its own"
       CompileError);
 }
 
+TEST_CASE("fall_through keeps the items of a unit without link metadata in place") {
+  // `fixed` marks a function of a unit without link metadata, and
+  // `joined` one that the unit's next function comes right after.
+  const auto entry = [](std::string name, std::optional<std::string> tail, bool fixed = false,
+                        bool joined = false) {
+    ll::Entry e;
+    e.name = std::move(name);
+    e.tail = std::move(tail);
+    e.function = true;
+    e.fixed = fixed;
+    e.joined = joined;
+    return e;
+  };
+  const auto order = [](const std::vector<std::pair<ll::Entry, bool>>& out) {
+    std::string s;
+    for (const auto& [e, dropped] : out) s += e.name + (dropped ? "- " : " ");
+    return s;
+  };
+  // `a1` may run on into `b1`, so `c1` keeps its jump to `b1`.
+  CHECK(order(ll::fall_through({entry("a1", std::nullopt, true, true),
+                                entry("b1", std::nullopt, true), entry("c1", "b1")})) ==
+        "a1 b1 c1 ");
+  // `x` moves in front of `a1`, and `a1` and `b1` stay ahead of `y`.
+  CHECK(order(ll::fall_through({entry("a1", std::nullopt, true, true),
+                                entry("b1", std::nullopt, true), entry("y", std::nullopt),
+                                entry("x", "a1")})) == "x- a1 b1 y ");
+  // `a1` loses its jump to the next function of its unit. `b1`, the
+  // unit's last, stays where it is, and the function it jumps to moves
+  // right after it. The same happens when that function comes first in
+  // the script, as `g` does before `p`.
+  CHECK(order(ll::fall_through({entry("a1", "b1", true, true), entry("b1", "g", true),
+                                entry("y", std::nullopt), entry("g", std::nullopt)})) ==
+        "a1- b1- g y ");
+  CHECK(order(ll::fall_through({entry("g", std::nullopt), entry("y", std::nullopt),
+                                entry("p", "g", true)})) == "y p- g ");
+  // Functions of two such units join only when each entry between them is
+  // in one of their two chains.
+  CHECK(order(ll::fall_through({entry("p", "q", true), entry("y", std::nullopt),
+                                entry("q", std::nullopt, true)})) == "p y q ");
+  CHECK(order(ll::fall_through({entry("p", "q", true), entry("q", std::nullopt, true)})) ==
+        "p- q ");
+  // `i` moves right after `f`, and it keeps its jump to `g`, since `g`
+  // would otherwise move past `m`. With no `m` between them, `g` stays
+  // where it is and the jump goes.
+  CHECK(order(ll::fall_through({entry("f", "i", true), entry("m", std::nullopt),
+                                entry("i", "g"), entry("g", std::nullopt, true)})) ==
+        "f- i m g ");
+  CHECK(order(ll::fall_through({entry("f", "i", true), entry("i", "g"),
+                                entry("g", std::nullopt, true)})) == "f- i- g ");
+  // Without reordering, only a neighbor's jump is dropped.
+  CHECK(order(ll::fall_through({entry("x", "a1"), entry("y", std::nullopt),
+                                entry("a1", std::nullopt, true)},
+                               false)) == "x y a1 ");
+}
+
 TEST_CASE("tail_jump finds a final JMP as Python does") {
   auto sec = std::make_shared<elf::Section>();
   sec->data = std::string("\xA9\x01\x4C\x00\x00", 5);

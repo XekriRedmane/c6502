@@ -24,6 +24,7 @@ g0	EQU	$26
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f1 count=18 weights=0:2,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:8,13:16,14:16,15:1,16:1,17:1
 ; zp g0 size=1 at=auto def=true init=$76 weight=45
 ; runtime hargs_size=32 hargs_need=9
 ; soft_stack

@@ -66,6 +66,8 @@ __local_mix__2	EQU	$9D
 ; item ga3 section=.data local=false zero=false
 ; item gs4 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f5 count=2 weights=0:2
+; branches f18 count=19 weights=7:1,8:1,9:1,10:1,11:1,12:1
 ; zp @15.s24 size=1 at=auto def=true init=$00 weight=11 local=true
 ; zp g2 size=1 at=auto def=true init=$00 weight=6
 ; runtime hargs_size=32 hargs_need=21

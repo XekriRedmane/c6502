@@ -462,6 +462,11 @@ WAIT	EQU	$FCA8
 ; item WEAPON_EFFECT_ADDRS section=.rodata local=true zero=false
 ; item ARMOR_EFFECT_ADDRS section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches find_nearest_event count=6 weights=1:1,2:1,3:1,4:1,5:2
+; branches npc_move_ai count=11 weights=7:2,9:1,10:2
+; branches ai_choose_target count=14 weights=5:1,6:1,7:2,10:1,11:1,12:2
+; branches show_item count=4 weights=0:2,1:2,2:2,3:2
+; branches shop_buy_handler count=9 weights=2:1,3:1,4:1,5:1,6:1,7:1,8:16
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

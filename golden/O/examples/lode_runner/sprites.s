@@ -240,6 +240,10 @@ DISK_IO	EQU	$C088
 ; item PIXEL_MASK1 section=.rodata local=true zero=false
 ; item ROW_OFFSET_TABLE section=.rodata local=true zero=false
 ; item COL_OFFSET_TABLE section=.rodata local=true zero=false
+; branches compute_shifted_sprite count=2 weights=0:1,1:2
+; branches draw_sprite count=4 weights=0:1,1:1,2:1,3:2
+; branches erase_sprite_at_pixel_coords count=3 weights=1:16,2:2
+; branches draw_sprite_at_pixel_coords count=4 weights=2:16,3:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

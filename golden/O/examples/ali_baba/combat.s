@@ -629,6 +629,19 @@ WAIT	EQU	$FCA8
 ; item handle_mob_encounter section=.text local=false zero=false
 ; item modify_current_stats section=.text local=false zero=false into=modify_char_stats
 ; item modify_char_stats section=.text local=true zero=false
+; branches check_encounter count=6 weights=2:2,4:16,5:16
+; branches find_mob_at_same_pos count=3 weights=0:1,1:1,2:2
+; branches sum_hostile_at_pos count=5 weights=1:1,2:1,3:1,4:2
+; branches next_colocated_mob count=2 weights=0:1,1:2
+; branches pick_random_member count=4 weights=0:1,1:2,2:1
+; branches check_attack_eligible count=3 weights=0:1,1:1,2:2
+; branches auto_heal count=6 weights=2:1,3:2
+; branches init_attack_display count=2 weights=0:1,1:2
+; branches map_value_to_string count=5 weights=3:1,4:2
+; branches apply_damage count=10 weights=1:2
+; branches select_combat_target count=12 weights=2:1,3:1,4:2,6:1,7:2
+; branches handle_mob_encounter count=9 weights=7:1,8:2
+; branches modify_char_stats count=6 weights=2:1,5:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

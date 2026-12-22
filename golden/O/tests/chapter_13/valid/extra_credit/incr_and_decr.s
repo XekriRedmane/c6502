@@ -22,6 +22,7 @@ __local_main__7	EQU	$87
 ; item main@run2 section=.text local=true zero=false
 ; item main@run1 section=.text local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches main count=57 weights=0:2
 ; zp @0.d size=8 at=auto def=true init=$00,$00,$00,$00,$00,$00,$E8,$3F weight=25 local=true
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end

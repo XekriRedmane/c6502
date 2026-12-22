@@ -5,6 +5,7 @@
 
 #include "asm_emit.h"
 #include "passes/asm_to_asm2.h"
+#include "passes/branch_weights.h"
 #include "passes/ir_check.h"
 #include "passes/keep_loops.h"
 #include "passes/slot_sharing.h"
@@ -85,6 +86,7 @@ EmitResult optimized_text(asm_ast::Program prog, const AsmContext& ctx, const Re
   out.asm2_prog = lower_to_asm2(out.asm_prog);
   LinkMetadata meta = args.meta.value_or(LinkMetadata{});
   meta.keeps = keep_loops::mark(out.asm2_prog);
+  meta.branches = branch_weights::records(out.asm2_prog);
   for (auto& def : meta.defs) {
     for (const auto& [fn, slots] : r.coalesced_params) {
       if (fn != def.name) {

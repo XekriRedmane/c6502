@@ -263,6 +263,11 @@ DISK_IO	EQU	$C088
 ; item __zp_init section=.text local=false zero=false
 ; keep show_anim_line lo=.keep@0_lo hi=.keep@0_hi nth=2 label=.loop@7_keep2_start
 ; keep show_anim_line lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@6_keep1_start
+; branches div_by_7 count=3 weights=1:1,2:2
+; branches iris_wipe_step count=12 weights=1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1
+; branches iris_wipe count=3 weights=1:2,2:2
+; branches show_anim_line count=11 weights=0:1,1:1,2:16,3:2,5:16,6:2
+; branches spinning_game_over count=5 weights=1:16,2:2,3:1,4:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=

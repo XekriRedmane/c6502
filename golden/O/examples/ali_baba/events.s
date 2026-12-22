@@ -513,6 +513,16 @@ WAIT	EQU	$FCA8
 ; item adj_drop_inc@run0@run2 section=.text local=true zero=false
 ; item adj_drop_dec section=.text local=false zero=false
 ; item drop_gold_exec section=.text local=false zero=false
+; branches update_event_list count=8 weights=1:1,2:1,3:1,4:1,5:1,6:2,7:2
+; branches pickup_treasure count=12 weights=11:2
+; branches pick_random_mob count=5 weights=1:2,4:2
+; branches process_char_events count=4 weights=0:1,1:1,2:1,3:2
+; branches find_mob_by_faction count=3 weights=0:1,1:1,2:2
+; branches random_events count=7 weights=6:2
+; branches scan_for_hostile count=3 weights=0:1,1:1,2:2
+; branches init_drop_gold count=3 weights=1:2
+; branches init_drop_display count=1 weights=0:2
+; branches adj_drop_dec count=2 weights=0:1,1:1
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

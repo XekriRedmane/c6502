@@ -23,6 +23,7 @@ __local_main__0	EQU	$80
 ; item target_unsigned_bitwise section=.text local=false zero=false
 ; item target_unsigned_bitshift section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; branches target_chars count=2 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

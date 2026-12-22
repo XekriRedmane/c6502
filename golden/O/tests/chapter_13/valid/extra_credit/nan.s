@@ -36,6 +36,7 @@ __local_main__7	EQU	$91
 ; item main@run1 section=.text local=true zero=false
 ; item main@run0 section=.text local=true zero=false
 ; item @1.zero section=.bss local=true zero=true
+; branches main count=46 weights=0:2,44:2
 ; runtime hargs_size=32 hargs_need=24
 ; @zp-link-meta-end
 

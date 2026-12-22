@@ -14,6 +14,7 @@ DPTR	EQU	$24
 ; item tiny section=.data local=false zero=false
 ; item four section=.data local=false zero=false
 ; item point_one section=.data local=false zero=false
+; branches main count=41 weights=0:2,1:2,3:2,5:2,7:2,8:2,19:2,21:2
 ; runtime hargs_size=32 hargs_need=17
 ; @zp-link-meta-end
 

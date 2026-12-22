@@ -18,6 +18,7 @@ __local_floor_enemy_advance__move_dir	EQU	$84
 ; item enemy_y section=.bss local=false zero=true
 ; item floor_enemy_spawn_sched section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches floor_enemy_advance count=19 weights=1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:2,10:1,11:1,12:1,13:1,14:1,15:2,16:2,17:2,18:2
 ; zp jump_flag size=1 at=auto def=true init=$00 weight=17
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

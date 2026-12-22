@@ -72,6 +72,10 @@ __local_f4__1	EQU	$95
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f4 count=6 weights=0:2
+; branches f2 count=17 weights=4:2,13:1,14:1,15:1,16:1
+; branches f1 count=4 weights=1:2
+; branches f0 count=12 weights=4:1,5:1,6:2,8:2
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g1 size=1 at=auto def=true init=$9B weight=21
 ; zp g0 size=4 at=auto def=true init=$80,$00,$00,$00 weight=12

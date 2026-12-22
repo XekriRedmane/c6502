@@ -31,6 +31,7 @@ __local_main__5	EQU	$8A
 ; item f0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f1 count=12 weights=1:2,2:1,3:1,4:1,5:1,6:1,7:2
 ; zp g0 size=1 at=auto def=true init=$4F weight=6
 ; zp g1 size=1 at=auto def=true init=$37 weight=5
 ; runtime hargs_size=32 hargs_need=9

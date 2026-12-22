@@ -51,6 +51,7 @@ __local_check__7	EQU	$8F
 ; item v3 section=.data local=false zero=false
 ; item v4 section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches check count=24 weights=6:2,12:2,13:2,18:2
 ; zp v5 size=1 at=auto def=true init=$FF weight=5
 ; zp v1 size=2 at=auto def=true init=$00,$80 weight=9
 ; runtime hargs_size=32 hargs_need=29

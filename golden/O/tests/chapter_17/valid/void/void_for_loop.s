@@ -16,6 +16,7 @@ letter	EQU	$26
 ; item decrement_letter section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches main count=6 weights=0:1,1:2,2:1,4:2,5:2
 ; zp letter size=2 at=auto def=true init=$00,$00 weight=84
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end

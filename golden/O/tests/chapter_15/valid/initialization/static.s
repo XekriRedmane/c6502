@@ -72,6 +72,7 @@ __local_check_ulong_arr__8	EQU	$A5
 ; item @7.local_uint_arr section=.data local=true zero=false
 ; item @8.local_long_arr section=.bss local=true zero=true
 ; item @9.local_ulong_arr section=.data local=true zero=false
+; branches check_long_arr count=4 weights=0:1,1:1,2:1,3:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

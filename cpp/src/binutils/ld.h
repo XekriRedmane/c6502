@@ -120,6 +120,20 @@ std::int64_t relax(const elf::SectionPtr& sec, const std::vector<elf::SymbolPtr>
 std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
                                               const std::vector<elf::SymbolPtr>& symbols);
 
+// A relative branch of a code section: the offset of the byte after it,
+// and the offset it goes to when taken, which is none when a relocation
+// gives its operand or the section ends before its operand.
+struct Branch {
+  std::int64_t next = 0;
+  std::optional<std::int64_t> target;
+};
+
+// Returns the relative branches of code section `sec` in address order,
+// decoding the section as `relax` does. `symbols` are the object's
+// symbols, whose mapping symbols mark the data in it.
+std::vector<Branch> relative_branches(const elf::Section& sec,
+                                      const std::vector<elf::SymbolPtr>& symbols);
+
 // Returns the bytes of placed section `p` with its relocations applied.
 // `path` names the object in messages. Throws
 // `CompileError("LinkError", ...)` when a value

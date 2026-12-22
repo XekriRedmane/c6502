@@ -83,6 +83,10 @@ __local_ssum__3	EQU	$BB
 ; item main section=.text local=false zero=false
 ; item g1 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f2 count=20 weights=10:1,11:1,12:1,13:1,14:2
+; branches f1 count=12 weights=11:2
+; branches f0 count=8 weights=0:1,1:2,4:1,5:1,6:1,7:2
 ; zp g0 size=4 at=auto def=true init=$BF,$00,$00,$00 weight=19
 ; zp g2 size=1 at=auto def=true init=$A1 weight=4
 ; runtime hargs_size=32 hargs_need=9

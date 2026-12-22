@@ -12,6 +12,7 @@ __local_main__counter	EQU	$83
 ; item main section=.text local=false zero=false
 ; item u section=.data local=false zero=false
 ; item ul section=.data local=false zero=false
+; branches main count=12 weights=6:1,7:1,8:1,9:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

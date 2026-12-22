@@ -95,6 +95,8 @@ __local_ssum__3	EQU	$A6
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches ssum count=5 weights=2:1,3:1,4:2
+; branches f0 count=18 weights=13:1,14:1,15:2,16:2,17:2
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=1 at=auto def=true init=$48 weight=28
 ; zp tcount size=1 at=auto def=true init=$00 weight=3

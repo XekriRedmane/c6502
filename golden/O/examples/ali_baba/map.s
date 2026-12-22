@@ -469,6 +469,10 @@ WAIT	EQU	$FCA8
 ; item MAP_FILL_CHAR section=.data local=true zero=false
 ; item TILE_FILL_TAB section=.rodata local=true zero=false
 ; item MAP_REDRAW_FLAG section=.bss local=true zero=true
+; branches fill_map count=2 weights=0:1,1:1
+; branches enter_location count=19 weights=2:1,3:8,4:8,5:8,6:8,7:16,8:2,10:1,11:1,12:2,13:16,14:1,18:2
+; branches load_scene_from_disk count=3 weights=0:2,2:2
+; branches scene_loop count=5 weights=2:1,4:2
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

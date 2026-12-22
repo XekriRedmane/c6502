@@ -113,6 +113,9 @@ __local_f5__pc	EQU	$C5
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches f5 count=8 weights=6:2
+; branches f2 count=25 weights=9:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,23:1,24:1
+; branches f1 count=16 weights=8:2
 ; zp g1 size=1 at=auto def=true init=$B1 weight=21
 ; zp g0 size=2 at=auto def=true init=$A3,$00 weight=17
 ; runtime hargs_size=32 hargs_need=9

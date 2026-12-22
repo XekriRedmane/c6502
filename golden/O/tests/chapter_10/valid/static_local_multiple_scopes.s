@@ -14,6 +14,7 @@ __local_main__i	EQU	$80
 ; item main section=.text local=false zero=false
 ; item @1.i section=.data local=true zero=false
 ; item @2.i section=.data local=true zero=false
+; branches main count=1 weights=0:2
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
 

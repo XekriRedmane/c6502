@@ -43,6 +43,9 @@ tcount	EQU	$29
 ; item tbox section=.data local=false zero=false
 ; item gp section=.bss local=false zero=true
 ; item __zp_init section=.text local=false zero=false
+; branches f2 count=25 weights=5:2,14:1,15:1,16:1,17:1,18:1,22:2
+; branches f1 count=7 weights=1:1,2:1,3:1,4:1
+; branches f0 count=22 weights=13:1,14:2
 ; zp gv size=2 at=auto def=true init=$00,$00
 ; zp g0 size=1 at=auto def=true init=$97 weight=42
 ; zp tcount size=1 at=auto def=true init=$00 weight=3

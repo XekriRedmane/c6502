@@ -81,6 +81,7 @@ __local_ckd10__9	EQU	$9C
 ; item check@run3 section=.text local=true zero=false
 ; item check@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
+; branches check count=39 weights=10:2,33:2
 ; runtime hargs_size=32 hargs_need=22
 ; @zp-link-meta-end
 

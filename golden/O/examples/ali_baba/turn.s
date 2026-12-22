@@ -492,6 +492,8 @@ WAIT	EQU	$FCA8
 ; item clear_restricted section=.text local=false zero=false
 ; item set_restricted section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
+; branches run_chain count=14 weights=0:1,9:1,10:1,11:1
+; branches move_loop count=27 weights=0:1,2:8,3:1,4:2,5:1,6:1,9:8,11:8,12:8,13:8,14:8,15:8,16:8,17:8,19:8
 ; zp NULL_PAGE_LOW size=6 at=$00 def=false init=
 ; zp TEXT_STREAM_PTR size=2 at=$06 def=false init=
 ; zp RWTS_IOB_PTR size=2 at=$08 def=false init=

@@ -10,17 +10,13 @@ gp11	EQU	$2D
 gp10	EQU	$30
 g1	EQU	$32
 g4	EQU	$34
-__local_f21__0	EQU	$80
 __zpabi_f12__p14_0	EQU	$80
 __zpabi_f29__p31_0	EQU	$80
-__local_f21__l23	EQU	$81
 __zpabi_f12__p14_1	EQU	$81
 __zpabi_f29__p31_1	EQU	$81
-__local_f21__1	EQU	$82
 __local_main__2	EQU	$82
 __zpabi_f12__p15_0	EQU	$82
 __zpabi_f29__pp33_0	EQU	$82
-__local_f21__2	EQU	$83
 __local_main__l39	EQU	$83
 __zpabi_f12__p15_1	EQU	$83
 __zpabi_f29__pp33_1	EQU	$83
@@ -31,14 +27,19 @@ __zpabi_mix__v_1	EQU	$87
 __zpabi_mix__v_2	EQU	$88
 __zpabi_mix__v_3	EQU	$89
 __local_f12__0	EQU	$8A
+__local_f21__0	EQU	$8A
 __local_f12__1	EQU	$8B
+__local_f21__1	EQU	$8B
 __local_f12__2	EQU	$8C
+__local_f21__2	EQU	$8C
 __local_f12__3	EQU	$8D
-__local_mix__2	EQU	$90
+__local_f21__3	EQU	$8D
+__local_f21__l23	EQU	$8E
+__local_mix__2	EQU	$93
 
 ; @zp-link-meta-begin
 ; def f12 params=__zpabi_f12__p13_0,__zpabi_f12__p13_1,__zpabi_f12__p14_0,__zpabi_f12__p14_1,__zpabi_f12__p15_0,__zpabi_f12__p15_1,__zpabi_f12__pp16_0,__zpabi_f12__pp16_1 locals=__local_f12__0,__local_f12__1,__local_f12__2,__local_f12__3 indirect=false in_cycle=false param_regs=A,X,,,,,,
-; def f21 params=__zpabi_f21__p22_0,__zpabi_f21__p22_1 locals=__local_f21__0,__local_f21__l23,__local_f21__1,__local_f21__2,__local_f21__p22_1,__local_f21__p22_0 indirect=false in_cycle=false param_regs=A,X
+; def f21 params=__zpabi_f21__p22_0,__zpabi_f21__p22_1 locals=__local_f21__0,__local_f21__1,__local_f21__2,__local_f21__3,__local_f21__l23,__local_f21__p22_1,__local_f21__p22_0 indirect=false in_cycle=false param_regs=A,X
 ; def f29 params=__zpabi_f29__p30_0,__zpabi_f29__p30_1,__zpabi_f29__p31_0,__zpabi_f29__p31_1,__zpabi_f29__p32,__zpabi_f29__pp33_0,__zpabi_f29__pp33_1 locals=__local_f29__0,__local_f29__1 indirect=false in_cycle=false param_regs=A,X,,,Y,,
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -455,7 +456,6 @@ f21:
    STA   @10.s27+5
    STA   @10.s27+6
    STA   @10.s27+7
-   LDA   __local_f21__l23
    STA   __zpabi_mix__v_1
    STA   __zpabi_mix__v_2
    STA   __zpabi_mix__v_3
@@ -518,15 +518,15 @@ f21:
    LDA   (gp11),Y
    CLC
    ADC   z5
-   STA   __local_f21__2
+   STA   __local_f21__3
    INY
    LDA   (gp11),Y
    ADC   z5+1
-   STA   __local_f21__1
+   STA   __local_f21__2
    INY
    LDA   (gp11),Y
    ADC   z5+2
-   STA   __local_f21__l23
+   STA   __local_f21__1
    INY
    LDA   (gp11),Y
    ADC   z5+3
@@ -541,11 +541,11 @@ f21:
    STA   HARGS+21
    STA   HARGS+22
    STA   HARGS+23
-   LDA   __local_f21__2
+   LDA   __local_f21__3
    STA   HARGS+16
-   LDA   __local_f21__1
+   LDA   __local_f21__2
    STA   HARGS+17
-   LDA   __local_f21__l23
+   LDA   __local_f21__1
    STA   HARGS+18
    LDA   __local_f21__0
    STA   HARGS+19

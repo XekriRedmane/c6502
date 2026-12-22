@@ -21,17 +21,17 @@ __local_f17__0	EQU	$92
 __local_f10__1	EQU	$93
 __local_f17__1	EQU	$93
 __local_f10__2	EQU	$94
-__local_f17__l18	EQU	$94
 __local_f10__3	EQU	$95
-__local_f17__2	EQU	$95
+__local_f17__l18	EQU	$95
 __local_f10__4	EQU	$96
+__local_f17__3	EQU	$96
 __local_f10__p11_1	EQU	$97
 __local_f10__p11_0	EQU	$98
 __local_mix__2	EQU	$9C
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11_0,__zpabi_f10__p11_1,__zpabi_f10__pp12_0,__zpabi_f10__pp12_1 locals=__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__p11_1,__local_f10__p11_0,__local_f10__5 indirect=false in_cycle=false param_regs=A,X,,
-; def f17 params= locals=__local_f17__0,__local_f17__1,__local_f17__l18,__local_f17__2,__local_f17__3 indirect=false in_cycle=false
+; def f17 params= locals=__local_f17__0,__local_f17__1,__local_f17__2,__local_f17__l18,__local_f17__3 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
@@ -318,7 +318,7 @@ f17:
 
    LDA   #$FF
    STA   __local_f17__l18
-   STA   __local_f17__2
+   STA   __local_f17__3
    LDA   #$03
    CLC
    ADC   @7.s21
@@ -334,10 +334,18 @@ f17:
    JSR   fin0@run0
    INC   gs7+1
    LDA   __local_f17__l18
-   LDA   __local_f17__2
-   LDY   #$FE
-   STY   __local_f17__l18
-   STA   __local_f17__2
+   STA   __local_f17__0
+   LDA   __local_f17__3
+   STA   __local_f17__1
+   LDA   __local_f17__0
+   BNE   .carry_inc@1
+   DEC   __local_f17__1
+.carry_inc@1:
+   DEC   __local_f17__0
+   LDA   __local_f17__0
+   STA   __local_f17__l18
+   LDA   __local_f17__1
+   STA   __local_f17__3
    LDA   #$FF
    STA   gs7+1
    LDY   #$00

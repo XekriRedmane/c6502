@@ -15,7 +15,9 @@ namespace c6502::passes {
 // wide as its highest offset plus one, since the allocator has to find
 // contiguous bytes for each. A value live across a call sets its node's
 // `lives_across_call` unless the callee is in `pool_safe_callees`
-// (`optimizer::pool_safe_callees`).
+// (`optimizer::pool_safe_callees`). A pseudo that a volatile `Mov`
+// reads and that only volatile `Mov`s name, which is a volatile local,
+// interferes with every other node.
 InterferenceGraph build_interference(const asm_ast::Function& fn, const Liveness& liveness,
                                      const NameSet& statics = {},
                                      const NameSet& pool_safe_callees = {});

@@ -14,22 +14,24 @@ __zpabi_mix__v_3	EQU	$85
 __local_main__2	EQU	$88
 __local_main__l21	EQU	$8A
 __local_main__4	EQU	$8B
+__local_f11__0	EQU	$8C
 __local_f11__1	EQU	$8D
-__local_f11__l17	EQU	$8E
-__local_f11__l16	EQU	$8F
-__local_f11__2	EQU	$90
-__local_f11__p12_0	EQU	$92
-__local_f11__l18	EQU	$94
-__local_f6__4	EQU	$9D
-__local_f6__5	EQU	$9E
-__local_f6__6	EQU	$9F
-__local_f6__7	EQU	$A0
-__local_f6__pp7	EQU	$A1
-__local_f6__8	EQU	$A2
-__local_mix__2	EQU	$A5
+__local_f11__p12_1	EQU	$8E
+__local_f11__p12_0	EQU	$8F
+__local_f11__l17	EQU	$94
+__local_f11__l16	EQU	$95
+__local_f11__6	EQU	$96
+__local_f11__l18	EQU	$97
+__local_f6__4	EQU	$A0
+__local_f6__5	EQU	$A1
+__local_f6__6	EQU	$A2
+__local_f6__7	EQU	$A3
+__local_f6__pp7	EQU	$A4
+__local_f6__8	EQU	$A5
+__local_mix__2	EQU	$A8
 
 ; @zp-link-meta-begin
-; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p14 locals=__local_f11__0,__local_f11__1,__local_f11__l17,__local_f11__l16,__local_f11__2,__local_f11__p12_1,__local_f11__p12_0,__local_f11__3,__local_f11__l18,__local_f11__5,__local_f11__6,__local_f11__7,__local_f11__8 indirect=false in_cycle=false param_regs=A,X,,,Y
+; def f11 params=__zpabi_f11__p12_0,__zpabi_f11__p12_1,__zpabi_f11__p13_0,__zpabi_f11__p13_1,__zpabi_f11__p14 locals=__local_f11__0,__local_f11__1,__local_f11__p12_1,__local_f11__p12_0,__local_f11__2,__local_f11__3,__local_f11__4,__local_f11__5,__local_f11__l17,__local_f11__l16,__local_f11__6,__local_f11__l18,__local_f11__8,__local_f11__9,__local_f11__10,__local_f11__11 indirect=false in_cycle=false param_regs=A,X,,,Y
 ; def f6 params=__zpabi_f6__pp7_0,__zpabi_f6__pp7_1 locals=__local_f6__0,__local_f6__1,__local_f6__2,__local_f6__3,__local_f6__4,__local_f6__5,__local_f6__6,__local_f6__7,__local_f6__pp7,__local_f6__8 indirect=false in_cycle=false param_regs=A,X nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
@@ -63,6 +65,7 @@ __local_mix__2	EQU	$A5
 ; item gs5 section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; branches f6 count=9 weights=7:2,8:2
+; branches f11 count=7 weights=6:2
 ; branches main count=1 weights=0:2
 ; zp z3 size=8 at=auto def=true init=$FF,$7F,$00,$00,$00,$00,$00,$00
 ; zp g1 size=1 at=auto def=true init=$07 weight=65
@@ -287,9 +290,10 @@ f11:
    SUBROUTINE
 
    STA   __local_f11__p12_0
+   STX   __local_f11__p12_1
    LDA   #$FF
    STA   __local_f11__l16
-   STA   __local_f11__2
+   STA   __local_f11__6
    LDA   #$04
    STA   __local_f11__l17
    LDA   #$03
@@ -300,23 +304,43 @@ f11:
    STA   __local_f11__l18+3
    STA   __local_f11__l18+4
    LDA   __local_f11__l16
-   LDA   __local_f11__2
+   LDX   __local_f11__6
+   STX   __local_f11__1
    CLC
    ADC   #$05
+   STA   __local_f11__0
+   BCC   .carry_inc@1
+   INC   __local_f11__1
+.carry_inc@1:
    STA   __local_f11__l16
-   LDA   #$00
-   STA   __local_f11__2
+   LDA   __local_f11__1
+   STA   __local_f11__6
+   LDA   __local_f11__0
+   AND   #$07
+   CMP   #$02
+   BEQ   .switch@4_break
    LDA   __local_f11__l17
    ASL
    ASL
    ASL
    ASL
    ASL
+   STA   __local_f11__1
    STA   __local_f11__l17
+   BMI   .sx_neg@2
+   LDA   #$00
+   BEQ   .sx_done@3
+.sx_neg@2:
+   LDA   #$FF
+.sx_done@3:
+   TAY
+   LDA   __local_f11__1
    ORA   __local_f11__p12_0
    STA   __zpabi_mix__v_0
-   LDA   #$FF
+   TYA
+   ORA   __local_f11__p12_1
    JSR   f6@run1
+.switch@4_break:
    LDX   #>__local_f11__l18
    LDA   #<__local_f11__l18
    JSR   f6
@@ -333,38 +357,23 @@ f11:
    LDA   #$00
    STA   ga4+9
    STA   ga4+10
-   STA   __local_f11__l16
-   STA   __local_f11__l17
-   STA   __local_f11__1
+   STA   ga4+11
+   STA   ga4+12
+   STA   ga4+13
+   STA   ga4+14
    BEQ   .cond_end@6
 .cond_else@5:
    LDX   z3
-   LDA   z3+1
-   STA   ga4+9
-   LDA   z3+2
-   STA   ga4+10
-   LDA   z3+3
-   STA   __local_f11__2
-   LDA   z3+4
-   STA   __local_f11__l16
-   LDA   z3+5
-   STA   __local_f11__l17
-   LDA   z3+6
-   STA   __local_f11__1
+   LDY   #$05
+.f11@reroll@0:
+   LDA   z3+1,Y
+   STA   ga4+9,Y
+   DEY
+   BPL   .f11@reroll@0
    LDA   z3+7
 .cond_end@6:
    AND   #$03
-   TAY
    STX   ga4+8
-   LDA   __local_f11__2
-   STA   ga4+11
-   LDA   __local_f11__l16
-   STA   ga4+12
-   LDA   __local_f11__l17
-   STA   ga4+13
-   LDA   __local_f11__1
-   STA   ga4+14
-   TYA
    EOR   #$02
    SEC
    SBC   #$02

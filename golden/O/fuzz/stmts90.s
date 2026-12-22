@@ -30,15 +30,16 @@ __local_main__1	EQU	$89
 __local_f10__l15	EQU	$8A
 __local_main__2	EQU	$8A
 __local_f10__5	EQU	$8B
-__local_main__l30	EQU	$8B
-__local_main__3	EQU	$8C
-__local_main__l32	EQU	$8D
-__local_f20__p21_0	EQU	$91
-__local_f20__p21_1	EQU	$92
-__local_f20__0	EQU	$93
-__local_f20__1	EQU	$94
-__local_f20__i27	EQU	$95
-__local_mix__2	EQU	$9A
+__local_main__3	EQU	$8B
+__local_main__l30	EQU	$8C
+__local_main__4	EQU	$8D
+__local_main__l32	EQU	$8E
+__local_f20__p21_0	EQU	$92
+__local_f20__p21_1	EQU	$93
+__local_f20__0	EQU	$94
+__local_f20__1	EQU	$95
+__local_f20__i27	EQU	$96
+__local_mix__2	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def f10 params=__zpabi_f10__p11,__zpabi_f10__p12,__zpabi_f10__p13_0,__zpabi_f10__p13_1,__zpabi_f10__pp14_0,__zpabi_f10__pp14_1 locals=__local_f10__l16,__local_f10__0,__local_f10__1,__local_f10__2,__local_f10__3,__local_f10__4,__local_f10__l15,__local_f10__5 indirect=false in_cycle=false param_regs=A,X,,,, nz=true
@@ -46,7 +47,7 @@ __local_mix__2	EQU	$9A
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2 indirect=false in_cycle=false
-; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__l30,__local_main__3,__local_main__l32,__local_main__5,__local_main__6,__local_main__7 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__l30,__local_main__4,__local_main__l32,__local_main__6,__local_main__7,__local_main__8 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f20 -> mix
 ; call fin0 -> mix
@@ -563,7 +564,7 @@ main:
    LDA   #$03
    STA   __local_main__l30
    LDA   #$00
-   STA   __local_main__3
+   STA   __local_main__4
    STA   __local_main__l32
    LDA   #$01
    STA   __local_main__l32+1
@@ -571,15 +572,24 @@ main:
    STA   __local_main__l32+2
    STA   __local_main__l32+3
    LDA   __local_main__l30
-   LDA   __local_main__3
-   CLC
-   EOR   #$FF
-   ADC   #$03
-   LDY   #$FD
-   STY   __local_main__l30
-   STA   __local_main__3
+   STA   __local_main__2
+   LDA   __local_main__4
+   STA   __local_main__0
+   LDA   #$00
    SEC
+   SBC   __local_main__2
+   STA   __local_main__1
+   LDA   __local_main__2
+   SBC   __local_main__0
+   LDX   __local_main__1
+   STX   __local_main__l30
+   STA   __local_main__4
+   LDA   __local_main__1
+   AND   #$07
+   CMP   #$03
+   BEQ   .switch@19_break
    LDA   g1
+   SEC
    SBC   #$FF
    TAY
    LDA   g1+1
@@ -599,14 +609,15 @@ main:
    LDA   HARGS+8
    STA   __local_main__l30
    LDA   HARGS+9
-   STA   __local_main__3
+   STA   __local_main__4
+.switch@19_break:
    LDY   #$01
    LDA   (gp8),Y
    DEY
    ORA   (gp8),Y
    BEQ   .cond_else@11
    LDA   z4
-   STA   __local_main__l30
+   STA   __local_main__3
    LDA   z4+1
    STA   __local_main__2
    LDA   #$00
@@ -614,7 +625,7 @@ main:
    BEQ   .cond_end@12
 .cond_else@11:
    LDA   __local_main__l32
-   STA   __local_main__l30
+   STA   __local_main__3
    LDA   __local_main__l32+1
    STA   __local_main__2
    LDA   __local_main__l32+2
@@ -622,7 +633,7 @@ main:
    LDA   __local_main__l32+3
 .cond_end@12:
    STA   __local_main__0
-   LDA   __local_main__l30
+   LDA   __local_main__3
    ORA   __local_main__2
    ORA   __local_main__1
    ORA   __local_main__0

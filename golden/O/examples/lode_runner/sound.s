@@ -197,7 +197,7 @@ DISK_IO	EQU	$C088
 ; keep beep lo=.keep@1_lo hi=.keep@1_hi nth=1 label=.loop@3_keep1_start
 ; branches sound_delay1 count=2 weights=0:16,1:2
 ; branches beep count=3 weights=0:16,1:1,2:2
-; branches play_note count=4 weights=0:1,1:8,2:8,3:16
+; branches play_note count=5 weights=0:1,1:8,2:8,3:16,4:2
 ; branches load_sound_data count=2 weights=0:1,1:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
@@ -306,6 +306,7 @@ play_note:
    BEQ   .if_end@1
    LDA   SPKR
 .if_end@1:
+   LDA   __local_play_note__pitch
 .loop@5_start:
    DEY
    BNE   .if_end@4
@@ -315,9 +316,8 @@ play_note:
 .if_end@4:
    DEC   __local_play_note__x
    BNE   .loop@5_start
-   LDA   __local_play_note__pitch
    STA   __local_play_note__x
-   JMP   .loop@4_start
+   BEQ   .loop@4_start
 
 append_note:
    SUBROUTINE

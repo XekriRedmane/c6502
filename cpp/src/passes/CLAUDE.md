@@ -27,8 +27,15 @@ doesn't show.
 - `carry_known` runs after the third peephole fixed point, because
   `transfer_pm1_store` and `cmp_sbc_fusion` match a `SEC` / `CLC` that
   it would drop.
-- `slot_coalescing` (and `ret_slot_coalescing` after it) runs after
-  every pass that looks for `__local_*` slots, since it renames them.
+- `slot_coalescing` (and `ret_slot_coalescing` after it) renames a
+  function's zero-page locals to the parameter slots or the `F@ret`
+  that they copy, which are outside the function's `__local_` prefix.
+  A pass after it that finds a function's own slots by that prefix
+  takes a renamed byte for another function's, which loses savings
+  and changes no value. A pass that counts the writes of a byte by its
+  name maps each slot to its address through `zp_slot_symbols`, as
+  licm does, since one function can name one byte by two slots, such
+  as the parameter slots of two callees that never run at once.
 - `apply_jump_tables` runs after the last `carry_known` and before
   `expand_long_branches`, so that no pass that follows control flow
   meets a `JumpTable`.

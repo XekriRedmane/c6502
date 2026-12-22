@@ -72,6 +72,20 @@ TEST_CASE("branch_value_thread ends in a loop whose tests the facts all decide")
   CHECK_NOTHROW(run(loop));
 }
 
+TEST_CASE("branch_value_thread leaves a branch to the next instruction") {
+  // A is 2 or 130 at `.l0`, so the `BEQ` after `CMP #128` is never
+  // taken, and it was sent to `.n`, the instruction after it. Sent
+  // there, its edge was reachable to the analysis, and the walk sent it
+  // past the decided tests to `.l4` again, until the pass threw (gen3.py
+  // seed 6100833).
+  const char* loop = R"(Mov(Imm(2) Reg(A) false) Label(".l0")
+      Compare(Reg(A) Imm(128)) Branch(EQ ".l4")
+      Label(".n") Compare(Reg(A) Imm(1)) Branch(EQ ".l4")
+      Compare(Reg(A) Imm(2)) Branch(CC ".l0")
+      Label(".l4") Mov(Imm(130) Reg(A) false) Jump(".l0" []))";
+  CHECK_NOTHROW(run(loop));
+}
+
 TEST_CASE("branch_value_thread keeps the function's own slots across a call") {
   // A loop that runs once, `for (i = 0; i == 0; i++) g();`, with the
   // test at the bottom and no load of i. The call can't reach the

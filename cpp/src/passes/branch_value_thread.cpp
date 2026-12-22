@@ -352,6 +352,19 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
       if (at < 0) {
         continue;
       }
+      // A branch to the instruction after it goes there either way, and
+      // `branch_to_next_drop` drops it. A branch that is never taken is
+      // sent there below, and the analysis can find the edge reachable
+      // once it is, so sending it on again would undo that rewrite.
+      if (branch != nullptr && static_cast<std::size_t>(at) > k) {
+        bool next = true;
+        for (std::size_t j = k + 1; j < static_cast<std::size_t>(at) && next; ++j) {
+          next = isa<ir::Label>(instrs[j]);
+        }
+        if (next) {
+          continue;
+        }
+      }
       const KnownState edge = known.taken(k);
       // A branch that is always taken becomes a `JMP`, which leaves the
       // code it fell into for `unreachable_drop`. Where a label follows

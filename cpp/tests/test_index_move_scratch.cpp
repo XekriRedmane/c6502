@@ -174,3 +174,20 @@ TEST_CASE("index_move_scratch keeps the stack's move where a rewrite isn't sound
     check_kept(mov(kSrc, kA) + stacked(kX, kY) + mov(kA, kDst) + R"(Jump("g" []) )");
   }
 }
+
+// The first move parks A in one slot and the second in another, and the
+// store through DPTR at the end keeps DPTR live. The first move becomes
+// `STX s1; LDY s1`, which leaves X in s1 where the move left A. The
+// facts from before that rewrite said that s1 still held A, so the
+// second move would have restored A with `LDA s1` and loaded X. The walk
+// ends at a rewrite that writes other memory than the move did, and the
+// next sweep rewrites the second move.
+TEST_CASE("index_move_scratch stops at a rewrite that changes a byte of memory") {
+  const string s1 = R"(Data("__local_f__0" 0))";
+  const string s2 = R"(Data("__local_f__t" 0))";
+  const string after = R"(Mov(Reg(Y) Data("q" 0) false) Inc(Reg(X)) )" + mov(kA, s2) +
+                       mov(kX, kY) + mov(s2, kA) + R"(Mov(Reg(Y) Data("r" 0) false) )" +
+                       mov(kA, "IndirectY") + kRts;
+  CHECK(run(mov(kSrc, kA) + mov(kA, s1) + mov(kX, kY) + mov(s1, kA) + after) ==
+        expect(mov(kSrc, kA) + mov(kX, s1) + mov(s1, kY) + after));
+}

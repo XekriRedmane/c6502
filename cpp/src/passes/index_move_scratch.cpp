@@ -199,7 +199,12 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
     std::optional<LabelMap> labels;
     std::optional<KnownStateAnalysis> known;
     std::optional<std::vector<ir::Type_operand>> slots;
-    for (std::size_t i = 0; i < instrs.size(); ++i) {
+    // A rewrite that drops the store that parks A, or stores the index
+    // through a byte, leaves that byte with another value than `known`
+    // gives it after the move, so a later move could restore A from it.
+    // The walk ends there, and the next sweep builds the facts again.
+    bool stale = false;
+    for (std::size_t i = 0; i < instrs.size() && !stale; ++i) {
       const std::optional<Window> w = window_at(instrs, i);
       if (!w) {
         continue;
@@ -207,7 +212,8 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
       const Locs from = w->from;
       const Locs to = from == kLocX ? kLocY : kLocX;
       const std::size_t last = i + w->size - 1;
-      const auto replace = [&](Instructions replacement) {
+      const auto replace = [&](Instructions replacement, bool stores = false) {
+        stale = w->parked.has_value() || stores;
         edits.push_back(Edit{i, w->size, std::move(replacement)});
         i = last;
       };
@@ -271,7 +277,8 @@ bool rewrite_function(ir::Function& fn, const AsmContext& ctx,
       }
       if (through) {
         replace({ir::Mov{.src = reg_operand(from), .dst = *through},
-                 ir::Mov{.src = *through, .dst = reg_operand(to)}});
+                 ir::Mov{.src = *through, .dst = reg_operand(to)}},
+                /*stores=*/true);
       }
     }
   }

@@ -329,7 +329,7 @@ class PageLoops {
   std::optional<Form> form_of_def(const std::string& name);
   std::optional<std::pair<std::int64_t, std::int64_t>> interval(const Form& f) const;
   std::optional<ir::Type_val> clone(const std::string& name, Instrs& out);
-  std::optional<ir::Type_val> emit_sum(const Form& f, const c99::Type_data_type& type,
+  std::optional<ir::Type_val> emit_sum(const Form& f, c99::Type_data_type type,
                                        const std::string& like, Instrs& out);
   void rebuild_header(const Counted& loop, Instrs head, const std::set<std::string, std::less<>>& drop);
   std::set<std::pair<int, std::size_t>> control_of(const Counted& loop) const;
@@ -886,8 +886,10 @@ std::optional<ir::Type_val> PageLoops::clone(const std::string& name, Instrs& ou
 
 // Appends to `out` the instructions that compute the terms and the
 // constant of `f`, leaving out its counters, into temporaries of `type`
-// named after `like`, and returns the sum.
-std::optional<ir::Type_val> PageLoops::emit_sum(const Form& f, const c99::Type_data_type& type,
+// named after `like`, and returns the sum. `type` is taken by value,
+// since a reference into the symbol table would move with each
+// temporary that `fresh` adds.
+std::optional<ir::Type_val> PageLoops::emit_sum(const Form& f, c99::Type_data_type type,
                                                 const std::string& like, Instrs& out) {
   const c99::Type_data_type uint_type = c99::UInt{};
   const auto uconst = [](std::int64_t k) {
@@ -1293,7 +1295,9 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   std::vector<ir::Var> pointers;
   for (std::size_t k = 0; k < bases.size(); ++k) {
     const std::string& r = bases[k].second;
-    const c99::Type_data_type& type = symbols_.at(r).type;
+    // A copy, since `fresh` adds symbols, which moves the entries of
+    // the table.
+    const c99::Type_data_type type = symbols_.at(r).type;
     ir::Type_val start = base_vals[k];
     if (const auto sk = const_value(s_wide); !sk || *sk != 0) {
       const ir::Var biased{.name = fresh(r + ".pl", type)};

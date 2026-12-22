@@ -417,4 +417,180 @@ TEST_CASE("page loops sim: loops in a row that don't continue each other") {
   CHECK(a == b);
 }
 
+TEST_CASE("page loops sim: the rewrite of a loop keeps its pointer's type") {
+  // `page_loop` held a reference to the type of a base pointer's symbol
+  // while `fresh` added the temporaries of the rewrite, and the symbol
+  // table moves its entries when it grows. When it grew there, the
+  // compile read freed memory and crashed (fuzz.loops seed 189, whose
+  // `main` clears five pages). Whether the table grows at that point
+  // depends on how many symbols come before, so the case is the whole
+  // program.
+  const PipelineReturns r = finished_paths(R"c(#include <stdint.h>
+#include <stdbool.h>
+uint8_t g0 = 1;
+uint8_t g1 = 7, g2;
+[[c6502::zeropage]] static uint8_t m0 = 3;
+static uint8_t m1 = 0;
+#define buf ((uint8_t *)0x5000)
+uint8_t h0(uint8_t q) {
+  uint8_t s = 0, i = 4;
+  do {
+    s += g0;
+    s ^= m0;
+    buf[(q + i) & 31] += s;
+  } while (--i);
+  return s + g1;
+}
+uint8_t h1(void) {
+  return g0 ^ g2 ^ m1;
+}
+[[c6502::preserves_x, c6502::preserves_y]] char f0(void) {
+  uint8_t t0 = g1;
+  uint8_t s;
+  uint8_t t1 = 17;
+  uint8_t *r = buf + 48;
+  uint8_t *q = r;
+  uint8_t i1 = 0;
+  if (t1) {
+    if (t1 != 0xFF) {
+      s = t1;
+      t1 = 239;
+      m1 = s;
+      buf[t0 & 7] = t1;
+    }
+  } else {
+    {
+      q = (uint8_t *)((uint16_t)r ^ 0x0200);
+      *r = t0;
+      *q = g1;
+    }
+  }
+  i1 = 0;
+  do {
+    if (g2 < (uint8_t)(i1 ^ m1)) {
+      t1 = 2;
+      m0 = i1;
+    } else {
+      t0 = i1;
+      t0 = t1;
+    }
+  } while (++i1 < 2);
+  return h0(m1);
+}
+uint8_t f1(uint8_t a) {
+  uint8_t t0 = g1;
+  uint8_t s;
+  uint8_t *r = buf + 48;
+  uint8_t *q = r;
+  uint8_t i2 = 0;
+  if (1) {
+    a = 0x7F;
+    if (g1 >= a) {
+      a = t0;
+    }
+  }
+  i2 = 7;
+  do {
+    if (g2 == 0x7F) break;
+  } while (--i2);
+  ++t0;
+  return 0;
+}
+[[c6502::preserves_y]] static bool f2(uint8_t a) {
+  uint8_t t0 = 7;
+  uint8_t s;
+  uint8_t t1 = 0xFF;
+  uint8_t *r = buf + 48;
+  uint8_t *q = r;
+  uint8_t *p = buf + 2;
+  uint8_t i3 = 0;
+  uint8_t i4 = 0;
+  uint8_t i5 = 0;
+  i3 = 5;
+  for (;;) {
+    if (i3 == 1) break;
+    s = a;
+    a = m0;
+    m0 = s;
+    if (m0 >= 2) {
+      if (!0) {
+        p[a & 7] = 0;
+        ++t0;
+      } else {
+        buf[i3 & 31] = 0;
+      }
+    } else {
+      if ((uint16_t)r < 0x5700) r += 0x0100;
+    }
+    i3--;
+  }
+  i4 = 0;
+  do {
+    --a;
+  } while (++i4 < 4);
+  i4 = g2;
+  i5 = 2;
+  do {
+    m1 = 0x7F;
+    m1 = 0x80;
+  } while (--i5);
+  i5 = 0x80;
+  return 0 >> (0 & 7);
+}
+unsigned acc = 1;
+void mix(uint8_t v) {
+  acc = acc * 5 + v + (acc >> 9);
+}
+int main(void) {
+  for (uint16_t i = 0; i < 0x0A00; i++) buf[i] = 0;
+  mix(f0());
+  if (f0()) mix(1);
+  mix(g0);
+  mix(g1);
+  mix(g2);
+  mix(m0);
+  mix(m1);
+  mix(f1(0));
+  if (f1(0)) mix(1);
+  mix(g0);
+  mix(g1);
+  mix(g2);
+  mix(m0);
+  mix(m1);
+  mix(f2(0x20));
+  if (f2(0x20)) mix(1);
+  mix(g0);
+  mix(g1);
+  mix(g2);
+  mix(m0);
+  mix(m1);
+  mix(f0());
+  if (f0()) mix(1);
+  mix(g0);
+  mix(g1);
+  mix(g2);
+  mix(m0);
+  mix(m1);
+  mix(f1(0));
+  if (f1(0)) mix(1);
+  mix(g0);
+  mix(g1);
+  mix(g2);
+  mix(m0);
+  mix(m1);
+  mix(f2(0x80));
+  if (f2(0x80)) mix(1);
+  mix(g0);
+  mix(g1);
+  mix(g2);
+  mix(m0);
+  mix(m1);
+  for (uint8_t i = 0; i < 40; i++) mix(buf[i]);
+  for (uint16_t i = 48; i < 0x0A00; i += 256) mix(buf[i]);
+  return acc & 0x7FFF;
+}
+)c");
+  CHECK(r.unoptimized == r.optimized);
+}
+
 }  // namespace c6502::suite

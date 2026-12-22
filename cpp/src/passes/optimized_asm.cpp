@@ -238,7 +238,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   // transfer, and short_jumps turns the JMP into a branch, so the late
   // select_constant runs after join_sink and before those two.
   pass_order::ran("late_select_constant");
-  prog = apply_late_select_constant(std::move(prog), promised);
+  prog = apply_late_select_constant(std::move(prog), promised, keeps_x, keeps_y);
   asm_dump::after("late_select_constant", prog);
   pass_order::ran("branch_known_a");
   prog = apply_branch_known_a(std::move(prog), promised, noreturn);

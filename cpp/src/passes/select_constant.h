@@ -22,7 +22,11 @@ asm_ast::Program apply_select_constant(asm_ast::Program prog);
 // constant, the loads and the store change to X or Y when that lets
 // more arms go. The functions of `promised`, which set N and Z at their
 // returns (nz_return.h), and the functions with a jump table are left
-// alone.
-asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised);
+// alone. A join of a function of `keeps_x` or `keeps_y` doesn't change to
+// the register the function promises to keep, since the code that saves
+// it (register_promises.h) has already been placed.
+asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised,
+                                            const NameSet& keeps_x = {},
+                                            const NameSet& keeps_y = {});
 
 }  // namespace c6502::passes

@@ -15840,7 +15840,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=icall=0x900
 status 1
 stderr "c6502: link error: function(s) in units compiled with -O that call through a function pointer (the linker can't tell which functions such a call reaches, so it can't keep their zero-page bytes apart; compile those units without -O): ['f1', 'f2', 'tail_g', 'tail_p', 'tail_v']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3122d69aa8fe78cc0bea5be0b6bbae55769883d2bbc8f24849c160b9c6f6f0d3 31516
+file unit.o sha256 918b98f5b0ff48695c6b209c0fc611ece7b0100434910305db6eb150945276e1 31516
 end
 job golden/fuzz/calls22.c
 run ["c6502", "golden/fuzz/calls22.c", "-c", "-O", "-o", "unit.o"]
@@ -16214,10 +16214,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 ac9318160b7815dc9c23724ed5e5d87ec4f8ef3ad888b2d9a57789d6617ec891 11496
-file prog_t sha256 01adfdf47ee0d90ca8eebc98285b05d35b389b52671823511c5a90253f264571 12844
+file prog sha256 e1e7063bc6410974160d335783bf1d542a7c4d7e847a5926a6e9289b04caf96d 11496
+file prog_t sha256 ad8bc8bc7e9cb8bdfd993d14551cf77d363410e8f6499e2cb13ba7e1430b6c13 12844
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 44308ed19e3912997932994936f524acef81093a93d8ed2985366001a6b2bf10 34240
+file unit.o sha256 f912d4137db633b628e0d16533e56fb49ddadce0b591986421bc7cd82a98fd83 34240
 end
 job golden/fuzz/calls51.c
 run ["c6502", "golden/fuzz/calls51.c", "-c", "-O", "-o", "unit.o"]
@@ -16633,7 +16633,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=sdivmod64=0
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['rec']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b5490a8a27c4878b30d160e220649973125caf4a4a6347a05378ec4519d4c80e 26724
+file unit.o sha256 f249ff4cb40c353e50020ef3e31c640813bd69357c08b8c6628b5d76cf6cc2b2 26748
 end
 job golden/fuzz/calls83.c
 run ["c6502", "golden/fuzz/calls83.c", "-c", "-O", "-o", "unit.o"]

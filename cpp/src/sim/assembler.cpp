@@ -1250,7 +1250,7 @@ void Emitter::load_address(const ir::Type_operand& src, const ir::Type_operand& 
   }
   if (const auto* f = as<ir::Frame>(src)) {
     if (f->offset < 0 || f->offset > 0xFF) {
-      fail("LoadAddress Frame offset " + str(f->offset) + " oor");
+      fail("LoadAddress frame offset " + str(f->offset) + " out of range 0..255");
     }
     out.push_back(implied("CLC"));
     zp("LDA", rt_.fp, out);

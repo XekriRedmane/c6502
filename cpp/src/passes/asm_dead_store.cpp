@@ -212,6 +212,20 @@ bool call_cannot_touch(const ir::Type_operand& target, std::string_view local_pr
          address_taken_names.find(d->name) == address_taken_names.end();
 }
 
+bool private_to_function(const ir::Type_operand& target, std::string_view fn_name,
+                         const NameSet& address_taken_names) {
+  if (isa<ir::ZP>(target)) {
+    return is_dead_at_exit(target, nullptr);
+  }
+  const auto* d = as<ir::Data>(target);
+  if (d == nullptr || address_taken_names.find(d->name) != address_taken_names.end()) {
+    return false;
+  }
+  const std::string_view owner = slot_owner_prefix(d->name);
+  return !owner.empty() &&
+         (owner == local_slot_prefix(fn_name) || owner == zpabi_slot_prefix(fn_name));
+}
+
 std::vector<ir::Type_operand> read_operands(const ir::Type_instruction& instr) {
   std::vector<ir::Type_operand> out;
   const auto add = [&](const ir::Type_operand& op) {

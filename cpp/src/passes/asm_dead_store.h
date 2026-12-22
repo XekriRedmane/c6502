@@ -67,6 +67,15 @@ bool call_cannot_touch(const asm_ast::Type_operand& target,
                        std::string_view local_prefix,
                        const NameSet& address_taken_names);
 
+// Returns whether no code outside the function `fn_name` reads the byte
+// `target`. That is, the byte is one of the function's own `__local_`
+// or `__zpabi_` slots whose address the function never takes
+// (`address_taken_names`), or a pool byte, which is scratch at every
+// call and return. A pass that leaves such a byte with a stale value
+// changes only what the function itself reads.
+bool private_to_function(const asm_ast::Type_operand& target, std::string_view fn_name,
+                         const NameSet& address_taken_names);
+
 // Returns every memory operand `instr` may read, including the bytes of
 // the pointer that an indirect-Y destination is written through.
 std::vector<asm_ast::Type_operand> read_operands(

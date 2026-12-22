@@ -93,5 +93,33 @@ TEST_CASE("loop_counter_to_x: steps across pages") {
 
 }  // namespace pointer_high_byte_sim
 
+TEST_CASE("loop_counter_to_x: leaves a counter whose address is taken in memory") {
+  // The pass counted `n` down in X while `*vp`, which points at `n`,
+  // read 5 from memory on every round, so main returned 45 in place
+  // of 35.
+  const char* src = R"c(#include <stdint.h>
+uint8_t buf[16] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
+uint8_t sum;
+volatile uint8_t *vp;
+void f(void) {
+  uint8_t n = 5;
+  uint8_t *p = &n;
+  vp = p;
+  do {
+    sum += buf[n];
+    sum += *vp;
+  } while (--n);
+}
+int main(void) {
+  f();
+  return sum;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int() == 35);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

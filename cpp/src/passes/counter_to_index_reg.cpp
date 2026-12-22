@@ -6,6 +6,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -14,7 +15,6 @@
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
-#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -236,27 +236,6 @@ std::optional<std::vector<bool>> loop_region(Instrs instrs, std::size_t init_i,
   return loop;
 }
 
-// Returns whether the byte `op` names belongs to the function `fn_name`
-// so that no code outside the function reads it. That is, the byte is
-// one of the function's own slots whose address the function never
-// takes, or a pool byte, which is scratch at every call and return. The
-// rewrite leaves the byte with its value from before the loop, so a
-// global, another function's slot, or `F@ret` would keep a stale value
-// for its other readers.
-bool owned_byte(const ir::Type_operand& op, std::string_view fn_name,
-                const NameSet& address_taken) {
-  if (isa<ir::ZP>(op)) {
-    return asm_dead_store::is_dead_at_exit(op, nullptr);
-  }
-  const auto* d = as<ir::Data>(op);
-  if (d == nullptr || address_taken.find(d->name) != address_taken.end()) {
-    return false;
-  }
-  const std::string_view owner = slot_owner_prefix(d->name);
-  return !owner.empty() &&
-         (owner == local_slot_prefix(fn_name) || owner == zpabi_slot_prefix(fn_name));
-}
-
 bool rewrite_one(std::vector<ir::Type_instruction>& instrs, std::string_view fn_name,
                  const SymbolAddrs* zp_symbol_addrs) {
   const Instrs view(instrs);
@@ -293,8 +272,10 @@ bool rewrite_one(std::vector<ir::Type_instruction>& instrs, std::string_view fn_
     const std::size_t dec_i = idxs[1];
     const auto* init = as<ir::Mov>(instrs[init_i]);
     const auto* dec = as<ir::Dec>(instrs[dec_i]);
+    // The rewrite leaves the byte with its value from before the loop,
+    // so the byte must be one that no other code reads.
     if (!(init != nullptr && !init->is_volatile && key(init->dst) == k &&
-          owned_byte(init->dst, fn_name, address_taken) &&
+          asm_dead_store::private_to_function(init->dst, fn_name, address_taken) &&
           isa<ir::Imm, ir::Data, ir::ZP, ir::Reg, ir::IndexedData>(init->src) &&
           dec != nullptr && key(dec->dst) == k && dec_i + 1 < instrs.size())) {
       continue;

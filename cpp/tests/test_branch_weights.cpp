@@ -43,8 +43,6 @@ elf::SectionPtr section(const std::string& name, std::int64_t size, bool code) {
   return s;
 }
 
-// A function or object of a unit: its name, section, size, and whether
-// it's code.
 struct Item {
   std::string name;
   std::int64_t size = 0;
@@ -77,8 +75,8 @@ ll::Unit unit(const std::vector<Item>& items, const std::vector<Hot>& hot = {}) 
   return u;
 }
 
-// Returns each placed item's address and size, in the order placed, by
-// the name of its item.
+// Returns the name, address, and size of each placed item, in the order
+// placed.
 std::vector<std::tuple<std::string, std::int64_t, std::int64_t>> placed(
     const ll::Layout& layout, const ll::Unit& u) {
   std::vector<std::tuple<std::string, std::int64_t, std::int64_t>> out;
@@ -128,7 +126,8 @@ TEST_CASE("branch_weights: a branch weighs by the loops that hold it and its tar
 }
 
 TEST_CASE("branch_weights: the depth stops counting at 6") {
-  // Seven loops, each the one after it nested around a single `BNE`.
+  // Seven nested loops, each from its label to a branch back to it, so
+  // the branch at 7 is at depth 7 and the one at 13 at depth 1.
   std::vector<kl::Node> nodes;
   for (int d = 0; d < 7; ++d) nodes.push_back(label(".l" + std::to_string(d)));
   for (int d = 6; d >= 0; --d) nodes.push_back(branch(".l" + std::to_string(d)));
@@ -193,14 +192,14 @@ TEST_CASE("link_layout: reorder moves a function so that its loop's branch stays
   // Without the weight, nothing moves.
   CHECK(placed(kText, unit({{"g", 0xF0}, {"f", 0x20}, {"h", 0x10}})) ==
         Placement{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
-  // Nor does it in a section that keeps its order.
+  // Nothing moves in a `(NOREORDER)` section either.
   CHECK(placed("SECTIONS { .text 0x800 (NOREORDER) : { *(.text) } }", u) ==
         Placement{{"g", 0x800, 0xF0}, {"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
 }
 
 TEST_CASE("link_layout: reorder keeps a function that crosses nothing where it is") {
-  // `f`'s branch is in a page wherever `f` starts in its first $E0
-  // bytes, so the order stays though `h` could go in front.
+  // `f` starts at $0810, and its branch goes from $0820 to $0814, so the
+  // order stays though `h` could go in front.
   const ll::Unit u = unit({{"g", 0x10}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
   CHECK(placed(kText, u) ==
         Placement{{"g", 0x800, 0x10}, {"f", 0x810, 0x20}, {"h", 0x830, 0x10}});
@@ -208,7 +207,7 @@ TEST_CASE("link_layout: reorder keeps a function that crosses nothing where it i
 
 TEST_CASE("link_layout: reorder weighs one function's branches against another's") {
   // Each of `a` and `b` has a branch from its offset $0E to its offset
-  // 2, which crosses a page when the function starts $F1 to $FD bytes
+  // 2, which crosses a page when the function starts $F2 to $FD bytes
   // into one. In the given order `b` starts at $08F8, and swapping the
   // two makes `a`'s lighter branch cross in place of `b`'s.
   const auto layout = [](std::int64_t a, std::int64_t b) {
@@ -225,7 +224,7 @@ TEST_CASE("link_layout: reorder never moves the first item of a section") {
   const ll::Unit u = unit({{"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
   CHECK(placed("SECTIONS { .text 0x8F0 : { *(.text) } }", u) ==
         Placement{{"f", 0x8F0, 0x20}, {"h", 0x910, 0x10}});
-  // Nor the first after an assignment.
+  // The first item after an assignment stays too.
   ll::Unit after = unit({{"g", 0xF0}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
   after.items[1].section = after.items[2].section = ".text2";
   CHECK(placed("SECTIONS { .text 0x800 : { *(.text) x = .; *(.text2) } }", after) ==
@@ -233,8 +232,8 @@ TEST_CASE("link_layout: reorder never moves the first item of a section") {
 }
 
 TEST_CASE("link_layout: reorder moves a chain that runs into a function as one") {
-  // `e` ends with `JMP f`, which goes, so the chain of `e` (5 bytes) and
-  // `f` starts at $08F0 and `f`'s branch goes from $0905 to $08F9. With
+  // The `JMP f` that ends `e` is dropped, so the chain of `e` (5 bytes)
+  // and `f` starts at $08F0 and `f`'s branch goes from $0905 to $08F9. With
   // `h` in front, the chain starts at $0900, and `e` still runs into
   // `f`.
   ll::Unit u = unit({{"g", 0xF0}, {"e", 8}, {"f", 0x20}, {"h", 0x10}}, {{"f", 0x10, 0x04}});
@@ -318,8 +317,8 @@ std::vector<Linked> hot_branches(const std::string& exe) {
 }  // namespace
 
 TEST_CASE("branch_weights: the linker moves a loop off the end of a page") {
-  // `hot` lies between functions that the reordering may put in front
-  // of it or behind it.
+  // `cold1` starts the section, so it stays, and the reordering may put
+  // `cold2` or `main` in front of `hot`.
   const std::string source = R"c(
 #include <stdint.h>
 volatile uint8_t v;

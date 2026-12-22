@@ -4,16 +4,17 @@
 // whose target is on another page than the instruction after it takes a
 // cycle more.
 //
-// No profile is read, so a branch's weight estimates how often it's
-// taken from the loops around it. Its depth is the number of loops that
-// hold both the branch and its target, so a branch that leaves a loop
-// counts at the depth of the loop it goes to. A branch at depth 0 runs
-// at most once a call and weighs nothing. Each level of nesting counts
-// 8 times the level outside it, and a backward branch, which a loop
-// takes on every pass but its last, counts twice a forward one, which
-// skips part of a pass. So a forward branch at depth 1 weighs 1, a
-// backward one 2, and a backward one at depth 3 weighs 128. The depth
-// stops counting at 6, so that no weight passes 2^16.
+// No profile is read, so a branch's weight is an estimate, made from the
+// loops around the branch, of how often it's taken. The branch's depth
+// is the number of loops that hold both the branch and its target, so a
+// branch that leaves a loop counts at the depth of the loop it goes to.
+// A branch at depth 0 is taken at most once a call and weighs nothing.
+// Each level of nesting counts 8 times the level outside it, as if every
+// loop made 8 passes. A backward branch, which a loop takes on every
+// pass but its last, counts twice a forward one, which skips part of a
+// pass. So a forward branch at depth 1 weighs 1, a backward one 2, and a
+// backward one at depth 3 weighs 128. The depth stops counting at 6, so
+// that no weight passes 2^16.
 #pragma once
 
 #include <cstdint>

@@ -122,7 +122,7 @@ std::vector<const elf::Reloc*> indirect_jumps(const elf::Section& sec,
 
 // A relative branch of a code section: the offset of the byte after it,
 // and the offset it goes to when taken, which is none when a relocation
-// gives its operand.
+// gives its operand or the section ends before its operand.
 struct Branch {
   std::int64_t next = 0;
   std::optional<std::int64_t> target;

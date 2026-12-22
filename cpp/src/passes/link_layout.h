@@ -149,8 +149,8 @@ link_script::Script default_script(const std::vector<Unit>& units, std::int64_t 
 // a symbol the script names that the layout doesn't define, and an
 // empty one gives none for every name. In a section without
 // `(NOREORDER)`, chains of functions move among their neighbors so that
-// fewer of the units' `hot` branches cross a page (the comment in
-// link_layout.cpp gives the rules). A section with offsets in
+// less of the weight of the units' `hot` branches crosses a page (the
+// comment in link_layout.cpp gives the rules). A section with offsets in
 // `jumps` moves up, with the chain of functions it's in, past
 // addresses that put one of them at $xxFF, unless the script fixes its
 // address. Throws

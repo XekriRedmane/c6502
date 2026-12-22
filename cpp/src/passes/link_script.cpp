@@ -33,7 +33,8 @@ program out from it (link_layout.cpp). The subset is this.
   `(NOREORDER)` in place of `(NOLOAD)` is c6502's own. It keeps the
   section's functions in the order the script gives them, where the
   linker would otherwise move a function to follow one that ends by
-  jumping to it (link_layout.cpp). Inside the braces go input section
+  jumping to it, or to keep the branches of loops from crossing a page
+  (link_layout.cpp). Inside the braces go input section
   descriptions `*(pattern ...)` and `KEEP(*(pattern ...))` (every
   section is kept, since the linker discards nothing), symbol
   assignments, `. = ALIGN(n);`, and `. = . + n;` or `. += n;` to skip

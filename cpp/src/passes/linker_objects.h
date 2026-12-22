@@ -61,9 +61,10 @@ elf::ElfFile without_init(const elf::ElfFile& obj);
 
 // Returns the layout's unit for object number `k`, named `path`, with
 // `items`: each item's input section, the function each function that
-// ends in a `JMP` to another jumps to (`link_layout::tail_jump`), and
-// the bytes of each `keep` loop that `keeps` gives, and the branches
-// that `branches` weighs. Throws `CompileError("LinkError", ...)` when a
+// ends in a `JMP` to another jumps to (`link_layout::tail_jump`), the
+// bytes of each `keep` loop that `keeps` gives, and the branches that
+// `branches` weighs, without those that have no `target` in
+// `ld::Branch`. Throws `CompileError("LinkError", ...)` when a
 // `keep` record names a label the object doesn't define, or two labels
 // out of order, and when a `branches` record names no function of
 // `items`, or counts another number of branches than its code has, or

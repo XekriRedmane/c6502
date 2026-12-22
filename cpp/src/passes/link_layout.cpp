@@ -47,9 +47,9 @@ chain that has a `keep` loop or a `JMP (addr)` pointer, and the first
 chain of the section or after an assignment, end a run, so the run's
 bytes start and end where they did and nothing outside the run moves.
 The chains stay whole, so every dropped jump stays dropped, and no byte
-is added. The order of a run depends only on its chains and on where
-in a page it starts, so a change elsewhere in the program reorders only
-the runs that it moves or changes.
+is added. The order of a run depends only on its chains, on the order
+they had, and on where in a page the run starts, so a change elsewhere
+in the program reorders only the runs that it moves or changes.
 
 A `[[c6502::keep]]` loop, such as a delay loop, takes the same number
 of cycles wherever it's placed only when none of its branches crosses a
@@ -352,16 +352,16 @@ std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
   layout_error(loops + " can't each lie in one page, wherever `" + first + "` goes. " + kPageRule);
 }
 
-// A run of the entries that `fall_through` ordered, `first` to `last`,
-// in which each but the last runs on into the next, so that the run
-// moves as one. Its `size` counts its bytes without the dropped jumps,
-// and `spans`, `jumps`, and `hot` give its `keep` loops, its pointers of
-// `JMP (addr)` instructions, and its weighted branches (with no
-// section), by offsets from its first byte. `code` says whether every
-// entry is a function, and `input` is the input statement of its first
-// entry, by its place in the output section. `crossing` is the weight
-// of the branches that cross a page when the chain starts at each
-// address in a page, and is empty when `hot` is.
+// Entries `first` to `last` of the order that `fall_through` gives. Each
+// but the last runs on into the next, so they move as one. `size` counts
+// the chain's bytes without the dropped jumps, and `spans`, `jumps`, and
+// `hot` give its `keep` loops, its pointers of `JMP (addr)`
+// instructions, and its weighted branches (with no section), by offsets
+// from its first byte. `code` says whether every entry is a function,
+// and `input` is the input statement of the first entry, by its place in
+// the output section. `crossing` gives the weight of the branches that
+// cross a page, by the low byte of the address the chain starts at, and
+// is empty when `hot` is.
 struct Chain {
   std::size_t first = 0;
   std::size_t last = 0;
@@ -374,7 +374,6 @@ struct Chain {
   std::vector<std::int64_t> crossing;
 };
 
-// Fills in `c.crossing` from `c.hot`.
 void weigh_crossings(Chain& c) {
   if (c.hot.empty()) return;
   c.crossing.assign(kPage, 0);
@@ -396,22 +395,25 @@ std::int64_t crossing(const Chain& c, std::int64_t addr) {
 // cap only bounds the link's time on a long run.
 constexpr int kMaxMoves = 64;
 
-// Returns `order`, chains laid down one after another from `start`, in
-// the order that the search finds puts the least weight of branches
-// across pages. The chains' bytes are the same in any order, so nothing
-// before or after them moves.
+// Returns `order`, chains laid down one after another from `start`,
+// reordered so that no more weight of branches crosses a page than
+// before. The chains take the same number of bytes in any order, so
+// nothing before or after them moves.
 //
-// The search starts from the order given and makes the best of the
-// moves that take one chain out and put it back elsewhere, while some
-// move lowers the weight. Only a move that changes the address of a
-// chain whose branches cross a page can lower it, so the moves tried are
-// those of such a chain to every place and of every chain to beside it.
-// A move changes only the addresses of the chains between its two
-// places. The best move lowers the weight most, then moves a chain over
-// the fewest others, then takes the chain from, and then puts it at, the
-// earliest place, so that the result is the same on every platform.
-// With m chains, of which h have weighted branches, finding each move
-// takes O(h * m * h), since `crossing` looks the weight up in a table.
+// The search is greedy, so its result may not be the least weight
+// possible. It starts from the order given, and while some move that it
+// tries lowers the weight, it makes the best one. A move takes one chain
+// out and puts it back elsewhere. Only a move that changes the address
+// of a chain whose branches cross a page can lower the weight, and the
+// search tries moving each such chain to every place and every other
+// chain to the place of such a chain. It doesn't try moving another
+// chain past such a chain to a place farther on. A move changes only the
+// addresses of the chains from one of its two places to the other. The
+// best move lowers the weight most, then moves a chain over the fewest
+// others, then takes the chain from, and then puts it at, the earliest
+// place, so that the result is the same on every platform. With m
+// chains, of which h have weighted branches, finding each move takes
+// O(m * h^2), since `crossing` looks the weight up in a table.
 std::vector<std::size_t> reorder(std::int64_t start, std::vector<std::size_t> order,
                                  const std::vector<Chain>& chains) {
   const std::size_t m = order.size();
@@ -762,7 +764,6 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     bool jump_padding = false;
     const auto flush = [&]() {
       const std::vector<std::pair<Entry, bool>> ordered = fall_through(run, sec.reorder);
-      // Each chain of functions that run into one another moves as one.
       std::vector<Chain> chains;
       for (std::size_t i = 0; i < ordered.size();) {
         Chain c{.first = i, .last = i, .code = true, .input = inputs[ordered[i].first.payload]};
@@ -792,9 +793,10 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
         weigh_crossings(c);
         chains.push_back(std::move(c));
       }
-      // A chain that the reordering may move: one of functions only,
-      // which no rule pads, and which isn't the first, whose address
-      // the script fixes.
+      // Returns whether the reordering may move chain `k`. The first
+      // chain stays, since the script fixes its address, and so does
+      // one with `keep` loops or `JMP (addr)` pointers, since its
+      // padding depends on its address.
       const auto movable = [&](std::size_t k) {
         return sec.reorder && k != 0 && chains[k].code && chains[k].spans.empty() &&
                chains[k].jumps.empty();
@@ -811,8 +813,6 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
         k += order.size();
         for (const std::size_t n : order) {
           const Chain& c = chains[n];
-          // After as many zero bytes as keep its `keep` loops in one
-          // page.
           const std::int64_t pad =
               c.spans.empty() && c.jumps.empty()
                   ? 0

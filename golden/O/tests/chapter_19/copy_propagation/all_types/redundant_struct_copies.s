@@ -30,6 +30,7 @@ __local_target__x_0	EQU	$9D
 ; def target params=__zpabi_target__flag_0,__zpabi_target__flag_1,__zpabi_target__flag2_0,__zpabi_target__flag2_1,__zpabi_target__y_0,__zpabi_target__y_1,__zpabi_target__y_2,__zpabi_target__y_3,__zpabi_target__y_4,__zpabi_target__y_5,__zpabi_target__y_6,__zpabi_target__y_7,__zpabi_target__y_8,__zpabi_target__y_9 locals=__local_target__flag_1,__local_target__flag_0,__local_target__x_7,__local_target__x_6,__local_target__x_5,__local_target__x_4,__local_target__x_3,__local_target__x_2,__local_target__x_1,__local_target__x_0,__local_target__x_9,__local_target__x_8,__local_target__0,__local_target__1,__local_target__2,__local_target__3,__local_target__4,__local_target__5,__local_target__6,__local_target__7 indirect=false in_cycle=false param_regs=A,X,,,,,,,,,,,, changes=__zpabi_target__y_0,__zpabi_target__y_1,__zpabi_target__y_2,__zpabi_target__y_3,__zpabi_target__y_4,__zpabi_target__y_5,__zpabi_target__y_6,__zpabi_target__y_7,__zpabi_target__y_8,__zpabi_target__y_9
 ; call main -> target
 ; item target section=.text local=false zero=false
+; item target@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
 ; branches target count=2 weights=0:2,1:2
 ; runtime hargs_size=32 hargs_need=24
@@ -42,32 +43,25 @@ target:
    STA   HARGS+8
    STA   HARGS
    LDA   __zpabi_target__y_1
+   STA   HARGS+9
    STA   HARGS+1
    LDA   __zpabi_target__y_2
+   STA   HARGS+10
    STA   HARGS+2
    LDA   __zpabi_target__y_3
+   STA   HARGS+11
    STA   HARGS+3
    LDA   __zpabi_target__y_4
+   STA   HARGS+12
    STA   HARGS+4
    LDA   __zpabi_target__y_5
+   STA   HARGS+13
    STA   HARGS+5
    LDA   __zpabi_target__y_6
-   STA   HARGS+6
-   LDA   __zpabi_target__y_0+1
-   STA   HARGS+9
-   LDA   __zpabi_target__y_0+2
-   STA   HARGS+10
-   LDA   __zpabi_target__y_0+3
-   STA   HARGS+11
-   LDA   __zpabi_target__y_0+4
-   STA   HARGS+12
-   LDA   __zpabi_target__y_0+5
-   STA   HARGS+13
-   LDA   __zpabi_target__y_0+6
    STA   HARGS+14
-   LDA   __zpabi_target__y_0+7
-   STA   HARGS+15
+   STA   HARGS+6
    LDA   __zpabi_target__y_7
+   STA   HARGS+15
    STA   HARGS+7
    JSR   dadd
    LDA   HARGS+16
@@ -86,12 +80,7 @@ target:
    STA   __local_target__x_6
    LDA   HARGS+23
    STA   __local_target__x_7
-   LDA   __zpabi_target__y_8
-   STA   HARGS
-   LDA   __zpabi_target__y_9
-   STA   HARGS+1
-   JSR   i2d
-   LDA   HARGS+2
+   JSR   target@run0
    STA   __local_target__flag_0
    LDA   HARGS+3
    STA   __local_target__flag_1
@@ -138,12 +127,7 @@ target:
    STA   __local_target__x_6
    LDA   HARGS+23
    STA   __local_target__x_7
-   LDA   __zpabi_target__y_0+8
-   STA   HARGS
-   LDA   __zpabi_target__y_0+9
-   STA   HARGS+1
-   JSR   i2d
-   LDA   HARGS+2
+   JSR   target@run0
    STA   __local_target__flag_0
    LDA   HARGS+3
    STA   __local_target__flag_1
@@ -174,6 +158,17 @@ target:
    LDA   __local_target__flag_1
    STA   HARGS+9
    JMP   dadd
+
+target@run0:
+   SUBROUTINE
+
+   LDA   __zpabi_target__y_8
+   STA   HARGS
+   LDA   __zpabi_target__y_9
+   STA   HARGS+1
+   JSR   i2d
+   LDA   HARGS+2
+   RTS
 
 main:
    SUBROUTINE

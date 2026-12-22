@@ -226,7 +226,7 @@ validate_stack_bytes:
 take_longword:
    SUBROUTINE
 
-   LDA   __zpabi_take_longword__s_0+1
+   LDA   __zpabi_take_longword__s_1
    BNE   .jcmp_skip@0
    LDA   __zpabi_take_longword__s_0
    CMP   #$0A
@@ -308,11 +308,11 @@ pass_longword@run0:
 take_quadword:
    SUBROUTINE
 
-   LDA   __zpabi_take_quadword__s_0+3
+   LDA   __zpabi_take_quadword__s_3
    BNE   .jcmp_skip@1
-   LDA   __zpabi_take_quadword__s_0+2
+   LDA   __zpabi_take_quadword__s_2
    BNE   .jcmp_skip@1
-   LDA   __zpabi_take_quadword__s_0+1
+   LDA   __zpabi_take_quadword__s_1
    BNE   .jcmp_skip@1
    LDA   __zpabi_take_quadword__s_0
    CMP   #$0A
@@ -347,21 +347,21 @@ pass_quadword:
 take_double:
    SUBROUTINE
 
-   LDA   __zpabi_take_double__s_0+7
+   LDA   __zpabi_take_double__s_7
    CMP   #$40
    BNE   .jcmp_skip@2
-   LDA   __zpabi_take_double__s_0+6
+   LDA   __zpabi_take_double__s_6
    CMP   #$24
    BNE   .jcmp_skip@2
-   LDA   __zpabi_take_double__s_0+5
+   LDA   __zpabi_take_double__s_5
    BNE   .jcmp_skip@2
-   LDA   __zpabi_take_double__s_0+4
+   LDA   __zpabi_take_double__s_4
    BNE   .jcmp_skip@2
-   LDA   __zpabi_take_double__s_0+3
+   LDA   __zpabi_take_double__s_3
    BNE   .jcmp_skip@2
-   LDA   __zpabi_take_double__s_0+2
+   LDA   __zpabi_take_double__s_2
    BNE   .jcmp_skip@2
-   LDA   __zpabi_take_double__s_0+1
+   LDA   __zpabi_take_double__s_1
    BNE   .jcmp_skip@2
    LDA   __zpabi_take_double__s_0
    BEQ   .if_end@3

@@ -721,6 +721,9 @@ MemLoc operand_loc(const ir::Type_operand& op) {
     return MemLoc{.kind = MemLoc::Kind::kOperand,
                   .op = ir::ZP{.address = z->address + z->offset, .offset = 0}};
   }
+  if (const auto* d = as<ir::Data>(op); d != nullptr && d->offset != 0) {
+    return MemLoc{.kind = MemLoc::Kind::kOperand, .op = slot_byte_data(d->name, d->offset)};
+  }
   return MemLoc{.kind = MemLoc::Kind::kOperand, .op = op};
 }
 

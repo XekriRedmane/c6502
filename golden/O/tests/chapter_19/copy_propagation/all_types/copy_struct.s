@@ -44,7 +44,7 @@ target:
 callee:
    SUBROUTINE
 
-   LDA   __zpabi_callee__a_0+1
+   LDA   __zpabi_callee__a_1
    BNE   .jcmp_skip@0
    LDA   __zpabi_callee__a_0
    CMP   #$03
@@ -54,9 +54,9 @@ callee:
    LDA   #$01
    RTS
 .if_end@0:
-   LDA   __zpabi_callee__a_0+3
+   LDA   __zpabi_callee__a_3
    BNE   .jcmp_skip@1
-   LDA   __zpabi_callee__a_0+2
+   LDA   __zpabi_callee__a_2
    CMP   #$04
    BEQ   .if_end@1
 .jcmp_skip@1:
@@ -64,7 +64,7 @@ callee:
    LDA   #$02
    RTS
 .if_end@1:
-   LDA   __zpabi_callee__b_0+1
+   LDA   __zpabi_callee__b_1
    BNE   .jcmp_skip@2
    LDA   __zpabi_callee__b_0
    CMP   #$03
@@ -74,9 +74,9 @@ callee:
    LDA   #$03
    RTS
 .if_end@2:
-   LDA   __zpabi_callee__b_0+3
+   LDA   __zpabi_callee__b_3
    BNE   .jcmp_skip@3
-   LDA   __zpabi_callee__b_0+2
+   LDA   __zpabi_callee__b_2
    CMP   #$04
    BEQ   .if_end@3
 .jcmp_skip@3:

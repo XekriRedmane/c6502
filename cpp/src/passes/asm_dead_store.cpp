@@ -97,7 +97,15 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
 
 NameSet collect_address_taken_names(Instrs instrs) {
   NameSet out;
+  NameSet reached;
+  NameSet named;
   for (const auto& instr : instrs) {
+    for_each_operand<true>(instr, [&](const ir::Type_operand& op) {
+      if (const auto* d = as<ir::Data>(op)) {
+        named.insert(d->name);
+      }
+    });
+    note_slots_reached_by_offset(instr, reached);
     if (const auto* la = as<ir::LoadAddress>(instr)) {
       if (const auto* d = as<ir::Data>(la->src)) {
         out.insert(d->name);
@@ -114,7 +122,7 @@ NameSet collect_address_taken_names(Instrs instrs) {
       }
     });
   }
-  return out;
+  return whole_objects(std::move(out), reached, named);
 }
 
 std::vector<std::size_t> successors(Instrs instrs, std::size_t i,

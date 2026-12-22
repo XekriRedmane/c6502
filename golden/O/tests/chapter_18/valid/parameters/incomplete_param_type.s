@@ -32,10 +32,10 @@ foo:
 
    LDA   __zpabi_foo__blah_0
    CLC
-   ADC   __zpabi_foo__blah_0+2
+   ADC   __zpabi_foo__blah_2
    TAY
-   LDA   __zpabi_foo__blah_0+1
-   ADC   __zpabi_foo__blah_0+3
+   LDA   __zpabi_foo__blah_1
+   ADC   __zpabi_foo__blah_3
    TAX
    TYA
    RTS

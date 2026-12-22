@@ -840,7 +840,7 @@ std::optional<ir::Type_operand> next_byte(const ir::Type_operand& op) {
   switch (ir::kind(op)) {
     case ir::Kind_operand::Data: {
       const auto& d = std::get<ir::Data>(op);
-      return ir::Data{.name = d.name, .offset = d.offset + 1};
+      return slot_byte_data(d.name, d.offset + 1);
     }
     case ir::Kind_operand::ZP: {
       const auto& z = std::get<ir::ZP>(op);

@@ -582,8 +582,36 @@ FunctionNames function_names(Instrs instrs) {
         out.seen.insert(d->name);
       }
     });
+    note_slots_reached_by_offset(ins, out.reached);
   }
   return out;
+}
+
+void note_slots_reached_by_offset(const ir::Type_instruction& ins, NameSet& objects) {
+  for_each_operand<true>(ins, [&](const ir::Type_operand& op) {
+    const std::string* name = nullptr;
+    if (const auto* d = as<ir::Data>(op); d != nullptr && d->offset != 0) {
+      name = &d->name;
+    } else if (const auto* x = as<ir::IndexedData>(op)) {
+      name = &x->name;
+    }
+    if (name != nullptr && !param_slot_owner(*name).empty()) {
+      objects.insert(std::string(slot_object(*name)));
+    }
+  });
+}
+
+NameSet whole_objects(NameSet taken, const NameSet& objects, const NameSet& names) {
+  NameSet all = objects;
+  for (const auto& name : taken) {
+    all.insert(std::string(slot_object(name)));
+  }
+  for (const auto& name : names) {
+    if (all.contains(slot_object(name))) {
+      taken.insert(name);
+    }
+  }
+  return taken;
 }
 
 NameSet unreachable_by_pointer(const ir::Program& prog) {
@@ -597,6 +625,7 @@ NameSet unreachable_by_pointer(const ir::Program& prog) {
   NameSet statics;
   NameSet taken;
   NameSet seen;
+  NameSet reached;
   for (const auto& tl : prog.top_level) {
     if (const auto* sv = as<ir::StaticVariable>(tl)) {
       if (!sv->is_global) {
@@ -614,8 +643,10 @@ NameSet unreachable_by_pointer(const ir::Program& prog) {
       named.merge(names.called);
       taken.merge(names.taken);
       seen.merge(names.seen);
+      reached.merge(names.reached);
     }
   }
+  taken = whole_objects(std::move(taken), reached, seen);
   const auto own_slot = [&](const std::string& name) {
     const std::string_view owner = slot_owner_prefix(name);
     for (const auto& f : named) {

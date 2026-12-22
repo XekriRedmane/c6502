@@ -26,7 +26,7 @@ double_members:
    STX   __local_double_members__1
    LDA   __zpabi_double_members__p_0
    STA   __local_double_members__retval_11
-   LDA   __zpabi_double_members__p_0+1
+   LDA   __zpabi_double_members__p_1
    ASL   __local_double_members__retval_11
    ROL
    STA   HARGS+1

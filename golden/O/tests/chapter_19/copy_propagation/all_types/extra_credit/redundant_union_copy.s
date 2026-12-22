@@ -29,32 +29,25 @@ target:
    STA   HARGS+8
    STA   HARGS
    LDA   __zpabi_target__y_1
+   STA   HARGS+9
    STA   HARGS+1
    LDA   __zpabi_target__y_2
+   STA   HARGS+10
    STA   HARGS+2
    LDA   __zpabi_target__y_3
+   STA   HARGS+11
    STA   HARGS+3
    LDA   __zpabi_target__y_4
+   STA   HARGS+12
    STA   HARGS+4
    LDA   __zpabi_target__y_5
+   STA   HARGS+13
    STA   HARGS+5
    LDA   __zpabi_target__y_6
-   STA   HARGS+6
-   LDA   __zpabi_target__y_0+1
-   STA   HARGS+9
-   LDA   __zpabi_target__y_0+2
-   STA   HARGS+10
-   LDA   __zpabi_target__y_0+3
-   STA   HARGS+11
-   LDA   __zpabi_target__y_0+4
-   STA   HARGS+12
-   LDA   __zpabi_target__y_0+5
-   STA   HARGS+13
-   LDA   __zpabi_target__y_0+6
    STA   HARGS+14
-   LDA   __zpabi_target__y_0+7
-   STA   HARGS+15
+   STA   HARGS+6
    LDA   __zpabi_target__y_7
+   STA   HARGS+15
    STA   HARGS+7
    JMP   dadd
 

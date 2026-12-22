@@ -77,6 +77,35 @@ std::string_view slot_owner_prefix(std::string_view name) {
   return {};
 }
 
+std::string_view slot_object(std::string_view name) {
+  if (!name.starts_with(kZpabiPrefix)) {
+    return name;
+  }
+  // `param_spelling` turns a `_<digits>` ending of the parameter's own
+  // name into `@<digits>`, so a `_<digits>` after the owner's prefix is
+  // a byte suffix. An unnamed parameter is spelled by its index alone,
+  // which holds no `_`.
+  const std::size_t owner = slot_owner_prefix(name).size();
+  const auto at = name.rfind('_');
+  if (owner == 0 || at == std::string_view::npos || at <= owner ||
+      !all_digits(name.substr(at + 1))) {
+    return name;
+  }
+  return name.substr(0, at);
+}
+
+std::pair<std::string, long long> slot_byte(std::string_view name, long long offset) {
+  const std::string_view object = slot_object(name);
+  if (offset == 0 || object.size() == name.size()) {
+    return {std::string(name), offset};
+  }
+  const long long index = static_cast<long long>(parse_digits(name.substr(object.size() + 1))) + offset;
+  if (index < 0) {
+    return {std::string(name), offset};
+  }
+  return {std::string(object) + "_" + std::to_string(index), 0};
+}
+
 std::string register_param_local(std::string_view param) {
   return std::string(param) + std::string(kRegisterParamSuffix);
 }

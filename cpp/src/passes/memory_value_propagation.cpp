@@ -66,6 +66,7 @@
 #include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
 #include "passes/known_state.h"
 #include "passes/slot_prefix.h"
 
@@ -275,7 +276,7 @@ std::optional<ir::Type_operand> label_pointer_operand(const ir::Type_operand& op
   if (y_form) {
     return ir::IndexedData{.name = l->name, .offset = l->offset, .index = ir::Y{}};
   }
-  return ir::Data{.name = l->name, .offset = l->offset + k};
+  return slot_byte_data(l->name, l->offset + k);
 }
 
 std::optional<ir::Type_operand> copied_pointer_operand(const ir::Type_operand& op, const KnownState& s,

@@ -26,27 +26,27 @@ __zpabi_test_struct_param__p_9	EQU	$89
 test_struct_param:
    SUBROUTINE
 
-   LDA   __zpabi_test_struct_param__p_0+1
+   LDA   __zpabi_test_struct_param__p_1
    BNE   .test_struct_param@jthread@0
    LDA   __zpabi_test_struct_param__p_0
    CMP   #$01
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+9
+   LDA   __zpabi_test_struct_param__p_9
    CMP   #$40
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+8
+   LDA   __zpabi_test_struct_param__p_8
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+7
+   LDA   __zpabi_test_struct_param__p_7
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+6
+   LDA   __zpabi_test_struct_param__p_6
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+5
+   LDA   __zpabi_test_struct_param__p_5
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+4
+   LDA   __zpabi_test_struct_param__p_4
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+3
+   LDA   __zpabi_test_struct_param__p_3
    BNE   .test_struct_param@jthread@0
-   LDA   __zpabi_test_struct_param__p_0+2
+   LDA   __zpabi_test_struct_param__p_2
    BEQ   .if_end@2
 .test_struct_param@jthread@0:
    LDA   #$00

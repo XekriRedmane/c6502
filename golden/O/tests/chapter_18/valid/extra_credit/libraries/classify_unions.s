@@ -827,23 +827,23 @@ __zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
 test_one_double:
    SUBROUTINE
 
-   LDA   __zpabi_test_one_double__u_0+7
+   LDA   __zpabi_test_one_double__u_7
    CMP   #$C1
    BNE   .and_false@0
-   LDA   __zpabi_test_one_double__u_0+6
+   LDA   __zpabi_test_one_double__u_6
    CMP   #$41
    BNE   .and_false@0
-   LDA   __zpabi_test_one_double__u_0+5
+   LDA   __zpabi_test_one_double__u_5
    CMP   #$E4
    BNE   .and_false@0
-   LDA   __zpabi_test_one_double__u_0+4
+   LDA   __zpabi_test_one_double__u_4
    CMP   #$14
    BNE   .and_false@0
-   LDA   __zpabi_test_one_double__u_0+3
+   LDA   __zpabi_test_one_double__u_3
    BNE   .and_false@0
-   LDA   __zpabi_test_one_double__u_0+2
+   LDA   __zpabi_test_one_double__u_2
    BNE   .and_false@0
-   LDA   __zpabi_test_one_double__u_0+1
+   LDA   __zpabi_test_one_double__u_1
    BNE   .and_false@0
    LDA   __zpabi_test_one_double__u_0
    BNE   .and_false@0
@@ -860,25 +860,25 @@ test_one_double@tail1:
 test_has_union_with_double:
    SUBROUTINE
 
-   LDA   __zpabi_test_has_union_with_double__s_0+7
+   LDA   __zpabi_test_has_union_with_double__s_7
    CMP   #$49
    BNE   .and_false@2
-   LDA   __zpabi_test_has_union_with_double__s_0+6
+   LDA   __zpabi_test_has_union_with_double__s_6
    CMP   #$E5
    BNE   .and_false@2
-   LDA   __zpabi_test_has_union_with_double__s_0+5
+   LDA   __zpabi_test_has_union_with_double__s_5
    CMP   #$A6
    BNE   .and_false@2
-   LDA   __zpabi_test_has_union_with_double__s_0+4
+   LDA   __zpabi_test_has_union_with_double__s_4
    CMP   #$28
    BNE   .and_false@2
-   LDA   __zpabi_test_has_union_with_double__s_0+3
+   LDA   __zpabi_test_has_union_with_double__s_3
    CMP   #$DE
    BNE   .and_false@2
-   LDA   __zpabi_test_has_union_with_double__s_0+2
+   LDA   __zpabi_test_has_union_with_double__s_2
    CMP   #$96
    BNE   .and_false@2
-   LDA   __zpabi_test_has_union_with_double__s_0+1
+   LDA   __zpabi_test_has_union_with_double__s_1
    CMP   #$EE
    BNE   .and_false@2
    LDA   __zpabi_test_has_union_with_double__s_0
@@ -891,25 +891,25 @@ test_has_union_with_double:
 test_has_struct_with_double:
    SUBROUTINE
 
-   LDA   __zpabi_test_has_struct_with_double__u_0+7
+   LDA   __zpabi_test_has_struct_with_double__u_7
    CMP   #$49
    BNE   .and_false@4
-   LDA   __zpabi_test_has_struct_with_double__u_0+6
+   LDA   __zpabi_test_has_struct_with_double__u_6
    CMP   #$E5
    BNE   .and_false@4
-   LDA   __zpabi_test_has_struct_with_double__u_0+5
+   LDA   __zpabi_test_has_struct_with_double__u_5
    CMP   #$A6
    BNE   .and_false@4
-   LDA   __zpabi_test_has_struct_with_double__u_0+4
+   LDA   __zpabi_test_has_struct_with_double__u_4
    CMP   #$28
    BNE   .and_false@4
-   LDA   __zpabi_test_has_struct_with_double__u_0+3
+   LDA   __zpabi_test_has_struct_with_double__u_3
    CMP   #$DE
    BNE   .and_false@4
-   LDA   __zpabi_test_has_struct_with_double__u_0+2
+   LDA   __zpabi_test_has_struct_with_double__u_2
    CMP   #$96
    BNE   .and_false@4
-   LDA   __zpabi_test_has_struct_with_double__u_0+1
+   LDA   __zpabi_test_has_struct_with_double__u_1
    CMP   #$EE
    BNE   .and_false@4
    LDA   __zpabi_test_has_struct_with_double__u_0
@@ -922,21 +922,21 @@ test_has_struct_with_double:
 test_one_int:
    SUBROUTINE
 
-   LDA   __zpabi_test_one_int__u_0+7
+   LDA   __zpabi_test_one_int__u_7
    CMP   #$C0
    BNE   .and_false@8
-   LDA   __zpabi_test_one_int__u_0+6
+   LDA   __zpabi_test_one_int__u_6
    CMP   #$54
    BNE   .and_false@8
-   LDA   __zpabi_test_one_int__u_0+5
+   LDA   __zpabi_test_one_int__u_5
    BNE   .and_false@8
-   LDA   __zpabi_test_one_int__u_0+4
+   LDA   __zpabi_test_one_int__u_4
    BNE   .and_false@8
-   LDA   __zpabi_test_one_int__u_0+3
+   LDA   __zpabi_test_one_int__u_3
    BNE   .and_false@8
-   LDA   __zpabi_test_one_int__u_0+2
+   LDA   __zpabi_test_one_int__u_2
    BNE   .and_false@8
-   LDA   __zpabi_test_one_int__u_0+1
+   LDA   __zpabi_test_one_int__u_1
    BNE   .and_false@8
    LDA   __zpabi_test_one_int__u_0
    BNE   .and_false@8
@@ -947,25 +947,25 @@ test_one_int:
 test_one_int_nested:
    SUBROUTINE
 
-   LDA   __zpabi_test_one_int_nested__u_0+7
+   LDA   __zpabi_test_one_int_nested__u_7
    CMP   #$4B
    BNE   .and_false@10
-   LDA   __zpabi_test_one_int_nested__u_0+6
+   LDA   __zpabi_test_one_int_nested__u_6
    CMP   #$B1
    BNE   .and_false@10
-   LDA   __zpabi_test_one_int_nested__u_0+5
+   LDA   __zpabi_test_one_int_nested__u_5
    CMP   #$F1
    BNE   .and_false@10
-   LDA   __zpabi_test_one_int_nested__u_0+4
+   LDA   __zpabi_test_one_int_nested__u_4
    CMP   #$D0
    BNE   .and_false@10
-   LDA   __zpabi_test_one_int_nested__u_0+3
+   LDA   __zpabi_test_one_int_nested__u_3
    CMP   #$78
    BNE   .and_false@10
-   LDA   __zpabi_test_one_int_nested__u_0+2
+   LDA   __zpabi_test_one_int_nested__u_2
    CMP   #$F1
    BNE   .and_false@10
-   LDA   __zpabi_test_one_int_nested__u_0+1
+   LDA   __zpabi_test_one_int_nested__u_1
    CMP   #$DD
    BNE   .and_false@10
    LDA   __zpabi_test_one_int_nested__u_0
@@ -1006,41 +1006,41 @@ test_has_struct_with_ints:
 test_two_doubles:
    SUBROUTINE
 
-   LDA   __zpabi_test_two_doubles__u_0+7
+   LDA   __zpabi_test_two_doubles__u_7
    CMP   #$40
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+6
+   LDA   __zpabi_test_two_doubles__u_6
    CMP   #$24
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+5
+   LDA   __zpabi_test_two_doubles__u_5
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+4
+   LDA   __zpabi_test_two_doubles__u_4
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+3
+   LDA   __zpabi_test_two_doubles__u_3
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+2
+   LDA   __zpabi_test_two_doubles__u_2
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+1
+   LDA   __zpabi_test_two_doubles__u_1
    BNE   .and_false@22
    LDA   __zpabi_test_two_doubles__u_0
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+15
+   LDA   __zpabi_test_two_doubles__u_15
    CMP   #$40
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+14
+   LDA   __zpabi_test_two_doubles__u_14
    CMP   #$26
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+13
+   LDA   __zpabi_test_two_doubles__u_13
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+12
+   LDA   __zpabi_test_two_doubles__u_12
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+11
+   LDA   __zpabi_test_two_doubles__u_11
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+10
+   LDA   __zpabi_test_two_doubles__u_10
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+9
+   LDA   __zpabi_test_two_doubles__u_9
    BNE   .and_false@22
-   LDA   __zpabi_test_two_doubles__u_0+8
+   LDA   __zpabi_test_two_doubles__u_8
    BNE   .and_false@22
    JMP   test_one_double@tail0
 .and_false@22:
@@ -1049,41 +1049,41 @@ test_two_doubles:
 test_has_xmm_union:
    SUBROUTINE
 
-   LDA   __zpabi_test_has_xmm_union__u_0+7
+   LDA   __zpabi_test_has_xmm_union__u_7
    CMP   #$40
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+6
+   LDA   __zpabi_test_has_xmm_union__u_6
    CMP   #$24
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+5
+   LDA   __zpabi_test_has_xmm_union__u_5
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+4
+   LDA   __zpabi_test_has_xmm_union__u_4
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+3
+   LDA   __zpabi_test_has_xmm_union__u_3
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+2
+   LDA   __zpabi_test_has_xmm_union__u_2
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+1
+   LDA   __zpabi_test_has_xmm_union__u_1
    BNE   .and_false@26
    LDA   __zpabi_test_has_xmm_union__u_0
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+15
+   LDA   __zpabi_test_has_xmm_union__u_15
    CMP   #$40
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+14
+   LDA   __zpabi_test_has_xmm_union__u_14
    CMP   #$26
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+13
+   LDA   __zpabi_test_has_xmm_union__u_13
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+12
+   LDA   __zpabi_test_has_xmm_union__u_12
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+11
+   LDA   __zpabi_test_has_xmm_union__u_11
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+10
+   LDA   __zpabi_test_has_xmm_union__u_10
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+9
+   LDA   __zpabi_test_has_xmm_union__u_9
    BNE   .and_false@26
-   LDA   __zpabi_test_has_xmm_union__u_0+8
+   LDA   __zpabi_test_has_xmm_union__u_8
    BNE   .and_false@26
    JMP   test_one_double@tail0
 .and_false@26:
@@ -1092,48 +1092,48 @@ test_has_xmm_union:
 test_dbl_struct:
    SUBROUTINE
 
-   LDA   __zpabi_test_dbl_struct__s_0+7
+   LDA   __zpabi_test_dbl_struct__s_7
    CMP   #$C1
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+6
+   LDA   __zpabi_test_dbl_struct__s_6
    CMP   #$41
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+5
+   LDA   __zpabi_test_dbl_struct__s_5
    CMP   #$E4
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+4
+   LDA   __zpabi_test_dbl_struct__s_4
    CMP   #$14
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+3
+   LDA   __zpabi_test_dbl_struct__s_3
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+2
+   LDA   __zpabi_test_dbl_struct__s_2
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+1
+   LDA   __zpabi_test_dbl_struct__s_1
    BNE   .and_false@34
    LDA   __zpabi_test_dbl_struct__s_0
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+15
+   LDA   __zpabi_test_dbl_struct__s_15
    CMP   #$40
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+14
+   LDA   __zpabi_test_dbl_struct__s_14
    CMP   #$5E
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+13
+   LDA   __zpabi_test_dbl_struct__s_13
    CMP   #$DC
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+12
+   LDA   __zpabi_test_dbl_struct__s_12
    CMP   #$CC
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+11
+   LDA   __zpabi_test_dbl_struct__s_11
    CMP   #$CC
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+10
+   LDA   __zpabi_test_dbl_struct__s_10
    CMP   #$CC
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+9
+   LDA   __zpabi_test_dbl_struct__s_9
    CMP   #$CC
    BNE   .and_false@34
-   LDA   __zpabi_test_dbl_struct__s_0+8
+   LDA   __zpabi_test_dbl_struct__s_8
    CMP   #$CD
    BNE   .and_false@34
    JMP   test_one_double@tail0
@@ -1143,48 +1143,48 @@ test_dbl_struct:
 test_has_dbl_struct:
    SUBROUTINE
 
-   LDA   __zpabi_test_has_dbl_struct__u_0+7
+   LDA   __zpabi_test_has_dbl_struct__u_7
    CMP   #$C1
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+6
+   LDA   __zpabi_test_has_dbl_struct__u_6
    CMP   #$41
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+5
+   LDA   __zpabi_test_has_dbl_struct__u_5
    CMP   #$E4
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+4
+   LDA   __zpabi_test_has_dbl_struct__u_4
    CMP   #$14
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+3
+   LDA   __zpabi_test_has_dbl_struct__u_3
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+2
+   LDA   __zpabi_test_has_dbl_struct__u_2
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+1
+   LDA   __zpabi_test_has_dbl_struct__u_1
    BNE   .and_false@38
    LDA   __zpabi_test_has_dbl_struct__u_0
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+15
+   LDA   __zpabi_test_has_dbl_struct__u_15
    CMP   #$40
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+14
+   LDA   __zpabi_test_has_dbl_struct__u_14
    CMP   #$5E
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+13
+   LDA   __zpabi_test_has_dbl_struct__u_13
    CMP   #$DC
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+12
+   LDA   __zpabi_test_has_dbl_struct__u_12
    CMP   #$CC
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+11
+   LDA   __zpabi_test_has_dbl_struct__u_11
    CMP   #$CC
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+10
+   LDA   __zpabi_test_has_dbl_struct__u_10
    CMP   #$CC
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+9
+   LDA   __zpabi_test_has_dbl_struct__u_9
    CMP   #$CC
    BNE   .and_false@38
-   LDA   __zpabi_test_has_dbl_struct__u_0+8
+   LDA   __zpabi_test_has_dbl_struct__u_8
    CMP   #$CD
    BNE   .and_false@38
    JMP   test_one_double@tail0
@@ -1211,25 +1211,25 @@ test_two_arrs:
 test_two_eightbyte_has_struct:
    SUBROUTINE
 
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+1
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_1
    BNE   .and_false@50
    LDA   __zpabi_test_two_eightbyte_has_struct__u_0
    CMP   #$64
    BNE   .and_false@50
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+3
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_3
    BNE   .and_false@50
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+2
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_2
    CMP   #$C8
    BNE   .and_false@50
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+5
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_5
    CMP   #$01
    BNE   .and_false@50
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+4
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_4
    CMP   #$2C
    BNE   .and_false@50
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+7
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_7
    BNE   .and_false@50
-   LDA   __zpabi_test_two_eightbyte_has_struct__u_0+6
+   LDA   __zpabi_test_two_eightbyte_has_struct__u_6
    BEQ   .vthread@98
 .and_false@50:
    LDA   #$00
@@ -1243,28 +1243,28 @@ test_two_structs:
    LDA   __zpabi_test_two_structs__u_0
    CMP   #$78
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+8
+   LDA   __zpabi_test_two_structs__u_8
    CMP   #$41
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+7
+   LDA   __zpabi_test_two_structs__u_7
    CMP   #$55
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+6
+   LDA   __zpabi_test_two_structs__u_6
    CMP   #$2B
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+5
+   LDA   __zpabi_test_two_structs__u_5
    CMP   #$EC
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+4
+   LDA   __zpabi_test_two_structs__u_4
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+3
+   LDA   __zpabi_test_two_structs__u_3
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+2
+   LDA   __zpabi_test_two_structs__u_2
    BNE   .and_false@56
-   LDA   __zpabi_test_two_structs__u_0+1
+   LDA   __zpabi_test_two_structs__u_1
    BNE   .and_false@56
    LDA   #$41
-   ORA   __zpabi_test_two_structs__u_0+9
+   ORA   __zpabi_test_two_structs__u_9
    BNE   .and_false@56
    JMP   test_one_double@tail0
 .and_false@56:
@@ -1288,41 +1288,41 @@ test_has_other_unions:
 test_union_array:
    SUBROUTINE
 
-   LDA   __zpabi_test_union_array__u_0+7
+   LDA   __zpabi_test_union_array__u_7
    CMP   #$C0
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+6
+   LDA   __zpabi_test_union_array__u_6
    CMP   #$34
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+5
+   LDA   __zpabi_test_union_array__u_5
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+4
+   LDA   __zpabi_test_union_array__u_4
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+3
+   LDA   __zpabi_test_union_array__u_3
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+2
+   LDA   __zpabi_test_union_array__u_2
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+1
+   LDA   __zpabi_test_union_array__u_1
    BNE   .and_false@75
    LDA   __zpabi_test_union_array__u_0
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+15
+   LDA   __zpabi_test_union_array__u_15
    CMP   #$C0
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+14
+   LDA   __zpabi_test_union_array__u_14
    CMP   #$3E
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+13
+   LDA   __zpabi_test_union_array__u_13
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+12
+   LDA   __zpabi_test_union_array__u_12
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+11
+   LDA   __zpabi_test_union_array__u_11
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+10
+   LDA   __zpabi_test_union_array__u_10
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+9
+   LDA   __zpabi_test_union_array__u_9
    BNE   .and_false@75
-   LDA   __zpabi_test_union_array__u_0+8
+   LDA   __zpabi_test_union_array__u_8
    BNE   .and_false@75
    JMP   test_one_double@tail0
 .and_false@75:
@@ -1434,41 +1434,41 @@ test_has_small_struct_array:
 test_gp_and_xmm:
    SUBROUTINE
 
-   LDA   __zpabi_test_gp_and_xmm__u_0+7
+   LDA   __zpabi_test_gp_and_xmm__u_7
    CMP   #$40
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+6
+   LDA   __zpabi_test_gp_and_xmm__u_6
    CMP   #$26
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+5
+   LDA   __zpabi_test_gp_and_xmm__u_5
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+4
+   LDA   __zpabi_test_gp_and_xmm__u_4
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+3
+   LDA   __zpabi_test_gp_and_xmm__u_3
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+2
+   LDA   __zpabi_test_gp_and_xmm__u_2
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+1
+   LDA   __zpabi_test_gp_and_xmm__u_1
    BNE   .and_false@89
    LDA   __zpabi_test_gp_and_xmm__u_0
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+15
+   LDA   __zpabi_test_gp_and_xmm__u_15
    CMP   #$40
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+14
+   LDA   __zpabi_test_gp_and_xmm__u_14
    CMP   #$28
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+13
+   LDA   __zpabi_test_gp_and_xmm__u_13
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+12
+   LDA   __zpabi_test_gp_and_xmm__u_12
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+11
+   LDA   __zpabi_test_gp_and_xmm__u_11
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+10
+   LDA   __zpabi_test_gp_and_xmm__u_10
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+9
+   LDA   __zpabi_test_gp_and_xmm__u_9
    BNE   .and_false@89
-   LDA   __zpabi_test_gp_and_xmm__u_0+8
+   LDA   __zpabi_test_gp_and_xmm__u_8
    BNE   .and_false@89
    JMP   test_one_double@tail0
 .and_false@89:
@@ -1492,25 +1492,25 @@ test_has_two_unions:
    STX   __local_test_has_two_unions__0
    ORA   __local_test_has_two_unions__0
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+14
+   LDA   __zpabi_test_has_two_unions__s_14
    CMP   #$C1
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+13
+   LDA   __zpabi_test_has_two_unions__s_13
    CMP   #$41
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+12
+   LDA   __zpabi_test_has_two_unions__s_12
    CMP   #$E4
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+11
+   LDA   __zpabi_test_has_two_unions__s_11
    CMP   #$14
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+10
+   LDA   __zpabi_test_has_two_unions__s_10
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+9
+   LDA   __zpabi_test_has_two_unions__s_9
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+8
+   LDA   __zpabi_test_has_two_unions__s_8
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_has_two_unions__s_0+7
+   LDA   __zpabi_test_has_two_unions__s_7
    BEQ   .if_end@94
 .jcmp_skip@0:
    JMP   test_char_int_mixed@tail2
@@ -1522,41 +1522,41 @@ test_has_two_unions:
 test_small_struct_arr_and_dbl:
    SUBROUTINE
 
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+7
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_7
    CMP   #$C0
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+6
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_6
    CMP   #$36
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+5
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_5
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+4
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_4
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+3
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_3
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+2
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_2
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+1
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_1
    BNE   .and_false@95
    LDA   __zpabi_test_small_struct_arr_and_dbl__u_0
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+15
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_15
    CMP   #$C0
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+14
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_14
    CMP   #$40
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+13
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_13
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+12
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_12
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+11
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_11
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+10
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_10
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+9
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_9
    BNE   .and_false@95
-   LDA   __zpabi_test_small_struct_arr_and_dbl__u_0+8
+   LDA   __zpabi_test_small_struct_arr_and_dbl__u_8
    BNE   .and_false@95
    JMP   test_one_double@tail0
 .and_false@95:
@@ -1565,28 +1565,28 @@ test_small_struct_arr_and_dbl:
 test_xmm_and_gp:
    SUBROUTINE
 
-   LDA   __zpabi_test_xmm_and_gp__u_0+7
+   LDA   __zpabi_test_xmm_and_gp__u_7
    CMP   #$C0
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+6
+   LDA   __zpabi_test_xmm_and_gp__u_6
    CMP   #$20
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+5
+   LDA   __zpabi_test_xmm_and_gp__u_5
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+4
+   LDA   __zpabi_test_xmm_and_gp__u_4
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+3
+   LDA   __zpabi_test_xmm_and_gp__u_3
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+2
+   LDA   __zpabi_test_xmm_and_gp__u_2
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+1
+   LDA   __zpabi_test_xmm_and_gp__u_1
    BNE   .and_false@97
    LDA   __zpabi_test_xmm_and_gp__u_0
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+9
+   LDA   __zpabi_test_xmm_and_gp__u_9
    CMP   #$FF
    BNE   .and_false@97
-   LDA   __zpabi_test_xmm_and_gp__u_0+8
+   LDA   __zpabi_test_xmm_and_gp__u_8
    CMP   #$F8
    BNE   .and_false@97
    JMP   test_one_double@tail0
@@ -1596,28 +1596,28 @@ test_xmm_and_gp:
 test_xmm_and_gp_nested:
    SUBROUTINE
 
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+7
+   LDA   __zpabi_test_xmm_and_gp_nested__u_7
    CMP   #$C0
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+6
+   LDA   __zpabi_test_xmm_and_gp_nested__u_6
    CMP   #$20
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+5
+   LDA   __zpabi_test_xmm_and_gp_nested__u_5
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+4
+   LDA   __zpabi_test_xmm_and_gp_nested__u_4
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+3
+   LDA   __zpabi_test_xmm_and_gp_nested__u_3
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+2
+   LDA   __zpabi_test_xmm_and_gp_nested__u_2
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+1
+   LDA   __zpabi_test_xmm_and_gp_nested__u_1
    BNE   .and_false@99
    LDA   __zpabi_test_xmm_and_gp_nested__u_0
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+9
+   LDA   __zpabi_test_xmm_and_gp_nested__u_9
    CMP   #$FF
    BNE   .and_false@99
-   LDA   __zpabi_test_xmm_and_gp_nested__u_0+8
+   LDA   __zpabi_test_xmm_and_gp_nested__u_8
    CMP   #$F8
    BNE   .and_false@99
    JMP   test_one_double@tail0
@@ -1627,65 +1627,65 @@ test_xmm_and_gp_nested:
 test_lotsa_doubles:
    SUBROUTINE
 
-   LDA   __zpabi_test_lotsa_doubles__u_0+7
+   LDA   __zpabi_test_lotsa_doubles__u_7
    CMP   #$40
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+6
+   LDA   __zpabi_test_lotsa_doubles__u_6
    CMP   #$58
    BEQ   .test_lotsa_doubles@reach@0
 .and_false@101:
    JMP   test_one_double@tail1
 .test_lotsa_doubles@reach@0:
-   LDA   __zpabi_test_lotsa_doubles__u_0+5
+   LDA   __zpabi_test_lotsa_doubles__u_5
    CMP   #$C0
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+4
+   LDA   __zpabi_test_lotsa_doubles__u_4
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+3
+   LDA   __zpabi_test_lotsa_doubles__u_3
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+2
+   LDA   __zpabi_test_lotsa_doubles__u_2
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+1
+   LDA   __zpabi_test_lotsa_doubles__u_1
    BNE   .and_false@101
    LDA   __zpabi_test_lotsa_doubles__u_0
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+15
+   LDA   __zpabi_test_lotsa_doubles__u_15
    CMP   #$40
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+14
+   LDA   __zpabi_test_lotsa_doubles__u_14
    CMP   #$58
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+13
+   LDA   __zpabi_test_lotsa_doubles__u_13
    CMP   #$80
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+12
+   LDA   __zpabi_test_lotsa_doubles__u_12
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+11
+   LDA   __zpabi_test_lotsa_doubles__u_11
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+10
+   LDA   __zpabi_test_lotsa_doubles__u_10
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+9
+   LDA   __zpabi_test_lotsa_doubles__u_9
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+8
+   LDA   __zpabi_test_lotsa_doubles__u_8
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+23
+   LDA   __zpabi_test_lotsa_doubles__u_23
    CMP   #$40
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+22
+   LDA   __zpabi_test_lotsa_doubles__u_22
    CMP   #$58
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+21
+   LDA   __zpabi_test_lotsa_doubles__u_21
    CMP   #$40
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+20
+   LDA   __zpabi_test_lotsa_doubles__u_20
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+19
+   LDA   __zpabi_test_lotsa_doubles__u_19
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+18
+   LDA   __zpabi_test_lotsa_doubles__u_18
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+17
+   LDA   __zpabi_test_lotsa_doubles__u_17
    BNE   .and_false@101
-   LDA   __zpabi_test_lotsa_doubles__u_0+16
+   LDA   __zpabi_test_lotsa_doubles__u_16
    BNE   .and_false@101
 
 test_one_double@tail0:
@@ -1719,28 +1719,28 @@ test_lotsa_chars:
 test_contains_large_struct:
    SUBROUTINE
 
-   LDA   __zpabi_test_contains_large_struct__u_0+1
+   LDA   __zpabi_test_contains_large_struct__u_1
    BNE   .and_false@105
    LDA   __zpabi_test_contains_large_struct__u_0
    CMP   #$64
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+9
+   LDA   __zpabi_test_contains_large_struct__u_9
    CMP   #$40
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+8
+   LDA   __zpabi_test_contains_large_struct__u_8
    CMP   #$59
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+7
+   LDA   __zpabi_test_contains_large_struct__u_7
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+6
+   LDA   __zpabi_test_contains_large_struct__u_6
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+5
+   LDA   __zpabi_test_contains_large_struct__u_5
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+4
+   LDA   __zpabi_test_contains_large_struct__u_4
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+3
+   LDA   __zpabi_test_contains_large_struct__u_3
    BNE   .and_false@105
-   LDA   __zpabi_test_contains_large_struct__u_0+2
+   LDA   __zpabi_test_contains_large_struct__u_2
    BNE   .and_false@105
    LDA   #>__zpabi_test_contains_large_struct__u_0
    STA   __local_test_contains_large_struct__2
@@ -1770,35 +1770,35 @@ test_contains_union_array:
 
    LDA   __zpabi_test_contains_union_array__u_0
    STA   __local_test_contains_union_array__a_0
-   LDA   __zpabi_test_contains_union_array__u_0+1
+   LDA   __zpabi_test_contains_union_array__u_1
    STA   __local_test_contains_union_array__a_1
-   LDA   __zpabi_test_contains_union_array__u_0+2
+   LDA   __zpabi_test_contains_union_array__u_2
    STA   __local_test_contains_union_array__a_2
-   LDA   __zpabi_test_contains_union_array__u_0+3
+   LDA   __zpabi_test_contains_union_array__u_3
    STA   __local_test_contains_union_array__a_3
-   LDA   __zpabi_test_contains_union_array__u_0+4
+   LDA   __zpabi_test_contains_union_array__u_4
    STA   __local_test_contains_union_array__a_4
-   LDA   __zpabi_test_contains_union_array__u_0+5
+   LDA   __zpabi_test_contains_union_array__u_5
    STA   __local_test_contains_union_array__a_5
-   LDA   __zpabi_test_contains_union_array__u_0+6
+   LDA   __zpabi_test_contains_union_array__u_6
    STA   __local_test_contains_union_array__a_6
-   LDA   __zpabi_test_contains_union_array__u_0+7
+   LDA   __zpabi_test_contains_union_array__u_7
    STA   __local_test_contains_union_array__a_7
-   LDA   __zpabi_test_contains_union_array__u_0+8
+   LDA   __zpabi_test_contains_union_array__u_8
    STA   __local_test_contains_union_array__a_8
-   LDA   __zpabi_test_contains_union_array__u_0+9
+   LDA   __zpabi_test_contains_union_array__u_9
    STA   __local_test_contains_union_array__a_9
-   LDA   __zpabi_test_contains_union_array__u_0+10
+   LDA   __zpabi_test_contains_union_array__u_10
    STA   __local_test_contains_union_array__a_10
-   LDA   __zpabi_test_contains_union_array__u_0+11
+   LDA   __zpabi_test_contains_union_array__u_11
    STA   __local_test_contains_union_array__a_11
-   LDA   __zpabi_test_contains_union_array__u_0+12
+   LDA   __zpabi_test_contains_union_array__u_12
    STA   __local_test_contains_union_array__a_12
-   LDA   __zpabi_test_contains_union_array__u_0+13
+   LDA   __zpabi_test_contains_union_array__u_13
    STA   __local_test_contains_union_array__a_13
-   LDA   __zpabi_test_contains_union_array__u_0+14
+   LDA   __zpabi_test_contains_union_array__u_14
    STA   __local_test_contains_union_array__a_14
-   LDA   __zpabi_test_contains_union_array__u_0+15
+   LDA   __zpabi_test_contains_union_array__u_15
    STA   __local_test_contains_union_array__a_15
    LDA   #>__zpabi_test_contains_union_array__u_0
    STA   __local_test_contains_union_array__1

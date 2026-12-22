@@ -31,6 +31,6 @@ target:
 f:
    SUBROUTINE
 
-   LDX   __zpabi_f__arg_0+1
+   LDX   __zpabi_f__arg_1
    LDA   __zpabi_f__arg_0
    RTS

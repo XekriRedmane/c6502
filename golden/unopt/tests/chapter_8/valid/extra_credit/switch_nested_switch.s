@@ -37,7 +37,6 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   SEC
    LDY   #$07
    STA   (FP),Y
    INY

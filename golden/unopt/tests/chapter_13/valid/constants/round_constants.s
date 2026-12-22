@@ -37,13 +37,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
    INY
    STA   (FP),Y
    INY

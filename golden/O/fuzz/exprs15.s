@@ -354,14 +354,14 @@ check:
 .sx_done@12:
    STA   __local_check__6
    BPL   .check@asm_ssa_block@3
-.vthread@0:
+.vthread@1:
    LDA   #$00
    BEQ   .if_end@12
 .check@asm_ssa_block@3:
-   BNE   .vthread@0
+   BNE   .vthread@1
    LDA   __zpabi_check__v2
    CMP   #$07
-   BNE   .vthread@0
+   BNE   .vthread@1
    LDA   #$01
 .if_end@12:
    STA   __local_check__fail_0

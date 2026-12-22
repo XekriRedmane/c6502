@@ -77,12 +77,10 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
    INY
    STA   (FP),Y
    INY
    STA   (FP),Y
-   SEC
    SEC
    INY
    STA   (FP),Y

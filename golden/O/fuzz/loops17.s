@@ -158,10 +158,10 @@ f1:
    LDX   #$00
    LDA   #$00
    STA   g0
-.if_end@8:
+.loop@4_start:
    INX
    CPX   #$09
-   BCC   .if_end@8
+   BCC   .loop@4_start
    LDA   __local_f1__a
 
 h0:

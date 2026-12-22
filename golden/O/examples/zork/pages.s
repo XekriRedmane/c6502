@@ -318,7 +318,7 @@ get_next_code_byte:
 
    LDA   ZCODE_PAGE_VALID
    BEQ   .if_end@6
-.vthread@0:
+.vthread@1:
    LDY   Z_PC
    INC   Z_PC
    BNE   .if_end@7
@@ -380,7 +380,7 @@ get_next_code_byte:
    STA   ZCODE_PAGE_ADDR
    LDA   #$FF
    STA   ZCODE_PAGE_VALID
-   JMP   .vthread@0
+   JMP   .vthread@1
 
 get_next_code_byte@run0:
    SUBROUTINE
@@ -433,7 +433,7 @@ get_next_code_byte2:
 
    LDA   ZCODE_PAGE_VALID2
    BEQ   .if_end@16
-.vthread@1:
+.vthread@3:
    LDY   Z_PC2
    INC   Z_PC2
    BNE   .if_end@17
@@ -495,4 +495,4 @@ get_next_code_byte2:
    STA   ZCODE_PAGE_ADDR2
    LDA   #$FF
    STA   ZCODE_PAGE_VALID2
-   JMP   .vthread@1
+   JMP   .vthread@3

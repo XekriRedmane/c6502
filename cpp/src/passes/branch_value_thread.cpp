@@ -30,6 +30,7 @@
 #include <utility>
 #include <vector>
 
+#include "errors.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
@@ -322,7 +323,13 @@ bool rewrite_function(ir::Function& fn, asdl::Int& counter, const AsmContext& ct
       }
       return it->second;
     };
-    for (std::size_t k = 0; k < instrs.size(); ++k) {
+    // Each rewrite gives the code at its new target a way in with other
+    // values in the registers and flags dead there, and can make a
+    // register live at the branch it changes. Either can undo what the
+    // analysis gave another rewrite, so the walk ends at the first one,
+    // and `apply_branch_value_thread` analyzes the function again.
+    for (std::size_t k = 0;
+         k < instrs.size() && retarget.empty() && jump_after.empty() && always.empty(); ++k) {
       const auto* branch = as<ir::Branch>(instrs[k]);
       const auto* jump = as<ir::Jump>(instrs[k]);
       if (branch == nullptr && jump == nullptr) {
@@ -412,7 +419,36 @@ asm_ast::Program apply_branch_value_thread(asm_ast::Program prog, const AsmConte
                                            UnchangedFunctions* unchanged) {
   asdl::Int counter = next_label_number(prog, {".vthread@"});
   return rewrite_functions(std::move(prog), ctx, unchanged, [&](ir::Function& fn, const AsmContext& inner) {
-    return rewrite_function(fn, counter, inner, zp_slot_symbols);
+    // Each rewrite sends a branch or `JMP` further along the code its
+    // facts decide, so the rewrites run out. A function that takes more
+    // rounds than four per instruction is cycling.
+    const std::size_t limit = 4 * fn.instructions.size() + 4;
+    const asdl::Int first = counter;
+    std::size_t rounds = 0;
+    while (rewrite_function(fn, counter, inner, zp_slot_symbols)) {
+      if (++rounds > limit) {
+        throw InternalError("branch_value_thread: the rewrites of '" + fn.name + "' don't end");
+      }
+    }
+    // A later round can send every branch to a label that an earlier
+    // round added elsewhere, and the label then only splits the code.
+    std::set<std::string> added;
+    for (asdl::Int n = first; n < counter; ++n) {
+      added.insert(".vthread@" + asdl::int_to_string(n));
+    }
+    std::set<std::string> targets;
+    for (const auto& ins : fn.instructions) {
+      if (const auto* br = as<ir::Branch>(ins)) {
+        targets.insert(br->target);
+      } else if (const auto* jump = as<ir::Jump>(ins)) {
+        targets.insert(jump->target);
+      }
+    }
+    std::erase_if(fn.instructions, [&](const ir::Type_instruction& ins) {
+      const auto* label = as<ir::Label>(ins);
+      return label != nullptr && added.contains(label->name) && !targets.contains(label->name);
+    });
+    return rounds > 0;
   });
 }
 

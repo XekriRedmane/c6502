@@ -35,6 +35,29 @@ TEST_CASE("branch_value_thread leaves an always-taken branch that a label follow
   CHECK(out.find("Jump") == std::string::npos);
 }
 
+TEST_CASE("branch_value_thread keeps the carry that a JMP it retargets meets") {
+  // The `BNE .j` leaves C unknown, and the walk from `.j` sends it to the
+  // `JMP .d`, where C is dead, since `CMP #1` sets it again. The facts
+  // before the rewrite give C = 1 on every way into the `JMP .d`, so the
+  // `JMP` itself was sent past the `CMP #1` to the `Return`, and the
+  // way from the `BNE` returned the carry of `CMP #$7F` (fuzz program
+  // loops7742, whose `return 1` from a bool function returned 0).
+  const std::string out = run(R"(Label(".top") Mov(Data("g" 0) Reg(A) false)
+      Compare(Reg(A) Imm(127)) Branch(NE ".j")
+      SetCarry Return(false false true false)
+      Label(".j") Mov(Imm(7) Reg(A) false) Compare(Reg(A) Imm(5)) Branch(EQ ".x")
+      Jump(".d" [])
+      Label(".x") Mov(Imm(5) Data("y" 0) false)
+      Label(".d") Mov(Imm(0) Reg(A) false) Branch(NE ".top")
+      Mov(Imm(1) Reg(A) false) Compare(Reg(A) Imm(1))
+      Return(false false true false))");
+  // Every way to the last `Return` passes the `CMP #1`.
+  const std::size_t ret = out.rfind("Return");
+  const std::size_t cmp = out.find("Compare(Reg(A) Imm(1))");
+  REQUIRE(cmp != std::string::npos);
+  CHECK(out.rfind("Label(", ret) < cmp);
+}
+
 TEST_CASE("branch_value_thread keeps the function's own slots across a call") {
   // A loop that runs once, `for (i = 0; i == 0; i++) g();`, with the
   // test at the bottom and no load of i. The call can't reach the

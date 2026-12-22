@@ -455,7 +455,7 @@ check:
 .if_end@17:
    LDA   __local_check__v0
    ORA   __local_check__7
-   BEQ   .vthread@0
+   BEQ   .and_false@18
    LDA   __zpabi_check__v5_0
    SEC
    SBC   #$80
@@ -474,7 +474,7 @@ check:
    ORA   __local_check__1
    ORA   __local_check__0
    BNE   .if_end@20
-.vthread@0:
+.and_false@18:
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0

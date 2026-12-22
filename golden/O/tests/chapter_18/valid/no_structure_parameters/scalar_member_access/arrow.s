@@ -371,10 +371,10 @@ test_auto:
    BNE   .test_auto@jthread@2
    LDA   #<__local_test_auto__chr
    CMP   #<__local_test_auto__chr
-   BEQ   .vthread@1
+   BEQ   .if_end@25
 .test_auto@jthread@2:
    JMP   accept_params@tail1
-.vthread@1:
+.if_end@25:
    LDA   #$00
    STA   HARGS
    STA   HARGS+8

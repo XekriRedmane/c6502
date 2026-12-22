@@ -279,7 +279,7 @@ check:
    ORA   v1+1
    ORA   v1+2
    ORA   v1+3
-   BNE   .vthread@0
+   BNE   .vthread@1
 .check@jthread@0:
    LDA   v1
    CMP   v1
@@ -290,7 +290,7 @@ check:
    LDA   v1+3
    SBC   v1+3
    BCC   .check@ssa_block@5
-.vthread@0:
+.vthread@1:
    LDA   #$00
    BEQ   .if_end@16
 .check@ssa_block@5:
@@ -366,7 +366,7 @@ check:
    LDA   #$00
    STA   __local_check__r_2
    CPX   #$00
-   BEQ   .vthread@1
+   BEQ   .vthread@2
 .shift_loop@6:
    ASL   __local_check__r_3
    ROL   __local_check__r_2
@@ -374,7 +374,7 @@ check:
    BNE   .shift_loop@6
    LDA   __local_check__r_2
    BNE   .jcmp_skip@8
-.vthread@1:
+.vthread@2:
    LDA   __local_check__r_3
    CMP   #$02
    BEQ   .if_end@17

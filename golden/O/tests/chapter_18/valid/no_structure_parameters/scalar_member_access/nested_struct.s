@@ -475,12 +475,13 @@ test_static_arrow:
    INY
    LDA   (__local_test_static_arrow__0),Y
    CMP   #$78
-   BEQ   .vthread@61
+   BNE   .tail@1
+   BEQ   .vthread@41
 .test_static_arrow@jthread@3:
    LDX   #$00
    TXA
    RTS
-.vthread@61:
+.vthread@41:
    LDA   #$7B
    STA   @12.s+50
    LDA   #$00
@@ -529,6 +530,7 @@ test_static_arrow:
    LDA   (__local_test_static_arrow__0),Y
    CMP   #$0A
    BEQ   .if_end@41
+.tail@1:
    LDX   #$00
    TXA
    RTS

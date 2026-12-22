@@ -66,7 +66,6 @@ main:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   CLC
    LDA   #$01
    INY
    STA   (FP),Y

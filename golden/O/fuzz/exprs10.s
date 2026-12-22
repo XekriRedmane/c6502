@@ -482,13 +482,13 @@ check:
 .if_end@13:
    LDA   v0
    CMP   #$01
-   BEQ   .vthread@6
+   BEQ   .vthread@2
    LDA   __local_check__fail_0
    ORA   #$04
    STA   __local_check__fail_0
    LDA   v0
    BMI   .sx_neg@31
-.vthread@6:
+.vthread@2:
    LDA   #$00
    BEQ   .sx_done@32
 .sx_neg@31:

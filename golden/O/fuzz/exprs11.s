@@ -323,7 +323,7 @@ check:
    LDA   #$00
    STA   __local_check__0
    CPX   #$00
-   BEQ   .vthread@6
+   BEQ   .vthread@1
 .shift_loop@18:
    ASL   __local_check__r
    ROL   __local_check__0
@@ -331,7 +331,7 @@ check:
    BNE   .shift_loop@18
    LDA   __local_check__0
    BNE   .jcmp_skip@20
-.vthread@6:
+.vthread@1:
    LDA   __local_check__r
    CMP   #$10
    BEQ   .if_end@16

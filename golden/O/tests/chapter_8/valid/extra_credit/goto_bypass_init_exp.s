@@ -12,6 +12,7 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
+.vthread@0:
    LDX   #$00
    LDA   #$01
    RTS

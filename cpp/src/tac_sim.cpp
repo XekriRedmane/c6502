@@ -1345,8 +1345,13 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       }
       if (!base) fail("IndexedLoad on unknown static " + pyrepr::string(l.name));
       const Read idx = read(frame, l.index);
-      const int w = dst_width(l.dst);
       const std::int64_t at = *base + address(l.offset) + static_cast<std::int64_t>(idx.value & 0xFF);
+      if (is_aggregate_var(l.dst)) {
+        // A whole struct read from an array, such as `return as[i];`.
+        memcpy(address_of(frame, l.dst), at, size_of(symbol(std::get<ir::Var>(l.dst).name).type));
+        return std::nullopt;
+      }
+      const int w = dst_width(l.dst);
       if (l.plane != 0) {
         // A table split into planes of bytes.
         const std::int64_t plane = address(l.plane);
